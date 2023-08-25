@@ -35,6 +35,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b99a657_6854f913",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Hi pmalani, I have 2 place not understand, please help to give more comment, thanks!",
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "161d6fc3_74396cc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "aa86fe9c_f72ef1b6",
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02d189b0_dbb6c579",
@@ -48,6 +83,30 @@
       "writtenOn": "2023-08-24T18:11:47Z",
       "side": 1,
       "message": "Just make this CROS_EC_ANX_RETIMER_UPDATE\n\nWe aren\u0027t controller the retimer, just it\u0027s firmware update.",
+      "range": {
+        "startLine": 228,
+        "startChar": 27,
+        "endLine": 228,
+        "endChar": 30
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d0dd9b5_f687066c",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02d189b0_dbb6c579",
       "range": {
         "startLine": 228,
         "startChar": 27,
@@ -81,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee149242_779132da",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf17c9d0_650c516d",
+      "range": {
+        "startLine": 5,
+        "startChar": 36,
+        "endLine": 5,
+        "endChar": 54
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e894e0b_f33b8ccf",
@@ -94,6 +177,30 @@
       "writtenOn": "2023-08-24T18:11:47Z",
       "side": 1,
       "message": "Not being used. Remove. (Add it later when you use it)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f0d3004_fd3716bc",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e894e0b_f33b8ccf",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -129,6 +236,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1f6eeec_cc01b9dc",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "I\u0027m confused, do you mean make this header file in the same directory? But I\u0027ll export the IOCTL define for user space, it must put the header in \"include\" directory.",
+      "parentUuid": "f8316964_b26b4875",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 52
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ce6d8ed_12765e36",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 6
@@ -140,6 +271,30 @@
       "writtenOn": "2023-08-24T18:11:47Z",
       "side": 1,
       "message": "cros_ec_anx_open()",
+      "range": {
+        "startLine": 18,
+        "startChar": 11,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6d3a72_496baed4",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ce6d8ed_12765e36",
       "range": {
         "startLine": 18,
         "startChar": 11,
@@ -173,6 +328,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28d643fb_d44e3179",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Will remove it",
+      "parentUuid": "a5626e0c_ceeecb7e",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e3c806d_42a12516",
@@ -186,6 +365,30 @@
       "writtenOn": "2023-08-24T18:11:47Z",
       "side": 1,
       "message": "cros_ec_anx_release()",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "963b0347_4064be09",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e3c806d_42a12516",
       "range": {
         "startLine": 38,
         "startChar": 11,
@@ -219,6 +422,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cea3572_be0e3f09",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "746cefa7_3d0d1a80",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9f6c447_705221d2",
@@ -232,6 +459,30 @@
       "writtenOn": "2023-08-24T18:11:47Z",
       "side": 1,
       "message": "port_num, since that is",
+      "range": {
+        "startLine": 68,
+        "startChar": 13,
+        "endLine": 68,
+        "endChar": 18
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c459bb7_48477dcf",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9f6c447_705221d2",
       "range": {
         "startLine": 68,
         "startChar": 13,
@@ -267,6 +518,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99dc42eb_09b68deb",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "I want to use dev_dbg() to print out debug message. I don\u0027t know how to get platform device pointer if use cdev_set_parent() to set parent.",
+      "parentUuid": "1cb4ba30_8bd9873f",
+      "range": {
+        "startLine": 120,
+        "startChar": 23,
+        "endLine": 120,
+        "endChar": 35
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "714b1bb8_8d34ce88",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 6
@@ -278,6 +553,30 @@
       "writtenOn": "2023-08-24T18:11:47Z",
       "side": 1,
       "message": "Just check for a valid \"ec\" field? That is only filled up if you have registered the character device successfully.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 35
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "721302b1_20253982",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Will remove \"registered\" field.",
+      "parentUuid": "714b1bb8_8d34ce88",
       "range": {
         "startLine": 121,
         "startChar": 2,
@@ -311,6 +610,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22b378c_3ed91b04",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dedf99d_b6c244cf",
+      "range": {
+        "startLine": 140,
+        "startChar": 11,
+        "endLine": 140,
+        "endChar": 33
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7d7266b_f2b6030b",
@@ -328,6 +651,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beac20d9_d770600a",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7d7266b_f2b6030b",
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d451a3c0_0e4f463c",
@@ -341,6 +682,30 @@
       "writtenOn": "2023-08-24T18:11:47Z",
       "side": 1,
       "message": "Please let your driver name mimick the file name as much as possible.\n\nSo, change the file name to cros_ec_anx_update.c (that is a better description of what this driver is : an update driver)",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4af739b_de34274b",
+        "filename": "include/linux/platform_data/cros_ec_anx_retimer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d451a3c0_0e4f463c",
       "range": {
         "startLine": 12,
         "startChar": 18,
@@ -374,6 +739,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfd8a39_6ed216a1",
+        "filename": "include/linux/platform_data/cros_ec_anx_retimer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bb5499a_3146a8d1",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52f198bb_bb97cda9",
@@ -387,6 +776,30 @@
       "writtenOn": "2023-08-24T18:11:47Z",
       "side": 1,
       "message": "just `slave_addr`",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de213907_ffedc09e",
+        "filename": "include/linux/platform_data/cros_ec_anx_retimer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52f198bb_bb97cda9",
       "range": {
         "startLine": 22,
         "startChar": 5,
@@ -420,6 +833,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d94486_df3f7ebc",
+        "filename": "include/linux/platform_data/cros_ec_anx_retimer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dc10950_201479c9",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f89a98d3_53e0af33",
@@ -433,6 +870,30 @@
       "writtenOn": "2023-08-24T18:11:47Z",
       "side": 1,
       "message": "Double \"EC\"",
+      "range": {
+        "startLine": 28,
+        "startChar": 47,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3287016b_d85a2e98",
+        "filename": "include/linux/platform_data/cros_ec_anx_retimer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f89a98d3_53e0af33",
       "range": {
         "startLine": 28,
         "startChar": 47,
@@ -466,6 +927,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77dd6840_6f7724de",
+        "filename": "include/linux/platform_data/cros_ec_anx_retimer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecc349c2_270fd26a",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0af94811_3f2b66af",
@@ -479,6 +964,30 @@
       "writtenOn": "2023-08-24T18:11:47Z",
       "side": 1,
       "message": "This isn\u0027t being used in this patch.\n\nOnly introduce the variables in the patch where you use them.\n\nThis makes it easier to review CL stacks.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 9
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cade5da_21b494d5",
+        "filename": "include/linux/platform_data/cros_ec_anx_retimer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0af94811_3f2b66af",
       "range": {
         "startLine": 34,
         "startChar": 0,
@@ -512,6 +1021,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2487edfc_cfd1e89e",
+        "filename": "include/linux/platform_data/cros_ec_anx_retimer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ad36cdd_e22e1efb",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "878c4acd_0d1142da",
@@ -525,6 +1058,30 @@
       "writtenOn": "2023-08-24T18:11:47Z",
       "side": 1,
       "message": "These structs are only useful to the kernel driver right? Then I don\u0027t think they need to be in the include header directory.\n\nThis directory should be for stuff which is either exported to userland or is used across subsystems (driver cores).",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d647ee0c_e560efef",
+        "filename": "include/linux/platform_data/cros_ec_anx_retimer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "878c4acd_0d1142da",
       "range": {
         "startLine": 17,
         "startChar": 0,

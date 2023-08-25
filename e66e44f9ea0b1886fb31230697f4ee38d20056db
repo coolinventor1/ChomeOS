@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c528e5_355ad2a5",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "878965ae_f6544c37",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 50
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "401c37e7_b11addf6",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "OK, will move to header",
       "parentUuid": "401c37e7_b11addf6",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 59
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab542fc_c4028d55",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ca36a6c_85905373",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -176,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "202ae34e_efcb9870",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa8d3a33_91d6e8a4",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e207b14b_f69bf652",
@@ -213,6 +285,30 @@
       "side": 1,
       "message": "No, they are our re-timer register define.",
       "parentUuid": "e207b14b_f69bf652",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f70ae6_ee78e320",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fefd102f_019bf6c6",
       "range": {
         "startLine": 47,
         "startChar": 1,
@@ -270,6 +366,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1707a0b9_62c51ec8",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d01a6b61_15b4e600",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57bad6ce_bdc5951d",
@@ -307,6 +427,30 @@
       "side": 1,
       "message": "OK",
       "parentUuid": "57bad6ce_bdc5951d",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a036c7f_9c7f8b7b",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e40db27_b5ee638a",
       "range": {
         "startLine": 78,
         "startChar": 13,
@@ -364,6 +508,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f5421a_d77d1fc1",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3b98c06_d3b18e21",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 15
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "280d93f7_d3879747",
@@ -401,6 +569,30 @@
       "side": 1,
       "message": "OK",
       "parentUuid": "280d93f7_d3879747",
+      "range": {
+        "startLine": 87,
+        "startChar": 20,
+        "endLine": 87,
+        "endChar": 24
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7f97dd_9d7f8d57",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9ed265c_b853ec2b",
       "range": {
         "startLine": 87,
         "startChar": 20,
@@ -458,6 +650,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76817cba_2c1be5ed",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25923a5a_57146702",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 29
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "911734a4_61d345d5",
@@ -495,6 +711,30 @@
       "side": 1,
       "message": "Will move to header.",
       "parentUuid": "911734a4_61d345d5",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 11
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0704237_8bfc9379",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0af235d0_ab934888",
       "range": {
         "startLine": 91,
         "startChar": 0,
@@ -552,6 +792,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc42da98_2ca66bcb",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f9763fb_efdf83c3",
+      "range": {
+        "startLine": 107,
+        "startChar": 24,
+        "endLine": 107,
+        "endChar": 26
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57b8b702_4aa03698",
@@ -583,6 +847,24 @@
       "side": 1,
       "message": "OK",
       "parentUuid": "57b8b702_4aa03698",
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de910fc2_02c40781",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73fa321c_ac4257f6",
       "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -624,6 +906,30 @@
       "side": 1,
       "message": "OK",
       "parentUuid": "68629451_d214818d",
+      "range": {
+        "startLine": 178,
+        "startChar": 32,
+        "endLine": 178,
+        "endChar": 34
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9979ec_e055a2dc",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2aa3654_0c3d229c",
       "range": {
         "startLine": 178,
         "startChar": 32,
@@ -681,6 +987,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ffe9dc_d59bb68f",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b88a604a_bc9e5e9d",
+      "range": {
+        "startLine": 179,
+        "startChar": 33,
+        "endLine": 179,
+        "endChar": 36
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd4511e3_e5b2d21a",
@@ -718,6 +1048,30 @@
       "side": 1,
       "message": "Will remove it.",
       "parentUuid": "dd4511e3_e5b2d21a",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 1
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977fc1c2_9f1ded3a",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23d52b31_2653bb52",
       "range": {
         "startLine": 266,
         "startChar": 0,
@@ -775,6 +1129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a920f1_544385b0",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4040bf14_86223b36",
+      "range": {
+        "startLine": 311,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 2
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eebc57f1_fb51c838",
@@ -812,6 +1190,30 @@
       "side": 1,
       "message": "OK",
       "parentUuid": "eebc57f1_fb51c838",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 14
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3b0970_bb69ddcf",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79d2830d_5d61dc18",
       "range": {
         "startLine": 311,
         "startChar": 0,
@@ -869,6 +1271,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cffe6bb_bb1cdeb8",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bb89feb_5318c8a0",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 36
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b007f94d_a25d5d99",
@@ -906,6 +1332,30 @@
       "side": 1,
       "message": "This is overflow checking, as driver declared the buffer array by EC_RETIMER_MAX_NUM, so it cannot exceed EC_RETIMER_MAX_NUM re-timers.",
       "parentUuid": "b007f94d_a25d5d99",
+      "range": {
+        "startLine": 504,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 0
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a32c1b_2b7d04bd",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd658c8c_f652a148",
       "range": {
         "startLine": 504,
         "startChar": 0,
@@ -963,6 +1413,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b86cc23_492d4b3d",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faf491d6_a8de52d9",
+      "range": {
+        "startLine": 536,
+        "startChar": 2,
+        "endLine": 539,
+        "endChar": 3
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b57c5a56_88f58d41",
@@ -1000,6 +1474,30 @@
       "side": 1,
       "message": "OK",
       "parentUuid": "b57c5a56_88f58d41",
+      "range": {
+        "startLine": 549,
+        "startChar": 12,
+        "endLine": 549,
+        "endChar": 27
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da64f4fd_799d84d6",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ee9ebd8_18ff4196",
       "range": {
         "startLine": 549,
         "startChar": 12,
@@ -1057,6 +1555,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82588255_592e2c97",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3626847_fca807fb",
+      "range": {
+        "startLine": 554,
+        "startChar": 17,
+        "endLine": 554,
+        "endChar": 27
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b551e64b_27a9c194",
@@ -1094,6 +1616,30 @@
       "side": 1,
       "message": "OK",
       "parentUuid": "b551e64b_27a9c194",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 577,
+        "endChar": 38
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfa36824_641cdcc2",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aed5fda7_f8015970",
       "range": {
         "startLine": 577,
         "startChar": 0,
@@ -1151,6 +1697,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0608c74_7e9f7d08",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8c0fdc6_3754b974",
+      "range": {
+        "startLine": 578,
+        "startChar": 30,
+        "endLine": 578,
+        "endChar": 33
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9a7ddee_5c71dce5",
@@ -1198,6 +1768,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "326c58d8_12184024",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c012ad22_2021def3",
+      "range": {
+        "startLine": 594,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 2
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2eb09511_7552248c",
@@ -1235,6 +1829,30 @@
       "side": 1,
       "message": "Will remove DT support",
       "parentUuid": "2eb09511_7552248c",
+      "range": {
+        "startLine": 628,
+        "startChar": 0,
+        "endLine": 634,
+        "endChar": 6
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "076d5eb6_5c26d580",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-25T07:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "729d05df_d80636d2",
       "range": {
         "startLine": 628,
         "startChar": 0,

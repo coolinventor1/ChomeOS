@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71015fa4_daa62b5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-25T09:36:47Z",
+      "side": 1,
+      "message": "```\nWARNING:AVOID_BUG: Do not crash the kernel unless it is absolutely unavoidable--use WARN_ON_ONCE() plus recovery code (if feasible) instead of BUG() or variants\n#78: FILE: tools/isp/libisp/libisp-operation.c:148:\n+        LIBISP_BUG();\n\nWARNING:AVOID_BUG: Do not crash the kernel unless it is absolutely unavoidable--use WARN_ON_ONCE() plus recovery code (if feasible) instead of BUG() or variants\n#83: FILE: tools/isp/libisp/libisp-operation.c:153:\n+        LIBISP_BUG();\n```\n\nIrrelevant",
+      "revId": "27fed7a0ff0af843761863751526da6fe085f86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

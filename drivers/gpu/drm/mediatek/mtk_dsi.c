@@ -266,8 +266,10 @@ static void mtk_dsi_phy_timconfig(struct mtk_dsi *dsi)
 	writel(timcon1, dsi->regs + DSI_PHY_TIMECON1);
 	writel(timcon2, dsi->regs + DSI_PHY_TIMECON2);
 	writel(timcon3, dsi->regs + DSI_PHY_TIMECON3);
+#if 0
 	pr_notice("[###]222con0=0x%x \n", readl(dsi->regs + DSI_PHY_TIMECON0));
 	pr_notice("[###]222con2=0x%x \n", readl(dsi->regs + DSI_PHY_TIMECON2));
+#endif
 }
 
 static void mtk_dsi_enable(struct mtk_dsi *dsi)

@@ -26,16 +26,28 @@
  *
  * @cros_ec: Pointer to EC device
  * @notifier: Notifier info for responding to EC events
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
  * @adap: CEC adapter
  * @notify: CEC notifier pointer
  * @rx_msg: storage for a received message
+=======
+ * @write_cmd_version: Highest supported version of EC_CMD_CEC_WRITE_MSG.
+ * @num_ports: Number of CEC ports
+ * @ports: Array of ports
+>>>>>>> CHANGE (693e21 BACKPORT: FROMGIT: media: cros-ec-cec: Support multiple port)
  */
 struct cros_ec_cec {
 	struct cros_ec_device *cros_ec;
 	struct notifier_block notifier;
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 	struct cec_adapter *adap;
 	struct cec_notifier *notify;
 	struct cec_msg rx_msg;
+=======
+	int write_cmd_version;
+	int num_ports;
+	struct cros_ec_cec_port *ports[EC_CEC_MAX_PORTS];
+>>>>>>> CHANGE (693e21 BACKPORT: FROMGIT: media: cros-ec-cec: Support multiple port)
 };
 
 static void handle_cec_message(struct cros_ec_cec *cros_ec_cec)
@@ -119,17 +131,40 @@ static int cros_ec_cec_transmit(struct cec_adapter *adap, u8 attempts,
 {
 	struct cros_ec_cec *cros_ec_cec = adap->priv;
 	struct cros_ec_device *cros_ec = cros_ec_cec->cros_ec;
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 	struct {
 		struct cros_ec_command msg;
 		struct ec_params_cec_write data;
 	} __packed msg = {};
+=======
+	struct ec_params_cec_write params;
+	struct ec_params_cec_write_v1 params_v1;
+>>>>>>> CHANGE (693e21 BACKPORT: FROMGIT: media: cros-ec-cec: Support multiple port)
 	int ret;
 
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 	msg.msg.command = EC_CMD_CEC_WRITE_MSG;
 	msg.msg.outsize = cec_msg->len;
 	memcpy(msg.data.msg, cec_msg->msg, cec_msg->len);
+=======
+	if (cros_ec_cec->write_cmd_version == 0) {
+		memcpy(params.msg, cec_msg->msg, cec_msg->len);
+		ret = cros_ec_cmd(cros_ec, 0, EC_CMD_CEC_WRITE_MSG, &params,
+				  cec_msg->len, NULL, 0);
+	} else {
+		params_v1.port = port->port_num;
+		params_v1.msg_len = cec_msg->len;
+		memcpy(params_v1.msg, cec_msg->msg, cec_msg->len);
+		ret = cros_ec_cmd(cros_ec, cros_ec_cec->write_cmd_version,
+				  EC_CMD_CEC_WRITE_MSG, &params_v1,
+				  sizeof(params_v1), NULL, 0);
+	}
+>>>>>>> CHANGE (693e21 BACKPORT: FROMGIT: media: cros-ec-cec: Support multiple port)
 
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 	ret = cros_ec_cmd_xfer_status(cros_ec, &msg.msg);
+=======
+>>>>>>> CHANGE (693e21 BACKPORT: FROMGIT: media: cros-ec-cec: Support multiple port)
 	if (ret < 0) {
 		dev_err(cros_ec->dev,
 			"error writing CEC msg on EC: %d\n", ret);
@@ -258,6 +293,84 @@ static struct device *cros_ec_cec_find_hdmi_dev(struct device *dev,
 
 #endif
 
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
+=======
+static int cros_ec_cec_get_write_cmd_version(struct cros_ec_cec *cros_ec_cec)
+{
+	struct cros_ec_device *cros_ec = cros_ec_cec->cros_ec;
+	struct ec_params_get_cmd_versions_v1 params = {
+		.cmd = EC_CMD_CEC_WRITE_MSG,
+	};
+	struct ec_response_get_cmd_versions response;
+	int ret;
+
+	ret = cros_ec_cmd(cros_ec, 1, EC_CMD_GET_CMD_VERSIONS, &params,
+			  sizeof(params), &response, sizeof(response));
+	if (ret < 0) {
+		dev_err(cros_ec->dev,
+			"error getting CEC write command version: %d\n", ret);
+		return ret;
+	}
+
+	if (response.version_mask & EC_VER_MASK(1)) {
+		cros_ec_cec->write_cmd_version = 1;
+	} else {
+		if (cros_ec_cec->num_ports != 1) {
+			dev_err(cros_ec->dev,
+				"v0 write command only supports 1 port, %d reported\n",
+				cros_ec_cec->num_ports);
+			return -EINVAL;
+		}
+		cros_ec_cec->write_cmd_version = 0;
+	}
+
+	return 0;
+}
+
+static int cros_ec_cec_init_port(struct device *dev,
+				 struct cros_ec_cec *cros_ec_cec,
+				 int port_num, struct device *hdmi_dev,
+				 const char *conn)
+{
+	struct cros_ec_cec_port *port;
+	int ret;
+
+	port = devm_kzalloc(dev, sizeof(*port), GFP_KERNEL);
+	if (!port)
+		return -ENOMEM;
+
+	port->cros_ec_cec = cros_ec_cec;
+	port->port_num = port_num;
+
+	port->adap = cec_allocate_adapter(&cros_ec_cec_ops, port, DRV_NAME,
+					  CEC_CAP_DEFAULTS |
+					  CEC_CAP_CONNECTOR_INFO, 1);
+	if (IS_ERR(port->adap))
+		return PTR_ERR(port->adap);
+
+	port->notify = cec_notifier_cec_adap_register(hdmi_dev, conn,
+						      port->adap);
+	if (!port->notify) {
+		ret = -ENOMEM;
+		goto out_probe_adapter;
+	}
+
+	ret = cec_register_adapter(port->adap, dev);
+	if (ret < 0)
+		goto out_probe_notify;
+
+	cros_ec_cec->ports[port_num] = port;
+
+	return 0;
+
+out_probe_notify:
+	cec_notifier_cec_adap_unregister(port->notify, port->adap);
+out_probe_adapter:
+	cec_delete_adapter(port->adap);
+	return ret;
+}
+
+>>>>>>> CHANGE (693e21 BACKPORT: FROMGIT: media: cros-ec-cec: Support multiple port)
 static int cros_ec_cec_probe(struct platform_device *pdev)
 {
 	struct cros_ec_dev *ec_dev = dev_get_drvdata(pdev->dev.parent);
@@ -288,11 +401,23 @@ static int cros_ec_cec_probe(struct platform_device *pdev)
 	if (IS_ERR(cros_ec_cec->adap))
 		return PTR_ERR(cros_ec_cec->adap);
 
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 	cros_ec_cec->notify = cec_notifier_cec_adap_register(hdmi_dev, conn,
 							     cros_ec_cec->adap);
 	if (!cros_ec_cec->notify) {
 		ret = -ENOMEM;
 		goto out_probe_adapter;
+=======
+	ret = cros_ec_cec_get_write_cmd_version(cros_ec_cec);
+	if (ret)
+		return ret;
+
+	for (int i = 0; i < cros_ec_cec->num_ports; i++) {
+		ret = cros_ec_cec_init_port(&pdev->dev, cros_ec_cec, i,
+					    hdmi_dev, conn);
+		if (ret)
+			goto unregister_ports;
+>>>>>>> CHANGE (693e21 BACKPORT: FROMGIT: media: cros-ec-cec: Support multiple port)
 	}
 
 	/* Get CEC events from the EC. */

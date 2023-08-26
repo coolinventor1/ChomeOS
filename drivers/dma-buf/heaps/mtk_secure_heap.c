@@ -18,10 +18,6 @@
 #if IS_ENABLED(CONFIG_CMA)
 #include <linux/cma.h>
 #include <linux/of_reserved_mem.h>
-#if IS_MODULE(CONFIG_DMABUF_HEAPS_MTK_SECURE)
-#include <linux/of.h>
-#include <linux/platform_device.h>
-#endif	/* IS_MODULE(CONFIG_DMABUF_HEAPS_MTK_SECURE) */
 #endif	/* CONFIG_CMA */
 #include <linux/tee_drv.h>
 #include <linux/uuid.h>
@@ -491,63 +487,6 @@ static struct mtk_secure_heap mtk_sec_heap[] = {
 };
 
 #if IS_ENABLED(CONFIG_CMA)
-
-#if IS_MODULE(CONFIG_DMABUF_HEAPS_MTK_SECURE)
-
-static int mtk_kree_cma_heap_memory_probe(struct platform_device *pdev)
-{
-	struct mtk_secure_heap *sec_heap;
-	struct device_node *rmem_node;
-	struct reserved_mem *rmem;
-	unsigned int heap_nr;
-	int ret = -ENODEV;
-
-	rmem_node = of_parse_phandle(pdev->dev.of_node, "memory-region", 0);
-	if (!rmem_node)
-		return -EINVAL;
-
-	rmem = of_reserved_mem_lookup(rmem_node);
-	if (!rmem) {
-		of_node_put(rmem_node);
-		return -EFAULT;
-	}
-
-	for (sec_heap = mtk_sec_heap, heap_nr = 0; heap_nr < ARRAY_SIZE(mtk_sec_heap);
-	     sec_heap++, heap_nr++) {
-		if (!sec_heap->mem_comp ||
-		    !of_device_is_compatible(rmem_node, sec_heap->mem_comp))
-			continue;
-		sec_heap->cma = (struct cma *)rmem->priv;
-		sec_heap->cma_paddr = rmem->base;
-		sec_heap->cma_size = rmem->size;
-		pr_debug("get 0x%lx for %s\n", sec_heap->cma_size, sec_heap->name);
-		ret = 0;
-		break;
-	}
-	of_node_put(rmem_node);
-
-	return 0;
-}
-
-static const struct of_device_id mtk_kree_cma_heap_of_match[] = {
-	{ .compatible = "mediatek,secure_heap", },
-	{}
-};
-MODULE_DEVICE_TABLE(of, mtk_kree_cma_heap_of_match);
-
-static struct platform_driver mtk_kree_cma_heap_driver = {
-	.probe = mtk_kree_cma_heap_memory_probe,
-	.driver = {
-		.name = "mtk-kree-cma-heap",
-		.owner = THIS_MODULE,
-#if IS_ENABLED(CONFIG_OF)
-		.of_match_table = mtk_kree_cma_heap_of_match,
-#endif
-	},
-};
-
-#else	/* CONFIG_DMABUF_HEAPS_MTK_SECURE is built-in */
-
 static int __init _mtk_kree_cma_heap_memory_init(struct reserved_mem *rmem,
 						 const enum kree_mem_type mem_type)
 {
@@ -586,7 +525,6 @@ static int __init mtk_kree_cma_chunkmem_init(struct reserved_mem *rmem)
 RESERVEDMEM_OF_DECLARE(mtk_kree_cma_chunkmem, "mediatek,secure_cma_chunkmem",
 		       mtk_kree_cma_chunkmem_init);
 
-#endif /* CONFIG_MTK_ION_CHUNK_HEAP is module */
 #endif /* CONFIG_CMA */
 
 static int mtk_sec_heap_init(void)
@@ -595,16 +533,6 @@ static int mtk_sec_heap_init(void)
 	struct dma_heap_export_info exp_info;
 	struct dma_heap *heap;
 	unsigned int i;
-
-#if (IS_ENABLED(CONFIG_CMA) && IS_MODULE(CONFIG_DMABUF_HEAPS_MTK_SECURE))
-	int ret;
-
-	ret = platform_driver_register(&mtk_kree_cma_heap_driver);
-	if (ret) {
-		pr_err("%s: driver register fail %d\n", __func__, ret);
-		return ret;
-	}
-#endif
 
 	for (i = 0; i < ARRAY_SIZE(mtk_sec_heap); i++, sec_heap++) {
 		exp_info.name = sec_heap->name;

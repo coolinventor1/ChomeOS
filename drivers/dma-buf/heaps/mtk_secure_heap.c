@@ -47,7 +47,6 @@ struct mtk_secure_heap_attachment {
 struct mtk_secure_heap;
 
 struct mtk_secure_heap_ops {
-	int (*init_heap)(struct mtk_secure_heap *);
 	int (*allocate)(struct mtk_secure_heap *, struct mtk_secure_heap_buffer *);
 	void (*release)(struct mtk_secure_heap *, struct mtk_secure_heap_buffer *);
 	int (*export_handle)(struct mtk_secure_heap_buffer *, struct sg_table *);
@@ -74,6 +73,8 @@ struct mtk_secure_heap {
 	struct mutex		lock;
 #endif	/* CONFIG_CMA */
 };
+
+static int mtk_kree_secure_context_init(struct mtk_secure_heap *sec_heap);
 
 static int
 mtk_sec_heap_attach(struct dma_buf *dmabuf, struct dma_buf_attachment *attachment)
@@ -202,6 +203,16 @@ mtk_sec_heap_allocate(struct dma_heap *heap, unsigned long len,
 	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
 	struct dma_buf *dmabuf;
 	int ret;
+
+        /*
+         * TEE probe may be late. Initialize the secure context
+         * in the first allocating secure buffer.
+         */
+        if (!sec_heap->mem_session) {
+                ret = mtk_kree_secure_context_init(sec_heap);
+		if (ret)
+			return ERR_PTR(ret);
+        }
 
 	sec_buf = kzalloc(sizeof(*sec_buf), GFP_KERNEL);
 	if (!sec_buf)
@@ -391,42 +402,41 @@ mtk_kree_chunkmem_release(struct mtk_secure_heap *sec_heap,
 #endif /* CONFIG_CMA */
 }
 
-static int mtk_kree_secure_memory_match(struct tee_ioctl_version_data *t, const void *v)
+static int mtk_optee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
 {
-	return 1;
+        return ver->impl_id == TEE_IMPL_ID_OPTEE;
 }
 
-static int mtk_kree_secure_memory_init_heap(struct mtk_secure_heap *sec_heap)
+static int mtk_kree_secure_context_init(struct mtk_secure_heap *sec_heap)
 {
-	struct tee_param t_param[TEEC_PAYLOAD_REF_COUNT];
-	struct tee_ioctl_open_session_arg arg;
+	struct tee_param t_param[TEEC_PAYLOAD_REF_COUNT] = {0};
+	struct tee_ioctl_open_session_arg arg = {0};
 	uuid_t ta_mem_uuid;
 	int ret;
 
 #if IS_ENABLED(CONFIG_CMA)
-	if (sec_heap->mem_comp && !sec_heap->cma)
+        if (sec_heap->mem_comp && !sec_heap->cma) {
+                pr_err("CMA is not ready for %s.\n", sec_heap->mem_comp);
 		return -ENXIO;
-
-	sec_heap->cma_page = NULL;
-	sec_heap->used_size = 0;
+        } else if (sec_heap->cma) {
+                sec_heap->cma_page = NULL;
+                sec_heap->used_size = 0;
+                mutex_init(&sec_heap->lock);
+        }
 #endif
 
-	sec_heap->tee_ctx = tee_client_open_context(NULL, mtk_kree_secure_memory_match,
+	sec_heap->tee_ctx = tee_client_open_context(NULL, mtk_optee_ctx_match,
 						    NULL, NULL);
 	if (IS_ERR(sec_heap->tee_ctx)) {
 		pr_err("%s: open context failed, ret=%ld\n", sec_heap->name,
 		       PTR_ERR(sec_heap->tee_ctx));
-		if (PTR_ERR(sec_heap->tee_ctx) == -ENOENT)
-			return -EPROBE_DEFER;
 		return -EFAULT;
 	}
 
-	memset(&arg, 0, sizeof(arg));
 	arg.num_params = TEEC_PAYLOAD_REF_COUNT;
 	arg.clnt_login = TEE_IOCTL_LOGIN_PUBLIC;
 	uuid_parse(TZ_TA_MEM_UUID, &ta_mem_uuid);
 	memcpy(&arg.uuid, &ta_mem_uuid.b, sizeof(ta_mem_uuid));
-	memset(t_param, 0, sizeof(t_param));
 
 	ret = tee_client_open_session(sec_heap->tee_ctx, &arg, t_param);
 	if (ret || arg.ret) {
@@ -435,11 +445,6 @@ static int mtk_kree_secure_memory_init_heap(struct mtk_secure_heap *sec_heap)
 		return -EFAULT;
 	}
 	sec_heap->mem_session = arg.session;
-
-#if IS_ENABLED(CONFIG_CMA)
-	mutex_init(&sec_heap->lock);
-#endif
-
 	return 0;
 }
 
@@ -461,7 +466,6 @@ mtk_kree_secure_memory_revoke_handle(struct mtk_secure_heap_buffer *sec_buf,
 }
 
 static const struct mtk_secure_heap_ops mtk_kree_chunkmem_ops = {
-	.init_heap		= mtk_kree_secure_memory_init_heap,
 	.allocate		= mtk_kree_chunkmem_allocate,
 	.release		= mtk_kree_chunkmem_release,
 	.export_handle		= mtk_kree_secure_memory_export_handle,
@@ -589,9 +593,10 @@ static int mtk_sec_heap_init(void)
 	struct dma_heap_export_info exp_info;
 	struct dma_heap *heap;
 	unsigned int i;
-	int ret;
 
 #if (IS_ENABLED(CONFIG_CMA) && IS_MODULE(CONFIG_DMABUF_HEAPS_MTK_SECURE))
+	int ret;
+
 	ret = platform_driver_register(&mtk_kree_cma_heap_driver);
 	if (ret) {
 		pr_err("%s: driver register fail %d\n", __func__, ret);
@@ -600,12 +605,6 @@ static int mtk_sec_heap_init(void)
 #endif
 
 	for (i = 0; i < ARRAY_SIZE(mtk_sec_heap); i++, sec_heap++) {
-		ret = sec_heap->ops->init_heap(sec_heap);
-		if (ret == -ENXIO)	/* cma memory is not supported for this heap */
-			continue;
-		else if (ret)
-			return ret;
-
 		exp_info.name = sec_heap->name;
 		exp_info.ops = &mtk_sec_heap_ops;
 		exp_info.priv = (void *)sec_heap;
@@ -621,6 +620,6 @@ static int mtk_sec_heap_init(void)
 	return 0;
 }
 
-late_initcall(mtk_sec_heap_init);
+module_init(mtk_sec_heap_init);
 MODULE_DESCRIPTION("MediaTek DMA Secure Heap Driver");
 MODULE_LICENSE("GPL v2");

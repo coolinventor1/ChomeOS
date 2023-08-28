@@ -24,6 +24,9 @@
 #define MIX_FME_CPL_INTEN			BIT(1)
 #define MIX_INTSTA			0x8
 #define MIX_EN				0xc
+#define MIX_TRIG			0x10
+#define MIX_TRIG_CRC_EN				BIT(8)
+#define MIX_TRIG_CRC_RST			BIT(9)
 #define MIX_RST				0x14
 #define MIX_ROI_SIZE			0x18
 #define MIX_DATAPATH_CON		0x1c
@@ -39,6 +42,11 @@
 #define PREMULTI_SOURCE				(3 << 12)
 #define MIX_L_SRC_SIZE(n)		(0x30 + 0x18 * (n))
 #define MIX_L_SRC_OFFSET(n)		(0x34 + 0x18 * (n))
+
+/* CRC register offsets for odd and even lines */
+#define MIX_CRC_ODD			0x110
+#define MIX_CRC_EVEN			0x114
+
 #define MIX_FUNC_DCM0			0x120
 #define MIX_FUNC_DCM1			0x124
 #define MIX_FUNC_DCM_ENABLE			0xffffffff
@@ -80,6 +88,8 @@ struct mtk_ethdr {
 	void			*vblank_cb_data;
 	int			irq;
 	struct reset_control	*reset_ctl;
+	const u32		*crcs;
+	size_t			crc_count;
 };
 
 static const char * const ethdr_clk_str[] = {
@@ -97,6 +107,39 @@ static const char * const ethdr_clk_str[] = {
 	"gfx_fe1_async",
 	"vdo_be_async",
 };
+
+static const u32 ethdr_crcs[] = {
+	MIX_CRC_ODD,
+	MIX_CRC_EVEN,
+};
+
+size_t mtk_ethdr_crc_count(struct device *dev)
+{
+	struct mtk_ethdr *priv = dev_get_drvdata(dev);
+
+	return priv->crc_count;
+}
+
+void mtk_ethdr_crc_reset(struct device *dev)
+{
+	struct mtk_ethdr *priv = dev_get_drvdata(dev);
+	struct mtk_ethdr_comp *mixer = &priv->ethdr_comp[ETHDR_MIXER];
+
+	writel(MIX_TRIG_CRC_EN | MIX_TRIG_CRC_RST, mixer->regs + MIX_TRIG);
+	writel(MIX_TRIG_CRC_EN, mixer->regs + MIX_TRIG);
+}
+
+void mtk_ethdr_crc_read(struct device *dev, uint32_t *entry)
+{
+	int i;
+	struct mtk_ethdr *priv = dev_get_drvdata(dev);
+	struct mtk_ethdr_comp *mixer = &priv->ethdr_comp[ETHDR_MIXER];
+
+	for (i = 0; i < priv->crc_count; i++)
+		entry[i] = readl(mixer->regs + priv->crcs[i]);
+
+	mtk_ethdr_crc_reset(dev);
+}
 
 void mtk_ethdr_register_vblank_cb(struct device *dev,
 				  void (*vblank_cb)(void *),
@@ -265,6 +308,7 @@ void mtk_ethdr_start(struct device *dev)
 	struct mtk_ethdr_comp *mixer = &priv->ethdr_comp[ETHDR_MIXER];
 
 	writel(1, mixer->regs + MIX_EN);
+	mtk_ethdr_crc_reset(dev);
 }
 
 void mtk_ethdr_stop(struct device *dev)
@@ -362,6 +406,9 @@ static int mtk_ethdr_probe(struct platform_device *pdev)
 		dev_err_probe(dev, PTR_ERR(priv->reset_ctl), "cannot get ethdr reset control\n");
 		return PTR_ERR(priv->reset_ctl);
 	}
+
+	priv->crcs = ethdr_crcs;
+	priv->crc_count = ARRAY_SIZE(ethdr_crcs);
 
 	platform_set_drvdata(pdev, priv);
 

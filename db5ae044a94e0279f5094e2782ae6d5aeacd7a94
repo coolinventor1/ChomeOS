@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab586fc_5328656f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431657
+      },
+      "writtenOn": "2023-08-28T09:48:42Z",
+      "side": 1,
+      "message": "A tracking bug is created because the patch is not upstreamed yet. https://partnerissuetracker.corp.google.com/issues/297822678",
+      "revId": "db5ae044a94e0279f5094e2782ae6d5aeacd7a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

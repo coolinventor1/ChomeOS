@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ee0686_2d8e34f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T07:47:44Z",
+      "side": 1,
+      "message": "It is hard to implement, firmware update process need initial chip before updating, and set the chip update done flag after finishing updated.",
+      "parentUuid": "d38e0511_1b2600bd",
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "761da86f_ba3a360e",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8feea9b_e601ffb5",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T07:47:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "761da86f_ba3a360e",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf769512_984e3cf3",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-08-25T17:29:21Z",
       "side": 1,
       "message": "I don\u0027t see this being filled in anywhere..",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab122fb_688982dd",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T07:47:44Z",
+      "side": 1,
+      "message": "It\u0027s a bug, I\u0027ll fix it.",
+      "parentUuid": "cf769512_984e3cf3",
       "range": {
         "startLine": 67,
         "startChar": 5,
@@ -127,6 +193,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1954c6_8b65e876",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T07:47:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbe61ce5_91512412",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 14
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afcbf3a1_823ec501",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T07:47:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9766b81f_f1f2f538",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78b7efa6_d6301dd5",
@@ -140,6 +254,30 @@
       "writtenOn": "2023-08-25T17:29:21Z",
       "side": 1,
       "message": "This cast shouldn\u0027t be necessary, right?",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 15
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f16ba0_7d66ff14",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T07:47:44Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "78b7efa6_d6301dd5",
       "range": {
         "startLine": 88,
         "startChar": 9,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0dc9c79_15286df5",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T07:47:44Z",
+      "side": 1,
+      "message": "OK, this code follow the function do_i2c_xfer() of ectool.cc: please check https://chromium.googlesource.com/chromiumos/platform/ec/+/refs/heads/main/util/ectool_i2c.cc",
+      "parentUuid": "006221cd_f6d9107f",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 19
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1232dc1d_7703842d",
@@ -186,6 +348,30 @@
       "writtenOn": "2023-08-25T17:29:21Z",
       "side": 1,
       "message": "Don\u0027t use magic numbers.",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 10
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d822b5_b308909f",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T07:47:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1232dc1d_7703842d",
       "range": {
         "startLine": 105,
         "startChar": 9,
@@ -219,6 +405,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71278774_e8edac04",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T07:47:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b2d5232_2c8d41ab",
+      "range": {
+        "startLine": 109,
+        "startChar": 25,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f5e288f_435baed1",
@@ -232,6 +442,30 @@
       "writtenOn": "2023-08-25T17:29:21Z",
       "side": 1,
       "message": "Unused in this patch. Please remove and only add in the patch where it is used.",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c969c9_418d7378",
+        "filename": "include/linux/platform_data/cros_ec_anx_update.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T07:47:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f5e288f_435baed1",
       "range": {
         "startLine": 18,
         "startChar": 7,

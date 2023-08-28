@@ -451,6 +451,26 @@ static const struct of_device_id mtk_smi_larb_of_ids[] = {
 	{}
 };
 
+static void mtk_smi_larb_read_vdec1_power(struct device *dev)
+{
+	static void __iomem		*base;
+	u32				value1, value2;
+
+	if (!base) {
+		base = ioremap(0x10006000, 0x1000);
+		if (!base) {
+			dev_err(dev, "fail at ioremap\n", tmp);
+			return;
+		}
+	}
+
+	value1 = readl_relaxed(base + 0x16c) & BIT(20);
+	value2 = readl_relaxed(base + 0x170) & BIT(20);
+
+	dev_info(dev, "%s:%d 0x16c 0x%x 0x170 0x%x.\n",
+		__func__, __LINE__, value1, value2);
+}
+
 static int mtk_smi_larb_sleep_ctrl_enable(struct mtk_smi_larb *larb)
 {
 	int ret;
@@ -462,6 +482,7 @@ static int mtk_smi_larb_sleep_ctrl_enable(struct mtk_smi_larb *larb)
 	if (ret) {
 		/* TODO: Reset this larb if it fails here. */
 		dev_err(larb->smi.dev, "sleep ctrl is not ready(0x%x).\n", tmp);
+		mtk_smi_larb_read_vdec1_power();
 	}
 	return ret;
 }

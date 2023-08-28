@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b081b1_a38ef410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-08-28T17:37:03Z",
+      "side": 1,
+      "message": "I am a bit lost here. Upstream is missing a commit but I see it seems to be there in our code. No idea why it would still fail to build. Trying again.",
+      "revId": "93cbb4ca6593a8e348921678804356e428e1f891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

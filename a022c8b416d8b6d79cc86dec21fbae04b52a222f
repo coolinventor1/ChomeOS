@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2962dfca_b2eb4da0",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T06:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "536884ad_d103d67b",
+      "range": {
+        "startLine": 233,
+        "startChar": 3,
+        "endLine": 236,
+        "endChar": 15
+      },
+      "revId": "a022c8b416d8b6d79cc86dec21fbae04b52a222f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c4ed97e_96b7f09b",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-25T17:03:31Z",
       "side": 1,
       "message": "Add this in the next patch.\n\nI realize it sounds like extra work, given we\u0027re assessing the patches together, but segmenting the data structures so that they are only added when needed really helps the review process.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "a022c8b416d8b6d79cc86dec21fbae04b52a222f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a2acbb6_81d7246a",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T06:26:25Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "5c4ed97e_96b7f09b",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9835a44c_d5b4575d",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T06:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f3b1cc_50915610",
+      "range": {
+        "startLine": 97,
+        "startChar": 16,
+        "endLine": 97,
+        "endChar": 34
+      },
+      "revId": "a022c8b416d8b6d79cc86dec21fbae04b52a222f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45d7e4cc_4b356fc0",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffea10e5_eff19119",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T06:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45d7e4cc_4b356fc0",
+      "range": {
+        "startLine": 112,
+        "startChar": 13,
+        "endLine": 112,
+        "endChar": 32
+      },
+      "revId": "a022c8b416d8b6d79cc86dec21fbae04b52a222f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a1b015c_9d3c85a4",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-08-25T17:03:31Z",
       "side": 1,
       "message": "I think we can drop this print, I don\u0027t believe it\u0027s very useful. ALmost always, i and val should be the same.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 59
+      },
+      "revId": "a022c8b416d8b6d79cc86dec21fbae04b52a222f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784728d4_0fac16a0",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T06:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a1b015c_9d3c85a4",
       "range": {
         "startLine": 118,
         "startChar": 0,
@@ -179,6 +299,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "553f43ef_189f193d",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T06:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02813f13_e3c64d7f",
+      "range": {
+        "startLine": 134,
+        "startChar": 36,
+        "endLine": 134,
+        "endChar": 40
+      },
+      "revId": "a022c8b416d8b6d79cc86dec21fbae04b52a222f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d55467b_ca914db5",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T06:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb0009af_1faa4243",
+      "range": {
+        "startLine": 134,
+        "startChar": 17,
+        "endLine": 134,
+        "endChar": 18
+      },
+      "revId": "a022c8b416d8b6d79cc86dec21fbae04b52a222f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b435158e_ed132e5e",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-08-25T17:03:31Z",
       "side": 1,
       "message": "Isn\u0027t it better to just memset() the entire rt struct to 0?",
+      "range": {
+        "startLine": 152,
+        "startChar": 3,
+        "endLine": 152,
+        "endChar": 28
+      },
+      "revId": "a022c8b416d8b6d79cc86dec21fbae04b52a222f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c26c0b_e038a5ce",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T06:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b435158e_ed132e5e",
       "range": {
         "startLine": 152,
         "startChar": 3,
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be049046_37c73ec3",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T06:26:25Z",
+      "side": 1,
+      "message": "OK, I\u0027ll use rt_data-\u003edev_id for the first argument.",
+      "parentUuid": "8ee5bfab_c7b3978c",
+      "range": {
+        "startLine": 162,
+        "startChar": 55,
+        "endLine": 162,
+        "endChar": 69
+      },
+      "revId": "a022c8b416d8b6d79cc86dec21fbae04b52a222f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de937b8b_0d675530",
@@ -238,6 +454,30 @@
       "writtenOn": "2023-08-25T17:03:31Z",
       "side": 1,
       "message": "This is managed by device core, so you don\u0027t need to do it.",
+      "range": {
+        "startLine": 164,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 16
+      },
+      "revId": "a022c8b416d8b6d79cc86dec21fbae04b52a222f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43234cba_ce83b3f7",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T06:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de937b8b_0d675530",
       "range": {
         "startLine": 164,
         "startChar": 1,
@@ -271,6 +511,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82447783_3583593a",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T06:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a21347c8_4f24abcb",
+      "range": {
+        "startLine": 182,
+        "startChar": 48,
+        "endLine": 182,
+        "endChar": 66
+      },
+      "revId": "a022c8b416d8b6d79cc86dec21fbae04b52a222f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dee29daf_9ad75c3e",
@@ -284,6 +548,24 @@
       "writtenOn": "2023-08-25T17:03:31Z",
       "side": 1,
       "message": "This stuff doesn\u0027t need to be in a publicly exported header. Just inline it into the .c file.",
+      "revId": "a022c8b416d8b6d79cc86dec21fbae04b52a222f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7978b0fe_204631d2",
+        "filename": "include/linux/platform_data/cros_ec_anx_update.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-28T06:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dee29daf_9ad75c3e",
       "revId": "a022c8b416d8b6d79cc86dec21fbae04b52a222f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -47,6 +47,7 @@
 
 #define SMI_LARB_SW_FLAG		0x40
 #define SMI_LARB_SW_FLAG_1		0x1
+#define SMI_LARB_SW_FLAG_2		0x2
 
 #define SMI_LARB_OSTDL_PORT		0x200
 #define SMI_LARB_OSTDL_PORTx(id)	(SMI_LARB_OSTDL_PORT + (((id) & 0x1f) << 2))
@@ -451,18 +452,93 @@ static const struct of_device_id mtk_smi_larb_of_ids[] = {
 	{}
 };
 
+static void mtk_smi_larb_read_vdec1_power(struct device *dev)
+{
+	static void __iomem		*base;
+	u32				value1, value2;
+
+	if (!base) {
+		base = ioremap(0x10006000, 0x1000);
+		if (!base) {
+			dev_err(dev, "fail at ioremap 0x10006000\n");
+			return;
+		}
+	}
+
+	value1 = readl_relaxed(base + 0x16c) & BIT(20);
+	value2 = readl_relaxed(base + 0x170) & BIT(20);
+
+	if (!value1 || !value2)
+		dev_info(dev, "%s:%d 0x16c 0x%x 0x170 0x%x.\n",
+			__func__, __LINE__, value1, value2);
+}
+
+static void mtk_smi_larb_read_vdec1_clock(struct device *dev)
+{
+	static void __iomem		*base;
+	u32				value1;
+
+	if (!base) {
+		base = ioremap(0x1802f000, 0x1000);
+		if (!base) {
+			dev_err(dev, "fail at ioremap 0x1802f000\n");
+			return;
+		}
+	}
+
+	value1 = readl_relaxed(base + 0x8) & BIT(0);
+
+	if (!value1)
+		dev_info(dev, "%s:%d 0x8 0x%x.\n",
+			__func__, __LINE__, value1);
+}
+
+static int mtk_smi_larb_test_sw_flag(struct mtk_smi_larb *larb)
+{
+	u32 sw_flag1, sw_flag2;
+
+	sw_flag1 = readl_relaxed(larb->base + SMI_LARB_SW_FLAG);
+
+	writel(SMI_LARB_SW_FLAG_2, larb->base + SMI_LARB_SW_FLAG);
+	sw_flag2 = readl_relaxed(larb->base + SMI_LARB_SW_FLAG);
+
+	writel(SMI_LARB_SW_FLAG_1, larb->base + SMI_LARB_SW_FLAG);
+
+	if ((sw_flag1 != SMI_LARB_SW_FLAG_1) || (sw_flag2 != SMI_LARB_SW_FLAG_2)) {
+		dev_info(larb->smi.dev, "%s:%d SW_FLAG before 0x%x after 0x%x.\n",
+			__func__, __LINE__, sw_flag1, sw_flag2);
+		return -1;
+	}
+
+	return 0;
+}
+
 static int mtk_smi_larb_sleep_ctrl_enable(struct mtk_smi_larb *larb)
 {
 	int ret;
 	u32 tmp;
 
+
+	dev_err(larb->smi.dev, "%s entry.\n", __func__);
+	ret = mtk_smi_larb_test_sw_flag(larb);
+	if (ret) {
+		mtk_smi_larb_read_vdec1_power(larb->smi.dev);
+		mtk_smi_larb_read_vdec1_clock(larb->smi.dev);
+	}
+
 	writel_relaxed(SLP_PROT_EN, larb->base + SMI_LARB_SLP_CON);
 	ret = readl_poll_timeout_atomic(larb->base + SMI_LARB_SLP_CON,
-					tmp, !!(tmp & SLP_PROT_RDY), 10, 1000);
+					tmp, !!(tmp & SLP_PROT_RDY), 10, 10000);
 	if (ret) {
 		/* TODO: Reset this larb if it fails here. */
 		dev_err(larb->smi.dev, "sleep ctrl is not ready(0x%x).\n", tmp);
+		mtk_smi_larb_test_sw_flag(larb);
+		mtk_smi_larb_read_vdec1_power(larb->smi.dev);
+		mtk_smi_larb_read_vdec1_clock(larb->smi.dev);
+		dump_stack();
 	}
+
+	dev_err(larb->smi.dev, "%s done.\n", __func__);
 	return ret;
 }
 

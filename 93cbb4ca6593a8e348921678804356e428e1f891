@@ -16,6 +16,24 @@
       "message": "I am a bit lost here. Upstream is missing a commit but I see it seems to be there in our code. No idea why it would still fail to build. Trying again.",
       "revId": "93cbb4ca6593a8e348921678804356e428e1f891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a5bc08_6184f345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-08-28T17:46:29Z",
+      "side": 1,
+      "message": "Actually, upstream commit 4ea6fa2cb921cb1 (\"\"mhi: pci_generic: Fix implicit conversion warning\") is indedd missing but \"git cherry-pick\" doesn\u0027t catch the problem.",
+      "parentUuid": "84b081b1_a38ef410",
+      "revId": "93cbb4ca6593a8e348921678804356e428e1f891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

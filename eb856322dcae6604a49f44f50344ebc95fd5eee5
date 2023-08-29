@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64652621_0f858d0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514013
+      },
+      "writtenOn": "2023-08-29T02:32:52Z",
+      "side": 1,
+      "message": "add CLs from 4807344 to 4506532\nand rebase 4259239 to ps123",
+      "revId": "eb856322dcae6604a49f44f50344ebc95fd5eee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

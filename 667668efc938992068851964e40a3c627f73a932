@@ -16,6 +16,24 @@
       "message": "Has a test been",
       "revId": "667668efc938992068851964e40a3c627f73a932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83ab508d_ab8b2e14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2023-08-29T00:56:15Z",
+      "side": 1,
+      "message": "Sorry, has this been smoke-tested locally?",
+      "parentUuid": "f295acaa_16178f74",
+      "revId": "667668efc938992068851964e40a3c627f73a932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

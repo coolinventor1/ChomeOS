@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6725e6d_d7aabed6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-08-29T09:51:34Z",
+      "side": 1,
+      "message": "Hi, please review~ Thanks! So far I couldn\u0027t repro in other branches, so let\u0027s merge this first as I can verify the cause. WDYT?",
+      "revId": "8e6b277aadf926b56b46fe01c1c22146442ed1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

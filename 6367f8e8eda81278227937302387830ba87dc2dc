@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f737d709_e6613185",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-29T17:49:55Z",
+      "side": 1,
+      "message": "Already defined in cros_ec_commands.h, so you can include that header.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 29
+      },
+      "revId": "6367f8e8eda81278227937302387830ba87dc2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12e98c1_0db59afe",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-29T17:49:55Z",
+      "side": 1,
+      "message": "snprintf() is safer",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 9
+      },
+      "revId": "6367f8e8eda81278227937302387830ba87dc2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f957c9_665488ea",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-29T17:49:55Z",
+      "side": 1,
+      "message": "I would put these two into a separate function, and then call that here and in remove. This is because cros_ec_anx_free_chr_devices is almost always being called along with unregister_chrdev_region().\n\nWhlie you are at it, just inline cros_ec_anx_free_chr_devices()",
+      "range": {
+        "startLine": 196,
+        "startChar": 1,
+        "endLine": 197,
+        "endChar": 64
+      },
+      "revId": "6367f8e8eda81278227937302387830ba87dc2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

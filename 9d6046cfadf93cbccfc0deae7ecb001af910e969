@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "776dec61_4b00ded9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-29T18:01:44Z",
+      "side": 1,
+      "message": "Thanks, I think we\u0027re making very good progress here.",
+      "revId": "9d6046cfadf93cbccfc0deae7ecb001af910e969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7aaacf_d10db0ae",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-29T18:01:44Z",
+      "side": 1,
+      "message": "minor nit: MAX_BUF_LENGTH is sufficient.",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "9d6046cfadf93cbccfc0deae7ecb001af910e969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2331c35_fda9c012",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-29T18:01:44Z",
+      "side": 1,
+      "message": "Sounds like it is more logical to set this after the msg array is filled up right?\n\nIt looks like you are doing the following currently:\n1. Fill msg[0]\n2. Fill i2c offset at the end of msg[] array\n3. Fill msg[1]\n\nThe more readable order would be:\n1, 3 then 2.\n\nAm I missing something?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 19
+      },
+      "revId": "9d6046cfadf93cbccfc0deae7ecb001af910e969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0034341_691c3bb0",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-29T18:01:44Z",
+      "side": 1,
+      "message": "nit: inline rt-\u003edev since you are only using it in 1 location in this function.",
+      "range": {
+        "startLine": 97,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 13
+      },
+      "revId": "9d6046cfadf93cbccfc0deae7ecb001af910e969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

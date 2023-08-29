@@ -46,6 +46,30 @@
       },
       "revId": "6aa676181e50a6a18ce291dfe24feb0655bbc4b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f77ec19e_1efaf314",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-29T20:01:15Z",
+      "side": 1,
+      "message": "Yes. Since Tidal Flow is currently P2, development is \"paused\".\n\nThat said, we probably should use this for retimer configuration on upcoming platforms, rather than letting the EC coordinate it (along with ugly Mux Ack mechanisms).",
+      "parentUuid": "97e73964_20f461bb",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "6aa676181e50a6a18ce291dfe24feb0655bbc4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

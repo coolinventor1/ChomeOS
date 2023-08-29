@@ -241,7 +241,7 @@ unsigned int kunit_test_case_num(struct kunit_suite *suite,
 
 int __kunit_test_suites_init(struct kunit_suite * const * const suites, int num_suites);
 
-void __kunit_test_suites_exit(struct kunit_suite **suites, int num_suites);
+void __kunit_test_suites_exit(struct kunit_suite * const * const suites, int num_suites);
 
 #if IS_BUILTIN(CONFIG_KUNIT)
 int kunit_run_all_tests(void);

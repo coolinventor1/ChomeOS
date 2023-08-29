@@ -170,6 +170,7 @@ static void kunit_exec_run_tests(struct suite_set *suite_set)
 	pr_info("1..%zu\n", num_suites);
 
 	__kunit_test_suites_init(suite_set->start, num_suites);
+	__kunit_test_suites_exit(suite_set->start, num_suites);
 }
 
 static void kunit_exec_list_tests(struct suite_set *suite_set)

@@ -590,9 +590,6 @@ int kunit_run_tests(struct kunit_suite *suite)
 		kunit_accumulate_stats(&total_stats, param_stats);
 	}
 
-	if (suite->suite_exit)
-		suite->suite_exit(suite);
-
 	kunit_print_suite_stats(suite, suite_stats, total_stats);
 suite_end:
 	kunit_print_suite_end(suite);
@@ -632,10 +629,11 @@ EXPORT_SYMBOL_GPL(__kunit_test_suites_init);
 
 static void kunit_exit_suite(struct kunit_suite *suite)
 {
-	kunit_debugfs_destroy_suite(suite);
+	if (suite->suite_exit)
+		suite->suite_exit(suite);
 }
 
-void __kunit_test_suites_exit(struct kunit_suite **suites, int num_suites)
+void __kunit_test_suites_exit(struct kunit_suite * const * const suites, int num_suites)
 {
 	unsigned int i;
 
@@ -655,9 +653,21 @@ static void kunit_module_init(struct module *mod)
 	__kunit_test_suites_init(mod->kunit_suites, mod->num_kunit_suites);
 }
 
+static void kunit_module_destroy(struct kunit_suite **suites, int num_suites)
+{
+	unsigned int i;
+
+	if (!kunit_enabled())
+		return;
+
+	for (i = 0; i < num_suites; i++)
+		kunit_debugfs_destroy_suite(suites[i]);
+}
+
 static void kunit_module_exit(struct module *mod)
 {
 	__kunit_test_suites_exit(mod->kunit_suites, mod->num_kunit_suites);
+	kunit_module_destroy(mod->kunit_suites, mod->num_kunit_suites);
 }
 
 static int kunit_module_notify(struct notifier_block *nb, unsigned long val,

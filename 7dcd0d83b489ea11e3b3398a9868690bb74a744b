@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fabf90f5_1c90a5c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2023-08-29T20:28:28Z",
+      "side": 1,
+      "message": "\"Internal JIRA for planned improvement on this issue: VLK-47067\"\n\nI forget the context for that, is there anything to follow up on?",
+      "revId": "7dcd0d83b489ea11e3b3398a9868690bb74a744b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bfe7626_46d21f65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-29T19:55:52Z",
+      "side": 1,
+      "message": "LGTM but Brya/Intel doesn\u0027t use this driver.\n\nTo test this:\n- You need to get a skyrim\n- Add some ACPI entries to coreboot which enable the switch device. E.g: https://chromium-review.googlesource.com/c/chromiumos/third_party/coreboot/+/4418872\n- Enable AP-driven mux control: https://source.corp.google.com/h/chromium/chromiumos/codesearch/+/main:src/platform/ec/common/ec_features.c;l\u003d159?q\u003dEC_FEATURE_TYPEC_AP_MUX_SET\u0026ss\u003dh%2Fchromium%2Fchromiumos%2Fcodesearch%2F%2B%2Fmain:src%2Fplatform%2Fec%2F",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "6aa676181e50a6a18ce291dfe24feb0655bbc4b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

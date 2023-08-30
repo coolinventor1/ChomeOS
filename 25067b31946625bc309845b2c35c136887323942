@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0818f94_0ec25d1d",
+        "filename": "drivers/gpu/drm/vmwgfx/vmwgfx_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-08-30T22:15:23Z",
+      "side": 0,
+      "message": "Changes seem unrelated, keep both",
+      "revId": "25067b31946625bc309845b2c35c136887323942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

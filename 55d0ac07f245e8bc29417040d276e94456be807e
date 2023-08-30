@@ -16,6 +16,23 @@
       "message": "What\u0027s the right way to go about fixing this issue? As sheriff, I would prefer to revert this here immediately and then for the amd/upstreaming team to figure out the proper way to address this in the upstream stable branch. But I\u0027ll defer to your judgement.",
       "revId": "55d0ac07f245e8bc29417040d276e94456be807e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "becc4e9a_da3bfc7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-08-30T07:32:30Z",
+      "side": 1,
+      "message": "I think this is the right approach, but the patch should be reviewed by the graphics team.",
+      "revId": "55d0ac07f245e8bc29417040d276e94456be807e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

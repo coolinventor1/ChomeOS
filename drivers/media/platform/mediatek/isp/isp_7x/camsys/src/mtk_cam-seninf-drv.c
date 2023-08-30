@@ -866,8 +866,6 @@ static int config_hw(struct seninf_ctx *ctx)
 	intf = ctx->seninfIdx;
 	vcinfo = &ctx->vcinfo;
 
-	mtk_cam_seninf_get_csi_param(ctx);
-
 	g_seninf_ops->_reset(ctx, intf);
 
 	g_seninf_ops->_set_vc(ctx, intf, vcinfo);
@@ -1046,22 +1044,6 @@ static int get_buffered_pixel_rate(struct seninf_ctx *ctx,
 					ctx->fps_n, ctx->fps_d, result);
 }
 
-static int get_customized_pixel_rate(struct seninf_ctx *ctx, struct v4l2_subdev *sd,
-			  s64 *result)
-{
-	struct v4l2_ctrl *ctrl;
-
-	ctrl = v4l2_ctrl_find(sd->ctrl_handler, V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE);
-	if (!ctrl) {
-		dev_info(ctx->dev, "no cust pixel rate in subdev %s\n", sd->name);
-		return -EINVAL;
-	}
-
-	*result = v4l2_ctrl_g_ctrl(ctrl);
-
-	return 0;
-}
-
 static int get_pixel_rate(struct seninf_ctx *ctx, struct v4l2_subdev *sd,
 			  s64 *result)
 {
@@ -1215,7 +1197,6 @@ static int seninf_s_stream(struct v4l2_subdev *sd, int enable)
 		get_buffered_pixel_rate(ctx, ctx->sensor_sd,
 					ctx->sensor_pad_idx, &ctx->buffered_pixel_rate);
 
-		get_customized_pixel_rate(ctx, ctx->sensor_sd, &ctx->customized_pixel_rate);
 		ret = pm_runtime_get_sync(ctx->dev);
 		if (ret < 0) {
 			dev_info(ctx->dev, "%s pm_runtime_get_sync ret %d\n", __func__, ret);
@@ -1947,34 +1928,9 @@ int mtk_cam_seninf_get_pixelrate(struct v4l2_subdev *sd, s64 *p_pixel_rate)
 int mtk_cam_seninf_check_timeout(struct v4l2_subdev *sd, u64 time_after_sof)
 {
 	struct seninf_ctx *ctx = sd_to_ctx(sd);
-	u64 frame_time = 400000;//400ms
-	int val = 0;
-	int ret = 0;
-	struct v4l2_subdev *sensor_sd = ctx->sensor_sd;
-	struct v4l2_ctrl *ctrl;
+	int ret =  -EINVAL;
 
-	ctrl = v4l2_ctrl_find(sensor_sd->ctrl_handler, V4L2_CID_MTK_SOF_TIMEOUT_VALUE);
-	if (!ctrl) {
-		dev_info(ctx->dev, "no timeout value in subdev %s\n", sd->name);
-		return -EINVAL;
-	}
-
-	val = v4l2_ctrl_g_ctrl(ctrl);
-
-	if (val > 0)
-		frame_time = val;
-	time_after_sof /= 1000;// covert into us
-
-	if ((time_after_sof) > ((frame_time * SOF_TIMEOUT_RATIO) / 100))
-		ret = -1;
-
-	dev_info(ctx->dev, "%s time_after_sof %llu frame_time %llu in us ret %d ratio %d val %d\n",
-		__func__,
-		time_after_sof,
-		frame_time,
-		ret,
-		SOF_TIMEOUT_RATIO,
-		val);
+	dev_info(ctx->dev, "no timeout value in subdev %s\n", sd->name);
 	return ret;
 }
 

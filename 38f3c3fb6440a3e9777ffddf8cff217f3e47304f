@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3d4e4cc_08804581",
+        "filename": "arch/x86/kvm/lapic.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-08-30T14:38:28Z",
+      "side": 1,
+      "message": "kvm_x86_deliver_interrupt calls kvm_vcpu_kick_boost for FIXED interrupts",
+      "parentUuid": "c4c4f895_6de5fe6d",
+      "revId": "38f3c3fb6440a3e9777ffddf8cff217f3e47304f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99cbc6ef_17f2e3a0",
         "filename": "arch/x86/kvm/svm/svm.c",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-30T07:08:38Z",
       "side": 1,
       "message": "What if the APIC isn\u0027t in-kernel?",
+      "revId": "38f3c3fb6440a3e9777ffddf8cff217f3e47304f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72135ace_59b06fb4",
+        "filename": "arch/x86/kvm/svm/svm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3519,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-08-30T14:38:28Z",
+      "side": 1,
+      "message": "This case is not handled yet. If APIC or PIC in not in-kernel, then the VMM calls KVM_INTERRUPT ioctl to inject interrupts and it calls kvm_queue_interrupts. We need to boost the vcpu in there. This needs to be implemented. I had some problems getting crosvm with LAPIC some time back and then kept it on backlog. Now that we have a working prototype, I will get to it soon.. Thanks for bringing this up :-)",
+      "parentUuid": "99cbc6ef_17f2e3a0",
       "revId": "38f3c3fb6440a3e9777ffddf8cff217f3e47304f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

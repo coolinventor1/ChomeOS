@@ -333,37 +333,6 @@ static int get_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
-int mtk_cam_seninf_get_csi_param(struct seninf_ctx *ctx)
-{
-	int ret = 0;
-
-	struct mtk_csi_param *csi_param = &ctx->csi_param;
-	struct v4l2_subdev *sensor_sd = ctx->sensor_sd;
-	struct v4l2_ctrl *ctrl;
-
-	if (!ctx->sensor_sd)
-		return -EINVAL;
-
-	ctrl = v4l2_ctrl_find(sensor_sd->ctrl_handler, V4L2_CID_MTK_CSI_PARAM);
-	if (!ctrl) {
-		dev_info(ctx->dev, "%s, no V4L2_CID_MTK_CSI_PARAM %s\n",
-			__func__, sensor_sd->name);
-		return -EINVAL;
-	}
-	memset(csi_param, 0, sizeof(struct mtk_csi_param));
-
-	ctrl->p_new.p = csi_param;
-
-	ret = get_ctrl(ctrl);
-	dev_info(ctx->dev, "%s get_ctrl ret:%d 0x%x|0x%x|0x%x|0x%x\n", __func__,
-		ret, csi_param->cphy_settle,
-		csi_param->dphy_clk_settle,
-		csi_param->dphy_data_settle,
-		csi_param->dphy_trail);
-
-	return 0;
-}
-
 int mtk_cam_seninf_get_vcinfo(struct seninf_ctx *ctx)
 {
 	int ret = 0;
@@ -913,55 +882,6 @@ mtk_cam_seninf_streaming_mux_change(struct mtk_cam_seninf_mux_param *param)
 	return true;
 }
 
-
-static void mtk_notify_vsync_fn(struct kthread_work *work)
-{
-	struct mtk_seninf_work *seninf_work =
-		container_of(work, struct mtk_seninf_work, work);
-	struct seninf_ctx *ctx = seninf_work->ctx;
-	struct v4l2_ctrl *ctrl;
-	struct v4l2_subdev *sensor_sd = ctx->sensor_sd;
-	unsigned int sof_cnt = seninf_work->data.sof;
-
-	ctrl = v4l2_ctrl_find(sensor_sd->ctrl_handler,
-				V4L2_CID_VSYNC_NOTIFY);
-	if (!ctrl) {
-		dev_info(ctx->dev, "%s, no V4L2_CID_VSYNC_NOTIFY %s\n",
-			__func__,
-			sensor_sd->name);
-		return;
-	}
-
-//	dev_info(ctx->dev, "%s sof %s cnt %d\n",
-//		__func__,
-//		sensor_sd->name,
-//		sof_cnt);
-	v4l2_ctrl_s_ctrl(ctrl, sof_cnt);
-
-	kfree(seninf_work);
-}
-
-
-void
-mtk_cam_seninf_sof_notify(struct mtk_seninf_sof_notify_param *param)
-{
-	struct v4l2_subdev *sd = param->sd;
-	struct seninf_ctx *ctx = container_of(sd, struct seninf_ctx, subdev);
-	struct mtk_seninf_work *seninf_work = NULL;
-
-	if (ctx->streaming) {
-		seninf_work = kmalloc(sizeof(struct mtk_seninf_work),
-				GFP_ATOMIC);
-		if (seninf_work) {
-			kthread_init_work(&seninf_work->work,
-					mtk_notify_vsync_fn);
-			seninf_work->ctx = ctx;
-			seninf_work->data.sof = param->sof_cnt;
-			kthread_queue_work(&ctx->core->seninf_worker,
-					&seninf_work->work);
-		}
-	}
-}
 int reset_sensor(struct seninf_ctx *ctx)
 {
 	struct v4l2_subdev *sensor_sd = ctx->sensor_sd;

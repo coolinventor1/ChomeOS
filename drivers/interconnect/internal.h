@@ -31,12 +31,19 @@ struct icc_req {
 
 /**
  * struct icc_path - interconnect path structure
+<<<<<<< HEAD   (224fe4 Revert "USB: core: Don't hold device lock while reading the )
  * @name: a string name of the path (useful for ftrace)
  * @num_nodes: number of hops (nodes)
  * @reqs: array of the requests applicable to this path of nodes
  */
 struct icc_path {
 	const char *name;
+=======
+ * @num_nodes: number of hops (nodes)
+ * @reqs: array of the requests applicable to this path of nodes
+ */
+struct icc_path {
+>>>>>>> BRANCH (5eb967 Linux 5.4.255)
 	size_t num_nodes;
 	struct icc_req reqs[];
 };

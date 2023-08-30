@@ -21,9 +21,12 @@
 
 #include "internal.h"
 
+<<<<<<< HEAD   (224fe4 Revert "USB: core: Don't hold device lock while reading the )
 #define CREATE_TRACE_POINTS
 #include "trace.h"
 
+=======
+>>>>>>> BRANCH (5eb967 Linux 5.4.255)
 static DEFINE_IDR(icc_idr);
 static LIST_HEAD(icc_providers);
 static DEFINE_MUTEX(icc_lock);

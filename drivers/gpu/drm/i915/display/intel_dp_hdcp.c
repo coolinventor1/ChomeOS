@@ -639,6 +639,14 @@ static
 int _intel_dp_hdcp2_get_capability(struct drm_dp_aux *aux,
 				   bool *capable)
 {
+<<<<<<< PATCH SET (343103 UPSTREAM: drm/i915/hdcp: Use intel_connector as argument for)
+<<<<<<< PATCH SET (06a30b UPSTREAM: drm/i915/hdcp: Use intel_connector as argument for)
+	struct intel_digital_port *dig_port = intel_attached_dig_port(connector);
+=======
+	struct drm_dp_aux *aux;
+>>>>>>> BASE      (0729dd UPSTREAM: drm/i915/hdcp: Adjust timeout for read in DPMST Sc)
+=======
+>>>>>>> BASE      (b8ea92 UPSTREAM: drm/i915/hdcp: Propagate aux info in DP HDCP funct)
 	u8 rx_caps[3];
 	int ret, i;
 

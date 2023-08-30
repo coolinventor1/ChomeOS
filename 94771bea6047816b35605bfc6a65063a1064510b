@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1fd91e2_92aa4ec5",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-08-30T15:23:52Z",
+      "side": 1,
+      "message": "Sorry my bad, for 5.15 its reversed. Will fix this.",
+      "parentUuid": "6a465049_d5e89930",
+      "range": {
+        "startLine": 2043,
+        "startChar": 18,
+        "endLine": 2043,
+        "endChar": 20
+      },
+      "revId": "94771bea6047816b35605bfc6a65063a1064510b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5a21bd0_9ee1b249",
         "filename": "kernel/sched/core.c",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "The comparison is correct I guess, but the code is not readable. I shall change it to sched_class_above() as joel suggested to make it more readable",
       "parentUuid": "f5a21bd0_9ee1b249",
+      "range": {
+        "startLine": 6421,
+        "startChar": 30,
+        "endLine": 6421,
+        "endChar": 32
+      },
+      "revId": "94771bea6047816b35605bfc6a65063a1064510b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "994d5c81_1548cb47",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6421,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-08-30T15:23:52Z",
+      "side": 1,
+      "message": "Sorry my bad, for 5.15 its reversed. Will fix this.",
+      "parentUuid": "f3fe8857_2cc7b56a",
       "range": {
         "startLine": 6421,
         "startChar": 30,

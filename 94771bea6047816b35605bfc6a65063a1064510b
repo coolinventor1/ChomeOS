@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e77b94d_4f32dc28",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-08-30T14:51:06Z",
+      "side": 1,
+      "message": "This one might need to be \u003e\u003d.",
+      "range": {
+        "startLine": 2043,
+        "startChar": 18,
+        "endLine": 2043,
+        "endChar": 20
+      },
+      "revId": "94771bea6047816b35605bfc6a65063a1064510b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a21bd0_9ee1b249",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6421,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-08-30T14:51:06Z",
+      "side": 1,
+      "message": "This too.",
+      "range": {
+        "startLine": 6421,
+        "startChar": 30,
+        "endLine": 6421,
+        "endChar": 32
+      },
+      "revId": "94771bea6047816b35605bfc6a65063a1064510b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

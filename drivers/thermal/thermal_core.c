@@ -1385,6 +1385,17 @@ struct thermal_zone_device *thermal_zone_device_register(const char *type, int n
 }
 EXPORT_SYMBOL_GPL(thermal_zone_device_register);
 
+struct thermal_zone_device *thermal_tripless_zone_device_register(
+					const char *type,
+					void *devdata,
+					struct thermal_zone_device_ops *ops,
+					struct thermal_zone_params *tzp)
+{
+	return thermal_zone_device_register_with_trips(type, NULL, 0, 0, devdata,
+						       ops, tzp, 0, 0);
+}
+EXPORT_SYMBOL_GPL(thermal_tripless_zone_device_register);
+
 void *thermal_zone_device_priv(struct thermal_zone_device *tzd)
 {
 	return tzd->devdata;
@@ -1487,6 +1498,7 @@ struct thermal_zone_device *thermal_zone_get_zone_by_name(const char *name)
 			found++;
 			ref = pos;
 		}
+
 	mutex_unlock(&thermal_list_lock);
 
 	/* nothing has been found, thus an error code for it */

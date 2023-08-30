@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a465049_d5e89930",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-08-30T15:21:56Z",
+      "side": 1,
+      "message": "Actually, they are placed in the order of priority such that lower address is higher priority. Here the idea is to boost the priority if rt_sched_class or higher(that is equal or lower address). I shall change this to sched_class_above() macro to make it more readble",
+      "parentUuid": "9e77b94d_4f32dc28",
+      "range": {
+        "startLine": 2043,
+        "startChar": 18,
+        "endLine": 2043,
+        "endChar": 20
+      },
+      "revId": "94771bea6047816b35605bfc6a65063a1064510b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5a21bd0_9ee1b249",
         "filename": "kernel/sched/core.c",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-30T14:51:06Z",
       "side": 1,
       "message": "This too.",
+      "range": {
+        "startLine": 6421,
+        "startChar": 30,
+        "endLine": 6421,
+        "endChar": 32
+      },
+      "revId": "94771bea6047816b35605bfc6a65063a1064510b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3fe8857_2cc7b56a",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6421,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-08-30T15:21:56Z",
+      "side": 1,
+      "message": "The comparison is correct I guess, but the code is not readable. I shall change it to sched_class_above() as joel suggested to make it more readable",
+      "parentUuid": "f5a21bd0_9ee1b249",
       "range": {
         "startLine": 6421,
         "startChar": 30,

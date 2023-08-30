@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "912c8961_da2d0e61",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-30T07:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa7aaacf_d10db0ae",
+      "range": {
+        "startLine": 20,
+        "startChar": 12,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "9d6046cfadf93cbccfc0deae7ecb001af910e969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2331c35_fda9c012",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca5ee0a_91c39321",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-30T07:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2331c35_fda9c012",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 19
+      },
+      "revId": "9d6046cfadf93cbccfc0deae7ecb001af910e969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0034341_691c3bb0",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-08-29T18:01:44Z",
       "side": 1,
       "message": "nit: inline rt-\u003edev since you are only using it in 1 location in this function.",
+      "range": {
+        "startLine": 97,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 13
+      },
+      "revId": "9d6046cfadf93cbccfc0deae7ecb001af910e969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625ee962_ee5469b4",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-30T07:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0034341_691c3bb0",
       "range": {
         "startLine": 97,
         "startChar": 10,

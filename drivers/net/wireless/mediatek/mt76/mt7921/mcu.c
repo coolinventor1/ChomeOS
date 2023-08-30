@@ -198,7 +198,7 @@ mt7921_mcu_connection_loss_event(struct mt7921_dev *dev, struct sk_buff *skb)
 	event = (struct mt76_connac_beacon_loss_event *)skb->data;
 
 	ieee80211_iterate_active_interfaces_atomic(mphy->hw,
-					IEEE80211_IFACE_ITER_RESUME_ALL,
+						   IEEE80211_IFACE_ITER_RESUME_ALL,
 					mt7921_mcu_connection_loss_iter, event);
 }
 
@@ -764,6 +764,7 @@ int mt7921_mcu_set_chan_info(struct mt7921_phy *phy, int cmd)
 		.band_idx = phy != &dev->phy,
 	};
 
+	pr_info("%s: freq1: %d, center_freq: %d", __func__, freq1, chandef->chan->center_freq);
 	if (chandef->chan->band == NL80211_BAND_6GHZ)
 		req.channel_band = 2;
 	else

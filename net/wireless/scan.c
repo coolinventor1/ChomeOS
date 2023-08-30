@@ -72,7 +72,7 @@
 static int bss_entries_limit = 1000;
 module_param(bss_entries_limit, int, 0644);
 MODULE_PARM_DESC(bss_entries_limit,
-                 "limit to number of scan BSS entries (per wiphy, default 1000)");
+		 "limit to number of scan BSS entries (per wiphy, default 1000)");
 
 #define IEEE80211_SCAN_RESULT_EXPIRE	(30 * HZ)
 
@@ -158,6 +158,7 @@ static inline void bss_ref_put(struct cfg80211_registered_device *rdev,
 
 	if (bss->pub.hidden_beacon_bss) {
 		struct cfg80211_internal_bss *hbss;
+
 		hbss = container_of(bss->pub.hidden_beacon_bss,
 				    struct cfg80211_internal_bss,
 				    pub);
@@ -553,7 +554,6 @@ static u8 cfg80211_parse_bss_param(u8 data,
 static int cfg80211_calc_short_ssid(const struct cfg80211_bss_ies *ies,
 				    const struct element **elem, u32 *s_ssid)
 {
-
 	*elem = cfg80211_find_elem(WLAN_EID_SSID, ies->data, ies->len);
 	if (!*elem || (*elem)->datalen > IEEE80211_MAX_SSID_LEN)
 		return -EINVAL;
@@ -692,6 +692,7 @@ static int cfg80211_parse_colocated_ap(const struct cfg80211_bss_ies *ies,
 				break;
 
 			entry->center_freq = freq;
+			pr_info("%s: %pM freq: %d", __func__, entry->bssid, freq);
 
 			if (!cfg80211_parse_ap_info(entry, pos, length,
 						    ssid_elem, s_ssid_tmp)) {
@@ -904,6 +905,7 @@ skip:
 
 	if (request->n_channels) {
 		struct cfg80211_scan_request *old = rdev->int_scan_req;
+
 		rdev->int_scan_req = request;
 
 		/*
@@ -1152,7 +1154,7 @@ void cfg80211_sched_scan_results_wk(struct work_struct *work)
 	struct cfg80211_sched_scan_request *req, *tmp;
 
 	rdev = container_of(work, struct cfg80211_registered_device,
-			   sched_scan_res_wk);
+			    sched_scan_res_wk);
 
 	wiphy_lock(&rdev->wiphy);
 	list_for_each_entry_safe(req, tmp, &rdev->sched_scan_req_list, list) {
@@ -1218,6 +1220,7 @@ int cfg80211_stop_sched_scan_req(struct cfg80211_registered_device *rdev,
 
 	if (!driver_initiated) {
 		int err = rdev_sched_scan_stop(rdev, req->dev, req->reqid);
+
 		if (err)
 			return err;
 	}
@@ -1245,7 +1248,7 @@ int __cfg80211_stop_sched_scan(struct cfg80211_registered_device *rdev,
 }
 
 void cfg80211_bss_age(struct cfg80211_registered_device *rdev,
-                      unsigned long age_secs)
+		      unsigned long age_secs)
 {
 	struct cfg80211_internal_bss *bss;
 	unsigned long age_jiffies = msecs_to_jiffies(age_secs * MSEC_PER_SEC);
@@ -1883,6 +1886,7 @@ int cfg80211_get_ies_channel_number(const u8 *ie, size_t ielen,
 			if (ftype != CFG80211_BSS_FTYPE_BEACON ||
 			    he_6ghz_oper->control & IEEE80211_HE_6GHZ_OPER_CTRL_DUP_BEACON)
 				channel_number = he_6ghz_oper->primary;
+			pr_info("%s: channel number: %d", __func__, channel_number);
 		}
 	} else if (band == NL80211_BAND_S1GHZ) {
 		tmp = cfg80211_find_ie(WLAN_EID_S1G_OPERATION, ie, ielen);
@@ -1943,10 +1947,14 @@ cfg80211_get_bss_channel(struct wiphy *wiphy, const u8 *ie, size_t ielen,
 	 */
 	if (channel->band == NL80211_BAND_6GHZ &&
 	    (freq == channel->center_freq ||
-	     abs(freq - channel->center_freq) > 80))
+	     abs(freq - channel->center_freq) > 80)) {
+		pr_info("%s: 6GHz freq: %d center_freq: %d", __func__, freq, channel->center_freq);
 		return channel;
+	}
 
 	alt_channel = ieee80211_get_channel_khz(wiphy, freq);
+	pr_info("%s: channel number: %d, alt_channel->center_freq: %d", __func__, channel_number,
+		alt_channel->center_freq);
 	if (!alt_channel) {
 		if (channel->band == NL80211_BAND_2GHZ) {
 			/*
@@ -2458,7 +2466,7 @@ cfg80211_inform_single_bss_frame_data(struct wiphy *wiphy,
 		return NULL;
 
 	if (ieee80211_is_s1g_beacon(mgmt->frame_control)) {
-		ext = (void *) mgmt;
+		ext = (void *)mgmt;
 		min_hdr_len = offsetof(struct ieee80211_ext, u.s1g_beacon);
 		if (ieee80211_is_s1g_short_beacon(mgmt->frame_control))
 			min_hdr_len = offsetof(struct ieee80211_ext,
@@ -2638,6 +2646,7 @@ void cfg80211_put_bss(struct wiphy *wiphy, struct cfg80211_bss *pub)
 	if (!pub)
 		return;
 
+	pr_info("%s: %pM channel: %d", __func__, pub->bssid, pub->channel->center_freq);
 	bss = container_of(pub, struct cfg80211_internal_bss, pub);
 
 	spin_lock_bh(&rdev->bss_lock);
@@ -2873,6 +2882,7 @@ int cfg80211_wext_siwscan(struct net_device *dev,
 			if (wreq && wreq->num_channels) {
 				int k;
 				int wiphy_freq = wiphy->bands[band]->channels[j].center_freq;
+
 				for (k = 0; k < wreq->num_channels; k++) {
 					struct iw_freq *freq =
 						&wreq->channel_list[k];
@@ -2885,10 +2895,10 @@ int cfg80211_wext_siwscan(struct net_device *dev,
 				goto wext_freq_not_found;
 			}
 
-		wext_freq_found:
+wext_freq_found:
 			creq->channels[i] = &wiphy->bands[band]->channels[j];
 			i++;
-		wext_freq_not_found: ;
+wext_freq_not_found:;
 		}
 	}
 	/* No channels found? */
@@ -2938,6 +2948,7 @@ int cfg80211_wext_siwscan(struct net_device *dev,
 	kfree(creq);
 	return err;
 }
+
 EXPORT_WEXT_HANDLER(cfg80211_wext_siwscan);
 
 static char *ieee80211_scan_add_ies(struct iw_request_info *info,
@@ -3115,8 +3126,8 @@ ieee80211_bss(struct wiphy *wiphy, struct iw_request_info *info,
 			cfg = (u8 *)ie + 2;
 			memset(&iwe, 0, sizeof(iwe));
 			iwe.cmd = IWEVCUSTOM;
-			sprintf(buf, "Mesh Network Path Selection Protocol ID: "
-				"0x%02X", cfg[0]);
+			sprintf(buf, "Mesh Network Path Selection Protocol ID: 0x%02X",
+				cfg[0]);
 			iwe.u.data.length = strlen(buf);
 			current_ev = iwe_stream_add_point_check(info,
 								current_ev,
@@ -3246,7 +3257,6 @@ ieee80211_bss(struct wiphy *wiphy, struct iw_request_info *info,
 	return current_ev;
 }
 
-
 static int ieee80211_scan_results(struct cfg80211_registered_device *rdev,
 				  struct iw_request_info *info,
 				  char *buf, size_t len)
@@ -3278,7 +3288,6 @@ static int ieee80211_scan_results(struct cfg80211_registered_device *rdev,
 	return current_ev - buf;
 }
 
-
 int cfg80211_wext_giwscan(struct net_device *dev,
 			  struct iw_request_info *info,
 			  struct iw_point *data, char *extra)
@@ -3306,5 +3315,6 @@ int cfg80211_wext_giwscan(struct net_device *dev,
 
 	return res;
 }
+
 EXPORT_WEXT_HANDLER(cfg80211_wext_giwscan);
 #endif

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19728e22_3727d09e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-08-31T14:23:50Z",
+      "side": 1,
+      "message": "I don\u0027t think anyone cares about qcom stuff in 4.14, but this passed the dry run already so I guess throw it in.",
+      "revId": "d5ed5cbdea612db1519bc86b4bb11a014f20c8d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -68,6 +68,24 @@
       "message": "hadrosaur@ were you just triaging this?  or was this for a bug/test that you were running?\n\nyunfei.dong@ should this have been directed to the cros-gfx-video team?  is there a bug associated with this?",
       "revId": "77e9d92791b916efb7da0123583c642a516b45dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54760abd_93ad6f3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1588822
+      },
+      "writtenOn": "2023-08-31T19:13:31Z",
+      "side": 1,
+      "message": "Hi, I was just triaging this. I thought someone from the gfx-video team should make sure this change makes sense and might know better how to test it.\n\nTest is : is the correct H264 and H265 profile and level support returned for kukui and other mediatek devices. I have an android demo app to test this but I don\u0027t know the correct way to test for the patch purposes.",
+      "parentUuid": "15e779b6_a5dfd398",
+      "revId": "77e9d92791b916efb7da0123583c642a516b45dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

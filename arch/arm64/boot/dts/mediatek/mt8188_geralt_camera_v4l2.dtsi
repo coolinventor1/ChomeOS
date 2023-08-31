@@ -4,21 +4,25 @@
 //#include <dt-bindings/clock/mt8188-clk.h>
 #include <dt-bindings/gpio/gpio.h>
 
+#define HI1339_GT9768  1
+#define GC08A3_GT9769  0
+
+
 &seninf_top {
 		seninf_csi_port_1: seninf_csi_port_1 {
 			compatible = "mediatek,seninf";
             hs_trail_parameter = <0x28>;
 			csi-port = "1";
 			port {
-				seninf_csi_port_1_in: endpoint {
+				seninf_csi_port_1_in_1: endpoint {
 					data-lanes = <1 2 3 4>;
 					link-frequencies = /bits/ 64 <336000000 207000000>;
-					remote-endpoint = <&sensor1_out>;
+					remote-endpoint = <&sensor1_out_1>;
 				};
-				seninf_csi_port_1_in2: endpoint@2 {
+				seninf_csi_port_1_in_2: endpoint@2 {
 					data-lanes = <1 4>;
 					link-frequencies = /bits/ 64 <448000000 224000000>;
-					remote-endpoint = <&sensor2_out>;
+					remote-endpoint = <&sensor1_out_2>;
 				};
 			};
 		};
@@ -26,10 +30,15 @@
 			compatible = "mediatek,seninf";
 			csi-port = "0";
 			port {
-				seninf_csi_port_0_in: endpoint {
+				seninf_csi_port_0_in_1: endpoint {
 					data-lanes = <1 2 3 4>;
 					link-frequencies = /bits/ 64 <1440000000 624000000>;
-					remote-endpoint = <&sensor0_out>;
+					remote-endpoint = <&sensor0_out_1>;
+				};
+				seninf_csi_port_0_in_2: endpoint@2 {
+					data-lanes = <1 2 3 4>;
+					link-frequencies = /bits/ 64 <336000000 207000000>;
+					remote-endpoint = <&sensor0_out_2>;
 				};
 			};
 		};
@@ -81,14 +90,17 @@
 	status = "okay";
 	clock-frequency = <400000>;
 
-	camera_main_af: camera_main_af {
+    //================================================
+#if HI1339_GT9768
+	camera_main_af_1: camera_main_af@1 {
 		compatible = "giantec,gt9768";
 		reg = <0x0c>;
 
 		vdd-supply = <&mt6359_vibr_ldo_reg>;
 	};
+#endif
 
-	sensor0 {
+	sensor0@1 {
 		status = "okay";
 		compatible = "Hynix,hi1339";
 		reg = <0x20>;
@@ -111,16 +123,66 @@
 		/*dovdd-supply = <&mt6359_vrf18_ldo_reg>;*/
 		avdd-supply = <&mt6359_vfe28_ldo_reg>;
 
-        lens-focus = <&camera_main_af>;
+#if HI1339_GT9768
+        lens-focus = <&camera_main_af_1>;
+#endif
 
 		port {
-			sensor0_out: endpoint {
+			sensor0_out_1: endpoint {
 				data-lanes = <1 2 3 4>;
 				link-frequencies = /bits/ 64 <1440000000 624000000>;
-				remote-endpoint = <&seninf_csi_port_0_in>;
+				remote-endpoint = <&seninf_csi_port_0_in_1>;
 			};
 		};
 	};
+    //================================================
+
+    //================================================
+#if GC08A3_GT9769
+	camera_main_af_2: camera_main_af@2 {
+		compatible = "giantec,gt9769";
+		reg = <0x0c>;
+
+		vdd-supply = <&mt6359_vibr_ldo_reg>;
+	};
+#endif
+
+	sensor0@2 {
+		status = "okay";
+		compatible = "GalaxyCore,gc08a3";
+		reg = <0x31>;
+
+		clocks = <&topckgen CLK_TOP_CAMTG>,
+			 <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
+		clock-names = "xvclk", "freq_mux";
+		clock-frequency = <24000000>;
+
+		assigned-clocks = <&topckgen CLK_TOP_CAMTG>,
+				  <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
+		assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
+		assigned-clock-rates = <0>, <24000000>;
+
+		enable-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&camera_pins_cam0>;
+
+		/*dovdd-supply = <&mt6359_vrf18_ldo_reg>;*/
+		avdd-supply = <&mt6359_vfe28_ldo_reg>;
+
+#if GC08A3_GT9769
+        lens-focus = <&camera_main_af_2>;
+#endif
+		port {
+			sensor0_out_2: endpoint {
+				data-lanes = <1 2 3 4>;
+				link-frequencies = /bits/ 64 <336000000 207000000>;
+				remote-endpoint = <&seninf_csi_port_0_in_2>;
+			};
+		};
+	};
+    //================================================
+
 
 	eeprom@58 {
 		compatible = "atmel,24c64";
@@ -135,6 +197,7 @@
 	status = "okay";
 	clock-frequency = <400000>;
 
+    //================================================
 	sensor1@1 {
 		status = "okay";
 		compatible = "GalaxyCore,gc08a3";
@@ -159,14 +222,16 @@
 		avdd-supply = <&mt6359_vio28_ldo_reg>;
 
 		port {
-			sensor1_out: endpoint {
+			sensor1_out_1: endpoint {
 				data-lanes = <1 2 3 4>;
 				link-frequencies = /bits/ 64 <336000000 207000000>;
-				remote-endpoint = <&seninf_csi_port_1_in>;
+				remote-endpoint = <&seninf_csi_port_1_in_1>;
 			};
 		};
 	};
+    //================================================
 
+    //================================================
 	sensor1@2 {
 		status = "okay";
 		compatible =  "GalaxyCore,gc05a2";
@@ -191,13 +256,14 @@
 		avdd-supply = <&mt6359_vio28_ldo_reg>;
 
 		port {
-			sensor2_out: endpoint {
+			sensor1_out_2: endpoint {
 				data-lanes = <1 4>;
 				link-frequencies = /bits/ 64 <448000000 224000000>;
-				remote-endpoint = <&seninf_csi_port_1_in2>;
+				remote-endpoint = <&seninf_csi_port_1_in_2>;
 			};
 		};
 	};
+    //================================================
 
 
 	eeprom@51 {

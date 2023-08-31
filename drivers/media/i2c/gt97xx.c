@@ -17,7 +17,7 @@
 
 //============================================
 #define GT9768_ID				0xE9
-//#define GT9769_ID				0xE1
+#define GT9769_ID				0xE1
 
 
 //============================================
@@ -106,19 +106,28 @@
 
 
 enum vcm_giantec_reg_desc {
-	GT_IC_INFO_REG,
+    //========================
+	GT_IC_COM_REGS_START,
+	GT_IC_INFO_REG = GT_IC_COM_REGS_START,
 	GT_RING_PD_CONTROL_REG,
-    GT_MSB_ADDR_REG,
-    GT_LSB_ADDR_REG,
-    GT_STATUS_ADDR_REG,
-    GT_AAC_PRESC_REG,
+	GT_MSB_ADDR_REG,
+	GT_LSB_ADDR_REG,
+	GT_STATUS_ADDR_REG,
+	GT_AAC_PRESC_REG,
 	GT_AAC_TIME_REG,
+	GT_IC_COM_REGS_END = GT_AAC_TIME_REG,
+    //========================
+    //========================
+    GT_IC_DIFF_REGS_START,
+
+    GT_IC_DIFF_REGS_END,
+    //========================
 	GT_MAX_REG,
 };
 
 struct vcm_giantec_of_data {
 	unsigned int id;
-    unsigned int regs[256];
+    unsigned int regs[GT_MAX_REG];
 };
 
 static const char * const gt97xx_supply_names[] = {
@@ -161,6 +170,16 @@ struct gt97xx_aac_mode_ot_multi {
 struct gt97xx_clk_presc_dividing_rate {
 	u32 clk_presc_enum;
 	u32 dividing_rate_base100;
+};
+
+static const struct vcm_giantec_of_data gt97xx_com_regs = {
+    .regs[GT_IC_INFO_REG] = GT97XX_IC_INFO_REG,
+    .regs[GT_RING_PD_CONTROL_REG] = GT97XX_RING_PD_CONTROL_REG,
+    .regs[GT_MSB_ADDR_REG] = GT97XX_MSB_ADDR_REG,
+    .regs[GT_LSB_ADDR_REG] = GT97XX_LSB_ADDR_REG,
+    .regs[GT_STATUS_ADDR_REG] = GT97XX_STATUS_ADDR_REG,
+    .regs[GT_AAC_PRESC_REG] = GT97XX_AAC_PRESC_REG,
+    .regs[GT_AAC_TIME_REG] = GT97XX_AAC_TIME_REG,
 };
 
 static const struct gt97xx_aac_mode_ot_multi aac_mode_ot_multi[] = {
@@ -210,7 +229,7 @@ static u32 gt97xx_find_dividing_rate(u32 presc_param)
 }
 
 /*
- * GT9768_AAC_PRESC_REG & GT9768_AAC_TIME_REG determine VCM operation time.
+ * GT97xx_AAC_PRESC_REG & GT97xx_AAC_TIME_REG determine VCM operation time.
  * For current VCM mode: AAC3, Operation Time would be 0.70 x Tvib.
  * Tvib = (6.3ms + AACT[5:0] * 0.1MS) * Dividing Rate.
  * Below is calculation of the operation delay for each step.
@@ -267,7 +286,7 @@ static int gt97xx_identify_module(struct gt97xx *gt97xx)
     if (ic_id == gt97xx->chip->id)
         dev_info(&client->dev, "gt97xx_id OK!");
     else {
-        dev_info(&client->dev, "gt97xx_id fail!!!");
+        dev_info(&client->dev, "gt97xx_id:0x%x fail!!!",gt97xx->chip->id);
         return -1;
     }
     return 0;
@@ -282,7 +301,7 @@ static int gt97xx_init(struct gt97xx *gt97xx)
 	if (ret < 0)
 		return ret;
 
-	/* Reset GT9768_RING_PD_CONTROL_REG to default status 0x00 */
+	/* Reset GT97xx_RING_PD_CONTROL_REG to default status 0x00 */
 	ret = i2c_smbus_write_byte_data(client,
                 	gt97xx->chip->regs[GT_RING_PD_CONTROL_REG],
 					GT97XX_PD_MODE_OFF);
@@ -290,12 +309,12 @@ static int gt97xx_init(struct gt97xx *gt97xx)
 		return ret;
 
 	/*
-	 * DW9769 requires waiting delay time of t_OPR
+	 * GT97xx requires waiting delay time of t_OPR
 	 * after PD reset takes place.
 	 */
 	usleep_range(GT97XX_T_OPR_US, GT97XX_T_OPR_US + 100);
 
-	/* Set GT9768_RING_PD_CONTROL_REG to GT9768_AAC_MODE_EN(0x01) */
+	/* Set GT97xx_RING_PD_CONTROL_REG to GT9768_AAC_MODE_EN(0x01) */
 	ret = i2c_smbus_write_byte_data(client,
                 	gt97xx->chip->regs[GT_RING_PD_CONTROL_REG],
 					GT97XX_AAC_MODE_EN);
@@ -342,6 +361,28 @@ static int gt97xx_init(struct gt97xx *gt97xx)
 	return 0;
 }
 
+static int gt97xx_chip_regs_mapping(struct gt97xx *gt97xx)
+{
+	struct i2c_client *client = v4l2_get_subdevdata(&gt97xx->sd);
+	struct vcm_giantec_of_data *mod_chip_data;
+	int i = 0;
+
+//	dev_info(&client->dev, "--- gt97xx:chip_id=0x%x", gt97xx->chip->id);
+	mod_chip_data = kmemdup(gt97xx->chip, sizeof(gt97xx->chip), GFP_KERNEL);
+	if (!mod_chip_data) {
+		dev_err(&client->dev, "--- %s: kmemdup fail!", __func__);
+        return -1;
+	}
+
+	for (i = GT_IC_COM_REGS_START; i <= GT_IC_COM_REGS_END; i++) {
+		mod_chip_data->regs[i] = gt97xx_com_regs.regs[i];
+	}
+
+	gt97xx->chip = mod_chip_data;
+
+	return 0;
+}
+
 static int __maybe_unused gt97xx_release(struct gt97xx *gt97xx)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&gt97xx->sd);
@@ -361,6 +402,40 @@ static int __maybe_unused gt97xx_release(struct gt97xx *gt97xx)
 	return 0;
 }
 
+static int gt97xx_power_on(struct device *dev)
+{
+	struct v4l2_subdev *sd = dev_get_drvdata(dev);
+	struct gt97xx *gt97xx = sd_to_gt97xx(sd);
+	int ret = 0;
+
+	dev_info(dev, "--- %s +", __func__);
+
+	ret = regulator_bulk_enable(ARRAY_SIZE(gt97xx_supply_names),
+				    gt97xx->supplies);
+	if (ret < 0) {
+		dev_err(dev, "failed to enable regulators\n");
+		return ret;
+	}
+
+	dev_info(dev, "--- %s -", __func__);
+	return ret;
+}
+
+static int gt97xx_power_off(struct device *dev)
+{
+	struct v4l2_subdev *sd = dev_get_drvdata(dev);
+	struct gt97xx *gt97xx = sd_to_gt97xx(sd);
+	int ret = 0;
+
+	dev_info(dev, "--- %s +", __func__);
+
+	regulator_bulk_disable(ARRAY_SIZE(gt97xx_supply_names),
+			       gt97xx->supplies);
+
+	dev_info(dev, "--- %s -", __func__);
+	return ret;
+}
+
 static int gt97xx_runtime_suspend(struct device *dev)
 {
 	struct v4l2_subdev *sd = dev_get_drvdata(dev);
@@ -369,8 +444,7 @@ static int gt97xx_runtime_suspend(struct device *dev)
 	dev_info(dev, "--- %s +", __func__);
 
 	gt97xx_release(gt97xx);
-	regulator_bulk_disable(ARRAY_SIZE(gt97xx_supply_names),
-			       gt97xx->supplies);
+    gt97xx_power_off(dev);
 
 	dev_info(dev, "--- %s -", __func__);
 
@@ -385,10 +459,9 @@ static int gt97xx_runtime_resume(struct device *dev)
 
 	dev_info(dev, "--- %s +", __func__);
 
-	ret = regulator_bulk_enable(ARRAY_SIZE(gt97xx_supply_names),
-				    gt97xx->supplies);
+    ret = gt97xx_power_on(dev);
 	if (ret < 0) {
-		dev_err(dev, "failed to enable regulators\n");
+		dev_err(dev, "failed to power_on\n");
 		return ret;
 	}
 
@@ -400,15 +473,14 @@ static int gt97xx_runtime_resume(struct device *dev)
 
 	ret = gt97xx_init(gt97xx);
 	if (ret < 0)
-		goto disable_regulator;
+		goto disable_power;
 
 	dev_info(dev, "--- %s -", __func__);
 
 	return 0;
 
-disable_regulator:
-	regulator_bulk_disable(ARRAY_SIZE(gt97xx_supply_names),
-			       gt97xx->supplies);
+disable_power:
+    gt97xx_power_off(dev);
 
 	return ret;
 }
@@ -477,7 +549,6 @@ static int gt97xx_probe(struct i2c_client *client)
 
 	dev_info(dev, "--- %s +", __func__);
 
-
 	gt97xx = devm_kzalloc(dev, sizeof(*gt97xx), GFP_KERNEL);
 	if (!gt97xx)
 		return -ENOMEM;
@@ -485,8 +556,16 @@ static int gt97xx_probe(struct i2c_client *client)
 	/* Initialize subdev */
 	v4l2_i2c_subdev_init(&gt97xx->sd, client, &gt97xx_ops);
 
-	gt97xx->chip = of_device_get_match_data(dev);
+    //=================================================
+    gt97xx->chip = of_device_get_match_data(dev);
+    ret = gt97xx_chip_regs_mapping(gt97xx);
+    if (ret < 0) {
+		dev_err(dev, "failed to map regs\n");
+		return ret;
+    }
+    //=================================================
 
+    //=================================================
 	gt97xx->aac_mode = GT97XX_AAC_MODE_DEFAULT;
 	gt97xx->aac_timing = GT97XX_AAC_TIME_DEFAULT;
 	gt97xx->clock_presc = GT97XX_CLOCK_PRE_SCALE_DEFAULT;
@@ -507,6 +586,7 @@ static int gt97xx_probe(struct i2c_client *client)
 						      gt97xx->clock_presc,
 						      gt97xx->aac_timing);
 
+    //=================================================
 	for (i = 0; i < ARRAY_SIZE(gt97xx_supply_names); i++)
 		gt97xx->supplies[i].supply = gt97xx_supply_names[i];
 
@@ -516,11 +596,13 @@ static int gt97xx_probe(struct i2c_client *client)
 		dev_err(dev, "failed to get regulators\n");
 		return ret;
 	}
+    //=================================================
 
 	/* Initialize controls */
 	ret = gt97xx_init_controls(gt97xx);
 	if (ret)
 		goto err_free_handler;
+    //=================================================
 
 	/* Initialize subdev */
 	gt97xx->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
@@ -544,12 +626,14 @@ static int gt97xx_probe(struct i2c_client *client)
 	if (ret < 0)
 		goto err_free_handler;
 
+    //=================================================
     /*power on and Initialize hw*/
-	ret = gt97xx_runtime_resume(dev);
-	if (ret < 0) {
-		dev_err(dev, "failed to power on: %d\n", ret);
-		goto err_clean_entity;
-	}
+    ret = gt97xx_runtime_resume(dev);
+    if (ret < 0) {
+        dev_err(dev, "failed to power on: %d\n", ret);
+        goto err_clean_entity;
+    }
+    //=================================================
 
     pm_runtime_enable(dev);
 
@@ -567,7 +651,7 @@ err_power_off:
 	if (pm_runtime_enabled(dev))
 		pm_runtime_disable(dev);
 	else
-		gt97xx_runtime_suspend(dev);
+        gt97xx_power_off(dev);
 err_clean_entity:
 	media_entity_cleanup(&gt97xx->sd.entity);
 err_free_handler:
@@ -592,28 +676,29 @@ static void gt97xx_remove(struct i2c_client *client)
 	return;
 }
 
-static const struct vcm_giantec_of_data gt9768_data = {
-	.id = GT9768_ID,
-    .regs[GT_IC_INFO_REG] = GT97XX_IC_INFO_REG,
-    .regs[GT_RING_PD_CONTROL_REG] = GT97XX_RING_PD_CONTROL_REG,
-    .regs[GT_MSB_ADDR_REG] = GT97XX_MSB_ADDR_REG,
-    .regs[GT_LSB_ADDR_REG] = GT97XX_LSB_ADDR_REG,
-    .regs[GT_STATUS_ADDR_REG] = GT97XX_STATUS_ADDR_REG,
-    .regs[GT_AAC_PRESC_REG] = GT97XX_AAC_PRESC_REG,
-    .regs[GT_AAC_TIME_REG] = GT97XX_AAC_TIME_REG,
-};
-
-static const struct of_device_id gt97xx_of_table[] = {
-    { .compatible = "giantec,gt9768", .data = &gt9768_data},
-	{}
-};
-MODULE_DEVICE_TABLE(of, gt97xx_of_table);
-
 static const struct dev_pm_ops gt97xx_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend,
 				pm_runtime_force_resume)
 	SET_RUNTIME_PM_OPS(gt97xx_runtime_suspend, gt97xx_runtime_resume, NULL)
 };
+
+
+//========================================================
+static const struct vcm_giantec_of_data gt9768_data = {
+	.id = GT9768_ID,
+};
+
+static const struct vcm_giantec_of_data gt9769_data = {
+	.id = GT9769_ID,
+};
+
+static const struct of_device_id gt97xx_of_table[] = {
+    { .compatible = "giantec,gt9768", .data = &gt9768_data},
+    { .compatible = "giantec,gt9769", .data = &gt9769_data},
+	{}
+};
+MODULE_DEVICE_TABLE(of, gt97xx_of_table);
+//========================================================
 
 static struct i2c_driver gt97xx_i2c_driver = {
 	.driver = {

@@ -16,7 +16,7 @@
 //      sinks, dacs, etc
 //    o Delayed power down of audio subsystem to reduce pops between a quick
 //      device reopen.
-
+#define DEBUG 1
 #include <linux/module.h>
 #include <linux/init.h>
 #include <linux/async.h>
@@ -3002,6 +3002,8 @@ static int snd_soc_dapm_add_route(struct snd_soc_dapm_context *dapm,
 		wsource = wtsource;
 
 	ret = -ENODEV;
+
+	printk("xzq-3006 %x  source = %s, sink = %s\n", (wsource? 1:0) << 1 | (wsink? 1:0), source, sink);
 	if (!wsource)
 		goto err;
 	if (!wsink)

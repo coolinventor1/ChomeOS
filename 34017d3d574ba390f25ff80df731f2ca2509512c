@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55af1b64_b2bfbe4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568967
+      },
+      "writtenOn": "2023-08-31T18:33:10Z",
+      "side": 1,
+      "message": "no updates here yet - most focus shifted to MTL issue debug - and we havent had much progress on the redrix platform issue. I think for now, we should proceed with the proven temporary fix from the Redrix platform debug where we move kmd-\u003efw-termination to before kmd-\u003egt-termination but we can add an ~\"if gen-version \u003c than GEN12.5\"",
+      "revId": "34017d3d574ba390f25ff80df731f2ca2509512c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

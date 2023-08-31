@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ca18fd_a6b2f732",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-08-31T12:11:11Z",
+      "side": 1,
+      "message": "CR+1 from a kernel tech debt point of view.",
+      "revId": "8ed7fff1ab90499be43127a47bef71ffbe3fbd1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

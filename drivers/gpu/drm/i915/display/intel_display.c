@@ -5633,7 +5633,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
 	PIPE_CONF_CHECK_X(lane_lat_optim_mask);
 
 	if (HAS_DOUBLE_BUFFERED_M_N(dev_priv)) {
-		if (!fastset || !pipe_config->seamless_m_n)
+		if (!fastset || !pipe_config->update_m_n)
 			PIPE_CONF_CHECK_M_N(dp_m_n);
 	} else {
 		PIPE_CONF_CHECK_M_N(dp_m_n);
@@ -5759,7 +5759,7 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
 	if (IS_G4X(dev_priv) || DISPLAY_VER(dev_priv) >= 5)
 		PIPE_CONF_CHECK_I(pipe_bpp);
 
-	if (!fastset || !pipe_config->seamless_m_n) {
+	if (!fastset || !pipe_config->update_m_n) {
 		PIPE_CONF_CHECK_I(hw.pipe_mode.crtc_clock);
 		PIPE_CONF_CHECK_I(hw.adjusted_mode.crtc_clock);
 	}
@@ -5966,8 +5966,13 @@ int intel_modeset_all_pipes_late(struct intel_atomic_state *state,
 		if (ret)
 			return ret;
 
+<<<<<<< HEAD   (522fbc BACKPORT: FROMGIT: drm/i915/hdcp: Fail Repeater authenticati)
 		intel_crtc_flag_modeset(crtc_state);
 
+=======
+		crtc_state->update_pipe = false;
+		crtc_state->update_m_n = false;
+>>>>>>> CHANGE (62b600 BACKPORT: drm/i915: Adjust seamless_m_n flag behaviour)
 		crtc_state->update_planes |= crtc_state->active_planes;
 		crtc_state->async_flip_planes = 0;
 		crtc_state->do_async_flip = false;
@@ -6069,14 +6074,30 @@ static int intel_modeset_checks(struct intel_atomic_state *state)
 static void intel_crtc_check_fastset(const struct intel_crtc_state *old_crtc_state,
 				     struct intel_crtc_state *new_crtc_state)
 {
+<<<<<<< HEAD   (522fbc BACKPORT: FROMGIT: drm/i915/hdcp: Fail Repeater authenticati)
 	if (!intel_pipe_config_compare(old_crtc_state, new_crtc_state, true))
 		return;
+=======
+	struct drm_i915_private *i915 = to_i915(old_crtc_state->uapi.crtc->dev);
 
+	if (!intel_pipe_config_compare(old_crtc_state, new_crtc_state, true))
+		drm_dbg_kms(&i915->drm, "fastset requirement not met, forcing full modeset\n");
+	else
+		new_crtc_state->uapi.mode_changed = false;
+
+	if (intel_crtc_needs_modeset(new_crtc_state))
+		new_crtc_state->update_m_n = false;
+>>>>>>> CHANGE (62b600 BACKPORT: drm/i915: Adjust seamless_m_n flag behaviour)
+
+<<<<<<< HEAD   (522fbc BACKPORT: FROMGIT: drm/i915/hdcp: Fail Repeater authenticati)
 	new_crtc_state->uapi.mode_changed = false;
 
 	if (intel_crtc_needs_modeset(new_crtc_state))
 		intel_crtc_flag_modeset(new_crtc_state);
 	else
+=======
+	if (!intel_crtc_needs_modeset(new_crtc_state))
+>>>>>>> CHANGE (62b600 BACKPORT: drm/i915: Adjust seamless_m_n flag behaviour)
 		new_crtc_state->update_pipe = true;
 }
 
@@ -6830,8 +6851,16 @@ int intel_atomic_check(struct drm_device *dev,
 		if (intel_dp_mst_is_slave_trans(new_crtc_state)) {
 			enum transcoder master = new_crtc_state->mst_master_transcoder;
 
+<<<<<<< HEAD   (522fbc BACKPORT: FROMGIT: drm/i915/hdcp: Fail Repeater authenticati)
 			if (intel_cpu_transcoders_need_modeset(state, BIT(master)))
 				intel_crtc_flag_modeset(new_crtc_state);
+=======
+			if (intel_cpu_transcoders_need_modeset(state, BIT(master))) {
+				new_crtc_state->uapi.mode_changed = true;
+				new_crtc_state->update_pipe = false;
+				new_crtc_state->update_m_n = false;
+			}
+>>>>>>> CHANGE (62b600 BACKPORT: drm/i915: Adjust seamless_m_n flag behaviour)
 		}
 
 		if (is_trans_port_sync_mode(new_crtc_state)) {
@@ -6840,14 +6869,30 @@ int intel_atomic_check(struct drm_device *dev,
 			if (new_crtc_state->master_transcoder != INVALID_TRANSCODER)
 				trans |= BIT(new_crtc_state->master_transcoder);
 
+<<<<<<< HEAD   (522fbc BACKPORT: FROMGIT: drm/i915/hdcp: Fail Repeater authenticati)
 			if (intel_cpu_transcoders_need_modeset(state, trans))
 				intel_crtc_flag_modeset(new_crtc_state);
+=======
+			if (intel_cpu_transcoders_need_modeset(state, trans)) {
+				new_crtc_state->uapi.mode_changed = true;
+				new_crtc_state->update_pipe = false;
+				new_crtc_state->update_m_n = false;
+			}
+>>>>>>> CHANGE (62b600 BACKPORT: drm/i915: Adjust seamless_m_n flag behaviour)
 		}
 
 		if (new_crtc_state->bigjoiner_pipes) {
+<<<<<<< HEAD   (522fbc BACKPORT: FROMGIT: drm/i915/hdcp: Fail Repeater authenticati)
 			if (intel_pipes_need_modeset(state, new_crtc_state->bigjoiner_pipes))
 				intel_crtc_flag_modeset(new_crtc_state);
 
+=======
+			if (intel_pipes_need_modeset(state, new_crtc_state->bigjoiner_pipes)) {
+				new_crtc_state->uapi.mode_changed = true;
+				new_crtc_state->update_pipe = false;
+				new_crtc_state->update_m_n = false;
+			}
+>>>>>>> CHANGE (62b600 BACKPORT: drm/i915: Adjust seamless_m_n flag behaviour)
 		}
 	}
 
@@ -7021,7 +7066,7 @@ static void intel_pipe_fastset(const struct intel_crtc_state *old_crtc_state,
 	    IS_BROADWELL(dev_priv) || IS_HASWELL(dev_priv))
 		hsw_set_linetime_wm(new_crtc_state);
 
-	if (new_crtc_state->seamless_m_n)
+	if (new_crtc_state->update_m_n)
 		intel_cpu_transcoder_set_m1_n1(crtc, new_crtc_state->cpu_transcoder,
 					       &new_crtc_state->dp_m_n);
 }
@@ -7152,6 +7197,18 @@ static void intel_update_crtc(struct intel_atomic_state *state,
 	intel_pipe_update_end(state, crtc);
 
 	/*
+<<<<<<< HEAD   (522fbc BACKPORT: FROMGIT: drm/i915/hdcp: Fail Repeater authenticati)
+=======
+	 * VRR/Seamless M/N update may need to update frame timings.
+	 *
+	 * FIXME Should be synchronized with the start of vblank somehow...
+	 */
+	if (vrr_enabling(old_crtc_state, new_crtc_state) || new_crtc_state->update_m_n)
+		intel_crtc_update_active_timings(new_crtc_state,
+						 new_crtc_state->vrr.enable);
+
+	/*
+>>>>>>> CHANGE (62b600 BACKPORT: drm/i915: Adjust seamless_m_n flag behaviour)
 	 * We usually enable FIFO underrun interrupts as part of the
 	 * CRTC enable sequence during modesets.  But when we inherit a
 	 * valid pipe configuration from the BIOS we need to take care

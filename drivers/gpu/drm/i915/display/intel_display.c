@@ -6074,9 +6074,18 @@ static void intel_crtc_check_fastset(const struct intel_crtc_state *old_crtc_sta
 
 	new_crtc_state->uapi.mode_changed = false;
 
+<<<<<<< HEAD   (522fbc BACKPORT: FROMGIT: drm/i915/hdcp: Fail Repeater authenticati)
 	if (intel_crtc_needs_modeset(new_crtc_state))
 		intel_crtc_flag_modeset(new_crtc_state);
 	else
+=======
+	if (intel_crtc_needs_modeset(new_crtc_state) ||
+	    intel_compare_link_m_n(&old_crtc_state->dp_m_n,
+				   &new_crtc_state->dp_m_n))
+		new_crtc_state->update_m_n = false;
+
+	if (!intel_crtc_needs_modeset(new_crtc_state))
+>>>>>>> CHANGE (6e1799 UPSTREAM: drm/i915: Optimize out redundant M/N updates)
 		new_crtc_state->update_pipe = true;
 }
 

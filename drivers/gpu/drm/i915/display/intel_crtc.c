@@ -473,9 +473,32 @@ static void intel_crtc_vblank_evade_scanlines(struct intel_atomic_state *state,
 		intel_atomic_get_new_crtc_state(state, crtc);
 	const struct drm_display_mode *adjusted_mode = &new_crtc_state->hw.adjusted_mode;
 
+<<<<<<< HEAD   (522fbc BACKPORT: FROMGIT: drm/i915/hdcp: Fail Repeater authenticati)
 	if (new_crtc_state->vrr.enable) {
 		if (intel_vrr_is_push_sent(new_crtc_state))
 			*vblank_start = intel_vrr_vmin_vblank_start(new_crtc_state);
+=======
+	/*
+	 * During fastsets/etc. the transcoder is still
+	 * running with the old timings at this point.
+	 *
+	 * TODO: maybe just use the active timings here?
+	 */
+	if (intel_crtc_needs_modeset(new_crtc_state))
+		crtc_state = new_crtc_state;
+	else
+		crtc_state = old_crtc_state;
+
+	adjusted_mode = &crtc_state->hw.adjusted_mode;
+
+	if (crtc->mode_flags & I915_MODE_FLAG_VRR) {
+		/* timing changes should happen with VRR disabled */
+		drm_WARN_ON(state->base.dev, intel_crtc_needs_modeset(new_crtc_state) ||
+			    new_crtc_state->update_m_n);
+
+		if (intel_vrr_is_push_sent(crtc_state))
+			*vblank_start = intel_vrr_vmin_vblank_start(crtc_state);
+>>>>>>> CHANGE (ccad31 UPSTREAM: drm/i915: Assert that VRR is off during vblank eva)
 		else
 			*vblank_start = intel_vrr_vmax_vblank_start(new_crtc_state);
 	} else {

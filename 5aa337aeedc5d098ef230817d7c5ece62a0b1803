@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "785e8648_d06221c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2023-09-01T01:28:35Z",
+      "side": 1,
+      "message": "If this CL has not been sent upstream yet then it should have the `CHROMIUM:` prefix.",
+      "revId": "5aa337aeedc5d098ef230817d7c5ece62a0b1803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b18e2b96_a7166b83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2023-09-01T01:28:35Z",
+      "side": 1,
+      "message": "Should be `b:282131176`, otherwise the link will point to the wrong bug tracker.",
+      "revId": "5aa337aeedc5d098ef230817d7c5ece62a0b1803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

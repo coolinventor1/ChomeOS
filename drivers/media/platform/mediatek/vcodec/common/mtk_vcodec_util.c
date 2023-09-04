@@ -122,7 +122,7 @@ err_addr:
 err_sgt:
 	dma_buf_detach(dma_buffer, attach);
 err_attach:
-	dma_heap_buffer_free(dma_buffer);
+	dma_buf_put(dma_buffer);
 
 	return ret;
 }
@@ -192,7 +192,7 @@ static void mtk_vcodec_mem_dec_free_sec(struct mtk_vcodec_mem *mem)
 {
 	dma_buf_unmap_attachment(mem->attach, mem->sgt, DMA_BIDIRECTIONAL);
 	dma_buf_detach((struct dma_buf *)mem->va, mem->attach);
-	dma_heap_buffer_free((struct dma_buf *)mem->va);
+	dma_buf_put((struct dma_buf *)mem->va);
 
 	mem->attach = NULL;
 	mem->sgt = NULL;

@@ -4234,6 +4234,14 @@ static int cam_icp_mgr_prepare_hw_update(void *hw_mgr_priv,
 		return rc;
 	}
 
+	if ((ctx_data->device_info->hw_dev_type == CAM_ICP_DEV_IPE &&
+		packet->num_io_configs > CAM_ICP_IPE_IMAGE_MAX) ||
+		(ctx_data->device_info->hw_dev_type == CAM_ICP_DEV_BPS &&
+		packet->num_io_configs > CAM_ICP_BPS_IO_IMAGES_MAX)) {
+		CAM_ERR(CAM_ICP, "Invalid io_configs info: %u",
+			packet->num_io_configs);
+	}
+
 	rc = cam_icp_mgr_process_cmd_desc(hw_mgr, packet,
 		ctx_data, &fw_cmd_buf_iova_addr);
 	if (rc) {

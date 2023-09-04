@@ -20,7 +20,7 @@
 #define MTK_TEE_PARAM_NUM	4
 
 #define TZCMD_MEM_SECURECM_UNREF		7
-#define TZCMD_MEM_SECURECM_ZALLOC_WITH_TAG	20
+#define TZCMD_MEM_SECURECM_ZALLOC    15
 
 /*
  * MediaTek secure (chunk) memory type
@@ -171,10 +171,8 @@ static int mtk_sec_mem_allocate(struct mtk_secure_heap *sec_heap,
 				struct mtk_secure_heap_buffer *sec_buf)
 {
 	struct tee_param params[MTK_TEE_PARAM_NUM] = {0};
-	u32 mem_session = sec_heap->mem_session, name_size;
+	u32 mem_session = sec_heap->mem_session;
 	bool cma_frst_alloc = false;
-	struct tee_shm *shm;
-	char *name;
 	int ret;
 
 	if (sec_heap->cma) {
@@ -189,53 +187,32 @@ static int mtk_sec_mem_allocate(struct mtk_secure_heap *sec_heap,
 		cma_frst_alloc = (ret == sec_buf->size);
 	}
 
-	name_size = strlen(sec_heap->name) + 1;
-	name = kzalloc(name_size, GFP_KERNEL);
-	if (!name) {
-		ret = -ENOMEM;
-		goto free_cma;
-	}
-
-	shm = tee_shm_register_kernel_buf(sec_heap->tee_ctx, (void *)name, name_size);
-	if (IS_ERR(shm)) {
-		ret = PTR_ERR(shm);
-		pr_err("%s: register share mem failed, ret=%d\n", sec_heap->name, ret);
-		goto free_name;
-	}
-	memcpy(name, sec_heap->name, name_size);
-
 	params[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT;
 	params[0].u.value.a = SZ_4K;			/* alignment */
 	params[0].u.value.b = sec_heap->mem_type;	/* memory type */
 	params[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT;
 	params[1].u.value.a = sec_buf->size;
-	params[2].attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_INPUT;
-	params[2].u.memref.shm = shm;
-	params[2].u.memref.size = name_size;
-	params[2].u.memref.shm_offs = 0;
-	params[3].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INOUT;
+	params[2].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INOUT;
 	if (sec_heap->cma && cma_frst_alloc) {
-		params[3].u.value.a = sec_heap->cma_paddr;
-		params[3].u.value.b = sec_heap->cma_size;
+		params[2].u.value.a = sec_heap->cma_paddr;
+		params[2].u.value.b = sec_heap->cma_size;
 	}
 
 	/* Always to request zeroed buffer */
 	ret = mtk_sec_mem_tee_service_call(sec_heap->tee_ctx, mem_session,
-					   TZCMD_MEM_SECURECM_ZALLOC_WITH_TAG, params);
+					   TZCMD_MEM_SECURECM_ZALLOC, params);
 	if (ret) {
 		pr_err("%s: allocation failed, len=0x%lx, ret=%d\n",
 		       sec_heap->name, sec_buf->size, ret);
 		ret = -ENOMEM;
-		goto free_shm;
+		goto free_cma;
 	}
-	sec_buf->sec_handle = params[3].u.value.a;
+	sec_buf->sec_handle = params[2].u.value.a;
 
-free_shm:
-	tee_shm_free(shm);
-free_name:
-	kfree(name);
+	return 0;
+
 free_cma:
-	if (ret && sec_heap->cma)
+	if (sec_heap->cma)
 		mtk_sec_mem_cma_free(sec_heap, sec_buf->size);
 	return ret;
 }

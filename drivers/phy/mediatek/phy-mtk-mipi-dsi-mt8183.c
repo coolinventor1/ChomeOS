@@ -82,6 +82,15 @@ static int mtk_mipi_tx_pll_enable(struct clk_hw *hw)
 				txdiv0 << 8);
 	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_PLL_CON1, RG_DSI_PLL_EN);
 
+	pr_notice("- MIPI REGS -\n");
+	for (int k = 0; k < 0x6A0; k +=16) {
+		pr_notice("0x%04x: 0x%08x 0x%08x 0x%08x 0x%08x\n", k, 
+		readl(mipi_tx->regs + k),
+		readl(mipi_tx->regs + k + 0x4),
+		readl(mipi_tx->regs + k + 0x8),
+		readl(mipi_tx->regs + k + 0xc));
+	}
+
 	return 0;
 }
 

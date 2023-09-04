@@ -618,6 +618,8 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	int ret;
 	u32 bit_per_pixel;
 
+	pr_notice("[steelix] %d %s \n", __LINE__, __func__);
+
 	if (++dsi->refcount != 1)
 		return 0;
 
@@ -671,6 +673,7 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	mtk_dsi_set_vm_cmd(dsi);
 	mtk_dsi_config_vdo_timing(dsi);
 	mtk_dsi_set_interrupt_enable(dsi);
+	pr_notice("[steelix] %d %s \n", __LINE__, __func__);
 
 	return 0;
 err_disable_engine_clk:
@@ -733,14 +736,35 @@ static void mtk_dsi_lane_ready(struct mtk_dsi *dsi)
 
 static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 {
+	int k;
+
 	if (dsi->enabled)
 		return;
 
+	pr_notice("[steelix] %d %s \n", __LINE__, __func__);
 	mtk_dsi_lane_ready(dsi);
 	mtk_dsi_set_mode(dsi);
 	mtk_dsi_clk_hs_mode(dsi, 1);
+	pr_notice("[steelix] %d %s \n", __LINE__, __func__);
 
+	writel(0x11, dsi->regs + 0x178);
 	mtk_dsi_start(dsi);
+
+	for (k = 0; k < 0x400; k +=16) {
+		pr_notice("0x%04x: 0x%08x 0x%08x 0x%08x 0x%08x\n", k, 
+		readl(dsi->regs + k),
+		readl(dsi->regs + k + 0x4),
+		readl(dsi->regs + k + 0x8),
+		readl(dsi->regs + k + 0xc));
+	}
+	pr_notice("- DSI CMD REGS -\n");
+	for (k = 0; k < 32; k +=16) {
+		pr_notice("0x%04x: 0x%08x 0x%08x 0x%08x 0x%08x\n", k + 0xD00, 
+		readl(dsi->regs + 0xD00 + k),
+		readl(dsi->regs + 0xD00 + k + 0x4),
+		readl(dsi->regs + 0xD00 + k + 0x8),
+		readl(dsi->regs + 0xD00 + k + 0xc));
+	}
 
 	dsi->enabled = true;
 }

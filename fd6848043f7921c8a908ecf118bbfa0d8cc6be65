@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71ceff9_f8e77c3a",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2023-09-04T04:17:08Z",
+      "side": 1,
+      "message": "The number of nvmem cell is either 1 or 2. I don\u0027t see the necessity to use per-platform defintion.\n\nYou can have something in .h like,\n#define EFUSE_1_CELL_DATA 1\n#define EFUSE_2_CELL_DATA 2",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "fd6848043f7921c8a908ecf118bbfa0d8cc6be65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea48954_e859fe78",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2023-09-04T04:17:08Z",
+      "side": 1,
+      "message": "Could you please comibne these 2 structure together?\nUsing indices to match corresponding socinfo will be error-prone while adding new platforms.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 2
+      },
+      "revId": "fd6848043f7921c8a908ecf118bbfa0d8cc6be65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4918e15_2bb15dd2",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2023-09-04T04:17:08Z",
+      "side": 1,
+      "message": "return dev_err_probe",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 17
+      },
+      "revId": "fd6848043f7921c8a908ecf118bbfa0d8cc6be65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "852af689_2915b552",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2023-09-04T04:17:08Z",
+      "side": 1,
+      "message": "not used. please drop",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 91
+      },
+      "revId": "fd6848043f7921c8a908ecf118bbfa0d8cc6be65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

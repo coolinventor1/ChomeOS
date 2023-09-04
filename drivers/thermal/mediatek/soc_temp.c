@@ -1666,7 +1666,7 @@ static int mtk_svs_hw_init(struct mtk_thermal *mt)
 					   freq);
 		if (ret < 0) {
 			dev_err(svs->dev, "Failed to add min-freq constraint (%d)\n", ret);
-			goto remove_min_req;
+			goto err;
 		}
 
 		ret = freq_qos_add_request(&policy->constraints, req + 1, FREQ_QOS_MAX,
@@ -1674,7 +1674,7 @@ static int mtk_svs_hw_init(struct mtk_thermal *mt)
 		if (ret < 0) {
 			dev_err(svs->dev, "Failed to add max-freq constraint (%d)\n", ret);
 			freq_qos_remove_request(req);
-			goto remove_max_req;
+			goto remove_min_req;
 		}
 
 		schedule_work(&svs->work);
@@ -1682,7 +1682,7 @@ static int mtk_svs_hw_init(struct mtk_thermal *mt)
 		if (timeout == 0) {
 			dev_err(svs->dev, "SVS vboot init timeout.\n");
 			ret = -EINVAL;
-			break;
+			goto remove_max_req;
 		}
 
 		reinit_completion(&svs->init_done);
@@ -1695,16 +1695,16 @@ static int mtk_svs_hw_init(struct mtk_thermal *mt)
 		    uvolt_to_config(svs_bank_cfgs[i].vboot_uV)) {
 			dev_err(svs->dev, "Vboot value mismatch!\n");
 			ret = -EINVAL;
-			break;
+			goto remove_max_req;
 		}
 
 		/* Configure regulator to PWM mode */
 		ret = regulator_set_mode(svs->reg, REGULATOR_MODE_FAST);
 		if (ret) {
 			dev_err(svs->dev,
-				"Failed to set regulator in PWM mode\n");
+				"Failed to set regulator in PWM mode: %d\n", ret);
 			ret = -EINVAL;
-			break;
+			goto remove_max_req;
 		}
 
 		mtk_thermal_get_bank(&mt->banks[i]);
@@ -1717,13 +1717,13 @@ static int mtk_svs_hw_init(struct mtk_thermal *mt)
 		if (timeout == 0) {
 			dev_err(svs->dev, "SVS initialization timeout.\n");
 			ret = -EINVAL;
-			break;
 		}
 
 remove_max_req:
 		freq_qos_remove_request(req + 1);
 remove_min_req:
 		freq_qos_remove_request(req);
+err:
 		cpufreq_cpu_put(policy);
 		cpufreq_update_policy(svs->cpu_dev_id);
 

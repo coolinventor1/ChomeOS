@@ -7,12 +7,15 @@
 #include <drm/mediatek_drm.h>
 
 #include <drm/drm.h>
+#include <drm/drm_crtc.h>
 #include <drm/drm_device.h>
 #include <drm/drm_drv.h>
 #include <drm/drm_gem.h>
 #include <drm/drm_gem_cma_helper.h>
 #include <drm/drm_prime.h>
 
+#include "mtk_drm_crtc.h"
+#include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_drv.h"
 #include "mtk_drm_gem.h"
 
@@ -87,9 +90,8 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 	if (alloc_kmap)
 		mtk_gem->kvaddr = mtk_gem->cookie;
 
-	DRM_DEBUG_DRIVER("cookie = %p dma_addr = %pad size = %zu\n",
-			 mtk_gem->cookie, &mtk_gem->dma_addr,
-			 size);
+	pr_info("[%s %d]cookie = %p, dma_addr = 0x%lx, size = %zu\n",
+		__func__, __LINE__, mtk_gem->cookie, &mtk_gem->dma_addr, size);
 
 	return mtk_gem;
 
@@ -103,6 +105,31 @@ void mtk_drm_gem_free_object(struct drm_gem_object *obj)
 {
 	struct mtk_drm_gem_obj *mtk_gem = to_mtk_gem_obj(obj);
 	struct mtk_drm_private *priv = obj->dev->dev_private;
+	struct drm_crtc *crtc;
+
+	drm_for_each_crtc(crtc, priv->drm) {
+		int i = 0;
+		struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+
+		if (!comp || (comp->dev != priv->dma_dev))
+			continue;
+
+		for (i = 0; i < mtk_crtc->layer_nr; i++) {
+			struct mtk_plane_state *plane_state;
+
+			plane_state = to_mtk_plane_state(mtk_crtc->planes[i].state);
+			if (plane_state->pending.addr == mtk_gem->dma_addr) {
+				plane_state->pending.enable = false;
+				pr_info("[%s %d]: force layer off(0x%lx)\n",
+					__func__, __LINE__, plane_state->pending.addr);
+				comp->funcs->layer_config(comp->dev, i, plane_state, NULL);
+			}
+		}
+	}
+
+	dev_info(priv->dma_dev, "[%s %d]: cookie = %p, dma_addr = 0x%lx, size = %zu\n",
+			__func__, __LINE__, mtk_gem->cookie, mtk_gem->dma_addr, obj->size);
 
 	if (mtk_gem->sg)
 		drm_prime_gem_destroy(obj, mtk_gem->sg);

@@ -459,7 +459,8 @@ void ipu_psys_kcmd_complete(struct ipu_psys_ppg *kppg,
 	kcmd->state = KCMD_STATE_PPG_COMPLETE;
 	isp_instance_event_trigger_signals(psys->isp_entity,
 					   kcmd->isp_instance,
-					   psys->isp_event);
+					   psys->isp_event,
+					   error);
 }
 
 /*

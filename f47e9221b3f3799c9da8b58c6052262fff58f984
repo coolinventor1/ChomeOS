@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02301ad5_893dadd8",
+        "filename": "drivers/misc/mei/pxp/mei_pxp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-09-05T20:25:39Z",
+      "side": 1,
+      "message": "If `mei_cldev_disable()` fails, what error code will the `mei_pxp_receive_message` function return?",
+      "revId": "f47e9221b3f3799c9da8b58c6052262fff58f984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

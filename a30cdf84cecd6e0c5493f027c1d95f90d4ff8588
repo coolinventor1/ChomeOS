@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd96e5a8_07099f1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1540821
+      },
+      "writtenOn": "2023-09-05T20:47:33Z",
+      "side": 1,
+      "message": "Ok, no worries that the patches were changed, just that my earlier SoB (with previous email) should have been saved, and your SoB added when you sent them on (as you were in the chain of distribution).  Apologies for not noticing this earlier.",
+      "parentUuid": "9d383ed8_515774cd",
+      "revId": "a30cdf84cecd6e0c5493f027c1d95f90d4ff8588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7bf1492c_3022a68d",
         "filename": "drivers/dma-buf/dma-heap.c",
         "patchSetId": 1

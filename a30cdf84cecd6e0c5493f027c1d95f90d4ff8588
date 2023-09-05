@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d383ed8_515774cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1584967
+      },
+      "writtenOn": "2023-09-05T20:35:25Z",
+      "side": 1,
+      "message": "These patches are ones I rebased and combined from multiple ANDROID patches (described [here](https://b.corp.google.com/issues/261949414#comment11)). I also updated your email in the process, since it changed from the last posting upstream. (These are the ones I emailed you last week.)\n\nYong [knows he needs to add his SoB](https://b.corp.google.com/issues/261949414#comment12), but I think these are uploaded here so we can look at the full series before it gets sent to the mailing list next week.",
+      "parentUuid": "c9fb0bc9_2e25bf60",
+      "revId": "a30cdf84cecd6e0c5493f027c1d95f90d4ff8588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7bf1492c_3022a68d",
         "filename": "drivers/dma-buf/dma-heap.c",
         "patchSetId": 1

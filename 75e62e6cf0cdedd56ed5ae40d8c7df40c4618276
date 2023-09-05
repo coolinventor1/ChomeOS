@@ -22,6 +22,30 @@
       },
       "revId": "75e62e6cf0cdedd56ed5ae40d8c7df40c4618276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb51bf8_3361f6e6",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-09-05T18:58:18Z",
+      "side": 1,
+      "message": "Sorry about this, it was a backport error. Did not catch this at testing because I did not enable guest config in 6.1. Fixed this now. Please let me know.",
+      "parentUuid": "fb696793_85bf71f2",
+      "range": {
+        "startLine": 168,
+        "startChar": 58,
+        "endLine": 168,
+        "endChar": 66
+      },
+      "revId": "75e62e6cf0cdedd56ed5ae40d8c7df40c4618276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

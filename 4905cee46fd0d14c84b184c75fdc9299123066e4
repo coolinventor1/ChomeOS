@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9154f345_11e8f68a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-09-05T20:12:24Z",
+      "side": 1,
+      "message": "I have added additional information to the commit message. This was a suggestion from Intel mei driver team as the suspicion is that doing a send and not following it with a recv due to kmalloc failure leaves the channel in a bad state. This idea was discussed over a meeting with Intel PXP and MEI driver. I will ask Intel to add more information on the bug.",
+      "parentUuid": "c3ff8ca9_d6f898f9",
+      "range": {
+        "startLine": 11,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 9
+      },
+      "revId": "4905cee46fd0d14c84b184c75fdc9299123066e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f2bd60f4_12cc45b3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3

@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9fb0bc9_2e25bf60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1540821
+      },
+      "writtenOn": "2023-09-05T19:49:08Z",
+      "side": 1,
+      "message": "I don\u0027t think I\u0027ve sent out this patch from that email address? \n\nAdditionally, this looks like it has been slightly modified from the ANDROID patch:\nhttps://android.googlesource.com/kernel/common/+/c700bdd2233e000f089ce54556f987acfc391c7b\n\nSo it needs to have annotations of the change and a separate Signed-off-by: from the submitter. \n\nAlways good to review the DCO details here:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/process/submitting-patches.rst#n396",
+      "revId": "a30cdf84cecd6e0c5493f027c1d95f90d4ff8588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7bf1492c_3022a68d",
         "filename": "drivers/dma-buf/dma-heap.c",
         "patchSetId": 1

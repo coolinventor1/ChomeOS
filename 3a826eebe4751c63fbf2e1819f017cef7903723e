@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff9a9f5_3d874b45",
+        "filename": "drivers/platform/x86/amd-pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-09-05T19:58:35Z",
+      "side": 1,
+      "message": "The `dev_err()` changes should be reverted so the value of `rc` is output when there is an error.",
+      "revId": "3a826eebe4751c63fbf2e1819f017cef7903723e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

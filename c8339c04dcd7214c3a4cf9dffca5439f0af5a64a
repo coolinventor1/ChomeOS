@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be35ff1_d428e2b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-09-05T21:23:42Z",
+      "side": 1,
+      "message": "Fails to compile. We really don\u0027t need this. `# CONFIG_DRM_AST is not set` for all our configs.",
+      "revId": "c8339c04dcd7214c3a4cf9dffca5439f0af5a64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

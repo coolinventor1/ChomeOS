@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59692bdd_c18db52b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1540821
+      },
+      "writtenOn": "2023-09-05T19:41:50Z",
+      "side": 1,
+      "message": "So, this patch is modified from the ANDROID version:\nhttps://android.googlesource.com/kernel/common/+/8e1ec97355ef9927e82ec18c98312bdcd80bf289\n\nWhich isn\u0027t an issue in of itself, but it doesn\u0027t include annotations and a Signed-off-by: the person who modified the patch. \n\nIt might be good to get this fixed (and carefully review others in the series) up as it seems the standard patch handling process isn\u0027t being followed.",
+      "revId": "4bcbfae3f0d42943fa3175d73998a5b532367f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

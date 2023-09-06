@@ -34,6 +34,24 @@
       "parentUuid": "197a4a8e_e11e3fc9",
       "revId": "96399b190e22a54b50f093d8ccac1a7856047895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86a7922_f37c8214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-09-06T05:44:49Z",
+      "side": 1,
+      "message": "Backport is still needed because in the original patch, the `hci_connect_cancel_sync` has 3 arguments but we only has 2.",
+      "parentUuid": "f1ea9175_32efbb32",
+      "revId": "96399b190e22a54b50f093d8ccac1a7856047895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

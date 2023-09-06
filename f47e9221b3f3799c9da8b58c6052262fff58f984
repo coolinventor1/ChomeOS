@@ -70,6 +70,24 @@
       "parentUuid": "d174e938_88dcbc5e",
       "revId": "f47e9221b3f3799c9da8b58c6052262fff58f984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be82927_2e8d1ae7",
+        "filename": "drivers/misc/mei/pxp/mei_pxp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-09-06T16:15:58Z",
+      "side": 1,
+      "message": "Thanks for investigating! I am not convinced that we have considered every entry and error path, when disabling / deallocating / disconnecting a channel from underneath a running driver.\n\nLooking at the associated bug, this CL appears to be a \"hack\" by Intel, just \"something to try\". I am really not convinced it is wise to push this into our codebase.\n\nCan we perhaps ask Intel\u0027s MEI team to create a less hacky patch instead, or at least vet what we have? How long would it take for Intel to create a \"proper\" patch, tested with widevine, that they have good confidence in?\n\nI notice that this only happens under heavy memory pressure. Can we perhaps address the root cause of the memory pressure first, so the heat is off? How far along are we with that? That way, we can land a properly vetted fix for this issue.",
+      "parentUuid": "57fb0ddd_943927f3",
+      "revId": "f47e9221b3f3799c9da8b58c6052262fff58f984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

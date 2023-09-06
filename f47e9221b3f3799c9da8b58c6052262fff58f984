@@ -52,6 +52,24 @@
       "parentUuid": "7173ebec_136c92ee",
       "revId": "f47e9221b3f3799c9da8b58c6052262fff58f984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57fb0ddd_943927f3",
+        "filename": "drivers/misc/mei/pxp/mei_pxp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-09-06T15:44:53Z",
+      "side": 1,
+      "message": "Yes. This is a temporary fix so that the kernel doesn\u0027t crash when we run into this issue.\nAny attempt to do a send or receive on a channel that is already disabled will fail due to checks -\nhttps://source.corp.google.com/h/chromium/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/drivers/misc/mei/bus.c;l\u003d53?q\u003dmei_cldev_send_vtag\u0026ss\u003dh%2Fchromium%2Fchromiumos%2Fcodesearch%2F%2B%2Frefs%2Fheads%2Fmain:src%2Fthird_party%2Fkernel%2Fv5.15%2F",
+      "parentUuid": "d174e938_88dcbc5e",
+      "revId": "f47e9221b3f3799c9da8b58c6052262fff58f984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

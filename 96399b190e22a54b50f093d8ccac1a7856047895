@@ -52,6 +52,24 @@
       "parentUuid": "f1ea9175_32efbb32",
       "revId": "96399b190e22a54b50f093d8ccac1a7856047895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3b53fe_8933f94f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-09-06T06:13:59Z",
+      "side": 1,
+      "message": "The `hci_connect_cancel_sync` is not part of the change so I think UPSTREAM is fine. But this is some kind of grey area because probably plain CP will end up in conflict, so BACKPORT is acceptable as well.",
+      "parentUuid": "a86a7922_f37c8214",
+      "revId": "96399b190e22a54b50f093d8ccac1a7856047895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

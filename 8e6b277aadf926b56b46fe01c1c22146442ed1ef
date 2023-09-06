@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a079522_ebe3e882",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5357,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-09-06T03:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f317803b_7b6c2de1",
+      "range": {
+        "startLine": 5349,
+        "startChar": 0,
+        "endLine": 5357,
+        "endChar": 13
+      },
+      "revId": "8e6b277aadf926b56b46fe01c1c22146442ed1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bba97681_904435fc",
@@ -72,6 +96,30 @@
       "writtenOn": "2023-08-29T10:07:30Z",
       "side": 1,
       "message": "This as well is changed to break",
+      "range": {
+        "startLine": 5359,
+        "startChar": 2,
+        "endLine": 5359,
+        "endChar": 50
+      },
+      "revId": "8e6b277aadf926b56b46fe01c1c22146442ed1ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b253c6_09bc9ba3",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5359,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-09-06T03:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bba97681_904435fc",
       "range": {
         "startLine": 5359,
         "startChar": 2,

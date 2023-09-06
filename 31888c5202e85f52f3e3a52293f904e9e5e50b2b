@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68eef29d_319203ac",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-06T09:32:48Z",
+      "side": 1,
+      "message": "Please transfer the definitions from mtk-socinfo.h to this file, as that header and its definitions are used only here.",
+      "revId": "31888c5202e85f52f3e3a52293f904e9e5e50b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12850d57_51fdfeef",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-06T09:32:48Z",
+      "side": 1,
+      "message": "Either print the error here, or print it in _probe(), not both as that\u0027s redundant.",
+      "revId": "31888c5202e85f52f3e3a52293f904e9e5e50b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b2e7370_9d143b8c",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-06T09:32:48Z",
+      "side": 1,
+      "message": "Retrieve the two nvmem cells unconditionally and before the `for` loop and then you don\u0027t even need to check for CELL_NOT_USED: if socinfo-data2 was not declared in devicetree, there is no second cell to check - otherwise, there will never be a match with CELL_NOT_USED anyway.\n\n```\nu32 *efuse_buf0, *efuse_buf1;\ncell \u003d nvmem_cell_get(...data1)\nif (IS_ERR_OR_NULL(cell))\nreturn dev_err_probe() \u003c--- at least one cell required, error out here.\nefuse_buf0 \u003d read cell\n\ncell \u003d nvmem_cell_get(...data2)\nif (!IS_ERR_OR_NULL(cell))\nefuse_buf1 \u003d read cell\n\n\nfor (.....) {\n\tif (efuse_buf0 \u003d\u003d socinfo_data_table[i].cell_data1 \u0026\u0026 efuse_buf1 \u003d\u003d socinfo_data_table[i].cell_data2) {\n\t\tmtk_socinfop-\u003esocinfo_data \u003d \u0026(.....)\n\t\tmatch_socinfo_index \u003d i;\n\t\tbreak;\n\t}\n}\n\nif (efuse_buf1)\n\tkfree(efuse_buf1);\nif (efuse_buf0)\n\tkfree(efuse_buf0);\n\nreturn match_socinfo_index \u003e\u003d 0 ? match_socinfo_index : -ENOENT;\n```",
+      "revId": "31888c5202e85f52f3e3a52293f904e9e5e50b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657edd42_34b549d8",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-06T09:32:48Z",
+      "side": 1,
+      "message": "Missing `/* sentinel */`\n\nAlways end of_device_id with `{ /* sentinel */ }` please.\n\nAlso, you missed a space... `,socinfo\" },`",
+      "revId": "31888c5202e85f52f3e3a52293f904e9e5e50b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb9c3db_dbf4aee6",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-06T09:32:48Z",
+      "side": 1,
+      "message": "dev_err_probe",
+      "revId": "31888c5202e85f52f3e3a52293f904e9e5e50b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

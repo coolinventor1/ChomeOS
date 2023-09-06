@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21cd3c4c_6a907f75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-09-06T17:02:00Z",
+      "side": 1,
+      "message": "No two questions about whether this is a hack or not.. This is indeed a hack. Suggested by Intel\u0027s mei engineer as a short term resolution for the P0 issue while they work on a proper fix to post upstream. On when the long term fix will happen, I have posted some details on the bug. On the memory pressure issue, there is a separate bug tracking that.. memory pressure or not, PXP should not crash due to a lockdep issue as it is happening now.\nSure. Let us discuss the alternatives.",
+      "parentUuid": "3695e375_7414d5a9",
+      "revId": "f47e9221b3f3799c9da8b58c6052262fff58f984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02301ad5_893dadd8",
         "filename": "drivers/misc/mei/pxp/mei_pxp.c",
         "patchSetId": 4

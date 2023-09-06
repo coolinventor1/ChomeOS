@@ -34,6 +34,24 @@
       "parentUuid": "02301ad5_893dadd8",
       "revId": "f47e9221b3f3799c9da8b58c6052262fff58f984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d174e938_88dcbc5e",
+        "filename": "drivers/misc/mei/pxp/mei_pxp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-09-06T02:15:01Z",
+      "side": 1,
+      "message": "This patch is fine as a proof-of-concept, but I\u0027m concerned about a possible use-after-free in an error path. Imagine `mei_cldev_recv_vtag` fails with `-ENOMEM`, `mei_cldev_disable` succeeds, but `mei_cldev_enable` FAILS. What happens? `mei_pxp_receive_message` returns the error, and the driver retries somewhere in the future, except that due to the disable, some of the resources which the driver thinks it has, might have been deallocated from underneath its feet.\n\nNow I understand that this is a \"temporary\" fix, of a #cbx P0, yet I believe it would be much preferable to do either of:\n- show (through reasoning about the code) that a use-after-free is not possible; OR\n- try to identify which of the actions in disable / enable will reset the channel, then do that without de-allocating stuff.",
+      "parentUuid": "7173ebec_136c92ee",
+      "revId": "f47e9221b3f3799c9da8b58c6052262fff58f984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

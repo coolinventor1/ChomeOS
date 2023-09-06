@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1ec1251_b307dbcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-09-06T17:59:51Z",
+      "side": 1,
+      "message": "To clarify, the __mei_cl_disconnect calls mei_cl_enqueue_ctrl_wr_cb with length 0, so it wont do the big kmalloc allocation. That was the allocation that fails in recv.",
+      "parentUuid": "44a5010e_63469e5e",
+      "revId": "f47e9221b3f3799c9da8b58c6052262fff58f984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4a11049_1e78b005",
         "filename": "drivers/misc/mei/pxp/mei_pxp.c",
         "patchSetId": 4

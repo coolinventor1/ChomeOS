@@ -16,6 +16,24 @@
       "message": "If `mei_cldev_disable()` fails, what error code will the `mei_pxp_receive_message` function return?",
       "revId": "f47e9221b3f3799c9da8b58c6052262fff58f984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7173ebec_136c92ee",
+        "filename": "drivers/misc/mei/pxp/mei_pxp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-09-06T00:18:13Z",
+      "side": 1,
+      "message": "We should return the error code returned from mei_cldev_recv_vtag as that is the real cause of the mei_pxp_receive_message failure.",
+      "parentUuid": "02301ad5_893dadd8",
+      "revId": "f47e9221b3f3799c9da8b58c6052262fff58f984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

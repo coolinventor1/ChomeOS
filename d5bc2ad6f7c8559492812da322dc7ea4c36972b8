@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a3abde_6a72b5b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 124
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-09-06T07:28:55Z",
+      "side": 1,
+      "message": "Add camsys squash (ToT#54): CL:4844903",
+      "revId": "d5bc2ad6f7c8559492812da322dc7ea4c36972b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

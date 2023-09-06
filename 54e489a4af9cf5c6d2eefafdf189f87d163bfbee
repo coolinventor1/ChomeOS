@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0826417b_403fd6ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 126
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-09-06T10:22:51Z",
+      "side": 1,
+      "message": "rebase ToT onto 8c7e43b6fee FIXUP: FROMLIST: media: uvcvideo: Fix power line control for a Chicony camera",
+      "revId": "54e489a4af9cf5c6d2eefafdf189f87d163bfbee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

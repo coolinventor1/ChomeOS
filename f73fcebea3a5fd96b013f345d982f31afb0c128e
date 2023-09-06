@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ff3e99_f68c9246",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-09-06T05:07:51Z",
+      "side": 1,
+      "message": "Discussed with Fei over the chat. Forklifting AV1 series is not needed as AV1 HW decode is not supported on Corsola.",
+      "revId": "f73fcebea3a5fd96b013f345d982f31afb0c128e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -588,13 +588,13 @@ static void cmdq_cb_timeout_worker(struct work_struct *work)
 	// struct img_ipi_param ipi_param;
 	struct swfrm_info_t *frm_info = NULL;
 	struct gce_timeout_work *swork = NULL;
-	struct img_sw_buffer swbuf_data;
+	struct img_sw_buffer swbuf_data = {0};
 
 	swork = container_of(work, struct gce_timeout_work, work);
 	pipe = (struct mtk_imgsys_pipe *)swork->pipe;
 	if (!pipe->streaming) {
 		pr_info("%s pipe already streamoff\n", __func__);
-		goto release_work;
+		goto release_req;
 	}
 
 	if (!req) {
@@ -637,10 +637,11 @@ static void cmdq_cb_timeout_worker(struct work_struct *work)
 		}
 		wake_up_interruptible(&frm_info_waitq);
 	}
+release_req:
+	media_request_put(&req->req);
 
 release_work:
 	mtk_hcp_put_gce_buffer(req->imgsys_pipe->imgsys_dev->scp_pdev);
-	media_request_put(&req->req);
 	/*vfree(swork);*/
 	pr_debug("%s leave\n", __func__);
 }
@@ -1584,6 +1585,8 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 			mutex_lock(&(reqfd_cbinfo_list.mymutex));
 			cb_info = vmalloc(
 				sizeof(vlist_type(struct reqfd_cbinfo_t)));
+			if (!cb_info)
+				return;
 			INIT_LIST_HEAD(vlist_link(cb_info, struct reqfd_cbinfo_t));
 			cb_info->req_fd = swfrm_info->request_fd;
 			cb_info->exp_cnt = swfrm_info->exp_totalcb_cnt;
@@ -1937,8 +1940,12 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 	if (IS_ERR_OR_NULL(dvfs_info->reg))
 		dev_dbg(dvfs_info->dev,
 			"%s: [ERROR] reg is err or null\n", __func__);
-	else
+	else {
 		ret = regulator_enable(dvfs_info->reg);
+		if (ret)
+			dev_info(imgsys_dev->dev, "%s: regulater_enable failed\n", __func__);
+
+	}
 
 	pm_runtime_get_sync(imgsys_dev->dev);
 	/*set default value for hw module*/
@@ -2065,7 +2072,7 @@ static void mtk_imgsys_hw_disconnect(struct mtk_imgsys_dev *imgsys_dev)
 
 	scp_ipi_unregister(imgsys_dev->scp_pdev, SCP_IPI_DIP);
 #else
-	struct img_init_info info;
+	struct img_init_info info = {0};
 	u32 user_cnt = 0;
 
 	ret = imgsys_send(imgsys_dev->scp_pdev, HCP_IMGSYS_DEINIT_ID,

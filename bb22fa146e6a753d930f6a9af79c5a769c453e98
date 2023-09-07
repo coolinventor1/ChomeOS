@@ -16,6 +16,23 @@
       "message": "thank you for preparing this. I\u0027ll revisit EOW. Ping me if I haven\u0027t +2 by Sep 8",
       "revId": "bb22fa146e6a753d930f6a9af79c5a769c453e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3641cf_da47e08d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-09-07T18:10:06Z",
+      "side": 1,
+      "message": "Waiting for rest of the team to start using ES2.\nDropping ES1 support by Tuesday, Sep 12.",
+      "revId": "bb22fa146e6a753d930f6a9af79c5a769c453e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

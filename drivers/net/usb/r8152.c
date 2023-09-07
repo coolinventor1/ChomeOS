@@ -1196,25 +1196,48 @@ static unsigned int agg_buf_sz = 16384;
 
 #define RTL_LIMITED_TSO_SIZE	(size_to_mtu(agg_buf_sz) - sizeof(struct tx_desc))
 
+/* If we get a failure other than -ENODEV when trying to read or write
+ * registers then we'll retry a bit. Failures reading registers shouldn't
+ * be common and this adds robustness since error handling of failed register
+ * reads and writes isn't the most robust.
+ */
+#define REGISTER_ACCESS_TRIES	10
+
 static
 int get_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 {
 	int ret;
 	void *tmp;
+	int i;
 
 	tmp = kmalloc(size, GFP_KERNEL);
 	if (!tmp)
 		return -ENOMEM;
 
-	ret = usb_control_msg(tp->udev, tp->pipe_ctrl_in,
-			      RTL8152_REQ_GET_REGS, RTL8152_REQT_READ,
-			      value, index, tmp, size, 500);
+	for (i = 0; i < REGISTER_ACCESS_TRIES; i++) {
+		ret = usb_control_msg(tp->udev, tp->pipe_ctrl_in,
+				      RTL8152_REQ_GET_REGS, RTL8152_REQT_READ,
+				      value, index, tmp, size, 500);
+		if (ret >= 0 || tp->udev->state == USB_STATE_NOTATTACHED)
+			break;
+	}
+
 	if (ret < 0)
 		memset(data, 0xff, size);
 	else
 		memcpy(data, tmp, size);
 
 	kfree(tmp);
+
+	if (ret < 0 && tp->udev->state != USB_STATE_NOTATTACHED) {
+		netif_err(tp, probe, tp->netdev,
+			  "Failed to read %d bytes at %#06x/%#06x (%d)\n",
+			  size, value, index, ret);
+	} else if (ret >= 0 && i != 0) {
+		netif_warn(tp, probe, tp->netdev,
+			   "Read %d bytes at %#06x/%#06x after %d tries\n",
+			   size, value, index, i + 1);
+	}
 
 	return ret;
 }
@@ -1224,16 +1247,31 @@ int set_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 {
 	int ret;
 	void *tmp;
+	int i;
 
 	tmp = kmemdup(data, size, GFP_KERNEL);
 	if (!tmp)
 		return -ENOMEM;
 
-	ret = usb_control_msg(tp->udev, tp->pipe_ctrl_out,
-			      RTL8152_REQ_SET_REGS, RTL8152_REQT_WRITE,
-			      value, index, tmp, size, 500);
+	for (i = 0; i < REGISTER_ACCESS_TRIES; i++) {
+		ret = usb_control_msg(tp->udev, tp->pipe_ctrl_out,
+				      RTL8152_REQ_SET_REGS, RTL8152_REQT_WRITE,
+				      value, index, tmp, size, 500);
+		if (ret >= 0 || tp->udev->state == USB_STATE_NOTATTACHED)
+			break;
+	}
 
 	kfree(tmp);
+
+	if (ret < 0 && tp->udev->state != USB_STATE_NOTATTACHED) {
+		netif_err(tp, probe, tp->netdev,
+			  "Failed to write %d bytes at %#06x/%#06x (%d)\n",
+			  size, value, index, ret);
+	} else if (ret >= 0 && i != 0) {
+		netif_warn(tp, probe, tp->netdev,
+			   "Wrote %d bytes at %#06x/%#06x after %d tries\n",
+			   size, value, index, i + 1);
+	}
 
 	return ret;
 }

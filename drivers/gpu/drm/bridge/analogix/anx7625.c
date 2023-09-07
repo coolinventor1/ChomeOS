@@ -189,6 +189,56 @@ static int anx7625_write_and_or(struct anx7625_data *ctx,
 				 offset, (val & and_mask) | (or_mask));
 }
 
+static void anx7625_test_reg(struct anx7625_data *ctx, struct i2c_client *client,
+			     u8 offset, u8 val)
+{
+	int reg, reg2;
+
+	reg = anx7625_reg_read(ctx, client, offset);
+	if (reg < 0)
+		return;
+
+	anx7625_reg_write(ctx, client, offset, val);
+	reg2 = anx7625_reg_read(ctx, client, offset);
+	pr_notice("Reg %02x before write value: %02x, write, read back value: %02x\n",
+		  offset, reg, reg2);
+}
+
+static void anx7625_dump_reg(struct anx7625_data *ctx, struct i2c_client *client, int id)
+{
+	int i = 0;
+	u8 ident[FLASH_BUF_LEN];
+
+	pr_notice("- ANX7625 REG DUMP FOR %02x -\n", id);
+	for (i = 0; i < 256; i+=0x20) {
+		anx7625_reg_block_read(ctx, client, i, FLASH_BUF_LEN, ident);
+		pr_notice("%02x - %02x : ", i, i+FLASH_BUF_LEN-1);
+		pr_notice("%02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x\n",
+			  ident[0], ident[1], ident[2], ident[3],
+			  ident[4], ident[5], ident[6], ident[7],
+			  ident[8], ident[9], ident[10], ident[11],
+			  ident[12], ident[13], ident[14], ident[15],
+			  ident[16], ident[17], ident[18], ident[19],
+			  ident[20], ident[21], ident[22], ident[23],
+			  ident[24], ident[25], ident[26], ident[27],
+			  ident[28], ident[29], ident[30], ident[31]);
+	}
+	pr_notice("- ANX7625 REG DUMP FOR %02x done -\n\n", id);
+}
+
+static void anx7625_dump_all_reg(struct anx7625_data *ctx)
+{
+	pr_notice("- ANX7625 REG DUMP all register -\n");
+	anx7625_dump_reg(ctx, ctx->i2c.tx_p0_client, TX_P0_ADDR);
+	anx7625_dump_reg(ctx, ctx->i2c.tx_p1_client, TX_P1_ADDR);
+	anx7625_dump_reg(ctx, ctx->i2c.tx_p2_client, TX_P2_ADDR);
+	anx7625_dump_reg(ctx, ctx->i2c.rx_p0_client, RX_P0_ADDR);
+	anx7625_dump_reg(ctx, ctx->i2c.rx_p1_client, RX_P1_ADDR);
+	anx7625_dump_reg(ctx, ctx->i2c.rx_p2_client, RX_P2_ADDR);
+	anx7625_dump_reg(ctx, ctx->i2c.tcpc_client, TCPC_INTERFACE_ADDR);
+	pr_notice("- ANX7625 REG DUMP all register finish -\n");
+}
+
 static int anx7625_config_bit_matrix(struct anx7625_data *ctx)
 {
 	int i, ret;
@@ -300,6 +350,7 @@ static int anx7625_aux_trans(struct anx7625_data *ctx, u8 op, u32 address,
 		dev_err(dev, "read dpcd register failed\n");
 		return -EIO;
 	}
+	pr_notice("- %s aux finish-\n", __func__);
 
 	return len;
 }
@@ -474,6 +525,10 @@ static int anx7625_set_k_value(struct anx7625_data *ctx)
 		return anx7625_reg_write(ctx, ctx->i2c.rx_p1_client,
 					 MIPI_DIGITAL_ADJ_1, 0x3B);
 
+	anx7625_test_reg(ctx, ctx->i2c.rx_p1_client, MIPI_DIGITAL_ADJ_1, 0x3B);
+	anx7625_test_reg(ctx, ctx->i2c.rx_p1_client, MIPI_DIGITAL_ADJ_1, 0x3C);
+	anx7625_test_reg(ctx, ctx->i2c.rx_p1_client, MIPI_DIGITAL_ADJ_1, 0x3A);
+
 	return anx7625_reg_write(ctx, ctx->i2c.rx_p1_client,
 				 MIPI_DIGITAL_ADJ_1, 0x3D);
 }
@@ -643,6 +698,7 @@ static int anx7625_api_dsi_config(struct anx7625_data *ctx)
 	ret |= anx7625_write_or(ctx, ctx->i2c.rx_p1_client, MIPI_DIGITAL_PLL_6,
 				MIPI_M_NUM_READY | MIPI_N_NUM_READY);
 
+	anx7625_test_reg(ctx, ctx->i2c.rx_p1_client, MIPI_VIDEO_STABLE_CNT, 0x02);
 	/* Configure integer stable register */
 	ret |= anx7625_reg_write(ctx, ctx->i2c.rx_p1_client,
 				 MIPI_VIDEO_STABLE_CNT, 0x02);
@@ -926,20 +982,24 @@ static void anx7625_dp_start(struct anx7625_data *ctx)
 {
 	int ret;
 	struct device *dev = &ctx->client->dev;
-	u8 data;
+	//u8 data;
 
 	if (!ctx->display_timing_valid) {
 		DRM_DEV_ERROR(dev, "mipi not set display timing yet.\n");
 		return;
 	}
 
+	pr_notice("- %s start -\n", __func__);
 	dev_dbg(dev, "set downstream sink into normal\n");
 	/* Downstream sink enter into normal mode */
-	data = 1;
-	ret = anx7625_aux_trans(ctx, DP_AUX_NATIVE_WRITE, 0x000600, 1, &data);
-	if (ret < 0)
-		dev_err(dev, "IO error : set sink into normal mode fail\n");
+	//data = 1;
+	//ret = anx7625_aux_trans(ctx, DP_AUX_NATIVE_WRITE, 0x000600, 1, &data);
+	//if (ret < 0)
+	//	dev_err(dev, "IO error : set sink into normal mode fail\n");
 
+	anx7625_test_reg(ctx, ctx->i2c.rx_p1_client, 0xee, 0x9f);
+	anx7625_test_reg(ctx, ctx->i2c.rx_p1_client, 0xee, 0x9f);
+	anx7625_test_reg(ctx, ctx->i2c.rx_p1_client, 0xee, 0x9f);
 	/* Disable HDCP */
 	anx7625_write_and(ctx, ctx->i2c.rx_p1_client, 0xee, 0x9f);
 
@@ -950,6 +1010,8 @@ static void anx7625_dp_start(struct anx7625_data *ctx)
 
 	if (ret < 0)
 		DRM_DEV_ERROR(dev, "MIPI phy setup error.\n");
+
+	anx7625_dump_all_reg(ctx);
 
 	ctx->hdcp_cp = DRM_MODE_CONTENT_PROTECTION_UNDESIRED;
 
@@ -1266,6 +1328,7 @@ static void anx7625_power_on(struct anx7625_data *ctx)
 	usleep_range(10000, 11000);
 
 	DRM_DEV_DEBUG_DRIVER(dev, "power on !\n");
+	pr_notice("- %s power on -\n", __func__);
 	return;
 reg_err:
 	for (--i; i >= 0; i--)
@@ -1293,6 +1356,7 @@ static void anx7625_power_standby(struct anx7625_data *ctx)
 		DRM_DEV_DEBUG_DRIVER(dev, "cannot disable supplies %d\n", ret);
 
 	DRM_DEV_DEBUG_DRIVER(dev, "power down\n");
+	pr_notice("- %s power down -\n", __func__);
 }
 
 /* Basic configurations of ANX7625 */
@@ -1443,6 +1507,7 @@ static int anx7625_read_hpd_status_p0(struct anx7625_data *ctx)
 {
 	int ret;
 
+	anx7625_test_reg(ctx, ctx->i2c.tx_p2_client, HPD_DET_TIMER_BIT0_7, HPD_TIME & 0xFF);
 	/* Set irq detect window to 2ms */
 	ret = anx7625_reg_write(ctx, ctx->i2c.tx_p2_client,
 				HPD_DET_TIMER_BIT0_7, HPD_TIME & 0xFF);
@@ -1735,6 +1800,7 @@ static ssize_t anx7625_aux_transfer(struct drm_dp_aux *aux,
 	u8 request = msg->request & ~DP_AUX_I2C_MOT;
 	int ret = 0;
 
+	pr_notice("- %s address:0x%08x, op(%02x), len(%02x)-\n", __func__, msg->address, request, msg->size);
 	pm_runtime_get_sync(dev);
 	msg->reply = 0;
 	switch (request) {
@@ -1762,6 +1828,7 @@ static struct edid *anx7625_get_edid(struct anx7625_data *ctx)
 	int edid_num;
 	u8 *edid;
 
+	pr_notice("- %s get edid-\n", __func__);
 	edid = kmalloc(FOUR_BLOCK_SIZE, GFP_KERNEL);
 	if (!edid) {
 		DRM_DEV_ERROR(dev, "Fail to allocate buffer\n");
@@ -1786,6 +1853,7 @@ static struct edid *anx7625_get_edid(struct anx7625_data *ctx)
 	}
 
 	p_edid->edid_block_num = edid_num;
+	pr_notice("- %s edid read success, block num %d-\n", __func__, edid_num);
 
 	memcpy(edid, ctx->slimport_edid_p.edid_raw_data, FOUR_BLOCK_SIZE);
 	return (struct edid *)edid;

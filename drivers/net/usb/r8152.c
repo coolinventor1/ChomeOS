@@ -949,6 +949,8 @@ struct r8152 {
 	u8 version;
 	u8 duplex;
 	u8 autoneg;
+
+	bool reg_access_fail;
 };
 
 /**
@@ -1210,6 +1212,9 @@ int get_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 	void *tmp;
 	int i;
 
+	if (tp->reg_access_fail)
+		return -EIO;
+
 	tmp = kmalloc(size, GFP_KERNEL);
 	if (!tmp)
 		return -ENOMEM;
@@ -1230,6 +1235,7 @@ int get_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 	kfree(tmp);
 
 	if (ret < 0 && tp->udev->state != USB_STATE_NOTATTACHED) {
+		tp->reg_access_fail = true;
 		netif_err(tp, probe, tp->netdev,
 			  "Failed to read %d bytes at %#06x/%#06x (%d)\n",
 			  size, value, index, ret);
@@ -1249,6 +1255,9 @@ int set_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 	void *tmp;
 	int i;
 
+	if (tp->reg_access_fail)
+		return -EIO;
+
 	tmp = kmemdup(data, size, GFP_KERNEL);
 	if (!tmp)
 		return -ENOMEM;
@@ -1264,6 +1273,7 @@ int set_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 	kfree(tmp);
 
 	if (ret < 0 && tp->udev->state != USB_STATE_NOTATTACHED) {
+		tp->reg_access_fail = true;
 		netif_err(tp, probe, tp->netdev,
 			  "Failed to write %d bytes at %#06x/%#06x (%d)\n",
 			  size, value, index, ret);
@@ -8371,6 +8381,8 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 
 	if (!tp)
 		return 0;
+
+	tp->reg_access_fail = false;
 
 	/* reset the MAC address in case of policy change */
 	if (determine_ethernet_addr(tp, &sa) >= 0) {

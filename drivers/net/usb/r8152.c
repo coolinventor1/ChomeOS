@@ -949,6 +949,10 @@ struct r8152 {
 	u8 version;
 	u8 duplex;
 	u8 autoneg;
+
+	bool reg_access_fail;
+	bool in_pre_reset;
+	unsigned int reg_access_fail_count;
 };
 
 /**
@@ -1196,11 +1200,64 @@ static unsigned int agg_buf_sz = 16384;
 
 #define RTL_LIMITED_TSO_SIZE	(size_to_mtu(agg_buf_sz) - sizeof(struct tx_desc))
 
+/* If register access fails this many times then we'll stop trying to reset
+ * to fix the issue.
+ */
+#define REGISTER_ACCESS_MAX_RESETS	3
+
+static
+void r8152_check_reg_access_fail(struct r8152 *tp, const char *direction,
+				 u16 value, u16 index, u16 size, int ret)
+{
+	/* If no error or the USB device has been unplugged then we're all
+	 * good.
+	 */
+	if (ret >= 0 || tp->udev->state == USB_STATE_NOTATTACHED) {
+		tp->reg_access_fail_count = 0;
+		return;
+	}
+
+	/* Block all future register access until we reset. Much of the driver
+	 * does read-modify-write of registers without any error checking to
+	 * see if the read worked or if the read returned garbage. Allowing
+	 * future accesses might cause us to write modified garbage back to
+	 * the part and can hard wedge it, requiring a power cycle.
+	 */
+	tp->reg_access_fail = true;
+
+	netif_warn(tp, probe, tp->netdev,
+		   "Failed to %s %d bytes at %#06x/%#06x (%d)\n",
+		   direction, size, value, index, ret);
+
+	/* Failing to access registers in pre-reset is not surprising since we
+	 * wouldn't be resetting if things were behaving normally. The register
+	 * access we do in pre-reset isn't truly mandatory--we're just reusing
+	 * the disable() function and trying to be nice by powering the
+	 * adapter down before resetting it.
+	 *
+	 * If we're in pre-reset, we'll return right away and not try to queue
+	 * up yet another reset. We know the post-reset is already coming.
+	 */
+	if (tp->in_pre_reset)
+		return;
+
+	if (tp->reg_access_fail_count < REGISTER_ACCESS_MAX_RESETS)
+		usb_queue_reset_device(tp->intf);
+	else if (tp->reg_access_fail_count == REGISTER_ACCESS_MAX_RESETS)
+		netif_err(tp, probe, tp->netdev,
+			  "Tried to reset %d times; giving up.\n",
+			  REGISTER_ACCESS_MAX_RESETS);
+	tp->reg_access_fail_count++;
+}
+
 static
 int get_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 {
 	int ret;
 	void *tmp;
+
+	if (tp->reg_access_fail)
+		return -EIO;
 
 	tmp = kmalloc(size, GFP_KERNEL);
 	if (!tmp)
@@ -1216,6 +1273,8 @@ int get_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 
 	kfree(tmp);
 
+	r8152_check_reg_access_fail(tp, "read", value, index, size, ret);
+
 	return ret;
 }
 
@@ -1224,6 +1283,9 @@ int set_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 {
 	int ret;
 	void *tmp;
+
+	if (tp->reg_access_fail)
+		return -EIO;
 
 	tmp = kmemdup(data, size, GFP_KERNEL);
 	if (!tmp)
@@ -1234,6 +1296,8 @@ int set_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 			      value, index, tmp, size, USB_CTRL_SET_TIMEOUT);
 
 	kfree(tmp);
+
+	r8152_check_reg_access_fail(tp, "write", value, index, size, ret);
 
 	return ret;
 }
@@ -8318,7 +8382,9 @@ static int rtl8152_pre_reset(struct usb_interface *intf)
 	napi_disable(&tp->napi);
 	if (netif_carrier_ok(netdev)) {
 		mutex_lock(&tp->control);
+		tp->in_pre_reset = true;
 		tp->rtl_ops.disable(tp);
+		tp->in_pre_reset = false;
 		mutex_unlock(&tp->control);
 	}
 
@@ -8333,6 +8399,10 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 
 	if (!tp)
 		return 0;
+
+	mutex_lock(&tp->control);
+	tp->reg_access_fail = false;
+	mutex_unlock(&tp->control);
 
 	/* reset the MAC address in case of policy change */
 	if (determine_ethernet_addr(tp, &sa) >= 0) {

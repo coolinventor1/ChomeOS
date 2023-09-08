@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bb9b1b_ffd3c0e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-08T18:28:03Z",
+      "side": 1,
+      "message": "LGTM.\n\nDoesn\u0027t need another round of reviews now before you post it upstream.",
+      "revId": "e1b51403515381beea549d6168cc15d7badbd034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7108a32c_4c8cb08d",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-08T18:28:03Z",
+      "side": 1,
+      "message": "nit: Fill",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 8
+      },
+      "revId": "e1b51403515381beea549d6168cc15d7badbd034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae87c5e4_e2ca4e30",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-08T18:28:03Z",
+      "side": 1,
+      "message": "Can\u0027t you move this after filling msg[0] and msg[1]?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "e1b51403515381beea549d6168cc15d7badbd034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8c7809_c604aa26",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-08T18:28:03Z",
+      "side": 1,
+      "message": "nit: Fill",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 8
+      },
+      "revId": "e1b51403515381beea549d6168cc15d7badbd034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7629ec_480458f1",
+        "filename": "tools/isp/visp-test/main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-09-08T07:16:32Z",
+      "side": 1,
+      "message": "can we do `int output_size`?",
+      "range": {
+        "startLine": 389,
+        "startChar": 1,
+        "endLine": 389,
+        "endChar": 34
+      },
+      "revId": "45c1361c2680b4fd7a30b0a96d05f7e5cbd18321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

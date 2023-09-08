@@ -16,6 +16,46 @@
       "message": "Brian,\n\nPTAL to see if the CL is a valid replacement.\n\n\nPros:\nReuse existing code.  Upstream takes care of it if any API changes.\n\nCons:\nIt increases conflict possibility in mm/madvise.c as the code are scattered.  But it shouldn\u0027t too complicated to resolve conflicts as the added code are short.",
       "revId": "3ee6d618009b11ced74ecb453a7e17ecf83823a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b93327c_19030a00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-09-08T13:06:22Z",
+      "side": 1,
+      "message": "Very sorry for the delay, I\u0027ve been swamped.",
+      "revId": "3ee6d618009b11ced74ecb453a7e17ecf83823a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f22808_f4671390",
+        "filename": "mm/madvise.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-09-08T13:06:22Z",
+      "side": 1,
+      "message": "The thing I was curious about is, rather than modifying `madvise_walk_private` can\u0027t we just enforce limits by passing smaller ranges to `walk_page_range`? That is, if we want to reclaim at most 7000 pages from a vma starting at addr then can\u0027t we do something liek:\n\n`addr_end \u003d min(end, addr + limit * PAGE_SIZE)`?\n\nThe only thing that I couldn\u0027t really figure out from glancing over this is how we\u0027d determine how much was actually reclaimed so we can adjust limit accordingly and keep going.\n\nDoes that make sense? If we can find a way to make it work this way then the patch set we would have to carry would be minimal.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "3ee6d618009b11ced74ecb453a7e17ecf83823a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "please also update the commit message mention why making these number changes and if applicable, how these new numbers are obtained",
       "revId": "ff620520dce712186c9b17bb9c9760a213b519c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "182594af_8925219b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2023-09-08T05:41:56Z",
+      "side": 1,
+      "message": "Please add \nFixes: 32dfbc03fc26 (\"arm64: dts: mediatek: mt8186: Add CCI node and CCI OPP table\")\n\nThanks.",
+      "revId": "ff620520dce712186c9b17bb9c9760a213b519c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

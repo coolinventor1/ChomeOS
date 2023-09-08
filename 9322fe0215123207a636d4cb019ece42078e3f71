@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t be CHROMIUM, I see this on upstream: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/misc/mei?h\u003dv6.5\u0026id\u003d83f47eea742c1152c237398fc040ceba04fc5d76",
       "revId": "9322fe0215123207a636d4cb019ece42078e3f71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e4b9ea6_294fea32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1314989
+      },
+      "writtenOn": "2023-09-08T10:36:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ecf61e2c_ddfc67ab",
+      "revId": "9322fe0215123207a636d4cb019ece42078e3f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

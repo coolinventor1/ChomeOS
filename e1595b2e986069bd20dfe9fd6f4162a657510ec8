@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbdf2a3c_3dfec96f",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-08T18:28:34Z",
+      "side": 1,
+      "message": "nit: curr_chunk (since this is a marker to a specific chunk, not multiple chunks)",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "e1595b2e986069bd20dfe9fd6f4162a657510ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bddfc0d6_2488dddf",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-08T18:28:34Z",
+      "side": 1,
+      "message": "You can initialize these where you declare them? Perhap can avoid the casting then....?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "e1595b2e986069bd20dfe9fd6f4162a657510ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9eb5e84_65cf82a1",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-08T18:28:34Z",
+      "side": 1,
+      "message": "Do we need to look at the response?",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 19
+      },
+      "revId": "e1595b2e986069bd20dfe9fd6f4162a657510ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5feaadeb_e79ba512",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-08T18:28:34Z",
+      "side": 1,
+      "message": "I think update_init is a more accurate description.\u0027\n\nPlease update the function name and the IOCTL macro accordingly.",
+      "range": {
+        "startLine": 162,
+        "startChar": 29,
+        "endLine": 162,
+        "endChar": 34
+      },
+      "revId": "e1595b2e986069bd20dfe9fd6f4162a657510ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0660e8_5473d73f",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-08T18:28:34Z",
+      "side": 1,
+      "message": "why not int?",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 166,
+        "endChar": 5
+      },
+      "revId": "e1595b2e986069bd20dfe9fd6f4162a657510ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5275266f_cc4e9368",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-08T18:28:34Z",
+      "side": 1,
+      "message": "Can you explain what\u0027s being done here? Why are we disabling firmware version checking?",
+      "range": {
+        "startLine": 188,
+        "startChar": 11,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "e1595b2e986069bd20dfe9fd6f4162a657510ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3fa243d_dec72761",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-08T18:28:34Z",
+      "side": 1,
+      "message": "Can remove this. Since there is dev_err, the lack of an error print in dmesg is enough evidence of success.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 58
+      },
+      "revId": "e1595b2e986069bd20dfe9fd6f4162a657510ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2435b383_0a328203",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-08T18:28:34Z",
+      "side": 1,
+      "message": "nit: inline this.",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 30
+      },
+      "revId": "e1595b2e986069bd20dfe9fd6f4162a657510ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e6c06b_297a2384",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-08T18:28:34Z",
+      "side": 1,
+      "message": "fw_data",
+      "range": {
+        "startLine": 221,
+        "startChar": 34,
+        "endLine": 221,
+        "endChar": 37
+      },
+      "revId": "e1595b2e986069bd20dfe9fd6f4162a657510ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aefd3948_c0e2a044",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-08T18:28:34Z",
+      "side": 1,
+      "message": "This is a lot of space to put on the stack.\n\nCan you use the heap instead?",
+      "range": {
+        "startLine": 221,
+        "startChar": 1,
+        "endLine": 221,
+        "endChar": 38
+      },
+      "revId": "e1595b2e986069bd20dfe9fd6f4162a657510ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

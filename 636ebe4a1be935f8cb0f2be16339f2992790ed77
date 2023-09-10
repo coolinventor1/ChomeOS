@@ -34,6 +34,24 @@
       "parentUuid": "64da6f60_fa7d63e5",
       "revId": "636ebe4a1be935f8cb0f2be16339f2992790ed77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39aa745_7e0dd82b",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-09-10T17:24:52Z",
+      "side": 0,
+      "message": "Stanislaw, can we resolve this thread, since the maintainers did not seem to mind?",
+      "parentUuid": "99c4694a_0a93fe54",
+      "revId": "636ebe4a1be935f8cb0f2be16339f2992790ed77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

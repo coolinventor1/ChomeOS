@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ee819b_c04909fb",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-11T18:02:43Z",
+      "side": 1,
+      "message": "nit: chunk (singular)",
+      "range": {
+        "startLine": 50,
+        "startChar": 10,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "58209d98913fa7f4b666041daf2c6f754bca1918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92055684_804451b7",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-11T18:02:43Z",
+      "side": 1,
+      "message": "nit: `buf`",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 11
+      },
+      "revId": "58209d98913fa7f4b666041daf2c6f754bca1918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dfedaca_77fa8bb8",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-11T18:02:43Z",
+      "side": 1,
+      "message": "nit: declare int at the beginning of the function",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 11
+      },
+      "revId": "58209d98913fa7f4b666041daf2c6f754bca1918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c10334d4_22ea5925",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-11T18:02:43Z",
+      "side": 1,
+      "message": "Can you call write again (without calling init) if write_done fails? \nWhat does the driver to in that scenario? Does the failure path of write_done reset  all counters?",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 2
+      },
+      "revId": "58209d98913fa7f4b666041daf2c6f754bca1918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

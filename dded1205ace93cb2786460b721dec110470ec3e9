@@ -22,6 +22,30 @@
       },
       "revId": "dded1205ace93cb2786460b721dec110470ec3e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f9a076_6bf9b767",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-09-11T18:04:27Z",
+      "side": 1,
+      "message": "It\u0027s fine since it is also the comment upstream",
+      "parentUuid": "ff4db74d_1d1fa9aa",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 6
+      },
+      "revId": "dded1205ace93cb2786460b721dec110470ec3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

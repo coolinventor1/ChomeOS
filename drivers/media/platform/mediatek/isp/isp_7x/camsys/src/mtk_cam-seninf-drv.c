@@ -1423,6 +1423,21 @@ static int mtk_cam_seninf_set_ctrl(struct v4l2_ctrl *ctrl)
 			ret = seninf_s_stream(&ctx->subdev, ctrl->val);
 		}
 		break;
+	case V4L2_CID_MTK_SENINF_S_FRAME_DESC:
+		{
+			struct mtk_mbus_frame_desc *fdesc =
+				(struct mtk_mbus_frame_desc *)ctrl->p_new.p;
+
+			if (fdesc->num_entries > MTK_FRAME_DESC_ENTRY_MAX) {
+				dev_info(ctx->dev, "Invalid frame desc entry.\n");
+				return -EINVAL;
+			}
+
+			/* save description for route select */
+			memcpy(&ctx->fdesc, fdesc, sizeof(struct mtk_mbus_frame_desc));
+			ret = 0;
+		}
+		break;
 #ifdef SENINF_DEBUG
 	case V4L2_CID_MTK_TEST_STREAMON:
 		ret = seninf_test_streamon(ctx, ctrl->val);
@@ -1524,6 +1539,19 @@ static const struct v4l2_ctrl_config cfg_s_stream = {
 	.step = 1,
 };
 
+static const struct v4l2_ctrl_config cfg_s_frame_desc = {
+	.ops = &seninf_ctrl_ops,
+	.id = V4L2_CID_MTK_SENINF_S_FRAME_DESC,
+	.name = "set_frame_desc",
+	.type = V4L2_CTRL_TYPE_U32,
+	.flags = V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
+	.min = 0x0,
+	.max = 0xFFFFFFFF,
+	.step = 1,
+	.def = 0x0,
+	.dims = {sizeof_u32(struct mtk_mbus_frame_desc)},
+};
+
 static int seninf_initialize_controls(struct seninf_ctx *ctx)
 {
 	struct v4l2_ctrl_handler *handler;
@@ -1543,6 +1571,8 @@ static int seninf_initialize_controls(struct seninf_ctx *ctx)
 #endif
 	v4l2_ctrl_new_custom(handler, &cfg_s_stream, NULL);
 
+	/* set description for route select */
+	v4l2_ctrl_new_custom(handler, &cfg_s_frame_desc, NULL);
 
 	if (handler->error) {
 		ret = handler->error;

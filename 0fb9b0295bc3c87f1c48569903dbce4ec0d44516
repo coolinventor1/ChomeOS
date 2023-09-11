@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74fcccaf_b118e211",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-09-11T03:01:24Z",
+      "side": 1,
+      "message": "Kernel changes have to wait until all rootfs back to support the legacy driver.\n\nI will wait the following CLs to land before merging this CL.\n\n- https://crrev.com/c/4855862\n- https://crrev.com/c/4853027\n- https://crrev.com/c/4852468",
+      "revId": "0fb9b0295bc3c87f1c48569903dbce4ec0d44516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

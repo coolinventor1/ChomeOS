@@ -261,6 +261,9 @@ pmc_usb_mux_dp(struct pmc_usb_port *port, struct typec_mux_state *state)
 	struct typec_displayport_data *data = state->data;
 	struct altmode_req req = { };
 	int ret;
+	printk(KERN_DEBUG "[dbg] mux_dp iom_status=0x%x\n", port->iom_status);
+	if (port->iom_status == 0xffffffff)
+		return 0;
 
 	if (IOM_PORT_ACTIVITY_IS(port->iom_status, DP) ||
 	    IOM_PORT_ACTIVITY_IS(port->iom_status, DP_MFD)) {
@@ -399,6 +402,9 @@ static int pmc_usb_mux_safe_state(struct pmc_usb_port *port,
 				  struct typec_mux_state *state)
 {
 	u8 msg;
+	printk(KERN_DEBUG "[dbg] safe_mode,  iom_status=0x%x\n", port->iom_status);
+	if (port->iom_status == 0xffffffff)
+		return 0;
 
 	if (IOM_PORT_ACTIVITY_IS(port->iom_status, SAFE_MODE))
 		return 0;
@@ -423,7 +429,7 @@ static int pmc_usb_disconnect(struct pmc_usb_port *port)
 {
 	struct typec_displayport_data data = { };
 	u8 msg[2];
-
+	printk(KERN_DEBUG "[dbg] disconnect call,  iom_status=0x%x\n", port->iom_status);
 	if (!(port->iom_status & IOM_PORT_STATUS_CONNECTED))
 		return 0;
 
@@ -444,6 +450,9 @@ static int pmc_usb_connect(struct pmc_usb_port *port, enum usb_role role)
 	u8 ufp = role == USB_ROLE_DEVICE ? 1 : 0;
 	u8 msg[2];
 	int ret;
+	printk(KERN_DEBUG "[dbg] connect call,  input role=0x%x;port role=0x%x, port ori=0x%x, iom_status=0x%x\n", role, port->role, port->orientation, port->iom_status);
+	if (port->iom_status == 0xffffffff)
+		return 0;
 
 	if (port->orientation == TYPEC_ORIENTATION_NONE)
 		return -EINVAL;
@@ -475,7 +484,7 @@ pmc_usb_mux_set(struct typec_mux_dev *mux, struct typec_mux_state *state)
 	struct pmc_usb_port *port = typec_mux_get_drvdata(mux);
 
 	update_port_status(port);
-
+	printk(KERN_DEBUG "[dbg] mux set,  port role=0x%x, port ori=0x%x\n", port->role, port->orientation);
 	if (port->orientation == TYPEC_ORIENTATION_NONE || port->role == USB_ROLE_NONE)
 		return 0;
 

@@ -16,6 +16,24 @@
       "message": "The previous cherry pick for chromeos-5.10 is not necessary, since it\u0027s not used as guest kernel. (I sent cherry pick for chromeos-5.10 just by mistake, but there\u0027s no need revert that CL)\n\nThe chromeos-5.15 is termina vm guest kernel.\nThe bug fix should for virtio should be cherry picked.\nCherry picked from:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4709550",
       "revId": "6979cdd07fcb7e7e788d1016ec069f294b4f0e4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b1f26e5_bc27e368",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-09-11T08:10:27Z",
+      "side": 1,
+      "message": "Sorry for making confusion",
+      "parentUuid": "a8d5a68d_436868a4",
+      "revId": "6979cdd07fcb7e7e788d1016ec069f294b4f0e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

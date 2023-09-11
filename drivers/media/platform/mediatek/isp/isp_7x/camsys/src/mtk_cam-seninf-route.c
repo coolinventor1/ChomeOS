@@ -281,6 +281,8 @@ static int get_vcinfo_by_pad_fmt(struct seninf_ctx *ctx)
 }
 
 #ifdef SENINF_VC_ROUTING
+
+#ifdef SENSOR_INFO_ROUTING
 #define has_op(master, op) \
 	(master->ops && master->ops->op)
 #define call_op(master, op) \
@@ -332,6 +334,7 @@ static int get_ctrl(struct v4l2_ctrl *ctrl)
 
 	return ret;
 }
+#endif
 
 int mtk_cam_seninf_get_vcinfo(struct seninf_ctx *ctx)
 {
@@ -342,12 +345,15 @@ int mtk_cam_seninf_get_vcinfo(struct seninf_ctx *ctx)
 	struct seninf_vc *vc;
 	int desc;
 	struct v4l2_subdev_format raw_fmt;
+#ifdef SENSOR_INFO_ROUTING
 	struct v4l2_subdev *sensor_sd = ctx->sensor_sd;
 	struct v4l2_ctrl *ctrl;
+#endif
 
 	if (!ctx->sensor_sd)
 		return -EINVAL;
 
+#ifdef SENSOR_INFO_ROUTING
 	ctrl = v4l2_ctrl_find(sensor_sd->ctrl_handler, V4L2_CID_MTK_FRAME_DESC);
 	if (!ctrl) {
 		dev_info(ctx->dev, "%s, no V4L2_CID_MTK_FRAME_DESC %s\n",
@@ -357,6 +363,12 @@ int mtk_cam_seninf_get_vcinfo(struct seninf_ctx *ctx)
 	ctrl->p_new.p = &fd;
 
 	ret = get_ctrl(ctrl);
+#else
+	/* load description from user halsensor info */
+	memcpy(&fd, &ctx->fdesc, sizeof(struct mtk_mbus_frame_desc));
+	dev_info(ctx->dev, "ctx->fdesc.num_entries(%d)\n", fd.num_entries);
+	fd.num_entries = fd.num_entries ? 1 : 0; /* platform support max. 1 vc */
+#endif
 
 	if (ret || fd.type != MTK_MBUS_FRAME_DESC_TYPE_CSI2 || !fd.num_entries) {
 		dev_info(ctx->dev, "%s get_ctrl ret:%d num_entries:%d type:%d\n", __func__,

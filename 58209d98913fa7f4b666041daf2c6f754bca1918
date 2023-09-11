@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98263faf_29c3318a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-11T18:17:06Z",
+      "side": 1,
+      "message": "Couple of questions and nits but otherwise looks good.\n\nReally nice work with the driver!",
+      "revId": "58209d98913fa7f4b666041daf2c6f754bca1918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8ee819b_c04909fb",

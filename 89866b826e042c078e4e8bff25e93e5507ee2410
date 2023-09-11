@@ -20,6 +20,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f70130c1_07bc8121",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-09-11T17:37:41Z",
+      "side": 1,
+      "message": "There is no impact. When suspend is called, the block layer is already inactive. So the bridge hardware will not do any work between suspend and resume. Therefore changing the negotiation does not impact performance.",
+      "parentUuid": "161eebe3_1969e42e",
+      "revId": "89866b826e042c078e4e8bff25e93e5507ee2410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9811b0_1cf5e426",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-09-11T17:37:41Z",
+      "side": 1,
+      "message": "Lalith, this CL has been reviewed and accepted upstream. The maintainer is slow to add to their git. Since this is a P0 for us, in the interests of time I suggest we disregard any pretty syntax optimizations, and focus on important core issues only. Such as your question about performance.\n\nIf we find a showstopper, you will have to comment upstream, so the community can see your feedback, and then I can respin.",
+      "revId": "89866b826e042c078e4e8bff25e93e5507ee2410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "196ea286_ebc3e809",
         "filename": "drivers/mmc/host/sdhci-pci-gli.c",
         "patchSetId": 6
@@ -31,6 +66,24 @@
       "writtenOn": "2023-09-11T16:26:50Z",
       "side": 1,
       "message": "I am not a fan of #ifdef strewn in .c files. Please clean this up if possible following https://www.kernel.org/doc/html/v4.10/process/coding-style.html section 20 if possible.",
+      "revId": "89866b826e042c078e4e8bff25e93e5507ee2410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cdf119a_d6cfc633",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-09-11T17:37:41Z",
+      "side": 1,
+      "message": "This code shows up in the diff because I am just moving it around. The code itself is not changing.",
+      "parentUuid": "196ea286_ebc3e809",
       "revId": "89866b826e042c078e4e8bff25e93e5507ee2410",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c32ea97b_7161ebc1",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-09-11T17:37:41Z",
+      "side": 1,
+      "message": "This code shows up in the diff because I am just moving it around. The code itself is not changing.",
+      "parentUuid": "af347385_d9fa4168",
+      "revId": "89866b826e042c078e4e8bff25e93e5507ee2410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77aafdf7_ede7a23b",
         "filename": "drivers/mmc/host/sdhci-pci-gli.c",
         "patchSetId": 6
@@ -65,6 +136,24 @@
       "writtenOn": "2023-09-11T16:26:50Z",
       "side": 1,
       "message": "Are slot and host guaranteed to be not NULL in all cases? Same questions for similar access in the rest of the changes in this gerrit.",
+      "revId": "89866b826e042c078e4e8bff25e93e5507ee2410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ad0194_5280e58a",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-09-11T17:37:41Z",
+      "side": 1,
+      "message": "This code shows up in the diff because I am just moving it around. The code itself is not changing.",
+      "parentUuid": "77aafdf7_ede7a23b",
       "revId": "89866b826e042c078e4e8bff25e93e5507ee2410",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

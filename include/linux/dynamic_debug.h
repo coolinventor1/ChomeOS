@@ -38,6 +38,16 @@ struct _ddebug {
 #define _DPRINTK_FLAGS_INCL_LINENO	(1<<3)
 #define _DPRINTK_FLAGS_INCL_TID		(1<<4)
 
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+	/*
+	 * The 5th and 6th bits of the flags are used to determine
+	 * destination of debug logs, currently supported destinations
+	 * are defined in ddebug_dst_type enumeration
+	 */
+#define _DPRINTK_FLAGS_DST_SHIFT	5
+#define _DPRINTK_FLAGS_DST_MASK		(3<<_DPRINTK_FLAGS_DST_SHIFT)
+#endif
+
 #define _DPRINTK_FLAGS_INCL_ANY		\
 	(_DPRINTK_FLAGS_INCL_MODNAME | _DPRINTK_FLAGS_INCL_FUNCNAME |\
 	 _DPRINTK_FLAGS_INCL_LINENO  | _DPRINTK_FLAGS_INCL_TID)
@@ -53,6 +63,10 @@ struct _ddebug {
 		struct static_key_true dd_key_true;
 		struct static_key_false dd_key_false;
 	} key;
+#endif
+
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+	struct ddebug_dst *dst;
 #endif
 } __attribute__((aligned(8)));
 

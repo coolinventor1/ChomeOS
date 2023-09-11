@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b7f12d5_44ed9f46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-11T17:55:28Z",
+      "side": 1,
+      "message": "LGTM % nit (for sending upstream)",
+      "revId": "5cb9ffee84a9f89aeb7763adf6c47bf57f80e125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "437880ee_0fa5665e",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-11T17:55:28Z",
+      "side": 1,
+      "message": "nit: just `buf` is fine.",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 16
+      },
+      "revId": "5cb9ffee84a9f89aeb7763adf6c47bf57f80e125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c055ce42_b8fc54f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-09-11T18:03:09Z",
+      "side": 1,
+      "message": "Are you referring to coding style section 20? Since the relevant code is not changing, just moving relative position in the file, any changes should happen through a separate upstream patch. Feel free to submit that at your leisure.\n\nAre there any non-syntax optimizations I\u0027ve missed, apart from your performance question?",
+      "parentUuid": "a803c7e5_8b6b4aea",
+      "revId": "89866b826e042c078e4e8bff25e93e5507ee2410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "196ea286_ebc3e809",
         "filename": "drivers/mmc/host/sdhci-pci-gli.c",
         "patchSetId": 6

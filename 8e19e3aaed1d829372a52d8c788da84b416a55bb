@@ -16,6 +16,24 @@
       "message": "No erofs in 4.19",
       "revId": "8e19e3aaed1d829372a52d8c788da84b416a55bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "604fb95c_df8bcb70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-09-12T23:00:50Z",
+      "side": 1,
+      "message": "Will CQ catch this? Or simply ignore kernel configs that aren\u0027t supported?",
+      "parentUuid": "8a217aae_529e919f",
+      "revId": "8e19e3aaed1d829372a52d8c788da84b416a55bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

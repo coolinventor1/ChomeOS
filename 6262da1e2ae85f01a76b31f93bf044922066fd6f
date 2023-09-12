@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0738e328_dfea1280",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T05:53:27Z",
+      "side": 1,
+      "message": "You intended to have this line in place?",
+      "revId": "6262da1e2ae85f01a76b31f93bf044922066fd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0232b6_eac28398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T05:53:27Z",
+      "side": 1,
+      "message": "I know you don\u0027t intend to submit this right now into our tree - just expressing my approval for the code change.\n\nTwo nits. The comment in the code should note retries avoid a disaster with the R/M/W sequence when transient errors occur (and they do; this is USB).\n\nUpstream, I expect someone is going to argue that we should fix the R/M/W error handling sequences - and  it will be important to acknowledge they are right. Just that as you noted in the commit message, this requires a lot more knowledge of the driver internals than we have. I don\u0027t know how to call this out more clearly in the commit message... but keep it in mind when submitting upstream.",
+      "revId": "6262da1e2ae85f01a76b31f93bf044922066fd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4ac77d9_10bfac70",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T05:53:27Z",
+      "side": 1,
+      "message": "Key thing to note here is the retries avoid disasters in R/M/W sequences.",
+      "range": {
+        "startLine": 1201,
+        "startChar": 13,
+        "endLine": 1202,
+        "endChar": 42
+      },
+      "revId": "6262da1e2ae85f01a76b31f93bf044922066fd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

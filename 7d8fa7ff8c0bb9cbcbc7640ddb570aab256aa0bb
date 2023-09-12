@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e0d3e26_ad021c99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-09-12T06:22:17Z",
+      "side": 1,
+      "message": "add UPSTREAM-TASK\u003db:300024041\nunder TEST\u003d",
+      "revId": "7d8fa7ff8c0bb9cbcbc7640ddb570aab256aa0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ce11ba_2788ba80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-09-12T06:22:17Z",
+      "side": 1,
+      "message": "please update this to FROMLIST: and correct format.",
+      "revId": "7d8fa7ff8c0bb9cbcbc7640ddb570aab256aa0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

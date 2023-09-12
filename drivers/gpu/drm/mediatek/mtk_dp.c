@@ -1620,6 +1620,7 @@ static int mtk_dp_parse_capabilities(struct mtk_dp *mtk_dp)
 	u8 val;
 	ssize_t ret;
 
+<<<<<<< HEAD   (224f9e UPSTREAM: drm/i915/display/intel_wm: Fix a little doc-rot in)
 	/*
 	 * If we're eDP and capabilities were already parsed we can skip
 	 * reading again because eDP panels aren't hotpluggable hence the
@@ -1630,6 +1631,8 @@ static int mtk_dp_parse_capabilities(struct mtk_dp *mtk_dp)
 	    mtk_dp->train_info.sink_ssc)
 		return 0;
 
+=======
+>>>>>>> BRANCH (6e7167 Linux 6.1.53-rc1)
 	ret = drm_dp_read_dpcd_caps(&mtk_dp->aux, mtk_dp->rx_cap);
 	if (ret < 0)
 		return ret;

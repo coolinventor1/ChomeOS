@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11195084_378389b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-09-12T07:42:25Z",
+      "side": 1,
+      "message": "I plan to issue merge request once the change passes CQ on ToT.",
+      "revId": "8c63d1ec5c11deb0f655da36302ccf92dc5d71a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

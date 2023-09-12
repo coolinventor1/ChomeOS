@@ -16,6 +16,23 @@
       "message": "Cherry-pick for M116",
       "revId": "9c36edfa7822f654ab8802162196f3dd22a53a98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3518d5_9890d8a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2023-09-12T22:07:41Z",
+      "side": 1,
+      "message": "Merge approved for M-116.",
+      "revId": "9c36edfa7822f654ab8802162196f3dd22a53a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

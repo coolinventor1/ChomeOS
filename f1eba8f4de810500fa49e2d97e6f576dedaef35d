@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3a0f976_13ea64f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T06:00:14Z",
+      "side": 1,
+      "message": "I would just delete this phrase and focus on the problem. Commit message is too long.",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "f1eba8f4de810500fa49e2d97e6f576dedaef35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2249f3_cddde6b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T06:00:14Z",
+      "side": 1,
+      "message": "Same as \"Retry register reads/writes\" - I\u0027m assuming you won\u0027t submit this to our chromeos-kernel until it lands upstream (I can help with that if you like).",
+      "revId": "f1eba8f4de810500fa49e2d97e6f576dedaef35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70616dd1_3094d476",
         "filename": "drivers/net/usb/r8152.c",
         "patchSetId": 1

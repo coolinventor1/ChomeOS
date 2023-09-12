@@ -22,6 +22,30 @@
       },
       "revId": "af7216d2a94b1878159f07bb5d7febd07d3b9b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48ea859_87a13875",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-09-12T21:23:28Z",
+      "side": 1,
+      "message": "\u003e Isn\u0027t this orthogonal to retries?\n\nRight. I\u0027ve replaced the retries with the longer timeout.\n\n\n\u003e I\u0027m not happy about extending this timeout and it will clearly help given the measurements you\u0027ve done. I think we should still retry since the command could fail for other reasons than a timeout.\n\nYou\u0027re not happy with making the timeout as per the USB spec? Really?\n\nWhile we could retry, I suspect that it\u0027s not really necessary after we add the new version of \u003chttps://crrev.com/c/4857700\u003e atop this one. I\u0027d rather not add the retries until we see some instance that they help.",
+      "parentUuid": "9b87d1ee_9cf80399",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "af7216d2a94b1878159f07bb5d7febd07d3b9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

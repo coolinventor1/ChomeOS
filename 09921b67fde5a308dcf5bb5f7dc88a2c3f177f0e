@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa4ff94c_2ac649c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-12T08:55:01Z",
+      "side": 1,
+      "message": "Even though this is now much better compared to the first versions, there are a few more things to solve for this driver to be ready, please do.",
+      "revId": "09921b67fde5a308dcf5bb5f7dc88a2c3f177f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4239ed_8ab8f05f",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-12T08:55:01Z",
+      "side": 1,
+      "message": "To improve human readability, let\u0027s call this...\n\nunsigned int num_cell_datap \u003d 0;",
+      "revId": "09921b67fde5a308dcf5bb5f7dc88a2c3f177f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791239b6_12ef3927",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-12T08:55:01Z",
+      "side": 1,
+      "message": "num_cell_datap++;",
+      "revId": "09921b67fde5a308dcf5bb5f7dc88a2c3f177f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5fcdcd_c8011327",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-12T08:55:01Z",
+      "side": 1,
+      "message": "Before entering the next loop...\n\nif (!active_cell_no)\nreturn -ENOENT;",
+      "revId": "09921b67fde5a308dcf5bb5f7dc88a2c3f177f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb22def2_c452e88f",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-12T08:55:01Z",
+      "side": 1,
+      "message": "Please transfer all the contents of this header to mtk-socinfo.c, then delete this header entirely.",
+      "revId": "09921b67fde5a308dcf5bb5f7dc88a2c3f177f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

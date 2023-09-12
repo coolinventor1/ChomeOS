@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08c98df_104e8ca3",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-12T08:55:01Z",
+      "side": 1,
+      "message": "The new solution looks good.",
+      "parentUuid": "153b3792_42c3f1f7",
+      "revId": "31888c5202e85f52f3e3a52293f904e9e5e50b2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "657edd42_34b549d8",

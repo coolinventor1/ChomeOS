@@ -70,6 +70,30 @@
       },
       "revId": "af7216d2a94b1878159f07bb5d7febd07d3b9b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93eea362_a0983ae0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-09-12T21:39:52Z",
+      "side": 1,
+      "message": "\u003e While we could retry, I suspect that it\u0027s not really necessary after we add the new version of \u003chttps://crrev.com/c/4857700\u003e atop this one. I\u0027d rather not add the retries until we see some instance that they help.\n\nJust to add a little more to this, I already have no real way to show that the 2nd patch in this series is useful other than reverting the longer timeout. Adding two \"theoretical\" patches (AKA ones fixing problems we haven\u0027t seen) to the series seems overkill. If I had to pick one \"theoretical\" patch, I\u0027d pick the one that tries a reset and blocks future reads over one that adds retries. The retries patch on its own isn\u0027t really \"guaranteed\" to work. If we retried 100 times then maybe the 101th transfer would go through and we\u0027d write garbage. Also retrying 100 times seems like banging your head against the wall without a belif of success. Queuing up a reset a few times and blocking future traffic seems the safest and also the most likely to work for test cases that we\u0027re not aware of.\n\nIf we later find some case where a retry would be an amazing solution we can add it.\n\n\n\u003e By extending the timeout, we will further reduce the number of times that a register access will timeout\n\nIsn\u0027t that good? We\u0027d rather have the register access take a long time and succeed than fail and return garbage (or force us to reset the USB controller).\n\nI guess maybe you\u0027re assuming that things would work like this?\n* Failure happens after 100 ms.\n* We try again and it succeeds instantly.\n\nThat\u0027s not what I\u0027m seeing. Instead, I saw roughly the same time needed regardless of whether I retry or whether I just have a longer timeout. With the 500 ms timeout, I finally saw a case where it needed to try 9 times. That means it took 4.5 seconds. That\u0027s the same as the max time I saw. If the time is the same, I\u0027d rather just let the first transfer succeed.\n\n\n\u003e Can we add KERN_ERR reporting in the case that we should have retried? At least we get warned then that we need to add retry\n\nIf you want, I could use a simple \"jiffies\" counter and put a warning in the logs whenever the register read/write takes more than 500ms. I\u0027m not convinced it\u0027s needed, though.",
+      "parentUuid": "d48ea859_87a13875",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "af7216d2a94b1878159f07bb5d7febd07d3b9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

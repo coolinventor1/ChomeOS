@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b87d1ee_9cf80399",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T21:16:40Z",
+      "side": 1,
+      "message": "Isn\u0027t this orthogonal to retries?\n\nI\u0027m not happy about extending this timeout and it will clearly help given the measurements you\u0027ve done. I think we should still retry since the command could fail for other reasons than a timeout.",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "af7216d2a94b1878159f07bb5d7febd07d3b9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

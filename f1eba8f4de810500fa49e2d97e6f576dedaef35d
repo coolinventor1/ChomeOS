@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "79f0f29c_3a29f504",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-09-12T21:01:38Z",
+      "side": 1,
+      "message": "Commit message changed a bunch (took stuff from the previous patch). See how it looks now.\n\nNote that since this patch has `patman` annotations that some of the parts of this message are actually the cover letter for the two-patch series and some of the parts of this message are actually \"after the cut\".",
+      "parentUuid": "c3a0f976_13ea64f6",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "f1eba8f4de810500fa49e2d97e6f576dedaef35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ca2249f3_cddde6b6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2023-09-12T05:59:04Z",
       "side": 1,
       "message": "I think you also have to reset \"reg_access_fail\" for open(), close(), suspend(), resume(), and so on.\n\nBesides, it has to be protected by mutex. That is,\n\nmutex_lock(\u0026tp-\u003econtrol);\ntp-\u003ereg_access_fail \u003d false;\nmutex_unlock(\u0026tp-\u003econtrol);",
+      "revId": "f1eba8f4de810500fa49e2d97e6f576dedaef35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b17792d_442ada9a",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8385,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-09-12T21:01:38Z",
+      "side": 1,
+      "message": "\u003e I think you also have to reset \"reg_access_fail\" for open(), close(), suspend(), resume(), and so on.\n\nI\u0027ve changed the patch now, so see what you think. Now when access fails I queue up a reset. I think that means that I don\u0027t need to reset it in other cases. If things fail after several attempts at reset then we\u0027ll just give up permantently.\n\n\u003e Besides, it has to be protected by mutex. That is,\n\u003e \n\u003e mutex_lock(\u0026tp-\u003econtrol);\n\u003e tp-\u003ereg_access_fail \u003d false;\n\u003e mutex_unlock(\u0026tp-\u003econtrol);\n\nI wasn\u0027t 100% sure of this since `usb_lock_device_for_reset()` should have been called and also all the net code should be stopped (since pre-reset should have stopped everything).\n\n...but you\u0027re the expert on this driver, so I can add it.",
+      "parentUuid": "70616dd1_3094d476",
       "revId": "f1eba8f4de810500fa49e2d97e6f576dedaef35d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

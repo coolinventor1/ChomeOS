@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70616dd1_3094d476",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8385,
+      "author": {
+        "id": 1000860
+      },
+      "writtenOn": "2023-09-12T05:59:04Z",
+      "side": 1,
+      "message": "I think you also have to reset \"reg_access_fail\" for open(), close(), suspend(), resume(), and so on.\n\nBesides, it has to be protected by mutex. That is,\n\nmutex_lock(\u0026tp-\u003econtrol);\ntp-\u003ereg_access_fail \u003d false;\nmutex_unlock(\u0026tp-\u003econtrol);",
+      "revId": "f1eba8f4de810500fa49e2d97e6f576dedaef35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

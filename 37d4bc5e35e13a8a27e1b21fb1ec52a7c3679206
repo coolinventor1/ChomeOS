@@ -16,6 +16,24 @@
       "message": "Why bother with 4.14 if the last reference with it is upreved shortly?",
       "revId": "37d4bc5e35e13a8a27e1b21fb1ec52a7c3679206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da81b735_849fd432",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-09-12T22:09:37Z",
+      "side": 1,
+      "message": "Enabling on all kernel version within our chromium repo.\n\nAre we not using 4.14 on any boards currently?",
+      "parentUuid": "a068a824_47fec2df",
+      "revId": "37d4bc5e35e13a8a27e1b21fb1ec52a7c3679206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

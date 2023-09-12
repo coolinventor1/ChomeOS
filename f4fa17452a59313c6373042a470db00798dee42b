@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efdf5c91_83e0e7c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-09-12T09:21:34Z",
+      "side": 1,
+      "message": "The only failure was `servod not running on chromeos6-row18-rack8-labstation6 port 9997`, and I don\u0027t think `octopus` uses this driver.",
+      "revId": "f4fa17452a59313c6373042a470db00798dee42b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

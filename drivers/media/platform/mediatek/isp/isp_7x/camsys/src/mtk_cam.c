@@ -5298,11 +5298,16 @@ static int isp_composer_init(struct mtk_cam_device *cam)
 	struct device *dev = cam->dev;
 	int ret;
 
+    dev_info(dev,"[Bruce][%s][%d] \n", __FUNCTION__,__LINE__);
+
 	ret = rproc_boot(cam->rproc_handle);
 	if (ret) {
 		dev_err(dev, "failed to rproc_boot\n");
 		return ret;
 	}
+
+    dev_info(dev,"[Bruce][%s][%d] success to rproc_boot\n", __FUNCTION__,__LINE__);
+
 
 	ret = scp_ipi_register(cam->scp, SCP_IPI_ISP_CMD,
 			       isp_composer_handler, cam);
@@ -5311,12 +5316,16 @@ static int isp_composer_init(struct mtk_cam_device *cam)
 		return ret;
 	}
 
+    dev_info(dev,"[Bruce][%s][%d] success to register IPI cmd of IMGSYS_SCP_IPI_ISP_CMD \n", __FUNCTION__,__LINE__);
+
 	ret = scp_ipi_register(cam->scp, SCP_IPI_ISP_FRAME,
 			       isp_composer_handler, cam);
 	if (ret) {
 		dev_err(dev, "failed to register IPI frame\n");
 		goto unreg_ipi_cmd;
 	}
+
+    dev_info(dev,"[Bruce][%s][%d] success to register IPI cmd of SCP_IPI_ISP_FRAME \n", __FUNCTION__,__LINE__);
 
 	return 0;
 

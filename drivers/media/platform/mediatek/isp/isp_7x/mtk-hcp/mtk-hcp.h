@@ -16,6 +16,48 @@
 #include <linux/dma-buf.h>
 #include "mtk-img-ipi.h"
 
+
+#define  BRUCE_SCP 1
+
+#if BRUCE_SCP
+#include <linux/remoteproc.h>
+#include <linux/remoteproc/mtk_scp.h>
+//#include "../camsys/src/mtk_cam-ipi.h"
+//#include "../../camsys/commom/mtk_cam-fmt.h"
+
+#define IMGSYS_SCP_IPI_ISP_CMD    10
+#define IMGSYS_SCP_IPI_ISP_FRAME  11
+
+
+struct mtkhcp_ipi_frame_info {
+	__u32	cur_msgbuf_offset;
+	__u32	cur_msgbuf_size;
+} __attribute__ ((__packed__));
+
+
+struct mtkhcp_ipi_session_cookie {
+	__u8 session_id;
+	__u32 frame_no;
+} __attribute__ ((__packed__));
+
+
+
+struct mtkhcp_ipi_event  {
+	struct mtkhcp_ipi_session_cookie cookie;
+	__u8 cmd_id;
+	union {
+		//struct mtkcam_ipi_session_param	session_data;
+		//struct mtkcam_ipi_config_param	config_data;
+		struct mtkhcp_ipi_frame_info	frame_data;
+		//struct mtkcam_ipi_ack_info	ack_data;
+
+	};
+} __attribute__ ((__packed__));
+
+
+#endif
+
+
 //#include "scp_ipi.h"
 
 /**
@@ -316,6 +358,12 @@ struct mtk_hcp {
 	bool cm4_support_list[MODULE_MAX_ID];
 	struct task_struct *current_task;
 	struct workqueue_struct *daemon_notify_wq[MODULE_MAX_ID];
+#if BRUCE_SCP
+    struct mtk_scp *scp;
+	struct device *smem_dev;
+	phandle rproc_phandle;
+	struct rproc *rproc_handle;
+#endif
 };
 
 struct mtk_hcp_data {

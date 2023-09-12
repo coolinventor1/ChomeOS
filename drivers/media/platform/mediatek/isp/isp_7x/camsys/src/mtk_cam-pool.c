@@ -41,7 +41,7 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx, struct device *dev)
 		return -ENOMEM;
 	ctx->buf_pool.raw_workbuf_scp_addr = addr;
 	ctx->buf_pool.raw_workbuf_va = ptr;
-	dev_dbg(dev, "[%s] raw working buf scp addr:%llx va:%pK size %d\n",
+	dev_info(dev, "[%s] raw working buf scp addr:%llx va:%pK size %d\n",
 		__func__,
 		ctx->buf_pool.raw_workbuf_scp_addr,
 		ctx->buf_pool.raw_workbuf_va,
@@ -54,7 +54,7 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx, struct device *dev)
 		return -ENOMEM;
 	ctx->buf_pool.priv_workbuf_scp_addr = addr;
 	ctx->buf_pool.priv_workbuf_va = ptr;
-	dev_dbg(dev, "[%s] raw pri working buf scp addr:%llx va:%pK size %d\n",
+	dev_info(dev, "[%s] raw pri working buf scp addr:%llx va:%pK size %d\n",
 		__func__,
 		ctx->buf_pool.priv_workbuf_scp_addr,
 		ctx->buf_pool.priv_workbuf_va,
@@ -67,7 +67,7 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx, struct device *dev)
 		return -ENOMEM;
 	ctx->buf_pool.session_buf_scp_addr = addr;
 	ctx->buf_pool.session_buf_va = ptr;
-	dev_dbg(dev, "[%s] session buf scp addr:%llx va:%pK size %d\n",
+	dev_info(dev, "[%s] session buf scp addr:%llx va:%pK size %d\n",
 		__func__,
 		ctx->buf_pool.session_buf_scp_addr,
 		ctx->buf_pool.session_buf_va,
@@ -88,7 +88,7 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx, struct device *dev)
 		goto fail_free_mem;
 	}
 	ctx->buf_pool.working_buf_iova = addr;
-	dev_dbg(dev, "[%s] CQ buf scp addr:%llx va:%pK iova:%llx size %d\n",
+	dev_info(dev, "[%s] CQ buf scp addr:%llx va:%pK iova:%llx size %d\n",
 		__func__,
 		ctx->buf_pool.working_buf_scp_addr,
 		ctx->buf_pool.working_buf_va,
@@ -102,7 +102,7 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx, struct device *dev)
 		return -ENOMEM;
 	ctx->buf_pool.msg_buf_scp_addr = addr;
 	ctx->buf_pool.msg_buf_va = ptr;
-	dev_dbg(dev, "[%s] msg buf scp addr:%llx va:%pK size %d\n",
+	dev_info(dev, "[%s] msg buf scp addr:%llx va:%pK size %d\n",
 		__func__, ctx->buf_pool.msg_buf_scp_addr,
 		ctx->buf_pool.msg_buf_va, ctx->buf_pool.msg_buf_size);
 
@@ -125,7 +125,7 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx, struct device *dev)
 		ctx->buf_pool.cam_freelist.cnt++;
 	}
 
-	dev_dbg(ctx->cam->dev,
+	dev_info(ctx->cam->dev,
 		"%s: ctx(%d): cq buffers init, freebuf cnt(%d)\n",
 		__func__, ctx->stream_id, ctx->buf_pool.cam_freelist.cnt);
 

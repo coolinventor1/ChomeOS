@@ -39,6 +39,30 @@
       },
       "revId": "5cb9ffee84a9f89aeb7763adf6c47bf57f80e125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26dad0e_7771b436",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-09-12T03:14:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "437880ee_0fa5665e",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 16
+      },
+      "revId": "5cb9ffee84a9f89aeb7763adf6c47bf57f80e125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

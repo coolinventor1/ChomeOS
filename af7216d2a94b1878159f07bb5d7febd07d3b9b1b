@@ -46,6 +46,30 @@
       },
       "revId": "af7216d2a94b1878159f07bb5d7febd07d3b9b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "527515b1_1552c8d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T21:28:36Z",
+      "side": 1,
+      "message": "In this case the spec _allows_ a longer timeout but does not require it. And this is a vendor driver talking to it\u0027s own device. When I wrote this I was expecting Realtek would know how long this call generally should take -- and Hayes made it clear they don\u0027t.\n\nBy extending the timeout, we will further reduce the number of times that a register access will timeout. Making this problem even harder to debug. Can we add KERN_ERR reporting in the case that we should have retried? At least we get warned then that we need to add retry.",
+      "parentUuid": "d48ea859_87a13875",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "af7216d2a94b1878159f07bb5d7febd07d3b9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

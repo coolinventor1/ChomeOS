@@ -19,7 +19,7 @@
 #define MTK_OPTEE_MAX_TEE_PARAMS 4
 
 #define MTK_VDEC_OPTEE_MSG_SIZE      40
-#define MTK_VDEC_OPTEE_HW_SIZE      4096
+#define MTK_VDEC_OPTEE_HW_SIZE      8192
 
 /**
  * struct mtk_vdec_optee_shm_memref - share memory reference params

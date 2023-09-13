@@ -16,6 +16,24 @@
       "message": "looks okay but I think we need some kernel experts to review",
       "revId": "d8650cafe801b61fdfff416f10739f44a431bbbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ffed10_31a96f97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1136699
+      },
+      "writtenOn": "2023-09-13T18:27:57Z",
+      "side": 1,
+      "message": "Do you suggest any owner?\nI am bit confused. Technically this is not upstream-able and only ARC specific.",
+      "parentUuid": "2127e7ec_ec5bff94",
+      "revId": "d8650cafe801b61fdfff416f10739f44a431bbbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

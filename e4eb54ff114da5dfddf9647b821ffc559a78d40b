@@ -34,6 +34,24 @@
       "parentUuid": "9195aff4_8cc1ee0d",
       "revId": "e4eb54ff114da5dfddf9647b821ffc559a78d40b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "896f9963_2730688b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-09-13T02:28:48Z",
+      "side": 1,
+      "message": "we\u0027re trying to uprev to 6.1 now \nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/board-overlays/+/4846302",
+      "parentUuid": "8b9c78e8_5fb6274d",
+      "revId": "e4eb54ff114da5dfddf9647b821ffc559a78d40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

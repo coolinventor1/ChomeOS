@@ -94,6 +94,30 @@
       },
       "revId": "af7216d2a94b1878159f07bb5d7febd07d3b9b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12c3af8_600055fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-13T00:03:45Z",
+      "side": 1,
+      "message": "\u003e If you want, I could use a simple \"jiffies\" counter and put a warning in the logs whenever the register read/write takes more than 500ms. I\u0027m not convinced it\u0027s needed, though.\n\n\nI\u0027m interested in actual failure cases getting reported - and as you pointed out in person, the second patch (which issues the reset) will do that. That patch could dump stats about how long the transaction took to fail and why it failed.\n\nSo overall, I\u0027m ok with extending the timeout in this patch.",
+      "parentUuid": "93eea362_a0983ae0",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "af7216d2a94b1878159f07bb5d7febd07d3b9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

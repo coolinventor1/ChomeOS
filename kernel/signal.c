@@ -45,6 +45,7 @@
 #include <linux/posix-timers.h>
 #include <linux/cgroup.h>
 #include <linux/audit.h>
+#include <linux/pkeys.h>
 
 #define CREATE_TRACE_POINTS
 #include <trace/events/signal.h>
@@ -4178,6 +4179,26 @@ int do_sigaction(int sig, struct k_sigaction *act, struct k_sigaction *oact)
 	return 0;
 }
 
+static int update_pkey_sigstack(void __user *ss_sp, size_t ss_size)
+{
+#ifdef CONFIG_PKEY_SIGSTACK
+	struct task_struct *t = current;
+	int pkey;
+
+	if (ss_sp && ss_size) {
+		pkey = arch_check_pkey_sigaltstack(t->mm,
+				(unsigned long) ss_sp,
+				(unsigned long) ss_sp + ss_size);
+		if (pkey < 0)
+			return -EINVAL;
+		if (pkey > 0)
+			t->sas_ss_pkey = pkey;
+
+	}
+#endif
+	return 0;
+}
+
 static int
 do_sigaltstack (const stack_t *ss, stack_t *oss, unsigned long sp,
 		size_t min_ss_size)
@@ -4197,6 +4218,7 @@ do_sigaltstack (const stack_t *ss, stack_t *oss, unsigned long sp,
 		size_t ss_size = ss->ss_size;
 		unsigned ss_flags = ss->ss_flags;
 		int ss_mode;
+		int res;
 
 		if (unlikely(on_sig_stack(sp)))
 			return -EPERM;
@@ -4213,6 +4235,10 @@ do_sigaltstack (const stack_t *ss, stack_t *oss, unsigned long sp,
 			if (unlikely(ss_size < min_ss_size))
 				return -ENOMEM;
 		}
+
+		res = update_pkey_sigstack(ss_sp, ss_size);
+		if (res < 0)
+			return -EINVAL;
 
 		t->sas_ss_sp = (unsigned long) ss_sp;
 		t->sas_ss_size = ss_size;

@@ -1110,7 +1110,9 @@ struct task_struct {
 	unsigned long			sas_ss_sp;
 	size_t				sas_ss_size;
 	unsigned int			sas_ss_flags;
-
+#ifdef CONFIG_PKEY_SIGSTACK
+	unsigned int			sas_ss_pkey;
+#endif
 	struct callback_head		*task_works;
 
 #ifdef CONFIG_AUDIT

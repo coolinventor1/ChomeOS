@@ -184,4 +184,70 @@ static inline bool arch_check_pkey_alloc_flags(unsigned long flags)
 	return true;
 }
 
+#ifdef CONFIG_PKEY_SIGSTACK
+/*
+ * Check if a vma has sigaltstack PKEY assigned.
+ * return 0 if not found.
+ * return PKEY if found.
+ */
+static inline int __arch_check_pkey_sigaltstack(struct vm_area_struct *vma)
+{
+	int pkey = vma_pkey(vma);
+
+	if (mm_pkey_sigaltstack(vma->vm_mm, pkey))
+		return pkey;
+
+	return 0;
+}
+
+/*
+ * Check if a given memory range has one and only sigaltstack PKEY assigned.
+ * return PKEY if found.
+ * return 0 if not found.
+ * return EINVAL in case of error for:
+ *	- multiple PKEYs.
+ */
+static inline int arch_check_pkey_sigaltstack(struct mm_struct *mm,
+					      unsigned long start,
+					      unsigned long end)
+{
+	struct vm_area_struct *vma;
+	int pkey;
+	int res = -EINVAL;
+
+	if (!arch_pkeys_enabled())
+		return 0;
+
+	vma = find_vma_intersection(mm, start, end);
+	if (!vma)
+		return 0;
+
+	while (true) {
+		pkey = __arch_check_pkey_sigaltstack(vma);
+		if (res == -EINVAL)
+			res = pkey;
+		else if (res != pkey)
+			return -EINVAL;
+
+		if (end <= vma->vm_end)
+			break;
+
+		vma = vma->vm_next;
+		if (!vma)
+			break;
+		if (vma->vm_start >= end)
+			break;
+	}
+
+	return res;
+}
+#else
+static inline int arch_check_pkey_sigaltstack(struct mm_struct *mm,
+					      unsigned long start,
+					      unsigned long end)
+{
+	return 0;
+}
+#endif
+
 #endif /*_ASM_X86_PKEYS_H */

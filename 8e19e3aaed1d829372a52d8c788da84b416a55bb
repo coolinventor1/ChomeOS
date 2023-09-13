@@ -34,6 +34,24 @@
       "parentUuid": "8a217aae_529e919f",
       "revId": "8e19e3aaed1d829372a52d8c788da84b416a55bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "552a0e79_22d2fade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-09-13T00:01:24Z",
+      "side": 1,
+      "message": "Updated search, 4.19 seems like it supports erofs: https://source.chromium.org/search?q\u003dfile:%22erofs%22%20file:Makefile\u0026ss\u003dchromiumos%2Fchromiumos%2Fcodesearch:src%2Fthird_party%2Fkernel%2F\n\nBut only two boards are on 4.19 w/ mention from Sarthak that uprev is imminent.\n\nRe-abandoning.",
+      "parentUuid": "604fb95c_df8bcb70",
+      "revId": "8e19e3aaed1d829372a52d8c788da84b416a55bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

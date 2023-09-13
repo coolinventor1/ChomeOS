@@ -155,10 +155,20 @@ enum print_line_t trace_handle_return(struct trace_seq *s);
 
 static inline void tracing_generic_entry_update(struct trace_entry *entry,
 						unsigned short type,
+						unsigned long trace_flags,
 						unsigned int trace_ctx)
 {
 	entry->preempt_count		= trace_ctx & 0xff;
-	entry->pid			= current->pid;
+	if (!(trace_flags & TRACE_ITER_PID_IN_NS)) {
+		entry->pid		= current->pid;
+	} else {
+		struct pid_namespace *ns = task_active_pid_ns(tsk);
+
+		if (ns)
+			entry->pid = task_pid_nr_ns(tsk, ns);
+		else
+			entry->pid = 0;
+	}
 	entry->type			= type;
 	entry->flags =			trace_ctx >> 16;
 }
@@ -214,8 +224,6 @@ static inline unsigned int tracing_gen_ctx_dec(void)
 		trace_ctx--;
 	return trace_ctx;
 }
-
-struct trace_event_file;
 
 struct ring_buffer_event *
 trace_event_buffer_lock_reserve(struct trace_buffer **current_buffer,

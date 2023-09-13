@@ -16,6 +16,24 @@
       "message": "Did you use the check config script to check that it works? otherwise this will likely fail",
       "revId": "2daa7c855ae96ad9aa9f5a11c0840f3203cbcd03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a00286_0fa77028",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524388
+      },
+      "writtenOn": "2023-09-13T20:13:49Z",
+      "side": 1,
+      "message": "Check config runs clean: [script output](https://paste.googleplex.com/6523530203103232)\n\nI have tested this change by rebuilding the kernel with and without this change and it works as expected: The uwb device /dev/sr1xx enumerates only when enabled.\n\nI did not manually edit the config. I ran `kernelconfig editconfig`",
+      "parentUuid": "8b02452c_31891097",
+      "revId": "2daa7c855ae96ad9aa9f5a11c0840f3203cbcd03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -871,6 +871,13 @@ config ARCH_USES_HIGH_VMA_FLAGS
 config ARCH_HAS_PKEYS
 	bool
 
+config PKEY_SIGSTACK
+	default n
+	bool "Enable pkey protected signal stack"
+	help
+	  Allow thread to use sigaltstack(2) to set pkey-protected
+	  signal stack.
+
 config PERCPU_STATS
 	bool "Collect percpu memory statistics"
 	help

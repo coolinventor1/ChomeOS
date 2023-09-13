@@ -116,6 +116,24 @@
       "parentUuid": "3b17792d_442ada9a",
       "revId": "f1eba8f4de810500fa49e2d97e6f576dedaef35d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42e8bae_e6536d06",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8385,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-13T17:43:29Z",
+      "side": 1,
+      "message": "\u003e The work_queue may be running, and control transfer would occur.\n\nI think Hayes is correct  - but more around making sure the change in state is visible to other CPUs than specific race conditions in the code. ie make sure the compiler doesn\u0027t move this transaction up or down in the generated code.",
+      "parentUuid": "a3743e50_719f25d0",
+      "revId": "f1eba8f4de810500fa49e2d97e6f576dedaef35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

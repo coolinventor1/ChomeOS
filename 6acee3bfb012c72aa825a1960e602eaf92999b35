@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d40ba7f_5951935c",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-13T17:43:29Z",
+      "side": 1,
+      "message": "Ambiguity in \"stop trying to reset\". Suggest the following:\n    If register access fails too many times, stop trying to access the registers and issue a reset to fix the issue.",
+      "range": {
+        "startLine": 1203,
+        "startChar": 0,
+        "endLine": 1204,
+        "endChar": 20
+      },
+      "revId": "6acee3bfb012c72aa825a1960e602eaf92999b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

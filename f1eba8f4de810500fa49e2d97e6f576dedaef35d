@@ -98,6 +98,24 @@
       "parentUuid": "70616dd1_3094d476",
       "revId": "f1eba8f4de810500fa49e2d97e6f576dedaef35d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3743e50_719f25d0",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8385,
+      "author": {
+        "id": 1000860
+      },
+      "writtenOn": "2023-09-13T08:14:04Z",
+      "side": 1,
+      "message": "\u003e \u003e I think you also have to reset \"reg_access_fail\" for open(), close(), suspend(), resume(), and so on.\n\u003e \n\u003e I\u0027ve changed the patch now, so see what you think. Now when access fails I queue up a reset. I think that means that I don\u0027t need to reset it in other cases. If things fail after several attempts at reset then we\u0027ll just give up permantently.\n\nThat\u0027s fine.\n\n\u003e \u003e Besides, it has to be protected by mutex. That is,\n\u003e \u003e \n\u003e \u003e mutex_lock(\u0026tp-\u003econtrol);\n\u003e \u003e tp-\u003ereg_access_fail \u003d false;\n\u003e \u003e mutex_unlock(\u0026tp-\u003econtrol);\n\u003e \n\u003e I wasn\u0027t 100% sure of this since `usb_lock_device_for_reset()` should have been called and also all the net code should be stopped (since pre-reset should have stopped everything).\n\nThe work_queue may be running, and control transfer would occur.\nMaybe mutex is unnecessary. However, it has to be set after calling\ncancel_delayed_work_sync().\n\n\u003e ...but you\u0027re the expert on this driver, so I can add it.",
+      "parentUuid": "3b17792d_442ada9a",
+      "revId": "f1eba8f4de810500fa49e2d97e6f576dedaef35d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

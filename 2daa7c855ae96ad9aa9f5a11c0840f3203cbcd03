@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b02452c_31891097",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-09-13T19:08:30Z",
+      "side": 1,
+      "message": "Did you use the check config script to check that it works? otherwise this will likely fail",
+      "revId": "2daa7c855ae96ad9aa9f5a11c0840f3203cbcd03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

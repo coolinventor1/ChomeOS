@@ -965,8 +965,21 @@ __trace_buffer_lock_reserve(struct trace_buffer *buffer,
 	return event;
 }
 
+
+static int global_arc_atrace_tracing;
+
 void tracer_tracing_on(struct trace_array *tr)
 {
+	global_arc_atrace_tracing = 0;
+	if (current && &global_trace == tr) {
+		const struct cred *cred = get_task_cred(current);
+
+		if (cred
+				&& cred->uid.val == (2000 + 655360) // AID_SHELL shifted
+				&& !strcmp(current->comm, "atrace"))
+			global_arc_atrace_tracing = 1;
+	}
+
 	if (tr->array_buffer.buffer)
 		ring_buffer_record_on(tr->array_buffer.buffer);
 	/*
@@ -1439,6 +1452,7 @@ EXPORT_SYMBOL_GPL(tracing_snapshot_cond_disable);
 
 void tracer_tracing_off(struct trace_array *tr)
 {
+	global_arc_atrace_tracing = 0;
 	if (tr->array_buffer.buffer)
 		ring_buffer_record_off(tr->array_buffer.buffer);
 	/*
@@ -2429,12 +2443,22 @@ static void tracing_stop_tr(struct trace_array *tr)
 static int trace_save_cmdline(struct task_struct *tsk)
 {
 	unsigned tpid, idx;
+	pid_t pid = tsk->pid;
+
+	if (global_arc_atrace_tracing) {
+		struct pid_namespace *ns = task_active_pid_ns(tsk);
+
+		if (ns)
+			pid = task_pid_nr_ns(tsk, ns);
+		else
+			pid = 0;
+	}
 
 	/* treat recording of idle task as a success */
-	if (!tsk->pid)
+	if (!pid)
 		return 1;
 
-	tpid = tsk->pid & (PID_MAX_DEFAULT - 1);
+	tpid = pid & (PID_MAX_DEFAULT - 1);
 
 	/*
 	 * It's not the end of the world if we don't get
@@ -2457,7 +2481,7 @@ static int trace_save_cmdline(struct task_struct *tsk)
 		savedcmd->cmdline_idx = idx;
 	}
 
-	savedcmd->map_cmdline_to_pid[idx] = tsk->pid;
+	savedcmd->map_cmdline_to_pid[idx] = pid;
 	set_cmdline(idx, tsk->comm);
 
 	arch_spin_unlock(&trace_cmdline_lock);
@@ -2529,15 +2553,31 @@ static int trace_save_tgid(struct task_struct *tsk)
 {
 	int *ptr;
 
+	pid_t pid = tsk->pid;
+	pid_t tgid = tsk->tgid;
+
+	if (global_arc_atrace_tracing) {
+		struct pid_namespace *ns = task_active_pid_ns(tsk);
+
+		if (ns) {
+			pid = task_pid_nr_ns(tsk, ns);
+			tgid = task_tgid_nr_ns(tsk, ns);
+		} else {
+			pid = 0;
+			tgid = 0;
+		}
+	}
+
 	/* treat recording of idle task as a success */
-	if (!tsk->pid)
+	if (!pid)
 		return 1;
 
-	ptr = trace_find_tgid_ptr(tsk->pid);
+	ptr = trace_find_tgid_ptr(pid);
 	if (!ptr)
 		return 0;
 
-	*ptr = tsk->tgid;
+	*ptr = tgid;
+
 	return 1;
 }
 
@@ -2641,6 +2681,16 @@ tracing_generic_entry_update(struct trace_entry *entry, unsigned short type,
 
 	entry->preempt_count		= pc & 0xff;
 	entry->pid			= (tsk) ? tsk->pid : 0;
+
+	if (global_arc_atrace_tracing) {
+		struct pid_namespace *ns = task_active_pid_ns(tsk);
+
+		if (ns)
+			entry->pid = task_pid_nr_ns(tsk, ns);
+		else
+			entry->pid = 0;
+	}
+
 	entry->type			= type;
 	entry->flags =
 #ifdef CONFIG_TRACE_IRQFLAGS_SUPPORT

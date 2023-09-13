@@ -33,6 +33,23 @@
       "message": "Waiting for rest of the team to start using ES2.\nDropping ES1 support by Tuesday, Sep 12.",
       "revId": "bb22fa146e6a753d930f6a9af79c5a769c453e98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09534ca4_34b5a2b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314790
+      },
+      "writtenOn": "2023-09-13T15:01:34Z",
+      "side": 1,
+      "message": "created reland here https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4862918 . so aborting this",
+      "revId": "bb22fa146e6a753d930f6a9af79c5a769c453e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -4,6 +4,7 @@
  *
  * Copyright (C) 2023 MediaTek Inc.
  */
+#include <linux/memblock.h>
 #include <linux/cma.h>
 #include <linux/dma-buf.h>
 #include <linux/dma-heap.h>
@@ -415,53 +416,83 @@ static struct mtk_secure_heap mtk_sec_heap[] = {
 	},
 };
 
-static int __init mtk_secure_cma_init(struct reserved_mem *rmem)
+static int __init mtk_sec_heap_earlyparam(char *buf)
 {
 	struct mtk_secure_heap *sec_heap = NULL;
-	int ret, heap_nr;
+	size_t len = strlen(buf);
+	unsigned long base, size;
+	char *str_size;
+	int i;
 
-	for (heap_nr = 0; heap_nr < ARRAY_SIZE(mtk_sec_heap); heap_nr++) {
-		if (mtk_sec_heap[heap_nr].mem_type != KREE_MEM_SEC_CM_CMA)
+	if (!buf)
+		return 0;
+
+	base = simple_strtoul(buf, NULL, 0);
+	str_size = strchr(buf, ',');
+	size = simple_strtoul(str_size + 1, NULL, 0);
+	pr_err("%s, yong: base 0x%lx size 0x%x.\n", __func__, base, size);
+
+	/* size is too big or is not align */
+	if (base <= 0x40000000 || (size > SZ_1G || (size & (PAGE_SIZE -1))))  {
+		pr_err("%s error since base %lx. size %lx.", base, size);
+		return -EINVAL;
+	}
+ 
+
+	for (i = 0; i < ARRAY_SIZE(mtk_sec_heap); i++) {
+		if (mtk_sec_heap[i].mem_type != KREE_MEM_SEC_CM_CMA)
 			continue;
-		sec_heap = &mtk_sec_heap[heap_nr];
+		sec_heap = &mtk_sec_heap[i];
 		break;
 	}
 	if (!sec_heap)
 		return -ENOENT;
 
-	ret = cma_init_reserved_mem(rmem->base, rmem->size, 0, sec_heap->name,
-				    &sec_heap->cma);
-	if (ret) {
-		pr_err("%s: %s set up CMA fail\n", __func__, rmem->name);
-		return ret;
-	}
-	sec_heap->cma_paddr = rmem->base;
-	sec_heap->cma_size = rmem->size;
-
+	sec_heap->cma_paddr = base;
+	sec_heap->cma_size = size;
 	return 0;
 }
-
-RESERVEDMEM_OF_DECLARE(mtk_secure_cma, "mediatek,secure_cma_chunkmem",
-		       mtk_secure_cma_init);
+early_param("dmabuf-heap-mtk-secure-memory", mtk_sec_heap_earlyparam);
 
 static int mtk_sec_heap_init(void)
 {
 	struct mtk_secure_heap *sec_heap = mtk_sec_heap;
 	struct dma_heap_export_info exp_info;
 	struct dma_heap *heap;
-	unsigned int i;
+	int i, ret;
 
 	for (i = 0; i < ARRAY_SIZE(mtk_sec_heap); i++, sec_heap++) {
 		exp_info.name = sec_heap->name;
 		exp_info.ops = &mtk_sec_heap_ops;
 		exp_info.priv = (void *)sec_heap;
 
+		if (sec_heap->mem_type == KREE_MEM_SEC_CM_CMA) {
+			if (!sec_heap->cma_paddr || !sec_heap->cma_size)
+				continue;
+
+			memblock_reserve(sec_heap->cma_paddr, sec_heap->cma_size);
+			pr_err("%s: yong cma: %lx %lx name %s.\n", __func__,
+				sec_heap->cma_paddr, sec_heap->cma_size,
+				sec_heap->name);
+
+			ret = cma_init_reserved_mem(sec_heap->cma_paddr,
+						    sec_heap->cma_size, 0, sec_heap->name,
+						    &sec_heap->cma);
+			if (ret) {
+				pr_err("%s: %s set up CMA fail%d.\n", __func__,
+				       sec_heap->name, ret);
+				return ret;
+			}
+			mutex_init(&sec_heap->lock);
+
+			pr_err("cma ok ok %s.\n", sec_heap->name);
+		}
+
 		heap = dma_heap_add(&exp_info);
 		if (IS_ERR(heap))
 			return PTR_ERR(heap);
-		pr_debug("add %s heap success\n", sec_heap->name);
+		pr_err("heap create ok %s.\n", sec_heap->name);
 	}
-
 	return 0;
 }
 

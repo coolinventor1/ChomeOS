@@ -191,13 +191,6 @@
 			reg = <0 0x70000000 0 0xd000000>;
 			no-map;
 		};
-
-		secure_cma_reserved: secure_cma_region {
-			compatible = "mediatek,secure_cma_chunkmem";
-			reusable;
-			reg = <0 0x80000000 0 0x18000000>;
-		};
-
 	};
 
 	usb_p1_vbus: regulator-usb-p1-vbus {

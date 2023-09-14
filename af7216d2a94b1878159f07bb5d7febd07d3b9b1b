@@ -153,6 +153,24 @@
       "parentUuid": "e01c44a0_6d768e5a",
       "revId": "af7216d2a94b1878159f07bb5d7febd07d3b9b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5019e716_f326a3f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-14T23:33:22Z",
+      "side": 1,
+      "message": "\u003e  I have a strong hunch that we could reproduce this on x86 too but somehow we\u0027re missing a little bit. Maybe if the USB config is just slightly different then it affects the timing?\n\nYes, both are possible (we are missing something and USB HW config differences affect the timing). I think the former is likely and the latter unlikely when comparing 500ms vs 5000ms timeouts.\n\nIf there is something like \"link training\" taking place, that could affect timing in the sub-millisecond range. Anything in the \"seconds\" range feels more like a task scheduling issue. ie. Some USB recovery or reset tast isn\u0027t getting scheduled for a very long time. I\u0027m contemplating this only because task scheduling is handled differently between architectures.\n\n\u003e I\u0027ll also note that the first failure is actually not a failure of get_registers. The first thing you see in the logs is actually \"Tx timeout\" which is the netdev watchdog timing out. That leads us to try to reset the device. Do you remember if we saw the \"Tx timeout\" on x86?\n\nWe certainly have seen Tx Timeout on x86 ... but off hand I can\u0027t say it was in exactly the same test case. I\u0027d have to go fishing to see if I saved any of the logs from my \"failed\" (to reproduce) attempts.\n\n\u003e Maybe we should reproduce again there?\n\nSure... if we could trigger Tx Timeout / reset sequence on x86. Let me think about this more.",
+      "parentUuid": "7711a412_f56e4895",
+      "revId": "af7216d2a94b1878159f07bb5d7febd07d3b9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

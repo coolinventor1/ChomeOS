@@ -52,6 +52,24 @@
       "parentUuid": "8b9c78e8_5fb6274d",
       "revId": "e4eb54ff114da5dfddf9647b821ffc559a78d40b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50b47bc_87c746ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-09-14T02:36:34Z",
+      "side": 1,
+      "message": "The 6.1 is also used by borealis, the patch has already been cherry picked into 6.1",
+      "parentUuid": "896f9963_2730688b",
+      "revId": "e4eb54ff114da5dfddf9647b821ffc559a78d40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

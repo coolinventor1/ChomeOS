@@ -95,43 +95,6 @@
 #define HI1339_REG_FORMAT_Y			0x0F06
 //=========================================
 
-
-//=========================================
-#define sizeof_u32(__struct_name__) (sizeof(__struct_name__) / sizeof(u32))
-#define sizeof_u16(__struct_name__) (sizeof(__struct_name__) / sizeof(u16))
-
-struct mtk_mbus_frame_desc_entry_csi2 {
-	u8 channel;
-	u8 data_type;
-	u8 enable;
-	u16 hsize;
-	u16 vsize;
-	u16 user_data_desc;
-};
-
-struct mtk_mbus_frame_desc_entry {
-	union {
-		struct mtk_mbus_frame_desc_entry_csi2 csi2;
-	} bus;
-};
-#define MTK_FRAME_DESC_ENTRY_MAX 8
-
-
-enum mtk_mbus_frame_desc_type {
-	MTK_MBUS_FRAME_DESC_TYPE_PLATFORM,
-	MTK_MBUS_FRAME_DESC_TYPE_PARALLEL,
-	MTK_MBUS_FRAME_DESC_TYPE_CCP2,
-	MTK_MBUS_FRAME_DESC_TYPE_CSI2,
-};
-
-struct mtk_mbus_frame_desc {
-	enum mtk_mbus_frame_desc_type type;
-	struct mtk_mbus_frame_desc_entry entry[MTK_FRAME_DESC_ENTRY_MAX];
-	unsigned short num_entries;
-};
-//=========================================
-
-
 static const char *const hi1339_test_pattern_menu[] = {
 	"No Pattern",
 	"Solid Colour",
@@ -4494,28 +4457,6 @@ static const struct hi1339_mode {
 	},
 };
 
-static struct mtk_mbus_frame_desc_entry frame_desc_prev[] = {
-	{
-		.bus.csi2 = {
-			.channel = 0,
-			.data_type = 0x2b,
-			.hsize = 4208,
-			.vsize = 3120,
-		},
-	},
-};
-
-static struct mtk_mbus_frame_desc_entry frame_desc_hs_vid[] = {
-	{
-		.bus.csi2 = {
-			.channel = 0,
-			.data_type = 0x2b,
-			.hsize = 1920,
-			.vsize = 1080,
-		},
-	},
-};
-
 static u64 to_pixel_rate(u32 f_index)
 {
 	u64 pixel_rate = link_freq_menu_items[f_index] * 2 * HI1339_DATA_LANES;
@@ -4533,40 +4474,6 @@ static u64 __maybe_unused to_pixels_per_line(u32 hts, u32 f_index)
 
 	return ppl;
 }
-
-static int get_frame_desc(int scenario_id, struct mtk_mbus_frame_desc *fd)
-{
-	switch (scenario_id) {
-	case HI1339_PREV:
-		fd->type = MTK_MBUS_FRAME_DESC_TYPE_CSI2;
-		fd->num_entries = ARRAY_SIZE(frame_desc_prev);
-		memcpy(fd->entry, frame_desc_prev, sizeof(frame_desc_prev));
-		break;
-
-	case HI1339_HS:
-		fd->type = MTK_MBUS_FRAME_DESC_TYPE_CSI2;
-		fd->num_entries = ARRAY_SIZE(frame_desc_hs_vid);
-		memcpy(fd->entry, frame_desc_hs_vid, sizeof(frame_desc_hs_vid));
-		break;
-
-	default:
-		fd->type = MTK_MBUS_FRAME_DESC_TYPE_CSI2;
-		fd->num_entries = ARRAY_SIZE(frame_desc_prev);
-		memcpy(fd->entry, frame_desc_prev, sizeof(frame_desc_prev));
-		break;
-	};
-
-	return 0;
-}
-
-//static void __maybe_unused hi1339_show_stack(struct v4l2_ctrl *ctrl)
-//{
-//	struct hi1339 *hi1339 = container_of(ctrl->handler,
-//										 struct hi1339, ctrl_handler);
-
-//	dev_info(hi1339->dev, "----stack trace...\n");
-//	dump_stack();
-//}
 
 static int hi1339_read_reg(struct hi1339 *hi1339, u16 reg, u16 len, u32 *val)
 {
@@ -5195,17 +5102,6 @@ static int get_volatile_ext_ctrl(struct v4l2_ctrl *ctrl)
 
 	dev_dbg(&client->dev, "---- %s, CMD:0x%x\n", __func__, ctrl->id);
 	switch (ctrl->id) {
-	case V4L2_CID_MTK_FRAME_DESC: {
-		struct mtk_mbus_frame_desc *fd = ctrl->p_new.p;
-		u32 scenario_id = 0;
-		scenario_id = hi1339->cur_mode->mode_id;
-
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_FRAME_DESC:0x%x\n",
-		         V4L2_CID_MTK_FRAME_DESC);
-		get_frame_desc(scenario_id, fd);
-	}
-	break;
-
 	default:
 		dev_dbg(&client->dev, "[hi1339] %s, un-support CMD: 0x%x\n", __func__, ctrl->id);
 		break;
@@ -5271,37 +5167,8 @@ const struct v4l2_ctrl_ops hi1339_ctrl_ops = {
 	.s_ctrl = hi1339_set_ctrl,
 };
 
-static struct v4l2_ctrl_config cfg_fd_ctrl = {
-	.ops = &hi1339_ctrl_ops,
-	.id = V4L2_CID_MTK_FRAME_DESC,
-	.name = "frame_des_ctrl",
-	.type = V4L2_CTRL_TYPE_U32,
-	.flags = V4L2_CTRL_FLAG_READ_ONLY | V4L2_CTRL_FLAG_VOLATILE,
-	.max = 0xffffffff,
-	.step = 1,
-	.dims = {sizeof_u32(struct mtk_mbus_frame_desc)},
-};
-
-
 static int hi1339_init_ext_controls(struct v4l2_ctrl_handler *ctrl_hdlr)
 {
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_fd_ctrl, NULL);
-
-//	/* pixel rate for try control*/
-//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_pixel_rate, NULL);
-
-//	/* pixel rate for special output timing*/
-//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_cust_pixel_rate, NULL);
-
-//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_csi_param_ctrl, NULL);
-//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_static_param, NULL);
-//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_max_fps, NULL);
-//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_test_pattern_data, NULL);
-//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_vsync_notify, NULL);
-//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_anti_flicker, NULL);
-//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_stagger_info, NULL);
-//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_sof_timeout_value, NULL);
-//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_ae_ctrl, NULL);
 	return 0;
 }
 

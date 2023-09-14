@@ -78,48 +78,8 @@
 #define GC05A2_AGAIN_MIN			1024
 #define GC05A2_AGAIN_MAX			1024*16
 #define GC05A2_AGAIN_STEP			1
-
-//=========================================
-
-
-#define sizeof_u32(__struct_name__) (sizeof(__struct_name__) / sizeof(u32))
-#define sizeof_u16(__struct_name__) (sizeof(__struct_name__) / sizeof(u16))
-
-
-//============================================================
 //============================================================
 
-struct mtk_mbus_frame_desc_entry_csi2 {
-	u8 channel;
-	u8 data_type;
-	u8 enable;
-	u16 hsize;
-	u16 vsize;
-	u16 user_data_desc;
-};
-
-struct mtk_mbus_frame_desc_entry {
-	union {
-		struct mtk_mbus_frame_desc_entry_csi2 csi2;
-	} bus;
-};
-#define MTK_FRAME_DESC_ENTRY_MAX 8
-
-
-enum mtk_mbus_frame_desc_type {
-	MTK_MBUS_FRAME_DESC_TYPE_PLATFORM,
-	MTK_MBUS_FRAME_DESC_TYPE_PARALLEL,
-	MTK_MBUS_FRAME_DESC_TYPE_CCP2,
-	MTK_MBUS_FRAME_DESC_TYPE_CSI2,
-};
-
-struct mtk_mbus_frame_desc {
-	enum mtk_mbus_frame_desc_type type;
-	struct mtk_mbus_frame_desc_entry entry[MTK_FRAME_DESC_ENTRY_MAX];
-	unsigned short num_entries;
-};
-
-//============================================================
 //============================================================
 static const char *const gc05a2_test_pattern_menu[] = {
 	"No Pattern",
@@ -778,28 +738,6 @@ static const struct gc05a2_mode {
 	},
 };
 
-static struct mtk_mbus_frame_desc_entry frame_desc_prev[] = {
-	{
-		.bus.csi2 = {
-			.channel = 0,
-			.data_type = 0x2b,
-			.hsize = 2592,
-			.vsize = 1944,
-		},
-	},
-};
-
-static struct mtk_mbus_frame_desc_entry frame_desc_hs_vid[] = {
-	{
-		.bus.csi2 = {
-			.channel = 0,
-			.data_type = 0x2b,
-			.hsize = 1280,
-			.vsize = 720,
-		},
-	},
-};
-
 static u64 to_pixel_rate(u32 f_index)
 {
 	u64 pixel_rate = link_freq_menu_items[f_index] * 2 * GC05A2_DATA_LANES;
@@ -816,31 +754,6 @@ static u64 __maybe_unused to_pixels_per_line(u32 hts, u32 f_index)
 	do_div(ppl, GC05A2_SCLK);
 
 	return ppl;
-}
-
-static int get_frame_desc(int scenario_id, struct mtk_mbus_frame_desc *fd)
-{
-	switch (scenario_id) {
-	case GC05A2_PREV:
-		fd->type = MTK_MBUS_FRAME_DESC_TYPE_CSI2;
-		fd->num_entries = ARRAY_SIZE(frame_desc_prev);
-		memcpy(fd->entry, frame_desc_prev, sizeof(frame_desc_prev));
-		break;
-
-	case GC05A2_HS:
-		fd->type = MTK_MBUS_FRAME_DESC_TYPE_CSI2;
-		fd->num_entries = ARRAY_SIZE(frame_desc_hs_vid);
-		memcpy(fd->entry, frame_desc_hs_vid, sizeof(frame_desc_hs_vid));
-		break;
-
-	default:
-		fd->type = MTK_MBUS_FRAME_DESC_TYPE_CSI2;
-		fd->num_entries = ARRAY_SIZE(frame_desc_prev);
-		memcpy(fd->entry, frame_desc_prev, sizeof(frame_desc_prev));
-		break;
-	};
-
-	return 0;
 }
 
 static int gc05a2_read_reg(struct gc05a2 *gc05a2, u16 reg, u16 len, u32 *val)
@@ -1413,17 +1326,6 @@ static int get_volatile_ext_ctrl(struct v4l2_ctrl *ctrl)
 
 	dev_dbg(&client->dev, "---- %s, CMD:0x%x\n", __func__, ctrl->id);
 	switch (ctrl->id) {
-	case V4L2_CID_MTK_FRAME_DESC: {
-		struct mtk_mbus_frame_desc *fd = ctrl->p_new.p;
-		u32 scenario_id = 0;
-		scenario_id = gc05a2->cur_mode->mode_id;
-
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_FRAME_DESC:0x%x, scenario_id:%d\n",
-		         V4L2_CID_MTK_FRAME_DESC, scenario_id);
-		get_frame_desc(scenario_id, fd);
-	}
-	break;
-
 	default:
 		dev_info(&client->dev, "[gc05a2] %s, un-support CMD: 0x%x\n", __func__, ctrl->id);
 		break;
@@ -1491,25 +1393,10 @@ const struct v4l2_ctrl_ops gc05a2_ctrl_ops = {
 };
 
 //============================================================
-//============================================================
-static struct v4l2_ctrl_config cfg_fd_ctrl = {
-	.ops = &gc05a2_ctrl_ops,
-	.id = V4L2_CID_MTK_FRAME_DESC,
-	.name = "frame_des_ctrl",
-	.type = V4L2_CTRL_TYPE_U32,
-	.flags = V4L2_CTRL_FLAG_READ_ONLY | V4L2_CTRL_FLAG_VOLATILE,
-	.max = 0xffffffff,
-	.step = 1,
-	.dims = {sizeof_u32(struct mtk_mbus_frame_desc)},
-};
-
 static int gc05a2_init_ext_controls(struct v4l2_ctrl_handler *ctrl_hdlr)
 {
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_fd_ctrl, NULL);
-
 	return 0;
 }
-//============================================================
 //============================================================
 
 static int gc05a2_start_streaming(struct gc05a2 *gc05a2)
@@ -1557,7 +1444,6 @@ static int gc05a2_start_streaming(struct gc05a2 *gc05a2)
 		dev_err(gc05a2->dev, "write STRAEMING_REG failed: %d\n", ret);
 		goto error;
 	}
-
 
 	mutex_unlock(&gc05a2->mutex);
 
@@ -1895,12 +1781,6 @@ static int gc05a2_probe(struct i2c_client *client)
 		dev_err(dev, "cannot get enable gpio\n");
 		return PTR_ERR(gc05a2->enable_gpio);
 	}
-
-//	gc05a2->regmap = devm_regmap_init_i2c(client, &sensor_regmap_config);
-//	if (IS_ERR(gc05a2->regmap)) {
-//		dev_err(dev, "regmap init failed\n");
-//		return PTR_ERR(gc05a2->regmap);
-//	}
 
 	v4l2_i2c_subdev_init(&gc05a2->sd, client, &gc05a2_subdev_ops);
 

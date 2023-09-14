@@ -118,6 +118,23 @@
       },
       "revId": "af7216d2a94b1878159f07bb5d7febd07d3b9b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e01c44a0_6d768e5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-14T21:34:38Z",
+      "side": 1,
+      "message": "Doug,\none more thought one this timeout: why don\u0027t I see the same command timing out (500ms timeout) on the Intel Platforms?\n\nI suspect the Trogdor USB host controller (not the RTL8153 device) is taking a very long time to recovery and thus causing the 4.5s completion time. It might be worth tracking this down regardless of how long we make the r8152 driver control message timeout.\n\nThoughts?",
+      "revId": "af7216d2a94b1878159f07bb5d7febd07d3b9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

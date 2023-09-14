@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e945740_0c920e10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-14T09:58:41Z",
+      "side": 1,
+      "message": "Please also move the yaml file to `Documentation/devicetree/bindings/hwinfo/`",
+      "revId": "45f43b498ec578e73c51a779c1a15a495e9616dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f184c21_aa8ee4ec",

@@ -2202,6 +2202,7 @@ int snapshot_read_next(struct snapshot_handle *handle)
 		memory_bm_position_reset(&orig_bm);
 		memory_bm_position_reset(&copy_bm);
 	} else if (handle->cur <= nr_meta_pages) {
+		handle->buffer = buffer;
 		clear_page(buffer);
 		pack_pfns(buffer, &orig_bm, &zero_bm);
 	} else {
@@ -2224,6 +2225,7 @@ int snapshot_read_next(struct snapshot_handle *handle)
 			handle->buffer = page_address(page);
 		}
 	}
+	handle->sync_read = (handle->buffer == buffer);
 	handle->cur++;
 	return PAGE_SIZE;
 }

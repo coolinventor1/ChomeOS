@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "837490bd_29058363",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-09-14T00:58:23Z",
+      "side": 1,
+      "message": "For the compilation failures in rc1, it was caused by [41cb5369cb80 udf: initialize newblock to 0 -- is the fix for the previous compilation error], which has been fixed by another patch [903b487b5ba6 udf: Handle error when adding extent to a file -- causes compilation error] in the official release.\n\n\nConflicts:\ndrivers/gpu/drm/mediatek/mtk_dp.c:\n[b625a6eaf2bf drm/mediatek: dp: Add missing error checks in mtk_dp_parse_capabilities] \u003d\u003d [524e974204d3 FROMGIT: drm/mediatek: dp: Add missing error checks in mtk_dp_parse_capabilities]\nResolution:\nThe incoming patch b625a6eaf2bf is already in the CrOS branch as 524e974204d3, keep using the CrOS version.\n\ndrivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c:\n[715c0200b480 media: mtk-jpeg: Fix use after free bug due to uncanceled work] \u003d\u003d [60e33d34ac90 FROMGIT: media: mtk-jpeg: Fix use after free bug due to uncanceled work]\nResolution:\nThe incoming patch 715c0200b480 is already in the CrOS branch as 60e33d34ac90, keep using the CrOS version.\n\nvirt/kvm/vfio.c:\n+ [fef33ca5e28c kvm/vfio: Prepare for accepting vfio device fd]\n? [a4ff4b54f388 kvm/vfio: ensure kvg instance stays around in kvm_vfio_group_add()] !\u003d [595235b785c4 FROMLIST: kvm/vfio: ensure kvg instance stays around in kvm_vfio_group_add()])\nConflict is caused by the difference of incoming patch a4ff4b54f388 and the CrOS commit 595235b785c4.\nResolution:\nApply the incomiing patch a4ff4b54f388 which has the latest version.",
+      "revId": "87244fde5b5cb6f3683244b541804052a8aa5c95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

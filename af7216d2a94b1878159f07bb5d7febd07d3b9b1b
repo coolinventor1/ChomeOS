@@ -135,6 +135,24 @@
       "message": "Doug,\none more thought one this timeout: why don\u0027t I see the same command timing out (500ms timeout) on the Intel Platforms?\n\nI suspect the Trogdor USB host controller (not the RTL8153 device) is taking a very long time to recovery and thus causing the 4.5s completion time. It might be worth tracking this down regardless of how long we make the r8152 driver control message timeout.\n\nThoughts?",
       "revId": "af7216d2a94b1878159f07bb5d7febd07d3b9b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7711a412_f56e4895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-09-14T23:05:02Z",
+      "side": 1,
+      "message": "\u003e Doug,\n\u003e one more thought one this timeout: why don\u0027t I see the same command timing out (500ms timeout) on the Intel Platforms?\n\nRight, I don\u0027t know why we couldn\u0027t reproduce it on your machine. Then again, I also don\u0027t know why I couldn\u0027t reproduce this when I put the Beagle 5000 between things.\n\nActually, I just tried setting up the Beagle 5000 again. ...and, oddly, I _can_ reproduce the problems there now. I have a suspicion that there\u0027s still something about reproducing this problem that we don\u0027t totally understand. The other day I also couldn\u0027t reproduce the problem on my Unitek part but could on servo. I then fully unplugged everything and plugged it back together and I could reproduce again. I have a strong hunch that we could reproduce this on x86 too but somehow we\u0027re missing a little bit. Maybe if the USB config is just slightly different then it affects the timing?\n\nI\u0027ll also note that the first failure is actually _not_ a failure of get_registers. The first thing you see in the logs is actually \"Tx timeout\" which is the netdev watchdog timing out. That leads us to try to reset the device. Do you remember if we saw the \"Tx timeout\" on x86? Maybe we should reproduce again there?\n\n\n\u003e I suspect the Trogdor USB host controller (not the RTL8153 device) is taking a very long time to recovery and thus causing the 4.5s completion time. It might be worth tracking this down regardless of how long we make the r8152 driver control message timeout.\n\nI\u0027m hoping that when Realtek analyzes the lecroy traces some of this stuff will be made more obvious and that\u0027s the reason I\u0027m waiting before posting this upstream.",
+      "parentUuid": "e01c44a0_6d768e5a",
+      "revId": "af7216d2a94b1878159f07bb5d7febd07d3b9b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

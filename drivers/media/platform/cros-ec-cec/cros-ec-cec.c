@@ -304,7 +304,13 @@ static const struct cec_dmi_match cec_dmi_match_table[] = {
 	/* Google Dibbi */
 	{ "Google", "Dibbi", "0000:00:02.0", dibbi_conns },
 	/* Google Boxy */
+<<<<<<< HEAD   (737f68 UPSTREAM: mei: bus: enable asynchronous suspend.)
 	{ "Google", "Boxy", "0000:00:02.0", boxy_conns },
+=======
+	{ "Google", "Boxy", "0000:00:02.0", port_d_conns },
+	/* Google Taranza */
+	{ "Google", "Taranza", "0000:00:02.0", port_db_conns },
+>>>>>>> CHANGE (eff542 BACKPORT: FROMGIT: media: platform: cros-ec: Add Taranza to )
 };
 
 static struct device *cros_ec_cec_find_hdmi_dev(struct device *dev,

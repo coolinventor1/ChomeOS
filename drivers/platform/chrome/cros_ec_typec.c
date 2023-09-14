@@ -578,6 +578,7 @@ static int cros_typec_enable_dp(struct cros_typec_data *typec,
 
 	/* Configuration VDO. */
 	dp_data.conf = DP_CONF_SET_PIN_ASSIGN(pd_ctrl->dp_mode);
+	printk(KERN_ERR "*********mode=%x, dp_conf=%x", pd_ctrl->dp_mode, dp_data.conf);
 	if (!port->state.alt) {
 		port->state.alt = port->port_altmode[CROS_EC_ALTMODE_DP];
 		ret = cros_typec_usb_safe_state(port);
@@ -587,6 +588,7 @@ static int cros_typec_enable_dp(struct cros_typec_data *typec,
 
 	port->state.data = &dp_data;
 	port->state.mode = TYPEC_MODAL_STATE(ffs(pd_ctrl->dp_mode));
+	printk(KERN_ERR "*********mode=%x, dp_conf=%x staet=%lu", pd_ctrl->dp_mode, dp_data.conf, port->state.mode);
 
 	ret = cros_typec_retimer_set(port->retimer, port->state);
 	if (!ret)
@@ -1250,7 +1252,7 @@ static int cros_typec_probe(struct platform_device *pdev)
 			  &resp, sizeof(resp));
 	if (ret < 0)
 		return ret;
-
+	printk(KERN_ERR "*************num of ports read in kernel %d\n******************", resp.num_ports);
 	typec->num_ports = resp.num_ports;
 	if (typec->num_ports > EC_USB_PD_MAX_PORTS) {
 		dev_warn(typec->dev,

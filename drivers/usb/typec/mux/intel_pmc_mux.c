@@ -279,9 +279,13 @@ pmc_usb_mux_dp(struct pmc_usb_port *port, struct typec_mux_state *state)
 	req.mode_data = (port->orientation - 1) << PMC_USB_ALTMODE_ORI_SHIFT;
 	req.mode_data |= (port->role - 1) << PMC_USB_ALTMODE_UFP_SHIFT;
 
+	printk(KERN_ERR "@%d ***P%d 0x%lu 0x%lx\n", __LINE__, port->num, state->mode, (unsigned long int ) state->data);
+	printk(KERN_ERR "@%d ***P%d 0x%x\n", __LINE__, port->num, req.mode_data);
 	req.mode_data |= (state->mode - TYPEC_STATE_MODAL) <<
 			 PMC_USB_ALTMODE_DP_MODE_SHIFT;
+	//req.mode_data  |= 4 << 8;
 
+	printk(KERN_ERR "@%d ***P%d 0x%x\n", __LINE__, port->num, req.mode_data);
 	ret = pmc_usb_command(port, (void *)&req, sizeof(req));
 	if (ret)
 		return ret;

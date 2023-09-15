@@ -52,6 +52,24 @@
       "parentUuid": "a9454b6d_c6dd234f",
       "revId": "4f50810bcd67c15ef17b1c78a0103aa8426d17a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6665d29f_63df9a02",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1307439
+      },
+      "writtenOn": "2023-09-15T08:23:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeeb2095_bb3c32fa",
+      "revId": "4f50810bcd67c15ef17b1c78a0103aa8426d17a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1247c45_a239b5a2",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-09-15T06:58:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f184c21_aa8ee4ec",
+      "revId": "45f43b498ec578e73c51a779c1a15a495e9616dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "155d0059_7824df50",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-09-14T09:57:59Z",
       "side": 1,
       "message": "Could you please add me to the maintainers for this driver?\n\n`- AngeloGioacchino Del Regno \u003cangelogioacchino.delregno@collabora.com\u003e`",
+      "revId": "45f43b498ec578e73c51a779c1a15a495e9616dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38969f0_188075e2",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-09-15T06:58:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "155d0059_7824df50",
       "revId": "45f43b498ec578e73c51a779c1a15a495e9616dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "771b992c_094b09eb",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-09-15T06:58:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e448d459_a362b80d",
+      "revId": "45f43b498ec578e73c51a779c1a15a495e9616dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0351c6a_8aca1c39",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-09-14T09:57:59Z",
       "side": 1,
       "message": "```\nproperties:\n  compatible:\n    const: mediatek,socinfo\n```",
+      "revId": "45f43b498ec578e73c51a779c1a15a495e9616dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b2fef9_7292bfc9",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-09-15T06:58:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0351c6a_8aca1c39",
       "revId": "45f43b498ec578e73c51a779c1a15a495e9616dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "776cfca6_3157076f",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-09-15T06:58:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb170e4c_8e2e8baa",
+      "revId": "45f43b498ec578e73c51a779c1a15a495e9616dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a246bacd_7003a064",
@@ -116,6 +206,24 @@
       "writtenOn": "2023-09-14T09:57:59Z",
       "side": 1,
       "message": "generic node name please, use the right compatible... practically just copy the one that I wrote for mt8186.dtsi.",
+      "revId": "45f43b498ec578e73c51a779c1a15a495e9616dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2613be9_157fdf9c",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-09-15T06:58:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a246bacd_7003a064",
       "revId": "45f43b498ec578e73c51a779c1a15a495e9616dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

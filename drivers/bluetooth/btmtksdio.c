@@ -19,6 +19,7 @@
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/pm_runtime.h>
+#include <linux/pm_wakeup.h>
 #include <linux/skbuff.h>
 
 #include <linux/mmc/host.h>
@@ -34,6 +35,8 @@
 #define VERSION "0.1"
 
 #define MTKBTSDIO_AUTOSUSPEND_DELAY	1000
+
+extern void pm_system_wakeup(void);
 
 static bool enable_autosuspend = true;
 
@@ -619,6 +622,9 @@ static void btmtksdio_txrx_work(struct work_struct *work)
 static void btmtksdio_interrupt(struct sdio_func *func)
 {
 	struct btmtksdio_dev *bdev = sdio_get_drvdata(func);
+
+	pm_wakeup_event(bdev->dev, 0);
+	pm_system_wakeup();
 
 	/* Disable interrupt */
 	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, 0);

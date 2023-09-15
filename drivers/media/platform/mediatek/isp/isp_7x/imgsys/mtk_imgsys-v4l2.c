@@ -79,6 +79,7 @@ static int mtk_imgsys_larb_probe(struct platform_device *pdev)
 	larb_dev->dev = dev;
 	dev_set_drvdata(dev, larb_dev);
 */
+	pr_info("[Bruce][%s][%d]\n", __FUNCTION__,__LINE__);
 	pm_runtime_enable(dev);
 
 //	return component_add(dev, &mtk_cam_pm_component_ops);
@@ -89,6 +90,7 @@ static int mtk_imgsys_larb_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 
+	pr_info("[Bruce][%s][%d]\n", __FUNCTION__,__LINE__);
 	pm_runtime_disable(dev);
 
 	//component_del(dev, &mtk_cam_pm_component_ops);
@@ -2883,6 +2885,7 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 
 	//pm_runtime_set_autosuspend_delay(&pdev->dev, 3000);
 	//pm_runtime_use_autosuspend(&pdev->dev);
+	pr_info("[Bruce][%s][%d]\n", __FUNCTION__,__LINE__);
 	pm_runtime_enable(&pdev->dev);
 	INIT_LIST_HEAD(&imgsys_dev->imgsys_users.list);
 	mutex_init(&imgsys_dev->imgsys_users.user_lock);
@@ -2913,6 +2916,7 @@ static int mtk_imgsys_remove(struct platform_device *pdev)
 	struct mtk_imgsys_dev *imgsys_dev = dev_get_drvdata(&pdev->dev);
 
 	mtk_imgsys_res_release(imgsys_dev);
+	pr_info("[Bruce][%s][%d]\n", __FUNCTION__,__LINE__);
 	pm_runtime_disable(&pdev->dev);
 	platform_driver_unregister(&mtk_imgsys_larb_driver);
 	mtk_imgsys_dev_v4l2_release(imgsys_dev);

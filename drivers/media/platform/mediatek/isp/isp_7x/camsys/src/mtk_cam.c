@@ -7026,6 +7026,7 @@ static int mtk_cam_probe(struct platform_device *pdev)
 
 	mutex_init(&cam_dev->queue_lock);
 
+	pr_info("[Bruce][%s][%d] camsys pm_runtime_enable\n", __FUNCTION__,__LINE__);
 	pm_runtime_enable(dev);
 
 	ret = mtk_cam_of_rproc(cam_dev, pdev);
@@ -7070,6 +7071,7 @@ static int mtk_cam_remove(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct mtk_cam_device *cam_dev = dev_get_drvdata(dev);
 
+	pr_info("[Bruce][%s][%d] camsys pm_runtime_disable\n", __FUNCTION__,__LINE__);
 	pm_runtime_disable(dev);
 
 	component_master_del(dev, &mtk_cam_master_ops);

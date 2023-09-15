@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd020be_44d6eb46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-09-15T08:14:33Z",
+      "side": 1,
+      "message": "It seems I need CQ+2 from the code owner.",
+      "revId": "f9e3fa9f80d7d0cd19335477a3a82b53fb581d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

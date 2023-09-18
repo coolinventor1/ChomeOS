@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc6c08a1_1d336c5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-09-18T21:43:35Z",
+      "side": 1,
+      "message": "I doubt we should take this patch without the rest of the series. I also doubt we actually run the selftests on our branches (but would love to be wrong).\n\nI\u0027ll defer to the security folks interested in this in the first place. (Jeff?)",
+      "revId": "86477580a0b9edc639ee08deca33c9cffc3f5aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

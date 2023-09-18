@@ -16,6 +16,24 @@
       "message": "will linux-patches-robot add cherry-pick to 5.4 and 5.15 branch ?",
       "revId": "8aad975a646754fe15f3832f27c90d5171630881",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f54ab5f_07c8001d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-09-18T21:46:04Z",
+      "side": 1,
+      "message": "it got 5.15. dunno about 5.4. I\u0027m sure you can cherry-pick yourself if you want.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4852960",
+      "parentUuid": "82b299d5_898ec4a8",
+      "revId": "8aad975a646754fe15f3832f27c90d5171630881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

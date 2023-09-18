@@ -26,6 +26,8 @@
  * DEALINGS IN THE SOFTWARE.
  */
 
+#define NV_MAX_SUBDEVICES       8
+
 #define NV_PROC_NAME_MAX_LENGTH 100U
 
 #endif

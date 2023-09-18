@@ -56,6 +56,30 @@
       },
       "revId": "3ee6d618009b11ced74ecb453a7e17ecf83823a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81edd192_e17361fd",
+        "filename": "mm/madvise.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-09-18T02:14:38Z",
+      "side": 1,
+      "message": "About \"how many pages was reclaimed\", I think changing madvise_cold_or_pageout_pte_range() is inevitable.",
+      "parentUuid": "b1f22808_f4671390",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "3ee6d618009b11ced74ecb453a7e17ecf83823a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -26,6 +26,8 @@
  * DEALINGS IN THE SOFTWARE.
  */
 
+#define MC_ENGINE_IDX_DISP                          2
+
 #define MC_ENGINE_IDX_GSP                           49
 
 #endif

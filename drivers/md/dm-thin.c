@@ -21,6 +21,7 @@
 #include <linux/vmalloc.h>
 #include <linux/sort.h>
 #include <linux/rbtree.h>
+#include <linux/sched/sysctl.h>
 
 #define	DM_MSG_PREFIX	"thin"
 
@@ -378,17 +379,17 @@ static sector_t block_to_sectors(struct pool *pool, dm_block_t b)
 /*----------------------------------------------------------------*/
 
 struct discard_op {
-	struct thin_c *tc;
+	struct pool *pool;
 	struct blk_plug plug;
 	struct bio *parent_bio;
 	struct bio *bio;
 };
 
-static void begin_discard(struct discard_op *op, struct thin_c *tc, struct bio *parent)
+static void begin_discard(struct discard_op *op, struct pool *pool, struct bio *parent)
 {
 	BUG_ON(!parent);
 
-	op->tc = tc;
+	op->pool = pool;
 	blk_start_plug(&op->plug);
 	op->parent_bio = parent;
 	op->bio = NULL;
@@ -396,11 +397,10 @@ static void begin_discard(struct discard_op *op, struct thin_c *tc, struct bio *
 
 static int issue_discard(struct discard_op *op, dm_block_t data_b, dm_block_t data_e)
 {
-	struct thin_c *tc = op->tc;
-	sector_t s = block_to_sectors(tc->pool, data_b);
-	sector_t len = block_to_sectors(tc->pool, data_e - data_b);
+	sector_t s = block_to_sectors(op->pool, data_b);
+	sector_t len = block_to_sectors(op->pool, data_e - data_b);
 
-	return __blkdev_issue_discard(tc->pool_dev->bdev, s, len,
+	return __blkdev_issue_discard(op->pool->data_dev, s, len,
 				      GFP_NOIO, 0, &op->bio);
 }
 
@@ -1074,7 +1074,7 @@ static void process_prepared_discard_no_passdown(struct dm_thin_new_mapping *m)
 
 /*----------------------------------------------------------------*/
 
-static void passdown_double_checking_shared_status(struct dm_thin_new_mapping *m,
+static void pool_discard_double_checking_shared_status(struct pool *pool, dm_block_t b, dm_block_t end,
 						   struct bio *discard_parent)
 {
 	/*
@@ -1083,12 +1083,10 @@ static void passdown_double_checking_shared_status(struct dm_thin_new_mapping *m
 	 */
 	int r = 0;
 	bool shared = true;
-	struct thin_c *tc = m->tc;
-	struct pool *pool = tc->pool;
-	dm_block_t b = m->data_block, e, end = m->data_block + m->virt_end - m->virt_begin;
+	dm_block_t e;
 	struct discard_op op;
 
-	begin_discard(&op, tc, discard_parent);
+	begin_discard(&op, pool, discard_parent);
 	while (b != end) {
 		/* find start of unmapped run */
 		for (; b < end; b++) {
@@ -1123,6 +1121,15 @@ out:
 	end_discard(&op, r);
 }
 
+static void passdown_double_checking_shared_status(struct dm_thin_new_mapping *m,
+						   struct bio *discard_parent)
+{
+	pool_discard_double_checking_shared_status(m->tc->pool,
+						   m->data_block,
+						   m->data_block + m->virt_end - m->virt_begin,
+						   discard_parent);
+}
+
 static void queue_passdown_pt2(struct dm_thin_new_mapping *m)
 {
 	unsigned long flags;
@@ -1142,6 +1149,58 @@ static void passdown_endio(struct bio *bio)
 	 */
 	queue_passdown_pt2(bio->bi_private);
 	bio_put(bio);
+}
+
+static void wait_for_endio(struct bio *bio)
+{
+	complete(bio->bi_private);
+}
+
+static void process_trim(struct pool *pool, dm_block_t begin, dm_block_t end)
+{
+	int r;
+	struct bio *discard_parent;
+
+	struct completion done;
+	unsigned long hang_check;
+
+
+	/*
+	 * Increment the unmapped blocks.  This prevents a race between the
+	 * passdown io and reallocation of freed blocks.
+	 */
+	r = dm_pool_inc_data_range(pool->pmd, begin, end);
+	if (r) {
+		metadata_operation_failed(pool, "dm_pool_inc_data_range", r);
+		return;
+	}
+
+	discard_parent = bio_alloc(NULL, 1, 0, GFP_NOIO);
+	if (!discard_parent) {
+		DMWARN("%s: unable to allocate top level discard bio for trim. Skipping passdown.",
+		       dm_device_name(pool->pool_md));
+		goto out;
+	}
+
+	init_completion(&done);
+
+	discard_parent->bi_private = &done;
+	discard_parent->bi_end_io = wait_for_endio;
+	pool_discard_double_checking_shared_status(pool, begin, end, discard_parent);
+
+	/* Prevent hang_check timer from firing at us during very long I/O */
+	hang_check = sysctl_hung_task_timeout_secs;
+	if (hang_check)
+		while (!wait_for_completion_io_timeout(&done,
+					hang_check * (HZ/2)))
+			;
+	else
+		wait_for_completion_io(&done);
+
+out:
+	r = dm_pool_dec_data_range(pool->pmd, begin, end);
+	if (r)
+		metadata_operation_failed(pool, "dm_pool_dec_data_range", r);
 }
 
 static void process_prepared_discard_passdown_pt1(struct dm_thin_new_mapping *m)
@@ -1194,7 +1253,7 @@ static void process_prepared_discard_passdown_pt1(struct dm_thin_new_mapping *m)
 		else {
 			struct discard_op op;
 
-			begin_discard(&op, tc, discard_parent);
+			begin_discard(&op, pool, discard_parent);
 			r = issue_discard(&op, m->data_block, data_end);
 			end_discard(&op, r);
 		}
@@ -3829,6 +3888,32 @@ static int process_release_metadata_snap_mesg(unsigned argc, char **argv, struct
 	return r;
 }
 
+static int process_trim_mesg(unsigned argc, char **argv, struct pool *pool)
+{
+	uint64_t begin, end;
+	int r;
+
+	r = check_arg_count(argc, 3);
+	if (r)
+		return r;
+
+
+	if (kstrtoull(argv[1], 10, (unsigned long long *)&begin)) {
+		DMWARN("trim message: invalid 'begin' %s", argv[1]);
+		return -EINVAL;
+	}
+
+	if (kstrtoull(argv[2], 10, (unsigned long long *)&end)) {
+		DMWARN("trim message: invalid 'end' %s", argv[2]);
+		return -EINVAL;
+	}
+
+	process_trim(pool, begin, end);
+
+	return 0;
+}
+
+
 /*
  * Messages supported:
  *   create_thin	<dev_id>
@@ -3837,6 +3922,7 @@ static int process_release_metadata_snap_mesg(unsigned argc, char **argv, struct
  *   set_transaction_id <current_trans_id> <new_trans_id>
  *   reserve_metadata_snap
  *   release_metadata_snap
+ *   trim <start> <end>
  */
 static int pool_message(struct dm_target *ti, unsigned argc, char **argv,
 			char *result, unsigned maxlen)
@@ -3868,6 +3954,9 @@ static int pool_message(struct dm_target *ti, unsigned argc, char **argv,
 
 	else if (!strcasecmp(argv[0], "release_metadata_snap"))
 		r = process_release_metadata_snap_mesg(argc, argv, pool);
+
+	else if (!strcasecmp(argv[0], "trim"))
+		r = process_trim_mesg(argc, argv, pool);
 
 	else
 		DMWARN("Unrecognised thin pool target message received: %s", argv[0]);

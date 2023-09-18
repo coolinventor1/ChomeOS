@@ -22,6 +22,7 @@
 #define CMDQ_WFE_WAIT_VALUE		0x1
 
 #define CMDQ_TIMEOUT_DEFAULT		1000
+#define CMDQ_NO_TIMEOUT			0xffffffff
 
 /*
  * WFE arg_b
@@ -79,6 +80,7 @@ struct cmdq_pkt {
 	size_t			cmd_buf_size; /* command occupied size */
 	size_t			buf_size; /* real buffer size */
 	void			*cl;
+	bool			loop;
 };
 
 u8 cmdq_get_shift_pa(struct mbox_chan *chan);

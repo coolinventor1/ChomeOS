@@ -34,6 +34,24 @@
       "parentUuid": "cb8493c5_1f018d0c",
       "revId": "75ced363fcce1ab532c907ed65972a98c3af7a06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8203dab4_df97dfdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-09-19T13:45:16Z",
+      "side": 1,
+      "message": "Thanks, I see that you mentioned this above as well. Please me sure to use the UPSTREAM-TASK: tag for these (see https://crrev.com/c/4873443 as an example).",
+      "parentUuid": "ebb3e71f_293cce79",
+      "revId": "75ced363fcce1ab532c907ed65972a98c3af7a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

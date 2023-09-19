@@ -2551,12 +2551,14 @@ static void rtl_set_rx_mode(struct net_device *dev)
 	u32 mc_filter[2] = { 0xffffffff, 0xffffffff };
 	struct rtl8169_private *tp = netdev_priv(dev);
 	u32 tmp;
-
+	printk(KERN_ERR "Realtek MAC_VER: %x\n", tp->mac_version);
+	printk(KERN_ERR "Realtek MAC_VER_35: %x\n", RTL_GIGA_MAC_VER_35);
+	printk(KERN_ERR "Realtek netdev_mc_count: %d\n", netdev_mc_count(dev));
 	if (dev->flags & IFF_PROMISC) {
 		rx_mode |= AcceptAllPhys;
 	} else if (netdev_mc_count(dev) > MC_FILTER_LIMIT ||
 		   dev->flags & IFF_ALLMULTI ||
-		   tp->mac_version == RTL_GIGA_MAC_VER_35) {
+		   tp->mac_version >= RTL_GIGA_MAC_VER_35) {
 		/* accept all multicasts */
 	} else if (netdev_mc_empty(dev)) {
 		rx_mode &= ~AcceptMulticast;

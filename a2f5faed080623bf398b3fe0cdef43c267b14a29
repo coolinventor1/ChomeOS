@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ffeeb08_4615c49e",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-19T10:12:29Z",
+      "side": 1,
+      "message": "Please put this in `struct mtk_socinfo`",
+      "parentUuid": "c56a39b9_e3e69cfb",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "a2f5faed080623bf398b3fe0cdef43c267b14a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "713e43dd_0d5f6b3c",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 42
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-19T06:42:01Z",
       "side": 1,
       "message": "static\n\n-----\n[Fixed]",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 72
+      },
+      "revId": "a2f5faed080623bf398b3fe0cdef43c267b14a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "356fb9aa_c7aaffd1",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-19T10:12:29Z",
+      "side": 1,
+      "message": "static const char * const cell_names[] \u003d {\"socinfo-data1\", \"socinfo-data2\"};",
+      "parentUuid": "713e43dd_0d5f6b3c",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -83,6 +131,30 @@
       "writtenOn": "2023-09-19T06:42:01Z",
       "side": 1,
       "message": "CJ: sizeof(machine) instead of 30?\n\n-----\n[Fixed]",
+      "range": {
+        "startLine": 68,
+        "startChar": 19,
+        "endLine": 68,
+        "endChar": 34
+      },
+      "revId": "a2f5faed080623bf398b3fe0cdef43c267b14a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b18c8795_4896c0bc",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-19T10:12:29Z",
+      "side": 1,
+      "message": "sizeof(machine) is better.",
+      "parentUuid": "a6fa2441_51c5560a",
       "range": {
         "startLine": 68,
         "startChar": 19,
@@ -279,6 +351,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32674437_3f6f69f9",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-19T10:12:29Z",
+      "side": 1,
+      "message": "```\nreturn dev_err_probe(mtk_socinfop-\u003edev, ret,\n                     \"Failed to create socinfo node\\n\");\n```\n(please use tabulations instead of spaces, I had to use spaces to make sure to show the correct indentation...)\n\nAlternatively,\n\n```\nreturn dev_err_probe(mtk_socinfop-\u003edev, ret, \"Cannot create node\\n\");\n```\n\nThis fits in 86 columns, which is okay and you won\u0027t need to wrap any line.",
+      "parentUuid": "48b59393_d9c9fb42",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 86
+      },
+      "revId": "a2f5faed080623bf398b3fe0cdef43c267b14a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5f048df_07245ab3",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 42
@@ -290,6 +386,30 @@
       "writtenOn": "2023-09-19T06:42:01Z",
       "side": 1,
       "message": "KK: And how it could be NULL here? This does not make any sense.\n\n-----\n[Ask] Remove if?",
+      "range": {
+        "startLine": 151,
+        "startChar": 1,
+        "endLine": 151,
+        "endChar": 13
+      },
+      "revId": "a2f5faed080623bf398b3fe0cdef43c267b14a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "020c581e_374fa621",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-19T10:12:29Z",
+      "side": 1,
+      "message": "This cannot be NULL, because you (rightfully) fail probing if soc_dev is NULL.",
+      "parentUuid": "e5f048df_07245ab3",
       "range": {
         "startLine": 151,
         "startChar": 1,
@@ -319,6 +439,47 @@
         "endLine": 161,
         "endChar": 24
       },
+      "revId": "a2f5faed080623bf398b3fe0cdef43c267b14a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "116f8fb7_b313c191",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-19T10:12:29Z",
+      "side": 1,
+      "message": "Do not initialize: remove `.owner \u003d THIS_MODULE` entirely",
+      "parentUuid": "8647216f_8e0ac843",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 24
+      },
+      "revId": "a2f5faed080623bf398b3fe0cdef43c267b14a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6b3553_89ed4f4f",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-19T10:12:29Z",
+      "side": 1,
+      "message": "s/Mediatek/MediaTek/g ?",
       "revId": "a2f5faed080623bf398b3fe0cdef43c267b14a29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

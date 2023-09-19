@@ -34,6 +34,24 @@
       "parentUuid": "82b299d5_898ec4a8",
       "revId": "8aad975a646754fe15f3832f27c90d5171630881",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "745807f6_f5d9d0f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-09-19T02:21:26Z",
+      "side": 1,
+      "message": "is this linux-patches-robot@chromeos-missing-patches.google.com.iam.gserviceaccount.com managered by ChromeOS ?",
+      "parentUuid": "2f54ab5f_07c8001d",
+      "revId": "8aad975a646754fe15f3832f27c90d5171630881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed87154b_f22352c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-09-19T21:49:29Z",
+      "side": 1,
+      "message": "something merged weird here with https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4795077\n\nplease note this in the commit message",
+      "revId": "4fa21a61b14ee08e1fdaa83da3e0559cf43761cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

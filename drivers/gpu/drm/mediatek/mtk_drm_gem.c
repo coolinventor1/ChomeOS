@@ -64,6 +64,16 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 	struct drm_gem_object *obj;
 	int ret;
 
+	if (size == 0) {
+		DRM_ERROR("Invalid allocation size: %zu", size);
+		return -EINVAL;
+	}
+
+	if (!IS_ALIGNED(size, PAGE_SIZE)) {
+		DRM_ERROR("Allocation size %zu is not aligned to page size: %zu", size, PAGE_SIZE);
+		return -EINVAL;
+	}
+
 	mtk_gem = mtk_drm_gem_init(dev, size);
 	if (IS_ERR(mtk_gem))
 		return ERR_CAST(mtk_gem);

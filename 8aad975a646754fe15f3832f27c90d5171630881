@@ -52,6 +52,24 @@
       "parentUuid": "2f54ab5f_07c8001d",
       "revId": "8aad975a646754fe15f3832f27c90d5171630881",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaea1caa_0f7b8483",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-09-19T19:57:12Z",
+      "side": 1,
+      "message": "yes.\n\nI\u0027m not sure we\u0027re guaranteed immediate consistency among all branches, but the bot usually gets all the relevant ones eventually. you could reach out to groeck@ if you have questions.",
+      "parentUuid": "745807f6_f5d9d0f0",
+      "revId": "8aad975a646754fe15f3832f27c90d5171630881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

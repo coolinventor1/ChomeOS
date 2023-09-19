@@ -16,6 +16,23 @@
       "message": "For Pirrha.",
       "revId": "eb93d075ac8f701c182fbcee7679079afb1faf3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f55581a7_22aa167b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-09-19T18:06:09Z",
+      "side": 1,
+      "message": "Note: https://github.com/thesofproject/linux/pull/4542/commits is merged and waiting to be send to alsa-dev.",
+      "revId": "eb93d075ac8f701c182fbcee7679079afb1faf3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

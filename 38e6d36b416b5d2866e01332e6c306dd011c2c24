@@ -52,6 +52,24 @@
       "parentUuid": "0db2c6f5_588bec94",
       "revId": "38e6d36b416b5d2866e01332e6c306dd011c2c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4616acb_fbf302b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-09-19T06:14:21Z",
+      "side": 1,
+      "message": "Please pick up https://crrev.com/c/4875839 and restore this CL. This should also mitigate the potential conflicts with vcodec backport in the future.",
+      "parentUuid": "4b0f88c1_3556d198",
+      "revId": "38e6d36b416b5d2866e01332e6c306dd011c2c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -144,6 +144,8 @@ obj-$(CONFIG_AMD_MEM_ENCRYPT)		+= sev.o
 
 obj-$(CONFIG_CFI_CLANG)			+= cfi.o
 
+obj-$(CONFIG_IPC_CLASSES)		+= sched_ipcc.o
+
 obj-$(CONFIG_ALT_SYSCALL)		+= alt-syscall.o
 
 ###

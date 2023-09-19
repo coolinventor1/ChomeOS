@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "679f2bf4_cdebd741",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-09-19T08:51:51Z",
+      "side": 1,
+      "message": "Noticing that is a refactor patch which is merged later in time. Leaving that patch for future cherry-picks as those are two independent patches.",
+      "revId": "03bb892d3a9e83dab7231928985aa84f84778a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

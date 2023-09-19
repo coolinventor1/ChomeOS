@@ -88,6 +88,24 @@
       "parentUuid": "d4616acb_fbf302b2",
       "revId": "38e6d36b416b5d2866e01332e6c306dd011c2c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72cb8c4c_4adebabe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-09-19T07:58:19Z",
+      "side": 1,
+      "message": "I sent another series for this dependency: https://crrev.com/c/4876574, but that can take long time to review given it may impact many things... so I think perhaps it\u0027s better to just keep the backport version for this vcodec series.\n\nSorry for the noise, I didn\u0027t expect that there would be many changes involved.",
+      "parentUuid": "d37ae849_7cd8ab61",
+      "revId": "38e6d36b416b5d2866e01332e6c306dd011c2c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9ce6bbe_4c06284b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-09-19T08:52:19Z",
+      "side": 1,
+      "message": "The ship has sailed, I\u0027ll send this in the next round.",
+      "revId": "3d5884915a138425f6b7ef20607b6d18bed5c854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

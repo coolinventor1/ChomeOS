@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ab4a1a_f28e2edd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-09-19T08:42:50Z",
+      "side": 1,
+      "message": "We need more info for internal tracking, so please add the following bugs as well.\n\n```\nBUG\u003db:296568560,b:286212985\nUPSTREAM-TASK\u003db:295066113\n```",
+      "revId": "544a917b4278e315359d2b370b9e14547aa7fbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b78858_1fb64512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-09-19T08:42:50Z",
+      "side": 1,
+      "message": "LGTM but just a",
+      "revId": "544a917b4278e315359d2b370b9e14547aa7fbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

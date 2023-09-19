@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28dfecd1_c93601b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-09-19T08:57:57Z",
+      "side": 1,
+      "message": "I can cherry-pick https://lore.kernel.org/all/20230705123018.30903-2-johan+linaro@kernel.org/ later.",
+      "revId": "7d1c70820532bbb8f0d5096e0404496a73d01d62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

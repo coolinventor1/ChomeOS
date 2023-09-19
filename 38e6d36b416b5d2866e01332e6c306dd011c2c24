@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9433ae6f_22506e01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-09-19T04:21:18Z",
+      "side": 1,
+      "message": "You can avoid the backport conflict by picking up `7c7e33b799ac (\"media: Explicitly include correct DT includes\")`",
+      "revId": "38e6d36b416b5d2866e01332e6c306dd011c2c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

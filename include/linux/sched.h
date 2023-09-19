@@ -127,7 +127,7 @@ struct task_group;
 					 __TASK_TRACED | EXIT_DEAD | EXIT_ZOMBIE | \
 					 TASK_PARKED)
 
-#define IPC_CLASS_UNCLASSIFIED
+#define IPC_CLASS_UNCLASSIFIED		0
 
 #define task_is_running(task)		(READ_ONCE((task)->__state) == TASK_RUNNING)
 

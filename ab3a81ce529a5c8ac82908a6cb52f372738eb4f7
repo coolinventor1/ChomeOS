@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87875d2_cf864cfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-09-20T21:15:33Z",
+      "side": 1,
+      "message": "OK, back to something closer to version #1 but:\n* I tried unifying the read/write.\n* I also added retries to the initial call in get_version.\n\nEdward found that the retries actually worked for him in another test case he had. At the moment, I don\u0027t think we need both the retries and the longer timeout. What do folks think?",
+      "revId": "ab3a81ce529a5c8ac82908a6cb52f372738eb4f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

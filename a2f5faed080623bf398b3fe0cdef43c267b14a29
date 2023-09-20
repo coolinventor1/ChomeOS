@@ -836,6 +836,24 @@
       "parentUuid": "ab6b3553_89ed4f4f",
       "revId": "a2f5faed080623bf398b3fe0cdef43c267b14a29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "746d3ab6_305a9d69",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-20T08:30:48Z",
+      "side": 1,
+      "message": "No, that was a fast/short way to say \"there\u0027s a typo: Mediatek -\u003e MediaTek\"\n\n`MODULE_DESCRIPTION(\"MediaTek socinfo driver\");",
+      "parentUuid": "6893f4a5_5a91e9c2",
+      "revId": "a2f5faed080623bf398b3fe0cdef43c267b14a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

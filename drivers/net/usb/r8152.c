@@ -1282,6 +1282,8 @@ int r8152_control_msg(struct r8152 *tp, unsigned int pipe, __u8 request,
 		return ret;
 
 	if (tp->reg_access_reset_count < REGISTER_ACCESS_MAX_RESETS) {
+		netif_err(tp, probe, tp->netdev,
+			  "DOUG: Queuing a reset (%d).\n", tp->reg_access_reset_count);
 		usb_queue_reset_device(tp->intf);
 		tp->reg_access_reset_count++;
 	} else if (tp->reg_access_reset_count == REGISTER_ACCESS_MAX_RESETS) {
@@ -8372,12 +8374,16 @@ static int rtl8152_pre_reset(struct usb_interface *intf)
 	struct r8152 *tp = usb_get_intfdata(intf);
 	struct net_device *netdev;
 
+	pr_info("DOUG: %s start\n", __func__);
+
 	if (!tp || !test_bit(PROBED_WITH_NO_ERRORS, &tp->flags))
 		return 0;
 
 	netdev = tp->netdev;
-	if (!netif_running(netdev))
+	if (!netif_running(netdev)) {
+		dev_info(&tp->udev->dev, "DOUG: %s netif not running\n", __func__);
 		return 0;
+	}
 
 	netif_stop_queue(netdev);
 	tasklet_disable(&tp->tx_tl);
@@ -8393,6 +8399,8 @@ static int rtl8152_pre_reset(struct usb_interface *intf)
 		mutex_unlock(&tp->control);
 	}
 
+	dev_info(&tp->udev->dev, "DOUG: %s end\n", __func__);
+
 	return 0;
 }
 
@@ -8401,6 +8409,8 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 	struct r8152 *tp = usb_get_intfdata(intf);
 	struct net_device *netdev;
 	struct sockaddr sa;
+
+	pr_info("DOUG: %s start\n", __func__);
 
 	if (!tp || !test_bit(PROBED_WITH_NO_ERRORS, &tp->flags))
 		return 0;
@@ -8415,8 +8425,10 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 	}
 
 	netdev = tp->netdev;
-	if (!netif_running(netdev))
+	if (!netif_running(netdev)) {
+		dev_info(&tp->udev->dev, "DOUG: %s netif not running\n", __func__);
 		return 0;
+	}
 
 	set_bit(WORK_ENABLE, &tp->flags);
 	if (netif_carrier_ok(netdev)) {
@@ -8434,6 +8446,8 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 
 	if (!list_empty(&tp->rx_done))
 		napi_schedule(&tp->napi);
+
+	dev_info(&tp->udev->dev, "DOUG: %s end\n", __func__);
 
 	return 0;
 }
@@ -9900,8 +9914,10 @@ static int rtl8152_probe_once(struct usb_interface *intf,
 	/* If we saw a control transfer error while probing then we may
 	 * want to try probe() again. Consider this an error.
 	 */
-	if (test_bit(PROBE_SHOULD_RETRY, &tp->flags))
+	if (test_bit(PROBE_SHOULD_RETRY, &tp->flags)) {
+		dev_info(&tp->udev->dev, "DOUG: %s saw control xfer at end of probe\n", __func__);
 		goto out2;
+	}
 
 	set_bit(PROBED_WITH_NO_ERRORS, &tp->flags);
 	netif_info(tp, probe, netdev, "%s\n", DRIVER_VERSION);
@@ -9919,8 +9935,10 @@ out1:
 	rtl8152_release_firmware(tp);
 	usb_set_intfdata(intf, NULL);
 out:
-	if (test_bit(PROBE_SHOULD_RETRY, &tp->flags))
+	if (test_bit(PROBE_SHOULD_RETRY, &tp->flags)) {
 		ret = -EAGAIN;
+		dev_info(&tp->udev->dev, "DOUG: %s doing -EAGAIN\n", __func__);
+	}
 
 	free_netdev(netdev);
 	return ret;

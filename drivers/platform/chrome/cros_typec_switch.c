@@ -169,7 +169,7 @@ static int cros_typec_dp_port_switch_set(struct typec_mux_dev *mode_switch,
 
 	port = typec_mux_get_drvdata(mode_switch);
 	typec_dp_bridge = port->typec_dp_bridge;
-	dev_info(port->sdata->dev, "got called %d\n", port->port_num);
+	dev_info(port->sdata->dev, "got called %d %p %ld\n", port->port_num, typec_dp_bridge, state->mode);
 
 	if (!typec_dp_bridge)
 		return 0;
@@ -186,9 +186,11 @@ static int cros_typec_dp_port_switch_set(struct typec_mux_dev *mode_switch,
 		return 0;
 	}
 
-	if (state->alt && state->alt->svid == USB_TYPEC_DP_SID ) {
-		dp_data = state->data;
-		hpd_high = dp_data->status & DP_STATUS_HPD_STATE;
+	dev_info(port->sdata->dev, "checking alt\n");
+	if (state->alt)
+		dev_info(port->sdata->dev, "svid %#hx\n", state->alt->svid);
+	if (state->alt && state->alt->svid == USB_TYPEC_DP_SID) {
+		typec_dp_bridge->active_port = port;
 
 		if (typec_dp_bridge->hpd_enabled) {
 			dp_data = state->data;
@@ -279,6 +281,7 @@ static int
 cros_typec_dp_bridge_attach(struct drm_bridge *bridge,
 			    enum drm_bridge_attach_flags flags)
 {
+	pr_info("attached drm_bridge\n");
 	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
 		DRM_ERROR("Fix bridge driver to make connector optional!\n");
 		return -EINVAL;
@@ -506,8 +509,10 @@ static int cros_typec_register_port(struct cros_typec_switch_data *sdata,
 					   ARRAY_SIZE(port->lane_mapping)))
 		memcpy(port->lane_mapping, default_lane_mapping, sizeof(default_lane_mapping));
 
+	/*
 	if (np)
 		fwnode = fwnode_graph_get_port_parent(fwnode);
+		*/
 
 	if (fwnode_property_present(fwnode, "retimer-switch")) {
 		ret = cros_typec_register_retimer(port, fwnode);

@@ -394,18 +394,14 @@ static int iwl_vendor_tdls_peer_cache_query(struct wiphy *wiphy,
 }
 #endif /* CPTCFG_IWLMVM_TDLS_PEER_CACHE */
 
-enum iwl_rfi_capabilites {
-	IWL_MVM_RFI_DDR_CAPA_CNVI	= BIT(2),
-	IWL_MVM_RFI_DDR_CAPA_SCAN	= BIT(3),
-	IWL_MVM_RFI_DDR_CAPA_ASSOC	= BIT(4),
-	IWL_MVM_RFI_DDR_CAPA_TPT	= BIT(5),
-	IWL_MVM_RFI_DLVR_CAPA		= BIT(9),
-};
-
-#define IWL_MVM_RFI_DDR_CAPA_ALL (IWL_MVM_RFI_DDR_CAPA_CNVI	|\
-				  IWL_MVM_RFI_DDR_CAPA_SCAN	|\
-				  IWL_MVM_RFI_DDR_CAPA_ASSOC	|\
-				  IWL_MVM_RFI_DDR_CAPA_TPT)
+#define IWL_MVM_RFIM_CAPA_CNVI  (BIT(2))
+#define IWL_MVM_RFIM_CAPA_SCAN  (BIT(3))
+#define IWL_MVM_RFIM_CAPA_ASSOC (BIT(4))
+#define IWL_MVM_RFIM_CAPA_TPT   (BIT(5))
+#define IWL_MVM_RFIM_CAPA_ALL	(IWL_MVM_RFIM_CAPA_CNVI	  |\
+				IWL_MVM_RFIM_CAPA_SCAN    |\
+				IWL_MVM_RFIM_CAPA_ASSOC   |\
+				IWL_MVM_RFIM_CAPA_TPT)
 
 static int iwl_vendor_rfim_get_capa(struct wiphy *wiphy,
 				    struct wireless_dev *wdev,
@@ -414,23 +410,21 @@ static int iwl_vendor_rfim_get_capa(struct wiphy *wiphy,
 	struct ieee80211_hw *hw = wiphy_to_ieee80211_hw(wiphy);
 	struct iwl_mvm *mvm = IWL_MAC80211_GET_MVM(hw);
 	struct sk_buff *skb;
-	u16 capa = 0;
+	u8 capa = 0;
 
 	skb = cfg80211_vendor_cmd_alloc_reply_skb(wiphy, 4);
 	if (!skb)
 		return -ENOMEM;
 
-	if (mvm->trans->trans_cfg->integrated) {
-		if (iwl_rfi_ddr_supported(mvm))
-			capa = IWL_MVM_RFI_DDR_CAPA_ALL;
+	if (mvm->trans->trans_cfg->device_family >= IWL_DEVICE_FAMILY_AX210 &&
+	    mvm->trans->trans_cfg->integrated) {
+		if (iwl_rfi_supported(mvm))
+			capa = IWL_MVM_RFIM_CAPA_ALL;
 		else
-			capa = IWL_MVM_RFI_DDR_CAPA_CNVI;
+			capa = IWL_MVM_RFIM_CAPA_CNVI;
 	}
 
-	if (iwl_rfi_dlvr_supported(mvm))
-		capa |= IWL_MVM_RFI_DLVR_CAPA;
-
-	if (nla_put_u16(skb, IWL_MVM_VENDOR_ATTR_RFIM_CAPA, capa)) {
+	if (nla_put_u8(skb, IWL_MVM_VENDOR_ATTR_RFIM_CAPA, capa)) {
 		kfree_skb(skb);
 		return -ENOBUFS;
 	}
@@ -438,9 +432,9 @@ static int iwl_vendor_rfim_get_capa(struct wiphy *wiphy,
 	return cfg80211_vendor_cmd_reply(skb);
 }
 
-static int iwl_vendor_rfi_ddr_get_table(struct wiphy *wiphy,
-					struct wireless_dev *wdev,
-					const void *data, int data_len)
+static int iwl_vendor_rfim_get_table(struct wiphy *wiphy,
+				     struct wireless_dev *wdev,
+				     const void *data, int data_len)
 {
 	struct ieee80211_hw *hw = wiphy_to_ieee80211_hw(wiphy);
 	struct iwl_mvm *mvm = IWL_MAC80211_GET_MVM(hw);
@@ -497,13 +491,13 @@ err:
 	return ret;
 }
 
-static int iwl_vendor_rfi_ddr_set_table(struct wiphy *wiphy,
-					struct wireless_dev *wdev,
-					const void *data, int data_len)
+static int iwl_vendor_rfim_set_table(struct wiphy *wiphy,
+				     struct wireless_dev *wdev,
+				     const void *data, int data_len)
 {
 	struct ieee80211_hw *hw = wiphy_to_ieee80211_hw(wiphy);
 	struct iwl_mvm *mvm = IWL_MAC80211_GET_MVM(hw);
-	struct iwl_rfi_lut_entry *rfi_ddr_table = NULL;
+	struct iwl_rfi_lut_entry rfim_table[IWL_RFI_LUT_SIZE] = {};
 	struct nlattr **tb;
 	struct nlattr *attr;
 	int rem, err = 0;
@@ -518,18 +512,11 @@ static int iwl_vendor_rfi_ddr_set_table(struct wiphy *wiphy,
 		goto out;
 	}
 
-	rfi_ddr_table = kzalloc(sizeof(*rfi_ddr_table) * IWL_RFI_DDR_LUT_SIZE,
-				GFP_KERNEL);
-	if (!rfi_ddr_table) {
-		err = -ENOMEM;
-		goto out;
-	}
-
 	nla_for_each_nested(attr, tb[IWL_MVM_VENDOR_ATTR_RFIM_INFO], rem) {
 		switch (nla_type(attr)) {
 		case IWL_MVM_VENDOR_ATTR_RFIM_FREQ:
 			row_idx++;
-			rfi_ddr_table[row_idx].freq =
+			rfim_table[row_idx].freq =
 				cpu_to_le16(nla_get_u16(attr));
 			break;
 		case IWL_MVM_VENDOR_ATTR_RFIM_CHANNELS:
@@ -537,16 +524,16 @@ static int iwl_vendor_rfi_ddr_set_table(struct wiphy *wiphy,
 				err = -EINVAL;
 				goto out;
 			}
-			memcpy(rfi_ddr_table[row_idx].channels, nla_data(attr),
-			       ARRAY_SIZE(rfi_ddr_table[row_idx].channels));
+			memcpy(rfim_table[row_idx].channels, nla_data(attr),
+			       ARRAY_SIZE(rfim_table[row_idx].channels));
 			break;
 		case IWL_MVM_VENDOR_ATTR_RFIM_BANDS:
 			if (row_idx < 0) {
 				err = -EINVAL;
 				goto out;
 			}
-			memcpy(rfi_ddr_table[row_idx].bands, nla_data(attr),
-			       ARRAY_SIZE(rfi_ddr_table[row_idx].bands));
+			memcpy(rfim_table[row_idx].bands, nla_data(attr),
+			       ARRAY_SIZE(rfim_table[row_idx].bands));
 			break;
 		default:
 			IWL_ERR(mvm, "Invalid attribute %d\n", nla_type(attr));
@@ -555,12 +542,11 @@ static int iwl_vendor_rfi_ddr_set_table(struct wiphy *wiphy,
 		}
 	}
 
-	err = iwl_rfi_send_config_cmd(mvm, rfi_ddr_table);
+	err = iwl_rfi_send_config_cmd(mvm, rfim_table);
 	if (err)
 		IWL_ERR(mvm, "Failed to send rfi table to FW, error %d\n", err);
 
 out:
-	kfree(rfi_ddr_table);
 	kfree(tb);
 	return err;
 }
@@ -2023,7 +2009,7 @@ static const struct wiphy_vendor_command iwl_mvm_vendor_commands[] = {
 		},
 		.flags = WIPHY_VENDOR_CMD_NEED_WDEV |
 			 WIPHY_VENDOR_CMD_NEED_RUNNING,
-		.doit = iwl_vendor_rfi_ddr_set_table,
+		.doit = iwl_vendor_rfim_set_table,
 #if CFG80211_VERSION >= KERNEL_VERSION(5,3,0)
 		.policy = iwl_mvm_vendor_attr_policy,
 #endif
@@ -2037,7 +2023,7 @@ static const struct wiphy_vendor_command iwl_mvm_vendor_commands[] = {
 			.subcmd = IWL_MVM_VENDOR_CMD_RFIM_GET_TABLE,
 		},
 		.flags = WIPHY_VENDOR_CMD_NEED_WDEV,
-		.doit = iwl_vendor_rfi_ddr_get_table,
+		.doit = iwl_vendor_rfim_get_table,
 #if CFG80211_VERSION >= KERNEL_VERSION(5,3,0)
 		.policy = iwl_mvm_vendor_attr_policy,
 #endif

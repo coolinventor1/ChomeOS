@@ -16,6 +16,24 @@
       "message": "Can we turn this into an `enum` and make `mtk_vcodec_dec_get_chip_name` return that enum as well? This will ensure both that only valid values are assigned, and that all values are properly checked in the `switch` statements.",
       "revId": "617a1f5110b542580469d927928fb618c9b6a80a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282e3cfb_97896126",
+        "filename": "drivers/media/platform/mediatek/vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2023-09-20T06:06:15Z",
+      "side": 1,
+      "message": "Whether you mean:\nenum mtk_vdec_chip_name {\n8188,\n8192,\n...\n};\n\nNeed to add one chip name in mtk_vdec_chip_name variable when there is a new platform. Looks it\u0027s enough to use a number to specify the chip number.",
+      "parentUuid": "99e5514a_6a9770ad",
+      "revId": "617a1f5110b542580469d927928fb618c9b6a80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

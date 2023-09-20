@@ -1768,6 +1768,7 @@ int vb2_core_qbuf(struct vb2_queue *q, unsigned int index, void *pb,
 			vb->state = orig_state;
 			return ret;
 		}
+blablablablabla;
 	}
 
 	dprintk(q, 2, "qbuf of buffer %d succeeded\n", vb->index);

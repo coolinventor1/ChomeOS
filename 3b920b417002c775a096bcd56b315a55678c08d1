@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c823f43_1e107e71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-09-20T01:02:51Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/pci/controller/dwc/pci-layerscape-ep.c:\nThe incoming patch [[69c712389e1f5 PCI: dwc: Add start_link/stop_link inlines] ] is already in CrOS branch as [7c9232949f1ab UPSTREAM: PCI: dwc: Add start_link/stop_link inlines].\nApply the incoming patch [4be323c73797b PCI: layerscape: Add the endpoint linkup notifier support] and [cefcb002c5c9b PCI: layerscape: Add workaround for lost link capabilities during reset] onto the top of the CrOS branch.\n\ndrivers/usb/core/hub.c:\nThe incoming patch [56c49a3328e98 USB: core: Unite old scheme and new scheme descriptor reads] conflicts with [13671c9741eeb CHROMIUM: usb: core: Add error reporting to the hub driver]. Since the incoming patch is unrelated to the chromium patch, keep both changes.",
+      "revId": "3b920b417002c775a096bcd56b315a55678c08d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

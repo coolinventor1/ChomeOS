@@ -16,6 +16,23 @@
       "message": "This patch is tagged BACKPORT due to conflict from one of the CHROMIUM PXP patch.\nCHROMIUM patch:https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4607176",
       "revId": "65645f40c0e74ba9f7f27fba29110d036c8be4be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cdcc105_27654492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267800
+      },
+      "writtenOn": "2023-09-20T13:24:31Z",
+      "side": 1,
+      "message": "Verify +1 from MTL side",
+      "revId": "65645f40c0e74ba9f7f27fba29110d036c8be4be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

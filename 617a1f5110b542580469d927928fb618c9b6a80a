@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e5514a_6a9770ad",
+        "filename": "drivers/media/platform/mediatek/vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2023-09-20T05:41:28Z",
+      "side": 1,
+      "message": "Can we turn this into an `enum` and make `mtk_vcodec_dec_get_chip_name` return that enum as well? This will ensure both that only valid values are assigned, and that all values are properly checked in the `switch` statements.",
+      "revId": "617a1f5110b542580469d927928fb618c9b6a80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

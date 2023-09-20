@@ -52,6 +52,24 @@
       "parentUuid": "ebb3e71f_293cce79",
       "revId": "75ced363fcce1ab532c907ed65972a98c3af7a06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a04cbf3_110c6078",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419197
+      },
+      "writtenOn": "2023-09-20T00:21:53Z",
+      "side": 1,
+      "message": "Thank you for reminding and sharing the example.  I have added the tag \"UPSTREAM-TASK\u003db:297822678\" to the same patch for kernel branch \"factory-nissa-15199.B-chromeos-5.15\".  As to this merged patch, could you tell me how to add the tag to this merged patch?  Again, thank you for your reply.",
+      "parentUuid": "8203dab4_df97dfdb",
+      "revId": "75ced363fcce1ab532c907ed65972a98c3af7a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

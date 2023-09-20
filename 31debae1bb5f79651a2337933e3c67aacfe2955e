@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e1a057_8de93647",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-09-20T05:00:39Z",
+      "side": 1,
+      "message": "Restoring because the camera TOT is still on top of the old kernel TOT. Gerrit doesn\u0027t allow uploading with abandoned CL in the tree.",
+      "revId": "31debae1bb5f79651a2337933e3c67aacfe2955e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

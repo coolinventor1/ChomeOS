@@ -22,6 +22,30 @@
       },
       "revId": "6acee3bfb012c72aa825a1960e602eaf92999b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd4dc93f_9d50808e",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-09-20T21:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d40ba7f_5951935c",
+      "range": {
+        "startLine": 1203,
+        "startChar": 0,
+        "endLine": 1204,
+        "endChar": 20
+      },
+      "revId": "6acee3bfb012c72aa825a1960e602eaf92999b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

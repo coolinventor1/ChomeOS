@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f03d1e_4c7e79c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-09-20T14:01:56Z",
+      "side": 1,
+      "message": "After a review from Rob Herring, I acknowledged that this is effectively a virtual driver as he says, used to instantiate a soc_device and nothing else.\n\nTherefore, using devicetree to assign eFuses is plain wrong because devicetree describes real hardware and virtual devices are not permitted; this driver has to be reengineered to be instantiated from mtk-efuse instead, which must then contain a const static list of cell lookups that the socinfo driver will use, instead of devicetree nvmem assignments.",
+      "revId": "9ae6f411240be40ba24bc624c1329fbeacc28f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

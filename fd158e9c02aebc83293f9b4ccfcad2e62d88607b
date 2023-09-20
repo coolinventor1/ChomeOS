@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "582ae971_5414976f",
+        "filename": "tools/isp/ispoa/src/isp.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-09-20T08:07:51Z",
+      "side": 1,
+      "message": "This is the fix for the new clippy warning.",
+      "revId": "fd158e9c02aebc83293f9b4ccfcad2e62d88607b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

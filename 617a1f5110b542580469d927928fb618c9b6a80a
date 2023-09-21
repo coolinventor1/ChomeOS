@@ -34,6 +34,24 @@
       "parentUuid": "99e5514a_6a9770ad",
       "revId": "617a1f5110b542580469d927928fb618c9b6a80a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d6a46c_f8b6c1b4",
+        "filename": "drivers/media/platform/mediatek/vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1522772
+      },
+      "writtenOn": "2023-09-21T04:14:58Z",
+      "side": 1,
+      "message": "I think there is a distinction here between \"enough\" and \"better\". Another drive-by comment is that I find the signed bit unnecessary here, even if you don\u0027t plan to change it to an enum.",
+      "parentUuid": "282e3cfb_97896126",
+      "revId": "617a1f5110b542580469d927928fb618c9b6a80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1068,3 +1068,8 @@ bool intel_gt_is_bind_context_ready(struct intel_gt *gt)
 
 	return false;
 }
+
+bool intel_gt_needs_wa_22016122933(struct intel_gt *gt)
+{
+	return MEDIA_VER_FULL(gt->i915) == IP_VER(13, 0) && gt->type == GT_MEDIA;
+}

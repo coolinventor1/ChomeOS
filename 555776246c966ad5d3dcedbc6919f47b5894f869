@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e421275_97ccd497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 131
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-09-21T07:32:01Z",
+      "side": 1,
+      "message": "rebase ToT onto eb7b3e4132d8 CHROMIUM: msm: camera: Add checks for num_io_configs during config",
+      "revId": "555776246c966ad5d3dcedbc6919f47b5894f869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

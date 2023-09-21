@@ -52,6 +52,24 @@
       "parentUuid": "071a561a_5a077c36",
       "revId": "ab3a81ce529a5c8ac82908a6cb52f372738eb4f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3e6123d_244db271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000860
+      },
+      "writtenOn": "2023-09-21T04:05:39Z",
+      "side": 1,
+      "message": "Use 5 sec for the timeout directly.\nI don\u0027t think the timeout effects the errors, except for -ETIMEDOUT.\n\nIf you want to retry, I think 3 is the usual value.",
+      "parentUuid": "988f0e06_271d26bf",
+      "revId": "ab3a81ce529a5c8ac82908a6cb52f372738eb4f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

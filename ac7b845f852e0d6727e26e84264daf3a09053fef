@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe47474_6cc36674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2023-09-21T17:52:51Z",
+      "side": 1,
+      "message": "Still need a fixes tag referring to the original CHROMIUM commit \neg for 5.15, Fixes: 0810ff2061fb (\"CHROMIUM: drm/i915/pxp: handle init/term race condition\")",
+      "revId": "ac7b845f852e0d6727e26e84264daf3a09053fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

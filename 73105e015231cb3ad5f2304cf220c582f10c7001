@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "603c7ede_8fddafba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 130
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-09-21T04:03:01Z",
+      "side": 1,
+      "message": "- Restored patchset #127 (#128 was a misoperation, and ignore #129 which is not important)\n- Rebased to `15ba0d52df6c BACKPORT: UPSTREAM: media: vcodec: Fix potential array out-of-bounds in encoder queue_setup`\n- Updated CL:4844903 to camsys ToT #65\n- Added CL:4882017 for b/299581257",
+      "revId": "73105e015231cb3ad5f2304cf220c582f10c7001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

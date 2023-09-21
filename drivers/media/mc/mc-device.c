@@ -225,6 +225,7 @@ static long media_device_setup_link(struct media_device *mdev, void *arg)
 
 	/* Setup the link on both entities. */
 	return __media_entity_setup_link(link, linkd->flags);
+
 }
 
 static long media_device_get_topology(struct media_device *mdev, void *arg)

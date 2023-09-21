@@ -124,6 +124,24 @@
       "parentUuid": "4a4a974c_2b691880",
       "revId": "ab3a81ce529a5c8ac82908a6cb52f372738eb4f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87374c56_3c815206",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-21T22:18:58Z",
+      "side": 1,
+      "message": "...\n\u003e Sure, but I can\u0027t make both you and Hayes completely happy. Sounds like you don\u0027t like the long timeout and he likes it.\n\nWell that\u0027s actually really simple to resolve: Hayes is the maintainer and it\u0027s his choice. He\u0027s also not the first one I\u0027ve disagreed with (e.g. Tulip maintainer in 2000s).\n \n\u003e The currently uploaded patch series has the long timeout and 3 tries (AKA 2 \"retries\"). In the absolute worst case we could pause 15 seconds but that\u0027s not seen in practice. Is that OK w/ you?\n\nOf course - especially if that\u0027s what Hayes prefers.\nThanks!",
+      "parentUuid": "5cea47a5_80087afd",
+      "revId": "ab3a81ce529a5c8ac82908a6cb52f372738eb4f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

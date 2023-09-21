@@ -34,6 +34,24 @@
       "parentUuid": "a87875d2_cf864cfb",
       "revId": "ab3a81ce529a5c8ac82908a6cb52f372738eb4f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "988f0e06_271d26bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-09-21T03:42:53Z",
+      "side": 1,
+      "message": "\u003e I prefer to the longer timeout.\n\u003e \n\u003e Besides,\n\u003e 1. If the error wouldn\u0027t disappear, retry causes longer time for the process.\n\u003e 2. We don\u0027t expect the error of the control transfer. And, if it occurs, it means something wrong. We need to find out what happens. I don\u0027t think retry is the best way. It seems to be just a workaround.\n\nYeah, in general I like the longer timeout too. ...but in the scenario that one of our other Engineers reproduced we get an -EPIPE and a single retry works. Increasing the timeout doesn\u0027t help in that case. I don\u0027t know why we get the -EPIPE in that case, though. The person who reproduced it is in a different office, though, so I\u0027m not sure how easy it would be to get a trace...\n\nThe retry _shouldn\u0027t_ be longer. I can move it back to 10 tries if you want, and then if timeout is happening it should be the same amount of time since 10 * 500ms \u003d 5000 ms. If something other than a timeout is happening then, yes, it would be a bit longer. ...but presumably not that much longer?\n\nI also considered a hybrid approach where we start with a 5000 ms timeout and allow retries, but we subtract time we\u0027ve already spent. We could do:\n* Transfer with 5000 ms timeout\n* If we get a failure other than a timeout, subtract how much time we\u0027ve taken so far and then try again with a bit shorter timeout.\n\nWhat about that?",
+      "parentUuid": "071a561a_5a077c36",
+      "revId": "ab3a81ce529a5c8ac82908a6cb52f372738eb4f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

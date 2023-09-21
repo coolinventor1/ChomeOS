@@ -106,6 +106,24 @@
       "parentUuid": "a87875d2_cf864cfb",
       "revId": "ab3a81ce529a5c8ac82908a6cb52f372738eb4f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cea47a5_80087afd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-09-21T22:15:31Z",
+      "side": 1,
+      "message": "\u003e My $0.02: I prefer the retries over longer timeout. I\u0027d want fewer retry attempts if the timeout is made longer as well.\n\nSure, but I can\u0027t make both you and Hayes completely happy. Sounds like you don\u0027t like the long timeout and he likes it.\n\nThe currently uploaded patch series has the long timeout and 3 tries (AKA 2 \"retries\"). In the absolute worst case we could pause 15 seconds but that\u0027s not seen in practice. Is that OK w/ you?",
+      "parentUuid": "4a4a974c_2b691880",
+      "revId": "ab3a81ce529a5c8ac82908a6cb52f372738eb4f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f55e566_3fb868f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 132
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-09-21T08:32:31Z",
+      "side": 1,
+      "message": "Add CL:4881787, update CL:4844903 (Jason-JH will also update the camsys ToT).",
+      "revId": "33b996989e2cbb0755cc9d8a11a5099e6ef1ef19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

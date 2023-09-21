@@ -70,6 +70,24 @@
       "parentUuid": "988f0e06_271d26bf",
       "revId": "ab3a81ce529a5c8ac82908a6cb52f372738eb4f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25248492_4d779c93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-09-21T15:13:03Z",
+      "side": 1,
+      "message": "OK, I\u0027ve turned this into a 3-patch series now and changed a bit of the wording. What do you think?",
+      "parentUuid": "e3e6123d_244db271",
+      "revId": "ab3a81ce529a5c8ac82908a6cb52f372738eb4f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

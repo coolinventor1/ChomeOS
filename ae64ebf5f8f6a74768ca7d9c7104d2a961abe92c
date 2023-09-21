@@ -16,6 +16,24 @@
       "message": "```\nchromeos-kernel-5_15-5.15.74-r1114: /build/nissa/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.74-r1114/work/chromeos-kernel-5_15-5.15.74/drivers/gpu/drm/i915/display/intel_dsi_vbt.c:48:10: fatal error: \nchromeos-kernel-5_15-5.15.74-r1114:       \u0027intel_gmbus_regs.h\u0027 file not found\n```\nWe don\u0027t have intel_gmbus_regs.h on factory branch now which breaks the builder now, we also need to cherry-pick or migrate this header file. \nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/factory-nissa-15199.B-chromeos-5.15/drivers/gpu/drm/i915/display",
       "revId": "ae64ebf5f8f6a74768ca7d9c7104d2a961abe92c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7690372_6dedec9e",
+        "filename": "drivers/gpu/drm/i915/display/intel_dsi_vbt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1419197
+      },
+      "writtenOn": "2023-09-21T10:49:01Z",
+      "side": 1,
+      "message": "Thank you for reviewing.  I will revert the patches and reland the updated patches to fix the error.",
+      "parentUuid": "68beb8d6_486d9cd4",
+      "revId": "ae64ebf5f8f6a74768ca7d9c7104d2a961abe92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

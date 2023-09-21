@@ -14,6 +14,7 @@
 #include "intel_display_power.h"
 #include "intel_display_types.h"
 #include "intel_dpio_phy.h"
+#include "intel_fdi.h"
 #include "intel_fifo_underrun.h"
 #include "intel_hdmi.h"
 #include "intel_hotplug.h"

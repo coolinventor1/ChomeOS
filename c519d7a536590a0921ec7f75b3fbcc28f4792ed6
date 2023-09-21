@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "991363e2_32b80da4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-09-21T11:46:11Z",
+      "side": 1,
+      "message": "There are 14 cam_get_device_priv and only 7 strcmp(node-\u003ename, ctx-\u003edev_name). Can you confirm that the other ones are free from type confusion?\n\nWould it make more sense to replace cam_get_device_priv with something that always checks that the device is the expected one?",
+      "revId": "c519d7a536590a0921ec7f75b3fbcc28f4792ed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

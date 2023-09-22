@@ -110,6 +110,9 @@ struct mtk_imgsys_dma_buf_iova_get_info {
 	struct sg_table *sgt;
 	struct list_head list_entry;
 	struct hlist_node hnode;
+#if defined(IMGSYS_SCP_SUPPORT)
+	phys_addr_t phyaddr;
+#endif
 };
 // } desc added
 
@@ -744,7 +747,7 @@ struct swfrm_info_t {
 	struct timeval eqtime;
 	int chan_id;
 	char *hw_ts_log;
-};
+} __attribute__ ((__packed__));
 #define HWTOKEN_MAX 100
 struct cleartoken_info_t {
 	int clearnum;

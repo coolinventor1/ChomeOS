@@ -515,6 +515,7 @@ static void mtk_imgsys_notify(struct mtk_imgsys_request *req, uint64_t frm_owner
 	IMGSYS_SYSTRACE_BEGIN("ReqFd:%d Own:%s\n", req->tstate.req_fd, ((char *)&frm_owner));
 
 	req->tstate.time_notifyStart = ktime_get_boottime_ns()/1000;
+	pr_err("mtk_imgsys_notify ReqFd:%d Own:%s\n", req->tstate.req_fd, ((char *)&frm_owner));
 
 	if (!pipe->streaming)
 		goto notify;
@@ -523,6 +524,7 @@ static void mtk_imgsys_notify(struct mtk_imgsys_request *req, uint64_t frm_owner
 		mtk_imgsys_iova_map_tbl_unmap_sd(req);
 	else if (is_desc_mode(req))
 		mtk_imgsys_iova_map_tbl_unmap(req);
+	pr_err("mtk_imgsys_notify -");
 
 notify:
 	if (iparam->state != FRAME_STATE_HW_TIMEOUT)
@@ -745,7 +747,7 @@ static void cmdq_cb_done_worker(struct work_struct *work)
 	swbuf_data.offset = gwfrm_info->req_sbuf_goft;
 	imgsys_send(pipe->imgsys_dev->scp_pdev, HCP_IMGSYS_DEQUE_DONE_ID,
 		&swbuf_data, sizeof(struct img_sw_buffer),
-		gwork->reqfd, 0);
+		gwork->reqfd, 1);
 
 	wake_up_interruptible(&frm_info_waitq);
 
@@ -897,6 +899,7 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 			if (reqfdcb_info->cur_cnt == reqfdcb_info->exp_cnt) {
 				can_notify_imgsys = true;
 				list_del(head);
+				pr_err("%s: req_fd(%d) cur_cnt(%d) ------------------", __func__, reqfdcb_info->req_fd, reqfdcb_info->cur_cnt);
 				vfree(reqfdcb_info);
 			}
 			reqfd_record_find = true;
@@ -967,8 +970,10 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 			lastin_errcase = true;
 		}
 
-		if (pipe->streaming && can_notify_imgsys/*lastfrmInMWReq*/)
+		if (pipe->streaming && can_notify_imgsys/*lastfrmInMWReq*/) {
+			pr_err("if (pipe->streaming && can_notify_imgsys/*lastfrmInMWReq*/) +++++++++");
 			mtk_imgsys_notify(req, swfrminfo_cb->frm_owner);
+		}
 
 		if (lastin_errcase)
 			mtk_hcp_put_gce_buffer(imgsys_dev->scp_pdev);
@@ -1034,8 +1039,10 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 			swfrminfo_cb->frame_no,
 			(unsigned long)swfrminfo_cb, lastfrmInMWReq);
 		/* call dip notify when all package done */
-		if (pipe->streaming && can_notify_imgsys/*lastfrmInMWReq*/)
+		if (pipe->streaming && can_notify_imgsys/*lastfrmInMWReq*/) {
+			pr_err("if (pipe->streaming && can_notify_imgsys/*lastfrmInMWReq*/) +++++++++");
 			mtk_imgsys_notify(req, swfrminfo_cb->frm_owner);
+		}
 
 		if (need_notify_daemon) {
 			gwork.reqfd = swfrminfo_cb->request_fd;
@@ -1142,7 +1149,7 @@ static void dip_fake_mdp_cmdq_sendtask(struct mtk_imgsys_request *req)
 	// } V3 batch mode added
 	#endif
 
-	dev_dbg(imgsys_dev->dev, "%s: req(%p), idx(%d), no(%d), s(%d), n_in(%d), n_out(%d)\n",
+	dev_err(imgsys_dev->dev, "%s: req(%p), idx(%d), no(%d), s(%d), n_in(%d), n_out(%d)\n",
 		__func__,
 		req,
 		req->img_fparam.frameparam.index,
@@ -1352,7 +1359,7 @@ static void imgsys_runner_func(void *data)
 	if (!frm_info->user_info[0].subfrm_idx)
 		req->tstate.time_send2cmq = ktime_get_boottime_ns()/1000;
 	stime = ktime_get_boottime_ns()/1000;
-	IMGSYS_SYSTRACE_BEGIN("MWFrame:#%d MWReq:#%d ReqFd:%d owner:%s subfrm_idx:%d\n",
+	pr_err("MWFrame:#%d MWReq:#%d ReqFd:%d owner:%s subfrm_idx:%d\n",
 			frm_info->frame_no, frm_info->request_no, req->tstate.req_fd,
 		((char *)&frm_info->frm_owner), frm_info->user_info[0].subfrm_idx);
 
@@ -1363,7 +1370,7 @@ static void imgsys_runner_func(void *data)
 	req->tstate.time_cmqret = ktime_get_boottime_ns()/1000;
 	req->tstate.time_sendtask +=
 		(req->tstate.time_cmqret - stime);
-	dev_dbg(imgsys_dev->dev,
+	dev_err(imgsys_dev->dev,
 		"%s:(reqfd-%d) send2GCE tfnum/fidx(%d/%d)\n",
 		__func__, req->tstate.req_fd,
 		frm_info->total_frmnum,
@@ -1593,6 +1600,7 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 			cb_info->cur_cnt = 0;
 			list_add_tail(vlist_link(cb_info, struct reqfd_cbinfo_t),
 				&(reqfd_cbinfo_list.mylist));
+			pr_err("imgsys_scp_handler: req_fd(%d) exp_cnt(%d) +++++++++++++++++++", cb_info->req_fd, cb_info->exp_cnt);
 			mutex_unlock(&(reqfd_cbinfo_list.mymutex));
 		}
 	}
@@ -1812,7 +1820,7 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 	// frame_no = req->img_fparam.frameparam.frame_no;
 
 	if (ret) {
-		dev_info(imgsys_dev->dev,
+		dev_err(imgsys_dev->dev,
 			"%s: frame_no(%d) send SCP_IPI_DIP_FRAME failed %d\n",
 			__func__, req->img_fparam.frameparam.frame_no, ret);
 		if (is_singledev_mode(req))
@@ -2021,6 +2029,10 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 		info.sec_tag = imgsys_dev->imgsys_pipe[0].init_info.sec_tag;
 		info.full_wd = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_wd;
 		info.full_ht = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_ht;
+	#if defined(IMGSYS_SCP_SUPPORT)
+		mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_INIT_ID,
+			imgsys_init_handler, "imgsys_init_handler", imgsys_dev);
+	#endif
 		info.smvr_mode = imgsys_dev->imgsys_pipe[0].init_info.is_smvr;
 		ret = imgsys_send(imgsys_dev->scp_pdev, HCP_IMGSYS_INIT_ID,
 			(void *)&info, sizeof(info), 0, 1);
@@ -2046,8 +2058,10 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 	imgsys_queue_init(&imgsys_dev->runnerque, imgsys_dev->dev, "imgsys-cmdq");
 	imgsys_queue_enable(&imgsys_dev->runnerque);
 
+#ifndef IMGSYS_SCP_SUPPORT
 	mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_INIT_ID,
 		imgsys_init_handler, "imgsys_init_handler", imgsys_dev);
+#endif
 	mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_FRAME_ID,
 		imgsys_scp_handler, "imgsys_scp_handler", imgsys_dev);
 	mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_CLEAR_HWTOKEN_ID,

@@ -608,7 +608,7 @@ static u64 mtk_imgsys_get_iova(struct dma_buf *dma_buf, s32 ionFd,
 
 	dma_addr = sg_dma_address(sgt->sgl);
 
-	dev_dbg(imgsys_dev->dev,
+	dev_err(imgsys_dev->dev,
 		"%s - sg_dma_address : ionFd(%d)-dma_addr:%llx\n",
 		__func__, ionFd, dma_addr);
 
@@ -649,6 +649,7 @@ void mtk_imgsys_put_dma_buf(struct dma_buf *dma_buf,
 				struct dma_buf_attachment *attach,
 				struct sg_table *sgt)
 {
+	pr_err("unmap iova: 0x%llx", sg_dma_address(sgt->sgl));
 	if (!IS_ERR(dma_buf)) {
 		dma_buf_unmap_attachment(attach, sgt,
 			DMA_BIDIRECTIONAL);
@@ -767,6 +768,10 @@ static void mtk_imgsys_desc_fill_dmabuf(struct mtk_imgsys_pipe *pipe,
 	unsigned int i = 0, j = 0;
 	struct dma_buf *dbuf;
 	struct v4l2_ext_plane *plane;
+#if defined(IMGSYS_SCP_SUPPORT)
+	struct mtk_imgsys_dma_buf_iova_get_info *iova_info;
+	phys_addr_t phy_addr;
+#endif
 
 	for (i = 0; i < FRAME_BUF_MAX; i++) {
 		for (j = 0; j < IMGBUF_MAX_PLANES; j++) {
@@ -775,6 +780,7 @@ static void mtk_imgsys_desc_fill_dmabuf(struct mtk_imgsys_pipe *pipe,
 				continue;
 			/* get dma_buf first */
 			dbuf = dma_buf_get(plane->m.dma_buf.fd);
+
 			if (IS_ERR(dbuf)) {
 				plane->reserved[0] = 0;
 				plane->reserved[1] = 0;
@@ -785,6 +791,20 @@ static void mtk_imgsys_desc_fill_dmabuf(struct mtk_imgsys_pipe *pipe,
 
 			plane->reserved[0] = (u64)dbuf;
 			plane->reserved[1] = (u64)dbuf->size;
+#if defined(IMGSYS_SCP_SUPPORT)
+			spin_lock(&pipe->iova_cache.lock);
+			hash_for_each_possible(pipe->iova_cache.hlists, iova_info, hnode, plane->m.dma_buf.fd) {
+				if ((plane->m.dma_buf.fd == iova_info->ionfd) &&
+						(dbuf == iova_info->dma_buf)) {
+					phy_addr = iova_info->phyaddr;
+					break;
+				}
+			}
+			spin_unlock(&pipe->iova_cache.lock);
+
+			plane->m.dma_buf.phyaddr = phy_addr;
+			//pr_err("fd: %d, phyaddr: %llx", plane->m.dma_buf.fd, phy_addr);
+#endif
 			if (isMENode)
 				dma_buf_put(dbuf);
 			dev_dbg(dev,
@@ -1370,7 +1390,7 @@ static void mtk_imgsys_meta_std2desc_fill_extbuf(struct mtk_imgsys_pipe *pipe,
 		dev_buf->vbb.vb2_buf.planes[0].m.offset;
 	ipidma->fparams[0][0].bufs[0].buf.planes[0].reserved[0] =
 		(uint32_t)dev_buf->isp_daddr[0];
-	dev_dbg(dev,
+	dev_err(dev,
 		"[%s]multi-plane[%d]:fd(%d),offset(%d),iova(0x%llx)\n",
 		__func__, 0,
 	ipidma->fparams[0][0].bufs[0].buf.planes[0].m.dma_buf.fd,
@@ -1400,7 +1420,7 @@ static void mtk_imgsys_std2desc_fill_extbuf(struct mtk_imgsys_pipe *pipe,
 			dev_buf->vbb.vb2_buf.planes[i].m.offset;
 		ipidma->fparams[0][0].bufs[0].buf.planes[i].reserved[0] =
 			(uint32_t)dev_buf->isp_daddr[i];
-		dev_dbg(dev,
+		dev_err(dev,
 			"[%s]multi-plane[%d]:fd(%d),offset(%d),iova(0x%llx)\n",
 			__func__, i,
 		ipidma->fparams[0][0].bufs[0].buf.planes[i].m.dma_buf.fd,
@@ -1643,6 +1663,7 @@ void mtk_imgsys_singledevice_ipi_params_config(struct mtk_imgsys_request *req)
 	mtk_imgsys_singledevice_fill_ipi_param(pipe,
 			ctrl_meta,
 			buf_in, 1);
+	pr_err("ctrl_meta pa(0x%llx) offset(0x%x) fd(%d)", ((struct header_desc_norm *)ctrl_meta)->fparams[0][0].bufs[0].buf.planes[0].m.dma_buf.phyaddr, ((struct header_desc_norm *)ctrl_meta)->fparams[0][0].bufs[0].buf.planes[0].m.dma_buf.offset, ((struct header_desc_norm *)ctrl_meta)->fparams[0][0].bufs[0].buf.planes[0].m.dma_buf.fd);
 
 	for (i = 0; i < IMG_MAX_HW_DMAS; i++) {
 

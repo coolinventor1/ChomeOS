@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9679d417_610269e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 133
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-09-22T06:20:29Z",
+      "side": 1,
+      "message": "Add CL:4881559 for svs in DT",
+      "revId": "d27b29b1e1aafc3ca9f90346e6e252f3189655bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

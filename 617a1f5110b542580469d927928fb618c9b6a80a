@@ -70,6 +70,24 @@
       "parentUuid": "e1d6a46c_f8b6c1b4",
       "revId": "617a1f5110b542580469d927928fb618c9b6a80a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5705b54a_ceb85b1a",
+        "filename": "drivers/media/platform/mediatek/vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2023-09-22T01:27:46Z",
+      "side": 1,
+      "message": "There is another line also need to use the compatible value to show the real chip name.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4778241/3/drivers/media/platform/mediatek/vcodec/mtk_vcodec_dec.c#222",
+      "parentUuid": "e1d6a46c_f8b6c1b4",
+      "revId": "617a1f5110b542580469d927928fb618c9b6a80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

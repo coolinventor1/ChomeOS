@@ -34,7 +34,8 @@ enum hdl_state {
  * @HDL_TYPE_LINK: for link
  */
 enum hdl_type {
-	HDL_TYPE_DEV = 1,
+	HDL_TYPE_DEV_CTX = 1,
+	HDL_TYPE_DEV_BRIDGE,
 	HDL_TYPE_SESSION,
 	HDL_TYPE_LINK
 };
@@ -108,7 +109,8 @@ int32_t cam_create_session_hdl(void *priv);
  * KMD drivers calls this function to create
  * a device handle. Returns a unique device handle
  */
-int32_t cam_create_device_hdl(struct cam_create_dev_hdl *hdl_data);
+int32_t cam_create_device_ctx_hdl(struct cam_create_dev_hdl *hdl_data);
+int32_t cam_create_device_bridge_hdl(struct cam_create_dev_hdl *hdl_data);
 
 /**
  * cam_create_link_hdl() - create a link handle
@@ -129,7 +131,8 @@ int32_t cam_create_link_hdl(struct cam_create_dev_hdl *hdl_data);
  * get private data of a handle. Returns a private data
  * structure pointer.
  */
-void *cam_get_device_priv(int32_t dev_hdl);
+void *cam_get_device_ctx(int32_t dev_hdl);
+void *cam_get_device_bridge(int32_t dev_hdl);
 
 /**
  * cam_get_session_priv() - get private data of a session handle
@@ -166,7 +169,8 @@ void *cam_get_device_ops(int32_t dev_hdl);
  *
  * Returns success/failure
  */
-int32_t cam_destroy_device_hdl(int32_t dev_hdl);
+int32_t cam_destroy_device_ctx_hdl(int32_t dev_hdl);
+int32_t cam_destroy_device_bridge_hdl(int32_t dev_hdl);
 
 /**
  * cam_destroy_link_hdl() - destroy link handle

@@ -1042,16 +1042,13 @@ static int mtkdip_ioc_add_kva(struct v4l2_subdev *subdev, void *arg)
 		sgt = dma_buf_map_attachment(attach, DMA_BIDIRECTIONAL);
 		if (IS_ERR(sgt)) {
 			dma_buf_vunmap(dmabuf, &map);
-			dma_buf_detach(dmabuf, attach);
-			dma_buf_put(dmabuf);
-			pr_info("%s:dma_buf_map_attachment sgt err: fd %d\n",
-						__func__, fd_info->fds[i]);
 			vfree(buf_va_info);
 
 			continue;
 		}
 		dma_addr = sg_dma_address(sgt->sgl);
-
+		fd_info->fds_phys_addr[i] =
+			iommu_iova_to_phys(iommu_get_domain_for_dev(imgsys_pipe->imgsys_dev->dev), dma_addr);
 		buf_va_info->attach = attach;
 		buf_va_info->sgt = sgt;
 		buf_va_info->dma_addr = dma_addr;
@@ -1064,9 +1061,9 @@ static int mtkdip_ioc_add_kva(struct v4l2_subdev *subdev, void *arg)
 					fd_info->fds[i], fd_info->fds_size[i]);
 	}
 
-	mtk_hcp_send_async(imgsys_pipe->imgsys_dev->scp_pdev,
-				HCP_IMGSYS_UVA_FDS_ADD_ID, fd_info,
-				sizeof(struct fd_info), 0);
+	mtk_hcp_send(imgsys_pipe->imgsys_dev->scp_pdev,
+		     HCP_IMGSYS_UVA_FDS_ADD_ID, fd_info,
+		     sizeof(struct fd_info), 0);
 
 	return 0;
 }
@@ -1116,6 +1113,7 @@ static int mtkdip_ioc_del_kva(struct v4l2_subdev *subdev, void *arg)
 			DMA_BIDIRECTIONAL);
 		dma_buf_detach(dmabuf, buf_va_info->attach);
 		fd_info->fds_size[i] = dmabuf->size;
+		fd_info->fds_phys_addr[i] = 0;
 		dma_buf_put(dmabuf);
 		vfree(buf_va_info);
 		buf_va_info = NULL;
@@ -1123,115 +1121,9 @@ static int mtkdip_ioc_del_kva(struct v4l2_subdev *subdev, void *arg)
 					fd_info->fds[i], fd_info->fds_size[i]);
 	}
 
-	mtk_hcp_send_async(imgsys_pipe->imgsys_dev->scp_pdev,
-				HCP_IMGSYS_UVA_FDS_DEL_ID, fd_info,
-				sizeof(struct fd_info), 0);
-
-	return 0;
-}
-
-/*
- * TODO: remove this custom ioctl completely.
- * The iova_cache is already removed since we use the vb2 dma buf memory
- * management now. After SCP migration is done, we should remove this
- * completely.
- */
-static int mtkdip_ioc_add_iova(struct v4l2_subdev *subdev, void *arg)
-{
-	struct mtk_imgsys_pipe *pipe = mtk_imgsys_subdev_to_pipe(subdev);
-	struct fd_tbl *fd_tbl = (struct fd_tbl *)arg;
-	struct fd_info fd_info;
-	unsigned int *kfd;
-	size_t size;
-	int i, ret;
-
-	if (!fd_tbl->fds) {
-		dev_info(pipe->imgsys_dev->dev, "%s:NULL usrptr\n", __func__);
-		return -EINVAL;
-	}
-
-	if (fd_tbl->fd_num > FD_MAX)
-		return -EINVAL;
-
-	size = sizeof(*kfd) * fd_tbl->fd_num;
-	kfd = vzalloc(size);
-	ret = copy_from_user(kfd, (void *)fd_tbl->fds, size);
-	if (ret != 0) {
-		dev_info(pipe->imgsys_dev->dev,
-			"[%s]%s:copy_from_user fail %d!!! size(%lx), num(%d)\n",
-			__func__,
-			pipe->desc->name, ret, size, fd_tbl->fd_num);
-
-		return -EINVAL;
-	}
-
-	for (i = 0; i < fd_tbl->fd_num; i++) {
-
-		if (!kfd[i])
-			continue;
-
-		fd_info.fd_num = 1;
-		fd_info.fds_size[0] = 0x7000;
-		fd_info.fds[0] = kfd[i];
-		pr_info("%s: fd(%d) size (0x%x) cache added\n", __func__,
-					fd_info.fds[0], fd_info.fds_size[0]);
-
-		mtk_hcp_send_async(pipe->imgsys_dev->scp_pdev,
-				HCP_IMGSYS_IOVA_FDS_ADD_ID, (void *)&fd_info,
-				sizeof(struct fd_info), 0);
-
-	}
-
-	vfree(kfd);
-
-	return 0;
-}
-
-static int mtkdip_ioc_del_iova(struct v4l2_subdev *subdev, void *arg)
-{
-	struct mtk_imgsys_pipe *pipe = mtk_imgsys_subdev_to_pipe(subdev);
-	struct fd_tbl *fd_tbl = (struct fd_tbl *)arg;
-	struct fd_info fd_info;
-	unsigned int *kfd;
-	size_t size;
-	int i, ret;
-
-	if ((!fd_tbl->fds) || (!fd_tbl->fd_num) || (fd_tbl->fd_num > FD_MAX)) {
-		return -EINVAL;
-		dev_dbg(pipe->imgsys_dev->dev, "%s:NULL usrptr\n", __func__);
-	}
-
-	size = sizeof(*kfd) * fd_tbl->fd_num;
-	kfd = vzalloc(size);
-	ret = copy_from_user(kfd, (void *)fd_tbl->fds, size);
-	if (ret != 0) {
-		dev_dbg(pipe->imgsys_dev->dev,
-			"[%s]%s:copy_from_user fail !!!\n",
-			__func__,
-			pipe->desc->name);
-
-		return -EINVAL;
-	}
-
-	fd_info.fd_num = 1;
-
-	for (i = 0; i < fd_tbl->fd_num; i++) {
-		unsigned int fd = kfd[i];
-
-		if (!fd)
-			continue;
-
-		fd_info.fds_size[0] = 0x7000;
-		fd_info.fds[0] = kfd[i];
-		pr_debug("%s: fd(%d) size (0x%x) cache invalidated\n", __func__,
-					fd_info.fds[i], fd_info.fds_size[i]);
-
-		mtk_hcp_send_async(pipe->imgsys_dev->scp_pdev,
-				HCP_IMGSYS_IOVA_FDS_DEL_ID, (void *)&fd_info,
-				sizeof(struct fd_info), 0);
-	}
-
-	vfree(kfd);
+	mtk_hcp_send(imgsys_pipe->imgsys_dev->scp_pdev,
+		     HCP_IMGSYS_UVA_FDS_DEL_ID, fd_info,
+		     sizeof(struct fd_info), 0);
 
 	return 0;
 }
@@ -1247,10 +1139,6 @@ long mtk_imgsys_subdev_ioctl(struct v4l2_subdev *subdev, unsigned int cmd,
 		return mtkdip_ioc_add_kva(subdev, arg);
 	case MTKDIP_IOC_DEL_KVA:
 		return mtkdip_ioc_del_kva(subdev, arg);
-	case MTKDIP_IOC_ADD_IOVA:
-		return mtkdip_ioc_add_iova(subdev, arg);
-	case MTKDIP_IOC_DEL_IOVA:
-		return mtkdip_ioc_del_iova(subdev, arg);
 	default:
 		pr_info("%s: non-supported cmd(%x)\n", __func__, cmd);
 		return -ENOTTY;

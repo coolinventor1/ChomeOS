@@ -488,7 +488,7 @@ static void cmdq_cb_done_worker(struct work_struct *work)
 	swbuf_data.offset = gwfrm_info->req_sbuf_goft;
 	imgsys_send(pipe->imgsys_dev->scp_pdev, HCP_IMGSYS_DEQUE_DONE_ID,
 		&swbuf_data, sizeof(struct img_sw_buffer),
-		gwork->reqfd, 0);
+		gwork->reqfd, 1);
 
 release_work:
 	return;
@@ -1096,6 +1096,7 @@ static void imgsys_sd_share_buffer(struct mtk_imgsys_request *req,
 	buf_in = req->buf_map[MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT];
 	ipi_param->frm_param.fd = buf_in->vbb.vb2_buf.planes[0].m.fd;
 	ipi_param->frm_param.offset = buf_in->dataofst;
+	ipi_param->frm_param.scp_addr = buf_in->scp_daddr[0];
 }
 
 static int mtk_imgsys_hw_flush_pipe_jobs(struct mtk_imgsys_pipe *pipe)
@@ -1260,6 +1261,9 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 	info.sec_tag = imgsys_dev->imgsys_pipe[0].init_info.sec_tag;
 	info.full_wd = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_wd;
 	info.full_ht = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_ht;
+	mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_INIT_ID,
+		imgsys_init_handler, "imgsys_init_handler", imgsys_dev);
+
 	info.smvr_mode = imgsys_dev->imgsys_pipe[0].init_info.is_smvr;
 	ret = imgsys_send(imgsys_dev->scp_pdev, HCP_IMGSYS_INIT_ID,
 		(void *)&info, sizeof(info), 0, 1);
@@ -1280,8 +1284,6 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 	/* calling cmdq stream on */
 	imgsys_cmdq_streamon(imgsys_dev);
 
-	mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_INIT_ID,
-		imgsys_init_handler, "imgsys_init_handler", imgsys_dev);
 	mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_FRAME_ID,
 		imgsys_scp_handler, "imgsys_scp_handler", imgsys_dev);
 	mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_CLEAR_HWTOKEN_ID,
@@ -1406,7 +1408,8 @@ int mtk_imgsys_hw_streamoff(struct mtk_imgsys_pipe *pipe)
 
 
 static void fill_img_buf(struct mtk_imgsys_dev_buffer *dev_buf,
-			 struct header_desc_norm *desc_norm)
+			 struct header_desc_norm *desc_norm,
+			 struct mtk_imgsys_request *req)
 {
 	struct buf_info *buf_info = &desc_norm->fparams[0][0].bufs[0];
 	dma_addr_t *dma_addr;
@@ -1436,7 +1439,8 @@ static void fill_img_buf(struct mtk_imgsys_dev_buffer *dev_buf,
 }
 
 static void fill_meta_buf(struct mtk_imgsys_dev_buffer *dev_buf,
-			  struct header_desc_norm *desc_norm)
+			  struct header_desc_norm *desc_norm,
+			  struct mtk_imgsys_request *req)
 {
 	struct buf_info *buf_info = &desc_norm->fparams[0][0].bufs[0];
 	dma_addr_t *dma_addr;
@@ -1456,6 +1460,7 @@ static void fill_meta_buf(struct mtk_imgsys_dev_buffer *dev_buf,
 	dma_addr = vb2_plane_cookie(&dev_buf->vbb.vb2_buf, 0);
 	buf_info->buf.planes[0].reserved[0] = *dma_addr;
 	buf_info->buf.planes[0].reserved[1] = dev_buf->vbb.vb2_buf.planes[0].dbuf->size;
+	buf_info->buf.planes[0].m.dma_buf.phyaddr = iommu_iova_to_phys(iommu_get_domain_for_dev(req->imgsys_pipe->imgsys_dev->dev), *dma_addr);
 }
 
 static void fill_buf_info(int idx, struct mtk_imgsys_dev_buffer *dev_buf,
@@ -1472,18 +1477,18 @@ static void fill_buf_info(int idx, struct mtk_imgsys_dev_buffer *dev_buf,
 	case MTK_IMGSYS_VIDEO_NODE_ID_SIGDEV_OUT:
 		return;
 	case MTK_IMGSYS_VIDEO_NODE_ID_TUNING_OUT:
-		fill_meta_buf(dev_buf, &sd_norm->tuning_meta);
+		fill_meta_buf(dev_buf, &sd_norm->tuning_meta, req);
 		break;
 	case MTK_IMGSYS_VIDEO_NODE_ID_CTRLMETA_OUT:
-		fill_meta_buf(dev_buf, &sd_norm->ctrl_meta);
+		fill_meta_buf(dev_buf, &sd_norm->ctrl_meta, req);
 		break;
 	case MTK_IMGSYS_VIDEO_NODE_ID_METAI_OUT:
 	case MTK_IMGSYS_VIDEO_NODE_ID_FEO_CAPTURE:
 	case MTK_IMGSYS_VIDEO_NODE_ID_IMGSTATO_CAPTURE:
-		fill_meta_buf(dev_buf, &sd_norm->dmas[idx]);
+		fill_meta_buf(dev_buf, &sd_norm->dmas[idx], req);
 		break;
 	default:
-		fill_img_buf(dev_buf, &sd_norm->dmas[idx]);
+		fill_img_buf(dev_buf, &sd_norm->dmas[idx], req);
 		break;
 	}
 }
@@ -1494,18 +1499,18 @@ static void fill_singledev_buf(struct mtk_imgsys_request *req)
 	struct singlenode_desc_norm *sd_norm;
 	int i;
 
-	mtk_imgsys_kva_cache(sd_buf);
+	mtk_imgsys_kva_cache(sd_buf, req->imgsys_pipe->imgsys_dev->dev);
 	sd_norm = (struct singlenode_desc_norm *)sd_buf->va_daddr[0];
 
 	if (!req->buf_map[MTK_IMGSYS_VIDEO_NODE_CTRLMETA_OUT])
 		return;
 
-	dma_buf_begin_cpu_access(sd_buf->dma_buf_putkva, DMA_BIDIRECTIONAL);
+	// dma_buf_begin_cpu_access(sd_buf->dma_buf_putkva, DMA_BIDIRECTIONAL);
 	memset(sd_norm, 0, sizeof(*sd_norm));
 	for (i = 0; i < req->imgsys_pipe->desc->total_queues; i++)
 		fill_buf_info(i, req->buf_map[i], sd_norm, req);
 
-	dma_buf_end_cpu_access(sd_buf->dma_buf_putkva, DMA_BIDIRECTIONAL);
+	// dma_buf_end_cpu_access(sd_buf->dma_buf_putkva, DMA_TO_DEVICE);
 }
 
 static void imgsys_composer_workfunc(struct work_struct *work)
@@ -1518,7 +1523,6 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 
 	IMGSYS_SYSTRACE_BEGIN("ReqFd:%d\n", req->tstate.req_fd);
 
-	mtk_imgsys_singledevice_ipi_params_config(req);
 	fill_singledev_buf(req);
 
 	dev_dbg(imgsys_dev->dev,
@@ -1533,19 +1537,6 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 	mtk_imgsys_wbuf_to_ipi_img_sw_addr(
 				&req->img_fparam.frameparam.self_data,
 						&buf->frameparam);
-	/* TODO: address check LOG. for desc mode only; not sigdev */
-	if (buf->frameparam.vaddr >
-		(imgsys_dev->working_buf_mem_vaddr +
-		imgsys_dev->working_buf_mem_size)) {
-
-		dev_info(imgsys_dev->dev,
-		"%s: wakeup frame_no(%d), DIP_FRM_SZ(%ld)\n"
-		"ipi.vaddr(%p), reservedwb.addr(%p), reservedwb.size(%d)\n",
-		__func__, req->img_fparam.frameparam.frame_no,
-		DIP_FRM_SZ, buf->frameparam.vaddr,
-		imgsys_dev->working_buf_mem_vaddr,
-		imgsys_dev->working_buf_mem_size);
-	}
 
 	ipi_param.usage = IMG_IPI_FRAME;
 	ipi_param.frm_param.handle = req->id;
@@ -1565,9 +1556,10 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 
 	req->tstate.time_ipisendStart = ktime_get_boottime_ns()/1000;
 
+	dma_buf_end_cpu_access(req->buf_map[MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT]->dma_buf_putkva, DMA_TO_DEVICE);
 	ret = imgsys_send(imgsys_dev->scp_pdev, HCP_DIP_FRAME_ID,
 		&ipi_param, sizeof(ipi_param),
-		req->tstate.req_fd, 0);
+		req->tstate.req_fd, 1);
 
 	if (ret) {
 		dev_info(imgsys_dev->dev,

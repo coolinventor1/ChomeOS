@@ -13,11 +13,13 @@
 #include <linux/hashtable.h>
 #include <media/videobuf2-dma-contig.h>
 #include <media/v4l2-event.h>
+#include <dma-iommu.h>
 #include "mtk_imgsys-dev.h"
 #include "mtk-img-ipi.h"
 #include "mtk_header_desc.h"
 #include "mtk_imgsys-trace.h"
 #include "mtk_imgsys-vnode_id.h"
+
 
 struct fd_kva_list_t fd_kva_info_list = {
 	.mymutex = __MUTEX_INITIALIZER(fd_kva_info_list.mymutex),
@@ -440,7 +442,7 @@ struct buf_va_info_t *get_first_sd_buf(void)
 	return &buf_entry->node;
 }
 
-void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf)
+void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf, struct device *dev)
 {
 	struct list_head *ptr = NULL;
 	bool find = false;
@@ -465,7 +467,9 @@ void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf)
 			return;
 		}
 
+		dma_buf_begin_cpu_access(dbuf, DMA_TO_DEVICE);
 		dev_buf->va_daddr[0] = buf_va_info->kva + dev_buf->dataofst;
+		dev_buf->scp_daddr[0] = iommu_iova_to_phys(iommu_get_domain_for_dev(dev), buf_va_info->dma_addr);
 		mutex_unlock(&(fd_kva_info_list.mymutex));
 		pr_debug(
 			"%s : fd(%d), find kva(0x%lx), offset(0x%x) -> (0x%llx)\n",
@@ -476,28 +480,6 @@ void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf)
 		pr_err("%s : couldn't find KVA for fd(%d)\n",
 			 __func__, dev_buf->vbb.vb2_buf.planes[0].m.fd);
 	}
-}
-
-void mtk_imgsys_singledevice_ipi_params_config(struct mtk_imgsys_request *req)
-{
-	struct mtk_imgsys_pipe *pipe = req->imgsys_pipe;
-	struct device *dev = pipe->imgsys_dev->dev;
-	struct mtk_imgsys_dev_buffer *buf_in;
-
-	dev_dbg(dev, "%s:%s: pipe-job id(%d)\n", __func__,
-		pipe->desc->name, req->id);
-
-	buf_in = req->buf_map[MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT];
-	if (buf_in->vbb.vb2_buf.memory == VB2_MEMORY_DMABUF)
-		mtk_imgsys_kva_cache(buf_in);
-	/* TODO:  MMAP imgbuffer path vaddr = 0 */
-
-	dev_dbg(dev,
-		"%s : scp_daddr(0x%llx),isp_daddr(0x%llx),va_daddr(0x%llx)\n",
-		__func__,
-		buf_in->scp_daddr[0],
-		buf_in->isp_daddr[0],
-		buf_in->va_daddr[0]);
 }
 
 void mtk_imgsys_pipe_try_enqueue(struct mtk_imgsys_pipe *pipe)

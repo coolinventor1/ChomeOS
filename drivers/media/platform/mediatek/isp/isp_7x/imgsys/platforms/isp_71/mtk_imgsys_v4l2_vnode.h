@@ -84,7 +84,7 @@ static const struct mtk_imgsys_dev_format tuning_fmts[] = {
 static const struct mtk_imgsys_dev_format ctrlmeta_fmts[] = {
 	{
 		.format = V4L2_META_FMT_MTISP_PARAMS,
-		.buffer_size = 24704,
+		.buffer_size = 32768,
 	},
 };
 

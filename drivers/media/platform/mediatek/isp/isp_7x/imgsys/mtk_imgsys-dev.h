@@ -551,7 +551,7 @@ void mtk_imgsys_hw_working_buf_pool_release(struct mtk_imgsys_dev *imgsys_dev);
 void mtk_imgsys_mod_get(struct mtk_imgsys_dev *imgsys_dev);
 void mtk_imgsys_mod_put(struct mtk_imgsys_dev *imgsys_dev);
 
-void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf);
+void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf, struct device *dev);
 
 /***************************************************************************/
 void flush_fd_kva_list(struct mtk_imgsys_dev *imgsys_dev);
@@ -630,7 +630,8 @@ struct swfrm_info_t {
 	struct timeval eqtime;
 	int chan_id;
 	char *hw_ts_log;
-};
+} __attribute((__packed__));
+
 #define HWTOKEN_MAX 100
 struct cleartoken_info_t {
 	int clearnum;

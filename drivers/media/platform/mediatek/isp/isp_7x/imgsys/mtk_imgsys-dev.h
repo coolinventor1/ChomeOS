@@ -742,7 +742,12 @@ struct swfrm_info_t {
 	struct timeval eqtime;
 	int chan_id;
 	char *hw_ts_log;
+#if defined(IMGSYS_SCP_SUPPORT)
+} __attribute__ ((__packed__));
+#else
 };
+#endif
+
 #define HWTOKEN_MAX 100
 struct cleartoken_info_t {
 	int clearnum;

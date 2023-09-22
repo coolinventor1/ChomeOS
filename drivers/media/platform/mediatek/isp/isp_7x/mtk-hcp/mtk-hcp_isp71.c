@@ -9,6 +9,10 @@
 
 static struct mtk_hcp_reserve_mblock *mb;
 
+#if defined(IMGSYS_SCP_SUPPORT)
+static struct mtk_hcp *s_hcp_dev;
+#endif
+
 static struct mtk_hcp_reserve_mblock isp71_smvr_mblock[] = {
 	{
 		/*share buffer for frame setting, to be sw usage*/
@@ -460,16 +464,22 @@ void *isp71_get_hwid_virt(void)
 EXPORT_SYMBOL(isp71_get_hwid_virt);
 
 
+
 int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 {
 	enum isp71_rsv_mem_id_t id;
 	struct mtk_hcp_reserve_mblock *mblock;
 	unsigned int block_num;
+#if defined(IMGSYS_SCP_SUPPORT)
+	void *ptr;
+	dma_addr_t addr;
+#else
 	struct sg_table *sgt;
 	struct dma_buf_attachment *attach;
 	struct dma_heap *pdma_heap;
 	//void *buf_ptr;
 	int ret;
+#endif
 
 	if (mode)
 		mblock = hcp_dev->data->smblock;
@@ -480,14 +490,36 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 	block_num = hcp_dev->data->block_num;
 	for (id = 0; id < block_num; id++) {
 		if (mblock[id].is_dma_buf) {
+
 			switch (id) {
 			case IMG_MEM_FOR_HW_ID:
 				/*allocated at probe via dts*/
 				break;
 			case IMG_MEM_G_ID:
+
+#if defined(IMGSYS_SCP_SUPPORT)
+				/* imgsys working buffer */
+				ptr = dma_alloc_coherent(hcp_dev->scp_dev, mblock[id].size,
+							&addr, GFP_KERNEL);
+
+				if (!ptr){
+				    pr_info("%s ENOMEM = %d\n", __func__,ENOMEM);
+				    return -ENOMEM;
+				}
+				mblock[id].start_virt = ptr;
+				mblock[id].start_phys = addr;
+				mblock[id].start_dma  = dma_map_resource(hcp_dev->dev, addr, mblock[id].size,
+							DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
+				if (dma_mapping_error(hcp_dev->dev, mblock[id].start_dma)) {
+					dev_err(hcp_dev->dev, "failed to map scp iova\n");
+					return -ENOMEM;
+				}
+#else
 				/* all supported heap name you can find with cmd */
 				/* (ls /dev/dma_heap/) in shell */
+				//pdma_heap = dma_heap_find("dma-buf-heap-cma");
 				pdma_heap = dma_heap_find("system");
+
 				if (!pdma_heap) {
 					pr_info("pdma_heap find fail\n");
 					return -1;
@@ -538,6 +570,7 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 				dma_buf_fd(mblock[id].d_buf,
 				O_RDWR | O_CLOEXEC);
 				dma_buf_begin_cpu_access(mblock[id].d_buf, DMA_BIDIRECTIONAL);
+#endif
 				kref_init(&mblock[id].kref);
 				pr_info("%s:[HCP][%s] phys:0x%llx, virt:0x%p, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%p\n",
 					__func__, mblock[id].name, isp71_get_reserve_mem_phys(id),
@@ -549,6 +582,25 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 					mblock[id].d_buf);
 				break;
 			default:
+
+#if defined(IMGSYS_SCP_SUPPORT)
+				/* imgsys working buffer */
+				ptr = dma_alloc_coherent(hcp_dev->scp_dev, mblock[id].size,
+							&addr, GFP_KERNEL);
+				if (!ptr){
+					pr_info("%s ENOMEM = %d\n", __func__,ENOMEM);
+					return -ENOMEM;
+				}
+
+				mblock[id].start_virt = ptr;
+				mblock[id].start_phys = addr;
+				mblock[id].start_dma  = dma_map_resource(hcp_dev->dev, addr, mblock[id].size,
+							DMA_TO_DEVICE, DMA_ATTR_SKIP_CPU_SYNC);
+				if (dma_mapping_error(hcp_dev->dev, mblock[id].start_dma)) {
+					dev_err(hcp_dev->dev, "failed to map scp iova\n");
+					return -ENOMEM;
+				}
+#else
 
 				/* all supported heap name you can find with cmd */
 				/* (ls /dev/dma_heap/) in shell */
@@ -603,6 +655,7 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 				mblock[id].fd =
 				dma_buf_fd(mblock[id].d_buf,
 				O_RDWR | O_CLOEXEC);
+#endif
 				break;
 			}
 		} else {
@@ -634,6 +687,15 @@ static void gce_release(struct kref *ref)
 	struct mtk_hcp_reserve_mblock *mblock =
 		container_of(ref, struct mtk_hcp_reserve_mblock, kref);
 
+#if defined(IMGSYS_SCP_SUPPORT)
+	dma_unmap_page_attrs(s_hcp_dev->dev,  mblock->start_dma,
+			mblock->size,
+			DMA_BIDIRECTIONAL,
+			DMA_ATTR_SKIP_CPU_SYNC);
+	dma_free_coherent(s_hcp_dev->scp_dev, mblock->size,
+			mblock->start_virt,
+			mblock->start_phys);
+#else
 	//dma_buf_vunmap(mblock->d_buf, mblock->start_virt);
 	dma_buf_vunmap(mblock->d_buf, &(mblock->map));
 	/* free iova */
@@ -641,6 +703,7 @@ static void gce_release(struct kref *ref)
 	dma_buf_detach(mblock->d_buf, mblock->attach);
 	dma_buf_end_cpu_access(mblock->d_buf, DMA_BIDIRECTIONAL);
 	dma_buf_put(mblock->d_buf);
+#endif
 	pr_info("%s:[HCP][%s] phys:0x%llx, virt:0x%p, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%p\n",
 		__func__, mblock->name, isp71_get_reserve_mem_phys(IMG_MEM_G_ID),
 		isp71_get_reserve_mem_virt(IMG_MEM_G_ID),
@@ -684,9 +747,21 @@ int isp71_release_working_buffer(struct mtk_hcp *hcp_dev)
 				/*allocated at probe via dts*/
 				break;
 			case IMG_MEM_G_ID:
+#if defined(IMGSYS_SCP_SUPPORT)
+				s_hcp_dev = hcp_dev;
+#endif
 				kref_put(&mblock[id].kref, gce_release);
 				break;
 			default:
+#if defined(IMGSYS_SCP_SUPPORT)
+				dma_unmap_page_attrs(hcp_dev->dev,  mblock[id].start_dma,
+						mblock[id].size,
+						DMA_TO_DEVICE,
+						DMA_ATTR_SKIP_CPU_SYNC);
+				dma_free_coherent(hcp_dev->scp_dev, mblock[id].size,
+						mblock[id].start_virt,
+						mblock[id].start_phys);
+#else
 				/* free va */
 				//dma_buf_vunmap(mblock[id].d_buf, mblock[id].start_virt);
 				dma_buf_vunmap(mblock[id].d_buf, &(mblock[id].map));
@@ -700,6 +775,7 @@ int isp71_release_working_buffer(struct mtk_hcp *hcp_dev)
 				// dma_heap_buffer_free(mblock[id].d_buf);
 				//dma_buf_put(my_dma_buf);
 				//also can use this api, but not recommended
+#endif
 				mblock[id].mem_priv = NULL;
 				mblock[id].mmap_cnt = 0;
 				mblock[id].start_dma = 0x0;

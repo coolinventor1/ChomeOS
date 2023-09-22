@@ -966,14 +966,20 @@ skip_soundwire:
 static irqreturn_t hda_dsp_interrupt_handler(int irq, void *context)
 {
 	struct snd_sof_dev *sdev = context;
+	u32 intsts;
+	u32 intctl;
+	u32 intval;
 
 	/*
 	 * Get global interrupt status. It includes all hardware interrupt
 	 * sources in the Intel HD Audio controller.
 	 */
-	if (snd_sof_dsp_read(sdev, HDA_DSP_HDA_BAR, SOF_HDA_INTSTS) &
-	    SOF_HDA_INTSTS_GIS) {
+	intsts = snd_sof_dsp_read(sdev, HDA_DSP_HDA_BAR, SOF_HDA_INTSTS);
+	intctl = snd_sof_dsp_read(sdev, HDA_DSP_HDA_BAR, SOF_HDA_INTCTL);
 
+	/* both GIS and GIE are in bit 31, so check GIE & GIS to make sure interrupt is real one or not */
+	intval = (intsts & intctl);
+	if (intval & SOF_HDA_INTSTS_GIS) {
 		/* disable GIE interrupt */
 		snd_sof_dsp_update_bits(sdev, HDA_DSP_HDA_BAR,
 					SOF_HDA_INTCTL,
@@ -983,6 +989,7 @@ static irqreturn_t hda_dsp_interrupt_handler(int irq, void *context)
 		return IRQ_WAKE_THREAD;
 	}
 
+	pr_warn_once("%s: spurious interrupt\n", __func__);
 	return IRQ_NONE;
 }
 

@@ -229,8 +229,12 @@ static void mdp5_plane_destroy_state(struct drm_plane *plane,
 {
 	struct mdp5_plane_state *pstate = to_mdp5_plane_state(state);
 
+<<<<<<< HEAD   (1e5683 UPSTREAM: media: uvcvideo: Fix OOB read)
 	if (state->fb)
 		drm_framebuffer_put(state->fb);
+=======
+	__drm_atomic_helper_plane_destroy_state(state);
+>>>>>>> BRANCH (b67b48 Linux 4.19.295-rc1)
 
 	kfree(pstate);
 }

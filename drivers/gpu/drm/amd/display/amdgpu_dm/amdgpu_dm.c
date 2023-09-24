@@ -8448,7 +8448,18 @@ static void handle_cursor_update(struct drm_plane *plane,
 	attributes.rotation_angle    = 0;
 	attributes.attribute_flags.value = 0;
 
+<<<<<<< HEAD   (4231fc BACKPORT: drm/i915/pxp: fix sparse warning for not declared )
 	attributes.pitch = afb->base.pitches[0] / afb->base.format->cpp[0];
+=======
+	/* Enable cursor degamma ROM on DCN3+ for implicit sRGB degamma in DRM
+	 * legacy gamma setup.
+	 */
+	if (crtc_state->cm_is_degamma_srgb &&
+	    adev->dm.dc->caps.color.dpp.gamma_corr)
+		attributes.attribute_flags.bits.ENABLE_CURSOR_DEGAMMA = 1;
+
+	attributes.pitch = attributes.width;
+>>>>>>> BRANCH (393e22 Linux 5.10.197)
 
 	if (crtc_state->stream) {
 		mutex_lock(&adev->dm.dc_lock);

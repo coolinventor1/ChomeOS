@@ -507,8 +507,13 @@ static int persistent_ram_post_init(struct persistent_ram_zone *prz, u32 sig,
 	prz->sig = sig;
 
 	if (prz->buffer->sig == sig) {
+<<<<<<< HEAD   (166977 UPSTREAM: sched: idle: Avoid retaining the tick when it has )
 		if (buffer_size(prz) == 0) {
 			pr_info("found existing empty buffer\n");
+=======
+		if (buffer_size(prz) == 0 && buffer_start(prz) == 0) {
+			pr_debug("found existing empty buffer\n");
+>>>>>>> BRANCH (6fd533 Linux 4.14.326)
 			return 0;
 		}
 

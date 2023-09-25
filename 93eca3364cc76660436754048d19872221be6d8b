@@ -16,6 +16,24 @@
       "message": "This chain still has a lot of issues. See my comments on the bug.",
       "revId": "93eca3364cc76660436754048d19872221be6d8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20c3eed_f02fa30a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523417
+      },
+      "writtenOn": "2023-09-25T06:41:18Z",
+      "side": 1,
+      "message": "Thanks for those comments.\nNow they are fixed and please help to review them again.\n\nRelated Kconfig changes are crrev/c/4889386 and crrev/c/4889387.",
+      "parentUuid": "642ec4fb_7236cee4",
+      "revId": "93eca3364cc76660436754048d19872221be6d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

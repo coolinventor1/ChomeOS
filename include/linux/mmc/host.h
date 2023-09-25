@@ -445,6 +445,9 @@ struct mmc_host {
 
 #ifdef CONFIG_FAIL_MMC_REQUEST
 	struct fault_attr	fail_mmc_request;
+#ifdef CONFIG_MMC_CQHCI
+	struct fault_attr fail_cqe;
+#endif
 #endif
 
 	unsigned int		actual_clock;	/* Actual HC clock rate */

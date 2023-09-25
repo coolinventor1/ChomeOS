@@ -17,6 +17,7 @@
 #include <linux/dma-mapping.h>
 #include <linux/slab.h>
 #include <linux/device.h>
+#include <linux/fault-inject.h>
 #include <linux/mmc/host.h>
 #include <linux/mmc/mmc.h>
 #include <linux/scatterlist.h>
@@ -223,6 +224,9 @@ static u32 sdhci_cqhci_irq(struct sdhci_host *host, u32 intmask)
 
 	if (!sdhci_cqe_irq(host, intmask, &cmd_error, &data_error))
 		return intmask;
+
+	if (!cmd_error && !data_error && should_fail(&host->mmc->fail_cqe, 1))
+		cmd_error = -EILSEQ;
 
 	cqhci_irq(host->mmc, intmask, cmd_error, data_error);
 

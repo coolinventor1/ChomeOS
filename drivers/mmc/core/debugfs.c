@@ -23,9 +23,12 @@
 
 #ifdef CONFIG_FAIL_MMC_REQUEST
 
-static DECLARE_FAULT_ATTR(fail_default_attr);
+static DECLARE_FAULT_ATTR(fail_default_request_attr);
 static char *fail_request;
 module_param(fail_request, charp, 0);
+static DECLARE_FAULT_ATTR(fail_default_cqe_attr);
+static char *fail_cqe;
+module_param(fail_cqe, charp, 0);
 
 #endif /* CONFIG_FAIL_MMC_REQUEST */
 
@@ -237,10 +240,15 @@ void mmc_add_host_debugfs(struct mmc_host *host)
 
 #ifdef CONFIG_FAIL_MMC_REQUEST
 	if (fail_request)
-		setup_fault_attr(&fail_default_attr, fail_request);
-	host->fail_mmc_request = fail_default_attr;
+		setup_fault_attr(&fail_default_request_attr, fail_request);
+	host->fail_mmc_request = fail_default_request_attr;
 	fault_create_debugfs_attr("fail_mmc_request", root,
 				  &host->fail_mmc_request);
+	if (fail_cqe)
+		setup_fault_attr(&fail_default_cqe_attr, fail_cqe);
+	host->fail_cqe = fail_default_cqe_attr;
+	fault_create_debugfs_attr("fail_mmc_cqe", root,
+				  &host->fail_cqe);
 #endif
 }
 

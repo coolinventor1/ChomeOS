@@ -34,6 +34,24 @@
       "parentUuid": "8ebffedb_0219787b",
       "revId": "f8b25a2553f7c061402419507977077410c19de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b01bd3c_65cadce2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1364246
+      },
+      "writtenOn": "2023-09-25T07:04:26Z",
+      "side": 1,
+      "message": "I think the issue is on CQ now, I also have a patch blocked by it: https://crrev.com/c/4886077",
+      "parentUuid": "3e1a6e6d_91ebd2fa",
+      "revId": "f8b25a2553f7c061402419507977077410c19de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

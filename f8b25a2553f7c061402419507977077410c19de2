@@ -16,6 +16,24 @@
       "message": "It looks like the CL introduce a build regression indirectly:\n\nIn file included from /mnt/host/source/src/third_party/kernel/v5.10-arcvm/kernel/rcu/tree.c:4660:\n\u001b[1m/mnt/host/source/src/third_party/kernel/v5.10-arcvm/kernel/rcu/tree_exp.h:957:25: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mincompatible pointer types passing \u0027struct kthread_work *\u0027 to parameter of type \u0027struct work_struct *\u0027 [-Werror,-Wincompatible-pointer-types]\u001b[0m\n                destroy_work_on_stack(\u0026rew.rew_work);\n\u001b[0;1;32m                                      ^~~~~~~~~~~~~\n\u001b[0m\u001b[1m/mnt/host/source/src/third_party/kernel/v5.10-arcvm/include/linux/workqueue.h:223:62: \u001b[0m\u001b[0;1;30mnote: \u001b[0mpassing argument to parameter \u0027work\u0027 here\u001b[0m\nstatic inline void destroy_work_on_stack(struct work_struct *work) { }\n\u001b[0;1;32m                                                             ^\n\u001b[0m1 error generated.",
       "revId": "f8b25a2553f7c061402419507977077410c19de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e1a6e6d_91ebd2fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002736
+      },
+      "writtenOn": "2023-09-25T06:54:47Z",
+      "side": 1,
+      "message": "Did you find the build issue locally or on CI? I\u0027m wondering as the presubmit passed. If you find the issue on CI, could you please revert the CL?\n\nThe issue might be missing dependent CL.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4843189",
+      "parentUuid": "8ebffedb_0219787b",
+      "revId": "f8b25a2553f7c061402419507977077410c19de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -70,6 +70,23 @@
       "parentUuid": "1b01bd3c_65cadce2",
       "revId": "f8b25a2553f7c061402419507977077410c19de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb23dc4_32a6c305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-09-25T12:21:22Z",
+      "side": 1,
+      "message": "Is ee that \u0027buildtest\u0027 builders don\u0027t run on this branch, which makes it highly vulnerable to problems like this.",
+      "revId": "f8b25a2553f7c061402419507977077410c19de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

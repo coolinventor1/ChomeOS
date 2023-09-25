@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c85d78_394983f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1540821
+      },
+      "writtenOn": "2023-09-25T18:56:37Z",
+      "side": 1,
+      "message": "Needs Yong Wu\u0027s signed-off by and use proper annotation style.\nMight be good to review:\nhttps://docs.kernel.org/process/submitting-patches.html",
+      "revId": "fe9787457db633311a3c75e2a6732f8e3e867cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -63,6 +63,24 @@
       "message": "@Paz, Could get those two patches merged ?",
       "revId": "dded1205ace93cb2786460b721dec110470ec3e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7184bc6d_063035bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-09-25T17:07:17Z",
+      "side": 1,
+      "message": "Please verify both CLs together and mark as +1 Verified",
+      "parentUuid": "365e7a56_4bdbd452",
+      "revId": "dded1205ace93cb2786460b721dec110470ec3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a280f91f_54768114",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-09-25T15:57:06Z",
+      "side": 1,
+      "message": "\u003e The subject of this patch does not include a valid tag. Please check: https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md. If you\u0027d like to silence this warning for a work-in-progress change, prefix your subject with \"WIP:\" or \"DO-NOT-SUBMIT:\"\n\nPlease fix.",
+      "parentUuid": "91b3256d_0e385a33",
+      "revId": "17cbd0c07718d107d8d896b69aa4d823e34a30c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4beb8970_5e3f3ec0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1364246
+      },
+      "writtenOn": "2023-09-25T12:37:24Z",
+      "side": 1,
+      "message": "Chumped the patch to unblock CQ, since ToT is blocked by some build issues and the CQ for this patch has already passed the build phase. Also see the discussion in the oncall chat.",
+      "revId": "78a7b2c814b120e7f0822ae5ae486bc2f8cd722d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

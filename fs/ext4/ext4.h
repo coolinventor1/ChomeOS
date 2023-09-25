@@ -1566,9 +1566,12 @@ struct ext4_sb_info {
 	unsigned int s_mb_free_pending;
 	struct list_head s_freed_data_list;	/* List of blocks to be freed
 						   after commit completed */
+<<<<<<< HEAD   (45d7b0 CHROMIUM: config: Enable drm/evdi module)
 	struct list_head s_discard_list;
 	struct work_struct s_discard_work;
 	atomic_t s_retry_alloc_pending;
+=======
+>>>>>>> CHANGE (6b7d82 CHROMIUM: Revert "ext4: get discard out of jbd2 commit kthre)
 	struct list_head *s_mb_avg_fragment_size;
 	rwlock_t *s_mb_avg_fragment_size_locks;
 	struct list_head *s_mb_largest_free_orders;

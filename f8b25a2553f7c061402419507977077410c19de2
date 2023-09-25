@@ -52,6 +52,24 @@
       "parentUuid": "3e1a6e6d_91ebd2fa",
       "revId": "f8b25a2553f7c061402419507977077410c19de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09edb8cd_649a1255",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002736
+      },
+      "writtenOn": "2023-09-25T07:08:32Z",
+      "side": 1,
+      "message": "Thanks I created the revert crrev.com/c/4889345",
+      "parentUuid": "1b01bd3c_65cadce2",
+      "revId": "f8b25a2553f7c061402419507977077410c19de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

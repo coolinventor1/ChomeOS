@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0d11006_2fa181de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1540821
+      },
+      "writtenOn": "2023-09-25T18:52:05Z",
+      "side": 1,
+      "message": "Missing Yong Wu\u0027s Signed-off-by line here. \n\nusually annotations like this are done above your SoB line, and try to briefly clarify your changes:\n[yong.wu: Cleanups from review on lkml]\n\nIf you have more complicated changes from version to version, below the signed-off-lines you can add version history (which will be dropped when the patch is merged) below a \"---\" line.\n\nv2: \n* Moved kernel kerneldoc from headers to c file\n* Dropped minor field from dma_heap structure",
+      "revId": "d656897dc719461e994ff5dfdc9472c184633fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

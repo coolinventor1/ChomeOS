@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebffedb_0219787b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-09-25T06:40:10Z",
+      "side": 1,
+      "message": "It looks like the CL introduce a build regression indirectly:\n\nIn file included from /mnt/host/source/src/third_party/kernel/v5.10-arcvm/kernel/rcu/tree.c:4660:\n\u001b[1m/mnt/host/source/src/third_party/kernel/v5.10-arcvm/kernel/rcu/tree_exp.h:957:25: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mincompatible pointer types passing \u0027struct kthread_work *\u0027 to parameter of type \u0027struct work_struct *\u0027 [-Werror,-Wincompatible-pointer-types]\u001b[0m\n                destroy_work_on_stack(\u0026rew.rew_work);\n\u001b[0;1;32m                                      ^~~~~~~~~~~~~\n\u001b[0m\u001b[1m/mnt/host/source/src/third_party/kernel/v5.10-arcvm/include/linux/workqueue.h:223:62: \u001b[0m\u001b[0;1;30mnote: \u001b[0mpassing argument to parameter \u0027work\u0027 here\u001b[0m\nstatic inline void destroy_work_on_stack(struct work_struct *work) { }\n\u001b[0;1;32m                                                             ^\n\u001b[0m1 error generated.",
+      "revId": "f8b25a2553f7c061402419507977077410c19de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

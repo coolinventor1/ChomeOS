@@ -17,6 +17,24 @@
       "parentUuid": "91b3256d_0e385a33",
       "revId": "17cbd0c07718d107d8d896b69aa4d823e34a30c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393cf13c_f114af7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1542640
+      },
+      "writtenOn": "2023-09-26T03:53:37Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll get to that but I have a higher priority item at the moment and also, I am trying to finalize the patch on the LKML.",
+      "parentUuid": "a280f91f_54768114",
+      "revId": "17cbd0c07718d107d8d896b69aa4d823e34a30c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

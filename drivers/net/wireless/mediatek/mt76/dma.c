@@ -734,16 +734,22 @@ mt76_dma_rx_cleanup(struct mt76_dev *dev, struct mt76_queue *q)
 	if (!q->ndesc)
 		return;
 
-	spin_lock_bh(&q->lock);
-
 	do {
+<<<<<<< HEAD   (697cad FROMGIT: arm64: dts: qcom: sc7180: Switch pompom to the gene)
 		buf = mt76_dma_dequeue(dev, q, true, NULL, NULL, &more, NULL);
+=======
+		spin_lock_bh(&q->lock);
+		buf = mt76_dma_dequeue(dev, q, true, NULL, NULL, &more);
+		spin_unlock_bh(&q->lock);
+
+>>>>>>> CHANGE (c74b0c BACKPORT: wifi: mt76: reduce spin_lock_bh held up in mt76_dm)
 		if (!buf)
 			break;
 
 		mt76_put_page_pool_buf(buf, false);
 	} while (1);
 
+	spin_lock_bh(&q->lock);
 	if (q->rx_head) {
 		dev_kfree_skb(q->rx_head);
 		q->rx_head = NULL;

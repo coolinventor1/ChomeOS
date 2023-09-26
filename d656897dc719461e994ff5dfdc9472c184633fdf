@@ -34,6 +34,24 @@
       "parentUuid": "a0d11006_2fa181de",
       "revId": "d656897dc719461e994ff5dfdc9472c184633fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b06ee5_3dae2e83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2023-09-26T01:49:14Z",
+      "side": 1,
+      "message": "Thanks for the reminder. I will keep my SoB.\nThe original v2 that TJ sent to me has the version information below \u0027---\u0027, But it was lost when I applied this:).\n\nI guess yunfei also need add this Sob If he send. right?",
+      "parentUuid": "dbc8c4db_473e38a9",
+      "revId": "d656897dc719461e994ff5dfdc9472c184633fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

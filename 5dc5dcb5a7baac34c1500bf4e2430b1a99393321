@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure if we had discussed this earlier; if 5.4 and 5.15 need this patch, wouldn\u0027t 5.10 require this as well?",
       "revId": "5dc5dcb5a7baac34c1500bf4e2430b1a99393321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c826b1_89c2a083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2023-09-27T19:58:08Z",
+      "side": 1,
+      "message": "I think this was working with 5_10. But, it seems to be failing now. Sent https://crrev.com/c/4897923 for 5_10 as well",
+      "parentUuid": "d9432173_72f36f9f",
+      "revId": "5dc5dcb5a7baac34c1500bf4e2430b1a99393321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

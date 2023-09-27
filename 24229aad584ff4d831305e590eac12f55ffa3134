@@ -16,6 +16,24 @@
       "message": "did you pick this using the fromupstream script ? does not looks like",
       "revId": "24229aad584ff4d831305e590eac12f55ffa3134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bedbbbd_3fcb4c06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2023-09-27T02:42:20Z",
+      "side": 1,
+      "message": "fromupstream didn\u0027t work for me, so I have to do it manually:\n```\narowa@arowa:~/chromiumos/src/third_party/kernel/v5.10$ ../../../platform/dev/contrib/fromupstream.py -b b:283119859 -t \"ran emerge-guybrush \" linux://4a93b554cf9fa64faa7cf164c0d32fc3ce67108b\nError: need a valid upstream remote\narowa@arowa:~/chromiumos/src/third_party/kernel/v5.10$ ../../../platform/dev/contrib/fromupstream.py -b b:283119859 -t \"ran emerge-guybrush \" https://git.kernel.org/pub/scm/linux/kernel/git/kvalo/ath.git/commit/?h\u003dpending\u0026id\u003d4a93b554cf9fa64faa7cf164c0d32fc3ce67108b\n[1] 2234909\narowa@arowa:~/chromiumos/src/third_party/kernel/v5.10$ Don\u0027t know what \"https://git.kernel.org/pub/scm/linux/kernel/git/kvalo/ath.git/commit/?h\u003dpending\" means.\n```",
+      "parentUuid": "e7d735d7_49fb66a4",
+      "revId": "24229aad584ff4d831305e590eac12f55ffa3134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

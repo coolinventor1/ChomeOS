@@ -483,7 +483,7 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 	cell = nvmem_cell_get(kbdev->dev, "volt-bin");
 
 	if (IS_ERR(cell)) {
-		dev_warn(kbdev->dev, "No volt-bin detected, using default OPP table\n");
+		dev_info(kbdev->dev, "No volt-bin detected, using default OPP table\n");
 		goto skip_volt_bin;
 	}
 
@@ -810,11 +810,18 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 		return -ENODEV;
 	}
 
-	/* CHROMIUM: Can't do devfreq without this table */
-	if (!kbdev->opp_table) {
+	/* CHROMIUM: Can't do devfreq without OPP */
+#if (KERNEL_VERSION(6, 0, 0) <= LINUX_VERSION_CODE)
+	if (kbdev->token < 0) {
+		dev_err(kbdev->dev, "Uninitialized devfreq opp token\n");
+		return -ENODEV;
+	}
+#elif (KERNEL_VERSION(4, 10, 0) <= LINUX_VERSION_CODE)
+	if (IS_ERR_OR_NULL(kbdev->opp_table)) {
 		dev_err(kbdev->dev, "Uninitialized devfreq opp table\n");
 		return -ENODEV;
 	}
+#endif /* (KERNEL_VERSION(6, 0, 0) <= LINUX_VERSION_CODE) */
 
 	for (i = 0; i < kbdev->nr_clocks; i++) {
 		if (kbdev->clocks[i])

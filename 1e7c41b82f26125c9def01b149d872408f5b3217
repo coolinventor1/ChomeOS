@@ -16,6 +16,46 @@
       "message": "Hi Brian, can you review this change? Thanks!",
       "revId": "1e7c41b82f26125c9def01b149d872408f5b3217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b6d5542_7bf249b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-09-27T22:00:41Z",
+      "side": 1,
+      "message": "why only 5.15? if this is something we want going forward, you should at least put it in our latest supported kernel (6.1), where it\u0027ll likely get rebased on future kernel branches.",
+      "revId": "1e7c41b82f26125c9def01b149d872408f5b3217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba2ec3e_388fee19",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-09-27T22:00:41Z",
+      "side": 1,
+      "message": "why `\u003dy`? why not `\u003dm`?\n\nBy default, pretty much anything that can be a module should be a module, to save on boot time and to save memory (if such modules can be conditionally-unused). Exceptions happen, but you\u0027d want a reason for that. (e.g., disk drivers *have* to be built in.)\n\nAnd I see that some other crypto compression algorithms are already `\u003dm`. (Some aren\u0027t, but I\u0027m not sure why.)",
+      "range": {
+        "startLine": 73,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "1e7c41b82f26125c9def01b149d872408f5b3217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d735d7_49fb66a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-09-27T02:36:34Z",
+      "side": 1,
+      "message": "did you pick this using the fromupstream script ? does not looks like",
+      "revId": "24229aad584ff4d831305e590eac12f55ffa3134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

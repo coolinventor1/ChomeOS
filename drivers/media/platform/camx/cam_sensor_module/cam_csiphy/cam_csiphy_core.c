@@ -206,6 +206,11 @@ static int32_t cam_cmd_buf_parser(struct csiphy_device *csiphy_dev,
 		(generic_pkt_ptr + (uint32_t)cfg_dev->offset);
 	header_size = csl_packet->header.size;
 
+	if (header_size < sizeof(struct cam_packet)) {
+		CAM_ERR(CAM_CTXT, "cam_packet size exceeds header_size (%zu)", header_size);
+		return -EINVAL;
+	}
+
 	csl_packet_local = (struct cam_packet *)cam_common_mem_kdup(csl_packet, header_size);
 
 	if (!csl_packet_local) {
@@ -243,6 +248,16 @@ static int32_t cam_cmd_buf_parser(struct csiphy_device *csiphy_dev,
 
 	cmd_buf = (uint32_t *)generic_ptr;
 	cmd_buf += cmd_desc->offset / 4;
+
+	if (cmd_desc->length < sizeof(struct cam_csiphy_info)) {
+		CAM_ERR(CAM_CTXT, "cam_packet size exceeds header_size (%zu)", header_size);
+		return -EINVAL;
+	}
+
+	if (cmd_desc->length < sizeof(struct cam_csiphy_info)) {
+		CAM_ERR(CAM_CTXT, "cam_csiphy_info size exceeds alloc len (%zu)", cmd_desc->length);
+		return -EINVAL;
+	}
 
 	cmd_buf_local = (uint32_t *)cam_common_mem_kdup(cmd_buf, cmd_desc->length);
 

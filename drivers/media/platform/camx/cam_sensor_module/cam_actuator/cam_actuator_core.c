@@ -473,6 +473,11 @@ static int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 			(generic_pkt_ptr + (uint32_t)config.offset);
 	header_size = csl_packet->header.size;
 
+	if (header_size < sizeof(struct cam_packet)) {
+		CAM_ERR(CAM_CTXT, "cam_packet size exceeds header_size (%zu)", header_size);
+		return -EINVAL;
+	}
+
 	csl_packet_local =(struct cam_packet *) cam_common_mem_kdup(csl_packet, header_size);
 
 	if (!csl_packet_local) {
@@ -535,6 +540,12 @@ static int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 			}
 			remain_len = len_of_buff - cmd_desc[i].offset;
 			cmd_buf += cmd_desc[i].offset / sizeof(uint32_t);
+
+			if (total_cmd_buf_in_bytes < sizeof(struct common_header)) {
+				CAM_ERR(CAM_CTXT, "common_header size exceeds alloc len (%zu)",
+					total_cmd_buf_in_bytes);
+				return -EINVAL;
+			}
 
 			cmd_buf_local = (uint32_t *)cam_common_mem_kdup(cmd_buf, total_cmd_buf_in_bytes);
 

@@ -52,6 +52,24 @@
       "parentUuid": "7bedbbbd_3fcb4c06",
       "revId": "24229aad584ff4d831305e590eac12f55ffa3134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af5f36b_b968fd1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2023-09-27T03:29:26Z",
+      "side": 1,
+      "message": "I have added the remote branch, but it\u0027s still failing:\n```\narowa@arowa:~/chromiumos/src/third_party/kernel/v5.10$ ../../../platform/dev/contrib/fromupstream.py -b b:283119859 -t \"ran emerge-guybrush sys-kernel/chromeos-kernel-5_10\" linux://4a93b554cf9fa64faa7cf164c0d32fc3ce67108b\nError: Commit not in linus, branches: main, master\n```\n\nThe change is not in `git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git`. It is in `kernel/git/kvalo/ath.git`",
+      "parentUuid": "7258e866_0ff3e229",
+      "revId": "24229aad584ff4d831305e590eac12f55ffa3134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

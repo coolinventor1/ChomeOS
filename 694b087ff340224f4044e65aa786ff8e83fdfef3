@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98adfa07_53ebacea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-09-28T09:42:21Z",
+      "side": 1,
+      "message": "Also verified with basic DRM tests (see b/290608737#comment5)",
+      "revId": "694b087ff340224f4044e65aa786ff8e83fdfef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

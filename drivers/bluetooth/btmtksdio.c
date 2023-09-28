@@ -37,6 +37,8 @@
 
 static bool enable_autosuspend = true;
 
+static bool is_suspended = false;
+
 struct btmtksdio_data {
 	const char *fwname;
 	u16 chipid;
@@ -619,6 +621,13 @@ static void btmtksdio_txrx_work(struct work_struct *work)
 static void btmtksdio_interrupt(struct sdio_func *func)
 {
 	struct btmtksdio_dev *bdev = sdio_get_drvdata(func);
+
+	if (is_suspended && bdev->hdev->suspended) {
+		bt_dev_dbg(bdev->hdev, "SET WAKE BY BT EVENT");
+		pm_wakeup_event(bdev->dev, 0);
+	}
+	if (is_suspended)
+		is_suspended = false;
 
 	/* Disable interrupt */
 	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, 0);
@@ -1453,6 +1462,11 @@ static int btmtksdio_runtime_suspend(struct device *dev)
 	if (!test_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state))
 		return 0;
 
+	if (!is_suspended) {
+		is_suspended = true;
+	}
+	bt_dev_dbg(bdev->hdev, "");
+
 	sdio_set_host_pm_flags(func, MMC_PM_KEEP_POWER);
 
 	err = btmtksdio_fw_pmctrl(bdev);
@@ -1475,6 +1489,7 @@ static int btmtksdio_runtime_resume(struct device *dev)
 	if (!test_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state))
 		return 0;
 
+	bt_dev_dbg(bdev->hdev, "");
 	err = btmtksdio_drv_pmctrl(bdev);
 
 	bt_dev_dbg(bdev->hdev, "status (%d) get ownership from device", err);

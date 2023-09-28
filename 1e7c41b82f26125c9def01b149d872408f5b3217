@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e8acd7_8ad069e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528220
+      },
+      "writtenOn": "2023-09-28T00:35:51Z",
+      "side": 1,
+      "message": "We will start finch experiment for the compression algorithm first. Based on go/uprevcal, most of the release devices are under 5.15. I would like to enable it on 5.15 first for finch experiment, if it looks good, then enable it on 6.1. SGTY?",
+      "parentUuid": "9b6d5542_7bf249b6",
+      "revId": "1e7c41b82f26125c9def01b149d872408f5b3217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bba2ec3e_388fee19",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-09-27T22:00:41Z",
       "side": 1,
       "message": "why `\u003dy`? why not `\u003dm`?\n\nBy default, pretty much anything that can be a module should be a module, to save on boot time and to save memory (if such modules can be conditionally-unused). Exceptions happen, but you\u0027d want a reason for that. (e.g., disk drivers *have* to be built in.)\n\nAnd I see that some other crypto compression algorithms are already `\u003dm`. (Some aren\u0027t, but I\u0027m not sure why.)",
+      "range": {
+        "startLine": 73,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "1e7c41b82f26125c9def01b149d872408f5b3217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65561eea_186b356c",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1528220
+      },
+      "writtenOn": "2023-09-28T00:35:51Z",
+      "side": 1,
+      "message": "SGTM, thanks for the suggestion!\nBTW, with \u003dm will the module be installed by default? IIRC it would not, but actually it does on my brya DUT.",
+      "parentUuid": "bba2ec3e_388fee19",
       "range": {
         "startLine": 73,
         "startChar": 18,

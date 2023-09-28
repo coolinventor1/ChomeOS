@@ -317,16 +317,17 @@ EXPORT_SYMBOL(cros_ec_unregister);
 
 #ifdef CONFIG_PM_SLEEP
 /**
- * cros_ec_suspend() - Handle a suspend operation for the ChromeOS EC device.
+ * cros_ec_suspend_prepare() - Handle a suspend prepare operation for the ChromeOS EC device.
  * @ec_dev: Device to suspend.
  *
- * This can be called by drivers to handle a suspend event.
+ * This can be called by drivers to handle a suspend prepare stage of suspend.
+ * Drivers should either call cros_ec_supsend or call
+ * cros_ec_suspend_prepare and cros_ec_suspend_late.
  *
  * Return: 0 on success or negative error code.
  */
-int cros_ec_suspend(struct cros_ec_device *ec_dev)
+int cros_ec_suspend_prepare(struct cros_ec_device *ec_dev)
 {
-	struct device *dev = ec_dev->dev;
 	int ret;
 	u8 sleep_event;
 
@@ -338,7 +339,23 @@ int cros_ec_suspend(struct cros_ec_device *ec_dev)
 	if (ret < 0)
 		dev_dbg(ec_dev->dev, "Error %d sending suspend event to ec",
 			ret);
+	return 0;
+}
+EXPORT_SYMBOL(cros_ec_suspend_prepare);
 
+/**
+ * cros_ec_suspend_late() - Handle a suspend late operation for the ChromeOS EC device.
+ * @ec_dev: Device to suspend.
+ *
+ * This can be called by drivers to handle a suspend late stage of suspend.
+ * Drivers should either call cros_ec_supsend or call
+ * cros_ec_suspend_prepare and cros_ec_suspend_late.
+ *
+ * Return: 0 on success or negative error code.
+ */
+int cros_ec_suspend_late(struct cros_ec_device *ec_dev)
+{
+	struct device *dev = ec_dev->dev;
 	if (device_may_wakeup(dev))
 		ec_dev->wake_enabled = !enable_irq_wake(ec_dev->irq);
 
@@ -346,6 +363,24 @@ int cros_ec_suspend(struct cros_ec_device *ec_dev)
 	ec_dev->was_wake_device = ec_dev->wake_enabled;
 	ec_dev->suspended = true;
 
+	return 0;
+}
+EXPORT_SYMBOL(cros_ec_suspend_late);
+
+/**
+ * cros_ec_suspend() - Handle a suspend operation for the ChromeOS EC device.
+ * @ec_dev: Device to suspend.
+ *
+ * This can be called by drivers to handle a suspend event.
+ * Drivers should either call cros_ec_supsend or call
+ * cros_ec_suspend_prepare and cros_ec_suspend_late.
+ *
+ * Return: 0 on success or negative error code.
+ */
+int cros_ec_suspend(struct cros_ec_device *ec_dev)
+{
+	cros_ec_suspend_prepare(ec_dev);
+	cros_ec_suspend_late(ec_dev);
 	return 0;
 }
 EXPORT_SYMBOL(cros_ec_suspend);
@@ -365,20 +400,19 @@ static void cros_ec_report_events_during_suspend(struct cros_ec_device *ec_dev)
 }
 
 /**
- * cros_ec_resume() - Handle a resume operation for the ChromeOS EC device.
+ * cros_ec_resume() - Handle a resume complete operation for the ChromeOS EC device.
  * @ec_dev: Device to resume.
  *
- * This can be called by drivers to handle a resume event.
+ * This can be called by drivers to handle a resume complete stage of resume.
+ * Drivers should either call cros_ec_resume or call
+ * cros_ec_resume_early and cros_ec_resume_complete.
  *
  * Return: 0 on success or negative error code.
  */
-int cros_ec_resume(struct cros_ec_device *ec_dev)
+int cros_ec_resume_complete(struct cros_ec_device *ec_dev)
 {
 	int ret;
 	u8 sleep_event;
-
-	ec_dev->suspended = false;
-	enable_irq(ec_dev->irq);
 
 	sleep_event = (!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
 		      HOST_SLEEP_EVENT_S3_RESUME :
@@ -388,6 +422,24 @@ int cros_ec_resume(struct cros_ec_device *ec_dev)
 	if (ret < 0)
 		dev_dbg(ec_dev->dev, "Error %d sending resume event to ec",
 			ret);
+	return 0;
+}
+EXPORT_SYMBOL(cros_ec_resume_complete);
+
+/**
+ * cros_ec_resume_early() - Handle a resume early operation for the ChromeOS EC device.
+ * @ec_dev: Device to resume.
+ *
+ * This can be called by drivers to handle a resume early stage of resume.
+ * Drivers should either call cros_ec_resume or call
+ * cros_ec_resume_early and cros_ec_resume_complete.
+ *
+ * Return: 0 on success or negative error code.
+ */
+int cros_ec_resume_early(struct cros_ec_device *ec_dev)
+{
+	ec_dev->suspended = false;
+	enable_irq(ec_dev->irq);
 
 	if (ec_dev->wake_enabled) {
 		disable_irq_wake(ec_dev->irq);
@@ -400,6 +452,24 @@ int cros_ec_resume(struct cros_ec_device *ec_dev)
 	cros_ec_report_events_during_suspend(ec_dev);
 
 
+	return 0;
+}
+EXPORT_SYMBOL(cros_ec_resume_early);
+
+/**
+ * cros_ec_resume() - Handle a resume operation for the ChromeOS EC device.
+ * @ec_dev: Device to resume.
+ *
+ * This can be called by drivers to handle a resume event.
+ * Drivers should either call cros_ec_resume or call
+ * cros_ec_resume_early and cros_ec_resume_complete.
+ *
+ * Return: 0 on success or negative error code.
+ */
+int cros_ec_resume(struct cros_ec_device *ec_dev)
+{
+	cros_ec_resume_early(ec_dev);
+	cros_ec_resume_complete(ec_dev);
 	return 0;
 }
 EXPORT_SYMBOL(cros_ec_resume);

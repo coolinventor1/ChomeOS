@@ -16,6 +16,24 @@
       "message": "I find that the retry is unsuitable for our devices, because\n1. some registers would be written several times. For example, when setting firmware.\n2. some registers are one read/write clear.\n3. maybe reset bit.\n\nIf retry occurs on above registers, unexpected situation may happen.\nI think that is why the other drivers don\u0027t retry the control transfer.",
       "revId": "90d4ba00c9707b3e4db1b2e925f55186bbf933cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f46fad9_be9df215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-09-28T14:04:28Z",
+      "side": 1,
+      "message": "Thanks for your comments!\n\na) Any chance that we could move this discussion to the mailing lists? Since I hadn\u0027t heard anything for a few days I posted the patches. See https://lore.kernel.org/r/20230926212824.1512665-1-dianders@chromium.org. It would be nice to keep the patches in one place.\n\nb) In order for this to be a problem, transfers would need to return an error but still actually succeed on the adapter side, right? I guess we think that can actually happen?\n\nc) How common are registers where this matters? Can we special case those particular registers and leave the retry for the common case? If it\u0027s just a few registers we could add reasonable error handling to those specific cases...",
+      "parentUuid": "c67f176b_c2b2ba9d",
+      "revId": "90d4ba00c9707b3e4db1b2e925f55186bbf933cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

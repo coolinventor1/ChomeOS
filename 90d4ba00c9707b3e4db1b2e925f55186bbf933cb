@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67f176b_c2b2ba9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000860
+      },
+      "writtenOn": "2023-09-28T03:39:22Z",
+      "side": 1,
+      "message": "I find that the retry is unsuitable for our devices, because\n1. some registers would be written several times. For example, when setting firmware.\n2. some registers are one read/write clear.\n3. maybe reset bit.\n\nIf retry occurs on above registers, unexpected situation may happen.\nI think that is why the other drivers don\u0027t retry the control transfer.",
+      "revId": "90d4ba00c9707b3e4db1b2e925f55186bbf933cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

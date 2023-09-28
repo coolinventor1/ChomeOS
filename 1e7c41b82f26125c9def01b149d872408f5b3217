@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b4c890_dcba2f29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-09-28T01:01:41Z",
+      "side": 1,
+      "message": "Sure, I suppose that\u0027s fine.",
+      "parentUuid": "22e8acd7_8ad069e2",
+      "revId": "1e7c41b82f26125c9def01b149d872408f5b3217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bba2ec3e_388fee19",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "SGTM, thanks for the suggestion!\nBTW, with \u003dm will the module be installed by default? IIRC it would not, but actually it does on my brya DUT.",
       "parentUuid": "bba2ec3e_388fee19",
+      "range": {
+        "startLine": 73,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 20
+      },
+      "revId": "1e7c41b82f26125c9def01b149d872408f5b3217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "481d60b4_ad5549be",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-09-28T01:01:41Z",
+      "side": 1,
+      "message": "\u003e BTW, with \u003dm will the module be installed by default? IIRC it would not, but actually it does on my brya DUT.\n\nThat depends on the module/subsystem in question. Modules don\u0027t automatically get loaded, but many subsystems have mechanisms to do autoloading on demand based on various system factors. For example, drivers tend to list their IDs (PCI IDs, USB IDs, etc.) in a special linker section so that when the kernel sees such an ID (because a USB device was plugged in, for example), the relevant module can be loaded into the kernel to handle it.\n\nIn this case specifically, the crypto subsystem has module aliases like this one:\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/crypto/zstd.c;l\u003d258;drc\u003d453431a54934d917153c65211b2dabf45562ca88\n\nWhen certain requests (e.g., user space socket requests, or internal kernel API calls) are made to the crypto subsystem for algorithms, the kernel then will then ask for the relevant module to be loaded if it isn\u0027t already:\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/crypto/api.c;l\u003d230;drc\u003d40eb05e5e72b29568f6f46d5a975933716fe4f84\n\nThis is what happens for zram, which calls crypto_has_comp() (which eventually calls the above module-loading code).\n\nSo, it\u0027s perfectly safe to make this a module, and you should probably do so.",
+      "parentUuid": "65561eea_186b356c",
       "range": {
         "startLine": 73,
         "startChar": 18,

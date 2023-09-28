@@ -70,6 +70,24 @@
       "parentUuid": "7258e866_0ff3e229",
       "revId": "24229aad584ff4d831305e590eac12f55ffa3134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fdc7236_97628c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2023-09-28T00:25:19Z",
+      "side": 1,
+      "message": "I think the issue here is that the change is not in the `kernel/git/torvalds/linux.git` tree. It\u0027s only in the ath linux tree `kernel/git/kvalo/ath.git`:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/kvalo/ath.git/commit/?h\u003dpending\u0026id\u003d4a93b554cf9fa64faa7cf164c0d32fc3ce67108b\n\nShould I try submitting the change to the `kernel/git/torvalds/linux.git` tree?",
+      "parentUuid": "7af5f36b_b968fd1f",
+      "revId": "24229aad584ff4d831305e590eac12f55ffa3134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

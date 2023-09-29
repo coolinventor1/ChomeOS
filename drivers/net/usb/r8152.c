@@ -952,6 +952,7 @@ struct r8152 {
 
 	bool reg_access_fail;
 	bool in_pre_reset;
+	bool usb_reset_supported;
 	unsigned int reg_access_reset_count;
 };
 
@@ -1208,7 +1209,7 @@ static unsigned int agg_buf_sz = 16384;
  * modified garbage like this can fully wedge the adapter, requiring a power
  * cycle.
  */
-#define REGISTER_ACCESS_TRIES	3
+#define REGISTER_ACCESS_TRIES	1
 
 /* If register access fails too many times, stop trying to access the registers
  * and issue a reset to fix the issue.
@@ -8408,6 +8409,19 @@ static int rtl8152_pre_reset(struct usb_interface *intf)
 	if (!tp)
 		return 0;
 
+	/* We can only use the optimized reset if we made it to the end of
+	 * probe without any register access fails, which sets
+	 * `usb_reset_supported` to true. If we dind't have that then return
+	 * an error here which tells the USB framework to fully unbind/rebind
+	 * our driver.
+	 */
+	mutex_lock(&tp->control);
+	if (!tp->usb_reset_supported) {
+		mutex_unlock(&tp->control);
+		return -EIO;
+	}
+	mutex_unlock(&tp->control);
+
 	netdev = tp->netdev;
 	if (!netif_running(netdev))
 		return 0;
@@ -9902,7 +9916,15 @@ static int rtl8152_probe(struct usb_interface *intf,
 	else
 		device_set_wakeup_enable(&udev->dev, false);
 
-	netif_info(tp, probe, netdev, "%s\n", DRIVER_VERSION);
+	mutex_lock(&tp->control);
+	tp->usb_reset_supported = !tp->reg_access_fail;
+	mutex_unlock(&tp->control);
+
+	if (!tp->usb_reset_supported)
+		dev_warn(&udev->dev,
+			 "Access error during probe; rebind incoming\n");
+	else
+		netif_info(tp, probe, netdev, "%s\n", DRIVER_VERSION);
 
 	return 0;
 

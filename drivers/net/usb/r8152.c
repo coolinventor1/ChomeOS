@@ -28,6 +28,8 @@
 #include <crypto/hash.h>
 #include <linux/usb/r8152.h>
 
+static int doug_test = 10;
+
 /* Information for net-next */
 #define NETNEXT_VERSION		"12"
 
@@ -1239,6 +1241,15 @@ int r8152_control_msg(struct usb_device *udev, unsigned int pipe, __u8 request,
 		return -ENODEV;
 
 	for (i = 0; i < REGISTER_ACCESS_TRIES; i++) {
+		if (doug_test) {
+			doug_test--;
+			if (doug_test == 0) {
+				dev_info(&udev->dev, "DOUG: %s Faking a failure!\n", __func__);
+				ret = -EIO;
+				break;
+			}
+		}
+
 		ret = usb_control_msg(udev, pipe, request, requesttype,
 				      value, index, data, size,
 				      USB_CTRL_GET_TIMEOUT);

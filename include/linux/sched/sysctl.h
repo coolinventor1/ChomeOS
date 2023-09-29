@@ -38,4 +38,8 @@ extern unsigned int sysctl_numa_balancing_promote_rate_limit;
 int sysctl_numa_balancing(struct ctl_table *table, int write, void *buffer,
 		size_t *lenp, loff_t *ppos);
 
+#ifdef CONFIG_SMP
+DECLARE_STATIC_KEY_TRUE(sched_aggressive_next_balance);
+#endif
+
 #endif /* _LINUX_SCHED_SYSCTL_H */

@@ -78,6 +78,13 @@ int panfrost_gpu_soft_reset(struct panfrost_device *pfdev)
 		  GPU_IRQ_PERFCNT_SAMPLE_COMPLETED |
 		  GPU_IRQ_CLEAN_CACHES_COMPLETED);
 
+	/*
+	 * All in-flight jobs should have released their cycle
+	 * counter references upon reset, but let us make sure
+	 */
+	if (drm_WARN_ON(pfdev->ddev, atomic_read(&pfdev->cycle_counter.use_count) != 0))
+		atomic_set(&pfdev->cycle_counter.use_count, 0);
+
 	return 0;
 }
 
@@ -326,27 +333,61 @@ static void panfrost_gpu_init_features(struct panfrost_device *pfdev)
 		 pfdev->features.shader_present, pfdev->features.l2_present);
 }
 
+void panfrost_cycle_counter_get(struct panfrost_device *pfdev)
+{
+	if (atomic_inc_not_zero(&pfdev->cycle_counter.use_count))
+		return;
+
+	spin_lock(&pfdev->cycle_counter.lock);
+	if (atomic_inc_return(&pfdev->cycle_counter.use_count) == 1)
+		gpu_write(pfdev, GPU_CMD, GPU_CMD_CYCLE_COUNT_START);
+	spin_unlock(&pfdev->cycle_counter.lock);
+}
+
+void panfrost_cycle_counter_put(struct panfrost_device *pfdev)
+{
+	if (atomic_add_unless(&pfdev->cycle_counter.use_count, -1, 1))
+		return;
+
+	spin_lock(&pfdev->cycle_counter.lock);
+	if (atomic_dec_return(&pfdev->cycle_counter.use_count) == 0)
+		gpu_write(pfdev, GPU_CMD, GPU_CMD_CYCLE_COUNT_STOP);
+	spin_unlock(&pfdev->cycle_counter.lock);
+}
+
+unsigned long long panfrost_cycle_counter_read(struct panfrost_device *pfdev)
+{
+	u32 hi, lo;
+
+	do {
+		hi = gpu_read(pfdev, GPU_CYCLE_COUNT_HI);
+		lo = gpu_read(pfdev, GPU_CYCLE_COUNT_LO);
+	} while (hi != gpu_read(pfdev, GPU_CYCLE_COUNT_HI));
+
+	return ((u64)hi << 32) | lo;
+}
+
 static u64 panfrost_get_core_mask(struct panfrost_device *pfdev)
 {
-	u64 core_mask;
+        u64 core_mask;
 
-	if (pfdev->features.l2_present == 1)
-		return U64_MAX;
+        if (pfdev->features.l2_present == 1)
+                return U64_MAX;
 
-	/*
-	 * Only support one core group now.
-	 * ~(l2_present - 1) unsets all bits in l2_present except
-	 * the bottom bit. (l2_present - 2) has all the bits in
-	 * the first core group set. AND them together to generate
-	 * a mask of cores in the first core group.
-	 */
-	core_mask = ~(pfdev->features.l2_present - 1) &
-		     (pfdev->features.l2_present - 2);
-	dev_info_once(pfdev->dev, "using only 1st core group (%lu cores from %lu)\n",
-		      hweight64(core_mask),
-		      hweight64(pfdev->features.shader_present));
+        /*
+         * Only support one core group now.
+         * ~(l2_present - 1) unsets all bits in l2_present except
+         * the bottom bit. (l2_present - 2) has all the bits in
+         * the first core group set. AND them together to generate
+         * a mask of cores in the first core group.
+         */
+        core_mask = ~(pfdev->features.l2_present - 1) &
+                     (pfdev->features.l2_present - 2);
+        dev_info_once(pfdev->dev, "using only 1st core group (%lu cores from %lu)\n",
+                      hweight64(core_mask),
+                      hweight64(pfdev->features.shader_present));
 
-	return core_mask;
+        return core_mask;
 }
 
 void panfrost_gpu_power_on(struct panfrost_device *pfdev)

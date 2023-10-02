@@ -232,6 +232,13 @@ int min_filelist_kbytes_handler(struct ctl_table *table, int write,
 LIST_HEAD(shrinker_list);
 DECLARE_RWSEM(shrinker_rwsem);
 
+struct working_set_receiver {
+
+	void *wss_receiver;
+	/* The free page reporting work item submitted to the balloon wq */
+	struct work_struct work;
+};
+
 static void *wss_receiver;
 
 #ifdef CONFIG_MEMCG
@@ -4793,8 +4800,9 @@ void report_wss(struct pglist_data *pgdat, struct scan_control *sc)
 
 	/* balloon driver subscribes to global memory reclaim */
 	if (!cgroup_reclaim(sc) && wss_receiver) {
-		pr_warn("Working Set Notify!");
+		pr_err("Working Set Notify call!");
 		working_set_notify(wss_receiver, wss->bins, pgdat->node_id);
+		pr_err("Working Set Notify return!");
 	}
 
 	mutex_unlock(&wss->bins_lock);
@@ -4919,13 +4927,16 @@ bool working_set_request(struct pglist_data *pgdat)
 	};
 	struct wss *wss;
 
+	printk(KERN_ERR "WORKING SET REQUEST\n");
 	if (!wss_receiver)
 		return false;
 
 	wss = lruvec_wss(mem_cgroup_lruvec(NULL, pgdat));
 
-	if (!mutex_trylock(&wss->bins_lock))
+	if (!mutex_trylock(&wss->bins_lock)) {
+		printk(KERN_ERR "WORKING SET REQUEST trylock failed. existing\n");
 		return false;
+	}
 
 	if (wss->bins->idle_age != -1) {
 		unsigned long timestamp = READ_ONCE(wss->timestamp);
@@ -4943,7 +4954,9 @@ bool working_set_request(struct pglist_data *pgdat)
 	}
 
 	if (wss_receiver) {
+	        printk(KERN_ERR "calling WORKING SET NOTIFY\n");
 		working_set_notify(wss_receiver, wss->bins, pgdat->node_id);
+	        printk(KERN_ERR "finished calling WORKING SET NOTIFY\n");
 	}
 
 	mutex_unlock(&wss->bins_lock);

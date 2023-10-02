@@ -353,9 +353,9 @@ static inline void update_working_set(struct virtio_balloon *vb, int idx,
 
 static bool working_set_is_init(struct virtio_balloon *vb)
 {
-	if (vb->working_set[0].idle_age_ms > 0)
-		return true;
-	return false;
+	/*if (vb->working_set[0].idle_age_ms > 0)
+		return true;*/
+	return true;
 }
 
 static inline void update_stat(struct virtio_balloon *vb, int idx,
@@ -443,7 +443,7 @@ static void stats_handle_request(struct virtio_balloon *vb)
 	virtqueue_kick(vq);
 }
 
-static void virtio_balloon_working_set_request(void)
+/*static bool virtio_balloon_working_set_request(void)
 {
 	struct pglist_data *pgdat;
 	int nid = NUMA_NO_NODE;
@@ -451,14 +451,17 @@ static void virtio_balloon_working_set_request(void)
 		for_each_online_node(nid) {
 			if (node_possible(nid)) {
 				pgdat = NODE_DATA(nid);
-				working_set_request(pgdat);
+				if (!working_set_request(pgdat)) {
+					return false;
+				}
 			}
 		}
 	} else {
 		pgdat = NODE_DATA(nid);
-		working_set_request(pgdat);
+		return working_set_request(pgdat);
 	}
-}
+	return true;
+}*/
 
 static void notification_receive(struct virtqueue *vq)
 {
@@ -594,8 +597,10 @@ void working_set_notify(void *ws_receiver, struct wss_bin *bins, int node_id)
 	struct virtio_balloon *vb = ws_receiver;
 	int idx = 0;
 
-	if (!mutex_trylock(&vb->balloon_lock))
-		return;
+	if (!mutex_trylock(&vb->balloon_lock)) {
+		printk(KERN_ERR "WORKING SET notify trylock failed. Send stale data.\n");
+		goto out;
+	}
 	for (; idx < vb->working_set_num_bins; idx++) {
 		bytes_nr_anon = (u64)(bins[idx].nr_pages[0]) * PAGE_SIZE;
 		bytes_nr_file = (u64)(bins[idx].nr_pages[1]) * PAGE_SIZE;
@@ -605,6 +610,7 @@ void working_set_notify(void *ws_receiver, struct wss_bin *bins, int node_id)
 	// Last bin has age U64_MAX by convention.
 	vb->working_set[vb->working_set_num_bins - 1].idle_age_ms = U64_MAX;
 	mutex_unlock(&vb->balloon_lock);
+out:
 	/* Send the working set report to the device. */
 	spin_lock(&vb->stop_update_lock);
 	if (!vb->stop_update)
@@ -634,7 +640,21 @@ static void update_balloon_notification_func(struct work_struct *work)
 	buf += sizeof(int16_t);
 	if (tag == VIRTIO_BALLOON_WS_REQUEST) {
 		pgdat = NODE_DATA(NUMA_NO_NODE);
-		virtio_balloon_working_set_request();
+		dev_err(&vb->vdev->dev, "in notify func, NEVER update. got a working set request.");
+		spin_lock(&vb->stop_update_lock);
+		if (!vb->stop_update)
+			queue_work(system_freezable_wq, &vb->update_balloon_working_set_work);
+		spin_unlock(&vb->stop_update_lock);
+
+		/*if (!virtio_balloon_working_set_request()) {
+			dev_err(&vb->vdev->dev, "in notify func, couldn't update WS.");
+			// We couldn't update the working set. Notify with stale data.
+			spin_lock(&vb->stop_update_lock);
+			if (!vb->stop_update)
+				queue_work(system_freezable_wq, &vb->update_balloon_working_set_work);
+			spin_unlock(&vb->stop_update_lock);
+		}*/
+		dev_err(&vb->vdev->dev, "in notify func, NEVER update. after working set request.");
 	} else if (tag == VIRTIO_BALLOON_WS_CONFIG) {
 		mutex_lock(&vb->balloon_lock);
 		reset_working_set(vb);
@@ -655,6 +675,7 @@ static void update_balloon_notification_func(struct work_struct *work)
 	while (virtqueue_get_buf(vb->notification_vq, &len))
 		;
 	/* Add a new notification buffer for device to fill. */
+	dev_err(&vb->vdev->dev, "in notify func, about to exit.");
 	sg_init_one(&sg_in, vb->notification_buf, vb->notification_size);
 	virtqueue_add_inbuf(vb->notification_vq, &sg_in, 1, vb, GFP_KERNEL);
 	virtqueue_kick(vb->notification_vq);

@@ -16,6 +16,23 @@
       "message": "Hi, please review this tiny CL. Thanks!\n\nhci_connect_le definition:\nhttps://source.corp.google.com/h/chromium/chromiumos/codesearch/+/main:src/third_party/kernel/v6.1/net/bluetooth/hci_conn.c;l\u003d1284;bpv\u003d1;bpt\u003d0?q\u003dhci_connect_le\u0026sq\u003d\u0026ss\u003dh%2Fchromium%2Fchromiumos%2Fcodesearch%2F%2B%2Frefs%2Fheads%2Fmain:src%2Fthird_party%2Fkernel%2Fv6.1%2F",
       "revId": "c6a3afbc6e9e8b30be85fa194c2622fdfbc1cf49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32bda5c5_2edd34dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-10-02T11:40:16Z",
+      "side": 1,
+      "message": "Nice find!",
+      "revId": "c6a3afbc6e9e8b30be85fa194c2622fdfbc1cf49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

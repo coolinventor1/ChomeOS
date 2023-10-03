@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebac1b1d_453b2e93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-10-03T15:36:00Z",
+      "side": 1,
+      "message": "@kestutis - Please review these changes. Can you also please help with some of the questions that Sven has for Intel?",
+      "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a526a4fe_2319c403",
         "filename": "drivers/platform/x86/intel/Kconfig",
         "patchSetId": 6

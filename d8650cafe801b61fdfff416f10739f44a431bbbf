@@ -85,6 +85,23 @@
       "message": "Masami, could you share your input on this CL? We need to get it landed hopefully within this week",
       "revId": "d8650cafe801b61fdfff416f10739f44a431bbbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64afe180_f445fd72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-10-03T08:50:16Z",
+      "side": 1,
+      "message": "Can we introduce a change when we setup a container? I have an idea to generalize this but it requires a \"setup\".\n\nMy idea is \n- add `options/pid_in_ns` file and `set_event_pidns` to the ftrace.\n- set `options/pid_in_ns` file to 1.\n- set inode number to the `set_event_pidns`.\n\nThen, the trace event will filtered by given pidns and show the pid in namespace.",
+      "revId": "d8650cafe801b61fdfff416f10739f44a431bbbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

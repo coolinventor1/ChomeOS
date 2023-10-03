@@ -353,9 +353,9 @@ static inline void update_working_set(struct virtio_balloon *vb, int idx,
 
 static bool working_set_is_init(struct virtio_balloon *vb)
 {
-	if (vb->working_set[0].idle_age_ms > 0)
-		return true;
-	return false;
+	/*if (vb->working_set[0].idle_age_ms > 0)
+		return true;*/
+	return true;
 }
 
 static inline void update_stat(struct virtio_balloon *vb, int idx,
@@ -443,7 +443,7 @@ static void stats_handle_request(struct virtio_balloon *vb)
 	virtqueue_kick(vq);
 }
 
-static bool virtio_balloon_working_set_request(void)
+/*static bool virtio_balloon_working_set_request(void)
 {
 	struct pglist_data *pgdat;
 	int nid = NUMA_NO_NODE;
@@ -461,7 +461,7 @@ static bool virtio_balloon_working_set_request(void)
 		return working_set_request(pgdat);
 	}
 	return true;
-}
+}*/
 
 static void notification_receive(struct virtqueue *vq)
 {
@@ -640,14 +640,21 @@ static void update_balloon_notification_func(struct work_struct *work)
 	buf += sizeof(int16_t);
 	if (tag == VIRTIO_BALLOON_WS_REQUEST) {
 		pgdat = NODE_DATA(NUMA_NO_NODE);
-		if (!virtio_balloon_working_set_request()) {
+		dev_err(&vb->vdev->dev, "in notify func, NEVER update. got a working set request.");
+		spin_lock(&vb->stop_update_lock);
+		if (!vb->stop_update)
+			queue_work(system_freezable_wq, &vb->update_balloon_working_set_work);
+		spin_unlock(&vb->stop_update_lock);
+
+		/*if (!virtio_balloon_working_set_request()) {
 			dev_err(&vb->vdev->dev, "in notify func, couldn't update WS.");
 			// We couldn't update the working set. Notify with stale data.
 			spin_lock(&vb->stop_update_lock);
 			if (!vb->stop_update)
 				queue_work(system_freezable_wq, &vb->update_balloon_working_set_work);
 			spin_unlock(&vb->stop_update_lock);
-		}
+		}*/
+		dev_err(&vb->vdev->dev, "in notify func, NEVER update. after working set request.");
 	} else if (tag == VIRTIO_BALLOON_WS_CONFIG) {
 		mutex_lock(&vb->balloon_lock);
 		reset_working_set(vb);
@@ -668,6 +675,7 @@ static void update_balloon_notification_func(struct work_struct *work)
 	while (virtqueue_get_buf(vb->notification_vq, &len))
 		;
 	/* Add a new notification buffer for device to fill. */
+	dev_err(&vb->vdev->dev, "in notify func, about to exit.");
 	sg_init_one(&sg_in, vb->notification_buf, vb->notification_size);
 	virtqueue_add_inbuf(vb->notification_vq, &sg_in, 1, vb, GFP_KERNEL);
 	virtqueue_kick(vb->notification_vq);

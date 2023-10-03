@@ -123,6 +123,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d778d633_41e95e7c",
+        "filename": "drivers/platform/x86/intel/socwatch/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-10-03T18:05:50Z",
+      "side": 1,
+      "message": "Is there any kernel infrastructure that socwatch depends on? Certain defconfigs may leave out bits of infrastructure, so maybe we need to make sure everything socwatch needs is pulled in, using `select SOMETHING` here?",
+      "parentUuid": "d79d0794_8f343a4f",
+      "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "490c9ad0_31a8dbc8",
         "filename": "drivers/platform/x86/intel/socwatch/sw_driver.c",
         "patchSetId": 6

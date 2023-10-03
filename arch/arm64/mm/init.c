@@ -90,6 +90,45 @@ phys_addr_t __ro_after_init arm64_dma_phys_limit;
 phys_addr_t __ro_after_init arm64_dma_phys_limit = PHYS_MASK + 1;
 #endif
 
+#ifdef CONFIG_ZONE_CRASH
+
+#define MIN_ZONE_CRASH_SIZE	(80 * 1024 * 1024)
+static void __init reserve_crash_zone(void)
+{
+	const unsigned long long alignment = 2 * 1024 * 1024;
+	unsigned long long size, base, start;
+
+	if (parse_crashzone(boot_command_line, MIN_ZONE_CRASH_SIZE, &size))
+		return;
+
+	/* Make sure crash zone doesn't overlap with (optional) ZONE_DMA. */
+	start = PFN_DOWN(arm64_dma_phys_limit);
+	do {
+		base = memblock_find_in_range(start, start + size, size,
+					      alignment);
+		start += alignment;
+	} while (!base && start + size <= arm64_dma_phys_limit);
+
+	if (!base) {
+		pr_warn("crash zone reservation failed\n");
+		return;
+	}
+	memblock_reserve(base, size);
+
+	pr_info("Reserving %ldMB of memory (%ld MB at %ldMB) for crash zone\n",
+	       (unsigned long)((size + base) >> 20),
+	       (unsigned long)(size >> 20),
+	       (unsigned long)(base >> 20));
+
+	crashk_res.start = base;
+	crashk_res.end = base + size - 1;
+	/* This marks reservation as part of the crash zone. */
+	crashk_res.flags &= ~IORESOURCE_BUSY;
+}
+#else
+static inline void reserve_crash_zone(void) {}
+#endif	/* CONFIG_ZONE_CRASH */
+
 #ifdef CONFIG_KEXEC_CORE
 /*
  * reserve_crashkernel() - reserves memory for crash kernel
@@ -107,8 +146,10 @@ static void __init reserve_crashkernel(void)
 	ret = parse_crashkernel(boot_command_line, memblock_phys_mem_size(),
 				&crash_size, &crash_base);
 	/* no crashkernel= or invalid value specified */
-	if (ret || !crash_size)
+	if (ret || !crash_size) {
+		reserve_crash_zone();
 		return;
+	}
 
 	crash_size = PAGE_ALIGN(crash_size);
 
@@ -173,6 +214,9 @@ static void __init zone_sizes_init(unsigned long min, unsigned long max)
 	zone_dma_bits = min3(32U, dt_zone_dma_bits, acpi_zone_dma_bits);
 	arm64_dma_phys_limit = max_zone_phys(zone_dma_bits);
 	max_zone_pfns[ZONE_DMA] = PFN_DOWN(arm64_dma_phys_limit);
+#endif
+#ifdef CONFIG_ZONE_CRASH
+	max_zone_pfns[ZONE_CRASH] = crash_zone_end_pfn();
 #endif
 #ifdef CONFIG_ZONE_DMA32
 	max_zone_pfns[ZONE_DMA32] = PFN_DOWN(dma32_phys_limit);

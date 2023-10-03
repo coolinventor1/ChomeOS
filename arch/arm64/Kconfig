@@ -1313,6 +1313,13 @@ config CRASH_DUMP
 
 	  For more details see Documentation/admin-guide/kdump/kdump.rst
 
+config ZONE_CRASH
+	bool "Reserve memory zone for the crash capture kernel"
+	depends on KEXEC
+	help
+	  In order to actually create crash zone, pass 'crashzone=xxM' on
+	  kernel command line with a proper size for the crash capture kernel.
+
 config TRANS_TABLE
 	def_bool y
 	depends on HIBERNATION

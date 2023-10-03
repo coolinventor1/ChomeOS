@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4b35f98_69874e5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531657
+      },
+      "writtenOn": "2023-10-03T17:09:18Z",
+      "side": 1,
+      "message": "We should add:\n\ndepends on x86 || x86_64",
+      "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a526a4fe_2319c403",
         "filename": "drivers/platform/x86/intel/Kconfig",
         "patchSetId": 6
@@ -82,6 +99,24 @@
       "writtenOn": "2023-10-03T15:01:45Z",
       "side": 1,
       "message": "Don\u0027t we need dependencies here? All other `x86/intel` drivers specify dependencies, e.g.:\n```\nconfig INTEL_TELEMETRY\n        tristate \"Intel SoC Telemetry driver\"\n        depends on X86_64\n        depends on MFD_INTEL_PMC_BXT\n        depends on INTEL_PUNIT_IPC\n```\nMaybe get in touch with the Intel SocWatch team to find out what these dependencies should be?",
+      "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d79d0794_8f343a4f",
+        "filename": "drivers/platform/x86/intel/socwatch/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1531657
+      },
+      "writtenOn": "2023-10-03T17:09:18Z",
+      "side": 1,
+      "message": "We should add:\n\ndepends on x86 || x86_64",
+      "parentUuid": "03ef3b36_11409dca",
       "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

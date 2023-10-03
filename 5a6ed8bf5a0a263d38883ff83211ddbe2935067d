@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3fc10c_ba820fa7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-10-03T15:01:45Z",
+      "side": 1,
+      "message": "Maybe it would make sense to describe in the commit message: where these sources came from, which version, and what changes did you make to include them?",
+      "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31fb0093_7462c7f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-10-03T15:01:45Z",
+      "side": 1,
+      "message": "The current socwatch sources don\u0027t look like they can be upstreamed in their current form. What is Intel\u0027s roadmap to upstreaming this? It will likely take a lot of work.\n\nIn the meantime, who is responsible for forward-porting this to new LTS kernels, and updating when out-of-tree SoCWatch is updated by the Intel team?",
+      "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a526a4fe_2319c403",
+        "filename": "drivers/platform/x86/intel/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-10-03T15:01:45Z",
+      "side": 1,
+      "message": "What is the plan to port to different kernels? Normally one lands into the most recent kernel, then backports from there. I see you started with v5.15 here. Is this just for convenience? Not sure if older / newer kernels will require lots of back/forward-porting work.",
+      "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ef3b36_11409dca",
+        "filename": "drivers/platform/x86/intel/socwatch/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-10-03T15:01:45Z",
+      "side": 1,
+      "message": "Don\u0027t we need dependencies here? All other `x86/intel` drivers specify dependencies, e.g.:\n```\nconfig INTEL_TELEMETRY\n        tristate \"Intel SoC Telemetry driver\"\n        depends on X86_64\n        depends on MFD_INTEL_PMC_BXT\n        depends on INTEL_PUNIT_IPC\n```\nMaybe get in touch with the Intel SocWatch team to find out what these dependencies should be?",
+      "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "490c9ad0_31a8dbc8",
+        "filename": "drivers/platform/x86/intel/socwatch/sw_driver.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-10-03T15:01:45Z",
+      "side": 1,
+      "message": "Just making 100% sure - Intel have given their approval to publish and upstream these sources under this dual license, right?",
+      "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

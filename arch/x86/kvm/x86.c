@@ -9901,6 +9901,30 @@ static void kvm_adjust_suspend_time(struct kvm_vcpu *vcpu)
 }
 #endif
 
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+static inline void kvm_vcpu_do_pv_sched(struct kvm_vcpu *vcpu)
+{
+	u64 boost_req;
+
+	if (!kvm_vcpu_sched_enabled(vcpu))
+		return;
+
+	if (kvm_read_guest_offset_cached(vcpu->kvm, &vcpu->arch.pv_sched.data,
+		&boost_req, offsetof(struct pv_sched_data, boost_request), sizeof(u64)))
+		return;
+
+	if (kvm_arch_vcpu_boosted(&vcpu->arch)) {
+		if (boost_req != VCPU_REQ_BOOST)
+			kvm_vcpu_set_sched(vcpu, false);
+	} else {
+		if (boost_req == VCPU_REQ_BOOST)
+			kvm_vcpu_set_sched(vcpu, true);
+	}
+}
+#else
+static inline void kvm_vcpu_do_pv_sched(struct kvm_vcpu *vcpu) { }
+#endif
+
 /*
  * Returns 1 to let vcpu_run() continue the guest execution loop without
  * exiting to the userspace.  Otherwise, the value will be returned to the
@@ -10233,6 +10257,9 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 	}
 
 	local_irq_enable();
+
+	kvm_vcpu_do_pv_sched(vcpu);
+
 	preempt_enable();
 
 	vcpu->srcu_idx = srcu_read_lock(&vcpu->kvm->srcu);

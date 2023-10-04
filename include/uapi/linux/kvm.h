@@ -1713,4 +1713,50 @@ struct kvm_hyperv_eventfd {
 #define KVM_DIRTY_LOG_MANUAL_PROTECT_ENABLE    (1 << 0)
 #define KVM_DIRTY_LOG_INITIALLY_SET            (1 << 1)
 
+enum kerncs_boost_type {
+	PVSCHED_KERNCS_BOOST_PREEMPT_DISABLED =	0x1,
+	PVSCHED_KERNCS_BOOST_IRQ =		0x2,
+	PVSCHED_KERNCS_BOOST_SOFTIRQ =		0x4,
+	PVSCHED_KERNCS_BOOST_IDLE =		0x8,
+	PVSCHED_KERNCS_BOOST_ALL =		0xF,
+};
+
+union vcpu_sched_attr {
+	struct {
+		__u8	enabled;
+		__u8	sched_policy;
+		__s8	sched_nice;
+		__u8	rt_priority;
+		/*
+		 * Guest running a kernel critical section:
+		 * - nmi, irq, softirq, preemption disabled.
+		 */
+		__u8	kern_cs;
+	};
+	__u64	pad;
+};
+
+enum pv_schedattr_type {
+	PV_SCHEDATTR_GUEST = 0,
+	PV_SCHEDATTR_HOST,
+	PV_SCHEDATTR_MAX
+};
+
+/*
+ * Offset of guest area in the PV_SCHED shared memory.
+ */
+#define PV_SCHEDATTR_GUEST_OFFSET	0
+
+/*
+ * Offset of the host area in the PV_SCHED shared memory.
+ */
+#define PV_SCHEDATTR_HOST_OFFSET	(sizeof(union vcpu_sched_attr))
+
+/*
+ * PARAVIRT_SCHED info shared between host and guest.
+ */
+struct pv_sched_data {
+	union vcpu_sched_attr attr[PV_SCHEDATTR_MAX];
+};
+
 #endif /* __LINUX_KVM_H */

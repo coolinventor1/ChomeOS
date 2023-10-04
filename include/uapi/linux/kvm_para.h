@@ -29,6 +29,10 @@
 #define KVM_HC_CLOCK_PAIRING		9
 #define KVM_HC_SEND_IPI		10
 #define KVM_HC_SCHED_YIELD		11
+#define KVM_HC_PV_SCHED			24
+
+#define KVM_PV_SCHED_VCPU_BOOST		0
+#define KVM_PV_SCHED_VCPU_UNBOOST	1
 
 /*
  * hypercalls use architecture specific

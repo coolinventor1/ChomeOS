@@ -147,6 +147,9 @@ static inline bool is_error_page(struct page *page)
 #define KVM_REQ_PENDING_TIMER     2
 #define KVM_REQ_UNHALT            3
 #define KVM_REQ_VM_BUGGED         (4 | KVM_REQUEST_WAIT | KVM_REQUEST_NO_WAKEUP)
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+#define KVM_REQ_VCPU_BOOST_UPDATE	6
+#endif
 #define KVM_REQUEST_ARCH_BASE     8
 
 #define KVM_ARCH_REQ_FLAGS(nr, flags) ({ \
@@ -1529,6 +1532,14 @@ static inline bool kvm_pv_sched_enabled(struct kvm *kvm)
 
 	return false;
 }
+
+static inline bool kvm_vcpu_sched_enabled(struct kvm_vcpu *vcpu)
+{
+	return kvm_pv_sched_enabled(vcpu->kvm) &&
+		kvm_arch_vcpu_pv_sched_enabled(&vcpu->arch);
+}
+
+void kvm_set_vcpu_boosted(struct kvm_vcpu *vcpu, bool boosted);
 #endif
 
 #endif

@@ -55,6 +55,7 @@
 #define MSR_KVM_POLL_CONTROL	0x4b564d05
 #define MSR_KVM_HOST_SUSPEND_TIME      0x4b564d98
 #define MSR_KVM_PREEMPT_COUNT	0x4b564d99
+#define MSR_KVM_PV_SCHED_REGION	0x4b564da0
 
 struct kvm_steal_time {
 	__u64 steal;
@@ -130,5 +131,21 @@ struct kvm_vcpu_pv_apf_data {
 #define KVM_PV_EOI_MASK (0x1 << KVM_PV_EOI_BIT)
 #define KVM_PV_EOI_ENABLED KVM_PV_EOI_MASK
 #define KVM_PV_EOI_DISABLED 0x0
+
+/*
+ * VCPU boost state shared between the host and guest.
+ */
+enum kvm_vcpu_boost_state {
+	VCPU_BOOST_DISABLED = 0,
+	VCPU_BOOST_NORMAL,
+	VCPU_BOOST_BOOSTED
+};
+
+/*
+ * Structure passed in via MSR_KVM_SCHED_REGION
+ */
+struct pv_sched_data {
+	__u64 boost_status;
+};
 
 #endif /* _UAPI_ASM_X86_KVM_PARA_H */

@@ -1638,6 +1638,14 @@ static inline bool kvm_vcpu_sched_enabled(struct kvm_vcpu *vcpu)
 
 void kvm_set_vcpu_boosted(struct kvm_vcpu *vcpu, bool boosted);
 int kvm_vcpu_set_sched(struct kvm_vcpu *vcpu, bool boost);
+
+static inline void kvm_vcpu_kick_boost(struct kvm_vcpu *vcpu)
+{
+	kvm_vcpu_set_sched(vcpu, true);
+	kvm_vcpu_kick(vcpu);
+}
+#else
+#define kvm_vcpu_kick_boost kvm_vcpu_kick
 #endif
 
 #endif

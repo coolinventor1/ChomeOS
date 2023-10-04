@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba69ac50_7fb07541",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11693,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2023-10-04T01:41:17Z",
+      "side": 1,
+      "message": "Comment says we are check if only blocked load needs updating, however below you are also checking for NEXT_KICK.\n\nNOHZ_NEXT_KICK is for updating nohz.next_balance per code comments.\n\nSo this comment needs update?",
+      "range": {
+        "startLine": 11692,
+        "startChar": 34,
+        "endLine": 11693,
+        "endChar": 14
+      },
+      "revId": "9377b3c93f9753f532d34e8fc0c518a7eb7372d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5fede64_3bb7252c",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11702,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2023-10-04T01:41:17Z",
+      "side": 1,
+      "message": "nit: This if() is not needed. Compiler should optimize for it.",
+      "range": {
+        "startLine": 11701,
+        "startChar": 0,
+        "endLine": 11702,
+        "endChar": 9
+      },
+      "revId": "9377b3c93f9753f532d34e8fc0c518a7eb7372d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0f4a78_826b8da4",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11728,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2023-10-04T01:41:17Z",
+      "side": 1,
+      "message": "nohz.next_balance",
+      "range": {
+        "startLine": 11728,
+        "startChar": 31,
+        "endLine": 11728,
+        "endChar": 34
+      },
+      "revId": "9377b3c93f9753f532d34e8fc0c518a7eb7372d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc338a3_423185c8",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11730,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2023-10-04T01:41:17Z",
+      "side": 1,
+      "message": "It looks like with this patch, you are postponing the setting of nohz.next_balance (via the ilb). Before it was doing this by setting `needs_update` when the tick was stopped while idle. Now it can happen much later (or never happen at all).\n\nI wonder if you should move this check to nohz_balance_enter_idle() the same place you deleted the code:\n```\n if (time_before(this_rq-\u003enext_balance, READ_ONCE(nohz.next_balance)))\n\tWRITE_ONCE(nohz.needs_update, 1);\n```\n\nOr something like that.\n\nI feel NEXT_KICK should be set when the tick is stopped and we should not change the logic from that. But rather, we could/should set it conditionally.\n\nI also wonder if, with this patch we will miss an opportunity to set NEXT_KICK altogether (and as a result, nohz.next_balance will never get updated if CPUs remain idle forever).\n\nBut this code is very hairy and I could be missing something altogether. Need to stare at it more.",
+      "range": {
+        "startLine": 11730,
+        "startChar": 2,
+        "endLine": 11730,
+        "endChar": 35
+      },
+      "revId": "9377b3c93f9753f532d34e8fc0c518a7eb7372d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

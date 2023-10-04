@@ -120,6 +120,24 @@
       "parentUuid": "64afe180_f445fd72",
       "revId": "d8650cafe801b61fdfff416f10739f44a431bbbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe6f6d7_3085bed1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-10-04T04:03:13Z",
+      "side": 1,
+      "message": "Let me change it a bit. because we already have `set_event_pid` for filtering event by pid, maybe it is better to reuse it.\nwe usually filter events by pid as;\n\n`echo PID \u003e set_event_pid`\n\nThus add optional syntax support like `PID:ns`\n\n`echo PID:ns \u003e set_event_pid`\n\nThis will add a filter for all PIDs which are in the PID\u0027s namespace. This will be handy than finding inode number, and easier to understand what filter is set.",
+      "parentUuid": "4243fe8f_c298f4c0",
+      "revId": "d8650cafe801b61fdfff416f10739f44a431bbbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -2154,4 +2154,25 @@ int sched_trace_rq_nr_running(struct rq *rq);
 
 const struct cpumask *sched_trace_rd_span(struct root_domain *rd);
 
+#ifdef CONFIG_KVM_VCPU_BOOST_GUEST
+DECLARE_STATIC_KEY_FALSE(sched_kvm_vcpu_sched);
+
+extern unsigned long sched_kvm_vsd_pa(void);
+
+static inline bool sched_kvm_vcpu_sched_enabled(void)
+{
+	return static_branch_unlikely(&sched_kvm_vcpu_sched);
+}
+
+static inline void sched_enable_kvm_vcpu_sched(void)
+{
+	static_branch_enable(&sched_kvm_vcpu_sched);
+}
+
+extern bool sched_kvm_vcpu_boosted(void);
+extern void sched_kvm_boost_vcpu(void);
+extern void sched_kvm_unboost_vcpu(void);
+extern void sched_kvm_boost_vcpu_lazy(void);
+extern void sched_kvm_unboost_vcpu_lazy(void);
+#endif
 #endif

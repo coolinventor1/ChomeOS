@@ -123,4 +123,13 @@ config KVM_VIRT_SUSPEND_TIMING
 
 	 If unsure, say N.
 
+config KVM_VCPU_BOOST_HOST
+	bool "Support for dynamic [un]boosting of vcpu threads"
+	depends on KVM
+	help
+	  Dynamically boost the priority of vcpu threads based on the
+	  workload on running on the vcpu(interrupts, nmis, softirqs,
+	  RT tasks etc) and unboost when running normal tasks.
+	  This config enables the host(hypervisor) side features.
+
 endif # VIRTUALIZATION

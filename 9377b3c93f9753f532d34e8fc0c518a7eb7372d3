@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7502c237_752c86b6",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11693,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-10-04T01:58:56Z",
+      "side": 1,
+      "message": "Ahh I missed it. Will update it.",
+      "parentUuid": "ba69ac50_7fb07541",
+      "range": {
+        "startLine": 11692,
+        "startChar": 34,
+        "endLine": 11693,
+        "endChar": 14
+      },
+      "revId": "9377b3c93f9753f532d34e8fc0c518a7eb7372d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5fede64_3bb7252c",
         "filename": "kernel/sched/fair.c",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-04T01:41:17Z",
       "side": 1,
       "message": "nit: This if() is not needed. Compiler should optimize for it.",
+      "range": {
+        "startLine": 11701,
+        "startChar": 0,
+        "endLine": 11702,
+        "endChar": 9
+      },
+      "revId": "9377b3c93f9753f532d34e8fc0c518a7eb7372d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11bdadb7_ef0129dd",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11702,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-10-04T01:58:56Z",
+      "side": 1,
+      "message": "I did not clearly understand about how compiler will optimize this.\nI think we need this. We should not be setting any NOHZ flags if nohz_flags(cpu) is 0. If we don\u0027t return here, the code down will set the flags and it will cause an ILB invocation.",
+      "parentUuid": "d5fede64_3bb7252c",
       "range": {
         "startLine": 11701,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ca656f8_4ad60cca",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11728,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-10-04T01:58:56Z",
+      "side": 1,
+      "message": "Thanks, will fix!",
+      "parentUuid": "1b0f4a78_826b8da4",
+      "range": {
+        "startLine": 11728,
+        "startChar": 31,
+        "endLine": 11728,
+        "endChar": 34
+      },
+      "revId": "9377b3c93f9753f532d34e8fc0c518a7eb7372d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bc338a3_423185c8",
         "filename": "kernel/sched/fair.c",
         "patchSetId": 2
@@ -83,6 +155,30 @@
       "writtenOn": "2023-10-04T01:41:17Z",
       "side": 1,
       "message": "It looks like with this patch, you are postponing the setting of nohz.next_balance (via the ilb). Before it was doing this by setting `needs_update` when the tick was stopped while idle. Now it can happen much later (or never happen at all).\n\nI wonder if you should move this check to nohz_balance_enter_idle() the same place you deleted the code:\n```\n if (time_before(this_rq-\u003enext_balance, READ_ONCE(nohz.next_balance)))\n\tWRITE_ONCE(nohz.needs_update, 1);\n```\n\nOr something like that.\n\nI feel NEXT_KICK should be set when the tick is stopped and we should not change the logic from that. But rather, we could/should set it conditionally.\n\nI also wonder if, with this patch we will miss an opportunity to set NEXT_KICK altogether (and as a result, nohz.next_balance will never get updated if CPUs remain idle forever).\n\nBut this code is very hairy and I could be missing something altogether. Need to stare at it more.",
+      "range": {
+        "startLine": 11730,
+        "startChar": 2,
+        "endLine": 11730,
+        "endChar": 35
+      },
+      "revId": "9377b3c93f9753f532d34e8fc0c518a7eb7372d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8695aa97_c9f784f2",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11730,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-10-04T01:58:56Z",
+      "side": 1,
+      "message": "Actually, I am not postponing it, rather I am calling the ILB directly before going idle without incurring an IPI. This code path also indirectly leads to tick being stopped I guess.\n\nIf we do the change in noz_balance_enter_idle, it will set the flag and then stop the tick. Afterwards another cpu will send an IPI to wake up this one(most probably) and then it runs NOHZ ILB. So it incurs and IPI unnecessarily for updating the nohz.next_balance. Since we already have a mechanism to call ILB without IPI(to update blocked load) we can just use it for updating nohz.next_balance as well which is a very lightweight operation(does not involve actual load balance).",
+      "parentUuid": "0bc338a3_423185c8",
       "range": {
         "startLine": 11730,
         "startChar": 2,

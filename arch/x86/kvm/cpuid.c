@@ -724,6 +724,9 @@ static inline int __do_cpuid_func(struct kvm_cpuid_entry2 *entry, u32 function,
 			     (1 << KVM_FEATURE_PREEMPT_COUNT) |
 #endif
 			     (1 << KVM_FEATURE_PV_SCHED_YIELD);
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+		entry->eax |= (1 << KVM_FEATURE_PV_SCHED);
+#endif
 
 #ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
 		entry->eax |= (1 << KVM_FEATURE_HOST_SUSPEND_TIME);

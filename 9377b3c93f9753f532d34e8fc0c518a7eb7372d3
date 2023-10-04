@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "843fe901_965f9525",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11702,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-10-04T14:59:58Z",
+      "side": 1,
+      "message": "ah you are right! Sorry. That sounds like a bug in the existing code!! So should it be a separate patch?",
+      "parentUuid": "11bdadb7_ef0129dd",
+      "range": {
+        "startLine": 11701,
+        "startChar": 0,
+        "endLine": 11702,
+        "endChar": 9
+      },
+      "revId": "9377b3c93f9753f532d34e8fc0c518a7eb7372d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b0f4a78_826b8da4",
         "filename": "kernel/sched/fair.c",
         "patchSetId": 2

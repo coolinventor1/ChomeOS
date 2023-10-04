@@ -10761,6 +10761,32 @@ static void kvm_adjust_suspend_time(struct kvm_vcpu *vcpu)
 }
 #endif
 
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+static bool kvm_vcpu_needs_boost(struct kvm_vcpu *vcpu)
+{
+	u64 boost_req;
+
+	if (!kvm_vcpu_sched_enabled(vcpu) || kvm_arch_vcpu_boosted(&vcpu->arch))
+		return false;
+
+	kvm_read_guest_offset_cached(vcpu->kvm, &vcpu->arch.pv_sched.data,
+		&boost_req, offsetof(struct pv_sched_data, boost_request), sizeof(u64));
+	return (boost_req == VCPU_REQ_BOOST);
+}
+
+static bool kvm_vcpu_needs_unboost(struct kvm_vcpu *vcpu)
+{
+	u64 boost_req;
+
+	if (!kvm_vcpu_sched_enabled(vcpu) || !kvm_arch_vcpu_boosted(&vcpu->arch))
+		return false;
+
+	kvm_read_guest_offset_cached(vcpu->kvm, &vcpu->arch.pv_sched.data,
+		&boost_req, offsetof(struct pv_sched_data, boost_request), sizeof(u64));
+	return (boost_req == VCPU_REQ_UNBOOST);
+}
+#endif
+
 /*
  * Called within kvm->srcu read side.
  * Returns 1 to let vcpu_run() continue the guest execution loop without
@@ -11117,6 +11143,12 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 	guest_timing_exit_irqoff();
 
 	local_irq_enable();
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+	if (kvm_vcpu_needs_boost(vcpu))
+		kvm_vcpu_set_sched(vcpu, true);
+	else if (kvm_vcpu_needs_unboost(vcpu))
+		kvm_vcpu_set_sched(vcpu, false);
+#endif
 	preempt_enable();
 
 	kvm_vcpu_srcu_read_lock(vcpu);

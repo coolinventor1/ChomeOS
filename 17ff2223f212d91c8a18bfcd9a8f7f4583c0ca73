@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bfc274a_f94a017f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-10-04T16:56:06Z",
+      "side": 1,
+      "message": "make sure to run olddefconfig",
+      "revId": "17ff2223f212d91c8a18bfcd9a8f7f4583c0ca73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c779ba53_adb689ff",

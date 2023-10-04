@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e91c921_59de6406",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2023-10-04T00:33:31Z",
+      "side": 1,
+      "message": "Thanks Drew for your review. Thanks for pointing me to the patch that adds this drm_dbg_kms, as suggested let me try to pull this in and send a rev2.\n\nRegards\nManasi",
+      "revId": "472358fd796309a983d3a4bafaf1a4199957990d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

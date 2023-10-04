@@ -946,6 +946,20 @@ struct kvm_vcpu_arch {
 	/* Protected Guests */
 	bool guest_state_protected;
 
+#ifdef CONFIG_KVM_VCPU_BOOST_HOST
+	/*
+	 * MSR to setup a shared memory for scheduling related data
+	 * sharing between host and guest vcpus.
+	 * As of now, its only a 64bit value to communicate
+	 * whether cpu is boosted or not.
+	 */
+	struct {
+		enum kvm_vcpu_boost_state boost_status;
+		u64 msr_val;
+		struct gfn_to_hva_cache data;
+	} vcpu_sched;
+#endif
+
 	/*
 	 * Set when PDPTS were loaded directly by the userspace without
 	 * reading the guest memory
@@ -2111,6 +2125,32 @@ static inline int kvm_cpu_get_apicid(int mps_cpu)
 int kvm_cpu_dirty_log_size(void);
 
 int memslot_rmap_alloc(struct kvm_memory_slot *slot, unsigned long npages);
+
+#ifdef CONFIG_KVM_VCPU_BOOST_HOST
+static inline bool kvm_arch_vcpu_sched_enabled(struct kvm_vcpu_arch *arch)
+{
+	WARN_ON((unsigned int)arch->vcpu_sched.boost_status > VCPU_BOOST_BOOSTED);
+	return arch->vcpu_sched.boost_status != VCPU_BOOST_DISABLED;
+}
+
+static inline bool kvm_arch_vcpu_sched_inited(struct kvm_vcpu_arch *arch)
+{
+	return arch->vcpu_sched.msr_val;
+}
+
+static inline void kvm_arch_vcpu_set_boost_status(struct kvm_vcpu_arch *arch,
+		enum kvm_vcpu_boost_state boost_status)
+{
+	WARN_ON((unsigned int)boost_status > VCPU_BOOST_BOOSTED);
+	arch->vcpu_sched.boost_status = boost_status;
+}
+
+static inline bool kvm_arch_vcpu_boosted(struct kvm_vcpu_arch *arch)
+{
+	WARN_ON((unsigned int)arch->vcpu_sched.boost_status > VCPU_BOOST_BOOSTED);
+	return arch->vcpu_sched.boost_status == VCPU_BOOST_BOOSTED;
+}
+#endif
 
 #define KVM_CLOCK_VALID_FLAGS						\
 	(KVM_CLOCK_TSC_STABLE | KVM_CLOCK_REALTIME | KVM_CLOCK_HOST_TSC)

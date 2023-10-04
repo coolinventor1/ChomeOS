@@ -2083,6 +2083,14 @@ static inline void kvm_set_pv_sched_enabled(struct kvm *kvm, bool enabled)
 	kvm_for_each_vcpu(i, vcpu, kvm)
 		kvm_vcpu_set_sched(vcpu, false);
 }
+
+static inline void kvm_vcpu_kick_boost(struct kvm_vcpu *vcpu)
+{
+	kvm_vcpu_set_sched(vcpu, true);
+	kvm_vcpu_kick(vcpu);
+}
+#else
+#define kvm_vcpu_kick_boost kvm_vcpu_kick
 #endif
 
 #endif

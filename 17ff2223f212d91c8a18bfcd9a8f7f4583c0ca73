@@ -16,6 +16,23 @@
       "message": "test output paths (headphone, speaker, MST DP) again on pirrha",
       "revId": "17ff2223f212d91c8a18bfcd9a8f7f4583c0ca73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90513600_d0512ec6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-10-04T06:42:23Z",
+      "side": 1,
+      "message": "We also need to change `src/third_party/kernel/v5.15/chromeos/config/kdump/base.config`",
+      "revId": "17ff2223f212d91c8a18bfcd9a8f7f4583c0ca73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

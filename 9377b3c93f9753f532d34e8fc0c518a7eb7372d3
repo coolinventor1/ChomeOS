@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b7da47e_7407dac6",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11693,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-10-04T02:22:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7502c237_752c86b6",
+      "range": {
+        "startLine": 11692,
+        "startChar": 34,
+        "endLine": 11693,
+        "endChar": 14
+      },
+      "revId": "9377b3c93f9753f532d34e8fc0c518a7eb7372d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5fede64_3bb7252c",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Thanks, will fix!",
       "parentUuid": "1b0f4a78_826b8da4",
+      "range": {
+        "startLine": 11728,
+        "startChar": 31,
+        "endLine": 11728,
+        "endChar": 34
+      },
+      "revId": "9377b3c93f9753f532d34e8fc0c518a7eb7372d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd66373_765ef373",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11728,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-10-04T02:22:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca656f8_4ad60cca",
       "range": {
         "startLine": 11728,
         "startChar": 31,

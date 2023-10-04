@@ -1519,6 +1519,7 @@ static inline void kvm_handle_signal_exit(struct kvm_vcpu *vcpu)
 
 #ifdef CONFIG_PARAVIRT_SCHED_KVM
 void kvm_set_vcpu_boosted(struct kvm_vcpu *vcpu, bool boosted);
+int kvm_vcpu_set_sched(struct kvm_vcpu *vcpu, bool boost);
 #endif
 
 #endif

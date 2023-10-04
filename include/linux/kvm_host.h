@@ -150,6 +150,7 @@ static inline bool is_error_page(struct page *page)
 #define KVM_REQ_UNHALT            3
 #define KVM_REQ_SUSPEND_TIME_ADJ  5
 #define KVM_REQ_VM_BUGGED         (4 | KVM_REQUEST_WAIT | KVM_REQUEST_NO_WAKEUP)
+#define KVM_REQ_VCPU_BOOST_UPDATE	6
 #define KVM_REQUEST_ARCH_BASE     8
 
 #define KVM_ARCH_REQ_FLAGS(nr, flags) ({ \
@@ -1612,5 +1613,9 @@ static inline u64 vcpu_suspend_time_injected(struct kvm_vcpu *vcpu)
 	return 0;
 }
 #endif /* CONFIG_KVM_VIRT_SUSPEND_TIMING */
+
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+void kvm_set_vcpu_boosted(struct kvm_vcpu *vcpu, bool boosted);
+#endif
 
 #endif

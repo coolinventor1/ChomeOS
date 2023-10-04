@@ -9144,6 +9144,32 @@ void __kvm_request_immediate_exit(struct kvm_vcpu *vcpu)
 }
 EXPORT_SYMBOL_GPL(__kvm_request_immediate_exit);
 
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+static bool kvm_vcpu_needs_boost(struct kvm_vcpu *vcpu)
+{
+	u64 boost_req;
+
+	if (!kvm_vcpu_sched_enabled(vcpu) || kvm_arch_vcpu_boosted(&vcpu->arch))
+		return false;
+
+	kvm_read_guest_offset_cached(vcpu->kvm, &vcpu->arch.pv_sched.data,
+		&boost_req, offsetof(struct pv_sched_data, boost_request), sizeof(u64));
+	return (boost_req == VCPU_REQ_BOOST);
+}
+
+static bool kvm_vcpu_needs_unboost(struct kvm_vcpu *vcpu)
+{
+	u64 boost_req;
+
+	if (!kvm_vcpu_sched_enabled(vcpu) || !kvm_arch_vcpu_boosted(&vcpu->arch))
+		return false;
+
+	kvm_read_guest_offset_cached(vcpu->kvm, &vcpu->arch.pv_sched.data,
+		&boost_req, offsetof(struct pv_sched_data, boost_request), sizeof(u64));
+	return (boost_req == VCPU_REQ_UNBOOST);
+}
+#endif
+
 /*
  * Returns 1 to let vcpu_run() continue the guest execution loop without
  * exiting to the userspace.  Otherwise, the value will be returned to the
@@ -9434,6 +9460,12 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 	}
 
 	local_irq_enable();
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+	if (kvm_vcpu_needs_boost(vcpu))
+		kvm_vcpu_set_sched(vcpu, true);
+	else if (kvm_vcpu_needs_unboost(vcpu))
+		kvm_vcpu_set_sched(vcpu, false);
+#endif
 	preempt_enable();
 
 	vcpu->srcu_idx = srcu_read_lock(&vcpu->kvm->srcu);

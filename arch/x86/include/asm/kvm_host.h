@@ -521,6 +521,29 @@ struct kvm_vcpu_hv {
 	cpumask_t tlb_flush;
 };
 
+/*
+ * PARAVIRT_SCHED info
+ */
+struct pv_sched_t {
+	/*
+	 * Current scheduling attributes for this vcpu.
+	 */
+	union vcpu_sched_attr attr;
+	/*
+	 * Default scheduling attributes for this vcpu,
+	 * when the VM was started.
+	 */
+	union vcpu_sched_attr default_attr;
+	/*
+	 * Policy and priority for guest kernel critical
+	 * sections - nmi, irq, softirq and preemption disabled.
+	 */
+	int kern_cs_prio;
+	int kern_cs_policy;
+	u64 msr_val;
+	struct gfn_to_hva_cache data;
+};
+
 struct kvm_vcpu_arch {
 	/*
 	 * rip and regs accesses must go through
@@ -807,6 +830,10 @@ struct kvm_vcpu_arch {
 		 */
 		bool enforce;
 	} pv_cpuid;
+
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+	struct pv_sched_t pv_sched;
+#endif
 };
 
 struct kvm_lpage_info {
@@ -1755,5 +1782,60 @@ static inline int kvm_cpu_get_apicid(int mps_cpu)
 
 #define GET_SMSTATE(type, buf, offset)		\
 	(*(type *)((buf) + (offset) - 0x7e00))
+
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+/*
+ * Default policy and priority used for boosting
+ * VCPU threads.
+ */
+#define VCPU_KERN_CS_PRIO	8
+#define VCPU_KERN_CS_POLICY	SCHED_RR
+
+static inline bool kvm_arch_vcpu_pv_sched_enabled(struct kvm_vcpu_arch *arch)
+{
+	return arch->pv_sched.msr_val;
+}
+
+static inline union vcpu_sched_attr kvm_arch_vcpu_default_sched_attr(struct kvm_vcpu_arch *arch)
+{
+	return arch->pv_sched.default_attr;
+}
+
+static inline void kvm_arch_vcpu_set_sched_attr(struct kvm_vcpu_arch *arch,
+		union vcpu_sched_attr attr)
+{
+	arch->pv_sched.attr = attr;
+}
+
+static inline int kvm_arch_vcpu_kerncs_prio(struct kvm_vcpu_arch *arch)
+{
+	return arch->pv_sched.kern_cs_prio;
+}
+
+static inline int kvm_arch_vcpu_kerncs_policy(struct kvm_vcpu_arch *arch)
+{
+	return arch->pv_sched.kern_cs_policy;
+}
+
+static inline int kvm_arch_vcpu_set_kerncs_prio(struct kvm_vcpu_arch *arch, int prio)
+{
+	if ((unsigned int)prio > MAX_RT_PRIO)
+		return -EINVAL;
+
+	arch->pv_sched.kern_cs_prio = prio;
+
+	return 0;
+}
+
+static inline int kvm_arch_vcpu_set_kerncs_policy(struct kvm_vcpu_arch *arch, int policy)
+{
+	if (policy != SCHED_FIFO && policy != SCHED_RR)
+		return -EINVAL;
+
+	arch->pv_sched.kern_cs_policy = policy;
+
+	return 0;
+}
+#endif
 
 #endif /* _ASM_X86_KVM_HOST_H */

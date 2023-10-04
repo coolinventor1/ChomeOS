@@ -836,6 +836,15 @@ config KVM_GUEST
 	  underlying device model, the host provides the guest with
 	  timing infrastructure such as time of day, and system time
 
+config KVM_VCPU_BOOST_GUEST
+	bool "VCPU dynamic [un]boost support for Guests"
+	depends on KVM_GUEST
+	help
+	  Dynamically boost the priority of vcpu threads based on the
+	  workload on running on the vcpu(interrupts, nmis, softirqs,
+	  RT tasks etc) and unboost when running normal tasks.
+	  This config enables the guest(VM) side features.
+
 config ARCH_CPUIDLE_HALTPOLL
 	def_bool n
 	prompt "Disable host haltpoll when loading haltpoll driver"

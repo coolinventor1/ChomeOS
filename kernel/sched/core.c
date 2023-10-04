@@ -78,6 +78,62 @@ unsigned int sysctl_sched_rt_period = 1000000;
 
 __read_mostly int scheduler_running;
 
+#ifdef CONFIG_KVM_VCPU_BOOST_GUEST
+#include <linux/kvm_para.h>
+
+DEFINE_STATIC_KEY_FALSE(sched_kvm_vcpu_sched);
+
+DEFINE_PER_CPU_DECRYPTED(struct vcpu_sched_data, vsd) __aligned(64);
+
+unsigned long sched_kvm_vsd_pa(void)
+{
+	return slow_virt_to_phys(this_cpu_ptr(&vsd));
+}
+EXPORT_SYMBOL(sched_kvm_vsd_pa);
+
+bool sched_kvm_vcpu_boosted(void)
+{
+	return (this_cpu_read(vsd.boost_status) == VCPU_BOOST_BOOSTED);
+}
+EXPORT_SYMBOL(sched_kvm_vcpu_boosted);
+
+void sched_kvm_boost_vcpu_lazy(void)
+{
+	this_cpu_write(vsd.boost_request, VCPU_REQ_BOOST);
+}
+EXPORT_SYMBOL(sched_kvm_boost_vcpu_lazy);
+
+void sched_kvm_unboost_vcpu_lazy(void)
+{
+	this_cpu_write(vsd.boost_request, VCPU_REQ_UNBOOST);
+}
+EXPORT_SYMBOL(sched_kvm_unboost_vcpu_lazy);
+
+void sched_kvm_boost_vcpu(void)
+{
+	sched_kvm_boost_vcpu_lazy();
+	/*
+	 * XXX: there could be a race between the boost_status check
+	 *      and hypercall.
+	 */
+	if (this_cpu_read(vsd.boost_status) == VCPU_BOOST_NORMAL)
+		WARN_ON(kvm_hypercall1(KVM_HC_VCPU_SCHED, KVM_VCPU_SCHED_BOOST));
+}
+EXPORT_SYMBOL(sched_kvm_boost_vcpu);
+
+void sched_kvm_unboost_vcpu(void)
+{
+	sched_kvm_unboost_vcpu_lazy();
+	/*
+	 * XXX: there could be a race between the boost_status check
+	 *      and hypercall.
+	 */
+	if (this_cpu_read(vsd.boost_status) == VCPU_BOOST_BOOSTED)
+		WARN_ON(kvm_hypercall1(KVM_HC_VCPU_SCHED, KVM_VCPU_SCHED_UNBOOST));
+}
+EXPORT_SYMBOL(sched_kvm_unboost_vcpu);
+#endif
+
 #ifdef CONFIG_SCHED_CORE
 
 DEFINE_STATIC_KEY_FALSE(__sched_core_enabled);

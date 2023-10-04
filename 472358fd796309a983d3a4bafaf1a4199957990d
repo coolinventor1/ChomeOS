@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9889f824_ee1ad3a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-10-04T16:31:19Z",
+      "side": 1,
+      "message": "Can you comment in more detail about the downstream changes made here as part of the backport? I think it would be good to mention that you\u0027ve applied the logging logic from the the upstream commit that we chatted about below.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "472358fd796309a983d3a4bafaf1a4199957990d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1e91c921_59de6406",

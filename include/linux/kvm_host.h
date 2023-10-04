@@ -1616,6 +1616,7 @@ static inline u64 vcpu_suspend_time_injected(struct kvm_vcpu *vcpu)
 
 #ifdef CONFIG_PARAVIRT_SCHED_KVM
 void kvm_set_vcpu_boosted(struct kvm_vcpu *vcpu, bool boosted);
+int kvm_vcpu_set_sched(struct kvm_vcpu *vcpu, bool boost);
 #endif
 
 #endif

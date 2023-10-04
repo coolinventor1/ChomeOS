@@ -7717,6 +7717,38 @@ int kvm_emulate_hypercall(struct kvm_vcpu *vcpu)
 		kvm_sched_yield(vcpu->kvm, a0);
 		ret = 0;
 		break;
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+	case KVM_HC_PV_SCHED: {
+		ret = 0;
+		if (a0 != KVM_PV_SCHED_VCPU_BOOST && a0 != KVM_PV_SCHED_VCPU_UNBOOST) {
+			ret = -KVM_EINVAL;
+			break;
+		} else if (a0 == KVM_PV_SCHED_VCPU_UNBOOST &&
+				(kvm_cpu_has_pending_timer(vcpu) ||
+				 kvm_cpu_has_interrupt(vcpu))) {
+			/*
+			 * An injected interrupt might not be delivered due
+			 * to cases like irq off in kernel and if we get here to
+			 * deboost, then the interrupt delivery may take a long
+			 * time as we are getting deboosted. Ignore this until
+			 * the interrupt is delivered. Deboost will happen from
+			 * irq/softirq exit or scheduler if needed.
+			 */
+			break;
+		}
+
+		preempt_disable();
+		ret = kvm_vcpu_set_sched(vcpu, a0 == KVM_PV_SCHED_VCPU_BOOST);
+		preempt_enable();
+
+		if (ret) {
+			pr_warn("KVM_HC_PV_SCHED failed, sched_setscheduler_nocheck returned %ld\n",
+					ret);
+			ret = -KVM_EFAULT;
+		}
+		break;
+	}
+#endif
 	default:
 		ret = -KVM_ENOSYS;
 		break;
@@ -9531,6 +9563,10 @@ struct kvm_vcpu *kvm_arch_vcpu_create(struct kvm *kvm,
 		vcpu->arch.preempt_count.boost = 0;
 		vcpu->arch.preempt_count.may_boost = 0;
 	}
+#endif
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+	kvm_arch_vcpu_set_boost_prio(&vcpu->arch, VCPU_BOOST_DEFAULT_PRIO);
+	kvm_arch_vcpu_set_boost_policy(&vcpu->arch, VCPU_BOOST_DEFAULT_POLICY);
 #endif
 
 	return vcpu;

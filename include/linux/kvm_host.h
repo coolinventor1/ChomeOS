@@ -1395,10 +1395,6 @@ void kvm_vcpu_on_spin(struct kvm_vcpu *vcpu, bool usermode_vcpu_not_eligible);
 
 void kvm_flush_remote_tlbs(struct kvm *kvm);
 
-#ifdef CONFIG_KVM_VCPU_BOOST_HOST
-void kvm_set_vcpu_boosted(struct kvm_vcpu *vcpu, bool boosted);
-#endif
-
 #ifdef KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE
 int kvm_mmu_topup_memory_cache(struct kvm_mmu_memory_cache *mc, int min);
 int __kvm_mmu_topup_memory_cache(struct kvm_mmu_memory_cache *mc, int capacity, int min);
@@ -2400,6 +2396,9 @@ static inline bool kvm_vcpu_sched_enabled(struct kvm_vcpu *vcpu)
 	return kvm_vm_sched_enabled(vcpu->kvm) &&
 		kvm_arch_vcpu_sched_enabled(&vcpu->arch);
 }
+
+void kvm_set_vcpu_boosted(struct kvm_vcpu *vcpu, bool boosted);
+int kvm_vcpu_set_sched(struct kvm_vcpu *vcpu, bool boost);
 #endif
 
 #endif

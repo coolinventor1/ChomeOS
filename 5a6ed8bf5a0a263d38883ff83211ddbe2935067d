@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28a72582_9b6c4590",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-10-05T14:47:19Z",
+      "side": 1,
+      "message": "Lalith, I am still swaiting Intel SoCWatch team\u0027s response.",
+      "parentUuid": "31fb0093_7462c7f6",
+      "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebac1b1d_453b2e93",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6

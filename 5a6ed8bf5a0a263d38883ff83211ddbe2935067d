@@ -159,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9243e64a_083c3fdd",
+        "filename": "drivers/platform/x86/intel/socwatch/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-10-05T18:11:13Z",
+      "side": 1,
+      "message": "\u003e We should add:\n\u003e depends on x86 || x86_64\n\nThis would include the driver on unrelated hardware, for example AMD, right? Is there any way to be more specific?",
+      "parentUuid": "d778d633_41e95e7c",
+      "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "490c9ad0_31a8dbc8",
         "filename": "drivers/platform/x86/intel/socwatch/sw_driver.c",
         "patchSetId": 6

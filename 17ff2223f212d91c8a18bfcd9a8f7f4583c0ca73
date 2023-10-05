@@ -50,6 +50,24 @@
       "message": "We also need to change `src/third_party/kernel/v5.15/chromeos/config/kdump/base.config`",
       "revId": "17ff2223f212d91c8a18bfcd9a8f7f4583c0ca73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2209ed8_35e091aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2023-10-05T02:17:00Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "90513600_d0512ec6",
+      "revId": "17ff2223f212d91c8a18bfcd9a8f7f4583c0ca73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

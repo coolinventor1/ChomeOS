@@ -138,6 +138,24 @@
       "parentUuid": "4243fe8f_c298f4c0",
       "revId": "d8650cafe801b61fdfff416f10739f44a431bbbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f065f053_e5789006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1136699
+      },
+      "writtenOn": "2023-10-05T15:41:19Z",
+      "side": 1,
+      "message": "Would not this limit tracing only for one PID? I don\u0027t think this is aligned with atrace nature.\nWDYT?",
+      "parentUuid": "5fe6f6d7_3085bed1",
+      "revId": "d8650cafe801b61fdfff416f10739f44a431bbbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -87,6 +87,24 @@
       "parentUuid": "37178048_a425c77d",
       "revId": "16c11db10fbb759923473808cb2478abbad4183a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9651f940_20ce4963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-05T18:35:14Z",
+      "side": 1,
+      "message": "I hope that people realize that dropping this patch won\u0027t make it disappear from the upstream kernel.",
+      "parentUuid": "be2aae1a_d2395ac1",
+      "revId": "16c11db10fbb759923473808cb2478abbad4183a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

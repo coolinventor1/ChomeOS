@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924682e1_a37bc4af",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2023-10-05T21:01:46Z",
+      "side": 1,
+      "message": "You can re-use tx_state for this and add a bit instead.\n\nAdd one after `BTMTKSDIO_HW_RESET_ACTIVE` above and use `test_bit` and `set_bit` functions.",
+      "revId": "b6670a35d996188ced6bf541ae31c143bb6ce1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346b818f_a342eaa6",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2023-10-05T21:01:46Z",
+      "side": 1,
+      "message": "Why not clear this in `system_resume`?",
+      "revId": "b6670a35d996188ced6bf541ae31c143bb6ce1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e25061_d6e8b778",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2023-10-05T21:01:46Z",
+      "side": 1,
+      "message": "nit: Please add a separate system_resume as well and just have it call the runtime suspend. It\u0027s better for any future changes and for showing intent.",
+      "revId": "b6670a35d996188ced6bf541ae31c143bb6ce1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

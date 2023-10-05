@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d632c5_29d42520",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2023-10-05T18:41:57Z",
+      "side": 1,
+      "message": "Hi Drew,\nI have added the links to upstream patches that couldnt be backported but led to the necessary downstream changes.\n\nRegards\nManasi",
+      "revId": "1b07b62ac2d77d29fe1a66e038732b32fb764045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

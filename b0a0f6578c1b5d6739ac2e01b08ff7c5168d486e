@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f5b021_9fb7bb38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-05T23:04:18Z",
+      "side": 1,
+      "message": "call to undeclared function \u0027resource_is_pipe_type\u0027 - context patch(es) missing ?",
+      "revId": "b0a0f6578c1b5d6739ac2e01b08ff7c5168d486e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

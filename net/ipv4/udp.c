@@ -2125,6 +2125,30 @@ static int __udp_queue_rcv_skb(struct sock *sk, struct sk_buff *skb)
 	return 0;
 }
 
+uint16_t oldseq;
+void pkt_hex_dump(struct sk_buff *skb)
+{
+	uint32_t tmp;
+	uint16_t seq;
+	const uint32_t rtp_mask = 0x00007f93; // 90 63 or 90 e3 accepted
+
+	// GFN RTP payloads start with 0x90 and either follow with 0x63 or 0xe3.
+	// offset is derived from UDP header overhead.
+	if (skb_is_nonlinear(skb)) {
+		skb_copy_bits(skb,8,(char *)&tmp, 4);
+	} else {
+		memcpy((uint8_t *)&tmp,(uint8_t *)(skb->data) + 8,4);
+	}
+	if((tmp  & rtp_mask) != 0x00006390) {
+		return;
+	}
+	// Swap endianness of seq number;
+	seq = ((tmp >> 24) & 0xff )| ((tmp >> 8) & 0xff00);
+	if ((uint16_t) (seq-oldseq) != 1) {
+		trace_udp_queue_rcv_one_skb_lost_packets(oldseq,seq,seq-oldseq-1);
+	}
+	oldseq = seq;
+}
 /* returns:
  *  -1: error
  *   0: success
@@ -2179,6 +2203,8 @@ static int udp_queue_rcv_one_skb(struct sock *sk, struct sk_buff *skb)
 
 		/* FALLTHROUGH -- it's a UDP Packet */
 	}
+
+	pkt_hex_dump(skb);
 
 	/*
 	 * 	UDP-Lite specific tests, ignored on UDP sockets

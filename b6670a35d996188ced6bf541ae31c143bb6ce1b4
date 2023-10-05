@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "304f5ffd_a84167e2",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2023-10-05T21:05:48Z",
+      "side": 1,
+      "message": "I remember that I tested this several times and it turns out `system_resume` is always called independent of `interrupt`. So there is a race condition, that `system_resume` is called first, then `interrupt` is called. In that case, the flag is unset first, and the wake up count would not increase. I would try again and confirm this.",
+      "parentUuid": "346b818f_a342eaa6",
+      "revId": "b6670a35d996188ced6bf541ae31c143bb6ce1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0e25061_d6e8b778",
         "filename": "drivers/bluetooth/btmtksdio.c",
         "patchSetId": 4

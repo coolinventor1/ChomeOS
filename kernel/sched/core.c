@@ -1730,6 +1730,20 @@ static inline void enqueue_task(struct rq *rq, struct task_struct *p, int flags)
 	trace_android_rvh_enqueue_task(rq, p, flags);
 	p->sched_class->enqueue_task(rq, p, flags);
 	trace_android_rvh_after_enqueue_task(rq, p);
+
+#ifdef CONFIG_PARAVIRT_SCHED
+	/*
+	 * TODO: currently we do not have a mechanism to hypercall for a different cpu.
+	 * So we boost only if this enqueue happens for this cpu.
+	 * We need to boost remote cpus as a complete fix. This is not abig problem
+	 * though, target cpu gets an IPI and then gets boosted by the host. Posted
+	 * interrupts is an exception where target vcpu will not get boosted immediately
+	 * and then the boosting would happen during __schedule.
+	 */
+	if (pv_sched_enabled() && this_rq() == rq &&
+			p->sched_class > &fair_sched_class)
+		pv_sched_boost_vcpu_lazy();
+#endif
 }
 
 static inline void dequeue_task(struct rq *rq, struct task_struct *p, int flags)
@@ -4834,6 +4848,16 @@ static void __sched notrace __schedule(bool preempt)
 	clear_preempt_need_resched();
 
 	trace_android_rvh_schedule(prev, next, rq);
+
+#ifdef CONFIG_PARAVIRT_SCHED
+	if (pv_sched_enabled()) {
+		if (next->sched_class > &fair_sched_class)
+			pv_sched_boost_vcpu_lazy();
+		else if (next->sched_class == &fair_sched_class)
+			pv_sched_unboost_vcpu();
+	}
+#endif
+
 	if (likely(prev != next)) {
 		rq->nr_switches++;
 		/*

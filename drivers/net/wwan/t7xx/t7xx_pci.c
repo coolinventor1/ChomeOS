@@ -3,7 +3,7 @@
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021-2022, Intel Corporation.
  *
- * Authors:
+ *Authors:
  *  Haijun Liu <haijun.liu@mediatek.com>
  *  Ricardo Martinez <ricardo.martinez@linux.intel.com>
  *  Sreehari Kancharla <sreehari.kancharla@intel.com>
@@ -112,6 +112,7 @@ static int t7xx_wait_pm_config(struct t7xx_pci_dev *t7xx_dev)
 static int t7xx_pci_pm_init(struct t7xx_pci_dev *t7xx_dev)
 {
 	struct pci_dev *pdev = t7xx_dev->pdev;
+	int ret = 0;
 
 	INIT_LIST_HEAD(&t7xx_dev->md_pm_entities);
 	mutex_init(&t7xx_dev->md_pm_entity_mtx);
@@ -128,8 +129,8 @@ static int t7xx_pci_pm_init(struct t7xx_pci_dev *t7xx_dev)
 	pm_runtime_set_autosuspend_delay(&pdev->dev, PM_AUTOSUSPEND_MS);
 	pm_runtime_use_autosuspend(&pdev->dev);
 
-	t7xx_wait_pm_config(t7xx_dev);
-	return 0;
+	ret = t7xx_wait_pm_config(t7xx_dev);
+	return ret;
 }
 
 void t7xx_pci_pm_init_late(struct t7xx_pci_dev *t7xx_dev)
@@ -503,7 +504,9 @@ static int __t7xx_pci_pm_resume(struct pci_dev *pdev, bool state_check)
 	}
 
 	iowrite32(T7XX_L1_BIT(0), IREG_BASE(t7xx_dev) + DISABLE_ASPM_LOWPWR);
-	t7xx_wait_pm_config(t7xx_dev);
+	ret = t7xx_wait_pm_config(t7xx_dev);
+	if (ret)
+		return ret;
 
 	list_for_each_entry(entity, &t7xx_dev->md_pm_entities, entity) {
 		if (entity->resume_early)

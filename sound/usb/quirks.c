@@ -1819,6 +1819,14 @@ void snd_usb_audioformat_attributes_quirk(struct snd_usb_audio *chip,
 			fp->ep_attr |= USB_ENDPOINT_SYNC_ASYNC;
 		}
 		break;
+<<<<<<< HEAD   (a3e90e UPSTREAM: cpufreq: s3c64xx: Remove pointless NULL check in s)
+=======
+	case USB_ID(0x3511, 0x2b1e): /* Opencomm2 UC USB Bluetooth dongle */
+		/* mic works only when ep pitch control is not set */
+		if (stream == SNDRV_PCM_STREAM_CAPTURE)
+			fp->attributes &= ~UAC_EP_CS_ATTR_PITCH_CONTROL;
+		break;
+>>>>>>> CHANGE (3d2928 UPSTREAM: ALSA: usb-audio: Fix microphone sound on Opencomm2)
 	}
 }
 

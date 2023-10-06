@@ -156,6 +156,24 @@
       "parentUuid": "5fe6f6d7_3085bed1",
       "revId": "d8650cafe801b61fdfff416f10739f44a431bbbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf5fba2a_f29206a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-10-06T03:02:52Z",
+      "side": 1,
+      "message": "It will limit the tracing only for one namespace which is related to the given PID. One concern is if atrace is adding a new pid filter, it will be considered because it will disable namespace-filter. In that case, we need `set_event_pidns`.",
+      "parentUuid": "f065f053_e5789006",
+      "revId": "d8650cafe801b61fdfff416f10739f44a431bbbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

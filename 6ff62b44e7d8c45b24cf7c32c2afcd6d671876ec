@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3221e554_6d4665cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-06T19:46:53Z",
+      "side": 1,
+      "message": "In chromeos-5.15, this patch was applied as part of a series. The rest of that series is not present in chromeos-6.1 (or in older kernels). Question is if that may be causing trouble going forward. Copying swboyd@ for comments/feedback.",
+      "revId": "6ff62b44e7d8c45b24cf7c32c2afcd6d671876ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

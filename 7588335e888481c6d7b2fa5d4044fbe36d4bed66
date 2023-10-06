@@ -16,6 +16,23 @@
       "message": "This change would probably need to go upstream.   Testing should be performed to assure errors are handled in an acceptable manner.",
       "revId": "7588335e888481c6d7b2fa5d4044fbe36d4bed66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff50698f_816c96e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185940
+      },
+      "writtenOn": "2023-10-06T17:08:45Z",
+      "side": 1,
+      "message": "With change in place, we see probe return failure:\n\n[    6.216324] pci 0000:82:00.0: attach allowed to drvr mtk_t7xx [internal device]\n[    6.217010] t7xx_pci_probe: calling pcim_enable_device()\n[    6.217799] t7xx_pci_probe: calling t7xx_pci_pm_init()\n[    6.217803] t7xx_pci_pm_init: calling device_init_wakeup()\n[    6.223731] t7xx_pci_pm_init: calling dev_pm_set_driver_flags()\n[    6.223738] t7xx_pci_pm_init: setting up runtime autosuspend...\n[    6.223741] t7xx_pci_pm_init: calling t7xx_wait_pm_config()\n[    6.224032] t7xx_pci_pm_init: exiting success\n[    6.224051] t7xx_pci_probe: calling t7xx_devlink_register()\n[    6.224067] t7xx_pci_probe: calling t7xx_md_init()\n[    6.229788] t7xx_pci_probe: calling t7xx_interrupt_init()\n[    6.231434] t7xx_pci_probe: done, returning success()\n\n[   22.538415] t7xx_pci_probe: calling pcim_enable_device()\n[   22.538440] mtk_t7xx 0000:82:00.0: enabling device (0000 -\u003e 0002)\n[   22.538908] t7xx_pci_probe: calling t7xx_pci_pm_init()\n[   22.538916] t7xx_pci_pm_init: calling device_init_wakeup()\n[   22.539009] t7xx_pci_pm_init: calling dev_pm_set_driver_flags()\n[   22.539014] t7xx_pci_pm_init: setting up runtime autosuspend...\n[   22.539019] t7xx_pci_pm_init: calling t7xx_wait_pm_config()\n[   22.549125] mtk_t7xx 0000:82:00.0: PM configuration timed out\n[   22.549138] mtk_t7xx: probe of 0000:82:00.0 failed with error -110",
+      "revId": "7588335e888481c6d7b2fa5d4044fbe36d4bed66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

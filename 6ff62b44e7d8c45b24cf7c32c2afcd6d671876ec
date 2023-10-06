@@ -34,6 +34,24 @@
       "parentUuid": "3221e554_6d4665cb",
       "revId": "6ff62b44e7d8c45b24cf7c32c2afcd6d671876ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5536b90_efed8b36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-06T21:28:39Z",
+      "side": 1,
+      "message": "Indeed, it is. Abandoning.",
+      "parentUuid": "e20d98d0_ce08ef73",
+      "revId": "6ff62b44e7d8c45b24cf7c32c2afcd6d671876ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

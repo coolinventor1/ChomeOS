@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd827cbe_07c8af18",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2023-10-07T00:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "924682e1_a37bc4af",
+      "revId": "b6670a35d996188ced6bf541ae31c143bb6ce1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "346b818f_a342eaa6",
@@ -66,6 +84,24 @@
       "writtenOn": "2023-10-05T21:01:46Z",
       "side": 1,
       "message": "nit: Please add a separate system_resume as well and just have it call the runtime suspend. It\u0027s better for any future changes and for showing intent.",
+      "revId": "b6670a35d996188ced6bf541ae31c143bb6ce1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afbdf60_bff01131",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2023-10-07T00:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0e25061_d6e8b778",
       "revId": "b6670a35d996188ced6bf541ae31c143bb6ce1b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

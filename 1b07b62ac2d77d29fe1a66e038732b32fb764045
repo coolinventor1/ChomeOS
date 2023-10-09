@@ -16,6 +16,24 @@
       "message": "Hi Drew,\nI have added the links to upstream patches that couldnt be backported but led to the necessary downstream changes.\n\nRegards\nManasi",
       "revId": "1b07b62ac2d77d29fe1a66e038732b32fb764045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6edd05_415f3d98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-10-09T16:11:55Z",
+      "side": 1,
+      "message": "Looking at the related upstream changes, I think it would be good to backport (5ac421a9ec666 drm/i915: Give CPU transcoder timing registers TRANS_ prefix). The change is pretty mechanical (renaming) and should be fine to cherry-pick it by itself, and not the whole series it\u0027s a part of.\n\nI took a look and there was a conflict in intel_psr.c, but it looked fairly straightforward to resolve.",
+      "parentUuid": "22d632c5_29d42520",
+      "revId": "1b07b62ac2d77d29fe1a66e038732b32fb764045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

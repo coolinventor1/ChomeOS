@@ -907,6 +907,8 @@ static void neigh_periodic_work(struct work_struct *work)
 		goto out;
 
 	for (i = 0 ; i < (1 << nht->hash_shift); i++) {
+		unsigned long start_jiffies = jiffies;
+
 		np = &nht->hash_buckets[i];
 
 		while ((n = rcu_dereference_protected(*np,
@@ -941,6 +943,20 @@ static void neigh_periodic_work(struct work_struct *work)
 			write_unlock(&n->lock);
 
 next_elt:
+			/* If jiffies ticked then we'll break out of the loop
+			 * and then retry this hash bucket. This keeps us from
+			 * disabling preemption for long periods of time.
+			 *
+			 * NOTE: we directly compare jiffies here instead of
+			 * looking at a time based on "ms" because jiffies
+			 * increments exactly when we should consider letting
+			 * another task be scheduled.
+			 */
+			if (jiffies != start_jiffies) {
+				i--;
+				break;
+			}
+
 			np = &n->next;
 		}
 		/*

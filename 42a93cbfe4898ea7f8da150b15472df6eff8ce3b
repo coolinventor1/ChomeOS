@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd67f825_2dfbf23b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-10-09T19:56:59Z",
+      "side": 1,
+      "message": "I don\u0027t have access to the issue. I\u0027ll leave the cq+2 to Pin-yen.",
+      "revId": "42a93cbfe4898ea7f8da150b15472df6eff8ce3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

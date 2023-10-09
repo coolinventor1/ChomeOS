@@ -2781,9 +2781,10 @@ static int claim_swapfile(struct swap_info_struct *p, struct inode *inode)
 {
 	int error;
 
-	/* On Chromium OS, we only support zram swap devices. */
 	if (S_ISBLK(inode->i_mode)) {
+#ifndef CONFIG_DISK_BASED_SWAP
 		char name[BDEVNAME_SIZE];
+#endif  // !CONFIG_DISK_BASED_SWAP
 
 		p->bdev = blkdev_get_by_dev(inode->i_rdev,
 				   FMODE_READ | FMODE_WRITE | FMODE_EXCL, p);
@@ -2792,12 +2793,14 @@ static int claim_swapfile(struct swap_info_struct *p, struct inode *inode)
 			p->bdev = NULL;
 			return error;
 		}
+#ifndef CONFIG_DISK_BASED_SWAP
 		snprintf(name, sizeof(name), "%pg", p->bdev);
 		if (strncmp(name, "zram", strlen("zram"))) {
 			iput(p->bdev->bd_inode);
 			p->bdev = NULL;
 			return -EINVAL;
 		}
+#endif  // !CONFIG_DISK_BASED_SWAP
 		p->old_block_size = block_size(p->bdev);
 		error = set_blocksize(p->bdev, PAGE_SIZE);
 		if (error < 0)
@@ -2810,10 +2813,10 @@ static int claim_swapfile(struct swap_info_struct *p, struct inode *inode)
 		if (bdev_is_zoned(p->bdev))
 			return -EINVAL;
 		p->flags |= SWP_BLKDEV;
+#ifdef CONFIG_DISK_BASED_SWAP
 	} else if (S_ISREG(inode->i_mode)) {
-		if (!sysctl_disk_based_swap)
-			return -EINVAL;
 		p->bdev = inode->i_sb->s_bdev;
+#endif  // CONFIG_DISK_BASED_SWAP
 	}
 
 	return 0;

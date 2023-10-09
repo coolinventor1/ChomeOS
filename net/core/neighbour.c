@@ -314,11 +314,12 @@ static void pneigh_queue_purge(struct sk_buff_head *list, struct net *net)
 	}
 }
 
-static void neigh_flush_dev(struct neigh_table *tbl, struct net_device *dev,
+static bool neigh_flush_dev(struct neigh_table *tbl, struct net_device *dev,
 			    bool skip_perm)
 {
 	int i;
 	struct neigh_hash_table *nht;
+	unsigned long start_jiffies = jiffies;
 
 	nht = rcu_dereference_protected(tbl->nht,
 					lockdep_is_held(&tbl->lock));
@@ -364,23 +365,47 @@ static void neigh_flush_dev(struct neigh_table *tbl, struct net_device *dev,
 			}
 			write_unlock(&n->lock);
 			neigh_cleanup_and_release(n);
+
+			/* Like in neigh_periodic_work() we bail if we took
+			 * too long so our caller can enable preemption and
+			 * try again.
+			 */
+			if (jiffies != start_jiffies)
+				return false;
 		}
 	}
+
+	return true;
 }
 
 void neigh_changeaddr(struct neigh_table *tbl, struct net_device *dev)
 {
-	write_lock_bh(&tbl->lock);
-	neigh_flush_dev(tbl, dev, false);
-	write_unlock_bh(&tbl->lock);
+	bool success;
+
+	do {
+		write_lock_bh(&tbl->lock);
+		success = neigh_flush_dev(tbl, dev, false);
+		write_unlock_bh(&tbl->lock);
+		if (!success)
+			cond_resched();
+	} while (!success);
 }
 EXPORT_SYMBOL(neigh_changeaddr);
 
 static int __neigh_ifdown(struct neigh_table *tbl, struct net_device *dev,
 			  bool skip_perm)
 {
-	write_lock_bh(&tbl->lock);
-	neigh_flush_dev(tbl, dev, skip_perm);
+	bool success;
+
+	do {
+		write_lock_bh(&tbl->lock);
+		success = neigh_flush_dev(tbl, dev, skip_perm);
+		if (!success) {
+			write_unlock_bh(&tbl->lock);
+			cond_resched();
+		}
+	} while (!success);
+
 	pneigh_ifdown_and_unlock(tbl, dev);
 	pneigh_queue_purge(&tbl->proxy_queue, dev ? dev_net(dev) : NULL);
 	if (skb_queue_empty_lockless(&tbl->proxy_queue))

@@ -695,6 +695,9 @@ int snd_sof_device_remove(struct device *dev)
 		/* probe_work never ran */
 		snd_sof_remove_late(sdev);
 		sof_ops_free(sdev);
+	} else if (aborted) {
+		/* probe_work never ran */
+		sof_ops_free(sdev);
 	}
 
 	/* release firmware */

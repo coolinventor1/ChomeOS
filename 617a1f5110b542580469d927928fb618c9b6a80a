@@ -88,6 +88,24 @@
       "parentUuid": "e1d6a46c_f8b6c1b4",
       "revId": "617a1f5110b542580469d927928fb618c9b6a80a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d624e07d_97aa1008",
+        "filename": "drivers/media/platform/mediatek/vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2023-10-10T08:02:08Z",
+      "side": 1,
+      "message": "\u003e There is another line also need to use the compatible value to show the real chip name.\n\nIf you assign the desired numbers to the members of the enum, then this code should still work.\n\nE.g.\n\n```\nenum mtk_vdec_chip_name {\nMT8183 \u003d 8183,\nMT8188 \u003d 8188,\nMT8192 \u003d 8192,\n...\n};\n```\n\nAnd you have the extra safety of knowing that no rogue value will be affected.",
+      "parentUuid": "5705b54a_ceb85b1a",
+      "revId": "617a1f5110b542580469d927928fb618c9b6a80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

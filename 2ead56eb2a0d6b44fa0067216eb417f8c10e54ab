@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae868df2_e811aa1a",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-10-10T06:54:12Z",
+      "side": 1,
+      "message": "nit:\n\nwhat about using a switch  here?",
+      "revId": "2ead56eb2a0d6b44fa0067216eb417f8c10e54ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

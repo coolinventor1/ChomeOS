@@ -22,6 +22,30 @@
       },
       "revId": "474ae3363a2fb6dd2f01bac86bb13bc116257b93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3abee60_4b1f69cb",
+        "filename": "drivers/gpu/drm/i915/display/intel_psr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2023-10-10T22:38:21Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "47c7d038_b89f1aef",
+      "range": {
+        "startLine": 1193,
+        "startChar": 32,
+        "endLine": 1193,
+        "endChar": 40
+      },
+      "revId": "474ae3363a2fb6dd2f01bac86bb13bc116257b93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

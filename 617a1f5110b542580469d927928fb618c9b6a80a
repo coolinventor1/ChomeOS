@@ -106,6 +106,24 @@
       "parentUuid": "5705b54a_ceb85b1a",
       "revId": "617a1f5110b542580469d927928fb618c9b6a80a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b79c56_565054ed",
+        "filename": "drivers/media/platform/mediatek/vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2023-10-10T08:05:51Z",
+      "side": 1,
+      "message": "Thanks for your suggestion, I will follow your advice to change again.",
+      "parentUuid": "d624e07d_97aa1008",
+      "revId": "617a1f5110b542580469d927928fb618c9b6a80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -192,6 +192,24 @@
       "parentUuid": "cf5fba2a_f29206a0",
       "revId": "d8650cafe801b61fdfff416f10739f44a431bbbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f235bee_e6eb49d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-10-10T04:12:04Z",
+      "side": 1,
+      "message": "OK, let\u0027s start with the simple `current_pidns`. (or would you like to filter tasks with other namespaces?) A concern is that the filtering overhead if we apply it for function/function-graph tracers.\nAs you can see, we have `set_event_pid` and `set_ftrace_pid` because pid filter may have big overhead. and getting acitve namespace pid may also introduce a overhead. So it is better to test the tracing overhead. There is an easy way to measure it, let me share it.",
+      "parentUuid": "4a36f473_11377244",
+      "revId": "d8650cafe801b61fdfff416f10739f44a431bbbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

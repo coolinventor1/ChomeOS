@@ -16,6 +16,24 @@
       "message": "How certain are you that there are no firmware updaters using this?",
       "revId": "26ac1c5759b9bab806db322ac3601a2ffafc1686",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca39154_97b74eea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-10-10T18:08:01Z",
+      "side": 1,
+      "message": "In `regulator_virtual_probe()` there\u0027s a big warning that gets printed. The compatible isn\u0027t in any DT node so `CONFIG_REGULATOR_VIRTUAL_CONSUMER` isn\u0027t used. Then there\u0027s `CONFIG_REGULATOR_USERSPACE_CONSUMER` which also has a compatible that isn\u0027t used anywhere in a DT node. It looks pretty safe to disable.",
+      "parentUuid": "52ad4a54_96ab4e1d",
+      "revId": "26ac1c5759b9bab806db322ac3601a2ffafc1686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

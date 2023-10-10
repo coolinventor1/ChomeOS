@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846699f5_b7ae0b8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-10T13:24:36Z",
+      "side": 1,
+      "message": "Build failure is in zephyr which has nothing to do with this CL. On top of that it is with boards not running chromeos-6.1 kernels. In other words, pure CQ noise.",
+      "revId": "fbfebac8107debdec6b984d53a746fd0b29d58f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9839f498_a621e9b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2023-10-11T22:14:02Z",
+      "side": 1,
+      "message": "Guenter, can you validate the general strategy here?\n\nBilly and Abhishek, can you review the changes?",
+      "revId": "b111278a72e211301da11c23e1f97fd8b64f0cb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "There are bunch of unneeded whitespace changes that will add noise fro stable merges, please remove them.\n\nWhere this changes are coming from? Are they original or we already have them in some of our trees?",
       "revId": "06344f88e3d066e8c87e68e2fadc0df508e3a82e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "538c1128_55edf545",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526353
+      },
+      "writtenOn": "2023-10-11T18:32:41Z",
+      "side": 1,
+      "message": "removed - i think i had some wonky formatting settings in my editor",
+      "parentUuid": "68e80473_fdc527fb",
+      "revId": "06344f88e3d066e8c87e68e2fadc0df508e3a82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

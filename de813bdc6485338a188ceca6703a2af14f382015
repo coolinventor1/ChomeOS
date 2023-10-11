@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c636d05c_66d85867",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2784,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-10-11T21:29:07Z",
+      "side": 1,
+      "message": "bool disk_based_swap_allowed \u003d IS_ENABLED(CONFIG_DISK_BASED_SWAP);\n\nand drop #ifdefs.",
+      "revId": "de813bdc6485338a188ceca6703a2af14f382015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9135af6_2b2597a4",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2818,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-10-11T21:29:07Z",
+      "side": 1,
+      "message": "So this effectively breaks the sysctl. I see no reason why its removal would be in a separate CL.",
+      "revId": "de813bdc6485338a188ceca6703a2af14f382015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

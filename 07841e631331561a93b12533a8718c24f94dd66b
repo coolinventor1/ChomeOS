@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "215f6b88_4f3d7d65",
+        "filename": "kernel/trace/trace.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2023-10-11T20:22:24Z",
+      "side": 1,
+      "message": "So I\u0027m guessing if we have an instance, this will mess up the save command lines for the instance, if \"atrace\" is active at the top level?",
+      "revId": "07841e631331561a93b12533a8718c24f94dd66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92c51af_11dced58",
+        "filename": "kernel/trace/trace.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2447,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2023-10-11T20:22:24Z",
+      "side": 1,
+      "message": "FYI, It\u0027s on my TODO list to make the save cmdlines per instance as well.",
+      "revId": "07841e631331561a93b12533a8718c24f94dd66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab4dedd_2f78b187",
+        "filename": "kernel/trace/trace_events.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2023-10-11T20:22:24Z",
+      "side": 1,
+      "message": "This function doesn\u0027t actually start tracing at all, correct. It shouldn\u0027t need to call `tracing_update_buffers()` as that\u0027s only for when tracing is to start.",
+      "revId": "07841e631331561a93b12533a8718c24f94dd66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

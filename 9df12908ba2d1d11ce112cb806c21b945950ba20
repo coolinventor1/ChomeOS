@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec62e4a3_ef23571b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2023-10-11T00:44:08Z",
+      "side": 1,
+      "message": "Please add cq depend for crrev/i/6536335 then others could know the dependencies.",
+      "revId": "9df12908ba2d1d11ce112cb806c21b945950ba20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

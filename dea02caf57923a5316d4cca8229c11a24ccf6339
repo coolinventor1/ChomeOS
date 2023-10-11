@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35128b33_4dad193f",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2796,
+      "author": {
+        "id": 1526353
+      },
+      "writtenOn": "2023-10-11T20:45:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eac1be9d_602912f9",
+      "revId": "dea02caf57923a5316d4cca8229c11a24ccf6339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcdb8e0f_30b44fd3",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-11T18:52:39Z",
       "side": 1,
       "message": "I think this is wrong, if !CONFIG_DISK_BASED_SWAP we will allow/return 0 for regular swap files (not partitions) which I do not think is desired.",
+      "revId": "dea02caf57923a5316d4cca8229c11a24ccf6339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9c96c8_dc73f756",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2816,
+      "author": {
+        "id": 1526353
+      },
+      "writtenOn": "2023-10-11T20:45:17Z",
+      "side": 1,
+      "message": "ah yes, good catch",
+      "parentUuid": "bcdb8e0f_30b44fd3",
       "revId": "dea02caf57923a5316d4cca8229c11a24ccf6339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

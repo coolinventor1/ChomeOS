@@ -20,6 +20,8 @@
 #include "intel_pxp_tee.h"
 #include "intel_pxp_types.h"
 
+#define PXP_TRANSPORT_TIMEOUT_MS 5000 /* 5 sec */
+
 static bool
 is_fw_err_platform_config(struct intel_pxp *pxp, u32 type)
 {
@@ -75,14 +77,28 @@ int intel_pxp_tee_io_message(struct intel_pxp *pxp,
 
 	if (pxp->mei_pxp_last_msg_interrupted) {
 		/* read and drop data from the previous iteration */
+<<<<<<< HEAD   (aac38b365d2ce7fbe7deade51c6b23c4c57429d3 Revert "cpuidle: menu: Avoid discarding useful information")
 		ret = pxp_component->ops->recv(pxp_component->tee_dev, &tmp_drop_buf, 64, 1);
+||||||| BASE   (b14394dbfed81ddd321c480a866bb1b211019c9c UPSTREAM: mei: pxp: re-enable client on errors)
+		ret = pxp_component->ops->recv(pxp_component->tee_dev, &tmp_drop_buf, 64, vtag);
+=======
+		ret = pxp_component->ops->recv(pxp_component->tee_dev, &tmp_drop_buf, 64, vtag,
+					       PXP_TRANSPORT_TIMEOUT_MS);
+>>>>>>> CHANGE (759760206d8e88a9e6a8f3a1a69e0210415b06a3 BACKPORT: mei: update mei-pxp's component interface with tim)
 		if (ret == -EINTR)
 			goto unlock;
 
 		pxp->mei_pxp_last_msg_interrupted = false;
 	}
 
+<<<<<<< HEAD   (aac38b365d2ce7fbe7deade51c6b23c4c57429d3 Revert "cpuidle: menu: Avoid discarding useful information")
 	ret = pxp_component->ops->send(pxp_component->tee_dev, msg_in, msg_in_size, 1);
+||||||| BASE   (b14394dbfed81ddd321c480a866bb1b211019c9c UPSTREAM: mei: pxp: re-enable client on errors)
+	ret = pxp_component->ops->send(pxp_component->tee_dev, msg_in, msg_in_size, vtag);
+=======
+	ret = pxp_component->ops->send(pxp_component->tee_dev, msg_in, msg_in_size, vtag,
+				       PXP_TRANSPORT_TIMEOUT_MS);
+>>>>>>> CHANGE (759760206d8e88a9e6a8f3a1a69e0210415b06a3 BACKPORT: mei: update mei-pxp's component interface with tim)
 
 	if (ret) {
 		/* flag on next msg to drop interrupted msg */
@@ -92,7 +108,14 @@ int intel_pxp_tee_io_message(struct intel_pxp *pxp,
 		goto unlock;
 	}
 
+<<<<<<< HEAD   (aac38b365d2ce7fbe7deade51c6b23c4c57429d3 Revert "cpuidle: menu: Avoid discarding useful information")
 	ret = pxp_component->ops->recv(pxp_component->tee_dev, msg_out, msg_out_max_size, 1);
+||||||| BASE   (b14394dbfed81ddd321c480a866bb1b211019c9c UPSTREAM: mei: pxp: re-enable client on errors)
+	ret = pxp_component->ops->recv(pxp_component->tee_dev, msg_out, msg_out_max_size, vtag);
+=======
+	ret = pxp_component->ops->recv(pxp_component->tee_dev, msg_out, msg_out_max_size, vtag,
+				       PXP_TRANSPORT_TIMEOUT_MS);
+>>>>>>> CHANGE (759760206d8e88a9e6a8f3a1a69e0210415b06a3 BACKPORT: mei: update mei-pxp's component interface with tim)
 	if (ret < 0) {
 		/* flag on next msg to drop interrupted msg */
 		if (ret == -EINTR)

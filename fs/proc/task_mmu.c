@@ -1904,6 +1904,39 @@ const struct file_operations proc_pagemap_operations = {
 #endif /* CONFIG_PROC_PAGE_MONITOR */
 
 #ifdef CONFIG_PROCESS_RECLAIM
+static unsigned long b_nr_file, b_nr_anon, b_nr_shmem;
+static unsigned long a_nr_file, a_nr_anon, a_nr_shmem;
+
+static int reclaim_proc_show(struct seq_file *m, void *data)
+{
+	seq_printf(m, "File:\n");
+	seq_printf(m, "  before: %#lx\n", b_nr_file);
+	seq_printf(m, "  after: %#lx\n", a_nr_file);
+	seq_printf(m, "  diff: %lu\n", b_nr_file - a_nr_file);
+
+	seq_printf(m, "Anonymous:\n");
+	seq_printf(m, "  before: %#lx\n", b_nr_anon);
+	seq_printf(m, "  after: %#lx\n", a_nr_anon);
+	seq_printf(m, "  diff: %lu\n", b_nr_anon - a_nr_anon);
+
+	seq_printf(m, "Shmem:\n");
+	seq_printf(m, "  before: %#lx\n", b_nr_shmem);
+	seq_printf(m, "  after: %#lx\n", a_nr_shmem);
+	seq_printf(m, "  diff: %lu\n", b_nr_shmem - a_nr_shmem);
+
+	return 0;
+}
+
+static int reclaim_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, reclaim_proc_show, NULL);
+}
+
+static int reclaim_release(struct inode *inode, struct file *file)
+{
+	return single_release(inode, file);
+}
+
 static void reclaim_mm(struct mm_struct *mm, enum reclaim_type type, unsigned long nr_to_try)
 {
 	struct vm_area_struct *start, *vma;
@@ -2036,7 +2069,20 @@ static ssize_t reclaim_write(struct file *file, const char __user *buf,
 
 	mm = get_task_mm(task);
 	if (mm) {
+		mmap_read_lock(mm);
+		b_nr_file = get_mm_counter(mm, MM_FILEPAGES);
+		b_nr_anon = get_mm_counter(mm, MM_ANONPAGES);
+		b_nr_shmem = get_mm_counter(mm, MM_SHMEMPAGES);
+		mmap_read_unlock(mm);
+
 		reclaim_mm(mm, type, num);
+
+		mmap_read_lock(mm);
+		a_nr_file = get_mm_counter(mm, MM_FILEPAGES);
+		a_nr_anon = get_mm_counter(mm, MM_ANONPAGES);
+		a_nr_shmem = get_mm_counter(mm, MM_SHMEMPAGES);
+		mmap_read_unlock(mm);
+
 		mmput(mm);
 	}
 
@@ -2048,6 +2094,9 @@ static ssize_t reclaim_write(struct file *file, const char __user *buf,
 const struct file_operations proc_reclaim_operations = {
 	.write		= reclaim_write,
 	.llseek		= noop_llseek,
+	.open		= reclaim_open,
+	.read		= seq_read,
+	.release	= reclaim_release,
 };
 #endif
 

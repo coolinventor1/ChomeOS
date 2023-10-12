@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f7456d9_20e0a5d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-10-12T03:23:49Z",
+      "side": 1,
+      "message": "Hi Archie,\n\nCurrently we only cherry-pick these CLs to kernel 6.1 because locally I couldn\u0027t reproduce the issue in other branches. But per https://buganizer.corp.google.com/issues/300882439#comment30, the vendor found that \n some bring up projects suffering this issue and these CLs will fix it. \n\nPlease help review. Thanks",
+      "revId": "a03d27427921de167d9bbddb5fd81922c9d99f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

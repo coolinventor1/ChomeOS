@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f0a7199_b03be850",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502653
+      },
+      "writtenOn": "2023-10-12T08:23:43Z",
+      "side": 1,
+      "message": "we have this very similarly solved in our new driver, though mostly with 6.3 instead of 6.1 since it didn\u0027t yet consider the backport, of course",
+      "revId": "1df0a6441fe064dbed3f6999ecb8da503d1aacab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54fb141a_b417ffd2",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1502653
+      },
+      "writtenOn": "2023-10-12T08:23:43Z",
+      "side": 1,
+      "message": "I doubt you\u0027re going to support 6.2 kernel, so you could just remove this entirely?",
+      "range": {
+        "startLine": 2226,
+        "startChar": 0,
+        "endLine": 2228,
+        "endChar": 49
+      },
+      "revId": "1df0a6441fe064dbed3f6999ecb8da503d1aacab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd2e2c0_54256120",
+        "filename": "drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1502653
+      },
+      "writtenOn": "2023-10-12T08:23:43Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 2234,
+        "startChar": 0,
+        "endLine": 2234,
+        "endChar": 93
+      },
+      "revId": "1df0a6441fe064dbed3f6999ecb8da503d1aacab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

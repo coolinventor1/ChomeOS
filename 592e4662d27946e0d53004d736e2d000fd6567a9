@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a355072d_a8201cf8",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1966,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-10-12T13:32:21Z",
+      "side": 1,
+      "message": "While this is absolutely the most accurate way to go about it, we could really simplify things if we were willing to consider only total mm rss, eg:\n\n```\nlong pg_cnt_before \u003d get_mm_rss(mm) / PAGE_SIZE;\n...\n\n/* note this could technically be negative if we get unlucky, so it has to be signed */\nlong reclaimed \u003d pg_cnt_before - (get_mm_rss(mm) / PAGE_SIZE);\n\n```\n\nSuleiman, what do you think?",
+      "range": {
+        "startLine": 1920,
+        "startChar": 0,
+        "endLine": 1966,
+        "endChar": 1
+      },
+      "revId": "592e4662d27946e0d53004d736e2d000fd6567a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1110,8 +1110,6 @@ static int create_sdw_dailink(struct snd_soc_card *card,
 	return 0;
 }
 
-#define IDISP_CODEC_MASK	0x4
-
 static int sof_card_codec_conf_alloc(struct device *dev,
 				     struct snd_soc_acpi_mach_params *mach_params,
 				     struct snd_soc_codec_conf **codec_conf,
@@ -1187,7 +1185,7 @@ static int sof_card_dai_links_create(struct device *dev,
 		codec_info_list[i].amp_num = 0;
 
 	if (mach_params->codec_mask & IDISP_CODEC_MASK) {
-		ctx->idisp_codec = true;
+		ctx->hdmi.idisp_codec = true;
 
 		if (sof_sdw_quirk & SOF_SDW_TGL_HDMI)
 			hdmi_num = SOF_TGL_HDMI_COUNT;
@@ -1221,7 +1219,7 @@ static int sof_card_dai_links_create(struct device *dev,
 		comp_num++;
 
 	dev_dbg(dev, "sdw %d, ssp %d, dmic %d, hdmi %d", sdw_be_num, ssp_num,
-		dmic_num, ctx->idisp_codec ? hdmi_num : 0);
+		dmic_num, ctx->hdmi.idisp_codec ? hdmi_num : 0);
 
 	/* allocate BE dailinks */
 	num_links = comp_num + sdw_be_num;
@@ -1372,7 +1370,7 @@ HDMI:
 		if (!name)
 			return -ENOMEM;
 
-		if (ctx->idisp_codec) {
+		if (ctx->hdmi.idisp_codec) {
 			idisp_components[i].name = "ehdaudio0D2";
 			idisp_components[i].dai_name = devm_kasprintf(dev,
 								      GFP_KERNEL,
@@ -1394,7 +1392,7 @@ HDMI:
 			      1, 0, // HDMI only supports playback
 			      cpus + cpu_id, 1,
 			      idisp_components + i, 1,
-			      sof_sdw_hdmi_init, NULL);
+			      i == 0 ? sof_sdw_hdmi_init : NULL, NULL);
 		INC_ID(be_id, cpu_id, link_index);
 	}
 
@@ -1439,7 +1437,7 @@ static int sof_sdw_card_late_probe(struct snd_soc_card *card)
 			return ret;
 	}
 
-	if (ctx->idisp_codec)
+	if (ctx->hdmi.idisp_codec)
 		ret = sof_sdw_hdmi_card_late_probe(card);
 
 	return ret;
@@ -1503,8 +1501,6 @@ static int mc_probe(struct platform_device *pdev)
 		sof_sdw_quirk = quirk_override;
 	}
 	log_quirks(&pdev->dev);
-
-	INIT_LIST_HEAD(&ctx->hdmi_pcm_list);
 
 	card->dev = &pdev->dev;
 	snd_soc_card_set_drvdata(card, ctx);

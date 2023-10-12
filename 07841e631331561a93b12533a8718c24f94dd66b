@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5df6956_a1b291fa",
+        "filename": "kernel/trace/trace.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1136699
+      },
+      "writtenOn": "2023-10-12T19:15:23Z",
+      "side": 1,
+      "message": "This is discarded now in favor of more generic solution. PTAL latest version",
+      "parentUuid": "215f6b88_4f3d7d65",
+      "revId": "07841e631331561a93b12533a8718c24f94dd66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c92c51af_11dced58",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9ba593_cfd368ff",
+        "filename": "kernel/trace/trace.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2447,
+      "author": {
+        "id": 1136699
+      },
+      "writtenOn": "2023-10-12T19:15:23Z",
+      "side": 1,
+      "message": "Acknowledged, I discarded this part,",
+      "parentUuid": "c92c51af_11dced58",
+      "revId": "07841e631331561a93b12533a8718c24f94dd66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eab4dedd_2f78b187",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-10-11T20:22:24Z",
       "side": 1,
       "message": "This function doesn\u0027t actually start tracing at all, correct. It shouldn\u0027t need to call `tracing_update_buffers()` as that\u0027s only for when tracing is to start.",
+      "revId": "07841e631331561a93b12533a8718c24f94dd66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b8172ca_6c24f1e6",
+        "filename": "kernel/trace/trace_events.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1136699
+      },
+      "writtenOn": "2023-10-12T19:15:23Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "eab4dedd_2f78b187",
       "revId": "07841e631331561a93b12533a8718c24f94dd66b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

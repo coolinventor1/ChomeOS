@@ -16,6 +16,24 @@
       "message": "nit:\n\nwhat about using a switch  here?",
       "revId": "2ead56eb2a0d6b44fa0067216eb417f8c10e54ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d1abe0_6585ab64",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-10-12T00:14:44Z",
+      "side": 1,
+      "message": "Just saw it.\n\nSo:\n\n```\nswitch (type) {\ncase HDL_TYPE_DEV_CTX:\ncase HDL_TYPE_DEV_BRIDGE:\ncase HDL_TYPE_SESSION:\ncase HDL_TYPE_LINK:\n     // do nothing\n     break;\ndefault:\n     pr_err();\n     goto device_ops_fail;\n}\n```\n\nLooks a bit weird, I\u0027d say I like the `if()` better. Do you want me to do `switch()`?",
+      "parentUuid": "ae868df2_e811aa1a",
+      "revId": "2ead56eb2a0d6b44fa0067216eb417f8c10e54ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

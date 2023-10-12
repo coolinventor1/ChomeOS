@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aaca1bb_142d06ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-12T21:58:51Z",
+      "side": 1,
+      "message": "Sigh. Typical CQ wasts: Neither nami nor eve run chromeos-5.15 kernels. The builds are a waste of time and resoources, and the failures are obviously unrelated to this patch.\nLet\u0027ss retry again just to see what CQ comes up with this time.",
+      "revId": "e4007c4196a3e4060fae7556e0907eff27b22b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

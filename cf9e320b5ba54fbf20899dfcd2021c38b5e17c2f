@@ -16,6 +16,40 @@
       "message": "PTAL updated version",
       "revId": "cf9e320b5ba54fbf20899dfcd2021c38b5e17c2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d287b830_6dffbec2",
+        "filename": "kernel/trace/trace_events.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-10-12T23:12:01Z",
+      "side": 1,
+      "message": "I rather like set_trace_pidns() to clarify the ns means pidns.",
+      "revId": "cf9e320b5ba54fbf20899dfcd2021c38b5e17c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c3b595_6c6acb6d",
+        "filename": "kernel/trace/trace_events.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1742,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-10-12T23:12:01Z",
+      "side": 1,
+      "message": "Hmm, this is not a generic solution because pid filter is not only for current, but it is useful for the other pids. For example, filtering a container from container admins (this is more usual usecase.)\n\nWrite `0` to clear is OK. What about writing `self` sets the current\u0027s ns? And other number will specify which PID\u0027s ns is used.",
+      "revId": "cf9e320b5ba54fbf20899dfcd2021c38b5e17c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

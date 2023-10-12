@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa0732b6_e0da676f",
+        "filename": "drivers/net/wireless/iwl7000/mac80211/rx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2764,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2023-10-12T22:51:35Z",
+      "side": 1,
+      "message": "The nature of this CL doesn\u0027t seem right. If we were to build the kernel without this cl, wifi would have been broken on cros because our iwl7000 mac80211 changes would have been out of sync. This breaks the bisectability of the kernel.\n\nIn this case, in order to make sure that the kernel doesn\u0027t break, wouldn\u0027t we have to backport this fn signature change back to crrev.com/c/4933016? (same goes for the other iwl7000 changes)",
+      "range": {
+        "startLine": 2761,
+        "startChar": 0,
+        "endLine": 2764,
+        "endChar": 28
+      },
+      "revId": "e0c1a2d0530e04e0d1f909481e3d82e12ebb649f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

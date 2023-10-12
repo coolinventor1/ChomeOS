@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42eb2d2e_d219b0ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2023-10-12T19:52:45Z",
+      "side": 1,
+      "message": "Cellular team providing stamp to support business deadline.",
+      "revId": "92bc8b67a6f88b0a69cdd23e7e729c8f206cf1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

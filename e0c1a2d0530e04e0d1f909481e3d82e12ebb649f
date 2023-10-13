@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5879676d_14bbb8c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-13T23:13:21Z",
+      "side": 1,
+      "message": "Whatever you do, PLEASE do not mix iwl7000 patches with non-iwll7000 patches.",
+      "revId": "e0c1a2d0530e04e0d1f909481e3d82e12ebb649f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa0732b6_e0da676f",

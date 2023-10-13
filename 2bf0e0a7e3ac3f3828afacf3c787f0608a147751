@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a895af8_b46e5c41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-13T23:19:14Z",
+      "side": 1,
+      "message": "Introduce Cq-Depend to prevent build failures. Lack of bisectability across a single patch is less important than creating a mess for rebases. Do not mix upstream code with non-upstream code like this.",
+      "revId": "2bf0e0a7e3ac3f3828afacf3c787f0608a147751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

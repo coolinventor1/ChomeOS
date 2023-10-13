@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2022 Google LLC
+ */
+
+/dts-v1/;
+#include "mt8186-corsola-chinchou.dtsi"
+
+/ {
+	model = "Google chinchou sku2/sku3/sku4/sku5/sku2147483647 board";
+	compatible = "google,chinchou-sku2", "google,chinchou-sku3",
+				"google,chinchou-sku4", "google,chinchou-sku5",
+				"google,chinchou-sku2147483647", "mediatek,mt8186";
+};

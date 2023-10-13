@@ -246,6 +246,24 @@
       "parentUuid": "7eff6b56_0a82e699",
       "revId": "d8650cafe801b61fdfff416f10739f44a431bbbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af907db7_d330f3ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-10-13T08:47:13Z",
+      "side": 1,
+      "message": "OK, thanks for updating. Basically it looks great! only one problem is the interface.",
+      "parentUuid": "b2dd4c0a_5d1d87cf",
+      "revId": "d8650cafe801b61fdfff416f10739f44a431bbbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

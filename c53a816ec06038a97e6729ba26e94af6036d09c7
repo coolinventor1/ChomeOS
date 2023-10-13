@@ -34,6 +34,23 @@
       "parentUuid": "2e6ec15b_2fc94e97",
       "revId": "c53a816ec06038a97e6729ba26e94af6036d09c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42cec2cc_99332740",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-10-13T16:34:04Z",
+      "side": 1,
+      "message": "You dont need these two lines.\nReplace return 0; with return ret;",
+      "revId": "c53a816ec06038a97e6729ba26e94af6036d09c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

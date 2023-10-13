@@ -822,20 +822,6 @@ static int cfg80211_scan_6ghz(struct cfg80211_registered_device *rdev)
 	request->scan_6ghz_params =
 		(void *)&request->channels[n_channels];
 
-	/*
-	 * PSC channels should not be scanned in case of direct scan with 1 SSID
-	 * and at least one of the reported co-located APs with same SSID
-	 * indicating that all APs in the same ESS are co-located
-	 */
-	if (count && request->n_ssids == 1 && request->ssids[0].ssid_len) {
-		list_for_each_entry(ap, &coloc_ap_list, list) {
-			if (ap->colocated_ess &&
-			    cfg80211_find_ssid_match(ap, request)) {
-				need_scan_psc = false;
-				break;
-			}
-		}
-	}
 
 	/*
 	 * add to the scan request the channels that need to be scanned

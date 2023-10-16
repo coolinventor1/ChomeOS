@@ -34,6 +34,24 @@
       "parentUuid": "2f34fc2d_1c494fc6",
       "revId": "d9d9339e38fbbe2666ce7f15518137f1993514b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70b577f_d8adaca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2023-10-16T22:20:44Z",
+      "side": 1,
+      "message": "I thought this would be an OK alternative. It was my mistake.\n\nI\u0027ll close this and instead use the proper cherry-pick of the bot commit at crrev/c/4942640",
+      "parentUuid": "ad5cf70c_44a28f89",
+      "revId": "d9d9339e38fbbe2666ce7f15518137f1993514b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

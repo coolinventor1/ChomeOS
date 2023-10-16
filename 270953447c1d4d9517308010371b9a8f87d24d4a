@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d9b271_e88a91c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-10-16T06:26:09Z",
+      "side": 1,
+      "message": "Hi Mac, \n\nDo you think we could wait a bit for it to reach broonie\u0027s tree and change this to a backport? IIRC the rate for suspend failure is lower in the latest sets of firmware.",
+      "revId": "270953447c1d4d9517308010371b9a8f87d24d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

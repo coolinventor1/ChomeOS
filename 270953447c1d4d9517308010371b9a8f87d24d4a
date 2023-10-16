@@ -16,6 +16,24 @@
       "message": "Hi Mac, \n\nDo you think we could wait a bit for it to reach broonie\u0027s tree and change this to a backport? IIRC the rate for suspend failure is lower in the latest sets of firmware.",
       "revId": "270953447c1d4d9517308010371b9a8f87d24d4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc49f2b_84134066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2023-10-16T08:04:06Z",
+      "side": 1,
+      "message": "@htcheong@chromium.org yup, it\u0027s fine to wait at this moment. I will follow up and update when it merges.",
+      "parentUuid": "92d9b271_e88a91c1",
+      "revId": "270953447c1d4d9517308010371b9a8f87d24d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

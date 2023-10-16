@@ -124,6 +124,24 @@
       "parentUuid": "d624e07d_97aa1008",
       "revId": "617a1f5110b542580469d927928fb618c9b6a80a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803f6868_db3ea64b",
+        "filename": "drivers/media/platform/mediatek/vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2023-10-16T06:48:26Z",
+      "side": 1,
+      "message": "I already send the patch to review. https://patchwork.linuxtv.org/project/linux-media/patch/20231016064346.31451-1-yunfei.dong@mediatek.com/\n\nBut I forgot to add you in the mail list, whether you can help to review?",
+      "parentUuid": "a8b79c56_565054ed",
+      "revId": "617a1f5110b542580469d927928fb618c9b6a80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

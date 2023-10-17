@@ -507,6 +507,9 @@ struct kvm {
 	pid_t userspace_pid;
 	unsigned int max_halt_poll_ns;
 	bool vm_bugged;
+#ifdef CONFIG_KVM_VCPU_BOOST_HOST
+	bool vcpu_sched_enabled;
+#endif
 };
 
 #define kvm_err(fmt, ...) \
@@ -1515,5 +1518,17 @@ static inline void kvm_handle_signal_exit(struct kvm_vcpu *vcpu)
 	vcpu->stat.signal_exits++;
 }
 #endif /* CONFIG_KVM_XFER_TO_GUEST_WORK */
+
+#ifdef CONFIG_KVM_VCPU_BOOST_HOST
+DECLARE_STATIC_KEY_FALSE(kvm_vcpu_sched);
+
+static inline bool kvm_vm_sched_enabled(struct kvm *kvm)
+{
+	if (static_branch_unlikely(&kvm_vcpu_sched))
+		return kvm->vcpu_sched_enabled;
+
+	return false;
+}
+#endif
 
 #endif

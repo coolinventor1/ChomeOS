@@ -206,6 +206,15 @@ static void exit_to_user_mode_prepare(struct pt_regs *regs)
 	kmap_assert_nomap();
 	lockdep_assert_irqs_disabled();
 	lockdep_sys_exit();
+#ifdef CONFIG_PARAVIRT_SCHED
+	/*
+	 * We do not unboost on preempt_disable and there is a chance that we
+	 * are boosted here. Unboost before switching to user mode if less than
+	 * RT priority.
+	 */
+	if (pv_sched_enabled() && !task_is_realtime(current))
+		pv_sched_unboost_vcpu();
+#endif
 }
 
 #ifndef _TIF_SINGLESTEP

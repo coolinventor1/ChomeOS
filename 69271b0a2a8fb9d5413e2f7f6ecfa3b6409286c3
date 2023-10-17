@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ce4dfc_6b4e116a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2023-10-17T02:34:15Z",
+      "side": 1,
+      "message": "Just FYI, the conflicts would be caused by the fixup patches 33ff11c19ff500922034ef921e1167b885e9965e and bb5383a04ef554802697fdd4bd1c5702d8b55ea6. \n\nHowever, since the whole file is being deleted, I don\u0027t see an issue with that.",
+      "revId": "69271b0a2a8fb9d5413e2f7f6ecfa3b6409286c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

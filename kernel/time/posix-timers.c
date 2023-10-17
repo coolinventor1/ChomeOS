@@ -14,6 +14,7 @@
 #include <linux/slab.h>
 #include <linux/time.h>
 #include <linux/mutex.h>
+#include <linux/sched/clock.h>
 #include <linux/sched/task.h>
 
 #include <linux/uaccess.h>
@@ -258,6 +259,12 @@ static int posix_get_tai_timespec(clockid_t which_clock, struct timespec64 *tp)
 static ktime_t posix_get_tai_ktime(clockid_t which_clock)
 {
 	return ktime_get_clocktai();
+}
+
+static int posix_get_local_timespec(clockid_t which_clock, struct timespec64 *tp)
+{
+	*tp = ktime_to_timespec64(ns_to_ktime(local_clock()));
+	return 0;
 }
 
 static int posix_get_hrtimer_res(clockid_t which_clock, struct timespec64 *tp)
@@ -1434,6 +1441,11 @@ static const struct k_clock clock_boottime = {
 	.timer_arm		= common_hrtimer_arm,
 };
 
+static const struct k_clock clock_local = {
+	.clock_getres		= posix_get_coarse_res,
+	.clock_get_timespec	= posix_get_local_timespec,
+};
+
 static const struct k_clock * const posix_clocks[] = {
 	[CLOCK_REALTIME]		= &clock_realtime,
 	[CLOCK_MONOTONIC]		= &clock_monotonic,
@@ -1446,6 +1458,7 @@ static const struct k_clock * const posix_clocks[] = {
 	[CLOCK_REALTIME_ALARM]		= &alarm_clock,
 	[CLOCK_BOOTTIME_ALARM]		= &alarm_clock,
 	[CLOCK_TAI]			= &clock_tai,
+	[CLOCK_LOCAL]			= &clock_local,
 };
 
 static const struct k_clock *clockid_to_kclock(const clockid_t id)

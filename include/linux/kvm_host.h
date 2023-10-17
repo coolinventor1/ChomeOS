@@ -742,6 +742,9 @@ struct kvm {
 	spinlock_t suspend_time_ns_lock;
 	u64 base_offs_boot_ns;
 #endif
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+	bool pv_sched_enabled;
+#endif
 };
 
 #define kvm_err(fmt, ...) \
@@ -2037,6 +2040,18 @@ static inline u64 vcpu_suspend_time_injected(struct kvm_vcpu *vcpu)
 #ifndef kvm_arch_has_test_clear_young
 static inline bool kvm_arch_has_test_clear_young(void)
 {
+	return false;
+}
+#endif
+
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+DECLARE_STATIC_KEY_FALSE(kvm_pv_sched);
+
+static inline bool kvm_pv_sched_enabled(struct kvm *kvm)
+{
+	if (static_branch_unlikely(&kvm_pv_sched))
+		return kvm->pv_sched_enabled;
+
 	return false;
 }
 #endif

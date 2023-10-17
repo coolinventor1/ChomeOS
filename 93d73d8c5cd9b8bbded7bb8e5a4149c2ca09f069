@@ -16,6 +16,40 @@
       "message": "Thank you for ideas.\nPTAL updated version",
       "revId": "93d73d8c5cd9b8bbded7bb8e5a4149c2ca09f069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "637ab0cf_059013bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-10-17T05:06:46Z",
+      "side": 1,
+      "message": "Thanks for update, I think it is almost OK, just a read part may need to be updated. (but this is only for upstreaming, since atrace may not read it.)",
+      "revId": "93d73d8c5cd9b8bbded7bb8e5a4149c2ca09f069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf143f9_f19edc46",
+        "filename": "kernel/trace/trace_events.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1783,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-10-17T05:06:46Z",
+      "side": 1,
+      "message": "Can\u0027t we do the same thing what `ns_get_name()` does?\n\n`snprintf(buf, sizeof(buf), \"pid:%lu\", filtered_ns-\u003ens.inum);`",
+      "revId": "93d73d8c5cd9b8bbded7bb8e5a4149c2ca09f069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

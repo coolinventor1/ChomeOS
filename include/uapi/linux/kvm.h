@@ -1115,6 +1115,7 @@ struct kvm_ppc_resize_hpt {
 #define KVM_CAP_GET_CUR_CPUFREQ 512
 #define KVM_CAP_UTIL_HINT 513
 #define KVM_CAP_GET_CPUFREQ_TBL 514
+#define KVM_CAP_VCPU_SCHED	600
 
 #ifdef KVM_CAP_IRQ_ROUTING
 
@@ -2009,5 +2010,9 @@ struct kvm_stats_desc {
 };
 
 #define KVM_GET_STATS_FD  _IO(KVMIO,  0xce)
+
+/* Available with KVM_CAP_X86_VCPU_SCHED */
+#define KVM_GUEST_SET_VCPU_SCHED	_IOW(KVMIO, 0xe0, int)
+#define KVM_GUEST_GET_VCPU_SCHED	_IOR(KVMIO, 0xe1, int)
 
 #endif /* __LINUX_KVM_H */

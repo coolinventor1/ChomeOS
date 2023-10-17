@@ -98,6 +98,42 @@ EXPORT_SYMBOL_GPL(halt_poll_ns_shrink);
 #ifdef CONFIG_KVM_VCPU_BOOST_HOST
 __read_mostly DEFINE_STATIC_KEY_FALSE(kvm_vcpu_sched);
 EXPORT_SYMBOL_GPL(kvm_vcpu_sched);
+
+static int set_kvm_vcpu_sched(const char *val, const struct kernel_param *cp)
+{
+	struct kvm *kvm;
+	char *s = strstrip((char *)val);
+	bool old_val = static_key_enabled(&kvm_vcpu_sched);
+
+	if (!strcmp(s, "0") && old_val)
+		static_branch_disable(&kvm_vcpu_sched);
+	else if (!strcmp(s, "1") && !old_val)
+		static_branch_enable(&kvm_vcpu_sched);
+	else
+		return -EINVAL;
+
+	if (old_val != static_key_enabled(&kvm_vcpu_sched)) {
+		mutex_lock(&kvm_lock);
+		list_for_each_entry(kvm, &vm_list, vm_list)
+			kvm_set_vm_sched_enabled(kvm, !old_val);
+		mutex_unlock(&kvm_lock);
+	}
+
+	return 0;
+}
+
+static int get_kvm_vcpu_sched(char *buf, const struct kernel_param *cp)
+{
+	return sprintf(buf, "%s\n",
+			static_key_enabled(&kvm_vcpu_sched) ? "1" : "0");
+}
+
+static const struct kernel_param_ops kvm_vcpu_sched_ops = {
+	.set = set_kvm_vcpu_sched,
+	.get = get_kvm_vcpu_sched
+};
+
+module_param_cb(kvm_vcpu_sched, &kvm_vcpu_sched_ops, NULL, 0644);
 #endif
 
 /*
@@ -4076,6 +4112,9 @@ static long kvm_vm_ioctl_check_extension_generic(struct kvm *kvm, long arg)
 	case KVM_CAP_CHECK_EXTENSION_VM:
 	case KVM_CAP_ENABLE_CAP_VM:
 	case KVM_CAP_HALT_POLL:
+#ifdef CONFIG_KVM_VCPU_BOOST_HOST
+	case KVM_CAP_VCPU_SCHED:
+#endif
 		return 1;
 #ifdef CONFIG_KVM_MMIO
 	case KVM_CAP_COALESCED_MMIO:
@@ -4317,6 +4356,20 @@ static long kvm_vm_ioctl(struct file *filp,
 	case KVM_CHECK_EXTENSION:
 		r = kvm_vm_ioctl_check_extension_generic(kvm, arg);
 		break;
+#ifdef CONFIG_KVM_VCPU_BOOST_HOST
+	case KVM_GUEST_SET_VCPU_SCHED: {
+		r = -EINVAL;
+		if (arg == 0 || arg == 1) {
+			kvm_set_vm_sched_enabled(kvm, arg);
+			r = 0;
+		}
+		break;
+	}
+	case KVM_GUEST_GET_VCPU_SCHED: {
+		r = kvm->vcpu_sched_enabled;
+		break;
+	}
+#endif
 	default:
 		r = kvm_arch_vm_ioctl(filp, ioctl, arg);
 	}

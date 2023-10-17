@@ -9902,22 +9902,42 @@ static void kvm_adjust_suspend_time(struct kvm_vcpu *vcpu)
 #endif
 
 #ifdef CONFIG_PARAVIRT_SCHED_KVM
+static inline bool __vcpu_needs_boost(union guest_schedinfo schedinfo)
+{
+	/*
+	 * vcpu needs a boost if
+	 * - A lazy boost request active, or
+	 * - Preemption disabled in this vcpu.
+	 */
+	return (schedinfo.boost_req == VCPU_REQ_BOOST) || schedinfo.preempt_disabled;
+}
+
+static inline bool __vcpu_needs_unboost(union guest_schedinfo schedinfo)
+{
+	/*
+	 * vcpu needs an unboost if
+	 * - Lazy boost request is not active, and
+	 * - Preemption enabled in guest.
+	 */
+	return (schedinfo.boost_req != VCPU_REQ_BOOST) && !schedinfo.preempt_disabled;
+}
+
 static inline void kvm_vcpu_do_pv_sched(struct kvm_vcpu *vcpu)
 {
-	u64 boost_req;
+	union guest_schedinfo schedinfo;
 
 	if (!kvm_vcpu_sched_enabled(vcpu))
 		return;
 
 	if (kvm_read_guest_offset_cached(vcpu->kvm, &vcpu->arch.pv_sched.data,
-		&boost_req, offsetof(struct pv_sched_data, boost_request), sizeof(u64)))
+		&schedinfo, offsetof(struct pv_sched_data, schedinfo), sizeof(schedinfo)))
 		return;
 
 	if (kvm_arch_vcpu_boosted(&vcpu->arch)) {
-		if (boost_req != VCPU_REQ_BOOST)
+		if (__vcpu_needs_unboost(schedinfo))
 			kvm_vcpu_set_sched(vcpu, false);
 	} else {
-		if (boost_req == VCPU_REQ_BOOST)
+		if (__vcpu_needs_boost(schedinfo))
 			kvm_vcpu_set_sched(vcpu, true);
 	}
 }

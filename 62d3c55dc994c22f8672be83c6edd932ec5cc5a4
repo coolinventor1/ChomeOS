@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c12cf44_cbc1c967",
+        "filename": "mm/madvise.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-10-18T09:21:42Z",
+      "side": 1,
+      "message": "One example of difference: we didn\u0027t check `type !\u003d RECLAIM_SHMEM` here.",
+      "range": {
+        "startLine": 365,
+        "startChar": 2,
+        "endLine": 367,
+        "endChar": 20
+      },
+      "revId": "62d3c55dc994c22f8672be83c6edd932ec5cc5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f356e95a_43131c19",
+        "filename": "mm/madvise.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-10-18T09:21:42Z",
+      "side": 1,
+      "message": "We only count limit if `pageout`.  (I guess this is intended.)\n\nThe behavior is the same as current code: limit on *reclaim* but not on *deactivate*.",
+      "range": {
+        "startLine": 495,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 25
+      },
+      "revId": "62d3c55dc994c22f8672be83c6edd932ec5cc5a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

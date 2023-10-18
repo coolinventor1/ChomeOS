@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3b0a01_7adf9ac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555778
+      },
+      "writtenOn": "2023-10-18T08:45:38Z",
+      "side": 1,
+      "message": "Verified on craaskana",
+      "revId": "a5fb531caa6c3b773d3d1f0b92a573f01dabd783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

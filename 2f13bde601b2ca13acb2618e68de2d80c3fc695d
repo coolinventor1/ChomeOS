@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "137e5841_a2615aa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2023-10-18T18:19:00Z",
+      "side": 1,
+      "message": "We have reverted the patch set that melded the iwl7000 change into this upstream change. This resolves Guenter\u0027s feedback.\n\nRegarding Sean Paul bot,\n\n```\nfec3ebb5ed299 wifi: cfg80211: fix receiving mesh packets without RFC1042 header\n899c2c11810cf wifi: mac80211: fix flow dissection for forwarded packets\n8f0149a8ac59c wifi: mac80211: fix mesh forwarding\ne26c0946a5c1a wifi: mac80211: fix receiving mesh packets in forwarding\u003d0 networks\n4d78e032fee5d wifi: mac80211: drop bogus static keywords in A-MSDU rx\nf355f70145744 wifi: mac80211: fix mesh path discovery based on unicast packets\n```\nWe have created changes to land these in crrev.com/c/4939911, crrev.com/c/4933036, crrev.com/c/4933035, crrev.com/c/4933034, crrev.com/c/4933032, crrev.com/c/4933031",
+      "revId": "2f13bde601b2ca13acb2618e68de2d80c3fc695d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

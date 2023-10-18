@@ -89,6 +89,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75e34aa8_80440b05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531657
+      },
+      "writtenOn": "2023-10-18T17:00:27Z",
+      "side": 1,
+      "message": "Correct, SoCWatch Driver is good to upstream. It\u0027s actually already unstreamed as part of intel-next kernel as well",
+      "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a526a4fe_2319c403",
         "filename": "drivers/platform/x86/intel/Kconfig",
         "patchSetId": 6
@@ -188,6 +205,24 @@
       "writtenOn": "2023-10-03T15:01:45Z",
       "side": 1,
       "message": "Just making 100% sure - Intel have given their approval to publish and upstream these sources under this dual license, right?",
+      "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f46658df_aed8ee0d",
+        "filename": "drivers/platform/x86/intel/socwatch/sw_driver.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1531657
+      },
+      "writtenOn": "2023-10-18T17:00:27Z",
+      "side": 1,
+      "message": "Correct, SoCWatch Driver is good to upstream. It\u0027s actually already unstreamed as part of intel-next kernel as well.",
+      "parentUuid": "490c9ad0_31a8dbc8",
       "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de343d76_1e63d56e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 137
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-10-18T12:03:38Z",
+      "side": 1,
+      "message": "rebase ToT onto 70abc4124b CHROMIUM: mm: allow for non-zram disk-based swap",
+      "revId": "544e5410c96a98f568b9e9c9195bc6bc8bb4513a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

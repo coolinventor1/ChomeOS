@@ -16,6 +16,24 @@
       "message": "Actually I don\u0027t think we need to maintain v4.19 kernel for Oak at this moment.",
       "revId": "4f07af967a06f58dc788f1e687aa05f9eec96b92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca86cfd_d2c6c628",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-10-18T05:24:40Z",
+      "side": 1,
+      "message": "but if you need to backport to M114, wouldn\u0027t you need to merge at ToT first?",
+      "parentUuid": "b88467ea_5f0fd8ab",
+      "revId": "4f07af967a06f58dc788f1e687aa05f9eec96b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

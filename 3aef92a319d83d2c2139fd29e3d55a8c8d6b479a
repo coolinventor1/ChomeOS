@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae74887b_659087ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2023-10-18T22:11:02Z",
+      "side": 1,
+      "message": "Is this reverted because the upstream version is part of this forklift now?",
+      "revId": "3aef92a319d83d2c2139fd29e3d55a8c8d6b479a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e4507c_c53eea19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2023-10-18T18:23:58Z",
+      "side": 1,
+      "message": "LGTM\n\n```\na16fc38315f2c wifi: mac80211: fix potential null pointer dereference\n3caf31e7b18a9 wifi: mac80211: add documentation for amsdu_mesh_control\n```\n\nWe have patches to address this in crrev.com/c/4933033 and crrev.com/c/4933025",
+      "revId": "1e917748d170e7adf1da1826892b64fe2c53c388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

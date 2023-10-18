@@ -34,6 +34,24 @@
       "parentUuid": "b1732b22_82ecc2bf",
       "revId": "40fb82b69826ae5856f6f850d4e13e6d0c2d27be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf119adc_0234f56b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2023-10-18T00:23:52Z",
+      "side": 1,
+      "message": "Tried porting the fix but there are a lot of dependencies (probably 20+). Given that this landed after v6.3 (and probably won\u0027t conflict with the rest of this chain), let\u0027s table this for now and revisit it later in favor of getting this landed ASAP.",
+      "parentUuid": "a6d36291_e0299aca",
+      "revId": "40fb82b69826ae5856f6f850d4e13e6d0c2d27be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

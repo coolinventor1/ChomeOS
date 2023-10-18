@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b88467ea_5f0fd8ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-10-18T05:17:06Z",
+      "side": 1,
+      "message": "Actually I don\u0027t think we need to maintain v4.19 kernel for Oak at this moment.",
+      "revId": "4f07af967a06f58dc788f1e687aa05f9eec96b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -55,7 +55,7 @@ struct cam_cpas_query_cap {
 	uint32_t                 reserved;
 	struct cam_hw_version    camera_version;
 	struct cam_hw_version    cpas_version;
-};
+} __packed;
 
 /**
  * struct cam_axi_per_path_bw_vote - Per path bandwidth vote information
@@ -80,6 +80,6 @@ struct cam_axi_per_path_bw_vote {
 	uint64_t                      mnoc_ib_bw;
 	uint64_t                      ddr_ab_bw;
 	uint64_t                      ddr_ib_bw;
-};
+} __packed;
 
 #endif /* __UAPI_CAM_CPAS_H__ */

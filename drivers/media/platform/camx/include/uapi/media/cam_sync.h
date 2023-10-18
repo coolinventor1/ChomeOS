@@ -41,7 +41,7 @@
 struct cam_sync_ev_header {
 	int32_t sync_obj;
 	int32_t status;
-};
+} __packed;
 
 /**
  * struct cam_sync_info - Sync object creation information
@@ -52,7 +52,7 @@ struct cam_sync_ev_header {
 struct cam_sync_info {
 	char name[64];
 	int32_t sync_obj;
-};
+} __packed;
 
 /**
  * struct cam_sync_signal - Sync object signaling struct
@@ -63,7 +63,7 @@ struct cam_sync_info {
 struct cam_sync_signal {
 	int32_t sync_obj;
 	uint32_t sync_state;
-};
+} __packed;
 
 /**
  * struct cam_sync_merge - Merge information for sync objects
@@ -76,7 +76,7 @@ struct cam_sync_merge {
 	__u64 sync_objs;
 	uint32_t num_objs;
 	int32_t merged;
-};
+} __packed;
 
 /**
  * struct cam_sync_userpayload_info - Payload info from user space
@@ -89,7 +89,7 @@ struct cam_sync_userpayload_info {
 	int32_t sync_obj;
 	uint32_t reserved;
 	__u64 payload[CAM_SYNC_USER_PAYLOAD_SIZE];
-};
+} __packed;
 
 /**
  * struct cam_sync_wait - Sync object wait information
@@ -102,7 +102,7 @@ struct cam_sync_wait {
 	int32_t sync_obj;
 	uint32_t reserved;
 	uint64_t timeout_ms;
-};
+} __packed;
 
 /**
  * struct cam_private_ioctl_arg - Sync driver ioctl argument
@@ -119,7 +119,7 @@ struct cam_private_ioctl_arg {
 	__u32 result;
 	__u32 reserved;
 	__u64 ioctl_ptr;
-};
+} __packed;
 
 #define CAM_PRIVATE_IOCTL_CMD \
 	_IOWR('V', BASE_VIDIOC_PRIVATE, struct cam_private_ioctl_arg)

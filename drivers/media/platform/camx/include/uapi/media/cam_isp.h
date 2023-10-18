@@ -115,7 +115,7 @@ struct cam_isp_dev_cap_info {
 	uint32_t              hw_type;
 	uint32_t              reserved;
 	struct cam_hw_version hw_version;
-};
+} __packed;
 
 /**
  * struct cam_isp_query_cap_cmd - ISP query device capability payload
@@ -133,7 +133,7 @@ struct cam_isp_query_cap_cmd {
 	int32_t                       num_dev;
 	uint32_t                      reserved;
 	struct cam_isp_dev_cap_info   dev_caps[CAM_ISP_HW_MAX];
-};
+} __packed;
 
 /* Acquire Device */
 /**
@@ -160,7 +160,7 @@ struct cam_isp_out_port_info {
 	uint32_t                split_point;
 	uint32_t                secure_mode;
 	uint32_t                reserved;
-};
+} __packed;
 
 /**
  * struct cam_isp_in_port_info - An input port resource info
@@ -222,7 +222,7 @@ struct cam_isp_in_port_info {
 	uint32_t                        reserved;
 	uint32_t                        num_out_res;
 	struct cam_isp_out_port_info    data[1];
-};
+} __packed;
 
 /**
  * struct cam_isp_resource - A resource bundle
@@ -241,7 +241,7 @@ struct cam_isp_resource {
 	uint32_t                       handle_type;
 	uint32_t                       reserved;
 	uint64_t                       res_hdl;
-};
+} __packed;
 
 /**
  * struct cam_isp_port_hfr_config - HFR configuration for this port
@@ -297,7 +297,7 @@ struct cam_isp_dual_split_params {
 	uint32_t                       right_padding;
 	uint32_t                       left_padding;
 	uint32_t                       reserved;
-};
+} __packed;
 
 /**
  * struct cam_isp_dual_stripe_config - stripe config per bus client
@@ -317,7 +317,7 @@ struct cam_isp_dual_stripe_config {
 	uint32_t                       width;
 	uint32_t                       tileconfig;
 	uint32_t                       port_id;
-};
+} __packed;
 
 /**
  * struct cam_isp_dual_config - dual isp configuration
@@ -520,7 +520,7 @@ struct cam_isp_acquire_hw_info {
 	uint32_t                input_info_size;
 	uint32_t                input_info_offset;
 	uint64_t                data;
-};
+} __packed;
 
 /**
  * struct cam_fps_config - FPS blob support

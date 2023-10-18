@@ -52,7 +52,7 @@ struct cam_jpeg_dev_ver {
 	uint32_t size;
 	uint32_t dev_type;
 	struct cam_hw_version hw_ver;
-};
+} __packed;
 
 /**
  * struct cam_jpeg_query_cap_cmd - JPEG query device capability payload
@@ -70,7 +70,7 @@ struct cam_jpeg_query_cap_cmd {
 	uint32_t num_enc;
 	uint32_t num_dma;
 	struct cam_jpeg_dev_ver dev_ver[CAM_JPEG_DEV_TYPE_MAX];
-};
+} __packed;
 
 /**
  * struct cam_jpeg_res_info - JPEG output resource info
@@ -85,7 +85,7 @@ struct cam_jpeg_res_info {
 	uint32_t width;
 	uint32_t height;
 	uint32_t fps;
-};
+} __packed;
 
 /**
  * struct cam_jpeg_acquire_dev_info - An JPEG device info
@@ -100,7 +100,7 @@ struct cam_jpeg_acquire_dev_info {
 	uint32_t reserved;
 	struct cam_jpeg_res_info in_res;
 	struct cam_jpeg_res_info out_res;
-};
+} __packed;
 
 /**
  * struct cam_jpeg_config_inout_param_info - JPEG Config time
@@ -113,6 +113,6 @@ struct cam_jpeg_acquire_dev_info {
 struct cam_jpeg_config_inout_param_info {
 	int32_t clk_index;
 	int32_t output_size;
-};
+} __packed;
 
 #endif /* __UAPI_CAM_JPEG_H__ */

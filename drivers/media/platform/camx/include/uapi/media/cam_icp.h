@@ -88,7 +88,7 @@ struct cam_icp_clk_bw_request_v2 {
 	uint32_t                          reserved;
 	uint32_t                          num_paths;
 	struct cam_axi_per_path_bw_vote   axi_path[1];
-};
+} __packed;
 
 /**
  * struct cam_icp_clk_bw_request
@@ -105,7 +105,7 @@ struct cam_icp_clk_bw_request {
 	uint32_t rt_flag;
 	uint64_t uncompressed_bw;
 	uint64_t compressed_bw;
-};
+} __packed;
 
 /**
  * struct cam_icp_dev_ver - Device information for particular hw type
@@ -122,7 +122,7 @@ struct cam_icp_dev_ver {
 	uint32_t dev_type;
 	uint32_t reserved;
 	struct cam_hw_version hw_ver;
-};
+} __packed;
 
 /**
  * struct cam_icp_ver - ICP version info
@@ -140,7 +140,7 @@ struct cam_icp_ver {
 	uint32_t minor;
 	uint32_t revision;
 	uint32_t reserved;
-};
+} __packed;
 
 /**
  * struct cam_icp_query_cap_cmd - ICP query device capability payload
@@ -161,7 +161,7 @@ struct cam_icp_query_cap_cmd {
 	uint32_t num_ipe;
 	uint32_t num_bps;
 	struct cam_icp_dev_ver dev_ver[CAM_ICP_DEV_TYPE_MAX];
-};
+} __packed;
 
 /**
  * struct cam_icp_res_info - ICP output resource info
@@ -176,7 +176,7 @@ struct cam_icp_res_info {
 	uint32_t width;
 	uint32_t height;
 	uint32_t fps;
-};
+} __packed;
 
 /**
  * struct cam_icp_acquire_dev_info - An ICP device info

@@ -81,7 +81,7 @@ struct cam_control {
 	uint32_t        handle_type;
 	uint32_t        reserved;
 	uint64_t        handle;
-};
+} __packed;
 
 /* camera IOCTL */
 #define VIDIOC_CAM_CONTROL \
@@ -100,7 +100,7 @@ struct cam_hw_version {
 	uint32_t minor;
 	uint32_t incr;
 	uint32_t reserved;
-};
+} __packed;
 
 /**
  * struct cam_iommu_handle - Structure for IOMMU handles of camera hw devices
@@ -112,7 +112,7 @@ struct cam_hw_version {
 struct cam_iommu_handle {
 	int32_t non_secure;
 	int32_t secure;
-};
+} __packed;
 
 /* camera secure mode */
 #define CAM_SECURE_MODE_NON_SECURE             0
@@ -243,7 +243,7 @@ struct cam_plane_cfg {
 	uint32_t                tile_config;
 	uint32_t                h_init;
 	uint32_t                v_init;
-};
+} __packed;
 
 /**
  * struct cam_ubwc_plane_cfg_v1 - UBWC Plane configuration info
@@ -271,7 +271,7 @@ struct cam_ubwc_plane_cfg_v1 {
 	uint32_t                tile_config;
 	uint32_t                h_init;
 	uint32_t                v_init;
-};
+} __packed;
 
 /**
  * struct cam_cmd_buf_desc - Command buffer descriptor
@@ -292,7 +292,7 @@ struct cam_cmd_buf_desc {
 	uint32_t                length;
 	uint32_t                type;
 	uint32_t                meta_data;
-};
+} __packed;
 
 /**
  * struct cam_buf_io_cfg - Buffer io configuration for buffers
@@ -348,7 +348,7 @@ struct cam_buf_io_cfg {
 	uint32_t                        framedrop_period;
 	uint32_t                        flag;
 	uint32_t                        padding;
-};
+} __packed;
 
 /**
  * struct cam_packet_header - Camera packet header
@@ -366,7 +366,7 @@ struct cam_packet_header {
 	uint64_t                request_id;
 	uint32_t                flags;
 	uint32_t                padding;
-};
+} __packed;
 
 /**
  * struct cam_patch_desc - Patch structure
@@ -382,7 +382,7 @@ struct cam_patch_desc {
 	uint32_t                dst_offset;
 	int32_t                 src_buf_hdl;
 	uint32_t                src_offset;
-};
+} __packed;
 
 /**
  * struct cam_packet - Camera packet structure
@@ -413,7 +413,7 @@ struct cam_packet {
 	uint32_t                        kmd_cmd_buf_offset;
 	uint64_t                        payload[1];
 
-};
+} __packed;
 
 /**
  * struct cam_release_dev_cmd - Control payload for release devices
@@ -424,7 +424,7 @@ struct cam_packet {
 struct cam_release_dev_cmd {
 	int32_t                 session_handle;
 	int32_t                 dev_handle;
-};
+} __packed;
 
 /**
  * struct cam_start_stop_dev_cmd - Control payload for start/stop device
@@ -436,7 +436,7 @@ struct cam_release_dev_cmd {
 struct cam_start_stop_dev_cmd {
 	int32_t                 session_handle;
 	int32_t                 dev_handle;
-};
+} __packed;
 
 /**
  * struct cam_config_dev_cmd - Command payload for configure device
@@ -453,7 +453,7 @@ struct cam_config_dev_cmd {
 	int32_t                 dev_handle;
 	uint64_t                offset;
 	uint64_t                packet_handle;
-};
+} __packed;
 
 /**
  * struct cam_query_cap_cmd - Payload for query device capability
@@ -467,7 +467,7 @@ struct cam_query_cap_cmd {
 	uint32_t        size;
 	uint32_t        handle_type;
 	uint64_t        caps_handle;
-};
+} __packed;
 
 /**
  * struct cam_acquire_dev_cmd - Control payload for acquire devices
@@ -488,7 +488,7 @@ struct cam_acquire_dev_cmd {
 	uint32_t        handle_type;
 	uint32_t        num_resources;
 	uint64_t        resource_hdl;
-};
+} __packed;
 
 /*
  * In old version, while acquiring device the num_resources in
@@ -533,7 +533,7 @@ struct cam_acquire_hw_cmd_v1 {
 	uint32_t        handle_type;
 	uint32_t        data_size;
 	uint64_t        resource_hdl;
-};
+} __packed;
 
 #define CAM_RELEASE_HW_STRUCT_VERSION_1           1
 
@@ -555,7 +555,7 @@ struct cam_release_hw_cmd_v1 {
 	uint32_t                reserved;
 	int32_t                 session_handle;
 	int32_t                 dev_handle;
-};
+} __packed;
 
 /**
  * struct cam_flush_dev_cmd - Control payload for flush devices
@@ -577,7 +577,7 @@ struct cam_flush_dev_cmd {
 	uint32_t       flush_type;
 	uint32_t       reserved;
 	int64_t        req_id;
-};
+} __packed;
 
 /**
  * struct cam_ubwc_config - UBWC Configuration Payload
@@ -595,7 +595,7 @@ struct cam_ubwc_config {
 	uint32_t   num_ports;
 	struct cam_ubwc_plane_cfg_v1
 		   ubwc_plane_cfg[1][CAM_PACKET_MAX_PLANES - 1];
-};
+} __packed;
 
 /**
  * struct cam_cmd_mem_region_info -
@@ -611,7 +611,7 @@ struct cam_cmd_mem_region_info {
 	uint32_t  offset;
 	uint32_t  size;
 	uint32_t  flags;
-};
+} __packed;
 
 /**
  * struct cam_cmd_mem_regions -
@@ -626,7 +626,7 @@ struct cam_cmd_mem_regions {
 	uint32_t version;
 	uint32_t num_regions;
 	struct cam_cmd_mem_region_info map_info_array[1];
-};
+} __packed;
 
 /**
  * struct cam_dump_req_cmd -
@@ -650,7 +650,6 @@ struct cam_dump_req_cmd {
 	uint32_t       buf_handle;
 	int32_t        offset;
 	uint32_t       reserved;
-};
-
+} __packed;
 
 #endif /* __UAPI_CAM_DEFS_H__ */

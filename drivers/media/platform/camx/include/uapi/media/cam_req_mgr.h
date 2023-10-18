@@ -96,7 +96,7 @@ struct cam_req_mgr_event_data {
 	int64_t   req_id;
 	uint64_t  tv_sec;
 	uint64_t  tv_usec;
-};
+} __packed;
 
 /**
  * struct cam_req_mgr_session_info
@@ -107,7 +107,7 @@ struct cam_req_mgr_event_data {
 struct cam_req_mgr_session_info {
 	int32_t session_hdl;
 	int32_t reserved;
-};
+} __packed;
 
 /**
  * struct cam_req_mgr_link_info
@@ -122,14 +122,14 @@ struct cam_req_mgr_link_info {
 	uint32_t num_devices;
 	int32_t dev_hdls[CAM_REQ_MGR_MAX_HANDLES];
 	int32_t link_hdl;
-};
+} __packed;
 
 struct cam_req_mgr_link_info_v2 {
 	int32_t session_hdl;
 	uint32_t num_devices;
 	int32_t dev_hdls[CAM_REQ_MGR_MAX_HANDLES_V2];
 	int32_t link_hdl;
-};
+} __packed;
 
 struct cam_req_mgr_ver_info {
 	uint32_t version;
@@ -137,7 +137,7 @@ struct cam_req_mgr_ver_info {
 		struct cam_req_mgr_link_info link_info_v1;
 		struct cam_req_mgr_link_info_v2 link_info_v2;
 	} u;
-};
+} __packed;
 /**
  * struct cam_req_mgr_unlink_info
  * @session_hdl: input param - session handle
@@ -147,7 +147,7 @@ struct cam_req_mgr_ver_info {
 struct cam_req_mgr_unlink_info {
 	int32_t session_hdl;
 	int32_t link_hdl;
-};
+} __packed;
 
 /**
  * struct cam_req_mgr_flush_info
@@ -170,7 +170,7 @@ struct cam_req_mgr_flush_info {
 	uint32_t flush_type;
 	uint32_t reserved;
 	int64_t req_id;
-};
+} __packed;
 
 /** struct cam_req_mgr_sched_info
  * @session_hdl: Input param - Identifier for CSL session
@@ -187,7 +187,7 @@ struct cam_req_mgr_sched_request {
 	int32_t bubble_enable;
 	int32_t sync_mode;
 	int64_t req_id;
-};
+} __packed;
 
 /**
  * struct cam_req_mgr_sync_mode
@@ -211,7 +211,7 @@ struct cam_req_mgr_sync_mode {
 	int32_t link_hdls[MAX_LINKS_PER_SESSION];
 	int32_t master_link_hdl;
 	int32_t reserved;
-};
+} __packed;
 
 /**
  * struct cam_req_mgr_link_control
@@ -229,7 +229,7 @@ struct cam_req_mgr_link_control {
 	int32_t num_links;
 	int32_t reserved;
 	int32_t link_hdls[MAX_LINKS_PER_SESSION];
-};
+} __packed;
 
 /**
  * cam_req_mgr specific opcode ids
@@ -314,7 +314,7 @@ struct cam_mem_alloc_out_params {
 	uint32_t buf_handle;
 	int32_t fd;
 	uint64_t vaddr;
-};
+} __packed;
 
 /**
  * struct cam_mem_map_out_params
@@ -326,7 +326,7 @@ struct cam_mem_map_out_params {
 	uint32_t buf_handle;
 	uint32_t reserved;
 	uint64_t vaddr;
-};
+} __packed;
 
 /**
  * struct cam_mem_mgr_alloc_cmd
@@ -345,7 +345,7 @@ struct cam_mem_mgr_alloc_cmd {
 	uint32_t num_hdl;
 	uint32_t flags;
 	struct cam_mem_alloc_out_params out;
-};
+} __packed;
 
 /**
  * struct cam_mem_mgr_map_cmd
@@ -365,7 +365,7 @@ struct cam_mem_mgr_map_cmd {
 	int32_t fd;
 	uint32_t reserved;
 	struct cam_mem_map_out_params out;
-};
+} __packed;
 
 /**
  * struct cam_mem_mgr_map_cmd
@@ -376,7 +376,7 @@ struct cam_mem_mgr_map_cmd {
 struct cam_mem_mgr_release_cmd {
 	int32_t buf_handle;
 	uint32_t reserved;
-};
+} __packed;
 
 /**
  * struct cam_mem_mgr_map_cmd
@@ -387,7 +387,7 @@ struct cam_mem_mgr_release_cmd {
 struct cam_mem_cache_ops_cmd {
 	int32_t buf_handle;
 	uint32_t mem_cache_ops;
-};
+} __packed;
 
 /**
  * Request Manager : error message type
@@ -418,7 +418,7 @@ struct cam_req_mgr_error_msg {
 	int32_t device_hdl;
 	int32_t link_hdl;
 	uint64_t resource_size;
-};
+} __packed;
 
 /**
  * struct cam_req_mgr_frame_msg
@@ -434,7 +434,7 @@ struct cam_req_mgr_frame_msg {
 	uint64_t timestamp;
 	int32_t  link_hdl;
 	uint32_t sof_status;
-};
+} __packed;
 
 /**
  * struct cam_req_mgr_message
@@ -449,5 +449,5 @@ struct cam_req_mgr_message {
 		struct cam_req_mgr_error_msg err_msg;
 		struct cam_req_mgr_frame_msg frame_msg;
 	} u;
-};
+} __packed;
 #endif /* __UAPI_LINUX_CAM_REQ_MGR_H */

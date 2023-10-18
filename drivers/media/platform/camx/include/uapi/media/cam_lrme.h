@@ -26,7 +26,7 @@ struct cam_lrme_hw_version {
 	uint32_t gen;
 	uint32_t rev;
 	uint32_t step;
-};
+} __packed;
 
 struct cam_lrme_dev_cap {
 	struct cam_lrme_hw_version clc_hw_version;
@@ -34,7 +34,7 @@ struct cam_lrme_dev_cap {
 	struct cam_lrme_hw_version bus_wr_hw_version;
 	struct cam_lrme_hw_version top_hw_version;
 	struct cam_lrme_hw_version top_titan_version;
-};
+} __packed;
 
 /**
  * struct cam_lrme_query_cap_cmd - LRME query device capability payload
@@ -50,17 +50,17 @@ struct cam_lrme_query_cap_cmd {
 	struct cam_iommu_handle cdm_iommu;
 	uint32_t num_devices;
 	struct cam_lrme_dev_cap dev_caps[CAM_LRME_DEV_MAX];
-};
+} __packed;
 
 struct cam_lrme_soc_info {
 	uint64_t clock_rate;
 	uint64_t bandwidth;
 	uint64_t reserved[4];
-};
+} __packed;
 
 struct cam_lrme_acquire_args {
 	struct cam_lrme_soc_info lrme_soc_info;
-};
+} __packed;
 
 #endif /* __UAPI_CAM_LRME_H__ */
 

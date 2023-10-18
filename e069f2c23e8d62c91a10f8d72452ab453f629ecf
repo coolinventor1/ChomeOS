@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de37d2be_fb2f7cd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2023-10-18T23:40:02Z",
+      "side": 1,
+      "message": "Drive-by:\n- Fix typos.\n- Separate this CL into several, one per upstream commit, and\ntag each backport with FROMGIT:, UPSTREAM: or FROMLIST: as \nper [1].\n\n\n[1] https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#commit-messages-summary-lines-chromium_upstream_fromlist_backport",
+      "revId": "e069f2c23e8d62c91a10f8d72452ab453f629ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

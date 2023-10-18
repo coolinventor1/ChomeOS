@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "561b608f_6139f0c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-10-18T19:41:26Z",
+      "side": 1,
+      "message": "I received a response from Kestutis:\n\nHello Sven, I synced with SoCWatch team. It sounds like they\u0027re not willing to upstream to Linus Torvald\u0027s tree... This stems from multiple past attempts to do so which ran into lots of pushback from the Linux maintainers requesting functionality changes within the driver. This type of overhead was to much and not realistic so the effort was dropped.\n\nI\u0027m also pulling in SoCWatch members to participate in the code review for upstream to CPFE. They\u0027re fine with any styling adjustments required (Please share with me the full requirements so I can pass to them), however they made it clear they wouldn\u0027t be able to support major functionality changes within the driver for the same reason as why it\u0027s not being upstreamed to Linux Torvald\u0027s tree.",
+      "parentUuid": "28a72582_9b6c4590",
+      "revId": "5a6ed8bf5a0a263d38883ff83211ddbe2935067d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebac1b1d_453b2e93",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6

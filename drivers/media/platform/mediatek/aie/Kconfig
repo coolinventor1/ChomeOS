@@ -1,0 +1,61 @@
+config VIDEO_MTK_AIE
+	tristate "Mediatek AI engine function"
+	select V4L2_MEM2MEM_DEV
+	select VIDEOBUF2_DMA_CONTIG
+	select MEDIA_CONTROLLER_REQUEST_API
+	help
+		Support the AI engine (AIE) feature
+
+		AIE driver is a V4L2 memory-to-memory device driver which
+		provides hardware accelerated face detection function,
+		it can detect different sizes of faces in a raw image.
+
+choice
+	prompt "MTK AIE operation mode"
+	depends on VIDEO_MTK_AIE
+	default VIDEO_MTK_AIE_RESULT_IN_KERNEL
+	help
+		This option determines the operation mode for the MediaTek (MTK) AIE driver.
+		You can choose between kernel mode and user mode according to your specific needs.
+
+config VIDEO_MTK_AIE_RESULT_IN_KERNEL
+	bool "Result is in kernel mode"
+	default y
+	help
+		When this option is enabled, the MediaTek (MTK) AIE driver operates in
+		kernel mode, which is the default and recommended mode.
+
+		In kernel mode, the AIE driver's results are processed directly within
+		the kernel space. This method provides a tight integration with kernel
+		subsystems, and potentially enhances performance and reliability.
+
+		The result values are stored in a kernel space array which is not
+		directly accessible from user space, but through system calls or other
+		kernel interfaces.
+
+		Disabling this option might compromise the performance and stability
+		of the AIE driver, as the driver results would require extra
+		communication between user space and kernel space.
+
+		Unless you have specific needs for operating the driver in user mode,
+		for example: unit test (UT), this option should remain enabled.
+
+config VIDEO_MTK_AIE_RESULT_IN_USER
+	bool "Result is in user mode"
+	help
+		Enabling this will set the MediaTek (MTK) AIE driver to operate in
+		user mode.
+
+		In this mode, the AIE driver result values are stored in an array and
+		handled at user level. The result array provides an organized way of
+		storing multiple result values, and it's accessible to user-space programs
+		and processes.
+
+		Depending on the specific operation, each element in the result array could
+		represent different outcomes or statuses of the operation.
+
+		If not sure about the implications of operating in user mode and handling
+		result arrays at user level, it's recommended to leave this option disabled.
+
+endchoice
+

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f200ad5_2042417e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2023-10-18T22:05:15Z",
+      "side": 1,
+      "message": "Is it reverted now because this forklift brings in the required changes so we dont need the downstream disabling anymore?",
+      "revId": "ba61108dcd9a36c1bdab46608f5c6d9bdaa242cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "parentUuid": "b88467ea_5f0fd8ab",
       "revId": "4f07af967a06f58dc788f1e687aa05f9eec96b92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "269b173d_292adb13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-10-18T09:26:40Z",
+      "side": 1,
+      "message": "Ah, makes sense, and we still have `(elm|hana)-kernelnext` builders that builds v4.19 kernel. I\u0027ll submit this after I verify this with the DRM tests.",
+      "parentUuid": "6ca86cfd_d2c6c628",
+      "revId": "4f07af967a06f58dc788f1e687aa05f9eec96b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

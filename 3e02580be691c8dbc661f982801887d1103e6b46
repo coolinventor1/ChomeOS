@@ -16,6 +16,24 @@
       "message": "we might want to update the changeID to link with kernel version in 5.15, if there is one already.",
       "revId": "3e02580be691c8dbc661f982801887d1103e6b46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13da46e3_9c5d765b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2023-10-19T21:01:58Z",
+      "side": 1,
+      "message": "updated at https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4956973/1",
+      "parentUuid": "66afa83c_14e2ca72",
+      "revId": "3e02580be691c8dbc661f982801887d1103e6b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

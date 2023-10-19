@@ -33,6 +33,23 @@
       "message": "I think this change is no longer needed, but I\u0027ll double-check since I can\u0027t find record of that conversation.",
       "revId": "ba61108dcd9a36c1bdab46608f5c6d9bdaa242cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd0fa54_0f34b0eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-10-19T02:24:36Z",
+      "side": 1,
+      "message": "We still need this, so dropping the change.",
+      "revId": "ba61108dcd9a36c1bdab46608f5c6d9bdaa242cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

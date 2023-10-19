@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76fef9c4_863ac158",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-10-19T23:50:49Z",
+      "side": 1,
+      "message": "and found another nit in a comment. don\u0027t worry about it unless you have to spin the upstream patch again.",
+      "revId": "4aeb739b49c90c9b0e316e9f3eafd2585b049f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f2470f7_c0db6853",
+        "filename": "drivers/net/usb/r8152.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-10-19T23:50:49Z",
+      "side": 1,
+      "message": "... reset or report ...",
+      "range": {
+        "startLine": 1236,
+        "startChar": 23,
+        "endLine": 1236,
+        "endChar": 35
+      },
+      "revId": "4aeb739b49c90c9b0e316e9f3eafd2585b049f8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

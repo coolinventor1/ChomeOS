@@ -33,6 +33,42 @@
       "message": "Can you please confirmed that it\u0027s \"Verified\"?",
       "revId": "321663d2b4f6974103d2ba0abfcd246cf57786eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c58d45_784e4954",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557433
+      },
+      "writtenOn": "2023-10-20T05:19:01Z",
+      "side": 1,
+      "message": "We test the CL on screebo project",
+      "parentUuid": "4b633752_2f3e76f3",
+      "revId": "321663d2b4f6974103d2ba0abfcd246cf57786eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29524070_09c23c34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557433
+      },
+      "writtenOn": "2023-10-20T05:19:01Z",
+      "side": 1,
+      "message": "Sure, we have validated the change, and the SI issue can be solved.",
+      "parentUuid": "c70dc3b8_4358ba82",
+      "revId": "321663d2b4f6974103d2ba0abfcd246cf57786eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

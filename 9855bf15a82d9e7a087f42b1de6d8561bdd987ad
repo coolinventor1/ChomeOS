@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6570530e_2330179e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2023-10-20T22:43:39Z",
+      "side": 1,
+      "message": "Line is too long.",
+      "revId": "9855bf15a82d9e7a087f42b1de6d8561bdd987ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a4ce6a_093c598b",
+        "filename": "drivers/hid/spi-hid/spi-hid-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2023-10-20T22:43:39Z",
+      "side": 1,
+      "message": "The work we are doing is reading data from the touch IC(TIC), so technically the IRQ has not been fully handled. This is exactly what a threaded irq handler was designed for.\n\nLet\u0027s refactor this into a threaded IRQ handler instead of using the work queue. The workqueue can be used to transfer the packets to hid but is probably not the best for handling hardware IRQ. \n\nLet\u0027s measure performance between the two approaches and see if get any advantages from workqueue.",
+      "revId": "9855bf15a82d9e7a087f42b1de6d8561bdd987ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

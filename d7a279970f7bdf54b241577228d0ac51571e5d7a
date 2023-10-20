@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9969f731_9498345c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2023-10-20T01:56:28Z",
+      "side": 1,
+      "message": "can\u0027t open file \"drivers/media/platform/mediatek/isp/Kconfig\"\n-------------\nwe fixed this build error, please checkout latest TOT:4518046, and triggle build again.\n\nThanks",
+      "revId": "d7a279970f7bdf54b241577228d0ac51571e5d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -33,6 +33,24 @@
       "message": "The work we are doing is reading data from the touch IC(TIC), so technically the IRQ has not been fully handled. This is exactly what a threaded irq handler was designed for.\n\nLet\u0027s refactor this into a threaded IRQ handler instead of using the work queue. The workqueue can be used to transfer the packets to hid but is probably not the best for handling hardware IRQ. \n\nLet\u0027s measure performance between the two approaches and see if get any advantages from workqueue.",
       "revId": "9855bf15a82d9e7a087f42b1de6d8561bdd987ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c21a9e0_84c10d6d",
+        "filename": "drivers/hid/spi-hid/spi-hid-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2023-10-20T23:58:20Z",
+      "side": 1,
+      "message": "Was looking at the code again and `spi_hid_dev_irq` is the threaded portion of a threaded irq handler - so now I want to understand the error we are seeing some more. Do we have logs?",
+      "parentUuid": "b9a4ce6a_093c598b",
+      "revId": "9855bf15a82d9e7a087f42b1de6d8561bdd987ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

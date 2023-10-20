@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09bd06b_5b0bacf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-10-20T17:09:23Z",
+      "side": 1,
+      "message": "I think it is better to squash this into the earlier patch that introduces the attributes. Or is there a reason for separation? Both are CHROMIUM patches as well.",
+      "revId": "f19324c6557fdbc4c49f4543c26959cfe53ef465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfbf8064_9b7be078",
+        "filename": "virt/kvm/kvm_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4360,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-10-20T17:09:23Z",
+      "side": 1,
+      "message": "Can we do s/VCPU_SCHED/VCPU_BOOST/ imo, so it better explains. And also s/vm_sched/vm_boost/ or something.",
+      "revId": "f19324c6557fdbc4c49f4543c26959cfe53ef465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

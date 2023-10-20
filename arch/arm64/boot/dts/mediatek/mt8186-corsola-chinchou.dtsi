@@ -186,6 +186,11 @@
 			drive-strength = <MTK_DRIVE_10mA>;
 		};
 	};
+		wifi_pins_pwrseq: wifipwrseq {
+		pins-wifi-enable {
+			pinmux = <PINMUX_GPIO51__FUNC_GPIO51>;
+		};
+	};
 };
 
 &sound {
@@ -205,4 +210,8 @@
 
 &usb_c1 {
 	status = "disabled";
+};
+
+&wifi_pwrseq {
+	reset-gpios = <&pio 51 1>;
 };

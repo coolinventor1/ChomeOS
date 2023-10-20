@@ -16,6 +16,24 @@
       "message": "Could you add a link to the CL that introduced the bug?\n\nThanks!",
       "revId": "1fedebfc1c81932af515ba7132b3b51e76bbb1c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1558e042_f9f2b9eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-10-20T01:39:02Z",
+      "side": 1,
+      "message": "There is no gerrit link to it.",
+      "parentUuid": "059a8aeb_258fbafa",
+      "revId": "1fedebfc1c81932af515ba7132b3b51e76bbb1c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

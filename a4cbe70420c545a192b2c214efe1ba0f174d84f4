@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54a0bfd8_50ec26fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2023-10-20T21:43:41Z",
+      "side": 1,
+      "message": "This is fine for ChromeOS but for upstream, I would suggest adding this info to the trace_ctx parameter. That is, have `tracing_gen_ctx()` and friends take the `trace_flags` and add a bit to `tracing_ctx` that states namespace is filtered.",
+      "revId": "a4cbe70420c545a192b2c214efe1ba0f174d84f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

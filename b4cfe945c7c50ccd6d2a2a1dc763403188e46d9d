@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e1bdc3_246836bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2023-10-21T05:26:59Z",
+      "side": 1,
+      "message": "Remove obsolete `CL:*6494833` to fix CQ failure.",
+      "revId": "b4cfe945c7c50ccd6d2a2a1dc763403188e46d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

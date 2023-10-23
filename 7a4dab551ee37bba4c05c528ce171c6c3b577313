@@ -16,6 +16,23 @@
       "message": "Hi Brian, can you help me to review this CL? Thankd!",
       "revId": "7a4dab551ee37bba4c05c528ce171c6c3b577313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7523de64_debdb6ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-10-23T22:13:23Z",
+      "side": 1,
+      "message": "for the future: it can be helpful to use the same Change-Id as your pre-existing CL:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4892303\n\nThen gerrit (via links like [1] or similar) can more easily link the \"same\" change across branches. For example:\n\nhttps://chromium-review.googlesource.com/q/Ieba3967241f226abe7c9e9f5497288fcb2c91f88\n\nAnyway, no need to change this now -- just FYI.\n\n[1] https://chromium-review.googlesource.com/q/Ib370e2f1571821df2e66b52d36c7589b154a6639",
+      "revId": "7a4dab551ee37bba4c05c528ce171c6c3b577313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

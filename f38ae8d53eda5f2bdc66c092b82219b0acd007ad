@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb03e32e_45763668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2023-10-23T22:13:16Z",
+      "side": 1,
+      "message": "I am afraid solely reverting this CL isn\u0027t enough because the subsequent CLs break with this reverting.",
+      "revId": "f38ae8d53eda5f2bdc66c092b82219b0acd007ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

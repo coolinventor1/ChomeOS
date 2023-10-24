@@ -127,6 +127,7 @@ struct mtk_imgsys_dev_buffer {
 	__u32 rotation;
 	__u32 hflip;
 	__u32 vflip;
+	__u32 resize_ratio;
 	__u32 dataofst;
 	struct list_head list;
 
@@ -178,12 +179,16 @@ struct mtk_imgsys_video_device {
 	struct media_pad vdev_pad;
 	struct v4l2_mbus_framefmt pad_fmt;
 	struct v4l2_ctrl_handler ctrl_handler;
+	struct v4l2_ctrl *resize_ratio_ctrl;
 	u32 flags;
 	const struct mtk_imgsys_video_device_desc *desc;
 	struct list_head buf_list;
 	struct v4l2_rect crop;
 	struct v4l2_rect compose;
 	int rotation;
+	bool vflip;
+	bool hflip;
+	int resize_ratio;
 	/* protect the in-device buffer list */
 	spinlock_t buf_list_lock;
 };

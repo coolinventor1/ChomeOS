@@ -1,0 +1,243 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df5632f2_11533618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-24T09:34:55Z",
+      "side": 1,
+      "message": "I haven\u0027t looked at most of the code, so I\u0027ll continue later.",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "062bd70c_d921d3fa",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-24T09:34:55Z",
+      "side": 1,
+      "message": "I suppose the compiler is smart enough to do the calculation in the comment, even if you define the value to be (4\\*12\\*1024)?",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "283776bc_a3df6d18",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-24T09:34:55Z",
+      "side": 1,
+      "message": "What\u0027s the rationale for defining these in non-capitals?\n\nAccording to Documentation/process/coding-style.rst, names of macros defining constants should be capitalized.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 28
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32749851_aef0f530",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-24T09:34:55Z",
+      "side": 1,
+      "message": "Where does this comment apply to? If this is to the block below, I\u0027d suggest adding an empty line above and not below.",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d6e39c_45d9a99b",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-24T09:34:55Z",
+      "side": 1,
+      "message": "Maybe instead of adding a comment, the macro name should have MSEC or something that make it clear? (e.g. MTK_FD_HW_TIMEOUT_IN_MSEC)",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "501055f3_ffb70a48",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-24T09:34:55Z",
+      "side": 1,
+      "message": "Why do we need to re-define to a different value? And why is it okay for the user-space and the kernel to see a different value for the same macro?",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 64
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60558175_8fd6b571",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-24T09:34:55Z",
+      "side": 1,
+      "message": "I\u0027m trying to understand what this comment means. Does it mean that the user-space would get a different type of data depending on the kernel internal configuration that is not a part of kernel config?",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65d410aa_a1160da4",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-24T09:34:55Z",
+      "side": 1,
+      "message": "Is this structure supposed to be available in the user-space too? I\u0027m wondering why `__u32` is used here.",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c6b9d0e_2ddd7183",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-24T09:34:55Z",
+      "side": 1,
+      "message": "I guess we don\u0027t need this ifdef?",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34576e46_a9967052",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-24T09:34:55Z",
+      "side": 1,
+      "message": "Why do we need two parentheses?",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94cca3a8_5c2df3e7",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-24T09:34:55Z",
+      "side": 1,
+      "message": "Just looking at the implementation of `mtk_aie_get_drv_data`, shouldn\u0027t we check for NULL here?",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5177bb_8777d975",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-24T09:34:55Z",
+      "side": 1,
+      "message": "Can we actually continue when that fails?",
+      "range": {
+        "startLine": 1371,
+        "startChar": 0,
+        "endLine": 1373,
+        "endChar": 61
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a56fcf6e_43cbe1d8",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-24T09:34:55Z",
+      "side": 1,
+      "message": "Could we rename this function to something like `mtk_aie_get_variant`?\n\nThe driver data is I think usually used for something else, as in `dev_get_drvdata`.",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

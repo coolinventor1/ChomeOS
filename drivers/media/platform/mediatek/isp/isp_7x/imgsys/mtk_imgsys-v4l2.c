@@ -1473,49 +1473,6 @@ static int mtkdip_ioc_del_iova(struct v4l2_subdev *subdev, void *arg)
 	return 0;
 }
 
-static int mtkdip_ioc_s_init_info(struct v4l2_subdev *subdev, void *arg)
-{
-	/* struct mtk_imgsys_pipe *pipe = mtk_imgsys_subdev_to_pipe(subdev); */
-	struct init_info *info = (struct init_info *)arg;
-	struct mtk_imgsys_pipe *pipe;
-
-	pipe = container_of(subdev, struct mtk_imgsys_pipe, subdev);
-	pipe->init_info = *info;
-	/* TODO: HCP API */
-
-	pr_info("%s sensor_info width:%d height:%d\n", __func__,
-				info->sensor.full_wd, info->sensor.full_ht);
-
-	return 0;
-}
-
-static int mtkdip_ioc_set_control(struct v4l2_subdev *subdev, void *arg)
-{
-	struct mtk_imgsys_pipe *pipe = mtk_imgsys_subdev_to_pipe(subdev);
-	struct ctrl_info *ctrl = (struct ctrl_info *)arg;
-	int ret = -1;
-
-	if (!ctrl) {
-		return -EINVAL;
-		dev_dbg(pipe->imgsys_dev->dev, "%s:NULL usrptr\n", __func__);
-	}
-
-	pr_info("%s set control:%d, %d\n", __func__, ctrl->id, ctrl->value);
-
-	switch (ctrl->id) {
-	case V4L2_CID_IMGSYS_APU_DC:
-#ifdef SUPPORT_APU
-		ret = mtk_hcp_set_apu_dc(pipe->imgsys_dev->scp_pdev,
-			ctrl->value, sizeof(ctrl->value));
-#endif
-	default:
-	  pr_info("%s: non-supported ctrl id(%x)\n", __func__, ctrl->id);
-		break;
-	}
-
-	return ret;
-}
-
 long mtk_imgsys_subdev_ioctl(struct v4l2_subdev *subdev, unsigned int cmd,
 								void *arg)
 {
@@ -1531,10 +1488,6 @@ long mtk_imgsys_subdev_ioctl(struct v4l2_subdev *subdev, unsigned int cmd,
 		return mtkdip_ioc_add_iova(subdev, arg);
 	case MTKDIP_IOC_DEL_IOVA:
 		return mtkdip_ioc_del_iova(subdev, arg);
-	case MTKDIP_IOC_S_INIT_INFO:
-		return mtkdip_ioc_s_init_info(subdev, arg);
-	case MTKDIP_IOC_SET_CONTROL:
-		return mtkdip_ioc_set_control(subdev, arg);
 	default:
 		pr_info("%s: non-supported cmd(%x)\n", __func__, cmd);
 		return -ENOTTY;
@@ -1550,8 +1503,6 @@ long mtk_imgsys_subdev_compat_ioctl(struct v4l2_subdev *subdev, unsigned int cmd
 	struct fd_info fd_data32;
 	//struct fd_tbl_compat fdtbl_data32;
 	struct fd_tbl fdtbl_data;
-	struct init_info init_data;
-	struct ctrl_info ctrl_data;
 
 	pr_debug("%s campat cmd: %d\n", __func__, cmd);
 	switch (cmd) {
@@ -1573,20 +1524,6 @@ long mtk_imgsys_subdev_compat_ioctl(struct v4l2_subdev *subdev, unsigned int cmd
 		//fdtbl_data.fd_num = fdtbl_data32.fd_num;
 		//fdtbl_data.fds = compat_ptr(fdtbl_data32.fds);
 		return subdev->ops->core->ioctl(subdev, cmd, &fdtbl_data);
-	case MTKDIP_IOC_S_INIT_INFO:
-		if (copy_from_user(&init_data, (void __user *)arg, sizeof(init_data))) {
-			pr_info("Failed to copy from user_ptr=%pK size=%zu\n",
-				(void __user *)arg, sizeof(init_data));
-			return -EFAULT;
-		}
-		return subdev->ops->core->ioctl(subdev, cmd, &init_data);
-	case MTKDIP_IOC_SET_CONTROL:
-		if (copy_from_user(&ctrl_data, (void __user *)arg, sizeof(ctrl_data))) {
-			pr_info("Failed to copy from user_ptr=%pK size=%zu\n",
-				(void __user *)arg, sizeof(ctrl_data));
-			return -EFAULT;
-		}
-		return subdev->ops->core->ioctl(subdev, cmd, &ctrl_data);
 	default:
 		pr_info("%s: non-supported cmd(%x)\n", __func__, cmd);
 		return -ENOTTY;

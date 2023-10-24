@@ -10,19 +10,6 @@
 #include <linux/v4l2-controls.h>
 #include "mtk-img-ipi.h"
 
-#define MTKDIP_IOC_QBUF \
-	_IOWR('V', BASE_VIDIOC_PRIVATE + 1, struct frame_param_pack)
-#define MTKDIP_IOC_DQBUF \
-	_IOR('V', BASE_VIDIOC_PRIVATE + 2, struct frame_param_pack)
-#define MTKDIP_IOC_STREAMON _IO('V', BASE_VIDIOC_PRIVATE + 3)
-#define MTKDIP_IOC_STREAMOFF _IO('V', BASE_VIDIOC_PRIVATE + 4)
-#define MTKDIP_IOC_G_REG_SIZE \
-			_IOWR('V', BASE_VIDIOC_PRIVATE + 5, unsigned int)
-#define MTKDIP_IOC_G_ISP_VERSION \
-			_IOWR('V', BASE_VIDIOC_PRIVATE + 6, unsigned int)
-#define MTKDIP_IOC_S_USER_ENUM _IOW('V', BASE_VIDIOC_PRIVATE + 7, int)
-
-
 #define FD_MAX (32)
 
 struct fd_info {
@@ -60,29 +47,8 @@ struct init_info {
 	uint32_t sec_tag;
 	uint32_t is_smvr;
 };
-#define MTKDIP_IOC_S_INIT_INFO \
-			_IOW('V', BASE_VIDIOC_PRIVATE + 12, struct init_info)
 
-#define V4L2_CID_IMGSYS_OFFSET	(0xC000)
-#define V4L2_CID_IMGSYS_BASE    (V4L2_CID_USER_BASE + V4L2_CID_IMGSYS_OFFSET)
-#define V4L2_CID_IMGSYS_APU_DC  (V4L2_CID_IMGSYS_BASE + 1)
-
-struct ctrl_info {
-	uint32_t id;
-	int32_t value;
-} __attribute__ ((__packed__));
-
-#define MTKDIP_IOC_SET_CONTROL _IOW('V', BASE_VIDIOC_PRIVATE + 13, struct ctrl_info)
-#define MTKDIP_IOC_GET_CONTROL _IOWR('V', BASE_VIDIOC_PRIVATE + 14, struct ctrl_info)
-
-#define STANDARD_MODE_MAX_FRAMES (1)
 #define BATCH_MODE_MAX_FRAMES (32)
-
-#define MCRP_D1 (0)
-#define MCRP_D2 (1)
-
-#define LSC_HEADER_ADDR_OFFSET (1024 * 48)
-#define LSC_DATA_ADDR_OFFSET (1024 * 50)
 
 enum imgsys_user_enum {
 	DIP_DEFAULT,

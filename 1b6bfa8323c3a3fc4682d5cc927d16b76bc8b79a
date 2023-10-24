@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6056f50_4d9660a0",
+        "filename": "fs/proc/latsense.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-24T20:34:18Z",
+      "side": 1,
+      "message": "might consider moving this further down, or assign it directly in line 79.",
+      "revId": "1b6bfa8323c3a3fc4682d5cc927d16b76bc8b79a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

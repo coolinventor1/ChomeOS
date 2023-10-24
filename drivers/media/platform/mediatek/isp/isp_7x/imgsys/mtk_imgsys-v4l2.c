@@ -1115,6 +1115,32 @@ static int mtk_imgsys_vidioc_qbuf(struct file *file, void *priv,
 	return ret;
 }
 
+static int mtk_imgsys_g_selection(struct file *file, void *priv,
+				  struct v4l2_selection *s)
+{
+	struct mtk_imgsys_video_device *node = mtk_imgsys_file_to_node(file);
+
+	if (!node || s->target != V4L2_SEL_TGT_CROP)
+		return -EINVAL;
+
+	s->r = node->crop;
+
+	return 0;
+}
+
+static int mtk_imgsys_s_selection(struct file *file, void *priv,
+				  struct v4l2_selection *s)
+{
+	struct mtk_imgsys_video_device *node = mtk_imgsys_file_to_node(file);
+
+	if (!node || s->target != V4L2_SEL_TGT_CROP)
+		return -EINVAL;
+
+	node->crop = s->r;
+
+	return 0;
+}
+
 static bool get_user_by_file(struct file *filp, struct mtk_imgsys_user **user)
 {
 	bool found = false;

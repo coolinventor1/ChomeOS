@@ -502,41 +502,6 @@ static void mtk_imgsys_vb2_buf_queue(struct vb2_buffer *vb)
 	req = mtk_imgsys_media_req_to_imgsys_req(vb->request);
 
 	dev_buf->dev_fmt = node->dev_q.dev_fmt;
-	//support std mode dynamic change buf info & fmt
-	//get default node info to devbuf for desc mode(+)
-	if (is_desc_fmt(dev_buf->dev_fmt)) {
-		dev_buf->fmt = node->vdev_fmt;
-		dev_buf->dma_port = node->desc->dma_port;
-		dev_buf->rotation = node->rotation;
-		dev_buf->crop.c = node->crop;
-		dev_buf->compose = node->compose;
-	}
-	//get qbuf dynamic info to devbuf for desc mode(-)
-#ifdef BUF_QUEUE_LOG
-	dev_dbg(pipe->imgsys_dev->dev,
-			"[%s] portid(%d), rotat(%d), hflip(%d), vflip(%d)\n",
-			__func__,
-			dev_buf->dma_port,
-			dev_buf->rotation,
-			dev_buf->hflip,
-			dev_buf->vflip);
-
-	for (i = 0; i < dev_buf->fmt.fmt.pix_mp.num_planes; i++) {
-		dev_dbg(pipe->imgsys_dev->dev,
-			"[%s] width(%d), width(%d), sizeimage(%d), bytesperline(%d)\n",
-			__func__,
-			dev_buf->fmt.fmt.pix_mp.width,
-			dev_buf->fmt.fmt.pix_mp.height,
-			dev_buf->fmt.fmt.pix_mp.plane_fmt[i].sizeimage,
-			dev_buf->fmt.fmt.pix_mp.plane_fmt[i].bytesperline);
-	}
-
-	dev_dbg(pipe->imgsys_dev->dev,
-		"%s:%s: buf type(%d), idx(%d), mem(%d), i_daddr(0x%llx), s_daddr(0x%llx)\n",
-		req->imgsys_pipe->desc->name, node->desc->name, b->vb2_buf.type,
-		b->vb2_buf.index, b->vb2_buf.memory, dev_buf->isp_daddr[0],
-		dev_buf->scp_daddr[0]);
-#endif
 	spin_lock(&node->buf_list_lock);
 	list_add_tail(&dev_buf->list, &node->buf_list);
 	spin_unlock(&node->buf_list_lock);
@@ -827,12 +792,14 @@ static int mtk_imgsys_videoc_s_fmt(struct file *file, void *fh,
 	node->vdev_fmt = *f;
 	node->crop.left = 0; /* reset crop setting of nodes */
 	node->crop.top = 0;
-	node->crop.width = f->fmt.pix_mp.width;
-	node->crop.height = f->fmt.pix_mp.height;
+	node->crop.width = 0;
+	node->crop.height = 0;
 	node->compose.left = 0;
 	node->compose.top = 0;
 	node->compose.width = f->fmt.pix_mp.width;
 	node->compose.height = f->fmt.pix_mp.height;
+	if (node->resize_ratio_ctrl)
+		v4l2_ctrl_s_ctrl(node->resize_ratio_ctrl, 0);
 
 	return 0;
 }
@@ -959,7 +926,20 @@ static int mtk_imgsys_video_device_s_ctrl(struct v4l2_ctrl *ctrl)
 		container_of(ctrl->handler,
 			     struct mtk_imgsys_video_device, ctrl_handler);
 
-	if (ctrl->id != V4L2_CID_ROTATE) {
+	switch (ctrl->id) {
+	case V4L2_CID_ROTATE:
+		node->rotation = ctrl->val;
+		break;
+	case V4L2_CID_VFLIP:
+		node->vflip = ctrl->val;
+		break;
+	case V4L2_CID_HFLIP:
+		node->hflip = ctrl->val;
+		break;
+	case V4L2_CID_MTK_RESIZE_RATIO:
+		node->resize_ratio = ctrl->val;
+		break;
+	default:
 		pr_debug("[%s] doesn't support ctrl(%d)\n",
 			 node->desc->name, ctrl->id);
 		return -EINVAL;
@@ -1086,6 +1066,9 @@ static int mtk_imgsys_vidioc_qbuf(struct file *file, void *priv,
 				dev_buf->rotation = node->rotation;
 				dev_buf->crop.c = node->crop;
 				dev_buf->compose = node->compose;
+				dev_buf->hflip = node->hflip;
+				dev_buf->vflip = node->vflip;
+				dev_buf->resize_ratio = node->resize_ratio;
 			}
 		}
 #endif
@@ -1890,6 +1873,16 @@ err_mutex_destroy:
 	return ret;
 }
 
+static const struct v4l2_ctrl_config cfg_mtk_resize_ratio = {
+	.ops = &mtk_imgsys_video_device_ctrl_ops,
+	.id = V4L2_CID_MTK_RESIZE_RATIO,
+	.name = "MTK resize ratio",
+	.type = V4L2_CTRL_TYPE_INTEGER,
+	.max = 3,
+	.min = 0,
+	.step = 1,
+};
+
 static int mtk_imgsys_pipe_v4l2_ctrl_init(struct mtk_imgsys_pipe *imgsys_pipe)
 {
 	int i, ret;
@@ -1900,10 +1893,19 @@ static int mtk_imgsys_pipe_v4l2_ctrl_init(struct mtk_imgsys_pipe *imgsys_pipe)
 		if (!ctrl_node->desc->supports_ctrls)
 			continue;
 
-		v4l2_ctrl_handler_init(&ctrl_node->ctrl_handler, 1);
+		v4l2_ctrl_handler_init(&ctrl_node->ctrl_handler, 4);
 		v4l2_ctrl_new_std(&ctrl_node->ctrl_handler,
 			&mtk_imgsys_video_device_ctrl_ops, V4L2_CID_ROTATE,
 				  0, 270, 90, 0);
+		v4l2_ctrl_new_std(&ctrl_node->ctrl_handler,
+			&mtk_imgsys_video_device_ctrl_ops, V4L2_CID_VFLIP,
+				  0, 1, 1, 0);
+		v4l2_ctrl_new_std(&ctrl_node->ctrl_handler,
+			&mtk_imgsys_video_device_ctrl_ops, V4L2_CID_HFLIP,
+				  0, 1, 1, 0);
+		ctrl_node->resize_ratio_ctrl =
+			v4l2_ctrl_new_custom(&ctrl_node->ctrl_handler,
+				&cfg_mtk_resize_ratio, NULL);
 		ret = ctrl_node->ctrl_handler.error;
 		if (ret) {
 			dev_info(imgsys_pipe->imgsys_dev->dev,

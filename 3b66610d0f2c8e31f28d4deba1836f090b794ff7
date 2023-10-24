@@ -16,6 +16,24 @@
       "message": "build failure due to backports (?)",
       "revId": "3b66610d0f2c8e31f28d4deba1836f090b794ff7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dba8c90_bed6b56a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-10-24T18:51:27Z",
+      "side": 1,
+      "message": "We need to revert 5fd5ff755bd5aa which comes from the stable. In v5.4 we already have changed drm_gem_object_put_unlocked to drm_gem_object_put in the backport cl https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2521320.",
+      "parentUuid": "ff1b314b_dcefb549",
+      "revId": "3b66610d0f2c8e31f28d4deba1836f090b794ff7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

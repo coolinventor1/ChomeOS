@@ -429,11 +429,8 @@ static int mtk_imgsys_vb2_meta_buf_init(struct vb2_buffer *vb)
 				dev_buf->scp_daddr[0]);
 			return -EINVAL;
 		}
-	} else if (b->vb2_buf.memory == VB2_MEMORY_MMAP) {
-#if MTK_CM4_SUPPORT == 0
+	} else if (b->vb2_buf.memory == VB2_MEMORY_MMAP)
 		dev_buf->va_daddr[0] = (u64)vb2_plane_vaddr(vb, 0);
-#endif
-	}
 
 	dev_dbg(pipe->imgsys_dev->dev,
 		"%s:%s: buf type(%d), idx(%d), mem(%d), p(%d) i_daddr(0x%llx), s_daddr(0x%llx), va_daddr(0x%llx)\n",
@@ -2309,9 +2306,6 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 {
 	struct mtk_imgsys_dev *imgsys_dev;
 	const struct cust_data *data;
-#if MTK_CM4_SUPPORT
-	phandle rproc_phandle;
-#endif
 	struct device_link *link;
 	int larbs_num, i;
 	int ret;
@@ -2357,31 +2351,6 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 			dev_info(imgsys_dev->dev, "Failed to set DMA segment size\n");
 	}
 
-#if MTK_CM4_SUPPORT
-	imgsys_dev->scp_pdev = scp_get_pdev(pdev);
-	if (!imgsys_dev->scp_pdev) {
-		dev_info(imgsys_dev->dev,
-			"%s: failed to get scp device\n",
-			__func__);
-		return -EINVAL;
-	}
-
-	if (of_property_read_u32(imgsys_dev->dev->of_node, "mediatek,scp",
-				 &rproc_phandle)) {
-		dev_info(imgsys_dev->dev,
-			"%s: could not get scp device\n",
-			__func__);
-		return -EINVAL;
-	}
-
-	imgsys_dev->rproc_handle = rproc_get_by_phandle(rproc_phandle);
-	if (!imgsys_dev->rproc_handle) {
-		dev_info(imgsys_dev->dev,
-			"%s: could not get DIP's rproc_handle\n",
-			__func__);
-		return -EINVAL;
-	}
-#else
 	imgsys_dev->scp_pdev = mtk_hcp_get_plat_device(pdev);
 	if (!imgsys_dev->scp_pdev) {
 		dev_info(imgsys_dev->dev,
@@ -2389,7 +2358,6 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 			__func__);
 		return -EINVAL;
 	}
-#endif
 
 	larbs_num = of_count_phandle_with_args(pdev->dev.of_node,
 						"mediatek,larbs", NULL);
@@ -2508,10 +2476,6 @@ static int __maybe_unused mtk_imgsys_runtime_suspend(struct device *dev)
 {
 	struct mtk_imgsys_dev *imgsys_dev = dev_get_drvdata(dev);
 
-#if MTK_CM4_SUPPORT
-	rproc_shutdown(imgsys_dev->rproc_handle);
-#endif
-
 	clk_bulk_disable_unprepare(imgsys_dev->num_clks,
 				   imgsys_dev->clks);
 
@@ -2536,23 +2500,9 @@ static int __maybe_unused mtk_imgsys_runtime_resume(struct device *dev)
 
 	dev_dbg(dev, "%s: enabled imgsys clks\n", __func__);
 
-#if MTK_CM4_SUPPORT
-	ret = rproc_boot(imgsys_dev->rproc_handle);
-#endif
-	if (ret) {
-#if MTK_CM4_SUPPORT
-		dev_info(dev, "%s: FW load failed(rproc:%p):%d\n",
-			__func__, imgsys_dev->rproc_handle,	ret);
-#endif
+	if (ret)
 		clk_bulk_disable_unprepare(imgsys_dev->num_clks,
 					   imgsys_dev->clks);
-
-		return ret;
-	}
-#if MTK_CM4_SUPPORT
-	dev_dbg(dev, "%s: FW loaded(rproc:%p)\n",
-		__func__, imgsys_dev->rproc_handle);
-#endif
 
 	return 0;
 }

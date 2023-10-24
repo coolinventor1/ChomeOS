@@ -25,10 +25,6 @@
 #include "mtk_imgsys-module.h"
 #include "mtk_imgsys-trace.h"
 
-#if MTK_CM4_SUPPORT
-#include <linux/remoteproc/mtk_scp.h>
-#endif
-
 int imgsys_quick_onoff_en;
 module_param(imgsys_quick_onoff_en, int, 0644);
 
@@ -61,15 +57,12 @@ static int imgsys_send(struct platform_device *pdev, enum hcp_id id,
 		    void *buf, unsigned int  len, int req_fd, unsigned int wait)
 {
 	int ret;
-#if MTK_CM4_SUPPORT
-	ret = scp_ipi_send(imgsys_dev->scp_pdev, SCP_IPI_DIP, &ipi_param,
-			   sizeof(ipi_param), 0);
-#else
+
 	if (wait)
 		ret = mtk_hcp_send(pdev, id, buf, len, req_fd);
 	else
 		ret = mtk_hcp_send_async(pdev, id, buf, len, req_fd);
-#endif
+
 	return ret;
 }
 
@@ -111,9 +104,6 @@ int mtk_imgsys_hw_working_buf_pool_init(struct mtk_imgsys_dev *imgsys_dev)
 {
 	int i;
 	const int working_buf_size = round_up(DIP_FRM_SZ, PAGE_SIZE);
-#if MTK_CM4_SUPPORT
-	phys_addr_t working_buf_paddr;
-#endif
 	const u32 scp_workingbuf_offset = 0;
 
 	INIT_LIST_HEAD(&imgsys_dev->imgsys_freebufferlist.list);
@@ -124,74 +114,6 @@ int mtk_imgsys_hw_working_buf_pool_init(struct mtk_imgsys_dev *imgsys_dev)
 	spin_lock_init(&imgsys_dev->imgsys_usedbufferlist.lock);
 	imgsys_dev->imgsys_usedbufferlist.cnt = 0;
 
-#if MTK_CM4_SUPPORT
-	scp_workingbuf_offset = DIP_SCP_WORKINGBUF_OFFSET;
-	imgsys_dev->working_buf_mem_size = DIP_SUB_FRM_DATA_NUM *
-		working_buf_size + DIP_SCP_WORKINGBUF_OFFSET;
-	imgsys_dev->working_buf_mem_vaddr =
-		dma_alloc_coherent(&imgsys_dev->scp_pdev->dev,
-				   imgsys_dev->working_buf_mem_size,
-				   &imgsys_dev->working_buf_mem_scp_daddr,
-				   GFP_KERNEL);
-	if (!imgsys_dev->working_buf_mem_vaddr) {
-		dev_info(imgsys_dev->dev,
-			"memory alloc size %ld failed\n",
-			imgsys_dev->working_buf_mem_size);
-		return -ENOMEM;
-	}
-
-	/*
-	 * We got the incorrect physical address mapped when
-	 * using dma_map_single() so I used dma_map_page_attrs()
-	 * directly to workaround here.
-	 *
-	 * When I use dma_map_single() to map the address, the
-	 * physical address retrieved back with iommu_get_domain_for_dev()
-	 * and iommu_iova_to_phys() was not equal to the
-	 * SCP dma address (it should be the same as the physical address
-	 * since we don't have iommu), and was shifted by 0x4000000.
-	 */
-	working_buf_paddr = imgsys_dev->working_buf_mem_scp_daddr;
-	imgsys_dev->working_buf_mem_isp_daddr =
-		dma_map_page_attrs(imgsys_dev->dev,
-				   phys_to_page(working_buf_paddr),
-				   0, imgsys_dev->working_buf_mem_size,
-				   DMA_BIDIRECTIONAL,
-				   DMA_ATTR_SKIP_CPU_SYNC);
-	if (dma_mapping_error(imgsys_dev->dev,
-			      imgsys_dev->working_buf_mem_isp_daddr)) {
-		dev_info(imgsys_dev->dev,
-			"failed to map buffer: s_daddr(%pad)\n",
-			&imgsys_dev->working_buf_mem_scp_daddr);
-		dma_free_coherent(&imgsys_dev->scp_pdev->dev,
-				  imgsys_dev->working_buf_mem_size,
-				  imgsys_dev->working_buf_mem_vaddr,
-				  imgsys_dev->working_buf_mem_scp_daddr);
-
-		return -ENOMEM;
-	}
-#else
-	/* TODO: only for header_desc mode; not sigdev */
-#ifdef USE_KERNEL_ION_BUFFER
-	imgsys_dev->working_buf_mem_size =
-				mtk_hcp_get_reserve_mem_size(IMG_MEM_FOR_HW_ID);
-	hcp_allocate_buffer(imgsys_dev->scp_pdev, IMG_MEM_FOR_HW_ID,
-		imgsys_dev->working_buf_mem_size);
-	imgsys_dev->working_buf_mem_scp_daddr =
-				mtk_hcp_get_reserve_mem_phys(IMG_MEM_FOR_HW_ID);
-	imgsys_dev->working_buf_mem_vaddr =
-				mtk_hcp_get_reserve_mem_virt(IMG_MEM_FOR_HW_ID);
-	imgsys_dev->working_buf_mem_isp_daddr =
-				mtk_hcp_get_reserve_mem_dma(IMG_MEM_FOR_HW_ID);
-	if (!imgsys_dev->working_buf_mem_vaddr) {
-		dev_info(imgsys_dev->dev,
-			"(hcp)memory alloc size %ld failed\n",
-			imgsys_dev->working_buf_mem_size);
-		return -ENOMEM;
-	}
-#endif
-	// working_buf_paddr = imgsys_dev->working_buf_mem_scp_daddr;
-#endif
 	dev_dbg(imgsys_dev->dev,
 		"%s: working_buf_mem: vaddr(%p), scp_daddr(%p)\n",
 		__func__,
@@ -272,23 +194,6 @@ void mtk_imgsys_hw_working_buf_pool_release(struct mtk_imgsys_dev *imgsys_dev)
 		dev_info(imgsys_dev->dev,
 			 "%s: imgsys_usedbufferlist is not empty (%d)\n",
 			__func__, imgsys_dev->imgsys_usedbufferlist.cnt);
-
-#if MTK_CM4_SUPPORT
-	dma_unmap_page_attrs(imgsys_dev->dev,
-			     imgsys_dev->working_buf_mem_isp_daddr,
-			     imgsys_dev->working_buf_mem_size,
-				DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
-
-	dma_free_coherent(&imgsys_dev->scp_pdev->dev,
-			  imgsys_dev->working_buf_mem_size,
-			  imgsys_dev->working_buf_mem_vaddr,
-			  imgsys_dev->working_buf_mem_scp_daddr);
-#else
-	/* TODO: ontly for header_desc mode */
-#ifdef USE_KERNEL_ION_BUFFER
-	hcp_free_buffer(imgsys_dev->scp_pdev, IMG_MEM_FOR_HW_ID);
-#endif
-#endif
 }
 
 static void mtk_imgsys_hw_working_buf_free(struct mtk_imgsys_dev *imgsys_dev,
@@ -1369,16 +1274,9 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 	/* FOR DESC and SIGDEV */
 	imgsys_set_smvr(req, &ipi_param);
 
-#if MTK_CM4_SUPPORT
-	ipi_param.frm_param.scp_addr = (u32)buf->frameparam.scp_daddr;
-#else
 	/* TODO */
 	if (is_singledev_mode(req)) {
 		imgsys_sd_share_buffer(req, &ipi_param);
-#ifdef USE_KERNEL_ION_BUFFER
-		ipi_param.frm_param.offset = (u32)(buf->frameparam.vaddr -
-			mtk_hcp_get_reserve_mem_virt(DIP_MEM_FOR_HW_ID));
-#endif
 	} else
 		ipi_param.frm_param.offset = (u32)(buf->frameparam.vaddr -
 			mtk_hcp_get_hwid_mem_virt(imgsys_dev->scp_pdev));
@@ -1388,7 +1286,6 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 		buf->frameparam.vaddr,
 		mtk_hcp_get_hwid_mem_virt(imgsys_dev->scp_pdev),
 		ipi_param.frm_param.offset, ipi_param.frm_param.fd);
-#endif
 
 	mutex_lock(&imgsys_dev->hw_op_lock);
 	atomic_inc(&imgsys_dev->num_composing);
@@ -1511,14 +1408,11 @@ void mtk_imgsys_mod_get(struct mtk_imgsys_dev *imgsys_dev)
 static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 {
 	int ret, i;
-#ifndef USE_KERNEL_ION_BUFFER
 	struct buf_va_info_t *buf;
 	struct dma_buf *dbuf;
-#else
-	int fd;
-#endif
 	u32 user_cnt = 0;
 	unsigned int mode;
+	struct img_init_info info;
 	struct mtk_imgsys_dvfs *dvfs_info = &imgsys_dev->dvfs_info;
 
 	user_cnt = atomic_read(&imgsys_dev->imgsys_user_cnt);
@@ -1556,67 +1450,44 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 		#endif
 	}
 
-#if MTK_CM4_SUPPORT
-	struct img_ipi_param ipi_param;
-
-	memset(&ipi_param, 0, sizeof(ipi_param));
-	ipi_param.usage = IMG_IPI_INIT;
-	scp_ipi_register(imgsys_dev->scp_pdev, SCP_IPI_DIP, imgsys_scp_handler,
-		imgsys_dev);
-	ret = scp_ipi_send(imgsys_dev->scp_pdev, SCP_IPI_DIP, &ipi_param,
-			   sizeof(ipi_param), 200);
-#else
-	{
-		struct img_init_info info;
-		struct resource *imgsys_resource = imgsys_dev->imgsys_resource;
-
-		mtk_imgsys_hw_working_buf_pool_reinit(imgsys_dev);
-		/* ALLOCATE IMGSYS WORKING BUFFER FIRST */
-		mode = imgsys_dev->imgsys_pipe[0].init_info.is_smvr;
-		ret = mtk_hcp_allocate_working_buffer(imgsys_dev->scp_pdev, mode);
-		if (ret) {
-			dev_dbg(imgsys_dev->dev, "%s: mtk_hcp_allocate_working_buffer failed %d\n",
-				__func__, ret);
-			return -EBUSY;
-		}
-
-		mtk_hcp_purge_msg(imgsys_dev->scp_pdev);
-
-		/* IMGSYS HW INIT */
-		memset(&info, 0, sizeof(info));
-		info.drv_data = (u64)&imgsys_dev;
-		info.header_version = HEADER_VER;
-		info.dip_param_size = sizeof(struct dip_param);
-		info.param_pack_size = sizeof(struct frame_param_pack);
-		info.frameparam_size = sizeof(struct img_ipi_frameparam);
-		info.reg_phys_addr = imgsys_resource->start;
-		info.reg_range = resource_size(imgsys_resource);
-		/* TODO */
-#ifdef USE_KERNEL_ION_BUFFER
-		fd = hcp_get_ion_buffer_fd(imgsys_dev->scp_pdev,
-		IMG_MEM_FOR_HW_ID);
-		info.hw_buf_fd = fd;
-		info.hw_buf_size =
-				mtk_hcp_get_reserve_mem_size(DIP_MEM_FOR_HW_ID);
-#else
-		buf = get_first_sd_buf();
-		if (!buf) {
-			pr_debug("%s: no single device buff added\n", __func__);
-		} else {
-			dbuf = (struct dma_buf *)buf->dma_buf_putkva;
-			info.hw_buf_size = dbuf->size;
-			info.hw_buf_fd = buf->buf_fd;
-		}
-#endif
-		mtk_hcp_get_init_info(imgsys_dev->scp_pdev, &info);
-		info.sec_tag = imgsys_dev->imgsys_pipe[0].init_info.sec_tag;
-		info.full_wd = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_wd;
-		info.full_ht = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_ht;
-		info.smvr_mode = imgsys_dev->imgsys_pipe[0].init_info.is_smvr;
-		ret = imgsys_send(imgsys_dev->scp_pdev, HCP_IMGSYS_INIT_ID,
-			(void *)&info, sizeof(info), 0, 1);
+	mtk_imgsys_hw_working_buf_pool_reinit(imgsys_dev);
+	/* ALLOCATE IMGSYS WORKING BUFFER FIRST */
+	mode = imgsys_dev->imgsys_pipe[0].init_info.is_smvr;
+	ret = mtk_hcp_allocate_working_buffer(imgsys_dev->scp_pdev, mode);
+	if (ret) {
+		dev_dbg(imgsys_dev->dev, "%s: mtk_hcp_allocate_working_buffer failed %d\n",
+			__func__, ret);
+		return -EBUSY;
 	}
-#endif
+
+	mtk_hcp_purge_msg(imgsys_dev->scp_pdev);
+
+	/* IMGSYS HW INIT */
+	memset(&info, 0, sizeof(info));
+	info.drv_data = (u64)&imgsys_dev;
+	info.header_version = HEADER_VER;
+	info.dip_param_size = sizeof(struct dip_param);
+	info.param_pack_size = sizeof(struct frame_param_pack);
+	info.frameparam_size = sizeof(struct img_ipi_frameparam);
+	info.reg_phys_addr = imgsys_dev->imgsys_resource->start;
+	info.reg_range = resource_size(imgsys_dev->imgsys_resource);
+	/* TODO */
+	buf = get_first_sd_buf();
+	if (!buf) {
+		pr_debug("%s: no single device buff added\n", __func__);
+	} else {
+		dbuf = (struct dma_buf *)buf->dma_buf_putkva;
+		info.hw_buf_size = dbuf->size;
+		info.hw_buf_fd = buf->buf_fd;
+	}
+
+	mtk_hcp_get_init_info(imgsys_dev->scp_pdev, &info);
+	info.sec_tag = imgsys_dev->imgsys_pipe[0].init_info.sec_tag;
+	info.full_wd = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_wd;
+	info.full_ht = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_ht;
+	info.smvr_mode = imgsys_dev->imgsys_pipe[0].init_info.is_smvr;
+	ret = imgsys_send(imgsys_dev->scp_pdev, HCP_IMGSYS_INIT_ID,
+		(void *)&info, sizeof(info), 0, 1);
 
 	if (ret) {
 		dev_dbg(imgsys_dev->dev, "%s: send SCP_IPI_DIP_FRAME failed %d\n",
@@ -1650,19 +1521,6 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 static void mtk_imgsys_hw_disconnect(struct mtk_imgsys_dev *imgsys_dev)
 {
 	int ret;
-#if MTK_CM4_SUPPORT
-	struct img_ipi_param ipi_param;
-
-	ipi_param.usage = IMG_IPI_DEINIT;
-	ret = scp_ipi_send(imgsys_dev->imgsys_dev->scp_pdev, SCP_IPI_DIP,
-		&ipi_param, sizeof(ipi_param), 0, 0);
-	if (ret) {
-		dev_info(imgsys_dev->dev,
-			"%s: SCP IMG_IPI_DEINIT failed(%d)\n", __func__, ret);
-	}
-
-	scp_ipi_unregister(imgsys_dev->scp_pdev, SCP_IPI_DIP);
-#else
 	struct img_init_info info = {0};
 	u32 user_cnt = 0;
 
@@ -1685,11 +1543,6 @@ static void mtk_imgsys_hw_disconnect(struct mtk_imgsys_dev *imgsys_dev)
 			"%s: mtk_hcp_release_working_buffer failed(%d)\n",
 			__func__, ret);
 	}
-
-#ifdef USE_KERNEL_ION_BUFFER
-	hcp_close_ion_buffer_fd(imgsys_dev->scp_pdev, IMG_MEM_FOR_HW_ID);
-#endif
-#endif
 
 	mtk_hcp_purge_msg(imgsys_dev->scp_pdev);
 
@@ -1869,9 +1722,7 @@ void mtk_imgsys_hw_enqueue(struct mtk_imgsys_dev *imgsys_dev,
 		return;
 	}
 	req->working_buf = buf;
-#ifndef USE_KERNEL_ION_BUFFER
 	buf->frameparam.vaddr = 0;
-#endif
 
 	if (is_singledev_mode(req))
 		mtk_imgsys_singledevice_ipi_params_config(req);

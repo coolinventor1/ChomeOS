@@ -68,12 +68,6 @@ static const struct mtk_imgsys_mod_pipe_desc module_pipe_isp7[] = {
 
 
 static const struct mtk_imgsys_dev_format fw_param_fmts[] = {
-#if MTK_CM4_SUPPORT
-	{
-		.format = V4L2_META_FMT_MTISP_PARAMS,
-		.buffer_size = 1024 * (128 + 288),
-	},
-#else
 	{
 		.format = V4L2_META_FMT_MTISP_PARAMS,
 		.buffer_size = DIP_TUNING_SZ,
@@ -82,7 +76,6 @@ static const struct mtk_imgsys_dev_format fw_param_fmts[] = {
 		.format = V4L2_META_FMT_MTISP_PARAMS,
 		.buffer_size = sizeof(struct dip_param),
 	},
-#endif
 	{	// Must have for SMVR/Multis-cale for every video_device nodes
 		.format = V4L2_META_FMT_MTISP_DESC,
 		.num_planes = 1,

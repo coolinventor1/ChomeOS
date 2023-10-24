@@ -439,33 +439,7 @@ struct mtk_imgsys_request {
 	atomic_t buf_count;
 	atomic_t swfrm_cnt;
 	struct mtk_imgsys_time_state tstate;
-#ifdef BATCH_MODE_V3
-	// V3 added {
-	/* Batch mode unprocessed_count */
-	int unprocessed_count;
-	struct done_frame_pack *done_pack;
-	struct mtk_imgsys_hw_working_buf_list working_buf_list;
-	struct mtk_imgsys_hw_working_buf_list scp_done_list;
-	struct mtk_imgsys_hw_working_buf_list runner_done_list;
-	struct mtk_imgsys_hw_working_buf_list mdp_done_list;
-	bool is_batch_mode;
-	// } V3 added
-#endif
 };
-
-#ifdef BATCH_MODE_V3
-// V3 added {
-struct mtk_mdpcb_work {
-	struct work_struct		frame_work;
-	struct mtk_imgsys_request		*req;
-};
-
-struct mtk_runner_work {
-	struct work_struct		frame_work;
-	struct mtk_imgsys_request		*req;
-};
-// } V3 added
-#endif
 
 int mtk_imgsys_dev_media_register(struct device *dev,
 			       struct media_device *media_dev);
@@ -492,10 +466,6 @@ void mtk_imgsys_pipe_remove_job(struct mtk_imgsys_request *req);
 
 int mtk_imgsys_pipe_next_job_id(struct mtk_imgsys_pipe *pipe);
 
-#ifdef BATCH_MODE_V3
-int mtk_imgsys_pipe_next_job_id_batch_mode(struct mtk_imgsys_pipe *pipe,
-		unsigned short user_id);
-#endif
 struct fd_kva_list_t *get_fd_kva_list(void);
 struct buf_va_info_t *get_first_sd_buf(void);
 
@@ -656,10 +626,6 @@ int mtk_imgsys_can_enqueue(struct mtk_imgsys_dev *imgsys_dev,
 			int unprocessedcnt);
 void mtk_imgsys_desc_map_iova(struct mtk_imgsys_request *req);
 void mtk_imgsys_sd_desc_map_iova(struct mtk_imgsys_request *req);
-
-#ifdef BATCH_MODE_V3
-bool is_batch_mode(struct mtk_imgsys_request *req);
-#endif
 
 void mtk_imgsys_put_dma_buf(struct dma_buf *dma_buf,
 				struct dma_buf_attachment *attach,

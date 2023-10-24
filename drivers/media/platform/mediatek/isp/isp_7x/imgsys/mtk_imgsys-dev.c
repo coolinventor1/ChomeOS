@@ -109,16 +109,6 @@ int mtk_imgsys_pipe_next_job_id(struct mtk_imgsys_pipe *pipe)
 	return (global_job_id & 0x0000FFFF) | (pipe->desc->id << 16);
 }
 
-#ifdef BATCH_MODE_V3
-int mtk_imgsys_pipe_next_job_id_batch_mode(struct mtk_imgsys_pipe *pipe,
-		unsigned short user_id)
-{
-	int global_job_id = atomic_inc_return(&pipe->pipe_job_sequence);
-
-	return (global_job_id & 0x0000FFFF) | (user_id << 16);
-}
-#endif
-
 struct mtk_imgsys_request *mtk_imgsys_pipe_get_running_job(
 						struct mtk_imgsys_pipe *pipe,
 						int id)
@@ -197,56 +187,6 @@ void mtk_imgsys_pipe_debug_job(struct mtk_imgsys_pipe *pipe,
 	}
 }
 
-#ifdef BATCH_MODE_V3
-bool is_batch_mode(struct mtk_imgsys_request *req)
-{
-	return req->is_batch_mode;
-}
-
-void mtk_imgsys_frame_done(struct mtk_imgsys_request *req)
-{
-	bool found = false;
-	const int user_id = mtk_imgsys_pipe_get_pipe_from_job_id(req->id);
-	struct mtk_imgsys_user *user;
-	struct mtk_imgsys_dev *imgsys_dev = req->imgsys_pipe->imgsys_dev;
-	unsigned long flags;
-
-	mutex_lock(&imgsys_dev->imgsys_users.user_lock);
-	list_for_each_entry(user, &imgsys_dev->imgsys_users.list, entry) {
-		if (user == NULL)
-			continue;
-
-		if (user->id == user_id) {
-			found = true;
-			break;
-		}
-	}
-	mutex_unlock(&imgsys_dev->imgsys_users.user_lock);
-
-	// add into user's done_list and wake it up
-	if (found) {
-		spin_lock_irqsave(&user->lock, flags);
-
-		list_add_tail(&req->done_pack->done_entry, &user->done_list);
-
-		user->dqdonestate = true;
-
-
-		pr_info("%s: user id(%x) req(%p) add done_pack\n", __func__,
-			user->id, req);
-
-		wake_up(&user->done_wq);
-		wake_up(&user->enque_wq);
-		spin_unlock_irqrestore(&user->lock, flags);
-
-		if (!IS_ERR(req)) {
-			pr_info("%s free req(%p)\n", __func__, req);
-			vfree(req);
-		}
-	}
-}
-#endif
-
 void mtk_imgsys_pipe_job_finish(struct mtk_imgsys_request *req,
 			     enum vb2_buffer_state vbf_state)
 {
@@ -256,13 +196,6 @@ void mtk_imgsys_pipe_job_finish(struct mtk_imgsys_request *req,
 	int req_id = req->id;
 	unsigned int vb2_buffer_index;
 
-#ifdef BATCH_MODE_V3
-	// batch mode
-	if (is_batch_mode(req)) {
-		mtk_imgsys_frame_done(req);
-		return;
-	}
-#endif
 	if (req->req.state != MEDIA_REQUEST_STATE_QUEUED) {
 		dev_info(pipe->imgsys_dev->dev, "%s: req %d 0x%lx flushed in state(%d)", __func__,
 					req->tstate.req_fd, (unsigned long)&req->req, req->req.state);

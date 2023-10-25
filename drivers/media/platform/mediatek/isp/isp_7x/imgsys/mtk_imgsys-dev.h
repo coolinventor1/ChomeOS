@@ -35,11 +35,11 @@
 #define MTK_IMGSYS_PIPE_ID_REPROCESS			2
 #define MTK_IMGSYS_PIPE_ID_TOTAL_NUM			1
 
-#define MTK_DIP_OUTPUT_MIN_WIDTH		2U
+#define MTK_DIP_OUTPUT_MIN_WIDTH		1U
 #define MTK_DIP_OUTPUT_MIN_HEIGHT		1U
 #define MTK_DIP_OUTPUT_MAX_WIDTH		5376U
 #define MTK_DIP_OUTPUT_MAX_HEIGHT		4032U
-#define MTK_DIP_CAPTURE_MIN_WIDTH		2U
+#define MTK_DIP_CAPTURE_MIN_WIDTH		1U
 #define MTK_DIP_CAPTURE_MIN_HEIGHT		1U
 #define MTK_DIP_CAPTURE_MAX_WIDTH		5376U
 #define MTK_DIP_CAPTURE_MAX_HEIGHT		4032U
@@ -141,7 +141,6 @@ struct mtk_imgsys_video_device_desc {
 	const struct v4l2_ioctl_ops *ops;
 	const struct vb2_ops *vb2_ops;
 	u32 flags;
-	int default_fmt_idx;
 };
 
 struct mtk_imgsys_dev_queue {

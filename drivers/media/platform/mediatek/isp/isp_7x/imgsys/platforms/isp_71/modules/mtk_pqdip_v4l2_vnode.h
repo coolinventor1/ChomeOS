@@ -33,163 +33,23 @@
 
 static const struct mtk_imgsys_dev_format pqdip_pimgi_fmts[] = {
 	{
-		.format = V4L2_PIX_FMT_VYUY,
-		.depth	 = { 16 },
-		.row_depth = { 16 },
-		.num_planes = 1,
-		.num_cplanes = 1,
-	},
-	{
-		.format = V4L2_PIX_FMT_YUYV,
-		.depth	 = { 16 },
-		.row_depth = { 16 },
-		.num_planes = 1,
-		.num_cplanes = 1,
-	},
-	{
-		.format = V4L2_PIX_FMT_YVYU,
-		.depth	 = { 16 },
-		.row_depth = { 16 },
-		.num_planes = 1,
-		.num_cplanes = 1,
-	},
-	{
 		.format = V4L2_PIX_FMT_NV12,
 		.depth = { 12 },
-		.row_depth = { 8 },
-		.num_planes = 1,
+		.row_depth = { 8, 16 },
+		.num_planes = 2,
 		.num_cplanes = 2,
 	},
-	{
-		.format	= V4L2_PIX_FMT_YUV420M,
-		.depth		= { 8, 2, 2 },
-		.row_depth	= { 8, 4, 4 },
-		.num_planes	= 3,
-		.num_cplanes = 1,
-	},
-	{
-		.format	= V4L2_PIX_FMT_YVU420M,
-		.depth		= { 8, 2, 2 },
-		.row_depth	= { 8, 4, 4 },
-		.num_planes	= 3,
-		.num_cplanes = 1,
-	},
-	{
-		.format	= V4L2_PIX_FMT_NV12M,
-		.depth		= { 8, 4 },
-		.row_depth	= { 8, 8 },
-		.num_planes	= 2,
-		.num_cplanes = 1,
-	},
-	{	// Must have for SMVR/Multis-cale for every video_device nodes
-		.format = V4L2_META_FMT_MTISP_DESC,
-		.num_planes = 1,
-#if defaultdesc
-		.depth = { 8 },
-		.row_depth = { 8 },
-		.num_cplanes = 1,
-#endif
-		.buffer_size = sizeof(struct header_desc),
-	},
-	{
-		.format = V4L2_META_FMT_MTISP_SD,
-		.num_planes = 1,
-#if defaultdesc
-		.depth = { 8 },
-		.row_depth = { 8 },
-		.num_cplanes = 1,
-#endif
-		.buffer_size = sizeof(struct singlenode_desc),
-	},
-	{
-		.format = V4L2_META_FMT_MTISP_DESC_NORM,
-		.num_planes = 1,
-		.buffer_size = sizeof(struct header_desc_norm),
-	},
-
 };
 
 static const struct mtk_imgsys_dev_format pqdip_wroto_fmts[] = {
 	{
-		.format = V4L2_PIX_FMT_VYUY,
-		.depth = { 16 },
-		.row_depth = { 16 },
-		.num_planes = 1,
-		.num_cplanes = 1,
-		.pass_1_align = 4,
-	},
-	{
-		.format = V4L2_PIX_FMT_YUYV,
-		.depth = { 16 },
-		.row_depth = { 16 },
-		.num_planes = 1,
-		.num_cplanes = 1,
-		.pass_1_align = 4,
-	},
-	{
-		.format = V4L2_PIX_FMT_YVYU,
-		.depth = { 16 },
-		.row_depth = { 16 },
-		.num_planes = 1,
-		.num_cplanes = 1,
-		.pass_1_align = 4,
-	},
-	{
-		.format = V4L2_PIX_FMT_YVU420,
-		.depth = { 12 },
-		.row_depth = { 8 },
-		.num_planes = 1,
-		.num_cplanes = 3,
-		.pass_1_align = 4,
-	},
-	{
 		.format = V4L2_PIX_FMT_NV12,
 		.depth = { 12 },
-		.row_depth = { 8 },
-		.num_planes = 1,
+		.row_depth = { 8, 16 },
+		.num_planes = 2,
 		.num_cplanes = 2,
 		.pass_1_align = 4,
 	},
-	{
-		.format	= V4L2_PIX_FMT_YUV420M,
-		.depth		= { 8, 2, 2 },
-		.row_depth	= { 8, 4, 4 },
-		.num_planes	= 3,
-		.num_cplanes = 1,
-		.pass_1_align = 4,
-	},
-	{
-		.format	= V4L2_PIX_FMT_YVU420M,
-		.depth		= { 8, 2, 2 },
-		.row_depth	= { 8, 4, 4 },
-		.num_planes	= 3,
-		.num_cplanes = 1,
-		.pass_1_align = 4,
-	},
-	{
-		.format	= V4L2_PIX_FMT_NV12M,
-		.depth		= { 8, 4 },
-		.row_depth	= { 8, 8 },
-		.num_planes	= 2,
-		.num_cplanes = 1,
-		.pass_1_align = 4,
-	},
-	{	// Must have for SMVR/Multis-cale for every video_device nodes
-		.format = V4L2_META_FMT_MTISP_DESC,
-		.num_planes = 1,
-#if defaultdesc
-		.depth = { 8 },
-		.row_depth = { 8 },
-		.num_cplanes = 1,
-#endif
-		.buffer_size = sizeof(struct header_desc),
-	},
-	{
-		.format = V4L2_META_FMT_MTISP_DESC_NORM,
-		.num_planes = 1,
-		.buffer_size = sizeof(struct header_desc_norm),
-	},
-
 };
 
 static const struct mtk_imgsys_dev_format pqdip_tccso_fmts[] = {
@@ -200,22 +60,6 @@ static const struct mtk_imgsys_dev_format pqdip_tccso_fmts[] = {
 		.num_planes	= 1,
 		.num_cplanes = 1,
 	},
-	{	// Must have for SMVR/Multis-cale for every video_device nodes
-		.format = V4L2_META_FMT_MTISP_DESC,
-		.num_planes = 1,
-#if defaultdesc
-		.depth = { 8 },
-		.row_depth = { 8 },
-		.num_cplanes = 1,
-#endif
-		.buffer_size = sizeof(struct header_desc),
-	},
-	{
-		.format = V4L2_META_FMT_MTISP_DESC_NORM,
-		.num_planes = 1,
-		.buffer_size = sizeof(struct header_desc_norm),
-	},
-
 };
 
 static const struct v4l2_frmsizeenum pqdip_in_frmsizeenum = {
@@ -250,7 +94,6 @@ static const struct mtk_imgsys_video_device_desc pqdip_setting[] = {
 		.flags = MEDIA_LNK_FL_DYNAMIC,
 		.fmts = pqdip_pimgi_fmts,
 		.num_fmts = ARRAY_SIZE(pqdip_pimgi_fmts),
-		.default_fmt_idx = 4,
 		.default_width = MTK_PQDIP_OUTPUT_MAX_WIDTH,
 		.default_height = MTK_PQDIP_OUTPUT_MAX_HEIGHT,
 		.dma_port = 0,
@@ -270,7 +113,6 @@ static const struct mtk_imgsys_video_device_desc pqdip_setting[] = {
 		.flags = MEDIA_LNK_FL_DYNAMIC,
 		.fmts = pqdip_wroto_fmts,
 		.num_fmts = ARRAY_SIZE(pqdip_wroto_fmts),
-		.default_fmt_idx = 1,
 		.default_width = MTK_PQDIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_PQDIP_CAPTURE_MAX_WIDTH,
 		.dma_port = 0,
@@ -289,7 +131,6 @@ static const struct mtk_imgsys_video_device_desc pqdip_setting[] = {
 		.flags = MEDIA_LNK_FL_DYNAMIC,
 		.fmts = pqdip_wroto_fmts,
 		.num_fmts = ARRAY_SIZE(pqdip_wroto_fmts),
-		.default_fmt_idx = 1,
 		.default_width = MTK_PQDIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_PQDIP_CAPTURE_MAX_WIDTH,
 		.dma_port = 1,
@@ -308,7 +149,6 @@ static const struct mtk_imgsys_video_device_desc pqdip_setting[] = {
 		.flags = MEDIA_LNK_FL_DYNAMIC,
 		.fmts = pqdip_tccso_fmts,
 		.num_fmts = ARRAY_SIZE(pqdip_tccso_fmts),
-		.default_fmt_idx = 1,
 		.default_width = MTK_PQDIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_PQDIP_CAPTURE_MAX_WIDTH,
 		.dma_port = 2,
@@ -327,7 +167,6 @@ static const struct mtk_imgsys_video_device_desc pqdip_setting[] = {
 		.flags = MEDIA_LNK_FL_DYNAMIC,
 		.fmts = pqdip_tccso_fmts,
 		.num_fmts = ARRAY_SIZE(pqdip_tccso_fmts),
-		.default_fmt_idx = 1,
 		.default_width = MTK_PQDIP_CAPTURE_MAX_WIDTH,
 		.default_height = MTK_PQDIP_CAPTURE_MAX_WIDTH,
 		.dma_port = 3,

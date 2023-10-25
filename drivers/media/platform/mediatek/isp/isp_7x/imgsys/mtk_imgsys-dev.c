@@ -254,67 +254,67 @@ done:
 		__func__, pipe->desc->name, req_id, vbf_state);
 }
 
-static u32 dip_pass1_fmt_get_stride(struct v4l2_pix_format_mplane *mfmt,
-				    const struct mtk_imgsys_dev_format *fmt,
-				    unsigned int plane)
-{
-	unsigned int width = ALIGN(mfmt->width, 4);
-	unsigned int pixel_bits = fmt->row_depth[0];
-	unsigned int bpl, ppl;
+// static u32 dip_pass1_fmt_get_stride(struct v4l2_pix_format_mplane *mfmt,
+// 				    const struct mtk_imgsys_dev_format *fmt,
+// 				    unsigned int plane)
+// {
+// 	unsigned int width = ALIGN(mfmt->width, 4);
+// 	unsigned int pixel_bits = fmt->row_depth[0];
+// 	unsigned int bpl, ppl;
 
-	ppl = DIV_ROUND_UP(width * fmt->depth[0], fmt->row_depth[0]);
-	bpl = DIV_ROUND_UP(ppl * pixel_bits, 8);
+// 	ppl = DIV_ROUND_UP(width * fmt->depth[0], fmt->row_depth[0]);
+// 	bpl = DIV_ROUND_UP(ppl * pixel_bits, 8);
 
-	return ALIGN(bpl, fmt->pass_1_align);
-}
+// 	return ALIGN(bpl, fmt->pass_1_align);
+// }
 
-/* Stride that is accepted by MDP HW */
-static u32 dip_mdp_fmt_get_stride(struct v4l2_pix_format_mplane *mfmt,
-				  const struct mtk_imgsys_dev_format *fmt,
-				  unsigned int plane)
-#ifdef MDP_COLOR
-{
-	enum mdp_color c = fmt->mdp_color;
-	u32 bytesperline = (mfmt->width * fmt->row_depth[plane]) / 8;
-	u32 stride = (bytesperline * DIP_MCOLOR_BITS_PER_PIXEL(c))
-		/ fmt->row_depth[0];
+// /* Stride that is accepted by MDP HW */
+// static u32 dip_mdp_fmt_get_stride(struct v4l2_pix_format_mplane *mfmt,
+// 				  const struct mtk_imgsys_dev_format *fmt,
+// 				  unsigned int plane)
+// #ifdef MDP_COLOR
+// {
+// 	enum mdp_color c = fmt->mdp_color;
+// 	u32 bytesperline = (mfmt->width * fmt->row_depth[plane]) / 8;
+// 	u32 stride = (bytesperline * DIP_MCOLOR_BITS_PER_PIXEL(c))
+// 		/ fmt->row_depth[0];
 
-	if (plane == 0)
-		return stride;
+// 	if (plane == 0)
+// 		return stride;
 
-	if (plane < DIP_MCOLOR_GET_PLANE_COUNT(c)) {
-		if (DIP_MCOLOR_IS_BLOCK_MODE(c))
-			stride = stride / 2;
-		return stride;
-	}
+// 	if (plane < DIP_MCOLOR_GET_PLANE_COUNT(c)) {
+// 		if (DIP_MCOLOR_IS_BLOCK_MODE(c))
+// 			stride = stride / 2;
+// 		return stride;
+// 	}
 
-	return 0;
-}
-#else
-{
-	return 0;
-}
-#endif
+// 	return 0;
+// }
+// #else
+// {
+// 	return 0;
+// }
+// #endif
 
-static int mtk_imgsys_pipe_get_stride(struct mtk_imgsys_pipe *pipe,
-				   struct v4l2_pix_format_mplane *mfmt,
-				   const struct mtk_imgsys_dev_format *dfmt,
-				   int plane, char *buf_name)
-{
-	int bpl;
+// static int mtk_imgsys_pipe_get_stride(struct mtk_imgsys_pipe *pipe,
+// 				   struct v4l2_pix_format_mplane *mfmt,
+// 				   const struct mtk_imgsys_dev_format *dfmt,
+// 				   int plane, char *buf_name)
+// {
+// 	int bpl;
 
-	if (dfmt->pass_1_align)
-		bpl = dip_pass1_fmt_get_stride(mfmt, dfmt, plane);
-	else
-		bpl = dip_mdp_fmt_get_stride(mfmt, dfmt, plane);
+// 	if (dfmt->pass_1_align)
+// 		bpl = dip_pass1_fmt_get_stride(mfmt, dfmt, plane);
+// 	else
+// 		bpl = dip_mdp_fmt_get_stride(mfmt, dfmt, plane);
 
-	dev_dbg(pipe->imgsys_dev->dev,
-		"%s:%s:%s: plane(%d), pixelformat(%x) width(%d), stride(%d)",
-		__func__, pipe->desc->name, buf_name, plane, mfmt->pixelformat,
-		mfmt->width, bpl);
+// 	dev_dbg(pipe->imgsys_dev->dev,
+// 		"%s:%s:%s: plane(%d), pixelformat(%x) width(%d), stride(%d)",
+// 		__func__, pipe->desc->name, buf_name, plane, mfmt->pixelformat,
+// 		mfmt->width, bpl);
 
-	return bpl;
-}
+// 	return bpl;
+// }
 
 void mtk_imgsys_pipe_try_fmt(struct mtk_imgsys_pipe *pipe,
 			  struct mtk_imgsys_video_device *node,
@@ -352,26 +352,26 @@ void mtk_imgsys_pipe_try_fmt(struct mtk_imgsys_pipe *pipe,
 	fmt->fmt.pix_mp.field = V4L2_FIELD_NONE;
 
 	for (i = 0; i < fmt->fmt.pix_mp.num_planes; ++i) {
-		unsigned int stride;
-		unsigned int sizeimage;
+		// unsigned int stride;
+		// unsigned int sizeimage;
 
 		if (dfmt->buffer_size) {
 			fmt->fmt.pix_mp.plane_fmt[i].sizeimage =
 							dfmt->buffer_size;
 		} else {
-			stride = mtk_imgsys_pipe_get_stride(pipe,
-							&fmt->fmt.pix_mp, dfmt,
-							i, node->desc->name);
-			if (dfmt->pass_1_align)
-				sizeimage = stride * fmt->fmt.pix_mp.height;
-			else
-				sizeimage = DIV_ROUND_UP(stride *
-							 fmt->fmt.pix_mp.height
-							 * dfmt->depth[i],
-							 dfmt->row_depth[i]);
+			// stride = mtk_imgsys_pipe_get_stride(pipe,
+			// 				&fmt->fmt.pix_mp, dfmt,
+			// 				i, node->desc->name);
+			// if (dfmt->pass_1_align)
+			// 	sizeimage = stride * fmt->fmt.pix_mp.height;
+			// else
+			// 	sizeimage = DIV_ROUND_UP(stride *
+			// 				 fmt->fmt.pix_mp.height
+			// 				 * dfmt->depth[i],
+			// 				 dfmt->row_depth[i]);
 
-			fmt->fmt.pix_mp.plane_fmt[i].sizeimage = sizeimage;
-			fmt->fmt.pix_mp.plane_fmt[i].bytesperline = stride;
+			fmt->fmt.pix_mp.plane_fmt[i].sizeimage = ufmt->fmt.pix_mp.plane_fmt[i].sizeimage;
+			fmt->fmt.pix_mp.plane_fmt[i].bytesperline = ufmt->fmt.pix_mp.plane_fmt[i].bytesperline;
 		}
 	}
 

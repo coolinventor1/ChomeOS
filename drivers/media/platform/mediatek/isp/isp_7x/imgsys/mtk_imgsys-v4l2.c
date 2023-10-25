@@ -915,6 +915,7 @@ static int mtk_imgsys_vidioc_qbuf(struct file *file, void *priv,
 					mtk_imgsys_vb2_buf_to_dev_buf(vb);
 	struct mtk_imgsys_request *imgsys_req;
 	struct media_request *req;
+	int plane;
 
 	if ((buf->index >= VB2_MAX_FRAME) || (buf->index < 0)) {
 		dev_info(pipe->imgsys_dev->dev, "[%s] error vb2 index %d\n", __func__, buf->index);
@@ -949,6 +950,20 @@ static int mtk_imgsys_vidioc_qbuf(struct file *file, void *priv,
 	dev_buf->hflip = node->hflip;
 	dev_buf->vflip = node->vflip;
 	dev_buf->resize_ratio = node->resize_ratio;
+
+	/*
+	 * Let's hack vb2 buffer for now get around all the
+	 * buffer size/planes checks.
+	 *
+	 * TODO: Use create_bufs ioctl in the user space to
+	 * create buffers with different sizes.
+	 */
+	vb->num_planes = max_t(unsigned int, 1, dev_buf->fmt.fmt.pix_mp.num_planes);
+	for (plane = 0; plane < dev_buf->fmt.fmt.pix_mp.num_planes; ++plane) {
+		buf->m.planes[plane].length = dev_buf->fmt.fmt.pix_mp.plane_fmt[plane].sizeimage;
+		vb->planes[plane].length = dev_buf->fmt.fmt.pix_mp.plane_fmt[plane].sizeimage;
+		vb->planes[plane].min_length = dev_buf->fmt.fmt.pix_mp.plane_fmt[plane].sizeimage;
+	}
 
 	return vb2_qbuf(node->vdev.queue, &pipe->imgsys_dev->mdev, buf);
 }

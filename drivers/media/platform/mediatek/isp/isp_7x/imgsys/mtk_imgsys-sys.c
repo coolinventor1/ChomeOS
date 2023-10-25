@@ -1515,20 +1515,24 @@ static void fill_buf_info(int idx, struct mtk_imgsys_dev_buffer *dev_buf,
 	if (dev_buf == NULL)
 		return;
 
+	sd_norm->dmas_enable[idx][0] = 1;
+
 	switch (idx) {
 	case MTK_IMGSYS_VIDEO_NODE_ID_SIGDEV_NORM_OUT:
 	case MTK_IMGSYS_VIDEO_NODE_ID_SIGDEV_OUT:
-		sd_norm->dmas_enable[idx][0] = 1;
 		return;
 	case MTK_IMGSYS_VIDEO_NODE_ID_TUNING_OUT:
-		sd_norm->dmas_enable[idx][0] = 1;
 		fill_meta_buf(dev_buf, &sd_norm->tuning_meta);
 		break;
 	case MTK_IMGSYS_VIDEO_NODE_ID_CTRLMETA_OUT:
 		fill_meta_buf(dev_buf, &sd_norm->ctrl_meta);
 		break;
+	case MTK_IMGSYS_VIDEO_NODE_ID_METAI_OUT:
+	case MTK_IMGSYS_VIDEO_NODE_ID_FEO_CAPTURE:
+	case MTK_IMGSYS_VIDEO_NODE_ID_IMGSTATO_CAPTURE:
+		fill_meta_buf(dev_buf, &sd_norm->dmas[idx]);
+		break;
 	default:
-		sd_norm->dmas_enable[idx][0] = 1;
 		fill_img_buf(dev_buf, &sd_norm->dmas[idx]);
 		break;
 	}

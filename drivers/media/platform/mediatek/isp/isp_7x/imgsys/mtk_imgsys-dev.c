@@ -17,6 +17,7 @@
 #include "mtk-img-ipi.h"
 #include "mtk_header_desc.h"
 #include "mtk_imgsys-trace.h"
+#include "mtk_imgsys-vnode_id.h"
 
 struct fd_kva_list_t fd_kva_info_list = {
 	.mymutex = __MUTEX_INITIALIZER(fd_kva_info_list.mymutex),
@@ -254,66 +255,31 @@ done:
 		__func__, pipe->desc->name, req_id, vbf_state);
 }
 
-static u32 dip_pass1_fmt_get_stride(struct v4l2_pix_format_mplane *mfmt,
-				    const struct mtk_imgsys_dev_format *fmt,
-				    unsigned int plane)
+static unsigned int mtk_imgsys_get_stride(struct v4l2_pix_format_mplane *fmt)
 {
-	unsigned int width = ALIGN(mfmt->width, 4);
-	unsigned int pixel_bits = fmt->row_depth[0];
-	unsigned int bpl, ppl;
 
-	ppl = DIV_ROUND_UP(width * fmt->depth[0], fmt->row_depth[0]);
-	bpl = DIV_ROUND_UP(ppl * pixel_bits, 8);
-
-	return ALIGN(bpl, fmt->pass_1_align);
-}
-
-/* Stride that is accepted by MDP HW */
-static u32 dip_mdp_fmt_get_stride(struct v4l2_pix_format_mplane *mfmt,
-				  const struct mtk_imgsys_dev_format *fmt,
-				  unsigned int plane)
-#ifdef MDP_COLOR
-{
-	enum mdp_color c = fmt->mdp_color;
-	u32 bytesperline = (mfmt->width * fmt->row_depth[plane]) / 8;
-	u32 stride = (bytesperline * DIP_MCOLOR_BITS_PER_PIXEL(c))
-		/ fmt->row_depth[0];
-
-	if (plane == 0)
-		return stride;
-
-	if (plane < DIP_MCOLOR_GET_PLANE_COUNT(c)) {
-		if (DIP_MCOLOR_IS_BLOCK_MODE(c))
-			stride = stride / 2;
-		return stride;
+	switch (fmt->pixelformat) {
+	case V4L2_PIX_FMT_GREY:
+		return ALIGN(fmt->width, 64);
+	case V4L2_PIX_FMT_NV12:
+	case V4L2_PIX_FMT_NV21:
+		return ALIGN(fmt->width, 2);
+	case V4L2_PIX_FMT_YUV_2P012P:
+		return DIV_ROUND_UP(fmt->width, 64) * 96;
+	case V4L2_PIX_FMT_YUV_2P010P:
+	case V4L2_PIX_FMT_MTISP_SGBRG10:
+		return DIV_ROUND_UP(fmt->width, 64) * 80;
+	case V4L2_PIX_FMT_MTISP_Y32:
+		return fmt->width * 4;
+	case V4L2_PIX_FMT_MTISP_Y16:
+		return fmt->width * 2;
+	case V4L2_PIX_FMT_MTISP_Y8:
+		return fmt->width;
+	case V4L2_PIX_FMT_WARP2P:
+		return 1168;
+	default:
+		return 0;
 	}
-
-	return 0;
-}
-#else
-{
-	return 0;
-}
-#endif
-
-static int mtk_imgsys_pipe_get_stride(struct mtk_imgsys_pipe *pipe,
-				   struct v4l2_pix_format_mplane *mfmt,
-				   const struct mtk_imgsys_dev_format *dfmt,
-				   int plane, char *buf_name)
-{
-	int bpl;
-
-	if (dfmt->pass_1_align)
-		bpl = dip_pass1_fmt_get_stride(mfmt, dfmt, plane);
-	else
-		bpl = dip_mdp_fmt_get_stride(mfmt, dfmt, plane);
-
-	dev_dbg(pipe->imgsys_dev->dev,
-		"%s:%s:%s: plane(%d), pixelformat(%x) width(%d), stride(%d)",
-		__func__, pipe->desc->name, buf_name, plane, mfmt->pixelformat,
-		mfmt->width, bpl);
-
-	return bpl;
 }
 
 void mtk_imgsys_pipe_try_fmt(struct mtk_imgsys_pipe *pipe,
@@ -333,48 +299,37 @@ void mtk_imgsys_pipe_try_fmt(struct mtk_imgsys_pipe *pipe,
 		clamp_val(ufmt->fmt.pix_mp.height,
 			  node->desc->frmsizeenum->stepwise.min_height,
 			  node->desc->frmsizeenum->stepwise.max_height);
-	fmt->fmt.pix_mp.num_planes = ufmt->fmt.pix_mp.num_planes;
 	fmt->fmt.pix_mp.quantization = ufmt->fmt.pix_mp.quantization;
 	fmt->fmt.pix_mp.colorspace = ufmt->fmt.pix_mp.colorspace;
 	fmt->fmt.pix_mp.field = V4L2_FIELD_NONE;
 
-	/* Only MDP 0 and MDP 1 allow the color space change */
-#ifdef MDP_PORT
-	if (node->desc->id != MTK_IMGSYS_VIDEO_NODE_ID_WROT_A_CAPTURE &&
-	    node->desc->id != MTK_IMGSYS_VIDEO_NODE_ID_WROT_B_CAPTURE) {
-		fmt->fmt.pix_mp.quantization = V4L2_QUANTIZATION_FULL_RANGE;
-		fmt->fmt.pix_mp.colorspace = V4L2_COLORSPACE_DEFAULT;
-	}
-#endif
 	fmt->fmt.pix_mp.pixelformat = dfmt->format;
 	fmt->fmt.pix_mp.num_planes = dfmt->num_planes;
 	fmt->fmt.pix_mp.ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
 	fmt->fmt.pix_mp.field = V4L2_FIELD_NONE;
 
 	for (i = 0; i < fmt->fmt.pix_mp.num_planes; ++i) {
-		unsigned int stride;
-		unsigned int sizeimage;
+		struct v4l2_plane_pix_format *pfmt =
+			&fmt->fmt.pix_mp.plane_fmt[i];
 
 		if (dfmt->buffer_size) {
-			fmt->fmt.pix_mp.plane_fmt[i].sizeimage =
-							dfmt->buffer_size;
+			pfmt->sizeimage = dfmt->buffer_size;
 		} else {
-			stride = mtk_imgsys_pipe_get_stride(pipe,
-							&fmt->fmt.pix_mp, dfmt,
-							i, node->desc->name);
-			if (dfmt->pass_1_align)
-				sizeimage = stride * fmt->fmt.pix_mp.height;
-			else
-				sizeimage = DIV_ROUND_UP(stride *
-							 fmt->fmt.pix_mp.height
-							 * dfmt->depth[i],
-							 dfmt->row_depth[i]);
-
-			fmt->fmt.pix_mp.plane_fmt[i].sizeimage = sizeimage;
-			fmt->fmt.pix_mp.plane_fmt[i].bytesperline = stride;
+			pfmt->bytesperline =
+				mtk_imgsys_get_stride(&fmt->fmt.pix_mp);
+			/* TODO: Remove this after we are able to calculate all sizes correctly. */
+			if (pfmt->bytesperline != ufmt->fmt.pix_mp.plane_fmt[i].bytesperline && ufmt->fmt.pix_mp.plane_fmt[i].bytesperline > 0) {
+				dev_dbg(pipe->imgsys_dev->dev,
+					"%s size mismatch %d plane %d %d*%d %d %d\n",
+					node->desc->name, ufmt->fmt.pix_mp.pixelformat,
+					i, fmt->fmt.pix_mp.width, fmt->fmt.pix_mp.height, pfmt->bytesperline,
+					ufmt->fmt.pix_mp.plane_fmt[0].bytesperline);
+				pfmt->bytesperline = ufmt->fmt.pix_mp.plane_fmt[i].bytesperline;
+			}
+			pfmt->sizeimage =
+				pfmt->bytesperline * fmt->fmt.pix_mp.height;
 		}
 	}
-
 }
 
 static void set_meta_fmt(struct mtk_imgsys_pipe *pipe,
@@ -400,25 +355,15 @@ void mtk_imgsys_pipe_load_default_fmt(struct mtk_imgsys_pipe *pipe,
 				   struct mtk_imgsys_video_device *node,
 				   struct v4l2_format *fmt)
 {
-	int idx = node->desc->default_fmt_idx;
-
-	if (idx >= node->desc->num_fmts) {
-		dev_info(pipe->imgsys_dev->dev,
-			"%s:%s: invalid idx(%d), must < num_fmts(%d)\n",
-			__func__, node->desc->name, idx, node->desc->num_fmts);
-
-		idx = 0;
-	}
-
 	fmt->type = node->desc->buf_type;
 	if (mtk_imgsys_buf_is_meta(node->desc->buf_type)) {
 		set_meta_fmt(pipe, &fmt->fmt.meta,
-			     &node->desc->fmts[idx]);
+			     &node->desc->fmts[0]);
 	} else {
 		fmt->fmt.pix_mp.width = node->desc->default_width;
 		fmt->fmt.pix_mp.height = node->desc->default_height;
 		mtk_imgsys_pipe_try_fmt(pipe, node, fmt, fmt,
-				     &node->desc->fmts[idx]);
+				     &node->desc->fmts[0]);
 	}
 }
 

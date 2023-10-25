@@ -699,7 +699,7 @@ static int mtk_imgsys_videoc_try_fmt(struct file *file, void *fh,
 	dev_fmt = mtk_imgsys_pipe_find_fmt(pipe, node,
 					f->fmt.pix_mp.pixelformat);
 	if (!dev_fmt) {
-		dev_fmt = &node->desc->fmts[node->desc->default_fmt_idx];
+		dev_fmt = &node->desc->fmts[0];
 		dev_dbg(pipe->imgsys_dev->dev,
 			"%s:%s:%s: dev_fmt(%d) not found, use default(%d)\n",
 			__func__, pipe->desc->name, node->desc->name,
@@ -732,8 +732,8 @@ static int mtk_imgsys_videoc_s_fmt(struct file *file, void *fh,
 	dev_fmt = mtk_imgsys_pipe_find_fmt(pipe, node,
 					f->fmt.pix_mp.pixelformat);
 	if (!dev_fmt) {
-		dev_fmt = &node->desc->fmts[node->desc->default_fmt_idx];
-		dev_dbg(pipe->imgsys_dev->dev,
+		dev_fmt = &node->desc->fmts[0];
+		dev_info(pipe->imgsys_dev->dev,
 			"%s:%s:%s: dev_fmt(%d) not found, use default(%d)\n",
 			__func__, pipe->desc->name, node->desc->name,
 			f->fmt.pix_mp.pixelformat, dev_fmt->format);
@@ -845,8 +845,7 @@ static int mtk_imgsys_videoc_s_meta_fmt(struct file *file, void *fh,
 						f->fmt.meta.dataformat);
 
 		if (!dev_fmt) {
-			dev_fmt =
-				&node->desc->fmts[node->desc->default_fmt_idx];
+			dev_fmt = &node->desc->fmts[0];
 			dev_info(pipe->imgsys_dev->dev,
 				"%s:%s:%s: dev_fmt(%d) not found, use default(%d)\n",
 				__func__, pipe->desc->name, node->desc->name,

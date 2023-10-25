@@ -36,11 +36,11 @@
 #define MTK_IMGSYS_PIPE_ID_TOTAL_NUM			1
 
 #define MTK_DIP_OUTPUT_MIN_WIDTH		2U
-#define MTK_DIP_OUTPUT_MIN_HEIGHT		2U
+#define MTK_DIP_OUTPUT_MIN_HEIGHT		1U
 #define MTK_DIP_OUTPUT_MAX_WIDTH		5376U
 #define MTK_DIP_OUTPUT_MAX_HEIGHT		4032U
 #define MTK_DIP_CAPTURE_MIN_WIDTH		2U
-#define MTK_DIP_CAPTURE_MIN_HEIGHT		2U
+#define MTK_DIP_CAPTURE_MIN_HEIGHT		1U
 #define MTK_DIP_CAPTURE_MAX_WIDTH		5376U
 #define MTK_DIP_CAPTURE_MAX_HEIGHT		4032U
 
@@ -93,26 +93,6 @@ struct mtk_imgsys_dev_format {
 	u8 pass_1_align;
 };
 
-// desc added {
-#define HBITS (32)
-struct mtk_imgsys_dma_buf_iova_list {
-	struct list_head list;
-	struct hlist_head hlists[HBITS];
-	spinlock_t lock;
-};
-
-struct mtk_imgsys_dma_buf_iova_get_info {
-	s32 ionfd;
-	dma_addr_t dma_addr;
-	/* ION case only */
-	struct dma_buf *dma_buf;
-	struct dma_buf_attachment *attach;
-	struct sg_table *sgt;
-	struct list_head list_entry;
-	struct hlist_node hnode;
-};
-// } desc added
-
 struct mtk_imgsys_dev_buffer {
 	struct vb2_v4l2_buffer vbb;
 	struct v4l2_format fmt;
@@ -134,7 +114,6 @@ struct mtk_imgsys_dev_buffer {
 // desc added {
 //Keep dmabuf used in latter for put kva
 	struct dma_buf *dma_buf_putkva;
-	struct mtk_imgsys_dma_buf_iova_list iova_map_table;
 // } desc added
 };
 
@@ -215,7 +194,6 @@ struct mtk_imgsys_pipe {
 	//spinlock_t job_lock; /* protect the pipe job list */
 	//struct mutex job_lock;
 	const struct mtk_imgsys_pipe_desc *desc;
-	struct mtk_imgsys_dma_buf_iova_list iova_cache;
 	struct init_info init_info;
 };
 
@@ -294,9 +272,7 @@ struct mtk_imgsys_dev {
 	struct clk_bulk_data *clks;
 	int num_clks;
 	int num_mods;
-	struct workqueue_struct *enqueue_wq;
 	struct workqueue_struct *composer_wq;
-	struct workqueue_struct *mdp_wq[RUNNER_WQ_NR];
 	struct imgsys_queue runnerque;
 	wait_queue_head_t flushing_waitq;
 
@@ -437,7 +413,6 @@ struct mtk_imgsys_request {
 	struct list_head list;
 	struct req_frame img_fparam;
 	struct work_struct fw_work;
-	struct work_struct iova_work;
 	/* It is used only in timeout handling flow */
 	struct work_struct mdpcb_work;
 	struct mtk_imgsys_hw_subframe *working_buf;
@@ -494,16 +469,6 @@ void mtk_imgsys_pipe_try_fmt(struct mtk_imgsys_pipe *pipe,
 void mtk_imgsys_pipe_load_default_fmt(struct mtk_imgsys_pipe *pipe,
 				   struct mtk_imgsys_video_device *node,
 				   struct v4l2_format *fmt_to_fill);
-
-bool is_desc_mode(struct mtk_imgsys_request *req);
-
-int is_singledev_mode(struct mtk_imgsys_request *req);
-
-bool is_desc_fmt(const struct mtk_imgsys_dev_format *dev_fmt);
-
-void mtk_imgsys_desc_ipi_params_config(struct mtk_imgsys_request *req);
-
-void mtk_imgsys_std_ipi_params_config(struct mtk_imgsys_request *req);
 
 void mtk_imgsys_singledevice_ipi_params_config(struct mtk_imgsys_request *req);
 
@@ -624,19 +589,11 @@ mtk_imgsys_wbuf_to_ipi_img_sw_addr(struct img_sw_addr *ipi_addr,
 
 int mtk_imgsys_hw_working_buf_pool_init(struct mtk_imgsys_dev *imgsys_dev);
 void mtk_imgsys_hw_working_buf_pool_release(struct mtk_imgsys_dev *imgsys_dev);
-struct mtk_imgsys_hw_subframe*
-imgsys_working_buf_alloc_helper(struct mtk_imgsys_dev *imgsys_dev);
 
-int mtk_imgsys_can_enqueue(struct mtk_imgsys_dev *imgsys_dev,
-			int unprocessedcnt);
-void mtk_imgsys_desc_map_iova(struct mtk_imgsys_request *req);
-void mtk_imgsys_sd_desc_map_iova(struct mtk_imgsys_request *req);
-
-void mtk_imgsys_put_dma_buf(struct dma_buf *dma_buf,
-				struct dma_buf_attachment *attach,
-				struct sg_table *sgt);
 void mtk_imgsys_mod_get(struct mtk_imgsys_dev *imgsys_dev);
 void mtk_imgsys_mod_put(struct mtk_imgsys_dev *imgsys_dev);
+
+void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf);
 
 /***************************************************************************/
 void flush_fd_kva_list(struct mtk_imgsys_dev *imgsys_dev);

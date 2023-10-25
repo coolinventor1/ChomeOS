@@ -62,8 +62,6 @@ static int mtk_imgsys_vb2_buf_out_validate(struct vb2_buffer *vb);
 
 static int mtk_imgsys_vb2_meta_buf_init(struct vb2_buffer *vb);
 
-static int mtk_imgsys_vb2_video_buf_init(struct vb2_buffer *vb);
-
 static void mtk_imgsys_vb2_queue_meta_buf_cleanup(struct vb2_buffer *vb);
 
 static void mtk_imgsys_vb2_buf_queue(struct vb2_buffer *vb);
@@ -205,7 +203,6 @@ static const struct vb2_ops mtk_imgsys_vb2_meta_ops = {
 static const struct vb2_ops mtk_imgsys_vb2_video_ops = {
 	.buf_queue = mtk_imgsys_vb2_buf_queue,
 	.queue_setup = mtk_imgsys_vb2_video_queue_setup,
-	.buf_init = mtk_imgsys_vb2_video_buf_init,
 	.buf_prepare  = mtk_imgsys_vb2_video_buf_prepare,
 	.buf_out_validate = mtk_imgsys_vb2_buf_out_validate,
 	.start_streaming = mtk_imgsys_vb2_start_streaming,

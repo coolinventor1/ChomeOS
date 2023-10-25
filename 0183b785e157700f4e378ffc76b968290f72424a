@@ -16,6 +16,24 @@
       "message": "Hello, I am the assigned Cros Security vrp verifier. This patch description mentioned \u0027get_file\u0027 api but the patch itself does not use it. Can the owner clarify?",
       "revId": "0183b785e157700f4e378ffc76b968290f72424a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "209c0d8d_be2de1a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-10-25T01:37:29Z",
+      "side": 1,
+      "message": "get_dma_buf() calls get_file() internally",
+      "parentUuid": "e06f43b6_af6bc2c5",
+      "revId": "0183b785e157700f4e378ffc76b968290f72424a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

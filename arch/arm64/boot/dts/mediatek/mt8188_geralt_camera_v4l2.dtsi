@@ -102,7 +102,7 @@
 
 	sensor0@1 {
 		status = "okay";
-		compatible = "Hynix,hi1339";
+		compatible = "hynix,hi1339";
 		reg = <0x20>;
 
 		clocks = <&topckgen CLK_TOP_CAMTG>,

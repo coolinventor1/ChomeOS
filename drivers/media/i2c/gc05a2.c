@@ -22,75 +22,67 @@
 #include <media/v4l2-subdev.h>
 
 //=========================================
-#define GC05A2_REG_VALUE_08BIT		1
-#define GC05A2_REG_VALUE_16BIT		2
+#define GC05A2_REG_VALUE_08BIT 1
+#define GC05A2_REG_VALUE_16BIT 2
 //#define GC05A2_REG_VALUE_24BIT		3
 
-#define GC05A2_REG_CHIP_ID			0x03f0
-#define GC05A2_CHIP_ID				0x05a2
+#define GC05A2_REG_CHIP_ID 0x03f0
+#define GC05A2_CHIP_ID 0x05a2
 
-#define GC05A2_REG_TEST_PATTERN_EN	0x008c
-#define GC05A2_REG_TEST_PATTERN_IDX	0x008d
-#define GC05A2_TEST_PATTERN_EN	    0x01
+#define GC05A2_REG_TEST_PATTERN_EN 0x008c
+#define GC05A2_REG_TEST_PATTERN_IDX 0x008d
+#define GC05A2_TEST_PATTERN_EN 0x01
 
-#define GC05A2_STRAEMING_REG		0x0100
+#define GC05A2_STRAEMING_REG 0x0100
 
-#define GC05A2_SCLK					224000000LL
+#define GC05A2_SCLK 224000000LL
 
-#define GC05A2_DEFAULT_CLK_FREQ		24000000
-#define GC05A2_FPS					30
-#define GC05A2_MBUS_CODE			MEDIA_BUS_FMT_SGRBG10_1X10
+#define GC05A2_DEFAULT_CLK_FREQ 24000000
+#define GC05A2_FPS 30
+#define GC05A2_MBUS_CODE MEDIA_BUS_FMT_SGRBG10_1X10
 
-#define GC05A2_DATA_LANES			2
+#define GC05A2_DATA_LANES 2
 
 //for 1280*720@60fps
-#define GC05A2_LINK_FREQ_224MHZ		224000000ULL
+#define GC05A2_LINK_FREQ_224MHZ 224000000ULL
 //for 2592*1944@30fps
-#define GC05A2_LINK_FREQ_448MHZ		448000000ULL
+#define GC05A2_LINK_FREQ_448MHZ 448000000ULL
 
-
-#define GC05A2_RGB_DEPTH			10
+#define GC05A2_RGB_DEPTH 10
 
 //frame length
-#define GC05A2_FL_REG				0x0340
-#define GC05A2_VTS_30FPS			2032
-#define GC05A2_VTS_30FPS_MIN		2032
-#define GC05A2_VTS_60FPS			1032
-#define GC05A2_VTS_60FPS_MIN		1032
-#define GC05A2_VTS_MAX				0xffff
+#define GC05A2_FL_REG 0x0340
+#define GC05A2_VTS_30FPS 2032
+#define GC05A2_VTS_30FPS_MIN 2032
+#define GC05A2_VTS_60FPS 1032
+#define GC05A2_VTS_60FPS_MIN 1032
+#define GC05A2_VTS_MAX 0xffff
 
 // line length
-#define GC05A2_LL_REG				0x0342
-#define GC05A2_HTS_30FPS			3664
-#define GC05A2_HTS_60FPS			3616
+#define GC05A2_LL_REG 0x0342
+#define GC05A2_HTS_30FPS 3664
+#define GC05A2_HTS_60FPS 3616
 
+#define GC05A2_EXP_REG 0x0202
+#define GC05A2_EXP_MARGIN 16
+#define GC05A2_EXP_MIN 4
+#define GC05A2_EXP_STEP 1
 
-#define GC05A2_EXP_REG				0x0202
-#define GC05A2_EXP_MARGIN			16
-#define GC05A2_EXP_MIN		        4
-#define GC05A2_EXP_STEP		        1
+#define GC05A2_FLIP_REG 0x0101
+#define GC05A2_FLIP_H_MASK 0x1
+#define GC05A2_FLIP_V_MASK 0x2
 
-#define GC05A2_FLIP_REG				0x0101
-#define GC05A2_FLIP_H_MASK			0x1
-#define GC05A2_FLIP_V_MASK			0x2
-
-#define GC05A2_AGAIN_REG			0x0204
-#define GC05A2_AGAIN_MIN			1024
-#define GC05A2_AGAIN_MAX			1024*16
-#define GC05A2_AGAIN_STEP			1
+#define GC05A2_AGAIN_REG 0x0204
+#define GC05A2_AGAIN_MIN 1024
+#define GC05A2_AGAIN_MAX (1024 * 16)
+#define GC05A2_AGAIN_STEP 1
 //============================================================
 
 //============================================================
 static const char *const gc05a2_test_pattern_menu[] = {
-	"No Pattern",
-	"Color Bar",
-	"Fade_to_gray_Color Bar",
-	"PN9",
-	"Horizental_gradient",
-	"Checkboard Pattern",
-	"Slant",
-	"Resolution",
-	"Solid Black",
+	"No Pattern",  "Color Bar",	      "Fade_to_gray_Color Bar",
+	"PN9",	       "Horizental_gradient", "Checkboard Pattern",
+	"Slant",       "Resolution",	      "Solid Black",
 	"Solid White",
 };
 
@@ -100,8 +92,8 @@ enum {
 };
 
 static const s64 link_freq_menu_items[] = {
-    GC05A2_LINK_FREQ_448MHZ,
-    GC05A2_LINK_FREQ_224MHZ,
+	GC05A2_LINK_FREQ_448MHZ,
+	GC05A2_LINK_FREQ_224MHZ,
 };
 
 static const char *const gc05a2_supply_name[] = {
@@ -122,10 +114,10 @@ struct gc05a2 {
 	struct v4l2_rect crop;
 
 	struct clk *xclk;
-	struct regulator_bulk_data	supplies[GC05A2_NUM_SUPPLIES];
+	struct regulator_bulk_data supplies[GC05A2_NUM_SUPPLIES];
 	struct gpio_desc *enable_gpio;
 
-//	struct regmap *regmap;
+	//	struct regmap *regmap;
 
 	struct v4l2_ctrl_handler ctrls;
 	struct v4l2_ctrl *pixel_rate;
@@ -145,7 +137,6 @@ struct gc05a2 {
 	/* Current mode */
 	const struct gc05a2_mode *cur_mode;
 };
-
 
 struct reg_8 {
 	u16 address;
@@ -167,504 +158,503 @@ enum {
 };
 
 static const struct reg_8 mode_2592x1944[] = {
-    /*system*/
-    {0x0135, 0x01},
+	/*system*/
+	{ 0x0135, 0x01 },
 
-    /*pre_setting*/
-    {0x0084, 0x21},
-    {0x0d05, 0xcc},
-    {0x0218, 0x00},
-    {0x005e, 0x48},
-    {0x0d06, 0x01},
-    {0x0007, 0x16},
-    {0x0101, 0x00},
+	/*pre_setting*/
+	{ 0x0084, 0x21 },
+	{ 0x0d05, 0xcc },
+	{ 0x0218, 0x00 },
+	{ 0x005e, 0x48 },
+	{ 0x0d06, 0x01 },
+	{ 0x0007, 0x16 },
+	{ 0x0101, 0x00 },
 
-    /*analog*/
-    {0x0342, 0x07},
-    {0x0343, 0x28},
-    {0x0220, 0x07},
-    {0x0221, 0xd0},
-    {0x0202, 0x07},
-    {0x0203, 0x32},
-    {0x0340, 0x07},
-    {0x0341, 0xf0},
-    {0x0219, 0x00},
-    {0x0346, 0x00},
-    {0x0347, 0x04},
-    {0x0d14, 0x00},
-    {0x0d13, 0x05},
-    {0x0d16, 0x05},
-    {0x0d15, 0x1d},
-    {0x00c0, 0x0a},
-    {0x00c1, 0x30},
-    {0x034a, 0x07},
-    {0x034b, 0xa8},
-    {0x0e0a, 0x00},
-    {0x0e0b, 0x00},
-    {0x0e0e, 0x03},
-    {0x0e0f, 0x00},
-    {0x0e06, 0x0a},
-    {0x0e23, 0x15},
-    {0x0e24, 0x15},
-    {0x0e2a, 0x10},
-    {0x0e2b, 0x10},
-    {0x0e17, 0x49},
-    {0x0e1b, 0x1c},
-    {0x0e3a, 0x36},
-    {0x0d11, 0x84},
-    {0x0e52, 0x14},
-    {0x000b, 0x10},
-    {0x0008, 0x08},
-    {0x0223, 0x17},
-    {0x0d27, 0x39},
-    {0x0d22, 0x00},
-    {0x03f6, 0x0d},
-    {0x0d04, 0x07},
-    {0x03f3, 0x72},
-    {0x03f4, 0xb8},
-    {0x03f5, 0xbc},
-    {0x0d02, 0x73},
+	/*analog*/
+	{ 0x0342, 0x07 },
+	{ 0x0343, 0x28 },
+	{ 0x0220, 0x07 },
+	{ 0x0221, 0xd0 },
+	{ 0x0202, 0x07 },
+	{ 0x0203, 0x32 },
+	{ 0x0340, 0x07 },
+	{ 0x0341, 0xf0 },
+	{ 0x0219, 0x00 },
+	{ 0x0346, 0x00 },
+	{ 0x0347, 0x04 },
+	{ 0x0d14, 0x00 },
+	{ 0x0d13, 0x05 },
+	{ 0x0d16, 0x05 },
+	{ 0x0d15, 0x1d },
+	{ 0x00c0, 0x0a },
+	{ 0x00c1, 0x30 },
+	{ 0x034a, 0x07 },
+	{ 0x034b, 0xa8 },
+	{ 0x0e0a, 0x00 },
+	{ 0x0e0b, 0x00 },
+	{ 0x0e0e, 0x03 },
+	{ 0x0e0f, 0x00 },
+	{ 0x0e06, 0x0a },
+	{ 0x0e23, 0x15 },
+	{ 0x0e24, 0x15 },
+	{ 0x0e2a, 0x10 },
+	{ 0x0e2b, 0x10 },
+	{ 0x0e17, 0x49 },
+	{ 0x0e1b, 0x1c },
+	{ 0x0e3a, 0x36 },
+	{ 0x0d11, 0x84 },
+	{ 0x0e52, 0x14 },
+	{ 0x000b, 0x10 },
+	{ 0x0008, 0x08 },
+	{ 0x0223, 0x17 },
+	{ 0x0d27, 0x39 },
+	{ 0x0d22, 0x00 },
+	{ 0x03f6, 0x0d },
+	{ 0x0d04, 0x07 },
+	{ 0x03f3, 0x72 },
+	{ 0x03f4, 0xb8 },
+	{ 0x03f5, 0xbc },
+	{ 0x0d02, 0x73 },
 
-    /*auto load  start*/
-    {0x00cb, 0x00},
+	/*auto load  start*/
+	{ 0x00cb, 0x00 },
 
-    /*OUT 2592*1944*/
-    {0x0350, 0x01},
-    {0x0353, 0x00},
-    {0x0354, 0x08},
-    {0x034c, 0x0a},
-    {0x034d, 0x20},
-    {0x021f, 0x14},
+	/*OUT 2592*1944*/
+	{ 0x0350, 0x01 },
+	{ 0x0353, 0x00 },
+	{ 0x0354, 0x08 },
+	{ 0x034c, 0x0a },
+	{ 0x034d, 0x20 },
+	{ 0x021f, 0x14 },
 
-    /*MIPI*/
-    {0x0107, 0x05},
-    {0x0117, 0x01},
-    {0x0d81, 0x00},
-    {0x0d84, 0x0c},
-    {0x0d85, 0xa8},
-    {0x0d86, 0x06},
-    {0x0d87, 0x55},
-    {0x0db3, 0x06},
-    {0x0db4, 0x08},
-    {0x0db5, 0x1e},
-    {0x0db6, 0x02},
-    {0x0db8, 0x12},
-    {0x0db9, 0x0a},
-    {0x0d93, 0x06},
-    {0x0d94, 0x09},
-    {0x0d95, 0x0d},
-    {0x0d99, 0x0b},
-    {0x0084, 0x01},
+	/*MIPI*/
+	{ 0x0107, 0x05 },
+	{ 0x0117, 0x01 },
+	{ 0x0d81, 0x00 },
+	{ 0x0d84, 0x0c },
+	{ 0x0d85, 0xa8 },
+	{ 0x0d86, 0x06 },
+	{ 0x0d87, 0x55 },
+	{ 0x0db3, 0x06 },
+	{ 0x0db4, 0x08 },
+	{ 0x0db5, 0x1e },
+	{ 0x0db6, 0x02 },
+	{ 0x0db8, 0x12 },
+	{ 0x0db9, 0x0a },
+	{ 0x0d93, 0x06 },
+	{ 0x0d94, 0x09 },
+	{ 0x0d95, 0x0d },
+	{ 0x0d99, 0x0b },
+	{ 0x0084, 0x01 },
 
-    /*OUT*/
-    {0x0110, 0x01},
+	/*OUT*/
+	{ 0x0110, 0x01 },
 
-	{GC05A2_TABLE_END, 0x00}
+	{ GC05A2_TABLE_END, 0x00 }
 };
 
 static const struct reg_8 mode_1280x720[] = {
-    /*system*/
-    {0x0135, 0x05},
+	/*system*/
+	{ 0x0135, 0x05 },
 
-    /*pre_setting*/
-    {0x0084, 0x21},
-    {0x0d05, 0xcc},
-    {0x0218, 0x80},
-    {0x005e, 0x49},
-    {0x0d06, 0x81},
-    {0x0007, 0x16},
-    {0x0101, 0x00},
+	/*pre_setting*/
+	{ 0x0084, 0x21 },
+	{ 0x0d05, 0xcc },
+	{ 0x0218, 0x80 },
+	{ 0x005e, 0x49 },
+	{ 0x0d06, 0x81 },
+	{ 0x0007, 0x16 },
+	{ 0x0101, 0x00 },
 
-    /*analog*/
-    {0x0342, 0x07},
-    {0x0343, 0x10},
-    {0x0220, 0x07},
-    {0x0221, 0xd0},
-    {0x0202, 0x03},
-    {0x0203, 0x32},
-    {0x0340, 0x04},
-    {0x0341, 0x08},
-    {0x0219, 0x00},
-    {0x0346, 0x01},
-    {0x0347, 0x00},
-    {0x0d14, 0x00},
-    {0x0d13, 0x05},
-    {0x0d16, 0x05},
-    {0x0d15, 0x1d},
-    {0x00c0, 0x0a},
-    {0x00c1, 0x30},
-    {0x034a, 0x05},
-    {0x034b, 0xb0},
-    {0x0e0a, 0x00},
-    {0x0e0b, 0x00},
-    {0x0e0e, 0x03},
-    {0x0e0f, 0x00},
-    {0x0e06, 0x0a},
-    {0x0e23, 0x15},
-    {0x0e24, 0x15},
-    {0x0e2a, 0x10},
-    {0x0e2b, 0x10},
-    {0x0e17, 0x49},
-    {0x0e1b, 0x1c},
-    {0x0e3a, 0x36},
-    {0x0d11, 0x84},
-    {0x0e52, 0x14},
-    {0x000b, 0x0e},
-    {0x0008, 0x03},
-    {0x0223, 0x16},
-    {0x0d27, 0x39},
-    {0x0d22, 0x00},
-    {0x03f6, 0x0d},
-    {0x0d04, 0x07},
-    {0x03f3, 0x72},
-    {0x03f4, 0xb8},
-    {0x03f5, 0xbc},
-    {0x0d02, 0x73},
+	/*analog*/
+	{ 0x0342, 0x07 },
+	{ 0x0343, 0x10 },
+	{ 0x0220, 0x07 },
+	{ 0x0221, 0xd0 },
+	{ 0x0202, 0x03 },
+	{ 0x0203, 0x32 },
+	{ 0x0340, 0x04 },
+	{ 0x0341, 0x08 },
+	{ 0x0219, 0x00 },
+	{ 0x0346, 0x01 },
+	{ 0x0347, 0x00 },
+	{ 0x0d14, 0x00 },
+	{ 0x0d13, 0x05 },
+	{ 0x0d16, 0x05 },
+	{ 0x0d15, 0x1d },
+	{ 0x00c0, 0x0a },
+	{ 0x00c1, 0x30 },
+	{ 0x034a, 0x05 },
+	{ 0x034b, 0xb0 },
+	{ 0x0e0a, 0x00 },
+	{ 0x0e0b, 0x00 },
+	{ 0x0e0e, 0x03 },
+	{ 0x0e0f, 0x00 },
+	{ 0x0e06, 0x0a },
+	{ 0x0e23, 0x15 },
+	{ 0x0e24, 0x15 },
+	{ 0x0e2a, 0x10 },
+	{ 0x0e2b, 0x10 },
+	{ 0x0e17, 0x49 },
+	{ 0x0e1b, 0x1c },
+	{ 0x0e3a, 0x36 },
+	{ 0x0d11, 0x84 },
+	{ 0x0e52, 0x14 },
+	{ 0x000b, 0x0e },
+	{ 0x0008, 0x03 },
+	{ 0x0223, 0x16 },
+	{ 0x0d27, 0x39 },
+	{ 0x0d22, 0x00 },
+	{ 0x03f6, 0x0d },
+	{ 0x0d04, 0x07 },
+	{ 0x03f3, 0x72 },
+	{ 0x03f4, 0xb8 },
+	{ 0x03f5, 0xbc },
+	{ 0x0d02, 0x73 },
 
-    /*auto load start*/
-    {0x00cb, 0xfc},
+	/*auto load start*/
+	{ 0x00cb, 0xfc },
 
-    /*OUT 1280x720*/
-    {0x0350, 0x01},
-    {0x0353, 0x00},
-    {0x0354, 0x0c},
-    {0x034c, 0x05},
-    {0x034d, 0x00},
-    {0x021f, 0x14},
+	/*OUT 1280x720*/
+	{ 0x0350, 0x01 },
+	{ 0x0353, 0x00 },
+	{ 0x0354, 0x0c },
+	{ 0x034c, 0x05 },
+	{ 0x034d, 0x00 },
+	{ 0x021f, 0x14 },
 
-    /*MIPI*/
-    {0x0107, 0x05},
-    {0x0117, 0x01},
-    {0x0d81, 0x00},
-    {0x0d84, 0x06},
-    {0x0d85, 0x40},
-    {0x0d86, 0x03},
-    {0x0d87, 0x21},
-    {0x0db3, 0x03},
-    {0x0db4, 0x04},
-    {0x0db5, 0x0d},
-    {0x0db6, 0x01},
-    {0x0db8, 0x04},
-    {0x0db9, 0x06},
-    {0x0d93, 0x03},
-    {0x0d94, 0x04},
-    {0x0d95, 0x05},
-    {0x0d99, 0x06},
-    {0x0084, 0x01},
+	/*MIPI*/
+	{ 0x0107, 0x05 },
+	{ 0x0117, 0x01 },
+	{ 0x0d81, 0x00 },
+	{ 0x0d84, 0x06 },
+	{ 0x0d85, 0x40 },
+	{ 0x0d86, 0x03 },
+	{ 0x0d87, 0x21 },
+	{ 0x0db3, 0x03 },
+	{ 0x0db4, 0x04 },
+	{ 0x0db5, 0x0d },
+	{ 0x0db6, 0x01 },
+	{ 0x0db8, 0x04 },
+	{ 0x0db9, 0x06 },
+	{ 0x0d93, 0x03 },
+	{ 0x0d94, 0x04 },
+	{ 0x0d95, 0x05 },
+	{ 0x0d99, 0x06 },
+	{ 0x0084, 0x01 },
 
-    /*OUT*/
-    {0x0110, 0x01},
+	/*OUT*/
+	{ 0x0110, 0x01 },
 
-	{GC05A2_TABLE_END, 0x00}
+	{ GC05A2_TABLE_END, 0x00 }
 };
-
 
 static const struct reg_8 mode_table_common[] = {
 
-	{GC05A2_STRAEMING_REG, 0x00},
-    /*system*/
-    {0x0315, 0xd4},
-    {0x0d06, 0x01},
-    {0x0a70, 0x80},
-    {0x031a, 0x00},
-    {0x0314, 0x00},
-    {0x0130, 0x08},
-    {0x0132, 0x01},
+	{ GC05A2_STRAEMING_REG, 0x00 },
+	/*system*/
+	{ 0x0315, 0xd4 },
+	{ 0x0d06, 0x01 },
+	{ 0x0a70, 0x80 },
+	{ 0x031a, 0x00 },
+	{ 0x0314, 0x00 },
+	{ 0x0130, 0x08 },
+	{ 0x0132, 0x01 },
 
-    {0x0136, 0x38},
-    {0x0137, 0x03},
-    {0x0134, 0x5b},
-    {0x031c, 0xe0},
-    {0x0d82, 0x14},
-    {0x0dd1, 0x56},
+	{ 0x0136, 0x38 },
+	{ 0x0137, 0x03 },
+	{ 0x0134, 0x5b },
+	{ 0x031c, 0xe0 },
+	{ 0x0d82, 0x14 },
+	{ 0x0dd1, 0x56 },
 
-    /*gate_mode*/
-    {0x0af4, 0x01},
-    {0x0002, 0x10},
-    {0x00c3, 0x34},
+	/*gate_mode*/
+	{ 0x0af4, 0x01 },
+	{ 0x0002, 0x10 },
+	{ 0x00c3, 0x34 },
 
-    /*auto load start*/
-    {0x00c4, 0x00},
-    {0x00c5, 0x01},
-    {0x0af6, 0x00},
-    {0x0ba0, 0x17},
-    {0x0ba1, 0x00},
-    {0x0ba2, 0x00},
-    {0x0ba3, 0x00},
-    {0x0ba4, 0x03},
-    {0x0ba5, 0x00},
-    {0x0ba6, 0x00},
-    {0x0ba7, 0x00},
-    {0x0ba8, 0x40},
-    {0x0ba9, 0x00},
-    {0x0baa, 0x00},
-    {0x0bab, 0x00},
-    {0x0bac, 0x40},
-    {0x0bad, 0x00},
-    {0x0bae, 0x00},
-    {0x0baf, 0x00},
-    {0x0bb0, 0x02},
-    {0x0bb1, 0x00},
-    {0x0bb2, 0x00},
-    {0x0bb3, 0x00},
-    {0x0bb8, 0x02},
-    {0x0bb9, 0x00},
-    {0x0bba, 0x00},
-    {0x0bbb, 0x00},
-    {0x0a70, 0x80},
-    {0x0a71, 0x00},
-    {0x0a72, 0x00},
-    {0x0a66, 0x00},
-    {0x0a67, 0x80},
-    {0x0a4d, 0x4e},
-    {0x0a50, 0x00},
-    {0x0a4f, 0x0c},
-    {0x0a66, 0x00},
-    {0x00ca, 0x00},
+	/*auto load start*/
+	{ 0x00c4, 0x00 },
+	{ 0x00c5, 0x01 },
+	{ 0x0af6, 0x00 },
+	{ 0x0ba0, 0x17 },
+	{ 0x0ba1, 0x00 },
+	{ 0x0ba2, 0x00 },
+	{ 0x0ba3, 0x00 },
+	{ 0x0ba4, 0x03 },
+	{ 0x0ba5, 0x00 },
+	{ 0x0ba6, 0x00 },
+	{ 0x0ba7, 0x00 },
+	{ 0x0ba8, 0x40 },
+	{ 0x0ba9, 0x00 },
+	{ 0x0baa, 0x00 },
+	{ 0x0bab, 0x00 },
+	{ 0x0bac, 0x40 },
+	{ 0x0bad, 0x00 },
+	{ 0x0bae, 0x00 },
+	{ 0x0baf, 0x00 },
+	{ 0x0bb0, 0x02 },
+	{ 0x0bb1, 0x00 },
+	{ 0x0bb2, 0x00 },
+	{ 0x0bb3, 0x00 },
+	{ 0x0bb8, 0x02 },
+	{ 0x0bb9, 0x00 },
+	{ 0x0bba, 0x00 },
+	{ 0x0bbb, 0x00 },
+	{ 0x0a70, 0x80 },
+	{ 0x0a71, 0x00 },
+	{ 0x0a72, 0x00 },
+	{ 0x0a66, 0x00 },
+	{ 0x0a67, 0x80 },
+	{ 0x0a4d, 0x4e },
+	{ 0x0a50, 0x00 },
+	{ 0x0a4f, 0x0c },
+	{ 0x0a66, 0x00 },
+	{ 0x00ca, 0x00 },
 
-    {0x00cc, 0x00},
-    {0x00cd, 0x00},
-    {0x0aa1, 0x00},
-    {0x0aa2, 0xe0},
-    {0x0aa3, 0x00},
-    {0x0aa4, 0x40},
-    {0x0a90, 0x03},
-    {0x0a91, 0x0e},
-    {0x0a94, 0x80},
+	{ 0x00cc, 0x00 },
+	{ 0x00cd, 0x00 },
+	{ 0x0aa1, 0x00 },
+	{ 0x0aa2, 0xe0 },
+	{ 0x0aa3, 0x00 },
+	{ 0x0aa4, 0x40 },
+	{ 0x0a90, 0x03 },
+	{ 0x0a91, 0x0e },
+	{ 0x0a94, 0x80 },
 
-    /*standby*/
-    {0x0af6, 0x20},
-    {0x0b00, 0x91},
-    {0x0b01, 0x17},
-    {0x0b02, 0x01},
-    {0x0b03, 0x00},
-    {0x0b04, 0x01},
-    {0x0b05, 0x17},
-    {0x0b06, 0x01},
-    {0x0b07, 0x00},
-    {0x0ae9, 0x01},
-    {0x0aea, 0x02},
-    {0x0ae8, 0x53},
-    {0x0ae8, 0x43},
+	/*standby*/
+	{ 0x0af6, 0x20 },
+	{ 0x0b00, 0x91 },
+	{ 0x0b01, 0x17 },
+	{ 0x0b02, 0x01 },
+	{ 0x0b03, 0x00 },
+	{ 0x0b04, 0x01 },
+	{ 0x0b05, 0x17 },
+	{ 0x0b06, 0x01 },
+	{ 0x0b07, 0x00 },
+	{ 0x0ae9, 0x01 },
+	{ 0x0aea, 0x02 },
+	{ 0x0ae8, 0x53 },
+	{ 0x0ae8, 0x43 },
 
-    /*gain_partition*/
-    {0x0af6, 0x30},
-    {0x0b00, 0x08},
-    {0x0b01, 0x0f},
-    {0x0b02, 0x00},
-    {0x0b04, 0x1c},
-    {0x0b05, 0x24},
-    {0x0b06, 0x00},
-    {0x0b08, 0x30},
-    {0x0b09, 0x40},
-    {0x0b0a, 0x00},
-    {0x0b0c, 0x0e},
-    {0x0b0d, 0x2a},
-    {0x0b0e, 0x00},
-    {0x0b10, 0x0e},
-    {0x0b11, 0x2b},
-    {0x0b12, 0x00},
-    {0x0b14, 0x0e},
-    {0x0b15, 0x23},
-    {0x0b16, 0x00},
-    {0x0b18, 0x0e},
-    {0x0b19, 0x24},
-    {0x0b1a, 0x00},
-    {0x0b1c, 0x0c},
-    {0x0b1d, 0x0c},
-    {0x0b1e, 0x00},
-    {0x0b20, 0x03},
-    {0x0b21, 0x03},
-    {0x0b22, 0x00},
-    {0x0b24, 0x0e},
-    {0x0b25, 0x0e},
-    {0x0b26, 0x00},
-    {0x0b28, 0x03},
-    {0x0b29, 0x03},
-    {0x0b2a, 0x00},
-    {0x0b2c, 0x12},
-    {0x0b2d, 0x12},
-    {0x0b2e, 0x00},
-    {0x0b30, 0x08},
-    {0x0b31, 0x08},
-    {0x0b32, 0x00},
-    {0x0b34, 0x14},
-    {0x0b35, 0x14},
-    {0x0b36, 0x00},
-    {0x0b38, 0x10},
-    {0x0b39, 0x10},
-    {0x0b3a, 0x00},
-    {0x0b3c, 0x16},
-    {0x0b3d, 0x16},
-    {0x0b3e, 0x00},
-    {0x0b40, 0x10},
-    {0x0b41, 0x10},
-    {0x0b42, 0x00},
-    {0x0b44, 0x19},
-    {0x0b45, 0x19},
-    {0x0b46, 0x00},
-    {0x0b48, 0x16},
-    {0x0b49, 0x16},
-    {0x0b4a, 0x00},
-    {0x0b4c, 0x19},
-    {0x0b4d, 0x19},
-    {0x0b4e, 0x00},
-    {0x0b50, 0x16},
-    {0x0b51, 0x16},
-    {0x0b52, 0x00},
-    {0x0b80, 0x01},
-    {0x0b81, 0x00},
-    {0x0b82, 0x00},
-    {0x0b84, 0x00},
-    {0x0b85, 0x00},
-    {0x0b86, 0x00},
-    {0x0b88, 0x01},
-    {0x0b89, 0x6a},
-    {0x0b8a, 0x00},
-    {0x0b8c, 0x00},
-    {0x0b8d, 0x01},
-    {0x0b8e, 0x00},
-    {0x0b90, 0x01},
-    {0x0b91, 0xf6},
-    {0x0b92, 0x00},
-    {0x0b94, 0x00},
-    {0x0b95, 0x02},
-    {0x0b96, 0x00},
-    {0x0b98, 0x02},
-    {0x0b99, 0xc4},
-    {0x0b9a, 0x00},
-    {0x0b9c, 0x00},
-    {0x0b9d, 0x03},
-    {0x0b9e, 0x00},
-    {0x0ba0, 0x03},
-    {0x0ba1, 0xd8},
-    {0x0ba2, 0x00},
-    {0x0ba4, 0x00},
-    {0x0ba5, 0x04},
-    {0x0ba6, 0x00},
-    {0x0ba8, 0x05},
-    {0x0ba9, 0x4d},
-    {0x0baa, 0x00},
-    {0x0bac, 0x00},
-    {0x0bad, 0x05},
-    {0x0bae, 0x00},
-    {0x0bb0, 0x07},
-    {0x0bb1, 0x3e},
-    {0x0bb2, 0x00},
-    {0x0bb4, 0x00},
-    {0x0bb5, 0x06},
-    {0x0bb6, 0x00},
-    {0x0bb8, 0x0a},
-    {0x0bb9, 0x1a},
-    {0x0bba, 0x00},
-    {0x0bbc, 0x09},
-    {0x0bbd, 0x36},
-    {0x0bbe, 0x00},
-    {0x0bc0, 0x0e},
-    {0x0bc1, 0x66},
-    {0x0bc2, 0x00},
-    {0x0bc4, 0x10},
-    {0x0bc5, 0x06},
-    {0x0bc6, 0x00},
-    {0x02c1, 0xe0},
-    {0x0207, 0x04},
-    {0x02c2, 0x10},
-    {0x02c3, 0x74},
-    {0x02c5, 0x09},
-    {0x02c1, 0xe0},
-    {0x0207, 0x04},
-    {0x02c2, 0x10},
-    {0x02c5, 0x09},
-    {0x02c1, 0xe0},
-    {0x0207, 0x04},
-    {0x02c2, 0x10},
-    {0x02c5, 0x09},
+	/*gain_partition*/
+	{ 0x0af6, 0x30 },
+	{ 0x0b00, 0x08 },
+	{ 0x0b01, 0x0f },
+	{ 0x0b02, 0x00 },
+	{ 0x0b04, 0x1c },
+	{ 0x0b05, 0x24 },
+	{ 0x0b06, 0x00 },
+	{ 0x0b08, 0x30 },
+	{ 0x0b09, 0x40 },
+	{ 0x0b0a, 0x00 },
+	{ 0x0b0c, 0x0e },
+	{ 0x0b0d, 0x2a },
+	{ 0x0b0e, 0x00 },
+	{ 0x0b10, 0x0e },
+	{ 0x0b11, 0x2b },
+	{ 0x0b12, 0x00 },
+	{ 0x0b14, 0x0e },
+	{ 0x0b15, 0x23 },
+	{ 0x0b16, 0x00 },
+	{ 0x0b18, 0x0e },
+	{ 0x0b19, 0x24 },
+	{ 0x0b1a, 0x00 },
+	{ 0x0b1c, 0x0c },
+	{ 0x0b1d, 0x0c },
+	{ 0x0b1e, 0x00 },
+	{ 0x0b20, 0x03 },
+	{ 0x0b21, 0x03 },
+	{ 0x0b22, 0x00 },
+	{ 0x0b24, 0x0e },
+	{ 0x0b25, 0x0e },
+	{ 0x0b26, 0x00 },
+	{ 0x0b28, 0x03 },
+	{ 0x0b29, 0x03 },
+	{ 0x0b2a, 0x00 },
+	{ 0x0b2c, 0x12 },
+	{ 0x0b2d, 0x12 },
+	{ 0x0b2e, 0x00 },
+	{ 0x0b30, 0x08 },
+	{ 0x0b31, 0x08 },
+	{ 0x0b32, 0x00 },
+	{ 0x0b34, 0x14 },
+	{ 0x0b35, 0x14 },
+	{ 0x0b36, 0x00 },
+	{ 0x0b38, 0x10 },
+	{ 0x0b39, 0x10 },
+	{ 0x0b3a, 0x00 },
+	{ 0x0b3c, 0x16 },
+	{ 0x0b3d, 0x16 },
+	{ 0x0b3e, 0x00 },
+	{ 0x0b40, 0x10 },
+	{ 0x0b41, 0x10 },
+	{ 0x0b42, 0x00 },
+	{ 0x0b44, 0x19 },
+	{ 0x0b45, 0x19 },
+	{ 0x0b46, 0x00 },
+	{ 0x0b48, 0x16 },
+	{ 0x0b49, 0x16 },
+	{ 0x0b4a, 0x00 },
+	{ 0x0b4c, 0x19 },
+	{ 0x0b4d, 0x19 },
+	{ 0x0b4e, 0x00 },
+	{ 0x0b50, 0x16 },
+	{ 0x0b51, 0x16 },
+	{ 0x0b52, 0x00 },
+	{ 0x0b80, 0x01 },
+	{ 0x0b81, 0x00 },
+	{ 0x0b82, 0x00 },
+	{ 0x0b84, 0x00 },
+	{ 0x0b85, 0x00 },
+	{ 0x0b86, 0x00 },
+	{ 0x0b88, 0x01 },
+	{ 0x0b89, 0x6a },
+	{ 0x0b8a, 0x00 },
+	{ 0x0b8c, 0x00 },
+	{ 0x0b8d, 0x01 },
+	{ 0x0b8e, 0x00 },
+	{ 0x0b90, 0x01 },
+	{ 0x0b91, 0xf6 },
+	{ 0x0b92, 0x00 },
+	{ 0x0b94, 0x00 },
+	{ 0x0b95, 0x02 },
+	{ 0x0b96, 0x00 },
+	{ 0x0b98, 0x02 },
+	{ 0x0b99, 0xc4 },
+	{ 0x0b9a, 0x00 },
+	{ 0x0b9c, 0x00 },
+	{ 0x0b9d, 0x03 },
+	{ 0x0b9e, 0x00 },
+	{ 0x0ba0, 0x03 },
+	{ 0x0ba1, 0xd8 },
+	{ 0x0ba2, 0x00 },
+	{ 0x0ba4, 0x00 },
+	{ 0x0ba5, 0x04 },
+	{ 0x0ba6, 0x00 },
+	{ 0x0ba8, 0x05 },
+	{ 0x0ba9, 0x4d },
+	{ 0x0baa, 0x00 },
+	{ 0x0bac, 0x00 },
+	{ 0x0bad, 0x05 },
+	{ 0x0bae, 0x00 },
+	{ 0x0bb0, 0x07 },
+	{ 0x0bb1, 0x3e },
+	{ 0x0bb2, 0x00 },
+	{ 0x0bb4, 0x00 },
+	{ 0x0bb5, 0x06 },
+	{ 0x0bb6, 0x00 },
+	{ 0x0bb8, 0x0a },
+	{ 0x0bb9, 0x1a },
+	{ 0x0bba, 0x00 },
+	{ 0x0bbc, 0x09 },
+	{ 0x0bbd, 0x36 },
+	{ 0x0bbe, 0x00 },
+	{ 0x0bc0, 0x0e },
+	{ 0x0bc1, 0x66 },
+	{ 0x0bc2, 0x00 },
+	{ 0x0bc4, 0x10 },
+	{ 0x0bc5, 0x06 },
+	{ 0x0bc6, 0x00 },
+	{ 0x02c1, 0xe0 },
+	{ 0x0207, 0x04 },
+	{ 0x02c2, 0x10 },
+	{ 0x02c3, 0x74 },
+	{ 0x02c5, 0x09 },
+	{ 0x02c1, 0xe0 },
+	{ 0x0207, 0x04 },
+	{ 0x02c2, 0x10 },
+	{ 0x02c5, 0x09 },
+	{ 0x02c1, 0xe0 },
+	{ 0x0207, 0x04 },
+	{ 0x02c2, 0x10 },
+	{ 0x02c5, 0x09 },
 
-    /*auto load CH_GAIN*/
-    {0x0aa1, 0x15},
-    {0x0aa2, 0x50},
-    {0x0aa3, 0x00},
-    {0x0aa4, 0x09},
-    {0x0a90, 0x25},
-    {0x0a91, 0x0e},
-    {0x0a94, 0x80},
+	/*auto load CH_GAIN*/
+	{ 0x0aa1, 0x15 },
+	{ 0x0aa2, 0x50 },
+	{ 0x0aa3, 0x00 },
+	{ 0x0aa4, 0x09 },
+	{ 0x0a90, 0x25 },
+	{ 0x0a91, 0x0e },
+	{ 0x0a94, 0x80 },
 
-    /*ISP*/
-    {0x0050, 0x00},
-    {0x0089, 0x83},
-    {0x005a, 0x40},
-    {0x00c3, 0x35},
-    {0x00c4, 0x80},
-    {0x0080, 0x10},
-    {0x0040, 0x12},
-    {0x0053, 0x0a},
-    {0x0054, 0x44},
-    {0x0055, 0x32},
-    {0x0058, 0x89},
-    {0x004a, 0x03},
-    {0x0048, 0xf0},
-    {0x0049, 0x0f},
-    {0x0041, 0x20},
-    {0x0043, 0x0a},
-    {0x009d, 0x08},
-    {0x0236, 0x40},
+	/*ISP*/
+	{ 0x0050, 0x00 },
+	{ 0x0089, 0x83 },
+	{ 0x005a, 0x40 },
+	{ 0x00c3, 0x35 },
+	{ 0x00c4, 0x80 },
+	{ 0x0080, 0x10 },
+	{ 0x0040, 0x12 },
+	{ 0x0053, 0x0a },
+	{ 0x0054, 0x44 },
+	{ 0x0055, 0x32 },
+	{ 0x0058, 0x89 },
+	{ 0x004a, 0x03 },
+	{ 0x0048, 0xf0 },
+	{ 0x0049, 0x0f },
+	{ 0x0041, 0x20 },
+	{ 0x0043, 0x0a },
+	{ 0x009d, 0x08 },
+	{ 0x0236, 0x40 },
 
-    /*gain*/
-    {0x0204, 0x04},
-    {0x0205, 0x00},
-    {0x02b3, 0x00},
-    {0x02b4, 0x00},
-    {0x009e, 0x01},
-    {0x009f, 0x94},
+	/*gain*/
+	{ 0x0204, 0x04 },
+	{ 0x0205, 0x00 },
+	{ 0x02b3, 0x00 },
+	{ 0x02b4, 0x00 },
+	{ 0x009e, 0x01 },
+	{ 0x009f, 0x94 },
 
-    /*auto load REG*/
-    {0x0aa1, 0x10},
-    {0x0aa2, 0xf8},
-    {0x0aa3, 0x00},
-    {0x0aa4, 0x1f},
-    {0x0a90, 0x11},
-    {0x0a91, 0x0e},
-    {0x0a94, 0x80},
-    {0x03fe, 0x00},
-    {0x03fe, 0x00},
-    {0x03fe, 0x00},
-    {0x03fe, 0x00},
-    {0x03fe, 0x00},
-    {0x03fe, 0x00},
-    {0x03fe, 0x00},
-    {0x03fe, 0x00},
-    {0x03fe, 0x00},
-    {0x03fe, 0x00},
-    {0x03fe, 0x00},
-    {0x03fe, 0x00},
-    {0x0a90, 0x00},
-    {0x0a70, 0x00},
-    {0x0a67, 0x00},
-    {0x0af4, 0x29},
+	/*auto load REG*/
+	{ 0x0aa1, 0x10 },
+	{ 0x0aa2, 0xf8 },
+	{ 0x0aa3, 0x00 },
+	{ 0x0aa4, 0x1f },
+	{ 0x0a90, 0x11 },
+	{ 0x0a91, 0x0e },
+	{ 0x0a94, 0x80 },
+	{ 0x03fe, 0x00 },
+	{ 0x03fe, 0x00 },
+	{ 0x03fe, 0x00 },
+	{ 0x03fe, 0x00 },
+	{ 0x03fe, 0x00 },
+	{ 0x03fe, 0x00 },
+	{ 0x03fe, 0x00 },
+	{ 0x03fe, 0x00 },
+	{ 0x03fe, 0x00 },
+	{ 0x03fe, 0x00 },
+	{ 0x03fe, 0x00 },
+	{ 0x03fe, 0x00 },
+	{ 0x0a90, 0x00 },
+	{ 0x0a70, 0x00 },
+	{ 0x0a67, 0x00 },
+	{ 0x0af4, 0x29 },
 
-    /*DPHY*/
-    {0x0d80, 0x07},
-    {0x0dd3, 0x18},
+	/*DPHY*/
+	{ 0x0d80, 0x07 },
+	{ 0x0dd3, 0x18 },
 
-    /*CISCTL_Reset*/
-    {0x031c, 0x80},
-    {0x03fe, 0x30},
-    {0x0d17, 0x06},
-    {0x03fe, 0x00},
-    {0x0d17, 0x00},
-    {0x031c, 0x93},
-    {0x03fe, 0x00},
-    {0x03fe, 0x00},
-    {0x03fe, 0x00},
-    {0x03fe, 0x00},
-    {0x031c, 0x80},
-    {0x03fe, 0x30},
-    {0x0d17, 0x06},
-    {0x03fe, 0x00},
-    {0x0d17, 0x00},
-    {0x031c, 0x93},
+	/*CISCTL_Reset*/
+	{ 0x031c, 0x80 },
+	{ 0x03fe, 0x30 },
+	{ 0x0d17, 0x06 },
+	{ 0x03fe, 0x00 },
+	{ 0x0d17, 0x00 },
+	{ 0x031c, 0x93 },
+	{ 0x03fe, 0x00 },
+	{ 0x03fe, 0x00 },
+	{ 0x03fe, 0x00 },
+	{ 0x03fe, 0x00 },
+	{ 0x031c, 0x80 },
+	{ 0x03fe, 0x30 },
+	{ 0x0d17, 0x06 },
+	{ 0x03fe, 0x00 },
+	{ 0x0d17, 0x00 },
+	{ 0x031c, 0x93 },
 
-	{GC05A2_TABLE_END, 0x00}
+	{ GC05A2_TABLE_END, 0x00 }
 };
 
 static const struct gc05a2_link_freq_config link_freq_configs[] = {
@@ -694,7 +684,7 @@ enum {
  * to smallest height.
  */
 static const struct gc05a2_mode {
-	u8  mode_id;
+	u8 mode_id;
 	u32 width;
 	u32 height;
 	const struct gc05a2_reg_list reg_list;
@@ -761,7 +751,7 @@ static int gc05a2_read_reg(struct gc05a2 *gc05a2, u16 reg, u16 len, u32 *val)
 	struct i2c_client *client = v4l2_get_subdevdata(&gc05a2->sd);
 	struct i2c_msg msgs[2];
 	u8 addr_buf[2];
-	u8 data_buf[4] = {0};
+	u8 data_buf[4] = { 0 };
 	int ret;
 
 	if (len > 4)
@@ -803,31 +793,30 @@ static int gc05a2_write_reg(struct gc05a2 *gc05a2, u16 reg, u16 len, u32 val)
 }
 
 static int gc05a2_write_reg_list(struct gc05a2 *gc05a2,
-                                 const struct gc05a2_reg_list *r_list)
+				 const struct gc05a2_reg_list *r_list)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&gc05a2->sd);
 	unsigned int i;
 	int ret;
 
 	for (i = 0; i < r_list->num_of_regs; i++) {
-
 		if (r_list->regs[i].address == GC05A2_TABLE_WAIT_MS) {
 			usleep_range(r_list->regs[i].val * 1000,
-			             r_list->regs[i].val * 1000 + 500);
+				     r_list->regs[i].val * 1000 + 500);
 			continue;
 		}
 
-		if (r_list->regs[i].address == GC05A2_TABLE_END) {
+		if (r_list->regs[i].address == GC05A2_TABLE_END)
 			break;
-		}
 
 		ret = gc05a2_write_reg(gc05a2, r_list->regs[i].address,
-		                       GC05A2_REG_VALUE_08BIT,
-		                       r_list->regs[i].val);
+				       GC05A2_REG_VALUE_08BIT,
+				       r_list->regs[i].val);
 		if (ret) {
-			dev_err_ratelimited(&client->dev,
-			                    "failed to write reg 0x%4.4x. error = %d",
-			                    r_list->regs[i].address, ret);
+			dev_err_ratelimited(
+				&client->dev,
+				"failed to write reg 0x%4.4x. error = %d",
+				r_list->regs[i].address, ret);
 			return ret;
 		}
 	}
@@ -844,7 +833,7 @@ static int gc05a2_identify_module(struct gc05a2 *gc05a2)
 
 	do {
 		ret = gc05a2_read_reg(gc05a2, GC05A2_REG_CHIP_ID,
-							  GC05A2_REG_VALUE_16BIT, &val);
+				      GC05A2_REG_VALUE_16BIT, &val);
 
 		if (val == GC05A2_CHIP_ID) {
 			dev_info(&client->dev, "sensor_id: 0x%04x\n", val);
@@ -852,10 +841,10 @@ static int gc05a2_identify_module(struct gc05a2 *gc05a2)
 		}
 
 		dev_err(&client->dev, "chip id mismatch: 0x%x!=0x%x",
-				GC05A2_CHIP_ID, val);
+			GC05A2_CHIP_ID, val);
 
-		msleep(10);
-		retry --;
+		msleep(20);
+		retry--;
 	} while (retry > 0);
 
 	return -ENXIO;
@@ -924,8 +913,8 @@ static int __maybe_unused gc05a2_power_off(struct device *dev)
 }
 
 static int gc05a2_enum_mbus_code(struct v4l2_subdev *sd,
-                                 struct v4l2_subdev_state *sd_state,
-                                 struct v4l2_subdev_mbus_code_enum *code)
+				 struct v4l2_subdev_state *sd_state,
+				 struct v4l2_subdev_mbus_code_enum *code)
 {
 	if (code->index > 0)
 		return -EINVAL;
@@ -936,8 +925,8 @@ static int gc05a2_enum_mbus_code(struct v4l2_subdev *sd,
 }
 
 static int gc05a2_enum_frame_size(struct v4l2_subdev *subdev,
-                                  struct v4l2_subdev_state *sd_state,
-                                  struct v4l2_subdev_frame_size_enum *fse)
+				  struct v4l2_subdev_state *sd_state,
+				  struct v4l2_subdev_frame_size_enum *fse)
 {
 	if (fse->code != GC05A2_MBUS_CODE)
 		return -EINVAL;
@@ -953,14 +942,13 @@ static int gc05a2_enum_frame_size(struct v4l2_subdev *subdev,
 
 #ifdef CONFIG_VIDEO_ADV_DEBUG
 static int gc05a2_g_register(struct v4l2_subdev *subdev,
-                             struct v4l2_dbg_register *reg)
+			     struct v4l2_dbg_register *reg)
 {
 	int ret;
 	u32 val;
 	struct gc05a2 *gc05a2 = container_of(subdev, struct gc05a2, sd);
 
-	ret = gc05a2_read_reg(gc05a2, reg->reg,
-	                      GC05A2_REG_VALUE_08BIT, &val);
+	ret = gc05a2_read_reg(gc05a2, reg->reg, GC05A2_REG_VALUE_08BIT, &val);
 	if (ret < 0)
 		return ret;
 
@@ -971,12 +959,12 @@ static int gc05a2_g_register(struct v4l2_subdev *subdev,
 }
 
 static int gc05a2_s_register(struct v4l2_subdev *subdev,
-                             const struct v4l2_dbg_register *reg)
+			     const struct v4l2_dbg_register *reg)
 {
 	struct gc05a2 *gc05a2 = container_of(subdev, struct gc05a2, sd);
 
-	return gc05a2_write_reg(gc05a2, reg->reg,
-	                        GC05A2_REG_VALUE_08BIT, reg->val & 0xff);
+	return gc05a2_write_reg(gc05a2, reg->reg, GC05A2_REG_VALUE_08BIT,
+				reg->val & 0xff);
 }
 
 #endif
@@ -990,9 +978,8 @@ static const struct v4l2_subdev_core_ops gc05a2_core_ops = {
 
 static struct v4l2_mbus_framefmt *
 __gc05a2_get_pad_format(struct gc05a2 *gc05a2,
-                        struct v4l2_subdev_state *sd_state,
-                        unsigned int pad,
-                        enum v4l2_subdev_format_whence which)
+			struct v4l2_subdev_state *sd_state, unsigned int pad,
+			enum v4l2_subdev_format_whence which)
 {
 	switch (which) {
 	case V4L2_SUBDEV_FORMAT_TRY:
@@ -1005,24 +992,22 @@ __gc05a2_get_pad_format(struct gc05a2 *gc05a2,
 }
 
 static int gc05a2_get_format(struct v4l2_subdev *sd,
-                             struct v4l2_subdev_state *sd_state,
-                             struct v4l2_subdev_format *format)
+			     struct v4l2_subdev_state *sd_state,
+			     struct v4l2_subdev_format *format)
 {
 	struct gc05a2 *gc05a2 = to_gc05a2(sd);
 
 	mutex_lock(&gc05a2->mutex);
-	format->format = *__gc05a2_get_pad_format(gc05a2, sd_state,
-	                 format->pad,
-	                 format->which);
+	format->format = *__gc05a2_get_pad_format(gc05a2, sd_state, format->pad,
+						  format->which);
 	mutex_unlock(&gc05a2->mutex);
 
 	return 0;
 }
 
 static struct v4l2_rect *
-__gc05a2_get_pad_crop(struct gc05a2 *gc05a2,
-                      struct v4l2_subdev_state *sd_state,
-                      unsigned int pad, enum v4l2_subdev_format_whence which)
+__gc05a2_get_pad_crop(struct gc05a2 *gc05a2, struct v4l2_subdev_state *sd_state,
+		      unsigned int pad, enum v4l2_subdev_format_whence which)
 {
 	switch (which) {
 	case V4L2_SUBDEV_FORMAT_TRY:
@@ -1039,38 +1024,33 @@ static int gc05a2_update_cur_mode_controls(struct gc05a2 *gc05a2)
 	s64 exposure_max, h_blank;
 	int ret = 0;
 
-	ret = __v4l2_ctrl_modify_range(gc05a2->vblank,
-						   gc05a2->cur_mode->vts_min - gc05a2->cur_mode->height,
-						   GC05A2_VTS_MAX - gc05a2->cur_mode->height,
-						   1,
-						   gc05a2->cur_mode->vts_def - gc05a2->cur_mode->height);
-	if (ret) {
+	ret = __v4l2_ctrl_modify_range(
+		gc05a2->vblank,
+		gc05a2->cur_mode->vts_min - gc05a2->cur_mode->height,
+		GC05A2_VTS_MAX - gc05a2->cur_mode->height, 1,
+		gc05a2->cur_mode->vts_def - gc05a2->cur_mode->height);
+	if (ret)
 		dev_err(gc05a2->dev, "VB ctrl range update failed\n");
-	}
 
 	h_blank = gc05a2->cur_mode->hts - gc05a2->cur_mode->width;
-	ret = __v4l2_ctrl_modify_range(gc05a2->hblank,
-						   h_blank, h_blank, 1, h_blank);
-	if (ret) {
+	ret = __v4l2_ctrl_modify_range(gc05a2->hblank, h_blank, h_blank, 1,
+				       h_blank);
+	if (ret)
 		dev_err(gc05a2->dev, "HB ctrl range update failed\n");
-	}
 
 	exposure_max = gc05a2->cur_mode->vts_def - GC05A2_EXP_MARGIN;
-	ret = __v4l2_ctrl_modify_range(gc05a2->exposure,
-						 GC05A2_EXP_MIN,
-						 exposure_max,
-						 GC05A2_EXP_STEP,
-						 exposure_max);
-	if (ret) {
+	ret = __v4l2_ctrl_modify_range(gc05a2->exposure, GC05A2_EXP_MIN,
+				       exposure_max, GC05A2_EXP_STEP,
+				       exposure_max);
+	if (ret)
 		dev_err(gc05a2->dev, "exposure ctrl range update failed\n");
-	}
+
 	return ret;
 }
 
-
 static int gc05a2_set_format(struct v4l2_subdev *sd,
-                             struct v4l2_subdev_state *sd_state,
-                             struct v4l2_subdev_format *format)
+			     struct v4l2_subdev_state *sd_state,
+			     struct v4l2_subdev_format *format)
 {
 	struct gc05a2 *gc05a2 = to_gc05a2(sd);
 	struct i2c_client *client = v4l2_get_subdevdata(&gc05a2->sd);
@@ -1081,39 +1061,38 @@ static int gc05a2_set_format(struct v4l2_subdev *sd,
 
 	mutex_lock(&gc05a2->mutex);
 
-	dev_dbg(dev, "---- %s, format(W x H:%d x %d)  +",
-	         __func__, format->format.width, format->format.height);
+	dev_dbg(dev, "---- %s, format(W x H:%d x %d)  +", __func__,
+		format->format.width, format->format.height);
 
 	__crop = __gc05a2_get_pad_crop(gc05a2, sd_state, format->pad,
-	                               format->which);
+				       format->which);
 
-	mode = v4l2_find_nearest_size(gc05a2_modes,
-	                              ARRAY_SIZE(gc05a2_modes), width, height,
-	                              format->format.width,
-	                              format->format.height);
+	mode = v4l2_find_nearest_size(gc05a2_modes, ARRAY_SIZE(gc05a2_modes),
+				      width, height, format->format.width,
+				      format->format.height);
 
-	dev_dbg(dev, "----nearest mode(W x H:%d x %d)",
-	         mode->width, mode->height);
+	dev_dbg(dev, "----nearest mode(W x H:%d x %d)", mode->width,
+		mode->height);
 
 	__crop->width = mode->width;
 	__crop->height = mode->height;
 
 	__format = __gc05a2_get_pad_format(gc05a2, sd_state, format->pad,
-	                                   format->which);
+					   format->which);
 	__format->width = __crop->width;
 	__format->height = __crop->height;
 	__format->code = GC05A2_MBUS_CODE;
 	__format->field = V4L2_FIELD_NONE;
 	__format->colorspace = V4L2_COLORSPACE_SRGB;
 	__format->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(__format->colorspace);
-	__format->quantization = V4L2_MAP_QUANTIZATION_DEFAULT(true,
-	                         __format->colorspace, __format->ycbcr_enc);
+	__format->quantization = V4L2_MAP_QUANTIZATION_DEFAULT(
+		true, __format->colorspace, __format->ycbcr_enc);
 	__format->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(__format->colorspace);
 
 	format->format = *__format;
 
 	gc05a2->cur_mode = mode;
-    gc05a2_update_cur_mode_controls(gc05a2);
+	gc05a2_update_cur_mode_controls(gc05a2);
 
 	mutex_unlock(&gc05a2->mutex);
 
@@ -1121,8 +1100,8 @@ static int gc05a2_set_format(struct v4l2_subdev *sd,
 }
 
 static int gc05a2_get_selection(struct v4l2_subdev *sd,
-                                struct v4l2_subdev_state *sd_state,
-                                struct v4l2_subdev_selection *sel)
+				struct v4l2_subdev_state *sd_state,
+				struct v4l2_subdev_selection *sel)
 {
 	struct gc05a2 *gc05a2 = to_gc05a2(sd);
 
@@ -1130,18 +1109,18 @@ static int gc05a2_get_selection(struct v4l2_subdev *sd,
 		return -EINVAL;
 
 	mutex_lock(&gc05a2->mutex);
-	sel->r = *__gc05a2_get_pad_crop(gc05a2, sd_state, sel->pad,
-	                                sel->which);
+	sel->r = *__gc05a2_get_pad_crop(gc05a2, sd_state, sel->pad, sel->which);
 	mutex_unlock(&gc05a2->mutex);
 	return 0;
 }
 
 static int gc05a2_entity_init_cfg(struct v4l2_subdev *subdev,
-                                  struct v4l2_subdev_state *sd_state)
+				  struct v4l2_subdev_state *sd_state)
 {
-	struct v4l2_subdev_format fmt = { };
+	struct v4l2_subdev_format fmt = {};
 
-	fmt.which = sd_state ? V4L2_SUBDEV_FORMAT_TRY : V4L2_SUBDEV_FORMAT_ACTIVE;
+	fmt.which = sd_state ? V4L2_SUBDEV_FORMAT_TRY :
+			       V4L2_SUBDEV_FORMAT_ACTIVE;
 	fmt.format.width = gc05a2_modes[0].width;
 	fmt.format.height = gc05a2_modes[0].height;
 
@@ -1155,22 +1134,21 @@ static int gc05a2_set_ctrl_hflip(struct gc05a2 *gc05a2, u32 ctrl_val)
 	int ret;
 	u32 val;
 
-	ret = gc05a2_read_reg(gc05a2, GC05A2_FLIP_REG,
-	                      GC05A2_REG_VALUE_08BIT, &val);
+	ret = gc05a2_read_reg(gc05a2, GC05A2_FLIP_REG, GC05A2_REG_VALUE_08BIT,
+			      &val);
 	if (ret) {
 		dev_err(gc05a2->dev, "read hflip register failed: %d\n", ret);
 		return ret;
 	}
 
-	val = (ctrl_val) ? (val | GC05A2_FLIP_H_MASK)
-	      : (val & ~GC05A2_FLIP_H_MASK);
-	ret = gc05a2_write_reg(gc05a2, GC05A2_FLIP_REG,
-	                       GC05A2_REG_VALUE_08BIT, val);
+	val = (ctrl_val) ? (val | GC05A2_FLIP_H_MASK) :
+			   (val & ~GC05A2_FLIP_H_MASK);
+	ret = gc05a2_write_reg(gc05a2, GC05A2_FLIP_REG, GC05A2_REG_VALUE_08BIT,
+			       val);
 	if (ret < 0)
 		dev_err(gc05a2->dev, "Error %d\n", ret);
 
 	return ret;
-
 }
 
 static int gc05a2_set_ctrl_vflip(struct gc05a2 *gc05a2, u32 ctrl_val)
@@ -1178,17 +1156,17 @@ static int gc05a2_set_ctrl_vflip(struct gc05a2 *gc05a2, u32 ctrl_val)
 	int ret;
 	u32 val;
 
-	ret = gc05a2_read_reg(gc05a2, GC05A2_FLIP_REG,
-	                      GC05A2_REG_VALUE_08BIT, &val);
+	ret = gc05a2_read_reg(gc05a2, GC05A2_FLIP_REG, GC05A2_REG_VALUE_08BIT,
+			      &val);
 	if (ret) {
 		dev_err(gc05a2->dev, "read vflip register failed: %d\n", ret);
 		return ret;
 	}
 
-	val = (ctrl_val) ? (val | GC05A2_FLIP_V_MASK)
-	      : (val & ~GC05A2_FLIP_V_MASK);
-	ret = gc05a2_write_reg(gc05a2, GC05A2_FLIP_REG,
-	                       GC05A2_REG_VALUE_08BIT, val);
+	val = (ctrl_val) ? (val | GC05A2_FLIP_V_MASK) :
+			   (val & ~GC05A2_FLIP_V_MASK);
+	ret = gc05a2_write_reg(gc05a2, GC05A2_FLIP_REG, GC05A2_REG_VALUE_08BIT,
+			       val);
 	if (ret < 0)
 		dev_err(gc05a2->dev, "Error %d\n", ret);
 
@@ -1199,6 +1177,7 @@ static int gc05a2_test_pattern(struct gc05a2 *gc05a2, u32 pattern_menu)
 {
 	int ret = 0;
 	u32 pattern = 0;
+
 	if (pattern_menu) {
 		// write bit16:0x0110 -> color bar
 		switch (pattern_menu) {
@@ -1226,13 +1205,14 @@ static int gc05a2_test_pattern(struct gc05a2 *gc05a2, u32 pattern_menu)
 		}
 
 		ret = gc05a2_write_reg(gc05a2, GC05A2_REG_TEST_PATTERN_EN,
-							GC05A2_REG_VALUE_08BIT, GC05A2_TEST_PATTERN_EN);
+				       GC05A2_REG_VALUE_08BIT,
+				       GC05A2_TEST_PATTERN_EN);
 		ret = gc05a2_write_reg(gc05a2, GC05A2_REG_TEST_PATTERN_IDX,
-							GC05A2_REG_VALUE_08BIT, pattern);
+				       GC05A2_REG_VALUE_08BIT, pattern);
 
 	} else {
 		ret = gc05a2_write_reg(gc05a2, GC05A2_REG_TEST_PATTERN_EN,
-							GC05A2_REG_VALUE_08BIT, 0x00);
+				       GC05A2_REG_VALUE_08BIT, 0x00);
 	}
 
 	return ret;
@@ -1241,12 +1221,11 @@ static int gc05a2_test_pattern(struct gc05a2 *gc05a2, u32 pattern_menu)
 static int set_ext_ctrl(struct v4l2_ctrl *ctrl)
 {
 	int ret = 0;
-//	struct gc05a2 *gc05a2 = container_of(ctrl->handler, struct gc05a2, ctrls);
-//	struct i2c_client *client = v4l2_get_subdevdata(&gc05a2->sd);
+	//	struct gc05a2 *gc05a2 = container_of(ctrl->handler, struct gc05a2, ctrls);
+	//	struct i2c_client *client = v4l2_get_subdevdata(&gc05a2->sd);
 
 	switch (ctrl->id) {
-    // TODO: add extension CMD
-
+		// TODO: add extension CMD
 	}
 
 	return ret;
@@ -1254,18 +1233,19 @@ static int set_ext_ctrl(struct v4l2_ctrl *ctrl)
 
 static int gc05a2_set_ctrl(struct v4l2_ctrl *ctrl)
 {
-	struct gc05a2 *gc05a2 = container_of(ctrl->handler,
-	                                     struct gc05a2, ctrls);
+	struct gc05a2 *gc05a2 =
+		container_of(ctrl->handler, struct gc05a2, ctrls);
 	int ret = 0;
 	s64 exposure_max;
 
 	if (ctrl->id == V4L2_CID_VBLANK) {
 		/* Update max exposure while meeting expected vblanking */
-		exposure_max = gc05a2->cur_mode->height + ctrl->val - GC05A2_EXP_MARGIN;
+		exposure_max = gc05a2->cur_mode->height + ctrl->val -
+			       GC05A2_EXP_MARGIN;
 		__v4l2_ctrl_modify_range(gc05a2->exposure,
-		                         gc05a2->exposure->minimum,
-		                         exposure_max, gc05a2->exposure->step,
-		                         exposure_max);
+					 gc05a2->exposure->minimum,
+					 exposure_max, gc05a2->exposure->step,
+					 exposure_max);
 	}
 
 	/*
@@ -1279,21 +1259,21 @@ static int gc05a2_set_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_EXPOSURE:
 		//dev_info(gc05a2->dev, "V4L2_CID_EXPOSURE:0x%x\n", ctrl->val);
 		ret = gc05a2_write_reg(gc05a2, GC05A2_EXP_REG,
-		                       GC05A2_REG_VALUE_16BIT, ctrl->val);
+				       GC05A2_REG_VALUE_16BIT, ctrl->val);
 		break;
 
 	case V4L2_CID_ANALOGUE_GAIN:
 		//dev_info(gc05a2->dev, "V4L2_CID_ANALOGUE_GAIN:0x%x\n", ctrl->val);
 		ret = gc05a2_write_reg(gc05a2, GC05A2_AGAIN_REG,
-		                       GC05A2_REG_VALUE_16BIT, ctrl->val);
+				       GC05A2_REG_VALUE_16BIT, ctrl->val);
 		break;
 
 	case V4L2_CID_VBLANK:
 		dev_info(gc05a2->dev, "V4L2_CID_VBLANK:height:%d, V_BLNK:%d\n",
-        		 gc05a2->cur_mode->height, ctrl->val);
+			 gc05a2->cur_mode->height, ctrl->val);
 		ret = gc05a2_write_reg(gc05a2, GC05A2_FL_REG,
-		                       GC05A2_REG_VALUE_16BIT,
-		                       gc05a2->cur_mode->height + ctrl->val);
+				       GC05A2_REG_VALUE_16BIT,
+				       gc05a2->cur_mode->height + ctrl->val);
 		break;
 
 	case V4L2_CID_HFLIP:
@@ -1321,13 +1301,15 @@ static int gc05a2_set_ctrl(struct v4l2_ctrl *ctrl)
 static int get_volatile_ext_ctrl(struct v4l2_ctrl *ctrl)
 {
 	int ret = 0;
-	struct gc05a2 *gc05a2 = container_of(ctrl->handler, struct gc05a2, ctrls);
+	struct gc05a2 *gc05a2 =
+		container_of(ctrl->handler, struct gc05a2, ctrls);
 	struct i2c_client *client = v4l2_get_subdevdata(&gc05a2->sd);
 
 	dev_dbg(&client->dev, "---- %s, CMD:0x%x\n", __func__, ctrl->id);
 	switch (ctrl->id) {
 	default:
-		dev_info(&client->dev, "[gc05a2] %s, un-support CMD: 0x%x\n", __func__, ctrl->id);
+		dev_info(&client->dev, "[gc05a2] %s, un-support CMD: 0x%x\n",
+			 __func__, ctrl->id);
 		break;
 	}
 
@@ -1350,13 +1332,15 @@ static int gc05a2_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
 static int try_ext_ctrl(struct v4l2_ctrl *ctrl)
 {
 	int ret = 0;
-	struct gc05a2 *gc05a2 = container_of(ctrl->handler, struct gc05a2, ctrls);
+	struct gc05a2 *gc05a2 =
+		container_of(ctrl->handler, struct gc05a2, ctrls);
 	struct i2c_client *client = v4l2_get_subdevdata(&gc05a2->sd);
 
 	switch (ctrl->id) {
 	default:
-		dev_dbg(&client->dev, "[gc05a2] un-handle CMD: 0x%x (%s : %d)\n",
-		        ctrl->id, __func__, __LINE__);
+		dev_dbg(&client->dev,
+			"[gc05a2] un-handle CMD: 0x%x (%s : %d)\n", ctrl->id,
+			__func__, __LINE__);
 		break;
 	}
 
@@ -1370,7 +1354,7 @@ static int gc05a2_try_ctrl(struct v4l2_ctrl *ctrl)
 	switch (ctrl->id) {
 	case V4L2_CID_EXPOSURE:
 	case V4L2_CID_ANALOGUE_GAIN:
-//	case V4L2_CID_DIGITAL_GAIN:
+		//	case V4L2_CID_DIGITAL_GAIN:
 	case V4L2_CID_VBLANK:
 	case V4L2_CID_HFLIP:
 	case V4L2_CID_VFLIP:
@@ -1384,7 +1368,6 @@ static int gc05a2_try_ctrl(struct v4l2_ctrl *ctrl)
 
 	return ret;
 }
-
 
 const struct v4l2_ctrl_ops gc05a2_ctrl_ops = {
 	.g_volatile_ctrl = gc05a2_g_volatile_ctrl,
@@ -1411,8 +1394,7 @@ static int gc05a2_start_streaming(struct gc05a2 *gc05a2)
 	mutex_lock(&gc05a2->mutex);
 
 	link_freq_index = gc05a2->cur_mode->link_freq_index;
-	dev_info(gc05a2->dev, "----link_freq_index = %d ",
-	         link_freq_index);
+	dev_info(gc05a2->dev, "----link_freq_index = %d ", link_freq_index);
 
 	reg_list = &link_freq_configs[link_freq_index].reg_list;
 	ret = gc05a2_write_reg_list(gc05a2, reg_list);
@@ -1423,11 +1405,10 @@ static int gc05a2_start_streaming(struct gc05a2 *gc05a2)
 
 	mode = gc05a2->cur_mode;
 	dev_info(gc05a2->dev, "----write regtbl: mode(id:%d, WxH:%dx%d)",
-            mode->mode_id,
-            mode->width, mode->height);
+		 mode->mode_id, mode->width, mode->height);
 	reg_list = &mode->reg_list;
 
-	ret = gc05a2_write_reg_list(gc05a2,  reg_list);
+	ret = gc05a2_write_reg_list(gc05a2, reg_list);
 	if (ret < 0) {
 		dev_err(gc05a2->dev, "could not sent mode table %d\n", ret);
 		goto error;
@@ -1439,7 +1420,7 @@ static int gc05a2_start_streaming(struct gc05a2 *gc05a2)
 	}
 
 	ret = gc05a2_write_reg(gc05a2, GC05A2_STRAEMING_REG,
-	                       GC05A2_REG_VALUE_08BIT, 1);
+			       GC05A2_REG_VALUE_08BIT, 1);
 	if (ret < 0) {
 		dev_err(gc05a2->dev, "write STRAEMING_REG failed: %d\n", ret);
 		goto error;
@@ -1463,7 +1444,7 @@ static int gc05a2_stop_streaming(struct gc05a2 *gc05a2)
 	dev_info(gc05a2->dev, "%s ++\n", __func__);
 
 	ret = gc05a2_write_reg(gc05a2, GC05A2_STRAEMING_REG,
-	                       GC05A2_REG_VALUE_08BIT, 0);
+			       GC05A2_REG_VALUE_08BIT, 0);
 	if (ret < 0)
 		dev_err(gc05a2->dev, "could not sent stop streaming %d\n", ret);
 
@@ -1504,7 +1485,7 @@ err_rpm_put:
 }
 
 static int gc05a2_g_mbus_config(struct v4l2_subdev *sd, unsigned int pad,
-                                struct v4l2_mbus_config *config)
+				struct v4l2_mbus_config *config)
 {
 	config->type = V4L2_MBUS_CSI2_DPHY;
 	config->bus.mipi_csi2.num_data_lanes = GC05A2_DATA_LANES;
@@ -1513,7 +1494,7 @@ static int gc05a2_g_mbus_config(struct v4l2_subdev *sd, unsigned int pad,
 }
 
 static int gc05a2_g_frame_interval(struct v4l2_subdev *subdev,
-                                   struct v4l2_subdev_frame_interval *fival)
+				   struct v4l2_subdev_frame_interval *fival)
 {
 	struct gc05a2 *gc05a2 = to_gc05a2(subdev);
 
@@ -1523,18 +1504,18 @@ static int gc05a2_g_frame_interval(struct v4l2_subdev *subdev,
 	return 0;
 }
 
-static int gc05a2_enum_frame_interval(struct v4l2_subdev *subdev,
-                                      struct v4l2_subdev_state *sd_state,
-                                      struct v4l2_subdev_frame_interval_enum *fie)
+static int
+gc05a2_enum_frame_interval(struct v4l2_subdev *subdev,
+			   struct v4l2_subdev_state *sd_state,
+			   struct v4l2_subdev_frame_interval_enum *fie)
 {
 	const struct gc05a2_mode *mode;
 
 	if (fie->index != 0)
 		return -EINVAL;
 
-	mode = v4l2_find_nearest_size(gc05a2_modes,
-	                              ARRAY_SIZE(gc05a2_modes), width, height,
-	                              fie->width, fie->height);
+	mode = v4l2_find_nearest_size(gc05a2_modes, ARRAY_SIZE(gc05a2_modes),
+				      width, height, fie->width, fie->height);
 
 	fie->code = GC05A2_MBUS_CODE;
 	fie->width = mode->width;
@@ -1582,7 +1563,7 @@ static int gc05a2_get_regulators(struct device *dev, struct gc05a2 *gc05a2)
 		gc05a2->supplies[i].supply = gc05a2_supply_name[i];
 
 	return devm_regulator_bulk_get(dev, GC05A2_NUM_SUPPLIES,
-	                               gc05a2->supplies);
+				       gc05a2->supplies);
 }
 
 static int gc05a2_parse_fwnode(struct device *dev)
@@ -1614,13 +1595,15 @@ static int gc05a2_parse_fwnode(struct device *dev)
 
 	for (i = 0; i < ARRAY_SIZE(link_freq_menu_items); i++) {
 		for (j = 0; j < bus_cfg.nr_of_link_frequencies; j++) {
-			if (link_freq_menu_items[i] == bus_cfg.link_frequencies[j])
+			if (link_freq_menu_items[i] ==
+			    bus_cfg.link_frequencies[j])
 				break;
 		}
 
 		if (j == bus_cfg.nr_of_link_frequencies) {
-			dev_err(dev, "no link frequency %lld supported, please check DT",
-			        link_freq_menu_items[i]);
+			dev_err(dev,
+				"no link frequency %lld supported, please check DT",
+				link_freq_menu_items[i]);
 			ret = -EINVAL;
 			goto done;
 		}
@@ -1678,56 +1661,51 @@ static int gc05a2_init_controls(struct gc05a2 *gc05a2)
 
 	ctrl_hdlr->lock = &gc05a2->mutex;
 
-	gc05a2->link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr, &gc05a2_ctrl_ops,
-	                    V4L2_CID_LINK_FREQ,
-	                    ARRAY_SIZE(link_freq_menu_items) - 1,
-	                    0, link_freq_menu_items);
+	gc05a2->link_freq = v4l2_ctrl_new_int_menu(
+		ctrl_hdlr, &gc05a2_ctrl_ops, V4L2_CID_LINK_FREQ,
+		ARRAY_SIZE(link_freq_menu_items) - 1, 0, link_freq_menu_items);
 	if (gc05a2->link_freq)
 		gc05a2->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
-	gc05a2->pixel_rate = v4l2_ctrl_new_std(ctrl_hdlr, &gc05a2_ctrl_ops,
-	                      V4L2_CID_PIXEL_RATE, 0,
-	                      to_pixel_rate(GC05A2_LINK_FREQ_448MHZ_CFG),
-	                      1,
-	                      to_pixel_rate(GC05A2_LINK_FREQ_448MHZ_CFG));
+	gc05a2->pixel_rate = v4l2_ctrl_new_std(
+		ctrl_hdlr, &gc05a2_ctrl_ops, V4L2_CID_PIXEL_RATE, 0,
+		to_pixel_rate(GC05A2_LINK_FREQ_448MHZ_CFG), 1,
+		to_pixel_rate(GC05A2_LINK_FREQ_448MHZ_CFG));
 
-	gc05a2->vblank = v4l2_ctrl_new_std(&gc05a2->ctrls, &gc05a2_ctrl_ops,
-	                                   V4L2_CID_VBLANK,
-	                                   gc05a2->cur_mode->vts_min -
-	                                   gc05a2->cur_mode->height,
-	                                   GC05A2_VTS_MAX -
-	                                   gc05a2->cur_mode->height, 1,
-	                                   gc05a2->cur_mode->vts_def -
-	                                   gc05a2->cur_mode->height);
+	gc05a2->vblank = v4l2_ctrl_new_std(
+		&gc05a2->ctrls, &gc05a2_ctrl_ops, V4L2_CID_VBLANK,
+		gc05a2->cur_mode->vts_min - gc05a2->cur_mode->height,
+		GC05A2_VTS_MAX - gc05a2->cur_mode->height, 1,
+		gc05a2->cur_mode->vts_def - gc05a2->cur_mode->height);
 
 	h_blank = gc05a2->cur_mode->hts - gc05a2->cur_mode->width;
 	gc05a2->hblank = v4l2_ctrl_new_std(&gc05a2->ctrls, &gc05a2_ctrl_ops,
-	                                   V4L2_CID_HBLANK, h_blank, h_blank, 1,
-	                                   h_blank);
+					   V4L2_CID_HBLANK, h_blank, h_blank, 1,
+					   h_blank);
 	if (gc05a2->hblank)
 		gc05a2->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
-	v4l2_ctrl_new_std(&gc05a2->ctrls, &gc05a2_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
-	                  GC05A2_AGAIN_MIN, GC05A2_AGAIN_MAX,
-	                  GC05A2_AGAIN_STEP, GC05A2_AGAIN_MIN);
+	v4l2_ctrl_new_std(&gc05a2->ctrls, &gc05a2_ctrl_ops,
+			  V4L2_CID_ANALOGUE_GAIN, GC05A2_AGAIN_MIN,
+			  GC05A2_AGAIN_MAX, GC05A2_AGAIN_STEP,
+			  GC05A2_AGAIN_MIN);
 
 	exposure_max = gc05a2->cur_mode->vts_def - GC05A2_EXP_MARGIN;
 	gc05a2->exposure = v4l2_ctrl_new_std(ctrl_hdlr, &gc05a2_ctrl_ops,
-	                                     V4L2_CID_EXPOSURE,
-	                                     GC05A2_EXP_MIN, exposure_max,
-	                                     GC05A2_EXP_STEP,
-	                                     exposure_max);
+					     V4L2_CID_EXPOSURE, GC05A2_EXP_MIN,
+					     exposure_max, GC05A2_EXP_STEP,
+					     exposure_max);
 
 	v4l2_ctrl_new_std_menu_items(ctrl_hdlr, &gc05a2_ctrl_ops,
-	                             V4L2_CID_TEST_PATTERN,
-	                             ARRAY_SIZE(gc05a2_test_pattern_menu) - 1,
-	                             0, 0, gc05a2_test_pattern_menu);
+				     V4L2_CID_TEST_PATTERN,
+				     ARRAY_SIZE(gc05a2_test_pattern_menu) - 1,
+				     0, 0, gc05a2_test_pattern_menu);
 
-	v4l2_ctrl_new_std(&gc05a2->ctrls, &gc05a2_ctrl_ops,
-	                  V4L2_CID_HFLIP, 0, 1, 1, 0);
+	v4l2_ctrl_new_std(&gc05a2->ctrls, &gc05a2_ctrl_ops, V4L2_CID_HFLIP, 0,
+			  1, 1, 0);
 
-	v4l2_ctrl_new_std(&gc05a2->ctrls, &gc05a2_ctrl_ops,
-	                  V4L2_CID_VFLIP, 0, 1, 1, 0);
+	v4l2_ctrl_new_std(&gc05a2->ctrls, &gc05a2_ctrl_ops, V4L2_CID_VFLIP, 0,
+			  1, 1, 0);
 
 	if (ctrl_hdlr->error)
 		return ctrl_hdlr->error;
@@ -1735,10 +1713,7 @@ static int gc05a2_init_controls(struct gc05a2 *gc05a2)
 	gc05a2->sd.ctrl_handler = ctrl_hdlr;
 
 	return 0;
-
 }
-
-
 
 static int gc05a2_probe(struct i2c_client *client)
 {
@@ -1789,7 +1764,7 @@ static int gc05a2_probe(struct i2c_client *client)
 	ret = gc05a2_identify_module(gc05a2);
 	if (ret) {
 		dev_err(&client->dev, "failed to find sensor: %d\n", ret);
-        gc05a2_power_off(gc05a2->dev);
+		gc05a2_power_off(gc05a2->dev);
 		return ret;
 	}
 
@@ -1815,25 +1790,23 @@ static int gc05a2_probe(struct i2c_client *client)
 	}
 
 	dev_dbg(&client->dev, "gc05a2->sd.name: %s, dev->of_node->name: %s\n",
-	        gc05a2->sd.name, dev->of_node->name);
-	if (V4L2_SUBDEV_NAME_SIZE - strlen(gc05a2->sd.name) - 2
-	    < strlen(dev->of_node->name)) {
+		gc05a2->sd.name, dev->of_node->name);
+	if (V4L2_SUBDEV_NAME_SIZE - strlen(gc05a2->sd.name) - 2 <
+	    strlen(dev->of_node->name)) {
 		dev_err(&client->dev,
-		        "the string length of (sd.name + of_node->name) is too long.\n");
+			"the string length of (sd.name + of_node->name) is too long.\n");
 		return -EINVAL;
 	}
 	strncat(gc05a2->sd.name, " ", 1);
 	strncat(gc05a2->sd.name, dev->of_node->name,
-	        V4L2_SUBDEV_NAME_SIZE - strlen(gc05a2->sd.name) - 2);
+		V4L2_SUBDEV_NAME_SIZE - strlen(gc05a2->sd.name) - 2);
 	dev_dbg(&client->dev, "after: gc05a2->sd.name: %s\n", gc05a2->sd.name);
-
 
 	ret = media_entity_pads_init(&gc05a2->sd.entity, 1, &gc05a2->pad);
 	if (ret < 0) {
 		dev_err(dev, "could not register media entity\n");
 		goto free_ctrl;
 	}
-
 
 	ret = v4l2_async_register_subdev_sensor(&gc05a2->sd);
 	if (ret < 0) {
@@ -1872,19 +1845,17 @@ static void gc05a2_remove(struct i2c_client *client)
 	pm_runtime_set_suspended(&client->dev);
 
 	mutex_destroy(&gc05a2->mutex);
-
-	return;
 }
 
 static const struct of_device_id gc05a2_of_match[] = {
 	{ .compatible = "GalaxyCore,gc05a2" },
-	{ }
+	{}
 };
 MODULE_DEVICE_TABLE(of, gc05a2_of_match);
 
 static const struct dev_pm_ops gc05a2_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(gc05a2_suspend, gc05a2_resume)
-	SET_RUNTIME_PM_OPS(gc05a2_power_off, gc05a2_power_on, NULL)
+		SET_RUNTIME_PM_OPS(gc05a2_power_off, gc05a2_power_on, NULL)
 };
 
 static struct i2c_driver gc05a2_i2c_driver = {

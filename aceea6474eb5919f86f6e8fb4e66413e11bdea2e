@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f75b9d_d22a9032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-10-26T05:58:17Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/hid/hid-input.c:\n+ [59aa39697fc2 HID: input: map battery system charging]\nResolution:\nConflicts with [ca43b8a67b47 CHROMIUM: hid: Emit digitizer serial number through power_supply]\nFor the 1st conflict block: pick both changes.\nFor the 2nd conflict block: Use the change in ca43b8a67b47 to replace hidinput_update_battery().\n\n\ndrivers/usb/misc/onboard_usb_hub.c:\n- [a2431e7e8bdd usb: misc: onboard_usb_hub: add Genesys Logic GL850G hub support] \u003d\u003d [ba449de91daf UPSTREAM: usb: misc: onboard_usb_hub: add Genesys Logic GL850G hub support]\n+ [a46907e1f6b6 usb: misc: onboard_usb_hub: add Genesys Logic GL852G hub support]\n+ [8e939c21f60f usb: misc: onboard_usb_hub: add Genesys Logic GL3523 hub support]\n+ [4d382ba65ddb usb: misc: onboard_hub: add support for Microchip USB2412 USB 2.0 hub]\nResolution:\nThe incoming patch a2431e7e8bdd is already in the CrOS branch as ba449de91daf.\nApply a46907e1f6b6.\nApply 8e939c21f60f.\nApply 4d382ba65ddb.\n\ndrivers/usb/misc/onboard_usb_hub.h:\n- [a2431e7e8bdd usb: misc: onboard_usb_hub: add Genesys Logic GL850G hub support] \u003d\u003d [ba449de91daf UPSTREAM: usb: misc: onboard_usb_hub: add Genesys Logic GL850G hub support]\n+ [a46907e1f6b6 usb: misc: onboard_usb_hub: add Genesys Logic GL852G hub support]\n+ [8e939c21f60f usb: misc: onboard_usb_hub: add Genesys Logic GL3523 hub support]\n+ [4d382ba65ddb usb: misc: onboard_hub: add support for Microchip USB2412 USB 2.0 hub]\nResolution:\nThe incoming patch a2431e7e8bdd is already in the CrOS branch as ba449de91daf.\nApply a46907e1f6b6.\nApply 8e939c21f60f.\nApply 4d382ba65ddb.\n\ninclude/linux/hid.h:\n+ [59aa39697fc2 HID: input: map battery system charging]\nResolution:\nPick both changes.",
+      "revId": "aceea6474eb5919f86f6e8fb4e66413e11bdea2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

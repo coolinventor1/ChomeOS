@@ -10900,6 +10900,45 @@ static ssize_t cpu_max_write(struct kernfs_open_file *of,
 }
 #endif
 
+int scheduler_switch_eevdf(void *arg)
+{
+	int use_eevdf = (int)((size_t)arg);
+	int cpu = smp_processor_id();
+	struct rq *rq = cpu_rq(cpu); 
+	struct task_struct *g, *p;
+	struct rq_flags rf;
+
+	// 1. Remove all the scheduling entities from the rq.
+	// 2. Change the use_eevdf rq flag.
+	// 3. Add all the entities removed back to the rq.
+	lockdep_assert_irqs_disabled();
+	raw_spin_rq_lock(rq);
+	rq_pin_lock(rq, &rf);
+	rcu_read_lock();
+	for_each_process_thread(g, p) {
+		if (p->sched_class != &fair_sched_class || !p->se.on_rq || task_rq(p) != rq)
+			continue;
+		
+		dequeue_task(rq, p, 0);
+		// This is hack to know which tasks were dequeued since the dequeue
+		// will set on_rq to 0.
+		p->se.on_rq = 2;
+	}
+	rq->use_eevdf = use_eevdf;
+	for_each_process_thread(g, p) {
+		if (p->sched_class != &fair_sched_class || p->se.on_rq != 2 || task_rq(p) != rq)
+			continue;
+
+		p->se.on_rq = 0;
+		enqueue_task(rq, p, 0);
+	}
+	rcu_read_unlock();
+	rq_unpin_lock(rq, &rf);
+	raw_spin_rq_unlock(rq);
+
+	return 0;
+}
+
 static struct cftype cpu_files[] = {
 #ifdef CONFIG_FAIR_GROUP_SCHED
 	{

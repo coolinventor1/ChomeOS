@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afbbc5f6_a9bd0a2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-10-26T08:45:53Z",
+      "side": 1,
+      "message": "I do wonder if this approach is really better than the old one of just sharing the guest\u0027s preempt_count\u0027s PA with the host.",
+      "revId": "3e661bff01e17528e69d38c7c587def88d05080c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

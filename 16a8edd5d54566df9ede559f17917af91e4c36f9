@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa46bcf_3e4c10d3",
+        "filename": "include/uapi/linux/fuse.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2023-10-27T05:23:42Z",
+      "side": 1,
+      "message": "So, this is changing the user-space API which we are already using for PASSTHROUGH. How should we handle it? @keiichiw@chromium.org @uekawa@chromium.org",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 30
+      },
+      "revId": "16a8edd5d54566df9ede559f17917af91e4c36f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

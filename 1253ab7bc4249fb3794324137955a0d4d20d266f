@@ -117,6 +117,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5422839_50e7e611",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-10-27T01:29:53Z",
+      "side": 1,
+      "message": "In the old version of the code, the user mode AIE driver indeed used V4L2 ioctl to fetch CID in order to determine whether it was FD CID. However, the current version fetches the name, so the CID\u0027s value is not as important.",
+      "parentUuid": "501055f3_ffb70a48",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 64
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60558175_8fd6b571",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
         "patchSetId": 8

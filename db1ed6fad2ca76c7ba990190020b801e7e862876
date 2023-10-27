@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e24f3ce5_1b12ba51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-10-27T16:52:14Z",
+      "side": 1,
+      "message": "It looks like this is mostly a Flex issue, so I\u0027m not entirely sure how necessary this is especially in terms of a Skyrim uprev.\n\nShould we land this anyway?",
+      "revId": "db1ed6fad2ca76c7ba990190020b801e7e862876",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

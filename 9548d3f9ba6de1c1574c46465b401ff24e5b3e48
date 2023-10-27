@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8caeb21_a92aece1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564297
+      },
+      "writtenOn": "2023-10-27T16:18:23Z",
+      "side": 1,
+      "message": "Issue is not seen with above patch series - Verified. thank you!",
+      "revId": "9548d3f9ba6de1c1574c46465b401ff24e5b3e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

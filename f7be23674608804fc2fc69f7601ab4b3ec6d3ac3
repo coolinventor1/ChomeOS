@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd4e144e_c2986bf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 140
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-10-27T07:11:30Z",
+      "side": 1,
+      "message": "remove CL:4150832 and CL:4150833\nrebase ToT onto 2070da925c UPSTREAM: wifi: cfg80211: fix assoc response warning on failed links",
+      "revId": "f7be23674608804fc2fc69f7601ab4b3ec6d3ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

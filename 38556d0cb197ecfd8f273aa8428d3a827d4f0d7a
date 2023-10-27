@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "515676d1_326cd9dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2023-10-27T15:54:58Z",
+      "side": 1,
+      "message": "This is a cherry-pick using the gerrit interface from crrev.com/c/4942658.\n\nThis ensures it is in the reven-kernelnext test images",
+      "revId": "38556d0cb197ecfd8f273aa8428d3a827d4f0d7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

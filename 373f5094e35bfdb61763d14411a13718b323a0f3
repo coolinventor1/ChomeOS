@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11bfdae_5d2a7c4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-27T18:20:04Z",
+      "side": 1,
+      "message": "I am quit ecompletely at loss why / how the reverted BT patch would cause a crash, but I guess it is what it is.",
+      "revId": "373f5094e35bfdb61763d14411a13718b323a0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

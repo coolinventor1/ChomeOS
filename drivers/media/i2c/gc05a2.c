@@ -827,13 +827,12 @@ static int gc05a2_write_reg_list(struct gc05a2 *gc05a2,
 static int gc05a2_identify_module(struct gc05a2 *gc05a2)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&gc05a2->sd);
-	int ret;
-	u32 val;
+	u32 val = 0;
 	uint retry = 2;
 
 	do {
-		ret = gc05a2_read_reg(gc05a2, GC05A2_REG_CHIP_ID,
-				      GC05A2_REG_VALUE_16BIT, &val);
+		gc05a2_read_reg(gc05a2, GC05A2_REG_CHIP_ID,
+				GC05A2_REG_VALUE_16BIT, &val);
 
 		if (val == GC05A2_CHIP_ID) {
 			dev_info(&client->dev, "sensor_id: 0x%04x\n", val);
@@ -1221,11 +1220,15 @@ static int gc05a2_test_pattern(struct gc05a2 *gc05a2, u32 pattern_menu)
 static int set_ext_ctrl(struct v4l2_ctrl *ctrl)
 {
 	int ret = 0;
-	//	struct gc05a2 *gc05a2 = container_of(ctrl->handler, struct gc05a2, ctrls);
+	struct gc05a2 *gc05a2 =
+		container_of(ctrl->handler, struct gc05a2, ctrls);
 	//	struct i2c_client *client = v4l2_get_subdevdata(&gc05a2->sd);
 
 	switch (ctrl->id) {
 		// TODO: add extension CMD
+	default:
+		dev_dbg(gc05a2->dev, "invalid ext cmd !\n");
+		break;
 	}
 
 	return ret;
@@ -1369,7 +1372,7 @@ static int gc05a2_try_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
-const struct v4l2_ctrl_ops gc05a2_ctrl_ops = {
+static const struct v4l2_ctrl_ops gc05a2_ctrl_ops = {
 	.g_volatile_ctrl = gc05a2_g_volatile_ctrl,
 	.try_ctrl = gc05a2_try_ctrl,
 	.s_ctrl = gc05a2_set_ctrl,
@@ -1547,12 +1550,6 @@ static const struct v4l2_subdev_ops gc05a2_subdev_ops = {
 	.core = &gc05a2_core_ops,
 	.video = &gc05a2_video_ops,
 	.pad = &gc05a2_subdev_pad_ops,
-};
-
-static const struct regmap_config sensor_regmap_config = {
-	.reg_bits = 16,
-	.val_bits = 16,
-	.cache_type = REGCACHE_RBTREE,
 };
 
 static int gc05a2_get_regulators(struct device *dev, struct gc05a2 *gc05a2)

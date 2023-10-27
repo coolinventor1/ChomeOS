@@ -5017,11 +5017,16 @@ static int hi1339_entity_init_cfg(struct v4l2_subdev *subdev,
 static int set_ext_ctrl(struct v4l2_ctrl *ctrl)
 {
 	int ret = 0;
-	//	struct hi1339 *hi1339 = container_of(ctrl->handler, struct hi1339, ctrl_handler);
-	//	struct i2c_client *client = v4l2_get_subdevdata(&hi1339->sd);
+	struct hi1339 *hi1339 =
+		container_of(ctrl->handler, struct hi1339, ctrl_handler);
+	struct i2c_client *client = v4l2_get_subdevdata(&hi1339->sd);
 
 	switch (ctrl->id) {
 		// TODO: add extension CMD
+	default:
+		dev_dbg(&client->dev, "[hi1339] %s, un-support CMD: 0x%x\n",
+			__func__, ctrl->id);
+		break;
 	}
 
 	return ret;
@@ -5168,7 +5173,7 @@ static int hi1339_try_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
-const struct v4l2_ctrl_ops hi1339_ctrl_ops = {
+static const struct v4l2_ctrl_ops hi1339_ctrl_ops = {
 	.g_volatile_ctrl = hi1339_g_volatile_ctrl,
 	.try_ctrl = hi1339_try_ctrl,
 	.s_ctrl = hi1339_set_ctrl,

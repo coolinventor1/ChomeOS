@@ -988,11 +988,10 @@ static int gc08a3_write_reg_list(struct gc08a3 *gc08a3,
 static int gc08a3_identify_module(struct gc08a3 *gc08a3)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&gc08a3->sd);
-	int ret;
-	u32 val;
+	u32 val = 0;
 
-	ret = gc08a3_read_reg(gc08a3, GC08A3_REG_CHIP_ID,
-			      GC08A3_REG_VALUE_16BIT, &val);
+	gc08a3_read_reg(gc08a3, GC08A3_REG_CHIP_ID, GC08A3_REG_VALUE_16BIT,
+			&val);
 
 	if (val != GC08A3_CHIP_ID) {
 		dev_err(&client->dev, "chip id mismatch: 0x%x!=0x%x",
@@ -1371,11 +1370,16 @@ static int gc08a3_test_pattern(struct gc08a3 *gc08a3, u32 pattern_menu)
 static int set_ext_ctrl(struct v4l2_ctrl *ctrl)
 {
 	int ret = 0;
-	//	struct gc08a3 *gc08a3 = container_of(ctrl->handler, struct gc08a3, ctrls);
-	//	struct i2c_client *client = v4l2_get_subdevdata(&gc08a3->sd);
+	struct gc08a3 *gc08a3 =
+		container_of(ctrl->handler, struct gc08a3, ctrls);
+	struct i2c_client *client = v4l2_get_subdevdata(&gc08a3->sd);
 
 	switch (ctrl->id) {
 		// TODO: add extension CMD
+	default:
+		dev_dbg(&client->dev, "[gc08a3] %s, un-support CMD: 0x%x\n",
+			__func__, ctrl->id);
+		break;
 	}
 
 	return ret;
@@ -1524,7 +1528,7 @@ static int gc08a3_try_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
-const struct v4l2_ctrl_ops gc08a3_ctrl_ops = {
+static const struct v4l2_ctrl_ops gc08a3_ctrl_ops = {
 	.g_volatile_ctrl = gc08a3_g_volatile_ctrl,
 	.try_ctrl = gc08a3_try_ctrl,
 	.s_ctrl = gc08a3_set_ctrl,
@@ -2011,7 +2015,6 @@ static void gc08a3_remove(struct i2c_client *client)
 	pm_runtime_set_suspended(&client->dev);
 
 	mutex_destroy(&gc08a3->mutex);
-
 }
 
 static const struct of_device_id gc08a3_of_match[] = {
@@ -2022,7 +2025,7 @@ MODULE_DEVICE_TABLE(of, gc08a3_of_match);
 
 static const struct dev_pm_ops gc08a3_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(gc08a3_suspend, gc08a3_resume)
-	SET_RUNTIME_PM_OPS(gc08a3_power_off, gc08a3_power_on, NULL)
+		SET_RUNTIME_PM_OPS(gc08a3_power_off, gc08a3_power_on, NULL)
 };
 
 static struct i2c_driver gc08a3_i2c_driver = {

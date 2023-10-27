@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e298472c_b706fba7",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-10-27T03:58:02Z",
+      "side": 1,
+      "message": "Have corrected in new patch set",
+      "parentUuid": "062bd70c_d921d3fa",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "283776bc_a3df6d18",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
         "patchSetId": 8
@@ -48,6 +66,30 @@
       "writtenOn": "2023-10-24T09:34:55Z",
       "side": 1,
       "message": "What\u0027s the rationale for defining these in non-capitals?\n\nAccording to Documentation/process/coding-style.rst, names of macros defining constants should be capitalized.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 28
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02293bbc_0e2d9327",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-10-27T03:58:02Z",
+      "side": 1,
+      "message": "Have corrected in new patch set",
+      "parentUuid": "283776bc_a3df6d18",
       "range": {
         "startLine": 147,
         "startChar": 0,
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7da4406e_890b6797",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-10-27T03:58:02Z",
+      "side": 1,
+      "message": "Have corrected in new patch set",
+      "parentUuid": "32749851_aef0f530",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7d6e39c_45d9a99b",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
         "patchSetId": 8
@@ -88,6 +148,24 @@
       "writtenOn": "2023-10-24T09:34:55Z",
       "side": 1,
       "message": "Maybe instead of adding a comment, the macro name should have MSEC or something that make it clear? (e.g. MTK_FD_HW_TIMEOUT_IN_MSEC)",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c81910_a1b8fa7e",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-10-27T03:58:02Z",
+      "side": 1,
+      "message": "Have corrected in new patch set",
+      "parentUuid": "e7d6e39c_45d9a99b",
       "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -158,6 +236,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d22d4a7a_20d457e6",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-10-27T03:58:02Z",
+      "side": 1,
+      "message": "Have put kernel config in new patch set",
+      "parentUuid": "60558175_8fd6b571",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65d410aa_a1160da4",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
         "patchSetId": 8
@@ -169,6 +265,24 @@
       "writtenOn": "2023-10-24T09:34:55Z",
       "side": 1,
       "message": "Is this structure supposed to be available in the user-space too? I\u0027m wondering why `__u32` is used here.",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c33351d_d2b0795f",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-10-27T03:58:02Z",
+      "side": 1,
+      "message": "Have corrected in new patch set",
+      "parentUuid": "65d410aa_a1160da4",
       "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -192,6 +306,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da488ef2_0a5a7436",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-10-27T03:58:02Z",
+      "side": 1,
+      "message": "Have corrected in new patch set",
+      "parentUuid": "6c6b9d0e_2ddd7183",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34576e46_a9967052",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 8
@@ -209,6 +341,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df06d139_86b329c8",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-10-27T03:58:02Z",
+      "side": 1,
+      "message": "Have corrected in new patch set",
+      "parentUuid": "34576e46_a9967052",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94cca3a8_5c2df3e7",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 8
@@ -220,6 +370,24 @@
       "writtenOn": "2023-10-24T09:34:55Z",
       "side": 1,
       "message": "Just looking at the implementation of `mtk_aie_get_drv_data`, shouldn\u0027t we check for NULL here?",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8dca397_e5c8fef1",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-10-27T03:58:02Z",
+      "side": 1,
+      "message": "Have corrected in new patch set",
+      "parentUuid": "94cca3a8_5c2df3e7",
       "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -249,6 +417,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71008587_5ff8a24d",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-10-27T03:58:02Z",
+      "side": 1,
+      "message": "Have corrected in new patch set",
+      "parentUuid": "fd5177bb_8777d975",
+      "range": {
+        "startLine": 1371,
+        "startChar": 0,
+        "endLine": 1373,
+        "endChar": 61
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a56fcf6e_43cbe1d8",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 8
@@ -260,6 +452,24 @@
       "writtenOn": "2023-10-24T09:34:55Z",
       "side": 1,
       "message": "Could we rename this function to something like `mtk_aie_get_variant`?\n\nThe driver data is I think usually used for something else, as in `dev_get_drvdata`.",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eddfe5ac_edf82dfe",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-10-27T03:58:02Z",
+      "side": 1,
+      "message": "Have corrected in new patch set",
+      "parentUuid": "a56fcf6e_43cbe1d8",
       "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

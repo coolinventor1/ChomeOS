@@ -20,6 +20,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16ff32aa_58fa0fb6",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this go to `uapi/linux/videodev2.h`?",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7d4f06_f427b9fa",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "I know this is kind of bike-shedding, but is this comment really useful?",
+      "range": {
+        "startLine": 61,
+        "startChar": 29,
+        "endLine": 61,
+        "endChar": 38
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "062bd70c_d921d3fa",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
         "patchSetId": 8
@@ -49,6 +89,24 @@
       "side": 1,
       "message": "Have corrected in new patch set",
       "parentUuid": "062bd70c_d921d3fa",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e5ff5df_c817c4ed",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e298472c_b706fba7",
       "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a30c460_2b5e8164",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "02293bbc_0e2d9327",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 28
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32749851_aef0f530",
@@ -135,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df76d2cf_d10ee0a6",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7da4406e_890b6797",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7d6e39c_45d9a99b",
@@ -166,6 +266,24 @@
       "side": 1,
       "message": "Have corrected in new patch set",
       "parentUuid": "e7d6e39c_45d9a99b",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "504034b0_f450d256",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "27c81910_a1b8fa7e",
       "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -287,6 +405,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "653e14a9_cb1d8851",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5c33351d_d2b0795f",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c6b9d0e_2ddd7183",
@@ -318,6 +454,24 @@
       "side": 1,
       "message": "Have corrected in new patch set",
       "parentUuid": "6c6b9d0e_2ddd7183",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78dd1f02_69187d4e",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "Sorry, I meant that we don\u0027t need the `ifdef` and `endif` lines, but we do need to include the header file. I think debugfs.h includes appropriate ifdefs.\n\nPlease simply ask or reply if you think something is wrong in my comment.",
+      "parentUuid": "da488ef2_0a5a7436",
       "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -357,6 +511,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "523c869a_02262bc1",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "df06d139_86b329c8",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94cca3a8_5c2df3e7",
@@ -388,6 +560,24 @@
       "side": 1,
       "message": "Have corrected in new patch set",
       "parentUuid": "94cca3a8_5c2df3e7",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce2e4f6_84b39c33",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "I think I have a better suggestion for this one. Please see my new comment regarding the function called.",
+      "parentUuid": "d8dca397_e5c8fef1",
       "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -439,6 +629,104 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "562561e3_32abeef6",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "71008587_5ff8a24d",
+      "range": {
+        "startLine": 1371,
+        "startChar": 0,
+        "endLine": 1373,
+        "endChar": 61
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a94fa0_2569ba8b",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "Could we get this part related to debug fs taken out as another function?",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7e4c66_57e1a8b3",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "I think these macros can be expanded to nothing depending on kernel configurations. So I think you need to add `__maybe_unused` if you don\u0027t reference them from anywhere else.",
+      "range": {
+        "startLine": 1597,
+        "startChar": 0,
+        "endLine": 1598,
+        "endChar": 74
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d98a1224_d0770c67",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1601,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "Could this be const?",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed343244_5e1b37ad",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "Could this be const?",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a56fcf6e_43cbe1d8",
@@ -470,6 +758,47 @@
       "side": 1,
       "message": "Have corrected in new patch set",
       "parentUuid": "a56fcf6e_43cbe1d8",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa2e1cab_c3e3f7d1",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eddfe5ac_edf82dfe",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "622ac8f1_55416aa0",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "Why is it okay to just return aie_30_drvdata here? Is 3.1 compatible with 3.0?\n\nIf so, maybe we can tweak this function to never return NULL.\n\nFor example, just looking at the OF implementation, it seems `of_match_device()` can be used first, and if it returns NULL you can say that this variant is version 3.0. (Just an untested idea)",
+      "range": {
+        "startLine": 1635,
+        "startChar": 0,
+        "endLine": 1636,
+        "endChar": 25
+      },
       "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

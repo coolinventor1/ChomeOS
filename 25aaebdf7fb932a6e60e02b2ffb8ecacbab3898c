@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ab4efb_052fbd66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-10-27T04:58:45Z",
+      "side": 1,
+      "message": "What is this `all.c` file?",
+      "revId": "25aaebdf7fb932a6e60e02b2ffb8ecacbab3898c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

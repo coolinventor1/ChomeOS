@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5136167_9d6748fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-29T15:05:25Z",
+      "side": 1,
+      "message": "call to undeclared function \u0027amdgpu_device_pcie_dynamic_switching_supported\u0027",
+      "revId": "ce3a8f347c12d7ae7d01e3ab69b997972ea9cc24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3154373_a83671ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2023-10-30T04:49:56Z",
+      "side": 1,
+      "message": "+1 but defer to Masami for the main technical review",
+      "revId": "19d902f5ee16b8a46b3f3fa40c4f7745cc7f09b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

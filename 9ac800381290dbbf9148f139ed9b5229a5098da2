@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d472e512_9848fc88",
+        "filename": "drivers/gpu/drm/i915/gt/intel_gt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2023-10-30T04:20:03Z",
+      "side": 1,
+      "message": "No idea why there is a blank line always here. But it did not in my original backport patch.",
+      "revId": "9ac800381290dbbf9148f139ed9b5229a5098da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

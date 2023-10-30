@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8401e6b7_9a2cc1ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-10-30T18:10:26Z",
+      "side": 1,
+      "message": "It would be nice to add b:288930615 here as well.",
+      "revId": "1f3c3b6554c36e9730247f866148404eab106011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -128,7 +128,7 @@ static void __i915_vma_retire(struct i915_active *ref)
 		 * Since we can be called from atomic contexts,
 		 * use an async variant of intel_gt_pm_put().
 		 */
-		intel_gt_pm_put_async(vma->vm->gt);
+		intel_gt_pm_put_async_untracked(vma->vm->gt);
 	}
 
 	i915_vma_put(vma);

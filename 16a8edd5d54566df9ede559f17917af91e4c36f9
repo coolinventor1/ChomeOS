@@ -46,6 +46,30 @@
       },
       "revId": "16a8edd5d54566df9ede559f17917af91e4c36f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b5c8f0_d7e593ef",
+        "filename": "include/uapi/linux/fuse.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-10-30T06:23:06Z",
+      "side": 1,
+      "message": "probably easier to split the change so that FUSE_PASSTHROUGH is a value that is different from 1ULL \u003c\u003c 34 first, and also update our userland.",
+      "parentUuid": "bafefcee_6e4d4f18",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 30
+      },
+      "revId": "16a8edd5d54566df9ede559f17917af91e4c36f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

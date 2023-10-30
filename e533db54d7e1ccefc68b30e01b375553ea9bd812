@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b003421_860fb8c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-10-30T20:04:12Z",
+      "side": 1,
+      "message": "The mailing list review comments say that the actual fix is still under discussion upstream. Since STB is breaking s0ix, and the only reason we have STB enabled is to debug s0ix, then I suggest disabling STB in v6.1 until it\u0027s fixed upstream.\n\nThat will unblock the v6.1 uprev while the STB issues are resolved, so we don\u0027t diverge v6.1 from upstream too far when it comes time to pull in the upstream fixes.",
+      "revId": "e533db54d7e1ccefc68b30e01b375553ea9bd812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

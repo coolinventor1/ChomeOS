@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f43a4db_f71376e2",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-10-31T23:56:54Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure you don\u0027t want this in the loop. If there are two modes and the first one has the \"PREFERRED\" flag then it\u0027ll get cleared, right?",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 44
+      },
+      "revId": "f6e71aacb4cef2fdaafa48a3518008dbf242465e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a991b2ff_7fe606d5",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-10-31T23:56:54Z",
+      "side": 1,
+      "message": "I would have cleared the preferred modes here.",
+      "revId": "f6e71aacb4cef2fdaafa48a3518008dbf242465e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

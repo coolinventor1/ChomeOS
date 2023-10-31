@@ -3930,13 +3930,16 @@ int kvm_vcpu_set_sched(struct kvm_vcpu *vcpu, union vcpu_sched_attr attr)
 	struct pid *pid;
 	struct task_struct *vcpu_task = NULL;
 	int max_rt_prio = kvm_arch_vcpu_kerncs_prio(&vcpu->arch);
+	union vcpu_sched_attr default_attr = kvm_arch_vcpu_default_sched_attr(&vcpu->arch);
 
 retry_disable:
 	/*
-	 * If the feature is disabled, revert to CFS.
+	 * If the feature is disabled, or a boost request comes when throttled, revert to CFS.
 	 */
-	if (!kvm_vcpu_sched_enabled(vcpu))
-		attr = kvm_arch_vcpu_default_sched_attr(&vcpu->arch);
+	__sched_priority_update(&attr);
+	if (!kvm_vcpu_sched_enabled(vcpu) || (kvm_arch_vcpu_is_throttled(&vcpu->arch) &&
+			(attr.kern_cs || default_attr.sched_priority > attr.sched_priority)))
+		attr = default_attr;
 
 	policy = attr.sched_policy;
 	rt_prio = attr.rt_priority;

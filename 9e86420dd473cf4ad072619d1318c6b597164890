@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37284e16_765735b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 141
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-10-31T05:08:40Z",
+      "side": 1,
+      "message": "Drop camsys squash CL:4844903 due to b/307870877",
+      "revId": "9e86420dd473cf4ad072619d1318c6b597164890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

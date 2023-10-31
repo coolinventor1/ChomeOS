@@ -188,6 +188,15 @@ module_param(pi_inject_timer, bint, S_IRUGO | S_IWUSR);
 bool __read_mostly mitigate_smt_rsb;
 module_param(mitigate_smt_rsb, bool, 0444);
 
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+/*
+ * Maximum time in micro seconds a guest vcpu can stay boosted due
+ * to preemption disabled.
+ */
+unsigned int pv_sched_max_preempt_disabled_period = 3000;
+module_param(pv_sched_max_preempt_disabled_period, uint, 0644);
+#endif
+
 /*
  * Restoring the host value for MSRs that are only consumed when running in
  * usermode, e.g. SYSCALL MSRs and TSC_AUX, can be deferred until the CPU
@@ -9902,28 +9911,63 @@ static void kvm_adjust_suspend_time(struct kvm_vcpu *vcpu)
 #endif
 
 #ifdef CONFIG_PARAVIRT_SCHED_KVM
-static inline bool __vcpu_needs_boost(union guest_schedinfo schedinfo)
+static inline void kvm_vcpu_update_preempt_disabled(struct kvm_vcpu_arch *arch,
+		bool preempt_disabled)
+{
+	if (arch->pv_sched.preempt_disabled != preempt_disabled) {
+		arch->pv_sched.preempt_disabled = preempt_disabled;
+		if (preempt_disabled)
+			arch->pv_sched.preempt_disabled_ts = ktime_get();
+		else
+			arch->pv_sched.preempt_disabled_ts = 0;
+	}
+}
+
+static inline bool kvm_vcpu_exceeds_preempt_disabled_duration(struct kvm_vcpu_arch *arch)
+{
+	s64 max_delta = pv_sched_max_preempt_disabled_period * NSEC_PER_USEC;
+
+	if (arch->pv_sched.preempt_disabled) {
+		s64 delta;
+
+		WARN_ON(arch->pv_sched.preempt_disabled_ts == 0);
+		delta = ktime_to_ns(ktime_sub(ktime_get(),
+					arch->pv_sched.preempt_disabled_ts));
+
+		if (delta >= max_delta)
+			return true;
+	}
+
+	return false;
+}
+
+static inline bool __vcpu_needs_boost(union guest_schedinfo schedinfo, bool exceeds_duration)
 {
 	/*
 	 * vcpu needs a boost if
 	 * - A lazy boost request active, or
+	 * - Still with in the maximum allowable boost time for preemption disabled, or
 	 * - Preemption disabled in this vcpu.
 	 */
-	return (schedinfo.boost_req == VCPU_REQ_BOOST) || schedinfo.preempt_disabled;
+	return (schedinfo.boost_req == VCPU_REQ_BOOST) ||
+		!exceeds_duration || schedinfo.preempt_disabled;
 }
 
-static inline bool __vcpu_needs_unboost(union guest_schedinfo schedinfo)
+static inline bool __vcpu_needs_unboost(union guest_schedinfo schedinfo, bool exceeds_duration)
 {
 	/*
 	 * vcpu needs an unboost if
 	 * - Lazy boost request is not active, and
-	 * - Preemption enabled in guest.
+	 * -- Maximum allowable boosted time for preemption disabled exceeded, or
+	 * -- Preemption enabled in guest.
 	 */
-	return (schedinfo.boost_req != VCPU_REQ_BOOST) && !schedinfo.preempt_disabled;
+	return (schedinfo.boost_req != VCPU_REQ_BOOST) &&
+		(exceeds_duration || !schedinfo.preempt_disabled);
 }
 
 static inline void kvm_vcpu_do_pv_sched(struct kvm_vcpu *vcpu)
 {
+	bool exceeds_duration;
 	union guest_schedinfo schedinfo;
 
 	if (!kvm_vcpu_sched_enabled(vcpu))
@@ -9933,11 +9977,14 @@ static inline void kvm_vcpu_do_pv_sched(struct kvm_vcpu *vcpu)
 		&schedinfo, offsetof(struct pv_sched_data, schedinfo), sizeof(schedinfo)))
 		return;
 
+	kvm_vcpu_update_preempt_disabled(&vcpu->arch, schedinfo.preempt_disabled);
+	exceeds_duration = kvm_vcpu_exceeds_preempt_disabled_duration(&vcpu->arch);
+
 	if (kvm_arch_vcpu_boosted(&vcpu->arch)) {
-		if (__vcpu_needs_unboost(schedinfo))
+		if (__vcpu_needs_unboost(schedinfo, exceeds_duration))
 			kvm_vcpu_set_sched(vcpu, false);
 	} else {
-		if (__vcpu_needs_boost(schedinfo))
+		if (__vcpu_needs_boost(schedinfo, exceeds_duration))
 			kvm_vcpu_set_sched(vcpu, true);
 	}
 }

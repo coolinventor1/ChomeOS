@@ -185,35 +185,11 @@ static int chromiumos_security_inode_follow_link(struct dentry *dentry,
 	return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
 }
 
-#define DM_LOCKED_PREFIX "dm_locked-"
-static bool chromiumos_locked_down_dm_device(dev_t dev)
-{
-	bool ret = false;
-	struct mapped_device *md;
-	char dm_uuid[DM_UUID_LEN]; /* 129 bytes */
-
-	md = dm_get_md(dev);
-	if (!md)
-		return false;
-
-	if (!dm_copy_name_and_uuid(md, NULL, dm_uuid) &&
-			str_has_prefix(dm_uuid, DM_LOCKED_PREFIX))
-			ret = true;
-
-	dm_put(md);
-	return ret;
-}
-
 static int chromiumos_security_file_open(struct file *file)
 {
 	static char accessed_path[PATH_MAX];
 	enum chromiumos_inode_security_policy policy;
 	struct dentry *dentry = file->f_path.dentry;
-
-	/* if it's a dm block device that's locked down return -EPERM */
-	if (S_ISBLK(file->f_inode->i_mode) &&
-			chromiumos_locked_down_dm_device(file->f_inode->i_rdev))
-		return -EPERM;
 
 	/* Returns 0 if file is not a FIFO */
 	if (!S_ISFIFO(file->f_inode->i_mode))
@@ -222,7 +198,6 @@ static int chromiumos_security_file_open(struct file *file)
 	policy = chromiumos_get_inode_security_policy(
 		dentry, dentry->d_inode,
 		CHROMIUMOS_FIFO_ACCESS);
-
 	/*
 	 * Emit a warning in cases of blocked fifo access attempts. These will
 	 * show up in kernel warning reports collected by the crash reporter,
@@ -330,28 +305,6 @@ static int chromiumos_locked_down(enum lockdown_reason what)
  * we're blocking mknod there will be no way to recreate the node.
  *
  */
-static int chromiumos_security_dm_mknod(struct dentry *dentry, umode_t mode, dev_t dev)
-{
-	/* if it's a dm block device that's locked down, return -EPERM */
-	if (S_ISBLK(mode) && chromiumos_locked_down_dm_device(dev))
-		return -EPERM;
-
-	return 0;
-}
-
-static int chromiumos_security_path_mknod(const struct path *const dir,
-			   struct dentry *const dentry, const umode_t mode,
-			   const unsigned int dev)
-{
-	return chromiumos_security_dm_mknod(dentry, mode, new_decode_dev(dev));
-}
-
-static int chromiumos_security_inode_mknod(struct inode *dir, struct dentry *dentry,
-		umode_t mode, dev_t dev)
-{
-	return chromiumos_security_dm_mknod(dentry, mode, dev);
-}
-
 
 static struct security_hook_list chromiumos_security_hooks[] = {
 	LSM_HOOK_INIT(sb_mount, chromiumos_security_sb_mount),
@@ -360,8 +313,6 @@ static struct security_hook_list chromiumos_security_hooks[] = {
 	LSM_HOOK_INIT(sb_eat_lsm_opts, chromiumos_sb_eat_lsm_opts),
 	LSM_HOOK_INIT(bprm_creds_for_exec, chromiumos_bprm_creds_for_exec),
 	LSM_HOOK_INIT(locked_down, chromiumos_locked_down),
-	LSM_HOOK_INIT(path_mknod, chromiumos_security_path_mknod),
-	LSM_HOOK_INIT(inode_mknod, chromiumos_security_inode_mknod),
 };
 
 static int __init chromiumos_security_init(void)

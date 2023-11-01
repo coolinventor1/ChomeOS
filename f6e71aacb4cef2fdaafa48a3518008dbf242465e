@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc494df_89c490bd",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-11-01T00:11:40Z",
+      "side": 1,
+      "message": "Done. Yeah, it\u0027s a mistake. It should be clear outside of the loop.",
+      "parentUuid": "1f43a4db_f71376e2",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 44
+      },
+      "revId": "f6e71aacb4cef2fdaafa48a3518008dbf242465e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a991b2ff_7fe606d5",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-10-31T23:56:54Z",
       "side": 1,
       "message": "I would have cleared the preferred modes here.",
+      "revId": "f6e71aacb4cef2fdaafa48a3518008dbf242465e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "092cef37_37f6069e",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-11-01T00:11:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a991b2ff_7fe606d5",
       "revId": "f6e71aacb4cef2fdaafa48a3518008dbf242465e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

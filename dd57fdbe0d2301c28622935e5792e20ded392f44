@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cfa0ab0_327b706b",
+        "filename": "drivers/gpu/drm/drm_modes.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-11-01T15:42:26Z",
+      "side": 1,
+      "message": "nit: probably no braces here?",
+      "range": {
+        "startLine": 1470,
+        "startChar": 70,
+        "endLine": 1470,
+        "endChar": 72
+      },
+      "revId": "dd57fdbe0d2301c28622935e5792e20ded392f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b775064_bf76106a",
+        "filename": "drivers/gpu/drm/drm_modes.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-11-01T15:42:26Z",
+      "side": 1,
+      "message": "You don\u0027t need the safe version since you aren\u0027t modifying the list.",
+      "range": {
+        "startLine": 1470,
+        "startChar": 20,
+        "endLine": 1470,
+        "endChar": 25
+      },
+      "revId": "dd57fdbe0d2301c28622935e5792e20ded392f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b72736_ae365605",
+        "filename": "drivers/gpu/drm/drm_modes.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-11-01T15:42:26Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure what folks upstream will think of this function. It\u0027s possible that they\u0027ll say it\u0027s not worth a function and that panel-edp should just do the loop itself. It\u0027s also possible that they\u0027ll suggest making it an inline and putting the code in the header. It\u0027s also possible they\u0027ll be OK leaving it where it is but using EXPORT_SYMBOL_GPL.\n\nI\u0027m not sure I have a huge opinion, but I\u0027d probably at least make it `EXPORT_SYMBOL_GPL` which generally means it\u0027s less a part of the \"ABI\" of the kernel.",
+      "range": {
+        "startLine": 1474,
+        "startChar": 0,
+        "endLine": 1474,
+        "endChar": 46
+      },
+      "revId": "dd57fdbe0d2301c28622935e5792e20ded392f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f73f49_fb5355c5",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-11-01T15:42:26Z",
+      "side": 1,
+      "message": "nit: should use /* */ style comments",
+      "range": {
+        "startLine": 626,
+        "startChar": 2,
+        "endLine": 626,
+        "endChar": 67
+      },
+      "revId": "dd57fdbe0d2301c28622935e5792e20ded392f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c6e2698_5f7852bd",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-11-01T15:42:26Z",
+      "side": 1,
+      "message": "nit: if the \"if\" uses braces, should also add them to the \"else\"",
+      "revId": "dd57fdbe0d2301c28622935e5792e20ded392f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "It would be nice to add b:288930615 here as well.",
       "revId": "1f3c3b6554c36e9730247f866148404eab106011",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea54fa5_f3701eec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1526152
+      },
+      "writtenOn": "2023-11-01T05:58:43Z",
+      "side": 1,
+      "message": "yes, it should be changed to b:288930615.\nthanks.",
+      "parentUuid": "8401e6b7_9a2cc1ad",
+      "revId": "1f3c3b6554c36e9730247f866148404eab106011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -34,6 +34,24 @@
       "parentUuid": "de37d2be_fb2f7cd2",
       "revId": "e069f2c23e8d62c91a10f8d72452ab453f629ecf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8c5ed3_95ccc6bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2023-11-01T07:51:30Z",
+      "side": 1,
+      "message": "FWIW, this is a new driver and we\u0027re doing a basic internal pre-review first.",
+      "parentUuid": "1fdf682d_3c677c91",
+      "revId": "e069f2c23e8d62c91a10f8d72452ab453f629ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

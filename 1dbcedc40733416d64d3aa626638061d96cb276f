@@ -16,6 +16,23 @@
       "message": "unrelated infra failure when updating SDK",
       "revId": "1dbcedc40733416d64d3aa626638061d96cb276f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6e061e_114b5214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-11-02T16:51:34Z",
+      "side": 1,
+      "message": "aux_get(): ebuild for \u0027media-libs/mtk-isp7-3a-libs-bin-0.0.4-r2\u0027 does not exist at:\n!!!            /mnt/host/source/src/private-overlays/overlay-geralt-private/media-libs/mtk-isp7-3a-libs-bin/mtk-isp7-3a-libs-bin-0.0.4-r2.ebuild\n\nis obviously unrelated to this CL.",
+      "revId": "1dbcedc40733416d64d3aa626638061d96cb276f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

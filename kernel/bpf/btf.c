@@ -6469,7 +6469,7 @@ static int btf_check_func_arg_match(struct bpf_verifier_env *env,
 
 			if (is_kfunc) {
 				bool arg_mem_size = i + 1 < nargs && is_kfunc_arg_mem_size(btf, &args[i + 1], &regs[regno + 1]);
-				bool arg_dynptr = btf_type_is_struct(ref_t) &&
+				bool arg_dynptr = IS_ENABLED(CONFIG_BPF_DYNPTR) && btf_type_is_struct(ref_t) &&
 						  !strcmp(ref_tname,
 							  stringify_struct(bpf_dynptr_kern));
 

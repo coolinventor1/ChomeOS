@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df07a15f_71391028",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-11-02T08:59:31Z",
+      "side": 1,
+      "message": "when calling devm_request_irq, irq would be enabled .\nBut we hope to reduce power consumption so disabling it first.\nAnd this irq only for AIE task .",
+      "parentUuid": "21765fdb_5bc8848c",
+      "revId": "825cbae82314df61d8577744a46d768603bfa457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85f8aa41_b6efedfd",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 11

@@ -803,6 +803,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8152e79_6549b53b",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-11-02T07:47:21Z",
+      "side": 1,
+      "message": "Corrected done in latest version",
+      "parentUuid": "cf7e4c66_57e1a8b3",
+      "range": {
+        "startLine": 1597,
+        "startChar": 0,
+        "endLine": 1598,
+        "endChar": 74
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d98a1224_d0770c67",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 8

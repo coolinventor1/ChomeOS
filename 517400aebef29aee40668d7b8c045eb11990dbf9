@@ -16,6 +16,23 @@
       "message": "This is fixing HDCP Dock Mode Issue (247941792) on MTL (Rex) v6.1 Kernel. Verified with Shaka Player on HDCP2.2 Display for both HDCP2.2 Type0 \u0026 HDCP2.2 Type1 Content Protection.",
       "revId": "517400aebef29aee40668d7b8c045eb11990dbf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c157787_a4104230",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353177
+      },
+      "writtenOn": "2023-11-02T08:07:13Z",
+      "side": 1,
+      "message": "FYI:\nFeedback 1 from sean paul, Already taken care in the sereis.\nFixes patch also part of this sereis.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4996497/1",
+      "revId": "517400aebef29aee40668d7b8c045eb11990dbf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

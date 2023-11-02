@@ -94,6 +94,30 @@
       },
       "revId": "16a8edd5d54566df9ede559f17917af91e4c36f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c1f8da_92fac949",
+        "filename": "include/uapi/linux/fuse.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-11-02T01:50:29Z",
+      "side": 1,
+      "message": "This issue is moved to CL:\nCHROMIUM: fuse: Reposition FUSE_PASSTHROUGH flag\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4989216/3",
+      "parentUuid": "eab2dac8_175ba7ec",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 30
+      },
+      "revId": "16a8edd5d54566df9ede559f17917af91e4c36f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

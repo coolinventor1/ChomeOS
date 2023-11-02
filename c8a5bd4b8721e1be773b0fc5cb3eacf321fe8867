@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b20a30a_937e6b63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-11-02T14:21:37Z",
+      "side": 1,
+      "message": "It\u0027s fine. In the past we\u0027ve been fine with calling renames that git can handle UPSTREAM. Looks fine to take.",
+      "revId": "c8a5bd4b8721e1be773b0fc5cb3eacf321fe8867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

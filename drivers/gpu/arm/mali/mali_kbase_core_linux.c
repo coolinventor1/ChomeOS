@@ -314,11 +314,6 @@ static unsigned long kbase_file_get_api_version(struct kbase_file *const kfile)
 static int kbase_file_create_kctx(struct kbase_file *kfile,
 	base_context_create_flags flags);
 
-static int check_mali_file_open(const void *mali_file, struct file *file, unsigned int unused)
-{
-	return (mali_file == file);
-}
-
 /**
  * kbase_file_inc_fops_count_if_allowed - Increment the kfile::fops_count value if the file
  *                                        operation is allowed for the current process.
@@ -336,30 +331,14 @@ static int check_mali_file_open(const void *mali_file, struct file *file, unsign
  */
 static bool kbase_file_inc_fops_count_if_allowed(struct kbase_file *const kfile)
 {
-	bool count_incremented = false;
-
 	/* Disallow file operations from the other process that shares the instance
 	 * of /dev/malixx file i.e. 'kfile' or disallow file operations if parent
 	 * process has closed the file instance.
 	 */
-	spin_lock(&kfile->lock);
-	if (likely(kfile->owner == current->files)) {
-		kfile->fops_count++;
-		count_incremented = true;
-	} else if (!kfile->fops_count && atomic_read(&kfile->setup_state) == KBASE_FILE_NEED_VSN) {
-		if (iterate_fd(current->files, 0, check_mali_file_open, kfile->filp)) {
-			dev_dbg(kfile->kbdev->dev, "Mali file ownership transferred to %d_%d",
-				current->tgid, current->pid);
-			kfile->owner = current->files;
-			kfile->fops_count++;
-			count_incremented = true;
-		} else
-			dev_info(kfile->kbdev->dev, "Mali file already closed by %d_%d",
-				 current->tgid, current->pid);
-	}
-	spin_unlock(&kfile->lock);
+	if (unlikely(kfile->owner != current->files))
+		return false;
 
-	return count_incremented;
+	return kbase_file_inc_fops_count_unless_closed(kfile);
 }
 
 /**
@@ -433,29 +412,24 @@ static void kbase_file_destroy_kctx_worker(struct work_struct *work)
  *                                    method of @kbase_fops.
  *
  * @kfile: A device file created by kbase_file_new()
- * @id:   Pointer to the file table structure of current process.
- *        If kfile::filp is being shared by multiple processes then @id can differ
- *        from kfile::owner.
  */
-static void kbase_file_destroy_kctx_on_flush(struct kbase_file *const kfile, fl_owner_t id)
+static void kbase_file_destroy_kctx_on_flush(struct kbase_file *const kfile)
 {
 	bool can_destroy_context = false;
 
 	spin_lock(&kfile->lock);
-	if (likely(kfile->owner == id)) {
-		kfile->owner = NULL;
-		/* To destroy the context from flush() method, unlike the release()
-		 * method, need to synchronize manually against the other threads in
-		 * the current process that could be operating on the /dev/malixx file.
-		 *
-		 * Only destroy the context if all the memory mappings on the
-		 * /dev/malixx file instance have been closed. If there are mappings
-		 * present then the context would be destroyed later when the last
-		 * mapping is closed.
-		 * Also, only destroy the context if no file operations are in progress.
-		 */
-		can_destroy_context = !kfile->map_count && !kfile->fops_count;
-	}
+	kfile->owner = NULL;
+	/* To destroy the context from flush() method, unlike the release()
+	 * method, need to synchronize manually against the other threads in
+	 * the current process that could be operating on the /dev/malixx file.
+	 *
+	 * Only destroy the context if all the memory mappings on the
+	 * /dev/malixx file instance have been closed. If there are mappings
+	 * present then the context would be destroyed later when the last
+	 * mapping is closed.
+	 * Also, only destroy the context if no file operations are in progress.
+	 */
+	can_destroy_context = !kfile->map_count && !kfile->fops_count;
 	spin_unlock(&kfile->lock);
 
 	if (likely(can_destroy_context)) {
@@ -856,7 +830,8 @@ static int kbase_flush(struct file *filp, fl_owner_t id)
 	/* Try to destroy the context if the flush() method has been called for the
 	 * process that created the instance of /dev/malixx file i.e. 'kfile'.
 	 */
-	kbase_file_destroy_kctx_on_flush(kfile, id);
+	if (kfile->owner == id)
+		kbase_file_destroy_kctx_on_flush(kfile);
 
 	return 0;
 }

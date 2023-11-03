@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0316ab06_2b98b7a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-11-03T16:57:14Z",
+      "side": 1,
+      "message": "Please add:\na. A rationale for this revert; why are you removing this upstream commit.\nb. Correct BUG and TEST tags.\n\nThanks!",
+      "revId": "2694cea8f9be7579a3f1bc5ccec16808ce400b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

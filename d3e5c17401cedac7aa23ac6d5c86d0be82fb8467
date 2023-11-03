@@ -16,6 +16,24 @@
       "message": "please fix Sean\u0027s comment",
       "revId": "d3e5c17401cedac7aa23ac6d5c86d0be82fb8467",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82be6c4f_48c9a3c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2023-11-03T00:30:31Z",
+      "side": 1,
+      "message": "Got it. Fixed. Thanks!",
+      "parentUuid": "4e7aac8d_c9ae8ffb",
+      "revId": "d3e5c17401cedac7aa23ac6d5c86d0be82fb8467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

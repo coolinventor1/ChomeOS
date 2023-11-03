@@ -274,6 +274,9 @@ static int snapshot_set_block_device(struct snapshot_data *data, __u32 device)
 	if (IS_ERR(bdev))
 		return PTR_ERR(bdev);
 
+	/* Disable read ahead to avoid spurious warnings on dm-crypt (AEAD) devices */
+	bdev->bd_disk->bdi->ra_pages = 0;
+
 	res = set_blocksize(bdev, PAGE_SIZE);
 	if (res < 0) {
 		blkdev_put(bdev, FMODE_WRITE | FMODE_READ | FMODE_EXCL);

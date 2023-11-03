@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b531df_3beac558",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-11-03T07:54:36Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8765483292065812305) is being automatically retried for the following reasons:\n- Some child builders are now retryable:amd64-generic-cq, arm-generic-slim-cq, arm64-generic-slim-cq, asurada-cq, atlas-cq,...\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "eefc521a6a2b949b628e60a0d70ddddbb68bf763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

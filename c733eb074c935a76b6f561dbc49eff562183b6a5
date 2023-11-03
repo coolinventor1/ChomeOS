@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf482ca2_791ad2e9",
+        "filename": "drivers/nvmem/mtk-efuse.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-03T09:28:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d8d3c801_ab805af3",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d1363f7_5968ab89",
@@ -37,6 +55,98 @@
         "endLine": 63,
         "endChar": 26
       },
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d4d6b8_312932c8",
+        "filename": "drivers/nvmem/mtk-efuse.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-03T09:28:46Z",
+      "side": 1,
+      "message": "Even though I can\u0027t say that you\u0027re wrong, checking the cell existence may be introducing a lot of unnecessary logic...\n\nI propose to not check that here, as that would also be somehow redundant (we\u0027re already checking in mtk-socinfo!), but instead not to fail if mtk-socinfo couldn\u0027t probe, as that\u0027s not a necessary driver for mtk-efuse functionality (nor system functionality anyway).\n\n```\n\tsocinfo \u003d platform_device_register_data(\u0026pdev-\u003edev, \"mtk-socinfo\",\n\t\t\t\t\t\tPLATFORM_DEVID_AUTO, NULL, 0);\n\tif (IS_ERR(socinfo))\n\t\tdev_info(dev, \"MediaTek SoC Information will be unavailable\\n\");\n\n\treturn 0;\n```\n\nThat message is a dev_info() because - of course - no SoC information doesn\u0027t mean that the system won\u0027t actually still work perfectly fine.",
+      "parentUuid": "1d1363f7_5968ab89",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 26
+      },
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41c327f2_42717632",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 47
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-03T09:28:46Z",
+      "side": 1,
+      "message": "tristate \"MediaTek SoC Information\" ?",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caaaa175_da4b2256",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 47
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-03T09:28:46Z",
+      "side": 1,
+      "message": "This help text is misleading because this is a tristate, so you don\u0027t have to say \u0027y\u0027, but could also be \u0027m\u0027 to enable the mtk socinfo driver. But also, this is something that whoever configures the kernel knows already, so you can remove this line.",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6add424b_b1f56ca8",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 47
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-03T09:28:46Z",
+      "side": 1,
+      "message": "The MediaTek SoC Information (mtk-socinfo) driver provides\ninformation about the SoC to the userspace including the\nmanufacturer name, marketing name and soc name.",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05a01d4_31c35d77",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-03T09:28:46Z",
+      "side": 1,
+      "message": "Let\u0027s tidy this up:\n\n```\n#define MTK_SOCINFO_ENTRY(_soc_name, _segment_name, _marketing_name,\t\\\n\t\t\t  _cell_data1, _cell_data2)\t\t\t\\\n{\t\t\t\t\t\t\t\t\t\\\n\t.soc_name \u003d _soc_name,\t\t\t\t\t\t\\\n\t.segment_name \u003d _segment_name,\t\t\t\t\t\\\n\t.marketing_name \u003d _marketing_name,\t\t\t\t\\\n\t.cell_data \u003d { _cell_data1, _cell_data2 }\t\t\t\\\n}\n```\n\notherwise\n\n```\n#define MTK_SOCINFO_ENTRY(_socname, _segname, _mktname, _cdata1, _cdata2)\t\\\n{\t\t\t\t\t\t\t\t\t\t\\\n\t.soc_name \u003d _socname,\t\t\t\t\t\t\t\\\n\t.segment_name \u003d _segname,\t\t\t\t\t\t\\\n\t.marketing_name \u003d _mktname,\t\t\t\t\t\t\\\n\t.cell_data \u003d { _cdata1, _cdata2 }\t\t\t\t\t\\\n}\n```\n\nUse the one you like best. Keep in mind that the second one goes to 82 columns, that was intentional as that\u0027s fine (up to 100 columns).\n\nP.S.: gerrit comments are apparently converting my tabulations to spaces .. use tabulations!! 😄",
       "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +174,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24585094_33ece81f",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-03T09:28:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "478f568c_3fa0d83d",
+      "range": {
+        "startLine": 46,
+        "startChar": 73,
+        "endLine": 46,
+        "endChar": 86
+      },
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928c72ed_cf8def16",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-03T09:28:46Z",
+      "side": 1,
+      "message": "%s %s SoC detected\\n, soc_manufacturer, attrs-\u003emachine\n\nIt\u0027s nicer, as that\u0027ll print \"MediaTek Kompanio 1380 (MT8195) SoC detected\".",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23f17fe6_31e36564",
@@ -83,6 +234,132 @@
         "endLine": 88,
         "endChar": 44
       },
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e74ca60_d3ddc945",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-03T09:28:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "23f17fe6_31e36564",
+      "range": {
+        "startLine": 88,
+        "startChar": 38,
+        "endLine": 88,
+        "endChar": 44
+      },
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff104e20_4f611560",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-03T09:28:46Z",
+      "side": 1,
+      "message": "pr_warn()?! No!\n\nEither you do `ret \u003d nvmem_device_read(...); if (ret) dev_err(...);` or you simply don\u0027t print anything.",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d64b0bf_bde11409",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-03T09:28:46Z",
+      "side": 1,
+      "message": "Thia is simply `if (ret)`",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "533f50b9_f5b88786",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-03T09:28:46Z",
+      "side": 1,
+      "message": "The remove function doesn\u0027t return any error and there\u0027s a new .remove_new() callback that\u0027s made exactly for this upstream.\n\n```\nstatic void mtk_socinfo_remove(struct platform_device *pdev)\n{\n\tstruct mtk_socinfo *mtk_socinfop \u003d platform_get_drvdata(pdev);\n\n\tsoc_device_unregister(mtk_socinfop-\u003esoc_dev);\n}\n```\n\n`.remove_new \u003d mtk_socinfo_remove,`",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb22d0f1_c767c0b9",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-03T09:28:46Z",
+      "side": 1,
+      "message": ".name \u003d \"mtk-socinfo\",",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52175a38_efa82c91",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-03T09:28:46Z",
+      "side": 1,
+      "message": "Add one blank line between builtin_platform_driver() and MODULE_AUTHOR() please",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e9d4c50_e646fee6",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-03T09:28:46Z",
+      "side": 1,
+      "message": "\"MediaTek socinfo driver\"",
       "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

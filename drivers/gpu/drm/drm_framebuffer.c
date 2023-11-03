@@ -24,6 +24,7 @@
 #include <linux/uaccess.h>
 
 #include <drm/drm_atomic.h>
+#include <drm/drm_atomic_helper.h>
 #include <drm/drm_atomic_uapi.h>
 #include <drm/drm_auth.h>
 #include <drm/drm_debugfs.h>
@@ -990,6 +991,26 @@ retry:
 
 		plane_state = drm_atomic_get_plane_state(state, plane);
 		if (IS_ERR(plane_state)) {
+			drm_dbg_kms(dev,
+				    "Disabling [PLANE:%d:%s] fail because [plane_state:%p] err\n",
+				    plane->base.id, plane->name, plane_state);
+
+			if (plane->funcs->disable_plane(plane, &ctx) < 0) {
+				drm_dbg_kms(dev,
+				    "Disabling [PLANE:%d:%s] fail because disable_plane() fail\n",
+				    plane->base.id, plane->name);
+			} else {
+				const struct drm_plane_helper_funcs *plane_funcs =
+					plane->helper_private;
+
+				if (plane_funcs && plane_funcs->atomic_disable) {
+					drm_dbg_kms(dev,
+						    "Disabling [PLANE:%d:%s] by atomic_disable\n",
+						    plane->base.id, plane->name);
+					plane_funcs->atomic_disable(plane, state);
+				}
+			}
+
 			ret = PTR_ERR(plane_state);
 			goto unlock;
 		}

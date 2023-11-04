@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "164697c8_8002e6d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530347
+      },
+      "writtenOn": "2023-11-04T05:07:31Z",
+      "side": 1,
+      "message": "Please cr+1 from HQ team first, thank you.",
+      "revId": "a93a73d1b309700af8444552c1344ea5792d7755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

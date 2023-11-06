@@ -178,7 +178,6 @@ enum {
 
 /*From hi1339_mode_tbls.h*/
 static const struct hi1339_reg mode_4208x3120[] = {
-
 	{ HI1339_STRAEMING_REG, 0x0000 },
 	{ 0x2E38, 0x0040 },
 	{ 0x2E3A, 0x003E },
@@ -2396,7 +2395,6 @@ static const struct hi1339_reg mipi_data_rate_624mbps[] = {
 };
 
 static const struct hi1339_reg mipi_data_rate_1440mbps[] = {
-
 	{ HI1339_STRAEMING_REG, 0x0000 },
 	{ 0x0790, 0x0100 },
 	{ 0x2000, 0x0000 },
@@ -4538,10 +4536,9 @@ static int hi1339_write_reg_list(struct hi1339 *hi1339,
 				       HI1339_REG_VALUE_16BIT,
 				       r_list->regs[i].val);
 		if (ret) {
-			dev_err_ratelimited(
-				&client->dev,
-				"failed to write reg 0x%4.4x. error = %d",
-				r_list->regs[i].address, ret);
+			dev_err_ratelimited(&client->dev,
+					    "failed to write reg 0x%4.4x. error = %d",
+					    r_list->regs[i].address, ret);
 			return ret;
 		}
 	}
@@ -4817,8 +4814,10 @@ static int hi1339_enum_frame_size(struct v4l2_subdev *subdev,
 	if (fse->index >= ARRAY_SIZE(hi1339_modes))
 		return -EINVAL;
 
-	fse->min_width = fse->max_width = hi1339_modes[fse->index].width;
-	fse->min_height = fse->max_height = hi1339_modes[fse->index].height;
+	fse->min_width = hi1339_modes[fse->index].width;
+	fse->max_width = hi1339_modes[fse->index].width;
+	fse->min_height = hi1339_modes[fse->index].height;
+	fse->max_height = hi1339_modes[fse->index].height;
 
 	return 0;
 }
@@ -4906,11 +4905,10 @@ static int hi1339_update_cur_mode_controls(struct hi1339 *hi1339)
 	s64 exposure_max, h_blank;
 	int ret = 0;
 
-	ret = __v4l2_ctrl_modify_range(
-		hi1339->vblank,
-		hi1339->cur_mode->vts_min - hi1339->cur_mode->height,
-		HI1339_FLL_MAX - hi1339->cur_mode->height, 1,
-		hi1339->cur_mode->vts_def - hi1339->cur_mode->height);
+	ret = __v4l2_ctrl_modify_range(hi1339->vblank,
+				       hi1339->cur_mode->vts_min - hi1339->cur_mode->height,
+				       HI1339_FLL_MAX - hi1339->cur_mode->height, 1,
+				       hi1339->cur_mode->vts_def - hi1339->cur_mode->height);
 	if (ret)
 		dev_err(hi1339->dev, "VB ctrl range update failed\n");
 
@@ -4966,8 +4964,8 @@ static int hi1339_set_format(struct v4l2_subdev *sd,
 	__format->field = V4L2_FIELD_NONE;
 	__format->colorspace = V4L2_COLORSPACE_SRGB;
 	__format->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(__format->colorspace);
-	__format->quantization = V4L2_MAP_QUANTIZATION_DEFAULT(
-		true, __format->colorspace, __format->ycbcr_enc);
+	__format->quantization =
+		V4L2_MAP_QUANTIZATION_DEFAULT(true, __format->colorspace, __format->ycbcr_enc);
 	__format->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(__format->colorspace);
 
 	format->format = *__format;
@@ -5466,22 +5464,26 @@ static int hi1339_init_controls(struct hi1339 *hi1339)
 		return ret;
 
 	ctrl_hdlr->lock = &hi1339->mutex;
-	hi1339->link_freq = v4l2_ctrl_new_int_menu(
-		ctrl_hdlr, &hi1339_ctrl_ops, V4L2_CID_LINK_FREQ,
-		ARRAY_SIZE(link_freq_menu_items) - 1, 0, link_freq_menu_items);
+	hi1339->link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr,
+						   &hi1339_ctrl_ops,
+						   V4L2_CID_LINK_FREQ,
+						   ARRAY_SIZE(link_freq_menu_items) - 1,
+						   0, link_freq_menu_items);
 	if (hi1339->link_freq)
 		hi1339->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
-	hi1339->pixel_rate = v4l2_ctrl_new_std(
-		ctrl_hdlr, &hi1339_ctrl_ops, V4L2_CID_PIXEL_RATE, 0,
-		to_pixel_rate(HI1339_LINK_FREQ_1440MBPS), 1,
-		to_pixel_rate(HI1339_LINK_FREQ_1440MBPS));
+	hi1339->pixel_rate = v4l2_ctrl_new_std(ctrl_hdlr,
+					       &hi1339_ctrl_ops,
+					       V4L2_CID_PIXEL_RATE, 0,
+					       to_pixel_rate(HI1339_LINK_FREQ_1440MBPS), 1,
+					       to_pixel_rate(HI1339_LINK_FREQ_1440MBPS));
 
-	hi1339->vblank = v4l2_ctrl_new_std(
-		ctrl_hdlr, &hi1339_ctrl_ops, V4L2_CID_VBLANK,
-		hi1339->cur_mode->vts_min - hi1339->cur_mode->height,
-		HI1339_FLL_MAX - hi1339->cur_mode->height, 1,
-		hi1339->cur_mode->vts_def - hi1339->cur_mode->height);
+	hi1339->vblank = v4l2_ctrl_new_std(ctrl_hdlr,
+					   &hi1339_ctrl_ops,
+					   V4L2_CID_VBLANK,
+					   hi1339->cur_mode->vts_min - hi1339->cur_mode->height,
+					   HI1339_FLL_MAX - hi1339->cur_mode->height, 1,
+					   hi1339->cur_mode->vts_def - hi1339->cur_mode->height);
 
 	h_blank = hi1339->cur_mode->hts - hi1339->cur_mode->width;
 	hi1339->hblank = v4l2_ctrl_new_std(ctrl_hdlr, &hi1339_ctrl_ops,

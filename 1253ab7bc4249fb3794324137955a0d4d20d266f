@@ -1077,6 +1077,30 @@
       },
       "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3bc1db_38901621",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-11-06T08:18:48Z",
+      "side": 1,
+      "message": "This driver can\u0027t operate without OF so would you like me to return error in this function ?",
+      "parentUuid": "a03f6da4_37a6c6ce",
+      "range": {
+        "startLine": 1635,
+        "startChar": 0,
+        "endLine": 1636,
+        "endChar": 25
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

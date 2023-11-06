@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19a5be77_e7890ee6",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-06T01:42:00Z",
+      "side": 1,
+      "message": "I see. I don\u0027t have any link to hardware reference for this SoC, so if it is okay I\u0027d like to ask you two things regarding this:\n- Is the interrupt controller not programmable? In other words, there is no way software can assign another interrupt source to the same IRQ line?\n- Why does this block generate an interrupt if no one is using it?",
+      "parentUuid": "df07a15f_71391028",
+      "revId": "825cbae82314df61d8577744a46d768603bfa457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85f8aa41_b6efedfd",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 11

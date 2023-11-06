@@ -16,6 +16,23 @@
       "message": "Wait for approved.",
       "revId": "1558c493d83d8e38e26ee13ed8c93b3a86173273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ebe7928_2c2424b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2023-11-06T19:30:45Z",
+      "side": 1,
+      "message": "Merge request of M-119 has been approved in https://partnerissuetracker.corp.google.com/issues/308572031#comment14.",
+      "revId": "1558c493d83d8e38e26ee13ed8c93b3a86173273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

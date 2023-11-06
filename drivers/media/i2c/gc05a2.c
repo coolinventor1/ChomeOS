@@ -29,6 +29,9 @@
 #define GC05A2_REG_CHIP_ID 0x03f0
 #define GC05A2_CHIP_ID 0x05a2
 
+#define GC05A2_NATIVE_WIDTH		2592
+#define GC05A2_NATIVE_HEIGHT	1944
+
 #define GC05A2_REG_TEST_PATTERN_EN 0x008c
 #define GC05A2_REG_TEST_PATTERN_IDX 0x008d
 #define GC05A2_TEST_PATTERN_EN 0x01
@@ -350,7 +353,6 @@ static const struct reg_8 mode_1280x720[] = {
 };
 
 static const struct reg_8 mode_table_common[] = {
-
 	{ GC05A2_STRAEMING_REG, 0x00 },
 	/*system*/
 	{ 0x0315, 0xd4 },
@@ -813,10 +815,9 @@ static int gc05a2_write_reg_list(struct gc05a2 *gc05a2,
 				       GC05A2_REG_VALUE_08BIT,
 				       r_list->regs[i].val);
 		if (ret) {
-			dev_err_ratelimited(
-				&client->dev,
-				"failed to write reg 0x%4.4x. error = %d",
-				r_list->regs[i].address, ret);
+			dev_err_ratelimited(&client->dev,
+					    "failed to write reg 0x%4.4x. error = %d",
+					    r_list->regs[i].address, ret);
 			return ret;
 		}
 	}
@@ -933,8 +934,10 @@ static int gc05a2_enum_frame_size(struct v4l2_subdev *subdev,
 	if (fse->index >= ARRAY_SIZE(gc05a2_modes))
 		return -EINVAL;
 
-	fse->min_width = fse->max_width = gc05a2_modes[fse->index].width;
-	fse->min_height = fse->max_height = gc05a2_modes[fse->index].height;
+	fse->min_width = gc05a2_modes[fse->index].width;
+	fse->max_width = gc05a2_modes[fse->index].width;
+	fse->min_height = gc05a2_modes[fse->index].height;
+	fse->max_height = gc05a2_modes[fse->index].height;
 
 	return 0;
 }
@@ -1023,11 +1026,10 @@ static int gc05a2_update_cur_mode_controls(struct gc05a2 *gc05a2)
 	s64 exposure_max, h_blank;
 	int ret = 0;
 
-	ret = __v4l2_ctrl_modify_range(
-		gc05a2->vblank,
-		gc05a2->cur_mode->vts_min - gc05a2->cur_mode->height,
-		GC05A2_VTS_MAX - gc05a2->cur_mode->height, 1,
-		gc05a2->cur_mode->vts_def - gc05a2->cur_mode->height);
+	ret = __v4l2_ctrl_modify_range(gc05a2->vblank,
+				       gc05a2->cur_mode->vts_min - gc05a2->cur_mode->height,
+				       GC05A2_VTS_MAX - gc05a2->cur_mode->height, 1,
+				       gc05a2->cur_mode->vts_def - gc05a2->cur_mode->height);
 	if (ret)
 		dev_err(gc05a2->dev, "VB ctrl range update failed\n");
 
@@ -1084,8 +1086,8 @@ static int gc05a2_set_format(struct v4l2_subdev *sd,
 	__format->field = V4L2_FIELD_NONE;
 	__format->colorspace = V4L2_COLORSPACE_SRGB;
 	__format->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(__format->colorspace);
-	__format->quantization = V4L2_MAP_QUANTIZATION_DEFAULT(
-		true, __format->colorspace, __format->ycbcr_enc);
+	__format->quantization =
+		V4L2_MAP_QUANTIZATION_DEFAULT(true, __format->colorspace, __format->ycbcr_enc);
 	__format->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(__format->colorspace);
 
 	format->format = *__format;
@@ -1104,12 +1106,35 @@ static int gc05a2_get_selection(struct v4l2_subdev *sd,
 {
 	struct gc05a2 *gc05a2 = to_gc05a2(sd);
 
-	if (sel->target != V4L2_SEL_TGT_CROP)
+	switch (sel->target) {
+	case V4L2_SEL_TGT_CROP:
+		mutex_lock(&gc05a2->mutex);
+		sel->r = *__gc05a2_get_pad_crop(gc05a2, sd_state, sel->pad, sel->which);
+		mutex_unlock(&gc05a2->mutex);
+		break;
+	case V4L2_SEL_TGT_CROP_BOUNDS:
+		sel->r.top = 0;
+		sel->r.left = 0;
+		sel->r.width = GC05A2_NATIVE_WIDTH;
+		sel->r.height = GC05A2_NATIVE_HEIGHT;
+		break;
+	case V4L2_SEL_TGT_CROP_DEFAULT:
+		if (gc05a2->cur_mode->width == GC05A2_NATIVE_WIDTH) {
+			sel->r.top = 0;
+			sel->r.left = 0;
+			sel->r.width = GC05A2_NATIVE_WIDTH;
+			sel->r.height = GC05A2_NATIVE_HEIGHT;
+		} else {
+			sel->r.top = 0;
+			sel->r.left = 0;
+			sel->r.width = 1280;
+			sel->r.height = 720;
+		}
+		break;
+	default:
 		return -EINVAL;
+	}
 
-	mutex_lock(&gc05a2->mutex);
-	sel->r = *__gc05a2_get_pad_crop(gc05a2, sd_state, sel->pad, sel->which);
-	mutex_unlock(&gc05a2->mutex);
 	return 0;
 }
 
@@ -1357,7 +1382,6 @@ static int gc05a2_try_ctrl(struct v4l2_ctrl *ctrl)
 	switch (ctrl->id) {
 	case V4L2_CID_EXPOSURE:
 	case V4L2_CID_ANALOGUE_GAIN:
-		//	case V4L2_CID_DIGITAL_GAIN:
 	case V4L2_CID_VBLANK:
 	case V4L2_CID_HFLIP:
 	case V4L2_CID_VFLIP:
@@ -1383,6 +1407,7 @@ static int gc05a2_init_ext_controls(struct v4l2_ctrl_handler *ctrl_hdlr)
 {
 	return 0;
 }
+
 //============================================================
 
 static int gc05a2_start_streaming(struct gc05a2 *gc05a2)
@@ -1647,6 +1672,9 @@ error:
 
 static int gc05a2_init_controls(struct gc05a2 *gc05a2)
 {
+	struct i2c_client *client = v4l2_get_subdevdata(&gc05a2->sd);
+	const struct v4l2_ctrl_ops *ops = &gc05a2_ctrl_ops;
+	struct v4l2_fwnode_device_properties props;
 	struct v4l2_ctrl_handler *ctrl_hdlr;
 	s64 exposure_max, h_blank;
 	int ret;
@@ -1658,31 +1686,38 @@ static int gc05a2_init_controls(struct gc05a2 *gc05a2)
 
 	ctrl_hdlr->lock = &gc05a2->mutex;
 
-	gc05a2->link_freq = v4l2_ctrl_new_int_menu(
-		ctrl_hdlr, &gc05a2_ctrl_ops, V4L2_CID_LINK_FREQ,
-		ARRAY_SIZE(link_freq_menu_items) - 1, 0, link_freq_menu_items);
+	gc05a2->link_freq =
+		v4l2_ctrl_new_int_menu(ctrl_hdlr,
+				       &gc05a2_ctrl_ops,
+				       V4L2_CID_LINK_FREQ,
+				       ARRAY_SIZE(link_freq_menu_items) - 1,
+				       0, link_freq_menu_items);
 	if (gc05a2->link_freq)
 		gc05a2->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
-	gc05a2->pixel_rate = v4l2_ctrl_new_std(
-		ctrl_hdlr, &gc05a2_ctrl_ops, V4L2_CID_PIXEL_RATE, 0,
-		to_pixel_rate(GC05A2_LINK_FREQ_448MHZ_CFG), 1,
-		to_pixel_rate(GC05A2_LINK_FREQ_448MHZ_CFG));
+	gc05a2->pixel_rate =
+		v4l2_ctrl_new_std(ctrl_hdlr,
+				  &gc05a2_ctrl_ops,
+				  V4L2_CID_PIXEL_RATE, 0,
+				  to_pixel_rate(GC05A2_LINK_FREQ_448MHZ_CFG), 1,
+				  to_pixel_rate(GC05A2_LINK_FREQ_448MHZ_CFG));
 
-	gc05a2->vblank = v4l2_ctrl_new_std(
-		&gc05a2->ctrls, &gc05a2_ctrl_ops, V4L2_CID_VBLANK,
-		gc05a2->cur_mode->vts_min - gc05a2->cur_mode->height,
-		GC05A2_VTS_MAX - gc05a2->cur_mode->height, 1,
-		gc05a2->cur_mode->vts_def - gc05a2->cur_mode->height);
+	gc05a2->vblank =
+		v4l2_ctrl_new_std(ctrl_hdlr,
+				  &gc05a2_ctrl_ops,
+				  V4L2_CID_VBLANK,
+				  gc05a2->cur_mode->vts_min - gc05a2->cur_mode->height,
+				  GC05A2_VTS_MAX - gc05a2->cur_mode->height, 1,
+				  gc05a2->cur_mode->vts_def - gc05a2->cur_mode->height);
 
 	h_blank = gc05a2->cur_mode->hts - gc05a2->cur_mode->width;
-	gc05a2->hblank = v4l2_ctrl_new_std(&gc05a2->ctrls, &gc05a2_ctrl_ops,
+	gc05a2->hblank = v4l2_ctrl_new_std(ctrl_hdlr, &gc05a2_ctrl_ops,
 					   V4L2_CID_HBLANK, h_blank, h_blank, 1,
 					   h_blank);
 	if (gc05a2->hblank)
 		gc05a2->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
-	v4l2_ctrl_new_std(&gc05a2->ctrls, &gc05a2_ctrl_ops,
+	v4l2_ctrl_new_std(ctrl_hdlr, &gc05a2_ctrl_ops,
 			  V4L2_CID_ANALOGUE_GAIN, GC05A2_AGAIN_MIN,
 			  GC05A2_AGAIN_MAX, GC05A2_AGAIN_STEP,
 			  GC05A2_AGAIN_MIN);
@@ -1698,18 +1733,34 @@ static int gc05a2_init_controls(struct gc05a2 *gc05a2)
 				     ARRAY_SIZE(gc05a2_test_pattern_menu) - 1,
 				     0, 0, gc05a2_test_pattern_menu);
 
-	v4l2_ctrl_new_std(&gc05a2->ctrls, &gc05a2_ctrl_ops, V4L2_CID_HFLIP, 0,
+	v4l2_ctrl_new_std(ctrl_hdlr, &gc05a2_ctrl_ops, V4L2_CID_HFLIP, 0,
 			  1, 1, 0);
 
-	v4l2_ctrl_new_std(&gc05a2->ctrls, &gc05a2_ctrl_ops, V4L2_CID_VFLIP, 0,
+	v4l2_ctrl_new_std(ctrl_hdlr, &gc05a2_ctrl_ops, V4L2_CID_VFLIP, 0,
 			  1, 1, 0);
 
-	if (ctrl_hdlr->error)
-		return ctrl_hdlr->error;
+	/* register properties to fwnode (e.g. rotation, orientation) */
+	ret = v4l2_fwnode_device_parse(&client->dev, &props);
+	if (ret)
+		goto error_ctrls;
+
+	ret = v4l2_ctrl_new_fwnode_properties(ctrl_hdlr, ops, &props);
+	if (ret)
+		goto error_ctrls;
+
+	if (ctrl_hdlr->error) {
+		ret = ctrl_hdlr->error;
+		goto error_ctrls;
+	}
 
 	gc05a2->sd.ctrl_handler = ctrl_hdlr;
 
 	return 0;
+
+error_ctrls:
+	v4l2_ctrl_handler_free(ctrl_hdlr);
+
+	return ret;
 }
 
 static int gc05a2_probe(struct i2c_client *client)

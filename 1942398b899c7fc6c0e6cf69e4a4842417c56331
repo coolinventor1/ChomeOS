@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0419a6_ab088004",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/platforms/isp_71/modules/mtk_dip_v4l2_vnode.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-11-07T06:32:51Z",
+      "side": 1,
+      "message": "What is \"depth\" supposed to be used for? I don\u0027t see it referred to anywhere currently.",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 19
+      },
+      "revId": "1942398b899c7fc6c0e6cf69e4a4842417c56331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

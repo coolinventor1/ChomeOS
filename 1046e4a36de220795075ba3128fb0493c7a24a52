@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dbbc9f4_63ae8a64",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-11-07T12:30:47Z",
+      "side": 0,
+      "message": "Where did `CONFIG_PM` go?",
+      "revId": "1046e4a36de220795075ba3128fb0493c7a24a52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

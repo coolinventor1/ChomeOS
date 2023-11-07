@@ -16,6 +16,24 @@
       "message": "Where did `CONFIG_PM` go?",
       "revId": "1046e4a36de220795075ba3128fb0493c7a24a52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "299a10c5_5c8aa574",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2023-11-07T12:36:16Z",
+      "side": 0,
+      "message": "Moved it to line 952.\nThis way `gl9763e_set_low_power_negotiation` will always be compiled in so that we can call it unconditionally from `gl9763e_add_host`",
+      "parentUuid": "5dbbc9f4_63ae8a64",
+      "revId": "1046e4a36de220795075ba3128fb0493c7a24a52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

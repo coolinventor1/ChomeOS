@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678c6c8e_717e5a3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-11-07T06:09:53Z",
+      "side": 1,
+      "message": "CQ buildtest failure:\n/mnt/host/source/src/third_party/kernel/v5.15/arch/x86/kernel/amd_nb.c:103:34: error: \n      use of undeclared identifier \u0027PCI_DEVICE_ID_AMD_19H_M78H_DF_F4\u0027\n        { PCI_DEVICE(PCI_VENDOR_ID_AMD, PCI_DEVICE_ID_AMD_19H_M78H_DF_F4) },\n                                        ^",
+      "revId": "c6092d0230f232b7e0d51cfc4d3828cd8d841838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

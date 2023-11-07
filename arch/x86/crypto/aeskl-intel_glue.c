@@ -22,6 +22,8 @@
 #include "aes-intel_glue.h"
 #include "aesni-intel_glue.h"
 
+void aeskl_mark_active(void);
+
 asmlinkage int aeskl_setkey(struct crypto_aes_ctx *ctx, const u8 *in_key, unsigned int key_len);
 
 asmlinkage int _aeskl_enc(const void *ctx, u8 *out, const u8 *in);
@@ -52,10 +54,12 @@ static int aeskl_setkey_common(struct crypto_tfm *tfm, void *raw_ctx, const u8 *
 		pr_warn_once("AES-KL does not support 192-bit key. Use AES-NI.\n");
 		err = aesni_set_key(ctx, in_key, key_len);
 	} else {
-		if (!valid_keylocker())
+		if (!valid_keylocker()) {
 			err = -ENODEV;
-		else
+		} else {
 			err = aeskl_setkey(ctx, in_key, key_len);
+			aeskl_mark_active();
+		}
 	}
 	kernel_fpu_end();
 

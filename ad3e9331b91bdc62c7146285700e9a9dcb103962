@@ -122,6 +122,24 @@
       "parentUuid": "35d839ad_16e13af9",
       "revId": "ad3e9331b91bdc62c7146285700e9a9dcb103962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a7663aa_0f4ea4e0",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4717,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-11-08T08:26:10Z",
+      "side": 1,
+      "message": "Thanks, sounds good and looks good.",
+      "parentUuid": "b8efa3fa_6bfc6e85",
+      "revId": "ad3e9331b91bdc62c7146285700e9a9dcb103962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

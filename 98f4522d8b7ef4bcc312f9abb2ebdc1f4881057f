@@ -16,6 +16,24 @@
       "message": "What\u0027s the branch \"chromeos-kernelupstream-6.6-rc4\"?\nI saw [6.6-rc6](https://chromium-review.googlesource.com/q/project:chromiumos/third_party/kernel+branch:merge/continuous/chromeos-kernelupstream-6.6-rc6+status:merged) already exist. Which branch should we use?",
       "revId": "98f4522d8b7ef4bcc312f9abb2ebdc1f4881057f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb808df_4dec6d68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-11-08T02:44:58Z",
+      "side": 1,
+      "message": "The m/main branch is with chromeos-kernelupstream-6.6-rc6 now, I did not repo sync before upload the CL, I think we should use the 6.6-rc6 branch. Send a CL in the new branch, I will close abandon this CL.",
+      "parentUuid": "95e43d68_97cb5401",
+      "revId": "98f4522d8b7ef4bcc312f9abb2ebdc1f4881057f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

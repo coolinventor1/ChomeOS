@@ -135,7 +135,11 @@ static int get_kobj_path_length(const struct kobject *kobj)
 	return length;
 }
 
+<<<<<<< HEAD   (66881f UPSTREAM: Bluetooth: hci_sync: Fix Opcode prints in bt_dev_d)
 static int fill_kobj_path(const struct kobject *kobj, char *path, int length)
+=======
+static int fill_kobj_path(struct kobject *kobj, char *path, int length)
+>>>>>>> BRANCH (aa8663 Linux 4.19.298)
 {
 	const struct kobject *parent;
 

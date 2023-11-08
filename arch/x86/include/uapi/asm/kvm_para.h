@@ -36,6 +36,7 @@
 #define KVM_FEATURE_MSI_EXT_DEST_ID	15
 #define KVM_FEATURE_HC_MAP_GPA_RANGE	16
 #define KVM_FEATURE_MIGRATION_CONTROL	17
+#define KVM_FEATURE_PV_SCHED		29
 #define KVM_FEATURE_HOST_SUSPEND_TIME	30
 
 #define KVM_HINTS_REALTIME      0
@@ -60,6 +61,7 @@
 #define MSR_KVM_ASYNC_PF_ACK	0x4b564d07
 #define MSR_KVM_MIGRATION_CONTROL	0x4b564d08
 #define MSR_KVM_HOST_SUSPEND_TIME      0x4b564d98
+#define MSR_KVM_PV_SCHED	0x4b564da0
 
 struct kvm_steal_time {
 	__u64 steal;
@@ -155,5 +157,60 @@ struct kvm_vcpu_pv_apf_data {
 #define KVM_PV_EOI_MASK (0x1 << KVM_PV_EOI_BIT)
 #define KVM_PV_EOI_ENABLED KVM_PV_EOI_MASK
 #define KVM_PV_EOI_DISABLED 0x0
+
+enum kerncs_boost_type {
+	PVSCHED_KERNCS_BOOST_PREEMPT_DISABLED =	0x1,
+	PVSCHED_KERNCS_BOOST_IRQ =		0x2,
+	PVSCHED_KERNCS_BOOST_SOFTIRQ =		0x4,
+	PVSCHED_KERNCS_BOOST_IDLE =		0x8,
+	PVSCHED_KERNCS_BOOST_ALL =		0xF,
+};
+
+union vcpu_sched_attr {
+	struct {
+		__u8	sched_policy;
+		__s8	sched_nice;
+		__u8	rt_priority;
+		/*
+		 * Kernel priority : [-1, 140)
+		 * Used for priority comparisons.
+		 */
+		__s16	sched_priority;
+		/*
+		 * Guest running a kernel critical section:
+		 * - nmi, irq, softirq, preemption disabled.
+		 */
+		__u8	kern_cs;
+	};
+	__u64	pad;
+};
+
+enum pv_schedattr_type {
+	PV_SCHEDATTR_GUEST = 0,
+	PV_SCHEDATTR_HOST,
+	PV_SCHEDATTR_MAX
+};
+
+/*
+ * Offset of guest area in the PV_SCHED shared memory.
+ */
+#define PV_SCHEDATTR_GUEST_OFFSET	0
+/*
+ * Offset of the host area in the PV_SCHED shared memory.
+ */
+#define PV_SCHEDATTR_HOST_OFFSET	(sizeof(union vcpu_sched_attr))
+
+/*
+ * attr.rt_priority = VCPU_PV_SCHED_DISABLED denotes the feature is
+ * disabled on the vcpu.
+ */
+#define VCPU_PV_SCHED_DISABLED	0xFF
+
+/*
+ * Structure passed in via MSR_KVM_PV_SCHED
+ */
+struct pv_sched_data {
+	union vcpu_sched_attr attr[PV_SCHEDATTR_MAX];
+};
 
 #endif /* _UAPI_ASM_X86_KVM_PARA_H */

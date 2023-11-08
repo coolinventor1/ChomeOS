@@ -16,6 +16,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8765093350235001953) is being automatically retried for the following reasons:\n- Some child builders are now retryable:cros_test_platform, reven-vmtest-direct-tast-vm\n- Some tests are now retryable:jacuzzi-cq.hw.cq-medium\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "ad3e9331b91bdc62c7146285700e9a9dcb103962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80efdec1_b75d8075",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-11-08T02:51:47Z",
+      "side": 1,
+      "message": "Hi, please review. Thanks!",
+      "revId": "ad3e9331b91bdc62c7146285700e9a9dcb103962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

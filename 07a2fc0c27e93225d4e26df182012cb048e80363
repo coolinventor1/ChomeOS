@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f80f50c_e2f463da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-11-08T18:48:18Z",
+      "side": 1,
+      "message": "Another one of those CQ hiccups.\n\nfailed compilation for chromeos-base/crosid-0.0.1-r210",
+      "revId": "07a2fc0c27e93225d4e26df182012cb048e80363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

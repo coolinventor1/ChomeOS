@@ -144,7 +144,11 @@ static int get_kobj_path_length(const struct kobject *kobj)
 	return length;
 }
 
+<<<<<<< HEAD   (327a7a UPSTREAM: sched/uclamp: Ignore (util == 0) optimization in f)
 static int fill_kobj_path(const struct kobject *kobj, char *path, int length)
+=======
+static int fill_kobj_path(struct kobject *kobj, char *path, int length)
+>>>>>>> BRANCH (3e5558 Linux 5.10.200)
 {
 	const struct kobject *parent;
 

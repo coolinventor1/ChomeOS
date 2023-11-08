@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f619544_5db9cbfd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-11-08T08:56:35Z",
+      "side": 1,
+      "message": "sorry, got trigger happy, cq-depend",
+      "revId": "5690d58a525c0f5b90691e3feb2ad159791606c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

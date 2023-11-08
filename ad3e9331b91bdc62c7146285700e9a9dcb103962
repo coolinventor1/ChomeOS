@@ -86,6 +86,24 @@
       "parentUuid": "0b1c80ce_7b716f6b",
       "revId": "ad3e9331b91bdc62c7146285700e9a9dcb103962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35d839ad_16e13af9",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4717,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-11-08T07:28:59Z",
+      "side": 1,
+      "message": "The BT_OPEN arm was first added in this patch[1], which looks like it is for one of the LE Audio cases. I have more concern to add this arm than stay the same because we don\u0027t know what would be the cause given that we lack lots of LE audio stuff in the rest of our code.\n\n[1] https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/net/bluetooth/hci_sync.c?id\u003df777d88278170410b06a1f6633f3b9375a4ddd6b",
+      "parentUuid": "1792fbc8_fb149dca",
+      "revId": "ad3e9331b91bdc62c7146285700e9a9dcb103962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

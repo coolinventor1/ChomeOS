@@ -1303,10 +1303,16 @@ int get_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 	if (!tmp)
 		return -ENOMEM;
 
+<<<<<<< HEAD   (c6573a UPSTREAM: wifi: ath11k: fix gtk offload status event locking)
 	ret = r8152_control_msg(tp, tp->pipe_ctrl_in,
 				RTL8152_REQ_GET_REGS, RTL8152_REQT_READ,
 				value, index, tmp, size, "read");
 
+=======
+	ret = usb_control_msg(tp->udev, tp->pipe_ctrl_in,
+			      RTL8152_REQ_GET_REGS, RTL8152_REQT_READ,
+			      value, index, tmp, size, USB_CTRL_GET_TIMEOUT);
+>>>>>>> BRANCH (f3efa0 Linux 5.15.138-rc2)
 	if (ret < 0)
 		memset(data, 0xff, size);
 	else
@@ -1327,9 +1333,15 @@ int set_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 	if (!tmp)
 		return -ENOMEM;
 
+<<<<<<< HEAD   (c6573a UPSTREAM: wifi: ath11k: fix gtk offload status event locking)
 	ret = r8152_control_msg(tp, tp->pipe_ctrl_out,
 				RTL8152_REQ_SET_REGS, RTL8152_REQT_WRITE,
 				value, index, tmp, size, "write");
+=======
+	ret = usb_control_msg(tp->udev, tp->pipe_ctrl_out,
+			      RTL8152_REQ_SET_REGS, RTL8152_REQT_WRITE,
+			      value, index, tmp, size, USB_CTRL_SET_TIMEOUT);
+>>>>>>> BRANCH (f3efa0 Linux 5.15.138-rc2)
 
 	kfree(tmp);
 
@@ -3748,7 +3760,11 @@ static void r8153b_ups_en(struct r8152 *tp, bool enable)
 			int i;
 
 			for (i = 0; i < 500; i++) {
+<<<<<<< HEAD   (c6573a UPSTREAM: wifi: ath11k: fix gtk offload status event locking)
 				if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+=======
+				if (test_bit(RTL8152_UNPLUG, &tp->flags))
+>>>>>>> BRANCH (f3efa0 Linux 5.15.138-rc2)
 					return;
 				if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
 				    AUTOLOAD_DONE)
@@ -3790,7 +3806,11 @@ static void r8153c_ups_en(struct r8152 *tp, bool enable)
 			int i;
 
 			for (i = 0; i < 500; i++) {
+<<<<<<< HEAD   (c6573a UPSTREAM: wifi: ath11k: fix gtk offload status event locking)
 				if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+=======
+				if (test_bit(RTL8152_UNPLUG, &tp->flags))
+>>>>>>> BRANCH (f3efa0 Linux 5.15.138-rc2)
 					return;
 				if (ocp_read_word(tp, MCU_TYPE_PLA, PLA_BOOT_CTRL) &
 				    AUTOLOAD_DONE)
@@ -4155,8 +4175,13 @@ static int rtl_phy_patch_request(struct r8152 *tp, bool request, bool wait)
 	for (i = 0; wait && i < 5000; i++) {
 		u32 ocp_data;
 
+<<<<<<< HEAD   (c6573a UPSTREAM: wifi: ath11k: fix gtk offload status event locking)
 		if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
 			return -ENODEV;
+=======
+		if (test_bit(RTL8152_UNPLUG, &tp->flags))
+			break;
+>>>>>>> BRANCH (f3efa0 Linux 5.15.138-rc2)
 
 		usleep_range(1000, 2000);
 		ocp_data = ocp_reg_read(tp, OCP_PHY_PATCH_STAT);
@@ -9610,6 +9635,7 @@ static u8 __rtl_get_hw_ver(struct usb_device *udev)
 	if (!tmp)
 		return 0;
 
+<<<<<<< HEAD   (c6573a UPSTREAM: wifi: ath11k: fix gtk offload status event locking)
 	/* Retry up to 3 times in case there is a transitory error. We do this
 	 * since retrying a read of the version is always safe and this
 	 * function doesn't take advantage of r8152_control_msg().
@@ -9627,6 +9653,14 @@ static u8 __rtl_get_hw_ver(struct usb_device *udev)
 
 	if (i != 0 && ret > 0)
 		dev_warn(&udev->dev, "Needed %d retries to read version\n", i);
+=======
+	ret = usb_control_msg(udev, usb_rcvctrlpipe(udev, 0),
+			      RTL8152_REQ_GET_REGS, RTL8152_REQT_READ,
+			      PLA_TCR0, MCU_TYPE_PLA, tmp, sizeof(*tmp),
+			      USB_CTRL_GET_TIMEOUT);
+	if (ret > 0)
+		ocp_data = (__le32_to_cpu(*tmp) >> 16) & VERSION_MASK;
+>>>>>>> BRANCH (f3efa0 Linux 5.15.138-rc2)
 
 	kfree(tmp);
 

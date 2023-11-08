@@ -365,9 +365,15 @@ static const struct config_entry config_table[] = {
 				}
 			},
 			{
+<<<<<<< HEAD   (c6573a UPSTREAM: wifi: ath11k: fix gtk offload status event locking)
 				.ident = "UPX-TGL",
 				.matches = {
 					DMI_MATCH(DMI_SYS_VENDOR, "AAEON"),
+=======
+				.ident = "Google firmware",
+				.matches = {
+					DMI_MATCH(DMI_BIOS_VERSION, "Google"),
+>>>>>>> BRANCH (f3efa0 Linux 5.15.138-rc2)
 				}
 			},
 			{}

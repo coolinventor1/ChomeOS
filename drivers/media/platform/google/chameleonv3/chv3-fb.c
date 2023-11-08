@@ -68,6 +68,9 @@ struct chv3_dma_format chv3_dma_formats[] = {
 
 static void fb_set_dma_format(struct chv3_fb *fb, struct chv3_dma_format *dmaf)
 {
+	writel(1, fb->iobase + FB_RESET);
+	writel(1, fb->iobase + FB_IODATARATE);
+	writel(1, fb->iobase + FB_IOPIXELMODE);
 	writel(dmaf->id, fb->iobase + FB_DMAFORMAT);
 	/* we need to wait one frame for the width/height to update */
 	mdelay(50);

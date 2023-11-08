@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2e6de6_cae82688",
+        "filename": "include/uapi/linux/fuse.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-11-08T02:57:29Z",
+      "side": 1,
+      "message": "This opcodes is may be changed in future patch updating, setting to a reserved value will avoid potential opcode overlapping.",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 50
+      },
+      "revId": "abf44bf799ca27ef9cd4f4567b9af31087168bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

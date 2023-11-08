@@ -104,6 +104,24 @@
       "parentUuid": "1792fbc8_fb149dca",
       "revId": "ad3e9331b91bdc62c7146285700e9a9dcb103962",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8efa3fa_6bfc6e85",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4717,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-11-08T08:06:04Z",
+      "side": 1,
+      "message": "per offline discussion, put these in the arm is more safe regardless of whether it\u0027s possible to have BT_OPEN there or not. This issue exists before this patch and we just solved it in one patch.\n\nI also put BT_BOUND here as it exists in our branch at least from 4.19+\n\nhttps://source.corp.google.com/search?q\u003dBT_BOUND\u0026sq\u003d\u0026ss\u003dh%2Fchromium%2Fchromiumos%2Fcodesearch%2F%2B%2Frefs%2Fheads%2Fmain:src%2Fthird_party%2Fkernel%2Fv4.19%2F",
+      "parentUuid": "35d839ad_16e13af9",
+      "revId": "ad3e9331b91bdc62c7146285700e9a9dcb103962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

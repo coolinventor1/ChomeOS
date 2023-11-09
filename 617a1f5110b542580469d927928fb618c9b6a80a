@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db93836_8cb29961",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1254799
+      },
+      "writtenOn": "2023-11-09T08:29:12Z",
+      "side": 1,
+      "message": "I see a V2 of the patch : https://patchwork.linuxtv.org/project/linux-media/cover/20231023030640.16393-1-yunfei.dong@mediatek.com/\n\nWhat are the next steps here?",
+      "revId": "617a1f5110b542580469d927928fb618c9b6a80a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99e5514a_6a9770ad",

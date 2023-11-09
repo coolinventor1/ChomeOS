@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88207c9a_97fbe566",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2023-11-09T05:14:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure that\u0027s correct literally, I\u0027ll defer to Intel folks to comment on the commit message",
+      "range": {
+        "startLine": 9,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "7e9595a9d035ad5cf8e7249f49708df2388032df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e67424_1e5c1992",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2023-11-09T05:14:29Z",
+      "side": 1,
+      "message": "Emmanuel, can you Code-Review +1 the commit if that looks ok on your end?",
+      "revId": "7e9595a9d035ad5cf8e7249f49708df2388032df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

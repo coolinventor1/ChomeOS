@@ -74,6 +74,24 @@
       "message": "% emanuel\u0027s comments",
       "revId": "7e9595a9d035ad5cf8e7249f49708df2388032df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d6ffc07_7be464c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2023-11-09T05:58:37Z",
+      "side": 1,
+      "message": "I\u0027m okay with landing this as-is, but could we get some more info on how the value of `IWL_FW_DBG_CONFIG_TOKEN` was incorrect and what this new value changes?",
+      "parentUuid": "d225d454_8129fc64",
+      "revId": "7e9595a9d035ad5cf8e7249f49708df2388032df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

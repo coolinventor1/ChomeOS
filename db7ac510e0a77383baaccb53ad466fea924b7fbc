@@ -16,6 +16,24 @@
       "message": "Hi, thanks for porting the patches.\n\nAs I mentioned in the issue - please make sure you ported all the ES8326 patches to 6.1 kernel.",
       "revId": "db7ac510e0a77383baaccb53ad466fea924b7fbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97076237_7ce6b184",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2023-11-09T08:51:10Z",
+      "side": 1,
+      "message": "Thanks!Done.",
+      "parentUuid": "180a90a7_2efb2483",
+      "revId": "db7ac510e0a77383baaccb53ad466fea924b7fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

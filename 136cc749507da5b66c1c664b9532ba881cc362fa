@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "730efb32_b6a400e9",
+        "filename": "include/uapi/linux/fuse.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-11-09T00:44:44Z",
+      "side": 1,
+      "message": "rightmost doesn\u0027t quite sound right (as you are shifting left). Most significant bit might be better.",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 453,
+        "endChar": 76
+      },
+      "revId": "136cc749507da5b66c1c664b9532ba881cc362fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

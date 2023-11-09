@@ -22,6 +22,30 @@
       },
       "revId": "136cc749507da5b66c1c664b9532ba881cc362fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "815cd3ef_8e91c27c",
+        "filename": "include/uapi/linux/fuse.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-11-09T02:40:32Z",
+      "side": 1,
+      "message": "Thanks for reviewing, yes the `rightmost bits` is not correct, changed to most significant bti.",
+      "parentUuid": "730efb32_b6a400e9",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 453,
+        "endChar": 76
+      },
+      "revId": "136cc749507da5b66c1c664b9532ba881cc362fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

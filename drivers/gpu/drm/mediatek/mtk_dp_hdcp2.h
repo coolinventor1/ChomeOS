@@ -49,13 +49,14 @@ enum ENUM_HDCP2_MSG_LIST {
 	HDCP2_MSG_LC_INIT                         = 7,
 	HDCP2_MSG_LC_SEND_L_PRIME                 = 8,
 	HDCP2_MSG_SKE_SEND_EKS                    = 9,
-	HDCP2_MSG_REPAUTH_SEND_RECVID_LIST        = 10,
-	HDCP2_MSG_REPAUTH_VERIFY_RECVID_LIST      = 11,
-	HDCP2_MSG_REPAUTH_SEND_ACK                = 12,
-	HDCP2_MSG_REPAUTH_STREAM_MANAGE           = 13,
-	HDCP2_MSG_REPAUTH_STREAM_READY            = 14,
-	HDCP2_MSG_AUTH_FAIL	                  = 15,
-	HDCP2_MSG_AUTH_DONE	                  = 16,
+	HDCP2_MSG_STREAM_TYPE                     = 10,
+	HDCP2_MSG_REPAUTH_SEND_RECVID_LIST        = 11,
+	HDCP2_MSG_REPAUTH_VERIFY_RECVID_LIST      = 12,
+	HDCP2_MSG_REPAUTH_SEND_ACK                = 13,
+	HDCP2_MSG_REPAUTH_STREAM_MANAGE           = 14,
+	HDCP2_MSG_REPAUTH_STREAM_READY            = 15,
+	HDCP2_MSG_AUTH_FAIL	                  = 16,
+	HDCP2_MSG_AUTH_DONE	                  = 17,
 };
 
 enum ENUM_HDCP_ERR_CODE {

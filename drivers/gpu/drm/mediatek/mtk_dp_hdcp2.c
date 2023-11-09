@@ -417,6 +417,16 @@ static bool mdrv_dp_tx_hdcp2_write_msg(struct mtk_hdcp_info *hdcp_info, u8 cmd_I
 		DPTXHDCPMSG("HDCP2_MSG_SKE_SEND_EKS !\n");
 		break;
 
+	case HDCP2_MSG_STREAM_TYPE:
+		drm_dp_dpcd_write(hdcp_info->aux,
+				  DP_HDCP_2_2_REG_STREAM_TYPE_OFFSET,
+			hdcp_info->hdcp_content_type,
+			HDCP2_STREAM_TYPE_SIZE);
+
+		ret = true;
+		DPTXHDCPMSG("HDCP2_MSG_DP_STREAM_TYPE !\n");
+		break;
+
 	case HDCP2_MSG_REPAUTH_SEND_ACK:
 		drm_dp_dpcd_write(hdcp_info->aux, DP_HDCP_2_2_REG_V_OFFSET,
 				  hdcp_info->hdcp2_info.hdcp_tx.v_prime, HDCP2_VPRIME_SIZE);
@@ -732,8 +742,12 @@ int mdrv_dp_tx_hdcp2_fsm(struct mtk_hdcp_info *hdcp_info)
 				break;
 			}
 
+			if (!hdcp_info->hdcp2_info.repeater)
+				mdrv_dp_tx_hdcp2_write_msg(hdcp_info, HDCP2_MSG_STREAM_TYPE);
+
 			mdrv_dp_tx_hdcp2_set_state(hdcp_info, HDCP2_MS_A3F3,
 						   HDCP2_MSG_SKE_SEND_EKS);
+
 			pre_time = get_system_time();
 			break;
 
@@ -773,6 +787,7 @@ int mdrv_dp_tx_hdcp2_fsm(struct mtk_hdcp_info *hdcp_info)
 			hdcp_info->hdcp2_info.retry_count = 0;
 			mdrv_dp_tx_hdcp2_set_state(hdcp_info, HDCP2_MS_A5F5, HDCP2_MSG_ZERO);
 			mdrv_dp_tx_hdcp2_enable_auth(hdcp_info, true);
+			mtk_dp_update_protection_status(hdcp_info, true);
 			break;
 		}
 		break;

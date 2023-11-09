@@ -16,6 +16,24 @@
       "message": "Let\u0027s make this comment more concise as you explain in your Gerrit comment https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4988749/comment/9e2e6de6_cae82688/. That is, let\u0027s add \"why\" this is different from the upstream opcode.",
       "revId": "d40c77cb84321ac3c138ef2bc1cd77841b577d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff07196_643829a0",
+        "filename": "include/uapi/linux/fuse.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-11-09T07:40:00Z",
+      "side": 1,
+      "message": "Modified the comment to explain the reason the opcode code is different from kernel patch.",
+      "parentUuid": "a2651df7_a7cf6f15",
+      "revId": "d40c77cb84321ac3c138ef2bc1cd77841b577d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

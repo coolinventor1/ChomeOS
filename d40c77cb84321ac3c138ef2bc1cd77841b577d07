@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2651df7_a7cf6f15",
+        "filename": "include/uapi/linux/fuse.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2023-11-09T06:09:39Z",
+      "side": 1,
+      "message": "Let\u0027s make this comment more concise as you explain in your Gerrit comment https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4988749/comment/9e2e6de6_cae82688/. That is, let\u0027s add \"why\" this is different from the upstream opcode.",
+      "revId": "d40c77cb84321ac3c138ef2bc1cd77841b577d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

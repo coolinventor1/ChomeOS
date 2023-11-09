@@ -92,6 +92,24 @@
       "parentUuid": "d225d454_8129fc64",
       "revId": "7e9595a9d035ad5cf8e7249f49708df2388032df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a78de3_0977cd48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110572
+      },
+      "writtenOn": "2023-11-09T06:15:56Z",
+      "side": 1,
+      "message": "the 0x13 in byte 1 meant to the firmware that it has to enable debug lines for MULTICOM hardware inside the chip. Those debug lines are not needed. It also enabled a debug line towards the DBGI component which is also not needed.\nNot enabling those debug lines allow the chip to go to sleep.",
+      "parentUuid": "0d6ffc07_7be464c7",
+      "revId": "7e9595a9d035ad5cf8e7249f49708df2388032df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

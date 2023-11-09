@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9c5c1c_8d8d48a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2023-11-09T02:37:49Z",
+      "side": 1,
+      "message": "I am not sure who I should add from Intel to review this change",
+      "revId": "cf0a0ac0c2e2f18155606dc1b63444370c4fddd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

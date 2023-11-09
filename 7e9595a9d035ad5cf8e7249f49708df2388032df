@@ -39,6 +39,24 @@
       "message": "Emmanuel, can you Code-Review +1 the commit if that looks ok on your end?",
       "revId": "7e9595a9d035ad5cf8e7249f49708df2388032df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d225d454_8129fc64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110572
+      },
+      "writtenOn": "2023-11-09T05:17:39Z",
+      "side": 1,
+      "message": "commit message is not very accurate but the change itself is fine. you\u0027ll get our fix through core83.\n\nso +1 on the content of this patch",
+      "parentUuid": "54e67424_1e5c1992",
+      "revId": "7e9595a9d035ad5cf8e7249f49708df2388032df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

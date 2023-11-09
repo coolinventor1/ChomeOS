@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da1d5dc9_9e188984",
+        "filename": "include/uapi/linux/fuse.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-11-09T10:16:03Z",
+      "side": 1,
+      "message": "Can you add TODO comment to update the number once the patch set is merged into upstream?",
+      "revId": "c34a6051adda47d8628d39e41175d37639f1b37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

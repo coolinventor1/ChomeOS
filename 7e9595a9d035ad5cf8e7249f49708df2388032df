@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "72223605_fcc55651",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2023-11-09T19:36:37Z",
+      "side": 1,
+      "message": "I think it would be good to cherry-pick to the other kernels since other boards are also impacted according to http://issuetracker.google.com/308965282#comment15\n\nPlease fix the commit message of the other CLs",
+      "parentUuid": "f59a8619_747a719f",
+      "range": {
+        "startLine": 9,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "7e9595a9d035ad5cf8e7249f49708df2388032df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "54e67424_1e5c1992",

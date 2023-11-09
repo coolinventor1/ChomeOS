@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36b455a_65165568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 142
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-11-09T09:05:07Z",
+      "side": 1,
+      "message": "rebase ToT onto 17951db378 CHROMIUM: media: camx: Correctly define flex arrays",
+      "revId": "33e6118d2df44ea5ab86f8880fff6d6a361ccb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

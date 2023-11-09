@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4eaf023_45b77719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-11-09T05:04:32Z",
+      "side": 1,
+      "message": "That\u0027s a wrong advice\n\n```\nCHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\n#76: FILE: drivers/isp/isp-buffer.c:137:\n }\n+ALLOW_ERROR_INJECTION(isp_buffer_register, ERRNO);\n```",
+      "revId": "3018c42a445fba4b507480928833b000cfb44e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

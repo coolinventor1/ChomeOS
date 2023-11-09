@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59a8619_747a719f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2023-11-09T18:25:10Z",
+      "side": 1,
+      "message": "I modified the commit message to align with Emmanuel\u0027s explanation.\n\nShould we merge this change in all active kernels? I have already created cherry pick CLs.",
+      "parentUuid": "88207c9a_97fbe566",
+      "range": {
+        "startLine": 9,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "7e9595a9d035ad5cf8e7249f49708df2388032df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "54e67424_1e5c1992",

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e9ce3b_f51bc043",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-11-09T02:10:43Z",
+      "side": 0,
+      "message": "The new patch move the config to anx7625_disable_pd_protocol. How about in hpd_polling? Since this is originally set here. Do you need to config the window after anx7625_read_hpd_status_p0?",
+      "range": {
+        "startLine": 1442,
+        "startChar": 11,
+        "endLine": 1442,
+        "endChar": 37
+      },
+      "revId": "1f26bd56549dd2e04587dbd3d47cea790ff44a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

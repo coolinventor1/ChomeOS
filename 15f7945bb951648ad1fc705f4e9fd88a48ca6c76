@@ -46,6 +46,30 @@
       },
       "revId": "15f7945bb951648ad1fc705f4e9fd88a48ca6c76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d521c62f_3b15c633",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-11-09T02:03:21Z",
+      "side": 1,
+      "message": "should the configure be done before anx7625_reg_read(ctx, ctx-\u003ei2c.rx_p0_client, GPIO_CTRL_2) or after? Or it doesn\u0027t matter?",
+      "parentUuid": "3c0fd02a_3c906eb9",
+      "range": {
+        "startLine": 1363,
+        "startChar": 1,
+        "endLine": 1363,
+        "endChar": 25
+      },
+      "revId": "15f7945bb951648ad1fc705f4e9fd88a48ca6c76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

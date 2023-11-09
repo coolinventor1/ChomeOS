@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0219b59b_4e491021",
+        "filename": "include/uapi/linux/fuse.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-11-09T10:57:27Z",
+      "side": 1,
+      "message": "Can you add a TODO comment with a bug number to update the number once FUSE_PASSTHROUGH is upstreamed?",
+      "revId": "8704296689bcb0d1fa25d4df73affc68dfa71a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

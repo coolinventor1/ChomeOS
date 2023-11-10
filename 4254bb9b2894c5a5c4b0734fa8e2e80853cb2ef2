@@ -22,6 +22,30 @@
       },
       "revId": "4254bb9b2894c5a5c4b0734fa8e2e80853cb2ef2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5b8b38_eefbd85e",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-11-10T21:35:11Z",
+      "side": 1,
+      "message": "I think the answer to this is, probably. But using sector also does work, as that\u0027s how it\u0027s been. So I propose we not make a last minute change for something like that and instead I\u0027ll change it locally and play with it. If it does work then I\u0027ll change it in a follow up CL just for consistency.",
+      "parentUuid": "3ba452d3_593daf40",
+      "range": {
+        "startLine": 410,
+        "startChar": 4,
+        "endLine": 410,
+        "endChar": 10
+      },
+      "revId": "4254bb9b2894c5a5c4b0734fa8e2e80853cb2ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

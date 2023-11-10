@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ba452d3_593daf40",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-11-10T18:21:18Z",
+      "side": 1,
+      "message": "Should this be 0 since it\u0027s not an actual data submission?",
+      "range": {
+        "startLine": 410,
+        "startChar": 4,
+        "endLine": 410,
+        "endChar": 10
+      },
+      "revId": "4254bb9b2894c5a5c4b0734fa8e2e80853cb2ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

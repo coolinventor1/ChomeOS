@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6557f9c_57dafdca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-11-10T18:04:19Z",
+      "side": 1,
+      "message": "Fwiw, I\u0027ve been testing the combination of these two for the past several hours without issue.",
+      "parentUuid": "e41e3a0d_e135f9a7",
+      "revId": "535cdba122764ac44a5ec4d3275f5710aebf31e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81a35503_c1af65aa",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e4a907a_3e35cd41",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-11-10T18:04:19Z",
+      "side": 1,
+      "message": "It\u0027s null when you don\u0027t have any data, this is common of flushing operations or discard operations. In our case when we want to flush we pass null for the data so we can issue a REQ_PREFLUSH | REQ_FUA.",
+      "parentUuid": "81a35503_c1af65aa",
+      "range": {
+        "startLine": 352,
+        "startChar": 5,
+        "endLine": 352,
+        "endChar": 9
+      },
+      "revId": "535cdba122764ac44a5ec4d3275f5710aebf31e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "365fb98b_185014df",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-11-10T18:01:56Z",
       "side": 1,
       "message": "nit: committed",
+      "range": {
+        "startLine": 407,
+        "startChar": 51,
+        "endLine": 407,
+        "endChar": 59
+      },
+      "revId": "535cdba122764ac44a5ec4d3275f5710aebf31e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0719c46f_d550cbab",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-11-10T18:04:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "365fb98b_185014df",
       "range": {
         "startLine": 407,
         "startChar": 51,

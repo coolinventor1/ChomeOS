@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ae0ff4_2a65439e",
+        "filename": "drivers/nvmem/mtk-efuse.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-11-10T07:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32c8d016_dba9f9e8",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 26
+      },
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41c327f2_42717632",
@@ -120,6 +144,24 @@
       "writtenOn": "2023-11-03T09:28:46Z",
       "side": 1,
       "message": "tristate \"MediaTek SoC Information\" ?",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3540256_75474751",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 47
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-11-10T07:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41c327f2_42717632",
       "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -141,6 +183,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e7440e_c59d1a78",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 47
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-11-10T07:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caaaa175_da4b2256",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6add424b_b1f56ca8",
@@ -158,6 +218,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90efd62d_1a611824",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 47
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-11-10T07:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6add424b_b1f56ca8",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f05a01d4_31c35d77",
@@ -171,6 +249,24 @@
       "writtenOn": "2023-11-03T09:28:46Z",
       "side": 1,
       "message": "Let\u0027s tidy this up:\n\n```\n#define MTK_SOCINFO_ENTRY(_soc_name, _segment_name, _marketing_name,\t\\\n\t\t\t  _cell_data1, _cell_data2)\t\t\t\\\n{\t\t\t\t\t\t\t\t\t\\\n\t.soc_name \u003d _soc_name,\t\t\t\t\t\t\\\n\t.segment_name \u003d _segment_name,\t\t\t\t\t\\\n\t.marketing_name \u003d _marketing_name,\t\t\t\t\\\n\t.cell_data \u003d { _cell_data1, _cell_data2 }\t\t\t\\\n}\n```\n\notherwise\n\n```\n#define MTK_SOCINFO_ENTRY(_socname, _segname, _mktname, _cdata1, _cdata2)\t\\\n{\t\t\t\t\t\t\t\t\t\t\\\n\t.soc_name \u003d _socname,\t\t\t\t\t\t\t\\\n\t.segment_name \u003d _segname,\t\t\t\t\t\t\\\n\t.marketing_name \u003d _mktname,\t\t\t\t\t\t\\\n\t.cell_data \u003d { _cdata1, _cdata2 }\t\t\t\t\t\\\n}\n```\n\nUse the one you like best. Keep in mind that the second one goes to 82 columns, that was intentional as that\u0027s fine (up to 100 columns).\n\nP.S.: gerrit comments are apparently converting my tabulations to spaces .. use tabulations!! 😄",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc33587_6856e691",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-11-10T07:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f05a01d4_31c35d77",
       "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -239,6 +335,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb00a06c_ea492c1d",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-11-10T07:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "928c72ed_cf8def16",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23f17fe6_31e36564",
@@ -286,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12dcf107_b072bc80",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-11-10T07:10:36Z",
+      "side": 1,
+      "message": "As discussed, mtk has internal applications that uses nvmem, naming changes may cause errors to those apps.",
+      "parentUuid": "2e74ca60_d3ddc945",
+      "range": {
+        "startLine": 88,
+        "startChar": 38,
+        "endLine": 88,
+        "endChar": 44
+      },
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff104e20_4f611560",
@@ -299,6 +437,24 @@
       "writtenOn": "2023-11-03T09:28:46Z",
       "side": 1,
       "message": "pr_warn()?! No!\n\nEither you do `ret \u003d nvmem_device_read(...); if (ret) dev_err(...);` or you simply don\u0027t print anything.",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62555a23_0886c86d",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-11-10T07:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff104e20_4f611560",
       "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -320,6 +476,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8842ab_139b85c7",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-11-10T07:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d64b0bf_bde11409",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "533f50b9_f5b88786",
@@ -333,6 +507,24 @@
       "writtenOn": "2023-11-03T09:28:46Z",
       "side": 1,
       "message": "The remove function doesn\u0027t return any error and there\u0027s a new .remove_new() callback that\u0027s made exactly for this upstream.\n\n```\nstatic void mtk_socinfo_remove(struct platform_device *pdev)\n{\n\tstruct mtk_socinfo *mtk_socinfop \u003d platform_get_drvdata(pdev);\n\n\tsoc_device_unregister(mtk_socinfop-\u003esoc_dev);\n}\n```\n\n`.remove_new \u003d mtk_socinfo_remove,`",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8179fe9f_c823f473",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-11-10T07:10:36Z",
+      "side": 1,
+      "message": "remove_new seems like a pretty recent addition to the kernel, does using this cause any backward compatibility issue?",
+      "parentUuid": "533f50b9_f5b88786",
       "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -371,6 +563,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55b198f_5f9ef4d9",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-11-10T07:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52175a38_efa82c91",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e9d4c50_e646fee6",
@@ -384,6 +594,24 @@
       "writtenOn": "2023-11-03T09:28:46Z",
       "side": 1,
       "message": "\"MediaTek socinfo driver\"",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb19b877_ff2a20ac",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-11-10T07:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e9d4c50_e646fee6",
       "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

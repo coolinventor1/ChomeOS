@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b27be56_f8a496a8",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-11-10T16:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d107cde_e09f6935",
+      "range": {
+        "startLine": 300,
+        "startChar": 12,
+        "endLine": 300,
+        "endChar": 17
+      },
+      "revId": "6984c518b63c7ce09b1fed97e3fa18d29be501f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42c4d3a2_9c3ace38",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6748259a_0257af88",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-11-10T16:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42c4d3a2_9c3ace38",
+      "range": {
+        "startLine": 301,
+        "startChar": 1,
+        "endLine": 301,
+        "endChar": 19
+      },
+      "revId": "6984c518b63c7ce09b1fed97e3fa18d29be501f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "822ff70c_c7f6a2b0",
@@ -77,6 +125,24 @@
       "writtenOn": "2023-11-10T15:51:24Z",
       "side": 1,
       "message": "drop extra blank line",
+      "revId": "6984c518b63c7ce09b1fed97e3fa18d29be501f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b27f168_52cdde4a",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-11-10T16:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "822ff70c_c7f6a2b0",
       "revId": "6984c518b63c7ce09b1fed97e3fa18d29be501f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -22,6 +22,30 @@
       },
       "revId": "1948902f23af28ae8a04308fafc27e6c51745033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5735fa9_aea7d3ea",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-11-10T16:02:18Z",
+      "side": 1,
+      "message": "These are just the standard directional values defined in kernel.h: http://cs/h/chromium/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/include/linux/kernel.h?l\u003d39-40",
+      "parentUuid": "691ff856_ca8a31a8",
+      "range": {
+        "startLine": 386,
+        "startChar": 1,
+        "endLine": 386,
+        "endChar": 49
+      },
+      "revId": "1948902f23af28ae8a04308fafc27e6c51745033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

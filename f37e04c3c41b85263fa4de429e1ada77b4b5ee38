@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea1eeb2_080cc484",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-10T18:02:24Z",
+      "side": 1,
+      "message": "between USB device reset thread and napi_enable() (not) getting called.",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "f37e04c3c41b85263fa4de429e1ada77b4b5ee38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9c54df6_5aabdb77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-10T18:02:24Z",
+      "side": 1,
+      "message": "rtl8152_open() exits before calling napi_enable() due to any reason (including usb_submit_urb() returning an error).",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "f37e04c3c41b85263fa4de429e1ada77b4b5ee38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0762b5a6_070855a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-10T18:02:24Z",
+      "side": 1,
+      "message": "Since the USB reset is perform in a separate thread asynchronously, it can run at anytime USB device lock is not held - even before rtl8152_open() has exited.",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "f37e04c3c41b85263fa4de429e1ada77b4b5ee38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f1a21e7_1a0e0848",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-10T18:02:24Z",
+      "side": 1,
+      "message": "rtl8152_pre_reset() will then hang in napi_disable() because napi_enable() was never called.",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "revId": "f37e04c3c41b85263fa4de429e1ada77b4b5ee38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "314f6e8d_d01232f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-10T18:02:24Z",
+      "side": 1,
+      "message": "Calling usb_lock_device() from rtl8152_open() is unfortunately not feasible. It would have been more elegant since USB core will lock the device for the duration of reset.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 37
+      },
+      "revId": "f37e04c3c41b85263fa4de429e1ada77b4b5ee38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad73d0b4_d5dc2a5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-10T18:02:24Z",
+      "side": 1,
+      "message": "Reviewed-by: Grant Grundler \u003cgrundler@chromium.org\u003e",
+      "revId": "f37e04c3c41b85263fa4de429e1ada77b4b5ee38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90fab805_2bd73336",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-10T18:02:24Z",
+      "side": 1,
+      "message": "just suggestions for the commit message.\n\nI still thinking this same race exists for any code between calls to napi_disable() and napi_enable(). This makes me wonder if napi_enable/disabled functions need to implement a mutex that can tolerate nesting. I loath to suggest this since that sort fix is non-trivial to get right - a Net maintainer (e.g. Eric Dumazet) would have to agree to fix it.",
+      "revId": "f37e04c3c41b85263fa4de429e1ada77b4b5ee38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

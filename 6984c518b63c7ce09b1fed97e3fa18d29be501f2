@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "777f4b5f_9c03ac32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-11-10T15:51:24Z",
+      "side": 1,
+      "message": "I\u0027m not really well-versed with block code, but overall this looks good to me, and so far testing hasn\u0027t resulted in any errors. A few nits inline.",
+      "revId": "6984c518b63c7ce09b1fed97e3fa18d29be501f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d107cde_e09f6935",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-11-10T15:51:24Z",
+      "side": 1,
+      "message": "Rename to `status` as in `struct bio`?",
+      "range": {
+        "startLine": 300,
+        "startChar": 12,
+        "endLine": 300,
+        "endChar": 17
+      },
+      "revId": "6984c518b63c7ce09b1fed97e3fa18d29be501f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c4d3a2_9c3ace38",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-11-10T15:51:24Z",
+      "side": 1,
+      "message": "nit: conceptually this isn\u0027t part of the batch, consider passing it as a parameter and incrementing it in the caller.",
+      "range": {
+        "startLine": 301,
+        "startChar": 1,
+        "endLine": 301,
+        "endChar": 19
+      },
+      "revId": "6984c518b63c7ce09b1fed97e3fa18d29be501f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "822ff70c_c7f6a2b0",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-11-10T15:51:24Z",
+      "side": 1,
+      "message": "drop extra blank line",
+      "revId": "6984c518b63c7ce09b1fed97e3fa18d29be501f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

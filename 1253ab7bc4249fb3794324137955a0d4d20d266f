@@ -409,6 +409,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0184a39_caccb33b",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-11-10T00:45:20Z",
+      "side": 1,
+      "message": "Do you think it would be better to place the CID here? \u003d\u003e ../include/uapi/linux/v4l2-controls.h\"",
+      "parentUuid": "a5422839_50e7e611",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 64
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60558175_8fd6b571",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
         "patchSetId": 8

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b925638f_541ca6b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-11-11T02:17:53Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8764768263348908961) is being automatically retried for the following reasons:\n- Some child builders are now retryable:cros_test_platform\n- Some tests are now retryable:hatch-cq.hw.cq-medium, jacuzzi-cq.hw.cq-medium, volteer-cq.hw.cq-medium, zork-cq.hw.cq-medium\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "4254bb9b2894c5a5c4b0734fa8e2e80853cb2ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ba452d3_593daf40",

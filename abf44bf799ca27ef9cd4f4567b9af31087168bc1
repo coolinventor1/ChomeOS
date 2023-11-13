@@ -22,6 +22,30 @@
       },
       "revId": "abf44bf799ca27ef9cd4f4567b9af31087168bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e33e89_b892501c",
+        "filename": "include/uapi/linux/fuse.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-11-13T08:54:14Z",
+      "side": 1,
+      "message": "Added comments",
+      "parentUuid": "9e2e6de6_cae82688",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 50
+      },
+      "revId": "abf44bf799ca27ef9cd4f4567b9af31087168bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

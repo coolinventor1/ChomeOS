@@ -16,6 +16,24 @@
       "message": "Can you add TODO comment to update the number once the patch set is merged into upstream?",
       "revId": "c34a6051adda47d8628d39e41175d37639f1b37e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca5745ef_3197e6a6",
+        "filename": "include/uapi/linux/fuse.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-11-13T08:54:14Z",
+      "side": 1,
+      "message": "Yes, added.",
+      "parentUuid": "da1d5dc9_9e188984",
+      "revId": "c34a6051adda47d8628d39e41175d37639f1b37e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

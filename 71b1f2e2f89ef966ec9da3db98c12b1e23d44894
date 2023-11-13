@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e35fb59_076861f1",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 79
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-13T06:16:31Z",
+      "side": 1,
+      "message": "Is there any reason that this has to come before `mtk_aie_dev_v4l2_init()`?",
+      "revId": "71b1f2e2f89ef966ec9da3db98c12b1e23d44894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

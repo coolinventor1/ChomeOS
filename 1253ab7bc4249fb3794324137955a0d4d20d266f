@@ -481,6 +481,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb0fd4c6_dfd586dd",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-13T00:30:58Z",
+      "side": 1,
+      "message": "I would consider everything in uapi header files to be strictly something needed by user-space implementation.\n\nAdditionally, you may be already aware of this, but just in case: you can refer to what the test-drivers do for a starting point. They live under `drivers/media/test-drivers`. And for custom controls, they also define them in their C files (and no where else).\n```\ndrivers/media/test-drivers/vim2m.c\n147:#define V4L2_CID_TRANS_TIME_MSEC    (V4L2_CID_USER_BASE + 0x1000)\n148:#define V4L2_CID_TRANS_NUM_BUFS             (V4L2_CID_USER_BASE + 0x1001)\n\ndrivers/media/test-drivers/vivid/vivid-ctrls.c\n23:#define VIVID_CID_CUSTOM_BASE                (V4L2_CID_USER_BASE | 0xf000)\n```",
+      "parentUuid": "a2c89f66_12ce1952",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 64
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60558175_8fd6b571",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
         "patchSetId": 8

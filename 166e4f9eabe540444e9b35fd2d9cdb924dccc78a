@@ -16,6 +16,24 @@
       "message": "This patch was reverted here: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4997576/1?usp\u003drelated-change\n\nWhy was it reverted if we were going to add it again?",
       "revId": "166e4f9eabe540444e9b35fd2d9cdb924dccc78a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19cfebe_0a8f9701",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534804
+      },
+      "writtenOn": "2023-11-13T05:55:28Z",
+      "side": 1,
+      "message": "@pmalani@chromium.org\n\nI had to revert the change because I encountered conflicts when trying to apply the upstream commit titled \"thunderbolt: Add support for DisplayPort bandwidth allocation mode (commit: 6ce3563520be90a155706bafc186fc264a13850e).\" After successfully resolving these conflicts, the same patch was re-apply.",
+      "parentUuid": "25a13270_6ed369aa",
+      "revId": "166e4f9eabe540444e9b35fd2d9cdb924dccc78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

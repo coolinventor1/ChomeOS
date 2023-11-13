@@ -505,6 +505,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f219667_d45901b0",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-13T02:29:30Z",
+      "side": 1,
+      "message": "Hmm, further reading into the code, I\u0027m more confused. I spoke too soon, I guess.\n\nAt the moment, the right question is: why are they v4l2 controls?",
+      "parentUuid": "fb0fd4c6_dfd586dd",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 64
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60558175_8fd6b571",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
         "patchSetId": 8

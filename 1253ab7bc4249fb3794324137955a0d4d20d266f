@@ -529,6 +529,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a692bb86_346becbb",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-11-14T06:16:55Z",
+      "side": 1,
+      "message": "Original design is used for AIE driver code in user mode.\nThen it can check if it is MTK AIE FD device from CID.\nBut I think it\u0027s not a good method. Because any deivce can change CID to same number easily, I change method to check AIE driver name instead of CID .\n\nSo in this case , is it necessary put into uapi header ?",
+      "parentUuid": "0f219667_d45901b0",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 64
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60558175_8fd6b571",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
         "patchSetId": 8

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2588ec_6a801687",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2023-11-14T22:54:08Z",
+      "side": 1,
+      "message": "nit: might want to wrap this across multiple TEST lines so it\u0027s not so long.",
+      "revId": "fe68c1d50247d42f0e535d1c04c2e95b65be2d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a928d3f_5f24708f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2023-11-14T22:54:08Z",
+      "side": 1,
+      "message": "I think the bot wants this without the `\u003c` and `\u003e`",
+      "revId": "fe68c1d50247d42f0e535d1c04c2e95b65be2d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

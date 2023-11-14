@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67fc3d0a_ca0cf22e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2023-11-14T22:46:20Z",
+      "side": 1,
+      "message": "Just for ease of future testing, could you say the details of the test? Show the exact commands you ran on the DUT",
+      "revId": "b740ed088a75cd60c055d4460a1dbd13125bc4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "parentUuid": "46121256_5bb2871b",
       "revId": "5c0232043e41bcbb9194a374274569ee9536c3e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798a5ace_6e0a54c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526152
+      },
+      "writtenOn": "2023-11-14T06:10:26Z",
+      "side": 1,
+      "message": "For similar reasons, there are differences in the directory structure in the first version. It will be more convenient to use backport directly and keep 5.10 and upstream consistent.",
+      "parentUuid": "083ec3fd_95bfc5b0",
+      "revId": "5c0232043e41bcbb9194a374274569ee9536c3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

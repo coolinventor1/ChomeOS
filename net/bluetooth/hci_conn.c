@@ -446,6 +446,15 @@ static bool hci_enhanced_setup_sync_conn(struct hci_conn *conn, __u16 handle)
 	cp.pkt_type = __cpu_to_le16(param->pkt_type);
 	cp.max_latency = __cpu_to_le16(param->max_latency);
 
+	/* CHROMOIUM ONLY: Special quirk for pixel buds pro OUI=24:29:34
+	 * TODO(b/): Remove this quirk once the bug is solved.
+	 */
+	if (conn->dst.b[5] == 0x24 && conn->dst.b[4] == 0x29 && conn->dst.b[3] == 0x34 &&
+	    cp.retrans_effort == 0x02) {
+		cp.retrans_effort = 0x01;
+		bt_dev_info(hdev, "Pixel buds pro detected. Set retrans effort to 'Don't care'.");
+	}
+
 	if (hci_send_cmd(hdev, HCI_OP_ENHANCED_SETUP_SYNC_CONN, sizeof(cp), &cp) < 0)
 		return false;
 

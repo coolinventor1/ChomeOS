@@ -577,6 +577,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68297576_cf189d11",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-11-14T10:17:52Z",
+      "side": 1,
+      "message": "Both of them ( FD_VER and ATTR_VER ) are unused any more . so would you like me to remove it ?",
+      "parentUuid": "3c8b5bdd_b0948645",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 64
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60558175_8fd6b571",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
         "patchSetId": 8

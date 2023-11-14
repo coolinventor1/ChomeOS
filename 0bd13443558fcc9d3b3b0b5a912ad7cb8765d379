@@ -33,6 +33,23 @@
       "message": "Also CP to 6.1?",
       "revId": "0bd13443558fcc9d3b3b0b5a912ad7cb8765d379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a615fd12_1bb245b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528220
+      },
+      "writtenOn": "2023-11-14T22:35:57Z",
+      "side": 1,
+      "message": "After checking the source code with Brian, I realized that we actually use the config for ZRAM aged writeback and also for future feature recompression. Please do not remove the flag for now.",
+      "revId": "0bd13443558fcc9d3b3b0b5a912ad7cb8765d379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

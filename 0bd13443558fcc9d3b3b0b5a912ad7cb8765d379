@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f1f67e4_f658464b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528220
+      },
+      "writtenOn": "2023-11-14T22:15:47Z",
+      "side": 1,
+      "message": "cc Brian and Sergey.\n\nAs the developer of zram on CrOS, I actually use the feature for debugging. I\u0027m not sure if we currently collect data from end users, or if we have plans to do so in the future. To me, it\u0027s acceptable to disable the feature.",
+      "revId": "0bd13443558fcc9d3b3b0b5a912ad7cb8765d379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

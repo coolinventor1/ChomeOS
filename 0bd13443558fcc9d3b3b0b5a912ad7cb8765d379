@@ -50,6 +50,24 @@
       "message": "After checking the source code with Brian, I realized that we actually use the config for ZRAM aged writeback and also for future feature recompression. Please do not remove the flag for now.",
       "revId": "0bd13443558fcc9d3b3b0b5a912ad7cb8765d379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deaefb4b_c34a3cf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530042
+      },
+      "writtenOn": "2023-11-14T23:17:23Z",
+      "side": 1,
+      "message": "Got it. So as I understand now, it\u0027s not just a debugging feature.\n\nIts description in Kconfig is a bit misleading in this regard. What about updating this description (yeah it refers to Documentation/admin-guide/blockdev/zram.rst where it is explained in detail, but the short explanation in Kconfig still only says that \"admin can track\") and removing its dependency on DEBUG_FS?",
+      "parentUuid": "a615fd12_1bb245b9",
+      "revId": "0bd13443558fcc9d3b3b0b5a912ad7cb8765d379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

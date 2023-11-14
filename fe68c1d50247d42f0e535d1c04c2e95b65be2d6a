@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a6a3985_8d75b40d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1549142
+      },
+      "writtenOn": "2023-11-14T23:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2588ec_6a801687",
+      "revId": "fe68c1d50247d42f0e535d1c04c2e95b65be2d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a928d3f_5f24708f",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-14T22:54:08Z",
       "side": 1,
       "message": "I think the bot wants this without the `\u003c` and `\u003e`",
+      "revId": "fe68c1d50247d42f0e535d1c04c2e95b65be2d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07e7d71_9093c1d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549142
+      },
+      "writtenOn": "2023-11-14T23:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a928d3f_5f24708f",
       "revId": "fe68c1d50247d42f0e535d1c04c2e95b65be2d6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

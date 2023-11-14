@@ -625,6 +625,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c87bb965_4a4c2d26",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-11-14T12:15:30Z",
+      "side": 1,
+      "message": "Corrections are done in the latest version",
+      "parentUuid": "b6f4ae09_8ec8cceb",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 64
+      },
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60558175_8fd6b571",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
         "patchSetId": 8

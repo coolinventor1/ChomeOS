@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20874e42_6aa4a947",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 143
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-11-15T11:47:18Z",
+      "side": 1,
+      "message": "- revert-rebase ToT onto 2070da925c UPSTREAM: wifi: cfg80211: fix assoc response warning on failed links  (same as ToT#140 - there are reportedly ARCVM regression with GB6 after rebase in #142)\n\n- Based on ToT#141, reorder and group CLs in ToT, and fix changelog individually. No actual code change, pure reorder. This is a preliminary work before DTS cleanup and landing\n\n- Drop CL:4521885 as the official fix landed in ToT",
+      "revId": "362da3027a1a0057d53473ef50ee4429c781b4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

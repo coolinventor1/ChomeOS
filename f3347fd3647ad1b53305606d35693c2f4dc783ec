@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "646d345e_8e4d038e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-11-15T03:47:28Z",
+      "side": 1,
+      "message": "I want these braces there...\n\n```\nStep #8 - \"checkpatch\": WARNING:BRACES: braces {} are not necessary for single statement blocks\nStep #8 - \"checkpatch\": #107: FILE: drivers/isp/isp-pipeline.c:964:\nStep #8 - \"checkpatch\": +\twhile (atomic_read(\u0026pipeline-\u003enum_in_flight)) {\nStep #8 - \"checkpatch\": +\t\tschedule_timeout(HZ / 10);\nStep #8 - \"checkpatch\": +\t}\n```",
+      "revId": "f3347fd3647ad1b53305606d35693c2f4dc783ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

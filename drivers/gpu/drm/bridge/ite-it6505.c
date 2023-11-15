@@ -3018,12 +3018,39 @@ it6505_bridge_mode_valid(struct drm_bridge *bridge,
 	return MODE_OK;
 }
 
+static int it6505_bridge_atomic_check(struct drm_bridge *bridge,
+				      struct drm_bridge_state *bridge_state,
+				      struct drm_crtc_state *crtc_state,
+				      struct drm_connector_state *conn_state)
+{
+	struct it6505 *it6505 = bridge_to_it6505(bridge);
+	struct device *dev = &it6505->client->dev;
+	const struct drm_lane_cfg *out_lanes;
+	u8 num_lanes;
+	int i;
+
+	dev_dbg(dev, "drm bridge atomic check\n");
+
+	out_lanes = drm_bridge_next_bridge_lane_cfg(bridge, crtc_state->state, &num_lanes);
+	dev_dbg(dev, "num_lanes=%d\n", num_lanes);
+
+	bridge_state->output_bus_cfg.num_lanes = num_lanes;
+	bridge_state->output_bus_cfg.lanes = kcalloc(num_lanes, sizeof(*out_lanes), GFP_KERNEL);
+	for (i = 0; i < num_lanes; i++) {
+		dev_dbg(dev, "lanes[%d] = %d\n", i, out_lanes[i].physical);
+		bridge_state->output_bus_cfg.lanes[i].physical = out_lanes[i].physical;
+	}
+
+	return 0;
+}
+
 static void it6505_bridge_atomic_enable(struct drm_bridge *bridge,
 					struct drm_bridge_state *old_state)
 {
 	struct it6505 *it6505 = bridge_to_it6505(bridge);
 	struct device *dev = &it6505->client->dev;
 	struct drm_atomic_state *state = old_state->base.state;
+	const struct drm_bridge_state *bridge_state;
 	struct hdmi_avi_infoframe frame;
 	struct drm_crtc_state *crtc_state;
 	struct drm_connector_state *conn_state;
@@ -3053,6 +3080,13 @@ static void it6505_bridge_atomic_enable(struct drm_bridge *bridge,
 
 	if (WARN_ON(!mode))
 		return;
+
+	bridge_state = drm_atomic_get_new_bridge_state(state, bridge);
+	if (bridge_state->output_bus_cfg.num_lanes > 0)
+		it6505->lane_swap = bridge_state->output_bus_cfg.lanes[0].physical == 0;
+
+	it6505_lane_termination_on(it6505);
+	it6505_lane_power_on(it6505);
 
 	ret = drm_hdmi_avi_infoframe_from_display_mode(&frame,
 						       connector,
@@ -3186,6 +3220,7 @@ static const struct drm_bridge_funcs it6505_bridge_funcs = {
 	.attach = it6505_bridge_attach,
 	.detach = it6505_bridge_detach,
 	.mode_valid = it6505_bridge_mode_valid,
+	.atomic_check = it6505_bridge_atomic_check,
 	.atomic_enable = it6505_bridge_atomic_enable,
 	.atomic_disable = it6505_bridge_atomic_disable,
 	.atomic_pre_enable = it6505_bridge_atomic_pre_enable,

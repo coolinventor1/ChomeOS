@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e708f99_3ad69ac2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2023-11-15T20:54:41Z",
+      "side": 1,
+      "message": "This is the cherry-pick of the cherry/kukui \"drop MDP\" commit for kernel version 5.4 (asurada). Please take a look when you get a chance! Thanks.",
+      "revId": "d97fc7734c79b02c16f74c70b791d3f0c484dc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

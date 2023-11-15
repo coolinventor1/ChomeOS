@@ -68,6 +68,24 @@
       "parentUuid": "a615fd12_1bb245b9",
       "revId": "0bd13443558fcc9d3b3b0b5a912ad7cb8765d379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef49301f_ca2bc3b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-11-15T01:26:02Z",
+      "side": 1,
+      "message": "Yeah, we probably need to change Kconfig, as the memory-tracking is far beyond the debugging feature now. Let me take a look.\n\nWe can abandon this patch in the meantime, perhaps.",
+      "parentUuid": "deaefb4b_c34a3cf5",
+      "revId": "0bd13443558fcc9d3b3b0b5a912ad7cb8765d379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

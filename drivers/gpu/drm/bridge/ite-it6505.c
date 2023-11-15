@@ -460,6 +460,8 @@ struct it6505 {
 	bool enable_drv_hold;
 
 	struct edid *cached_edid;
+
+	bool hpd_enabled;
 };
 
 struct it6505_step_train_para {
@@ -2382,8 +2384,8 @@ static void it6505_irq_hpd(struct it6505 *it6505)
 		it6505_link_reset_step_train(it6505);
 	}
 
-	if (it6505->bridge.dev)
-		drm_helper_hpd_irq_event(it6505->bridge.dev);
+	if (it6505->hpd_enabled)
+		drm_bridge_hpd_notify(&it6505->bridge, drm_bridge_detect(&it6505->bridge));
 }
 
 static void it6505_irq_hpd_irq(struct it6505 *it6505)
@@ -2669,10 +2671,6 @@ static enum drm_connector_status it6505_detect(struct it6505 *it6505)
 	}
 
 unlock:
-	if (it6505->connector_status != status) {
-		it6505->connector_status = status;
-		it6505_plugged_status_to_codec(it6505);
-	}
 
 	mutex_unlock(&it6505->mode_lock);
 
@@ -3115,6 +3113,45 @@ static struct edid *it6505_bridge_get_edid(struct drm_bridge *bridge,
 	return drm_edid_duplicate(it6505->cached_edid);
 }
 
+static void it6505_bridge_hpd_notify(struct drm_bridge *bridge,
+				      enum drm_connector_status status)
+{
+	struct it6505 *it6505 = bridge_to_it6505(bridge);
+	struct device *dev = &it6505->client->dev;
+
+	mutex_lock(&it6505->mode_lock);
+
+	if (it6505->connector_status == status)
+		goto unlock;
+
+	dev_dbg(dev, "drm bridge hpd notify: status=%s\n",
+		status == connector_status_connected ? "connected" : "disconnected");
+
+	it6505->connector_status = status;
+	it6505_plugged_status_to_codec(it6505);
+	if (status == connector_status_connected)
+		pm_runtime_get_sync(dev);
+	else
+		pm_runtime_put_sync(dev);
+
+unlock:
+	mutex_unlock(&it6505->mode_lock);
+}
+
+static void it6505_bridge_hpd_enable(struct drm_bridge *bridge)
+{
+	struct it6505 *it6505 = bridge_to_it6505(bridge);
+
+	it6505->hpd_enabled = true;
+}
+
+static void it6505_bridge_hpd_disable(struct drm_bridge *bridge)
+{
+	struct it6505 *it6505 = bridge_to_it6505(bridge);
+
+	it6505->hpd_enabled = false;
+}
+
 static const struct drm_bridge_funcs it6505_bridge_funcs = {
 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
 	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
@@ -3126,6 +3163,9 @@ static const struct drm_bridge_funcs it6505_bridge_funcs = {
 	.atomic_disable = it6505_bridge_atomic_disable,
 	.atomic_pre_enable = it6505_bridge_atomic_pre_enable,
 	.atomic_post_disable = it6505_bridge_atomic_post_disable,
+	.hpd_notify = it6505_bridge_hpd_notify,
+	.hpd_enable = it6505_bridge_hpd_enable,
+	.hpd_disable = it6505_bridge_hpd_disable,
 	.detect = it6505_bridge_detect,
 	.get_edid = it6505_bridge_get_edid,
 };

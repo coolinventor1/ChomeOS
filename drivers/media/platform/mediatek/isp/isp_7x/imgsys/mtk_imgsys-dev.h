@@ -110,6 +110,9 @@ struct mtk_imgsys_dma_buf_iova_get_info {
 	struct sg_table *sgt;
 	struct list_head list_entry;
 	struct hlist_node hnode;
+#if defined(IMGSYS_SCP_SUPPORT)
+	phys_addr_t phyaddr;
+#endif
 };
 // } desc added
 

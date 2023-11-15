@@ -1760,6 +1760,7 @@ static int mtkdip_ioc_add_iova(struct v4l2_subdev *subdev, void *arg)
 #if defined(IMGSYS_SCP_SUPPORT)
 		fd_info.fds_phys_addr[i] =
 			iommu_iova_to_phys(iommu_get_domain_for_dev(pipe->imgsys_dev->dev), dma_addr);
+		fd_iova->phyaddr = fd_info.fds_phys_addr[i];
 #endif
 
 		fd_iova = vzalloc(sizeof(*fd_iova));

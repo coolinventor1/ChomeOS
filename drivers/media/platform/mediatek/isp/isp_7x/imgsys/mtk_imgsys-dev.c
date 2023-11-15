@@ -767,6 +767,10 @@ static void mtk_imgsys_desc_fill_dmabuf(struct mtk_imgsys_pipe *pipe,
 	unsigned int i = 0, j = 0;
 	struct dma_buf *dbuf;
 	struct v4l2_ext_plane *plane;
+#if defined(IMGSYS_SCP_SUPPORT)
+	struct mtk_imgsys_dma_buf_iova_get_info *iova_info;
+	phys_addr_t phy_addr;
+#endif
 
 	for (i = 0; i < FRAME_BUF_MAX; i++) {
 		for (j = 0; j < IMGBUF_MAX_PLANES; j++) {
@@ -775,6 +779,21 @@ static void mtk_imgsys_desc_fill_dmabuf(struct mtk_imgsys_pipe *pipe,
 				continue;
 			/* get dma_buf first */
 			dbuf = dma_buf_get(plane->m.dma_buf.fd);
+
+#if defined(IMGSYS_SCP_SUPPORT)
+			spin_lock(&pipe->iova_cache.lock);
+			hash_for_each_possible(pipe->iova_cache.hlists, iova_info, hnode, plane->m.dma_buf.fd) {
+				if ((plane->m.dma_buf.fd == iova_info->ionfd) &&
+						(dbuf == iova_info->dma_buf)) {
+					phy_addr = iova_info->phyaddr;
+					break;
+				}
+			}
+			spin_unlock(&pipe->iova_cache.lock);
+
+			pr_err("fd: %d, phyaddr: %llx", plane->m.dma_buf.fd, phy_addr);
+#endif
+
 			if (IS_ERR(dbuf)) {
 				plane->reserved[0] = 0;
 				plane->reserved[1] = 0;

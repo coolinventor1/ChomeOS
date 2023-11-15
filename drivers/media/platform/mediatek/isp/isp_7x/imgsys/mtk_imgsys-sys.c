@@ -1392,9 +1392,6 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 	void *gce_virt = NULL;
 	struct reqfd_cbinfo_t *cb_info = NULL;
 	int total_framenum = 0;
-	uint64_t *p;
-
-	pr_err("%s: +\n", __func__);
 
 	if (!data) {
 		WARN_ONCE(!data, "%s: failed due to NULL data\n", __func__);
@@ -1431,19 +1428,6 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 
 	swfrm_info->req_sbuf_goft = swbuf_data->offset;
 	swfrm_info->req_sbuf_kva = gce_virt + (swbuf_data->offset);
-
-	p = (uint64_t *)gce_virt;
-	for (int i = 0; i < 144; i++) {
-		if (p[i*32   ]||p[i*32+1 ]||p[i*32+2 ]||p[i*32+3 ]||p[i*32+4 ]||p[i*32+5 ]||p[i*32+6 ]||p[i*32+7 ]||
-			p[i*32+8 ]||p[i*32+9 ]||p[i*32+10]||p[i*32+11]||p[i*32+12]||p[i*32+13]||p[i*32+14]||p[i*32+15]||
-			p[i*32+16]||p[i*32+17]||p[i*32+18]||p[i*32+19]||p[i*32+20]||p[i*32+21]||p[i*32+22]||p[i*32+23]||
-			p[i*32+24]||p[i*32+25]||p[i*32+26]||p[i*32+27]||p[i*32+28]||p[i*32+29]||p[i*32+30]||p[i*32+31])
-		pr_err("(%d) 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx 0x%llx\n", i,
-			p[i*32   ], p[i*32+1 ], p[i*32+2 ], p[i*32+3 ], p[i*32+4 ], p[i*32+5 ], p[i*32+6 ], p[i*32+7 ],
-			p[i*32+8 ], p[i*32+9 ], p[i*32+10], p[i*32+11], p[i*32+12], p[i*32+13], p[i*32+14], p[i*32+15],
-			p[i*32+16], p[i*32+17], p[i*32+18], p[i*32+19], p[i*32+20], p[i*32+21], p[i*32+22], p[i*32+23],
-			p[i*32+24], p[i*32+25], p[i*32+26], p[i*32+27], p[i*32+28], p[i*32+29], p[i*32+30], p[i*32+31]);
-	}
 
 #if MTK_CM4_SUPPORT == 0
 

@@ -2350,6 +2350,12 @@ static void it6505_irq_hpd(struct it6505 *it6505)
 		it6505_drm_dp_link_set_power(&it6505->aux, &it6505->link,
 					     DP_SET_POWER_D0);
 		dp_sink_count = it6505_dpcd_read(it6505, DP_SINK_COUNT);
+		if (dp_sink_count < 0) {
+			dev_warn(dev,
+				 "Failed to read DPCD in irq_hpd: %d. Assuming it's 0.",
+				 dp_sink_count);
+			dp_sink_count = 0;
+		}
 		it6505->sink_count = DP_GET_SINK_COUNT(dp_sink_count);
 
 		DRM_DEV_DEBUG_DRIVER(dev, "it6505->sink_count: %d",
@@ -2654,6 +2660,12 @@ static enum drm_connector_status it6505_detect(struct it6505 *it6505)
 		it6505_drm_dp_link_set_power(&it6505->aux, &it6505->link,
 					     DP_SET_POWER_D0);
 		dp_sink_count = it6505_dpcd_read(it6505, DP_SINK_COUNT);
+		if (dp_sink_count < 0) {
+			dev_warn(dev,
+				 "Failed to read DPCD in detect: %d. Assuming it's 0.",
+				 dp_sink_count);
+			dp_sink_count = 0;
+		}
 		it6505->sink_count = DP_GET_SINK_COUNT(dp_sink_count);
 		DRM_DEV_DEBUG_DRIVER(dev, "it6505->sink_count:%d branch:%d",
 				     it6505->sink_count, it6505->branch_device);
@@ -3045,8 +3057,10 @@ static void it6505_bridge_atomic_enable(struct drm_bridge *bridge,
 	it6505_int_mask_enable(it6505);
 	it6505_video_reset(it6505);
 
-	it6505_drm_dp_link_set_power(&it6505->aux, &it6505->link,
-				     DP_SET_POWER_D0);
+	ret = it6505_drm_dp_link_set_power(&it6505->aux, &it6505->link,
+					   DP_SET_POWER_D0);
+	if (ret)
+		dev_err(dev, "Failed to set DP link power: %d", ret);
 }
 
 static void it6505_bridge_atomic_disable(struct drm_bridge *bridge,

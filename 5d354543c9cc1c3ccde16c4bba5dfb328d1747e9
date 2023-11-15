@@ -22,6 +22,30 @@
       },
       "revId": "5d354543c9cc1c3ccde16c4bba5dfb328d1747e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19fbfcfd_7108ba67",
+        "filename": "Documentation/userspace-api/isp/index.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-11-15T07:20:54Z",
+      "side": 1,
+      "message": "A correction - not exactly \"destroyed\". Exported fence is \"our\" signal to the outside world that we have finished doing something (an OP or a batch of OPs). KCAM doesn\u0027t know when to send that signal, so it\u0027s handled by a dedicate instruction - but exported fence can be exported to many 3rd parties, we can destroy the object only when all parties that export it drop their references.\n\nImported fence is the opposite. We know nothing about it, but we get a notification from it and that\u0027s when we destroy that object on our side.",
+      "parentUuid": "9bf8dd7b_275d750f",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 7
+      },
+      "revId": "5d354543c9cc1c3ccde16c4bba5dfb328d1747e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

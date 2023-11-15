@@ -2650,8 +2650,7 @@ static enum drm_connector_status it6505_detect(struct it6505 *it6505)
 
 	mutex_lock(&it6505->mode_lock);
 
-	if (!it6505->powered)
-		goto unlock;
+	pm_runtime_get_sync(dev);
 
 	if (it6505->enable_drv_hold) {
 		status = it6505->hpd_state ? connector_status_connected :
@@ -2662,6 +2661,7 @@ static enum drm_connector_status it6505_detect(struct it6505 *it6505)
 	if (it6505->hpd_state) {
 		it6505_drm_dp_link_set_power(&it6505->aux, &it6505->link,
 					     DP_SET_POWER_D0);
+		it6505_aux_on(it6505);
 		dp_sink_count = it6505_dpcd_read(it6505, DP_SINK_COUNT);
 		if (dp_sink_count < 0) {
 			dev_warn(dev,
@@ -2687,6 +2687,7 @@ static enum drm_connector_status it6505_detect(struct it6505 *it6505)
 
 unlock:
 
+	pm_runtime_put_sync(dev);
 	mutex_unlock(&it6505->mode_lock);
 
 	return status;

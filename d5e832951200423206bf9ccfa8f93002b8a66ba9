@@ -16,6 +16,23 @@
       "message": "The merge requested had been approved  in https://partnerissuetracker.corp.google.com/issues/309908277#comment6.",
       "revId": "d5e832951200423206bf9ccfa8f93002b8a66ba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c840c3_661fb2b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-11-15T00:32:45Z",
+      "side": 1,
+      "message": "please fix the upstream patch to remove BUG\u003d TEST\u003d field",
+      "revId": "d5e832951200423206bf9ccfa8f93002b8a66ba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

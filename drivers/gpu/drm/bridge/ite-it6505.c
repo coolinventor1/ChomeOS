@@ -28,6 +28,7 @@
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_edid.h>
+#include <drm/drm_of.h>
 #include <drm/drm_print.h>
 #include <drm/drm_probe_helper.h>
 
@@ -461,6 +462,7 @@ struct it6505 {
 
 	struct edid *cached_edid;
 
+	struct drm_bridge *next_bridge;
 	bool hpd_enabled;
 };
 
@@ -2336,8 +2338,9 @@ static void it6505_irq_hpd(struct it6505 *it6505)
 			     it6505->hpd_state ? "high" : "low");
 
 	if (it6505->hpd_state) {
-		wait_for_completion_timeout(&it6505->extcon_completion,
-					    msecs_to_jiffies(1000));
+		if (it6505->extcon)
+			wait_for_completion_timeout(&it6505->extcon_completion,
+						    msecs_to_jiffies(1000));
 		it6505_aux_on(it6505);
 		if (it6505->dpcd[0] == 0) {
 			it6505_get_dpcd(it6505, DP_DPCD_REV, it6505->dpcd,
@@ -2976,6 +2979,15 @@ static int it6505_bridge_attach(struct drm_bridge *bridge,
 		}
 	}
 
+	if (it6505->next_bridge) {
+		ret = drm_bridge_attach(bridge->encoder, it6505->next_bridge,
+					bridge, flags);
+		if (ret) {
+			dev_err(dev, "failed to attach next it6505 bridge: %d\n", ret);
+			return ret;
+		}
+	}
+
 	return 0;
 }
 
@@ -3504,11 +3516,22 @@ static int it6505_i2c_probe(struct i2c_client *client,
 	if (PTR_ERR(extcon) == -EPROBE_DEFER)
 		return -EPROBE_DEFER;
 	if (IS_ERR(extcon)) {
-		dev_err(dev, "can not get extcon device!");
-		return PTR_ERR(extcon);
+		if (PTR_ERR(extcon) != -ENODEV)
+			dev_warn(dev, "Cannot get extcon device: %ld", PTR_ERR(extcon));
+		it6505->extcon = NULL;
+	} else {
+		it6505->extcon = extcon;
 	}
 
-	it6505->extcon = extcon;
+	err = drm_of_find_panel_or_bridge(it6505->bridge.of_node, 1, 0, NULL, &it6505->next_bridge);
+	if (err) {
+		if (err != -ENODEV)
+			dev_warn(dev, "Failed to find next bridge: %d.", err);
+		if (!it6505->extcon) {
+			dev_err(dev, "Both extcon and next_bridge are not found.");
+			return -EINVAL;
+		}
+	}
 
 	it6505->regmap = devm_regmap_init_i2c(client, &it6505_regmap_config);
 	if (IS_ERR(it6505->regmap)) {

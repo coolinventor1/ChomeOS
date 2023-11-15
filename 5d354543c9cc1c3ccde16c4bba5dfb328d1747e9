@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf8dd7b_275d750f",
+        "filename": "Documentation/userspace-api/isp/index.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-11-15T07:09:18Z",
+      "side": 1,
+      "message": "A nit: imported fence.\nExported fence is destroyed via \"signal\" instruction.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 7
+      },
+      "revId": "5d354543c9cc1c3ccde16c4bba5dfb328d1747e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -2267,7 +2267,7 @@ static void it6505_remove_edid(struct it6505 *it6505)
 static int it6505_process_hpd_irq(struct it6505 *it6505)
 {
 	struct device *dev = &it6505->client->dev;
-	int ret, dpcd_sink_count, dp_irq_vector, bstatus;
+	int ret, dpcd_sink_count, dp_irq_vector, bstatus, old_branch_device;
 	u8 link_status[DP_LINK_STATUS_SIZE];
 
 	if (!it6505_get_sink_hpd_status(it6505)) {
@@ -2280,11 +2280,14 @@ static int it6505_process_hpd_irq(struct it6505 *it6505)
 	if (ret < 0)
 		return ret;
 
+	old_branch_device = it6505->branch_device;
 	dpcd_sink_count = DP_GET_SINK_COUNT(ret);
 	DRM_DEV_DEBUG_DRIVER(dev, "dpcd_sink_count: %d it6505->sink_count:%d",
 			     dpcd_sink_count, it6505->sink_count);
 
-	if (it6505->branch_device && dpcd_sink_count != it6505->sink_count) {
+	// TODO: this might be a workaround.
+	if (it6505->branch_device && (
+	    it6505->branch_device != old_branch_device || dpcd_sink_count != it6505->sink_count)) {
 		memset(it6505->dpcd, 0, sizeof(it6505->dpcd));
 		it6505->sink_count = dpcd_sink_count;
 		it6505_reset_logic(it6505);

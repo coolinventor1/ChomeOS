@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f56ecc_61323d3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-11-16T06:53:05Z",
+      "side": 1,
+      "message": "Please rebase them onto 6.1 kernel, we can merge them directly.",
+      "revId": "503a31f467ddee402376a48118b5a0ac057a70ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

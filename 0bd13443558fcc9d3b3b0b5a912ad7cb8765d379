@@ -103,6 +103,24 @@
       "message": "JFI sent out patches to convert ac-time into an independent feature.\n\nhttps://lore.kernel.org/linux-block/20231115024223.4133148-1-senozhatsky@chromium.org/\n\nI\u0027ll cherry-pick them once they land upstream.",
       "revId": "0bd13443558fcc9d3b3b0b5a912ad7cb8765d379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef6811e_bfa14c15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-11-16T04:58:59Z",
+      "side": 1,
+      "message": "Thanks Chun-Tse!",
+      "parentUuid": "1f1f67e4_f658464b",
+      "revId": "0bd13443558fcc9d3b3b0b5a912ad7cb8765d379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

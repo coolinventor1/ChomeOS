@@ -16,6 +16,23 @@
       "message": "Hi Terry,\n  Could you create a symbol link sof-mtl-rt5650.tplg from sof-mtl-max98357a-rt5682-ssp2-ssp0.tplg for verifying ? Thanks",
       "revId": "fdb60391ef8067c8ff939355701fb7dcf71f0ddd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b66db90_27c35d90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552017
+      },
+      "writtenOn": "2023-11-16T03:53:53Z",
+      "side": 1,
+      "message": "I cherry-pick this CL, build kernel and deploy, and using b/295112765#comment65 topology, it seems sound work",
+      "revId": "fdb60391ef8067c8ff939355701fb7dcf71f0ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

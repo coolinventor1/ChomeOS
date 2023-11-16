@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82fd8b35_c0c526d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2023-11-16T14:17:16Z",
+      "side": 1,
+      "message": "Need to take another look, as I just noticed the comment posted by Sean\u0027s bot.",
+      "revId": "0dd0bbcb6aa40afbfb2493ddf5bbda792f0db800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

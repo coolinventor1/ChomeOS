@@ -1500,8 +1500,8 @@ static int _anx7625_hpd_polling(struct anx7625_data *ctx,
 
 	anx7625_start_dp_work(ctx);
 
-	if (!ctx->pdata.panel_bridge && ctx->bridge_attached)
-		drm_helper_hpd_irq_event(ctx->bridge.dev);
+	if (!ctx->pdata.panel_bridge && ctx->bridge_attached && ctx->hpd_enabled)
+		drm_bridge_hpd_notify(&ctx->bridge, anx7625_sink_detect(ctx));
 
 	return 0;
 }
@@ -1618,8 +1618,8 @@ static void anx7625_work_func(struct work_struct *work)
 	if (event < 0)
 		goto unlock;
 
-	if (ctx->bridge_attached)
-		drm_helper_hpd_irq_event(ctx->bridge.dev);
+	if (ctx->bridge_attached && ctx->hpd_enabled)
+		drm_bridge_hpd_notify(&ctx->bridge, anx7625_sink_detect(ctx));
 
 unlock:
 	mutex_unlock(&ctx->lock);
@@ -2466,6 +2466,39 @@ static struct edid *anx7625_bridge_get_edid(struct drm_bridge *bridge,
 	return anx7625_get_edid(ctx);
 }
 
+static void anx7625_bridge_hpd_notify(struct drm_bridge *bridge,
+				      enum drm_connector_status status)
+{
+	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
+	struct device *dev = &ctx->client->dev;
+
+	if (ctx->connector_status == status)
+		return;
+
+	dev_dbg(dev, "drm bridge hpd notify: status=%s\n",
+		status == connector_status_connected ? "connected" : "disconnected");
+
+	ctx->connector_status = status;
+	if (status == connector_status_connected)
+		pm_runtime_get_sync(dev);
+	else
+		pm_runtime_put_sync(dev);
+}
+
+static void anx7625_bridge_hpd_enable(struct drm_bridge *bridge)
+{
+	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
+
+	ctx->hpd_enabled = true;
+}
+
+static void anx7625_bridge_hpd_disable(struct drm_bridge *bridge)
+{
+	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
+
+	ctx->hpd_enabled = false;
+}
+
 static const struct drm_bridge_funcs anx7625_bridge_funcs = {
 	.attach = anx7625_bridge_attach,
 	.detach = anx7625_bridge_detach,
@@ -2479,6 +2512,9 @@ static const struct drm_bridge_funcs anx7625_bridge_funcs = {
 	.atomic_reset = drm_atomic_helper_bridge_reset,
 	.detect = anx7625_bridge_detect,
 	.get_edid = anx7625_bridge_get_edid,
+	.hpd_notify = anx7625_bridge_hpd_notify,
+	.hpd_enable = anx7625_bridge_hpd_enable,
+	.hpd_disable = anx7625_bridge_hpd_disable,
 };
 
 static int anx7625_register_i2c_dummy_clients(struct anx7625_data *ctx,

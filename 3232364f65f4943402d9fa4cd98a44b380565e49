@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91078480_aadde939",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-11-16T10:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f98192_f02d264f",
+      "revId": "3232364f65f4943402d9fa4cd98a44b380565e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45f3b45c_dced2a79",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a88317e_6c91bd50",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8797,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-11-16T10:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45f3b45c_dced2a79",
+      "revId": "3232364f65f4943402d9fa4cd98a44b380565e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47fa7a49_fba75f25",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-11-16T09:16:00Z",
       "side": 1,
       "message": "even though this seems to be unreachable(?) in our stack, should we still apply the same conditionals like we do for initiator?\n```\n\tif (conn-\u003eforce_retrans_effort !\u003d SCO_NO_FORCE_RETRANS_EFFORT \u0026\u0026\n\t    (lmp_esco_capable(conn-\u003elink) || conn-\u003eforce_retrans_effort \u003d\u003d 0x00 ||\n\t     conn-\u003eforce_retrans_effort \u003d\u003d 0xFF)) {\n\n```",
+      "revId": "3232364f65f4943402d9fa4cd98a44b380565e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9c2cb8_c9d043dd",
+        "filename": "net/bluetooth/sco.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-11-16T10:14:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "47fa7a49_fba75f25",
       "revId": "3232364f65f4943402d9fa4cd98a44b380565e49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

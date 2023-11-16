@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75197ba3_5dfc5faf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T10:15:48Z",
+      "side": 1,
+      "message": "Squash together with the other IOMMU changes.",
+      "revId": "5ea17ba81a00d0400a4f676a1bd608916a0139bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

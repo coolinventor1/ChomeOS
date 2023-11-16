@@ -16,6 +16,23 @@
       "message": "This is the cherry-pick of the cherry/kukui \"drop MDP\" commit for kernel version 5.4 (asurada). Please take a look when you get a chance! Thanks.",
       "revId": "d97fc7734c79b02c16f74c70b791d3f0c484dc22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa54c811_60062e7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-11-16T20:54:22Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8764249943347383441) is being automatically retried for the following reasons:\n- Some child builders are now retryable:corsola-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "d97fc7734c79b02c16f74c70b791d3f0c484dc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

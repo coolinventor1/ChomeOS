@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9b6e02_71b1d655",
+        "filename": "fs/fuse/dir.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-11-16T07:04:28Z",
+      "side": 1,
+      "message": "The bot said that these are only one `pr_debug` message in the original patch.\nJust curious, why did you change it?",
+      "range": {
+        "startLine": 925,
+        "startChar": 0,
+        "endLine": 926,
+        "endChar": 55
+      },
+      "revId": "2a26072373b6cf36618bd0d12b9f8976e6e5f653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c3c8f5_050fc640",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-11-16T10:12:37Z",
+      "side": 1,
+      "message": "It would be better if this and the conditional blocks in `mtk_iommu_release_device()` have the same order.\n\nAlso, extra new line at the bottom before the closing brace `}`.",
+      "range": {
+        "startLine": 867,
+        "startChar": 5,
+        "endLine": 905,
+        "endChar": 2
+      },
+      "revId": "5b45dcf0fd7c389ce17a239fd3ebdba8119fe4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

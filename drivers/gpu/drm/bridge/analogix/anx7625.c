@@ -1,3 +1,4 @@
+#define DEBUG
 // SPDX-License-Identifier: GPL-2.0-only
 /*
  * Copyright(c) 2020, Analogix Semiconductor. All rights reserved.
@@ -15,6 +16,7 @@
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 #include <linux/types.h>
+#include <linux/usb/typec_dp.h>
 #include <linux/workqueue.h>
 
 #include <linux/of_gpio.h>
@@ -2395,13 +2397,42 @@ static int anx7625_bridge_atomic_check(struct drm_bridge *bridge,
 {
 	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
 	struct device *dev = &ctx->client->dev;
+	const struct drm_lane_cfg *out_lanes;
+	u8 num_lanes;
+	int i;
 
 	dev_dbg(dev, "drm bridge atomic check\n");
 
 	anx7625_bridge_mode_fixup(bridge, &crtc_state->mode,
 				  &crtc_state->adjusted_mode);
 
+	out_lanes = drm_bridge_next_bridge_lane_cfg(bridge, crtc_state->state, &num_lanes);
+	dev_dbg(dev, "num_lanes=%d\n", num_lanes);
+
+	bridge_state->output_bus_cfg.num_lanes = num_lanes;
+	bridge_state->output_bus_cfg.lanes = kcalloc(num_lanes, sizeof(*out_lanes), GFP_KERNEL);
+	for (i = 0; i < num_lanes; i++) {
+		dev_dbg(dev, "lanes[%d] = %d\n", i, out_lanes[i].physical);
+		bridge_state->output_bus_cfg.lanes[i].physical = out_lanes[i].physical;
+	}
+
 	return anx7625_connector_atomic_check(ctx, conn_state);
+}
+
+static void anx7625_set_crosspoint_switch(struct anx7625_data *ctx,
+					  enum typec_orientation orientation)
+{
+	if (orientation == TYPEC_ORIENTATION_NORMAL) {
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_0,
+				  SW_SEL1_SSRX_RX1 | SW_SEL1_DPTX0_RX2);
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_1,
+				  SW_SEL2_SSTX_TX1 | SW_SEL2_DPTX1_TX2);
+	} else if (orientation == TYPEC_ORIENTATION_REVERSE) {
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_0,
+				  SW_SEL1_SSRX_RX2 | SW_SEL1_DPTX0_RX1);
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_1,
+				  SW_SEL2_SSTX_TX2 | SW_SEL2_DPTX1_TX1);
+	}
 }
 
 static void anx7625_bridge_atomic_enable(struct drm_bridge *bridge,
@@ -2410,6 +2441,8 @@ static void anx7625_bridge_atomic_enable(struct drm_bridge *bridge,
 	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
 	struct device *dev = &ctx->client->dev;
 	struct drm_connector *connector;
+	struct drm_atomic_state *atomic_state = state->base.state;
+	const struct drm_bridge_state *bridge_state;
 
 	dev_dbg(dev, "drm atomic enable\n");
 
@@ -2418,7 +2451,7 @@ static void anx7625_bridge_atomic_enable(struct drm_bridge *bridge,
 		return;
 	}
 
-	connector = drm_atomic_get_new_connector_for_encoder(state->base.state,
+	connector = drm_atomic_get_new_connector_for_encoder(atomic_state,
 							     bridge->encoder);
 	if (!connector)
 		return;
@@ -2427,6 +2460,14 @@ static void anx7625_bridge_atomic_enable(struct drm_bridge *bridge,
 
 	pm_runtime_get_sync(dev);
 	_anx7625_hpd_polling(ctx, 5000 * 100);
+
+	bridge_state = drm_atomic_get_new_bridge_state(atomic_state, bridge);
+	if (bridge_state->output_bus_cfg.num_lanes > 0) {
+		enum typec_orientation orientation = (
+			bridge_state->output_bus_cfg.lanes[0].physical == 0 ?
+			TYPEC_ORIENTATION_REVERSE : TYPEC_ORIENTATION_NORMAL);
+		anx7625_set_crosspoint_switch(ctx, orientation);
+	}
 
 	anx7625_dp_start(ctx);
 }

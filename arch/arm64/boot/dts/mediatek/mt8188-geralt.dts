@@ -194,7 +194,7 @@
 		};
 
 		scp_dual_cma_reserved: dma_buf_reserved_cma {
-			compatible = "dma-buf-heap-cma";
+			compatible = "shared-dma-pool";
 			reg = <0 0x7A000000 0 0x03000000>;
 			reusable;
 		};

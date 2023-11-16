@@ -1462,7 +1462,7 @@ static enum drm_connector_status anx7625_sink_detect(struct anx7625_data *ctx)
 
 	DRM_DEV_DEBUG_DRIVER(dev, "sink detect\n");
 
-	if (ctx->pdata.panel_bridge)
+	if (ctx->pdata.is_edp)
 		return connector_status_connected;
 
 	return ctx->hpd_status ? connector_status_connected :
@@ -1500,7 +1500,7 @@ static int _anx7625_hpd_polling(struct anx7625_data *ctx,
 
 	anx7625_start_dp_work(ctx);
 
-	if (!ctx->pdata.panel_bridge && ctx->bridge_attached && ctx->hpd_enabled)
+	if (!ctx->pdata.is_edp && ctx->bridge_attached && ctx->hpd_enabled)
 		drm_bridge_hpd_notify(&ctx->bridge, anx7625_sink_detect(ctx));
 
 	return 0;
@@ -1704,17 +1704,18 @@ static int anx7625_parse_dt(struct device *dev,
 	if (of_property_read_bool(np, "analogix,audio-enable"))
 		pdata->audio_en = 1;
 
-	pdata->panel_bridge = devm_drm_of_get_bridge(dev, np, 1, 0);
-	if (IS_ERR(pdata->panel_bridge)) {
-		if (PTR_ERR(pdata->panel_bridge) == -ENODEV) {
-			pdata->panel_bridge = NULL;
+	pdata->next_bridge = devm_drm_of_get_bridge(dev, np, 1, 0);
+	if (IS_ERR(pdata->next_bridge)) {
+		if (PTR_ERR(pdata->next_bridge) == -ENODEV) {
+			pdata->next_bridge = NULL;
 			return 0;
 		}
 
-		return PTR_ERR(pdata->panel_bridge);
+		return PTR_ERR(pdata->next_bridge);
 	}
+	pdata->is_edp = pdata->next_bridge->type == DRM_MODE_CONNECTOR_eDP;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "get panel node.\n");
+	DRM_DEV_DEBUG_DRIVER(dev, "get next bridge node.\n");
 
 	return 0;
 }
@@ -2182,9 +2183,9 @@ static int anx7625_bridge_attach(struct drm_bridge *bridge,
 		return err;
 	}
 
-	if (ctx->pdata.panel_bridge) {
+	if (ctx->pdata.next_bridge) {
 		err = drm_bridge_attach(bridge->encoder,
-					ctx->pdata.panel_bridge,
+					ctx->pdata.next_bridge,
 					&ctx->bridge, flags);
 		if (err)
 			return err;
@@ -2283,7 +2284,7 @@ static bool anx7625_bridge_mode_fixup(struct drm_bridge *bridge,
 	DRM_DEV_DEBUG_DRIVER(dev, "drm mode fixup set\n");
 
 	/* No need fixup for external monitor */
-	if (!ctx->pdata.panel_bridge)
+	if (!ctx->pdata.is_edp)
 		return true;
 
 	hsync = mode->hsync_end - mode->hsync_start;
@@ -2712,10 +2713,10 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	platform->bridge.of_node = client->dev.of_node;
 	if (!anx7625_of_panel_on_aux_bus(&client->dev))
 		platform->bridge.ops |= DRM_BRIDGE_OP_EDID;
-	if (!platform->pdata.panel_bridge)
+	if (!platform->pdata.is_edp)
 		platform->bridge.ops |= DRM_BRIDGE_OP_HPD |
 					DRM_BRIDGE_OP_DETECT;
-	platform->bridge.type = platform->pdata.panel_bridge ?
+	platform->bridge.type = platform->pdata.is_edp ?
 				    DRM_MODE_CONNECTOR_eDP :
 				    DRM_MODE_CONNECTOR_DisplayPort;
 

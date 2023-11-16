@@ -426,7 +426,8 @@ struct anx7625_platform_data {
 	struct gpio_desc *gpio_p_on;
 	struct gpio_desc *gpio_reset;
 	struct regulator_bulk_data supplies[3];
-	struct drm_bridge *panel_bridge;
+	struct drm_bridge *next_bridge;
+	bool is_edp;
 	int intp_irq;
 	int is_dpi;
 	int mipi_lanes;

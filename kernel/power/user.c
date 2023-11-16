@@ -338,7 +338,17 @@ static void snapshot_bio_end_io(struct bio *bio)
 
 static int snapshot_bio_batch_wait(struct snapshot_bio_batch *batch)
 {
-	wait_event(batch->wait, atomic_read(&batch->count) == 0);
+	unsigned long hang_check;
+
+	/* Prevent hang_check timer from firing at us during very long I/O */
+	hang_check = sysctl_hung_task_timeout_secs;
+	if (hang_check)
+		while (!wait_event_timeout(batch->wait,
+			atomic_read(&batch->count) == 0, hang_check * (HZ/2)))
+			;
+	else
+		wait_event(batch->wait, atomic_read(&batch->count) == 0);
+
 	return blk_status_to_errno(atomic_read(&batch->status));
 }
 

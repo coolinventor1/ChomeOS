@@ -121,6 +121,24 @@
       "parentUuid": "1f1f67e4_f658464b",
       "revId": "0bd13443558fcc9d3b3b0b5a912ad7cb8765d379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a166764_f8242606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-11-16T14:10:20Z",
+      "side": 1,
+      "message": "Thanks Sergey that\u0027s great!",
+      "parentUuid": "2e401e8f_9354f910",
+      "revId": "0bd13443558fcc9d3b3b0b5a912ad7cb8765d379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

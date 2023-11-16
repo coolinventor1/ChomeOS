@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f98192_f02d264f",
+        "filename": "include/net/bluetooth/hci_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1980,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-11-16T09:16:00Z",
+      "side": 1,
+      "message": "nit: add comment to explain that the number here is an arbitrarily invalid sco_retransmission_effort value",
+      "revId": "3232364f65f4943402d9fa4cd98a44b380565e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f3b45c_dced2a79",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8797,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-11-16T09:16:00Z",
+      "side": 1,
+      "message": "Let\u0027s check the value of `cp-\u003eretrans_effort` here makes sense before assigning.",
+      "revId": "3232364f65f4943402d9fa4cd98a44b380565e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47fa7a49_fba75f25",
+        "filename": "net/bluetooth/sco.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-11-16T09:16:00Z",
+      "side": 1,
+      "message": "even though this seems to be unreachable(?) in our stack, should we still apply the same conditionals like we do for initiator?\n```\n\tif (conn-\u003eforce_retrans_effort !\u003d SCO_NO_FORCE_RETRANS_EFFORT \u0026\u0026\n\t    (lmp_esco_capable(conn-\u003elink) || conn-\u003eforce_retrans_effort \u003d\u003d 0x00 ||\n\t     conn-\u003eforce_retrans_effort \u003d\u003d 0xFF)) {\n\n```",
+      "revId": "3232364f65f4943402d9fa4cd98a44b380565e49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

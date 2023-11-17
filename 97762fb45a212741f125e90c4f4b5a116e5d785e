@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2249a09b_aa567cd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 147
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-11-17T08:38:54Z",
+      "side": 1,
+      "message": "Add CL:5038913, CL:5038914 and CL:5038915.",
+      "revId": "97762fb45a212741f125e90c4f4b5a116e5d785e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

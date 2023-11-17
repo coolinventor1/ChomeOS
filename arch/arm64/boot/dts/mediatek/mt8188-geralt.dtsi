@@ -265,6 +265,10 @@
 	status = "okay";
 };
 
+&camisp {
+	memory-region = <&scp_isp_cma_reserved>;
+};
+
 &auxadc {
 	status = "okay";
 };

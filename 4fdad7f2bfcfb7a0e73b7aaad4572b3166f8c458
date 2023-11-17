@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3272d00c_5a90d989",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1552167
+      },
+      "writtenOn": "2023-11-17T04:21:20Z",
+      "side": 1,
+      "message": "For userspace side, we can have\nTEST\u003dtast -verbose run \u003cdut\u003e camera.PNPFrameCapture and manually verify that the trace of V4L2_EVENT_FRAME_SYNC event can be found in trace.pb",
+      "parentUuid": "0aaec968_5221d02b",
+      "revId": "4fdad7f2bfcfb7a0e73b7aaad4572b3166f8c458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "43030818_a1511aec",

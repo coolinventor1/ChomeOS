@@ -189,6 +189,13 @@
 			reg = <0 0x70000000 0 0xd000000>;
 			no-map;
 		};
+
+		scp-isp-cma-reserved: scp-isp-mem-region {
+			compatible = "shared-dma-pool";
+			reg = <0 0x7A000000 0 0x03000000>;
+			reusable;
+		};
+
 	};
 
 	usb_p1_vbus: regulator-usb-p1-vbus {

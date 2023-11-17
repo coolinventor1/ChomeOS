@@ -16,6 +16,24 @@
       "message": "```\n/mnt/host/source/src/third_party/kernel/v6.1/sound/soc/codecs/ak4642.c:649:11: error: \n      call to undeclared function \u0027of_match_device\u0027; ISO C99 and later do not\n      support implicit function declarations [-Wimplicit-function-declaration]\n                of_id \u003d of_match_device(ak4642_of_match, dev);\n                \n/mnt/host/source/src/third_party/kernel/v6.1/sound/soc/codecs/cs42xx8-i2c.c:29:10: error: \n      call to undeclared function \u0027of_match_device\u0027; ISO C99 and later do not\n      support implicit function declarations [-Wimplicit-function-declaration]\n        of_id \u003d of_match_device(cs42xx8_of_match, \u0026i2c-\u003edev);\n\n\n/mnt/host/source/src/third_party/kernel/v6.1/sound/soc/codecs/tas571x.c:790:10: error: \n      call to undeclared function \u0027of_match_device\u0027; ISO C99 and later do not\n      support implicit function declarations [-Wimplicit-function-declaration]\n        of_id \u003d of_match_device(tas571x_of_match, dev);\n```\n\nThis one depends on a non-trivial DT header cleanup and likely caused the failure above.\n\nPlease verify this chain again without this patch.",
       "revId": "e405d99ce443980cae7aa37c98f67a976f1d0948",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dee2fe3_7a21951e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-11-17T03:00:40Z",
+      "side": 1,
+      "message": "Done, without this patch also can build pass, abandon this CL, thanks Fei Shao.",
+      "parentUuid": "4e777c1a_bc936637",
+      "revId": "e405d99ce443980cae7aa37c98f67a976f1d0948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

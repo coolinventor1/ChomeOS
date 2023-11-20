@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a4c581c_9a65407a",
+        "filename": "drivers/isp/isp-pipeline.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-11-20T04:19:45Z",
+      "side": 1,
+      "message": "Did you mean to delete this line? (Or I\u0027m just fooled by the review UI)",
+      "revId": "9c57afc8b51437a661f5742f71b12b8e5930870b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

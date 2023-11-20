@@ -531,6 +531,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60361026_e2c2d15b",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-11-20T14:26:56Z",
+      "side": 1,
+      "message": "For upstream, you must use .remove_new() - for older kernels, you can keep using .remove().",
+      "parentUuid": "8179fe9f_c823f473",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb22d0f1_c767c0b9",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 47

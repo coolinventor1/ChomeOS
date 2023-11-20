@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca252e7_4b9bbbed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-11-20T14:42:02Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8763910187983976513) is being automatically retried for the following reasons:\n- Some tests are now retryable:eve-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "669786a3f8e5d50d2a67cb1d73f7958e1938b767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

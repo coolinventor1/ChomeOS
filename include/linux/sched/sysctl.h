@@ -90,4 +90,7 @@ extern unsigned long sysctl_sched_min_load_balance_interval;
 DECLARE_STATIC_KEY_TRUE(sched_aggressive_next_balance);
 #endif
 
+int sched_use_eevdf(struct ctl_table *table, int write,
+			  void *buffer, size_t *lenp, loff_t *ppos);
+
 #endif /* _LINUX_SCHED_SYSCTL_H */

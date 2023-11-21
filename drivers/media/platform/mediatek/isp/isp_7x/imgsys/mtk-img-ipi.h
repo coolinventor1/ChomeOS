@@ -38,9 +38,6 @@ typedef int64_t s64;
 #if defined(IMGSYS_VER_ISP71)
 #define IMG_MAX_HW_DMAS		72
 #define IMG_MODULE_SET 5
-#elif defined(IMGSYS_VER_ISP70)
-#define IMG_MAX_HW_DMAS		67
-#define IMG_MODULE_SET 4
 #endif
 
 #define IMG_MAX_PLANES		3

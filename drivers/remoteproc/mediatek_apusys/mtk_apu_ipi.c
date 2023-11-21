@@ -13,9 +13,6 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi_config.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 
-MODULE_IMPORT_NS(MTK_APU_MBOX);
-void register_mtk_mbox_bottom_half_handler(void (*handler)(void));
-
 struct mtk_apu_mbox_hdr {
 	unsigned int id;
 	unsigned int len;
@@ -292,9 +289,9 @@ static void mtk_apu_init_ipi_handler(void *data, unsigned int len, void *priv)
 	wake_up_interruptible(&apu->run.wq);
 }
 
-static void mtk_apu_ipi_bottom_handle(void)
+static void mtk_apu_ipi_bottom_handle(struct mbox_client *cl, void *mssg)
 {
-	struct mtk_apu *apu = g_apu;
+	struct mtk_apu *apu = container_of(cl, struct mtk_apu, cl);
 	u32 id, len;
 	id = apu->ipi_task.id;
 	len = apu->ipi_task.len;
@@ -530,8 +527,6 @@ int mtk_apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 		return ret;
 	}
 
-	register_mtk_mbox_bottom_half_handler(mtk_apu_ipi_bottom_handle);
-
 	/* add rpmsg subdev */
 	mtk_apu_add_rpmsg_subdev(apu);
 
@@ -541,6 +536,7 @@ int mtk_apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 	cl->tx_tout = 1000; /* timeout 1000ms */
 	cl->knows_txdone = false;
 	cl->rx_callback = mtk_apu_ipi_handle_rx;
+	cl->rx_callback_bh = mtk_apu_ipi_bottom_handle;
 	cl->tx_done = mtk_apu_ipi_tx_done;
 
 	apu->ch = mbox_request_channel(cl, 0);

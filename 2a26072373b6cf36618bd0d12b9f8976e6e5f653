@@ -22,6 +22,30 @@
       },
       "revId": "2a26072373b6cf36618bd0d12b9f8976e6e5f653",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b885c230_b10f816a",
+        "filename": "fs/fuse/dir.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-11-21T06:20:17Z",
+      "side": 1,
+      "message": "I changed the pr_debug, since the original patch has quoted string across lines in pr_debug() warning when I run presubmit hook. But as Suleiman suggested in this CL:https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5029080/4?tab\u003dcomments\nThe correct way is to keep the original patch and upload the CL with --no-verify option.",
+      "parentUuid": "2a9b6e02_71b1d655",
+      "range": {
+        "startLine": 925,
+        "startChar": 0,
+        "endLine": 926,
+        "endChar": 55
+      },
+      "revId": "2a26072373b6cf36618bd0d12b9f8976e6e5f653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

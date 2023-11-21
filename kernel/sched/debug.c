@@ -96,6 +96,8 @@ static void sched_feat_disable(int i) { };
 static void sched_feat_enable(int i) { };
 #endif /* CONFIG_JUMP_LABEL */
 
+int scheduler_switch_eevdf(void *arg);
+
 static int sched_feat_set(char *cmp)
 {
 	int i;
@@ -109,6 +111,11 @@ static int sched_feat_set(char *cmp)
 	i = match_string(sched_feat_names, __SCHED_FEAT_NR, cmp);
 	if (i < 0)
 		return i;
+
+	if (i == match_string(sched_feat_names, __SCHED_FEAT_NR, "EEVDF")) {
+		int use_eevdf = !neg;
+		stop_machine_cpuslocked(scheduler_switch_eevdf, (void *)((size_t)use_eevdf), cpu_online_mask);
+	}
 
 	if (neg) {
 		sysctl_sched_features &= ~(1UL << i);

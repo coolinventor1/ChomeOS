@@ -2148,7 +2148,8 @@ struct sched_class {
 
 #ifdef CONFIG_SMP
 	int (*balance)(struct rq *rq, struct task_struct *prev, struct rq_flags *rf);
-	int  (*select_task_rq)(struct task_struct *p, int task_cpu, int flags);
+	int  (*select_task_rq)(struct task_struct *p, int 
+	, int flags);
 
 	struct task_struct * (*pick_task)(struct rq *rq);
 
@@ -2418,6 +2419,7 @@ extern void check_preempt_curr(struct rq *rq, struct task_struct *p, int flags);
 extern const_debug unsigned int sysctl_sched_nr_migrate;
 extern const_debug unsigned int sysctl_sched_migration_cost;
 
+extern int sysctl_sched_use_eevdf;
 extern unsigned int sysctl_sched_base_slice;
 
 extern unsigned int sysctl_iowait_reset_ticks;

@@ -5293,6 +5293,7 @@ pick_next_entity(struct cfs_rq *cfs_rq, struct sched_entity *curr)
 {
 	if (!sysctl_sched_use_eevdf)
 		return pick_cfs(cfs_rq, curr);
+		
 	/*
 	 * Enabling NEXT_BUDDY will affect latency but not fairness.
 	 */

@@ -24,8 +24,6 @@ struct mtk_apu_mailbox {
 	u32 msgs[MSG_MBOX_SLOTS];
 };
 
-static void (*apu_bottom_half_handler)(void);
-
 static irqreturn_t mtk_apu_mailbox_irq_top_half(int irq, void *dev_id)
 {
 	struct mtk_apu_mailbox *mbox = dev_id;
@@ -43,25 +41,13 @@ static irqreturn_t mtk_apu_mailbox_irq_top_half(int irq, void *dev_id)
 static irqreturn_t mtk_apu_mailbox_irq_btm_half(int irq, void *dev_id)
 {
 	struct mtk_apu_mailbox *mbox = dev_id;
+	struct mbox_chan *link = &mbox->controller.chans[0];
 
-	if (apu_bottom_half_handler != NULL)
-		apu_bottom_half_handler();
-	else
-		pr_err("MTK APU mailbox: bottom half handler is not registered\n");
-
+	mbox_chan_received_data_bh(link, NULL);
 	writel(readl(mbox->regs + OUTBOX_IRQ), mbox->regs + OUTBOX_IRQ);
 
 	return IRQ_HANDLED;
 }
-
-void register_mtk_mbox_bottom_half_handler(void (*handler)(void))
-{
-	if (apu_bottom_half_handler == NULL)
-		apu_bottom_half_handler = handler;
-	else
-		pr_err("MTK APU mailbox: bottom half handler already registered\n");
-}
-EXPORT_SYMBOL_NS(register_mtk_mbox_bottom_half_handler, MTK_APU_MBOX);
 
 static int mtk_apu_mailbox_send_data(struct mbox_chan *chan, void *data)
 {

@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a492ce1_7e2a1231",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10907,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-11-22T17:41:01Z",
+      "side": 1,
+      "message": "This function is called per cpu from the stop_machine. So yes, it gets called on all cpus and we ultimately look into all runqueues as stop_machine calls this same function on all runqueues.",
+      "parentUuid": "6b87a282_ccb67673",
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3326ffb_d6560a2d",
         "filename": "kernel/sched/core.c",
         "patchSetId": 1
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "If this is running in stop machine, then we don\u0027t need to take **any** locks. There\u0027s nothing that can contend with this. Stop machine basically puts the system into a uni-processor mode, and disables interrupts. Nothing is running that can take these locks.\n\nThe only reason to take the locks is if you call a function that checks if the lock is hold or not.",
       "parentUuid": "e3326ffb_d6560a2d",
+      "range": {
+        "startLine": 10915,
+        "startChar": 1,
+        "endLine": 10916,
+        "endChar": 22
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3adcb54_6dfbee40",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10916,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-11-22T17:41:01Z",
+      "side": 1,
+      "message": "Does stop_machine serialize the call to this function? I mean, does the function run in parallel on all cpus or it calls one cpu after the other? If its not serialized, I guess its better to take the locks",
+      "parentUuid": "06bbc55f_d9a2d430",
       "range": {
         "startLine": 10915,
         "startChar": 1,

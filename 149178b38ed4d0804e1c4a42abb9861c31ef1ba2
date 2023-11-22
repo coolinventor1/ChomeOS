@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3326ffb_d6560a2d",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10916,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-11-22T12:47:22Z",
+      "side": 1,
+      "message": "minor: We could use rq_lock(rq, \u0026rf) which does both spin_lock and rq_pin",
+      "range": {
+        "startLine": 10915,
+        "startChar": 1,
+        "endLine": 10916,
+        "endChar": 22
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55038ef9_61724856",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10917,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-11-22T12:47:22Z",
+      "side": 1,
+      "message": "I think spin_lock implies rcu read section. Joel can confirm :-)",
+      "range": {
+        "startLine": 10917,
+        "startChar": 1,
+        "endLine": 10917,
+        "endChar": 17
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c070d1ba_8c7b3e63",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10918,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-11-22T12:47:22Z",
+      "side": 1,
+      "message": "I think we could use list_for_each_entry(rq-\u003ecfs_tasks) and probably avoid iterating through all tasks on the system. I haven\u0027t tried it personally, but looks possible from reading the code",
+      "range": {
+        "startLine": 10918,
+        "startChar": 1,
+        "endLine": 10918,
+        "endChar": 24
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee8c232_dd23d493",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10929,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-11-22T12:47:22Z",
+      "side": 1,
+      "message": "nit: I think we might only need p-\u003ese.on_rq check here",
+      "range": {
+        "startLine": 10929,
+        "startChar": 2,
+        "endLine": 10929,
+        "endChar": 82
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6afd6969_2948584c",
+        "filename": "kernel/sched/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-11-22T12:47:22Z",
+      "side": 1,
+      "message": "would it be better to have this as a sysctl? Having the logic here would possibly call stop_machine be invoked for every SCHED_FEAT change(if EEVDF) I guess.",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 2
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

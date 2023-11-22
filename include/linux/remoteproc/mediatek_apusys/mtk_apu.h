@@ -85,7 +85,6 @@ struct mtk_apu {
 	struct device *dev;
 	void *md32_tcm;
 	void *apu_wdt;
-	void *apu_mbox;
 	void *apu_sec_mem_base;
 	int wdt_irq_number;
 	int mbox0_irq_number;

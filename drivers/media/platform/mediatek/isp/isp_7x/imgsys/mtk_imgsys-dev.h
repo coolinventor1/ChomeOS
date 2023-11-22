@@ -28,7 +28,6 @@
 #include "mtk_imgsys-module.h"
 #include "mtkdip.h"
 //#include "mtk-interconnect.h"
-#include "mtk_imgsys-worker.h"
 
 #define MTK_IMGSYS_PIPE_ID_PREVIEW				0
 #define MTK_IMGSYS_PIPE_ID_CAPTURE				1
@@ -240,7 +239,7 @@ struct mtk_imgsys_qos {
 struct gce_work {
 	struct list_head entry;
 	struct work_pool *pool;
-	struct imgsys_work work;
+	struct work_struct work;
 	struct mtk_imgsys_request *req;
 	void *req_sbuf_kva;
 };
@@ -271,7 +270,7 @@ struct mtk_imgsys_dev {
 	int num_clks;
 	int num_mods;
 	struct workqueue_struct *composer_wq;
-	struct imgsys_queue runnerque;
+	struct workqueue_struct *runner_wq;
 	wait_queue_head_t flushing_waitq;
 
 	struct work_pool gwork_pool;

@@ -374,21 +374,11 @@ static void cmdq_cb_timeout_worker(struct work_struct *work)
 		// ipi_param.usage = IMG_IPI_DEBUG;
 		swbuf_data.offset  = frm_info->req_sbuf_goft;
 
-		if (swork->fail_isHWhang) {
-			imgsys_send(req->imgsys_pipe->imgsys_dev->scp_pdev,
-					HCP_IMGSYS_HW_TIMEOUT_ID,
-					&swbuf_data,
-					sizeof(struct img_sw_buffer),
-					frm_info->request_fd, 1);
-		} else {
-			imgsys_queue_timeout(&(req->imgsys_pipe->imgsys_dev->runnerque));
-
-			imgsys_send(req->imgsys_pipe->imgsys_dev->scp_pdev,
-					HCP_IMGSYS_SW_TIMEOUT_ID,
-					&swbuf_data,
-					sizeof(struct img_sw_buffer),
-					frm_info->request_fd, 1);
-		}
+		imgsys_send(req->imgsys_pipe->imgsys_dev->scp_pdev,
+			    HCP_IMGSYS_SW_TIMEOUT_ID,
+			    &swbuf_data,
+			    sizeof(struct img_sw_buffer),
+			    frm_info->request_fd, 1);
 	}
 release_req:
 	media_request_put(&req->req);
@@ -845,11 +835,10 @@ static void put_gce_work(struct gce_work *gwork)
 
 }
 
-static void imgsys_runner_func(void *data)
+static void imgsys_runner_func(struct work_struct *work)
 {
-	struct imgsys_work *iwork = (struct imgsys_work *) data;
-	struct gce_work *work = container_of(iwork, struct gce_work, work);
-	struct mtk_imgsys_request *req = work->req;
+	struct gce_work *gwork = container_of(work, struct gce_work, work);
+	struct mtk_imgsys_request *req = gwork->req;
 	struct mtk_imgsys_dev *imgsys_dev = req->imgsys_pipe->imgsys_dev;
 	struct swfrm_info_t *frm_info;
 	int stime;
@@ -860,7 +849,7 @@ static void imgsys_runner_func(void *data)
 	/* get corresponding setting, adopt is_sent to judge different frames
 	 * in same package/mtk_dip_request
 	 */
-	frm_info = (struct swfrm_info_t *)(work->req_sbuf_kva);
+	frm_info = (struct swfrm_info_t *)(gwork->req_sbuf_kva);
 	frm_info->is_sent = true;
 	/*
 	 * Call MDP/GCE API to do HW excecution
@@ -890,7 +879,7 @@ static void imgsys_runner_func(void *data)
 		dev_info(imgsys_dev->dev,
 			"%s: imgsys_cmdq_sendtask fail(%d)\n", __func__, ret);
 	}
-	put_gce_work(work);
+	put_gce_work(gwork);
 	mtk_hcp_put_gce_buffer(imgsys_dev->scp_pdev);
 }
 
@@ -1056,10 +1045,10 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 	mtk_hcp_get_gce_buffer(imgsys_dev->scp_pdev);
 	gwork->req = req;
 	gwork->req_sbuf_kva = (void *)swfrm_info;
-	gwork->work.run = imgsys_runner_func;
-	imgsys_queue_add(&imgsys_dev->runnerque, &gwork->work);
-	IMGSYS_SYSTRACE_END();
 
+	INIT_WORK(&gwork->work, imgsys_runner_func);
+	queue_work(req->imgsys_pipe->imgsys_dev->runner_wq,
+			&gwork->work);
 }
 
 static void imgsys_cleartoken_handler(void *data, unsigned int len, void *priv)
@@ -1291,9 +1280,6 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 	/* calling cmdq stream on */
 	imgsys_cmdq_streamon(imgsys_dev);
 
-	imgsys_queue_init(&imgsys_dev->runnerque, imgsys_dev->dev, "imgsys-cmdq");
-	imgsys_queue_enable(&imgsys_dev->runnerque);
-
 	mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_INIT_ID,
 		imgsys_init_handler, "imgsys_init_handler", imgsys_dev);
 	mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_FRAME_ID,
@@ -1316,8 +1302,6 @@ static void mtk_imgsys_hw_disconnect(struct mtk_imgsys_dev *imgsys_dev)
 
 	mtk_hcp_unregister(imgsys_dev->scp_pdev, HCP_DIP_INIT_ID);
 	mtk_hcp_unregister(imgsys_dev->scp_pdev, HCP_DIP_FRAME_ID);
-
-	imgsys_queue_disable(&imgsys_dev->runnerque);
 
 	/* calling cmdq stream off */
 	imgsys_cmdq_streamoff(imgsys_dev);

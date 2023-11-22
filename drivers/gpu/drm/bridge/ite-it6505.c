@@ -3562,8 +3562,11 @@ static int it6505_i2c_probe(struct i2c_client *client,
 		it6505->extcon = extcon;
 	}
 
+	/* TODO: change this to devm_drm_of_get_bridge(). */
 	err = drm_of_find_panel_or_bridge(it6505->bridge.of_node, 1, 0, NULL, &it6505->next_bridge);
 	if (err) {
+		if (err == -EPROBE_DEFER)
+			return err;
 		if (err != -ENODEV)
 			dev_warn(dev, "Failed to find next bridge: %d.", err);
 		if (!it6505->extcon) {

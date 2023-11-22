@@ -28,9 +28,12 @@
 #include <linux/mutex.h>
 #include <linux/workqueue.h>
 
+#include <linux/mailbox/mtk-apu-mailbox.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 
 #include <linux/sched/signal.h>
+
+MODULE_IMPORT_NS(MTK_APU_MAILBOX);
 
 /* debug log level */
 static unsigned char g_hw_logger_log_lv = DBG_LOG_INFO;
@@ -54,11 +57,10 @@ static struct proc_dir_entry *log_aov_log;
 
 /* logtop mmap address */
 static void *apu_logtop;
-static void *apu_mbox;
 
-#define LOG_W_OFS    (apu_mbox + 0x40)
-#define LOG_ST_ADDR  (apu_mbox + 0x44)
-#define LOG_T_SIZE   (apu_mbox + 0x4c)
+#define LOG_W_OFS    (0x40)
+#define LOG_ST_ADDR  (0x44)
+#define LOG_T_SIZE   (0x4c)
 
 /* hw log buffer related */
 static char *hw_log_buf;
@@ -505,18 +507,20 @@ static void __get_r_w_sz_mbox(unsigned int *w_ofs,
 	unsigned int *r_ofs, unsigned int *t_size, unsigned int *st_addr)
 {
 	unsigned long long l_st_addr;
+	unsigned int l_st_ofs;
 
-	HWLOGR_DBG("ST_ADDR() = 0x%x, W_OFS = 0x%x, T_SIZE = 0x%x\n",
-		ioread32(LOG_ST_ADDR), ioread32(LOG_W_OFS), ioread32(LOG_T_SIZE));
-
-	l_st_addr = (unsigned long long)ioread32(LOG_ST_ADDR) << 2;
+	l_st_ofs = mtk_apu_read_mbox_dummy_reg(LOG_ST_ADDR);
+	l_st_addr = (unsigned long long)l_st_ofs << 2;
 
 	/* offset,size is only 32bit width */
-	*w_ofs = ioread32(LOG_W_OFS);
+	*w_ofs = mtk_apu_read_mbox_dummy_reg(LOG_W_OFS);
 	*r_ofs = get_r_ptr() - l_st_addr;
-	*t_size = ioread32(LOG_T_SIZE);
+	*t_size = mtk_apu_read_mbox_dummy_reg(LOG_T_SIZE);
 	if (st_addr)
 		*st_addr = (get_st_addr() >> 2);
+
+	HWLOGR_DBG("ST_ADDR() = 0x%x, W_OFS = 0x%x, T_SIZE = 0x%x\n",
+		l_st_ofs, *w_ofs, *t_size);
 }
 
 static int apu_logtop_copy_buf(void)
@@ -562,8 +566,7 @@ static void apu_logtop_copy_buf_wq(struct work_struct *work)
 
 	mutex_lock(&hw_logger_mutex);
 
-	if (apu_mbox)
-		__get_r_w_sz_mbox(&wq_w_ofs, &wq_r_ofs, &wq_t_size, NULL);
+	__get_r_w_sz_mbox(&wq_w_ofs, &wq_r_ofs, &wq_t_size, NULL);
 
 	__apu_logtop_copy_buf(wq_w_ofs, wq_r_ofs, wq_t_size, 0);
 
@@ -1452,18 +1455,6 @@ static int hw_logger_memmap(struct platform_device *pdev)
 		goto out;
 	}
 
-	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "apu_mbox");
-	if (res == NULL) {
-		HWLOGR_ERR("apu_mbox get resource fail\n");
-		goto out;
-	}
-
-	apu_mbox = ioremap(res->start, res->end - res->start + 1);
-	if (IS_ERR((void const *)apu_mbox)) {
-		HWLOGR_ERR("apu_mbox remap base fail\n");
-		goto out;
-	}
-
 out:
 	return ret;
 }
@@ -1534,10 +1525,6 @@ remove_ioremap:
 		iounmap(apu_logtop);
 		apu_logtop = NULL;
 	}
-	if (apu_mbox) {
-		iounmap(apu_mbox);
-		apu_mbox = NULL;
-	}
 
 #ifdef HW_LOG_SYSFS_BIN
 remove_sysfs:
@@ -1579,11 +1566,6 @@ static int hw_logger_remove(struct platform_device *pdev)
 
 	iounmap(apu_logtop);
 	apu_logtop = NULL;
-
-	if (apu_mbox) {
-		iounmap(apu_mbox);
-		apu_mbox = NULL;
-	}
 
 	return 0;
 }

@@ -194,17 +194,6 @@ static int mt8188_apu_memmap_init(struct mtk_apu *apu)
 	struct device *dev = apu->dev;
 	struct resource *res;
 
-	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "apu_mbox");
-	if (res == NULL) {
-		dev_info(dev, "%s: apu_mbox get resource fail\n", __func__);
-		return -ENODEV;
-	}
-	apu->apu_mbox = ioremap(res->start, res->end - res->start + 1);
-	if (IS_ERR((void const *)apu->apu_mbox)) {
-		dev_info(dev, "%s: apu_mbox remap base fail\n", __func__);
-		return -ENOMEM;
-	}
-
 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "apu_wdt");
 	if (res == NULL) {
 		dev_info(dev, "%s: apu_wdt get resource fail\n", __func__);

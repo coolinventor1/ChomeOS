@@ -507,7 +507,7 @@ const struct mtk_apu_platdata mt8188_platdata;
 #endif
 
 static const struct of_device_id mtk_apu_of_match[] = {
-	{ .compatible = "mediatek,mt8188-apusys_rv", .data = &mt8188_platdata},
+	{ .compatible = "mediatek,mt8188-apusys-rv", .data = &mt8188_platdata},
 	{},
 };
 

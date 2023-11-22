@@ -1755,8 +1755,11 @@ static unsigned int uvc_endpoint_max_bpi(struct usb_device *dev,
 	u16 mult;
 
 	switch (dev->speed) {
-	case USB_SPEED_SUPER:
 	case USB_SPEED_SUPER_PLUS:
+		if USB_SS_SSP_ISOC_COMP(ep->ss_ep_comp.bmAttributes)
+			return le32_to_cpu(ep->ssp_isoc_ep_comp.dwBytesPerInterval);
+		/* fallthrough */
+	case USB_SPEED_SUPER:
 		return le16_to_cpu(ep->ss_ep_comp.wBytesPerInterval);
 	case USB_SPEED_HIGH:
 		psize = usb_endpoint_maxp(&ep->desc);

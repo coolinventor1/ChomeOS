@@ -6,8 +6,11 @@
 #include <linux/dma-mapping.h>
 #include <linux/sched/clock.h>
 
+#include <linux/mailbox/mtk-apu-mailbox.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_hw.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
+
+MODULE_IMPORT_NS(MTK_APU_MAILBOX);
 
 static void mtk_apu_config_user_ptr_init(const struct mtk_apu *apu)
 {
@@ -60,7 +63,7 @@ int mtk_apu_config_setup(struct mtk_apu *apu)
 
 	spin_lock_irqsave(&apu->reg_lock, flags);
 	/* Set config addr in mbox */
-	iowrite32((u32)apu->conf_da, apu->apu_mbox + MBOX_HOST_CONFIG_ADDR);
+	mtk_apu_mbox_write((u32)apu->conf_da, MBOX_HOST_CONFIG_ADDR);
 	spin_unlock_irqrestore(&apu->reg_lock, flags);
 
 	apu->conf_buf->time_offset = sched_clock();

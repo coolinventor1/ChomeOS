@@ -1945,15 +1945,30 @@ static int mtk_imgsys_res_init(struct platform_device *pdev,
 		goto destroy_composer_wq;
 	}
 
+	imgsys_dev->runner_wq =
+		alloc_ordered_workqueue("%s",
+					__WQ_LEGACY | WQ_MEM_RECLAIM |
+					WQ_FREEZABLE | WQ_HIGHPRI,
+					"imgsys_enqueue");
+	if (!imgsys_dev->runner_wq) {
+		dev_info(imgsys_dev->dev,
+			"%s: unable to alloc runner workqueue\n", __func__);
+		ret = -ENOMEM;
+		goto destroy_runner_wq;
+	}
+
 	init_waitqueue_head(&imgsys_dev->flushing_waitq);
 
 	return 0;
 
-destroy_mdpcb_wq:
-	destroy_workqueue(imgsys_dev->mdpcb_wq);
+destroy_runner_wq:
+	destroy_workqueue(imgsys_dev->runner_wq);
 
 destroy_composer_wq:
 	destroy_workqueue(imgsys_dev->composer_wq);
+
+destroy_mdpcb_wq:
+	destroy_workqueue(imgsys_dev->mdpcb_wq);
 
 	return ret;
 }
@@ -1967,6 +1982,10 @@ static void mtk_imgsys_res_release(struct mtk_imgsys_dev *imgsys_dev)
 	flush_workqueue(imgsys_dev->composer_wq);
 	destroy_workqueue(imgsys_dev->composer_wq);
 	imgsys_dev->composer_wq = NULL;
+
+	flush_workqueue(imgsys_dev->runner_wq);
+	destroy_workqueue(imgsys_dev->runner_wq);
+	imgsys_dev->runner_wq = NULL;
 
 	atomic_set(&imgsys_dev->num_composing, 0);
 	atomic_set(&imgsys_dev->imgsys_enqueue_cnt, 0);

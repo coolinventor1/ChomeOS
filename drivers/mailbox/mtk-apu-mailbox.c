@@ -14,6 +14,9 @@
 #define OUTBOX_IRQ	(0xc4)
 #define INBOX_IRQ_MASK	(0xd0)
 
+#define SPARE_OFF_START	(0x40)
+#define SPARE_OFF_END	(0xB0)
+
 /* We only use 4 slots to do the communication. */
 #define MSG_MBOX_SLOTS	(4)
 
@@ -23,6 +26,8 @@ struct mtk_apu_mailbox {
 	struct mbox_controller controller;
 	u32 msgs[MSG_MBOX_SLOTS];
 };
+
+struct mtk_apu_mailbox *g_mbox;
 
 static irqreturn_t mtk_apu_mailbox_irq_top_half(int irq, void *dev_id)
 {
@@ -81,6 +86,37 @@ static const struct mbox_chan_ops mtk_apu_mailbox_ops = {
 	.last_tx_done = mtk_apu_mailbox_last_tx_done,
 };
 
+void mtk_apu_mbox_write(u32 val, u32 offset)
+{
+	if (offset < SPARE_OFF_START || offset >= SPARE_OFF_END) {
+		pr_err("Invalid offset %d for mtk apu mbox spare register\n", offset);
+		return;
+	}
+
+	if (g_mbox == NULL) {
+		pr_err("mtk apu mbox was not initialized, stop writing register\n");
+		return;
+	}
+
+	writel(val, g_mbox->regs + offset);
+}
+EXPORT_SYMBOL_NS(mtk_apu_mbox_write, MTK_APU_MAILBOX);
+
+u32 mtk_apu_mbox_read(u32 offset)
+{
+	if (offset < SPARE_OFF_START || offset >= SPARE_OFF_END) {
+		pr_err("Invalid offset %d for mtk apu mbox spare register\n", offset);
+		return 0;
+	}
+	if (g_mbox == NULL) {
+		pr_err("mtk apu mbox was not initialized, stop reading register\n");
+		return 0;
+	}
+
+	return readl(g_mbox->regs + offset);
+}
+EXPORT_SYMBOL_NS(mtk_apu_mbox_read, MTK_APU_MAILBOX);
+
 static int mtk_apu_mailbox_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -90,6 +126,7 @@ static int mtk_apu_mailbox_probe(struct platform_device *pdev)
 	mbox = devm_kzalloc(dev, sizeof(*mbox), GFP_KERNEL);
 	if (!mbox)
 		return -ENOMEM;
+	g_mbox = mbox;
 
 	mbox->dev = dev;
 	platform_set_drvdata(pdev, mbox);

@@ -4163,10 +4163,8 @@
 
 		apusys_hw_logger:apusys_hw_logger {
 			compatible = "mediatek,apusys_hw_logger";
-			reg = <0 0x19024000 0 0x1000>,
-				<0 0x190e1000 0 0x1000>;
-			reg-names = "apu_logtop",
-					"apu_mbox";
+			reg = <0 0x19024000 0 0x1000>;
+			reg-names = "apu_logtop";
 			interrupts = <GIC_SPI 424 IRQ_TYPE_LEVEL_HIGH 0>;
 			interrupt-names = "apu_logtop";
 			iommus = <&iommu_apu1 M4U_PORT_L1_APU_CODE>;
@@ -4184,11 +4182,9 @@
 			compatible = "mediatek,mt8188-apusys_rv";
 			memory-region = <&apu_reserve_memory>;
 
-			reg = <0 0x190e1000 0 0x1000>,
-				<0 0x19002000 0 0x10>;
+			reg = <0 0x19002000 0 0x10>;
 
-			reg-names = "apu_mbox",
-					"apu_wdt";
+			reg-names = "apu_wdt";
 
 			power-domains = <&apuspm 0>;
 			iommu_apu0 = <&iommu_apu0>;

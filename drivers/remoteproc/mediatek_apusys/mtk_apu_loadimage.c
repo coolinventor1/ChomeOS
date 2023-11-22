@@ -161,14 +161,14 @@ static int mtk_apusys_rv_fill_sec_info(struct device *dev, uint64_t apusys_part_
 	int out_value;
 
 	sec_info->up_code_buf_ofs = 0;
-	if (of_property_read_u32(np, "up_code_buf_sz", &out_value) < 0)
+	if (of_property_read_u32(np, "up-code-buf-sz", &out_value) < 0)
 		goto out;
 	sec_info->up_code_buf_sz = out_value;
 	tmp_ofs = sec_info->up_code_buf_ofs + sec_info->up_code_buf_sz;
 	pr_info("%s: up_code_buf_sz is 0x%x\n", __func__, sec_info->up_code_buf_sz);
 
 	sec_info->up_coredump_ofs = apusys_part_size - (0x200) + tmp_ofs;
-	if (of_property_read_u32(np, "up_coredump_buf_sz", &out_value) < 0)
+	if (of_property_read_u32(np, "up-coredump-buf-sz", &out_value) < 0)
 		goto out;
 	sec_info->up_coredump_sz = out_value;
 	tmp_ofs = sec_info->up_coredump_ofs + sec_info->up_coredump_sz;
@@ -176,7 +176,7 @@ static int mtk_apusys_rv_fill_sec_info(struct device *dev, uint64_t apusys_part_
 		__func__, sec_info->up_coredump_ofs, out_value);
 
 	sec_info->mdla_coredump_ofs = tmp_ofs;
-	if (of_property_read_u32(np, "mdla_coredump_buf_sz", &out_value) < 0)
+	if (of_property_read_u32(np, "mdla-coredump-buf-sz", &out_value) < 0)
 		goto out;
 	sec_info->mdla_coredump_sz = out_value;
 	tmp_ofs = sec_info->mdla_coredump_ofs + sec_info->mdla_coredump_sz;
@@ -184,7 +184,7 @@ static int mtk_apusys_rv_fill_sec_info(struct device *dev, uint64_t apusys_part_
 		__func__, sec_info->mdla_coredump_ofs, out_value);
 
 	sec_info->mvpu_coredump_ofs = tmp_ofs;
-	if (of_property_read_u32(np, "mvpu_coredump_buf_sz", &out_value) < 0)
+	if (of_property_read_u32(np, "mvpu-coredump-buf-sz", &out_value) < 0)
 		goto out;
 	sec_info->mvpu_coredump_sz = out_value;
 	tmp_ofs = sec_info->mvpu_coredump_ofs + sec_info->mvpu_coredump_sz;
@@ -192,7 +192,7 @@ static int mtk_apusys_rv_fill_sec_info(struct device *dev, uint64_t apusys_part_
 		__func__, sec_info->mvpu_coredump_ofs, out_value);
 
 	sec_info->mvpu_sec_coredump_ofs = tmp_ofs;
-	if (of_property_read_u32(np, "mvpu_sec_coredump_buf_sz", &out_value) < 0)
+	if (of_property_read_u32(np, "mvpu-sec-coredump-buf-sz", &out_value) < 0)
 		goto out;
 	sec_info->mvpu_sec_coredump_sz = out_value;
 	pr_info("%s: mvpu_sec_coredump_ofs is 0x%x, mvpu_sec_coredump_sz is 0x%x\n",
@@ -305,7 +305,7 @@ int platform_load_apusys_rv(struct mtk_apu *apu, struct platform_device *pdev)
 	/* calc apu aee coredump mem info */
 	sec_mem_size = sec_info->total_sz;
 
-	ret = of_property_read_u32(np, "regdump_buf_sz", &out_value);
+	ret = of_property_read_u32(np, "regdump-buf-sz", &out_value);
 	if (ret < 0)
 		goto err_apusys_rv_get_regdump_buf_sz;
 	regdump_buf_sz = out_value;

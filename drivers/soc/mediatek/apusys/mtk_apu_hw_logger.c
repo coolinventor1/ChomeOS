@@ -1439,23 +1439,13 @@ out:
 static int hw_logger_memmap(struct platform_device *pdev)
 {
 	int ret = 0;
-	struct resource *res;
 
-	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "apu_logtop");
-	if (res == NULL) {
-		HWLOGR_ERR("apu_logtop get resource fail\n");
-		ret = -ENODEV;
-		goto out;
-	}
-
-	apu_logtop = ioremap(res->start, res->end - res->start + 1);
+	apu_logtop = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR((void const *)apu_logtop)) {
 		HWLOGR_ERR("apu_logtop remap base fail\n");
 		ret = -ENOMEM;
-		goto out;
 	}
 
-out:
 	return ret;
 }
 
@@ -1571,7 +1561,7 @@ static int hw_logger_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id apusys_hw_logger_of_match[] = {
-	{ .compatible = "mediatek,apusys_hw_logger"},
+	{ .compatible = "mediatek,apusys-hw-logger"},
 	{},
 };
 

@@ -350,6 +350,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6064e8fb_c1033a2a",
+        "filename": "kernel/sched/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2023-11-22T20:37:16Z",
+      "side": 1,
+      "message": "`sched_feat_set()` is called with `cpus_read_lock()` already held.",
+      "parentUuid": "e5f33e52_34e595ad",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 25
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6afd6969_2948584c",
         "filename": "kernel/sched/debug.c",
         "patchSetId": 1

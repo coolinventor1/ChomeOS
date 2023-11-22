@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b87a282_ccb67673",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10907,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2023-11-22T17:29:39Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused. We want to call stop machine (which stops **all** CPUs), to move all tasks over to eevdf. Don\u0027t we need to look at all the runqueues, not just the one that is running the stop machine function?",
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3326ffb_d6560a2d",
         "filename": "kernel/sched/core.c",
         "patchSetId": 1
@@ -14,6 +31,30 @@
       "writtenOn": "2023-11-22T12:47:22Z",
       "side": 1,
       "message": "minor: We could use rq_lock(rq, \u0026rf) which does both spin_lock and rq_pin",
+      "range": {
+        "startLine": 10915,
+        "startChar": 1,
+        "endLine": 10916,
+        "endChar": 22
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06bbc55f_d9a2d430",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10916,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2023-11-22T17:29:39Z",
+      "side": 1,
+      "message": "If this is running in stop machine, then we don\u0027t need to take **any** locks. There\u0027s nothing that can contend with this. Stop machine basically puts the system into a uni-processor mode, and disables interrupts. Nothing is running that can take these locks.\n\nThe only reason to take the locks is if you call a function that checks if the lock is hold or not.",
+      "parentUuid": "e3326ffb_d6560a2d",
       "range": {
         "startLine": 10915,
         "startChar": 1,
@@ -49,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19fa480e_f66b0293",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10917,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2023-11-22T17:29:39Z",
+      "side": 1,
+      "message": "raw spin locks disable preemption, which implies rcu sched lock, which today is basically the same as `rcu_read_lock()`. So the answer is yes, it\u0027s likely unneeded. But it\u0027s unneeded because we are in stop machine anyway.",
+      "parentUuid": "55038ef9_61724856",
+      "range": {
+        "startLine": 10917,
+        "startChar": 1,
+        "endLine": 10917,
+        "endChar": 17
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c070d1ba_8c7b3e63",
         "filename": "kernel/sched/core.c",
         "patchSetId": 1
@@ -60,6 +125,30 @@
       "writtenOn": "2023-11-22T12:47:22Z",
       "side": 1,
       "message": "I think we could use list_for_each_entry(rq-\u003ecfs_tasks) and probably avoid iterating through all tasks on the system. I haven\u0027t tried it personally, but looks possible from reading the code",
+      "range": {
+        "startLine": 10918,
+        "startChar": 1,
+        "endLine": 10918,
+        "endChar": 24
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97cf69e7_248620d0",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10918,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2023-11-22T17:29:39Z",
+      "side": 1,
+      "message": "I honestly feel that `for_each_process()` is more robust. And shouldn\u0027t be much more overhead, as SCHED_OTHER is the most common policy.",
+      "parentUuid": "c070d1ba_8c7b3e63",
       "range": {
         "startLine": 10918,
         "startChar": 1,

@@ -32,26 +32,9 @@ module_param(imgsys_quick_onoff_en, int, 0644);
 
 static struct gce_timeout_work imgsys_timeout_winfo[VIDEO_MAX_FRAME];
 static int imgsys_timeout_idx;
-static struct info_list_t frm_info_list = {
-	.mymutex = __MUTEX_INITIALIZER(frm_info_list.mymutex),
-	.configed_list = LIST_HEAD_INIT(frm_info_list.configed_list),
-	.fail_list = LIST_HEAD_INIT(frm_info_list.fail_list)
-};
 static struct reqfd_cbinfo_list_t reqfd_cbinfo_list = {
 	.mymutex = __MUTEX_INITIALIZER(reqfd_cbinfo_list.mymutex),
 	.mylist = LIST_HEAD_INIT(reqfd_cbinfo_list.mylist)
-};
-DECLARE_WAIT_QUEUE_HEAD(frm_info_waitq);
-static inline bool info_list_is_empty(struct info_list_t *info_list)
-{
-	bool is_empty = true;
-
-	mutex_lock(&(info_list->mymutex));
-	if ((!list_empty(&info_list->configed_list)) ||
-		(!list_empty(&info_list->fail_list)))
-		is_empty = false;
-	mutex_unlock(&(info_list->mymutex));
-	return is_empty;
 };
 
 static int imgsys_send(struct platform_device *pdev, enum hcp_id id,
@@ -406,7 +389,6 @@ static void cmdq_cb_timeout_worker(struct work_struct *work)
 					sizeof(struct img_sw_buffer),
 					frm_info->request_fd, 1);
 		}
-		wake_up_interruptible(&frm_info_waitq);
 	}
 release_req:
 	media_request_put(&req->req);
@@ -517,8 +499,6 @@ static void cmdq_cb_done_worker(struct work_struct *work)
 	imgsys_send(pipe->imgsys_dev->scp_pdev, HCP_IMGSYS_DEQUE_DONE_ID,
 		&swbuf_data, sizeof(struct img_sw_buffer),
 		gwork->reqfd, 0);
-
-	wake_up_interruptible(&frm_info_waitq);
 
 release_work:
 	return;
@@ -1417,20 +1397,6 @@ int mtk_imgsys_hw_streamoff(struct mtk_imgsys_pipe *pipe)
 		dev_info(imgsys_dev->dev,
 			"%s:%s: mtk_imgsys_hw_flush_pipe_jobs, ret(%d)\n",
 			__func__, pipe->desc->name, ret);
-	}
-
-	/* Check all daemon releasing flow are done */
-	ret = wait_event_interruptible_timeout(
-			frm_info_waitq, info_list_is_empty(&frm_info_list),
-			msecs_to_jiffies(3000));
-	if (ret == 0) {
-		dev_info(imgsys_dev->dev, "%s timeout still with frm list\n",
-			__func__);
-		return -EIO;
-	} else if (-ERESTARTSYS == ret) {
-		dev_info(imgsys_dev->dev, "%s wait for done  interrupted !\n",
-			__func__);
-		return -ERESTARTSYS;
 	}
 
 	/* Stop the hardware if there is no streaming pipe */

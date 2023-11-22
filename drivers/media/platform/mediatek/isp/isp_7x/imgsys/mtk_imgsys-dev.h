@@ -263,7 +263,6 @@ typedef void (*debug_dump)(struct mtk_imgsys_dev *imgsys_dev, 		\
 
 struct mtk_imgsys_dev {
 	struct device *dev;
-	struct device *dev_Me;
 	struct resource *imgsys_resource;
 	struct media_device mdev;
 	struct v4l2_device v4l2_dev;
@@ -279,8 +278,6 @@ struct mtk_imgsys_dev {
 	atomic_t num_composing;	/* increase after ipi */
 	/*MDP/GCE callback workqueue */
 	struct workqueue_struct *mdpcb_wq;
-	/* for MDP driver  */
-	struct platform_device *mdp_pdev;
 	/* for SCP driver  */
 	struct platform_device *scp_pdev;
 	struct rproc *rproc_handle;
@@ -689,15 +686,6 @@ struct reqfd_cbinfo_list_t {
 	struct mutex mymutex;
 	struct list_head mylist;
 };
-
-struct info_list_t {
-	struct mutex mymutex;
-	/* pthread_cond_t cond; */
-	struct list_head configed_list;
-	struct list_head fail_list;
-};
-
-DECLARE_VLIST(swfrm_info_t);
 
 struct buf_va_info_t {
 	int buf_fd;

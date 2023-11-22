@@ -4153,42 +4153,40 @@
 			power-domains = <&apuspm 0>;
 			status = "disabled";
 		};
-
-		apu_mailbox: apu_mailbox@190e1000 {
-			compatible = "mediatek,mt8188-apu-mailbox", "syscon";
+		// Karl: 記得排序 nodes
+		apu_mailbox: mailbox@190e1000 {
+			compatible = "mediatek,mt8188-apu-mailbox";
 			reg = <0 0x190e1000 0 0x1000>;
 			interrupts = <GIC_SPI 412 IRQ_TYPE_LEVEL_HIGH 0>;
 			#mbox-cells = <1>;
 		};
 
-		apusys_hw_logger:apusys_hw_logger {
-			compatible = "mediatek,apusys_hw_logger";
+		apusys_hw_logger: apusys-hw-logger@0x19024000 {
+			compatible = "mediatek,apusys-hw-logger";
 			reg = <0 0x19024000 0 0x1000>;
-			reg-names = "apu_logtop";
 			interrupts = <GIC_SPI 424 IRQ_TYPE_LEVEL_HIGH 0>;
-			interrupt-names = "apu_logtop";
 			iommus = <&iommu_apu1 M4U_PORT_L1_APU_CODE>;
 			status = "disabled";
 		};
 
-		apusys_power: apusys_power {
+		apusys_power: apusys-power@0x19020000 {
 			compatible = "mediatek,mt8188-apu-power";
 			power-domains = <&apuspm 0>;
 			apusys,thermal-zones = "apu";
 			status = "disabled";
 		};
 
-		apusys_rv: apusys_rv@19001000 {
-			compatible = "mediatek,mt8188-apusys_rv";
+		apusys_rv: remoteproc@0x19001000 {
+			compatible = "mediatek,mt8188-apusys-rv";
 			memory-region = <&apu_reserve_memory>;
 
-			reg = <0 0x19002000 0 0x10>;
+			reg = <0 0x19001000 0 0x1000>,
+				<0 0x19002000 0 0x10>;
 
-			reg-names = "apu_wdt";
+			reg-names = "apusys_rv",
+				"apu_wdt";
 
 			power-domains = <&apuspm 0>;
-			iommu_apu0 = <&iommu_apu0>;
-			iommu_apu1 = <&iommu_apu1>;
 
 			iommus = <&iommu_apu0 M4U_PORT_L0_APU_SECURE>;
 
@@ -4200,12 +4198,12 @@
 
 			mboxes = <&apu_mailbox 0>;
 
-			up_code_buf_sz = <0x100000>;
-			up_coredump_buf_sz = <0x180000>;
-			regdump_buf_sz = <0x10000>;
-			mdla_coredump_buf_sz = <0x0>;
-			mvpu_coredump_buf_sz = <0x0>;
-			mvpu_sec_coredump_buf_sz = <0x0>;
+			up-code-buf-sz = <0x100000>;
+			up-coredump-buf-sz = <0x180000>;
+			regdump-buf-sz = <0x10000>;
+			mdla-coredump-buf-sz = <0x0>;
+			mvpu-coredump-buf-sz = <0x0>;
+			mvpu-sec-coredump-buf-sz = <0x0>;
 
 			status = "disabled";
 
@@ -4261,6 +4259,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			#power-domain-cells = <1>;
+
 			apu_top: power-domain@0 {
 				reg = <0>;
 				#power-domain-cells = <0>;

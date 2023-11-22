@@ -1412,14 +1412,6 @@ static void anx7625_start_dp_work(struct anx7625_data *ctx)
 	int ret;
 	struct device *dev = &ctx->client->dev;
 
-	if (ctx->hpd_high_cnt >= 2) {
-		DRM_DEV_DEBUG_DRIVER(dev, "filter useless HPD\n");
-		return;
-	}
-
-	ctx->hpd_status = 1;
-	ctx->hpd_high_cnt++;
-
 	/* Not support HDCP */
 	ret = anx7625_write_and(ctx, ctx->i2c.rx_p1_client, 0xee, 0x9f);
 
@@ -1461,14 +1453,31 @@ static int anx7625_read_hpd_status_p0(struct anx7625_data *ctx)
 static enum drm_connector_status anx7625_sink_detect(struct anx7625_data *ctx)
 {
 	struct device *dev = &ctx->client->dev;
+	int status;
+	enum drm_connector_status ret;
 
 	DRM_DEV_DEBUG_DRIVER(dev, "sink detect\n");
 
 	if (ctx->pdata.is_edp)
 		return connector_status_connected;
 
-	return ctx->hpd_status ? connector_status_connected :
+	pm_runtime_get_sync(dev);
+
+	status = anx7625_reg_read(ctx, ctx->i2c.rx_p0_client,
+				  SYSTEM_STSTUS);
+	if (status < 0) {
+		DRM_DEV_ERROR(dev, "cannot clear interrupt status.\n");
+		pm_runtime_put_sync(dev);
+		return connector_status_disconnected;
+	}
+
+	DRM_DEV_DEBUG_DRIVER(dev, "%s\n", status & HPD_STATUS ? "connected": "disconnected");
+
+	ret = status & HPD_STATUS ? connector_status_connected :
 				     connector_status_disconnected;
+	pm_runtime_put_sync(dev);
+
+	return ret;
 }
 
 static int _anx7625_hpd_polling(struct anx7625_data *ctx,
@@ -1547,6 +1556,7 @@ static void dp_hpd_change_handler(struct anx7625_data *ctx, bool on)
 {
 	struct device *dev = &ctx->client->dev;
 
+	//TODO: What do we do about this func?
 	/* HPD changed */
 	DRM_DEV_DEBUG_DRIVER(dev, "dp_hpd_change_default_func: %d\n",
 			     (u32)on);
@@ -1557,8 +1567,14 @@ static void dp_hpd_change_handler(struct anx7625_data *ctx, bool on)
 		anx7625_stop_dp_work(ctx);
 	} else {
 		DRM_DEV_DEBUG_DRIVER(dev, " HPD high\n");
-		anx7625_start_dp_work(ctx);
-		anx7625_dp_adjust_swing(ctx);
+
+		if (ctx->hpd_high_cnt >= 2) {
+			DRM_DEV_DEBUG_DRIVER(dev, "filter useless HPD\n");
+			return;
+		}
+
+		ctx->hpd_status = 1;
+		ctx->hpd_high_cnt++;
 	}
 }
 
@@ -1610,19 +1626,24 @@ static void anx7625_work_func(struct work_struct *work)
 	int event;
 	struct anx7625_data *ctx = container_of(work,
 						struct anx7625_data, work);
+	struct device *dev = &ctx->client->dev;
 
 	mutex_lock(&ctx->lock);
 
 	if (pm_runtime_suspended(&ctx->client->dev))
 		goto unlock;
 
+	pm_runtime_get_sync(dev);
+
 	event = anx7625_hpd_change_detect(ctx);
 	if (event < 0)
-		goto unlock;
+		goto put;
 
 	if (ctx->bridge_attached && ctx->hpd_enabled)
 		drm_bridge_hpd_notify(&ctx->bridge, anx7625_sink_detect(ctx));
 
+put:
+	pm_runtime_put_sync(dev);
 unlock:
 	mutex_unlock(&ctx->lock);
 }
@@ -2445,6 +2466,7 @@ static void anx7625_bridge_atomic_enable(struct drm_bridge *bridge,
 	const struct drm_bridge_state *bridge_state;
 
 	dev_dbg(dev, "drm atomic enable\n");
+	pm_runtime_get_sync(dev);
 
 	if (!bridge->encoder) {
 		dev_err(dev, "Parent encoder object not found");
@@ -2458,7 +2480,6 @@ static void anx7625_bridge_atomic_enable(struct drm_bridge *bridge,
 
 	ctx->connector = connector;
 
-	pm_runtime_get_sync(dev);
 	_anx7625_hpd_polling(ctx, 5000 * 100);
 
 	bridge_state = drm_atomic_get_new_bridge_state(atomic_state, bridge);
@@ -2469,6 +2490,8 @@ static void anx7625_bridge_atomic_enable(struct drm_bridge *bridge,
 		anx7625_set_crosspoint_switch(ctx, orientation);
 	}
 
+	anx7625_start_dp_work(ctx);
+	anx7625_dp_adjust_swing(ctx);
 	anx7625_dp_start(ctx);
 }
 
@@ -2514,8 +2537,10 @@ static void anx7625_bridge_hpd_notify(struct drm_bridge *bridge,
 	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
 	struct device *dev = &ctx->client->dev;
 
+	mutex_lock(&ctx->connector_lock);
+
 	if (ctx->connector_status == status)
-		return;
+		goto unlock;
 
 	dev_dbg(dev, "drm bridge hpd notify: status=%s\n",
 		status == connector_status_connected ? "connected" : "disconnected");
@@ -2523,8 +2548,11 @@ static void anx7625_bridge_hpd_notify(struct drm_bridge *bridge,
 	ctx->connector_status = status;
 	if (status == connector_status_connected)
 		pm_runtime_get_sync(dev);
-	else
+	if (status == connector_status_disconnected)
 		pm_runtime_put_sync(dev);
+
+unlock:
+	mutex_unlock(&ctx->connector_lock);
 }
 
 static void anx7625_bridge_hpd_enable(struct drm_bridge *bridge)
@@ -2665,6 +2693,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	pdata = &platform->pdata;
 
 	platform->client = client;
+	platform->connector_status = connector_status_disconnected;
 	i2c_set_clientdata(client, platform);
 
 	pdata->supplies[0].supply = "vdd10";
@@ -2679,6 +2708,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	anx7625_init_gpio(platform);
 
 	mutex_init(&platform->lock);
+	mutex_init(&platform->connector_lock);
 	mutex_init(&platform->hdcp_wq_lock);
 
 	INIT_DELAYED_WORK(&platform->hdcp_work, hdcp_check_work_func);

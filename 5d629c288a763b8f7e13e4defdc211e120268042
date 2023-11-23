@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "686648c8_6897c992",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-11-23T07:21:42Z",
+      "side": 1,
+      "message": "This relands CL:5035242, which was reverted earlier for the AV1 10bit series.",
+      "revId": "5d629c288a763b8f7e13e4defdc211e120268042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

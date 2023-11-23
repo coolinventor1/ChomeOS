@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23d0143_971fc44c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-11-23T07:13:30Z",
+      "side": 1,
+      "message": "Hi Yunke, I\u0027m thinking whether it\u0027d be better to move CoP enablement into camsys ToT, or simply disable the checkpatch.pl. \n\nThere are a few dt-binding that will not be available anytime soon in upstream, so CoP will likely always fail when running checkpatch.pl like this: https://crrev.com/c/5029074. WDYT?",
+      "revId": "45ee7b69dbbb32474feeae50abe1dc3cce3ea9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

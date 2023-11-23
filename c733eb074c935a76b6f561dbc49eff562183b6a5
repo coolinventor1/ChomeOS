@@ -549,6 +549,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e45119c_d5001f4c",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-11-23T02:36:56Z",
+      "side": 1,
+      "message": "If that\u0027s the case, is there a macro that I can use to differentiate kernel versions so that I can use the same code for both old and new kernels.",
+      "parentUuid": "60361026_e2c2d15b",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb22d0f1_c767c0b9",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 47

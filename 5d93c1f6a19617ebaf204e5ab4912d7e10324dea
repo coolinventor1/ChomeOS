@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb7dedbb_40ff5805",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 148
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-11-23T07:44:56Z",
+      "side": 1,
+      "message": "\u003e\u003e #146: Add CL:4543778 and CL:4541966, which have been removed from camsys ToT.\n\nDrop those two as they were picked back to camsys ToT.",
+      "revId": "5d93c1f6a19617ebaf204e5ab4912d7e10324dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

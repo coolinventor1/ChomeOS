@@ -16,6 +16,23 @@
       "message": "- rebase ToT onto `c74b0ce8c085 BACKPORT: wifi: mt76: reduce spin_lock_bh held up in mt76_dma_rx_cleanup`\n- reorder config CLs to bottom of the chain (ready to merge)\n- drop outdated config CL:4248348 and test-only CL:4615591",
       "revId": "6de9a1710d7eb26bfde5d4b13fe6440a1c9c80b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd1fad1_387a05fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 149
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-11-23T09:02:39Z",
+      "side": 1,
+      "message": "- Add CL:5056092 to replace CL:4150836 and CL:4150837\n- Add CL:5056093, CL:5056094, CL:5056095 to replace CL:4259234",
+      "revId": "6de9a1710d7eb26bfde5d4b13fe6440a1c9c80b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

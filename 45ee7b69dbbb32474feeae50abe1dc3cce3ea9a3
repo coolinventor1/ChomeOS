@@ -16,6 +16,24 @@
       "message": "Hi Yunke, I\u0027m thinking whether it\u0027d be better to move CoP enablement into camsys ToT, or simply disable the checkpatch.pl. \n\nThere are a few dt-binding that will not be available anytime soon in upstream, so CoP will likely always fail when running checkpatch.pl like this: https://crrev.com/c/5029074. WDYT?",
       "revId": "45ee7b69dbbb32474feeae50abe1dc3cce3ea9a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af058e9_e031c59b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-11-24T01:36:15Z",
+      "side": 1,
+      "message": "CoP failure doesn\u0027t block you from submitting the CL. I think it doesn\u0027t really have any drawback? I\u0027m fine with moving it into camsys TOT though.\n\nWe need checkpatch.pl enabled for the camera drivers review.",
+      "parentUuid": "c23d0143_971fc44c",
+      "revId": "45ee7b69dbbb32474feeae50abe1dc3cce3ea9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef5496e_c767a737",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 151
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-11-24T12:04:02Z",
+      "side": 1,
+      "message": "- reorder all the dts CLs with misc fixes in the commitlog\n- reorder outlier dts nodes: mtk_socinfo, adsp_audio26m, svs\n- squash minor fixup CLs into their parent e.g. CL:4474007, CL:4544487\n- drop CL:4548750, MT8186 fixup should be in v5.15 kernel\n\nThe CHROMIUM config \u0026 dts CLs at the bottom of ToT are ready to land to v6.1.\nI\u0027ll review and start landing those after next rebase. (I\u0027m the latest uploader, so my CR+2 don\u0027t count)",
+      "revId": "e35cce508ae680283f1b5385675f9866702f0cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

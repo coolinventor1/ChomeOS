@@ -13,6 +13,7 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_loadimage.h>
 #include <linux/soc/mediatek/mtk_apu_secure.h>
+#include <linux/soc/mediatek/mtk_sip_svc.h>
 
 MODULE_IMPORT_NS(MTK_APU_MDW_RV);
 MODULE_IMPORT_NS(MTK_APU_HW_LOGGER);

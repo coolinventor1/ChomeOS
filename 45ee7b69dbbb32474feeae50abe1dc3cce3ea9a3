@@ -34,6 +34,24 @@
       "parentUuid": "c23d0143_971fc44c",
       "revId": "45ee7b69dbbb32474feeae50abe1dc3cce3ea9a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8076209f_5499c4dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-11-24T04:36:33Z",
+      "side": 1,
+      "message": "You are right, it doesn\u0027t block CL submission, and I just want to mitigate the confusion on factory\u0027s end - they are actively testing Ciri DTS and their CLs are getting V-1 from time to time. Moving this into camsys ToT should avoid such confusion while keeping CoP monitoring the camera drivers.",
+      "parentUuid": "5af058e9_e031c59b",
+      "revId": "45ee7b69dbbb32474feeae50abe1dc3cce3ea9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

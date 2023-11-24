@@ -2345,6 +2345,7 @@ static void rtl_jumbo_config(struct rtl8169_private *tp)
 {
 	bool jumbo = tp->dev->mtu > ETH_DATA_LEN;
 	int readrq = 4096;
+	int lock;
 
 	rtl_unlock_config_regs(tp);
 	switch (tp->mac_version) {
@@ -2392,7 +2393,16 @@ static void rtl_jumbo_config(struct rtl8169_private *tp)
 			 tp->phydev->advertising, !jumbo);
 	linkmode_mod_bit(ETHTOOL_LINK_MODE_Asym_Pause_BIT,
 			 tp->phydev->advertising, !jumbo);
-	phy_start_aneg(tp->phydev);
+
+	if (!mutex_trylock(&tp->phydev->lock))
+		lock = 0;
+	else
+		lock = 1;
+
+	phy_restart_aneg(tp->phydev);
+
+	if (lock)
+		mutex_unlock(&tp->phydev->lock);
 }
 
 DECLARE_RTL_COND(rtl_chipcmd_cond)

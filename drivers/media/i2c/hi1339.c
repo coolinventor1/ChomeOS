@@ -2,7 +2,7 @@
 /*
  * hi1339.c - hi1339 sensor driver
  *
- * Copyright 2023 Mediatek
+ * Copyright 2023 MediaTek
  *
  * Zhi Mao <zhi.mao@mediatek.com>
  */
@@ -14,7 +14,7 @@
 #include <linux/i2c.h>
 #include <linux/module.h>
 #include <linux/pm_runtime.h>
-#include <linux/regmap.h>
+// #include <linux/regmap.h>
 #include <linux/regulator/consumer.h>
 #include <media/media-entity.h>
 #include <media/v4l2-ctrls.h>
@@ -24,7 +24,6 @@
 //=========================================
 #define HI1339_REG_VALUE_08BIT 1
 #define HI1339_REG_VALUE_16BIT 2
-#define HI1339_REG_VALUE_24BIT 3
 
 #define HI1339_NATIVE_WIDTH		4208
 #define HI1339_NATIVE_HEIGHT	3120
@@ -132,7 +131,6 @@ struct hi1339 {
 	struct regulator_bulk_data supplies[HI1339_NUM_SUPPLIES];
 	struct gpio_desc *enable_gpio;
 	struct clk *xclk;
-	struct regmap *regmap;
 
 	struct v4l2_ctrl_handler ctrl_handler;
 	struct v4l2_ctrl *pixel_rate;
@@ -179,7 +177,6 @@ enum {
 	HI1339_TABLE_END,
 };
 
-/*From hi1339_mode_tbls.h*/
 static const struct hi1339_reg mode_4208x3120[] = {
 	{ HI1339_STRAEMING_REG, 0x0000 },
 	{ 0x2E38, 0x0040 },
@@ -4405,11 +4402,7 @@ enum {
 	HI1339_HS,
 };
 
-/*
- * Declare modes in order, from biggest
- * to smallest height.
- */
-static const struct hi1339_mode {
+struct hi1339_mode {
 	u8 mode_id;
 	u32 width;
 	u32 height;
@@ -4420,7 +4413,13 @@ static const struct hi1339_mode {
 	u32 vts_min; /* Min vertical timining size */
 	u32 link_freq_index; /* Link frequency needed for this resolution */
 	u32 max_framerate;
-} hi1339_modes[] = {
+};
+
+/*
+ * Declare modes in order, from biggest
+ * to smallest height.
+ */
+static const struct hi1339_mode hi1339_modes[] = {
 	{
 		.mode_id = HI1339_PREV,
 		.width = 4208,
@@ -4460,15 +4459,6 @@ static u64 to_pixel_rate(u32 f_index)
 	do_div(pixel_rate, HI1339_RGB_DEPTH);
 
 	return pixel_rate;
-}
-
-static u64 __maybe_unused to_pixels_per_line(u32 hts, u32 f_index)
-{
-	u64 ppl = hts * to_pixel_rate(f_index);
-
-	do_div(ppl, HI1339_SCLK);
-
-	return ppl;
 }
 
 static int hi1339_read_reg(struct hi1339 *hi1339, u16 reg, u16 len, u32 *val)
@@ -4746,8 +4736,6 @@ static int hi1339_power_on(struct device *dev)
 	struct hi1339 *hi1339 = to_hi1339(sd);
 	int ret;
 
-	dev_info(dev, "--- %s +", __func__);
-
 	gpiod_set_value_cansleep(hi1339->enable_gpio, 0);
 	usleep_range(2000, 3000);
 
@@ -4767,8 +4755,6 @@ static int hi1339_power_on(struct device *dev)
 	gpiod_set_value_cansleep(hi1339->enable_gpio, 1);
 	usleep_range(12000, 15000);
 
-	dev_info(dev, "--- %s -", __func__);
-
 	return 0;
 }
 
@@ -4778,16 +4764,12 @@ static int hi1339_power_off(struct device *dev)
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct hi1339 *hi1339 = to_hi1339(sd);
 
-	dev_info(dev, "--- %s +", __func__);
-
 	gpiod_set_value_cansleep(hi1339->enable_gpio, 0);
 
 	clk_disable_unprepare(hi1339->xclk);
 
 	regulator_bulk_disable(HI1339_NUM_SUPPLIES, hi1339->supplies);
 	usleep_range(10, 20);
-
-	dev_info(dev, "--- %s -", __func__);
 
 	return 0;
 }
@@ -4935,40 +4917,35 @@ static int hi1339_set_format(struct v4l2_subdev *sd,
 	struct hi1339 *hi1339 = to_hi1339(sd);
 	struct i2c_client *client = v4l2_get_subdevdata(&hi1339->sd);
 	struct device *dev = &client->dev;
-	struct v4l2_mbus_framefmt *__format;
-	struct v4l2_rect *__crop;
+	struct v4l2_mbus_framefmt *fmt;
+	struct v4l2_rect *crop;
 	const struct hi1339_mode *mode;
 
 	mutex_lock(&hi1339->mutex);
 
-	dev_dbg(dev, "---- %s, format(W x H:%d x %d)  +", __func__,
-		format->format.width, format->format.height);
-
-	__crop = __hi1339_get_pad_crop(hi1339, sd_state, format->pad,
-				       format->which);
+	crop = __hi1339_get_pad_crop(hi1339, sd_state, format->pad,
+				     format->which);
 
 	mode = v4l2_find_nearest_size(hi1339_modes, ARRAY_SIZE(hi1339_modes),
 				      width, height, format->format.width,
 				      format->format.height);
-	dev_dbg(dev, "----func:%s, nearest mode(id:%d, WxH:%dx%d)", __func__,
-		mode->mode_id, mode->width, mode->height);
 
-	__crop->width = mode->width;
-	__crop->height = mode->height;
+	crop->width = mode->width;
+	crop->height = mode->height;
 
-	__format = __hi1339_get_pad_format(hi1339, sd_state, format->pad,
-					   format->which);
-	__format->width = __crop->width;
-	__format->height = __crop->height;
-	__format->code = HI1339_MBUS_CODE;
-	__format->field = V4L2_FIELD_NONE;
-	__format->colorspace = V4L2_COLORSPACE_SRGB;
-	__format->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(__format->colorspace);
-	__format->quantization =
-		V4L2_MAP_QUANTIZATION_DEFAULT(true, __format->colorspace, __format->ycbcr_enc);
-	__format->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(__format->colorspace);
+	fmt = __hi1339_get_pad_format(hi1339, sd_state, format->pad,
+				      format->which);
+	fmt->width = crop->width;
+	fmt->height = crop->height;
+	fmt->code = HI1339_MBUS_CODE;
+	fmt->field = V4L2_FIELD_NONE;
+	fmt->colorspace = V4L2_COLORSPACE_SRGB;
+	fmt->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(fmt->colorspace);
+	fmt->quantization =
+		V4L2_MAP_QUANTIZATION_DEFAULT(true, fmt->colorspace, fmt->ycbcr_enc);
+	fmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(fmt->colorspace);
 
-	format->format = *__format;
+	format->format = *fmt;
 
 	hi1339->cur_mode = mode;
 	dev_dbg(dev, "----func:%s, cur mode(id:%d, WxH:%dx%d)", __func__,
@@ -5075,8 +5052,6 @@ static int hi1339_set_ctrl(struct v4l2_ctrl *ctrl)
 
 	case V4L2_CID_VBLANK:
 		/* Update FLL that meets expected vertical blanking */
-		dev_info(hi1339->dev, "V4L2_CID_VBLANK:height:%d, V_BLNK:%d\n",
-			 hi1339->cur_mode->height, ctrl->val);
 		ret = hi1339_write_reg(hi1339, HI1339_REG_FLL,
 				       HI1339_REG_VALUE_16BIT,
 				       hi1339->cur_mode->height + ctrl->val);
@@ -5103,55 +5078,6 @@ static int hi1339_set_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
-static int get_volatile_ext_ctrl(struct v4l2_ctrl *ctrl)
-{
-	int ret = 0;
-	struct hi1339 *hi1339 =
-		container_of(ctrl->handler, struct hi1339, ctrl_handler);
-	struct i2c_client *client = v4l2_get_subdevdata(&hi1339->sd);
-
-	dev_dbg(&client->dev, "---- %s, CMD:0x%x\n", __func__, ctrl->id);
-	switch (ctrl->id) {
-	default:
-		dev_dbg(&client->dev, "[hi1339] %s, un-support CMD: 0x%x\n",
-			__func__, ctrl->id);
-		break;
-	}
-
-	return ret;
-}
-
-static int hi1339_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
-{
-	int ret = 0;
-
-	switch (ctrl->id) {
-	default:
-		ret = get_volatile_ext_ctrl(ctrl);
-		break;
-	}
-
-	return ret;
-}
-
-static int try_ext_ctrl(struct v4l2_ctrl *ctrl)
-{
-	int ret = 0;
-	struct hi1339 *hi1339 =
-		container_of(ctrl->handler, struct hi1339, ctrl_handler);
-	struct i2c_client *client = v4l2_get_subdevdata(&hi1339->sd);
-
-	switch (ctrl->id) {
-	default:
-		dev_dbg(&client->dev,
-			"[hi1339] un-handle CMD: 0x%x (%s : %d)\n", ctrl->id,
-			__func__, __LINE__);
-		break;
-	}
-
-	return ret;
-}
-
 static int hi1339_try_ctrl(struct v4l2_ctrl *ctrl)
 {
 	int ret = 0;
@@ -5164,17 +5090,14 @@ static int hi1339_try_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_HFLIP:
 	case V4L2_CID_VFLIP:
 	case V4L2_CID_TEST_PATTERN:
-		return 0;
 	default:
-		ret = try_ext_ctrl(ctrl);
-		break;
+		return 0;
 	}
 
 	return ret;
 }
 
 static const struct v4l2_ctrl_ops hi1339_ctrl_ops = {
-	.g_volatile_ctrl = hi1339_g_volatile_ctrl,
 	.try_ctrl = hi1339_try_ctrl,
 	.s_ctrl = hi1339_set_ctrl,
 };
@@ -5186,12 +5109,9 @@ static int hi1339_start_streaming(struct hi1339 *hi1339)
 	int link_freq_index;
 	int ret;
 
-	dev_info(hi1339->dev, "%s ++\n", __func__);
-
 	mutex_lock(&hi1339->mutex);
 
 	link_freq_index = hi1339->cur_mode->link_freq_index;
-	dev_info(hi1339->dev, "----link_freq_index = %d ", link_freq_index);
 
 	reg_list = &link_freq_configs[link_freq_index].reg_list;
 	ret = hi1339_write_reg_list(hi1339, reg_list);
@@ -5201,8 +5121,6 @@ static int hi1339_start_streaming(struct hi1339 *hi1339)
 	}
 
 	mode = hi1339->cur_mode;
-	dev_info(hi1339->dev, "----write regtbl: mode(id:%d, WxH:%dx%d)",
-		 mode->mode_id, mode->width, mode->height);
 
 	reg_list = &mode->reg_list;
 	ret = hi1339_write_reg_list(hi1339, reg_list);
@@ -5227,8 +5145,6 @@ static int hi1339_start_streaming(struct hi1339 *hi1339)
 
 	mutex_unlock(&hi1339->mutex);
 
-	dev_info(hi1339->dev, "%s --\n", __func__);
-
 	return 0;
 
 error:
@@ -5240,16 +5156,12 @@ static int hi1339_stop_streaming(struct hi1339 *hi1339)
 {
 	int ret;
 
-	dev_info(hi1339->dev, "%s ++\n", __func__);
-
 	ret = hi1339_write_reg(hi1339, HI1339_STRAEMING_REG,
 			       HI1339_REG_VALUE_16BIT, HI1339_MODE_STANDBY);
 	if (ret) {
 		dev_err(hi1339->dev, "failed to set stream off");
 		return ret;
 	}
-
-	dev_info(hi1339->dev, "%s --\n", __func__);
 
 	return ret;
 }
@@ -5348,12 +5260,6 @@ static const struct v4l2_subdev_ops hi1339_subdev_ops = {
 	.core = &hi1339_core_ops,
 	.video = &hi1339_video_ops,
 	.pad = &hi1339_subdev_pad_ops,
-};
-
-static const struct regmap_config sensor_regmap_config = {
-	.reg_bits = 16,
-	.val_bits = 8,
-	.cache_type = REGCACHE_RBTREE,
 };
 
 static int hi1339_get_regulators(struct device *dev, struct hi1339 *hi1339)
@@ -5545,8 +5451,6 @@ static int hi1339_probe(struct i2c_client *client)
 	struct hi1339 *hi1339;
 	int ret;
 
-	dev_info(dev, "--- %s +", __func__);
-
 	ret = hi1339_parse_fwnode(dev);
 	if (ret)
 		return ret;
@@ -5558,57 +5462,48 @@ static int hi1339_probe(struct i2c_client *client)
 	hi1339->dev = dev;
 
 	hi1339->xclk = devm_clk_get(dev, NULL);
-	if (IS_ERR(hi1339->xclk)) {
-		dev_err(dev, "could not get xclk\n");
-		return PTR_ERR(hi1339->xclk);
-	}
+	if (IS_ERR(hi1339->xclk))
+		return dev_err_probe(dev, PTR_ERR(hi1339->xclk),
+					 "failed to get xclk\n");
 
 	ret = clk_set_rate(hi1339->xclk, HI1339_DEFAULT_CLK_FREQ);
-	if (ret) {
-		dev_err(dev, "could not set xclk frequency\n");
-		return ret;
-	}
+	if (ret)
+		return dev_err_probe(dev, ret,
+					 "failed to set xclk frequency\n");
 
 	ret = hi1339_get_regulators(dev, hi1339);
-	if (ret < 0) {
-		dev_err(dev, "cannot get regulators\n");
-		return ret;
-	}
+	if (ret < 0)
+		return dev_err_probe(dev, ret,
+					 "failed to get regulators\n");
 
 	hi1339->enable_gpio = devm_gpiod_get(dev, "enable", GPIOD_OUT_LOW);
-	if (IS_ERR(hi1339->enable_gpio)) {
-		dev_err(dev, "cannot get enable gpio\n");
-		return PTR_ERR(hi1339->enable_gpio);
-	}
-
-	hi1339->regmap = devm_regmap_init_i2c(client, &sensor_regmap_config);
-	if (IS_ERR(hi1339->regmap)) {
-		dev_err(dev, "regmap init failed\n");
-		return PTR_ERR(hi1339->regmap);
-	}
+	if (IS_ERR(hi1339->enable_gpio))
+		return dev_err_probe(dev, PTR_ERR(hi1339->enable_gpio),
+					 "failed to get gpio\n");
 
 	v4l2_i2c_subdev_init(&hi1339->sd, client, &hi1339_subdev_ops);
+
+	mutex_init(&hi1339->mutex);
+	hi1339->cur_mode = &hi1339_modes[0];
 
 	/*
 	 * Enable power initially, to avoid warnings
 	 * from clk_disable on power_off
 	 */
-	hi1339_power_on(hi1339->dev);
+	ret = hi1339_power_on(hi1339->dev);
+	if (ret)
+		goto err_mutex;
 
 	ret = hi1339_identify_module(hi1339);
 	if (ret) {
 		dev_err(&client->dev, "failed to find sensor: %d\n", ret);
-		hi1339_power_off(hi1339->dev);
-		return ret;
+		goto err_power_off;
 	}
-
-	mutex_init(&hi1339->mutex);
-	hi1339->cur_mode = &hi1339_modes[0];
 
 	ret = hi1339_init_controls(hi1339);
 	if (ret) {
 		dev_err(&client->dev, "failed to init controls: %d", ret);
-		goto free_ctrl;
+		goto err_power_off;
 	}
 
 	hi1339->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
@@ -5616,45 +5511,42 @@ static int hi1339_probe(struct i2c_client *client)
 	hi1339->sd.dev = &client->dev;
 	hi1339->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
 
-	dev_dbg(&client->dev, "hi1339->sd.name: %s, dev->of_node->name: %s\n",
-		hi1339->sd.name, dev->of_node->name);
 	if (V4L2_SUBDEV_NAME_SIZE - strlen(hi1339->sd.name) - 2 <
 	    strlen(dev->of_node->name)) {
 		dev_err(&client->dev,
 			"the string length of (sd.name + of_node->name) is too long.\n");
-		return -EINVAL;
+		goto err_v4l2_ctrl_handler_free;
 	}
 	strncat(hi1339->sd.name, " ", 1);
 	strncat(hi1339->sd.name, dev->of_node->name,
 		V4L2_SUBDEV_NAME_SIZE - strlen(hi1339->sd.name) - 2);
-	dev_dbg(&client->dev, "after: hi1339->sd.name: %s\n", hi1339->sd.name);
 
 	ret = media_entity_pads_init(&hi1339->sd.entity, 1, &hi1339->pad);
 	if (ret < 0) {
 		dev_err(dev, "could not register media entity\n");
-		goto free_ctrl;
+		goto err_v4l2_ctrl_handler_free;
 	}
 
 	ret = v4l2_async_register_subdev_sensor(&hi1339->sd);
 	if (ret < 0) {
 		dev_err(dev, "could not register v4l2 device\n");
-		goto free_entity;
+		goto err_media_entity_cleanup;
 	}
 
 	pm_runtime_set_active(hi1339->dev);
 	pm_runtime_enable(hi1339->dev);
 	pm_runtime_idle(hi1339->dev);
 
-	dev_info(dev, "--- %s -", __func__);
-
 	return 0;
 
-free_entity:
+err_media_entity_cleanup:
 	media_entity_cleanup(&hi1339->sd.entity);
-free_ctrl:
-	mutex_destroy(&hi1339->mutex);
+err_v4l2_ctrl_handler_free:
 	v4l2_ctrl_handler_free(hi1339->sd.ctrl_handler);
-	pm_runtime_disable(hi1339->dev);
+err_power_off:
+	hi1339_power_off(hi1339->dev);
+err_mutex:
+	mutex_destroy(&hi1339->mutex);
 
 	return ret;
 }
@@ -5682,7 +5574,7 @@ MODULE_DEVICE_TABLE(of, hi1339_of_match);
 
 static const struct dev_pm_ops hi1339_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(hi1339_suspend, hi1339_resume)
-		SET_RUNTIME_PM_OPS(hi1339_power_off, hi1339_power_on, NULL)
+	SET_RUNTIME_PM_OPS(hi1339_power_off, hi1339_power_on, NULL)
 };
 
 static struct i2c_driver hi1339_i2c_driver = {

@@ -99,20 +99,14 @@
 	};
 #endif
 
-	sensor0@1 {
+	sensor0@20 {
 		status = "okay";
 		compatible = "hynix,hi1339";
 		reg = <0x20>;
 
-		clocks = <&topckgen CLK_TOP_CAMTG>,
-			 <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
-		clock-names = "xvclk", "freq_mux";
+		clocks = <&topckgen CLK_TOP_CAMTG>;
+		clock-names = "xclk";
 		clock-frequency = <24000000>;
-
-		assigned-clocks = <&topckgen CLK_TOP_CAMTG>,
-				  <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
-		assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
-		assigned-clock-rates = <0>, <24000000>;
 
 		enable-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
 
@@ -146,20 +140,14 @@
 	};
 #endif
 
-	sensor0@2 {
+	sensor0@31 {
 		status = "okay";
-		compatible = "GalaxyCore,gc08a3";
+		compatible = "galaxycore,gc08a3";
 		reg = <0x31>;
 
-		clocks = <&topckgen CLK_TOP_CAMTG>,
-			 <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
-		clock-names = "xvclk", "freq_mux";
+		clocks = <&topckgen CLK_TOP_CAMTG>;
+		clock-names = "xclk";
 		clock-frequency = <24000000>;
-
-		assigned-clocks = <&topckgen CLK_TOP_CAMTG>,
-				  <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
-		assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
-		assigned-clock-rates = <0>, <24000000>;
 
 		enable-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
 
@@ -196,20 +184,14 @@
 	clock-frequency = <400000>;
 
     //================================================
-	sensor1@1 {
+	sensor1@31 {
 		status = "okay";
-		compatible = "GalaxyCore,gc08a3";
+		compatible = "galaxycore,gc08a3";
 		reg = <0x31>;
 
-		clocks = <&topckgen CLK_TOP_CAMTG2>,
-			 <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
-		clock-names = "xvclk", "freq_mux";
+		clocks = <&topckgen CLK_TOP_CAMTG2>;
+		clock-names = "xclk";
 		clock-frequency = <24000000>;
-
-		assigned-clocks = <&topckgen CLK_TOP_CAMTG2>,
-				  <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
-		assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
-		assigned-clock-rates = <0>, <24000000>;
 
 		enable-gpios = <&pio 21 GPIO_ACTIVE_HIGH>;
 
@@ -230,20 +212,14 @@
     //================================================
 
     //================================================
-	sensor1@2 {
+	sensor1@37 {
 		status = "okay";
-		compatible =  "GalaxyCore,gc05a2";
+		compatible =  "galaxycore,gc05a2";
 		reg = <0x37>;
 
-		clocks = <&topckgen CLK_TOP_CAMTG2>,
-			 <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
-		clock-names = "xvclk", "freq_mux";
+		clocks = <&topckgen CLK_TOP_CAMTG2>;
+		clock-names = "xclk";
 		clock-frequency = <24000000>;
-
-		assigned-clocks = <&topckgen CLK_TOP_CAMTG2>,
-				  <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
-		assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
-		assigned-clock-rates = <0>, <24000000>;
 
 		enable-gpios = <&pio 21 GPIO_ACTIVE_HIGH>;
 

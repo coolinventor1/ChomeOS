@@ -44,6 +44,31 @@ mei_pxp_send_message(struct device *dev, const void *message, size_t size, u8 vt
 	byte = mei_cldev_send_vtag(cldev, (u8 *)message, size, vtag);
 	if (byte < 0) {
 		dev_dbg(dev, "mei_cldev_send failed. %zd\n", byte);
+<<<<<<< HEAD   (aac38b365d2ce7fbe7deade51c6b23c4c57429d3 Revert "cpuidle: menu: Avoid discarding useful information")
+||||||| BASE   (759760206d8e88a9e6a8f3a1a69e0210415b06a3 BACKPORT: mei: update mei-pxp's component interface with tim)
+		switch (byte) {
+		case -ENOMEM:
+			fallthrough;
+		case -ENODEV:
+			fallthrough;
+		case -ETIME:
+			ret = mei_pxp_reenable(dev, cldev);
+			if (ret)
+				byte = ret;
+			break;
+=======
+		switch (byte) {
+		case -ENOMEM:
+			fallthrough;
+		case -ENODEV:
+			fallthrough;
+		case -ETIME:
+			ret = mei_pxp_reenable(dev, cldev);
+			if (ret)
+				byte = ret;
+			break;
+		}
+>>>>>>> CHANGE (36f3ceec843d5df993efb8874c8192a7bbdd178f UPSTREAM: mei: pxp: fix mei_pxp_send_message return value)
 		return byte;
 	}
 

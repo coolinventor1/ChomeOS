@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "638df3e6_c629adb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-27T21:16:02Z",
+      "side": 1,
+      "message": "oh... sorry... replaced with this upstream change: \n    https://lkml.kernel.org/netdev/829bf5ad-5497-42b0-9e3c-9680588f8f8c@gmail.com/T/#t",
+      "revId": "be52abc3886eef7c6fc8af5a032a3855f95c10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

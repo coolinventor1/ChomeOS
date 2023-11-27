@@ -353,6 +353,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd14fd3d_655f4166",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10918,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-11-27T17:49:28Z",
+      "side": 1,
+      "message": "My goal was to avoid iterating through all the tasks in the system on each cpu. I agree, we would need to requeue to a temporary queue to be used for the second loop, but I guess that would not be too hard - this could avoid the (on_rq \u003d 2) change and the whole if conditional as well.\n\nThere is a precedence of re-queuing se-\u003egroup_node in the load balancing logic:\nhttps://elixir.bootlin.com/linux/v6.5.12/source/kernel/sched/fair.c#L8701\n\nJust a suggestion for optimization, feel free to ignore if it seems too hard! :-)",
+      "parentUuid": "372a4725_6afaf835",
+      "range": {
+        "startLine": 10918,
+        "startChar": 1,
+        "endLine": 10918,
+        "endChar": 24
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ee8c232_dd23d493",
         "filename": "kernel/sched/core.c",
         "patchSetId": 1

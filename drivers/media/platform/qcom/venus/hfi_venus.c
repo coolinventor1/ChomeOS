@@ -206,7 +206,12 @@ static int venus_write_queue(struct venus_hfi_device *hdev,
 	new_wr_idx = wr_idx + dwords;
 	wr_ptr = (u32 *)(queue->qmem.kva + (wr_idx << 2));
 
+<<<<<<< HEAD   (67a86b CHROMIUM: img-rogue/1.17: Enable PVR_LINUX_PHYSMEM_ZERO_ALL_)
 	if (wr_ptr < (u32 *)queue->qmem.kva || wr_ptr > (u32 *)(queue->qmem.kva + queue->qmem.size))
+=======
+	if (wr_ptr < (u32 *)queue->qmem.kva ||
+	    wr_ptr > (u32 *)(queue->qmem.kva + queue->qmem.size - sizeof(*wr_ptr)))
+>>>>>>> BRANCH (0dd3c4 Linux 5.15.140-rc3)
 		return -EINVAL;
 
 	if (new_wr_idx < qsize) {
@@ -277,7 +282,12 @@ static int venus_read_queue(struct venus_hfi_device *hdev,
 
 	rd_ptr = (u32 *)(queue->qmem.kva + (rd_idx << 2));
 
+<<<<<<< HEAD   (67a86b CHROMIUM: img-rogue/1.17: Enable PVR_LINUX_PHYSMEM_ZERO_ALL_)
 	if (rd_ptr < (u32 *)queue->qmem.kva || rd_ptr > (u32 *)(queue->qmem.kva + queue->qmem.size))
+=======
+	if (rd_ptr < (u32 *)queue->qmem.kva ||
+	    rd_ptr > (u32 *)(queue->qmem.kva + queue->qmem.size - sizeof(*rd_ptr)))
+>>>>>>> BRANCH (0dd3c4 Linux 5.15.140-rc3)
 		return -EINVAL;
 
 	dwords = *rd_ptr >> 2;

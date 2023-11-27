@@ -46,8 +46,6 @@
 #define APU_LOG_WB_FIFO_ST6  (APU_LOGTOP_BASE + 0xD8)
 #define APU_LOG_WB_FIFO_ST7  (APU_LOGTOP_BASE + 0xDC)
 
-
-
 #define APU_LOGTOP_CON_FLAG_ADDR             (APU_LOGTOP_CON)
 #define APU_LOGTOP_CON_FLAG_SHIFT            (8)
 #define APU_LOGTOP_CON_FLAG_MASK             (0xF << \
@@ -112,42 +110,13 @@ enum {
 	DBG_LOG_DEBUG,
 };
 
-#define HWLOGR_ERR(x, args...) \
-	pr_info(HWLOGR_PREFIX "[error] %s " x, __func__, ##args)
-#define HWLOGR_WARN(x, args...) \
-	pr_info(HWLOGR_PREFIX "[warn] %s " x, __func__, ##args)
-#define HWLOGR_INFO(x, args...) \
-	{ \
-		if (g_hw_logger_log_lv >= DBG_LOG_INFO) \
-			pr_info(HWLOGR_PREFIX "%s " \
-			x, __func__, ##args); \
-	}
-#define HWLOGR_DBG(x, args...) \
-	{ \
-		if (g_hw_logger_log_lv >= DBG_LOG_DEBUG) \
-			pr_info(HWLOGR_PREFIX "[debug] %s/%d " \
-			x, __func__, __LINE__, ##args); \
-	}
-
-/* print to console via seq file */
-#define DBG_HWLOG_CON(s, x, args...) \
-	{\
-		if (s) \
-			seq_printf(s, x, ##args); \
-		else \
-			HWLOGR_INFO(x, ##args); \
-	}
-
-#define DBG_ON() (g_hw_logger_log_lv >= DBG_LOG_DEBUG)
-
 #define hwlogr_hex_dump(prefix_str, buf, len) \
 	print_hex_dump(KERN_ERR, prefix_str, DUMP_PREFIX_OFFSET, 16, 1, buf, len, false)
 
-#define APUSYS_HWLOGR_DIR      "apusys_logger"
-#define HWLOGR_LOG_SIZE        (1024 * 1024)
-#define LOCAL_LOG_SIZE         (1024 * 1024)
-
-#define IPI_DEBUG_LEVEL 4
+#define APUSYS_HWLOGR_DIR	"apusys_logger"
+#define HWLOGR_LOG_SIZE		(1024 * 1024)
+#define IPI_DEBUG_LEVEL		4
+#define LOCAL_LOG_SIZE		(1024 * 1024)
 
 /* #define hw_logger_DEBUG */
 int mtk_apu_hw_logger_config_init(struct mtk_apu *apu);

@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca680600_279e9e4d",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10907,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2023-11-27T17:17:34Z",
+      "side": 1,
+      "message": "So the stop_machine tasks run in the stop_sched_class. So scheduling is still \"happening\".\n\nWhen I first implemented this I did not take any locks, however I saw issues that were a result of contention. That might mean I only need to guard the task list (rcu lock).\n\nDefinitely i saw races with do_task_dead().\n\nWhen each cpu finishes its task, it will continue with the scheduling code which can call do_task_dead here[1]. The sequence is __schedule()-\u003econtext_switch()-\u003efinish_task_switch()-\u003esched_class-\u003etask_dead().\n\n[1]https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/upstream/kernel/sched/core.c;l\u003d5315\n\nLet me play around with this more.",
+      "parentUuid": "c51f6472_471db02f",
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3326ffb_d6560a2d",
         "filename": "kernel/sched/core.c",
         "patchSetId": 1
@@ -167,6 +185,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c10325f_544038e3",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10916,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2023-11-27T17:17:34Z",
+      "side": 1,
+      "message": "Acking original comment. Lets keep the wider locking discussion in other comments.",
+      "parentUuid": "a31bb71a_3819edba",
+      "range": {
+        "startLine": 10915,
+        "startChar": 1,
+        "endLine": 10916,
+        "endChar": 22
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55038ef9_61724856",
@@ -204,6 +246,30 @@
       "side": 1,
       "message": "raw spin locks disable preemption, which implies rcu sched lock, which today is basically the same as `rcu_read_lock()`. So the answer is yes, it\u0027s likely unneeded. But it\u0027s unneeded because we are in stop machine anyway.",
       "parentUuid": "55038ef9_61724856",
+      "range": {
+        "startLine": 10917,
+        "startChar": 1,
+        "endLine": 10917,
+        "endChar": 17
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c437678_9b8388fe",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10917,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2023-11-27T17:17:34Z",
+      "side": 1,
+      "message": "Acking this to keep all locking discussions in the first comment.",
+      "parentUuid": "19fa480e_f66b0293",
       "range": {
         "startLine": 10917,
         "startChar": 1,
@@ -263,6 +329,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "372a4725_6afaf835",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10918,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2023-11-27T17:17:34Z",
+      "side": 1,
+      "message": "Also after the call to dequeue, I will not be able to use cfs_tasks unless I create a new local list using the same list node (se-\u003egroup_node). Which is added logic and I am not so sure how much the saving would be.",
+      "parentUuid": "97cf69e7_248620d0",
+      "range": {
+        "startLine": 10918,
+        "startChar": 1,
+        "endLine": 10918,
+        "endChar": 24
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ee8c232_dd23d493",
         "filename": "kernel/sched/core.c",
         "patchSetId": 1
@@ -298,6 +388,30 @@
       "side": 1,
       "message": "Also the rq check, as this looks at all tasks on all rqs, and we only want to queue the one for this rq.",
       "parentUuid": "1ee8c232_dd23d493",
+      "range": {
+        "startLine": 10929,
+        "startChar": 2,
+        "endLine": 10929,
+        "endChar": 82
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "526ed1e7_a096f0b1",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10929,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2023-11-27T17:17:34Z",
+      "side": 1,
+      "message": "It already has the `task_rq(p) !\u003d rq` check.\nI was being explicit by checking the !\u003d 2. Not sure how I feel about that yet. \n\nMarking as resolved since there is no logic error here.",
+      "parentUuid": "11c15333_699d54b6",
       "range": {
         "startLine": 10929,
         "startChar": 2,
@@ -398,6 +512,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5781e4c2_b2219fb3",
+        "filename": "kernel/sched/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2023-11-27T17:17:34Z",
+      "side": 1,
+      "message": "Great catch! Since the CPU is offline we can\u0027t schedule a stop_machine task on it.\nShould I just pick a single cpu to run the offline CPU logic?\nI guess I could technically migrate all rqs on a single cpu. stop_machine will stop all cpus but you can chose which CPUs to run the function on.",
+      "parentUuid": "9234b2c0_61ae1ee2",
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6afd6969_2948584c",
         "filename": "kernel/sched/debug.c",
         "patchSetId": 1
@@ -409,6 +541,30 @@
       "writtenOn": "2023-11-22T12:47:22Z",
       "side": 1,
       "message": "would it be better to have this as a sysctl? Having the logic here would possibly call stop_machine be invoked for every SCHED_FEAT change(if EEVDF) I guess.",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 118,
+        "endChar": 2
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b805bd78_5df12a42",
+        "filename": "kernel/sched/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2023-11-27T17:17:34Z",
+      "side": 1,
+      "message": "It shouldn\u0027t unless eevdf feature is changed.\nHowever there is no precedence to put it here. Do you have a pointer to another example using sysctl that seems to match what we are doing here?",
+      "parentUuid": "6afd6969_2948584c",
       "range": {
         "startLine": 115,
         "startChar": 1,

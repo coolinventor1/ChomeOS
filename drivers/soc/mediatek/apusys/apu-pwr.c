@@ -10,8 +10,15 @@
 #include <linux/of_device.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/regulator/consumer.h>
 
 #include "apu-pwr.h"
+
+#define VAPU_DEF_VOLT		(775000)
+#define VSRAM_CON_SAFE_VOLT	(750000)
+#define VSRAM_CON_SAFE_VOLT_H	(800000)
+#define VSRAM_DEF_VOLT	((VAPU_DEF_VOLT > VSRAM_CON_SAFE_VOLT) ? \
+			 VSRAM_CON_SAFE_VOLT_H : VSRAM_CON_SAFE_VOLT)
 
 static int check_pwr_data(struct apu_power *apupwr)
 {
@@ -20,6 +27,43 @@ static int check_pwr_data(struct apu_power *apupwr)
 		return -ENODEV;
 	}
 	return 0;
+}
+
+static int apu_power_regul_init(struct device *dev)
+{
+	struct regulator *vapu_reg_id, *vsram_reg_id;
+	int ret = 0;
+
+	vapu_reg_id = devm_regulator_get_optional(dev, "vapu");
+	if (IS_ERR(vapu_reg_id)) {
+		ret = PTR_ERR(vapu_reg_id);
+		if (ret != -EPROBE_DEFER)
+			dev_err(dev, "%s: failed to get vapu regulator\n",
+				__func__);
+		return ret;
+	}
+
+	vsram_reg_id = devm_regulator_get_optional(dev, "vsram");
+	if (IS_ERR(vsram_reg_id)) {
+		ret = PTR_ERR(vsram_reg_id);
+		if (ret != -EPROBE_DEFER)
+			dev_err(dev, "%s: failed to get vsram regulator\n",
+				__func__);
+		return ret;
+	}
+
+	/* set vsram/vapu to default voltage */
+	ret = regulator_set_voltage(vsram_reg_id,
+			      VSRAM_DEF_VOLT, VSRAM_DEF_VOLT);
+	if (ret != 0)
+		dev_err(dev, "%s: failed to set vsram default voltage to %d\n", __func__, VSRAM_DEF_VOLT);
+
+	ret = regulator_set_voltage(vapu_reg_id,
+			      VAPU_DEF_VOLT, VAPU_DEF_VOLT);
+	if (ret != 0)
+		dev_err(dev, "%s: failed to set vapu default voltage %d\n", __func__, VAPU_DEF_VOLT);
+
+	return ret;
 }
 
 static int apu_power_probe(struct platform_device *pdev)
@@ -42,6 +86,11 @@ static int apu_power_probe(struct platform_device *pdev)
 	dev_info(dev, "%s: %s probe\n",
 		 __func__, apupwr->plat_data->plat_name);
 
+	/* prepare regulators */
+	ret = apu_power_regul_init(dev);
+	if (ret)
+		goto err_exit;
+
 	/* init remote ipi channel */
 	ret = apu_power_ipi_init(dev);
 	if (ret) {
@@ -54,6 +103,7 @@ static int apu_power_probe(struct platform_device *pdev)
 
 err_ipi_init:
 	apu_power_ipi_exit(dev);
+err_exit:
 	return ret;
 }
 

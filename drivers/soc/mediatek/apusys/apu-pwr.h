@@ -10,6 +10,9 @@
 
 struct apupwr_plat_data {
 	const char *plat_name;
+	const uint32_t vapu_def_volt;
+	const uint32_t vsram_con_safe_volt;
+	const uint32_t vsram_con_safe_volt_h;
 };
 
 struct apu_power {

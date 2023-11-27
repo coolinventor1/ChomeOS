@@ -10,8 +10,12 @@
 #include <linux/of_device.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/regulator/consumer.h>
 
 #include "apu-pwr.h"
+
+#define VSRAM_DEF_VOLT	((plat_data->vapu_def_volt > plat_data->vsram_con_safe_volt) ? \
+			  plat_data->vsram_con_safe_volt_h : plat_data->vsram_con_safe_volt)
 
 static int check_pwr_data(struct apu_power *apupwr)
 {
@@ -20,6 +24,51 @@ static int check_pwr_data(struct apu_power *apupwr)
 		return -ENODEV;
 	}
 	return 0;
+}
+
+static int apu_power_regul_init(struct device *dev)
+{
+	struct regulator *vapu_reg_id, *vsram_reg_id;
+	const struct apupwr_plat_data *plat_data;
+	int ret = 0;
+
+	plat_data = device_get_match_data(dev);
+	if(!plat_data) {
+		dev_err(dev, "%s: no platform data\n", __func__);
+		return -ENODEV;
+	}
+
+	vapu_reg_id = devm_regulator_get_optional(dev, "vapu");
+	if (IS_ERR(vapu_reg_id)) {
+		ret = PTR_ERR(vapu_reg_id);
+		if (ret != -EPROBE_DEFER)
+			dev_err(dev, "%s: failed to get vapu regulator\n",
+				__func__);
+		return ret;
+	}
+
+	vsram_reg_id = devm_regulator_get_optional(dev, "vsram");
+	if (IS_ERR(vsram_reg_id)) {
+		ret = PTR_ERR(vsram_reg_id);
+		if (ret != -EPROBE_DEFER)
+			dev_err(dev, "%s: failed to get vsram regulator\n",
+				__func__);
+		return ret;
+	}
+
+	/* set vsram/vapu to default voltage */
+	ret = regulator_set_voltage(vsram_reg_id,
+			      VSRAM_DEF_VOLT, VSRAM_DEF_VOLT);
+	if (ret != 0)
+		dev_err(dev, "%s: failed to set vsram default voltage to %d\n", __func__, VSRAM_DEF_VOLT);
+
+	ret = regulator_set_voltage(vapu_reg_id,
+			      plat_data->vapu_def_volt, plat_data->vapu_def_volt);
+	if (ret != 0)
+		dev_err(dev, "%s: failed to set vapu default voltage %d\n",
+			__func__, plat_data->vapu_def_volt);
+
+	return ret;
 }
 
 static int apu_power_probe(struct platform_device *pdev)
@@ -42,6 +91,11 @@ static int apu_power_probe(struct platform_device *pdev)
 	dev_info(dev, "%s: %s probe\n",
 		 __func__, apupwr->plat_data->plat_name);
 
+	/* prepare regulators */
+	ret = apu_power_regul_init(dev);
+	if (ret)
+		goto err_exit;
+
 	/* init remote ipi channel */
 	ret = apu_power_ipi_init(dev);
 	if (ret) {
@@ -54,6 +108,7 @@ static int apu_power_probe(struct platform_device *pdev)
 
 err_ipi_init:
 	apu_power_ipi_exit(dev);
+err_exit:
 	return ret;
 }
 
@@ -71,7 +126,10 @@ static int apu_power_remove(struct platform_device *pdev)
 }
 
 static const struct apupwr_plat_data mt8188_plat_data = {
-	.plat_name             = "mt8188_apupwr",
+	.plat_name   = "mt8188_apupwr",
+	.vapu_def_volt = 775000,
+	.vsram_con_safe_volt = 750000,
+	.vsram_con_safe_volt_h = 800000
 };
 
 static const struct of_device_id apu_power_of_match[] = {

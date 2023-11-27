@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e35fa6b_2d1848b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-11-27T20:08:57Z",
+      "side": 1,
+      "message": "hi Xin Ji, can you refresh this patch to a FROMLIST version, and base it on top of ToT? Thanks.",
+      "revId": "751ce728250e3677adb36e38eafc72751efa2858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

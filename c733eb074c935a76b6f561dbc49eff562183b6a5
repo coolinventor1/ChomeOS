@@ -567,6 +567,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc368b29_49171d76",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2023-11-27T03:02:00Z",
+      "side": 1,
+      "message": "For upstream submission, I would suggest that we just use the new API. After that, you can backport them with the corresponding changes for different kernel versions.",
+      "parentUuid": "5e45119c_d5001f4c",
+      "revId": "c733eb074c935a76b6f561dbc49eff562183b6a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb22d0f1_c767c0b9",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 47

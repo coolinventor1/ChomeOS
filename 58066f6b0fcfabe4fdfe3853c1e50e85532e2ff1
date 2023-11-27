@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce65a8c_01d6a3ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 152
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-11-27T08:28:52Z",
+      "side": 1,
+      "message": "Add back CL:4486582 - this was accidentally dropped in #143 and causing suspend failure since then",
+      "revId": "58066f6b0fcfabe4fdfe3853c1e50e85532e2ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -69,6 +69,23 @@
       "parentUuid": "4265f15f_9d7026e9",
       "revId": "2256017873238340224b5a28542b8878fc2811d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef0f747a_a6f38d16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-11-28T20:50:00Z",
+      "side": 1,
+      "message": "V+1 after discussion with TPMs and test to make sure no regression on RT5682-V",
+      "revId": "2256017873238340224b5a28542b8878fc2811d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

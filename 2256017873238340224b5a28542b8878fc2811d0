@@ -33,6 +33,24 @@
       "message": "Should we touch line [679](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/sound/soc/intel/boards/glk_rt5682_max98357a.c;l\u003d679;drc\u003dffcdf354555b832ac8f59c6eb37c715099afb090) of `glk_rt5682_max98357a.c` as well?",
       "revId": "2256017873238340224b5a28542b8878fc2811d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4265f15f_9d7026e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-11-28T05:46:17Z",
+      "side": 1,
+      "message": "Sorry, should be this [line](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/sound/soc/intel/boards/glk_rt5682_max98357a.c;l\u003d633;drc\u003dffcdf354555b832ac8f59c6eb37c715099afb090)",
+      "parentUuid": "1eeb3c82_cd605f1d",
+      "revId": "2256017873238340224b5a28542b8878fc2811d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

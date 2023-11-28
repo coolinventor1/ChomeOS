@@ -338,6 +338,10 @@ enum {
 
 #define TRACE_EVENT_FL_UKPROBE (TRACE_EVENT_FL_KPROBE | TRACE_EVENT_FL_UPROBE)
 
+#define TRACE_EVENT_FL_DYNAMIC_MASK					\
+	(TRACE_EVENT_FL_DYNAMIC | TRACE_EVENT_FL_KPROBE |		\
+	 TRACE_EVENT_FL_UPROBE | TRACE_EVENT_FL_EPROBE)
+
 struct trace_event_call {
 	struct list_head	list;
 	struct trace_event_class *class;

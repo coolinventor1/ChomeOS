@@ -16,7 +16,7 @@ int mtk_apu_debug_init(struct mtk_apu *apu)
 	ret = mtk_apu_ipi_register(apu, MTK_APU_IPI_LOG_LEVEL,
 			mtk_apu_hw_log_level_ipi_handler, NULL);
 	if (ret)
-		HWLOGR_ERR("Fail in hw_log_level_ipi_init\n");
+		pr_err("Fail in hw_log_level_ipi_init\n");
 
 	return 0;
 }

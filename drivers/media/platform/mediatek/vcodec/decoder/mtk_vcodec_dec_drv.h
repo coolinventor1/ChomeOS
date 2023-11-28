@@ -17,7 +17,7 @@
 #define MTK_VCODEC_DEC_NAME	"mtk-vcodec-dec"
 
 #define IS_VDEC_LAT_ARCH(hw_arch) ((hw_arch) >= MTK_VDEC_LAT_SINGLE_CORE)
-#define IS_VDEC_INNER_RACING(capability) ((capability) & MTK_VCODEC_INNER_RACING)
+#define IS_VDEC_INNER_RACING(capability) (false)
 
 /*
  * enum mtk_vdec_format_types - Structure used to get supported

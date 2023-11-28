@@ -198,6 +198,24 @@ static void mtk_vcodec_mem_dec_free_sec(struct mtk_vcodec_mem *mem)
 	mem->va = NULL;
 	mem->dma_addr = 0;
 	mem->size = 0;
+#if 0
+	struct dma_buf_attachment *attach;
+	struct dma_buf *dma_buf;
+
+	attach = mem->attach;
+	if (mem->sgt)
+		dma_buf_unmap_attachment_unlocked(attach, mem->sgt, DMA_BIDIRECTIONAL);
+
+	dma_buf = attach->dmabuf;
+	dma_buf_detach(attach->dmabuf, attach);
+	dma_buf_put(dma_buf);
+
+	mem->attach = NULL;
+	mem->sgt = NULL;
+	mem->va = NULL;
+	mem->dma_addr = 0;
+	mem->size = 0;
+#endif
 }
 
 static void mtk_vcodec_mem_dec_free(void *priv, struct mtk_vcodec_mem *mem)

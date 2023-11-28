@@ -12,7 +12,7 @@
 #include <linux/slab.h>
 #include <media/videobuf2-v4l2.h>
 
-#define NUM_BUFFER_COUNT 3
+#define NUM_BUFFER_COUNT 1
 
 struct vdec_lat_buf;
 struct mtk_vcodec_dec_ctx;

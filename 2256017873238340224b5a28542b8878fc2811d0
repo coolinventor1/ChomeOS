@@ -51,6 +51,24 @@
       "parentUuid": "1eeb3c82_cd605f1d",
       "revId": "2256017873238340224b5a28542b8878fc2811d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eb9dd86_e74c2686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-11-28T17:23:48Z",
+      "side": 1,
+      "message": "no, that line is a `char *` whereas the line being modified is a `char[20]` so changing is not needed. id !\u003d name",
+      "parentUuid": "4265f15f_9d7026e9",
+      "revId": "2256017873238340224b5a28542b8878fc2811d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

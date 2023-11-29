@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c933b6_d3b4bc16",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-11-29T03:12:19Z",
+      "side": 0,
+      "message": "CrOS has latest changes, keep them.",
+      "revId": "29ff46b0252f0f1f88a1205318658ea8aeb3e00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb3e582_8d105d4b",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-11-29T03:12:19Z",
+      "side": 0,
+      "message": "CrOS has latest changes, keep them.",
+      "revId": "29ff46b0252f0f1f88a1205318658ea8aeb3e00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a25d712_df2f9f1c",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-11-29T03:12:19Z",
+      "side": 0,
+      "message": "Keep Both",
+      "revId": "29ff46b0252f0f1f88a1205318658ea8aeb3e00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3534f7e_60c72270",
+        "filename": "net/netfilter/nf_tables_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8352,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-11-29T03:12:19Z",
+      "side": 0,
+      "message": "Keep Both.",
+      "revId": "29ff46b0252f0f1f88a1205318658ea8aeb3e00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -9,6 +9,7 @@
 #include "gt/intel_gt.h"
 #include "gt/intel_gt_pm.h"
 #include "gt/intel_gt_requests.h"
+#include "pxp/intel_pxp_pm.h"
 
 #include "i915_driver.h"
 #include "i915_drv.h"
@@ -92,6 +93,7 @@ int i915_gem_backup_suspend(struct drm_i915_private *i915)
 	if (ret)
 		goto out_recover;
 
+	intel_pxp_suspend_prepare(&to_gt(i915)->pxp);
 	i915_gem_suspend(i915);
 
 	/*

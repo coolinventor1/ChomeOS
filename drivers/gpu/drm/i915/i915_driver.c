@@ -1176,6 +1176,8 @@ static void i915_drm_complete(struct drm_device *dev)
 static int i915_drm_prepare(struct drm_device *dev)
 {
 	struct drm_i915_private *i915 = to_i915(dev);
+	
+	intel_pxp_suspend_prepare(i915->pxp);
 
 	/*
 	 * NB intel_display_suspend() may issue new requests after we've

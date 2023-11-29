@@ -69,6 +69,24 @@
       "message": "Could we also get this part taken out as another function? I guess that will simplify the error handling.",
       "revId": "825cbae82314df61d8577744a46d768603bfa457",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bacbff50_66cea2bd",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-11-29T23:55:45Z",
+      "side": 1,
+      "message": "I have combined some mtk init. functions .\nPlease check it",
+      "parentUuid": "85f8aa41_b6efedfd",
+      "revId": "825cbae82314df61d8577744a46d768603bfa457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

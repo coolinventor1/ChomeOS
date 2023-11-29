@@ -10,6 +10,38 @@
 #include "sof_hdmi_common.h"
 #include "sof_ssp_common.h"
 
+/* SSP port number for headphone codec */
+#define SOF_SSP_PORT_CODEC_SHIFT		0
+#define SOF_SSP_PORT_CODEC_MASK			(GENMASK(2, 0))
+#define SOF_SSP_PORT_CODEC(quirk)		\
+	(((unsigned long)(quirk) << SOF_SSP_PORT_CODEC_SHIFT) & SOF_SSP_PORT_CODEC_MASK)
+
+/* SSP port number for speaker amplifier */
+#define SOF_SSP_PORT_AMP_SHIFT			3
+#define SOF_SSP_PORT_AMP_MASK			(GENMASK(5, 3))
+#define SOF_SSP_PORT_AMP(quirk)			\
+	(((unsigned long)(quirk) << SOF_SSP_PORT_AMP_SHIFT) & SOF_SSP_PORT_AMP_MASK)
+
+/* SSP port number for BT audio offload */
+#define SOF_SSP_PORT_BT_OFFLOAD_SHIFT		6
+#define SOF_SSP_PORT_BT_OFFLOAD_MASK		(GENMASK(8, 6))
+#define SOF_SSP_PORT_BT_OFFLOAD(quirk)		\
+	(((unsigned long)(quirk) << SOF_SSP_PORT_BT_OFFLOAD_SHIFT) & SOF_SSP_PORT_BT_OFFLOAD_MASK)
+
+/* SSP port mask for HDMI capture */
+#define SOF_SSP_MASK_HDMI_CAPTURE_SHIFT		9
+#define SOF_SSP_MASK_HDMI_CAPTURE_MASK		(GENMASK(14, 9))
+#define SOF_SSP_MASK_HDMI_CAPTURE(quirk)	\
+	(((unsigned long)(quirk) << SOF_SSP_MASK_HDMI_CAPTURE_SHIFT) & SOF_SSP_MASK_HDMI_CAPTURE_MASK)
+
+/* Number of idisp HDMI BE link */
+#define SOF_NUM_IDISP_HDMI_SHIFT		15
+#define SOF_NUM_IDISP_HDMI_MASK			(GENMASK(17, 15))
+#define SOF_NUM_IDISP_HDMI(quirk)		\
+	(((unsigned long)(quirk) << SOF_NUM_IDISP_HDMI_SHIFT) & SOF_NUM_IDISP_HDMI_MASK)
+
+#define SOF_BT_OFFLOAD_PRESENT			BIT(18)
+
 enum {
 	SOF_LINK_NONE = 0,
 	SOF_LINK_CODEC,
@@ -95,5 +127,7 @@ struct sof_card_private {
 int sof_intel_board_card_late_probe(struct snd_soc_card *card);
 int sof_intel_board_set_dai_link(struct device *dev, struct snd_soc_card *card,
 				 struct sof_card_private *ctx);
+struct sof_card_private *
+sof_intel_board_get_ctx(struct device *dev, unsigned long board_quirk);
 
 #endif /* __SOF_INTEL_BOARD_HELPERS_H */

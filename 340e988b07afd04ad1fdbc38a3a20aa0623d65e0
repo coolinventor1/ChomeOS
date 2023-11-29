@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8b4d9a_b79e583d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1428748
+      },
+      "writtenOn": "2023-11-29T07:50:45Z",
+      "side": 1,
+      "message": "LGTM! Leaving the +2 to wifi team",
+      "revId": "340e988b07afd04ad1fdbc38a3a20aa0623d65e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

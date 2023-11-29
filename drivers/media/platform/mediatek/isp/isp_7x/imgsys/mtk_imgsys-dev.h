@@ -65,13 +65,6 @@ extern unsigned int nodes_num;
 #define	MTK_IMGSYS_VIDEO_NODE_CTRLMETA_OUT	(nodes_num - 3)
 #define	MTK_IMGSYS_VIDEO_NODE_TUNING_OUT	(nodes_num - 4)
 
-
-enum imgsys_user_state {
-	DIP_STATE_INIT	= 0,
-	DIP_STATE_STREAMON,
-	DIP_STATE_STREAMOFF
-};
-
 enum mtk_imgsys_pixel_mode {
 	mtk_imgsys_pixel_mode_default = 0,
 	mtk_imgsys_pixel_mode_1,
@@ -200,12 +193,6 @@ struct imgsys_event_status {
 	__u32 frame_number;
 };
 
-struct imgsys_user_list {
-	// list for mtk_imgsys_user
-	struct list_head list;
-	struct mutex user_lock;
-};
-
 struct mtk_imgsys_dvfs {
 	struct device *dev;
 	struct regulator *reg;
@@ -296,7 +283,6 @@ struct mtk_imgsys_dev {
 	struct mutex hw_op_lock;
 	/* To restrict the max number of request be send to SCP */
 	struct semaphore sem;
-	struct imgsys_user_list imgsys_users;
 	uint32_t reg_table_size;
 	uint32_t isp_version;
 	const struct mtk_imgsys_pipe_desc *cust_pipes;
@@ -308,29 +294,6 @@ struct mtk_imgsys_dev {
 	debug_dump dump;
 	atomic_t imgsys_user_cnt;
 	struct kref init_kref;
-};
-
-/* contained in struct mtk_imgsys_user's done_list */
-struct done_frame_pack {
-	struct frame_param_pack pack;
-	struct list_head done_entry;
-};
-
-struct mtk_imgsys_user {
-	struct list_head entry;
-	u16 id;
-	struct v4l2_fh *fh;
-	enum imgsys_user_enum user_enum;
-
-	/* used by batch mode only */
-	wait_queue_head_t enque_wq;
-	struct list_head done_list;  /* contains struct done_frame_pack */
-	bool dqdonestate; /*batchmode use to check dqdonestate*/
-	wait_queue_head_t done_wq;
-
-	// ToDo: should also sync with standard mode
-	enum imgsys_user_state state;
-	spinlock_t lock;
 };
 
 struct mtk_imgsys_time_state {

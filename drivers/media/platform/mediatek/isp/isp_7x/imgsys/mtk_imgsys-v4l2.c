@@ -994,28 +994,6 @@ static int mtk_imgsys_s_selection(struct file *file, void *priv,
 	return 0;
 }
 
-static bool get_user_by_file(struct file *filp, struct mtk_imgsys_user **user)
-{
-	bool found = false;
-	struct mtk_imgsys_pipe *pipe = video_drvdata(filp);
-	struct mtk_imgsys_dev *imgsys_dev = pipe->imgsys_dev;
-
-	mutex_lock(&imgsys_dev->imgsys_users.user_lock);
-	list_for_each_entry((*user), &imgsys_dev->imgsys_users.list, entry) {
-		if ((*user) == NULL)
-			continue;
-
-		if ((*user)->fh == filp->private_data) {
-			found = true;
-			pr_debug("%s: user(%p) found! id(%d)", __func__, (*user),
-				(*user)->id);
-			break;
-		}
-	}
-	mutex_unlock(&imgsys_dev->imgsys_users.user_lock);
-	return found;
-}
-
 static int mtkdip_ioc_add_kva(struct v4l2_subdev *subdev, void *arg)
 {
 	struct mtk_imgsys_pipe *imgsys_pipe = mtk_imgsys_subdev_to_pipe(subdev);
@@ -1446,58 +1424,6 @@ static void mtk_imgsys_vb2_request_queue(struct media_request *req)
 		__func__, pipe->desc->name, pipe->num_pending_jobs);
 	spin_unlock_irqrestore(&pipe->pending_job_lock, flag);
 	vb2_request_queue(req);
-}
-
-int mtk_imgsys_v4l2_fh_open(struct file *filp)
-{
-	struct mtk_imgsys_user *user;
-	struct mtk_imgsys_pipe *pipe = video_drvdata(filp);
-	//struct mtk_imgsys_video_device *node = mtk_imgsys_file_to_node(filp);
-	struct mtk_imgsys_dev *imgsys_dev = pipe->imgsys_dev;
-	static unsigned short count = MTK_IMGSYS_PIPE_ID_REPROCESS;
-
-	v4l2_fh_open(filp);
-	// keep fh in user structure
-	user = vzalloc(sizeof(*user));
-	user->fh = filp->private_data;
-	user->id = ++count;
-	init_waitqueue_head(&user->done_wq);
-	init_waitqueue_head(&user->enque_wq);
-	INIT_LIST_HEAD(&user->done_list);
-	user->dqdonestate = false;
-	user->state = DIP_STATE_INIT;
-	spin_lock_init(&user->lock);
-
-	// add user to list head
-	mutex_lock(&imgsys_dev->imgsys_users.user_lock);
-	list_add_tail(&user->entry, &imgsys_dev->imgsys_users.list);
-	mutex_unlock(&imgsys_dev->imgsys_users.user_lock);
-	pr_debug("%s: id(%d)\n", __func__, user->id);
-	return 0;
-}
-
-int mtk_imgsys_v4l2_fh_release(struct file *filp)
-{
-	struct mtk_imgsys_user *user;
-	struct mtk_imgsys_pipe *pipe = video_drvdata(filp);
-	struct mtk_imgsys_dev *imgsys_dev = pipe->imgsys_dev;
-	int ret = 0;
-
-	pr_debug("%s: filp(%p)\n", __func__, filp);
-	ret = get_user_by_file(filp, &user);
-	if (ret < 0) {
-		pr_info("%s: cannot find user\n", __func__);
-	} else {
-		// delete user to list head
-		mutex_lock(&imgsys_dev->imgsys_users.user_lock);
-		list_del(&user->entry);
-		mutex_unlock(&imgsys_dev->imgsys_users.user_lock);
-		pr_debug("%s: id(%d)\n", __func__, user->id);
-		vfree(user);
-	}
-	vb2_fop_release(filp);
-
-	return 0;
 }
 
 int mtk_imgsys_dev_media_register(struct device *dev,
@@ -1990,8 +1916,6 @@ static void mtk_imgsys_res_release(struct mtk_imgsys_dev *imgsys_dev)
 	atomic_set(&imgsys_dev->num_composing, 0);
 	atomic_set(&imgsys_dev->imgsys_enqueue_cnt, 0);
 	atomic_set(&imgsys_dev->imgsys_user_cnt, 0);
-
-	mutex_destroy(&imgsys_dev->imgsys_users.user_lock);
 }
 
 static int __maybe_unused mtk_imgsys_pm_suspend(struct device *dev)
@@ -2211,8 +2135,6 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 	//pm_runtime_set_autosuspend_delay(&pdev->dev, 3000);
 	//pm_runtime_use_autosuspend(&pdev->dev);
 	pm_runtime_enable(&pdev->dev);
-	INIT_LIST_HEAD(&imgsys_dev->imgsys_users.list);
-	mutex_init(&imgsys_dev->imgsys_users.user_lock);
 
 	imgsys_pm_dev = &pdev->dev;
 #if IS_ENABLED(CONFIG_PM)

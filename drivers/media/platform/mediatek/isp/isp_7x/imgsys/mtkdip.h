@@ -50,17 +50,6 @@ struct init_info {
 
 #define BATCH_MODE_MAX_FRAMES (32)
 
-enum imgsys_user_enum {
-	DIP_DEFAULT,
-	DIP_AIHDRCORE_FE_FM,
-	DIP_AINRCORE_FE_FM,
-	DIP_BOKEHNODE,
-	DIP_CAPTURE,
-	DIP_DEPTH_MAP,
-	DIP_MFLLCORE_MFB,
-	DIP_STREAMING,
-};
-
 /*
  * New added for v4l2 dip driver - batch mode/multi-frames.
  * Use case:

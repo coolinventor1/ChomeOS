@@ -70,10 +70,9 @@ int optee_notif_wait(struct optee *optee, u_int key, u32 timeout)
 	 * Unlock temporarily and wait for completion.
 	 */
 	spin_unlock_irqrestore(&optee->notif.lock, flags);
-	if (timeout != 0) {
-		if (wait_for_completion_timeout(&entry->c, timeout) == 0)
-			rc = -EBUSY;
-	} else
+	if (timeout != 0)
+		rc = wait_for_completion_timeout(&entry->c, timeout);
+	else
 		wait_for_completion(&entry->c);
 	spin_lock_irqsave(&optee->notif.lock, flags);
 

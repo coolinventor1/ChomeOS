@@ -38,22 +38,19 @@
 
 #define HI1339_RGB_DEPTH 10
 
- /* i2c slave addr: 0x20@7bit, 0x40@8bit */
 #define HI1339_REG_CHIP_ID 0x0716
 #define HI1339_CHIP_ID 0x1339
 
-/* horizontal-timings from sensor */
-#define HI1339_REG_LLP 0x0206
+#define HI1339_REG_LINE_LENGTH 0x0206
 #define HI1339_HTS_30FPS 720
 #define HI1339_HTS_60FPS 720
 
-/* vertical-timings from sensor */
-#define HI1339_REG_FLL 0x020E
-#define HI1339_FLL_30FPS 3332
-#define HI1339_FLL_30FPS_MIN 3332
-#define HI1339_FLL_60FPS 1666
-#define HI1339_FLL_60FPS_MIN 1666
-#define HI1339_FLL_MAX 0x7fff
+#define HI1339_REG_FRAME_LENGTH 0x020E
+#define HI1339_VTS_30FPS 3332
+#define HI1339_VTS_30FPS_MIN 3332
+#define HI1339_VTS_60FPS 1666
+#define HI1339_VTS_60FPS_MIN 1666
+#define HI1339_VTS_MAX 0x7fff
 
 /* streaming controls from sensor */
 /* [8] 1: streaming, 0:standby */
@@ -93,6 +90,9 @@
 
 #define HI1339_REG_FORMAT_X 0x0F04
 #define HI1339_REG_FORMAT_Y 0x0F06
+
+#define HI1339_MIN_SLEEP_US  2000
+#define HI1339_MAX_SLEEP_US  3000
 
 static const char *const hi1339_test_pattern_menu[] = {
 	"No Pattern",
@@ -4413,8 +4413,8 @@ static const struct hi1339_mode hi1339_modes[] = {
 		.link_freq_index = HI1339_LINK_FREQ_1440MBPS_INDEX,
 
 		.hts = HI1339_HTS_30FPS,
-		.vts_def = HI1339_FLL_30FPS,
-		.vts_min = HI1339_FLL_30FPS_MIN,
+		.vts_def = HI1339_VTS_30FPS,
+		.vts_min = HI1339_VTS_30FPS_MIN,
 		.max_framerate = 300,
 	},
 	{
@@ -4427,8 +4427,8 @@ static const struct hi1339_mode hi1339_modes[] = {
 		.link_freq_index = HI1339_LINK_FREQ_624MBPS_INDEX,
 
 		.hts = HI1339_HTS_60FPS,
-		.vts_def = HI1339_FLL_60FPS,
-		.vts_min = HI1339_FLL_60FPS_MIN,
+		.vts_def = HI1339_VTS_60FPS,
+		.vts_min = HI1339_VTS_60FPS_MIN,
 		.max_framerate = 600,
 	},
 };
@@ -4705,7 +4705,7 @@ static int hi1339_power_on(struct device *dev)
 	int ret;
 
 	gpiod_set_value_cansleep(hi1339->enable_gpio, 0);
-	usleep_range(2000, 3000);
+	usleep_range(HI1339_MIN_SLEEP_US, HI1339_MAX_SLEEP_US);
 
 	ret = regulator_bulk_enable(HI1339_NUM_SUPPLIES, hi1339->supplies);
 	if (ret < 0) {
@@ -4721,7 +4721,7 @@ static int hi1339_power_on(struct device *dev)
 	}
 
 	gpiod_set_value_cansleep(hi1339->enable_gpio, 1);
-	usleep_range(12000, 15000);
+	usleep_range(HI1339_MIN_SLEEP_US, HI1339_MAX_SLEEP_US);
 
 	return 0;
 }
@@ -4737,7 +4737,7 @@ static int hi1339_power_off(struct device *dev)
 	clk_disable_unprepare(hi1339->xclk);
 
 	regulator_bulk_disable(HI1339_NUM_SUPPLIES, hi1339->supplies);
-	usleep_range(10, 20);
+	usleep_range(HI1339_MIN_SLEEP_US, HI1339_MAX_SLEEP_US);
 
 	return 0;
 }
@@ -4857,7 +4857,7 @@ static int hi1339_update_cur_mode_controls(struct hi1339 *hi1339)
 
 	ret = __v4l2_ctrl_modify_range(hi1339->vblank,
 				       hi1339->cur_mode->vts_min - hi1339->cur_mode->height,
-				       HI1339_FLL_MAX - hi1339->cur_mode->height, 1,
+				       HI1339_VTS_MAX - hi1339->cur_mode->height, 1,
 				       hi1339->cur_mode->vts_def - hi1339->cur_mode->height);
 	if (ret)
 		dev_err(hi1339->dev, "VB ctrl range update failed\n");
@@ -5015,7 +5015,7 @@ static int hi1339_set_ctrl(struct v4l2_ctrl *ctrl)
 
 	case V4L2_CID_VBLANK:
 		/* Update FLL that meets expected vertical blanking */
-		ret = hi1339_write_reg(hi1339, HI1339_REG_FLL,
+		ret = hi1339_write_reg(hi1339, HI1339_REG_FRAME_LENGTH,
 				       HI1339_REG_VALUE_16BIT,
 				       hi1339->cur_mode->height + ctrl->val);
 		break;
@@ -5351,7 +5351,7 @@ static int hi1339_init_controls(struct hi1339 *hi1339)
 					   &hi1339_ctrl_ops,
 					   V4L2_CID_VBLANK,
 					   hi1339->cur_mode->vts_min - hi1339->cur_mode->height,
-					   HI1339_FLL_MAX - hi1339->cur_mode->height, 1,
+					   HI1339_VTS_MAX - hi1339->cur_mode->height, 1,
 					   hi1339->cur_mode->vts_def - hi1339->cur_mode->height);
 
 	h_blank = hi1339->cur_mode->hts - hi1339->cur_mode->width;

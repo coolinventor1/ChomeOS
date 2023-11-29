@@ -49,7 +49,6 @@
 
 #define GC08A3_RGB_DEPTH 10
 
-/* frame length */
 #define GC08A3_FRAME_LENGTH_REG 0x0340
 #define GC08A3_VTS_30FPS 2548
 #define GC08A3_VTS_30FPS_MIN 2548
@@ -58,7 +57,6 @@
 #define GC08A3_VTS_MAX 0xfff0
 #define GC08A3_FRAME_LENGTH_MARGIN 48
 
-/* line length */
 #define GC08A3_LINE_LENGTH_REG 0x0342
 #define GC08A3_HTS_30FPS 3640
 #define GC08A3_HTS_60FPS 3640

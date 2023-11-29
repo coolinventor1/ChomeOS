@@ -50,7 +50,6 @@
 
 #define GC05A2_RGB_DEPTH 10
 
-/* frame length */
 #define GC05A2_FRAME_LENGTH_REG 0x0340
 #define GC05A2_VTS_30FPS 2032
 #define GC05A2_VTS_30FPS_MIN 2032
@@ -58,7 +57,6 @@
 #define GC05A2_VTS_60FPS_MIN 1032
 #define GC05A2_VTS_MAX 0xffff
 
-/* line length */
 #define GC05A2_LINE_LENGTH_REG 0x0342
 #define GC05A2_HTS_30FPS 3664
 #define GC05A2_HTS_60FPS 3616

@@ -171,10 +171,6 @@ static int mtk_imgsys_vb2_request_validate(struct media_request *req);
 
 static void mtk_imgsys_vb2_request_queue(struct media_request *req);
 
-int mtk_imgsys_v4l2_fh_open(struct file *filp);
-
-int mtk_imgsys_v4l2_fh_release(struct file *filp);
-
 static const struct media_device_ops mtk_imgsys_media_req_ops = {
 	.req_validate = mtk_imgsys_vb2_request_validate,
 	.req_queue = mtk_imgsys_vb2_request_queue,
@@ -214,8 +210,8 @@ static const struct vb2_ops mtk_imgsys_vb2_video_ops = {
 
 static const struct v4l2_file_operations mtk_imgsys_v4l2_fops = {
 	.unlocked_ioctl = video_ioctl2,
-	.open = mtk_imgsys_v4l2_fh_open,
-	.release = mtk_imgsys_v4l2_fh_release,
+	.open = v4l2_fh_open,
+	.release = vb2_fop_release,
 	.poll = vb2_fop_poll,
 	.mmap = vb2_fop_mmap,
 #ifdef CONFIG_COMPAT

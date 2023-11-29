@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c1a12e_52df46c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2023-11-29T23:50:22Z",
+      "side": 1,
+      "message": "You may want to take a look at this.",
+      "revId": "bfc45b7d1d4b50901f01197b3914d310b4a8327b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c89901_6fb6a51a",
+        "filename": "drivers/net/ethernet/realtek/r8169_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2023-11-29T23:50:22Z",
+      "side": 1,
+      "message": "I am not sure about this.  I would have moved the entire switch from the old rtl_pll_power_down() because this changes the behavior for a number of RTL_GIGA_MAC_VER*.",
+      "range": {
+        "startLine": 1255,
+        "startChar": 0,
+        "endLine": 1270,
+        "endChar": 0
+      },
+      "revId": "bfc45b7d1d4b50901f01197b3914d310b4a8327b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -976,16 +976,19 @@ int security_sb_statfs(struct dentry *dentry)
 int security_sb_mount(const char *dev_name, const struct path *path,
                        const char *type, unsigned long flags, void *data)
 {
+	printk("SECURITY_SB_MOUNT");
 	return call_int_hook(sb_mount, 0, dev_name, path, type, flags, data);
 }
 
 int security_sb_umount(struct vfsmount *mnt, int flags)
 {
+	printk("SECURITY_SB_UMOUNT");
 	return call_int_hook(sb_umount, 0, mnt, flags);
 }
 
 int security_sb_pivotroot(const struct path *old_path, const struct path *new_path)
 {
+	printk("SECURITY_SB_PIVOTROOT");
 	return call_int_hook(sb_pivotroot, 0, old_path, new_path);
 }
 
@@ -994,6 +997,7 @@ int security_sb_set_mnt_opts(struct super_block *sb,
 				unsigned long kern_flags,
 				unsigned long *set_kern_flags)
 {
+	printk("SECURITY_SB_SET_MNT_OPTS");
 	return call_int_hook(sb_set_mnt_opts,
 				mnt_opts ? -EOPNOTSUPP : 0, sb,
 				mnt_opts, kern_flags, set_kern_flags);
@@ -1005,6 +1009,7 @@ int security_sb_clone_mnt_opts(const struct super_block *oldsb,
 				unsigned long kern_flags,
 				unsigned long *set_kern_flags)
 {
+	printk("SECURITY_SB_CLONE_MNT_OPTS");
 	return call_int_hook(sb_clone_mnt_opts, 0, oldsb, newsb,
 				kern_flags, set_kern_flags);
 }
@@ -1013,6 +1018,7 @@ EXPORT_SYMBOL(security_sb_clone_mnt_opts);
 int security_add_mnt_opt(const char *option, const char *val, int len,
 			 void **mnt_opts)
 {
+	printk("SECURITY_ADD_MNT_OPTS");
 	return call_int_hook(sb_add_mnt_opt, -EINVAL,
 					option, val, len, mnt_opts);
 }
@@ -1020,6 +1026,7 @@ EXPORT_SYMBOL(security_add_mnt_opt);
 
 int security_move_mount(const struct path *from_path, const struct path *to_path)
 {
+	printk("SECURITY_MOVE_MOUNT");
 	return call_int_hook(move_mount, 0, from_path, to_path);
 }
 

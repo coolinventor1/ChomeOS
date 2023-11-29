@@ -7,6 +7,7 @@
  * Copyright © 2021-2022 Microsoft Corporation
  */
 
+#include <linux/printk.h>
 #include <linux/atomic.h>
 #include <linux/bitops.h>
 #include <linux/bits.h>
@@ -1037,17 +1038,25 @@ static int hook_sb_mount(const char *const dev_name,
 			 const struct path *const path, const char *const type,
 			 const unsigned long flags, void *const data)
 {
-	if (!landlock_get_current_domain())
-		return 0;
-	return -EPERM;
+	int bind = 1;
+	((flags & MNT_SHARED) == 0) && (bind = 0);
+
+	printk("landlock: "
+	       "hook_sb_mount (dev_name=%s path=%s type=%s flags=%x) "
+	       "bind-mount=%d task_pid=%d task_comm=%s\n",
+	       dev_name, path->dentry->d_name.name, type, flags, bind,
+	       task_pid_nr(current), current->comm);
+	return 0;
 }
 
 static int hook_move_mount(const struct path *const from_path,
 			   const struct path *const to_path)
 {
-	if (!landlock_get_current_domain())
-		return 0;
-	return -EPERM;
+	printk("landlock: hook_move_mount (from_path=%s to_path=%s) "
+	       "task_pid=%d task_comm=%s\n",
+	       from_path->dentry->d_name.name, to_path->dentry->d_name.name,
+	       task_pid_nr(current), current->comm);
+	return 0;
 }
 
 /*
@@ -1056,16 +1065,18 @@ static int hook_move_mount(const struct path *const from_path,
  */
 static int hook_sb_umount(struct vfsmount *const mnt, const int flags)
 {
-	if (!landlock_get_current_domain())
-		return 0;
-	return -EPERM;
+	printk("landlock: hook_sb_umount (mnt=%s flags=%x) "
+	       "task_pid=%d task_comm=%s\n",
+	       mnt->mnt_root->d_name.name, flags,
+	       task_pid_nr(current), current->comm);
+	return 0;
 }
 
 static int hook_sb_remount(struct super_block *const sb, void *const mnt_opts)
 {
-	if (!landlock_get_current_domain())
-		return 0;
-	return -EPERM;
+	printk("landlock: hook_sb_remount (sb=%s) task_pid=%d task_comm=%s\n",
+	       sb->s_root->d_name.name, task_pid_nr(current), current->comm);
+	return 0;
 }
 
 /*
@@ -1079,9 +1090,11 @@ static int hook_sb_remount(struct super_block *const sb, void *const mnt_opts)
 static int hook_sb_pivotroot(const struct path *const old_path,
 			     const struct path *const new_path)
 {
-	if (!landlock_get_current_domain())
-		return 0;
-	return -EPERM;
+	printk("landlock: hook_sb_pivotroot(old_path=%s new_path=%s) "
+	       "task_pid=%d task_comm=%s\n",
+	       old_path->dentry->d_name.name, new_path->dentry->d_name.name,
+	       task_pid_nr(current), current->comm);
+	return 0;
 }
 
 /* Path hooks */

@@ -23,23 +23,20 @@
 #define HI1339_REG_VALUE_08BIT 1
 #define HI1339_REG_VALUE_16BIT 2
 
+#define HI1339_REG_CHIP_ID 0x0716
+#define HI1339_CHIP_ID 0x1339
+
 #define HI1339_NATIVE_WIDTH	4208
 #define HI1339_NATIVE_HEIGHT 3120
 
-#define HI1339_FPS 30
 #define HI1339_MBUS_CODE MEDIA_BUS_FMT_SGBRG10_1X10
 #define HI1339_DATA_LANES 4
 
 #define HI1339_DEFAULT_CLK_FREQ 24000000
 #define HI1339_LINK_FREQ_1440MHZ 1440000000ULL
-#define HI1339_SCLK 72000000LL
-
 #define HI1339_LINK_FREQ_624MHZ 624000000ULL
 
 #define HI1339_RGB_DEPTH 10
-
-#define HI1339_REG_CHIP_ID 0x0716
-#define HI1339_CHIP_ID 0x1339
 
 #define HI1339_REG_LINE_LENGTH 0x0206
 #define HI1339_HTS_30FPS 720
@@ -69,16 +66,6 @@
 #define HI1339_AGAIN_MIN 0
 #define HI1339_AGAIN_MAX 240
 #define HI1339_AGAIN_STEP 1
-
-/* Digital gain controls from sensor */
-#define HI1339_REG_MWB_GR_GAIN 0x0214
-#define HI1339_REG_MWB_GB_GAIN 0x0216
-#define HI1339_REG_MWB_R_GAIN 0x0218
-#define HI1339_REG_MWB_B_GAIN 0x021A
-#define HI1339_DGAIN_MIN 1
-#define HI1339_DGAIN_MAX 8191
-#define HI1339_DGAIN_STEP 1
-#define HI1339_DGAIN_DEFAULT 512
 
 /* Test Pattern Control */
 #define HI1339_REG_ISP 0x0B04
@@ -4510,29 +4497,6 @@ static int hi1339_write_reg_list(struct hi1339 *hi1339,
 	return 0;
 }
 
-static int hi1339_update_digital_gain(struct hi1339 *hi1339, u32 d_gain)
-{
-	int ret;
-
-	ret = hi1339_write_reg(hi1339, HI1339_REG_MWB_GR_GAIN,
-			       HI1339_REG_VALUE_16BIT, d_gain);
-	if (ret)
-		return ret;
-
-	ret = hi1339_write_reg(hi1339, HI1339_REG_MWB_GB_GAIN,
-			       HI1339_REG_VALUE_16BIT, d_gain);
-	if (ret)
-		return ret;
-
-	ret = hi1339_write_reg(hi1339, HI1339_REG_MWB_R_GAIN,
-			       HI1339_REG_VALUE_16BIT, d_gain);
-	if (ret)
-		return ret;
-
-	return hi1339_write_reg(hi1339, HI1339_REG_MWB_B_GAIN,
-				HI1339_REG_VALUE_16BIT, d_gain);
-}
-
 static int hi1339_test_pattern(struct hi1339 *hi1339, u32 pattern)
 {
 	int ret;
@@ -5004,10 +4968,6 @@ static int hi1339_set_ctrl(struct v4l2_ctrl *ctrl)
 				       HI1339_REG_VALUE_16BIT, ctrl->val);
 		break;
 
-	case V4L2_CID_DIGITAL_GAIN:
-		ret = hi1339_update_digital_gain(hi1339, ctrl->val);
-		break;
-
 	case V4L2_CID_EXPOSURE:
 		ret = hi1339_write_reg(hi1339, HI1339_REG_EXPOSURE,
 				       HI1339_REG_VALUE_16BIT, ctrl->val);
@@ -5048,7 +5008,6 @@ static int hi1339_try_ctrl(struct v4l2_ctrl *ctrl)
 	switch (ctrl->id) {
 	case V4L2_CID_EXPOSURE:
 	case V4L2_CID_ANALOGUE_GAIN:
-	case V4L2_CID_DIGITAL_GAIN:
 	case V4L2_CID_VBLANK:
 	case V4L2_CID_HFLIP:
 	case V4L2_CID_VFLIP:
@@ -5364,9 +5323,6 @@ static int hi1339_init_controls(struct hi1339 *hi1339)
 	v4l2_ctrl_new_std(ctrl_hdlr, &hi1339_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
 			  HI1339_AGAIN_MIN, HI1339_AGAIN_MAX, HI1339_AGAIN_STEP,
 			  HI1339_AGAIN_MIN);
-	v4l2_ctrl_new_std(ctrl_hdlr, &hi1339_ctrl_ops, V4L2_CID_DIGITAL_GAIN,
-			  HI1339_DGAIN_MIN, HI1339_DGAIN_MAX, HI1339_DGAIN_STEP,
-			  HI1339_DGAIN_DEFAULT);
 
 	exposure_max = hi1339->cur_mode->vts_def - HI1339_EXPOSURE_MAX_MARGIN;
 	hi1339->exposure = v4l2_ctrl_new_std(ctrl_hdlr, &hi1339_ctrl_ops,

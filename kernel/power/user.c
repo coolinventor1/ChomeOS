@@ -40,6 +40,7 @@ static struct snapshot_data {
 	bool free_bitmaps;
 	struct block_device *bdev;
 	dev_t dev;
+	bool persistent_data_cleared;
 } snapshot_state;
 
 int is_hibernate_resume_dev(dev_t dev)
@@ -276,6 +277,7 @@ static int snapshot_set_block_device(struct snapshot_data *data, __u32 device)
 
 	data->dev = dev;
 	data->bdev = bdev;
+	data->persistent_data_cleared = false;
 	pr_info("snapshot block device set to %02x:%02x: %ld blocks", MAJOR(dev), MINOR(dev),
 		i_size_read(bdev->bd_inode) >> PAGE_SHIFT);
 	return 0;
@@ -291,6 +293,7 @@ static int snapshot_release_block_device(struct snapshot_data *data) {
 	blkdev_put(data->bdev, FMODE_WRITE | FMODE_READ | FMODE_EXCL);
 	data->dev = 0;
 	data->bdev = NULL;
+	data->persistent_data_cleared = false;
 
 	return 0;
 }
@@ -446,6 +449,140 @@ static int snapshot_transfer_block_device(struct snapshot_data *data)
 	}
 
 	return -EINVAL;
+}
+
+/*
+ * The first 8 bytes of the first sector will be flagged to indicate persistent data
+ * exists in the following block. This block was previously the hibernate header.
+ */
+#define SNAPSHOT_PERSISTENT_DATA_MARKER "HEREDATA"
+static int snapshot_clear_persistent_data(struct snapshot_data *data)
+{
+	/* TODO: blow away the first two blocks */
+	data->persistent_data_cleared = true;
+	return 0;
+}
+
+static int snapshot_save_persistent_data(struct snapshot_data *data,
+		void __user *argp)
+{
+	struct resume_persistent_data_range range;
+	struct snapshot_bio_batch batch;
+	int ret;
+	void *buffer;
+
+	if (!data->bdev)
+		return -ENODEV;
+
+	/* This ioctl is only available when the device is opened read only */
+	if (data->mode != O_RDONLY)
+		return -EINVAL;
+
+	/* When saving persistent data the image must already have been loaded */
+	if (!snapshot_image_loaded(&data->handle))
+		return -EINVAL;
+
+	if (copy_from_user(&range, argp, sizeof(range)))
+		return -EFAULT;
+
+	/* We're only allowed to save at most ONE page/block worth of data */
+	if (range.len > PAGE_SIZE)
+		return -ENOSPC;
+
+	buffer = (void*)get_zeroed_page(GFP_NOIO | __GFP_HIGH);
+	if (!buffer)
+		return -ENOMEM;
+
+	ret = -EFAULT;
+	if (!copy_from_user(buffer, range.address, range.len))
+		goto out_free;
+
+	/* We write user data to the second block which is sector 0 + PAGE_SECTORS */
+	snapshot_bio_batch_init(&batch, data->bdev);
+	ret = snapshot_submit_io(REQ_OP_WRITE, REQ_SYNC | REQ_FUA,
+			/*sector=*/PAGE_SECTORS, &batch, buffer);
+	if (ret)
+		goto out_finish;
+
+	/* Finally write the marker to the first block, ie sector 0 */
+	memset(buffer, 0, PAGE_SIZE);
+	memcpy(buffer, SNAPSHOT_PERSISTENT_DATA_MARKER, 8);
+	ret = snapshot_submit_io(REQ_OP_WRITE, REQ_SYNC | REQ_FUA,
+			/*sector=*/0, &batch, buffer);
+
+	/* if we had an error after the persistent data hit disk try to clear it */
+	if (ret)
+		snapshot_clear_persistent_data(data);
+out_finish:
+	snapshot_bio_batch_finish(&batch);
+out_free:
+	free_page((unsigned long)buffer);
+	return ret;
+}
+
+static int snapshot_load_clear_persistent_data(struct snapshot_data *data,
+		struct resume_persistent_data_range *range)
+{
+	struct snapshot_bio_batch batch;
+	int ret;
+	int ret_clear;
+	void *buffer;
+
+	buffer = (void*)get_zeroed_page(GFP_NOIO | __GFP_HIGH);
+	if (!buffer) {
+		ret = -ENOMEM;
+		goto clear_data;
+	}
+
+	snapshot_bio_batch_init(&batch, data->bdev);
+	ret = snapshot_submit_io(REQ_OP_READ, REQ_SYNC | REQ_FUA,
+			/*sector=*/0, &batch, buffer);
+	if (ret)
+		goto free_clear_data;
+
+	/* Validate that the marker is set otherwise don't bother reading further */
+	if (memcmp(buffer, SNAPSHOT_PERSISTENT_DATA_MARKER, 8) != 0) {
+		ret = -ENODATA;
+		goto free_clear_data;
+	}
+
+	/* A zero length load of persistent data will just cause it to be cleared */
+	if (!range->len)
+		goto free_clear_data;
+
+	ret = snapshot_submit_io(REQ_OP_READ, REQ_SYNC | REQ_FUA,
+			/*sector=*/PAGE_SECTORS, &batch, buffer);
+	if (!ret && !copy_to_user(range->address, buffer, range->len))
+		ret = -EFAULT;
+
+free_clear_data:
+	snapshot_bio_batch_finish(&batch);
+	free_page((unsigned long)buffer);
+clear_data:
+	ret_clear = snapshot_clear_persistent_data(data);
+	if (ret)
+		return ret;
+	return ret_clear;
+}
+
+static int snapshot_load_persistent_data(struct snapshot_data *data,
+		void __user *argp)
+{
+	struct resume_persistent_data_range range;
+
+	if (!data->bdev)
+		return -ENODEV;
+
+	if (data->mode != O_WRONLY)
+		return -EINVAL;
+
+	if (copy_from_user(&range, argp, sizeof(range)))
+		return -EFAULT;
+
+	if (range.len > PAGE_SIZE)
+		return -ENOSPC;
+
+	return snapshot_load_clear_persistent_data(data, &range);
 }
 
 static long snapshot_ioctl(struct file *filp, unsigned int cmd,
@@ -634,6 +771,12 @@ static long snapshot_ioctl(struct file *filp, unsigned int cmd,
 	case SNAPSHOT_XFER_BLOCK_DEVICE:
 		error = snapshot_transfer_block_device(data);
 		break;
+	case SNAPSHOT_SAVE_PERSISTENT_DATA:
+		error = snapshot_save_persistent_data(data, (void __user*)arg);
+		break;
+	case SNAPSHOT_LOAD_PERSISTENT_DATA:
+		error = snapshot_load_persistent_data(data, (void __user*)arg);
+		break;
 	default:
 		error = -ENOTTY;
 
@@ -660,6 +803,8 @@ snapshot_compat_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 	case SNAPSHOT_SET_BLOCK_DEVICE:
 	case SNAPSHOT_RELEASE_BLOCK_DEVICE:
 	case SNAPSHOT_XFER_BLOCK_DEVICE:
+	case SNAPSHOT_SAVE_PERSISTENT_DATA:
+	case SNAPSHOT_LOAD_PERSISTENT_DATA:
 		return snapshot_ioctl(file, cmd,
 				      (unsigned long) compat_ptr(arg));
 	default:

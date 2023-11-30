@@ -13,6 +13,11 @@ struct resume_swap_area {
 	__u32 dev;
 } __attribute__((packed));
 
+struct resume_persistent_data_range {
+	__u64 address;
+	__u64 len;
+} __attribute__((packed));
+
 #define SNAPSHOT_IOC_MAGIC	'3'
 #define SNAPSHOT_FREEZE			_IO(SNAPSHOT_IOC_MAGIC, 1)
 #define SNAPSHOT_UNFREEZE		_IO(SNAPSHOT_IOC_MAGIC, 2)
@@ -35,5 +40,10 @@ struct resume_swap_area {
 #define SNAPSHOT_SET_BLOCK_DEVICE 	_IOW(SNAPSHOT_IOC_MAGIC, 40, __u32)
 #define SNAPSHOT_XFER_BLOCK_DEVICE 	_IO(SNAPSHOT_IOC_MAGIC, 41)
 #define SNAPSHOT_RELEASE_BLOCK_DEVICE 	_IO(SNAPSHOT_IOC_MAGIC, 42)
+#define SNAPSHOT_SAVE_PERSISTENT_DATA   _IOW(SNAPSHOT_IOC_MAGIC, 43, \
+							struct resume_persistent_data_range)
+#define SNAPSHOT_LOAD_PERSISTENT_DATA   _IOW(SNAPSHOT_IOC_MAGIC, 44 \
+							struct resume_persistent_data_range)
+
 
 #endif /* _LINUX_SUSPEND_IOCTLS_H */

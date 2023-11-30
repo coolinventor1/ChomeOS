@@ -87,6 +87,30 @@
       },
       "revId": "bfc45b7d1d4b50901f01197b3914d310b4a8327b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea3a1fb_5500b02e",
+        "filename": "drivers/net/ethernet/realtek/r8169_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-30T02:04:40Z",
+      "side": 1,
+      "message": "I think this ok for two reasons:\n1) it\u0027s what landed upstream\n2) upstream removed a bunch of chip revisions that don\u0027t matter:\ngrundler \u003c1163\u003egit log v5.10.. --oneline -- drivers/net/ethernet/realtek/r8169* | fgrep \"chip version\"\n162d626f3013 r8169: fix ASPM-related problem for chip version 42 and 43\n2ea26b4de6f4 Revert \"r8169: disable detection of chip version 36\"\n42666b2c452c r8169: disable detection of chip version 36\ne66d6586843e r8169: merge support for chip versions 10, 13, 16\nbaa71622cf67 r8169: remove comment about apparently non-existing chip versions\n7e04a111cde2 r8169: merge handling of chip versions 12 and 17 (RTL8168B)\nefc37109c780 r8169: remove support for chip version 60\n133706a960de r8169: remove support for chip version 50\n8a1ab0c4028d r8169: remove support for chip version 49\nebe598985711 r8169: remove support for chip versions 45 and 47\n44307b27de2e r8169: remove support for chip version 41\n4e9c91cf92ec r8169: disable detection of chip version 60\n364ef1f37857 r8169: disable detection of chip version 41\n6c8a5cf97c3f r8169: disable detection of chip version 45\n2d6600c754f8 r8169: disable detection of chip versions 49 and 50\n01649011cc82 r8169: remove support for chip version RTL_GIGA_MAC_VER_27\n9224d97183d9 r8169: enable PLL power-down for chip versions 34, 35, 36, 42\ne80bd76fbf56 r8169: work around power-saving bug on some chip versions",
+      "parentUuid": "7b600097_f79ee920",
+      "range": {
+        "startLine": 1255,
+        "startChar": 0,
+        "endLine": 1270,
+        "endChar": 0
+      },
+      "revId": "bfc45b7d1d4b50901f01197b3914d310b4a8327b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

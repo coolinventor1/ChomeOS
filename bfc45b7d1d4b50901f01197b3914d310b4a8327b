@@ -39,6 +39,30 @@
       },
       "revId": "bfc45b7d1d4b50901f01197b3914d310b4a8327b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4ff0a1_902d18a7",
+        "filename": "drivers/net/ethernet/realtek/r8169_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2023-11-30T00:01:25Z",
+      "side": 1,
+      "message": "For instance, this version will twiddle the bit for VER_34, but the earlier version did not.",
+      "parentUuid": "08c89901_6fb6a51a",
+      "range": {
+        "startLine": 1255,
+        "startChar": 0,
+        "endLine": 1270,
+        "endChar": 0
+      },
+      "revId": "bfc45b7d1d4b50901f01197b3914d310b4a8327b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

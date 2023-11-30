@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "953f9f2b_5290409a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2023-11-30T00:58:10Z",
+      "side": 1,
+      "message": "I am cherry-picking these changes in the order given in the bug, and I get a conflict with this one:\n```\nsemenzato@luigi2:~/chromiumos/src/third_party/kernel/v5.10$ git diff\ndiff --cc drivers/net/ethernet/realtek/r8169_main.c\nindex 62b7c6f9cd9e,8bf6677560fb..000000000000\n--- a/drivers/net/ethernet/realtek/r8169_main.c\n+++ b/drivers/net/ethernet/realtek/r8169_main.c\n@@@ -4726,9 -4733,14 +4729,16 @@@ static void r8169_phylink_handler(struc\n  \n        if (netif_carrier_ok(ndev)) {\n                rtl_link_chg_patch(tp);\n -              pm_request_resume(d);\n -              netif_wake_queue(tp-\u003edev);\n +              pm_request_resume(\u0026tp-\u003epci_dev-\u003edev);\n        } else {\n++\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n +              pm_runtime_idle(\u0026tp-\u003epci_dev-\u003edev);\n++\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n+               /* In few cases rx is broken after link-down otherwise */\n+               if (rtl_is_8125(tp))\n+                       rtl_schedule_task(tp, RTL_FLAG_TASK_RESET_NO_QUEUE_WAKE);\n+               pm_runtime_idle(d);\n++\u003e\u003e\u003e\u003e\u003e\u003e\u003e 6733a6a27667 (FROMGIT: r8169: fix deadlock on RTL8125 in jumbo mtu mode)\n        }\n  \n        if (net_ratelimit())\n```",
+      "revId": "8fab7bbef5d21c766726b7908ad45e7194305926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

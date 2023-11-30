@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4291a1bd_dc1842bc",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10907,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2023-11-30T23:16:29Z",
+      "side": 1,
+      "message": "Done\n\nThe problem was not locking but that there was a task on the run queue that was already removed from the task list. In do_exit() the task is removed from the task list before do_task_dead is called.",
+      "parentUuid": "1e015359_c4a126f7",
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3326ffb_d6560a2d",
@@ -417,6 +435,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "460ccf35_450cbc9e",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10918,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2023-11-30T23:16:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09e64ce2_96ec40d3",
+      "range": {
+        "startLine": 10918,
+        "startChar": 1,
+        "endLine": 10918,
+        "endChar": 24
+      },
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ee8c232_dd23d493",
@@ -626,6 +668,24 @@
       "side": 1,
       "message": "+1. Copying from anohter comment:\n\nCan static_branches be altered in stop_machine context? I had originally called sched_feat_enable(which does a static_key_enable_cpuslocked) inside the stop_machine callback, but that ended up causing a crash.",
       "parentUuid": "77a98fc5_6a49bc44",
+      "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3850ccd_340e7b59",
+        "filename": "kernel/sched/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2023-11-30T23:16:29Z",
+      "side": 1,
+      "message": "I tried static_key_enable_cpuslocked again and it didn\u0027t crash this time. Not sure what I did wrong the first time.",
+      "parentUuid": "b3cdb10f_d418ece9",
       "revId": "149178b38ed4d0804e1c4a42abb9861c31ef1ba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

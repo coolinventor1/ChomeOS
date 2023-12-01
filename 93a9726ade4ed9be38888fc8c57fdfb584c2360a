@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ed1b80_bac2c3ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-12-01T19:13:38Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8762921889470977745) is being automatically retried for the following reasons:\n- Some tests are now retryable:drallion-cq.hw.cq-minimal, hana-cq.hw.cq-minimal, nami-cq.hw.cq-minimal, nocturne-cq.hw.cq-minimal, puff-cq.hw.cq-minimal,...\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "93a9726ade4ed9be38888fc8c57fdfb584c2360a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c982e9c4_a75ee8d6",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-01T03:48:50Z",
+      "side": 1,
+      "message": "I think this `pm_runtime_enable` and `pm_runtime_disable` in `mtk_aie_resource_free` should be brought back to `mtk_aie_proibe` and `mtk_aie_remove`.\n\nWhy I think the above is better:\n- It feels a bit strange to say that runtime PM is a kind of resource\n- Other runtime PM functions, such as `pm_runtime_force_resume`, are called from the (top-level) callback functions that are registered with the framework. I think it\u0027s easier to read if you handle runtime PM functions in the callback functions. Another way of looking at this, I guess, is to think about function call hierarchies as layers and do one layer to handle the same concern. So for example, all callback entries are at the 1st layer and they handle runtime PM. The functions called from those callback functions are at the 2nd layer and manage the resources.",
+      "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8305c21_90d69e47",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-01T03:48:50Z",
+      "side": 1,
+      "message": "I think you need to check for NULL here. (What happens if `alloc_ordered_workqueue` returned NULL?)",
+      "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e04ec40_ee91873d",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-01T03:48:50Z",
+      "side": 1,
+      "message": "When you try to upstream this driver, be sure to get rid of all unnecessary dev_info calls. Working drivers are expected to be quiet. (But of course, appropriately use dev_err when there\u0027s something that needs to be brought to attention)",
+      "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

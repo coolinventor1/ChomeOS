@@ -16,6 +16,23 @@
       "message": "Hi Ying, please review. Dedede boards are v5.4 kernel and needs this as well.",
       "revId": "e4da692ea63a0cb5e4a80231ca4e2a270cbee288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c97e71_6f80851d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-12-01T05:22:58Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8762942619173939777) is being automatically retried for the following reasons:\n- Some tests are now retryable:hana-cq.hw.cq-minimal, puff-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "e4da692ea63a0cb5e4a80231ca4e2a270cbee288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

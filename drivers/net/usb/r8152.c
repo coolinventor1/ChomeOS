@@ -10061,12 +10061,39 @@ static int rtl8152_cfgselector_probe(struct usb_device *udev)
 	return 0;
 }
 
+static int rtl8152_cfgselector_suspend(struct usb_interface *intf)
+{
+	struct r8152 *tp = usb_get_intfdata(intf);
+
+	mutex_lock(&tp->control);
+	tp->bConfigurationValue = usb_get_configuration(udev);
+	mutex_unlock(&tp->control);
+	return 0;
+}
+
+static int rtl8152_cfgselector_resume(struct usb_interface *intf)
+{
+	struct r8152 *tp = usb_get_intfdata(intf);
+
+	mutex_lock(&tp->control);
+
+	if (usb_set_configuration(udev, tp->bConfigurationValue)) {
+		dev_err(&udev->dev, "Failed to set configuration %d\n",
+			tp->bConfigurationValue);
+		return -ENODEV;
+	}
+
+	mutex_unlock(&tp->control);
+	return 0;
+}
+
 static struct usb_device_driver rtl8152_cfgselector_driver = {
 	.name =		MODULENAME "-cfgselector",
 	.probe =	rtl8152_cfgselector_probe,
 	.id_table =	rtl8152_table,
 	.generic_subclass = 1,
-	.supports_autosuspend = 1,
+	.suspend =	rtl8152_cfgselector_suspend,
+	.resume =	rtl8152_cfgselector_resume,
 };
 
 static int __init rtl8152_driver_init(void)

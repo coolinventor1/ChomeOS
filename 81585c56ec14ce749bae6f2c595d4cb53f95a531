@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de78db05_2dc80630",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-12-02T05:28:19Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8762862122452937937) is being automatically retried for the following reasons:\n- Some tests are now retryable:eve-cq.hw.cq-minimal, hana-cq.hw.cq-minimal, kukui-cq.hw.cq-minimal, nami-cq.hw.cq-minimal, octopus-cq.hw.cq-minimal,...\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "81585c56ec14ce749bae6f2c595d4cb53f95a531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

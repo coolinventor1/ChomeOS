@@ -105,6 +105,24 @@
       "parentUuid": "240e5a19_94636db7",
       "revId": "aa7d82632f515bf603e72262a9254198e3ee056f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2c1f10_bc02e3d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-12-04T08:34:04Z",
+      "side": 1,
+      "message": "Thanks for the explaination.\n\nI think an explicit revert patch makes the intent clear (even though it will be an independent CL; even though they are not atomic...).\n\n$ merge-kernel -h\n[...]\n-P sha        Revert patch \u003csha\u003e as part of merge, pre-merge\n                May be repeated multiple times.\n                \n\nAnyway, we\u0027ll have to see if kernel-rebase scripts handle the case correct (b/314719378).",
+      "parentUuid": "94a68be3_4a56751f",
+      "revId": "aa7d82632f515bf603e72262a9254198e3ee056f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

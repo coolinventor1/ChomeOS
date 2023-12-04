@@ -51,6 +51,24 @@
       "parentUuid": "419f3d59_a7fd467d",
       "revId": "aa7d82632f515bf603e72262a9254198e3ee056f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521949ff_fb2a1c90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-12-04T07:46:42Z",
+      "side": 1,
+      "message": "Sorry, should be f32734d0fb6d UPSTREAM: ASoC: cs35l41: Initialize completion object before requesting IRQ",
+      "parentUuid": "46e17675_9f49cea1",
+      "revId": "aa7d82632f515bf603e72262a9254198e3ee056f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

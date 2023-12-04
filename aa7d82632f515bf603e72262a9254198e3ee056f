@@ -87,6 +87,24 @@
       "parentUuid": "521949ff_fb2a1c90",
       "revId": "aa7d82632f515bf603e72262a9254198e3ee056f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a68be3_4a56751f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-12-04T08:13:48Z",
+      "side": 1,
+      "message": "Yes, the same change (c6567bbfa558 ASoC: cs35l41: Initialize completion object before requesting IRQ) was added in v6.6.2, but the other change (507032d6abc5 ASoC: cs35l41: Fix broken shared boost activation) in v6.6.2 removed it again, which makes the change of f32734d0fb6d still left on CrOS branch, and this is not what we want.\n\nFor the 2nd question:\nFor most cases we don\u0027t have to. But for the cases like this where the change was added and then removed in the same release, theoretically we should revert the commit first, otherwise the result might not be as expected. But unfortunately we don\u0027t know a way to combine the revert and merge in the same CL, that\u0027s why we need to modify it manually.",
+      "parentUuid": "240e5a19_94636db7",
+      "revId": "aa7d82632f515bf603e72262a9254198e3ee056f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87efaf7_1651eadb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-12-04T02:44:07Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/thermal/mediatek/auxadc_thermal.c\nThe incoming patch  [d4960de7c0277 thermal/drivers/mediatek: Fix probe for THERMAL_V2] conflicts with [cd20b53a77d1 FROMLIST: thermal: mediatek: add suspend/resume callback].\nResolution: The CrOS patch already includes the change of the incoming patch, keep using CrOS version.\n\nkernel/sched/fair.c\nThe incoming patch [60bbc99f7d280 sched/uclamp: Set max_spare_cap_cpu even if max_spare_cap is 0] conflicts with [f30326c55fdc NOUPSTREAM: ANDROID: sched/fair: Bias EAS placement for latency]\nResolution: merge the change of  60bbc99f7d280 into CrOS.\n\nnet/bluetooth/hci_conn.c\nThe incoming patch [2341747553ef1 Bluetooth: ISO: Pass BIG encryption info through QoS] conflicts with [6cf88d1fae63 CHROMIUM: Use link policies to disallow role switches].\nResolution: Keep both changes as they are unrelated.\n\ndrivers/gpu/drm/mediatek/mtk_drm_drv.c:\n- [bc46695b7c87b drm/mediatek: Add mmsys_dev_num to mt8188 vdosys0 driver data] \u003d\u003d [a5721b86f1900 UPSTREAM: drm/mediatek: Add mmsys_dev_num to mt8188 vdosys0 driver data]\nResolution:\nThe incoming patch bc46695b7c87b is already in the CrOS branch as a5721b86f1900\n\nsound/soc/codecs/cs35l41-lib.c:\n- [61fb93fb91ca7 ASoC: cs35l41: Handle mdsync_down reg write errors] \u003d\u003d [c4ed490b23354 UPSTREAM: ASoC: cs35l41: Handle mdsync_down reg write errors]\n+ [0a3ac47f3d21a ASoC: cs35l41: Handle mdsync_up reg write errors]\n+ [507032d6abc5b ASoC: cs35l41: Fix broken shared boost activation]\nResolution:\nThe incoming patch 61fb93fb91ca7 is already in the CrOS branch as c4ed490b23354.\nApply 0a3ac47f3d21a.\nApply 507032d6abc5b.",
+      "revId": "33f27120efc26441290e84cd50045c3c3c240e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

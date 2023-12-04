@@ -16,6 +16,24 @@
       "message": "Create the revert CL chain in advance. Not ready to merge until further clarification.\nAt the same time we can kick the post-submit (CQ dry run) to let BOT build the postsubmit test image which contains all CLs we would like to revert.",
       "revId": "fb8274934840b2bc5a38800ac339f1010c0f38a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ae5740_12e9d365",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112716
+      },
+      "writtenOn": "2023-12-04T05:09:56Z",
+      "side": 1,
+      "message": "Well then.. I just realized that tryjob doesn\u0027t support for factory image builds.",
+      "parentUuid": "5ab66759_dcc6602c",
+      "revId": "fb8274934840b2bc5a38800ac339f1010c0f38a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

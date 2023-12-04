@@ -16,6 +16,23 @@
       "message": "Patchset 2:\n1. Fixed compilation error by removing the change of UPSTREAM patch 314353948,\nthe same change was added and then removed in v6.6.2\n\n2. Fixed compilation error in net/bluetooth/mgmt.c by changing\nhci_conn_add() to hci_conn_add_unset() introduced by commit 84cb0143fb8a (\"Bluetooth: Make handle of hci_conn be unique\")",
       "revId": "aa7d82632f515bf603e72262a9254198e3ee056f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5330033e_09d7cc32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-12-04T07:25:28Z",
+      "side": 1,
+      "message": "Pathset 2:\nThe incoming patch 84cb0143fb8a modified hci_conn_add() interfaces and resulted in the compilation failure, which was caused by the change of [f5f9e511ec4e CHROMIUM: bluetooth: Support userspace SCO], in net/bluetooth/mgmt.c. Modifed hci_conn_add() to hci_conn_add_unset() to fix the error.",
+      "revId": "aa7d82632f515bf603e72262a9254198e3ee056f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

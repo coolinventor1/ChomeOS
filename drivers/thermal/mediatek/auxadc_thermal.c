@@ -2204,8 +2204,13 @@ static int mtk_thermal_probe(struct platform_device *pdev)
 
 	mtk_thermal_turn_on_buffer(mt, mt->apmixed_base);
 
+<<<<<<< HEAD   (dcc509 CHROMIUM: Merge 'v6.6.1' into chromeos-6.6)
 	if (mt->conf->version != MTK_THERMAL_V2)
 		mtk_thermal_release_periodic_ts(mt, mt->auxadc_base);
+=======
+	if (mt->conf->version != MTK_THERMAL_V1)
+		mtk_thermal_release_periodic_ts(mt, auxadc_base);
+>>>>>>> BRANCH (a06ca8 Linux 6.6.2)
 
 	if (mt->conf->version == MTK_THERMAL_V1)
 		mt->raw_to_mcelsius = raw_to_mcelsius_v1;

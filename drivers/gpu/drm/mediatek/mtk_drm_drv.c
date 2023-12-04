@@ -294,8 +294,11 @@ static const struct mtk_mmsys_driver_data mt8186_mmsys_driver_data = {
 static const struct mtk_mmsys_driver_data mt8188_vdosys0_driver_data = {
 	.main_path = mt8188_mtk_ddp_main,
 	.main_len = ARRAY_SIZE(mt8188_mtk_ddp_main),
+<<<<<<< HEAD   (dcc509 CHROMIUM: Merge 'v6.6.1' into chromeos-6.6)
 	.conn_routes = mt8188_mtk_ddp_main_routes,
 	.num_conn_routes = ARRAY_SIZE(mt8188_mtk_ddp_main_routes),
+=======
+>>>>>>> BRANCH (a06ca8 Linux 6.6.2)
 	.mmsys_dev_num = 1,
 };
 

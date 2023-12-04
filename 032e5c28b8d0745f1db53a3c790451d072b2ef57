@@ -68,6 +68,24 @@
       "parentUuid": "2e04ec40_ee91873d",
       "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d0b3df_58cd00b5",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-04T08:20:59Z",
+      "side": 1,
+      "message": "I think the answer is \"it depends\". If the error is due to a mistake in the user-space code (for example, an invalid argument) and the system call returns an error code for it, I don\u0027t think it deserves a separate kernel log. Can you add a comment on the places that you are not sure whether to use dev_err?",
+      "parentUuid": "1533420b_1e924e06",
+      "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

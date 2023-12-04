@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "462cc6ed_8802a771",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 153
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-12-04T06:14:15Z",
+      "side": 1,
+      "message": "Add CL:5029073, CL:5029074, CL:5029075, CL:5029076, CL:5047698 for Ciri enablement.\nODM already tested them.",
+      "revId": "7181c7f939ca9dd4736d85c82ba5ef1184c71daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -50,6 +50,24 @@
       "message": "When you try to upstream this driver, be sure to get rid of all unnecessary dev_info calls. Working drivers are expected to be quiet. (But of course, appropriately use dev_err when there\u0027s something that needs to be brought to attention)",
       "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1533420b_1e924e06",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-12-04T06:54:20Z",
+      "side": 1,
+      "message": "some of dev_info I put is real error flow so should I change it to dev_err ?",
+      "parentUuid": "2e04ec40_ee91873d",
+      "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

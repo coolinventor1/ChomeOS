@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419f3d59_a7fd467d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-12-04T07:20:25Z",
+      "side": 1,
+      "message": "Patchset 2:\n1. Fixed compilation error by removing the change of UPSTREAM patch 314353948,\nthe same change was added and then removed in v6.6.2\n\n2. Fixed compilation error in net/bluetooth/mgmt.c by changing\nhci_conn_add() to hci_conn_add_unset() introduced by commit 84cb0143fb8a (\"Bluetooth: Make handle of hci_conn be unique\")",
+      "revId": "aa7d82632f515bf603e72262a9254198e3ee056f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

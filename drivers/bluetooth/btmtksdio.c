@@ -620,10 +620,14 @@ static void btmtksdio_txrx_work(struct work_struct *work)
 static void btmtksdio_interrupt(struct sdio_func *func)
 {
 	struct btmtksdio_dev *bdev = sdio_get_drvdata(func);
-
+	printk(KERN_ERR "xzq-620 enter btmtksdio_interrupt\n");
+	
 	if (test_bit(BTMTKSDIO_BT_WAKE_ENABLED, &bdev->tx_state)) {
-		if (bdev->hdev->suspended)
+		printk(KERN_ERR "xzq-627 enter \n");
+		if (bdev->hdev->suspended) {
+			printk(KERN_ERR "xzq-629 enter wakeup\n");
 			pm_wakeup_event(bdev->dev, 0);
+		}
 		clear_bit(BTMTKSDIO_BT_WAKE_ENABLED, &bdev->tx_state);
 	}
 
@@ -1465,6 +1469,7 @@ static int btmtksdio_runtime_suspend(struct device *dev)
 	err = btmtksdio_fw_pmctrl(bdev);
 
 	bt_dev_dbg(bdev->hdev, "status (%d) return ownership to device", err);
+	printk(KERN_ERR "xzq-1472 enter btmtksdio_runtime_suspend\n");
 
 	return err;
 }
@@ -1473,13 +1478,15 @@ static int btmtksdio_system_suspend(struct device *dev)
 {
 	struct sdio_func *func = dev_to_sdio_func(dev);
 	struct btmtksdio_dev *bdev;
-
+	printk(KERN_ERR "xzq-1481 enter btmtksdio_system_suspend\n");
 	bdev = sdio_get_drvdata(func);
 	if (!bdev)
 		return 0;
 
 	if (!test_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state))
 		return 0;
+	
+	printk(KERN_ERR "xzq-1488 enter btmtksdio_system_suspend\n");
 
 	set_bit(BTMTKSDIO_BT_WAKE_ENABLED, &bdev->tx_state);
 
@@ -1492,6 +1499,7 @@ static int btmtksdio_runtime_resume(struct device *dev)
 	struct btmtksdio_dev *bdev;
 	int err;
 
+	printk(KERN_ERR "xzq-1502 enter btmtksdio_runtime_resume\n");
 	bdev = sdio_get_drvdata(func);
 	if (!bdev)
 		return 0;
@@ -1500,6 +1508,8 @@ static int btmtksdio_runtime_resume(struct device *dev)
 		return 0;
 
 	err = btmtksdio_drv_pmctrl(bdev);
+
+	clear_bit(BTMTKSDIO_BT_WAKE_ENABLED, &bdev->tx_state);
 
 	bt_dev_dbg(bdev->hdev, "status (%d) get ownership from device", err);
 

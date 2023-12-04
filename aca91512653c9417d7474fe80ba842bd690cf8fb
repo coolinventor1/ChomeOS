@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa8d00b9_9699a6ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552017
+      },
+      "writtenOn": "2023-12-04T04:09:39Z",
+      "side": 1,
+      "message": "If we using correct tplg file, it will work, but some CPFE image not had sof-adl-rt5650.tplg and symbol sof-rpl-rt5650.tplg",
+      "revId": "aca91512653c9417d7474fe80ba842bd690cf8fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

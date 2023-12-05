@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59bd6ac0_51fb572d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2023-12-05T03:33:34Z",
+      "side": 1,
+      "message": "Hi Fei,\n\nCan you help to pick this change? Thank you.",
+      "revId": "0c8160fb76265d19b2d4f36e9f2da7f5a0a5d0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

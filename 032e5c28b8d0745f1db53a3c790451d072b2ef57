@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ab5dcf7_6e242fee",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-12-05T08:28:21Z",
+      "side": 1,
+      "message": "Corrections are done in the latest version",
+      "parentUuid": "c982e9c4_a75ee8d6",
+      "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8305c21_90d69e47",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 107
@@ -65,6 +83,24 @@
       "writtenOn": "2023-12-01T03:48:50Z",
       "side": 1,
       "message": "I think you need to check for NULL here. (What happens if `alloc_ordered_workqueue` returned NULL?)",
+      "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc0bcb7_e0f78e2d",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-12-05T08:28:21Z",
+      "side": 1,
+      "message": "Corrections are done in the latest version",
+      "parentUuid": "b8305c21_90d69e47",
       "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

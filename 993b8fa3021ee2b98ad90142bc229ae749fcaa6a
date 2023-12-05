@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7e9647_5cec6951",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110572
+      },
+      "writtenOn": "2023-12-05T18:40:20Z",
+      "side": 1,
+      "message": "Can you explain why you need this patch?\nI don\u0027t think you do...",
+      "revId": "993b8fa3021ee2b98ad90142bc229ae749fcaa6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

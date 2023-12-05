@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "40718782_9398c473",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-12-05T19:37:36Z",
+      "side": 1,
+      "message": "this is lz4, not zstd\n\nalso, this is v6.1. you previously enabled zstd on v5.15 (which betty is using). I suppose that\u0027s OK, but just a heads up in case you\u0027re trying to experiment on the same kernel.",
+      "range": {
+        "startLine": 12,
+        "startChar": 36,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "88013848c880d8052ef6b225fa1182f33aeb995c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6dc7ba37_8bbda160",

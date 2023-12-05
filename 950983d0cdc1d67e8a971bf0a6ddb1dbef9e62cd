@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6d1fe4_43a4569c",
+        "filename": "drivers/soc/mediatek/apusys/apu-pwr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-12-05T09:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a19bc07b_0c587f63",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 38
+      },
+      "revId": "950983d0cdc1d67e8a971bf0a6ddb1dbef9e62cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b0cfb83_c3094c3a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-05T08:03:31Z",
       "side": 1,
       "message": "Maybe we can use (platform_data-\u003evapu_def_vot \u003e platform_data-\u003evsram_con_safe_volt) ...",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 48
+      },
+      "revId": "950983d0cdc1d67e8a971bf0a6ddb1dbef9e62cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55224b28_875427f5",
+        "filename": "drivers/soc/mediatek/apusys/apu-pwr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-12-05T09:10:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b0cfb83_c3094c3a",
       "range": {
         "startLine": 20,
         "startChar": 0,

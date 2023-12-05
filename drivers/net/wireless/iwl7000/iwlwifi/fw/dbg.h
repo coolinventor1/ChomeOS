@@ -325,4 +325,33 @@ void iwl_fwrt_dump_error_logs(struct iwl_fw_runtime *fwrt);
 void iwl_send_dbg_dump_complete_cmd(struct iwl_fw_runtime *fwrt,
 				    u32 timepoint,
 				    u32 timepoint_data);
+<<<<<<< HEAD   (c1431a FROMLIST: media: cros-ec-cec: Add Constitution to the match )
+=======
+
+void iwl_fw_disable_dbg_asserts(struct iwl_fw_runtime *fwrt);
+void iwl_fw_dbg_clear_monitor_buf(struct iwl_fw_runtime *fwrt);
+
+#ifdef CPTCFG_IWLWIFI_SUPPORT_DEBUG_OVERRIDES
+#define IWL_FW_CHECK_FAILED(_obj, _fmt, ...)				\
+	do {								\
+		IWL_ERR(_obj, _fmt, __VA_ARGS__);			\
+		if ((_obj)->trans->dbg_cfg.FW_MISBEHAVE_NMI)		\
+			iwl_force_nmi((_obj)->trans);			\
+	} while (0)
+#else
+#define IWL_FW_CHECK_FAILED(_obj, _fmt, ...)				\
+	IWL_ERR_LIMIT(_obj, _fmt, __VA_ARGS__)
+#endif
+
+#define IWL_FW_CHECK(_obj, _cond, _fmt, ...)				\
+	({								\
+		bool __cond = (_cond);					\
+									\
+		if (unlikely(__cond))					\
+			IWL_FW_CHECK_FAILED(_obj, _fmt, __VA_ARGS__);	\
+									\
+		unlikely(__cond);					\
+	})
+
+>>>>>>> CHANGE (4699bf CHROMIUM: iwl7000: Merge "core83-61" driver updates)
 #endif  /* __iwl_fw_dbg_h__ */

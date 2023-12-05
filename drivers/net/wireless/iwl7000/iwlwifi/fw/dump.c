@@ -104,7 +104,15 @@ struct iwl_umac_error_event_table {
 
 static bool iwl_fwrt_if_errorid_other_cpu(u32 err_id)
 {
+<<<<<<< HEAD   (c1431a FROMLIST: media: cros-ec-cec: Add Constitution to the match )
 	if (err_id >= FW_ASSERT_LMAC_FATAL && err_id <= RT_NMI_INTERRUPT_OTHER_LMAC_FATAL)
+=======
+	err_id &= 0xFF;
+
+	if ((err_id >= FW_ASSERT_LMAC_FATAL &&
+	     err_id <= RT_NMI_INTERRUPT_OTHER_LMAC_FATAL) ||
+	    err_id == FW_ASSERT_NMI_UNKNOWN)
+>>>>>>> CHANGE (4699bf CHROMIUM: iwl7000: Merge "core83-61" driver updates)
 		return  true;
 	return false;
 }
@@ -491,6 +499,22 @@ void iwl_fwrt_dump_error_logs(struct iwl_fw_runtime *fwrt)
 	iwl_fwrt_dump_rcm_error_log(fwrt, 1);
 	iwl_fwrt_dump_iml_error_log(fwrt);
 	iwl_fwrt_dump_fseq_regs(fwrt);
+<<<<<<< HEAD   (c1431a FROMLIST: media: cros-ec-cec: Add Constitution to the match )
+=======
+	if (fwrt->trans->trans_cfg->device_family >= IWL_DEVICE_FAMILY_22000) {
+		pc_data = fwrt->trans->dbg.pc_data;
+
+		if (!iwl_trans_grab_nic_access(fwrt->trans))
+			return;
+		for (count = 0; count < fwrt->trans->dbg.num_pc;
+		     count++, pc_data++)
+			IWL_ERR(fwrt, "%s: 0x%x\n",
+				pc_data->pc_name,
+				iwl_read_prph_no_grab(fwrt->trans,
+						      pc_data->pc_address));
+		iwl_trans_release_nic_access(fwrt->trans);
+	}
+>>>>>>> CHANGE (4699bf CHROMIUM: iwl7000: Merge "core83-61" driver updates)
 
 	if (fwrt->trans->trans_cfg->device_family >= IWL_DEVICE_FAMILY_BZ) {
 		u32 scratch = iwl_read32(fwrt->trans, CSR_FUNC_SCRATCH);

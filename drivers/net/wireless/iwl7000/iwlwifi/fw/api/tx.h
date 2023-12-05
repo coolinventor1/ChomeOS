@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause */
 /*
- * Copyright (C) 2012-2014, 2018-2022 Intel Corporation
+ * Copyright (C) 2012-2014, 2018-2023 Intel Corporation
  * Copyright (C) 2016-2017 Intel Deutschland GmbH
  */
 #ifndef __iwl_fw_api_tx_h__
@@ -179,6 +179,7 @@ enum iwl_tx_offload_assist_flags_pos {
 #define IWL_TX_CMD_OFFLD_MH_MASK	0x1f
 #define IWL_TX_CMD_OFFLD_IP_HDR_MASK	0x3f
 
+<<<<<<< HEAD   (c1431a FROMLIST: media: cros-ec-cec: Add Constitution to the match )
 enum iwl_tx_offload_assist_bz {
 	IWL_TX_CMD_OFFLD_BZ_RESULT_OFFS		= 0x000003ff,
 	IWL_TX_CMD_OFFLD_BZ_START_OFFS		= 0x001ff800,
@@ -190,6 +191,8 @@ enum iwl_tx_offload_assist_bz {
 	IWL_TX_CMD_OFFLD_BZ_PARTIAL_CSUM	= 0x80000000,
 };
 
+=======
+>>>>>>> CHANGE (4699bf CHROMIUM: iwl7000: Merge "core83-61" driver updates)
 /* TODO: complete documentation for try_cnt and btkill_cnt */
 /**
  * struct iwl_tx_cmd - TX command struct to FW
@@ -821,8 +824,15 @@ struct iwl_mac_beacon_cmd {
 	__le32 csa_offset;
 	struct ieee80211_hdr frame[];
 } __packed; /* BEACON_TEMPLATE_CMD_API_S_VER_10,
+<<<<<<< HEAD   (c1431a FROMLIST: media: cros-ec-cec: Add Constitution to the match )
 	       BEACON_TEMPLATE_CMD_API_S_VER_11,
 	       BEACON_TEMPLATE_CMD_API_S_VER_12 */
+=======
+	     * BEACON_TEMPLATE_CMD_API_S_VER_11,
+	     * BEACON_TEMPLATE_CMD_API_S_VER_12,
+	     * BEACON_TEMPLATE_CMD_API_S_VER_13
+	     */
+>>>>>>> CHANGE (4699bf CHROMIUM: iwl7000: Merge "core83-61" driver updates)
 
 struct iwl_beacon_notif {
 	struct iwl_mvm_tx_resp beacon_notify_hdr;

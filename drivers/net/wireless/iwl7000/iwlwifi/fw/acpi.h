@@ -134,7 +134,13 @@ enum iwl_dsm_funcs_rev_0 {
 	DSM_FUNC_11AX_ENABLEMENT = 6,
 	DSM_FUNC_ENABLE_UNII4_CHAN = 7,
 	DSM_FUNC_ACTIVATE_CHANNEL = 8,
+<<<<<<< HEAD   (c1431a FROMLIST: media: cros-ec-cec: Add Constitution to the match )
 	DSM_FUNC_FORCE_DISABLE_CHANNELS = 9
+=======
+	DSM_FUNC_FORCE_DISABLE_CHANNELS = 9,
+	DSM_FUNC_ENERGY_DETECTION_THRESHOLD = 10,
+	DSM_FUNC_RFI_DLVR_CONFIG = 11
+>>>>>>> CHANGE (4699bf CHROMIUM: iwl7000: Merge "core83-61" driver updates)
 };
 
 enum iwl_dsm_values_srd {
@@ -155,10 +161,27 @@ enum iwl_dsm_values_indonesia {
 
 #define DSM_RFI_FUNC_ENABLE 3
 
+<<<<<<< HEAD   (c1431a FROMLIST: media: cros-ec-cec: Add Constitution to the match )
 enum iwl_dsm_values_rfi {
 	DSM_VALUE_RFI_ENABLE,
 	DSM_VALUE_RFI_DISABLE,
 	DSM_VALUE_RFI_MAX
+=======
+enum iwl_dsm_values_rfi_ddr {
+	DSM_VALUE_RFI_DDR_ENABLE,
+	DSM_VALUE_RFI_DDR_DISABLE,
+	DSM_VALUE_RFI_DDR_MAX
+};
+
+enum iwl_dsm_values_rfi_dlvr {
+	DSM_VALUE_RFI_DLVR_ENABLE,
+	DSM_VALUE_RFI_DLVR_DISABLE,
+	DSM_VALUE_RFI_DLVR_MAX
+};
+
+enum iwl_dsm_masks_reg {
+	DSM_MASK_CHINA_22_REG = BIT(2)
+>>>>>>> CHANGE (4699bf CHROMIUM: iwl7000: Merge "core83-61" driver updates)
 };
 
 #ifdef CONFIG_ACPI

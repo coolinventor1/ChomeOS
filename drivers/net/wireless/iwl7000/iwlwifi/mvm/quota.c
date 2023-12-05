@@ -70,7 +70,12 @@ static void iwl_mvm_quota_iterator(void *_data, u8 *mac,
 	if (data->colors[id] < 0)
 		data->colors[id] = mvmvif->phy_ctxt->color;
 	else
+<<<<<<< HEAD   (c1431a FROMLIST: media: cros-ec-cec: Add Constitution to the match )
 		WARN_ON_ONCE(data->colors[id] != mvmvif->phy_ctxt->color);
+=======
+		WARN_ON_ONCE(data->colors[id] !=
+			     mvmvif->deflink.phy_ctxt->color);
+>>>>>>> CHANGE (4699bf CHROMIUM: iwl7000: Merge "core83-61" driver updates)
 
 	data->n_interfaces[id]++;
 

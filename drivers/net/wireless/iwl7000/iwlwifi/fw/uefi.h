@@ -9,7 +9,9 @@
 #define IWL_UEFI_REDUCED_POWER_NAME	L"UefiCnvWlanReducedPower"
 #define IWL_UEFI_SGOM_NAME		L"UefiCnvWlanSarGeoOffsetMapping"
 #define IWL_UEFI_STEP_NAME		L"UefiCnvCommonSTEP"
+#define IWL_UEFI_UATS_NAME		L"CnvUefiWlanUATS"
 
+<<<<<<< HEAD   (c1431a FROMLIST: media: cros-ec-cec: Add Constitution to the match )
 /*
  * TODO: we have these hardcoded values that the caller must pass,
  * because reading from the UEFI is not working.  To implement this
@@ -20,6 +22,10 @@
 #define IWL_HARDCODED_REDUCE_POWER_SIZE	32768
 #define IWL_HARDCODED_SGOM_SIZE		339
 #define IWL_HARDCODED_STEP_SIZE		6
+=======
+#define IWL_SGOM_MAP_SIZE		339
+#define IWL_UATS_MAP_SIZE		339
+>>>>>>> CHANGE (4699bf CHROMIUM: iwl7000: Merge "core83-61" driver updates)
 
 struct pnvm_sku_package {
 	u8 rev;
@@ -32,6 +38,11 @@ struct pnvm_sku_package {
 struct uefi_cnv_wlan_sgom_data {
 	u8 revision;
 	u8 offset_map[IWL_HARDCODED_SGOM_SIZE - 1];
+} __packed;
+
+struct uefi_cnv_wlan_uats_data {
+	u8 revision;
+	u8 offset_map[IWL_UATS_MAP_SIZE - 1];
 } __packed;
 
 struct uefi_cnv_common_step_data {
@@ -73,10 +84,20 @@ void iwl_uefi_get_step_table(struct iwl_trans *trans)
 
 #if defined(CONFIG_EFI) && defined(CONFIG_ACPI) && LINUX_VERSION_IS_GEQ(5,4,0)
 void iwl_uefi_get_sgom_table(struct iwl_trans *trans, struct iwl_fw_runtime *fwrt);
+int iwl_uefi_get_uats_table(struct iwl_trans *trans,
+			    struct iwl_fw_runtime *fwrt);
 #else
 static inline
 void iwl_uefi_get_sgom_table(struct iwl_trans *trans, struct iwl_fw_runtime *fwrt)
 {
 }
+
+static inline
+int iwl_uefi_get_uats_table(struct iwl_trans *trans,
+			    struct iwl_fw_runtime *fwrt)
+{
+	return 0;
+}
+
 #endif
 #endif /* __iwl_fw_uefi__ */

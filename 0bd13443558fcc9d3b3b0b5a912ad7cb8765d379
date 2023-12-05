@@ -174,6 +174,24 @@
       "message": "Do we already use aged writeback in CrOS? Looks like we don\u0027t use zram writeback at all:\n\n```\n# cat /sys/block/zram0/backing_dev \nnone\n```\n\nAsking because if we disable CONFIG_ZRAM_MEMORY_TRACKING, it will save us 15MB of memory, which is not negligible on 4GB devices (maybe not by itself, but together with a few other optimizations it can add up e.g. to ~50MB memory saving, which is a noticeable improvement for devices low on memory). So if we don\u0027t use it, maybe we can disable it for the time being?\n\nOr perhaps keep it enabled but add a USE flag for disabling it, and disable it on Octopus only, since Octopus is the platform with the largest amount of 4GB devices with ARCVM? (I\u0027m not sure though, perhaps the advantages of aged zram writeback would outweigh this 15MB saving?)\n\nThoughts?",
       "revId": "0bd13443558fcc9d3b3b0b5a912ad7cb8765d379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62398500_764c991d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-12-05T21:12:17Z",
+      "side": 1,
+      "message": "Yes, we enable it at runtime. Not all users get it, there is currently a finch experiment running. We cannot turn off memory tracking.",
+      "parentUuid": "353f9181_d3cd3b42",
+      "revId": "0bd13443558fcc9d3b3b0b5a912ad7cb8765d379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

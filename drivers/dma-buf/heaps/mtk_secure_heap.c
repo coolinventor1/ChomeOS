@@ -71,6 +71,7 @@ struct mtk_secure_heap {
 	/* for dynamic secure memory occupancy record */
 	unsigned long		used_size;
 	struct mutex		lock;
+	bool			init_alloc;
 #endif	/* CONFIG_CMA */
 };
 
@@ -282,11 +283,9 @@ mtk_kree_chunkmem_allocate(struct mtk_secure_heap *sec_heap,
 	char *name = NULL;
 	int ret;
 #if IS_ENABLED(CONFIG_CMA)
-	bool init_alloc = false;
-
 	if (sec_heap->cma) {
 		mutex_lock(&sec_heap->lock);
-		if (sec_heap->used_size)
+		if (sec_heap->used_size || sec_heap->init_alloc)
 			goto add_used_size;
 
 		sec_heap->cma_page = cma_alloc(sec_heap->cma,
@@ -297,7 +296,7 @@ mtk_kree_chunkmem_allocate(struct mtk_secure_heap *sec_heap,
 			pr_err("%s: cma_alloc fail\n", __func__);
 			return -ENOMEM;
 		}
-		init_alloc = true;
+		sec_heap->init_alloc = true;
 add_used_size:
 		sec_heap->used_size += sec_buf->len;
 		mutex_unlock(&sec_heap->lock);
@@ -332,7 +331,7 @@ add_used_size:
 	params[2].u.memref.shm_offs = 0;
 	params[3].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INOUT;
 #if IS_ENABLED(CONFIG_CMA)
-	if (init_alloc) {
+	if (sec_heap->init_alloc) {
 		params[3].u.value.a = sec_heap->cma_paddr;
 		params[3].u.value.b = sec_heap->cma_size;
 	}

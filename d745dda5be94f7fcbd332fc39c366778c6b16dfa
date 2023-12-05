@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fda0ef5_ff3777a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2023-12-05T00:39:41Z",
+      "side": 1,
+      "message": "Brya is on kernel 5.15",
+      "revId": "d745dda5be94f7fcbd332fc39c366778c6b16dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

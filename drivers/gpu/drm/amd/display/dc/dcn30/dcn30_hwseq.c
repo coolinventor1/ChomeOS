@@ -106,7 +106,11 @@ static bool dcn30_set_mpc_shaper_3dlut(struct pipe_ctx *pipe_ctx,
 		if (stream->func_shaper->type == TF_TYPE_HWPWL) {
 			shaper_lut = &stream->func_shaper->pwl;
 		} else if (stream->func_shaper->type == TF_TYPE_DISTRIBUTED_POINTS) {
+<<<<<<< HEAD   (c5aed2 CHROMIUM: Revert "ext4: properly sync file size update after)
 			cm_helper_translate_curve_to_hw_format(stream->func_shaper,
+=======
+			cm_helper_translate_curve_to_hw_format(stream->ctx, stream->func_shaper,
+>>>>>>> BRANCH (c1e513 Linux 6.1.66-rc1)
 							       &dpp_base->shaper_params, true);
 			shaper_lut = &dpp_base->shaper_params;
 		}

@@ -501,7 +501,11 @@ enum dcn_zstate_support_state {
 };
 
 /**
+<<<<<<< HEAD   (c5aed2 CHROMIUM: Revert "ext4: properly sync file size update after)
  * struct dc_clocks - DC pipe clocks
+=======
+ * dc_clocks - DC pipe clocks
+>>>>>>> BRANCH (c1e513 Linux 6.1.66-rc1)
  *
  * For any clocks that may differ per pipe only the max is stored in this
  * structure
@@ -532,7 +536,11 @@ struct dc_clocks {
 	bool fclk_prev_p_state_change_support;
 	int num_ways;
 
+<<<<<<< HEAD   (c5aed2 CHROMIUM: Revert "ext4: properly sync file size update after)
 	/*
+=======
+	/**
+>>>>>>> BRANCH (c1e513 Linux 6.1.66-rc1)
 	 * @fw_based_mclk_switching
 	 *
 	 * DC has a mechanism that leverage the variable refresh rate to switch

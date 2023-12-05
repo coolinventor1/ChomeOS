@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec0642c8_24ed8e73",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-05T04:51:34Z",
+      "side": 1,
+      "message": "(coming from the dev_err discussion)\nI found this to be strange. `of_node_get` has no notion of error (I\u0027m looking at https://docs.kernel.org/devicetree/kernel-api.html). And looking at the current implementation, it only returns NULL if `it.node` is NULL. I guess you don\u0027t need to check the return value here.",
+      "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "332a8127_308aed74",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-05T04:51:34Z",
+      "side": 1,
+      "message": "Do we have some enum or define for these 0, 1, and 2?",
+      "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c982e9c4_a75ee8d6",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 107
@@ -31,6 +65,23 @@
       "writtenOn": "2023-12-01T03:48:50Z",
       "side": 1,
       "message": "I think you need to check for NULL here. (What happens if `alloc_ordered_workqueue` returned NULL?)",
+      "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0456c733_20deb173",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-05T04:51:34Z",
+      "side": 1,
+      "message": "Are you sure you can go on (even if the above fails)?",
       "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -102,6 +153,24 @@
       "side": 1,
       "message": "The list ( line number ) I supposed is need to change to dev_err :  \n#139\n#146\n#156\n#166\n#502\n#511\n#523\n#690\n#706\n#763\n#861\n#1000\n#1051\n#1119\n#1125\n#1131\n#1142\n#1150\n#1159\n#1188\n#1239\n#1245\n#1268\n#1274\n#1280\n#1293\n#1300\n#1367\n#1488\n#1499\n#1504\n#1544\n#1553\n#1574\n#1582\n#1639\n#1644\n#1685\n#1745",
       "parentUuid": "c1d0b3df_58cd00b5",
+      "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f407b8f7_da5ea92c",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-05T04:51:34Z",
+      "side": 1,
+      "message": "Thanks for the list!\n\n#502, #511, #523: When do there error occur? Is it because of wrong user-space implementation? Then, maybe `dev_dbg()` is better.\n\n#690, #706: We have #688. Who needs this information from #690. Is it the person who uses this system? or is it the developer of this driver? I feel `dev_dbg()` is better for this case.\n\n#763: Does this ever occur?\n\n#861: I think this can be deleted because it adds no information to `EBUSY`.\n\n#1651: I don\u0027t think we need this either, becuase `mtk_aie_ctrls_setup` outputs an error log.\n\n#1119 - 1159: I found it strange that an error occurs in a function whose return type is `void`. I see that the signature of this function is determined by the framework. The way I interpret that is that the framework doesn\u0027t expect an error to happen when it calls `device_run`. Can you modify the other part of the driver so that no error occurs inside this callback?\n\n\n#1280: Does this ever occur?\n\n#1293: It seems `mtk_aie_video_device_register()` emits all the errors? Then, I guess we don\u0027t need this one.\n\n#1367: Does this ever occur? I guess this can be `dev_dbg()` if you want to leave it.\n\n#1499, #1504: I\u0027d remove these if all the error cases are covered in the init functions called above them.\n\n#1544 - 1644: These are okay to have, but I don\u0027t think these error messages are very helpful, especially for the errors that you get from the framework. We probably need just more than logs to figure out the root cause when probe fails. My suggestion would be to only emit an error for the functions that are specific to this driver.\n\n#1685: How likely would this happen? Maybe `dev_dbg` would be a better fit?\n\n\nThe rest seems to be worth converting to dev_err (or dev_err_probe for some of them).",
+      "parentUuid": "2a5759b0_eedc2850",
       "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

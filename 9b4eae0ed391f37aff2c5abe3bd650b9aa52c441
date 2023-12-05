@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a307a5fe_557d2e18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2023-12-05T21:20:33Z",
+      "side": 1,
+      "message": "Isn\u0027t this upstream now at https://patchwork.kernel.org/project/linux-wireless/patch/5630a7992a41ea2659b535b5bf2eda1aa16a66fa.1696039301.git.deren.wu@mediatek.com/?",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "9b4eae0ed391f37aff2c5abe3bd650b9aa52c441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

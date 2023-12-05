@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6560a36_ae50e592",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-12-05T11:40:51Z",
+      "side": 1,
+      "message": "Verified with the graphics tests. By the way, does this fix has a tracking issue specifically for ChromeOS?",
+      "revId": "0ff26bb46e9d3e55e2e6c31be9e6f4dfa41cfb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

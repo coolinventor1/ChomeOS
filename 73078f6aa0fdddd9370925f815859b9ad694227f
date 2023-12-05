@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab0e92f_903a6988",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 154
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-12-05T04:52:03Z",
+      "side": 1,
+      "message": "Add CL:5087087 to disable the missing SAR sensor on Ciri",
+      "revId": "73078f6aa0fdddd9370925f815859b9ad694227f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

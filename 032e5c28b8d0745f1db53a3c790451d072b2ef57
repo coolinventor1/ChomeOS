@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7187c4a_6970d13e",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-12-06T03:27:53Z",
+      "side": 1,
+      "message": "Great idea, I will change to it.node.\nIt could avoid dts change side effect .",
+      "parentUuid": "621daa90_a8bd1d3e",
+      "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "332a8127_308aed74",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 107

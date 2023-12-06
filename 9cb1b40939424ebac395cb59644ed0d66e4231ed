@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e99f044_2a52bada",
+        "filename": "drivers/gpu/drm/drm_print.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2023-12-06T23:14:15Z",
+      "side": 1,
+      "message": "I didn\u0027t even realize you don\u0027t have any events!",
+      "revId": "9cb1b40939424ebac395cb59644ed0d66e4231ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

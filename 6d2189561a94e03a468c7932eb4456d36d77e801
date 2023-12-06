@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac16bd38_88d07926",
+        "filename": "drivers/platform/chrome/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1185940
+      },
+      "writtenOn": "2023-12-06T21:40:38Z",
+      "side": 1,
+      "message": "NIT - subsystem",
+      "range": {
+        "startLine": 317,
+        "startChar": 52,
+        "endLine": 317,
+        "endChar": 60
+      },
+      "revId": "6d2189561a94e03a468c7932eb4456d36d77e801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6bdb75_ef056ba7",
+        "filename": "drivers/platform/chrome/cros_ec_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1185940
+      },
+      "writtenOn": "2023-12-06T21:40:38Z",
+      "side": 1,
+      "message": "NIT - incorrectly",
+      "range": {
+        "startLine": 319,
+        "startChar": 18,
+        "endLine": 319,
+        "endChar": 29
+      },
+      "revId": "6d2189561a94e03a468c7932eb4456d36d77e801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

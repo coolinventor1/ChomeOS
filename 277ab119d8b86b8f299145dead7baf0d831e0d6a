@@ -16,6 +16,23 @@
       "message": "Should also be applied to later kernel branches.",
       "revId": "277ab119d8b86b8f299145dead7baf0d831e0d6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc0d263_aa1a2318",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-12-06T20:04:17Z",
+      "side": 1,
+      "message": "thanks guenter!  Yes, plan is to cherry-pick the entire stack forward as needed for each kernel.",
+      "revId": "277ab119d8b86b8f299145dead7baf0d831e0d6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

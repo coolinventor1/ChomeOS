@@ -15,12 +15,10 @@
 			port {
 				seninf_csi_port_1_in_1: endpoint {
 					data-lanes = <1 2 3 4>;
-					link-frequencies = /bits/ 64 <336000000 207000000>;
 					remote-endpoint = <&sub_sensor_out_1>;
 				};
 				seninf_csi_port_1_in_2: endpoint@2 {
 					data-lanes = <1 4>;
-					link-frequencies = /bits/ 64 <448000000 224000000>;
 					remote-endpoint = <&sub_sensor_out_2>;
 				};
 			};
@@ -31,12 +29,10 @@
 			port {
 				seninf_csi_port_0_in_1: endpoint {
 					data-lanes = <1 2 3 4>;
-					link-frequencies = /bits/ 64 <1440000000 624000000>;
 					remote-endpoint = <&main_sensor_out_1>;
 				};
 				seninf_csi_port_0_in_2: endpoint@2 {
 					data-lanes = <1 2 3 4>;
-					link-frequencies = /bits/ 64 <336000000 207000000>;
 					remote-endpoint = <&main_sensor_out_2>;
 				};
 			};
@@ -80,10 +76,6 @@
 	regulator-max-microvolt = <2800000>;
 };
 
-&mt6359_vrf18_ldo_reg {
-	regulator-always-on;
-};
-
 &i2c6 {
 	status = "okay";
 	clock-frequency = <400000>;
@@ -94,6 +86,7 @@
 		compatible = "giantec,gt9768";
 		reg = <0x0c>;
 
+		vin-supply = <&mt6359_vrf18_ldo_reg>;
 		vdd-supply = <&mt6359_vibr_ldo_reg>;
 	};
 #endif
@@ -112,7 +105,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam0>;
 
-		/*dovdd-supply = <&mt6359_vrf18_ldo_reg>;*/
+		dovdd-supply = <&mt6359_vrf18_ldo_reg>;
 		avdd-supply = <&mt6359_vfe28_ldo_reg>;
 
 #if HI1339_GT9768
@@ -135,6 +128,7 @@
 		compatible = "giantec,gt9769";
 		reg = <0x0c>;
 
+		vin-supply = <&mt6359_vrf18_ldo_reg>;
 		vdd-supply = <&mt6359_vibr_ldo_reg>;
 	};
 #endif
@@ -153,7 +147,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam0>;
 
-		/*dovdd-supply = <&mt6359_vrf18_ldo_reg>;*/
+		dovdd-supply = <&mt6359_vrf18_ldo_reg>;
 		avdd-supply = <&mt6359_vfe28_ldo_reg>;
 
 #if GC08A3_GT9769

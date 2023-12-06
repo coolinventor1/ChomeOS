@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66f354f5_fb5d3de5",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-12-06T03:06:26Z",
+      "side": 1,
+      "message": "Yes,  If full control , it.node be NULL is not expected .",
+      "parentUuid": "e7587d57_73a660f1",
+      "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "332a8127_308aed74",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 107

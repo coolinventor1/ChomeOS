@@ -33,6 +33,24 @@
       "message": "Are there plans to apply this patch series to later kernel branches ?",
       "revId": "aa4ead063317f163c22ca2d485873c69d846eb55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd379ba_3ee96717",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-12-06T20:04:01Z",
+      "side": 1,
+      "message": "Yes. Then entire stack - as needed to all later kernel branches.",
+      "parentUuid": "6f74e98d_c9c35908",
+      "revId": "aa4ead063317f163c22ca2d485873c69d846eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abd5253f_a5446b1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-12-06T01:24:44Z",
+      "side": 1,
+      "message": "For this one I guess we could wait for the performance testing of the alternative solution and possibly land a FROMLIST patch instead.",
+      "revId": "69a55dbd8fce860ad3f9a30256c64f2bb319cbc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

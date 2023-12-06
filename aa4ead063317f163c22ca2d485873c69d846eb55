@@ -16,6 +16,23 @@
       "message": "Guenter, when you have a few minutes, could you please take a look at this change and CL #5056381 (\"BACKPORT:FROMGIT: r8169: fix rtl8125b PAUSE frames blasting when suspended\") which is associated?",
       "revId": "aa4ead063317f163c22ca2d485873c69d846eb55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f74e98d_c9c35908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-12-06T17:21:47Z",
+      "side": 1,
+      "message": "Are there plans to apply this patch series to later kernel branches ?",
+      "revId": "aa4ead063317f163c22ca2d485873c69d846eb55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07112675_97008a40",
+        "filename": "include/uapi/linux/landlock.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-12-06T00:10:29Z",
+      "side": 1,
+      "message": "This probably can be LANDLOCK_ACCESS_FS_MOUNT_POINT",
+      "range": {
+        "startLine": 174,
+        "startChar": 8,
+        "endLine": 174,
+        "endChar": 32
+      },
+      "revId": "be56bf2b095c4475692324b313801ce584ee17ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

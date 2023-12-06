@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd14cc9b_4b243a09",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2743,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-12-06T04:32:06Z",
+      "side": 1,
+      "message": "What\u0027s the max `-\u003edev_count` value?",
+      "range": {
+        "startLine": 2743,
+        "startChar": 2,
+        "endLine": 2743,
+        "endChar": 37
+      },
+      "revId": "497eaf05b152701b9b88c99747d31358255c8c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

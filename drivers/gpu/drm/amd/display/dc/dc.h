@@ -501,7 +501,11 @@ enum dcn_zstate_support_state {
 };
 
 /**
+<<<<<<< HEAD   (69af14 CHROMIUM: PM: hibernate: don't preallocate pages for resume)
  * struct dc_clocks - DC pipe clocks
+=======
+ * dc_clocks - DC pipe clocks
+>>>>>>> BRANCH (b22b2d Linux 6.1.66-rc2)
  *
  * For any clocks that may differ per pipe only the max is stored in this
  * structure
@@ -532,7 +536,11 @@ struct dc_clocks {
 	bool fclk_prev_p_state_change_support;
 	int num_ways;
 
+<<<<<<< HEAD   (69af14 CHROMIUM: PM: hibernate: don't preallocate pages for resume)
 	/*
+=======
+	/**
+>>>>>>> BRANCH (b22b2d Linux 6.1.66-rc2)
 	 * @fw_based_mclk_switching
 	 *
 	 * DC has a mechanism that leverage the variable refresh rate to switch

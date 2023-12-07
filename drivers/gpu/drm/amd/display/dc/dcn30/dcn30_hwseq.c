@@ -106,7 +106,11 @@ static bool dcn30_set_mpc_shaper_3dlut(struct pipe_ctx *pipe_ctx,
 		if (stream->func_shaper->type == TF_TYPE_HWPWL) {
 			shaper_lut = &stream->func_shaper->pwl;
 		} else if (stream->func_shaper->type == TF_TYPE_DISTRIBUTED_POINTS) {
+<<<<<<< HEAD   (69af14 CHROMIUM: PM: hibernate: don't preallocate pages for resume)
 			cm_helper_translate_curve_to_hw_format(stream->func_shaper,
+=======
+			cm_helper_translate_curve_to_hw_format(stream->ctx, stream->func_shaper,
+>>>>>>> BRANCH (b22b2d Linux 6.1.66-rc2)
 							       &dpp_base->shaper_params, true);
 			shaper_lut = &dpp_base->shaper_params;
 		}

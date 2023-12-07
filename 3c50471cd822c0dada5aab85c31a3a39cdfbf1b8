@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df66ad9_8a69e698",
+        "filename": "drivers/media/platform/google/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2023-12-07T15:17:50Z",
+      "side": 1,
+      "message": "Remove extra empty line",
+      "revId": "3c50471cd822c0dada5aab85c31a3a39cdfbf1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01716206_3740be9c",
+        "filename": "drivers/media/platform/google/chameleonv3/chv3-fb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2023-12-07T15:17:50Z",
+      "side": 1,
+      "message": "Similar problem to intel_dprx.\nYou shouldn\u0027t be creating logical devices by yourself.\nInstead they should be separate entities in DT.",
+      "revId": "3c50471cd822c0dada5aab85c31a3a39cdfbf1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac50208a_764be3b4",
+        "filename": "drivers/media/platform/google/chameleonv3/dp-sink-device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2023-12-07T15:17:50Z",
+      "side": 1,
+      "message": "Please create macros with field definitions instead of using hardcoded values.",
+      "revId": "3c50471cd822c0dada5aab85c31a3a39cdfbf1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3dee766_b88988e3",
+        "filename": "drivers/media/platform/google/chameleonv3/dp-sink-device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2023-12-07T15:17:50Z",
+      "side": 1,
+      "message": "Could you use crc4 function from lib/crc4.c instead?\nWe shouldn\u0027t duplicate code, even if someone else did it first.",
+      "revId": "3c50471cd822c0dada5aab85c31a3a39cdfbf1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "774eccd2_1881678f",
+        "filename": "drivers/media/platform/google/chameleonv3/dp-sink-device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2023-12-07T15:17:50Z",
+      "side": 1,
+      "message": "You should create and use dedicated macros here.",
+      "revId": "3c50471cd822c0dada5aab85c31a3a39cdfbf1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0150003_17360dd1",
+        "filename": "drivers/media/platform/google/chameleonv3/intel-dprx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2023-12-07T15:17:50Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right way to do it.\nIf I understand correctly we have multiple instances of a devices that are used to send some data/properties.\nThis looks fairly similar to MDIO.\nYou should probably device a similar solution to what is used there and create a separate DT node for each DPRX instance.\nIn general you shouldn\u0027t be creating this pseudo-devices using a custom register function and API.",
+      "revId": "3c50471cd822c0dada5aab85c31a3a39cdfbf1b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

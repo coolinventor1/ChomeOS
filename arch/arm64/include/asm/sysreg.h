@@ -810,6 +810,7 @@
 #define ID_AA64DFR0_TRACEVER_SHIFT	4
 #define ID_AA64DFR0_DEBUGVER_SHIFT	0
 
+<<<<<<< HEAD   (6f9da0 FROMGIT: r8152: Choose our USB config with choose_configurat)
 #define ID_AA64DFR0_PMUVER_8_0		0x1
 #define ID_AA64DFR0_PMUVER_8_1		0x4
 #define ID_AA64DFR0_PMUVER_8_4		0x5
@@ -838,6 +839,13 @@
 #define ID_ISAR0_BITFIELD_SHIFT		8
 #define ID_ISAR0_BITCOUNT_SHIFT		4
 #define ID_ISAR0_SWAP_SHIFT		0
+=======
+#define ID_AA64DFR0_PMUVER_8_1		0x4
+
+#define ID_DFR0_PERFMON_SHIFT		24
+
+#define ID_DFR0_PERFMON_8_1		0x4
+>>>>>>> BRANCH (97430e Linux 5.4.263-rc3)
 
 #define ID_ISAR5_RDM_SHIFT		24
 #define ID_ISAR5_CRC32_SHIFT		16

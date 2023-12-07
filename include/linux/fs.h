@@ -1405,9 +1405,12 @@ extern int send_sigurg(struct fown_struct *fown);
 #define SB_I_UNTRUSTED_MOUNTER		0x00000040
 
 #define SB_I_SKIP_SYNC	0x00000100	/* Skip superblock at global sync */
+<<<<<<< HEAD   (6f9da0 FROMGIT: r8152: Choose our USB config with choose_configurat)
 #define SB_I_PERSB_BDI	0x00000200	/* has a per-sb bdi */
 #define SB_I_TS_EXPIRY_WARNED 0x00000400 /* warned about timestamp range expiry */
 #define SB_I_RETIRED	0x00000800	/* superblock shouldn't be reused */
+=======
+>>>>>>> BRANCH (97430e Linux 5.4.263-rc3)
 
 /* Possible states of 'frozen' field */
 enum {

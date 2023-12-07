@@ -113,7 +113,7 @@ struct hi1339 {
 	struct v4l2_rect crop;
 
 	struct regulator_bulk_data supplies[HI1339_NUM_SUPPLIES];
-	struct gpio_desc *enable_gpio;
+	struct gpio_desc *reset_gpio;
 	struct clk *xclk;
 
 	struct v4l2_ctrl_handler ctrl_handler;
@@ -4666,7 +4666,7 @@ static int hi1339_power_on(struct device *dev)
 	struct hi1339 *hi1339 = to_hi1339(sd);
 	int ret;
 
-	gpiod_set_value_cansleep(hi1339->enable_gpio, 0);
+	gpiod_set_value_cansleep(hi1339->reset_gpio, 0);
 	usleep_range(HI1339_MIN_SLEEP_US, HI1339_MAX_SLEEP_US);
 
 	ret = regulator_bulk_enable(HI1339_NUM_SUPPLIES, hi1339->supplies);
@@ -4682,7 +4682,7 @@ static int hi1339_power_on(struct device *dev)
 		return ret;
 	}
 
-	gpiod_set_value_cansleep(hi1339->enable_gpio, 1);
+	gpiod_set_value_cansleep(hi1339->reset_gpio, 1);
 	usleep_range(HI1339_MIN_SLEEP_US, HI1339_MAX_SLEEP_US);
 
 	return 0;
@@ -4694,7 +4694,7 @@ static int hi1339_power_off(struct device *dev)
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct hi1339 *hi1339 = to_hi1339(sd);
 
-	gpiod_set_value_cansleep(hi1339->enable_gpio, 0);
+	gpiod_set_value_cansleep(hi1339->reset_gpio, 0);
 
 	clk_disable_unprepare(hi1339->xclk);
 
@@ -5393,9 +5393,9 @@ static int hi1339_probe(struct i2c_client *client)
 		return dev_err_probe(dev, ret,
 					 "failed to get regulators\n");
 
-	hi1339->enable_gpio = devm_gpiod_get(dev, "enable", GPIOD_OUT_LOW);
-	if (IS_ERR(hi1339->enable_gpio))
-		return dev_err_probe(dev, PTR_ERR(hi1339->enable_gpio),
+	hi1339->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
+	if (IS_ERR(hi1339->reset_gpio))
+		return dev_err_probe(dev, PTR_ERR(hi1339->reset_gpio),
 					 "failed to get gpio\n");
 
 	v4l2_i2c_subdev_init(&hi1339->sd, client, &hi1339_subdev_ops);

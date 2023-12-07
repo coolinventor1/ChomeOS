@@ -107,7 +107,7 @@ struct gc08a3 {
 
 	struct clk *xclk;
 	struct regulator_bulk_data supplies[GC08A3_NUM_SUPPLIES];
-	struct gpio_desc *enable_gpio;
+	struct gpio_desc *reset_gpio;
 
 	struct v4l2_ctrl_handler ctrls;
 	struct v4l2_ctrl *pixel_rate;
@@ -960,7 +960,7 @@ static int gc08a3_power_on(struct device *dev)
 	struct gc08a3 *gc08a3 = to_gc08a3(sd);
 	int ret;
 
-	gpiod_set_value_cansleep(gc08a3->enable_gpio, 0);
+	gpiod_set_value_cansleep(gc08a3->reset_gpio, 0);
 	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
 
 	ret = regulator_bulk_enable(GC08A3_NUM_SUPPLIES, gc08a3->supplies);
@@ -978,7 +978,7 @@ static int gc08a3_power_on(struct device *dev)
 
 	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
 
-	gpiod_set_value_cansleep(gc08a3->enable_gpio, 1);
+	gpiod_set_value_cansleep(gc08a3->reset_gpio, 1);
 	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
 
 	return 0;
@@ -990,7 +990,7 @@ static int gc08a3_power_off(struct device *dev)
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct gc08a3 *gc08a3 = to_gc08a3(sd);
 
-	gpiod_set_value_cansleep(gc08a3->enable_gpio, 0);
+	gpiod_set_value_cansleep(gc08a3->reset_gpio, 0);
 
 	clk_disable_unprepare(gc08a3->xclk);
 
@@ -1769,22 +1769,22 @@ static int gc08a3_probe(struct i2c_client *client)
 	gc08a3->xclk = devm_clk_get(dev, NULL);
 	if (IS_ERR(gc08a3->xclk))
 		return dev_err_probe(dev, PTR_ERR(gc08a3->xclk),
-					 "failed to get xclk\n");
+				     "failed to get xclk\n");
 
 	ret = clk_set_rate(gc08a3->xclk, GC08A3_DEFAULT_CLK_FREQ);
 	if (ret)
 		return dev_err_probe(dev, ret,
-					 "failed to set xclk frequency\n");
+				     "failed to set xclk frequency\n");
 
 	ret = gc08a3_get_regulators(dev, gc08a3);
 	if (ret < 0)
 		return dev_err_probe(dev, ret,
-					 "failed to get regulators\n");
+				     "failed to get regulators\n");
 
-	gc08a3->enable_gpio = devm_gpiod_get(dev, "enable", GPIOD_OUT_LOW);
-	if (IS_ERR(gc08a3->enable_gpio))
-		return dev_err_probe(dev, PTR_ERR(gc08a3->enable_gpio),
-					 "failed to get gpio\n");
+	gc08a3->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
+	if (IS_ERR(gc08a3->reset_gpio))
+		return dev_err_probe(dev, PTR_ERR(gc08a3->reset_gpio),
+				     "failed to get gpio\n");
 
 	v4l2_i2c_subdev_init(&gc08a3->sd, client, &gc08a3_subdev_ops);
 

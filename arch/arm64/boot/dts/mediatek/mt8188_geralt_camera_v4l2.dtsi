@@ -45,10 +45,6 @@
 			pinmux = <PINMUX_GPIO23__FUNC_O_CMMCLK1>;
 			drive-strength = <MTK_DRIVE_2mA>;
 		};
-		pins_reset {
-			pinmux = <PINMUX_GPIO21__FUNC_B_GPIO21>;
-			output-low;
-		};
 		pins_dvdd_en {
 			pinmux = <PINMUX_GPIO140__FUNC_B_GPIO140>;
 			output-high;
@@ -59,10 +55,6 @@
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO22__FUNC_O_CMMCLK0>;
 			drive-strength = <MTK_DRIVE_2mA>;
-		};
-		pins_reset {
-			pinmux = <PINMUX_GPIO19__FUNC_B_GPIO19>;
-			output-low;
 		};
 		pins_dvdd_en {
 			pinmux = <PINMUX_GPIO142__FUNC_B_GPIO142>;
@@ -92,15 +84,12 @@
 #endif
 
 	camera_main_sensor@20 {
-		status = "okay";
 		compatible = "hynix,hi1339";
 		reg = <0x20>;
 
 		clocks = <&topckgen CLK_TOP_CAMTG>;
-		clock-names = "xclk";
-		clock-frequency = <24000000>;
 
-		enable-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam0>;
@@ -134,15 +123,12 @@
 #endif
 
 	camera_main_sensor@31 {
-		status = "okay";
 		compatible = "galaxycore,gc08a3";
 		reg = <0x31>;
 
 		clocks = <&topckgen CLK_TOP_CAMTG>;
-		clock-names = "xclk";
-		clock-frequency = <24000000>;
 
-		enable-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam0>;
@@ -178,15 +164,12 @@
 
     //================================================
 	camera_sub_sensor@31 {
-		status = "okay";
 		compatible = "galaxycore,gc08a3";
 		reg = <0x31>;
 
 		clocks = <&topckgen CLK_TOP_CAMTG2>;
-		clock-names = "xclk";
-		clock-frequency = <24000000>;
 
-		enable-gpios = <&pio 21 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 21 GPIO_ACTIVE_HIGH>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam1>;
@@ -206,15 +189,12 @@
 
     //================================================
 	camera_sub_sensor@37 {
-		status = "okay";
 		compatible =  "galaxycore,gc05a2";
 		reg = <0x37>;
 
 		clocks = <&topckgen CLK_TOP_CAMTG2>;
-		clock-names = "xclk";
-		clock-frequency = <24000000>;
 
-		enable-gpios = <&pio 21 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 21 GPIO_ACTIVE_HIGH>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam1>;

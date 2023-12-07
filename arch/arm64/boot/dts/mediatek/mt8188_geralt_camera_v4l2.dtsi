@@ -97,10 +97,8 @@
 		reg = <0x20>;
 
 		clocks = <&topckgen CLK_TOP_CAMTG>;
-		clock-names = "xclk";
-		clock-frequency = <24000000>;
 
-		enable-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam0>;
@@ -139,10 +137,8 @@
 		reg = <0x31>;
 
 		clocks = <&topckgen CLK_TOP_CAMTG>;
-		clock-names = "xclk";
-		clock-frequency = <24000000>;
 
-		enable-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam0>;
@@ -183,10 +179,8 @@
 		reg = <0x31>;
 
 		clocks = <&topckgen CLK_TOP_CAMTG2>;
-		clock-names = "xclk";
-		clock-frequency = <24000000>;
 
-		enable-gpios = <&pio 21 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 21 GPIO_ACTIVE_HIGH>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam1>;
@@ -211,10 +205,8 @@
 		reg = <0x37>;
 
 		clocks = <&topckgen CLK_TOP_CAMTG2>;
-		clock-names = "xclk";
-		clock-frequency = <24000000>;
 
-		enable-gpios = <&pio 21 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 21 GPIO_ACTIVE_HIGH>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam1>;

@@ -16,6 +16,23 @@
       "message": "Hi, I will try to upstream it since it is quite a small change and it seems upstream also needs it.",
       "revId": "e9e87da9ba3ad0a96a387d138de6961b8f95fdd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb5884fa_927e6f71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-12-07T11:36:11Z",
+      "side": 1,
+      "message": "As per offline discussion:\n(1) This doesn\u0027t seem like the crux of the issue\n(2) This might or might not be needed since we delete |conn| when aborting connection",
+      "revId": "e9e87da9ba3ad0a96a387d138de6961b8f95fdd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

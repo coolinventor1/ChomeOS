@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7375fb5_4170f9c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-12-07T20:49:58Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8762419074295838209) is being automatically retried for the following reasons:\n- Some tests are now retryable:brya-cq.hw.cq-minimal, guybrush-cq.hw.cq-minimal, jacuzzi-cq.hw.cq-minimal, volteer-cq.hw.cq-minimal, zork-cq.hw.cq-minimal,...\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "748c0695fc79c1e376545ac86a5aa3f1d87f0a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

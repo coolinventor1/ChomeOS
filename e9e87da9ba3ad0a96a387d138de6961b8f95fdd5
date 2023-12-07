@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a42182e_a9f4207f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-12-07T11:00:26Z",
+      "side": 1,
+      "message": "Hi, I will try to upstream it since it is quite a small change and it seems upstream also needs it.",
+      "revId": "e9e87da9ba3ad0a96a387d138de6961b8f95fdd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

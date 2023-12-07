@@ -425,6 +425,24 @@
       "parentUuid": "f407b8f7_da5ea92c",
       "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aac68a5_6828417f",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 107
+      },
+      "lineNbr": 1647,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-12-07T03:02:09Z",
+      "side": 1,
+      "message": "I have corrected most of dev_info in the latest version except some in \"device_run\" function that need deep thinking.\n\nIs there any suggestion for dev_info?",
+      "parentUuid": "bd5a84b8_69864f0a",
+      "revId": "032e5c28b8d0745f1db53a3c790451d072b2ef57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

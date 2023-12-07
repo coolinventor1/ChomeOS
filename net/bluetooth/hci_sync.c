@@ -4640,14 +4640,21 @@ static int hci_disconnect_sync(struct hci_dev *hdev, struct hci_conn *conn,
 static int hci_le_connect_cancel_sync(struct hci_dev *hdev,
 				      struct hci_conn *conn)
 {
+	int err = 0;
+
 	if (test_bit(HCI_CONN_SCANNING, &conn->flags))
 		return 0;
 
 	if (test_and_set_bit(HCI_CONN_CANCEL, &conn->flags))
 		return 0;
 
-	return __hci_cmd_sync_status(hdev, HCI_OP_LE_CREATE_CONN_CANCEL,
-				     0, NULL, HCI_CMD_TIMEOUT);
+	err = __hci_cmd_sync_status(hdev, HCI_OP_LE_CREATE_CONN_CANCEL,
+				    0, NULL, HCI_CMD_TIMEOUT);
+
+	if (err)
+		clear_bit(HCI_CONN_CANCEL, &conn->flags);
+
+	return err;
 }
 
 static int hci_connect_cancel_sync(struct hci_dev *hdev, struct hci_conn *conn)

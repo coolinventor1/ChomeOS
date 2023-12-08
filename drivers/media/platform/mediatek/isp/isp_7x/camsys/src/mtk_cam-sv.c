@@ -32,15 +32,6 @@
 #include "mtk_cam-sv.h"
 #include "mtk_camera-v4l2-controls.h"
 
-#ifdef CONFIG_MTK_SMI_EXT
-#include "smi_public.h"
-#endif
-
-#ifdef CONFIG_MTK_IOMMU_V2
-#include "mtk_iommu_ext.h"
-#include "mach/pseudo_m4u.h"
-#endif
-
 #define MTK_CAMSV_STOP_HW_TIMEOUT			(33 * USEC_PER_MSEC)
 
 #define to_std_fmt_code(code) \
@@ -617,8 +608,7 @@ int mtk_cam_sv_pipeline_config(
 {
 	struct mtk_camsv_pipeline *sv_pipe = ctx->sv_pipe[idx];
 	struct mtk_camsv *sv = sv_pipe->sv;
-	unsigned int i;
-	int ret;
+	int ret, i;
 
 	/* reset pm_runtime during streaming dynamic change */
 	if (ctx->streaming) {
@@ -1824,7 +1814,7 @@ static int mtk_camsv_pipeline_register(
 
 	mtk_camsv_pipeline_queue_setup(pipe);
 
-	//setup pads of camsv pipeline
+	/* setup pads of camsv pipeline */
 	for (i = 0; i < ARRAY_SIZE(pipe->pads); i++) {
 		pipe->pads[i].flags = i < MTK_CAMSV_SOURCE_BEGIN ?
 			MEDIA_PAD_FL_SINK : MEDIA_PAD_FL_SOURCE;
@@ -2321,8 +2311,8 @@ static int mtk_camsv_of_probe(struct platform_device *pdev,
 {
 	struct device *dev = &pdev->dev;
 	struct resource *res;
-	unsigned int i;
-	int clks, ret;
+	int ret;
+	int n_clks;
 
 	ret = of_property_read_u32(dev->of_node, "mediatek,camsv-id",
 						       &sv->id);
@@ -2392,26 +2382,14 @@ static int mtk_camsv_of_probe(struct platform_device *pdev,
 
 	disable_irq(sv->irq);
 
-	clks  = of_count_phandle_with_args(pdev->dev.of_node, "clocks",
-			"#clock-cells");
+	n_clks = clk_bulk_get_all(dev, &sv->clk_b);
+	if (n_clks < 0) {
+		dev_dbg(dev, "failed to clk_bulk_get_all=%d\n", n_clks);
+		return n_clks;
+	}
 
-	sv->num_clks = (clks == -ENOENT) ? 0:clks;
+	sv->num_clks = n_clks;
 	dev_info(dev, "clk_num:%d\n", sv->num_clks);
-
-	if (sv->num_clks) {
-		sv->clks = devm_kcalloc(dev, sv->num_clks, sizeof(*sv->clks),
-					 GFP_KERNEL);
-		if (!sv->clks)
-			return -ENOMEM;
-	}
-
-	for (i = 0; i < sv->num_clks; i++) {
-		sv->clks[i] = of_clk_get(pdev->dev.of_node, i);
-		if (IS_ERR(sv->clks[i])) {
-			dev_info(dev, "failed to get clk %d\n", i);
-			return -ENODEV;
-		}
-	}
 
 	sv->notifier_blk.notifier_call = mtk_camsv_suspend_pm_event;
 	sv->notifier_blk.priority = 0;
@@ -2464,52 +2442,6 @@ static const struct component_ops mtk_camsv_component_ops = {
 	.unbind = mtk_camsv_component_unbind,
 };
 
-#ifdef CONFIG_MTK_IOMMU_V2
-static inline int m4u_control_camsv_iommu_port(void)
-{
-	struct M4U_PORT_STRUCT sPort;
-	int use_m4u = 1;
-	int ret = 0;
-	int i = 0;
-
-	for (i = 0; i < LARB13_PORT_SIZE; i++) {
-		sPort.ePortID = M4U_PORT_L13_CAM_MRAWI_MDP + i;
-		sPort.Virtuality = use_m4u;
-		sPort.Security = 0;
-		sPort.domain = 2;
-		sPort.Distance = 1;
-		sPort.Direction = 0;
-		ret = m4u_config_port(&sPort);
-		if (ret) {
-			pr_debug("config M4U Port %s to %s FAIL(ret=%d)\n",
-				iommu_get_port_name(
-					M4U_PORT_L13_CAM_MRAWI_MDP + i),
-				use_m4u ? "virtual" : "physical", ret);
-			ret = -1;
-		}
-	}
-
-	for (i = 0; i < LARB14_PORT_SIZE; i++) {
-		sPort.ePortID = M4U_PORT_L14_CAM_MRAWI_DISP + i;
-		sPort.Virtuality = use_m4u;
-		sPort.Security = 0;
-		sPort.domain = 2;
-		sPort.Distance = 1;
-		sPort.Direction = 0;
-		ret = m4u_config_port(&sPort);
-		if (ret) {
-			pr_debug("config M4U Port %s to %s FAIL(ret=%d)\n",
-				iommu_get_port_name(
-					M4U_PORT_L14_CAM_MRAWI_DISP + i),
-				use_m4u ? "virtual" : "physical", ret);
-			ret = -1;
-		}
-	}
-
-	return ret;
-}
-#endif
-
 static int mtk_camsv_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -2544,6 +2476,7 @@ static int mtk_camsv_probe(struct platform_device *pdev)
 static int mtk_camsv_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
+	struct mtk_camsv_device *camsv_dev = dev_get_drvdata(dev);
 
 	dev_info(dev, "camsys | start %s\n", __func__);
 
@@ -2552,18 +2485,19 @@ static int mtk_camsv_remove(struct platform_device *pdev)
 	pm_runtime_disable(dev);
 
 	component_del(dev, &mtk_camsv_component_ops);
+
+	clk_bulk_put_all(camsv_dev->num_clks, camsv_dev->clk_b);
+
 	return 0;
 }
 
 static int mtk_camsv_runtime_suspend(struct device *dev)
 {
 	struct mtk_camsv_device *camsv_dev = dev_get_drvdata(dev);
-	int i;
 
 	dev_dbg(dev, "%s:disable clock\n", __func__);
 
-	for (i = 0; i < camsv_dev->num_clks; i++)
-		clk_disable_unprepare(camsv_dev->clks[i]);
+	clk_bulk_disable_unprepare(camsv_dev->num_clks, camsv_dev->clk_b);
 
 	disable_irq(camsv_dev->irq);
 
@@ -2573,7 +2507,7 @@ static int mtk_camsv_runtime_suspend(struct device *dev)
 static int mtk_camsv_runtime_resume(struct device *dev)
 {
 	struct mtk_camsv_device *camsv_dev = dev_get_drvdata(dev);
-	int i, ret;
+	int ret;
 
 	/* reset_msgfifo before enable_irq */
 	ret = reset_msgfifo(camsv_dev);
@@ -2584,18 +2518,13 @@ static int mtk_camsv_runtime_resume(struct device *dev)
 
 	dev_dbg(dev, "%s:enable clock\n", __func__);
 
-	for (i = 0; i < camsv_dev->num_clks; i++) {
-		ret = clk_prepare_enable(camsv_dev->clks[i]);
-		if (ret) {
-			dev_info(dev, "enable failed at clk #%d, ret = %d\n",
-				 i, ret);
-			i--;
-			while (i >= 0)
-				clk_disable_unprepare(camsv_dev->clks[i--]);
-
-			return ret;
-		}
+	ret = clk_bulk_prepare_enable(camsv_dev->num_clks, camsv_dev->clk_b);
+	if (ret) {
+		dev_info(dev, "failed at clk_bulk_prepare_enable, ret = %d\n", ret);
+		clk_bulk_disable_unprepare(camsv_dev->num_clks, camsv_dev->clk_b);
+		return ret;
 	}
+
 	sv_reset(camsv_dev);
 
 	return 0;

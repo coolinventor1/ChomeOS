@@ -3598,6 +3598,7 @@ static int mtk_cam_collect_link_change(struct mtk_raw_pipeline *pipe,
 		dev_info(pipe->subdev.v4l2_dev->dev,
 			 "error: %s: failed to write warn_desc\n",
 			 __func__);
+
 		return -EINVAL;
 	}
 
@@ -3605,13 +3606,8 @@ static int mtk_cam_collect_link_change(struct mtk_raw_pipeline *pipe,
 		dev_info(pipe->subdev.v4l2_dev->dev,
 			 "%s:%s:the prev link change has not been queued. %s\n",
 			 __func__, pipe->subdev.name, warn_desc);
-#if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
-		aee_kernel_warning_api(__FILE__, __LINE__, DB_OPT_DEFAULT,
-				       "the prev link change has not been queued",
-				       warn_desc);
-#else
 		WARN_ON(1);
-#endif
+
 		return -EINVAL;
 	}
 
@@ -3655,15 +3651,11 @@ int mtk_cam_req_save_link_change(struct mtk_raw_pipeline *pipe,
 					__func__);
 				return -EINVAL;
 			}
+
 			dev_info(pipe->subdev.v4l2_dev->dev,
 				 "%s:%s\n", __func__, warn_desc);
-#if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
-			aee_kernel_warning_api(__FILE__, __LINE__, DB_OPT_DEFAULT,
-					       "invalid link setup param",
-					       warn_desc);
-#else
 			WARN_ON(1);
-#endif
+
 			return -EINVAL;
 		}
 	}
@@ -4873,8 +4865,7 @@ mtk_cam_raw_pipeline_config(struct mtk_cam_ctx *ctx,
 {
 	struct mtk_raw_pipeline *pipe = ctx->pipe;
 	struct mtk_raw *raw = pipe->raw;
-	unsigned int i;
-	int ret;
+	int ret, i;
 
 	/* reset pm_runtime during streaming dynamic change */
 	if (ctx->streaming) {
@@ -4903,7 +4894,7 @@ mtk_cam_raw_pipeline_config(struct mtk_cam_ctx *ctx,
 				dev_info(raw->cam_dev,
 					"failed at pm_runtime_get_sync: %s\n",
 					dev_driver_string(raw->devs[i]));
-				
+
 				/* put devices already get */
 				for (;i >= 0; i--) {
 					pm_runtime_put_sync(raw->devs[i]);

@@ -1144,7 +1144,7 @@ static int mtk_cam_seninf_set_test_model(struct seninf_ctx *ctx,
 	void *pSeninf;
 	void *pSeninf_tg;
 
-	intf = mux % 5; /* XXX: only a subset of seninf has a testmdl, by platform */
+	intf = mux % 5; /* testmdl by platform seninf */
 
 	pSeninf = ctx->reg_if_ctrl[intf];
 	pSeninf_tg = ctx->reg_if_tg[intf];
@@ -1826,7 +1826,6 @@ static int csirx_phyA_setting(struct seninf_ctx *ctx)
 	}
 
 	/* phyA power on */
-
 	if (ctx->is_4d1c) {
 		csirx_phyA_power_on(ctx, ctx->portA, 1);
 		csirx_phyA_power_on(ctx, ctx->portB, 1);

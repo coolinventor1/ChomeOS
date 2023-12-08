@@ -32,9 +32,6 @@
 #include "mtk_cam-seninf-hw.h"
 #include "mtk_cam-seninf-route.h"
 #include "imgsensor-user.h"
-#ifdef SENSOR_SECURE_MTEE_SUPPORT
-#include "mtk_cam-seninf-ca.h"
-#endif
 
 #define ESD_RESET_SUPPORT 1
 #define V4L2_CID_MTK_SENINF_BASE	(V4L2_CID_USER_BASE | 0xf000)
@@ -181,10 +178,10 @@ ERR_DEBUG_OPS_STORE:
 
 static DEVICE_ATTR_RW(debug_ops);
 
-#define SENINF_DVFS_READY
-#ifdef SENINF_DVFS_READY
+#define SENINF_DVFS_READY 1
 
-/* isp7_1: dvfsrc-vmm, isp7_0: dvfsrc-vcore */
+#if SENINF_DVFS_READY
+
 #define SENINF_DVFS_CTRL "dvfsrc-vmm"
 
 static int seninf_dfs_init(struct seninf_dfs *dfs, struct device *dev)
@@ -233,7 +230,6 @@ static int seninf_dfs_init(struct seninf_dfs *dfs, struct device *dev)
 
 	return 0;
 }
-#endif
 
 static int seninf_dfs_exit(struct seninf_dfs *dfs)
 {
@@ -294,6 +290,7 @@ static int seninf_dfs_set(struct seninf_ctx *ctx, unsigned long freq)
 
 	return ret;
 }
+#endif
 
 static int seninf_core_pm_runtime_enable(struct seninf_core *core)
 {
@@ -513,7 +510,7 @@ static int seninf_core_probe(struct platform_device *pdev)
 		if (IS_ERR(core->clk[i])) {
 			dev_info(dev, "failed to get %s\n", clk_names[i]);
 			core->clk[i] = NULL;
-			//return -EINVAL;
+			/* ignore not define seninf */
 		}
 	}
 
@@ -523,11 +520,13 @@ static int seninf_core_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-#ifdef SENINF_DVFS_READY
+	core->dfs.cnt = 0;
+	core->dfs.reg = NULL;
+#if SENINF_DVFS_READY
 	ret = seninf_dfs_init(&core->dfs, dev);
 	if (ret) {
 		dev_info(dev, "%s: failed to init dfs\n", __func__);
-		//return ret;
+		/* still probe without dvfs */
 	}
 #endif
 
@@ -564,7 +563,9 @@ static int seninf_core_remove(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct seninf_core *core = dev_get_drvdata(dev);
 
+#if SENINF_DVFS_READY
 	seninf_dfs_exit(&core->dfs);
+#endif
 	of_platform_depopulate(dev);
 	seninf_core_pm_runtime_disable(core);
 	device_remove_file(dev, &dev_attr_status);
@@ -784,7 +785,9 @@ static int set_test_model(struct seninf_ctx *ctx, char enable)
 	struct seninf_vc *vc[] = {NULL, NULL, NULL, NULL, NULL};
 	int i = 0, ret = 0, vc_used = 0;
 	struct seninf_mux *mux;
+#if SENINF_DVFS_READY
 	struct seninf_dfs *dfs = &ctx->core->dfs;
+#endif
 	int pref_idx[] = {0, 1, 2, 3, 4};
 
 	if (ctx->is_test_model == 1) {
@@ -818,8 +821,10 @@ static int set_test_model(struct seninf_ctx *ctx, char enable)
 		if (ctx->core->clk[CLK_TOP_CAMTM])
 			clk_prepare_enable(ctx->core->clk[CLK_TOP_CAMTM]);
 
+#if SENINF_DVFS_READY
 		if (dfs->cnt)
 			seninf_dfs_set(ctx, dfs->freqs[dfs->cnt - 1]);
+#endif
 
 		for (i = 0; i < vc_used; ++i) {
 			mux = mtk_cam_seninf_mux_get_pref(ctx,
@@ -845,11 +850,15 @@ static int set_test_model(struct seninf_ctx *ctx, char enable)
 	} else {
 		g_seninf_ops->_set_idle(ctx);
 		mtk_cam_seninf_release_mux(ctx);
+
+#if SENINF_DVFS_READY
 		if (dfs->cnt)
 			seninf_dfs_set(ctx, 0);
+#endif
 
 		if (ctx->core->clk[CLK_TOP_CAMTM])
 			clk_disable_unprepare(ctx->core->clk[CLK_TOP_CAMTM]);
+
 		pm_runtime_put_sync(ctx->dev);
 	}
 
@@ -942,21 +951,10 @@ static int config_hw(struct seninf_ctx *ctx)
 
 			dev_info(ctx->dev, "vc[%d] pad %d intf %d mux %d cam %d\n",
 				 i, vc->out_pad, intf, vc->mux, vc->cam);
-
-#ifdef SENSOR_SECURE_MTEE_SUPPORT
-			if (ctx->is_secure == 1) {
-				dev_info(ctx->dev, "Sensor kernel init seninf_ca");
-				if (!seninf_ca_open_session())
-					dev_info(ctx->dev, "seninf_ca_open_session fail");
-
-				dev_info(ctx->dev, "Sensor kernel ca_checkpipe");
-				seninf_ca_checkpipe(ctx->SecInfo_addr);
-			}
-#endif
-
-		} else
+		} else {
 			dev_info(ctx->dev, "not set camtg yet, vc[%d] pad %d intf %d mux %d cam %d\n",
 					 i, vc->out_pad, intf, vc->mux, vc->cam);
+		}
 	}
 	return 0;
 }
@@ -1084,17 +1082,18 @@ static int get_mbus_config(struct seninf_ctx *ctx, struct v4l2_subdev *sd)
 	return 0;
 }
 
-//static int update_isp_clk(struct seninf_ctx *ctx)
 int update_isp_clk(struct seninf_ctx *ctx)
 {
-	int i, ret, pixelmode;
+	int i, pixelmode;
 	struct seninf_dfs *dfs = &ctx->core->dfs;
 	s64 pixel_rate = -1, dfs_freq;
 	struct seninf_vc *vc;
+	int ret = 0;
 
-
-	if (!dfs->cnt)
-		return 0;
+	if (!dfs->cnt) {
+		dev_info(ctx->dev, "dfs not ready.\n");
+		return ret;
+	}
 
 	vc = mtk_cam_seninf_get_vc_by_pad(ctx, PAD_SRC_RAW0);
 	if (!vc) {
@@ -1103,20 +1102,17 @@ int update_isp_clk(struct seninf_ctx *ctx)
 	}
 	dev_info(ctx->dev,
 		"%s dfs->cnt %d pixel mode %d customized_pixel_rate %lld, buffered_pixel_rate %lld mipi_pixel_rate %lld\n",
-		__func__,
-		dfs->cnt,
-		vc->pixel_mode,
-		ctx->customized_pixel_rate,
-		ctx->buffered_pixel_rate,
-		ctx->mipi_pixel_rate);
-	//Use SensorPixelrate
-	if (ctx->customized_pixel_rate)
+		__func__, dfs->cnt, vc->pixel_mode, ctx->customized_pixel_rate,
+		ctx->buffered_pixel_rate, ctx->mipi_pixel_rate);
+
+	/* Use SensorPixelrate */
+	if (ctx->customized_pixel_rate) {
 		pixel_rate = ctx->customized_pixel_rate;
-	else if (ctx->buffered_pixel_rate)
+	} else if (ctx->buffered_pixel_rate) {
 		pixel_rate = ctx->buffered_pixel_rate;
-	else if (ctx->mipi_pixel_rate)
+	} else if (ctx->mipi_pixel_rate) {
 		pixel_rate = ctx->mipi_pixel_rate;
-	else {
+	} else {
 		dev_info(ctx->dev, "failed to get pixel_rate\n");
 		return -EINVAL;
 	}
@@ -1135,11 +1131,13 @@ int update_isp_clk(struct seninf_ctx *ctx)
 		return -EINVAL;
 	}
 
+#if SENINF_DVFS_READY
 	ret = seninf_dfs_set(ctx, dfs->freqs[i]);
 	if (ret) {
 		dev_info(ctx->dev, "failed to set freq\n");
 		return ret;
 	}
+#endif
 
 	return 0;
 }
@@ -1176,9 +1174,6 @@ static int debug_err_detect_initialize(struct seninf_ctx *ctx)
 
 static int seninf_s_stream(struct v4l2_subdev *sd, int enable)
 {
-#ifdef SENSOR_SECURE_MTEE_SUPPORT
-	u32 ret_gz;
-#endif
 	int ret;
 	struct seninf_ctx *ctx = sd_to_ctx(sd);
 
@@ -1210,6 +1205,7 @@ static int seninf_s_stream(struct v4l2_subdev *sd, int enable)
 		}
 
 		update_isp_clk(ctx);
+
 		ret = config_hw(ctx);
 		if (ret) {
 			dev_info(ctx->dev, "config_seninf_hw ret %d\n", ret);
@@ -1237,19 +1233,12 @@ static int seninf_s_stream(struct v4l2_subdev *sd, int enable)
 			dev_info(ctx->dev, "sensor stream-off ret %d\n", ret);
 			return ret;
 		}
-#ifdef SENSOR_SECURE_MTEE_SUPPORT
-		if (ctx->is_secure == 1) {
-			dev_info(ctx->dev, "sensor kernel ca_free");
-			seninf_ca_free();
 
-			dev_info(ctx->dev, "close seninf_ca");
-			ret_gz = seninf_ca_close_session();
-			ctx->is_secure = 0;
-		}
-#endif
 		g_seninf_ops->_set_idle(ctx);
 		mtk_cam_seninf_release_mux(ctx);
+#if SENINF_DVFS_READY
 		seninf_dfs_set(ctx, 0);
+#endif
 		g_seninf_ops->_poweroff(ctx);
 		pm_runtime_put_sync(ctx->dev);
 	}
@@ -1387,10 +1376,6 @@ static int seninf_test_pattern(struct seninf_ctx *ctx, u32 pattern)
 #ifdef SENINF_DEBUG
 static int seninf_test_streamon(struct seninf_ctx *ctx, u32 en)
 {
-#ifdef SECURE_UT
-	ctx->is_secure = 1;
-	ctx->SecInfo_addr = 0x53;
-#endif
 	if (en) {
 		ctx->is_test_streamon = 1;
 		mtk_cam_seninf_alloc_cam_mux(ctx);
@@ -1782,9 +1767,11 @@ static int runtime_suspend(struct device *dev)
 				clk_disable_unprepare(ctx->core->clk[i]);
 		} while (i);
 		seninf_core_pm_runtime_put(core);
+
+#if SENINF_DVFS_READY
 		if (ctx->core->dfs.reg && regulator_is_enabled(ctx->core->dfs.reg))
 			regulator_disable(ctx->core->dfs.reg);
-
+#endif
 	}
 
 	mutex_unlock(&core->mutex);
@@ -1805,6 +1792,7 @@ static int runtime_resume(struct device *dev)
 	core->refcnt++;
 
 	if (core->refcnt == 1) {
+#if SENINF_DVFS_READY
 		if (ctx->core->dfs.reg) {
 			ret = regulator_enable(ctx->core->dfs.reg);
 			if (ret < 0) {
@@ -1813,6 +1801,7 @@ static int runtime_resume(struct device *dev)
 				return ret;
 			}
 		}
+#endif
 
 		ret = seninf_core_pm_runtime_get_sync(core);
 		if (ret < 0) {
@@ -1904,7 +1893,6 @@ int mtk_cam_seninf_calc_pixelrate(struct device *dev, s64 width, s64 height,
 	return p_pixel_rate;
 }
 
-/* to be replaced by mtk_cam_seninf_calc_pixelrate() */
 int mtk_cam_seninf_get_pixelrate(struct v4l2_subdev *sd, s64 *p_pixel_rate)
 {
 	int ret;

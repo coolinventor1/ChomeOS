@@ -16,8 +16,8 @@ struct mtk_cam_request_stream_data;
 /* ISP7_1 */
 #define RAW_PIPELINE_NUM 3
 
-#define SCQ_DEADLINE_MS  15 // ~1/2 frame length
-#define SCQ_DEFAULT_CLK_RATE 208 // default 208MHz
+#define SCQ_DEADLINE_MS  15 /* ~1/2 frame length */
+#define SCQ_DEFAULT_CLK_RATE 208 /* default 208MHz */
 #define USINGSCQ 1
 #define MTK_CAMSYS_RES_STEP_NUM	8
 
@@ -257,7 +257,7 @@ struct mtk_raw_device {
 	void __iomem *base_inner;
 	void __iomem *yuv_base;
 	unsigned int num_clks;
-	struct clk **clks;
+	struct clk_bulk_data *clk_b;
 #ifdef CONFIG_PM_SLEEP
 	struct notifier_block pm_notifier;
 #endif
@@ -290,7 +290,7 @@ struct mtk_yuv_device {
 	unsigned int id;
 	void __iomem *base;
 	unsigned int num_clks;
-	struct clk **clks;
+	struct clk_bulk_data *clk_b;
 #ifdef CONFIG_PM_SLEEP
 	struct notifier_block pm_notifier;
 #endif

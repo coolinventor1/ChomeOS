@@ -1742,7 +1742,7 @@ void immediate_stream_off(struct mtk_raw_device *dev)
 	offset = REG_TG_PATH_CFG;
 	cur_val = readl_relaxed(dev->base + offset);
 	cfg_val = cur_val | 0x100; /* clear TG_DB_LOAD_DIS */
-	writel(cfg_val, dev->base + offset); // has double buffer
+	writel(cfg_val, dev->base + offset); /* has double buffer */
 	wmb(); /* make sure committed */
 	immediate_stream_off_log(dev, "TG_PATH_CFG", dev->base, dev->base_inner,
 				 offset, cur_val, cfg_val);
@@ -2651,8 +2651,8 @@ static int mtk_raw_of_probe(struct platform_device *pdev,
 {
 	struct device *dev = &pdev->dev;
 	struct resource *res;
-	unsigned int i;
-	int clks, ret;
+	int ret;
+	int n_clks;
 
 	ret = of_property_read_u32(dev->of_node, "mediatek,cam-id",
 				   &raw->id);
@@ -2725,26 +2725,14 @@ static int mtk_raw_of_probe(struct platform_device *pdev,
 
 	disable_irq(raw->irq);
 
-	clks = of_count_phandle_with_args(pdev->dev.of_node, "clocks",
-			"#clock-cells");
+	n_clks = clk_bulk_get_all(dev, &raw->clk_b);
+	if (n_clks < 0) {
+		dev_dbg(dev, "failed to clk_bulk_get_all=%d\n", n_clks);
+		return n_clks;
+	}
 
-	raw->num_clks = (clks == -ENOENT) ? 0:clks;
+	raw->num_clks = n_clks;
 	dev_info(dev, "clk_num:%d\n", raw->num_clks);
-
-	if (raw->num_clks) {
-		raw->clks = devm_kcalloc(dev, raw->num_clks, sizeof(*raw->clks),
-					GFP_KERNEL);
-		if (!raw->clks)
-			return -ENOMEM;
-	}
-
-	for (i = 0; i < raw->num_clks; i++) {
-		raw->clks[i] = of_clk_get(pdev->dev.of_node, i);
-		if (IS_ERR(raw->clks[i])) {
-			dev_info(dev, "failed to get clk %d\n", i);
-			return -ENODEV;
-		}
-	}
 
 #ifdef CONFIG_PM_SLEEP
 	raw->pm_notifier.notifier_call = raw_pm_notifier;
@@ -5520,7 +5508,7 @@ static void mtk_raw_pipeline_ctrl_setup(struct mtk_raw_pipeline *pipe)
 	v4l2_ctrl_new_std(ctrl_hdlr, &cam_ctrl_ops,
 				    V4L2_CID_VBLANK, 0, 65535, 1, 0);
 
-	// PDE
+	/* PDE */
 	ctrl = v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_pde_info, NULL);
 
 	ctrl = v4l2_ctrl_new_custom(ctrl_hdlr, &mtk_feature, NULL);
@@ -5789,7 +5777,6 @@ static int mtk_raw_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct mtk_raw_device *raw_dev = dev_get_drvdata(dev);
-	int i;
 
 	dev_info(dev, "camsys | start %s\n", __func__);
 
@@ -5798,8 +5785,7 @@ static int mtk_raw_remove(struct platform_device *pdev)
 	pm_runtime_disable(dev);
 	component_del(dev, &mtk_raw_component_ops);
 
-	for (i = 0; i < raw_dev->num_clks; i++)
-		clk_put(raw_dev->clks[i]);
+	clk_bulk_put_all(raw_dev->num_clks, raw_dev->clk_b);
 
 	return 0;
 }
@@ -5807,7 +5793,6 @@ static int mtk_raw_remove(struct platform_device *pdev)
 static int mtk_raw_runtime_suspend(struct device *dev)
 {
 	struct mtk_raw_device *drvdata = dev_get_drvdata(dev);
-	int i;
 
 	dev_dbg(dev, "%s:disable clock\n", __func__);
 
@@ -5815,8 +5800,7 @@ static int mtk_raw_runtime_suspend(struct device *dev)
 
 	reset(drvdata);
 
-	for (i = 0; i < drvdata->num_clks; i++)
-		clk_disable_unprepare(drvdata->clks[i]);
+	clk_bulk_disable_unprepare(drvdata->num_clks, drvdata->clk_b);
 
 	return 0;
 }
@@ -5824,7 +5808,7 @@ static int mtk_raw_runtime_suspend(struct device *dev)
 static int mtk_raw_runtime_resume(struct device *dev)
 {
 	struct mtk_raw_device *drvdata = dev_get_drvdata(dev);
-	int i, ret;
+	int ret;
 
 	/* reset_msgfifo before enable_irq */
 	ret = reset_msgfifo(drvdata);
@@ -5835,17 +5819,11 @@ static int mtk_raw_runtime_resume(struct device *dev)
 
 	dev_dbg(dev, "%s:enable clock\n", __func__);
 
-	for (i = 0; i < drvdata->num_clks; i++) {
-		ret = clk_prepare_enable(drvdata->clks[i]);
-		if (ret) {
-			dev_info(dev, "enable failed at clk #%d, ret = %d\n",
-				 i, ret);
-			i--;
-			while (i >= 0)
-				clk_disable_unprepare(drvdata->clks[i--]);
-
-			return ret;
-		}
+	ret = clk_bulk_prepare_enable(drvdata->num_clks, drvdata->clk_b);
+	if (ret) {
+		dev_info(dev, "failed at clk_bulk_prepare_enable, ret = %d\n", ret);
+		clk_bulk_disable_unprepare(drvdata->num_clks, drvdata->clk_b);
+		return ret;
 	}
 
 	reset(drvdata);
@@ -5991,8 +5969,8 @@ static int mtk_yuv_of_probe(struct platform_device *pdev,
 {
 	struct device *dev = &pdev->dev;
 	struct resource *res;
-	unsigned int i;
-	int irq, clks, ret;
+	int irq, ret;
+	int n_clks;
 
 	ret = of_property_read_u32(dev->of_node, "mediatek,cam-id",
 				   &drvdata->id);
@@ -6045,27 +6023,14 @@ static int mtk_yuv_of_probe(struct platform_device *pdev,
 	}
 	dev_dbg(dev, "registered irq=%d\n", irq);
 
-	clks = of_count_phandle_with_args(pdev->dev.of_node, "clocks",
-			"#clock-cells");
+	n_clks = clk_bulk_get_all(dev, &drvdata->clk_b);
+	if (n_clks < 0) {
+		dev_dbg(dev, "failed to clk_bulk_get_all=%d\n", n_clks);
+		return n_clks;
+	}
 
-	drvdata->num_clks  = (clks == -ENOENT) ? 0:clks;
+	drvdata->num_clks = n_clks;
 	dev_info(dev, "clk_num:%d\n", drvdata->num_clks);
-
-	if (drvdata->num_clks) {
-		drvdata->clks = devm_kcalloc(dev, drvdata->num_clks,
-					     sizeof(*drvdata->clks),
-					     GFP_KERNEL);
-		if (!drvdata->clks)
-			return -ENOMEM;
-	}
-
-	for (i = 0; i < drvdata->num_clks; i++) {
-		drvdata->clks[i] = of_clk_get(pdev->dev.of_node, i);
-		if (IS_ERR(drvdata->clks[i])) {
-			dev_info(dev, "failed to get clk %d\n", i);
-			return -ENODEV;
-		}
-	}
 
 #ifdef CONFIG_PM_SLEEP
 	drvdata->pm_notifier.notifier_call = yuv_pm_notifier;
@@ -6108,18 +6073,16 @@ static int mtk_yuv_probe(struct platform_device *pdev)
 static int mtk_yuv_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
-	struct mtk_yuv_device *drvdata = dev_get_drvdata(dev);
-	int i;
+	struct mtk_yuv_device *yuv_dev = dev_get_drvdata(dev);
 
 	dev_info(dev, "camsys | start %s\n", __func__);
 
-	unregister_pm_notifier(&drvdata->pm_notifier);
+	unregister_pm_notifier(&yuv_dev->pm_notifier);
 
 	pm_runtime_disable(dev);
 	component_del(dev, &mtk_yuv_component_ops);
 
-	for (i = 0; i < drvdata->num_clks; i++)
-		clk_put(drvdata->clks[i]);
+	clk_bulk_put_all(yuv_dev->num_clks, yuv_dev->clk_b);
 
 	return 0;
 }
@@ -6128,12 +6091,10 @@ static int mtk_yuv_remove(struct platform_device *pdev)
 static int mtk_yuv_runtime_suspend(struct device *dev)
 {
 	struct mtk_yuv_device *drvdata = dev_get_drvdata(dev);
-	int i;
 
 	dev_info(dev, "%s:disable clock\n", __func__);
 
-	for (i = 0; i < drvdata->num_clks; i++)
-		clk_disable_unprepare(drvdata->clks[i]);
+	clk_bulk_disable_unprepare(drvdata->num_clks, drvdata->clk_b);
 
 	return 0;
 }
@@ -6141,21 +6102,15 @@ static int mtk_yuv_runtime_suspend(struct device *dev)
 static int mtk_yuv_runtime_resume(struct device *dev)
 {
 	struct mtk_yuv_device *drvdata = dev_get_drvdata(dev);
-	int i, ret;
+	int ret;
 
 	dev_info(dev, "%s:enable clock\n", __func__);
 
-	for (i = 0; i < drvdata->num_clks; i++) {
-		ret = clk_prepare_enable(drvdata->clks[i]);
-		if (ret) {
-			dev_info(dev, "enable failed at clk #%d, ret = %d\n",
-				 i, ret);
-			i--;
-			while (i >= 0)
-				clk_disable_unprepare(drvdata->clks[i--]);
-
-			return ret;
-		}
+	ret = clk_bulk_prepare_enable(drvdata->num_clks, drvdata->clk_b);
+	if (ret) {
+		dev_info(dev, "failed at clk_bulk_prepare_enable, ret = %d\n", ret);
+		clk_bulk_disable_unprepare(drvdata->num_clks, drvdata->clk_b);
+		return ret;
 	}
 
 	return 0;

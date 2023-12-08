@@ -52,6 +52,24 @@
       "parentUuid": "6bf3b805_e18c8eea",
       "revId": "5b70e7d00b3c94940f99e12c2bcd5ccbcb048eef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3acb4fbd_37987157",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-12-08T18:20:44Z",
+      "side": 1,
+      "message": "Np. Yeah I think last meeting we discussed afaiu that we\u0027d just merge these and then start finch exp for RT flags + kernel dl-server params next and compare. So in the meanwhile, before finch experiment starts, we can monitor and see if there are any reports of issues.",
+      "parentUuid": "d37246df_761fb612",
+      "revId": "5b70e7d00b3c94940f99e12c2bcd5ccbcb048eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

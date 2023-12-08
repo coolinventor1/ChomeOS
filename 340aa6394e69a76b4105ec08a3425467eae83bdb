@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e2807f8_58ebdfff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-12-08T18:10:43Z",
+      "side": 1,
+      "message": "build failure. Need to revert offending patch (add dmesg output for first and last umount of a file system) because it is broken.",
+      "revId": "340aa6394e69a76b4105ec08a3425467eae83bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

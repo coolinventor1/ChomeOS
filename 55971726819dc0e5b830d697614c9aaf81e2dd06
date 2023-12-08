@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5618f507_250e43d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-12-08T08:09:52Z",
+      "side": 1,
+      "message": "strongbad-kernelnext is using 6.6, and 6.1 is not compiled by any builder. Thanks!",
+      "revId": "55971726819dc0e5b830d697614c9aaf81e2dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

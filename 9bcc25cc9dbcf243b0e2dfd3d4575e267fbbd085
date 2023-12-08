@@ -22,6 +22,30 @@
       },
       "revId": "9bcc25cc9dbcf243b0e2dfd3d4575e267fbbd085",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4bf0ce_9aa3a527",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-12-08T16:53:12Z",
+      "side": 0,
+      "message": "It did, but I ignored it: removal of the code goes with removal of config options, I didn\u0027t see any problem with that. Do you want to have it in a separate CL?",
+      "parentUuid": "788710a6_48a3f956",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 103,
+        "endChar": 17
+      },
+      "revId": "9bcc25cc9dbcf243b0e2dfd3d4575e267fbbd085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

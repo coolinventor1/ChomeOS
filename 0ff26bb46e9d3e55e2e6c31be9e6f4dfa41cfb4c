@@ -16,6 +16,24 @@
       "message": "Verified with the graphics tests. By the way, does this fix has a tracking issue specifically for ChromeOS?",
       "revId": "0ff26bb46e9d3e55e2e6c31be9e6f4dfa41cfb4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9acd80b3_a4106927",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1603427
+      },
+      "writtenOn": "2023-12-08T17:11:09Z",
+      "side": 1,
+      "message": "Thank you very much for running the tests. \n\nThe issue was initially reported on B:300484838 for Android. We raised this review because we believe the IMG driver in ChromeOS also has the vulnerability. \n\nI am not sure about the process. In fact, it will be good idea to know the process since we have a few more issues in the pipeline which were initially reported in Android but need to be submitted to ChromeOS as well.",
+      "parentUuid": "f6560a36_ae50e592",
+      "revId": "0ff26bb46e9d3e55e2e6c31be9e6f4dfa41cfb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

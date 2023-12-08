@@ -1357,8 +1357,12 @@ extern int send_sigurg(struct fown_struct *fown);
 #define SB_I_IMA_UNVERIFIABLE_SIGNATURE	0x00000020
 #define SB_I_UNTRUSTED_MOUNTER		0x00000040
 
+<<<<<<< HEAD   (8bb7e4 FROMGIT: mm/thp: add CONFIG_TRANSPARENT_HUGEPAGE_NEVER optio)
 #define SB_I_PERSB_BDI	0x00000200	/* has a per-sb bdi */
 #define SB_I_RETIRED	0x00000800	/* superblock shouldn't be reused */
+=======
+#define SB_I_SKIP_SYNC	0x00000100	/* Skip superblock at global sync */
+>>>>>>> BRANCH (3e205b Linux 4.19.301)
 
 /* Possible states of 'frozen' field */
 enum {

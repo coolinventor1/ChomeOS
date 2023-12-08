@@ -501,7 +501,11 @@ enum dcn_zstate_support_state {
 };
 
 /**
+<<<<<<< HEAD   (63170a FROMGIT: mm/thp: add CONFIG_TRANSPARENT_HUGEPAGE_NEVER optio)
  * struct dc_clocks - DC pipe clocks
+=======
+ * dc_clocks - DC pipe clocks
+>>>>>>> BRANCH (6c6a6c Linux 6.1.66)
  *
  * For any clocks that may differ per pipe only the max is stored in this
  * structure
@@ -532,7 +536,11 @@ struct dc_clocks {
 	bool fclk_prev_p_state_change_support;
 	int num_ways;
 
+<<<<<<< HEAD   (63170a FROMGIT: mm/thp: add CONFIG_TRANSPARENT_HUGEPAGE_NEVER optio)
 	/*
+=======
+	/**
+>>>>>>> BRANCH (6c6a6c Linux 6.1.66)
 	 * @fw_based_mclk_switching
 	 *
 	 * DC has a mechanism that leverage the variable refresh rate to switch

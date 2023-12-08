@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788710a6_48a3f956",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-12-08T12:31:10Z",
+      "side": 0,
+      "message": "The presubmit did not complain saying that chromeos configs changes should be in their own patch?",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 103,
+        "endChar": 17
+      },
+      "revId": "9bcc25cc9dbcf243b0e2dfd3d4575e267fbbd085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

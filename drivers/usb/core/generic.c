@@ -72,6 +72,8 @@ int usb_choose_configuration(struct usb_device *udev)
 			if (i >= 0)
 				return i;
 		}
+	} else {
+		pr_info("DOUG: If you hit this, check if r8152 works after!\n");
 	}
 
 	best = NULL;

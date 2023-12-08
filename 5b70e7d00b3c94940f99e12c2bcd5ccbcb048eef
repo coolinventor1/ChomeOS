@@ -16,6 +16,24 @@
       "message": "I think we could avoid merging this patch so that we could do finch experiment. We can have a knob to turn on/off fair dl-server and have it disabled by default. when enabling the finch experiment, we can disable RT throttling through sysctl and then turn the knob on to enable fair dl-server. After experiments, we could remove the knob patch and merge this one.\n\nIf we don\u0027t plan to do finch experiments, merging this makes sense.",
       "revId": "5b70e7d00b3c94940f99e12c2bcd5ccbcb048eef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bf3b805_e18c8eea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-12-08T18:08:49Z",
+      "side": 1,
+      "message": "I think IMO, I am Ok with merging this simply because the \u0027disabled\u0027 group of the finch experiment will not use RT for display/compositing threads. We use RT currently only for audio and from testing, we should not be hitting RT throttling for audio in general. If we hit RT throttling for audio, we already have a problem. The patches are already tested with CUJs and it looks very stable. IMO the complexity of switching the feature in the kernel is not worth it.",
+      "parentUuid": "32d6cae1_6e76e056",
+      "revId": "5b70e7d00b3c94940f99e12c2bcd5ccbcb048eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

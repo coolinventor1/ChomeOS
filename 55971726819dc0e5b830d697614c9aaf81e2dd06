@@ -16,6 +16,24 @@
       "message": "strongbad-kernelnext is using 6.6, and 6.1 is not compiled by any builder. Thanks!",
       "revId": "55971726819dc0e5b830d697614c9aaf81e2dd06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de31675f_8c7da840",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-12-08T08:11:44Z",
+      "side": 1,
+      "message": "\u003c3",
+      "parentUuid": "5618f507_250e43d1",
+      "revId": "55971726819dc0e5b830d697614c9aaf81e2dd06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

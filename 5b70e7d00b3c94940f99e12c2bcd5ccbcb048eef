@@ -34,6 +34,24 @@
       "parentUuid": "32d6cae1_6e76e056",
       "revId": "5b70e7d00b3c94940f99e12c2bcd5ccbcb048eef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37246df_761fb612",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2023-12-08T18:16:49Z",
+      "side": 1,
+      "message": "Ahh ok. I was under the impression that we were trying to get some data from field if this feature alone(before enabling RT chrome feature) was causing any regression or such. Sorry I got it wrong. I am okay with merging this if we plan to directly move ahead with this patchset.",
+      "parentUuid": "6bf3b805_e18c8eea",
+      "revId": "5b70e7d00b3c94940f99e12c2bcd5ccbcb048eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

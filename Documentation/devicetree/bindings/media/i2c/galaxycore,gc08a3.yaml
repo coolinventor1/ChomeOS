@@ -25,23 +25,14 @@ properties:
   clocks:
     maxItems: 1
 
-  clock-names:
-    description:
-      External clock for the sensor.
-    maxItems: 1
-
-  clock-frequency:
-    description:
-      Frequency of the clock in Hz.
-
   dovdd-supply: true
 
   avdd-supply: true
 
   dvdd-supply: true
 
-  enable-gpios:
-    description: Reference to the GPIO connected to the RESETB pin. Active low.
+  reset-gpios:
+    description: Reference to the GPIO connected to the RESETB pin.
     maxItems: 1
 
   port:
@@ -80,12 +71,10 @@ required:
   - compatible
   - reg
   - clocks
-  - clock-names
-  - clock-frequency
   - dovdd-supply
   - avdd-supply
   - dvdd-supply
-  - enable-gpios
+  - reset-gpios
   - port
 
 additionalProperties: false
@@ -99,15 +88,12 @@ examples:
         #size-cells = <0>;
 
         sensor0@31 {
-            status = "okay";
             compatible = "galaxycore,gc08a3";
             reg = <0x31>;
 
             clocks = <&gc08a3_clk>;
-            clock-names = "xvclk";
-            clock-frequency = <24000000>;
 
-            enable-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
+            reset-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
 
             avdd-supply = <&gc08a3_avdd>;
             dovdd-supply = <&ogc08a3_dovdd>;
@@ -121,7 +107,6 @@ examples:
                 };
             };
         };
-
     };
 
 ...

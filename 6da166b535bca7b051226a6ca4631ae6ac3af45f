@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00143d49_467d3fef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-12-10T08:23:46Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8762116067244753201) is being automatically retried for the following reasons:\n- Some tests are now retryable:jacuzzi-cq.hw.cq-medium\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "6da166b535bca7b051226a6ca4631ae6ac3af45f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

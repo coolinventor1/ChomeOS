@@ -52,6 +52,24 @@
       "parentUuid": "9acd80b3_a4106927",
       "revId": "0ff26bb46e9d3e55e2e6c31be9e6f4dfa41cfb4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f1ad40_3f3928c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1603427
+      },
+      "writtenOn": "2023-12-11T16:04:20Z",
+      "side": 1,
+      "message": "Yes, that make sense. We have raised b:315752758 for this purpose. Although, we were having a bit difficulty to find correct component for chromeos. We end up using componentid: 166851. Please update it if you think that\u0027s not the correct one.",
+      "parentUuid": "68378b64_4fb449cd",
+      "revId": "0ff26bb46e9d3e55e2e6c31be9e6f4dfa41cfb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

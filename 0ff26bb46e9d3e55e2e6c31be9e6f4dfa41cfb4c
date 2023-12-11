@@ -34,6 +34,24 @@
       "parentUuid": "f6560a36_ae50e592",
       "revId": "0ff26bb46e9d3e55e2e6c31be9e6f4dfa41cfb4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68378b64_4fb449cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-12-11T02:39:08Z",
+      "side": 1,
+      "message": "I think it\u0027s better to create a new issue in a ChromeOS component. This makes the future process (like merge requests to older release branches) easier.\n\nCould you create a new issue for ChromeOS and update the `BUG\u003d` field? It\u0027s okay to just put a link to b:300484838 and leave most of the details there.",
+      "parentUuid": "9acd80b3_a4106927",
+      "revId": "0ff26bb46e9d3e55e2e6c31be9e6f4dfa41cfb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba7c596_5eb57248",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 115
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2023-12-11T08:03:11Z",
+      "side": 1,
+      "message": "This can never happen if m2m_ctx-\u003eout_q_ctx.buffered is false.",
+      "revId": "1a5ee3aca483152d7a32466a337cb166f7de12b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59318d2c_8c09ea59",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 115
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2023-12-11T08:03:11Z",
+      "side": 1,
+      "message": "This can never happen if m2m_ctx-\u003ecap_q_ctx.buffered is false.",
+      "revId": "1a5ee3aca483152d7a32466a337cb166f7de12b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ab2be0_c474f6d6",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 115
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2023-12-11T08:03:11Z",
+      "side": 1,
+      "message": "Why do we need to allocate anything here? This fd_param pointer seems to be only used in this function. Could it be a local variable instead?\n\n(To be precise, it\u0027s passed to mtk_aie_hw_job_exec(), but that function completely ignores it, so it just shouldn\u0027t be passed to that function.)",
+      "revId": "1a5ee3aca483152d7a32466a337cb166f7de12b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee8b749_70f24fcb",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 115
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2023-12-11T08:03:11Z",
+      "side": 1,
+      "message": "0 can be a valid DMA address.",
+      "revId": "1a5ee3aca483152d7a32466a337cb166f7de12b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "467f00cb_d4684e11",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 115
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2023-12-11T08:03:11Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "1a5ee3aca483152d7a32466a337cb166f7de12b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

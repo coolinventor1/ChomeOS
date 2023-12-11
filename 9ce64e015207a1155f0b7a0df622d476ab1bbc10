@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3605cac1_3600289b",
+        "filename": "drivers/platform/chrome/cros_ec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-12-11T23:18:30Z",
+      "side": 0,
+      "message": "nit: unrelated change",
+      "revId": "9ce64e015207a1155f0b7a0df622d476ab1bbc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

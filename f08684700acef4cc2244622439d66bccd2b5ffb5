@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e4157f_880293d9",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-12-11T23:18:30Z",
+      "side": 1,
+      "message": "Since brya and brask are only x86, should we move this DMI hack into `cros_ec_lpc.c` instead?",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 2
+      },
+      "revId": "f08684700acef4cc2244622439d66bccd2b5ffb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c50b80c_1bf021bc",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-12-11T23:18:30Z",
+      "side": 1,
+      "message": "Maybe document the reason why?",
+      "range": {
+        "startLine": 191,
+        "startChar": 10,
+        "endLine": 191,
+        "endChar": 17
+      },
+      "revId": "f08684700acef4cc2244622439d66bccd2b5ffb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff34ec1_9a2ea1da",
+        "filename": "drivers/platform/chrome/cros_ec_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-12-11T23:18:30Z",
+      "side": 1,
+      "message": "clang-format",
+      "range": {
+        "startLine": 320,
+        "startChar": 89,
+        "endLine": 320,
+        "endChar": 91
+      },
+      "revId": "f08684700acef4cc2244622439d66bccd2b5ffb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

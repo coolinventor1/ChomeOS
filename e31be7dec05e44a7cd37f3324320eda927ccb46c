@@ -16,6 +16,23 @@
       "message": "do you want to pick to 5.15 and 6.6 too?",
       "revId": "e31be7dec05e44a7cd37f3324320eda927ccb46c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a44f72_3de8bbe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-12-11T11:54:57Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8762022855234946417) is being automatically retried for the following reasons:\n- Some tests are now retryable:zork-cq.hw.cq-medium\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "e31be7dec05e44a7cd37f3324320eda927ccb46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

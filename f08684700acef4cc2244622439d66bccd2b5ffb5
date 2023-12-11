@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a4569a5_b74514ae",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-12-11T23:58:06Z",
+      "side": 1,
+      "message": "\u003e  Right now this change is making it so all ARM boards have the wake IRQ set for the i2c and UART peripherals (not that I think ARM uses UART).\n\nYep. I mentioned that in the commit message. I was staying conservative and kept existing behavior (cros_ec assumes all irqs are wake capable atm). But I\u0027m ok making the assumption spi only. All `cros-ec-i2c` dts entries have `wakeup-source` in them, where not all `cros-ec-spi` entries do.\n\n\u003e Also does DMI work for ARM devices?\n\nNo I don\u0027t believe it does. I figured some OF specific quirk logic would be needed.\n\nIn summary, I will move the DMI quirks to `cros_ec_lpc`.",
+      "parentUuid": "8b3213bf_c7f4ec90",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 2
+      },
+      "revId": "f08684700acef4cc2244622439d66bccd2b5ffb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c50b80c_1bf021bc",
         "filename": "drivers/platform/chrome/cros_ec.c",
         "patchSetId": 3

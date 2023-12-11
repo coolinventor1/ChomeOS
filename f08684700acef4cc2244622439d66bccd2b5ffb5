@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5d7f5f9_9fbfcde1",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-12-11T23:34:46Z",
+      "side": 1,
+      "message": "They also use SPI for the FPMCU. But it shouldn\u0027t be a wake source anyway.\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/coreboot/src/mainboard/google/brya/variants/kano/overridetree.cb;l\u003d482?q\u003df:src%2Fthird_party%2Fcoreboot%2Fsrc%2Fmainboard%2Fgoogle%2Fbrya%2Fvariants%2Fkano%2Foverridetree.cb\u0026ss\u003dchromiumos%2Fchromiumos%2Fcodesearch\n\nOne benefit for leaving it here is that it allows a consolidated list for quirks. For example, if we drop the assumption that ARM/SPI boards are wake capable, problematic boards can be added here rather than two places. OTH, its usually better to limit scope to the minimum amount needed.",
+      "parentUuid": "f2e4157f_880293d9",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 2
+      },
+      "revId": "f08684700acef4cc2244622439d66bccd2b5ffb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c50b80c_1bf021bc",
         "filename": "drivers/platform/chrome/cros_ec.c",
         "patchSetId": 3
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed6cf514_2780eb98",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-12-11T23:34:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0c50b80c_1bf021bc",
+      "range": {
+        "startLine": 191,
+        "startChar": 10,
+        "endLine": 191,
+        "endChar": 17
+      },
+      "revId": "f08684700acef4cc2244622439d66bccd2b5ffb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ff34ec1_9a2ea1da",
         "filename": "drivers/platform/chrome/cros_ec_i2c.c",
         "patchSetId": 3
@@ -60,6 +108,30 @@
       "writtenOn": "2023-12-11T23:18:30Z",
       "side": 1,
       "message": "clang-format",
+      "range": {
+        "startLine": 320,
+        "startChar": 89,
+        "endLine": 320,
+        "endChar": 91
+      },
+      "revId": "f08684700acef4cc2244622439d66bccd2b5ffb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e55d4d82_9f120dc0",
+        "filename": "drivers/platform/chrome/cros_ec_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-12-11T23:34:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1ff34ec1_9a2ea1da",
       "range": {
         "startLine": 320,
         "startChar": 89,

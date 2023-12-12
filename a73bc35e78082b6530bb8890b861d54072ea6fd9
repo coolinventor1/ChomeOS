@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88f5969_eb7897fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-12-12T22:16:43Z",
+      "side": 1,
+      "message": "Please rebase on top of\n\n5e696009c5a3af4fc81a32e8c88d91d566be891f",
+      "revId": "a73bc35e78082b6530bb8890b861d54072ea6fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

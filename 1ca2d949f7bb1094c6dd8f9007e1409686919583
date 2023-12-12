@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ad201c_fdb95edd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 157
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-12-12T04:19:33Z",
+      "side": 1,
+      "message": "Squash CL:5114083 into CL:5047698 to flip L/R audio channels",
+      "revId": "1ca2d949f7bb1094c6dd8f9007e1409686919583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

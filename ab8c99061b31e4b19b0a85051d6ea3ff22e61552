@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efede2dd_440a906a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 158
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-12-12T05:05:32Z",
+      "side": 1,
+      "message": "Extend himax,ic-det-delay-ms from 500 to 1000 in CL:5029074",
+      "revId": "ab8c99061b31e4b19b0a85051d6ea3ff22e61552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

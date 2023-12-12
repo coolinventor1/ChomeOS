@@ -70,6 +70,24 @@
       "parentUuid": "3e8fa0c0_d8c9f552",
       "revId": "120fee2fe0832b1d76f92fa834912ec5e5284da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec236cf_20972ad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-12-12T18:39:58Z",
+      "side": 1,
+      "message": "No, that\u0027s not a correct assumption to make.\n\nPlease check to confirm if someone backported it into CrOS\u0027 forks.",
+      "parentUuid": "9ba228a7_a20aaed8",
+      "revId": "120fee2fe0832b1d76f92fa834912ec5e5284da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

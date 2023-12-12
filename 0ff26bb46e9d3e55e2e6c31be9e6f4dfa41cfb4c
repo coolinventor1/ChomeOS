@@ -70,6 +70,24 @@
       "parentUuid": "68378b64_4fb449cd",
       "revId": "0ff26bb46e9d3e55e2e6c31be9e6f4dfa41cfb4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb5c941_17938565",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-12-12T04:49:40Z",
+      "side": 1,
+      "message": "Thanks! I\u0027m not sure if we have a better bug component for this either, so let\u0027s stick with `ChromeOS \u003e External \u003e Imagination`.",
+      "parentUuid": "52f1ad40_3f3928c3",
+      "revId": "0ff26bb46e9d3e55e2e6c31be9e6f4dfa41cfb4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

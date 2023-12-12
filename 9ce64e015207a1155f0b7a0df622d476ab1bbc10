@@ -34,6 +34,24 @@
       "parentUuid": "3605cac1_3600289b",
       "revId": "9ce64e015207a1155f0b7a0df622d476ab1bbc10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ef6340b_d1f1f7b7",
+        "filename": "drivers/platform/chrome/cros_ec.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-12-12T23:17:53Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "8028ddc0_0beffee6",
+      "revId": "9ce64e015207a1155f0b7a0df622d476ab1bbc10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3387943c_6edea406",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-12-12T23:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a4569a5_b74514ae",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 2
+      },
+      "revId": "f08684700acef4cc2244622439d66bccd2b5ffb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c50b80c_1bf021bc",
@@ -143,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db2c6cf_e8feef92",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-12-12T23:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed6cf514_2780eb98",
+      "range": {
+        "startLine": 191,
+        "startChar": 10,
+        "endLine": 191,
+        "endChar": 17
+      },
+      "revId": "f08684700acef4cc2244622439d66bccd2b5ffb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ff34ec1_9a2ea1da",
@@ -180,6 +228,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "1ff34ec1_9a2ea1da",
+      "range": {
+        "startLine": 320,
+        "startChar": 89,
+        "endLine": 320,
+        "endChar": 91
+      },
+      "revId": "f08684700acef4cc2244622439d66bccd2b5ffb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13756cf9_dfd3a8e9",
+        "filename": "drivers/platform/chrome/cros_ec_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-12-12T23:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e55d4d82_9f120dc0",
       "range": {
         "startLine": 320,
         "startChar": 89,

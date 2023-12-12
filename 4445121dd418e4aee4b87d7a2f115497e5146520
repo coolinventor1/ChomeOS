@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b9f2b9_fb94a21a",
+        "filename": "drivers/platform/chrome/cros_ec_spi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-12-12T23:43:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "282c2d53_566b4ded",
+      "range": {
+        "startLine": 788,
+        "startChar": 1,
+        "endLine": 789,
+        "endChar": 35
+      },
+      "revId": "4445121dd418e4aee4b87d7a2f115497e5146520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7a0bfb7_25b081ec",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "I originally had logic like this but you suggested moving it for each subsystem to handle. Specifically because the I2C subsystem already performs this logic on our behalf.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4116408/3..4/drivers/platform/chrome/cros_ec.c#b182",
       "parentUuid": "a7a0bfb7_25b081ec",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 2
+      },
+      "revId": "4445121dd418e4aee4b87d7a2f115497e5146520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f5e5148_353f72a6",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-12-12T23:43:29Z",
+      "side": 1,
+      "message": "Ah, I forgot about the i2c subsystem. Maybe add a comment to the commit message explaining why it\u0027s duplicated?",
+      "parentUuid": "c10b53dd_bcd4de7f",
       "range": {
         "startLine": 318,
         "startChar": 0,

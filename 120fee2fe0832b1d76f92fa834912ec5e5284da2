@@ -16,6 +16,24 @@
       "message": "This needs to be done for all kernel versions used for miniOS.",
       "revId": "120fee2fe0832b1d76f92fa834912ec5e5284da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f93ebc1e_dd51acf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1570422
+      },
+      "writtenOn": "2023-12-12T18:27:02Z",
+      "side": 1,
+      "message": "`5.15` is the first version that supports `CONFIG_DEBUG_INFO_BTF`. 6.1 and 6.6 already support `MODULE_ALLOW_BTF_MISMATCH`, so I think this is the only kernel version that would need this change.",
+      "parentUuid": "267521aa_d8d0438a",
+      "revId": "120fee2fe0832b1d76f92fa834912ec5e5284da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

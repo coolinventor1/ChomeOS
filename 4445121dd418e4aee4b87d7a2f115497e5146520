@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3f1bb1_b044a017",
+        "filename": "drivers/platform/chrome/cros_ec_spi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-12-12T23:26:00Z",
+      "side": 1,
+      "message": "I thought we were always going to enable for ARM?",
+      "range": {
+        "startLine": 722,
+        "startChar": 10,
+        "endLine": 722,
+        "endChar": 18
+      },
+      "revId": "4445121dd418e4aee4b87d7a2f115497e5146520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a447a80_cd1d1837",
+        "filename": "drivers/platform/chrome/cros_ec_spi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-12-12T23:26:00Z",
+      "side": 1,
+      "message": "Why was this moved?",
+      "range": {
+        "startLine": 788,
+        "startChar": 1,
+        "endLine": 789,
+        "endChar": 35
+      },
+      "revId": "4445121dd418e4aee4b87d7a2f115497e5146520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a0bfb7_25b081ec",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-12-12T23:26:00Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we should pass a `wake` flag into `cros_ec_register` so we don\u0027t need to duplicate this. Or maybe add a `wake_capable` to `ec_dev`, then we could also make `cros_ec_unregister` clean up the wake state.",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 2
+      },
+      "revId": "4445121dd418e4aee4b87d7a2f115497e5146520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

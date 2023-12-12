@@ -22,7 +22,9 @@
 #include <linux/cpu.h>
 #include <linux/freezer.h>
 #include <linux/sched/sysctl.h>
-
+#include <linux/sched/task.h>
+#include <linux/shmem_fs.h>
+#include <linux/mman.h>
 #include <linux/uaccess.h>
 #include <linux/blkdev.h>
 
@@ -448,6 +450,35 @@ static int snapshot_transfer_block_device(struct snapshot_data *data)
 	return -EINVAL;
 }
 
+static void perform_aggressive_reclaim(void)
+{
+	struct task_struct *g, *p;
+	struct mm_struct *mm;
+	struct vm_area_struct *vma;
+
+	/* With all userspace processes frozen, attempt an aggressive reclaim */
+	read_lock(&tasklist_lock);
+	for_each_process_thread(g, p) {
+		if (p == current || (p->flags & PF_KTHREAD) ||
+				!(p->flags & PF_FROZEN))
+			continue;
+
+		mm = get_task_mm(p);
+		if (!mm)
+			continue;
+
+		mmap_read_lock(mm);
+		for (vma = mm->mmap; vma; vma = vma->vm_next) {
+			if (!vma_is_anonymous(vma) && !shmem_file(vma->vm_file))
+				continue;
+			do_madvise(mm, vma->vm_start, vma->vm_end - vma->vm_start, MADV_PAGEOUT);
+		}
+		mmap_read_unlock(mm);
+		mmput(mm);
+	}
+	read_unlock(&tasklist_lock);
+}
+
 static long snapshot_ioctl(struct file *filp, unsigned int cmd,
 							unsigned long arg)
 {
@@ -514,6 +545,7 @@ static long snapshot_ioctl(struct file *filp, unsigned int cmd,
 			break;
 		}
 		pm_restore_gfp_mask();
+		perform_aggressive_reclaim();
 		error = hibernation_snapshot(data->platform_support);
 		if (!error) {
 			error = put_user(in_suspend, (int __user *)arg);

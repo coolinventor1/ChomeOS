@@ -1058,25 +1058,25 @@ __gc08a3_get_pad_crop(struct gc08a3 *gc08a3, struct v4l2_subdev_state *sd_state,
 	}
 }
 
-static int gc08a3_update_cur_mode_controls(struct gc08a3 *gc08a3)
+static int gc08a3_update_cur_mode_controls(struct gc08a3 *gc08a3, const struct gc08a3_mode *mode)
 {
 	s64 exposure_max, h_blank;
 	int ret = 0;
 
 	ret = __v4l2_ctrl_modify_range(gc08a3->vblank,
-				       gc08a3->cur_mode->vts_min - gc08a3->cur_mode->height,
-				       GC08A3_VTS_MAX - gc08a3->cur_mode->height, 1,
-				       gc08a3->cur_mode->vts_def - gc08a3->cur_mode->height);
+				       mode->vts_min - mode->height,
+				       GC08A3_VTS_MAX - mode->height, 1,
+				       mode->vts_def - mode->height);
 	if (ret)
 		dev_err(gc08a3->dev, "VB ctrl range update failed\n");
 
-	h_blank = gc08a3->cur_mode->hts - gc08a3->cur_mode->width;
+	h_blank = mode->hts - mode->width;
 	ret = __v4l2_ctrl_modify_range(gc08a3->hblank, h_blank, h_blank, 1,
 				       h_blank);
 	if (ret)
 		dev_err(gc08a3->dev, "HB ctrl range update failed\n");
 
-	exposure_max = gc08a3->cur_mode->vts_def - GC08A3_EXP_MARGIN;
+	exposure_max = mode->vts_def - GC08A3_EXP_MARGIN;
 	ret = __v4l2_ctrl_modify_range(gc08a3->exposure, GC08A3_EXP_MIN,
 				       exposure_max, GC08A3_EXP_STEP,
 				       exposure_max);
@@ -1121,7 +1121,7 @@ static int gc08a3_set_format(struct v4l2_subdev *sd,
 	format->format = *fmt;
 
 	gc08a3->cur_mode = mode;
-	gc08a3_update_cur_mode_controls(gc08a3);
+	gc08a3_update_cur_mode_controls(gc08a3, mode);
 
 	return 0;
 }
@@ -1432,10 +1432,9 @@ static int gc08a3_g_frame_interval(struct v4l2_subdev *subdev,
 	return 0;
 }
 
-static int
-gc08a3_enum_frame_interval(struct v4l2_subdev *subdev,
-			   struct v4l2_subdev_state *sd_state,
-			   struct v4l2_subdev_frame_interval_enum *fie)
+static int gc08a3_enum_frame_interval(struct v4l2_subdev *subdev,
+				      struct v4l2_subdev_state *sd_state,
+				      struct v4l2_subdev_frame_interval_enum *fie)
 {
 	unsigned int index = fie->index;
 	unsigned int i;
@@ -1539,6 +1538,7 @@ done:
 static int gc08a3_init_controls(struct gc08a3 *gc08a3)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&gc08a3->sd);
+	const struct gc08a3_mode *mode = &gc08a3_modes[0];
 	const struct v4l2_ctrl_ops *ops = &gc08a3_ctrl_ops;
 	struct v4l2_fwnode_device_properties props;
 	struct v4l2_ctrl_handler *ctrl_hdlr;
@@ -1569,11 +1569,11 @@ static int gc08a3_init_controls(struct gc08a3 *gc08a3)
 	gc08a3->vblank =
 		v4l2_ctrl_new_std(ctrl_hdlr,
 				  &gc08a3_ctrl_ops, V4L2_CID_VBLANK,
-				  gc08a3->cur_mode->vts_min - gc08a3->cur_mode->height,
-				  GC08A3_VTS_MAX - gc08a3->cur_mode->height, 1,
-				  gc08a3->cur_mode->vts_def - gc08a3->cur_mode->height);
+				  mode->vts_min - mode->height,
+				  GC08A3_VTS_MAX - mode->height, 1,
+				  mode->vts_def - mode->height);
 
-	h_blank = gc08a3->cur_mode->hts - gc08a3->cur_mode->width;
+	h_blank = mode->hts - mode->width;
 	gc08a3->hblank = v4l2_ctrl_new_std(ctrl_hdlr, &gc08a3_ctrl_ops,
 					   V4L2_CID_HBLANK, h_blank, h_blank, 1,
 					   h_blank);
@@ -1585,7 +1585,7 @@ static int gc08a3_init_controls(struct gc08a3 *gc08a3)
 			  GC08A3_AGAIN_MAX, GC08A3_AGAIN_STEP,
 			  GC08A3_AGAIN_MIN);
 
-	exposure_max = gc08a3->cur_mode->vts_def - GC08A3_EXP_MARGIN;
+	exposure_max = mode->vts_def - GC08A3_EXP_MARGIN;
 	gc08a3->exposure = v4l2_ctrl_new_std(ctrl_hdlr, &gc08a3_ctrl_ops,
 					     V4L2_CID_EXPOSURE, GC08A3_EXP_MIN,
 					     exposure_max, GC08A3_EXP_STEP,

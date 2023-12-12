@@ -44,7 +44,7 @@
 &max98390_rr {
 	#sound-dai-cells = <0>;
 	compatible = "maxim,max98390";
-	reg = <0x38>;
+	reg = <0x39>;
 	sound-name-prefix = "Front Left";
 	reset-gpios = <&pio 118 1>;
 	pinctrl-names = "default";
@@ -55,7 +55,7 @@
 &max98390_rl {
 	#sound-dai-cells = <0>;
 	compatible = "maxim,max98390";
-	reg = <0x39>;
+	reg = <0x38>;
 	sound-name-prefix = "Front Right";
 	status = "okay";
 };

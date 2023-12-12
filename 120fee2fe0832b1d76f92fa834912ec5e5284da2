@@ -88,6 +88,24 @@
       "parentUuid": "9ba228a7_a20aaed8",
       "revId": "120fee2fe0832b1d76f92fa834912ec5e5284da2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eae18f1_a198d203",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1570422
+      },
+      "writtenOn": "2023-12-12T18:41:37Z",
+      "side": 1,
+      "message": "Are CrOS forks the kernel code under `chromium-os/src/third_party/kernel/vX.X`?\nIf so I checked that code and did not see the code to check for mismatches",
+      "parentUuid": "eec236cf_20972ad7",
+      "revId": "120fee2fe0832b1d76f92fa834912ec5e5284da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1338,8 +1338,15 @@ int set_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 
 static void rtl_set_unplug(struct r8152 *tp)
 {
+<<<<<<< HEAD   (36af77 CHROMIUM: img-rogue: Prevent overriding PMR R/W permission f)
 	if (tp->udev->state == USB_STATE_NOTATTACHED)
 		rtl_set_inaccessible(tp);
+=======
+	if (tp->udev->state == USB_STATE_NOTATTACHED) {
+		set_bit(RTL8152_INACCESSIBLE, &tp->flags);
+		smp_mb__after_atomic();
+	}
+>>>>>>> BRANCH (58ec98 Linux 5.15.143-rc2)
 }
 
 static int generic_ocp_read(struct r8152 *tp, u16 index, u16 size,

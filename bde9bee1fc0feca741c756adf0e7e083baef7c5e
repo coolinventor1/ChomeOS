@@ -33,6 +33,24 @@
       "message": "drop one empty line",
       "revId": "bde9bee1fc0feca741c756adf0e7e083baef7c5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69811889_d114a1de",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-12-13T15:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c5c3d0f_dc56a7ce",
+      "revId": "bde9bee1fc0feca741c756adf0e7e083baef7c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

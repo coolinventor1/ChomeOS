@@ -138,7 +138,7 @@ static irqreturn_t mtk_ethdr_irq_handler(int irq, void *dev_id)
 	if (!priv->vblank_cb)
 		return IRQ_NONE;
 
-	priv->vblank_cb(priv->vblank_cb_data);
+	//priv->vblank_cb(priv->vblank_cb_data);
 
 	return IRQ_HANDLED;
 }

@@ -302,6 +302,8 @@ static const struct mtk_ddp_comp_funcs ddp_dither = {
 };
 
 static const struct mtk_ddp_comp_funcs ddp_dpi = {
+	.register_vblank_cb = mtk_dpi_register_vblank_cb,
+	.unregister_vblank_cb = mtk_dpi_unregister_vblank_cb,
 	.start = mtk_dpi_start,
 	.stop = mtk_dpi_stop,
 };
@@ -315,6 +317,8 @@ static const struct mtk_ddp_comp_funcs ddp_dsc = {
 };
 
 static const struct mtk_ddp_comp_funcs ddp_dsi = {
+	.register_vblank_cb = mtk_dsi_register_vblank_cb,
+	.unregister_vblank_cb = mtk_dsi_unregister_vblank_cb,
 	.start = mtk_dsi_ddp_start,
 	.stop = mtk_dsi_ddp_stop,
 };
@@ -357,6 +361,7 @@ static const struct mtk_ddp_comp_funcs ddp_ovl = {
 	.layer_nr = mtk_ovl_layer_nr,
 	.layer_check = mtk_ovl_layer_check,
 	.layer_config = mtk_ovl_layer_config,
+	.layer_off_fb = mtk_ovl_layer_off_fb,
 	.bgclr_in_on = mtk_ovl_bgclr_in_on,
 	.bgclr_in_off = mtk_ovl_bgclr_in_off,
 	.get_formats = mtk_ovl_get_formats,
@@ -401,6 +406,7 @@ static const struct mtk_ddp_comp_funcs ddp_ovl_adaptor = {
 	.stop = mtk_ovl_adaptor_stop,
 	.layer_nr = mtk_ovl_adaptor_layer_nr,
 	.layer_config = mtk_ovl_adaptor_layer_config,
+	.layer_off_fb = mtk_ovl_adaptor_layer_off_fb,
 	.register_vblank_cb = mtk_ovl_adaptor_register_vblank_cb,
 	.unregister_vblank_cb = mtk_ovl_adaptor_unregister_vblank_cb,
 	.enable_vblank = mtk_ovl_adaptor_enable_vblank,

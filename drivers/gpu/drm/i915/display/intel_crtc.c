@@ -465,9 +465,21 @@ static int intel_mode_vblank_start(const struct drm_display_mode *mode)
 	return vblank_start;
 }
 
+<<<<<<< HEAD   (628e6b FROMLIST: media: ov08x40: Reduce start streaming time)
 static void intel_crtc_vblank_evade_scanlines(struct intel_atomic_state *state,
 					      struct intel_crtc *crtc,
 					      int *min, int *max, int *vblank_start)
+=======
+struct intel_vblank_evade_ctx {
+	struct intel_crtc *crtc;
+	int min, max, vblank_start;
+	bool need_vlv_dsi_wa;
+};
+
+static void intel_vblank_evade_init(const struct intel_crtc_state *old_crtc_state,
+				    const struct intel_crtc_state *new_crtc_state,
+				    struct intel_vblank_evade_ctx *evade)
+>>>>>>> CHANGE (6f6c07 FROMGIT: drm/i915: Extract intel_vblank_evade())
 {
 	const struct intel_crtc_state *old_crtc_state =
 		intel_atomic_get_old_crtc_state(state, crtc);
@@ -476,6 +488,14 @@ static void intel_crtc_vblank_evade_scanlines(struct intel_atomic_state *state,
 	const struct intel_crtc_state *crtc_state;
 	const struct drm_display_mode *adjusted_mode;
 
+<<<<<<< HEAD   (628e6b FROMLIST: media: ov08x40: Reduce start streaming time)
+=======
+	evade->crtc = crtc;
+
+	evade->need_vlv_dsi_wa = (IS_VALLEYVIEW(i915) || IS_CHERRYVIEW(i915)) &&
+		intel_crtc_has_type(new_crtc_state, INTEL_OUTPUT_DSI);
+
+>>>>>>> CHANGE (6f6c07 FROMGIT: drm/i915: Extract intel_vblank_evade())
 	/*
 	 * During fastsets/etc. the transcoder is still
 	 * running with the old timings at this point.
@@ -516,31 +536,30 @@ static void intel_crtc_vblank_evade_scanlines(struct intel_atomic_state *state,
 		*min -= adjusted_mode->crtc_vblank_start - adjusted_mode->crtc_vdisplay;
 }
 
-/**
- * intel_pipe_update_start() - start update of a set of display registers
- * @state: the atomic state
- * @crtc: the crtc
- *
- * Mark the start of an update to pipe registers that should be updated
- * atomically regarding vblank. If the next vblank will happens within
- * the next 100 us, this function waits until the vblank passes.
- *
- * After a successful call to this function, interrupts will be disabled
- * until a subsequent call to intel_pipe_update_end(). That is done to
- * avoid random delays.
- */
-void intel_pipe_update_start(struct intel_atomic_state *state,
-			     struct intel_crtc *crtc)
+/* must be called with vblank interrupt already enabled! */
+static int intel_vblank_evade(struct intel_vblank_evade_ctx *evade)
 {
+<<<<<<< HEAD   (628e6b FROMLIST: media: ov08x40: Reduce start streaming time)
 	struct drm_i915_private *dev_priv = to_i915(crtc->base.dev);
 	struct intel_crtc_state *new_crtc_state =
 		intel_atomic_get_new_crtc_state(state, crtc);
+=======
+	struct intel_crtc *crtc = evade->crtc;
+	struct drm_i915_private *i915 = to_i915(crtc->base.dev);
+>>>>>>> CHANGE (6f6c07 FROMGIT: drm/i915: Extract intel_vblank_evade())
 	long timeout = msecs_to_jiffies_timeout(1);
+<<<<<<< HEAD   (628e6b FROMLIST: media: ov08x40: Reduce start streaming time)
 	int scanline, min, max, vblank_start;
+=======
+>>>>>>> CHANGE (6f6c07 FROMGIT: drm/i915: Extract intel_vblank_evade())
 	wait_queue_head_t *wq = drm_crtc_vblank_waitqueue(&crtc->base);
+<<<<<<< HEAD   (628e6b FROMLIST: media: ov08x40: Reduce start streaming time)
 	bool need_vlv_dsi_wa = (IS_VALLEYVIEW(dev_priv) || IS_CHERRYVIEW(dev_priv)) &&
 		intel_crtc_has_type(new_crtc_state, INTEL_OUTPUT_DSI);
+=======
+>>>>>>> CHANGE (6f6c07 FROMGIT: drm/i915: Extract intel_vblank_evade())
 	DEFINE_WAIT(wait);
+<<<<<<< HEAD   (628e6b FROMLIST: media: ov08x40: Reduce start streaming time)
 
 	intel_psr_lock(new_crtc_state);
 
@@ -569,6 +588,9 @@ void intel_pipe_update_start(struct intel_atomic_state *state,
 	crtc->debug.min_vbl = min;
 	crtc->debug.max_vbl = max;
 	trace_intel_pipe_update_start(crtc);
+=======
+	int scanline;
+>>>>>>> CHANGE (6f6c07 FROMGIT: drm/i915: Extract intel_vblank_evade())
 
 	for (;;) {
 		/*
@@ -579,11 +601,15 @@ void intel_pipe_update_start(struct intel_atomic_state *state,
 		prepare_to_wait(wq, &wait, TASK_UNINTERRUPTIBLE);
 
 		scanline = intel_get_crtc_scanline(crtc);
+<<<<<<< HEAD   (628e6b FROMLIST: media: ov08x40: Reduce start streaming time)
 		if (scanline < min || scanline > max)
+=======
+		if (scanline < evade->min || scanline > evade->max)
+>>>>>>> CHANGE (6f6c07 FROMGIT: drm/i915: Extract intel_vblank_evade())
 			break;
 
 		if (!timeout) {
-			drm_err(&dev_priv->drm,
+			drm_err(&i915->drm,
 				"Potential atomic update failure on pipe %c\n",
 				pipe_name(crtc->pipe));
 			break;
@@ -615,9 +641,75 @@ void intel_pipe_update_start(struct intel_atomic_state *state,
 	 *
 	 * FIXME figure out if BXT+ DSI suffers from this as well
 	 */
+<<<<<<< HEAD   (628e6b FROMLIST: media: ov08x40: Reduce start streaming time)
 	while (need_vlv_dsi_wa && scanline == vblank_start)
+=======
+	while (evade->need_vlv_dsi_wa && scanline == evade->vblank_start)
+>>>>>>> CHANGE (6f6c07 FROMGIT: drm/i915: Extract intel_vblank_evade())
 		scanline = intel_get_crtc_scanline(crtc);
 
+<<<<<<< HEAD   (628e6b FROMLIST: media: ov08x40: Reduce start streaming time)
+=======
+	return scanline;
+}
+
+/**
+ * intel_pipe_update_start() - start update of a set of display registers
+ * @state: the atomic state
+ * @crtc: the crtc
+ *
+ * Mark the start of an update to pipe registers that should be updated
+ * atomically regarding vblank. If the next vblank will happens within
+ * the next 100 us, this function waits until the vblank passes.
+ *
+ * After a successful call to this function, interrupts will be disabled
+ * until a subsequent call to intel_pipe_update_end(). That is done to
+ * avoid random delays.
+ */
+void intel_pipe_update_start(struct intel_atomic_state *state,
+			     struct intel_crtc *crtc)
+{
+	struct drm_i915_private *dev_priv = to_i915(crtc->base.dev);
+	const struct intel_crtc_state *old_crtc_state =
+		intel_atomic_get_old_crtc_state(state, crtc);
+	struct intel_crtc_state *new_crtc_state =
+		intel_atomic_get_new_crtc_state(state, crtc);
+	struct intel_vblank_evade_ctx evade;
+	int scanline;
+
+	intel_psr_lock(new_crtc_state);
+
+	if (new_crtc_state->do_async_flip)
+		return;
+
+	if (intel_crtc_needs_vblank_work(new_crtc_state))
+		intel_crtc_vblank_work_init(new_crtc_state);
+
+	intel_vblank_evade_init(old_crtc_state, new_crtc_state, &evade);
+	if (evade.min <= 0 || evade.max <= 0)
+		goto irq_disable;
+
+	if (drm_WARN_ON(&dev_priv->drm, drm_crtc_vblank_get(&crtc->base)))
+		goto irq_disable;
+
+	/*
+	 * Wait for psr to idle out after enabling the VBL interrupts
+	 * VBL interrupts will start the PSR exit and prevent a PSR
+	 * re-entry as well.
+	 */
+	intel_psr_wait_for_idle_locked(new_crtc_state);
+
+	local_irq_disable();
+
+	crtc->debug.min_vbl = evade.min;
+	crtc->debug.max_vbl = evade.max;
+	trace_intel_pipe_update_start(crtc);
+
+	scanline = intel_vblank_evade(&evade);
+
+	drm_crtc_vblank_put(&crtc->base);
+
+>>>>>>> CHANGE (6f6c07 FROMGIT: drm/i915: Extract intel_vblank_evade())
 	crtc->debug.scanline_start = scanline;
 	crtc->debug.start_vbl_time = ktime_get();
 	crtc->debug.start_vbl_count = intel_crtc_get_vblank_counter(crtc);

@@ -465,16 +465,35 @@ static int intel_mode_vblank_start(const struct drm_display_mode *mode)
 	return vblank_start;
 }
 
+<<<<<<< HEAD   (628e6b FROMLIST: media: ov08x40: Reduce start streaming time)
 static void intel_crtc_vblank_evade_scanlines(struct intel_atomic_state *state,
 					      struct intel_crtc *crtc,
 					      int *min, int *max, int *vblank_start)
+=======
+struct intel_vblank_evade_ctx {
+	int min, max, vblank_start;
+	bool need_vlv_dsi_wa;
+};
+
+static void intel_vblank_evade_init(const struct intel_crtc_state *old_crtc_state,
+				    const struct intel_crtc_state *new_crtc_state,
+				    struct intel_vblank_evade_ctx *evade)
+>>>>>>> CHANGE (88e01c FROMGIT: drm/i915: Include need_vlv_dsi_wa in intel_vblank_e)
 {
+<<<<<<< HEAD   (628e6b FROMLIST: media: ov08x40: Reduce start streaming time)
 	const struct intel_crtc_state *old_crtc_state =
 		intel_atomic_get_old_crtc_state(state, crtc);
 	const struct intel_crtc_state *new_crtc_state =
 		intel_atomic_get_new_crtc_state(state, crtc);
+=======
+	struct intel_crtc *crtc = to_intel_crtc(new_crtc_state->uapi.crtc);
+	struct drm_i915_private *i915 = to_i915(crtc->base.dev);
+>>>>>>> CHANGE (88e01c FROMGIT: drm/i915: Include need_vlv_dsi_wa in intel_vblank_e)
 	const struct intel_crtc_state *crtc_state;
 	const struct drm_display_mode *adjusted_mode;
+
+	evade->need_vlv_dsi_wa = (IS_VALLEYVIEW(i915) || IS_CHERRYVIEW(i915)) &&
+		intel_crtc_has_type(new_crtc_state, INTEL_OUTPUT_DSI);
 
 	/*
 	 * During fastsets/etc. the transcoder is still
@@ -538,8 +557,12 @@ void intel_pipe_update_start(struct intel_atomic_state *state,
 	long timeout = msecs_to_jiffies_timeout(1);
 	int scanline, min, max, vblank_start;
 	wait_queue_head_t *wq = drm_crtc_vblank_waitqueue(&crtc->base);
+<<<<<<< HEAD   (628e6b FROMLIST: media: ov08x40: Reduce start streaming time)
 	bool need_vlv_dsi_wa = (IS_VALLEYVIEW(dev_priv) || IS_CHERRYVIEW(dev_priv)) &&
 		intel_crtc_has_type(new_crtc_state, INTEL_OUTPUT_DSI);
+=======
+	struct intel_vblank_evade_ctx evade;
+>>>>>>> CHANGE (88e01c FROMGIT: drm/i915: Include need_vlv_dsi_wa in intel_vblank_e)
 	DEFINE_WAIT(wait);
 
 	intel_psr_lock(new_crtc_state);
@@ -615,7 +638,11 @@ void intel_pipe_update_start(struct intel_atomic_state *state,
 	 *
 	 * FIXME figure out if BXT+ DSI suffers from this as well
 	 */
+<<<<<<< HEAD   (628e6b FROMLIST: media: ov08x40: Reduce start streaming time)
 	while (need_vlv_dsi_wa && scanline == vblank_start)
+=======
+	while (evade.need_vlv_dsi_wa && scanline == evade.vblank_start)
+>>>>>>> CHANGE (88e01c FROMGIT: drm/i915: Include need_vlv_dsi_wa in intel_vblank_e)
 		scanline = intel_get_crtc_scanline(crtc);
 
 	crtc->debug.scanline_start = scanline;

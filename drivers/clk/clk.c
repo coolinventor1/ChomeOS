@@ -2740,6 +2740,10 @@ static int clk_core_set_parent_nolock(struct clk_core *core,
 	if (ret & NOTIFY_STOP_MASK)
 		goto runtime_put;
 
+	if ((core->name) && (!strcmp(core->name, "img_sel")))
+		pr_err("[mtkdbg] %s: %s: old: %s, new: %s\n", __func__, core->name, old_parent->name, parent->name);
+
+
 	/* do the re-parent */
 	ret = __clk_set_parent(core, parent, p_index);
 

@@ -90,6 +90,8 @@ struct mtk_dpi {
 	struct pinctrl_state *pins_dpi;
 	u32 output_fmt;
 	int refcount;
+	void (*vblank_cb)(void *data);
+	void *vblank_cb_data;
 };
 
 static inline struct mtk_dpi *bridge_to_dpi(struct drm_bridge *b)
@@ -715,6 +717,9 @@ static void mtk_dpi_bridge_disable(struct drm_bridge *bridge)
 {
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
 
+	mtk_dpi_mask(dpi, DPI_INTEN, 0, INT_VSYNC_EN);
+	mtk_dpi_mask(dpi, DPI_INTSTA, 0, 0xf);
+
 	mtk_dpi_power_off(dpi);
 
 	if (dpi->pinctrl && dpi->pins_gpio)
@@ -731,6 +736,9 @@ static void mtk_dpi_bridge_enable(struct drm_bridge *bridge)
 	mtk_dpi_power_on(dpi);
 	mtk_dpi_set_display_mode(dpi, &dpi->mode);
 	mtk_dpi_enable(dpi);
+
+	mtk_dpi_mask(dpi, DPI_INTSTA, 0, 0xf);
+	mtk_dpi_mask(dpi, DPI_INTEN, INT_VSYNC_EN, INT_VSYNC_EN);
 }
 
 static enum drm_mode_status
@@ -976,6 +984,45 @@ static const struct mtk_dpi_conf mt8195_dpintf_conf = {
 	.limit = &mtk_dpintf_limit,
 };
 
+void mtk_dpi_register_vblank_cb(struct device *dev,
+				void (*vblank_cb)(void *),
+				void *vblank_cb_data)
+{
+	struct mtk_dpi *dpi = dev_get_drvdata(dev);
+
+	dpi->vblank_cb = vblank_cb;
+	dpi->vblank_cb_data = vblank_cb_data;
+}
+
+void mtk_dpi_unregister_vblank_cb(struct device *dev)
+{
+	struct mtk_dpi *dpi = dev_get_drvdata(dev);
+
+	dpi->vblank_cb = NULL;
+	dpi->vblank_cb_data = NULL;
+}
+
+static irqreturn_t mtk_dpi_irq_handler(int irq, void *dev_id)
+{
+	struct mtk_dpi *dpi = dev_id;
+	u32 status = 0;
+
+	status = readl(dpi->regs + DPI_INTSTA);
+
+	status &= 0xf;
+	if (status) {
+		mtk_dpi_mask(dpi, DPI_INTSTA, 0, status);
+		if (status & INT_VSYNC_STA) {
+			struct drm_crtc *crtc = (struct drm_crtc *)dpi->vblank_cb_data;
+
+			if (crtc)
+				dpi->vblank_cb(crtc);
+		}
+	}
+
+	return IRQ_HANDLED;
+}
+
 static int mtk_dpi_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -1085,6 +1132,16 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	if (ret) {
 		drm_bridge_remove(&dpi->bridge);
 		dev_err(dev, "Failed to add component: %d\n", ret);
+		return ret;
+	}
+
+	irq_set_status_flags(dpi->irq, IRQ_TYPE_LEVEL_HIGH);
+	ret = devm_request_irq(
+		&pdev->dev, dpi->irq, mtk_dpi_irq_handler,
+		IRQ_TYPE_LEVEL_HIGH, dev_name(&pdev->dev), dpi);
+	if (ret) {
+		dev_err(&pdev->dev, "failed to request mediatek dpi irq\n");
+		ret = -EPROBE_DEFER;
 		return ret;
 	}
 

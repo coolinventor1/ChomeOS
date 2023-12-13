@@ -128,14 +128,16 @@ int panfrost_devfreq_init(struct panfrost_device *pfdev)
 	}
 
 	ret = panfrost_read_speedbin(dev);
-	if (ret)
+	if (ret) {
+		dev_err(dev, "read_speedbin failed\n");
 		return ret;
+	}
 
 	ret = devm_pm_opp_set_regulators(dev, pfdev->comp->supply_names);
 	if (ret) {
 		/* Continue if the optional regulator is missing */
 		if (ret != -ENODEV) {
-			if (ret != -EPROBE_DEFER)
+			// if (ret != -EPROBE_DEFER)
 				DRM_DEV_ERROR(dev, "Couldn't set OPP regulators\n");
 			return ret;
 		}
@@ -144,6 +146,7 @@ int panfrost_devfreq_init(struct panfrost_device *pfdev)
 	ret = devm_pm_opp_of_add_table(dev);
 	if (ret) {
 		/* Optional, continue without devfreq */
+		dev_warn(dev, "devm_pm_opp_of_add_table failed\n");
 		if (ret == -ENODEV)
 			ret = 0;
 		return ret;
@@ -157,8 +160,10 @@ int panfrost_devfreq_init(struct panfrost_device *pfdev)
 	cur_freq = clk_get_rate(pfdev->clock);
 
 	opp = devfreq_recommended_opp(dev, &cur_freq, 0);
-	if (IS_ERR(opp))
+	if (IS_ERR(opp)) {
+		dev_err(dev, "devfreq_recommended_opp failed\n");
 		return PTR_ERR(opp);
+	}
 
 	panfrost_devfreq_profile.initial_freq = cur_freq;
 

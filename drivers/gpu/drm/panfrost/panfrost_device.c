@@ -215,7 +215,7 @@ int panfrost_device_init(struct panfrost_device *pfdev)
 
 	err = panfrost_devfreq_init(pfdev);
 	if (err) {
-		if (err != -EPROBE_DEFER)
+		// if (err != -EPROBE_DEFER)
 			dev_err(pfdev->dev, "devfreq init failed %d\n", err);
 		goto out_clk;
 	}
@@ -223,8 +223,10 @@ int panfrost_device_init(struct panfrost_device *pfdev)
 	/* OPP will handle regulators */
 	if (!pfdev->pfdevfreq.opp_of_table_added) {
 		err = panfrost_regulator_init(pfdev);
-		if (err)
+		if (err) {
+			dev_err(pfdev->dev, "regulator init failed %d\n", err);
 			goto out_devfreq;
+		}
 	}
 
 	err = panfrost_reset_init(pfdev);
@@ -234,12 +236,15 @@ int panfrost_device_init(struct panfrost_device *pfdev)
 	}
 
 	err = panfrost_pm_domain_init(pfdev);
-	if (err)
+	if (err) {
+		dev_err(pfdev->dev, "pm_domain init failed %d\n", err);
 		goto out_reset;
+	}
 
 	pfdev->iomem = devm_platform_ioremap_resource(pfdev->pdev, 0);
 	if (IS_ERR(pfdev->iomem)) {
 		err = PTR_ERR(pfdev->iomem);
+		dev_err(pfdev->dev, "ioremap failed %d\n", err);
 		goto out_pm_domain;
 	}
 

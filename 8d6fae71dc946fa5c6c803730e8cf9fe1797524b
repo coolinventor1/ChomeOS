@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757c1685_15142d56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-12-13T17:10:32Z",
+      "side": 1,
+      "message": "Has it been verified that external microphone/headphone audio still work?\nb/311576885",
+      "revId": "8d6fae71dc946fa5c6c803730e8cf9fe1797524b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

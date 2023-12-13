@@ -24,6 +24,7 @@
 #include <linux/uaccess.h>
 
 #include <drm/drm_atomic.h>
+#include <drm/drm_atomic_helper.h>
 #include <drm/drm_atomic_uapi.h>
 #include <drm/drm_auth.h>
 #include <drm/drm_debugfs.h>
@@ -961,6 +962,7 @@ static int atomic_remove_fb(struct drm_framebuffer *fb)
 	int i, ret;
 	unsigned plane_mask;
 	bool disable_crtcs = false;
+	char log_str[DRM_LOG_LEN];
 
 retry_disable:
 	drm_modeset_acquire_init(&ctx, 0);
@@ -990,6 +992,31 @@ retry:
 
 		plane_state = drm_atomic_get_plane_state(state, plane);
 		if (IS_ERR(plane_state)) {
+			snprintf(log_str, DRM_LOG_LEN,
+				"Disabling [PLANE:%d:%s] fail because [plane_state:%p] err\n",
+				 plane->base.id, plane->name, plane_state);
+			drm_add_log_hist(log_str);
+
+			if (plane->funcs->disable_plane(plane, &ctx) < 0) {
+				memset(log_str, 0, sizeof(DRM_LOG_LEN));
+				snprintf(log_str, DRM_LOG_LEN,
+					"Disabling [PLANE:%d:%s] fail because disable_plane() fail\n",
+					 plane->base.id, plane->name);
+				drm_add_log_hist(log_str);
+			} else {
+				const struct drm_plane_helper_funcs *plane_funcs =
+					plane->helper_private;
+
+				if (plane_funcs && plane_funcs->atomic_disable) {
+					memset(log_str, 0, sizeof(DRM_LOG_LEN));
+					snprintf(log_str, DRM_LOG_LEN,
+						"Disabling [PLANE:%d:%s] by atomic_disable\n",
+						 plane->base.id, plane->name);
+					drm_add_log_hist(log_str);
+					plane_funcs->atomic_disable(plane, state);
+				}
+			}
+
 			ret = PTR_ERR(plane_state);
 			goto unlock;
 		}
@@ -1016,8 +1043,14 @@ retry:
 
 		drm_atomic_set_fb_for_plane(plane_state, NULL);
 		ret = drm_atomic_set_crtc_for_plane(plane_state, NULL);
-		if (ret)
+		if (ret) {
+			memset(log_str, 0, sizeof(DRM_LOG_LEN));
+			snprintf(log_str, DRM_LOG_LEN,
+				"drm_atomic_set_crtc_for_plane([PLANE:%d:%s], NULL crtc) fail!\n",
+				 plane_state->crtc->base.id, plane_state->crtc->name);
+			drm_add_log_hist(log_str);
 			goto unlock;
+		}
 
 		plane_mask |= drm_plane_mask(plane);
 	}

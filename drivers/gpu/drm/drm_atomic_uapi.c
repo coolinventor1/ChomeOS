@@ -188,6 +188,8 @@ drm_atomic_set_crtc_for_plane(struct drm_plane_state *plane_state,
 {
 	struct drm_plane *plane = plane_state->plane;
 	struct drm_crtc_state *crtc_state;
+	char log_str[DRM_LOG_LEN];
+
 	/* Nothing to do for same crtc*/
 	if (plane_state->crtc == crtc)
 		return 0;
@@ -210,15 +212,18 @@ drm_atomic_set_crtc_for_plane(struct drm_plane_state *plane_state,
 		crtc_state->plane_mask |= drm_plane_mask(plane);
 	}
 
-	if (crtc)
-		drm_dbg_atomic(plane->dev,
-			       "Link [PLANE:%d:%s] state %p to [CRTC:%d:%s]\n",
-			       plane->base.id, plane->name, plane_state,
-			       crtc->base.id, crtc->name);
-	else
-		drm_dbg_atomic(plane->dev,
-			       "Link [PLANE:%d:%s] state %p to [NOCRTC]\n",
-			       plane->base.id, plane->name, plane_state);
+	if (crtc) {
+		snprintf(log_str, DRM_LOG_LEN,
+			"Link [PLANE:%d:%s] state %p to [CRTC:%d:%s]\n",
+			plane->base.id, plane->name, plane_state,
+			crtc->base.id, crtc->name);
+		drm_add_log_hist(log_str);
+	} else {
+		snprintf(log_str, DRM_LOG_LEN,
+			"Link [PLANE:%d:%s] state %p to [NOCRTC]\n",
+			plane->base.id, plane->name, plane_state);
+		drm_add_log_hist(log_str);
+	}
 
 	return 0;
 }
@@ -246,9 +251,9 @@ drm_atomic_set_fb_for_plane(struct drm_plane_state *plane_state,
 			       fb->base.id, plane->base.id, plane->name,
 			       plane_state);
 	else
-		drm_dbg_atomic(plane->dev,
-			       "Set [NOFB] for [PLANE:%d:%s] state %p\n",
-			       plane->base.id, plane->name, plane_state);
+		dev_info(plane->dev->dev,
+			 "Set [NOFB] for [PLANE:%d:%s] state %p\n",
+			 plane->base.id, plane->name, plane_state);
 
 	drm_framebuffer_assign(&plane_state->fb, fb);
 }

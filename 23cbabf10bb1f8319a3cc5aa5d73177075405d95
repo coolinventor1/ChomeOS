@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d3569a_61b4b354",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552017
+      },
+      "writtenOn": "2023-12-13T00:21:56Z",
+      "side": 1,
+      "message": "As https://crrev.com/c/5074409 seems it need enable Dochi audio on ToT for factory purposes, and Dochi factory branch at 15684, so need cherry-pick to factory brach",
+      "revId": "23cbabf10bb1f8319a3cc5aa5d73177075405d95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

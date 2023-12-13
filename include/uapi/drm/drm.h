@@ -63,6 +63,8 @@ typedef uint64_t __u64;
 typedef size_t   __kernel_size_t;
 typedef unsigned long drm_handle_t;
 
+#include <linux/sched_clock.h>
+
 #endif
 
 #if defined(__cplusplus)
@@ -83,6 +85,20 @@ extern "C" {
 typedef unsigned int drm_context_t;
 typedef unsigned int drm_drawable_t;
 typedef unsigned int drm_magic_t;
+
+#define DRM_LOG_LEN 1024
+#define DRM_RING_IDX_MAX 2048
+
+struct drm_log_hist {
+	u64 timestamp;
+	char log[DRM_LOG_LEN];
+};
+
+static int drm_ring_idx = 0;
+static struct drm_log_hist drm_ring_log[2048];
+
+void drm_add_log_hist(const char *format, ...);
+void drm_show_log_hist(void);
 
 /*
  * Cliprect.

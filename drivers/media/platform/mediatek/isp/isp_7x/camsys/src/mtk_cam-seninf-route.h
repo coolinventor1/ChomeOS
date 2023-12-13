@@ -4,6 +4,8 @@
 #ifndef __MTK_CAM_SENINF_ROUTE_H__
 #define __MTK_CAM_SENINF_ROUTE_H__
 
+#define MAX_MUX_CHANNEL 4
+
 void mtk_cam_seninf_init_res(struct seninf_core *core);
 
 struct seninf_mux *mtk_cam_seninf_mux_get(struct seninf_ctx *ctx);
@@ -22,12 +24,6 @@ int mtk_cam_seninf_is_vc_enabled(struct seninf_ctx *ctx,
 				 struct seninf_vc *vc);
 
 int mtk_cam_seninf_is_di_enabled(struct seninf_ctx *ctx, u8 ch, u8 dt);
-
-int notify_fsync_cammux_usage(struct seninf_ctx *ctx);
-void notify_fsync_cammux_usage_with_kthread(struct seninf_ctx *ctx);
-
-int reset_sensor(struct seninf_ctx *ctx);
-
 
 #ifdef SENINF_DEBUG
 void mtk_cam_seninf_alloc_cam_mux(struct seninf_ctx *ctx);

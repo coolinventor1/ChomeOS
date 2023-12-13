@@ -8,7 +8,8 @@
 #include <linux/interrupt.h>
 #include <linux/sched/signal.h>
 #include <linux/sched.h>
-#define seninf_aee_print(string, args...) \
+
+#define seninf_err_print(string, args...) \
 	pr_info("[SENINF] error:"string, ##args)
 
 enum SET_REG_KEYS {

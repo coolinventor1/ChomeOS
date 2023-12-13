@@ -49,9 +49,9 @@ unsigned int mtk_cam_yuv_dma_bus_size(int bpp, int pixel_mode_shift)
 static inline
 unsigned int mtk_cam_dmao_xsize(int w, unsigned int ipi_fmt, int pixel_mode_shift)
 {
-	const int unsigned is_fg = mtk_cam_is_fullg(ipi_fmt);
-	const int unsigned bpp = mtk_cam_get_pixel_bits(ipi_fmt);
-	const int unsigned bytes = is_fg ?
+	const unsigned int is_fg = mtk_cam_is_fullg(ipi_fmt);
+	const unsigned int bpp = mtk_cam_get_pixel_bits(ipi_fmt);
+	const unsigned int bytes = is_fg ?
 		DIV_ROUND_UP(w * bpp * 3 / 2, 8) : DIV_ROUND_UP(w * bpp, 8);
 	const unsigned int bus_size =
 		mtk_cam_dma_bus_size(bpp, pixel_mode_shift, is_fg);

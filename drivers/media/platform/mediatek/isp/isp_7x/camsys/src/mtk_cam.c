@@ -34,7 +34,7 @@
 #include "mtk_cam-ufbc-def.h"
 #include "mtk_cam-timesync.h"
 
-static unsigned int debug_ae = 0;
+static unsigned int debug_ae;
 
 module_param(debug_ae, uint, 0644);
 MODULE_PARM_DESC(debug_ae, "activates debug ae info");
@@ -1227,7 +1227,7 @@ static void check_stagger_buffer(struct mtk_cam_device *cam,
 					MTKCAM_IPI_RAW_RAWI_2};
 	static const int stagger_onthefly_3exp_rawi[2] = {
 					MTKCAM_IPI_RAW_RAWI_2, MTKCAM_IPI_RAW_RAWI_3};
- 	/* ISP7_1 */
+	/* ISP7_1 */
 	static const int stagger_dcif_1exp_rawi[1] = {
 					MTKCAM_IPI_RAW_RAWI_5};
 	static const int stagger_dcif_2exp_rawi[2] = {
@@ -2380,8 +2380,8 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 static int mtk_cam_hdr_buf_update(struct vb2_buffer *vb,
 				  enum hdr_scenario_id scenario,
 				  struct mtk_cam_request *req,
-			   	  unsigned int pipe_id,
-			   	  int feature, const struct v4l2_format *f)
+				  unsigned int pipe_id,
+				  int feature, const struct v4l2_format *f)
 
 {
 	struct mtk_cam_buffer *buf = mtk_cam_vb2_buf_to_dev_buf(vb);
@@ -2502,7 +2502,7 @@ static void mtk_cam_config_raw_path(struct mtk_cam_request_stream_data *s_data,
  * 3. camsv's buffer information (address and size) if it is stagger
  */
 static int mtk_cam_config_raw_img_out_imgo(struct mtk_cam_request_stream_data *s_data,
-				      	   struct mtk_cam_buffer *buf)
+					   struct mtk_cam_buffer *buf)
 {
 	enum hdr_scenario_id scenario;
 	struct mtk_cam_ctx *ctx;
@@ -2750,7 +2750,7 @@ mtk_cam_config_raw_img_fmt(struct mtk_cam_request_stream_data *s_data,
 
 static int
 mtk_cam_config_raw_img_in_rawi2(struct mtk_cam_request_stream_data *s_data,
-			  	struct mtk_cam_buffer *buf)
+				struct mtk_cam_buffer *buf)
 {
 	struct mtk_cam_ctx *ctx;
 	struct mtk_cam_device *cam;
@@ -4467,8 +4467,8 @@ static bool mtk_cam_sv_req_enqueue(struct mtk_cam_ctx *ctx,
 }
 
 static void mtk_cam_sensor_switch_stop_reinit_hw(struct mtk_cam_ctx *ctx,
-					  	 struct mtk_cam_request_stream_data *s_data,
-					  	 int stream_id)
+						 struct mtk_cam_request_stream_data *s_data,
+						 int stream_id)
 {
 	struct mtk_cam_device *cam = ctx->cam;
 	struct mtk_cam_request *req;
@@ -4612,8 +4612,8 @@ static void mtk_cam_sensor_switch_stop_reinit_hw(struct mtk_cam_ctx *ctx,
 }
 
 static void handle_immediate_switch(struct mtk_cam_ctx *ctx,
-			     	    struct mtk_cam_request_stream_data *s_data,
-			     	    int stream_id)
+				    struct mtk_cam_request_stream_data *s_data,
+				    int stream_id)
 {
 	struct mtk_cam_request *req;
 
@@ -4896,7 +4896,7 @@ mtk_cam_raw_pipeline_config(struct mtk_cam_ctx *ctx,
 					dev_driver_string(raw->devs[i]));
 
 				/* put devices already get */
-				for (;i >= 0; i--) {
+				for (; i >= 0; i--) {
 					pm_runtime_put_sync(raw->devs[i]);
 					dev_info(raw->cam_dev, "%s: power off raw (%d)\n",
 							__func__, i);
@@ -5433,10 +5433,7 @@ static void mtk_cam_ctx_watchdog_worker(struct work_struct *work)
 	if (last_vsync_count == raw->vsync_count)
 		is_abnormal_vsync = true;
 	last_vsync_count = raw->vsync_count;
-	/**
-	 * Current we just call seninf dump, but it is better to check
-	 * and restart the stream in the future.
-	 */
+	/* Current we just call seninf dump */
 	if (atomic_read(&ctx->watchdog_dumped)) {
 		dev_info(ctx->cam->dev,
 			 "%s:ctx(%d):skip redundant seninf dump for no sof\n",
@@ -5756,9 +5753,9 @@ fail_uninit_composer:
 	isp_composer_uninit(cam);
 	cam->composer_cnt--;
 fail_shutdown:
-	if (is_first_ctx) {
+	if (is_first_ctx)
 		rproc_shutdown(cam->rproc_handle);
-	}
+
 	return NULL;
 }
 

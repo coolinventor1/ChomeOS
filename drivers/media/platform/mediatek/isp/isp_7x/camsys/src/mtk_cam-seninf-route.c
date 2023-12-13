@@ -225,10 +225,9 @@ static int get_vcinfo_by_pad_fmt(struct seninf_ctx *ctx)
 	return 0;
 }
 
-#ifdef SENINF_VC_ROUTING
-
 int mtk_cam_seninf_get_vcinfo(struct seninf_ctx *ctx)
 {
+#ifdef SENINF_VC_ROUTING
 	int ret = 0;
 	int i, grp, grp_metadata, raw_cnt;
 	struct mtk_mbus_frame_desc fd;
@@ -409,15 +408,10 @@ int mtk_cam_seninf_get_vcinfo(struct seninf_ctx *ctx)
 	}
 
 	return 0;
-}
-#endif
-
-#ifndef SENINF_VC_ROUTING
-int mtk_cam_seninf_get_vcinfo(struct seninf_ctx *ctx)
-{
+#else
 	return get_vcinfo_by_pad_fmt(ctx);
-}
 #endif
+}
 
 void mtk_cam_seninf_release_mux(struct seninf_ctx *ctx)
 {
@@ -461,7 +455,6 @@ int mtk_cam_seninf_is_vc_enabled(struct seninf_ctx *ctx, struct seninf_vc *vc)
 	}
 
 	return 0;
-
 #endif
 }
 
@@ -479,6 +472,7 @@ int mtk_cam_seninf_is_di_enabled(struct seninf_ctx *ctx, u8 ch, u8 dt)
 #endif
 			if (media_pad_remote_pad_first(&ctx->pads[vc->out_pad]))
 				return 1;
+
 			return 0;
 		}
 	}
@@ -624,10 +618,7 @@ static int _mtk_cam_seninf_set_camtg(struct v4l2_subdev *sd, int pad_id, int cam
 				g_seninf_ops->_set_cammux_next_ctrl(ctx,
 								vc->mux, old_camtg);
 
-			if (pad_id == PAD_SRC_RAW0) {
-				/* notify vc->cam */
-				notify_fsync_cammux_usage_with_kthread(ctx);
-			}
+			/* user control sensor fsync after change cam-mux */
 		}
 
 		dev_info(ctx->dev, "%s: pad %d mux %d cam %d -> %d\n",
@@ -646,22 +637,6 @@ int mtk_cam_seninf_set_camtg(struct v4l2_subdev *sd, int pad_id, int camtg)
 	return _mtk_cam_seninf_set_camtg(sd, pad_id, camtg, true);
 }
 
-static int mtk_cam_seninf_get_raw_cam_info(struct seninf_ctx *ctx)
-{
-	struct seninf_vcinfo *vcinfo = &ctx->vcinfo;
-	struct seninf_vc *vc;
-	int i;
-
-	for (i = 0; i < vcinfo->cnt; i++) {
-		vc = &vcinfo->vc[i];
-		if (vc->out_pad == PAD_SRC_RAW0) /* first raw */
-			return vc->cam;
-	}
-
-	dev_info(ctx->dev, "%s: no raw data in vc channel\n", __func__);
-	return -1;
-}
-
 bool
 mtk_cam_seninf_streaming_mux_change(struct mtk_cam_seninf_mux_param *param)
 {
@@ -671,146 +646,44 @@ mtk_cam_seninf_streaming_mux_change(struct mtk_cam_seninf_mux_param *param)
 	struct seninf_ctx *ctx;
 	int index = 0;
 
-	if (param != NULL && param->num == 1) {
+	if (!param)
+		return false;
+
+	if (param->num == 1) {
 		sd = param->settings[0].seninf;
 		pad_id = param->settings[0].source;
 		camtg = param->settings[0].camtg;
 
 		_mtk_cam_seninf_set_camtg(sd, pad_id, camtg, true);
 
-	} else if (param != NULL && param->num > 1) {
-		sd = param->settings[0].seninf;
-		pad_id = param->settings[0].source;
-		camtg = param->settings[0].camtg;
-
+	} else if (param->num > 1) {
 		ctx = container_of(sd, struct seninf_ctx, subdev);
 
-		//mtk_cam_seninf_enable_global_drop_irq(ctx, true, 0);
+		if (param->num > MAX_MUX_CHANNEL) {
+			dev_info(ctx->dev, "%s: invalid param->num %d\n",
+				__func__, param->num);
+			return false;
+		}
+
+
 		g_seninf_ops->_reset_cam_mux_dyn_en(ctx, index);
-		//k_cam_seninf_set_sw_cfg_busy(ctx, true, index);
 
-		_mtk_cam_seninf_set_camtg(sd, pad_id, camtg, false);
-		//g_seninf_ops->_enable_cam_mux_vsync_irq(ctx, true, camtg);
-		//k_cam_seninf_set_cam_mux_dyn_en(ctx, true, camtg, index);
-
-
-
-		sd = param->settings[1].seninf;
-		pad_id = param->settings[1].source;
-		camtg = param->settings[1].camtg;
-		_mtk_cam_seninf_set_camtg(sd, pad_id, camtg, false);
-		//g_seninf_ops->_enable_cam_mux_vsync_irq(ctx, true, camtg);
-		//mtk_cam_seninf_set_cam_mux_dyn_en(ctx, true, camtg, index);
-
-
-
-		if (param->num > 2) {
-			sd = param->settings[2].seninf;
-			pad_id = param->settings[2].source;
-			camtg = param->settings[2].camtg;
+		dev_info(ctx->dev, "%s: param->num %d,", __func__, param->num);
+		for (index = 0; index < param->num; ++index) {
+			sd = param->settings[index].seninf;
+			pad_id = param->settings[index].source;
+			camtg = param->settings[index].camtg;
 
 			_mtk_cam_seninf_set_camtg(sd, pad_id, camtg, false);
 
-			//g_seninf_ops->_enable_cam_mux_vsync_irq(ctx, true, camtg);
-			//k_cam_seninf_set_cam_mux_dyn_en(ctx, true, camtg, index);
-
 			dev_info(ctx->dev,
-				"%s: param->num %d, pad_id[0] %d, ctx->camtg[0] %d, pad_id[1] %d, ctx->camtg[1] %d pad_id[2] %d, ctx->camtg[2] %d %llu|%llu\n",
-				__func__, param->num,
-				param->settings[0].source, param->settings[0].camtg,
-				param->settings[1].source, param->settings[1].camtg,
-				param->settings[2].source, param->settings[2].camtg,
-				ktime_get_boottime_ns(),
-				ktime_get_ns());
-		} else
-			dev_info(ctx->dev,
-				"%s: param->num %d, pad_id[0] %d, ctx->camtg[0] %d, pad_id[1] %d, ctx->camtg[1] %d %llu|%llu\n",
-				__func__, param->num, pad_id, camtg,
-				param->settings[1].source, param->settings[1].camtg,
-				ktime_get_boottime_ns(),
-				ktime_get_ns());
-
-		//mtk_cam_seninf_set_sw_cfg_busy(ctx, false, index);
-		//mtk_cam_seninf_enable_global_drop_irq(ctx, false, 0);
-		//g_seninf_ops->_disable_all_cam_mux_vsync_irq(ctx);
-
+				 "pad_id[%d] %d, ctx->camtg[%d] %d, ",
+				 index, param->settings[index].source,
+				 index, param->settings[index].camtg);
+		}
+		dev_info(ctx->dev, "%llu|%llu\n",
+			 ktime_get_boottime_ns(), ktime_get_ns());
 	}
+
 	return true;
 }
-
-int reset_sensor(struct seninf_ctx *ctx)
-{
-	struct v4l2_subdev *sensor_sd = ctx->sensor_sd;
-	struct v4l2_ctrl *ctrl;
-
-	ctrl = v4l2_ctrl_find(sensor_sd->ctrl_handler,
-			V4L2_CID_MTK_SENSOR_RESET);
-	if (!ctrl) {
-		dev_info(ctx->dev, "V4L2_CID_MTK_SENSOR_RESET %s\n",
-			sensor_sd->name);
-		return -EINVAL;
-	}
-
-	v4l2_ctrl_s_ctrl(ctrl, 1);
-
-	return 0;
-}
-
-
-int notify_fsync_cammux_usage(struct seninf_ctx *ctx)
-{
-	int cam_idx = mtk_cam_seninf_get_raw_cam_info(ctx);
-	struct v4l2_subdev *sensor_sd = ctx->sensor_sd;
-	struct v4l2_ctrl *ctrl;
-
-	if (cam_idx < 0)
-		return -EINVAL;
-
-	ctrl = v4l2_ctrl_find(sensor_sd->ctrl_handler,
-			V4L2_CID_FSYNC_MAP_ID);
-	if (!ctrl) {
-		dev_info(ctx->dev, "no fsync map id in %s\n",
-			sensor_sd->name);
-		return -EINVAL;
-	}
-
-	dev_info(ctx->dev, "raw cammux usage = %d\n", cam_idx);
-
-	v4l2_ctrl_s_ctrl(ctrl, cam_idx);
-
-	return 0;
-}
-
-static void mtk_notify_cammux_usage_fn(struct kthread_work *work)
-{
-	struct mtk_seninf_work *seninf_work = NULL;
-	struct seninf_ctx *ctx = NULL;
-
-	seninf_work = container_of(work, struct mtk_seninf_work, work);
-
-	if (seninf_work) {
-		ctx = seninf_work->ctx;
-		if (ctx)
-			notify_fsync_cammux_usage(ctx);
-
-		kfree(seninf_work);
-	}
-}
-
-void notify_fsync_cammux_usage_with_kthread(struct seninf_ctx *ctx)
-{
-	struct mtk_seninf_work *seninf_work = NULL;
-
-	if (ctx->streaming) {
-		seninf_work = kmalloc(sizeof(struct mtk_seninf_work),
-					GFP_ATOMIC);
-		if (seninf_work) {
-			kthread_init_work(&seninf_work->work,
-					mtk_notify_cammux_usage_fn);
-			seninf_work->ctx = ctx;
-			kthread_queue_work(&ctx->core->seninf_worker,
-					&seninf_work->work);
-		}
-	}
-}
-

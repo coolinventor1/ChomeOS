@@ -1674,7 +1674,6 @@ void initialize(struct mtk_raw_device *dev, int is_sub)
 	val = readl_relaxed(dev->base + REG_CQ_EN);
 	writel_relaxed(val | SCQ_EN, dev->base + REG_CQ_EN);
 
-	//writel_relaxed(0x100010, dev->base + REG_CQ_EN);
 	writel_relaxed(0xffffffff, dev->base + REG_SCQ_START_PERIOD);
 #endif
 

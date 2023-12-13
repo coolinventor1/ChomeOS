@@ -658,25 +658,6 @@ static void mtk_cam_m2m_sensor_skip(struct mtk_cam_request_stream_data *data)
 	mtk_cam_complete_sensor_hdl(data);
 }
 
-static void mtk_cam_set_sensor_mstream_mode(struct mtk_cam_ctx *ctx, bool on)
-{
-	struct v4l2_ctrl *mstream_mode_ctrl;
-
-	mstream_mode_ctrl = v4l2_ctrl_find(ctx->sensor->ctrl_handler,
-					   V4L2_CID_MTK_MSTREAM_MODE);
-
-	if (!mstream_mode_ctrl) {
-		dev_info(ctx->cam->dev,
-			 "%s: ctx(%d): no sensor mstream mode control found\n",
-			 __func__, ctx->stream_id);
-		return;
-	}
-	v4l2_ctrl_s_ctrl(mstream_mode_ctrl, on);
-
-	dev_dbg(ctx->cam->dev,
-		"%s mstream mode:%d\n", __func__, on);
-}
-
 static int mtk_cam_set_sensor_mstream_exposure(struct mtk_cam_ctx *ctx,
 	struct mtk_cam_request_stream_data *req_stream_data)
 {
@@ -697,10 +678,10 @@ static int mtk_cam_set_sensor_mstream_exposure(struct mtk_cam_ctx *ctx,
 		struct v4l2_ctrl *ae_gain_ctrl;
 		int shutter, gain;
 
-		/* mstream mode on */
-		if (last_req_stream_data->frame_seq_no == 2 ||
-		    mtk_cam_feature_change_is_mstream(last_req_stream_data->feature.switch_feature_type))
-			mtk_cam_set_sensor_mstream_mode(ctx, 1);
+		/*
+		 * if frame_seq_no == 2 or is_mstream,
+		 * middleware may call mtk_cam_set_sensor_mstream_mode(ctx, 1)
+		 */
 
 		ae_shutter_ctrl = v4l2_ctrl_find(ctx->sensor->ctrl_handler,
 					 V4L2_CID_EXPOSURE);
@@ -1218,13 +1199,10 @@ void mtk_cam_set_sensor_full(struct mtk_cam_request_stream_data *s_data,
 			mtk_cam_stream_on(raw_dev, ctx);
 	}
 
-	if (mtk_cam_feature_change_is_mstream(
-				s_data->feature.switch_feature_type)) {
-		/* mstream mode off */
-		if (s_data->feature.switch_feature_type ==
-				(EXPOSURE_CHANGE_2_to_1 | MSTREAM_EXPOSURE_CHANGE))
-			mtk_cam_set_sensor_mstream_mode(ctx, 0);
-	}
+	/*
+	 * if MSTREAM_EXPOSURE_CHANGE and EXPOSURE_CHANGE_2_to_1,
+	 * middleware may call mtk_cam_set_sensor_mstream_mode(ctx, 0)
+	 */
 
 	dev_dbg(cam->dev, "%s:%s:ctx(%d)req(%d):sensor done at SOF+%dms\n",
 		__func__, req->req.debug_str, ctx->stream_id,

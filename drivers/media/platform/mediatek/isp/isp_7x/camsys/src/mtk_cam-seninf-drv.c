@@ -33,7 +33,6 @@
 #include "mtk_cam-seninf-route.h"
 #include "imgsensor-user.h"
 
-#define ESD_RESET_SUPPORT 1
 #define V4L2_CID_MTK_SENINF_BASE	(V4L2_CID_USER_BASE | 0xf000)
 #define V4L2_CID_MTK_TEST_STREAMON	(V4L2_CID_MTK_SENINF_BASE + 1)
 
@@ -74,7 +73,7 @@ static ssize_t status_show(struct device *dev,
 static DEVICE_ATTR_RO(status);
 
 static ssize_t err_status_show(struct device *dev,
-			   struct device_attribute *attr, char *buf)
+			       struct device_attribute *attr, char *buf)
 {
 	return g_seninf_ops->_show_err_status(dev, attr, buf);
 }
@@ -82,7 +81,7 @@ static ssize_t err_status_show(struct device *dev,
 static DEVICE_ATTR_RO(err_status);
 
 static ssize_t debug_ops_show(struct device *dev,
-			   struct device_attribute *attr, char *buf)
+			      struct device_attribute *attr, char *buf)
 {
 	int len = 0;
 
@@ -100,8 +99,8 @@ enum REG_OPS_CMD {
 };
 
 static ssize_t debug_ops_store(struct device *dev,
-			   struct device_attribute *attr,
-			   const char *buf, size_t count)
+			       struct device_attribute *attr,
+			       const char *buf, size_t count)
 {
 	char delim[] = " ";
 	char csi_names[20];
@@ -302,8 +301,10 @@ static int seninf_core_pm_runtime_enable(struct seninf_core *core)
 	if (core->pm_domain_cnt == 1)
 		pm_runtime_enable(core->dev);
 	else {
-		core->pm_domain_devs = devm_kcalloc(core->dev, core->pm_domain_cnt,
-					sizeof(*core->pm_domain_devs), GFP_KERNEL);
+		core->pm_domain_devs =
+			devm_kcalloc(core->dev, core->pm_domain_cnt,
+				     sizeof(*core->pm_domain_devs), GFP_KERNEL);
+
 		if (!core->pm_domain_devs)
 			return -ENOMEM;
 
@@ -312,8 +313,9 @@ static int seninf_core_pm_runtime_enable(struct seninf_core *core)
 				dev_pm_domain_attach_by_id(core->dev, i);
 
 			if (IS_ERR_OR_NULL(core->pm_domain_devs[i])) {
-				dev_info(core->dev, "%s: fail to probe pm id %d\n",
-					__func__, i);
+				dev_info(core->dev,
+					 "%s: fail to probe pm id %d\n",
+					 __func__, i);
 				core->pm_domain_devs[i] = NULL;
 			}
 		}
@@ -364,7 +366,8 @@ static int seninf_core_pm_runtime_get_sync(struct seninf_core *core)
 		if (core->pm_domain_devs[i]) {
 			ret = pm_runtime_resume_and_get(core->pm_domain_devs[i]);
 			if (ret < 0) {
-				dev_info(core->dev, "fail to resume pm_domain_devs(%d)\n", i);
+				dev_info(core->dev,
+					 "fail to resume pm_domain_devs(%d)\n", i);
 				return ret;
 			}
 		}
@@ -416,8 +419,7 @@ static int get_seninf_ops(struct device *dev, struct seninf_core *core)
 				g_seninf_ops = &mtk_csi_phy_2_0;
 
 			dev_info(dev, "%s: mtk_csi_phy_ver = %s i = %d ret = %d\n",
-				 __func__,
-				 csi_phy_versions[i], i, ret);
+				 __func__, csi_phy_versions[i], i, ret);
 
 			of_property_read_u32(dev->of_node, "seninf_num",
 					     &g_seninf_ops->seninf_num);
@@ -428,7 +430,8 @@ static int get_seninf_ops(struct device *dev, struct seninf_core *core)
 			of_property_read_u32(dev->of_node, "pref_mux_num",
 					     &g_seninf_ops->pref_mux_num);
 
-			dev_info(dev, "%s: seninf_num = %d, mux_num = %d, cam_mux_num = %d, pref_mux_num =%d\n",
+			dev_info(dev,
+				"%s: seninf_num = %d, mux_num = %d, cam_mux_num = %d, pref_mux_num =%d\n",
 				 __func__,
 				 g_seninf_ops->seninf_num,
 				 g_seninf_ops->mux_num,
@@ -482,7 +485,7 @@ static int seninf_core_probe(struct platform_device *pdev)
 	}
 
 	ret = devm_request_irq(dev, irq, mtk_irq_seninf, 0,
-				dev_name(dev), core);
+			       dev_name(dev), core);
 	if (ret) {
 		dev_dbg(dev, "failed to request irq=%d\n", irq);
 		return ret;
@@ -546,10 +549,10 @@ static int seninf_core_probe(struct platform_device *pdev)
 
 	kthread_init_worker(&core->seninf_worker);
 	core->seninf_kworker_task = kthread_run(kthread_worker_fn,
-				&core->seninf_worker, "seninf_worker");
+					&core->seninf_worker, "seninf_worker");
 	if (IS_ERR(core->seninf_kworker_task)) {
 		dev_info(dev, "%s: failed to start seninf kthread worker\n",
-			__func__);
+			 __func__);
 		core->seninf_kworker_task = NULL;
 	}
 
@@ -581,7 +584,7 @@ static int seninf_core_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id seninf_core_of_match[] = {
-	{.compatible = "mediatek,seninf-core"},
+	{ .compatible = "mediatek,seninf-core" },
 	{},
 };
 MODULE_DEVICE_TABLE(of, seninf_core_of_match);
@@ -630,7 +633,7 @@ static void init_fmt(struct seninf_ctx *ctx)
 {
 	int i;
 
-	for (i = 0 ; i < ARRAY_SIZE(ctx->fmt); i++) {
+	for (i = 0; i < ARRAY_SIZE(ctx->fmt); i++) {
 		ctx->fmt[i].format.code = MEDIA_BUS_FMT_SBGGR10_1X10;
 		ctx->fmt[i].format.width = DEFAULT_WIDTH;
 		ctx->fmt[i].format.height = DEFAULT_HEIGHT;
@@ -644,6 +647,7 @@ static void init_fmt(struct seninf_ctx *ctx)
 	for (i = 0; i < ARRAY_SIZE(ctx->vcinfo.vc); i++)
 		ctx->vcinfo.vc[i].pixel_mode = SENINF_DEF_PIXEL_MODE;
 }
+
 #ifdef CSI_EFUSE_SET
 static int dev_read_csi_efuse(struct seninf_ctx *ctx)
 {
@@ -657,11 +661,13 @@ static int dev_read_csi_efuse(struct seninf_ctx *ctx)
 	dev_info(ctx->dev, "ctx->port = %d\n", ctx->port);
 	if (IS_ERR(cell)) {
 		if (PTR_ERR(cell) == -EPROBE_DEFER) {
-			dev_info(ctx->dev, "read csi efuse returned with error cell %d\n",
-				-EPROBE_DEFER-EPROBE_DEFER);
+			dev_info(ctx->dev,
+				 "read csi efuse returned with error cell %d\n",
+				 -EPROBE_DEFER - EPROBE_DEFER);
 			return PTR_ERR(cell);
 		}
-		dev_info(ctx->dev, "read csi efuse returned with error cell %d\n", -1);
+		dev_info(ctx->dev,
+			 "read csi efuse returned with error cell %d\n", -1);
 		return -1;
 	}
 	buf = (u32 *)nvmem_cell_read(cell, &len);
@@ -677,6 +683,7 @@ static int dev_read_csi_efuse(struct seninf_ctx *ctx)
 	return 0;
 }
 #endif
+
 static const struct v4l2_mbus_framefmt fmt_default = {
 	.code = MEDIA_BUS_FMT_SBGGR10_1X10,
 	.width = DEFAULT_WIDTH,
@@ -717,7 +724,8 @@ static int mtk_cam_seninf_set_fmt(struct v4l2_subdev *sd,
 
 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
 		*v4l2_subdev_get_try_format(sd, sd_state, fmt->pad) = fmt->format;
-		dev_dbg(ctx->dev, "s_fmt pad %d code/res 0x%x/%dx%d which %d=> 0x%x/%dx%d\n",
+		dev_dbg(ctx->dev,
+			"s_fmt pad %d code/res 0x%x/%dx%d which %d=> 0x%x/%dx%d\n",
 			fmt->pad,
 			fmt->format.code,
 			fmt->format.width,
@@ -738,7 +746,8 @@ static int mtk_cam_seninf_set_fmt(struct v4l2_subdev *sd,
 		if (bSinkFormatChanged && !ctx->is_test_model)
 			mtk_cam_seninf_get_vcinfo(ctx);
 
-		dev_info(ctx->dev, "s_fmt pad %d code/res 0x%x/%dx%d which %d=> 0x%x/%dx%d\n",
+		dev_info(ctx->dev,
+			"s_fmt pad %d code/res 0x%x/%dx%d which %d=> 0x%x/%dx%d\n",
 			fmt->pad,
 			fmt->format.code,
 			fmt->format.width,
@@ -765,7 +774,8 @@ static int mtk_cam_seninf_get_fmt(struct v4l2_subdev *sd,
 	format = &ctx->fmt[fmt->pad].format;
 
 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
-		fmt->format = *v4l2_subdev_get_try_format(sd, sd_state, fmt->pad);
+		fmt->format =
+			*v4l2_subdev_get_try_format(sd, sd_state, fmt->pad);
 	} else {
 		fmt->format.code = format->code;
 		fmt->format.width = format->width;
@@ -782,13 +792,13 @@ static int mtk_cam_seninf_get_fmt(struct v4l2_subdev *sd,
 
 static int set_test_model(struct seninf_ctx *ctx, char enable)
 {
-	struct seninf_vc *vc[] = {NULL, NULL, NULL, NULL, NULL};
+	struct seninf_vc *vc[] = { NULL, NULL, NULL, NULL, NULL };
 	int i = 0, ret = 0, vc_used = 0;
 	struct seninf_mux *mux;
 #if SENINF_DVFS_READY
 	struct seninf_dfs *dfs = &ctx->core->dfs;
 #endif
-	int pref_idx[] = {0, 1, 2, 3, 4};
+	int pref_idx[] = { 0, 1, 2, 3, 4 };
 
 	if (ctx->is_test_model == 1) {
 		vc[vc_used++] = mtk_cam_seninf_get_vc_by_pad(ctx, PAD_SRC_RAW0);
@@ -800,7 +810,7 @@ static int set_test_model(struct seninf_ctx *ctx, char enable)
 		vc[vc_used++] = mtk_cam_seninf_get_vc_by_pad(ctx, PAD_SRC_RAW0);
 		vc[vc_used++] = mtk_cam_seninf_get_vc_by_pad(ctx, PAD_SRC_PDAF0);
 	} else {
-		dev_info(ctx->dev, "testmodel %d invalid\n", ctx->is_test_model);
+		dev_info(ctx->dev, "testmodel%d invalid\n", ctx->is_test_model);
 		return -1;
 	}
 
@@ -836,11 +846,12 @@ static int set_test_model(struct seninf_ctx *ctx, char enable)
 			vc[i]->cam = ctx->pad2cam[vc[i]->out_pad];
 			vc[i]->enable = 1;
 
-			dev_info(ctx->dev, "test mode mux %d, cam %d, pixel mode %d\n",
-					vc[i]->mux, vc[i]->cam, vc[i]->pixel_mode);
+			dev_info(ctx->dev,
+				 "test mode mux %d, cam %d, pixel mode %d\n",
+				 vc[i]->mux, vc[i]->cam, vc[i]->pixel_mode);
 
 			g_seninf_ops->_set_test_model(ctx,
-					vc[i]->mux, vc[i]->cam, vc[i]->pixel_mode);
+				vc[i]->mux, vc[i]->cam, vc[i]->pixel_mode);
 
 			if (vc[i]->out_pad == PAD_SRC_PDAF0)
 				mdelay(40);
@@ -873,7 +884,7 @@ static int config_hw(struct seninf_ctx *ctx)
 	int hsPol, vsPol, vc_sel, dt_sel, dt_en;
 	struct seninf_vcinfo *vcinfo;
 	struct seninf_vc *vc;
-	struct seninf_mux *mux, *mux_by_grp[SENINF_VC_MAXCNT] = {0};
+	struct seninf_mux *mux, *mux_by_grp[SENINF_VC_MAXCNT] = { 0 };
 
 	intf = ctx->seninfIdx;
 	vcinfo = &ctx->vcinfo;
@@ -907,8 +918,8 @@ static int config_hw(struct seninf_ctx *ctx)
 					10, 11, 12, 13, 14, 15,	16, 17, 18, 19, 20, 21 };
 			mux = mux_by_grp[vc->group] =
 				mtk_cam_seninf_mux_get_pref(ctx,
-						pref_idx,
-						g_seninf_ops->pref_mux_num);
+					pref_idx,
+					g_seninf_ops->pref_mux_num);
 			skip_mux_ctrl = 0;
 		}
 
@@ -941,19 +952,21 @@ static int config_hw(struct seninf_ctx *ctx)
 
 			/* CMD_SENINF_FINALIZE_CAM_MUX */
 			g_seninf_ops->_set_cammux_vc(ctx, vc->cam,
-						     vc_sel, dt_sel, dt_en, dt_en);
+						     vc_sel, dt_sel,
+						     dt_en, dt_en);
 			g_seninf_ops->_set_cammux_src(ctx, vc->mux, vc->cam,
-						      vc->exp_hsize, vc->exp_vsize);
-			g_seninf_ops->_set_cammux_chk_pixel_mode(ctx,
-								 vc->cam,
-								 vc->pixel_mode);
+						      vc->exp_hsize,
+						      vc->exp_vsize);
+			g_seninf_ops->_set_cammux_chk_pixel_mode(
+				ctx, vc->cam, vc->pixel_mode);
 			g_seninf_ops->_cammux(ctx, vc->cam);
 
 			dev_info(ctx->dev, "vc[%d] pad %d intf %d mux %d cam %d\n",
 				 i, vc->out_pad, intf, vc->mux, vc->cam);
 		} else {
-			dev_info(ctx->dev, "not set camtg yet, vc[%d] pad %d intf %d mux %d cam %d\n",
-					 i, vc->out_pad, intf, vc->mux, vc->cam);
+			dev_info(ctx->dev,
+				 "not set camtg yet, vc[%d] pad %d intf %d mux %d cam %d\n",
+				 i, vc->out_pad, intf, vc->mux, vc->cam);
 		}
 	}
 	return 0;
@@ -970,8 +983,9 @@ static int calc_buffered_pixel_rate(struct device *dev,
 	s64 k;
 
 	if (fps_d == 0 || width == 0 || hblank == 0 || ISP_CLK_LOW == 0) {
-		dev_info(dev, "Prevent divided by 0, fps_d= %d, w= %llu, h= %llu, ISP_CLK= %d\n",
-			fps_d, width, hblank, ISP_CLK_LOW);
+		dev_info(dev,
+			 "Prevent divided by 0, fps_d= %d, w= %llu, h= %llu, ISP_CLK= %d\n",
+			 fps_d, width, hblank, ISP_CLK_LOW);
 		return 0;
 	}
 
@@ -1069,10 +1083,10 @@ static int get_mbus_config(struct seninf_ctx *ctx, struct v4l2_subdev *sd)
 	struct v4l2_mbus_config cfg;
 	int ret;
 
-	ret = v4l2_subdev_call(sd, pad, get_mbus_config, ctx->sensor_pad_idx, &cfg);
+	ret = v4l2_subdev_call(sd, pad,
+			       get_mbus_config, ctx->sensor_pad_idx, &cfg);
 	if (ret) {
-		dev_info(ctx->dev, "no g_mbus_config in %s\n",
-			 sd->entity.name);
+		dev_info(ctx->dev, "no g_mbus_config in %s\n", sd->entity.name);
 		return -1;
 	}
 
@@ -1196,11 +1210,14 @@ static int seninf_s_stream(struct v4l2_subdev *sd, int enable)
 
 		ctx->buffered_pixel_rate = ctx->mipi_pixel_rate;
 		get_buffered_pixel_rate(ctx, ctx->sensor_sd,
-					ctx->sensor_pad_idx, &ctx->buffered_pixel_rate);
+					ctx->sensor_pad_idx,
+					&ctx->buffered_pixel_rate);
 
 		ret = pm_runtime_resume_and_get(ctx->dev);
 		if (ret < 0) {
-			dev_info(ctx->dev, "%s pm_runtime_resume_and_get ret %d\n", __func__, ret);
+			dev_info(ctx->dev,
+				 "%s pm_runtime_resume_and_get ret %d\n",
+				 __func__, ret);
 			return ret;
 		}
 
@@ -1212,7 +1229,7 @@ static int seninf_s_stream(struct v4l2_subdev *sd, int enable)
 			return ret;
 		}
 
-		notify_fsync_cammux_usage(ctx);
+		/* middleware control sensor fsync after set cam-mux */
 
 #ifdef SENINF_VC_ROUTING
 		//update_sensor_frame_desc(ctx);
@@ -1221,7 +1238,7 @@ static int seninf_s_stream(struct v4l2_subdev *sd, int enable)
 		ret = v4l2_subdev_call(ctx->sensor_sd, video, s_stream, 1);
 		if (ret) {
 			dev_info(ctx->dev, "sensor stream-on ret %d\n", ret);
-			return  ret;
+			return ret;
 		}
 #ifdef SENINF_UT_DUMP
 		g_seninf_ops->_debug(ctx);
@@ -1271,7 +1288,7 @@ static const struct v4l2_subdev_ops seninf_subdev_ops = {
 
 static int seninf_link_setup(struct media_entity *entity,
 			     const struct media_pad *local,
-				 const struct media_pad *remote, u32 flags)
+			     const struct media_pad *remote, u32 flags)
 {
 	struct v4l2_subdev *sd;
 	struct seninf_ctx *ctx;
@@ -1307,7 +1324,7 @@ static const struct media_entity_operations seninf_media_ops = {
 
 static int seninf_notifier_bound(struct v4l2_async_notifier *notifier,
 				 struct v4l2_subdev *sd,
-					 struct v4l2_async_subdev *asd)
+				 struct v4l2_async_subdev *asd)
 {
 	struct seninf_ctx *ctx = notifier_to_ctx(notifier);
 	int ret;
@@ -1318,8 +1335,8 @@ static int seninf_notifier_bound(struct v4l2_async_notifier *notifier,
 				    &ctx->subdev.entity, 0, 0);
 	if (ret) {
 		dev_info(ctx->dev,
-			"failed to create link for %s\n",
-			sd->entity.name);
+			 "failed to create link for %s\n",
+			 sd->entity.name);
 		return ret;
 	}
 
@@ -1334,7 +1351,7 @@ static int seninf_notifier_bound(struct v4l2_async_notifier *notifier,
 
 static void seninf_notifier_unbind(struct v4l2_async_notifier *notifier,
 				   struct v4l2_subdev *sd,
-					   struct v4l2_async_subdev *asd)
+				   struct v4l2_async_subdev *asd)
 {
 	struct seninf_ctx *ctx = notifier_to_ctx(notifier);
 
@@ -1357,9 +1374,9 @@ static int seninf_test_pattern(struct seninf_ctx *ctx, u32 pattern)
 		mtk_cam_seninf_get_vcinfo(ctx);
 		dev_info(ctx->dev, "test pattern off\n");
 		break;
-	case 1:// RAW only
-	case 2:// Stagger: 3 expo
-	case 3:// 1 RAW + 1 PD
+	case 1: // RAW only
+	case 2: // Stagger: 3 expo
+	case 3: // 1 RAW + 1 PD
 		if (ctx->streaming)
 			return -EBUSY;
 		ctx->is_test_model = pattern;
@@ -1410,7 +1427,8 @@ static int mtk_cam_seninf_set_ctrl(struct v4l2_ctrl *ctrl)
 			}
 
 			/* save description for route select */
-			memcpy(&ctx->fdesc, fdesc, sizeof(struct mtk_mbus_frame_desc));
+			memcpy(&ctx->fdesc, fdesc,
+			       sizeof(struct mtk_mbus_frame_desc));
 			ret = 0;
 		}
 		break;
@@ -1445,7 +1463,8 @@ static int seninf_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 	core->pid = find_get_pid(current->pid);
 
 	if (ctx->open_refcnt == 1)
-		dev_info(ctx->dev, "%s open_refcnt %d\n", __func__, ctx->open_refcnt);
+		dev_info(ctx->dev, "%s open_refcnt %d\n",
+			 __func__, ctx->open_refcnt);
 
 	mutex_unlock(&ctx->mutex);
 
@@ -1459,9 +1478,9 @@ static int seninf_close(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 	mutex_lock(&ctx->mutex);
 	ctx->open_refcnt--;
 
-
 	if (!ctx->open_refcnt) {
-		dev_info(ctx->dev, "%s open_refcnt %d\n", __func__, ctx->open_refcnt);
+		dev_info(ctx->dev, "%s open_refcnt %d\n",
+			 __func__, ctx->open_refcnt);
 #ifdef SENINF_DEBUG
 		if (ctx->is_test_streamon)
 			seninf_test_streamon(ctx, 0);
@@ -1482,7 +1501,7 @@ static const struct v4l2_subdev_internal_ops seninf_internal_ops = {
 	.close = seninf_close,
 };
 
-static const char * const seninf_test_pattern_menu[] = {
+static const char *const seninf_test_pattern_menu[] = {
 	"Disabled",
 	"generate_test_pattern",
 	"generate_test_pattern_stagger",
@@ -1511,7 +1530,7 @@ static const struct v4l2_ctrl_config cfg_s_frame_desc = {
 	.max = 0xFFFFFFFF,
 	.step = 1,
 	.def = 0x0,
-	.dims = {sizeof_u32(struct mtk_mbus_frame_desc)},
+	.dims = { sizeof_u32(struct mtk_mbus_frame_desc) },
 };
 
 static int seninf_initialize_controls(struct seninf_ctx *ctx)
@@ -1525,8 +1544,8 @@ static int seninf_initialize_controls(struct seninf_ctx *ctx)
 		return ret;
 	v4l2_ctrl_new_std_menu_items(handler, &seninf_ctrl_ops,
 				     V4L2_CID_TEST_PATTERN,
-		ARRAY_SIZE(seninf_test_pattern_menu) - 1,
-		0, 0, seninf_test_pattern_menu);
+				     ARRAY_SIZE(seninf_test_pattern_menu) - 1,
+				     0, 0, seninf_test_pattern_menu);
 
 #ifdef SENINF_DEBUG
 	v4l2_ctrl_new_custom(handler, &cfg_test_streamon, NULL);
@@ -1536,8 +1555,7 @@ static int seninf_initialize_controls(struct seninf_ctx *ctx)
 
 	if (handler->error) {
 		ret = handler->error;
-		dev_info(ctx->dev,
-			"Failed to init controls(%d)\n", ret);
+		dev_info(ctx->dev, "Failed to init controls(%d)\n", ret);
 		goto err_free_handler;
 	}
 
@@ -1597,8 +1615,8 @@ static int register_subdev(struct seninf_ctx *ctx, struct v4l2_device *v4l2_dev)
 	}
 
 	v4l2_async_nf_init(notifier);
-	ret = v4l2_async_nf_parse_fwnode_endpoints
-		(dev, notifier, sizeof(struct v4l2_async_subdev), NULL);
+	ret = v4l2_async_nf_parse_fwnode_endpoints(dev,
+		notifier, sizeof(struct v4l2_async_subdev), NULL);
 	if (ret < 0)
 		dev_info(dev, "no endpoint\n");
 
@@ -1704,13 +1722,13 @@ static int seninf_probe(struct platform_device *pdev)
 	ctx->hs_trail_parameter = ctx->core->hs_trail_parameter;
 
 	of_property_read_u32(dev->of_node, "cphy_settle_delay_dt",
-		&ctx->cphy_settle_delay_dt);
+			     &ctx->cphy_settle_delay_dt);
 	of_property_read_u32(dev->of_node, "dphy_settle_delay_dt",
-		&ctx->dphy_settle_delay_dt);
+			     &ctx->dphy_settle_delay_dt);
 	of_property_read_u32(dev->of_node, "settle_delay_ck",
-		&ctx->settle_delay_ck);
+			     &ctx->settle_delay_ck);
 	of_property_read_u32(dev->of_node, "hs_trail_parameter",
-		&ctx->hs_trail_parameter);
+			     &ctx->hs_trail_parameter);
 
 	dev_info(dev,
 		"seninf d_settlte/d_settle_ck/d_trail/c_settle= 0x%x/0x%x/0x%x/0x%x\n",
@@ -1736,7 +1754,6 @@ static int seninf_probe(struct platform_device *pdev)
 		dev_info(dev, "component_add failed\n");
 		goto err_free_handler;
 	}
-
 
 	pm_runtime_enable(dev);
 
@@ -1769,7 +1786,8 @@ static int runtime_suspend(struct device *dev)
 		seninf_core_pm_runtime_put(core);
 
 #if SENINF_DVFS_READY
-		if (ctx->core->dfs.reg && regulator_is_enabled(ctx->core->dfs.reg))
+		if (ctx->core->dfs.reg &&
+		    regulator_is_enabled(ctx->core->dfs.reg))
 			regulator_disable(ctx->core->dfs.reg);
 #endif
 	}
@@ -1850,7 +1868,7 @@ static int seninf_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id seninf_of_match[] = {
-	{.compatible = "mediatek,seninf"},
+	{ .compatible = "mediatek,seninf" },
 	{},
 };
 MODULE_DEVICE_TABLE(of, seninf_of_match);
@@ -1924,12 +1942,11 @@ int mtk_cam_seninf_get_pixelrate(struct v4l2_subdev *sd, s64 *p_pixel_rate)
 int mtk_cam_seninf_check_timeout(struct v4l2_subdev *sd, u64 time_after_sof)
 {
 	struct seninf_ctx *ctx = sd_to_ctx(sd);
-	int ret =  -EINVAL;
+	int ret = -EINVAL;
 
 	dev_info(ctx->dev, "no timeout recheck for subdev %s\n", sd->name);
 	return ret;
 }
-
 
 int mtk_cam_seninf_dump(struct v4l2_subdev *sd)
 {
@@ -1938,31 +1955,31 @@ int mtk_cam_seninf_dump(struct v4l2_subdev *sd)
 
 	ret = pm_runtime_resume_and_get(ctx->dev);
 	if (ret < 0) {
-		dev_info(ctx->dev, "%s pm_runtime_resume_and_get ret %d\n", __func__, ret);
+		dev_info(ctx->dev, "%s pm_runtime_resume_and_get ret %d\n",
+			 __func__, ret);
 		return ret;
 	}
 
 	if (ctx->streaming) {
 		ret = g_seninf_ops->_debug(sd_to_ctx(sd));
-#if ESD_RESET_SUPPORT
-		if (ret != 0)
-#else
-		if (0)
-#endif
-			reset_sensor(sd_to_ctx(sd));
-	} else
-		dev_info(ctx->dev, "%s should not dump during stream off\n", __func__);
+		/* middleware may call sensor ESD_RESET_SUPPORT */
+
+	} else {
+		dev_info(ctx->dev, "%s should not dump during stream off\n",
+			 __func__);
+	}
 
 	pm_runtime_put_sync(ctx->dev);
 	return ret;
 }
 
-void mtk_cam_seninf_set_secure(struct v4l2_subdev *sd, int enable, unsigned int SecInfo_addr)
+void mtk_cam_seninf_set_secure(struct v4l2_subdev *sd,
+			       int enable, unsigned int SecInfo_addr)
 {
 	struct seninf_ctx *ctx = sd_to_ctx(sd);
 
 	ctx->SecInfo_addr = SecInfo_addr;
-	dev_info(ctx->dev, "[%s]: %x, enable: %d\n", __func__, SecInfo_addr, enable);
+	dev_info(ctx->dev, "[%s]: %x, enable: %d\n",
+		 __func__, SecInfo_addr, enable);
 	ctx->is_secure = enable ? 1 : 0;
 }
-

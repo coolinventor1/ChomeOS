@@ -634,7 +634,7 @@ int mtk_cam_sv_pipeline_config(
 					dev_driver_string(sv->devs[i]));
 
 				/* put devices already get */
-				for (;i >= 0; i--)
+				for (; i >= 0; i--)
 					pm_runtime_put_sync(sv->devs[i]);
 
 				return ret;

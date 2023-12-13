@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbfcec0a_aca1915b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-12-13T00:33:46Z",
+      "side": 1,
+      "message": "Send for upstream review since it doesn\u0027t depend on any other CHROMIUM patches?",
+      "revId": "bde9bee1fc0feca741c756adf0e7e083baef7c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5c3d0f_dc56a7ce",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-12-13T00:33:46Z",
+      "side": 1,
+      "message": "drop one empty line",
+      "revId": "bde9bee1fc0feca741c756adf0e7e083baef7c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

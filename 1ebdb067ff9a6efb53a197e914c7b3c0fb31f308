@@ -52,6 +52,24 @@
       "parentUuid": "9a898ea5_60694c5d",
       "revId": "1ebdb067ff9a6efb53a197e914c7b3c0fb31f308",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51cde027_a06f2b6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-12-13T20:42:14Z",
+      "side": 1,
+      "message": "Thank you for bearing with me on this, it did the trick. Fixed in https://chromium-review.googlesource.com/c/chromiumos/platform/chameleon/+/5100751/1.",
+      "parentUuid": "cb92fb81_11e54b26",
+      "revId": "1ebdb067ff9a6efb53a197e914c7b3c0fb31f308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

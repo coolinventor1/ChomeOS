@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a682d7_5227e047",
+        "filename": "drivers/of/irq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-12-14T08:03:52Z",
+      "side": 0,
+      "message": "stable has latest change, keep it.",
+      "revId": "43dfbc15adfe8a224ee82151170b15647a99a4b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf1ff7b_26df68c7",
+        "filename": "fs/io_uring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2951,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-12-14T08:03:52Z",
+      "side": 0,
+      "message": "These functions have been removed in stable. keep the stable change.",
+      "revId": "43dfbc15adfe8a224ee82151170b15647a99a4b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8f1aad_ae0b8bed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-12-14T20:48:26Z",
+      "side": 1,
+      "message": "Can you please create cherry-picks for 5.15 and 6.6 as well?\n\nPlease use the same Change-Id so that Gerrit knows to group these CLs together.",
+      "revId": "bb27fde0cd86c5b3cc41ec760c8e1ae9027c8f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

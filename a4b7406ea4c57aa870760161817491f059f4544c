@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88cd25f4_8a02a281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000221
+      },
+      "writtenOn": "2023-12-14T23:40:08Z",
+      "side": 1,
+      "message": "Branches don\u0027t build in the CQ.",
+      "revId": "a4b7406ea4c57aa870760161817491f059f4544c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

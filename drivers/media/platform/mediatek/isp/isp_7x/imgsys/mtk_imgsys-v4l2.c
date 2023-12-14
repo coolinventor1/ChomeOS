@@ -913,8 +913,6 @@ static int mtk_imgsys_vidioc_qbuf(struct file *file, void *priv,
 	struct vb2_buffer *vb = node->dev_q.vbq.bufs[buf->index];
 	struct mtk_imgsys_dev_buffer *dev_buf =
 					mtk_imgsys_vb2_buf_to_dev_buf(vb);
-	struct mtk_imgsys_request *imgsys_req;
-	struct media_request *req;
 	int plane;
 
 	if ((buf->index >= VB2_MAX_FRAME) || (buf->index < 0)) {
@@ -930,17 +928,6 @@ static int mtk_imgsys_vidioc_qbuf(struct file *file, void *priv,
 											buf->index);
 		return -EINVAL;
 	}
-
-	//support dynamic change size&fmt for std mode flow
-	req = media_request_get_by_fd(&pipe->imgsys_dev->mdev, buf->request_fd);
-	if (IS_ERR(req)) {
-		dev_info(pipe->imgsys_dev->dev, "%s: invalid request_fd\n", __func__);
-		return PTR_ERR(req);
-	}
-
-	imgsys_req = mtk_imgsys_media_req_to_imgsys_req(req);
-	imgsys_req->tstate.time_qbuf = ktime_get_boottime_ns()/1000;
-	media_request_put(req);
 
 	dev_buf->fmt = node->vdev_fmt;
 	dev_buf->dma_port = node->desc->dma_port;
@@ -1498,6 +1485,8 @@ static int mtk_imgsys_video_device_v4l2_register(struct mtk_imgsys_pipe *pipe,
 			ret);
 		goto err_media_entity_cleanup;
 	}
+
+	strcpy(vbq->name, node->desc->name, sizeof(vbq->name));
 
 	snprintf(vdev->name, sizeof(vdev->name), "%s %s", pipe->desc->name,
 		 node->desc->name);

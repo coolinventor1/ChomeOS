@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eacea23_0f80e50d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1364246
+      },
+      "writtenOn": "2023-12-14T08:53:35Z",
+      "side": 1,
+      "message": "Hi vaiper@,\n\nThe patch has been merged into the maintainer tree, could you take another look at this cherry-pick? I\u0027ll cherry-pick this to other kernel branches after this one gets merged.\n\nThanks!",
+      "revId": "e74be1e74e29fa517c42ce62af1dd7a908f9e2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

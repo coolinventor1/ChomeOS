@@ -165,14 +165,40 @@ static int of_pci_iommu_init(struct pci_dev *pdev, u16 alias, void *data)
 	struct of_pci_iommu_alias_info *info = data;
 	u32 input_id = alias;
 
+<<<<<<< HEAD   (9f3979 UPSTREAM: ext4: prevent the normalized size from exceeding E)
 	return of_iommu_configure_dev_id(info->np, info->dev, &input_id);
+=======
+	err = of_map_id(info->np, alias, "iommu-map", "iommu-map-mask",
+			 &iommu_spec.np, iommu_spec.args);
+	if (err)
+		return err == -ENODEV ? NO_IOMMU : err;
+
+	err = of_iommu_xlate(info->dev, &iommu_spec);
+	of_node_put(iommu_spec.np);
+	return err;
+>>>>>>> BRANCH (16e6e1 Linux 5.4.264)
 }
 
 static int of_iommu_configure_device(struct device_node *master_np,
 				     struct device *dev, const u32 *id)
 {
+<<<<<<< HEAD   (9f3979 UPSTREAM: ext4: prevent the normalized size from exceeding E)
 	return (id) ? of_iommu_configure_dev_id(master_np, dev, id) :
 		      of_iommu_configure_dev(master_np, dev);
+=======
+	struct of_phandle_args iommu_spec = { .args_count = 1 };
+	int err;
+
+	err = of_map_id(master_np, mc_dev->icid, "iommu-map",
+			 "iommu-map-mask", &iommu_spec.np,
+			 iommu_spec.args);
+	if (err)
+		return err == -ENODEV ? NO_IOMMU : err;
+
+	err = of_iommu_xlate(&mc_dev->dev, &iommu_spec);
+	of_node_put(iommu_spec.np);
+	return err;
+>>>>>>> BRANCH (16e6e1 Linux 5.4.264)
 }
 
 const struct iommu_ops *of_iommu_configure(struct device *dev,

@@ -2946,6 +2946,7 @@ static void io_finish_async(struct io_ring_ctx *ctx)
 	}
 }
 
+<<<<<<< HEAD   (9f3979 UPSTREAM: ext4: prevent the normalized size from exceeding E)
 #if defined(CONFIG_UNIX)
 static void io_destruct_skb(struct sk_buff *skb)
 {
@@ -3039,6 +3040,8 @@ static int io_sqe_files_scm(struct io_ring_ctx *ctx)
 }
 #endif
 
+=======
+>>>>>>> BRANCH (16e6e1 Linux 5.4.264)
 static int io_sqe_files_register(struct io_ring_ctx *ctx, void __user *arg,
 				 unsigned nr_args)
 {
@@ -3092,11 +3095,7 @@ static int io_sqe_files_register(struct io_ring_ctx *ctx, void __user *arg,
 		return ret;
 	}
 
-	ret = io_sqe_files_scm(ctx);
-	if (ret)
-		io_sqe_files_unregister(ctx);
-
-	return ret;
+	return 0;
 }
 
 static int io_sq_offload_start(struct io_ring_ctx *ctx,

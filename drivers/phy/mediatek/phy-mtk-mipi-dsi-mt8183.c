@@ -145,10 +145,13 @@ static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 	mtk_phy_clear_bits(base + MIPITX_D2_SW_CTL_EN, DSI_SW_CTL_EN);
 	mtk_phy_clear_bits(base + MIPITX_D3_SW_CTL_EN, DSI_SW_CTL_EN);
 	mtk_phy_clear_bits(base + MIPITX_CK_SW_CTL_EN, DSI_SW_CTL_EN);
+	pr_notice("[shuijing]111 mipivoltage=0x%x %s \n", readl(base + MIPITX_VOLTAGE_SEL), __func__);
 
 	mtk_phy_update_field(base + MIPITX_VOLTAGE_SEL, RG_DSI_HSTX_LDO_REF_SEL,
 			     (mipi_tx->mipitx_drive - 3000) / 200);
-
+	mtk_phy_update_field(base + MIPITX_VOLTAGE_SEL, RG_DSI_HSTX_LDO_REF_SEL,
+			     0xa);
+	pr_notice("[shuijing] mipivoltage=0x%x %s \n", readl(base + MIPITX_VOLTAGE_SEL), __func__);
 	mtk_mipi_tx_config_calibration_data(mipi_tx);
 
 	mtk_phy_set_bits(base + MIPITX_CK_CKMODE_EN, DSI_CK_CKMODE_EN);

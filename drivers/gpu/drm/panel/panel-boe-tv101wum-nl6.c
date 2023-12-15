@@ -1371,6 +1371,7 @@ static const struct panel_init_cmd starry_himax83102_j02_init_cmd[] = {
 };
 
 static const struct panel_init_cmd boe_tv110wum_init_cmd[] = {
+	_INIT_DELAY_CMD(60),
 	_INIT_DCS_CMD(0xB9, 0x83, 0x10, 0x21, 0x55, 0x00),
 	_INIT_DCS_CMD(0xB1, 0x2C, 0xAF, 0xAF, 0x2B, 0xEB, 0x52, 0xE1, 0x4D, 0x36, 0x36, 0x36, 0x36, 0x1A, 0x8B, 0x11, 0x65, 0x00, 0x88, 0xFA, 0xFF, 0xFF, 0x8F, 0xFF, 0x08, 0x9A, 0x33),
 
@@ -1900,12 +1901,10 @@ static const struct panel_desc boe_tv110wum_desc = {
 	},
 	.lanes = 4,
 	.format = MIPI_DSI_FMT_RGB888,
-	.mode_flags = MIPI_DSI_MODE_LPM | MIPI_DSI_MODE_VIDEO
-			| MIPI_DSI_MODE_VIDEO_HSE
-			| MIPI_DSI_CLOCK_NON_CONTINUOUS
-			| MIPI_DSI_MODE_VIDEO_BURST,
+	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
+		      MIPI_DSI_MODE_LPM,
 	.init_cmds = boe_tv110wum_init_cmd,
-	.vdo_per_frame_lp_enable = 1,
+	.lp11_before_reset = true,
 };
 
 static int boe_panel_get_modes(struct drm_panel *panel,

@@ -1941,6 +1941,31 @@ static bool perf_event_validate_size(struct perf_event *event)
 				   group_leader->nr_siblings + 1) > 16*1024)
 		return false;
 
+<<<<<<< PATCH SET (20272a [CfM-R120] UPSTREAM: perf: Fix perf_event_validate_size() lo)
+<<<<<<< HEAD   (03a802 FROMLIST: usb: core: Fix crash w/ usb_choose_configuration())
+=======
+	if (__perf_event_read_size(group_leader->attr.read_format,
+				   group_leader->nr_siblings + 1) > 16*1024)
+		return false;
+
+	/*
+	 * When creating a new group leader, group_leader->ctx is initialized
+	 * after the size has been validated, but we cannot safely use
+	 * for_each_sibling_event() until group_leader->ctx is set. A new group
+	 * leader cannot have any siblings yet, so we can safely skip checking
+	 * the non-existent siblings.
+	 */
+	if (event == group_leader)
+		return true;
+
+	for_each_sibling_event(sibling, group_leader) {
+		if (__perf_event_read_size(sibling->attr.read_format,
+					   group_leader->nr_siblings + 1) > 16*1024)
+			return false;
+	}
+
+>>>>>>> CHANGE (0444ec UPSTREAM: perf: Fix perf_event_validate_size() lockdep splat)
+=======
 	if (__perf_event_read_size(group_leader->attr.read_format,
 				   group_leader->nr_siblings + 1) > 16*1024)
 		return false;
@@ -1951,6 +1976,7 @@ static bool perf_event_validate_size(struct perf_event *event)
 			return false;
 	}
 
+>>>>>>> BASE      (f1acb5 [CfM-R120] UPSTREAM: perf: Fix perf_event_validate_size())
 	return true;
 }
 

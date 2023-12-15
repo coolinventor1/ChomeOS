@@ -16,6 +16,24 @@
       "message": "Branches don\u0027t build in the CQ.",
       "revId": "a4b7406ea4c57aa870760161817491f059f4544c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf73a88e_c2a2489b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-12-15T00:32:05Z",
+      "side": 1,
+      "message": "+1, this is why we usually don\u0027t dry run release picks.",
+      "parentUuid": "88cd25f4_8a02a281",
+      "revId": "a4b7406ea4c57aa870760161817491f059f4544c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -881,7 +881,7 @@ static void himax_mcu_power_on_init(struct himax_ts_data *ts)
 			break;
 		}
 		I("wait FW reload %d times", retry);
-		g_core_fp.fp_read_FW_status(ts);
+		// g_core_fp.fp_read_FW_status(ts);
 		usleep_range(10000, 11000);
 	}
 }
@@ -1723,7 +1723,7 @@ static int himax_mcu_ic_excp_recovery
 	} else if (hx_zero_event == length) {
 		if (ts->excp_zero_event_count > 5) {
 			ts->excp_zero_event_count = 0;
-			I("EXCEPTION event checked - ALL Zero.");
+			D("EXCEPTION event checked - ALL Zero.");
 			ret_val = HX_EXCP_EVENT;
 		} else {
 			ts->excp_zero_event_count++;
@@ -2108,7 +2108,7 @@ static int himax_zf_part_info(const struct firmware *fw, struct himax_ts_data *t
 	memcpy(info[0].sram_addr, buf, 4);
 	info[0].write_size = le32_to_cpup((u32 *)&buf[4]);
 	info[0].fw_addr = le32_to_cpup((u32 *)&buf[8]);
-	I("[%d]SRAM addr=%08X, fw_addr=%08X, write_size=%d",
+	D("[%d]SRAM addr=%08X, fw_addr=%08X, write_size=%d",
 	  0, info[0].cfg_addr, info[0].fw_addr,
 	  info[0].write_size);
 
@@ -2123,7 +2123,7 @@ static int himax_zf_part_info(const struct firmware *fw, struct himax_ts_data *t
 		if (info[i].cfg_addr % 4 != 0)
 			info[i].cfg_addr -= (info[i].cfg_addr % 4);
 
-		I("[%d]SRAM addr=%08X, fw_addr=%08X, write_size=%d",
+		D("[%d]SRAM addr=%08X, fw_addr=%08X, write_size=%d",
 		  i, info[i].cfg_addr, info[i].fw_addr,
 		  info[i].write_size);
 
@@ -2177,7 +2177,7 @@ static int himax_zf_part_info(const struct firmware *fw, struct himax_ts_data *t
 	if (cfg_sz % 16 != 0)
 		cfg_sz = cfg_sz + 16 - (cfg_sz % 16);
 
-	I("cfg_sz = %d!, dsram_base = %X, dsram_max = %X",
+	D("cfg_sz = %d!, dsram_base = %X, dsram_max = %X",
 	  cfg_sz, dsram_base, dsram_max);
 	/* config size should be smaller than DSRAM size */
 	if (cfg_sz > ts->chip_max_dsram_size) {
@@ -2805,7 +2805,7 @@ static void himax_ic_fp_init(void)
 /* calculate time diff and return as milliseconds */
 static unsigned int time_diff(struct time_var *start, struct time_var *end)
 {
-	unsigned int diff = 0;
+	s32 diff = 0;
 
 	diff = (end->tv_sec - start->tv_sec) * 1000;
 	diff += (end->time_var_fine - start->time_var_fine) / time_var_fine_unit;
@@ -3437,16 +3437,16 @@ static int hx_hid_desc_fetch(struct himax_ts_data *ts)
 	if (!ts)
 		return -EINVAL;
 
-	I("desc_length:           %d", ts->hid_desc.desc_length);
-	I("bcd_version:           0x%x", ts->hid_desc.bcd_version);
-	I("report_desc_length:    %d", ts->hid_desc.report_desc_length);
-	I("max_input_length:      %d", ts->hid_desc.max_input_length);
-	I("max_output_length:     %d", ts->hid_desc.max_output_length);
-	I("max fragment length:   %d", ts->hid_desc.max_fragment_length);
-	I("vendor_id:             0x%x", ts->hid_desc.vendor_id);
-	I("product_id:            0x%x", ts->hid_desc.product_id);
-	I("version_id:            0x%x", ts->hid_desc.version_id);
-	I("flags:                 0x%x", ts->hid_desc.flags);
+	D("desc_length:           %d", ts->hid_desc.desc_length);
+	D("bcd_version:           0x%x", ts->hid_desc.bcd_version);
+	D("report_desc_length:    %d", ts->hid_desc.report_desc_length);
+	D("max_input_length:      %d", ts->hid_desc.max_input_length);
+	D("max_output_length:     %d", ts->hid_desc.max_output_length);
+	D("max fragment length:   %d", ts->hid_desc.max_fragment_length);
+	D("vendor_id:             0x%x", ts->hid_desc.vendor_id);
+	D("product_id:            0x%x", ts->hid_desc.product_id);
+	D("version_id:            0x%x", ts->hid_desc.version_id);
+	D("flags:                 0x%x", ts->hid_desc.flags);
 
 	return 0;
 }
@@ -3534,16 +3534,16 @@ static void himax_excp_hw_reset(struct himax_ts_data *ts)
 	I("START EXCEPTION Reset");
 	hx_hid_remove(ts);
 #if defined(HX_ZERO_FLASH)
-		result = g_core_fp.fp_0f_op_file_dirly(g_fw_boot_upgrade_name, ts);
-		if (result) {
-			E("update FW fail, code[%d]!!", result);
-		} else {
-			I("update FW success!!");
-			hx_hid_probe(ts);
-		}
-#else
-		g_core_fp.fp_excp_ic_reset(ts);
+	result = g_core_fp.fp_0f_op_file_dirly(g_fw_boot_upgrade_name, ts);
+	if (result) {
+		E("update FW fail, code[%d]!!", result);
+	} else {
+		I("update FW success!!");
 		hx_hid_probe(ts);
+	}
+#else
+	g_core_fp.fp_excp_ic_reset(ts);
+	hx_hid_probe(ts);
 #endif
 	I("END EXCEPTION Reset");
 }
@@ -3616,11 +3616,11 @@ static int himax_ts_event_check(struct himax_ts_data *ts,
 			hx_excp_event, hx_zero_event, length);
 
 		if (shaking_ret == HX_EXCP_EVENT) {
-			g_core_fp.fp_read_FW_status(ts);
+			// g_core_fp.fp_read_FW_status(ts);
 			himax_excp_hw_reset(ts);
 			ret_val = HX_EXCP_EVENT;
 		} else if (shaking_ret == HX_ZERO_EVENT_COUNT) {
-			g_core_fp.fp_read_FW_status(ts);
+			// g_core_fp.fp_read_FW_status(ts);
 			ret_val = HX_ZERO_EVENT_COUNT;
 		} else {
 			I("IC is running. Nothing to be done!");
@@ -3766,12 +3766,31 @@ void himax_ts_work(struct himax_ts_data *ts)
 {
 	int ts_status = HX_TS_NORMAL_END;
 	int ts_path = 0;
+	int lcm_rst_val = 0;
+	// int tp_rst_val = 0;
 
 	if (ts->notouch_frame > 0) {
 		ts->notouch_frame--;
 		return;
 	}
 
+	if (ts->lcm_rst_gpio) {
+		lcm_rst_val = gpio_get_value(ts->lcm_rst_gpio);
+		// tp_rst_val = gpio_get_value(ts->rst_gpio);
+		if (lcm_rst_val == 0) {
+			// if (tp_rst_val == 1) {
+			// 	I("lcm_rst_gpio is low and tp_rst is high, ignore interrupt flow, also set tp rst low!");
+			// 	gpio_set_value(ts->rst_gpio, 0);
+			// }
+			// msleep(10);
+			return;
+		}/* else {
+		// 	if (tp_rst_val == 0) {
+		// 		gpio_set_value(ts->rst_gpio, 1);
+		// 		I("lcm_rst_gpio is high and tp_rst is low, set tp rst high!");
+		// 	}
+		} */
+	}
 	himax_cable_detect_func(ts, false);
 
 #if defined(HX_HEATMAP_EN)
@@ -4199,6 +4218,8 @@ int himax_chip_suspend(struct himax_ts_data *ts)
 	atomic_set(&ts->suspend_mode, 1);
 
 	if (ts->pdata) {
+		if (ts->pdata->gpio_reset)
+			gpio_direction_output(ts->pdata->gpio_reset, 0);
 		if (ts->pdata->power_off_3v3) {
 			if (ts->pdata->vcca_supply)
 				ret = regulator_disable(ts->pdata->vcca_supply);
@@ -4234,6 +4255,8 @@ int himax_chip_resume(struct himax_ts_data *ts)
 			if (ts->pdata->vcca_supply)
 				ret = regulator_enable(ts->pdata->vcca_supply);
 		}
+		if (ts->pdata->gpio_reset)
+			gpio_direction_output(ts->pdata->gpio_reset, 1);
 	}
 
 	g_core_fp.fp_resume_proc(ts, ts->suspended);
@@ -4283,14 +4306,15 @@ int himax_resume(struct device *dev)
 		return -ECANCELED;
 #endif
 	}
-	ret = himax_chip_resume(ts);
-	if (ret < 0) {
-		E("resume failed!");
-		I("retry resume");
+
+	if (ts->pdata->ic_resume_delay) {
+		I("resume delay %d ms", ts->pdata->ic_resume_delay);
 		schedule_delayed_work(&ts->work_resume_delayed_work,
 				      msecs_to_jiffies(ts->pdata->ic_resume_delay));
-		// I("try int rescue");
-		// himax_int_enable(ts, 1);
+	} else {
+		ret = himax_chip_resume(ts);
+		if (ret < 0)
+			E("resume failed!");
 	}
 
 	return ret;
@@ -4299,12 +4323,29 @@ int himax_resume(struct device *dev)
 static void himax_resume_work_func(struct work_struct *work)
 {
 	struct himax_ts_data *ts = NULL;
+	int lcm_rst_val = 0;
+	// int count = 0;
+	// const int max_count = 10;
+	const int delay_ms = 50;
 
 	ts = container_of(work, struct himax_ts_data,
 			  work_resume_delayed_work.work);
 	if (!ts) {
 		E("ts is NULL");
 		return;
+	}
+	if (ts->lcm_rst_gpio) {
+		lcm_rst_val = gpio_get_value(ts->lcm_rst_gpio);
+		while (!lcm_rst_val) {
+			lcm_rst_val = gpio_get_value(ts->lcm_rst_gpio);
+			if (lcm_rst_val == 0) {
+				I("lcm_rst_gpio is low, delay and retry");
+				msleep(delay_ms);
+			} else {
+				I("lcm_rst_gpio is high, resume");
+				break;
+			}
+		}
 	}
 	himax_chip_resume(ts);
 }
@@ -4538,6 +4579,7 @@ static bool himax_platform_init(struct himax_ts_data *ts,
 	ts->pdata = pdata;
 	pdata->ts = ts;
 	ts->rst_gpio = pdata->gpio_reset;
+	ts->lcm_rst_gpio = pdata->gpio_lcm_reset;
 
 	if (himax_gpio_power_config(ts, pdata) < 0) {
 		E("gpio config fail, exit!");
@@ -4626,8 +4668,10 @@ int himax_parse_dt(struct device_node *dt, struct himax_platform_data *pdata)
 		return -EIO;
 	}
 
-	I(" DT:interrupt=%d, reset=%d",
-	  pdata->of_irq, pdata->gpio_reset);
+	pdata->gpio_lcm_reset = of_get_named_gpio(dt, "lcm-reset-gpios", 0);
+
+	I(" DT:interrupt=%d, reset=%d, lcm_reset=%d",
+	  pdata->of_irq, pdata->gpio_reset, pdata->gpio_lcm_reset);
 
 	counter = gpiod_count(pdata->ts->dev, "himax,id");
 	if (counter > 0) {
@@ -4785,6 +4829,7 @@ int himax_spi_drv_probe(struct spi_device *spi)
 #if !defined(__HIMAX_MOD__)
 	struct time_var current_time;
 #endif
+	int lcm_rst_val = 0;
 
 	ts = get_ts(&spi->dev);
 	if (!ts) {
@@ -4804,13 +4849,27 @@ int himax_spi_drv_probe(struct spi_device *spi)
 #if !defined(__HIMAX_MOD__)
 	if ((ts->deferred_start.tv_sec != 0 ||
 	     ts->deferred_start.tv_nsec != 0) && ts->ic_det_delay) {
+		if (ts->lcm_rst_gpio) {
+			lcm_rst_val = gpio_get_value(ts->lcm_rst_gpio);
+		}
+
 		time_func(&current_time);
-		if (time_diff(&ts->deferred_start, &current_time) <
+		if (lcm_rst_val == 1) {
+			I("lcm_rst_gpio is high, wait for 20ms and check again");
+			msleep(20);
+			lcm_rst_val = gpio_get_value(ts->lcm_rst_gpio);
+			if (lcm_rst_val == 1) {
+				I("lcm_rst_gpio is still high, now probe.");
+			} else {
+				I("lcm_rst_gpio is low, defer probe");
+				return -EPROBE_DEFER;
+			}
+		} else if (time_diff(&ts->deferred_start, &current_time) <
 			ts->ic_det_delay) {
 			D("delay time not reach, defer probe");
 			return -EPROBE_DEFER;
 		}
-		I("delay time reach, probe again!");
+		I("delay time reach or lcm_rst high, probe again!");
 	}
 #endif
 	D("Enter");
@@ -4854,6 +4913,8 @@ int himax_spi_drv_probe(struct spi_device *spi)
 			I("delay %d ms for IC detect",
 			  pdata.ic_det_delay);
 			ts->ic_det_delay = pdata.ic_det_delay;
+			ts->rst_gpio = pdata.gpio_reset;
+			ts->lcm_rst_gpio = pdata.gpio_lcm_reset;
 			time_func(&ts->deferred_start);
 			return -EPROBE_DEFER;
 		}

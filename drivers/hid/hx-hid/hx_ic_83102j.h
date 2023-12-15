@@ -29,7 +29,7 @@
 #include "hx_inspect.h"
 #endif
 
-#define HIMAX_DRIVER_VER "1.0.0"
+#define HIMAX_DRIVER_VER "1.1.4"
 
 #define HIMAX_BUS_RETRY_TIMES 3
 #define BUS_RW_MAX_LEN 0x20006
@@ -278,7 +278,7 @@ static const char default_fw_name[] = BOOT_UPGRADE_FWNAME;
 	#define time_var timespec64
 	#define time_var_fine tv_nsec
 	#define time_var_fine_unit (1000 * 1000)
-	#define time_func ktime_get_real_ts64
+	#define time_func ktime_get_ts64
 	#define owner_line
 
 	#define HX_TP_BIN_CHECKSUM_CRC		3
@@ -686,6 +686,7 @@ struct himax_platform_data {
 	int gpio_irq;
 	int of_irq;
 	int gpio_reset;
+	int gpio_lcm_reset;
 	int ic_det_delay;
 	int ic_resume_delay;
 	int panel_id;
@@ -788,6 +789,7 @@ struct himax_ts_data {
 	u32 debug_log_level;
 
 	s32 rst_gpio;
+	s32 lcm_rst_gpio;
 	s32 use_irq;
 	s32 (*power)(s32 on);
 

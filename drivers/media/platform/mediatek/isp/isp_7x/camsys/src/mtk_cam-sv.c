@@ -2382,9 +2382,9 @@ static int mtk_camsv_of_probe(struct platform_device *pdev,
 
 	disable_irq(sv->irq);
 
-	n_clks = clk_bulk_get_all(dev, &sv->clk_b);
+	n_clks = devm_clk_bulk_get_all(dev, &sv->clk_b);
 	if (n_clks < 0) {
-		dev_dbg(dev, "failed to clk_bulk_get_all=%d\n", n_clks);
+		dev_dbg(dev, "failed to devm_clk_bulk_get_all=%d\n", n_clks);
 		return n_clks;
 	}
 
@@ -2476,7 +2476,6 @@ static int mtk_camsv_probe(struct platform_device *pdev)
 static int mtk_camsv_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
-	struct mtk_camsv_device *camsv_dev = dev_get_drvdata(dev);
 
 	dev_info(dev, "camsys | start %s\n", __func__);
 
@@ -2485,8 +2484,6 @@ static int mtk_camsv_remove(struct platform_device *pdev)
 	pm_runtime_disable(dev);
 
 	component_del(dev, &mtk_camsv_component_ops);
-
-	clk_bulk_put_all(camsv_dev->num_clks, camsv_dev->clk_b);
 
 	return 0;
 }

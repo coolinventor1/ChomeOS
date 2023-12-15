@@ -1938,16 +1938,6 @@ int mtk_cam_seninf_get_pixelrate(struct v4l2_subdev *sd, s64 *p_pixel_rate)
 	return 0;
 }
 
-#define SOF_TIMEOUT_RATIO 110
-int mtk_cam_seninf_check_timeout(struct v4l2_subdev *sd, u64 time_after_sof)
-{
-	struct seninf_ctx *ctx = sd_to_ctx(sd);
-	int ret = -EINVAL;
-
-	dev_info(ctx->dev, "no timeout recheck for subdev %s\n", sd->name);
-	return ret;
-}
-
 int mtk_cam_seninf_dump(struct v4l2_subdev *sd)
 {
 	int ret = 0;

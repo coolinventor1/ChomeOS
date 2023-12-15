@@ -411,10 +411,10 @@ struct mtk_cam_ctx {
 	spinlock_t streaming_lock;
 	spinlock_t first_cq_lock;
 
+	/* watchdog */
 	atomic_t watchdog_timeout_cnt;
 	atomic_t watchdog_cnt;
-	atomic_t watchdog_dumped;
-	atomic_t watchdog_dump_cnt;
+	atomic_t watchdog_busy;
 	struct timer_list watchdog_timer;
 	struct work_struct watchdog_work;
 

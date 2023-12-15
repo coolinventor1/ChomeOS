@@ -2724,9 +2724,9 @@ static int mtk_raw_of_probe(struct platform_device *pdev,
 
 	disable_irq(raw->irq);
 
-	n_clks = clk_bulk_get_all(dev, &raw->clk_b);
+	n_clks = devm_clk_bulk_get_all(dev, &raw->clk_b);
 	if (n_clks < 0) {
-		dev_dbg(dev, "failed to clk_bulk_get_all=%d\n", n_clks);
+		dev_dbg(dev, "failed to devm_clk_bulk_get_all=%d\n", n_clks);
 		return n_clks;
 	}
 
@@ -5784,8 +5784,6 @@ static int mtk_raw_remove(struct platform_device *pdev)
 	pm_runtime_disable(dev);
 	component_del(dev, &mtk_raw_component_ops);
 
-	clk_bulk_put_all(raw_dev->num_clks, raw_dev->clk_b);
-
 	return 0;
 }
 
@@ -6022,9 +6020,9 @@ static int mtk_yuv_of_probe(struct platform_device *pdev,
 	}
 	dev_dbg(dev, "registered irq=%d\n", irq);
 
-	n_clks = clk_bulk_get_all(dev, &drvdata->clk_b);
+	n_clks = devm_clk_bulk_get_all(dev, &drvdata->clk_b);
 	if (n_clks < 0) {
-		dev_dbg(dev, "failed to clk_bulk_get_all=%d\n", n_clks);
+		dev_dbg(dev, "failed to devm_clk_bulk_get_all=%d\n", n_clks);
 		return n_clks;
 	}
 
@@ -6080,8 +6078,6 @@ static int mtk_yuv_remove(struct platform_device *pdev)
 
 	pm_runtime_disable(dev);
 	component_del(dev, &mtk_yuv_component_ops);
-
-	clk_bulk_put_all(yuv_dev->num_clks, yuv_dev->clk_b);
 
 	return 0;
 }

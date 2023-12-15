@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c2eff4_e759324b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-12-15T02:31:05Z",
+      "side": 1,
+      "message": "Not need to be reverted in ToT",
+      "revId": "be14f4c6ad54cd9033d4b1cd49c4ef0c1a45be0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

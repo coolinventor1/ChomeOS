@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "352aa356_8de0dad2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 160
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-12-15T10:54:55Z",
+      "side": 1,
+      "message": "- add CL:5125352\n- squash CL:5125351 into CL:5029075\n\nto fix Ciri touchscreen related issues",
+      "revId": "6310a2568cf88ba42a5605eb8abc686d52184c00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

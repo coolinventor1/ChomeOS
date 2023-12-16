@@ -16,6 +16,24 @@
       "message": "LGTM. \n\nKiran, dont\u0027t CR+1 your own CL this can actually cause Gerrit to reject your submission. As an code owner, mark verified once you have tested your change.",
       "revId": "3f66b950c40fd9aac42a87f7dec3f62525e6bcae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4369680_1692d4d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426296
+      },
+      "writtenOn": "2023-12-16T01:48:36Z",
+      "side": 1,
+      "message": "Noted Michael. Thanks.",
+      "parentUuid": "0609a205_d2dd443b",
+      "revId": "3f66b950c40fd9aac42a87f7dec3f62525e6bcae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac97ab65_04d27d14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 162
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-12-18T03:30:03Z",
+      "side": 1,
+      "message": "Restore to ToT#160.\n\n#161 is misconfigured, please ignore.",
+      "revId": "87222665c8f974e4ff9dca408cedf6b540a9e770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

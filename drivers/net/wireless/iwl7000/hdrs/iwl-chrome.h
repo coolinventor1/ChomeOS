@@ -206,8 +206,11 @@ static const struct attribute_group _name##_group = {		\
 static inline void init_##_name##_attrs(void) {}		\
 __ATTRIBUTE_GROUPS(_name)
 
-/* avoid conflicts with other headers */
-#if LINUX_VERSION_IS_LESS(6,1,0)
+/*
+ * needed unless commit dcf8e5633e2e ("tracing: Define the is_signed_type()
+ * macro once") has been picked.
+ */
+#if LINUX_VERSION_IS_LESS(5,10,0)
 #ifdef is_signed_type
 #undef is_signed_type
 #endif

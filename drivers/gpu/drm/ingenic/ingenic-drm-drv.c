@@ -337,14 +337,22 @@ static void ingenic_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 	struct drm_pending_vblank_event *event = crtc_state->event;
 
 	if (drm_atomic_crtc_needs_modeset(crtc_state)) {
+<<<<<<< HEAD   (ed806a UPSTREAM: perf: Fix perf_event_validate_size() lockdep splat)
 		ingenic_drm_crtc_update_timings(priv, &crtc_state->adjusted_mode);
+=======
+		ingenic_drm_crtc_update_timings(priv, &crtc_state->mode);
+>>>>>>> BRANCH (17eb26 Linux 5.10.205-rc1)
 		priv->update_clk_rate = true;
 	}
 
 	if (priv->update_clk_rate) {
 		mutex_lock(&priv->clk_mutex);
 		clk_set_rate(priv->pix_clk,
+<<<<<<< HEAD   (ed806a UPSTREAM: perf: Fix perf_event_validate_size() lockdep splat)
 			     crtc_state->adjusted_mode.crtc_clock * 1000);
+=======
+			     crtc_state->adjusted_mode.clock * 1000);
+>>>>>>> BRANCH (17eb26 Linux 5.10.205-rc1)
 		priv->update_clk_rate = false;
 		mutex_unlock(&priv->clk_mutex);
 	}

@@ -342,12 +342,15 @@ static int atmel_hlcdc_crtc_atomic_check(struct drm_crtc *c,
 
 static void atmel_hlcdc_crtc_atomic_begin(struct drm_crtc *c,
 					  struct drm_atomic_state *state)
+<<<<<<< HEAD   (ed806a UPSTREAM: perf: Fix perf_event_validate_size() lockdep splat)
 {
 	drm_crtc_vblank_on(c);
 }
 
 static void atmel_hlcdc_crtc_atomic_flush(struct drm_crtc *c,
 					  struct drm_atomic_state *state)
+=======
+>>>>>>> BRANCH (17eb26 Linux 5.10.205-rc1)
 {
 	struct atmel_hlcdc_crtc *crtc = drm_crtc_to_atmel_hlcdc_crtc(c);
 	unsigned long flags;
@@ -362,7 +365,16 @@ static void atmel_hlcdc_crtc_atomic_flush(struct drm_crtc *c,
 		crtc->event = c->state->event;
 		c->state->event = NULL;
 	}
+<<<<<<< HEAD   (ed806a UPSTREAM: perf: Fix perf_event_validate_size() lockdep splat)
 	spin_unlock_irqrestore(&c->dev->event_lock, flags);
+=======
+}
+
+static void atmel_hlcdc_crtc_atomic_flush(struct drm_crtc *crtc,
+					  struct drm_atomic_state *state)
+{
+	/* TODO: write common plane control register if available */
+>>>>>>> BRANCH (17eb26 Linux 5.10.205-rc1)
 }
 
 static const struct drm_crtc_helper_funcs lcdc_crtc_helper_funcs = {

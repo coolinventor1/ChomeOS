@@ -34,6 +34,24 @@
       "parentUuid": "3a8f1aad_ae0b8bed",
       "revId": "bb27fde0cd86c5b3cc41ec760c8e1ae9027c8f68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5d393e_375df66c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-12-19T19:58:13Z",
+      "side": 1,
+      "message": "6.6 shouldn\u0027t need the USB4v2 patches, since 6.6 was branched only a month or so ago.",
+      "parentUuid": "029be854_acb5e805",
+      "revId": "bb27fde0cd86c5b3cc41ec760c8e1ae9027c8f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

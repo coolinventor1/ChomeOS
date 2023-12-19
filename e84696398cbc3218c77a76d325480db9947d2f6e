@@ -22,6 +22,30 @@
       },
       "revId": "e84696398cbc3218c77a76d325480db9947d2f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6396884_7f6bb2c9",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/cfg/ax210.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2023-12-19T18:47:30Z",
+      "side": 1,
+      "message": "done in a follow up patch.",
+      "parentUuid": "52a8197e_49c9ea93",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "e84696398cbc3218c77a76d325480db9947d2f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

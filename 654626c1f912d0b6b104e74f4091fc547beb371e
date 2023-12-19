@@ -16,6 +16,24 @@
       "message": "LGTM.\n\nAre you also going to cherry-pick the tracing change to chromeos-5.15? I see the chromeos-5.10 cherry-pick of this one.\n\nThe reason I\u0027m asking is that we\u0027ll probably need to adjust the ifdef instead of just removing it entirely, since we ship the same code to all versions.",
       "revId": "654626c1f912d0b6b104e74f4091fc547beb371e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd6d460_7e24eeaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502653
+      },
+      "writtenOn": "2023-12-19T08:26:54Z",
+      "side": 1,
+      "message": "sorry, this _is_ 5.15 .. stupid me",
+      "parentUuid": "5e494f2d_d4c93d1e",
+      "revId": "654626c1f912d0b6b104e74f4091fc547beb371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

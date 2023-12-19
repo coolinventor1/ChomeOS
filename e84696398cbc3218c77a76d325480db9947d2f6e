@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a8197e_49c9ea93",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/cfg/ax210.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-12-19T17:50:40Z",
+      "side": 1,
+      "message": "since we have iwlwifi-so added but the version is 87 this causes API version mismatch, so I think we need to change this to 83 to match the linux-firmware or remove iwlwifi-so temporarily from the build.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "e84696398cbc3218c77a76d325480db9947d2f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

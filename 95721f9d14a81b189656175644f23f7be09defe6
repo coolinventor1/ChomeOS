@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c11fa0_03eefd3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-12-19T17:45:13Z",
+      "side": 1,
+      "message": "Looks good to me, but I\u0027d love to get Brian\u0027s opinion here about the symlink. From testing it doesn\u0027t seem to mess up `chromeos/scripts/kernelconfig` but it feels fragile. Do we really need the symlinks? If so, maybe teach the `chromeos/scripts/kernelconfig` script to ignore the alias? Then it would only be there for `chromeos/scripts/prepareconfig`.",
+      "revId": "95721f9d14a81b189656175644f23f7be09defe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

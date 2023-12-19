@@ -16,6 +16,24 @@
       "message": "Should this be cherry-picked to all other kernels v4.14, v4.19, 5.4 and 6.1?",
       "revId": "35f50931fa273bc358e5a6db2c2c30e8fc17bf5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe1b341_957f552c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-12-19T19:06:14Z",
+      "side": 1,
+      "message": "Only if we\u0027re also going to pick the next patch in this batch, AKA `tracing: Define the is_signed_type() macro once`. I don\u0027t think it would be hard to pick that to our older kernels too if you want. I wasn\u0027t really going to go back past 5.10 with my whole series but just that one patch seems like it would be easy. FWIW 4.14 isn\u0027t used by anything anymore and (IIUC) 4.19 is almost unused too.\n\nIt sounded as if Johannes was going to handle handle figuring out the right thing to do for the next drop, right, so we could just land this as is if we want.\n\nNOTE: in general there is no urgency. We went with another solution for the original patch I wanted to pick so getting this series in will just help us in the future.",
+      "parentUuid": "c3cd1615_e74e6d95",
+      "revId": "35f50931fa273bc358e5a6db2c2c30e8fc17bf5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

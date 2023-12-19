@@ -70,6 +70,24 @@
       "parentUuid": "bd91e882_15ab3369",
       "revId": "654626c1f912d0b6b104e74f4091fc547beb371e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6106b7_927a07bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-12-19T17:24:42Z",
+      "side": 1,
+      "message": "Ah, sounds good then. It also wouldn\u0027t be very hard to pick the tracing patch back to older kernels.",
+      "parentUuid": "b272b396_c42a89ba",
+      "revId": "654626c1f912d0b6b104e74f4091fc547beb371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

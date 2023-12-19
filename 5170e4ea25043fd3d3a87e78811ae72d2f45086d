@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb487bf_13c498d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-12-19T08:44:24Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8761304615555267761) is being automatically retried for the following reasons:\n- Some tests are now retryable:dedede-cq.hw.bvt-tast-cq-hw, jacuzzi-cq.hw.cq-medium, nissa-cq.hw.bvt-tast-cq, zork-cq.hw.crostini-slow-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "5170e4ea25043fd3d3a87e78811ae72d2f45086d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

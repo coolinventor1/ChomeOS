@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8cc0734_9bb4adf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530042
+      },
+      "writtenOn": "2023-12-19T16:07:20Z",
+      "side": 1,
+      "message": "Turns out it doesn\u0027t compile on 6.1, since it depends on the patch CL:5136015 which was backported cherry-picked to all other kernels but not to 6.1 (CL:4502206 was abandoned for some reason).\n\nTrying again with CL:5136015 applied.",
+      "revId": "973627b6c30850f0a8295a3aaa247d96e4340c8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

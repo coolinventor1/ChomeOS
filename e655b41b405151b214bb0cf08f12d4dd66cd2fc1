@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840cdeef_a55fb582",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-12-19T08:47:30Z",
+      "side": 1,
+      "message": "Should be abandoned after CL:4941514 lands",
+      "revId": "e655b41b405151b214bb0cf08f12d4dd66cd2fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0404fe55_dd7c3f92",
+        "filename": "include/dt-bindings/memory/mediatek,mt8188-memory-port.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-12-19T02:39:41Z",
+      "side": 1,
+      "message": "Fix comment.\nAnd the software defined ID cannot repeat to other ID, so it cannot start from 0.",
+      "parentUuid": "65628649_53a0df47",
+      "revId": "42a7733ed16a3065e52db5adf01e5b0788c7c378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08436f1e_3b40868a",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-16T10:09:52Z",
       "side": 1,
       "message": "Please also include a suggested mapping.",
+      "revId": "42a7733ed16a3065e52db5adf01e5b0788c7c378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c1daa1_d0897742",
+        "filename": "include/dt-bindings/memory/mediatek,mt8188-memory-port.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-12-19T02:39:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08436f1e_3b40868a",
       "revId": "42a7733ed16a3065e52db5adf01e5b0788c7c378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

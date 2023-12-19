@@ -34,6 +34,24 @@
       "parentUuid": "5e494f2d_d4c93d1e",
       "revId": "654626c1f912d0b6b104e74f4091fc547beb371e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd91e882_15ab3369",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-12-19T17:15:59Z",
+      "side": 1,
+      "message": "Ah, sure. I can adjust the #ifdef.",
+      "parentUuid": "1dd6d460_7e24eeaf",
+      "revId": "654626c1f912d0b6b104e74f4091fc547beb371e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

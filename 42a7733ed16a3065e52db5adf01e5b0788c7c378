@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd634fc_9cfa64ad",
+        "filename": "include/dt-bindings/memory/mediatek,mt8188-memory-port.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-12-20T07:10:04Z",
+      "side": 1,
+      "message": "Yes, you are right. We have adjusted them to 0 and 1. Thank you very much! 😊",
+      "parentUuid": "7b98ad74_4d3fff66",
+      "revId": "42a7733ed16a3065e52db5adf01e5b0788c7c378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08436f1e_3b40868a",

@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t `mtk_iommu_isr()` also be updated?\n\nOtherwise it won\u0027t decode the larb and port IDs for the error message.",
       "revId": "16d0d8c826622cd01345e2f56bec1060424eb84e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0837da69_dd529c8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2023-12-20T07:23:58Z",
+      "side": 1,
+      "message": "APU does not have larb. Here the APU larb is just a virtual larb.\nBecause APU does not have a real larb, we cannot decode the information but only print the reg value.",
+      "parentUuid": "b0ae1655_84d7ef2d",
+      "revId": "16d0d8c826622cd01345e2f56bec1060424eb84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

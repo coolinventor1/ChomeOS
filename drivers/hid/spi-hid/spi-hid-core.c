@@ -831,6 +831,10 @@ static void spi_hid_refresh_device_work(struct work_struct *work)
 			dev_err(dev, "%s: Failed to create hid device.", __func__);
 			goto out;
 		}
+
+		mutex_lock(&shid->hid_lock);
+		spi_hid_suspend(shid);
+		mutex_unlock(&shid->hid_lock);
 	}
 
 	mutex_lock(&shid->hid_lock);

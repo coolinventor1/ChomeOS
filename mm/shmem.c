@@ -1028,10 +1028,19 @@ whole_folios:
 					truncate_inode_folio(mapping, folio);
 				} else if (truncate_inode_partial_folio(folio, lstart, lend)) {
 					/*
+<<<<<<< HEAD   (d07f4b UPSTREAM: ASoC: da7219: Improve system suspend and resume ha)
 					 * If we split a page, reset the loop so that we
 					 * pick up the new sub pages. Otherwise the THP
 					 * was entirely dropped or the target range was
 					 * zeroed, so just continue the loop as is.
+=======
+					 * If we split a page, reset the loop so
+					 * that we pick up the new sub pages.
+					 * Otherwise the THP was entirely
+					 * dropped or the target range was
+					 * zeroed, so just continue the loop as
+					 * is.
+>>>>>>> BRANCH (3f5df8 Revert "ext4: fix warning in ext4_dio_write_end_io()")
 					 */
 					if (!folio_test_large(folio)) {
 						folio_unlock(folio);

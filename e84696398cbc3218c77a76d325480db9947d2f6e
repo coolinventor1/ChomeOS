@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77947a68_b45fa77e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-12-20T01:07:24Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8761323760015596769) is being automatically retried for the following reasons:\n- Some child builders are now retryable:brask-cq, brya-arc-t-cq, brya-cq, amd64-generic-kernel-v6_6-buildtest-cq, brya-kernelnext-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "e84696398cbc3218c77a76d325480db9947d2f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52a8197e_49c9ea93",

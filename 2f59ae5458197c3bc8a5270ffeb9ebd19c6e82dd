@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1c2c7b_17501268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-12-20T03:18:23Z",
+      "side": 1,
+      "message": "I possibly overlooked the patch when handling b/291031819.",
+      "revId": "2f59ae5458197c3bc8a5270ffeb9ebd19c6e82dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

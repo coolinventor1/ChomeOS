@@ -416,7 +416,9 @@ static int mt7921_pci_suspend(struct pci_dev *pdev, pm_message_t state)
 	if (err < 0)
 		goto restore_suspend;
 
+	mt7921_mutex_acquire(dev);
 	err = mt76_connac_mcu_set_hif_suspend(mdev, true);
+	mt7921_mutex_release(dev);
 	if (err)
 		goto restore_suspend;
 

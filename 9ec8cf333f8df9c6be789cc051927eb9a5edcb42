@@ -16,6 +16,23 @@
       "message": "Merage approved https://partnerissuetracker.corp.google.com/issues/305310885#comment13",
       "revId": "9ec8cf333f8df9c6be789cc051927eb9a5edcb42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec75f1b_3595d3bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-12-21T01:25:47Z",
+      "side": 1,
+      "message": "Hi,Knox: \n Please help CQ+2, thanks.",
+      "revId": "9ec8cf333f8df9c6be789cc051927eb9a5edcb42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

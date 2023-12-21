@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13399d9e_3a037a31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 164
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-12-21T06:28:47Z",
+      "side": 1,
+      "message": "Add CL:5131873, change spmi clksrc from 39M to 26M",
+      "revId": "55e7cb5795ea9c1306d60b46dc82ff00669737d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

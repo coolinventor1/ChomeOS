@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "881ea46e_1a7a9c59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2023-12-21T22:22:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6570530e_2330179e",
+      "revId": "9855bf15a82d9e7a087f42b1de6d8561bdd987ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9a4ce6a_093c598b",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "We are using `IRQF_ONESHOT` in our irq flags which means that the irq is disabled till the thread returns. This sort of explains the kernel panic. \n\nWe can keep this solution but in reviewing the HID-SPI spec, especially the section titled \"Interrupt Timing\" - it says that the earliest reassertion time should be after the read-approval of the body section. My suggestion, would be to only move the reading of the body (header + body) into the work queue.\n\nAn alternative would be to move the reading of just the report body into the work queue.",
       "parentUuid": "1c21a9e0_84c10d6d",
+      "revId": "9855bf15a82d9e7a087f42b1de6d8561bdd987ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff6ba8d_f6acdb2a",
+        "filename": "drivers/hid/spi-hid/spi-hid-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2023-12-21T22:22:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa307225_5834f757",
       "revId": "9855bf15a82d9e7a087f42b1de6d8561bdd987ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

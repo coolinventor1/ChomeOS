@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9eb22b9_6ae4aba0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-12-21T11:59:07Z",
+      "side": 0,
+      "message": "This was from a FROMLIST: patch. The stable version has a newer version of the same patch which only locks a single line. keep the stable version.",
+      "revId": "3e08a4534659101aa49bb70e380b92df5aa62166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

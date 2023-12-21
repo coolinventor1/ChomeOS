@@ -1080,6 +1080,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1a84815_0a8d78b3",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-21T01:06:23Z",
+      "side": 1,
+      "message": "Sorry, that was not what I intended. I meant to suggest the following\n- create a new function that contains these (let\u0027s say `mtk_aie_debugfs_init` for now. Please feel free to choose the name that suites your taste)\n- put `ifdef CONFIG_DEBUG_FS` around `mtk_aie_debugfs_init` and also create an empty function for !debugfs\n- call `mtk_aie_debugfs_init` without `ifdef CONFIG_DEBUG_FS` in the appropriate place\n\nSo my suggested structure would look like\n```\n#ifdef CONFIG_DEBUG_FS\nstatic int mtk_aie_debugfs_init(void)\n{\n   /* do something useful here */\n}\n#else\nstatic int mtk_aie_debugfs_init(void)\n{\n    return 0;\n}\n#endif\n```\n\nMost of the times, it looks easier to read if there is no ifdefs in the caller side.\n\nPlease feel free to ask questions about my comments.",
+      "parentUuid": "5b78ff7b_afadbf1c",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf7e4c66_57e1a8b3",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 8

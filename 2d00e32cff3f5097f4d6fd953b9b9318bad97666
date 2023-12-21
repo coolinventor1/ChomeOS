@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa4b357_42c17884",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1430007
+      },
+      "writtenOn": "2023-12-21T16:16:55Z",
+      "side": 1,
+      "message": "These changes are only made for all devices on kernel 5.10, as that is what my current DUT (guybrush) uses, but if there are no objections to this change I would feel alright extending this to all kernel versions run on ChromeOS.",
+      "revId": "2d00e32cff3f5097f4d6fd953b9b9318bad97666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

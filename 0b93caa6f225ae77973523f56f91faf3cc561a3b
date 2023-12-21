@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "062b1976_67b60fbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 165
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-12-21T08:08:33Z",
+      "side": 1,
+      "message": "rebase ToT onto 17b4595644 FROMGIT: drm/panel-edp: Add some panels with conservative timings",
+      "revId": "0b93caa6f225ae77973523f56f91faf3cc561a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

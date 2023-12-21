@@ -1098,6 +1098,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9575e618_8912cd3c",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-12-21T01:39:24Z",
+      "side": 1,
+      "message": "how about also using define in caller ?\nI mean\n#ifdef CONFIG_DEBUG_FS\nstatic int mtk_aie_debugfs_init(void)\n{\n   /* do something useful here */\n}\n#endif\n\nprobe()\n{\n....\n#ifdef CONFIG_DEBUG_FS\nret \u003d mtk_aie_debugfs_init();\n...\n#endif\n...\n}",
+      "parentUuid": "a1a84815_0a8d78b3",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf7e4c66_57e1a8b3",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 8

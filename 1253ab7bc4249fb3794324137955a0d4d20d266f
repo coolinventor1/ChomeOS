@@ -1116,6 +1116,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05d2c43a_8cc9f674",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-21T02:11:21Z",
+      "side": 1,
+      "message": "Hmm, if you care about upstreaming this (and we should, right?), I think we should follow what\u0027s in \"21) Conditional Compilation\" of Documentation/process/coding-style.rst.\n\nhttps://www.kernel.org/doc/Documentation/process/coding-style.rst\n\nSo, if I understand correctly, the caller should not have a ifdef.",
+      "parentUuid": "9575e618_8912cd3c",
+      "revId": "1253ab7bc4249fb3794324137955a0d4d20d266f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf7e4c66_57e1a8b3",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 8

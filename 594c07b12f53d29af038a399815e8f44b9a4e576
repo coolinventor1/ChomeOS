@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed28bd5d_febc95e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2023-12-22T21:54:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a3457ae0_a61bf233",
+      "revId": "594c07b12f53d29af038a399815e8f44b9a4e576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d144104b_44137e89",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-12-22T20:53:43Z",
       "side": 1,
       "message": "Please add above your signed-off-by line:\n[Resolve minimal conflicts to avoid applying intrusive 882cdb06b668 (\"x86/cpu: Fix Gracemont uarch\")]",
+      "revId": "594c07b12f53d29af038a399815e8f44b9a4e576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2010e662_605acbed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2023-12-22T21:54:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d144104b_44137e89",
       "revId": "594c07b12f53d29af038a399815e8f44b9a4e576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -16,6 +16,23 @@
       "message": "The template pattern, which makes a copy of `snd_soc_dai_driver` and populates its fields on probe, was borrowed from `sti_uniperif` and `fsl_sai` drivers. This way I can force unique name on each SoC DAI - codec DAI pair.",
       "revId": "0856e27cf587c69f39e1297c4adbd11a8662f094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a6f7f7_bd6e10ee",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_chameleonv3.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1501133
+      },
+      "writtenOn": "2023-12-22T19:12:52Z",
+      "side": 1,
+      "message": "For the framebuffers nodes, @panikiel used numbers 1-4 instead of 0-3 here. It may be worth to decide on one version and use it everywhere. (I prefer 0-3 btw)",
+      "revId": "0856e27cf587c69f39e1297c4adbd11a8662f094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

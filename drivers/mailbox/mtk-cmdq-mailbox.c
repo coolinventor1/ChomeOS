@@ -93,6 +93,7 @@ struct cmdq {
 	struct cmdq_thread	*thread;
 	struct clk_bulk_data	clocks[CMDQ_GCE_NUM_MAX];
 	bool			suspended;
+	u8 shift_pa;
 	struct workqueue_struct	*timeout_wq;
 	spinlock_t		event_lock;
 	struct cmdq_backup_event_list	*cmdq_backup_event_list;
@@ -333,6 +334,7 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 
 	if (list_empty(&thread->task_busy_list))
 		cmdq_thread_disable(cmdq, thread);
+
 	if (!task) {
 		cmdq_thread_disable(cmdq, thread);
 		pr_debug("empty task thread:%u", thread->idx);

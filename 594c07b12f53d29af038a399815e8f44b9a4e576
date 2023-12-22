@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3457ae0_a61bf233",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1413497
+      },
+      "writtenOn": "2023-12-22T20:53:43Z",
+      "side": 1,
+      "message": "Please do the following change: s/FROMLIST: BACKPORT:/FROMGIT:/",
+      "revId": "594c07b12f53d29af038a399815e8f44b9a4e576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d144104b_44137e89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1413497
+      },
+      "writtenOn": "2023-12-22T20:53:43Z",
+      "side": 1,
+      "message": "Please add above your signed-off-by line:\n[Resolve minimal conflicts to avoid applying intrusive 882cdb06b668 (\"x86/cpu: Fix Gracemont uarch\")]",
+      "revId": "594c07b12f53d29af038a399815e8f44b9a4e576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

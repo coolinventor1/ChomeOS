@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a29f45_9ae44c8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511343
+      },
+      "writtenOn": "2023-12-22T18:46:50Z",
+      "side": 1,
+      "message": "The template pattern, which makes a copy of `snd_soc_dai_driver` and populates its fields on probe, was borrowed from `sti_uniperif` and `fsl_sai` drivers. This way I can force unique name on each SoC DAI - codec DAI pair.",
+      "revId": "0856e27cf587c69f39e1297c4adbd11a8662f094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

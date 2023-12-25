@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a83577_1ee521a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 167
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-12-25T07:04:36Z",
+      "side": 1,
+      "message": "|#148: Drop those two as they were picked back to camsys ToT.\nAdd these two CLs back. These CLs will be removed from camsys ToT.",
+      "revId": "c429ee50a012055d97fb753f94164f503a4b5210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8a908a4_1d6b71a4",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_header_desc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-25T07:07:50Z",
+      "side": 1,
+      "message": "Do we still need fd?",
+      "range": {
+        "startLine": 45,
+        "startChar": 3,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "97357e0f97d83b06b1f6e225782998cff9d15333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fd56cc3_5a13c3c8",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/mtk-hcp/mtk-hcp.h",
         "patchSetId": 7

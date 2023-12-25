@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5787c84_b7f727e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 166
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-12-25T05:30:45Z",
+      "side": 1,
+      "message": "Remove CL:5138716 to prevent suspend issue",
+      "revId": "dfedb90ed95717866a8fa522f5bc28c11644f82b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

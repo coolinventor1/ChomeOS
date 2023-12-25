@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd56cc3_5a13c3c8",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/mtk-hcp/mtk-hcp.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-12-25T05:07:19Z",
+      "side": 1,
+      "message": "Why do we still need this hcp driver after SCP is enabled? I though hcp is to interact with the userspace daemon?",
+      "range": {
+        "startLine": 300,
+        "startChar": 7,
+        "endLine": 300,
+        "endChar": 14
+      },
+      "revId": "97357e0f97d83b06b1f6e225782998cff9d15333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1acd1660_df21b29c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 170
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-12-26T06:53:26Z",
+      "side": 1,
+      "message": "Add fixes to Himax driver and boe-tv101wum-nl6 panel:\n- Squash CL:5151729 into CL:5029075\n- Squash CL:5151730 into CL:5125352\n- Add CL:5151195",
+      "revId": "4c87dfd8a64c68c8b4b22153f42eb5b3218543f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

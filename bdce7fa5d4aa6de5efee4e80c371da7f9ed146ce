@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6cd26c4_473cdfbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 169
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-12-26T06:44:11Z",
+      "side": 1,
+      "message": "#169 drops CL:4885880 IIUC",
+      "revId": "bdce7fa5d4aa6de5efee4e80c371da7f9ed146ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

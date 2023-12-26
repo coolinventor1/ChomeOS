@@ -2592,15 +2592,15 @@ static int mtk_cam_seninf_irq_handler(int irq, void *data)
 						 0xFFFFFFFF);
 			}
 
-			if (csiIrq_tmp & (0x1 << 3))
+			if (csiIrq_tmp & (0x1 << RO_CSI2_ECC_ERR_CORRECTED_IRQ_SHIFT))
 				ctx->ecc_err_corrected_cnt++;
-			if (csiIrq_tmp & (0x1 << 4))
+			if (csiIrq_tmp & (0x1 << RO_CSI2_ECC_ERR_DOUBLE_IRQ_SHIFT))
 				ctx->ecc_err_double_cnt++;
-			if (csiIrq_tmp & (0x1 << 6))
+			if (csiIrq_tmp & (0x1 << RO_CSI2_CRC_ERR_IRQ_SHIFT))
 				ctx->crc_err_cnt++;
-			if (csiIrq_tmp & (0x1 << 13))
+			if (csiIrq_tmp & (0x1 << RO_CSI2_ERR_LANE_RESYNC_IRQ_SHIFT))
 				ctx->err_lane_resync_cnt++;
-			if (csiIrq_tmp & (0x1 << 29))
+			if (csiIrq_tmp & (0x1 << RO_CSI2_RECEIVE_DATA_NOT_ENOUGH_IRQ_SHIFT))
 				ctx->data_not_enough_cnt++;
 
 			for (i = 0; i < ctx->vcinfo.cnt; i++) {
@@ -2874,10 +2874,10 @@ static int mtk_cam_seninf_set_reg(struct seninf_ctx *ctx, u32 key, u32 val)
 		break;
 	case REG_KEY_CSI_IRQ_EN:
 		{
-			if (val < 0)
+			if (!val) {
+				core->csi_irq_en_flag = 0;
 				return 0;
-			if (!val)
-				core->detection_cnt = 50;
+			}
 
 			core->csi_irq_en_flag = 1;
 			core->detection_cnt = val;

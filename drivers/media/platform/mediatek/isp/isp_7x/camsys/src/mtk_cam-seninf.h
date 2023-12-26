@@ -86,8 +86,6 @@ struct seninf_core {
 	unsigned int detection_cnt;
 	/* enable csi irq flag */
 	unsigned int csi_irq_en_flag;
-	/* enable vsync irq flag */
-	unsigned int vsync_irq_en_flag;
 };
 
 struct seninf_ctx {

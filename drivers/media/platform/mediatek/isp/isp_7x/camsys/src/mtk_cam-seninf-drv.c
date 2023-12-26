@@ -179,14 +179,14 @@ static DEVICE_ATTR_RW(debug_ops);
 
 static int seninf_core_pm_runtime_enable(struct seninf_core *core)
 {
-	int i;
+	int i, ret;
 
 	core->pm_domain_cnt = of_count_phandle_with_args(core->dev->of_node,
 					"power-domains",
 					"#power-domain-cells");
-	if (core->pm_domain_cnt == 1)
+	if (core->pm_domain_cnt == 1) {
 		pm_runtime_enable(core->dev);
-	else {
+	} else if (core->pm_domain_cnt > 1) {
 		core->pm_domain_devs =
 			devm_kcalloc(core->dev, core->pm_domain_cnt,
 				     sizeof(*core->pm_domain_devs), GFP_KERNEL);
@@ -199,10 +199,14 @@ static int seninf_core_pm_runtime_enable(struct seninf_core *core)
 				dev_pm_domain_attach_by_id(core->dev, i);
 
 			if (IS_ERR_OR_NULL(core->pm_domain_devs[i])) {
-				dev_info(core->dev,
-					 "%s: fail to probe pm id %d\n",
-					 __func__, i);
+				ret = PTR_ERR(core->pm_domain_devs[i]);
 				core->pm_domain_devs[i] = NULL;
+
+				dev_info(core->dev,
+					 "%s: fail to probe pm id: %d (%d)\n",
+					 __func__, i, ret);
+
+				return ret ? ret : -ENODEV;
 			}
 		}
 	}
@@ -394,6 +398,15 @@ static int seninf_core_probe(struct platform_device *pdev)
 	of_property_read_u32(dev->of_node, "hs_trail_parameter",
 			     &core->hs_trail_parameter);
 
+	core->dfs.cnt = 0;
+	core->dfs.reg = NULL;
+
+	ret = seninf_core_pm_runtime_enable(core);
+	if (ret) {
+		dev_info(dev, "failed to enable seninf_core_pm_runtime\n");
+		return ret;
+	}
+
 	for (i = 0; i < CLK_MAXCNT; i++) {
 		core->clk[i] = devm_clk_get(dev, clk_names[i]);
 		if (IS_ERR(core->clk[i])) {
@@ -409,9 +422,6 @@ static int seninf_core_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	core->dfs.cnt = 0;
-	core->dfs.reg = NULL;
-
 	ret = device_create_file(dev, &dev_attr_status);
 	if (ret)
 		dev_info(dev, "failed to create sysfs status\n");
@@ -424,8 +434,6 @@ static int seninf_core_probe(struct platform_device *pdev)
 	if (ret)
 		dev_info(dev, "failed to create sysfs status\n");
 
-	seninf_core_pm_runtime_enable(core);
-
 	dev_info(dev, "camsys | start %s\n", __func__);
 
 	return 0;
@@ -436,11 +444,11 @@ static int seninf_core_remove(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct seninf_core *core = dev_get_drvdata(dev);
 
-	of_platform_depopulate(dev);
-	seninf_core_pm_runtime_disable(core);
 	device_remove_file(dev, &dev_attr_status);
 	device_remove_file(dev, &dev_attr_debug_ops);
 	device_remove_file(dev, &dev_attr_err_status);
+	of_platform_depopulate(dev);
+	seninf_core_pm_runtime_disable(core);
 
 	dev_info(dev, "camsys | start %s\n", __func__);
 
@@ -1007,7 +1015,6 @@ static int debug_err_detect_initialize(struct seninf_ctx *ctx)
 	core = dev_get_drvdata(ctx->dev->parent);
 
 	core->csi_irq_en_flag = 0;
-	core->vsync_irq_en_flag = 0;
 
 	list_for_each_entry(ctx_, &core->list, list) {
 		ctx_->data_not_enough_flag = 0;

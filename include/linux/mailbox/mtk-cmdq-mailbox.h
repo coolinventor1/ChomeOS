@@ -84,5 +84,6 @@ struct cmdq_pkt {
 u8 cmdq_get_shift_pa(struct mbox_chan *chan);
 void cmdq_set_event(void *chan, u16 event_id);
 u32 cmdq_get_event(void *chan, u16 event_id);
+void cmdq_mbox_set_thread_timeout(void *chan, u32 timeout);
 
 #endif /* __MTK_CMDQ_MAILBOX_H__ */

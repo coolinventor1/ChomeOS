@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2f99bd7_3d2368ce",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-12-27T07:43:20Z",
+      "side": 1,
+      "message": "1. Our AIE hardware interrupt pin mapping to specific GIC pin defined in AIE part of mt8188.dtsi .\n2. AIE interrupt\u0027s behavior depends on AIE part of chip register and AIE kernel driver is not first kernel driver during booting so I can\u0027t know if it was assigned and enabled before probe.",
+      "parentUuid": "19a5be77_e7890ee6",
+      "revId": "825cbae82314df61d8577744a46d768603bfa457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85f8aa41_b6efedfd",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 11

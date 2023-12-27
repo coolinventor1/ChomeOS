@@ -158,6 +158,22 @@ u32 cmdq_get_event(void *chan, u16 event_id)
 }
 EXPORT_SYMBOL(cmdq_get_event);
 
+void cmdq_mbox_set_thread_timeout(void *chan, u32 timeout)
+{
+	struct cmdq_thread *thread = ((struct mbox_chan *)chan)->con_priv;
+	unsigned long flags;
+	u32 timeout_prv;
+
+	spin_lock_irqsave(&thread->chan->lock, flags);
+	timeout_prv = thread->timeout_ms;
+	thread->timeout_ms = timeout;
+	dev_info(((struct mbox_chan *)chan)->mbox->dev,
+		 "set thread-idx:%d timeout_ms from %d ms to %d ms",
+		 thread->idx, timeout_prv, thread->timeout_ms);
+	spin_unlock_irqrestore(&thread->chan->lock, flags);
+}
+EXPORT_SYMBOL(cmdq_mbox_set_thread_timeout);
+
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
 	u32 status;

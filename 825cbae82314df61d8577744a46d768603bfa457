@@ -182,6 +182,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e179247e_d68b9ed6",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-28T06:42:11Z",
+      "side": 1,
+      "message": "Can you also remove the call to `enable_irq()` in `mtk_aie_runtime_resume()` and `disable_irq()` in `mtk_aie_runtime_suspend()` and see if the same message is generated please?",
+      "parentUuid": "346396f8_9aa4e6a2",
+      "revId": "825cbae82314df61d8577744a46d768603bfa457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85f8aa41_b6efedfd",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 11

@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "346396f8_9aa4e6a2",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-12-28T06:30:09Z",
+      "side": 1,
+      "message": "Sorry,  yes and I found it happened if remove disable_irq in probe during booting even cold booting",
+      "parentUuid": "dba15729_07025982",
+      "revId": "825cbae82314df61d8577744a46d768603bfa457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85f8aa41_b6efedfd",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 11

@@ -2800,20 +2800,6 @@ static void himax_ic_fp_init(void)
 /* ZERO FLASH*/
 }
 
-
-#if !defined(__HIMAX_MOD__)
-/* calculate time diff and return as milliseconds */
-static unsigned int time_diff(struct time_var *start, struct time_var *end)
-{
-	s32 diff = 0;
-
-	diff = (end->tv_sec - start->tv_sec) * 1000;
-	diff += (end->time_var_fine - start->time_var_fine) / time_var_fine_unit;
-
-	return diff;
-}
-#endif
-
 /* start himax_touch_get */
 static int himax_touch_get(struct himax_ts_data *ts, u8 *buf, int ts_path)
 {
@@ -3766,30 +3752,10 @@ void himax_ts_work(struct himax_ts_data *ts)
 {
 	int ts_status = HX_TS_NORMAL_END;
 	int ts_path = 0;
-	int lcm_rst_val = 0;
-	// int tp_rst_val = 0;
 
 	if (ts->notouch_frame > 0) {
 		ts->notouch_frame--;
 		return;
-	}
-
-	if (ts->lcm_rst_gpio) {
-		lcm_rst_val = gpio_get_value(ts->lcm_rst_gpio);
-		// tp_rst_val = gpio_get_value(ts->rst_gpio);
-		if (lcm_rst_val == 0) {
-			// if (tp_rst_val == 1) {
-			// 	I("lcm_rst_gpio is low and tp_rst is high, ignore interrupt flow, also set tp rst low!");
-			// 	gpio_set_value(ts->rst_gpio, 0);
-			// }
-			// msleep(10);
-			return;
-		}/* else {
-		// 	if (tp_rst_val == 0) {
-		// 		gpio_set_value(ts->rst_gpio, 1);
-		// 		I("lcm_rst_gpio is high and tp_rst is low, set tp rst high!");
-		// 	}
-		} */
 	}
 	himax_cable_detect_func(ts, false);
 
@@ -4347,60 +4313,12 @@ int himax_resume(struct device *dev)
 #endif
 	}
 
-	if (ts->pdata->ic_resume_delay) {
-		I("resume delay %d ms", ts->pdata->ic_resume_delay);
-		schedule_delayed_work(&ts->work_resume_delayed_work,
-				      msecs_to_jiffies(ts->pdata->ic_resume_delay));
-	} else {
-		ret = himax_chip_resume(ts);
-		if (ret < 0)
-			E("resume failed!");
-	}
+	ret = himax_chip_resume(ts);
+	if (ret < 0)
+		E("resume failed!");
 
 	return ret;
 }
-
-static void himax_resume_work_func(struct work_struct *work)
-{
-	struct himax_ts_data *ts = NULL;
-	int lcm_rst_val = 0;
-	// int count = 0;
-	// const int max_count = 10;
-	const int delay_ms = 50;
-
-	ts = container_of(work, struct himax_ts_data,
-			  work_resume_delayed_work.work);
-	if (!ts) {
-		E("ts is NULL");
-		return;
-	}
-	if (ts->lcm_rst_gpio) {
-		lcm_rst_val = gpio_get_value(ts->lcm_rst_gpio);
-		while (!lcm_rst_val) {
-			lcm_rst_val = gpio_get_value(ts->lcm_rst_gpio);
-			if (lcm_rst_val == 0) {
-				I("lcm_rst_gpio is low, delay and retry");
-				msleep(delay_ms);
-			} else {
-				I("lcm_rst_gpio is high, resume");
-				break;
-			}
-		}
-	}
-	himax_chip_resume(ts);
-}
-
-#if defined(CONFIG_PM_SLEEP)
-static const struct dev_pm_ops hx_hid_pm = {
-	.suspend = himax_suspend,
-	.resume = himax_resume,
-	.restore = himax_resume,
-};
-
-#define HX_HID_PM (&hx_hid_pm)
-#else
-#define HX_HID_PM NULL
-#endif
 
 #if defined(CONFIG_OF)
 static const struct of_device_id himax_match_table[] = {
@@ -4454,6 +4372,7 @@ int himax_chip_init(struct himax_ts_data *ts)
 		ts->zf_update_cfg_buffer = kcalloc(ts->chip_max_dsram_size,
 						   sizeof(u8), GFP_KERNEL);
 		if (!ts->zf_update_cfg_buffer) {
+			E("kcalloc failed");
 			err = -ENOMEM;
 			goto err_update_cfg_buf_adlled;
 		}
@@ -4491,7 +4410,6 @@ int himax_chip_init(struct himax_ts_data *ts)
 		err = -ENOMEM;
 		goto err_resume_delayed_work_wq_failed;
 	}
-	INIT_DELAYED_WORK(&ts->work_resume_delayed_work, himax_resume_work_func);
 
 	g_core_fp.fp_calc_touch_data_size(ts);
 
@@ -4536,7 +4454,6 @@ void himax_chip_deinit(struct himax_ts_data *ts)
 
 	himax_report_data_deinit(ts);
 
-	cancel_delayed_work_sync(&ts->work_resume_delayed_work);
 	destroy_workqueue(ts->himax_resume_delayed_work_wq);
 #if defined(CONFIG_HX_HID_INSPECT)
 	cancel_delayed_work_sync(&ts->work_self_test);
@@ -4619,7 +4536,6 @@ static bool himax_platform_init(struct himax_ts_data *ts,
 	ts->pdata = pdata;
 	pdata->ts = ts;
 	ts->rst_gpio = pdata->gpio_reset;
-	ts->lcm_rst_gpio = pdata->gpio_lcm_reset;
 
 	if (himax_gpio_power_config(ts, pdata) < 0) {
 		E("gpio config fail, exit!");
@@ -4708,10 +4624,7 @@ int himax_parse_dt(struct device_node *dt, struct himax_platform_data *pdata)
 		return -EIO;
 	}
 
-	pdata->gpio_lcm_reset = of_get_named_gpio(dt, "lcm-reset-gpios", 0);
-
-	I(" DT:interrupt=%d, reset=%d, lcm_reset=%d",
-	  pdata->of_irq, pdata->gpio_reset, pdata->gpio_lcm_reset);
+	I(" DT:interrupt=%d, reset=%d", pdata->of_irq, pdata->gpio_reset);
 
 	counter = gpiod_count(pdata->ts->dev, "himax,id");
 	if (counter > 0) {
@@ -4733,24 +4646,6 @@ int himax_parse_dt(struct device_node *dt, struct himax_platform_data *pdata)
 	} else {
 		pdata->panel_id = -1;
 		D(" DT:gpio-id not found");
-	}
-
-	// himax,ic_det_delay unit is millisecond
-	if (of_property_read_u32(dt, "himax,ic-det-delay-ms", &data)) {
-		pdata->ic_det_delay = 0;
-		D(" DT:himax,ic-det-delay-ms not found");
-	} else {
-		pdata->ic_det_delay = data;
-		I(" DT:himax,ic-det-delay-ms=%d", pdata->ic_det_delay);
-	}
-
-	// himax,ic_resume_delay unit is millisecond
-	if (of_property_read_u32(dt, "himax,ic-resume-delay-ms", &data)) {
-		pdata->ic_resume_delay = 0;
-		D(" DT:himax,ic-resume-delay-ms not found");
-	} else {
-		pdata->ic_resume_delay = data;
-		I(" DT:himax,ic-resume-delay-ms=%d", pdata->ic_resume_delay);
 	}
 
 	if (of_property_read_bool(dt, "himax,has-flash")) {
@@ -4859,26 +4754,138 @@ GET_PID_END:
 	return 0;
 }
 
+static int __himax_initial_power_up(struct himax_ts_data *ts,
+	struct himax_platform_data *pdata)
+{
+	int ret;
+	I("enter");
+	if (!himax_platform_init(ts, pdata)) {
+		E("platform init failed");
+		return -ENODEV;
+	}
+
+	ts->ic_data->has_flash = !pdata->is_zf;
+	ret = g_core_fp.fp_chip_detect(ts);
+	if (!ret) {
+		E("IC detect failed");
+		ret = -ENODEV;
+		goto error_ic_detect_failed;
+	}
+
+	ret = himax_chip_init(ts);
+	if (ret) {
+		E("chip init failed");
+		ret = -ENODEV;
+		goto error_chip_init;
+	}
+
+#if defined(CONFIG_FB)
+	ts->himax_att_wq = create_singlethread_workqueue("HMX_ATT_request");
+	if (!ts->himax_att_wq) {
+		E(" allocate himax_att_wq failed");
+		ret = -ENOMEM;
+		goto err_get_intr_bit_failed;
+	}
+
+	INIT_DELAYED_WORK(&ts->work_att, himax_fb_register);
+	queue_delayed_work(ts->himax_att_wq, &ts->work_att,
+			   msecs_to_jiffies(0));
+#endif
+
+	ts->himax_pwr_wq = create_singlethread_workqueue("HMX_PWR_request");
+	if (!ts->himax_pwr_wq) {
+		E(" allocate himax_pwr_wq failed");
+		ret = -ENOMEM;
+		goto err_create_pwr_wq_failed;
+	}
+
+	INIT_DELAYED_WORK(&ts->work_pwr, himax_pwr_register);
+	queue_delayed_work(ts->himax_pwr_wq, &ts->work_pwr,
+			   msecs_to_jiffies(0));
+
+	ts->probe_finish = true;
+	I("%s, End\n", __func__);
+	return 0;
+
+err_create_pwr_wq_failed:
+#if defined(CONFIG_FB)
+	cancel_delayed_work_sync(&ts->work_att);
+	destroy_workqueue(ts->himax_att_wq);
+err_get_intr_bit_failed:
+#endif
+	himax_chip_deinit(ts);
+error_chip_init:
+error_ic_detect_failed:
+	himax_platform_deinit(ts);
+	return ret;
+}
+
+static int himax_panel_prepared(struct drm_panel_follower *follower)
+{
+	struct himax_ts_data *ts = container_of(follower, struct himax_ts_data, panel_follower);
+	if (!ts->probe_finish) {
+		I("first power up after panel prepared");
+		return __himax_initial_power_up(ts, ts->pdata);
+	} else {
+		I("resume after panel prepared");
+		return himax_resume(ts->dev);
+	}
+}
+
+static int himax_panel_unpreparing(struct drm_panel_follower *follower)
+{
+	struct himax_ts_data *ts = container_of(follower, struct himax_ts_data, panel_follower);
+	I("enter");
+	return himax_suspend(ts->dev);
+}
+
+static const struct drm_panel_follower_funcs himax_panel_follower_funcs = {
+	.panel_prepared = himax_panel_prepared,
+	.panel_unpreparing = himax_panel_unpreparing,
+};
+
+static int himax_register_panel_follower(struct himax_ts_data *ts)
+{
+	struct device *dev = ts->dev;
+	int ret;
+	I("enter");
+	ts->is_panel_follower = true;
+	ts->panel_follower.funcs = &himax_panel_follower_funcs;
+
+	if (device_can_wakeup(dev)) {
+		W("Can't waitup if following panel\n");
+		device_set_wakeup_capable(dev, false);
+	}
+
+	ret = drm_panel_add_follower(dev, &ts->panel_follower);
+	if (ret)
+		return ret;
+
+	return 0;
+}
+
+static int himax_initial_power_up(struct himax_ts_data *ts,
+	struct himax_platform_data *pdata)
+{
+	if (drm_is_panel_follower(ts->dev))
+		return himax_register_panel_follower(ts);
+	else
+		return __himax_initial_power_up(ts, pdata);
+}
 
 int himax_spi_drv_probe(struct spi_device *spi)
 {
 	struct himax_ts_data *ts = NULL;
 	int ret = 0;
-	bool bret = false;
 	static struct himax_platform_data pdata = {0};
-#if !defined(__HIMAX_MOD__)
-	struct time_var current_time;
-#endif
-	int lcm_rst_val = 0;
-
+	D("Enter");
 	ts = get_ts(&spi->dev);
 	if (!ts) {
 		// non exist, create new one
 		ts = kzalloc(sizeof(*ts), GFP_KERNEL);
 		if (!ts) {
 			E("allocate himax_ts_data failed");
-			ret = -ENOMEM;
-			goto err_alloc_data_failed;
+			return -ENOMEM;
 		}
 		list_add_tail(&ts->list, &g_himax_ts->list);
 		I("Allocated himax_ts_data for new device %p", &spi->dev);
@@ -4886,33 +4893,7 @@ int himax_spi_drv_probe(struct spi_device *spi)
 	}
 	if (ts == g_himax_ts)
 		ts->dev = &spi->dev;
-#if !defined(__HIMAX_MOD__)
-	if ((ts->deferred_start.tv_sec != 0 ||
-	     ts->deferred_start.tv_nsec != 0) && ts->ic_det_delay) {
-		if (ts->lcm_rst_gpio) {
-			lcm_rst_val = gpio_get_value(ts->lcm_rst_gpio);
-		}
 
-		time_func(&current_time);
-		if (lcm_rst_val == 1) {
-			I("lcm_rst_gpio is high, wait for 20ms and check again");
-			msleep(20);
-			lcm_rst_val = gpio_get_value(ts->lcm_rst_gpio);
-			if (lcm_rst_val == 1) {
-				I("lcm_rst_gpio is still high, now probe.");
-			} else {
-				I("lcm_rst_gpio is low, defer probe");
-				return -EPROBE_DEFER;
-			}
-		} else if (time_diff(&ts->deferred_start, &current_time) <
-			ts->ic_det_delay) {
-			D("delay time not reach, defer probe");
-			return -EPROBE_DEFER;
-		}
-		I("delay time reach or lcm_rst high, probe again!");
-	}
-#endif
-	D("Enter");
 	if (spi->master->flags & SPI_MASTER_HALF_DUPLEX) {
 		E("Full duplex not supported by host");
 		return -EIO;
@@ -4946,21 +4927,6 @@ int himax_spi_drv_probe(struct spi_device *spi)
 	}
 #endif
 
-#if !defined(__HIMAX_MOD__)
-	if (pdata.ic_det_delay > 0) {
-		if (ts->deferred_start.tv_sec == 0 &&
-		    ts->deferred_start.tv_nsec == 0) {
-			I("delay %d ms for IC detect",
-			  pdata.ic_det_delay);
-			ts->ic_det_delay = pdata.ic_det_delay;
-			ts->rst_gpio = pdata.gpio_reset;
-			ts->lcm_rst_gpio = pdata.gpio_lcm_reset;
-			time_func(&ts->deferred_start);
-			return -EPROBE_DEFER;
-		}
-	}
-#endif
-
 	ts->xfer_data = kzalloc(BUS_RW_MAX_LEN, GFP_KERNEL);
 	if (!ts->xfer_data) {
 		E("allocate xfer_data failed");
@@ -4983,64 +4949,16 @@ int himax_spi_drv_probe(struct spi_device *spi)
 	ts->probe_finish = false;
 	ts->initialized = false;
 	ts->ic_boot_done = false;
-	bret = himax_platform_init(ts, &pdata);
-	if (!bret) {
-		E("platform init failed");
+	ts->pdata = &pdata;
+	if (himax_initial_power_up(ts, &pdata) < 0) {
+		E("initial power up failed");
 		ret = -ENODEV;
-		goto error_platform_init_failed;
-	}
-	ts->ic_data->has_flash = !pdata.is_zf;
-
-	bret = g_core_fp.fp_chip_detect(ts);
-	if (!bret) {
-		E("IC detect failed");
-		ret = -ENODEV;
-		goto error_ic_detect_failed;
-	}
-
-	ret = himax_chip_init(ts);
-	if (ret < 0)
 		goto err_init_failed;
-
-#if defined(CONFIG_FB)
-	ts->himax_att_wq = create_singlethread_workqueue("HMX_ATT_request");
-	if (!ts->himax_att_wq) {
-		E(" allocate himax_att_wq failed");
-		ret = -ENOMEM;
-		goto err_get_intr_bit_failed;
 	}
-
-	INIT_DELAYED_WORK(&ts->work_att, himax_fb_register);
-	queue_delayed_work(ts->himax_att_wq, &ts->work_att,
-			   msecs_to_jiffies(0));
-#endif
-
-	ts->himax_pwr_wq = create_singlethread_workqueue("HMX_PWR_request");
-	if (!ts->himax_pwr_wq) {
-		E(" allocate himax_pwr_wq failed");
-		ret = -ENOMEM;
-		goto err_create_pwr_wq_failed;
-	}
-
-	INIT_DELAYED_WORK(&ts->work_pwr, himax_pwr_register);
-	queue_delayed_work(ts->himax_pwr_wq, &ts->work_pwr,
-			   msecs_to_jiffies(0));
-
-	ts->probe_finish = true;
 	I("%s, End\n", __func__);
 	return ret;
 
-err_create_pwr_wq_failed:
-#if defined(CONFIG_FB)
-	cancel_delayed_work_sync(&ts->work_att);
-	destroy_workqueue(ts->himax_att_wq);
-err_get_intr_bit_failed:
-#endif
-	himax_chip_deinit(ts);
 err_init_failed:
-error_ic_detect_failed:
-	himax_platform_deinit(ts);
-error_platform_init_failed:
 	kfree(ts->xfer_data);
 	ts->xfer_data = NULL;
 err_alloc_xfer_data_failed:
@@ -5048,7 +4966,6 @@ err_alloc_xfer_data_failed:
 		list_del(&ts->list);
 	kfree(ts);
 	ts = NULL;
-err_alloc_data_failed:
 
 	return ret;
 }
@@ -5153,7 +5070,6 @@ static struct spi_driver himax_hid_over_spi_driver = {
 	.driver = {
 		.name =		himax_dev_name,
 		.owner =	THIS_MODULE,
-		.pm	= HX_HID_PM,
 		.of_match_table = himax_match_table,
 		.acpi_match_table = hx_acpi_spi_table,
 	},

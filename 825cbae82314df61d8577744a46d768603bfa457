@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dba15729_07025982",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-28T05:38:53Z",
+      "side": 1,
+      "message": "Thanks for sharing the dmesg here. Is this part of a backtrace dump? If so, can you share the full dump please?\n\nAnd as you say, the above comes from the boot time. I suppose that probe function no longer gets called even if the AIE device goes into a runtime suspended state and resumes from there afterwards. Do you also see that?\n\n\u003e About \"Is there any code outside of this driver that touches the AIE related registers?\" , Normally, It should not be configured and program it .\nSo this driver has the full control of the AIE hardware, so shouldn\u0027t it be able to put the hardware in a quiet state where no interrupts should occur before enabling the IRQ?",
+      "parentUuid": "226b8515_e19ba654",
+      "revId": "825cbae82314df61d8577744a46d768603bfa457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85f8aa41_b6efedfd",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 11

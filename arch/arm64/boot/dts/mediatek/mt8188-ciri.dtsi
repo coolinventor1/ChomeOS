@@ -15,7 +15,7 @@
 /delete-node/ &max98390_rr;
 
 &disp_dsi0 {
-	panel1@0 {
+	panel: panel1@0 {
 		compatible = "boe,tv110wum-ll0";
 	};
 };
@@ -143,11 +143,9 @@
 		spi-max-frequency = <12500000>;
 		status = "okay";
 		reset-gpios = <&pio 5  GPIO_ACTIVE_LOW>;
-		lcm-reset-gpios = <&pio 25  GPIO_ACTIVE_LOW>;
+		panel=<&panel>;
 		himax_gpio_irq = <&pio 143  IRQ_TYPE_LEVEL_LOW>;
 		himax,pid = <0x1002>;
-		himax,ic-det-delay-ms = <5000>;
-		himax,ic-resume-delay-ms = <1500>;
 
 		interrupt-parent = <&pio>;
 		interrupts = <143 IRQ_TYPE_LEVEL_LOW>;

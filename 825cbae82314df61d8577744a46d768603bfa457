@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "226b8515_e19ba654",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-12-28T05:04:54Z",
+      "side": 1,
+      "message": "geralt-rev0 ~ # dmesg |grep aie\n[   13.188215] mtk-aie-5.3 15310000.aie: Adding to iommu group 2\n[   13.248735] Modules linked in: mtk_aie(+) xt_MASQUERADE v4l2_mem2mem btusb btmtk btintel btbcm btrtl sx9324 sx_common snd_sof_mt8186 snd_sof_of snd_sof_xtensa_dsp mtk_adsp_common snd_sof snd_sof_utils ip6table_nat fuse 8021q mt7921e mt7921_common mt76_connac_lib mt76 bluetooth mac80211 ecdh_generic iio_trig_sysfs ecc cfg80211 cros_ec_sensors cros_ec_sensors_core industrialio_triggered_buffer kfifo_buf cros_ec_sensorhub cdc_ether usbnet r8152 mii joydev\n[   13.248836]  mtk_aie_runtime_resume+0x2c/0xb0 [mtk_aie 8709d68b8538b3d43a7c1d83c7ebe487599eb37c]\n[   13.248897]  mtk_aie_probe+0x600/0x6ac [mtk_aie 8709d68b8538b3d43a7c1d83c7ebe487599eb37c]\n[   13.248935]  init_module+0x28/0xfe8 [mtk_aie 8709d68b8538b3d43a7c1d83c7ebe487599eb37c]\n[   13.248998] mtk-aie-5.3 15310000.aie: AIE : Success to mtk_aie_probe\nIt logs after rebooting \n\nAbout \"Is there any code outside of this driver that touches the AIE related registers?\" , Normally, It should not be configured and program it .",
+      "parentUuid": "45f34609_b052da59",
+      "revId": "825cbae82314df61d8577744a46d768603bfa457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85f8aa41_b6efedfd",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 11

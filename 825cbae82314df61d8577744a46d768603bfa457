@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc2f0fee_8608f870",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-12-28T03:07:03Z",
+      "side": 1,
+      "message": "1 and 2.: system suspend then warn reboot , I think it is a possible case\n  because driver will do runtime_resume then probe\n3.: AIE IP has a register that allows configuration of how an interrupt is cleared—either manually or automatically\n4.: Yes, I will change IRQF_SHARED to 0",
+      "parentUuid": "76fb357a_4a84ac38",
+      "revId": "825cbae82314df61d8577744a46d768603bfa457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85f8aa41_b6efedfd",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 11

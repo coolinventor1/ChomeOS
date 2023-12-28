@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45f34609_b052da59",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-28T03:38:27Z",
+      "side": 1,
+      "message": "Hmm, can you double check that your probe function is actually called after runtime_resume? I had thought that does not happen, because the device being in the runtime suspended state means that the device is already probed.\n\nAlso, let me rephrase the first question: Is there any code outside of this driver that touches the AIE related registers?",
+      "parentUuid": "fc2f0fee_8608f870",
+      "revId": "825cbae82314df61d8577744a46d768603bfa457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85f8aa41_b6efedfd",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 11

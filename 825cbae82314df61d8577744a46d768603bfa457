@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76fb357a_4a84ac38",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-12-28T01:28:36Z",
+      "side": 1,
+      "message": "Thanks for the info! Who else (other than this driver) is modifying the AIE part of the chip register that you mentioned above?\n\nI see in mt8188.dts, `interrupts \u003d \u003cGIC_SPI 787 IRQ_TYPE_LEVEL_HIGH 0\u003e`. So if it is only this driver that modifies the AIE registers, I would expect the AIE and GIC to not raise an interrupt if the driver initializes the AIE hardware appropriately during boot, before it obtains an IRQ. Wouldn\u0027t it?\n\nEven if there is a case that the interrupt has to be configured for edge triggers, wouldn\u0027t that mean that your driver still has to handle the spurious interrupt?\n\nAlso if the IRQ is not shared, I think `devm_irq_request_irq` should not be given `IRQF_SHARED`.\n\nLast thing, at this point I\u0027m not sure yet if we need this `disable_irq` or not. I\u0027m still trying to understand the hardware. So I appreciate your help here.",
+      "parentUuid": "b2f99bd7_3d2368ce",
+      "revId": "825cbae82314df61d8577744a46d768603bfa457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85f8aa41_b6efedfd",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 11

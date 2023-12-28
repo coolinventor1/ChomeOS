@@ -25,6 +25,8 @@
 #include <linux/firmware.h>
 #include <linux/stddef.h>
 #include <linux/power_supply.h>
+#include <drm/drm_panel.h>
+
 #if defined(CONFIG_HX_HID_INSPECT)
 #include "hx_inspect.h"
 #endif
@@ -686,7 +688,6 @@ struct himax_platform_data {
 	int gpio_irq;
 	int of_irq;
 	int gpio_reset;
-	int gpio_lcm_reset;
 	int ic_det_delay;
 	int ic_resume_delay;
 	int panel_id;
@@ -789,7 +790,6 @@ struct himax_ts_data {
 	u32 debug_log_level;
 
 	s32 rst_gpio;
-	s32 lcm_rst_gpio;
 	s32 use_irq;
 	s32 (*power)(s32 on);
 
@@ -865,6 +865,8 @@ struct himax_ts_data {
 	bool acc_slave_reg;
 	bool select_slave_reg;
 	struct list_head list;
+	struct drm_panel_follower	panel_follower;
+	bool	is_panel_follower;
 };
 struct himax_core_fp {
 /* CORE_IC */

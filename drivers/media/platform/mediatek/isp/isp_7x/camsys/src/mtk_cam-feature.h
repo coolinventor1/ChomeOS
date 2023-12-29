@@ -27,11 +27,6 @@ static inline bool mtk_cam_feature_is_mstream(int feature)
 		  (feature & MTK_CAM_FEATURE_HDR_MASK) == MSTREAM_SE_NE);
 }
 
-static inline bool mtk_cam_feature_is_time_shared(int feature)
-{
-	return !!(feature & MTK_CAM_FEATURE_TIMESHARE_MASK);
-}
-
 static inline bool mtk_cam_feature_is_stagger_m2m(int feature)
 {
 	int is_hdr = feature & MTK_CAM_FEATURE_HDR_MASK;
@@ -95,7 +90,6 @@ static inline bool mtk_cam_feature_is_switchable_hdr(int feature)
 	return mtk_cam_feature_is_stagger(feature) || mtk_cam_feature_is_mstream(feature);
 }
 
-bool mtk_cam_is_time_shared(struct mtk_cam_ctx *ctx);
 bool mtk_cam_is_m2m(struct mtk_cam_ctx *ctx);
 bool mtk_cam_is_pure_m2m(struct mtk_cam_ctx *ctx);
 bool mtk_cam_is_stagger(struct mtk_cam_ctx *ctx);
@@ -107,7 +101,6 @@ bool mtk_cam_feature_change_is_mstream(int feature_change);
 bool mtk_cam_is_subsample(struct mtk_cam_ctx *ctx);
 bool mtk_cam_is_2_exposure(struct mtk_cam_ctx *ctx);
 bool mtk_cam_is_3_exposure(struct mtk_cam_ctx *ctx);
-bool mtk_cam_is_with_w_channel(struct mtk_cam_ctx *ctx);
 int mtk_cam_get_sensor_exposure_num(u32 raw_feature);
 int mtk_cam_get_feature_switch(struct mtk_raw_pipeline *raw_pipe,
 			       int prev);

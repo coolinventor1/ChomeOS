@@ -584,12 +584,6 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 	frame_param = &req_stream_data->frame_params;
 	sv_frame_params = &req_stream_data->sv_frame_params;
 	raw_pipline = mtk_cam_dev_get_raw_pipeline(cam, pipe_id);
-	if (raw_pipline) {
-		mtk_cam_req_save_link_change(raw_pipline, req,
-					     req_stream_data);
-		mtk_cam_req_save_raw_vfmts(raw_pipline, req,
-					   req_stream_data);
-	}
 	mtk_cam_s_data_set_vbuf(req_stream_data, buf, node->desc.id);
 
 	/* update buffer internal address */
@@ -1471,16 +1465,6 @@ int mtk_cam_vidioc_g_fmt(struct file *file, void *fh,
 	return 0;
 }
 
-int mtk_cam_collect_vfmt(struct mtk_raw_pipeline *pipe,
-	struct mtk_cam_video_device *node,
-	struct v4l2_format *f)
-{
-	pipe->req_vfmt_update |= (1 << node->desc.id);
-	node->pending_fmt = *f;
-
-	return 0;
-}
-
 int mtk_cam_vidioc_s_fmt(struct file *file, void *fh,
 			 struct v4l2_format *f)
 {
@@ -1503,14 +1487,11 @@ int mtk_cam_vidioc_s_fmt(struct file *file, void *fh,
 		return 0;
 	}
 
-	if (raw_pipeline)
-		mtk_cam_collect_vfmt(raw_pipeline, node, f);
-	dev_dbg(cam->dev,
-		"%s:pipe(%d):%s:pending s_fmt: pixelfmt(0x%x), w(%d), h(%d)\n",
-		__func__, node->uid.pipe_id, node->desc.name,
-		f->fmt.pix_mp.pixelformat,  f->fmt.pix_mp.width, f->fmt.pix_mp.height);
+	dev_info(cam->dev,
+		"%s:pipe(%d):%s:Cannot change format while streaming\n",
+		__func__, node->uid.pipe_id, node->desc.name);
 
-	return 0;
+	return -EBUSY;
 }
 
 int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format *f, int raw_feature)
@@ -1707,21 +1688,6 @@ int mtk_cam_vidioc_g_meta_fmt(struct file *file, void *fh,
 	return 0;
 }
 
-int mtk_cam_collect_vsel(struct mtk_raw_pipeline *pipe,
-			 struct mtk_cam_video_device *node,
-				struct v4l2_selection *s)
-{
-	pipe->req_vsel_update |= (1 << node->desc.id); /* debug only*/
-	node->pending_crop = *s;
-
-	dev_dbg(pipe->subdev.v4l2_dev->dev,
-		"%s:%s:%s:pending vidioc_s_selection (%d,%d,%d,%d)\n",
-		__func__, pipe->subdev.name, node->desc.name,
-		s->r.left, s->r.top, s->r.width, s->r.height);
-
-	return 0;
-}
-
 int mtk_cam_vidioc_s_selection(struct file *file, void *fh,
 				struct v4l2_selection *s)
 {
@@ -1730,8 +1696,14 @@ int mtk_cam_vidioc_s_selection(struct file *file, void *fh,
 	struct mtk_raw_pipeline *raw_pipeline;
 
 	raw_pipeline = mtk_cam_dev_get_raw_pipeline(cam, node->uid.pipe_id);
-	if (raw_pipeline)
-		mtk_cam_collect_vsel(raw_pipeline, node, s);
+	if (raw_pipeline) {
+		node->active_crop = *s;
+
+		dev_dbg(raw_pipeline->subdev.v4l2_dev->dev,
+			"%s:%s:%s:Set selection (%d,%d,%d,%d)\n",
+			__func__, raw_pipeline->subdev.name, node->desc.name,
+			s->r.left, s->r.top, s->r.width, s->r.height);
+	}
 
 	return 0;
 }

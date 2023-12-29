@@ -10,13 +10,6 @@ struct mtk_cam_ctx;
  * mtk_cam_is_[feature] is used for raw_feature,
  * which must not change during streaming.
  */
-bool mtk_cam_is_time_shared(struct mtk_cam_ctx *ctx)
-{
-	if (!ctx->used_raw_num)
-		return false;
-
-	return mtk_cam_feature_is_time_shared(ctx->pipe->feature_pending);
-}
 
 static bool mtk_cam_is_no_seninf(struct mtk_cam_ctx *ctx)
 {
@@ -105,14 +98,6 @@ bool mtk_cam_is_3_exposure(struct mtk_cam_ctx *ctx)
 		return false;
 
 	return mtk_cam_feature_is_3_exposure(ctx->pipe->feature_pending);
-}
-
-bool mtk_cam_is_with_w_channel(struct mtk_cam_ctx *ctx)
-{
-	if (!ctx->used_raw_num)
-		return false;
-
-	return (ctx->pipe->feature_pending & WITH_W_CHANNEL) != 0;
 }
 
 int mtk_cam_get_sensor_exposure_num(u32 raw_feature)

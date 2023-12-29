@@ -255,8 +255,6 @@ int mtk_camsv_setup_dependencies(struct mtk_camsv *sv, struct mtk_larb *larb);
 int mtk_camsv_register_entities(
 	struct mtk_camsv *sv, struct v4l2_device *v4l2_dev);
 void mtk_camsv_unregister_entities(struct mtk_camsv *sv);
-int mtk_camsv_call_pending_set_fmt(struct v4l2_subdev *sd,
-				 struct v4l2_subdev_format *fmt);
 int mtk_cam_sv_select(
 	struct mtk_camsv_pipeline *pipe,
 	struct mtkcam_ipi_input_param *cfg_in_param);
@@ -311,9 +309,6 @@ int mtk_cam_find_sv_dev_index(struct mtk_cam_ctx *ctx, unsigned int idx);
 int mtk_cam_sv_apply_all_buffers(struct mtk_cam_ctx *ctx, u64 ts_ns);
 int mtk_cam_sv_apply_next_buffer(struct mtk_cam_ctx *ctx,
 	unsigned int pipe_id, u64 ts_ns);
-int mtk_cam_sv_rgbw_apply_next_buffer(
-	struct mtk_cam_request_stream_data *s_data);
-int mtk_cam_sv_apply_switch_buffers(struct mtk_cam_ctx *ctx);
 int mtk_cam_sv_write_rcnt(struct mtk_cam_ctx *ctx, unsigned int pipe_id);
 int mtk_cam_sv_cal_cfg_info(struct mtk_cam_ctx *ctx,
 	const struct v4l2_format *img_fmt, struct mtk_camsv_frame_params *params);

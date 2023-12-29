@@ -67,7 +67,6 @@ enum raw_module_id {
 #define MTK_CAM_FEATURE_SUBSAMPLE_MASK		0x000000F0
 #define MTK_CAM_FEATURE_OFFLINE_M2M_MASK	0x00000100
 #define MTK_CAM_FEATURE_PURE_OFFLINE_M2M_MASK	0x00000200
-#define MTK_CAM_FEATURE_TIMESHARE_MASK		0x00001000
 #define MTK_CAM_FEATURE_HDR_MEMORY_SAVING_MASK	0x00002000
 
 enum raw_function_id {
@@ -86,9 +85,7 @@ enum raw_function_id {
 	HIGHFPS_32_SUBSAMPLE		= (5 << 4),
 	OFFLINE_M2M			= (1 << 8),
 	PURE_OFFLINE_M2M		= (1 << 9),
-	TIMESHARE_1_GROUP		= (1 << 12),
 	HDR_MEMORY_SAVING		= (1 << 13),
-	WITH_W_CHANNEL			= (1 << 16),
 	RAW_FUNCTION_END		= 0xF0000000,
 };
 
@@ -197,14 +194,6 @@ struct mtk_raw_pad_config {
  *		     to avoid the CTRL value change tming issue.
  * @feature_active: The active feature during streaming. It can't be changed
  *		    during streaming and can only be used after streaming on.
- * @req_seninf_old: It is used to keep the request-based link setup parameters.
- *		    The req_seninf_old stores the original seninf in mtk_cam_link_notify()
- *		    and it should be clean (set to NULL) after mtk_cam_req_queue()
- *		    is called.
- * @req_seninf_new: It is used to keep the request-based link setup parameters.
- *		    The req_seninf_new stores the original seninf in mtk_cam_link_notify()
- *		    and it should be clean (set to NULL) after mtk_cam_req_queue()
- *		    is called.
  *
  */
 struct mtk_raw_pipeline {
@@ -236,15 +225,6 @@ struct mtk_raw_pipeline {
 	/* pde module */
 	struct mtk_raw_pde_config pde_config;
 	s64 hw_mode;
-	struct v4l2_subdev *req_sensor_new;
-	struct v4l2_subdev *req_seninf_old;
-	struct v4l2_subdev *req_seninf_new;
-	unsigned int req_vfmt_update;
-	unsigned int req_pfmt_update;
-	unsigned int req_vsel_update;
-	unsigned int req_psel_update;
-	struct v4l2_subdev_format req_pad_fmt[MTK_RAW_PIPELINE_PADS_NUM];
-	struct v4l2_subdev_selection req_psel[MTK_RAW_PIPELINE_PADS_NUM];
 
 };
 
@@ -278,8 +258,6 @@ struct mtk_raw_device {
 	int set_sensor_idx;
 	int cur_vsync_idx;
 
-	u8 time_shared_busy;
-	u8 time_shared_busy_ctx_id;
 	atomic_t vf_en;
 	u32 stagger_en;
 	int overrun_debug_dump_cnt;
@@ -368,14 +346,8 @@ void reset(struct mtk_raw_device *dev);
 void dump_aa_info(struct mtk_cam_ctx *ctx,
 				 struct mtk_ae_debug_data *ae_info);
 
-int mtk_raw_call_pending_set_fmt(struct v4l2_subdev *sd,
-				 struct v4l2_subdev_format *fmt);
-
 struct v4l2_subdev *mtk_cam_find_sensor(struct mtk_cam_ctx *ctx,
 					struct media_entity *entity);
-
-void mtk_cam_update_sensor(struct mtk_cam_ctx *ctx,
-			   struct v4l2_subdev *sensor);
 
 struct mtk_raw_pipeline*
 	mtk_cam_get_link_enabled_raw(struct v4l2_subdev *seninf);

@@ -191,14 +191,8 @@ struct mtk_cam_request_stream_data {
 	atomic_t buf_state; /* default: -1 */
 	struct mtk_cam_buffer *bufs[MTK_RAW_TOTAL_NODES];
 	struct v4l2_subdev *sensor;
-	struct v4l2_subdev *seninf_old;
-	struct v4l2_subdev *seninf_new;
 	struct media_request_object *sensor_hdl_obj;  /* for complete only */
 	struct media_request_object *raw_hdl_obj;  /* for complete only */
-	u32 pad_fmt_update;
-	u32 vdev_fmt_update;
-	u32 vdev_selection_update;
-	u32 pad_selection_update;
 	struct v4l2_subdev_format seninf_fmt;
 	struct v4l2_subdev_format pad_fmt[MTK_RAW_PIPELINE_PADS_NUM];
 	struct v4l2_rect pad_selection[MTK_RAW_PIPELINE_PADS_NUM];
@@ -799,15 +793,6 @@ int mtk_cam_link_validate(struct v4l2_subdev *sd,
 			  struct media_link *link,
 			  struct v4l2_subdev_format *source_fmt,
 			  struct v4l2_subdev_format *sink_fmt);
-int mtk_cam_req_save_link_change(struct mtk_raw_pipeline *pipe,
-				 struct mtk_cam_request *cam_req,
-				 struct mtk_cam_request_stream_data *s_data);
-int mtk_cam_req_save_raw_vfmts(struct mtk_raw_pipeline *pipe,
-			       struct mtk_cam_request *cam_req,
-			       struct mtk_cam_request_stream_data *s_data);
-int mtk_cam_req_save_raw_vsels(struct mtk_raw_pipeline *pipe,
-			       struct mtk_cam_request *cam_req,
-			       struct mtk_cam_request_stream_data *s_data);
 
 struct mtk_cam_request *mtk_cam_get_req(struct mtk_cam_ctx *ctx,
 					unsigned int frame_seq_no);
@@ -833,8 +818,5 @@ struct mtk_camsv_device *get_camsv_dev(struct mtk_cam_device *cam,
 int isp_composer_create_session(struct mtk_cam_ctx *ctx);
 void isp_composer_destroy_session(struct mtk_cam_ctx *ctx);
 int PipeIDtoTGIDX(int pipe_id);
-void mstream_seamless_buf_update(struct mtk_cam_ctx *ctx,
-				struct mtk_cam_request *req, int pipe_id,
-				int previous_feature);
 
 #endif /*__MTK_CAM_H*/

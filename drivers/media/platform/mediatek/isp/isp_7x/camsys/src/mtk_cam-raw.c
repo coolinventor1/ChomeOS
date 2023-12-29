@@ -1688,7 +1688,6 @@ void initialize(struct mtk_raw_device *dev, int is_sub)
 	dev->sof_count = 0;
 	dev->vsync_count = 0;
 	dev->sub_sensor_ctrl_en = false;
-	dev->time_shared_busy = 0;
 	atomic_set(&dev->vf_en, 0);
 	dev->stagger_en = 0;
 	reset_msgfifo(dev);
@@ -1851,8 +1850,7 @@ void stream_on(struct mtk_raw_device *dev, int on)
 		mtk_cam_set_topdebug_rdyreq(dev->dev, dev->base, dev->yuv_base,
 					     TG_OVERRUN);
 		dev->overrun_debug_dump_cnt = 0;
-		if (mtk_cam_feature_is_time_shared(feature) ||
-			mtk_cam_is_m2m(ctx)) {
+		if (mtk_cam_is_m2m(ctx)) {
 			dev_info(dev->dev, "[%s] M2M view finder disable\n", __func__);
 		} else {
 			val = readl_relaxed(dev->base + REG_TG_VF_CON);
@@ -2031,8 +2029,6 @@ static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 	/* test pattern */
 	if (res->pixel_rate == 0)
 		res->pixel_rate = 450 * MHz;
-	if (mtk_cam_feature_is_time_shared(res->raw_feature))
-		res->hwn_limit_max = 1;
 	dev_dbg(cam->dev,
 		"[Res] PR = %lld, w/h=%d/%d HWN(%d)/BIN(%d)/FRZ(%d),Plan:%d\n",
 		res->pixel_rate, in_w, in_h,
@@ -2088,41 +2084,27 @@ static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 				res->frz_limit < FRZ_PXLMODE_THRES
 				? res->frz_limit : FRZ_PXLMODE_THRES;
 		}
-		if (mtk_cam_feature_is_time_shared(res->raw_feature)) {
-			tgo_pxl_mode = mtk_raw_pixelmode_calc(MTK_CAMSYS_PROC_DEFAULT_PIXELMODE,
-					twin_en, bin_en, frz_en, res->frz_ratio);
+		/*try 1-pixel mode first*/
+		for (p = 1; p <= MTK_CAMSYS_PROC_DEFAULT_PIXELMODE; p++) {
+			tgo_pxl_mode = mtk_raw_pixelmode_calc(p, twin_en, bin_en, frz_en,
+								res->frz_ratio);
+			/**
+			 * isp throughput along resource strategy
+			 * (compared with pixel rate)
+			 */
 			pixel_mode[idx] = tgo_pxl_mode;
-			if (lb_chk_res == LB_CHECK_OK) {
-				res->bin_enable = bin_en;
-				res->frz_enable = frz_en;
-				res->raw_num_used = twin_en + 1;
-				clk_res = clk_cur;
-				idx_res = idx;
-				res_found = true;
-			}
-		} else {
-			/*try 1-pixel mode first*/
-			for (p = 1; p <= MTK_CAMSYS_PROC_DEFAULT_PIXELMODE; p++) {
-				tgo_pxl_mode = mtk_raw_pixelmode_calc(p, twin_en, bin_en, frz_en,
-									res->frz_ratio);
-				/**
-				 * isp throughput along resource strategy
-				 * (compared with pixel rate)
-				 */
-				pixel_mode[idx] = tgo_pxl_mode;
 
 				/* only support 1-pixel mode */
-				if (p == 1 &&
-					lb_chk_res == LB_CHECK_OK) {
-					if (!res_found) {
-						res->bin_enable = bin_en;
-						res->frz_enable = frz_en;
-						res->raw_num_used = twin_en + 1;
-						clk_res = clk_cur;
-						idx_res = idx;
-						res_found = true;
-						break;
-					}
+			if (p == 1 &&
+				lb_chk_res == LB_CHECK_OK) {
+				if (!res_found) {
+					res->bin_enable = bin_en;
+					res->frz_enable = frz_en;
+					res->raw_num_used = twin_en + 1;
+					clk_res = clk_cur;
+					idx_res = idx;
+					res_found = true;
+					break;
 				}
 			}
 		}
@@ -2936,9 +2918,7 @@ int mtk_cam_s_data_raw_select(struct mtk_cam_request_stream_data *s_data,
 int mtk_cam_raw_select(struct mtk_cam_ctx *ctx,
 		       struct mtkcam_ipi_input_param *cfg_in_param)
 {
-	struct mtk_cam_device *cam = ctx->cam;
 	struct mtk_raw_pipeline *pipe = ctx->pipe;
-	struct mtk_raw_pipeline *pipe_chk;
 	int raw_status = 0;
 	int mask = 0x0;
 	bool selected = false;
@@ -2949,44 +2929,6 @@ int mtk_cam_raw_select(struct mtk_cam_ctx *ctx,
 
 	if (mtk_cam_is_stagger(ctx)) {
 		selected = mtk_cam_raw_stagger_select(ctx, pipe, raw_status);
-	} else if (mtk_cam_feature_is_time_shared(pipe->feature_pending)) {
-		int ts_id, ts_id_chk;
-		/*First, check if group ID used in every pipeline*/
-		/*if yes , use same engine*/
-		for (m = MTKCAM_SUBDEV_RAW_0; m < ARRAY_SIZE(pipe->raw->devs); m++) {
-			pipe_chk = pipe->raw->pipelines + m;
-			dev_info(cam->dev, "[%s] checking idx:%d pipe_id:%d pipe_chk_id:%d\n",
-				__func__, m, pipe->id, pipe_chk->id);
-			if (pipe->id != pipe_chk->id) {
-				ts_id = pipe->feature_active &
-						MTK_CAM_FEATURE_TIMESHARE_MASK;
-				ts_id_chk = pipe_chk->feature_active &
-							MTK_CAM_FEATURE_TIMESHARE_MASK;
-				if (ts_id == ts_id_chk &&
-					pipe_chk->enabled_raw != 0) {
-					mask = pipe_chk->enabled_raw & MTKCAM_SUBDEV_RAW_MASK;
-					pipe->enabled_raw |= mask;
-					selected = true;
-					break;
-				}
-			}
-		}
-		if (selected) {
-			dev_info(cam->dev, "[%s] Timeshared (%d)- enabled_raw:0x%x as pipe:%d enabled_raw:0x%x\n",
-				__func__, ts_id >> 8, pipe->enabled_raw,
-				pipe_chk->id, pipe_chk->enabled_raw);
-		} else {
-			/*if no , use new engine from a->b->c*/
-			for (m = MTKCAM_SUBDEV_RAW_0; m < ARRAY_SIZE(pipe->raw->devs); m++) {
-				pipe_chk = pipe->raw->pipelines + m;
-				mask = 1 << m;
-				if (!(raw_status & mask)) {
-					pipe->enabled_raw |= mask;
-					selected = true;
-					break;
-				}
-			}
-		}
 	} else if (pipe->res_config.raw_num_used == 3) {
 		mask = 1 << MTKCAM_SUBDEV_RAW_0
 			| 1 << MTKCAM_SUBDEV_RAW_1 | 1 << MTKCAM_SUBDEV_RAW_2;
@@ -3271,21 +3213,6 @@ mtk_raw_get_sink_pad_framefmt(struct v4l2_subdev *sd,
 	return sink_fmt;
 }
 
-static int mtk_cam_collect_psel(struct mtk_raw_pipeline *pipe,
-			 struct v4l2_subdev_selection *sel)
-{
-	pipe->req_psel_update |= 1 << sel->pad;
-	pipe->req_psel[sel->pad] = *sel;
-
-	dev_info(pipe->subdev.v4l2_dev->dev,
-		 "%s:%s:pad(%d), pending s_selection, l/t/w/h=(%d,%d,%d,%d)\n",
-		 __func__, pipe->subdev.name, sel->pad,
-		 sel->r.left, sel->r.top,
-		 sel->r.width, sel->r.height);
-
-	return 0;
-}
-
 static int mtk_raw_set_pad_selection(struct v4l2_subdev *sd,
 				struct v4l2_subdev_state *sd_state,
 				struct v4l2_subdev_selection *sel)
@@ -3302,11 +3229,10 @@ static int mtk_raw_set_pad_selection(struct v4l2_subdev *sd,
 
 	pipe = container_of(sd, struct mtk_raw_pipeline, subdev);
 
-	/* if the pipeline is streaming, pending the change */
+	/* The crop rectangle can't be changed while streaming. */
 	if (sel->which == V4L2_SUBDEV_FORMAT_ACTIVE &&
 	    !media_entity_is_streaming(&sd->entity)) {
-		mtk_cam_collect_psel(pipe, sel);
-		return 0;
+		return -EBUSY;
 	}
 
 	/*
@@ -3630,13 +3556,7 @@ static int mtk_raw_call_set_fmt(struct v4l2_subdev *sd,
 	/*sink pad format propagate to source pad*/
 	if (fmt->pad == MTK_RAW_SINK) {
 		struct v4l2_mbus_framefmt *source_mf;
-		struct v4l2_format *img_fmt;
 
-		if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE) {
-			img_fmt = &pipe->vdev_nodes[MTK_RAW_SINK].pending_fmt;
-			img_fmt->fmt.pix_mp.width = mf->width;
-			img_fmt->fmt.pix_mp.height = mf->height;
-		}
 		source_mf = mtk_raw_pipeline_get_fmt(pipe, sd_state,
 								MTK_RAW_MAIN_STREAM_OUT,
 								fmt->which);
@@ -3657,64 +3577,21 @@ static int mtk_raw_call_set_fmt(struct v4l2_subdev *sd,
 	return 0;
 }
 
-int mtk_raw_call_pending_set_fmt(struct v4l2_subdev *sd,
-				struct v4l2_subdev_format *fmt)
-{
-	struct mtk_raw_pipeline *pipe =
-		container_of(sd, struct mtk_raw_pipeline, subdev);
-	struct mtk_cam_device *cam = dev_get_drvdata(pipe->raw->cam_dev);
-
-	/* We only allow V4L2_SUBDEV_FORMAT_ACTIVE for pending set fmt */
-	if (fmt->which != V4L2_SUBDEV_FORMAT_ACTIVE) {
-		dev_info(cam->dev,
-			"%s:pipe(%d):pad(%d): only allow V4L2_SUBDEV_FORMAT_ACTIVE\n",
-				__func__, pipe->id, fmt->pad);
-		return -EINVAL;
-	}
-
-	return mtk_raw_call_set_fmt(sd, NULL, fmt, true);
-}
-
-static int mtk_cam_collect_pfmt(struct mtk_raw_pipeline *pipe,
-				struct v4l2_subdev_format *fmt)
-{
-	int pad = fmt->pad;
-
-	if (pad < 0) {
-		dev_dbg(pipe->subdev.v4l2_dev->dev,
-			"error: %s: invalid parameter(pad)\n",
-			__func__);
-		return -EINVAL;
-	}
-	pipe->req_pfmt_update |= 1 << pad;
-	pipe->req_pad_fmt[pad] = *fmt;
-
-	dev_dbg(pipe->subdev.v4l2_dev->dev,
-		"%s:%s:pad(%d), pending s_fmt, w/h/code=%d/%d/0x%x\n",
-		__func__, pipe->subdev.name,
-		pad, fmt->format.width, fmt->format.height,
-		fmt->format.code);
-
-	return 0;
-}
-
 static int mtk_raw_set_fmt(struct v4l2_subdev *sd,
 				struct v4l2_subdev_state *sd_state,
 				struct v4l2_subdev_format *fmt)
 {
-	struct mtk_raw_pipeline *pipe =
-		container_of(sd, struct mtk_raw_pipeline, subdev);
-
 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
 		return mtk_raw_try_pad_fmt(sd, sd_state, fmt);
 
-	/* if the pipeline is streaming, pending the change */
+	/* The format can't be changed while streaming. */
 	if (!media_entity_is_streaming(&sd->entity))
 		return mtk_raw_call_set_fmt(sd, sd_state, fmt, false);
 
-	mtk_cam_collect_pfmt(pipe, fmt);
 
-	return 0;
+	dev_info(sd->v4l2_dev->dev,
+		"Pipeline is streaming, cannot change format\n");
+	return -EBUSY;
 }
 
 static int mtk_raw_get_fmt(struct v4l2_subdev *sd,
@@ -3733,12 +3610,6 @@ static int mtk_raw_get_fmt(struct v4l2_subdev *sd,
 		fmt->format.code);
 
 	return 0;
-}
-
-void mtk_cam_update_sensor(struct mtk_cam_ctx *ctx, struct v4l2_subdev *sensor)
-{
-	ctx->prev_sensor = ctx->sensor;
-	ctx->sensor = sensor;
 }
 
 struct v4l2_subdev *mtk_cam_find_sensor(struct mtk_cam_ctx *ctx,

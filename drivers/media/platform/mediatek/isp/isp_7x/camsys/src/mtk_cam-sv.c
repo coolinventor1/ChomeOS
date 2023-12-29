@@ -221,64 +221,21 @@ static int mtk_camsv_call_set_fmt(struct v4l2_subdev *sd,
 	return 0;
 }
 
-int mtk_camsv_call_pending_set_fmt(struct v4l2_subdev *sd,
-				 struct v4l2_subdev_format *fmt)
-{
-	struct mtk_camsv_pipeline *pipe =
-		container_of(sd, struct mtk_camsv_pipeline, subdev);
-	struct mtk_cam_device *cam = dev_get_drvdata(pipe->sv->cam_dev);
-
-	/* We only allow V4L2_SUBDEV_FORMAT_ACTIVE for pending set fmt */
-	if (fmt->which != V4L2_SUBDEV_FORMAT_ACTIVE) {
-		dev_info(cam->dev,
-			"%s:pipe(%d):pad(%d): only allow V4L2_SUBDEV_FORMAT_ACTIVE\n",
-			__func__, pipe->id, fmt->pad);
-		return -EINVAL;
-	}
-
-	return mtk_camsv_call_set_fmt(sd, NULL, fmt);
-}
-
-static int mtk_camsv_collect_pfmt(struct mtk_camsv_pipeline *pipe,
-				struct v4l2_subdev_format *fmt)
-{
-	int pad = fmt->pad;
-
-	if (pad < 0) {
-		dev_dbg(pipe->subdev.v4l2_dev->dev,
-			"error: %s: invalid parameter(pad)\n",
-			__func__);
-		return -EINVAL;
-	}
-	pipe->req_pfmt_update |= 1 << pad;
-	pipe->req_pad_fmt[pad] = *fmt;
-
-	dev_dbg(pipe->subdev.v4l2_dev->dev,
-		"%s:%s:pad(%d), pending s_fmt, w/h/code=%d/%d/0x%x\n",
-		__func__, pipe->subdev.name,
-		pad, fmt->format.width, fmt->format.height,
-		fmt->format.code);
-
-	return 0;
-}
-
 static int mtk_camsv_set_fmt(struct v4l2_subdev *sd,
 			  struct v4l2_subdev_state *sd_state,
 			  struct v4l2_subdev_format *fmt)
 {
-	struct mtk_camsv_pipeline *pipe =
-		container_of(sd, struct mtk_camsv_pipeline, subdev);
 
 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
 		return mtk_camsv_call_set_fmt(sd, sd_state, fmt);
 
-	/* if the pipeline is streaming, pending the change */
+	/* The format can't be changed while streaming. */
 	if (!media_entity_is_streaming(&sd->entity))
 		return mtk_camsv_call_set_fmt(sd, sd_state, fmt);
 
-	mtk_camsv_collect_pfmt(pipe, fmt);
-
-	return 0;
+	dev_info(sd->v4l2_dev->dev,
+		"Pipeline is streamng, cannot change format\n");
+	return -EBUSY;
 }
 
 static int mtk_camsv_get_fmt(struct v4l2_subdev *sd,
@@ -1437,7 +1394,7 @@ int mtk_cam_sv_apply_all_buffers(struct mtk_cam_ctx *ctx, u64 ts_ns)
 				/* initial request readout will be delayed 1 frame */
 				if (ctx->used_raw_num && !mtk_cam_is_subsample(ctx) &&
 					!mtk_cam_is_stagger(ctx) && !mtk_cam_is_stagger_m2m(ctx) &&
-					!mtk_cam_is_time_shared(ctx) && !mtk_cam_is_mstream(ctx))
+					!mtk_cam_is_mstream(ctx))
 					mtk_cam_sv_write_rcnt(ctx, ctx->sv_pipe[i]->id);
 			} else {
 				if (ctx->sv_wq)
@@ -1505,7 +1462,6 @@ int mtk_cam_sv_apply_next_buffer(struct mtk_cam_ctx *ctx,
 					if (ctx->used_raw_num && !mtk_cam_is_subsample(ctx) &&
 						!mtk_cam_is_stagger(ctx) &&
 						!mtk_cam_is_stagger_m2m(ctx) &&
-						!mtk_cam_is_time_shared(ctx) &&
 						!mtk_cam_is_mstream(ctx))
 						mtk_cam_sv_write_rcnt(ctx, ctx->sv_pipe[i]->id);
 				} else {
@@ -1519,71 +1475,6 @@ int mtk_cam_sv_apply_next_buffer(struct mtk_cam_ctx *ctx,
 					queue_work(ctx->sv_wq, &buf_entry->s_data->sv_work.work);
 			}
 			break;
-		}
-	}
-
-	return 1;
-}
-
-int mtk_cam_sv_rgbw_apply_next_buffer(
-	struct mtk_cam_request_stream_data *s_data)
-{
-	struct mtk_cam_ctx *ctx = s_data->ctx;
-	struct mtk_cam_device *cam = ctx->cam;
-	struct mtk_camsv_device *camsv_dev;
-	dma_addr_t base_addr;
-	unsigned int seq_no;
-	int i, ret = 0;
-
-	for (i = MTKCAM_SUBDEV_CAMSV_START;
-	     i < MTKCAM_SUBDEV_CAMSV_START + cam->num_camsv_devices; i++) {
-		if (ctx->pipe->enabled_raw & (1 << i)) {
-			camsv_dev = get_camsv_dev(
-				ctx->cam, &ctx->cam->sv.pipelines[
-					i - MTKCAM_SUBDEV_CAMSV_START]);
-			base_addr = s_data->sv_frame_params.img_out.buf[0][0].iova;
-			seq_no = s_data->frame_seq_no;
-			mtk_cam_sv_enquehwbuf(camsv_dev, base_addr, seq_no);
-			ret = 1;
-		}
-	}
-
-	return ret;
-}
-
-int mtk_cam_sv_apply_switch_buffers(struct mtk_cam_ctx *ctx)
-{
-	unsigned int seq_no;
-	dma_addr_t base_addr;
-	struct mtk_camsv_working_buf_entry *buf_entry;
-	struct mtk_camsv_device *camsv_dev;
-	int i;
-
-	for (i = 0; i < ctx->used_sv_num; i++) {
-		camsv_dev = get_camsv_dev(ctx->cam, ctx->sv_pipe[i]);
-
-		spin_lock(&ctx->sv_using_buffer_list[i].lock);
-		if (list_empty(&ctx->sv_using_buffer_list[i].list)) {
-			spin_unlock(&ctx->sv_using_buffer_list[i].lock);
-			return 0;
-		}
-		buf_entry = list_first_entry(&ctx->sv_using_buffer_list[i].list,
-				struct mtk_camsv_working_buf_entry, list_entry);
-		list_del(&buf_entry->list_entry);
-		ctx->sv_using_buffer_list[i].cnt--;
-		spin_unlock(&ctx->sv_using_buffer_list[i].lock);
-		spin_lock(&ctx->sv_processing_buffer_list[i].lock);
-		list_add_tail(&buf_entry->list_entry,
-				&ctx->sv_processing_buffer_list[i].list);
-		ctx->sv_processing_buffer_list[i].cnt++;
-		spin_unlock(&ctx->sv_processing_buffer_list[i].lock);
-
-		if (buf_entry->s_data->req->pipe_used & (1 << ctx->sv_pipe[i]->id)) {
-			seq_no = buf_entry->s_data->frame_seq_no;
-			base_addr =
-				buf_entry->s_data->sv_frame_params.img_out.buf[0][0].iova;
-			camsv_dev->is_enqueued = 1;
-			mtk_cam_sv_enquehwbuf(camsv_dev, base_addr, seq_no);
 		}
 	}
 

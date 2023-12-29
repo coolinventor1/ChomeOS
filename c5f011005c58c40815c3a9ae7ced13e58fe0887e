@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd163c18_3176d285",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-12-29T07:07:16Z",
+      "side": 1,
+      "message": "Hi please have a look, thanks! I actually not able to build the kernel 6.6 locally, so rely on the cq to verify it can be built.",
+      "revId": "c5f011005c58c40815c3a9ae7ced13e58fe0887e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

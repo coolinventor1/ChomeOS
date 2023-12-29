@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cdad604_bdff6245",
+        "filename": "drivers/hid/hx-hid/hx_ic_83102j.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4345,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2023-12-29T06:26:29Z",
+      "side": 1,
+      "message": "If resume is called by drm panel notifier, this himax_resume_work_func could also be removed.",
+      "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c27ce6e_ac1af00f",
         "filename": "drivers/hid/hx-hid/hx_ic_83102j.c",
         "patchSetId": 1

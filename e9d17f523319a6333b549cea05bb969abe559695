@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a89818f_84e7ee76",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-12-29T05:57:48Z",
+      "side": 1,
+      "message": "MT8183 and MT8192 are not using v5.15 kernel though, but I can update them in the corresponding kernel branches.",
+      "parentUuid": "5636cfe8_d28ad86b",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 21
+      },
+      "revId": "e9d17f523319a6333b549cea05bb969abe559695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c34c7686_93c16e89",
         "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
         "patchSetId": 2

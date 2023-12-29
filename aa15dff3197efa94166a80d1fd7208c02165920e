@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a080f03c_717e779f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2023-12-29T05:47:25Z",
+      "side": 1,
+      "message": "Hi, I think there\u0027s some line no more needed could be remove. And remove PM to prevent access to suspend and resume function from different subsystem.",
+      "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "562156b9_9bb81252",
+        "filename": "drivers/hid/hx-hid/hx_ic_83102j.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4329,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2023-12-29T05:47:25Z",
+      "side": 1,
+      "message": "Line 4320 -4324 and 4328 could be removed.",
+      "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c27ce6e_ac1af00f",
+        "filename": "drivers/hid/hx-hid/hx_ic_83102j.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4358,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2023-12-29T05:47:25Z",
+      "side": 1,
+      "message": "Suggest remove 4347 - 4357, prevent pm access",
+      "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51dfaa59_930d3d21",
+        "filename": "drivers/hid/hx-hid/hx_ic_83102j.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4706,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2023-12-29T05:47:25Z",
+      "side": 1,
+      "message": "Line 4689 - 4705 could be removed if use drm panel notifier.",
+      "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42da08cb_3c95a0ca",
+        "filename": "drivers/hid/hx-hid/hx_ic_83102j.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4997,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2023-12-29T05:47:25Z",
+      "side": 1,
+      "message": "I think 4985 - 4997 could be remove, it\u0027s a paired code with what you removed from left 4889 - 4919",
+      "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ba891c_b504b2a6",
+        "filename": "drivers/hid/hx-hid/hx_ic_83102j.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5141,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2023-12-29T05:47:25Z",
+      "side": 1,
+      "message": "Remove PM to prevent PM access",
+      "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91268034_7da5c106",
+        "filename": "drivers/hid/hx-hid/hx_ic_83102j.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2023-12-29T05:47:25Z",
+      "side": 1,
+      "message": "691 and 692 could be removed",
+      "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

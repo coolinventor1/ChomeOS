@@ -218,6 +218,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a53633ad_62da0d16",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-12-29T00:55:54Z",
+      "side": 1,
+      "message": "Although removing them is look good , No Tainted happened",
+      "parentUuid": "4fb1b7aa_e26711a0",
+      "revId": "825cbae82314df61d8577744a46d768603bfa457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85f8aa41_b6efedfd",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 11

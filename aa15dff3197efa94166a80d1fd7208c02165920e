@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d16d42_b087c7cc",
+        "filename": "drivers/hid/hx-hid/hx_ic_83102j.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4329,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2023-12-29T09:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "562156b9_9bb81252",
+      "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cdad604_bdff6245",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-12-29T06:26:29Z",
       "side": 1,
       "message": "If resume is called by drm panel notifier, this himax_resume_work_func could also be removed.",
+      "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e6cf7f3_eebd4f2e",
+        "filename": "drivers/hid/hx-hid/hx_ic_83102j.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4345,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2023-12-29T09:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cdad604_bdff6245",
       "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef639fa7_859583d1",
+        "filename": "drivers/hid/hx-hid/hx_ic_83102j.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4358,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2023-12-29T09:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c27ce6e_ac1af00f",
+      "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51dfaa59_930d3d21",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-12-29T05:47:25Z",
       "side": 1,
       "message": "Line 4689 - 4705 could be removed if use drm panel notifier.",
+      "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc6aa0c_69b03aab",
+        "filename": "drivers/hid/hx-hid/hx_ic_83102j.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4706,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2023-12-29T09:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51dfaa59_930d3d21",
       "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f42bdde_913dfc1a",
+        "filename": "drivers/hid/hx-hid/hx_ic_83102j.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4997,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2023-12-29T09:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42da08cb_3c95a0ca",
+      "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53ba891c_b504b2a6",
@@ -116,6 +206,24 @@
       "writtenOn": "2023-12-29T05:47:25Z",
       "side": 1,
       "message": "Remove PM to prevent PM access",
+      "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb1f6d2_4661fe79",
+        "filename": "drivers/hid/hx-hid/hx_ic_83102j.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5141,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2023-12-29T09:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53ba891c_b504b2a6",
       "revId": "aa15dff3197efa94166a80d1fd7208c02165920e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

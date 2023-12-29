@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0c2d41_b16dc645",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-12-29T07:09:54Z",
+      "side": 1,
+      "message": "Please mention the exact CHROMIUM patch",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 5
+      },
+      "revId": "c5f011005c58c40815c3a9ae7ced13e58fe0887e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fd163c18_3176d285",
@@ -14,6 +37,23 @@
       "writtenOn": "2023-12-29T07:07:16Z",
       "side": 1,
       "message": "Hi please have a look, thanks! I actually not able to build the kernel 6.6 locally, so rely on the cq to verify it can be built.",
+      "revId": "c5f011005c58c40815c3a9ae7ced13e58fe0887e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5066b1ac_25484b7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-12-29T07:09:54Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
       "revId": "c5f011005c58c40815c3a9ae7ced13e58fe0887e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

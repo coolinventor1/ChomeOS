@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1180f6_ffe82035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2023-12-29T06:36:27Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8760415392321109265) is being automatically retried for the following reasons:\n- Some child builders are now retryable:skyrim-cq, sludge-slim-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "b70f7c6455e5476cef87c6e031216746b627c52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

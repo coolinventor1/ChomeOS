@@ -311,6 +311,7 @@ intel_crtc_destroy_state(struct drm_crtc *crtc,
 	kfree(crtc_state);
 }
 
+<<<<<<< HEAD   (8ca656 CHROMIUM: Bluetooth: Improve adv/scan use around random addr)
 static int intel_atomic_setup_scaler(struct intel_crtc_scaler_state *scaler_state,
 				     int num_scalers_need, struct intel_crtc *intel_crtc,
 				     const char *name, int idx,
@@ -567,6 +568,8 @@ int intel_atomic_setup_scalers(struct drm_i915_private *dev_priv,
 	return 0;
 }
 
+=======
+>>>>>>> BRANCH (142861 Linux 6.1.70-rc1)
 struct drm_atomic_state *
 intel_atomic_state_alloc(struct drm_device *dev)
 {

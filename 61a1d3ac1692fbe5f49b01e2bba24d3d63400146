@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbbe745e_aca11407",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3220284
+      },
+      "writtenOn": "2024-01-01T04:34:51Z",
+      "side": 1,
+      "message": "edvard.adamenko@gmail.com",
+      "revId": "61a1d3ac1692fbe5f49b01e2bba24d3d63400146",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

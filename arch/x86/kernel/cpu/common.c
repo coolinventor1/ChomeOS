@@ -1875,7 +1875,6 @@ static void identify_cpu(struct cpuinfo_x86 *c)
 	setup_smep(c);
 	setup_smap(c);
 	setup_umip(c);
-	setup_keylocker(c);
 
 	/* Enable FSGSBASE instructions if available. */
 	if (cpu_has(c, X86_FEATURE_FSGSBASE)) {
@@ -2352,6 +2351,9 @@ void cpu_init_secondary(void)
 	cpu_init_exception_handling();
 	cpu_init();
 	fpu__init_cpu();
+
+	/* The internal key load depends on the FPU setup */
+	setup_keylocker(&cpu_data(smp_processor_id()));
 }
 #endif
 
@@ -2452,6 +2454,9 @@ void __init arch_cpu_finalize_init(void)
 	 */
 	fpu__init_system();
 	fpu__init_cpu();
+
+	/* The keylocker needs the FPU setup */
+	setup_keylocker(&boot_cpu_data);
 
 	alternative_instructions();
 

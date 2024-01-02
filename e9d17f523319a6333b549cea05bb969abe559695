@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0e9f8d8_adde3385",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-01-02T18:09:15Z",
+      "side": 1,
+      "message": "then we can set them as `n`? But in case someone wants to try 8183/8192 on 5.15... I think we can still make these options consistent.",
+      "parentUuid": "2a89818f_84e7ee76",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 21
+      },
+      "revId": "e9d17f523319a6333b549cea05bb969abe559695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c34c7686_93c16e89",
         "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
         "patchSetId": 2

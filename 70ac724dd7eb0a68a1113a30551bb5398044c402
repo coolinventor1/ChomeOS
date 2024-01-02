@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e20de317_f00f278b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2024-01-02T20:16:35Z",
+      "side": 1,
+      "message": "There\u0027s a merge conflict because of crrev/c/5107648.\n\nI\u0027ll just upload a new patch instead.",
+      "revId": "70ac724dd7eb0a68a1113a30551bb5398044c402",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

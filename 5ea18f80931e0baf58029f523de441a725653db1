@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a47a29_664dec31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T07:14:37Z",
+      "side": 1,
+      "message": "Please add the following tags:\n\n```\nBUG\u003db:317165464\nTEST\u003d\u003chowever you tested the CLs\u003e\nUPSTREAM-TASK\u003db:317165464\n```",
+      "revId": "5ea18f80931e0baf58029f523de441a725653db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de0f9fb_7cf2440d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T07:14:37Z",
+      "side": 1,
+      "message": "Please add your \"Signed-off-by\".",
+      "revId": "5ea18f80931e0baf58029f523de441a725653db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c30d0b5_a4662d90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T07:14:37Z",
+      "side": 1,
+      "message": "Please add the following tags:\n\n```\nBUG\u003db:317165464\nTEST\u003d\u003chowever you tested the CLs\u003e\nUPSTREAM-TASK\u003db:317165464\n```",
+      "revId": "5ea18f80931e0baf58029f523de441a725653db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

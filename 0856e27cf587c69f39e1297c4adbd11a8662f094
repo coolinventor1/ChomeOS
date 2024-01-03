@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b5f22f7_0cf8717d",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_chameleonv3.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-01-03T11:40:49Z",
+      "side": 1,
+      "message": "If I understand correctly, this is a device-specific property, so it should use a vendor prefix (`google,` in this case):\n\nhttps://docs.kernel.org/devicetree/bindings/writing-bindings.html#properties\n\nIt should also be documented in the devicetree bindings (under `Documentation/devicetree/bindings`).",
+      "revId": "0856e27cf587c69f39e1297c4adbd11a8662f094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35a6f7f7_bd6e10ee",
         "filename": "arch/arm/boot/dts/socfpga_arria10_chameleonv3.dts",
         "patchSetId": 1
@@ -31,6 +48,24 @@
       "writtenOn": "2023-12-22T19:12:52Z",
       "side": 1,
       "message": "For the framebuffers nodes, @panikiel used numbers 1-4 instead of 0-3 here. It may be worth to decide on one version and use it everywhere. (I prefer 0-3 btw)",
+      "revId": "0856e27cf587c69f39e1297c4adbd11a8662f094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e69b67_00561c58",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_chameleonv3.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-01-03T11:40:49Z",
+      "side": 1,
+      "message": "I also like 0-3 more, especially that it\u0027s how they\u0027re named in hardware. I think it\u0027s a good idea to change that in the next version of the video driver. I\u0027m not sure about changing the existing one, though.",
+      "parentUuid": "35a6f7f7_bd6e10ee",
       "revId": "0856e27cf587c69f39e1297c4adbd11a8662f094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

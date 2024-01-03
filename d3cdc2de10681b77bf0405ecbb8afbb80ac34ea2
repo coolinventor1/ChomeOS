@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b3eba2_364af6a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-03T05:35:18Z",
+      "side": 1,
+      "message": "Let me know if you want to squash it into a particular CLs in the ToT.",
+      "revId": "d3cdc2de10681b77bf0405ecbb8afbb80ac34ea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

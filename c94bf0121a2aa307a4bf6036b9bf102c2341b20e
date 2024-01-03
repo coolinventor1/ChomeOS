@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d679fae_7d5ef059",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T06:22:23Z",
+      "side": 1,
+      "message": "In this case you should return an error.",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72684181_0f60596b",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T06:22:23Z",
+      "side": 1,
+      "message": "You should return the error.",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c535657_4d28b52d",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T06:22:23Z",
+      "side": 1,
+      "message": "There\u0027s nothing special, other than the different error code, which doesn\u0027t make much sense. Please simplify:\n\n```suggestion\nmodule_platform_driver(hw_logger_init, hw_logger_exit);\n```",
+      "range": {
+        "startLine": 1362,
+        "startChar": 10,
+        "endLine": 1381,
+        "endChar": 28
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65230b2c_078d83a4",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T06:22:23Z",
+      "side": 1,
+      "message": "```suggestion\nMODULE_DESCRIPTION(\"MediaTek APU Hardware Logger Driver\");\n```",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

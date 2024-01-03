@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6913b694_baa01b7c",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-03T06:22:23Z",
+      "side": 1,
+      "message": "There are still a lot of them.\n\nFor any variables related to driver / device instance state, please have a top level data structure that encapsulates all the state data. Allocate an instance of the data structure, and tie it to the device with `platform_set_drvdata()`. If you really need a singleton, that should be the only one.\n\nIn each function where you need to access the state, retrieve the state from the `struct device` pointer with `dev_get_drvdata()`. If it is a `struct platform_device` pointer, then you can use `platform_get_drvdata()`.\n\nThere should be no global variables other than module parameters. Global constants are OK when they make sense.",
+      "parentUuid": "c2a0fcd6_1bd4fbae",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 118,
+        "endChar": 0
+      },
+      "revId": "0f985512cdd394121c8930345282fa07568cecc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e084726_e8bfa67c",
         "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
         "patchSetId": 20

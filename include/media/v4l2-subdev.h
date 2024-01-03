@@ -714,6 +714,19 @@ struct v4l2_subdev_state {
 };
 
 /**
+ * struct v4l2_pad_dv_timings - dv timings for individual pads
+ *
+ * @pad: pad number
+ * @timings: pointer to &struct v4l2_dv_timings
+ *
+ * This structure is used to query the dv timings for an individual pad.
+ */
+struct v4l2_pad_dv_timings {
+	u32 pad;
+	struct v4l2_dv_timings *timings;
+};
+
+/**
  * struct v4l2_subdev_pad_ops - v4l2-subdev pad level operations
  *
  * @init_cfg: initialize the pad config to default values
@@ -742,6 +755,8 @@ struct v4l2_subdev_state {
  *
  * @enum_dv_timings: callback for VIDIOC_SUBDEV_ENUM_DV_TIMINGS() ioctl handler
  *		     code.
+ *
+ * @query_pad_dv_timings: query dv timings for an individual pad.
  *
  * @link_validate: used by the media controller code to check if the links
  *		   that belongs to a pipeline can be used for stream.
@@ -794,6 +809,8 @@ struct v4l2_subdev_pad_ops {
 			      struct v4l2_dv_timings_cap *cap);
 	int (*enum_dv_timings)(struct v4l2_subdev *sd,
 			       struct v4l2_enum_dv_timings *timings);
+	int (*query_pad_dv_timings)(struct v4l2_subdev *sd,
+				    struct v4l2_pad_dv_timings *pad_timings);
 #ifdef CONFIG_MEDIA_CONTROLLER
 	int (*link_validate)(struct v4l2_subdev *sd, struct media_link *link,
 			     struct v4l2_subdev_format *source_fmt,

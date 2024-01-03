@@ -210,6 +210,8 @@ struct mtk_dsi {
 	u32 irq_data;
 	wait_queue_head_t irq_wait_queue;
 	const struct mtk_dsi_driver_data *driver_data;
+	void (*vblank_cb)(void *data);
+	void *vblank_cb_data;
 };
 
 static inline struct mtk_dsi *bridge_to_dsi(struct drm_bridge *b)
@@ -536,7 +538,8 @@ static void mtk_dsi_set_cmd_mode(struct mtk_dsi *dsi)
 
 static void mtk_dsi_set_interrupt_enable(struct mtk_dsi *dsi)
 {
-	u32 inten = LPRX_RD_RDY_INT_FLAG | CMD_DONE_INT_FLAG | VM_DONE_INT_FLAG;
+	u32 inten = LPRX_RD_RDY_INT_FLAG | CMD_DONE_INT_FLAG | VM_DONE_INT_FLAG |
+		    EXT_TE_RDY_INT_FLAG;
 
 	writel(inten, dsi->regs + DSI_INTEN);
 }
@@ -574,7 +577,8 @@ static irqreturn_t mtk_dsi_irq(int irq, void *dev_id)
 {
 	struct mtk_dsi *dsi = dev_id;
 	u32 status, tmp;
-	u32 flag = LPRX_RD_RDY_INT_FLAG | CMD_DONE_INT_FLAG | VM_DONE_INT_FLAG;
+	u32 flag = LPRX_RD_RDY_INT_FLAG | CMD_DONE_INT_FLAG | VM_DONE_INT_FLAG |
+		   EXT_TE_RDY_INT_FLAG;
 
 	status = readl(dsi->regs + DSI_INTSTA) & flag;
 
@@ -583,6 +587,13 @@ static irqreturn_t mtk_dsi_irq(int irq, void *dev_id)
 			mtk_dsi_mask(dsi, DSI_RACK, RACK, RACK);
 			tmp = readl(dsi->regs + DSI_INTSTA);
 		} while (tmp & DSI_BUSY);
+
+		if (status & EXT_TE_RDY_INT_FLAG) {
+			struct drm_crtc *crtc = (struct drm_crtc *)dsi->vblank_cb_data;
+
+			if (crtc)
+				dsi->vblank_cb(crtc);
+		}
 
 		mtk_dsi_mask(dsi, DSI_INTSTA, status, 0);
 		mtk_dsi_irq_data_set(dsi, status);
@@ -849,6 +860,24 @@ static const struct drm_bridge_funcs mtk_dsi_bridge_funcs = {
 	.atomic_reset = drm_atomic_helper_bridge_reset,
 	.mode_set = mtk_dsi_bridge_mode_set,
 };
+
+void mtk_dsi_register_vblank_cb(struct device *dev,
+				void (*vblank_cb)(void *),
+				void *vblank_cb_data)
+{
+	struct mtk_dsi *dsi = dev_get_drvdata(dev);
+
+	dsi->vblank_cb = vblank_cb;
+	dsi->vblank_cb_data = vblank_cb_data;
+}
+
+void mtk_dsi_unregister_vblank_cb(struct device *dev)
+{
+	struct mtk_dsi *dsi = dev_get_drvdata(dev);
+
+	dsi->vblank_cb = NULL;
+	dsi->vblank_cb_data = NULL;
+}
 
 void mtk_dsi_ddp_start(struct device *dev)
 {

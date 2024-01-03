@@ -302,6 +302,8 @@ static const struct mtk_ddp_comp_funcs ddp_dither = {
 };
 
 static const struct mtk_ddp_comp_funcs ddp_dpi = {
+	.register_vblank_cb = mtk_dpi_register_vblank_cb,
+	.unregister_vblank_cb = mtk_dpi_unregister_vblank_cb,
 	.start = mtk_dpi_start,
 	.stop = mtk_dpi_stop,
 };
@@ -315,6 +317,8 @@ static const struct mtk_ddp_comp_funcs ddp_dsc = {
 };
 
 static const struct mtk_ddp_comp_funcs ddp_dsi = {
+	.register_vblank_cb = mtk_dsi_register_vblank_cb,
+	.unregister_vblank_cb = mtk_dsi_unregister_vblank_cb,
 	.start = mtk_dsi_ddp_start,
 	.stop = mtk_dsi_ddp_stop,
 };

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd46bfea_1137859f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-01-03T16:55:32Z",
+      "side": 1,
+      "message": "Is this really needed ? There should be no devices left using chromeos-4.14.",
+      "revId": "768b0323197c304a86aebeba66d6d44786ba2773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

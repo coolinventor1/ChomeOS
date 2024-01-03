@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48bcc5b_b27da7dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 172
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-03T07:51:49Z",
+      "side": 1,
+      "message": "Drop CL:5148405 (i.e. restore #170). The CL depends on CL:5148843 which needs to be landed first.",
+      "revId": "398fd0f5a054c0d337724826c40b2a160c055ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

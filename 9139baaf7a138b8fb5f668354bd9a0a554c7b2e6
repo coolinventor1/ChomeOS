@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d882ebf3_a435bdff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-04T10:27:27Z",
+      "side": 1,
+      "message": "This driver only does two things.\n\n1. It sets the default voltage for the regulator supplies. If there is no need to do DVFS, then the default voltage can and _should_ be set in the device tree using `regulator-{min,max}-microvolt` properties.\n\n2. It established an IPI for sending the temperature. The only reference to the platform device is for the thermal zone name property. The property should be moved to the rpmsg DT node.\n\nAfter these changes, the platform device node and apu-pwr platform driver can be removed.",
+      "revId": "9139baaf7a138b8fb5f668354bd9a0a554c7b2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

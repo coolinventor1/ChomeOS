@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ac9d78_b9c07c9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560837
+      },
+      "writtenOn": "2024-01-04T20:08:50Z",
+      "side": 1,
+      "message": "Verified the revert fixes the display issue on ToT, cherry-pick into 121",
+      "revId": "6b6a521d3bc36355158dc26210eefe9d81fa9f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

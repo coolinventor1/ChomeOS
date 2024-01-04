@@ -13,6 +13,7 @@
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/gpio/consumer.h>
+#include <linux/pinctrl/consumer.h>
 #include <linux/platform_device.h>
 #include <linux/platform_data/spi-mt65xx.h>
 #include <linux/pm_runtime.h>
@@ -171,6 +172,9 @@ struct mtk_spi {
 	struct device *dev;
 	dma_addr_t tx_dma;
 	dma_addr_t rx_dma;
+	struct pinctrl *pinctrl;
+	struct pinctrl_state *pins_suspend;
+	struct pinctrl_state *pins_default;
 };
 
 static const struct mtk_spi_compatible mtk_common_compat;
@@ -1191,6 +1195,23 @@ static int mtk_spi_probe(struct platform_device *pdev)
 	else
 		dma_set_max_seg_size(dev, SZ_256K);
 
+	mdata->pinctrl = devm_pinctrl_get(&pdev->dev);
+	if (IS_ERR(mdata->pinctrl)) {
+		mdata->pinctrl = NULL;
+	}
+	if (mdata->pinctrl) {
+		mdata->pins_suspend = pinctrl_lookup_state(mdata->pinctrl, "suspend");
+		if (IS_ERR(mdata->pins_suspend)) {
+			mdata->pins_suspend = NULL;
+			dev_err(&pdev->dev, "Cannot find pinctrl suspend!\n");
+		}
+
+		mdata->pins_default = pinctrl_lookup_state(mdata->pinctrl, "default");
+		if (IS_ERR(mdata->pins_default)) {
+			mdata->pins_default = NULL;
+			dev_err(&pdev->dev, "Cannot find pinctrl default!\n");
+		}
+	}
 	mdata->parent_clk = devm_clk_get(dev, "parent-clk");
 	if (IS_ERR(mdata->parent_clk))
 		return dev_err_probe(dev, PTR_ERR(mdata->parent_clk),
@@ -1310,6 +1331,9 @@ static int mtk_spi_suspend(struct device *dev)
 		clk_disable_unprepare(mdata->spi_hclk);
 	}
 
+	if (mdata->pinctrl && mdata->pins_suspend)
+		pinctrl_select_state(mdata->pinctrl, mdata->pins_suspend);
+
 	return ret;
 }
 
@@ -1339,6 +1363,9 @@ static int mtk_spi_resume(struct device *dev)
 		clk_disable_unprepare(mdata->spi_clk);
 		clk_disable_unprepare(mdata->spi_hclk);
 	}
+
+	if (mdata->pinctrl && mdata->pins_default)
+		pinctrl_select_state(mdata->pinctrl, mdata->pins_default);
 
 	return ret;
 }

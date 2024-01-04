@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d45f81ae_f9b64197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 173
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-04T06:38:47Z",
+      "side": 1,
+      "message": "Squash CL:5150596 into CL:5047698",
+      "revId": "f67d2367fbd9baa33ef199a273d1db0d5d202562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

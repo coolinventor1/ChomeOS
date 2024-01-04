@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d989d04_f5f3b845",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 174
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-04T06:57:54Z",
+      "side": 1,
+      "message": "- rebase ToT onto `f823cc2073fc UPSTREAM: keys, dns: Fix missing size check of V1 server-list header` to pick up CL:5154772 and CL:5148843\n- re-add CL:5148405",
+      "revId": "9206152ccc012168675daae2146f5c41f71c4cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,7 +16,7 @@
 
 &disp_dsi0 {
 	panel: panel1@0 {
-		compatible = "boe,tv110wum-ll0";
+		compatible = "boe,nv110wum-l60";
 	};
 };
 

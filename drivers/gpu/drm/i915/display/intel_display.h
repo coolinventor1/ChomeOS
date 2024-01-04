@@ -570,5 +570,10 @@ void assert_transcoder(struct drm_i915_private *dev_priv,
 	I915_STATE_WARN((x), "%s", "WARN_ON(" __stringify(x) ")")
 
 bool intel_scanout_needs_vtd_wa(struct drm_i915_private *i915);
+void intel_display_driver_enable_user_access(struct drm_i915_private *i915);
+void intel_display_driver_disable_user_access(struct drm_i915_private *i915);
+void intel_display_driver_suspend_access(struct drm_i915_private *i915);
+void intel_display_driver_resume_access(struct drm_i915_private *i915);
+bool intel_display_driver_check_access(struct drm_i915_private *i915);
 
 #endif

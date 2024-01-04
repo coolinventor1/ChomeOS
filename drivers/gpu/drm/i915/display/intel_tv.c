@@ -40,6 +40,7 @@
 #include "intel_connector.h"
 #include "intel_crtc.h"
 #include "intel_de.h"
+#include "intel_display.h"
 #include "intel_display_types.h"
 #include "intel_dpll.h"
 #include "intel_hotplug.h"
@@ -1727,6 +1728,9 @@ intel_tv_detect(struct drm_connector *connector,
 
 	if (!INTEL_DISPLAY_ENABLED(i915))
 		return connector_status_disconnected;
+
+	if (!intel_display_driver_check_access(i915))
+		return connector->status;
 
 	if (force) {
 		struct intel_load_detect_pipe tmp;

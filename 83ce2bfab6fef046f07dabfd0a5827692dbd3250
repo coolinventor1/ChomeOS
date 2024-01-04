@@ -16,6 +16,23 @@
       "message": "Hi Benson, PTAL. Thanks!",
       "revId": "83ce2bfab6fef046f07dabfd0a5827692dbd3250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b08715_e3b0bf08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-04T22:28:14Z",
+      "side": 1,
+      "message": "We\u0027re not shipping any device which uses this alt mode driver on 5.15, so it\u0027s fine to drop this.",
+      "revId": "83ce2bfab6fef046f07dabfd0a5827692dbd3250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

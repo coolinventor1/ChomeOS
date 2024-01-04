@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "600ff775_46cd766a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2024-01-04T03:40:31Z",
+      "side": 1,
+      "message": "I  backported this patch from upstream as it resolved an issue on Skyrim where the DUT would reboot after:\n1. At least one suspend/resume cycle was performed\n2. An SD card was plugged in\n\nFix one device, break another...",
+      "revId": "2dfd509d6a85bbfcee93107d7aec9a31f12fa4e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

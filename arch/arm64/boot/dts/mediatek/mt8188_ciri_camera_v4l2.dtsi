@@ -158,11 +158,11 @@
 		};
 	};
 
-    	eeprom@50 {
-        	compatible = "atmel,24c64";
-        	reg = <0x50>;
-        	pagesize = <32>;
-        	vcc-supply = <&mt6359_vcamio_ldo_reg>;
-        	device-id = <0>;
-    	};
+        eeprom@50 {
+                compatible = "atmel,24c64";
+                reg = <0x50>;
+                pagesize = <32>;
+                vcc-supply = <&mt6359_vcamio_ldo_reg>;
+                device-id = <0>;
+        };
 };

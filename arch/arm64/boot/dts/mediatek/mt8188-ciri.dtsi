@@ -127,8 +127,9 @@
 };
 
 &spi1 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&spi1_pins>;
+	pinctrl-names = "sleep", "default";
+	pinctrl-0 = <&spi1_pins_sleep>;
+	pinctrl-1 = <&spi1_pins>;
 	status = "okay";
 	dma-names = "tx","rx";
 	num-cs = <1>;
@@ -361,6 +362,16 @@
 		pins-rst {
 			pinmux = <PINMUX_GPIO5__FUNC_B_GPIO5>;
 			output-high;
+		};
+	};
+
+	spi1_pins_sleep: spi1-pins-sleep {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO75__FUNC_B_GPIO75>,
+				 <PINMUX_GPIO76__FUNC_B_GPIO76>,
+				 <PINMUX_GPIO77__FUNC_B_GPIO77>,
+				 <PINMUX_GPIO78__FUNC_B_GPIO78>;
+			output-low;
 		};
 	};
 

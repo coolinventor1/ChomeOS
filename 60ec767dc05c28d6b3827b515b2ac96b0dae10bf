@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e857e3_c580d973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-01-05T02:49:57Z",
+      "side": 1,
+      "message": "Hi,Yaya  \n Please help squash to camera TOT ,thanks.",
+      "revId": "60ec767dc05c28d6b3827b515b2ac96b0dae10bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

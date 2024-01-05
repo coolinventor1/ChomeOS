@@ -4936,6 +4936,7 @@ int himax_spi_drv_probe(struct spi_device *spi)
 
 	spi->bits_per_word = 8;
 	spi->mode = SPI_MODE_3;
+	spi->cs_setup.value = 300;
 	spi->chip_select = 0;
 
 	ts->spi = spi;

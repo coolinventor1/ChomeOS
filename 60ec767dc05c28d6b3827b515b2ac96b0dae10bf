@@ -33,6 +33,24 @@
       "message": "Hi Cong\n\nwould you please split this patch 2 part？\none is for dts, and another is for driver.",
       "revId": "60ec767dc05c28d6b3827b515b2ac96b0dae10bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2437c98a_59dd833a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-01-05T13:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "458286fc_a155f2e3",
+      "revId": "60ec767dc05c28d6b3827b515b2ac96b0dae10bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

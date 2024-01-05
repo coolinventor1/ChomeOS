@@ -236,6 +236,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9652007_7bf4d2f9",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-01-05T01:06:37Z",
+      "side": 1,
+      "message": "Thanks for the experiment. So I do understand your motivation here, but I do not see how `disable_irq` helps with power saving.\n\nAre you worried about receiving an interrupt when a device is not being used? If so, what I don\u0027t understand is how that interrupt comes to be raised. My understanding is\n- the AIE hardware is only managed by this driver\n- this driver can appropriately control the hardware so that it will not generate an interrupt when the hardware is not in use (in other words, this driver can initialize the AIE hardware during probe to a quiet state that does not generate an interrupt)\n- the runtime suspend function disables the clocks, so the hardware cannot operate and does not raise an interrupt during the suspended period",
+      "parentUuid": "a53633ad_62da0d16",
+      "revId": "825cbae82314df61d8577744a46d768603bfa457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85f8aa41_b6efedfd",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 11

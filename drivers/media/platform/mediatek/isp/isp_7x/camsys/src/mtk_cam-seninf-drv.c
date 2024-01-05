@@ -198,20 +198,25 @@ static int seninf_core_pm_runtime_enable(struct seninf_core *core)
 			core->pm_domain_devs[i] =
 				dev_pm_domain_attach_by_id(core->dev, i);
 
-			if (IS_ERR_OR_NULL(core->pm_domain_devs[i])) {
+			if (IS_ERR(core->pm_domain_devs[i])) {
 				ret = PTR_ERR(core->pm_domain_devs[i]);
-				core->pm_domain_devs[i] = NULL;
 
 				dev_info(core->dev,
 					 "%s: fail to probe pm id: %d (%d)\n",
 					 __func__, i, ret);
 
-				return ret ? ret : -ENODEV;
+				goto detach_pm;
 			}
 		}
 	}
 
 	return 0;
+
+detach_pm:
+	for (--i; i >= 0; i--)
+		dev_pm_domain_detach(core->pm_domain_devs[i], true);
+
+	return ret;
 }
 
 static int seninf_core_pm_runtime_disable(struct seninf_core *core)

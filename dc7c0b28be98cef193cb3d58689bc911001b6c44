@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d7b72a_e99a0b42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-01-05T04:47:04Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8759781708769862657) is being automatically retried for the following reasons:\n- Some tests are now retryable:guybrush-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "dc7c0b28be98cef193cb3d58689bc911001b6c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -83,10 +83,6 @@
 	regulator-max-microvolt = <2800000>;
 };
 
-&mt6359_vrf18_ldo_reg {
-	regulator-always-on;
-};
-
 &i2c6 {
 	status = "okay";
 	clock-frequency = <400000>;
@@ -162,21 +158,11 @@
 		};
 	};
 
-#if GC08A3_GT9769
-        eeprom@50 {
-                compatible = "atmel,24c64";
-                reg = <0x50>;
-                pagesize = <32>;
-                vcc-supply = <&mt6359_vcamio_ldo_reg>;
-                device-id = <0>;
-        };
-#else
-	eeprom@51 {
-		compatible = "atmel,24c64";
-		reg = <0x51>;
-		pagesize = <32>;
-		vcc-supply = <&mt6359_vcamio_ldo_reg>;
-		device-id = <0>;
-	};
-#endif
+    eeprom@50 {
+            compatible = "atmel,24c64";
+            reg = <0x50>;
+            pagesize = <32>;
+            vcc-supply = <&mt6359_vcamio_ldo_reg>;
+            device-id = <0>;
+    };
 };

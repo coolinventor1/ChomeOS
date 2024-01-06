@@ -51,6 +51,24 @@
       "parentUuid": "458286fc_a155f2e3",
       "revId": "60ec767dc05c28d6b3827b515b2ac96b0dae10bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31638ad_544f21bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-01-06T03:16:35Z",
+      "side": 1,
+      "message": "patch:5149166/5171637 have been squashed to camera TOT:236.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4518046",
+      "parentUuid": "13e857e3_c580d973",
+      "revId": "60ec767dc05c28d6b3827b515b2ac96b0dae10bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

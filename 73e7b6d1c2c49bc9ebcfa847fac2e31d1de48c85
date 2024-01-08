@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "921af7bd_99e0b09f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-01-08T16:41:09Z",
+      "side": 1,
+      "message": "Looks like we\u0027re out of the rubber-stamper window, so hopefully one of you 3 can rubber stamp this series of 3 patches on 5.15 and the 3 on 5.10 ? I\u0027m going to not care about the Sean-bot yells since this is a release branch pick.",
+      "revId": "73e7b6d1c2c49bc9ebcfa847fac2e31d1de48c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

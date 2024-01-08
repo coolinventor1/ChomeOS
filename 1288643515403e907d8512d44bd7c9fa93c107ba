@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d61d203b_a7db9de9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-ciri.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-08T07:32:32Z",
+      "side": 1,
+      "message": "No need to send a fixup, I\u0027ve done this in patch set 7.",
+      "parentUuid": "8f2ae275_94d515b5",
+      "revId": "1288643515403e907d8512d44bd7c9fa93c107ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "344dc562_fcf830aa",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "If don\u0027t pull it to low, I\u0027m not sure if there will be a leakage voltage? The reason for using this function is because of CS leakage voltage.",
       "parentUuid": "e84fbfb1_3b767785",
+      "revId": "1288643515403e907d8512d44bd7c9fa93c107ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa2ac8cc_2ff957f4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-ciri.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-08T07:32:32Z",
+      "side": 1,
+      "message": "Parker thinks GPIO input + pull down would be better. Could you confirm if this works?",
+      "parentUuid": "9127f28c_d29f9f6a",
       "revId": "1288643515403e907d8512d44bd7c9fa93c107ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

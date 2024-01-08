@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d09d8c_7ace1b0b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-ciri.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-08T05:06:17Z",
+      "side": 1,
+      "message": "Please have `default` as the first entry.",
+      "revId": "1288643515403e907d8512d44bd7c9fa93c107ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "344dc562_fcf830aa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-ciri.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-08T05:06:17Z",
+      "side": 1,
+      "message": "This looks correct, but I wonder if\n\n```\nbias-pull-down;\ninput-enable;\n```\n\nwould be better or not?",
+      "revId": "1288643515403e907d8512d44bd7c9fa93c107ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

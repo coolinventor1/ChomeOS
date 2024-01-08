@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e42717_667fc5b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 177
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-08T09:40:39Z",
+      "side": 1,
+      "message": "Address comments in CL:5171633 (and tested by HQ)",
+      "revId": "cc5e77d810a303758d32ea4ec12d29efa5442f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

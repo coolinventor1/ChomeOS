@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "976df611_68973d22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 180
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-01-08T10:31:09Z",
+      "side": 1,
+      "message": "Update CL: 4584503, Remove CL:4587582, Add CL:5172716, CL:5172717, CL:5172718",
+      "revId": "3914f5293b788d30274c6b6b9a8b6c4f85e0da95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

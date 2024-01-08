@@ -123,6 +123,24 @@
       "parentUuid": "9127f28c_d29f9f6a",
       "revId": "1288643515403e907d8512d44bd7c9fa93c107ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f0a348_3421cffe",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-ciri.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-01-08T08:50:44Z",
+      "side": 1,
+      "message": "Done. Looks work normal. Thanks.",
+      "parentUuid": "aa2ac8cc_2ff957f4",
+      "revId": "1288643515403e907d8512d44bd7c9fa93c107ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

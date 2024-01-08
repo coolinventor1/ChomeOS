@@ -372,6 +372,7 @@ struct icc_node_data *of_icc_get_from_provider(struct of_phandle_args *spec)
 	}
 	mutex_unlock(&icc_lock);
 
+<<<<<<< HEAD   (5cfe31 FROMGIT: Bluetooth: Avoid potential use-after-free in hci_er)
 	if (IS_ERR(node))
 		return ERR_CAST(node);
 
@@ -383,6 +384,12 @@ struct icc_node_data *of_icc_get_from_provider(struct of_phandle_args *spec)
 	}
 
 	return data;
+=======
+	if (!node)
+		return ERR_PTR(-EINVAL);
+
+	return node;
+>>>>>>> BRANCH (4410df Linux 5.4.266)
 }
 EXPORT_SYMBOL_GPL(of_icc_get_from_provider);
 

@@ -16,6 +16,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8762861710039445969) is being automatically retried for the following reasons:\n- Some tests are now retryable:drallion-cq.hw.cq-minimal, hana-cq.hw.cq-minimal, jacuzzi-cq.hw.crostini-slow-cq, nami-cq.hw.cq-minimal, nocturne-cq.hw.cq-minimal,...\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "0ee6788aa56a92d46cb34a6d5f5d3ef321c4c94f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9041181_64d81ac4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-01-08T19:43:04Z",
+      "side": 1,
+      "message": "Moving forward. I see no reason to not apply this CL.",
+      "revId": "0ee6788aa56a92d46cb34a6d5f5d3ef321c4c94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,24 @@
       "message": "This looks correct, but I wonder if\n\n```\nbias-pull-down;\ninput-enable;\n```\n\nwould be better or not?",
       "revId": "1288643515403e907d8512d44bd7c9fa93c107ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84fbfb1_3b767785",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-ciri.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-08T06:31:59Z",
+      "side": 1,
+      "message": "Uh, I meant\n```\nbias-disable;\ninput-enable;\n```\n\nI think ideally the best thing is to disconnect the pin, but that isn\u0027t an option on MediaTek chips.",
+      "parentUuid": "344dc562_fcf830aa",
+      "revId": "1288643515403e907d8512d44bd7c9fa93c107ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

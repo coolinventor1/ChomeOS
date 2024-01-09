@@ -16,6 +16,24 @@
       "message": "This driver only does two things.\n\n1. It sets the default voltage for the regulator supplies. If there is no need to do DVFS, then the default voltage can and _should_ be set in the device tree using `regulator-{min,max}-microvolt` properties.\n\n2. It established an IPI for sending the temperature. The only reference to the platform device is for the thermal zone name property. The property should be moved to the rpmsg DT node.\n\nAfter these changes, the platform device node and apu-pwr platform driver can be removed.",
       "revId": "9139baaf7a138b8fb5f668354bd9a0a554c7b2e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51abc219_e93fda8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-09T08:01:53Z",
+      "side": 1,
+      "message": "To be clear, the Geralt DT should have regulator references to specify **correct** constraints:\n```\n\u0026mt6359_vmodem_buck_reg {\n\tregulator-min-microvolt \u003d \u003c775000\u003e;\n\tregulator-max-microvolt \u003d \u003c775000\u003e;\n\n};\n\n\u0026mt6359_vsram_md_ldo_reg {\n\tregulator-min-microvolt \u003d \u003c750000\u003e;\n\tregulator-max-microvolt \u003d \u003c800000\u003e;\n};\n```\n\nBTW, the datasheet says the recommended voltage range is 0.55V ~ 0.81V (0.75V typical) for DVDD_APU and 0.71V ~ 0.84V (0.75V typical). Why is DVDD_APU set to 0.775V here?",
+      "parentUuid": "d882ebf3_a435bdff",
+      "revId": "9139baaf7a138b8fb5f668354bd9a0a554c7b2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

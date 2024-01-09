@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ad2ad2_d7b5eff8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2024-01-09T15:09:39Z",
+      "side": 1,
+      "message": "PS2_SYNAPTICS needs to be enabled",
+      "revId": "d95303ace45e1575781866c5b06b3d7b5a30ca13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "parentUuid": "ece9c1e0_a7af269e",
       "revId": "6f5964a975fe5e6accb1c346fbc49f203a1403f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5009002_7f9dad3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2024-01-09T21:04:16Z",
+      "side": 1,
+      "message": "I didn\u0027t intend to take-over this comment. I intended it as a suggestion.\n\nAs bishop\u0027s comment; a summary of the changes here would be good to have.",
+      "parentUuid": "4b243cf1_06fd8efc",
+      "revId": "6f5964a975fe5e6accb1c346fbc49f203a1403f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

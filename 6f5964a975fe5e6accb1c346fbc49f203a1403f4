@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece9c1e0_a7af269e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2024-01-09T20:42:45Z",
+      "side": 1,
+      "message": "Can you summarize the effect of the changes here? Due to defaults and normalization it can be a little tricky to tell from the diff exactly what is changing. Is `CONFIG_MOUSE_PS2_SYNAPTICS` now built in? Or a module?",
+      "revId": "6f5964a975fe5e6accb1c346fbc49f203a1403f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

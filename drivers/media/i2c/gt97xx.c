@@ -348,7 +348,8 @@ static int gt97xx_chip_regs_mapping(struct gt97xx *gt97xx)
 	struct vcm_giantec_of_data *mod_chip_data;
 	int i;
 
-	mod_chip_data = kmemdup(gt97xx->chip, sizeof(*gt97xx->chip), GFP_KERNEL);
+	mod_chip_data = kmemdup(gt97xx->chip,
+				sizeof(*gt97xx->chip), GFP_KERNEL);
 	if (!mod_chip_data)
 		return -ENOMEM;
 
@@ -362,7 +363,7 @@ static int gt97xx_chip_regs_mapping(struct gt97xx *gt97xx)
 	return 0;
 }
 
-static int __maybe_unused gt97xx_release(struct gt97xx *gt97xx)
+static int gt97xx_release(struct gt97xx *gt97xx)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&gt97xx->sd);
 	int ret, val;
@@ -579,20 +580,21 @@ static int gt97xx_probe(struct i2c_client *client)
 		goto err_clean_entity;
 	}
 
+	pm_runtime_set_active(dev);
+	pm_runtime_enable(dev);
+	pm_runtime_idle(dev);
+
 	ret = v4l2_async_register_subdev(&gt97xx->sd);
 	if (ret < 0) {
 		dev_err(dev, "failed to register V4L2 subdev: %d", ret);
 		goto err_power_off;
 	}
 
-	pm_runtime_set_active(dev);
-	pm_runtime_enable(dev);
-	pm_runtime_idle(dev);
-
 	return 0;
 
 err_power_off:
-	gt97xx_power_off(dev);
+	pm_runtime_disable(dev);
+	gt97xx_runtime_suspend(dev);
 err_clean_entity:
 	media_entity_cleanup(&gt97xx->sd.entity);
 err_free_handler:

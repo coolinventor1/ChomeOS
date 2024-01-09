@@ -1,5 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0
-// Copyright (c) 2020 MediaTek Inc.
+/*
+ * gt97xx.c - gt97xx vcm driver
+ *
+ * Copyright 2023 MediaTek
+ *
+ * Zhi Mao <zhi.mao@mediatek.com>
+ */
 
 #include <linux/delay.h>
 #include <linux/i2c.h>
@@ -159,16 +165,6 @@ struct gt97xx_aac_mode_ot_multi {
 struct gt97xx_clk_presc_dividing_rate {
 	u32 clk_presc_enum;
 	u32 dividing_rate_base100;
-};
-
-static const struct vcm_giantec_of_data gt97xx_com_regs = {
-	.regs[GT_IC_INFO_REG] = GT97XX_IC_INFO_REG,
-	.regs[GT_RING_PD_CONTROL_REG] = GT97XX_RING_PD_CONTROL_REG,
-	.regs[GT_MSB_ADDR_REG] = GT97XX_MSB_ADDR_REG,
-	.regs[GT_LSB_ADDR_REG] = GT97XX_LSB_ADDR_REG,
-	.regs[GT_STATUS_ADDR_REG] = GT97XX_STATUS_ADDR_REG,
-	.regs[GT_AAC_PRESC_REG] = GT97XX_AAC_PRESC_REG,
-	.regs[GT_AAC_TIME_REG] = GT97XX_AAC_TIME_REG,
 };
 
 static const struct gt97xx_aac_mode_ot_multi aac_mode_ot_multi[] = {
@@ -343,26 +339,7 @@ static int gt97xx_init(struct gt97xx *gt97xx)
 	return 0;
 }
 
-static int gt97xx_chip_regs_mapping(struct gt97xx *gt97xx)
-{
-	struct vcm_giantec_of_data *mod_chip_data;
-	int i;
-
-	mod_chip_data = kmemdup(gt97xx->chip, sizeof(*gt97xx->chip), GFP_KERNEL);
-	if (!mod_chip_data)
-		return -ENOMEM;
-
-	for (i = GT_IC_COM_REGS_START;
-	     i <= GT_IC_COM_REGS_END && i < ARRAY_SIZE(mod_chip_data->regs);
-	     i++)
-		mod_chip_data->regs[i] = gt97xx_com_regs.regs[i];
-
-	gt97xx->chip = mod_chip_data;
-
-	return 0;
-}
-
-static int __maybe_unused gt97xx_release(struct gt97xx *gt97xx)
+static int gt97xx_release(struct gt97xx *gt97xx)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&gt97xx->sd);
 	int ret, val;
@@ -522,11 +499,6 @@ static int gt97xx_probe(struct i2c_client *client)
 	v4l2_i2c_subdev_init(&gt97xx->sd, client, &gt97xx_ops);
 
 	gt97xx->chip = of_device_get_match_data(dev);
-	ret = gt97xx_chip_regs_mapping(gt97xx);
-	if (ret < 0) {
-		dev_err(dev, "failed to map regs\n");
-		return ret;
-	}
 
 	gt97xx->aac_mode = GT97XX_AAC_MODE_DEFAULT;
 	gt97xx->aac_timing = GT97XX_AAC_TIME_DEFAULT;
@@ -579,20 +551,21 @@ static int gt97xx_probe(struct i2c_client *client)
 		goto err_clean_entity;
 	}
 
+	pm_runtime_set_active(dev);
+	pm_runtime_enable(dev);
+	pm_runtime_idle(dev);
+
 	ret = v4l2_async_register_subdev(&gt97xx->sd);
 	if (ret < 0) {
 		dev_err(dev, "failed to register V4L2 subdev: %d", ret);
 		goto err_power_off;
 	}
 
-	pm_runtime_set_active(dev);
-	pm_runtime_enable(dev);
-	pm_runtime_idle(dev);
-
 	return 0;
 
 err_power_off:
-	gt97xx_power_off(dev);
+	pm_runtime_disable(dev);
+	gt97xx_runtime_suspend(dev);
 err_clean_entity:
 	media_entity_cleanup(&gt97xx->sd.entity);
 err_free_handler:
@@ -624,10 +597,24 @@ static const struct dev_pm_ops gt97xx_pm_ops = {
 
 static const struct vcm_giantec_of_data gt9768_data = {
 	.id = GT9768_ID,
+	.regs[GT_IC_INFO_REG] = GT97XX_IC_INFO_REG,
+	.regs[GT_RING_PD_CONTROL_REG] = GT97XX_RING_PD_CONTROL_REG,
+	.regs[GT_MSB_ADDR_REG] = GT97XX_MSB_ADDR_REG,
+	.regs[GT_LSB_ADDR_REG] = GT97XX_LSB_ADDR_REG,
+	.regs[GT_STATUS_ADDR_REG] = GT97XX_STATUS_ADDR_REG,
+	.regs[GT_AAC_PRESC_REG] = GT97XX_AAC_PRESC_REG,
+	.regs[GT_AAC_TIME_REG] = GT97XX_AAC_TIME_REG,
 };
 
 static const struct vcm_giantec_of_data gt9769_data = {
 	.id = GT9769_ID,
+	.regs[GT_IC_INFO_REG] = GT97XX_IC_INFO_REG,
+	.regs[GT_RING_PD_CONTROL_REG] = GT97XX_RING_PD_CONTROL_REG,
+	.regs[GT_MSB_ADDR_REG] = GT97XX_MSB_ADDR_REG,
+	.regs[GT_LSB_ADDR_REG] = GT97XX_LSB_ADDR_REG,
+	.regs[GT_STATUS_ADDR_REG] = GT97XX_STATUS_ADDR_REG,
+	.regs[GT_AAC_PRESC_REG] = GT97XX_AAC_PRESC_REG,
+	.regs[GT_AAC_TIME_REG] = GT97XX_AAC_TIME_REG,
 };
 
 static const struct of_device_id gt97xx_of_table[] = {
@@ -643,7 +630,7 @@ static struct i2c_driver gt97xx_i2c_driver = {
 		.pm = &gt97xx_pm_ops,
 		.of_match_table = gt97xx_of_table,
 	},
-	.probe_new  = gt97xx_probe,
+	.probe_new = gt97xx_probe,
 	.remove = gt97xx_remove,
 };
 module_i2c_driver(gt97xx_i2c_driver);

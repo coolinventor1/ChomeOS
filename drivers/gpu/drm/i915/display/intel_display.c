@@ -5712,6 +5712,10 @@ intel_pipe_config_compare(const struct intel_crtc_state *current_config,
 
 		PIPE_CONF_CHECK_COLOR_LUT(pre_csc_lut, true);
 		PIPE_CONF_CHECK_COLOR_LUT(post_csc_lut, false);
+<<<<<<< HEAD   (ce449a FROMGIT: drm/i915/huc: Allow for very slow HuC loading)
+=======
+
+>>>>>>> CHANGE (954771 BACKPORT: FROMGIT: drm/i915/display: No need for full modese)
 	}
 
 	PIPE_CONF_CHECK_BOOL(double_wide);

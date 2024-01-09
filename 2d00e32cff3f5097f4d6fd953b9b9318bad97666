@@ -16,6 +16,23 @@
       "message": "These changes are only made for all devices on kernel 5.10, as that is what my current DUT (guybrush) uses, but if there are no objections to this change I would feel alright extending this to all kernel versions run on ChromeOS.",
       "revId": "2d00e32cff3f5097f4d6fd953b9b9318bad97666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89aa2ebe_ca2ea6e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2024-01-09T07:33:39Z",
+      "side": 1,
+      "message": "Is this required for the termina config, which, iirc, is the kernel config for the VM? I don\u0027t know if powerd\u0027s call to sync will affect the VM.",
+      "revId": "2d00e32cff3f5097f4d6fd953b9b9318bad97666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

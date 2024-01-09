@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "664eab1d_52382495",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2024-01-09T22:01:10Z",
+      "side": 1,
+      "message": "For future reference, this was split into two new CLs:\n\n* https://chromium-* review.googlesource.com/c/chromiumos/third_party/kernel/+/5182485\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5182080",
+      "revId": "24a56623677aa6a92bb14e19651407b76edb3804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

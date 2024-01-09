@@ -290,6 +290,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f2ddd5a_4befaf67",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-01-09T03:48:57Z",
+      "side": 1,
+      "message": "Yeah, I agree with Hidenori that there shouldn\u0027t be any interrupt raised when the device is not used. If there is, it sounds like a hardware programming issue, which should be fixed rather than masked by disabling the IRQ entirely. FWIW you can check /proc/interrupts for the count of each interrupt.\n\nWe generally care about power consumption, but we need to have specific data to confirm that there is indeed a meaningful improvement. Otherwise, we favor simpler code.",
+      "parentUuid": "28613129_76153b83",
+      "revId": "825cbae82314df61d8577744a46d768603bfa457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85f8aa41_b6efedfd",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 11

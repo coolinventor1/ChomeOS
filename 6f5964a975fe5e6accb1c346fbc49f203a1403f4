@@ -16,6 +16,24 @@
       "message": "Can you summarize the effect of the changes here? Due to defaults and normalization it can be a little tricky to tell from the diff exactly what is changing. Is `CONFIG_MOUSE_PS2_SYNAPTICS` now built in? Or a module?",
       "revId": "6f5964a975fe5e6accb1c346fbc49f203a1403f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b243cf1_06fd8efc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2024-01-09T21:00:39Z",
+      "side": 1,
+      "message": "It would help if you had the comment line stating what this is a result of. Similar to the comment in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5177495\n\nIt might be something like the following, or at least stating it\u0027s the result of enabling both of those in the reven config.\n```\nThis is:\n$ echo \"CONFIG_MOUSE_PS2_SYNAPTICS\u003dy\" \u003e\u003e chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config\n$ echo \"CONFIG_RTL8XXXU\u003dm\" \u003e\u003e chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config\n$ chromeos/scripts/kernelconfig olddefconfig\n```",
+      "parentUuid": "ece9c1e0_a7af269e",
+      "revId": "6f5964a975fe5e6accb1c346fbc49f203a1403f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

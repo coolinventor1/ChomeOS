@@ -34,6 +34,24 @@
       "parentUuid": "5e6b69d0_21861f59",
       "revId": "30a9e65fc08e4d57621495f8aa25b9a1bba59cf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34ca332_caf7323f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-01-10T05:10:32Z",
+      "side": 1,
+      "message": "Oh, it is in Linus\u0027s tree. Let me fromupstream then",
+      "parentUuid": "6a66296c_56697726",
+      "revId": "30a9e65fc08e4d57621495f8aa25b9a1bba59cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

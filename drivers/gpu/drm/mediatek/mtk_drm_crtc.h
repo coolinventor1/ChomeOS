@@ -28,4 +28,6 @@ void mtk_drm_crtc_async_update(struct drm_crtc *crtc, struct drm_plane *plane,
 			       struct drm_atomic_state *plane_state);
 struct device *mtk_drm_crtc_dma_dev_get(struct drm_crtc *crtc);
 
+void mtk_drm_crtc_debug(struct drm_crtc *crtc, char *target, char *cmd);
+
 #endif /* MTK_DRM_CRTC_H */

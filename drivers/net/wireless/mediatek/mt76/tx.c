@@ -317,27 +317,35 @@ mt76_tx(struct mt76_phy *phy, struct ieee80211_sta *sta,
 	int qid = skb_get_queue_mapping(skb);
 	bool ext_phy = phy != &dev->phy;
 
+	//printk("%s: >>>>\n",__func__);
 	if (mt76_testmode_enabled(phy)) {
 		ieee80211_free_txskb(phy->hw, skb);
 		return;
 	}
 
+	//printk("%s: qid: %d\n",__func__,qid);
 	if (WARN_ON(qid >= MT_TXQ_PSD)) {
 		qid = MT_TXQ_BE;
 		skb_set_queue_mapping(skb, qid);
 	}
 
+	if (ieee80211_is_data(hdr->frame_control))
+		printk("%s: ieee80211_is_data\n",__func__);
+
 	if ((dev->drv->drv_flags & MT_DRV_HW_MGMT_TXQ) &&
 	    !(info->flags & IEEE80211_TX_CTL_HW_80211_ENCAP) &&
 	    !ieee80211_is_data(hdr->frame_control) &&
 	    !ieee80211_is_bufferable_mmpdu(hdr->frame_control)) {
+		printk("%s: set qid to MT_TXQ_PSD\n",__func__);
 		qid = MT_TXQ_PSD;
 	}
 
 	if (wcid && !(wcid->tx_info & MT_WCID_TX_INFO_SET))
+	{
+		printk("%s: >>>> ieee80211_get_tx_rates\n",__func__);
 		ieee80211_get_tx_rates(info->control.vif, sta, skb,
 				       info->control.rates, 1);
-
+	}
 	if (ext_phy)
 		info->hw_queue |= MT_TX_HW_QUEUE_EXT_PHY;
 
@@ -345,6 +353,7 @@ mt76_tx(struct mt76_phy *phy, struct ieee80211_sta *sta,
 
 	spin_lock_bh(&q->lock);
 	__mt76_tx_queue_skb(phy, qid, skb, wcid, sta, NULL);
+	//printk("%s: >>>> queue_ops->kick\n",__func__);
 	dev->queue_ops->kick(dev, q);
 	spin_unlock_bh(&q->lock);
 }

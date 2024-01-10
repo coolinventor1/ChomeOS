@@ -379,10 +379,17 @@ mt76_dma_tx_queue_skb(struct mt76_dev *dev, struct mt76_queue *q,
 		mt76_insert_hdr_pad(skb);
 
 	len = skb_headlen(skb);
-	addr = dma_map_single(dev->dma_dev, skb->data, len, DMA_TO_DEVICE);
-	if (unlikely(dma_mapping_error(dev->dma_dev, addr)))
-		goto free;
 
+	if (len > 1500 || len < 0)
+		printk("%s - skb headlen: %d\n",__func__,len);
+
+	addr = dma_map_single(dev->dma_dev, skb->data, len, DMA_TO_DEVICE);
+
+	if (unlikely(dma_mapping_error(dev->dma_dev, addr)))
+	{
+		printk("%s: 1st map error, goto free\n",__func__);
+		goto free;
+	}
 	tx_info.buf[n].addr = t->dma_addr;
 	tx_info.buf[n++].len = dev->drv->txwi_size;
 	tx_info.buf[n].addr = addr;
@@ -390,12 +397,22 @@ mt76_dma_tx_queue_skb(struct mt76_dev *dev, struct mt76_queue *q,
 
 	skb_walk_frags(skb, iter) {
 		if (n == ARRAY_SIZE(tx_info.buf))
+		{
+			printk("%s: %d is equal to frag array size\n",__func__, n);
 			goto unmap;
+		}
+
+		if (iter->len > 1500 || iter->len < 0)
+			printk("%s - frags_n: %d, iter->len: %d\n",__func__, n, iter->len);
 
 		addr = dma_map_single(dev->dma_dev, iter->data, iter->len,
 				      DMA_TO_DEVICE);
+
 		if (unlikely(dma_mapping_error(dev->dma_dev, addr)))
+		{
+			printk("%s: 2nd map error, goto unmap\n",__func__);
 			goto unmap;
+		}
 
 		tx_info.buf[n].addr = addr;
 		tx_info.buf[n++].len = iter->len;
@@ -403,6 +420,7 @@ mt76_dma_tx_queue_skb(struct mt76_dev *dev, struct mt76_queue *q,
 	tx_info.nbuf = n;
 
 	if (q->queued + (tx_info.nbuf + 1) / 2 >= q->ndesc - 1) {
+		printk("%s: line: %d\n",__func__,__LINE__);
 		ret = -ENOMEM;
 		goto unmap;
 	}
@@ -419,11 +437,15 @@ mt76_dma_tx_queue_skb(struct mt76_dev *dev, struct mt76_queue *q,
 				tx_info.info, tx_info.skb, t);
 
 unmap:
+	printk("%s: Unmap\n",__func__);
 	for (n--; n > 0; n--)
+	{
+		printk("%s: n: %d, dma_unmap_single: tx_info.buf.len: %d\n",__func__, n, tx_info.buf[n].len);
 		dma_unmap_single(dev->dma_dev, tx_info.buf[n].addr,
 				 tx_info.buf[n].len, DMA_TO_DEVICE);
-
+	}
 free:
+	printk("%s: free\n",__func__);
 #ifdef CONFIG_NL80211_TESTMODE
 	/* fix tx_done accounting on queue overflow */
 	if (mt76_is_testmode_skb(dev, skb, &hw)) {
@@ -437,6 +459,7 @@ free:
 	mt76_put_txwi(dev, t);
 
 free_skb:
+	printk("%s: free_skb\n",__func__);
 	status.skb = tx_info.skb;
 	hw = mt76_tx_status_get_hw(dev, tx_info.skb);
 	spin_lock_bh(&dev->rx_lock);

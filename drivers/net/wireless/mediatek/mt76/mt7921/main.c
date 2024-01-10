@@ -891,6 +891,7 @@ static void mt7921_tx(struct ieee80211_hw *hw,
 
 		mvif = (struct mt7921_vif *)vif->drv_priv;
 		wcid = &mvif->sta.wcid;
+		printk("%s - have no sta, wcid\n",__func__);
 	}
 
 	if (mt76_connac_pm_ref(mphy, &dev->pm)) {

@@ -3,6 +3,201 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8eb00301_04812e79",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "Make the name more descriptive.\n\n```suggestion\n\tdma_addr_t hw_log_buf_dma_addr;\n\tdma_addr_t aov_hw_log_buf_dma_addr;\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06e9094f_f99e8c79",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "Please use more descriptive variable names. Also, what\u0027s the difference between the three types of dumps?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 72
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dabd07d_f74d8652",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "All these state variables should be grouped into one state data structure, and that data structure should be allocated on-the-fly at probe time.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 70
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8feb5226_f1e8a913",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "This property is not given anywhere. This will simply fail.",
+      "range": {
+        "startLine": 128,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 2
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46434cea_9ec485df",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "- Use `dev_*` printk helpers, since you have a device attached.\n- Lower message priority to debug\n- Use proper printk format specifiers for pointer types\n\n```suggestion\n\tdev_dbg(dev, \"local_log_buf \u003d %p\\n\", local_log_buf);\n\tdev_dbg(dev, \"hw_log_buf \u003d %pK, hw_log_buf_addr \u003d %pad\\n\",\n\t\thw_log_buf.hw_log_buf, hw_log_buf.hw_log_buf_addr);\n\tdev_dbg(dev, \"aov_hw_log_buf \u003d %pK, aov_hw_log_buf_addr \u003d %pad\\n\",\n\t\thw_log_buf.aov_hw_log_buf, hw_log_buf.aov_hw_log_buf_addr);\n```",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 81
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8ecbe4_f4ab0152",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "It is generally not a good idea to allocate large buffers on the kernel stack. The stack is small and fixed size.\n\nInstead please rewrite using `seq_file`. This also lets you get rid of all the buffer tracking code.",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "271024fc_975d79b7",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "Once the remaining data is dropped from this entry as the comment below suggests, this entry should just output the value directly.",
+      "range": {
+        "startLine": 638,
+        "startChar": 1,
+        "endLine": 640,
+        "endChar": 28
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e483613_ce5c8b13",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "This is the same as the `attr` entry. Please drop them from this entry. That way, this entry can be significantly simplified.",
+      "range": {
+        "startLine": 643,
+        "startChar": 0,
+        "endLine": 656,
+        "endChar": 39
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00710f4e_9f74e281",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "```suggestion\n\tif (!apu_ipi_send_ptr) {\n```",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d679fae_7d5ef059",
         "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
         "patchSetId": 36
@@ -31,6 +226,355 @@
       "writtenOn": "2024-01-03T06:22:23Z",
       "side": 1,
       "message": "You should return the error.",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79953bcf_e0b9b193",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "This whole section can be replaced with \n```suggestion\n\tret \u003d kstrtouint_from_user(buffer, count, 16, \u0026input);\n\tif (ret)\n\t\tgoto out;\n```",
+      "range": {
+        "startLine": 681,
+        "startChar": 1,
+        "endLine": 695,
+        "endChar": 2
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "443f9cfe_0d57a10c",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "```suggestion\n\tpr_debug(\"set uP debug lv \u003d 0x%x\\n\", input);\n```",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b7b4f8_07f05dda",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "Allocating a large buffer on the stack is bad. The kernel stack is small and fixed in size.\n\nAlso, rewriting this using `seq_file` will make it much cleaner.\n\n```suggestion\nstatic int mtk_apu_hwlogger_attr_show(struct seq_file *s, void *data)\n{\n\tseq_printf(s, \"hw_log_buf \u003d %pad\\n\", hw_log_buf.hw_log_buf);\n\n\tspin_lock_irqsave(\u0026hw_logger_spinlock, flags);\n\tseq_printf(s, \"__loc_log_w_ofs \u003d %d\\n\", buf_track.__loc_log_w_ofs);\n\tseq_printf(s, \"__loc_log_ov_flg \u003d %d\\n\", buf_track.__loc_log_ov_flg);\n\tseq_printf(s, \"__loc_log_sz \u003d %d\\n\", buf_track.__loc_log_sz);\n\tseq_printf(s, \"norm_log.w_ptr \u003d %d\\n\", g_log.n.w_ptr);\n\tseq_printf(s, \"norm_log.r_ptr \u003d %d\\n\", g_log.n.r_ptr);\n\tseq_printf(s, \"norm_log.ov_flg \u003d %d\\n\", g_log.n.ov_flg);\n\tseq_printf(s, \"lock_log.w_ptr \u003d %d\\n\", g_log.l.w_ptr);\n\tseq_printf(s, \"lock_log.r_ptr \u003d %d\\n\", g_log.l.r_ptr);\n\tseq_printf(s, \"lock_log.ov_flg \u003d %d\\n\",\tg_log.l.ov_flg);\n\tseq_printf(s, \"lock_log.not_rd_sz \u003d %d\\n\", g_log.l.not_rd_sz);\n\tseq_printf(s, \"mobile_lock_log.w_ptr \u003d %d\\n\", g_log.lm.w_ptr);\n\tseq_printf(s, \"mobile_lock_log.r_ptr \u003d %d\\n\", g_log.lm.r_ptr);\n\tseq_printf(s, \"mobile_lock_log.ov_flg \u003d %d\\n\", g_log.lm.ov_flg);\n\tseq_printf(s, \"mobile_lock_log.not_rd_sz \u003d %d\\n\", g_log.lm.not_rd_sz);\n\n\tspin_unlock_irqrestore(\u0026hw_logger_spinlock, flags);\n\n\treturn 0;\n}\nDEFINE_SHOW_ATTRIBUTE(mtk_apu_hwlogger_attr);\n```",
+      "range": {
+        "startLine": 718,
+        "startChar": 0,
+        "endLine": 780,
+        "endChar": 2
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c71b10c_11c54df4",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "Drop the `#ifdef`. `pr_debug` compiles to no-op if `DEBUG` macro isn\u0027t defined anyway.",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "505ac8ce_b9c8a741",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "Please add proper prefixes to your internal symbols.",
+      "range": {
+        "startLine": 1058,
+        "startChar": 31,
+        "endLine": 1071,
+        "endChar": 0
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da67ba4_ccfdf8f5",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "This is very unintuitive.\n\nEither have a separate entry called `clear`, which when written to will clear the log, or clear the log when the inode is truncated. The latter choice matches normal UNIX usage patterns.",
+      "range": {
+        "startLine": 1109,
+        "startChar": 0,
+        "endLine": 1128,
+        "endChar": 1
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5b2d4a_d208f55d",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "```suggestion\nDEFINE_SHOW_ATTRIBUTE(aov_log);\n\n```",
+      "range": {
+        "startLine": 1159,
+        "startChar": 0,
+        "endLine": 1170,
+        "endChar": 0
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66cd124_8a54e982",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "Instead of `NULL`, you can tie your global state to the created `dentry`, which you can then fetch out of `seq_file` with `s-\u003eprivate`, or from `f-\u003eprivate_data` if defining fops directly.\n\nPlease use this facility instead of all the global variables.",
+      "range": {
+        "startLine": 1194,
+        "startChar": 0,
+        "endLine": 1195,
+        "endChar": 38
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22208770_80ce66ee",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "```suggestion\n\tlog_aov_log \u003d debugfs_create_file(\"aov_log\", 0440, log_root, NULL, \u0026aov_log_fops);\n```\n\nto match the change at L1159",
+      "range": {
+        "startLine": 1218,
+        "startChar": 42,
+        "endLine": 1219,
+        "endChar": 32
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f627edb9_a9737b1b",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "```suggestion\n\tlog_devattr \u003d debugfs_create_file(\"attr\", 0440, log_root, NULL, \u0026mtk_apu_hwlogger_attr_fops);\n\n```\n\nto match the change at L718.\n\nAlso: no need to wrap the line. The limit is now 100 characters, and can be ignored if wrapping the line doesn\u0027t help readability.",
+      "range": {
+        "startLine": 1226,
+        "startChar": 1,
+        "endLine": 1228,
+        "endChar": 0
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "054f3f27_f4e55805",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "Please inline into the probe function. Splitting this out doesn\u0027t help, and also adds an extra error message.",
+      "range": {
+        "startLine": 1242,
+        "startChar": 0,
+        "endLine": 1253,
+        "endChar": 1
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aa9cf95_37b67b71",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdev_err(dev, \"hw_logger_create_debugfs fail\\n\");\n```",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "434a11e6_4bc64375",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "This should be moved to after memmap and buffer allocation.",
+      "range": {
+        "startLine": 1266,
+        "startChar": 0,
+        "endLine": 1270,
+        "endChar": 2
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa46b3f8_578ee93b",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdev_err(dev, \"hw_logger_ioremap fail\\n\");\n```",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d04e799_32f974d9",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdev_err(dev, \"hw_logger_buf_alloc fail\\n\");\n```",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8459a222_2cc49d87",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdev_err(dev, \"failed to request IRQ (%d)\\n\", ret);\n```",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd695ca9_19ae8eb4",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "This is for debug only. Make it debug level. And use `dev_*` instead.\n\n```suggestion\n\tdev_dbg(dev, \"%s --\\n\", __func__);\n```",
       "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +615,69 @@
       "writtenOn": "2024-01-03T06:22:23Z",
       "side": 1,
       "message": "```suggestion\nMODULE_DESCRIPTION(\"MediaTek APU Hardware Logger Driver\");\n```",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c599089_17e9d40c",
+        "filename": "include/linux/soc/mediatek/mtk_apu_hw_logger.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "Please move all implementation details to the .c file.",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdb36c62_e8eeb44a",
+        "filename": "include/linux/soc/mediatek/mtk_apu_hw_logger.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "```suggestion\n#define LBC_FULL_FLAG BIT(0)\n#define LBC_ERR_FLAG  BIT(1)\n#define OVWRITE_FLAG  BIT(2)\n#define LOCKBUS_FLAG  BIT(3)\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b0b5fb_4d9c09cb",
+        "filename": "include/linux/soc/mediatek/mtk_apu_hw_logger.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-10T09:44:46Z",
+      "side": 1,
+      "message": "This is only used once. Please inline it.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 81
+      },
       "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

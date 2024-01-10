@@ -11,6 +11,7 @@
 #include <linux/reset.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 
+#include "mtk_debug.h"
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_drv.h"
 #include "mtk_disp_drv.h"
@@ -70,6 +71,14 @@ struct mtk_disp_merge {
 	bool				mute_support;
 	struct reset_control		*reset_ctl;
 };
+
+void mtk_merge_debug(struct device *dev, char *cmd)
+{
+	if (strcmp(cmd, "on") == 0)
+		mtk_debug_add(dev);
+	else if (strcmp(cmd, "off") == 0)
+		mtk_debug_remove(dev);
+}
 
 void mtk_merge_start(struct device *dev)
 {
@@ -153,6 +162,23 @@ void mtk_merge_advance_config(struct device *dev, unsigned int l_w, unsigned int
 
 	if (r_w)
 		mode = CFG_11_10_1PI_2PO_MERGE;
+
+	/* merge debug pattern */
+	if (mtk_debug_match(dev)) {
+		mtk_ddp_write(cmdq_pkt, 0xff,     &priv->cmdq_reg, priv->regs, 0x214);
+		mtk_ddp_write(cmdq_pkt, 0xf,      &priv->cmdq_reg, priv->regs, 0x220);
+		mtk_ddp_write(cmdq_pkt, 0x300000, &priv->cmdq_reg, priv->regs, 0x230);
+		mtk_ddp_write(cmdq_pkt, 0x8,      &priv->cmdq_reg, priv->regs, 0x228);
+		mtk_ddp_write(cmdq_pkt, 0x100000, &priv->cmdq_reg, priv->regs, 0x238);
+		mtk_ddp_write(cmdq_pkt, 0xff,     &priv->cmdq_reg, priv->regs, 0x284);
+		mtk_ddp_write(cmdq_pkt, 0xf,      &priv->cmdq_reg, priv->regs, 0x290);
+		mtk_ddp_write(cmdq_pkt, 0x300000, &priv->cmdq_reg, priv->regs, 0x2a0);
+		mtk_ddp_write(cmdq_pkt, 0x8,      &priv->cmdq_reg, priv->regs, 0x298);
+		mtk_ddp_write(cmdq_pkt, 0x100000, &priv->cmdq_reg, priv->regs, 0x2a8);
+		mtk_ddp_write(cmdq_pkt, 1,        &priv->cmdq_reg, priv->regs, 0x200);
+	} else {
+		mtk_ddp_write(cmdq_pkt, 0, &priv->cmdq_reg, priv->regs, 0x200);
+	}
 
 	mtk_ddp_write(cmdq_pkt, h << 16 | l_w, &priv->cmdq_reg, priv->regs,
 		      DISP_REG_MERGE_CFG_0);

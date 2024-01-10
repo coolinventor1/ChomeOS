@@ -26,6 +26,7 @@
 
 #include <drm/mediatek_drm.h>
 
+#include "mtk_debug.h"
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_drv.h"
@@ -666,6 +667,8 @@ static int mtk_drm_bind(struct device *dev)
 		goto err_deinit;
 
 	drm_fbdev_generic_setup(drm, 32);
+
+	mtk_debug_init(drm_crtc_from_index(drm, 1));
 
 	return 0;
 

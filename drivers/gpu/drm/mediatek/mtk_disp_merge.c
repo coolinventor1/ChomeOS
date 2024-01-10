@@ -71,6 +71,35 @@ struct mtk_disp_merge {
 	struct reset_control		*reset_ctl;
 };
 
+void mtk_merge_pattern(struct device *dev, char *cmd)
+{
+	struct mtk_disp_merge *priv = dev_get_drvdata(dev);
+	bool on = 0;
+
+	if (strcmp(cmd, "on") == 0)
+		on = 1;
+	else if (strcmp(cmd, "off") != 0)
+		return;
+
+	/* pipe-0 */
+	writel_relaxed(0xff, priv->regs + 0x214);
+	writel_relaxed(0x3ff, priv->regs + 0x224);
+	writel_relaxed(0x3ff, priv->regs + 0x234);
+	writel_relaxed(0x3ff, priv->regs + 0x244);
+	writel_relaxed(0x500050, priv->regs + 0x250);
+
+	/* pipe-1 */
+	writel_relaxed(0xff, priv->regs + 0x284);
+	writel_relaxed(0x3ff, priv->regs + 0x294);
+	writel_relaxed(0x3ff, priv->regs + 0x2a4);
+	writel_relaxed(0x3ff, priv->regs + 0x2b4);
+	writel_relaxed(0x500050, priv->regs + 0x2c0);
+
+	writel_relaxed(on, priv->regs + 0x200);
+
+	dev_err(dev, "shawn: %s: on=%d\n", __func__, on);
+}
+
 void mtk_merge_start(struct device *dev)
 {
 	mtk_merge_start_cmdq(dev, NULL);

@@ -11,6 +11,7 @@
 #include <linux/of_platform.h>
 #include <linux/pm_runtime.h>
 #include <linux/dma-mapping.h>
+#include <linux/debugfs.h>
 
 #include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
@@ -441,6 +442,67 @@ static bool mtk_drm_find_mmsys_comp(struct mtk_drm_private *private, int comp_id
 	return false;
 }
 
+static int mtk_drm_debug_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, NULL, inode->i_private);
+}
+
+static ssize_t mtk_drm_debug_write(struct file *file, const char __user *ubuf,
+				   size_t len, loff_t *off)
+{
+	struct seq_file *m = file->private_data;
+	struct drm_crtc *crtc = m->private;
+	char buff[32], *target, *cmd, *bp;
+
+	if (len == 0)
+		return 0;
+
+	if (len > sizeof(buff))
+		goto end;
+
+	if (copy_from_user(&buff, ubuf, len))
+		goto end;
+
+	if (buff[len - 1] == '\n')
+		buff[len - 1] = '\0';
+
+	bp = buff;
+	target = strsep(&bp, " ");
+	if (!target)
+		goto end;
+
+	cmd = strsep(&bp, " ");
+	if (!cmd)
+		goto end;
+
+	if (strcmp(target, "dpi") == 0) {
+		/* todo */
+	} else {
+		mtk_drm_crtc_debug(crtc, target, cmd);
+	}
+end:
+	*off += len;
+	return len;
+}
+
+static const struct file_operations mtk_drm_debug_fops = {
+	.owner = THIS_MODULE,
+	.open = mtk_drm_debug_open,
+	.write = mtk_drm_debug_write
+};
+
+void mtk_drm_debugfs(struct drm_crtc *crtc)
+{
+	if (!crtc) {
+		pr_err("%s: !crtc\n", __func__);
+		return;
+	}
+
+	debugfs_create_file("mtk-debug", 0644,
+			    crtc->debugfs_entry, crtc,
+			    &mtk_drm_debug_fops);
+}
+
 static int mtk_drm_kms_init(struct drm_device *drm)
 {
 	struct mtk_drm_private *private = drm->dev_private;
@@ -664,6 +726,8 @@ static int mtk_drm_bind(struct device *dev)
 	ret = drm_dev_register(drm, 0);
 	if (ret < 0)
 		goto err_deinit;
+
+	mtk_drm_debugfs(drm_crtc_from_index(drm, 1));
 
 	drm_fbdev_generic_setup(drm, 32);
 

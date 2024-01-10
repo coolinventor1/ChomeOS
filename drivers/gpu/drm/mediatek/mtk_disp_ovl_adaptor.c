@@ -626,3 +626,20 @@ struct platform_driver mtk_disp_ovl_adaptor_driver = {
 		.owner	= THIS_MODULE,
 	},
 };
+
+void mtk_disp_ovl_adaptor_debug(struct device *dev, char *target, char *cmd)
+{
+	struct mtk_disp_ovl_adaptor *priv = dev_get_drvdata(dev);
+	unsigned int i;
+
+	dev_err(dev, "shawn: %s: target=%s, cmd=%s\n",
+		__func__, target, cmd);
+
+	if (strncmp(target, "merge", 5) == 0) {
+		if (unlikely(kstrtouint(target + 5, 10, &i)))
+			return;
+
+		i = OVL_ADAPTOR_MERGE0 + i - 1;
+		mtk_merge_pattern(priv->ovl_adaptor_comp[i], cmd);
+	}
+}

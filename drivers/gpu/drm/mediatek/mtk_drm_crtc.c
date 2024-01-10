@@ -23,6 +23,7 @@
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
+#include "mtk_disp_drv.h"
 
 /*
  * struct mtk_drm_crtc - MediaTek specific crtc structure.
@@ -1144,4 +1145,28 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	}
 
 	return 0;
+}
+
+void mtk_drm_crtc_debug(struct drm_crtc *crtc, char *target, char *cmd)
+{
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct mtk_ddp_comp *comp;
+	unsigned int i;
+
+	if (strncmp(target, "merge", 5) == 0) {
+		if (kstrtouint(target + 5, 10, &i))
+			return;
+
+		if (i == 0) {
+			/* todo */
+		} else if (drm_crtc_index(crtc) != 1) {
+			return;
+		} else if (i < 5) {
+			mtk_disp_ovl_adaptor_debug(mtk_crtc->ddp_comp[0]->dev,
+						   target, cmd);
+		} else {
+			comp = mtk_crtc->ddp_comp[1];
+			mtk_merge_pattern(comp->dev, cmd);
+		}
+	}
 }

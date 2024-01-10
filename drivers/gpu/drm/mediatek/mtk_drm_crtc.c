@@ -23,6 +23,7 @@
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
+#include "mtk_disp_drv.h"
 
 /*
  * struct mtk_drm_crtc - MediaTek specific crtc structure.
@@ -1175,4 +1176,39 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		mtk_crtc->max_data_rate = 32;
 
 	return 0;
+}
+
+
+void mtk_drm_crtc_debug(struct drm_crtc *crtc, char *target, char *cmd)
+{
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	unsigned int i;
+
+	if (strncmp(target, "dpi", 3) == 0) {
+#if 0
+		struct mtk_drm_private *priv = crtc->dev->dev_private;
+		struct mtk_ddp_comp *comp;
+		unsigned int comp_id;
+
+		for (i = 0; i < mtk_crtc->num_conn_routes; i++) {
+			comp_id = mtk_crtc->conn_routes[i].route_ddp;
+			comp = &priv->ddp_comp[comp_id];
+			if (!comp->dev)
+				continue;
+			mtk_dpi_debug(comp->dev, cmd);
+		}
+#endif
+		mtk_dpi_debug(mtk_crtc->ddp_comp[2]->dev, cmd);
+	} else if (strncmp(target, "merge", 5) == 0) {
+		if (kstrtouint(target + 5, 10, &i))
+			return;
+		if (i == 0 && drm_crtc_index(crtc) == 0)
+			return; /* todo */
+		else if (drm_crtc_index(crtc) != 1)
+			return;
+		else if (i < 5)
+			mtk_disp_ovl_adaptor_debug(mtk_crtc->ddp_comp[0]->dev, target, cmd);
+		else
+			mtk_merge_debug(mtk_crtc->ddp_comp[1]->dev, cmd);
+	}
 }

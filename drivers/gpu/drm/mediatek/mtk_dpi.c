@@ -768,6 +768,21 @@ static const struct drm_bridge_funcs mtk_dpi_bridge_funcs = {
 	.atomic_reset = drm_atomic_helper_bridge_reset,
 };
 
+static void mtk_dpi_pattern(struct mtk_dpi *dpi, bool on)
+{
+	writel(on ? 0x41 : 0, dpi->regs + 0xf00);
+}
+
+void mtk_dpi_debug(struct device *dev, char *cmd)
+{
+	struct mtk_dpi *dpi = dev_get_drvdata(dev);
+
+	if (strcmp(cmd, "on") == 0)
+		mtk_dpi_pattern(dpi, true);
+	else if (strcmp(cmd, "off") == 0)
+		mtk_dpi_pattern(dpi, false);
+}
+
 void mtk_dpi_start(struct device *dev)
 {
 	struct mtk_dpi *dpi = dev_get_drvdata(dev);

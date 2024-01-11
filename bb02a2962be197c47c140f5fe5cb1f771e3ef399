@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e081c7_be96477a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-01-11T01:36:11Z",
+      "side": 1,
+      "message": "note that this is a temporary revert to unblock the user impact issue.",
+      "revId": "bb02a2962be197c47c140f5fe5cb1f771e3ef399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

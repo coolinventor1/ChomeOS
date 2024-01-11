@@ -16,6 +16,23 @@
       "message": "Hi Marcheu \u0026\u0026 Drew,\n\nCould you help me to CR+2?",
       "revId": "e7455422d4dd60ff7c36a9fabc50a8bf8236961e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f74210e_ce56fe4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1160139
+      },
+      "writtenOn": "2024-01-11T04:47:22Z",
+      "side": 1,
+      "message": "R121 merge request has been approved.",
+      "revId": "e7455422d4dd60ff7c36a9fabc50a8bf8236961e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

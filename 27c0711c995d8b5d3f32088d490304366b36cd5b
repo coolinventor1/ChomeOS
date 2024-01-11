@@ -52,6 +52,24 @@
       "parentUuid": "553349e9_f456a70d",
       "revId": "27c0711c995d8b5d3f32088d490304366b36cd5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8ba0cf_8113a976",
+        "filename": ".cop/build.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-01-11T10:00:35Z",
+      "side": 0,
+      "message": "We don\u0027t need any of those",
+      "parentUuid": "a951c5f0_185213f0",
+      "revId": "27c0711c995d8b5d3f32088d490304366b36cd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

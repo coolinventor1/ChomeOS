@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a022f26_66f40e50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-11T08:15:34Z",
+      "side": 1,
+      "message": "Please move all internal implementation header files to under `drivers/remoteproc/mediatek_apusys`.\n\nOnly symbols and data structures that are meant to be exposed to other drivers should be under the top level include directory.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e41bc1c5_963c8b57",
@@ -31,6 +48,29 @@
       "writtenOn": "2024-01-04T10:07:43Z",
       "side": 1,
       "message": "This is not used. Please drop.\n\nOn the other hand, you should select `MTK_APUSYS_SUPPORT`, because you are using functions from `mtk_apu_hw_logger`. Also this CL needs to come after the APU hardware logger one for the same reason. In other words, please swap this CL and the hardware logger CL.\n\nHard requirement: each CL needs to be buildable and thus bisectable.\n\nFor example we have CLs A, B, C, D, E, in that order:\n- CL A, applied on top of ToT, must be buildable.\n- CL B, applied on top of ToT _and_ CL A, must be buildable.\n- CL C, applied on top of ToT _and_ CL A and B, must be buildable.\n- ...",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b776cd_967783ae",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_procfs.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-11T08:15:34Z",
+      "side": 1,
+      "message": "This whole file does nothing. Please remove it and all associated calls into it.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 0
+      },
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

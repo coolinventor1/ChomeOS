@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e51497_10977581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-01-11T05:11:34Z",
+      "side": 1,
+      "message": "Hi, this series is identical to 5.15 and 6.1 series (which have been +2\u0027ed). Got a minute to take a quick look?",
+      "revId": "6357028538358dc7c5c9d27c6732d932a50073e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

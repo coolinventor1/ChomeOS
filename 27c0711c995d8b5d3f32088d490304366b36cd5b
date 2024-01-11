@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a365503c_af65100a",
+        "filename": ".cop/build.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-01-11T09:42:27Z",
+      "side": 0,
+      "message": "Maybe this could stay as is?",
+      "revId": "27c0711c995d8b5d3f32088d490304366b36cd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

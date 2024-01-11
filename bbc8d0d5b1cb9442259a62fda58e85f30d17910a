@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f7bf996_fe9af2b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-11T05:17:25Z",
+      "side": 1,
+      "message": "Hi, the full series passed dryrun so I\u0027m marking them as ready for review.\n\nDoug already +2\u0027ed the arm ones (thanks!), and I need the same for the x86 side for full coverage:\n\n- https://crrev.com/c/5151755\n- https://crrev.com/c/5175051\n- https://crrev.com/c/5175071\n- https://crrev.com/c/5175091\n- https://crrev.com/c/5175111\n- https://crrev.com/c/5171951\n- https://crrev.com/c/5171469\n- https://crrev.com/c/5171955\n- https://crrev.com/c/5175152\n\n\n(and perhaps the https://crrev.com/c/5171953 chain? CQ doesn\u0027t build that branch though)",
+      "revId": "bbc8d0d5b1cb9442259a62fda58e85f30d17910a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

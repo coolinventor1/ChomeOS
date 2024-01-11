@@ -34,6 +34,24 @@
       "parentUuid": "a365503c_af65100a",
       "revId": "27c0711c995d8b5d3f32088d490304366b36cd5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a951c5f0_185213f0",
+        "filename": ".cop/build.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-01-11T09:58:16Z",
+      "side": 0,
+      "message": "I don\u0027t think so. At least, the cop check for https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5185823 passed.",
+      "parentUuid": "553349e9_f456a70d",
+      "revId": "27c0711c995d8b5d3f32088d490304366b36cd5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

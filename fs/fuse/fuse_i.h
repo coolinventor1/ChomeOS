@@ -13,6 +13,9 @@
 # define pr_fmt(fmt) "fuse: " fmt
 #endif
 
+#define keiichiw(fmt, args...)			\
+  pr_err("keiichiw %s:%-5d: " fmt, __func__, __LINE__, ## args)
+
 #include <linux/fuse.h>
 #include <linux/fs.h>
 #include <linux/mount.h>

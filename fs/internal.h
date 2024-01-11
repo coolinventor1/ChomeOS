@@ -18,6 +18,9 @@ struct pipe_inode_info;
 struct iov_iter;
 struct mnt_idmap;
 
+#define keiichiw(fmt, args...)			\
+  pr_err("keiichiw %s:%-5d: " fmt, __func__, __LINE__, ## args)
+
 /*
  * block/bdev.c
  */

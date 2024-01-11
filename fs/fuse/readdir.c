@@ -41,6 +41,8 @@ static void fuse_add_dirent_to_cache(struct file *file,
 	unsigned int offset;
 	void *addr;
 
+	keiichiw("dirent_to_cache!!!");
+
 	spin_lock(&fi->rdc.lock);
 	/*
 	 * Is cache already completed?  Or this entry does not go at the end of
@@ -352,6 +354,7 @@ static int fuse_readdir_uncached(struct file *file, struct dir_context *ctx)
 	locked = fuse_lock_inode(inode);
 	res = fuse_simple_request(fm, &ap->args);
 	fuse_unlock_inode(inode, locked);
+	keiichiw("uncached: res=%ld, plus=%d", res, plus);
 	if (res >= 0) {
 		if (!res) {
 			struct fuse_file *ff = file->private_data;
@@ -584,6 +587,7 @@ int fuse_readdir(struct file *file, struct dir_context *ctx)
 
 	mutex_lock(&ff->readdir.lock);
 
+	keiichiw("readdir");
 	err = UNCACHED;
 	if (ff->open_flags & FOPEN_CACHE_DIR)
 		err = fuse_readdir_cached(file, ctx);

@@ -20,6 +20,7 @@
 #include <linux/fs.h>
 #include <linux/filelock.h>
 #include <linux/file.h>
+#include <linux/wait.h>
 
 static int fuse_send_open(struct fuse_mount *fm, u64 nodeid,
 			  unsigned int open_flags, int opcode,
@@ -165,6 +166,7 @@ struct fuse_file *fuse_file_open(struct fuse_mount *fm, u64 nodeid,
 
 	ff->nodeid = nodeid;
 
+	keiichiw("open_flags=%x", ff->open_flags);
 	return ff;
 }
 

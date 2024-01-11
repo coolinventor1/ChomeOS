@@ -582,10 +582,13 @@ static void __dentry_kill(struct dentry *dentry)
 	if (!IS_ROOT(dentry))
 		parent = dentry->d_parent;
 
+
 	/*
 	 * The dentry is now unrecoverably dead to the world.
 	 */
 	lockref_mark_dead(&dentry->d_lockref);
+
+	keiichiw("killing dentry: %s", dentry->d_iname);
 
 	/*
 	 * inform the fs via d_prune that this dentry is about to be

@@ -66,6 +66,13 @@ static void fuse_dentry_settime(struct dentry *dentry, u64 time)
 {
 	struct fuse_conn *fc = get_fuse_conn_super(dentry->d_sb);
 	bool delete = !time && fc->delete_stale;
+
+	keiichiw("name=%s, old_time=%llu, new_time=%llu, timeout=%llu",
+			dentry->d_name.name,
+			fuse_dentry_time(dentry),
+			time,
+			time - get_jiffies_64());
+
 	/*
 	 * Mess with DCACHE_OP_DELETE because dput() will be faster without it.
 	 * Don't care about races, either way it's just an optimization
@@ -94,6 +101,7 @@ static void fuse_dentry_settime(struct dentry *dentry, u64 time)
  */
 static u64 time_to_jiffies(u64 sec, u32 nsec)
 {
+  //keiichiw("sec=%llu, nsec=%u", sec, nsec);
 	if (sec || nsec) {
 		struct timespec64 ts = {
 			sec,
@@ -210,6 +218,8 @@ static int fuse_dentry_revalidate(struct dentry *entry, unsigned int flags)
 	struct fuse_inode *fi;
 	int ret;
 
+	keiichiw("revalidate dentry: %s", entry->d_name.name);
+
 	inode = d_inode_rcu(entry);
 	if (inode && fuse_is_bad(inode))
 		goto invalid;
@@ -219,6 +229,11 @@ static int fuse_dentry_revalidate(struct dentry *entry, unsigned int flags)
 		FUSE_ARGS(args);
 		struct fuse_forget_link *forget;
 		u64 attr_version;
+
+		if (time_before64(fuse_dentry_time(entry), get_jiffies_64()))
+			keiichiw("need revalidate: timeout");
+		else
+			keiichiw("need revalidate: flags=%x", flags);
 
 		/* For negative dentries, always do a fresh lookup */
 		if (!inode)
@@ -1232,14 +1247,23 @@ static int fuse_update_get_attr(struct inode *inode, struct file *file,
 	u32 inval_mask = READ_ONCE(fi->inval_mask);
 	u32 cache_mask = fuse_get_cache_mask(inode);
 
-	if (flags & AT_STATX_FORCE_SYNC)
+	if (flags & AT_STATX_FORCE_SYNC) {
+		keiichiw("sync=true, AT_STATX_FORCE_SYNC");
 		sync = true;
-	else if (flags & AT_STATX_DONT_SYNC)
+	} else if (flags & AT_STATX_DONT_SYNC) {
+		keiichiw("sync=false, AT_STATX_DONT_SYNC");
 		sync = false;
-	else if (request_mask & inval_mask & ~cache_mask)
+	} else if (request_mask & inval_mask & ~cache_mask) {
+		keiichiw("sync=true, request_mask=%u, inval_mask=%u, cache_mask=%u",
+		request_mask, inval_mask, cache_mask
+			);
 		sync = true;
-	else
+	} else {
 		sync = time_before64(fi->i_time, get_jiffies_64());
+	}
+
+	keiichiw("sync=%d, fi->i_time=%llu, timeout=%llu", sync, fi->i_time,
+	fi->i_time - get_jiffies_64());
 
 	if (sync) {
 		forget_all_cached_acls(inode);
@@ -1729,6 +1753,8 @@ int fuse_flush_times(struct inode *inode, struct fuse_file *ff)
 	FUSE_ARGS(args);
 	struct fuse_setattr_in inarg;
 	struct fuse_attr_out outarg;
+
+	keiichiw("flush!");
 
 	memset(&inarg, 0, sizeof(inarg));
 	memset(&outarg, 0, sizeof(outarg));

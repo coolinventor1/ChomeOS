@@ -6,6 +6,7 @@
 
 #include <linux/fs.h>
 #include <linux/dax.h>
+#include <linux/fuse.h>
 #include <linux/pci.h>
 #include <linux/pfn_t.h>
 #include <linux/memremap.h>
@@ -1136,6 +1137,7 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
 	int ret;
 	bool notify;
 	struct fuse_pqueue *fpq;
+	char *opcode = NULL;
 
 	/* Does the sglist fit on the stack? */
 	total_sgs = sg_count_fuse_req(req);
@@ -1159,6 +1161,34 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
 				     (struct fuse_arg *)args->in_args,
 				     args->in_numargs, args->in_pages,
 				     req->argbuf, &argbuf_used);
+
+	switch (req->in.h.opcode) {
+		case 1:
+			opcode = "LOOKUP";
+			break;
+		case 3:
+			opcode = "GETATTR";
+			break;
+		case 14:
+			opcode = "OPEN";
+			break;
+		case 15:
+			opcode = "READ";
+			break;
+		case 22:
+			opcode = "GETXATTR";
+			break;
+		case 25:
+			opcode = "FLUSH";
+			break;
+		default:
+			break;
+	}
+	if (opcode) {
+		keiichiw("req->in: %s", opcode);
+	} else {
+		keiichiw("req->in: %u", req->in.h.opcode);
+	}
 
 	/* Reply elements */
 	if (test_bit(FR_ISREPLY, &req->flags)) {

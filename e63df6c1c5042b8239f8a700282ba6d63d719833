@@ -86,6 +86,24 @@
       "parentUuid": "66671681_a2b8bda2",
       "revId": "e63df6c1c5042b8239f8a700282ba6d63d719833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3854530_a75abdc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2024-01-12T22:24:05Z",
+      "side": 1,
+      "message": "I was just wondering why the upstream task was closed. That would signify this CHROMIUM patch is no longer needed. From what I can tell, no upstream changes have been made to the driver or `linux-firmware`. I reopened b/215198143.",
+      "parentUuid": "f2de1441_5ba2bd8f",
+      "revId": "e63df6c1c5042b8239f8a700282ba6d63d719833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

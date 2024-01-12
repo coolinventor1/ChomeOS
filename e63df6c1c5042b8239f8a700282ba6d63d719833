@@ -33,6 +33,41 @@
       "message": "any reason to pick this to 6.6? Is there guybrush uprev being planned ?",
       "revId": "e63df6c1c5042b8239f8a700282ba6d63d719833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c24a5ea_6f3e8dd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2024-01-12T21:58:51Z",
+      "side": 1,
+      "message": "Yep, guybrush is being upreved to 6.6.",
+      "parentUuid": "441381de_e604be96",
+      "revId": "e63df6c1c5042b8239f8a700282ba6d63d719833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66671681_a2b8bda2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2024-01-12T21:58:51Z",
+      "side": 1,
+      "message": "The upstream task b/215198143 for this is closed. Is there a portion that is still CHROMIUM specific?",
+      "revId": "e63df6c1c5042b8239f8a700282ba6d63d719833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

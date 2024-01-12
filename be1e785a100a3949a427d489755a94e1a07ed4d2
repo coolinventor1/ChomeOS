@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9250241f_972b0e6b",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-01-12T00:03:34Z",
+      "side": 1,
+      "message": "Looks like there may be a context-only conflict from the cherry-pick. Can we resolve these and land this?\n\nI\u0027ve bumped up against these build issues as a part of the drm forklift, and I think it would be cleaner if this cherry-pick landed and I rebased on top of it.",
+      "range": {
+        "startLine": 278,
+        "startChar": 5,
+        "endLine": 278,
+        "endChar": 6
+      },
+      "revId": "be1e785a100a3949a427d489755a94e1a07ed4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

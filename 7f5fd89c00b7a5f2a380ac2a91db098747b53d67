@@ -16,6 +16,24 @@
       "message": "Hi @pazz@google.com , need your help to review it and waiting +2 :)",
       "revId": "7f5fd89c00b7a5f2a380ac2a91db098747b53d67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9875eac_91e00e7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2024-01-12T17:34:32Z",
+      "side": 1,
+      "message": "Please seek approval from Stan (skardach@google.com)",
+      "parentUuid": "d83d88bb_100fe6df",
+      "revId": "7f5fd89c00b7a5f2a380ac2a91db098747b53d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

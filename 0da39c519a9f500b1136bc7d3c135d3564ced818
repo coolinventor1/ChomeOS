@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f6a5be_14d99ba4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-01-12T16:58:21Z",
+      "side": 1,
+      "message": "Seems to me the correct fix would have been to enable watchdog support in coreboot since otherwise Linux is left without functioning watchdog. Since this is a change which affects core functionality, and since I disagree with it, I am not going to approve this CL. Someone else will have to make the conscious decision that a functioning hardware watchdog is not needed/wanted in Intel based Chromebooks.",
+      "revId": "0da39c519a9f500b1136bc7d3c135d3564ced818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

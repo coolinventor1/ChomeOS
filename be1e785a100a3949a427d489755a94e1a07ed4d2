@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "450cf87d_9d736046",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2024-01-12T16:16:45Z",
+      "side": 1,
+      "message": "This should probably be cherry-picked to 6.6 as well so it\u0027s carried forward automatically.",
+      "revId": "be1e785a100a3949a427d489755a94e1a07ed4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9250241f_972b0e6b",
         "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c",
         "patchSetId": 2

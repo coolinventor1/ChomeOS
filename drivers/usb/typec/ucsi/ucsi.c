@@ -36,6 +36,18 @@
  */
 #define UCSI_SWAP_TIMEOUT_MS	5000
 
+static int ucsi_read_message_in_versioned(struct ucsi *ucsi, void *buf,
+					  size_t buf_size)
+{
+	/* Below UCSI 2.0, MESSAGE_IN was limited to 16 bytes. Truncate the
+	 * reads here.
+	 */
+	if (ucsi->version <= UCSI_VERSION_1_2)
+		buf_size = 16;
+
+	return ucsi->ops->read(ucsi, UCSI_MESSAGE_IN, buf, buf_size);
+}
+
 static int ucsi_acknowledge_command(struct ucsi *ucsi)
 {
 	u64 ctrl;
@@ -72,7 +84,7 @@ static int ucsi_read_error(struct ucsi *ucsi)
 	if (ret < 0)
 		return ret;
 
-	ret = ucsi->ops->read(ucsi, UCSI_MESSAGE_IN, &error, sizeof(error));
+	ret = ucsi_read_message_in_versioned(ucsi, &error, sizeof(error));
 	if (ret)
 		return ret;
 
@@ -170,7 +182,7 @@ int ucsi_send_command(struct ucsi *ucsi, u64 command,
 	length = ret;
 
 	if (data) {
-		ret = ucsi->ops->read(ucsi, UCSI_MESSAGE_IN, data, size);
+		ret = ucsi_read_message_in_versioned(ucsi, data, size);
 		if (ret)
 			goto out;
 	}
@@ -1552,6 +1564,14 @@ int ucsi_register(struct ucsi *ucsi)
 
 	if (!ucsi->version)
 		return -ENODEV;
+
+	/*
+	 * Version format is JJ.M.N (JJ = Major version, M = Minor version,
+	 * N = sub-minor version).
+	 */
+	dev_info(ucsi->dev, "Registered UCSI interface with version %x.%x.%x",
+		 ((ucsi->version >> 8) & 0xFF), ((ucsi->version >> 4) & 0xF),
+		 (ucsi->version & 0xF));
 
 	queue_delayed_work(system_long_wq, &ucsi->work, 0);
 

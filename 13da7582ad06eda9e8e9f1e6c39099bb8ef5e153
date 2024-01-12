@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1bb8cd_1ba26329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-01-12T21:15:38Z",
+      "side": 1,
+      "message": "Willing to review this chain? At the moment only posting it for 6.1 and 6.6. It doesn\u0027t apply cleanly to 5.15 and before since we\u0027re not using the upstream version of the buddy lockup detector there. We could backport it, but maybe not worth it?",
+      "revId": "13da7582ad06eda9e8e9f1e6c39099bb8ef5e153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

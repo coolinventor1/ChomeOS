@@ -16,6 +16,24 @@
       "message": "Can you add some background to this commit message saying why you\u0027re creating this file, for posterity?\n\nAlso, all the commits in the stack are missing the BUG\u003d and TEST\u003d lines.",
       "revId": "53853d12598bef983c3be1cbe369d0179a506772",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b9b1af9_5ba98700",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-01-12T19:55:40Z",
+      "side": 1,
+      "message": "I came here to say basically the same thing.\n\nWhat we should say is this:\n\n*In order to be able to run a finch experiment to test eevdf and CFS scheduler, we need to implement both and have a way to switch. In order to not mess up any backports from stable, this does not modify the* `fair.c` *file, but instead makes a copy of it as* `fair_eevdf.c`. *Then the backport of the EEVDF scheduler will update only this copy allowing normal backports from stable to not conflict with* `fair.c`.",
+      "parentUuid": "71affcd7_b01a9478",
+      "revId": "53853d12598bef983c3be1cbe369d0179a506772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -68,6 +68,24 @@
       "message": "The upstream task b/215198143 for this is closed. Is there a portion that is still CHROMIUM specific?",
       "revId": "e63df6c1c5042b8239f8a700282ba6d63d719833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2de1441_5ba2bd8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-01-12T22:06:25Z",
+      "side": 1,
+      "message": "https://b.corp.google.com/issues/215198143#comment2\n\n\u003e hi Abhishek,\n\u003e In the old version of this patch, we do the same as what you mentioned: in ath11k, load same fw for hw2.0 and hw2.1\nbut the maintainer sees more things than us, his comments are:\nin ath10k history, we did have similar hw3.0/hw3.1 common entry and common firmware firmware directory first, but later the firmware team started to suggest having different firmware for hw3.1. So due to this history I would feel much safer to have a separate entry for WCN6855 hw2.1 in ath11k_hw_params and a separate firmware directory\n(WCN6855/hw2.1) as well. This is because if we later need to split hw2.0 and hw2.1 firmware images, then it\u0027s a lot harder to handle backwards compatibility compared to just adding a new entry to ath11k_hw_params.\n\u003e \n\u003e so for now, in /lib/firmware/ath11k, either use soft link or create a full copy of fw binaries for hw2.1 are good.\nIn future, if hw2.1 needs different fw, it only needs to change the fw binary in hw2.1 folder, no need to change hw2.0.\n\nI\u0027m not sure what\u0027s involved with the extra symlink/copy compared to CP\u0027ing this change. If we don\u0027t want this CL, how is something like that typically done?",
+      "parentUuid": "66671681_a2b8bda2",
+      "revId": "e63df6c1c5042b8239f8a700282ba6d63d719833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

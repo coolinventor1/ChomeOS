@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b75c34c3_3101389c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-01-12T23:04:26Z",
+      "side": 1,
+      "message": "Since these are CHROMIUM patches anyways, let\u0027s squash this into the original patch.",
+      "revId": "b620d04e7b5f5686ac02c595004fd9b45ac77bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

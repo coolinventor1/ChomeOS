@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3def3ad_d08ebc93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-12T08:09:20Z",
+      "side": 1,
+      "message": "Confirmed that there\u0027s no observable regression on Geralt with some basic checks (graphics, video, external display etc.)",
+      "revId": "858dc709bec7cd260f9e59b7c9823e2e2ad762d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

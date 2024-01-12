@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e35751_816c61f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-01-12T19:59:47Z",
+      "side": 1,
+      "message": "Should these patches be tagged as BACKPORT or UPSTREAM?\n\nIt is not technical debt as all these are coming from the upstream kernel. Yes, we are putting it into another file, but it isn\u0027t our own code.",
+      "revId": "cb566b780f0826c61b9ec36212e39500f1af0674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -785,6 +785,7 @@ static int at24_probe(struct i2c_client *client)
 		return PTR_ERR(at24->nvmem);
 	}
 
+	usleep_range(2000, 2100);
 	/*
 	 * Perform a one-byte test read to verify that the chip is functional,
 	 * unless powering on the device is to be avoided during probe (i.e.
@@ -804,6 +805,7 @@ static int at24_probe(struct i2c_client *client)
 		}
 	}
 
+	usleep_range(2000, 2100);
 	pm_runtime_idle(dev);
 
 	if (writable)

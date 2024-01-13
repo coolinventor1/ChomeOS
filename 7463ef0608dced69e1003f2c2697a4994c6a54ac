@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e892b55_166e76fa",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9776,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-13T16:17:35Z",
+      "side": 1,
+      "message": "Suppose there is a high priority RT task on a host CPU. Also suppose vCPU on the same host CPU is sleeping. Now suppose the vCPU receives an interrupt. The following happens:\n1. lapic code does a vcpu_kick_boost(). This results in a kvm_make_request() for the IRQ boosting.\n2. The high priority RT task continues to run and then sleeps.\n3. Now, VCPU RUN happens and it enters Guest. In this path,  record_vcpu_boost_status() runs before VMENTER happens.\n\nBetween #1 and #2, shouldn\u0027t we be directly setting the vCPU thread\u0027s priority to boosted priority / RT?  Or did I miss a path where that happens?  If we don\u0027t set it to RT, wouldn\u0027t we incur IRQ latency?\n\nUPDATE: It does happen in vcpu_kick_boost() itself because set_sched() looks at .kernel_cs and figures out the vCPU thread is boosted, but let me know if I\u0027m wrong and double check :)",
+      "revId": "7463ef0608dced69e1003f2c2697a4994c6a54ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4936ba37_ede921f8",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10764,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-13T16:17:35Z",
+      "side": 1,
+      "message": "nit: the kvm_vcpu_pv_sched_init() mentioned later could be added here",
+      "revId": "7463ef0608dced69e1003f2c2697a4994c6a54ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec54f4fa_9fc20045",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10859,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-13T16:17:35Z",
+      "side": 1,
+      "message": "nit:\nif (IS_ENABLED(CONFIG_PARAVIRT_SCHED_KVM) \u0026\u0026 ..) and stub out record_vcpu_boost for !CONFIG_PARAVIRT_SCHED_KVM ?\n\nLet\u0027s keep the common code clean as much as possible to reduce future conflicts.\n\nAlso please add comments to this and other patches especially on top of new function definitions wherever possible 😊",
+      "range": {
+        "startLine": 10856,
+        "startChar": 0,
+        "endLine": 10859,
+        "endChar": 34
+      },
+      "revId": "7463ef0608dced69e1003f2c2697a4994c6a54ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0718a8d2_d80bc9e2",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12206,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-13T16:17:35Z",
+      "side": 1,
+      "message": "nit: move to function kvm_vcpu_pv_sched_init() and no noop it for the !CONFIG.. ?",
+      "range": {
+        "startLine": 12201,
+        "startChar": 0,
+        "endLine": 12206,
+        "endChar": 6
+      },
+      "revId": "7463ef0608dced69e1003f2c2697a4994c6a54ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

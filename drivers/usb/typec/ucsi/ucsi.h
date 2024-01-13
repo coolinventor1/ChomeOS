@@ -31,6 +31,11 @@ struct dentry;
 #define UCSI_VERSION_2_1	0x0210
 #define UCSI_VERSION_3_0	0x0300
 
+#define IS_MIN_VERSION(ucsi, min_ver) \
+		((ucsi)->version >= min_ver)
+
+#define IS_MIN_VERSION_2_0(ucsi)	IS_MIN_VERSION(ucsi, UCSI_VERSION_2_0)
+
 /* Command Status and Connector Change Indication (CCI) bits */
 #define UCSI_CCI_CONNECTOR(_c_)		(((_c_) & GENMASK(7, 1)) >> 1)
 #define UCSI_CCI_LENGTH(_c_)		(((_c_) & GENMASK(15, 8)) >> 8)
@@ -171,6 +176,12 @@ void ucsi_connector_change(struct ucsi *ucsi, u8 num);
 #define UCSI_SET_NEW_CAM_SET_AM(x)		(((x) & 0xff) << 24)
 #define UCSI_CMD_CONNECTOR_MASK			(0x7)
 
+/* Some helper macros. */
+#define U32_FROM_BYTES(msb, b, c, lsb) \
+	((u32)((msb) << 24) | ((u32)(b) << 16) | ((u32)(c) << 8) | (lsb))
+#define U16_FROM_BYTES(msb, lsb) \
+	(((u16)(msb) << 8) | lsb)
+
 /* Data structure filled by PPM in response to GET_CAPABILITY command. */
 struct ucsi_capability {
 	u32 attributes;
@@ -238,7 +249,7 @@ struct ucsi_cable_property {
 } __packed;
 
 /* Data structure filled by PPM in response to GET_CONNECTOR_STATUS command. */
-struct ucsi_connector_status {
+struct ucsiv3_connector_status {
 	u16 change;
 #define UCSI_CONSTAT_EXT_SUPPLY_CHANGE		BIT(1)
 #define UCSI_CONSTAT_POWER_OPMODE_CHANGE	BIT(2)
@@ -272,15 +283,37 @@ struct ucsi_connector_status {
 #define   UCSI_CONSTAT_PARTNER_TYPE_DEBUG	5
 #define   UCSI_CONSTAT_PARTNER_TYPE_AUDIO	6
 	u32 request_data_obj;
-	u8 pwr_status;
-#define UCSI_CONSTAT_BC_STATUS(_p_)		((_p_) & GENMASK(2, 0))
+
+	u8 pwr_status[3];
+#define UCSI_CONSTAT_BC_STATUS(_p_)		((_p_[0]) & GENMASK(1, 0))
 #define   UCSI_CONSTAT_BC_NOT_CHARGING		0
 #define   UCSI_CONSTAT_BC_NOMINAL_CHARGING	1
 #define   UCSI_CONSTAT_BC_SLOW_CHARGING		2
 #define   UCSI_CONSTAT_BC_TRICKLE_CHARGING	3
-#define UCSI_CONSTAT_PROVIDER_CAP_LIMIT(_p_)	(((_p_) & GENMASK(6, 3)) >> 3)
+#define UCSI_CONSTAT_PROVIDER_CAP_LIMIT(_p_)	(((_p_[0]) & GENMASK(5, 2)) >> 2)
 #define   UCSI_CONSTAT_CAP_PWR_LOWERED		0
 #define   UCSI_CONSTAT_CAP_PWR_BUDGET_LIMIT	1
+#define UCSI_CONSTAT_PROVIDER_PD_VERSION_OPER_MODE(_p_) \
+	((U32_FROM_BYTES(0, _p_[2], _p_[1], _p_[0]) >> 2) & GENMASK(15, 0))
+#define UCSI_CONSTAT_ORIENTATION(_p_)		(((_p_[2]) >> 6) & 0x1)
+#define   UCSI_CONSTAT_ORIENTATION_DIRECT	0
+#define   UCSI_CONSTAT_ORIENTATION_FLIPPED	1
+#define UCSI_CONSTAT_SINK_PATH_STATUS(_p_)	(((_p_[2]) >> 7) & 0x1)
+#define   UCSI_CONSTAT_SINK_PATH_DISABLED	0
+#define   UCSI_CONSTAT_SINK_PATH_ENABLED	1
+	u8 pwr_readings[8];
+#define UCSI_CONSTAT_REV_CURR_PROT_STATUS(_p_)	((_p_[0]) & 0x1)
+#define UCSI_CONSTAT_PWR_READING_VALID(_p_)	(((_p_[0]) >> 1) & 0x1)
+#define UCSI_CONSTAT_CURRENT_SCALE(_p_)	(((_p_[0]) >> 2) & GENMASK(3, 0))
+#define UCSI_CONSTAT_PEAK_CURRENT(_p_) \
+	((U32_FROM_BYTES(0, _p_[2], _p_[1], _p_[0]) >> 2) & GENMASK(15, 0))
+#define UCSI_CONSTAT_AVG_CURRENT(_p_) \
+	((U32_FROM_BYTES(0, _p_[4], _p_[3], _p_[2]) >> 5) & GENMASK(15, 0))
+#define UCSI_CONSTAT_VOLTAGE_SCALE(_p_) \
+	((U16_FROM_BYTES(_p_[5], _p_[4]) >> 5) & GENMASK(3, 0))
+#define UCSI_CONSTAT_VOLTAGE_READING(_p_) \
+	((U32_FROM_BYTES(0, _p_[8], _p_[7], _p_[6]) >> 1) & GENMASK(15, 0))
+
 } __packed;
 
 /* -------------------------------------------------------------------------- */
@@ -351,7 +384,7 @@ struct ucsi_connector {
 
 	struct typec_capability typec_cap;
 
-	struct ucsi_connector_status status;
+	struct ucsiv3_connector_status status;
 	struct ucsi_connector_capability cap;
 	struct power_supply *psy;
 	struct power_supply_desc psy_desc;

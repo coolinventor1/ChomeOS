@@ -779,6 +779,11 @@ static int ucsi_register_partner(struct ucsi_connector *con)
 
 	desc.usb_pd = pwr_opmode == UCSI_CONSTAT_PWR_OPMODE_PD;
 
+	if (desc.usb_pd && IS_MIN_VERSION_2_0(con->ucsi)) {
+		desc.pd_revision = UCSI_CONSTAT_PROVIDER_PD_VERSION_OPER_MODE(
+			con->status.pwr_status);
+	}
+
 	partner = typec_register_partner(con->port, &desc);
 	if (IS_ERR(partner)) {
 		dev_err(con->ucsi->dev,

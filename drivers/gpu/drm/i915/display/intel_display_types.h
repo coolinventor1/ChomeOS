@@ -1442,6 +1442,7 @@ struct intel_crtc {
 	bool cpu_fifo_underrun_disabled;
 	bool pch_fifo_underrun_disabled;
 
+	struct drm_pending_vblank_event *flip_done_event;
 	/* per-pipe watermark state */
 	struct {
 		/* watermarks currently being used  */

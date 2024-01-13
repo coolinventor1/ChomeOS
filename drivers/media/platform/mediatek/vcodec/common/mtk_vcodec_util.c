@@ -5,6 +5,7 @@
 *	Tiffany Lin <tiffany.lin@mediatek.com>
 */
 
+#include <linux/device.h>
 #include <linux/dma-heap.h>
 #include <linux/module.h>
 #include <linux/of.h>

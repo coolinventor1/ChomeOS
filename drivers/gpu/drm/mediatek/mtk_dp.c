@@ -1335,6 +1335,10 @@ static int mtk_dp_phy_configure(struct mtk_dp *mtk_dp,
 		return ret;
 
 	mtk_dp_set_calibration_data(mtk_dp);
+
+	mtk_dp_update_bits(mtk_dp, DP_PHY_GLB_DPAUX_TX, RG_CKM_PT0_CKTX_AMP_575MV,
+			   RG_CKM_PT0_CKTX_AMP);
+
 	mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,
 			   DP_PWR_STATE_BANDGAP_TPLL_LANE, DP_PWR_STATE_MASK);
 

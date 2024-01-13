@@ -10,6 +10,7 @@
 #include "intel_display_types.h"
 #include "intel_vblank.h"
 #include "intel_vrr.h"
+#include "intel_sprite.h"
 
 /*
  * This timing diagram depicts the video signal in and

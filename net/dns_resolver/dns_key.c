@@ -104,7 +104,11 @@ dns_resolver_preparse(struct key_preparsed_payload *prep)
 		const struct dns_server_list_v1_header *v1;
 
 		/* It may be a server list. */
+<<<<<<< HEAD   (9a870d UPSTREAM: media: mediatek: vcodec: Improve an error message)
 		if (datalen < sizeof(*v1))
+=======
+		if (datalen <= sizeof(*v1))
+>>>>>>> BRANCH (f40fef Linux 5.15.147-rc1)
 			return -EINVAL;
 
 		v1 = (const struct dns_server_list_v1_header *)data;

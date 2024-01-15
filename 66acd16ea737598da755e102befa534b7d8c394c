@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd06318c_23f3282e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 183
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-15T09:50:37Z",
+      "side": 1,
+      "message": "Rename `mt8188-ciri` dts to `mt8188-geralt-ciri` from the beginning, as mentioned in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5174897/comment/5a6b938f_78f5220b/",
+      "revId": "66acd16ea737598da755e102befa534b7d8c394c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

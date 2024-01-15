@@ -33,6 +33,24 @@
       "message": "Done in #182.\n\nBTW a side question: is `boe_nv110wum_init_cmd` a typo and should it be `tv110wum`?\nNot a big deal and I can fix it up next time.",
       "revId": "fc6a5aaf0501f3c52d3a7a05436d4d99d9b7550f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d973e5_42c59f60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-01-15T09:55:02Z",
+      "side": 1,
+      "message": "No,the name used by proto is tv110wum-ll0, but it will be change to nv110wum-l60 from EVT  (but current initial code also can bring up the tv110wum-ll0) https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5168865",
+      "parentUuid": "d4dc5ca5_beae0932",
+      "revId": "fc6a5aaf0501f3c52d3a7a05436d4d99d9b7550f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

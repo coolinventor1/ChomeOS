@@ -73,6 +73,98 @@
       },
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "880d74d2_e587bf62",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T07:26:04Z",
+      "side": 1,
+      "message": "Affinity should not be handled in the kernel. There is nothing wrong with the default affinity. If the application wants the interrupts to be handled faster, that is a userspace application decision, and should be done in userspace, by setting `/proc/irq/N/smp_affinity` or `/proc/irq/N/smp_affinity_list`.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aafa0f64_9d435f8f",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T07:26:04Z",
+      "side": 1,
+      "message": "Affinity should not be handled in the kernel. There is nothing wrong with the default affinity. If the application wants the interrupts to be handled faster, that is a userspace application decision, and should be done in userspace, by setting `/proc/irq/N/smp_affinity` or `/proc/irq/N/smp_affinity_list`.",
+      "range": {
+        "startLine": 159,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 1
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620fc408_863901b0",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T07:26:04Z",
+      "side": 1,
+      "message": "Affinity should not be handled in the kernel. There is nothing wrong with the default affinity. If the application wants the interrupts to be handled faster, that is a userspace application decision, and should be done in userspace, by setting `/proc/irq/N/smp_affinity` or `/proc/irq/N/smp_affinity_list`.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 44
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab51e56_87dce72d",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T07:26:04Z",
+      "side": 1,
+      "message": "Affinity should not be handled in the kernel. There is nothing wrong with the default affinity. If the application wants the interrupts to be handled faster, that is a userspace application decision, and should be done in userspace, by setting `/proc/irq/N/smp_affinity` or `/proc/irq/N/smp_affinity_list`.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

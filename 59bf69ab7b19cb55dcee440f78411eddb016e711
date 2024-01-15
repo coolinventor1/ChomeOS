@@ -54,6 +54,246 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1534783_f3839084",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T08:20:45Z",
+      "side": 1,
+      "message": "This isn\u0027t used anywhere. Please remove. Also there is no need to guard the include statement.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8fd17ac_13c75867",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T08:20:45Z",
+      "side": 1,
+      "message": "All debug messages should have the debug log level. So please use `dev_dbg()`.\n\nNo need to open code this. Just use `print_hex_dump_debug()` (or implement `dev_hex_dump_debug()` if you want the device prefix) or simply use:\n\n```\ndev_dbg(dev, \"message: %*ph\\n\", len, data);\n```\n\nwhich prints a hex dump of the buffer `data` of length `len`. Length can be up to 64 bytes. Bytes beyond that are truncated. The downside of this form is that the whole buffer is printed on one line.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 1
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "618c2f0b_cfe9aed3",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T08:20:45Z",
+      "side": 1,
+      "message": "Error or warning.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17116a1e_ad6b3aab",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T08:20:45Z",
+      "side": 1,
+      "message": "Error or warning.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dec61908_5358964d",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T08:20:45Z",
+      "side": 1,
+      "message": "Warning is probably better.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7725d857_d35b0d71",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T08:20:45Z",
+      "side": 1,
+      "message": "Warning is probably better.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2f79c9_7c290c79",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T08:20:45Z",
+      "side": 1,
+      "message": "Drop the #if guard, and rename",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 6
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f08351b_d508df7d",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T08:20:45Z",
+      "side": 1,
+      "message": "Make it debug level.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b7061c_8664762d",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T08:20:45Z",
+      "side": 1,
+      "message": "```suggestion\n\tmemset(ipi_buf, 0, sizeof(struct mtk_share_obj)*2);\n```\n\nEven with `dma_alloc_coherent()`, this is still normal memory.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267139ef_4442ef45",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T08:20:45Z",
+      "side": 1,
+      "message": "As mentioned before, drop the affinity setting code.",
+      "range": {
+        "startLine": 458,
+        "startChar": 3,
+        "endLine": 492,
+        "endChar": 1
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d78bdf1_8992f479",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T08:20:45Z",
+      "side": 1,
+      "message": "As mentioned before, drop the affinity setting code.",
+      "range": {
+        "startLine": 502,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 87
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54b5ea5a_5a00c49b",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T08:20:45Z",
+      "side": 1,
+      "message": "```suggestion\n\tmtk_apu_hw_register_apu_ipi_send(\u0026mtk_apu_ipi_send);\n```\nAs mentioned before, drop the affinity setting code.",
+      "range": {
+        "startLine": 559,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 38
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8b776cd_967783ae",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_procfs.c",
         "patchSetId": 36

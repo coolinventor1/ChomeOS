@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b12290_4c82d0ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 184
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-15T10:46:56Z",
+      "side": 1,
+      "message": "Rebase on top of upstream dts series CL:5183308",
+      "revId": "c3c63cebf6273cf9fc47812c128bcf03be561bc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

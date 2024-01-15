@@ -51,6 +51,24 @@
       "parentUuid": "d4dc5ca5_beae0932",
       "revId": "fc6a5aaf0501f3c52d3a7a05436d4d99d9b7550f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21515f34_fe3aef49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-15T10:09:30Z",
+      "side": 1,
+      "message": "Acked. Thanks for confirming.",
+      "parentUuid": "c0d973e5_42c59f60",
+      "revId": "fc6a5aaf0501f3c52d3a7a05436d4d99d9b7550f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

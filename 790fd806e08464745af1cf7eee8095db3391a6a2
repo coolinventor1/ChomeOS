@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f7285a_d9e8cb70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 182
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-15T05:04:08Z",
+      "side": 1,
+      "message": "Squash CL:5191812 into CL:5029075 for panel init sequence.",
+      "revId": "790fd806e08464745af1cf7eee8095db3391a6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

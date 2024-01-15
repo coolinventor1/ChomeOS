@@ -54,6 +54,80 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c69107ba_e979ef38",
+        "filename": "drivers/remoteproc/Makefile",
+        "patchSetId": 36
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Please use a name with `mtk_` prefix. This ends up being the module name.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4f0cca_4ba5f938",
+        "filename": "drivers/remoteproc/Makefile",
+        "patchSetId": 36
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "If you want to split out support for various platforms, use proper Kconfig options. Otherwise just always include it and drop the macro.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07158474_eeabab0c",
+        "filename": "drivers/remoteproc/Makefile",
+        "patchSetId": 36
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "No. Please simply do `#include \"xxx.h\"` with relative paths.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092b7ba7_bc951ea4",
+        "filename": "drivers/remoteproc/Makefile",
+        "patchSetId": 36
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Drop the unrelated change.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1534783_f3839084",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
         "patchSetId": 36
@@ -364,6 +438,582 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f9e8ed0_e994a0f6",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Drop the global variable after the other changes are made.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b91f53f3_f43dd569",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdev_dbg(apu-\u003edev, \"%s: (DRAM): da \u003d 0x%llx, len \u003d 0x%lx\\n\", __func__, da, len);\n```",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf23f9f3_4fc9aa89",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdev_dbg(apu-\u003edev, \"%s: (TCM): da \u003d 0x%llx, len \u003d 0x%lx\\n\", __func__, da, len);\n```",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b1ac8f_18501ef0",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdev_warn(dev, \"APU initialization time out\\n\");\n```",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "604992a4_903e0105",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "```suggestion\n\t} else if (ret \u003d\u003d -ERESTARTSYS) {\n\t\tdev_dbg(dev, \"wait for APU interrupted by a signal\\n\");\n\t}\n```\n\nAnd this case needs some error handling as well, and the wait was interrupted, and the condition might not be true yet.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b27ef0_3cae0fda",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "This is incorrect. The `attach` says that it is for attaching or assuming control of a remoteproc already booted.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 29
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bac9b9f_df48be7e",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "```suggestion\n\tstruct mtk_apu *apu \u003d container_of(nb, struct mtk_apu, pd_nb);\n\n\tswitch (event) {\n\tcase GENPD_NOTIFY_OFF:\n\t\tapu-\u003etop_genpd \u003d false;\n\t\tdev_dbg(apu-\u003edev, \"%s: apu top off\\n\", __func__);\n\t\tbreak;\n\tcase GENPD_NOTIFY_ON:\n\t\tapu-\u003etop_genpd \u003d true;\n\t\tdev_dbg(apu-\u003edev, \"%s: apu top on\\n\", __func__);\n```",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 40
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1211f37d_c7d5b6c4",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Drop this. Embed `struct notifier_block` directly in `struct mtk_apu`.",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 2
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c65416_750e0367",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Please make the name more unique and related to the APU function.\n\nAlso please make it related to the platform. So probably move it into `mtk_apu_platdata`.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d9e294_9281671d",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Drop debug message.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e74125_9c119798",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "```suggestion\n\tdata \u003d of_device_get_match_data(dev);\n```\n\nNo need to cast.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d943b5_21d2631a",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "AFAIK the consensus in the community is that for DT only drivers, this will never fail. No need to check the return value.",
+      "range": {
+        "startLine": 294,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 2
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75656269_79ea9bc3",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Drop debug message.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b58ef8fb_f6c2999c",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Drop the extra newline.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97211278_a50205c4",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "```suggestion\n\tif (!rproc)\n\t\treturn dev_err_probe(dev, -ENOMEM, \"unable to allocate remoteproc\\n\");\n```",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 2
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a14f9b6_ceae2f04",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Drop the comment since that is standard sysfs interface documented elsewhere.\n\nAlso simplify by removing branch.\n```suggestion\n\trproc-\u003eauto_boot \u003d !!(data-\u003eflags \u0026 F_AUTO_BOOT);\n```",
+      "range": {
+        "startLine": 308,
+        "startChar": 1,
+        "endLine": 319,
+        "endChar": 27
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6896235_eae67508",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Drop this line.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc045c2_034657e6",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tdev_err(dev, \"platform_load_apusys_rv failed: %d\\n\", ret);\n```",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89aebaec_e1fbadec",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tif (!(apu-\u003eplatdata-\u003eflags \u0026 F_SECURE_BOOT) ||\n```",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ff622b_c8152c8c",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tif (!(apu-\u003eplatdata-\u003eflags \u0026 F_KERNALLOAD_IMAGE)) {\n```",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29242e4e_b8e2fc87",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\t\tdev_err(dev, \"Only support kernel load image mode\\n\");\n```\n\nYou also need to update ret to -EINVAL or some other error node.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b18535b_8b4c1955",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tdev_dbg(dev, \"up_fw_ofs \u003d 0x%x, up_fw_sz \u003d 0x%x\\n\",\n\t\t\t\tapu-\u003eapusys_sec_info-\u003eup_fw_ofs,\n\t\t\t\tapu-\u003eapusys_sec_info-\u003eup_fw_sz);\n\n\t\t\tdev_dbg(dev, \"up_xfile_ofs \u003d 0x%x, up_xfile_sz \u003d 0x%x\\n\",\n\t\t\t\tapu-\u003eapusys_sec_info-\u003eup_xfile_ofs,\n\t\t\t\tapu-\u003eapusys_sec_info-\u003eup_xfile_sz);\n```",
+      "range": {
+        "startLine": 353,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 39
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17a0b88_56ce5b53",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Drop debug message.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71b21dd_707555a5",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "This is missing matching `pm_runtime_disable()` call in error and remove paths.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34145090_73405f12",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Drop newline.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e958f210_bc561501",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "The error path gotos are all wrong. It should be jumping to undo the previous step, since the current step already failed.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc336896_647d5f94",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 418,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 32
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a59382_9ee0f62f",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Changing the state after it is added to the subsystem without going through the subsystem APIs might not be a good idea.\n\nAlso this needs much more explanation on why this is needed.",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 32
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c6cc80_fb416f92",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "```suggestion\n        apu-\u003epd_nb.notifier_call \u003d mtk_apu_power_genpd_notifier;\n\tdev_pm_genpd_add_notifier(dev, \u0026mtk_apu_genpd_nb);\n```\n\nAlso, should this be done earlier?",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "051ea151_0846ee8c",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "```suggestion\nmodule_platform_driver(mtk_apu_driver);\n```\n\nUse the standard macros.",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 32
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "880d74d2_e587bf62",
         "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c",
         "patchSetId": 36
@@ -450,6 +1100,46 @@
         "endLine": 31,
         "endChar": 0
       },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac32ffb_74395653",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Please use bitfields or boolean fields in `struct mtk_apu_platdata` instead of flags. This makes it easier to read and makes the tests shorter.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f6bc0e_1b77fb62",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T10:57:27Z",
+      "side": 1,
+      "message": "Drop mbox IRQ.",
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

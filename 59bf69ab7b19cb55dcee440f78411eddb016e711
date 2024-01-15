@@ -191,6 +191,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1491574_311b57ea",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T08:31:33Z",
+      "side": 1,
+      "message": "... rename as `dump_msg_buf_debug`.",
+      "parentUuid": "9b2f79c9_7c290c79",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 6
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a49f0987_b8ac7552",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-15T08:31:33Z",
+      "side": 1,
+      "message": "```suggestion\n\tipi_config \u003d get_mtk_apu_config_user_ptr(apu-\u003econf_buf, eMTK_APU_IPI_CONFIG);\n```\n\nNo need to cast.",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 66
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f08351b_d508df7d",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
         "patchSetId": 36

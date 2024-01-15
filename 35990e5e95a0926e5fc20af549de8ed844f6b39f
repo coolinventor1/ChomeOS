@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb533a76_1a724ef6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2024-01-15T19:39:26Z",
+      "side": 1,
+      "message": "Upstream:\neeae55ed9c0a  2023-12-02 (5 weeks ago)   Zhang Rui: intel_idle: Add Meteorlake support",
+      "revId": "35990e5e95a0926e5fc20af549de8ed844f6b39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

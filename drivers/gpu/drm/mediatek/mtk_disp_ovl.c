@@ -464,14 +464,10 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 			      DISP_REG_OVL_OFFSET(idx));
 
 	if (state->pending.is_secure) {
-		const struct drm_format_info *fmt_info = drm_format_info(fmt);
-		unsigned int buf_size = (pending->height - 1) * pending->pitch +
-					pending->width * fmt_info->cpp[0];
-
 		mtk_ddp_write_mask(cmdq_pkt, BIT(idx), &ovl->cmdq_reg, ovl->regs,
 				   DISP_REG_OVL_SECURE, BIT(idx));
 		mtk_ddp_sec_write(cmdq_pkt, ovl->regs_pa + DISP_REG_OVL_ADDR(ovl, idx),
-				  pending->addr, CMDQ_IWC_H_2_MVA, 0, buf_size, 0);
+				  pending->addr, CMDQ_IWC_H_2_MVA, 0, 0);
 	} else {
 		mtk_ddp_write_mask(cmdq_pkt, 0, &ovl->cmdq_reg, ovl->regs,
 				   DISP_REG_OVL_SECURE, BIT(idx));

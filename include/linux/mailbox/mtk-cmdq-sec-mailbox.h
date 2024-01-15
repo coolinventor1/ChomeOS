@@ -147,13 +147,12 @@ int cmdq_sec_pkt_set_data(struct cmdq_pkt *pkt, const u64 dapc_engine,
  * @base:	the secure handle of secure buffer.
  * @type:	the address metadata conversion type.
  * @offset:	the address offset of secure buffer.
- * @size:	the secure buffer size.
  * @port:	the HW port id to M4U TA.
  *
  * Return: 0 for success; else the error code is returned
  */
 int cmdq_sec_pkt_write(struct cmdq_pkt *pkt, u32 addr, u64 base,
 		       const enum cmdq_iwc_addr_metadata_type type,
-		       const u32 offset, const u32 size, const u32 port);
+		       const u32 offset, const u32 port);
 
 #endif /* __MTK_CMDQ_SEC_MAILBOX_H__ */

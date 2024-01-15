@@ -189,15 +189,14 @@ EXPORT_SYMBOL_GPL(cmdq_sec_pkt_alloc_sec_data);
 
 static int cmdq_sec_append_metadata(struct cmdq_pkt *pkt,
 				    const enum cmdq_iwc_addr_metadata_type type,
-				    const u64 base, const u32 offset, const u32 size,
-				    const u32 port)
+				    const u64 base, const u32 offset, const u32 port)
 {
 	struct cmdq_sec_data *sec_data;
 	struct iwc_cmdq_addr_metadata_t *meta;
 	int idx, max, ret;
 
-	pr_debug("[%s %d] pkt:%p type:%u base:%#llx offset:%#x size:%#x port:%#x",
-		 __func__, __LINE__, pkt, type, base, offset, size, port);
+	pr_debug("[%s %d] pkt:%p type:%u base:%#llx offset:%#x port:%#x",
+		 __func__, __LINE__, pkt, type, base, offset, port);
 
 	ret = cmdq_sec_pkt_alloc_sec_data(pkt);
 	if (ret < 0)
@@ -236,7 +235,6 @@ static int cmdq_sec_append_metadata(struct cmdq_pkt *pkt,
 	meta[idx].type = type;
 	meta[idx].base_handle = base;
 	meta[idx].offset = offset;
-	meta[idx].size = size;
 	meta[idx].port = port;
 	sec_data->addr_metadata_cnt += 1;
 	return 0;
@@ -271,7 +269,7 @@ EXPORT_SYMBOL_GPL(cmdq_sec_pkt_set_data);
 
 int cmdq_sec_pkt_write(struct cmdq_pkt *pkt, u32 addr, u64 base,
 		       const enum cmdq_iwc_addr_metadata_type type,
-		       const u32 offset, const u32 size, const u32 port)
+		       const u32 offset, const u32 port)
 {
 	int ret;
 
@@ -283,7 +281,7 @@ int cmdq_sec_pkt_write(struct cmdq_pkt *pkt, u32 addr, u64 base,
 	if (ret)
 		return ret;
 
-	return cmdq_sec_append_metadata(pkt, type, base, offset, size, port);
+	return cmdq_sec_append_metadata(pkt, type, base, offset, port);
 }
 EXPORT_SYMBOL_GPL(cmdq_sec_pkt_write);
 

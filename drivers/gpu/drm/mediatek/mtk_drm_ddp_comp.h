@@ -331,5 +331,5 @@ void mtk_ddp_write_mask(struct cmdq_pkt *cmdq_pkt, unsigned int value,
 			unsigned int offset, unsigned int mask);
 void mtk_ddp_sec_write(struct cmdq_pkt *cmdq_pkt, u32 addr, u64 base,
 		       const enum cmdq_iwc_addr_metadata_type type,
-		       const u32 offset, const u32 size, const u32 port);
+		       const u32 offset, const u32 port);
 #endif /* MTK_DRM_DDP_COMP_H */

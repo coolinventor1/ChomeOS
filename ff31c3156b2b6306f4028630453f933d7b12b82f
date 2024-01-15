@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c3e45f_12e7da09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2024-01-15T08:05:13Z",
+      "side": 1,
+      "message": "thanks. I\u0027ve followed up with QC on $BUG and we\u0027ll plan to revert this with a fw fix",
+      "revId": "ff31c3156b2b6306f4028630453f933d7b12b82f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

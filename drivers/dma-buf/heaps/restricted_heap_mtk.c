@@ -134,22 +134,21 @@ static int mtk_tee_restrict_memory(struct restricted_heap *heap, struct restrict
 	int ret;
 
 	params[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT;
-	params[0].u.value.a = buf->size;
-	params[0].u.value.b = PAGE_SIZE;
+	params[0].u.value.a = PAGE_SIZE;
+	params[0].u.value.b = data->mem_type;
 	params[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT;
-	params[1].u.value.a = data->mem_type;
-	params[2].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT;
+	params[1].u.value.a = buf->size;
+	params[2].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INOUT;
 	if (heap->cma && data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CMA) {
 		params[2].u.value.a = heap->cma_paddr;
 		params[2].u.value.b = heap->cma_size;
 	}
-	params[3].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_OUTPUT;
 	ret = mtk_tee_service_call(data->tee_ctx, data->tee_session,
 				   MTK_TZCMD_SECMEM_ZALLOC, params);
 	if (ret)
 		return -ENOMEM;
 
-	buf->restricted_addr = params[3].u.value.a;
+	buf->restricted_addr = params[2].u.value.a;
 	return 0;
 }
 
@@ -173,6 +172,7 @@ static int
 mtk_restricted_memory_allocate(struct restricted_heap *heap, struct restricted_buffer *buf)
 {
 	/* The memory allocating is within the TEE. */
+
 	return 0;
 }
 
@@ -186,6 +186,7 @@ static int mtk_restricted_memory_cma_allocate(struct restricted_heap *heap,
 {
 	struct mtk_restricted_heap_data *data = heap->priv_data;
 	int ret = 0;
+
 	/*
 	 * Allocate CMA only when allocating buffer for the first time, and just
 	 * increase cma_used_size at the other time, Actually the memory
@@ -258,12 +259,12 @@ static struct mtk_restricted_heap_data mtk_restricted_heap_data_cma = {
 
 static struct restricted_heap mtk_restricted_heaps[] = {
 	{
-		.name		= "restricted_mtk_cm",
+		.name		= "mtk_svp",
 		.ops		= &mtk_restricted_heap_ops,
 		.priv_data	= &mtk_restricted_heap_data,
 	},
 	{
-		.name		= "restricted_mtk_cma",
+		.name		= "mtk_svp_cma",
 		.ops		= &mtk_restricted_heap_ops_cma,
 		.priv_data	= &mtk_restricted_heap_data_cma,
 	},

@@ -104,6 +104,24 @@
       "message": "Marek, to clarify what are the next steps to fix the watchdog, please address Guenter comment by converting this patch to series of patches which will re-enable (in order words FIX) the watchdog on Intel devices.",
       "revId": "0da39c519a9f500b1136bc7d3c135d3564ced818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2621647_60a79909",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2024-01-16T18:32:23Z",
+      "side": 1,
+      "message": "ps. Use cl-depend in case of cross repo dependencies",
+      "parentUuid": "fc81f0db_5bb7a00f",
+      "revId": "0da39c519a9f500b1136bc7d3c135d3564ced818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

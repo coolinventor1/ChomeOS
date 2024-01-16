@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "843f85a3_c1d69f5a",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9776,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-16T03:21:32Z",
+      "side": 1,
+      "message": "Yes, you are right. The boost happens in kvm_vcpu_set_sched. This is just passing the information to the guest. Will have comments to make this clear",
+      "parentUuid": "6e892b55_166e76fa",
+      "revId": "7463ef0608dced69e1003f2c2697a4994c6a54ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4936ba37_ede921f8",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 1
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a738be64_b45a7f77",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10764,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-16T03:21:32Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "4936ba37_ede921f8",
+      "revId": "7463ef0608dced69e1003f2c2697a4994c6a54ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8731a7d4_2c3961fc",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 1
@@ -48,6 +84,30 @@
       "writtenOn": "2024-01-13T16:21:06Z",
       "side": 1,
       "message": "nit: KVM_REQ_VCPU_BOOST_UPDATE sounds like the vCPU is being boosted, maybe rename to KVM_REQ_VCPU_BOOST_STATUS_UPDATE.  But it is just a suggestion and will cause name to be longer, so up to you.",
+      "range": {
+        "startLine": 10858,
+        "startChar": 24,
+        "endLine": 10858,
+        "endChar": 49
+      },
+      "revId": "7463ef0608dced69e1003f2c2697a4994c6a54ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0411a2b5_baf21423",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10858,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-16T03:21:32Z",
+      "side": 1,
+      "message": "Fully agree with you. This is not even boost any more as we are passing all the scheduling attributes. I think KVM_VCPU_PVSCHED_UPDATE would convey the message. Will update accordingly.",
+      "parentUuid": "8731a7d4_2c3961fc",
       "range": {
         "startLine": 10858,
         "startChar": 24,
@@ -83,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09dc9c9c_26d36685",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10859,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-16T03:21:32Z",
+      "side": 1,
+      "message": "Will do!",
+      "parentUuid": "ec54f4fa_9fc20045",
+      "range": {
+        "startLine": 10856,
+        "startChar": 0,
+        "endLine": 10859,
+        "endChar": 34
+      },
+      "revId": "7463ef0608dced69e1003f2c2697a4994c6a54ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0718a8d2_d80bc9e2",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 1
@@ -94,6 +178,30 @@
       "writtenOn": "2024-01-13T16:17:35Z",
       "side": 1,
       "message": "nit: move to function kvm_vcpu_pv_sched_init() and no noop it for the !CONFIG.. ?",
+      "range": {
+        "startLine": 12201,
+        "startChar": 0,
+        "endLine": 12206,
+        "endChar": 6
+      },
+      "revId": "7463ef0608dced69e1003f2c2697a4994c6a54ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d975d916_cd88a0c7",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12206,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-16T03:21:32Z",
+      "side": 1,
+      "message": "Makes sense, will do",
+      "parentUuid": "0718a8d2_d80bc9e2",
       "range": {
         "startLine": 12201,
         "startChar": 0,

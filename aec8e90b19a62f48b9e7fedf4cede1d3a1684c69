@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a2d46c_5fc8c80b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2024-01-16T05:10:44Z",
+      "side": 1,
+      "message": "typo: negative\nThe commit message contains this typo in several places.",
+      "range": {
+        "startLine": 9,
+        "startChar": 56,
+        "endLine": 9,
+        "endChar": 64
+      },
+      "revId": "aec8e90b19a62f48b9e7fedf4cede1d3a1684c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "706a1882_f3dc7b25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2024-01-16T05:10:44Z",
+      "side": 1,
+      "message": "What does \"stand\" mean here? Can you rephrase it?",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 13
+      },
+      "revId": "aec8e90b19a62f48b9e7fedf4cede1d3a1684c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d935eb6_126c0eb1",
+        "filename": "fs/fuse/dir.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2024-01-16T05:10:44Z",
+      "side": 1,
+      "message": "`fuse_file_free(ff)` should come before `kfree(forget)` to `free()` them in the reverse order of allocation",
+      "revId": "aec8e90b19a62f48b9e7fedf4cede1d3a1684c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

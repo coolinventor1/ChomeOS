@@ -87,6 +87,23 @@
       "message": "For clarification: My \"-1\" feedback stated: \"I don\u0027t think it is a good idea to not have to working hardware watchdog on Intel systems, and that we give up on it instead of fixing the problem\". that statement is still true. Yet, I have been asked to drop my objection, which I hereby do. My concern is still valid, though.",
       "revId": "0da39c519a9f500b1136bc7d3c135d3564ced818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc81f0db_5bb7a00f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2024-01-16T18:31:04Z",
+      "side": 1,
+      "message": "Marek, to clarify what are the next steps to fix the watchdog, please address Guenter comment by converting this patch to series of patches which will re-enable (in order words FIX) the watchdog on Intel devices.",
+      "revId": "0da39c519a9f500b1136bc7d3c135d3564ced818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

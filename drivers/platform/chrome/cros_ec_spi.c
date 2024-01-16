@@ -799,23 +799,42 @@ static void cros_ec_spi_remove(struct spi_device *spi)
 }
 
 #ifdef CONFIG_PM_SLEEP
-static int cros_ec_spi_suspend(struct device *dev)
+static int cros_ec_spi_prepare(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
 
-	return cros_ec_suspend(ec_dev);
+	return cros_ec_suspend_prepare(ec_dev);
 }
 
-static int cros_ec_spi_resume(struct device *dev)
+static void cros_ec_spi_complete(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
 
-	return cros_ec_resume(ec_dev);
+	cros_ec_resume_complete(ec_dev);
+}
+
+static int cros_ec_spi_suspend_late(struct device *dev)
+{
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+
+	return cros_ec_suspend_late(ec_dev);
+}
+
+static int cros_ec_spi_resume_early(struct device *dev)
+{
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+
+	return cros_ec_resume_early(ec_dev);
 }
 #endif
 
-static SIMPLE_DEV_PM_OPS(cros_ec_spi_pm_ops, cros_ec_spi_suspend,
-			 cros_ec_spi_resume);
+static const struct dev_pm_ops cros_ec_spi_pm_ops = {
+#ifdef CONFIG_PM_SLEEP
+	.prepare = cros_ec_spi_prepare,
+	.complete = cros_ec_spi_complete,
+#endif
+	SET_LATE_SYSTEM_SLEEP_PM_OPS(cros_ec_spi_suspend_late, cros_ec_spi_resume_early)
+};
 
 static const struct of_device_id cros_ec_spi_of_match[] = {
 	{ .compatible = "google,cros-ec-spi", },

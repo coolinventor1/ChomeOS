@@ -34,6 +34,24 @@
       "parentUuid": "e4f6a5be_14d99ba4",
       "revId": "0da39c519a9f500b1136bc7d3c135d3564ced818",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b74c69_b4795ce9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1508185
+      },
+      "writtenOn": "2024-01-16T16:06:27Z",
+      "side": 1,
+      "message": "Some additional explanation. The watchdog on Intel-based platforms requires the ACPI PM Timer to be enabled to drive the watchdog. This timer was disabled 8 years ago due to power consumption issue on suspend/s0ix - https://chromium-review.googlesource.com/c/chromiumos/third_party/coreboot/+/319361. Since then, the watchdog has not worked.",
+      "parentUuid": "13a3f1f4_a6133d1b",
+      "revId": "0da39c519a9f500b1136bc7d3c135d3564ced818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

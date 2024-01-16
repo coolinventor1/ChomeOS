@@ -104,6 +104,24 @@
       "parentUuid": "f2de1441_5ba2bd8f",
       "revId": "e63df6c1c5042b8239f8a700282ba6d63d719833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ec2c4d_4f710ed7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-01-16T17:18:21Z",
+      "side": 1,
+      "message": "Can we land this to fix WiFi on Nipperkin while the upstream fix is worked on?",
+      "parentUuid": "e3854530_a75abdc8",
+      "revId": "e63df6c1c5042b8239f8a700282ba6d63d719833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

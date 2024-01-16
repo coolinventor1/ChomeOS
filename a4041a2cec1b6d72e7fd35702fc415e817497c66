@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1cd3e1b_81e3698d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 185
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-16T08:27:00Z",
+      "side": 1,
+      "message": "Add camera squash CL:5199500",
+      "revId": "a4041a2cec1b6d72e7fd35702fc415e817497c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

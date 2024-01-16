@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "077b7ae6_cd06dfee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2024-01-16T07:01:35Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "b9a2d46c_5fc8c80b",
+      "range": {
+        "startLine": 9,
+        "startChar": 56,
+        "endLine": 9,
+        "endChar": 64
+      },
+      "revId": "aec8e90b19a62f48b9e7fedf4cede1d3a1684c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "706a1882_f3dc7b25",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "366641f1_9572d385",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2024-01-16T07:01:35Z",
+      "side": 1,
+      "message": "Changed to \"be used\".",
+      "parentUuid": "706a1882_f3dc7b25",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 13
+      },
+      "revId": "aec8e90b19a62f48b9e7fedf4cede1d3a1684c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d935eb6_126c0eb1",
@@ -60,6 +108,24 @@
       "writtenOn": "2024-01-16T05:10:44Z",
       "side": 1,
       "message": "`fuse_file_free(ff)` should come before `kfree(forget)` to `free()` them in the reverse order of allocation",
+      "revId": "aec8e90b19a62f48b9e7fedf4cede1d3a1684c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da381527_ba807320",
+        "filename": "fs/fuse/dir.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2024-01-16T07:01:35Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "7d935eb6_126c0eb1",
       "revId": "aec8e90b19a62f48b9e7fedf4cede1d3a1684c69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

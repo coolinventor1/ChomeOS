@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc6d56c3_19a1a5fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 186
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-16T10:37:22Z",
+      "side": 1,
+      "message": "Revert camera squash CL:5199500 due to b:320425582\nAdd CL:5183875",
+      "revId": "52049258fb4b31794de5bd049c1531c612cb4dbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

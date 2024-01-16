@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903f2708_c35f3f42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2024-01-16T15:03:20Z",
+      "side": 1,
+      "message": "Did you just use the cherry-pick in the gerrit UI for this?\n\nI don\u0027t think you need to remove the old bug from the bug list here.",
+      "revId": "ffe2dbf05d06e3b19dc3a5f8fe070797896998ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

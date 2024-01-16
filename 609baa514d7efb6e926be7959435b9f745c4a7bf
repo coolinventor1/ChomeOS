@@ -33,6 +33,24 @@
       "message": "In Linux kernel, it\u0027s not recommended to have `return` in the middle of the function. Instead, we should use `goto`.\nThis would make sense to have free functions only at the end of the function so we unlikely to forget free()ing when we add a new allocation.\n\nSee https://www.kernel.org/doc/html/latest/process/coding-style.html#centralized-exiting-of-functions",
       "revId": "609baa514d7efb6e926be7959435b9f745c4a7bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "301b2e8f_2bb06ca0",
+        "filename": "fs/fuse/dir.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2024-01-16T04:11:07Z",
+      "side": 1,
+      "message": "Thank you for reviewing. Changed the to ```goto``` style, I believe it will make this patch more likely to be adapted by upstream.",
+      "parentUuid": "775d50c8_6feced36",
+      "revId": "609baa514d7efb6e926be7959435b9f745c4a7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

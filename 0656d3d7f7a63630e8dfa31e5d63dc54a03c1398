@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "751c52cd_00e0e323",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2024-01-17T15:58:11Z",
+      "side": 1,
+      "message": "There are comment in the upstream review - I will address them and send V2.",
+      "revId": "0656d3d7f7a63630e8dfa31e5d63dc54a03c1398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

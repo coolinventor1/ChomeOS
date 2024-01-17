@@ -1980,7 +1980,7 @@ static const struct panel_desc boe_nv110wum_desc = {
 };
 
 static const struct drm_display_mode ivo_t109nw41_default_mode = {
-	.clock = 158400,
+	.clock = 158250,
 	.hdisplay = 1200,
 	.hsync_start = 1200 + 60,
 	.hsync_end = 1200 + 60 + 20,

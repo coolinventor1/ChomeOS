@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e383f36_c0038c7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-17T21:29:35Z",
+      "side": 1,
+      "message": "Lets double check in this and other CLs that all out-of-tree patches that deal with API numbers or other numbers have sufficient gap so there will be no upstream conflicts in the forceable future, otherwise could be a nightmare.",
+      "revId": "2c5c76e59e527c511235b2b76146cd5257e0a78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3a1ca83_244d69c8",

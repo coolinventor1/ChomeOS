@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c8948a_1b7254c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359899
+      },
+      "writtenOn": "2024-01-17T02:40:52Z",
+      "side": 1,
+      "message": "Cherry picking from 6.1 branch to R121 branch. Review still ongoing on for the change in 6.1.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5185290/2",
+      "revId": "00a0c50aee319d44ab203a6328472219d31ea31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

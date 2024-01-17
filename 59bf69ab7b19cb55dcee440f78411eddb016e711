@@ -128,6 +128,125 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74b5d590_5fa34abb",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T09:05:45Z",
+      "side": 1,
+      "message": "This is set but never actually used. This results in a compiler warning. Please remove.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d549fce9_aaf4586a",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T09:05:45Z",
+      "side": 1,
+      "message": "Compiler warning:\n\n```\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c:38:5: warning: no previous prototype for function \u0027mtk_apu_deepidle_power_on_aputop\u0027 [-Wmissing-prototypes]\n   38 | int mtk_apu_deepidle_power_on_aputop(struct mtk_apu *apu)\n      |     ^\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c:38:1: note: declare \u0027static\u0027 if the function is not intended to be used outside of this translation unit\n   38 | int mtk_apu_deepidle_power_on_aputop(struct mtk_apu *apu)\n      | ^\n      | static \n```\n\nPlease add prototype declaration to the header.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c62fe892_c4a1cf77",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_excep.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T09:05:45Z",
+      "side": 1,
+      "message": "In-kernel static checker (`make C\u003d2`) complains:\n```\n  CHECK   drivers/remoteproc/mediatek_apusys/mtk_apu_excep.c\ndrivers/remoteproc/mediatek_apusys/mtk_apu_excep.c:53:5: warning: symbol \u0027mtk_apu_excep_init\u0027 was not declared. Should it be static?\ndrivers/remoteproc/mediatek_apusys/mtk_apu_excep.c:64:6: warning: symbol \u0027mtk_apu_excep_remove\u0027 was not declared. Should it be static?\n```\nIf building using ChromeOS SDK toolchain, the compiler will also give a warning.\n\nThis needs to include the header file `linux/remoteproc/mediatek_apusys/mtk_apu_excep.h` so that the function declarations are known.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2608595_77e41d0b",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_excep.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T09:05:45Z",
+      "side": 1,
+      "message": "This should be debug level, or simply removed.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8fb459c_c2e1691d",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_excep.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T09:05:45Z",
+      "side": 1,
+      "message": "This should be debug level, or simply removed.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12323dc_b8abe8b3",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_excep.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T09:05:45Z",
+      "side": 1,
+      "message": "This should be debug level, or simply removed.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc84ec7_cefac84c",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_excep.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T09:05:45Z",
+      "side": 1,
+      "message": "This should be an error message.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68811d0e_56c3b01f",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_excep.c",
         "patchSetId": 36
@@ -156,6 +275,23 @@
       "writtenOn": "2024-01-16T12:02:43Z",
       "side": 1,
       "message": "You also need to call `free_irq()` to match the init function.\n```suggestion\n\tdisable_irq(apu-\u003ewdt_irq_number);\n\tfree_irq(apu-\u003ewdt_irq_number);\n```",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d31584f_1295a358",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_excep.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T09:05:45Z",
+      "side": 1,
+      "message": "Drop message to debug level.",
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -208,6 +344,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b382c67_21f7ef5f",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T09:05:45Z",
+      "side": 1,
+      "message": "`extern` declarations should be in the header files.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d807aab7_329cef38",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T09:05:45Z",
+      "side": 1,
+      "message": "In-kernel static checker (`make C\u003d2`) complains:\n```\ndrivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c:154:9: warning: incorrect type in argument 1 (different address spaces)\ndrivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c:154:9:    expected void volatile [noderef] __iomem *\ndrivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c:154:9:    got struct mtk_share_obj *send_buf\n```\n\nThe target is correctly mapped memory, not I/O space. Use the standard `memcpy()`.\n```suggestion\n\tmemcpy(apu-\u003esend_buf, data, len);\n```",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9fb34da_4eae926a",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T09:05:45Z",
+      "side": 1,
+      "message": "Compiler gives a warning about this:\n```\ndrivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c: In function ‘mtk_apu_ipi_send’:\ndrivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c:175:17: warning: the comparison will always evaluate as ‘true’ for the address of ‘ipi_id_ack’ will never be NULL [-Waddress]\n  175 |                 ret \u003d wait_event_timeout(apu-\u003eack_wq, \u0026apu-\u003eipi_id_ack[id], timeout);\n      |                 ^~~\nIn file included from ./include/linux/soc/mediatek/mtk_apu_hw_logger.h:9,\n                 from drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c:14:\n./include/linux/remoteproc/mediatek_apusys/mtk_apu.h:127:14: note: ‘ipi_id_ack’ declared here\n  127 |         bool ipi_id_ack[MTK_APU_IPI_MAX]; /* per-ipi ack */\n      |              ^~~~~~~~~~\n```\n\nwhich basically means this doesn\u0027t actually work.\n\nYou probably want the following:\n```suggestion\n\t\tret \u003d wait_event_timeout(apu-\u003eack_wq, apu-\u003eipi_id_ack[id], timeout);\n```",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "618c2f0b_cfe9aed3",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
         "patchSetId": 36
@@ -253,6 +440,23 @@
       "writtenOn": "2024-01-15T08:20:45Z",
       "side": 1,
       "message": "Warning is probably better.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257facf5_32fbfc36",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T09:05:45Z",
+      "side": 1,
+      "message": "In-kernel static checker (`make C\u003d2`) complains:\n```\ndrivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c:350:9: warning: incorrect type in argument 2 (different address spaces)\ndrivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c:350:9:    expected void const volatile [noderef] __iomem *\ndrivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c:350:9:    got unsigned char [usertype] ( * )[256]\n```\n\nThe target is correctly mapped memory, not I/O space. Use the standard `memcpy()`.\n\n```suggestion\n\tmemcpy(temp_buf, \u0026recv_obj-\u003eshare_buf, hdr-\u003elen);\n```",
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1340,6 +1544,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d1383bc_d9f01af7",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T09:05:45Z",
+      "side": 1,
+      "message": "Compiler warning:\n```\n  CC [M]  drivers/remoteproc/mediatek_apusys/plat/mt8188_plat.o\ndrivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c: In function ‘mtk_apu_setup_boot’:\ndrivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c:55:13: warning: variable ‘boot_from_tcm’ set but not used [-Wunused-but-set-variable]\n   55 |         int boot_from_tcm;\n      |             ^~~~~~~~~~~~~\n```\n\nCode with no real effect. Remove it.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aafa0f64_9d435f8f",
         "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c",
         "patchSetId": 36
@@ -1448,6 +1675,29 @@
         "startChar": 0,
         "endLine": 41,
         "endChar": 27
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "253124da_15a25ad6",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T09:05:45Z",
+      "side": 1,
+      "message": "These are supposed point to memory-mapped I/O regions, so they need the `__iomem` qualifier.\n```suggestion\n\tvoid __iomem *md32_tcm;\n\tvoid __iomem *apu_wdt;\n```",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 15
       },
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

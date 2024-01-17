@@ -295,6 +295,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcce7c90_56a27200",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T08:10:31Z",
+      "side": 1,
+      "message": "This is not proper kernel-doc formatting. Either fix it according to `Documentation/doc-guide/kernel-doc.rst` or change the comment style to `/*`.",
+      "range": {
+        "startLine": 782,
+        "startChar": 0,
+        "endLine": 786,
+        "endChar": 3
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633b620e_533206e6",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T08:10:31Z",
+      "side": 1,
+      "message": "This is not proper kernel-doc formatting. Either fix it according to `Documentation/doc-guide/kernel-doc.rst` or change the comment style to `/*`.",
+      "range": {
+        "startLine": 840,
+        "startChar": 0,
+        "endLine": 843,
+        "endChar": 3
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a739b46_295b3592",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T08:10:31Z",
+      "side": 1,
+      "message": "This is not proper kernel-doc formatting. Either fix it according to `Documentation/doc-guide/kernel-doc.rst` or change the comment style to `/*`.",
+      "range": {
+        "startLine": 931,
+        "startChar": 0,
+        "endLine": 933,
+        "endChar": 3
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ac41dd_1b95e99b",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T08:10:31Z",
+      "side": 1,
+      "message": "This is not proper kernel-doc formatting. Either fix it according to `Documentation/doc-guide/kernel-doc.rst` or change the comment style to `/*`.",
+      "range": {
+        "startLine": 998,
+        "startChar": 0,
+        "endLine": 1000,
+        "endChar": 3
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56963ae2_243c05fd",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-01-17T08:10:31Z",
+      "side": 1,
+      "message": "This is not proper kernel-doc formatting. Either fix it according to `Documentation/doc-guide/kernel-doc.rst` or change the comment style to `/*`.",
+      "range": {
+        "startLine": 1007,
+        "startChar": 0,
+        "endLine": 1009,
+        "endChar": 3
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c71b10c_11c54df4",
         "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
         "patchSetId": 36

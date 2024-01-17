@@ -32,4 +32,9 @@ void skl_program_plane_scaler(struct intel_plane *plane,
 void skl_detach_scalers(const struct intel_crtc_state *crtc_state);
 void skl_scaler_disable(const struct intel_crtc_state *old_crtc_state);
 
+<<<<<<< HEAD   (fcd331 Merge "CHROMIUM: Merge 'v6.1.73' into chromeos-6.1" into chr)
+=======
+void skl_scaler_get_config(struct intel_crtc_state *crtc_state);
+
+>>>>>>> BRANCH (0e1052 UPSTREAM: drm/i915/selftests: Fix engine reset count storage)
 #endif

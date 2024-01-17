@@ -10,12 +10,16 @@
 #define _MTK_IMGSYS_MODULES_H_
 
 struct mtk_imgsys_dev;
+struct imgsys_ndd_frm_dump_info;
 
 struct module_ops {
 	int module_id;
 	void (*init)(struct mtk_imgsys_dev *imgsys_dev);
 	void (*set)(struct mtk_imgsys_dev *imgsys_dev);
 	void (*dump)(struct mtk_imgsys_dev *imgsys_dev, unsigned int engine);
+#if defined(IMGSYS_SCP_SUPPORT)
+	void (*ndddump)(struct mtk_imgsys_dev *imgsys_dev, struct imgsys_ndd_frm_dump_info *frm_dump_info);
+#endif
 	void (*uninit)(struct mtk_imgsys_dev *imgsys_dev);
 };
 

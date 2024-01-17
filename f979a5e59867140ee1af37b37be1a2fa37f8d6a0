@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5eedcfb_0efc46d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-17T05:01:46Z",
+      "side": 1,
+      "message": "In general, this CL should do its best effort to match what has been in the upstream.\n\nLooks like there are lots of properties that were added when upstreaming, so we should keep those around.",
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b7e329_ad0e2dee",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-17T05:01:46Z",
+      "side": 1,
+      "message": "2023",
+      "range": {
+        "startLine": 3,
+        "startChar": 20,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c00846c_2f7fd5c3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-17T05:01:46Z",
+      "side": 1,
+      "message": "Drop these.",
+      "range": {
+        "startLine": 27,
+        "startChar": 32,
+        "endLine": 27,
+        "endChar": 45
+      },
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbdd64f_f8dc3ff0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-17T05:01:46Z",
+      "side": 1,
+      "message": "This differs from upstream, but I think it\u0027s the right change.",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 11
+      },
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7235d9ea_2ee0129f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-17T05:01:46Z",
+      "side": 1,
+      "message": "psci",
+      "range": {
+        "startLine": 160,
+        "startChar": 19,
+        "endLine": 160,
+        "endChar": 27
+      },
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5960f4e_3eded237",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-17T05:01:46Z",
+      "side": 1,
+      "message": "while at it, please also clean these naming style up.",
+      "range": {
+        "startLine": 198,
+        "startChar": 3,
+        "endLine": 198,
+        "endChar": 12
+      },
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b95673_b4b9e0ea",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-17T05:01:46Z",
+      "side": 1,
+      "message": "Drop this empty line",
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84cc316b_bf7f72e5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-17T05:01:46Z",
+      "side": 1,
+      "message": "drop this",
+      "range": {
+        "startLine": 347,
+        "startChar": 55,
+        "endLine": 347,
+        "endChar": 69
+      },
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5853263e_79bc1ea5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-17T05:01:46Z",
+      "side": 1,
+      "message": "drop this",
+      "range": {
+        "startLine": 758,
+        "startChar": 9,
+        "endLine": 758,
+        "endChar": 30
+      },
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be5644d4_f2e54cb3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-17T05:01:46Z",
+      "side": 1,
+      "message": "keep it in one line, and the same applies to below.",
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c060df21_c384dbfd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-17T05:01:46Z",
+      "side": 1,
+      "message": "drop this, same for below\n\nYou can refer to `mediatek,mt8188-clock.yaml` for details",
+      "range": {
+        "startLine": 1025,
+        "startChar": 48,
+        "endLine": 1025,
+        "endChar": 58
+      },
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b0d6c5_49423031",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-17T05:01:46Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

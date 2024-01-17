@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3a1ca83_244d69c8",
+        "filename": "arch/x86/include/uapi/asm/kvm_para.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-17T21:28:33Z",
+      "side": 1,
+      "message": "Lets make this a high value so as to avoid future MSR number conflicts with upstream?",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 35
+      },
+      "revId": "2c5c76e59e527c511235b2b76146cd5257e0a78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72c5298_c4b1d5c5",
+        "filename": "arch/x86/include/uapi/asm/kvm_para.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-17T21:28:33Z",
+      "side": 1,
+      "message": "nit: newline after define",
+      "revId": "2c5c76e59e527c511235b2b76146cd5257e0a78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42182cf9_518ac8eb",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10735,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-17T21:28:33Z",
+      "side": 1,
+      "message": "nit: kill newline after ifdef",
+      "revId": "2c5c76e59e527c511235b2b76146cd5257e0a78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee61b6a_3b42a4e7",
+        "filename": "virt/kvm/kvm_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3901,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-17T21:28:33Z",
+      "side": 1,
+      "message": "nit: kill extra spaces before comments",
+      "range": {
+        "startLine": 3895,
+        "startChar": 0,
+        "endLine": 3901,
+        "endChar": 4
+      },
+      "revId": "2c5c76e59e527c511235b2b76146cd5257e0a78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa1c0ac_af235bda",
+        "filename": "virt/kvm/kvm_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3944,
+      "author": {
+        "id": 1411187
+      },
+      "writtenOn": "2024-01-17T21:28:33Z",
+      "side": 1,
+      "message": "nit: According to style convention, if the earlier blocks have { } , then the else also should have { } braces. Do run checkpatch once on all the patches to see if any style convention errors standout.",
+      "revId": "2c5c76e59e527c511235b2b76146cd5257e0a78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

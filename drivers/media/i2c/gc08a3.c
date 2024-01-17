@@ -1115,15 +1115,6 @@ static int gc08a3_s_stream(struct v4l2_subdev *subdev, int enable)
 	return ret;
 }
 
-static int gc08a3_g_mbus_config(struct v4l2_subdev *sd, unsigned int pad,
-				struct v4l2_mbus_config *config)
-{
-	config->type = V4L2_MBUS_CSI2_DPHY;
-	config->bus.mipi_csi2.num_data_lanes = GC08A3_DATA_LANES;
-	config->bus.mipi_csi2.flags = 0;
-	return 0;
-}
-
 static int gc08a3_g_frame_interval(struct v4l2_subdev *subdev,
 				   struct v4l2_subdev_frame_interval *fival)
 {
@@ -1172,7 +1163,6 @@ static const struct v4l2_subdev_pad_ops gc08a3_subdev_pad_ops = {
 	.set_fmt = gc08a3_set_format,
 	.get_selection = gc08a3_get_selection,
 	.init_cfg = gc08a3_init_state,
-	.get_mbus_config = gc08a3_g_mbus_config,
 };
 
 static const struct v4l2_subdev_core_ops gc08a3_core_ops = {

@@ -16,6 +16,23 @@
       "message": "There are comment in the upstream review - I will address them and send V2.",
       "revId": "0656d3d7f7a63630e8dfa31e5d63dc54a03c1398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40438fd2_aa273005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-01-17T16:49:42Z",
+      "side": 1,
+      "message": "See feedback provided upstream",
+      "revId": "0656d3d7f7a63630e8dfa31e5d63dc54a03c1398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

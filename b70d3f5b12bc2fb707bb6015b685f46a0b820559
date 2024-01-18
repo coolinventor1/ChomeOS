@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1b9809_23d0ddb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2024-01-18T06:07:47Z",
+      "side": 1,
+      "message": "Jianhui,\n\nAs we talked offline, could you cleanup the change and make the change less - remove the unnecessary change such as the variant renaming if you can.\n\nBTW, I also you add a TODO, do you have plan to follow up?",
+      "revId": "b70d3f5b12bc2fb707bb6015b685f46a0b820559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

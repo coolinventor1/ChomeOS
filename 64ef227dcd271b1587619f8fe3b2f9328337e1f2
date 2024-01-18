@@ -70,6 +70,30 @@
       },
       "revId": "64ef227dcd271b1587619f8fe3b2f9328337e1f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a34938d7_134c4fc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-01-18T02:28:34Z",
+      "side": 1,
+      "message": "Sorry I might have omitted too many details. CL:1637172 removes `devm_thermal_zone_of_sensor_register()`, and that API was changed to `devm_thermal_of_zone_register()` later: https://patchwork.kernel.org/project/linux-mediatek/patch/20220804224349.1926752-21-daniel.lezcano@linexp.org/",
+      "parentUuid": "10560891_1c91ddb4",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 10,
+        "endChar": 6
+      },
+      "revId": "64ef227dcd271b1587619f8fe3b2f9328337e1f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

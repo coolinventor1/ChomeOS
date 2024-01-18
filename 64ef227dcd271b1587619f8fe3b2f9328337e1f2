@@ -46,6 +46,30 @@
       },
       "revId": "64ef227dcd271b1587619f8fe3b2f9328337e1f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10560891_1c91ddb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-01-18T01:57:01Z",
+      "side": 1,
+      "message": "I may misunderstand: I don\u0027t see CL:1637172 removes the call of devm_thermal_of_zone_register()?",
+      "parentUuid": "832a0e37_f351f6f0",
+      "range": {
+        "startLine": 9,
+        "startChar": 46,
+        "endLine": 10,
+        "endChar": 6
+      },
+      "revId": "64ef227dcd271b1587619f8fe3b2f9328337e1f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

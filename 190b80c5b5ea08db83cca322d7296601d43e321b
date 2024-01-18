@@ -34,6 +34,24 @@
       "parentUuid": "f6f5e677_f8ff841b",
       "revId": "190b80c5b5ea08db83cca322d7296601d43e321b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "952e083b_088bcf5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-01-18T14:29:04Z",
+      "side": 1,
+      "message": "OK, so we have that set in user space. Sounds good to me.",
+      "parentUuid": "2184e595_1f5c6d68",
+      "revId": "190b80c5b5ea08db83cca322d7296601d43e321b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

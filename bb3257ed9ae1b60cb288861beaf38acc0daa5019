@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51592338_10f322e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2024-01-18T17:33:38Z",
+      "side": 1,
+      "message": "I don\u0027t see a reason to have that cherry-picked to M121.\n\nLanding in v6.1 should be enough. We will get it in the next version.\n\nfunctionality is the same, this is more of a cleanup thing to remove the FROMLIST and get the FROMGIT one.",
+      "revId": "bb3257ed9ae1b60cb288861beaf38acc0daa5019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

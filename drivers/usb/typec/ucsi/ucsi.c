@@ -630,6 +630,31 @@ static int ucsi_get_src_pdos(struct ucsi_connector *con)
 	return ret;
 }
 
+static int ucsi_set_partner_identity(struct ucsi_connector *con)
+{
+	struct ucsi *ucsi = con->ucsi;
+	u64 command;
+	int ret;
+
+	command = UCSI_COMMAND(UCSI_GET_PD_MESSAGE) | UCSI_CONNECTOR_NUMBER(con->num);
+	command |= UCSI_GET_PD_MESSAGE_RECIPIENT(UCSI_RECIPIENT_SOP);
+	command |= UCSI_GET_PD_MESSAGE_OFFSET(0);
+	command |= UCSI_GET_PD_MESSAGE_BYTES(0x18);
+	command |= UCSI_GET_PD_MESSAGE_TYPE(0x4);
+
+	ret = ucsi_send_command(ucsi, command, &con->partner_identity,
+				sizeof(con->partner_identity));
+	if (ret < 0 && ret != -ETIMEDOUT) {
+		dev_err(ucsi->dev, "Failed to get partner identity (%d)\n", ret);
+	} else {
+		ret = typec_partner_set_identity(con->partner);
+		if (ret)
+			dev_err(ucsi->dev, "Failed to set partner identity (%d)", ret);
+	}
+
+	return ret;
+}
+
 static int ucsi_check_altmodes(struct ucsi_connector *con)
 {
 	int ret, num_partner_am;
@@ -766,6 +791,7 @@ static int ucsi_register_partner(struct ucsi_connector *con)
 	}
 
 	desc.usb_pd = pwr_opmode == UCSI_CONSTAT_PWR_OPMODE_PD;
+	desc.identity = &con->partner_identity;
 
 	partner = typec_register_partner(con->port, &desc);
 	if (IS_ERR(partner)) {
@@ -792,6 +818,7 @@ static void ucsi_unregister_partner(struct ucsi_connector *con)
 	ucsi_unregister_altmodes(con, UCSI_RECIPIENT_SOP);
 	typec_unregister_partner(con->partner);
 	con->partner = NULL;
+	memset(&con->partner_identity, 0, sizeof(con->partner_identity));
 }
 
 static void ucsi_partner_change(struct ucsi_connector *con)
@@ -913,6 +940,8 @@ static void ucsi_handle_connector_change(struct work_struct *work)
 			if (UCSI_CONSTAT_PWR_OPMODE(con->status.flags) ==
 			    UCSI_CONSTAT_PWR_OPMODE_PD)
 				ucsi_partner_task(con, ucsi_register_partner_pdos, 1, HZ);
+
+			ucsi_partner_task(con, ucsi_set_partner_identity, 1, 0);
 		} else {
 			ucsi_unregister_partner(con);
 		}
@@ -1323,6 +1352,7 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
 	    UCSI_CONSTAT_PWR_OPMODE_PD) {
 		ucsi_get_src_pdos(con);
 		ucsi_check_altmodes(con);
+		ucsi_set_partner_identity(con);
 	}
 
 	trace_ucsi_register_port(con->num, &con->status);

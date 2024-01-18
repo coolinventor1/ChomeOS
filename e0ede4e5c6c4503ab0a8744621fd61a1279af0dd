@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e1b42f_682f54d5",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2467,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-01-18T00:55:22Z",
+      "side": 1,
+      "message": "This should be `pm_runtime_put_sync_suspend()` I think?",
+      "range": {
+        "startLine": 2467,
+        "startChar": 1,
+        "endLine": 2467,
+        "endChar": 20
+      },
+      "revId": "e0ede4e5c6c4503ab0a8744621fd61a1279af0dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

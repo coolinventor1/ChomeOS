@@ -16,6 +16,24 @@
       "message": "Hmm but commit 0ec9dc9bcba0 (\"kernel/hung_task.c: introduce sysctl to print all traces when a hung task is detected\") adds a `sysctl()` to enable displaying all blocked tasks on panic, and defaults it to false. Should we just change it to default to true?",
       "revId": "190b80c5b5ea08db83cca322d7296601d43e321b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2184e595_1f5c6d68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-01-18T02:35:25Z",
+      "side": 1,
+      "message": "No. We have actively set it to true, though. https://crrev.com/c/4436734\n\nIf that\u0027s not working for you for some reason, let me know.",
+      "parentUuid": "f6f5e677_f8ff841b",
+      "revId": "190b80c5b5ea08db83cca322d7296601d43e321b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

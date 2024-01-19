@@ -16,6 +16,24 @@
       "message": "Abhishek, per discussion offload, we need this CHROMIUM patch before consolidating Floss MGMT commands as an immediate fix for Floss regression. PTAL.",
       "revId": "ada1416714cf16a7468ca13adc38d2a7d8926b5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14efff5d_e4602180",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525637
+      },
+      "writtenOn": "2024-01-19T01:04:05Z",
+      "side": 1,
+      "message": "Does this mean we\u0027ll launch Corsola on M122?",
+      "parentUuid": "c304b3f4_c71bd7f6",
+      "revId": "ada1416714cf16a7468ca13adc38d2a7d8926b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

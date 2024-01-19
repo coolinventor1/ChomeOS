@@ -16,6 +16,24 @@
       "message": "only if `buf_size \u003e 16`",
       "revId": "e288ea59798537f4fd04ba3a0c1b861ca0685dfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "185193d1_6ef2b359",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-19T00:30:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9aa7d2ba_7a3c4830",
+      "revId": "e288ea59798537f4fd04ba3a0c1b861ca0685dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

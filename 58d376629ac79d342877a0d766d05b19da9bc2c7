@@ -72,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8247b2e_b72dd13f",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T01:48:46Z",
+      "side": 1,
+      "message": "You can use the min function instead:\n```\n#include \u003cLinux/kernel.h\u003e\n...\n if (ucsi-\u003eversion \u003c\u003d UCSI_VERSION_1_2)\n     buf_size \u003d buf_size \u003d min_t(size_t, buf_size, 16);\n```",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 16
+      },
+      "revId": "58d376629ac79d342877a0d766d05b19da9bc2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e967694_71b10dd9",
         "filename": "drivers/usb/typec/ucsi/ucsi.c",
         "patchSetId": 3

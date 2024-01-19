@@ -1046,6 +1046,7 @@ static int usb_bus_notify(struct notifier_block *nb, unsigned long action,
 
 	switch (action) {
 	case BUS_NOTIFY_ADD_DEVICE:
+		printk(KERN_ERR "Add usb device\n");
 		if (dev->type == &usb_device_type)
 			(void) usb_create_sysfs_dev_files(to_usb_device(dev));
 		else if (dev->type == &usb_if_device_type)
@@ -1053,6 +1054,7 @@ static int usb_bus_notify(struct notifier_block *nb, unsigned long action,
 		break;
 
 	case BUS_NOTIFY_DEL_DEVICE:
+		printk(KERN_ERR "Remove usb device");
 		if (dev->type == &usb_device_type)
 			usb_remove_sysfs_dev_files(to_usb_device(dev));
 		else if (dev->type == &usb_if_device_type)

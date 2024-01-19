@@ -3061,6 +3061,7 @@ irqreturn_t xhci_irq(struct usb_hcd *hcd)
 	u64 temp_64;
 	u32 status;
 	int event_loop = 0;
+	xhci_err(xhci, "In xhci interrupt handler");
 
 	spin_lock(&xhci->lock);
 	/* Check if the xHC generated the interrupt, or the irq is shared */

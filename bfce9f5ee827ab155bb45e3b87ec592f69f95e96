@@ -16,6 +16,23 @@
       "message": "Rebased due to the file path has changed: x86_64 -\u003e x86_64-generic.",
       "revId": "bfce9f5ee827ab155bb45e3b87ec592f69f95e96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6263d3_f595287d",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1549142
+      },
+      "writtenOn": "2024-01-19T16:34:56Z",
+      "side": 1,
+      "message": "I noticed the similarly named, CONFIG_MEDIA_SUPPORT\u003dm is missing from our 5.15+ kernels.Can we make it a module? Thanks",
+      "revId": "bfce9f5ee827ab155bb45e3b87ec592f69f95e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

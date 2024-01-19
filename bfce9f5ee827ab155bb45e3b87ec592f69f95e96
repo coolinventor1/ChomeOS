@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad61c064_4e0570a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-01-19T05:36:39Z",
+      "side": 1,
+      "message": "Rebased due to the file path has changed: x86_64 -\u003e x86_64-generic.",
+      "revId": "bfce9f5ee827ab155bb45e3b87ec592f69f95e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

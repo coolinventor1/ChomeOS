@@ -16,6 +16,24 @@
       "message": "Please also pick the bindings patch.",
       "revId": "5ffcc331679d88468736b1b2398a8b980d98b3b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3e86f0_c91ff4c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-19T07:10:57Z",
+      "side": 1,
+      "message": "v5.10 is with the legacy mtk-xhci.txt, that means we\u0027ll need to backport several patches just for the new bindings in yaml.\n\nI\u0027m fine either way, let me know your preference.",
+      "parentUuid": "ba0af7d3_90a44d4f",
+      "revId": "5ffcc331679d88468736b1b2398a8b980d98b3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

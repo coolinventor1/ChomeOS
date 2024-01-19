@@ -118,6 +118,23 @@
       },
       "revId": "64ef227dcd271b1587619f8fe3b2f9328337e1f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1459722_ff79433f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-01-19T01:24:26Z",
+      "side": 1,
+      "message": "off topic: sorry for the delay of reviewing, I just realized the notification mails are in spam.",
+      "revId": "64ef227dcd271b1587619f8fe3b2f9328337e1f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

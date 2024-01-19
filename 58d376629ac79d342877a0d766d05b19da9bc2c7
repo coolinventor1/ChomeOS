@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b8f7a1e_39e81272",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T00:49:47Z",
+      "side": 1,
+      "message": "nit: Why not just `ucsi_read_message_in()` ? Does the caller care if it\u0027s versioned or not, if we will just use this everywhere instead of the earlier call?",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "58d376629ac79d342877a0d766d05b19da9bc2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d985b0bb_0b26d68c",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T00:49:47Z",
+      "side": 1,
+      "message": "nit: Not in `drivers/net` so please start multi-line comments on a new line following \u0027/*\u0027.",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 4
+      },
+      "revId": "58d376629ac79d342877a0d766d05b19da9bc2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6142419_23302a65",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T00:49:47Z",
+      "side": 1,
+      "message": "I\u0027m concerned about using comparison operators on fields which are essentially hex bit masks (what if something returns 0xFFFF as an error response?)\n\nCan the version ever be \u003c 1.2?\n\nAltenatively, use version macros to extract the numerical version number and do the comparison against that.",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 38
+      },
+      "revId": "58d376629ac79d342877a0d766d05b19da9bc2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e967694_71b10dd9",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T00:49:47Z",
+      "side": 1,
+      "message": "Probably want this as `dev_dbg` to avoid spamming all kernel logs.",
+      "range": {
+        "startLine": 1572,
+        "startChar": 1,
+        "endLine": 1572,
+        "endChar": 9
+      },
+      "revId": "58d376629ac79d342877a0d766d05b19da9bc2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab59a3b_e8c6ac1d",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-01-19T00:49:47Z",
+      "side": 1,
+      "message": "These can be converted into macros GET_MAJ_VERSION(), GET_MIN_VERSION() etc.",
+      "range": {
+        "startLine": 1573,
+        "startChar": 3,
+        "endLine": 1574,
+        "endChar": 24
+      },
+      "revId": "58d376629ac79d342877a0d766d05b19da9bc2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

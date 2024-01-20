@@ -5929,4 +5929,68 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56b0, aspm_l1_acceptable_latency
 DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56b1, aspm_l1_acceptable_latency);
 DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56c0, aspm_l1_acceptable_latency);
 DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56c1, aspm_l1_acceptable_latency);
+
+
+static const struct dmi_system_id puff_match_table[] = {
+	{
+		.ident = "Chromebox Puff",
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Duffy"),
+			DMI_MATCH(DMI_SYS_VENDOR, "coreboot"),
+		},
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Faffy"),
+			DMI_MATCH(DMI_SYS_VENDOR, "coreboot"),
+		},
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Kaisa"),
+			DMI_MATCH(DMI_SYS_VENDOR, "coreboot"),
+		},
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Noibat"),
+			DMI_MATCH(DMI_SYS_VENDOR, "coreboot"),
+		},
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Puff"),
+			DMI_MATCH(DMI_SYS_VENDOR, "coreboot"),
+		},
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Wyvern"),
+			DMI_MATCH(DMI_SYS_VENDOR, "coreboot"),
+		},
+	},
+	{ }
+};
+
+static void puff_rtl8168_aspm_settings(struct pci_dev *dev)
+{
+	const u8 CFG_9346         = 0x50;
+	const u8 CFG_9346_LOCK    = 0x00;
+	const u8 CFG_9346_UNLOCK  = 0xc0;
+	const u8 CMD_REG_ASPM     = 0xb0;
+	const u32 ASPM_L1_2_MASK  = 0xe059000f;
+	int ret;
+
+	printk("MATT: detected 8168");
+	if (dmi_check_system(puff_match_table)) {
+		printk("MATT: detected puff");
+
+		/* Enable ASPM_L1.2 */
+		if(ret = pci_write_config_byte(dev, CFG_9346, CFG_9346_LOCK)) {
+			printk("MATT: pci_write_config_byte failed %d", ret);
+		}
+		if(ret = pci_write_config_dword(dev, CMD_REG_ASPM, ASPM_L1_2_MASK)) {
+			printk("MATT: pci_write_config_byte failed %d", ret);
+		}
+		if(ret = pci_write_config_byte(dev, CFG_9346, CFG_9346_UNLOCK)) {
+			printk("MATT: pci_write_config_byte failed %d", ret);
+		}
+	
+
+		/* TODO: set GPP_A18 as an input to disable toggling the #ISOLATE pin */
+	}
+
+}
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_REALTEK, 0x8168,
+			puff_rtl8168_aspm_settings);
 #endif

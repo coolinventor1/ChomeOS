@@ -650,9 +650,10 @@ static int ucsi_set_partner_identity(struct ucsi_connector *con)
 
 	command = UCSI_COMMAND(UCSI_GET_PD_MESSAGE) | UCSI_CONNECTOR_NUMBER(con->num);
 	command |= UCSI_GET_PD_MESSAGE_RECIPIENT(UCSI_RECIPIENT_SOP);
+	/* Identity response is 6 VDOs (0x18 bytes) without an offset */
 	command |= UCSI_GET_PD_MESSAGE_OFFSET(0);
 	command |= UCSI_GET_PD_MESSAGE_BYTES(0x18);
-	command |= UCSI_GET_PD_MESSAGE_TYPE(0x4);
+	command |= UCSI_GET_PD_MESSAGE_TYPE(UCSI_GET_PD_MESSAGE_TYPE_IDENTITY);
 
 	ret = ucsi_send_command(ucsi, command, &con->partner_identity,
 				sizeof(con->partner_identity));

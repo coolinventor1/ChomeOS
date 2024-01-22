@@ -587,11 +587,18 @@ static inline bool __entity_less(struct rb_node *a, const struct rb_node *b)
  */
 static void __enqueue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
 {
+	se->erased = NULL;
 	rb_add_cached(&se->run_node, &cfs_rq->tasks_timeline, __entity_less);
 }
 
-static void __dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
+void __dequeue_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)
 {
+	if (se->erased) {
+		pr_alert("dl %p on_rq %d erased at %pSR\n",
+		    task_of(se)->dl_server, se->on_rq, se->erased);
+		//BUG();
+	}
+	se->erased = (void *)_RET_IP_;
 	rb_erase_cached(&se->run_node, &cfs_rq->tasks_timeline);
 }
 

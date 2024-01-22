@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c3c5856_685a8b48",
+        "filename": "drivers/gpu/drm/i915/i915_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-01-22T17:51:42Z",
+      "side": 1,
+      "message": "Fix indentation (I think this should be a tab, like other macros)\n```suggestion\n#define HAS_IPS(i915)\t(IS_HASWELL_ULT(i915) || IS_BROADWELL(i915))\n```",
+      "range": {
+        "startLine": 792,
+        "startChar": 21,
+        "endLine": 792,
+        "endChar": 39
+      },
+      "revId": "3d92a5475f75d5fa30093108106482bf5ab3b768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

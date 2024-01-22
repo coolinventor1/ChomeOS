@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "666770e8_c12dd302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 189
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-22T09:45:28Z",
+      "side": 1,
+      "message": "Add CL:5215191, CL:5215192 and CL:5215193 for fsource driver for writing efuse",
+      "revId": "3a6405c8d3276c02cec8257e6f1e7201004f7ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

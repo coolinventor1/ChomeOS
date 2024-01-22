@@ -33,6 +33,24 @@
       "message": "I noticed the similarly named, CONFIG_MEDIA_SUPPORT\u003dm is missing from our 5.15+ kernels.Can we make it a module? Thanks",
       "revId": "bfce9f5ee827ab155bb45e3b87ec592f69f95e96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e012b14e_c165f084",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-01-22T03:23:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand but CONFIG_MEDIA_SUPPORT\u003dy if you see the next line.",
+      "parentUuid": "be6263d3_f595287d",
+      "revId": "bfce9f5ee827ab155bb45e3b87ec592f69f95e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

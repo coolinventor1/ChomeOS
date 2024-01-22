@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caedac8c_cd7161ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1600486
+      },
+      "writtenOn": "2024-01-22T18:14:27Z",
+      "side": 1,
+      "message": "adding missing reviewers for CO",
+      "revId": "981aa6a8c69f8bb02facef1dde02bfcb90ec3e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

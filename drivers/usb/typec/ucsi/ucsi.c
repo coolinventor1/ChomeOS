@@ -648,6 +648,14 @@ static int ucsi_set_partner_identity(struct ucsi_connector *con)
 	u64 command;
 	int ret;
 
+	/*
+	 * Skip identity discovery and registration if UCSI version is less than
+	 * v2.0. Before v2.0 message is 16 bytes which cannot fit a complete 24
+	 * byte identity response.
+	 */
+	if (ucsi->version < UCSI_VERSION_2_0)
+		return -EPROTO;
+
 	command = UCSI_COMMAND(UCSI_GET_PD_MESSAGE) | UCSI_CONNECTOR_NUMBER(con->num);
 	command |= UCSI_GET_PD_MESSAGE_RECIPIENT(UCSI_RECIPIENT_SOP);
 	/* Identity response is 6 VDOs (0x18 bytes) without an offset */

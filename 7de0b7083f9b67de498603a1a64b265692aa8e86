@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d73e3d_6ae50f9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314790
+      },
+      "writtenOn": "2024-01-22T06:02:42Z",
+      "side": 1,
+      "message": "@pazz@google.com .  Is this not  required for 6.6 ?",
+      "revId": "7de0b7083f9b67de498603a1a64b265692aa8e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

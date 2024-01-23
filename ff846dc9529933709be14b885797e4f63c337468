@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecfa2fb6_9e8663c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 191
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-23T06:55:26Z",
+      "side": 1,
+      "message": "Add CL:5223721 CL:5223722 CL:5223820 CL:5223723 CL:5223781 for ES8326 performance improvement and bug fix",
+      "revId": "ff846dc9529933709be14b885797e4f63c337468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

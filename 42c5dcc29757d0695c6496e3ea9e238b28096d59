@@ -16,6 +16,24 @@
       "message": "Please apply series to chromeos-6.6 as well.",
       "revId": "42c5dcc29757d0695c6496e3ea9e238b28096d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c2942a_758d645d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-01-23T17:42:57Z",
+      "side": 1,
+      "message": "Yup. It rubber stamps so I was going to do that to everything v4.19+ once these land. I just started with 5.15 and 6.1 since the conflict in 5.15 would prevent the rubber stamper...",
+      "parentUuid": "a9818711_8302dc25",
+      "revId": "42c5dcc29757d0695c6496e3ea9e238b28096d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

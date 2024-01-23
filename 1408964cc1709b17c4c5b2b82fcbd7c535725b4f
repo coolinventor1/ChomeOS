@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6ad016_8127607f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-01-23T15:48:07Z",
+      "side": 1,
+      "message": "hana is running chromeos-5.15, so running it for a commit into chromeos-6.1 is quite pointless and a waste of resources. Either case, nfs is not enabled in ChromeOS images, and commits affecting it should not result in any failures even in affected kernels.",
+      "revId": "1408964cc1709b17c4c5b2b82fcbd7c535725b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

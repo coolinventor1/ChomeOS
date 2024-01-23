@@ -37,3 +37,34 @@ config DRM_MEDIATEK_HDMI
 	select PHY_MTK_HDMI
 	help
 	  DRM/KMS HDMI driver for Mediatek SoCs
+
+config MTK_DRM_EDPTX_SUPPORT
+	tristate "DRM EDP Support for Mediatek SoCs"
+	depends on DRM_MEDIATEK
+	select PHY_MTK_EDP
+	help
+	  DRM/KMS EDPTX driver for Mediatek SoCs
+	  Choose this option if you want to enable
+	  eDPTX driver, and this config depends on
+	  DRM_MEDIATEK.
+
+config DRM_PANEL_EDP_TEST
+	tristate "DRM EDP Support for Mediatek SoCs"
+	depends on DRM_MEDIATEK
+	select PHY_MTK_EDP
+	help
+		DRM/KMS EDPTX driver for Mediatek SoCs
+		Choose this option if you want to enable
+		eDPTX panel test, and this config depends
+		on DRM_MEDIATEK.
+
+config DRM_DP_AUX_BUS_TEST
+	tristate "DRM EDP Support for Mediatek SoCs"
+	depends on DRM_MEDIATEK
+	select PHY_MTK_EDP
+	help
+		DRM/KMS EDPTX driver for Mediatek SoCs
+		Choose this option if you want to enable
+		DP AUX test, and this config depends
+		on DRM_MEDIATEK.
+

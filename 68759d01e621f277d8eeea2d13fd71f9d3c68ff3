@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06eac965_9b277318",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 190
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-23T06:42:52Z",
+      "side": 1,
+      "message": "rebase on top of `1f901e5c9ef3 UPSTREAM: ASoC: codecs: ES8326: Changing the headset detection time`, with some dts patch reordering \u0026 commit message update.",
+      "revId": "68759d01e621f277d8eeea2d13fd71f9d3c68ff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

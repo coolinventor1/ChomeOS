@@ -16,6 +16,7 @@
 #include <linux/platform_device.h>
 #include <linux/soc/mediatek/mtk-mmsys.h>
 #include <linux/types.h>
+#include <linux/delay.h>
 
 #include <video/videomode.h>
 
@@ -158,6 +159,83 @@ struct mtk_dpi_conf {
 	u32 pixels_per_iter;
 	bool edge_cfg_in_mmsys;
 };
+
+static struct mtk_dpi *dp_intf;
+
+#define DPTXMSG(fmt, arg...)                                  \
+		pr_info("[DPTX]"pr_fmt(fmt), ##arg)
+
+static u32 mtk_dpintf_read(struct mtk_dpi *dpintf, u32 offset)
+{
+	u32 read_val = 0;
+
+	if (offset > 0x1000) {
+		DPTXMSG("dp_intf %s, error reg 0x%p, offset 0x%x\n",
+			__func__, dpintf->regs, offset);
+		return 0;
+	}
+
+	read_val = readl(dpintf->regs + offset - (offset%4))
+			>> ((offset % 4) * 8);
+
+	return read_val;
+}
+
+static void mtk_dpintf_write(struct mtk_dpi *dpintf, u32 offset, u32 val)
+{
+	if ((offset % 4 != 0) || (offset > 0x1000)) {
+		DPTXMSG("dp_intf %s, error reg 0x%p, offset 0x%x, value 0x%x\n",
+			__func__, dpintf->regs, offset, val);
+		return;
+	}
+
+	writel(val, dpintf->regs + offset);
+}
+
+void mtk_debug_dpintf_reg(char *opt, unsigned int offset, unsigned int val)
+{
+	u32 read_val;
+
+	if (strncmp(opt, "wr_dpintf", 9) == 0) {
+		mtk_dpintf_write(dp_intf, offset, val);
+		DPTXMSG("offest:0x%x, val:0x%x\n", offset, val);
+
+	} else if (strncmp(opt, "rd_dpintf", 9) == 0) {
+		read_val = mtk_dpintf_read(dp_intf, offset);
+		DPTXMSG("offest:0x%x, read_val:0x%x\n", offset, read_val);
+	}
+}
+
+static unsigned int mtk_drm_dp_intf_read_reg_range(const char *str_p)
+{
+	unsigned int u4Data = 0;
+	unsigned int u4Offset = 0;
+	unsigned int u4Count = 0;
+	int ret = 0;
+
+	ret = sscanf(str_p, "0x%x/0x%x", &u4Offset, &u4Count);
+	if (ret < 1)
+		return 0;
+
+	while (u4Count >= 4) {
+		mtk_debug_dpintf_reg("rd_dpintf", u4Offset, u4Data);
+
+		udelay(2);
+		u4Offset = u4Offset + 4;
+		u4Count = u4Count - 4;
+	}
+
+	return 0;
+}
+
+static void read_intf_reg(void){
+	const char* dp_intf_reg = "0x0000/0x124";
+
+	DPTXMSG("dp_intf_reg start\n");
+	mtk_drm_dp_intf_read_reg_range(dp_intf_reg);
+	DPTXMSG("dp_intf_reg end\n");
+
+}
 
 static void mtk_dpi_mask(struct mtk_dpi *dpi, u32 offset, u32 val, u32 mask)
 {
@@ -739,6 +817,8 @@ static void mtk_dpi_bridge_enable(struct drm_bridge *bridge)
 	mtk_dpi_power_on(dpi);
 	mtk_dpi_set_display_mode(dpi, &dpi->mode);
 	mtk_dpi_enable(dpi);
+
+	read_intf_reg();
 }
 
 static enum drm_mode_status
@@ -1072,6 +1152,8 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	ret = devm_drm_bridge_add(dev, &dpi->bridge);
 	if (ret)
 		return ret;
+
+	dp_intf = dpi;
 
 	ret = component_add(dev, &mtk_dpi_component_ops);
 	if (ret)

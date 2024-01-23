@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b757bdc9_937c880a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-01-23T07:11:10Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8758144397986260273) is being automatically retried for the following reasons:\n- Some child builders are now retryable:asurada-cq, brya-arc-t-slim-cq, puff-cq\n- Some tests are now retryable:jacuzzi-cq.hw.cq-medium\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "373ac94205ef63cf94e592e20a93315ed2e09ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

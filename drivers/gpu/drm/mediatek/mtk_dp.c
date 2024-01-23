@@ -52,6 +52,9 @@
 #define MTK_DP_VERSION 0x11
 #define MTK_DP_SDP_AUI 0x4
 
+#define DPTXMSG(fmt, arg...)                                  \
+		pr_info("[DPTX]"pr_fmt(fmt), ##arg)
+
 enum {
 	MTK_DP_CAL_GLB_BIAS_TRIM = 0,
 	MTK_DP_CAL_CLKTX_IMPSE,
@@ -528,6 +531,72 @@ static int mtk_dp_update_bits(struct mtk_dp *mtk_dp, u32 offset,
 	return ret;
 }
 
+static void mtk_debug_dp_reg(char *opt, unsigned int offset, unsigned int val)
+{
+	u32 read_val;
+
+	if (strncmp(opt, "wr_dp", 5) == 0) {
+		mtk_dp_write(g_mtk_dp, offset, val);
+		DPTXMSG("offest:0x%x, val:0x%x\n", offset, val);
+		}
+	else if (strncmp(opt, "rd_dp", 5) == 0) {
+		read_val = mtk_dp_read(g_mtk_dp, offset);
+		DPTXMSG("offest:0x%x, read_val:0x%x\n", offset, read_val);
+	}
+}
+
+static unsigned int mtk_drm_dp_read_reg_range(const char *str_p)
+{
+	unsigned int u4Data = 0;
+	unsigned int u4Offset = 0;
+	unsigned int u4Count = 0;
+	int ret = 0;
+
+	ret = sscanf(str_p, "0x%x/0x%x", &u4Offset, &u4Count);
+	if (ret < 1)
+		return 0;
+	while (u4Count >= 4) {
+		mtk_debug_dp_reg("rd_dp", u4Offset, u4Data);
+		udelay(2);
+		u4Offset = u4Offset + 4;
+		u4Count = u4Count - 4;
+	}
+
+	return 0;
+}
+
+static void read_reg(void){
+	const char* dptx_top = "0x2000/0x80";
+	const char* dptx_encoder = "0x3000/0x400";
+	const char* dptx_transfer = "0x3400/0x200";
+	const char* dptx_aux = "0x3600/0x200";
+
+	const char* phyd_ana_glb = "0x000/0x88";
+	const char* phyd_ana_lan = "0x100/0x174";
+	const char* phyd_dig_glb = "0x1000/0x100";
+	const char* phyd_dig_lan = "0x1100/0x16c";
+
+	DPTXMSG("dptx_top enable\n");
+	mtk_drm_dp_read_reg_range(dptx_top);
+	DPTXMSG("dptx_encoder enable\n");
+	mtk_drm_dp_read_reg_range(dptx_encoder);
+	DPTXMSG("dptx_transfer enable\n");
+	mtk_drm_dp_read_reg_range(dptx_transfer);
+	DPTXMSG("dptx_aux enable\n");
+	mtk_drm_dp_read_reg_range(dptx_aux);
+
+	DPTXMSG("phyd_ana_glb enable\n");
+	mtk_drm_dp_read_reg_range(phyd_ana_glb);
+	DPTXMSG("phyd_ana_lan enable\n");
+	mtk_drm_dp_read_reg_range(phyd_ana_lan);
+	DPTXMSG("phyd_dig_glb enable\n");
+	mtk_drm_dp_read_reg_range(phyd_dig_glb);
+	DPTXMSG("phyd_dig_lan enable\n");
+	mtk_drm_dp_read_reg_range(phyd_dig_lan);
+
+	DPTXMSG("read_reg end\n");
+
+}
 static void mtk_dp_bulk_16bit_write(struct mtk_dp *mtk_dp, u32 offset, u8 *buf,
 				    size_t length)
 {
@@ -2437,6 +2506,8 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 
 	mtk_dp->enabled = true;
 	mtk_dp_update_plugged_status(mtk_dp);
+
+	read_reg();
 
 	return;
 power_off_aux:

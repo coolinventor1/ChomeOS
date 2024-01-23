@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9818711_8302dc25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-01-23T17:41:31Z",
+      "side": 1,
+      "message": "Please apply series to chromeos-6.6 as well.",
+      "revId": "42c5dcc29757d0695c6496e3ea9e238b28096d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

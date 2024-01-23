@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8aebe7a_807344f8",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:31:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b8f7a1e_39e81272",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "58d376629ac79d342877a0d766d05b19da9bc2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d985b0bb_0b26d68c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66eb1811_e9825c43",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:31:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d985b0bb_0b26d68c",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 4
+      },
+      "revId": "58d376629ac79d342877a0d766d05b19da9bc2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6142419_23302a65",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-01-19T00:49:47Z",
       "side": 1,
       "message": "I\u0027m concerned about using comparison operators on fields which are essentially hex bit masks (what if something returns 0xFFFF as an error response?)\n\nCan the version ever be \u003c 1.2?\n\nAltenatively, use version macros to extract the numerical version number and do the comparison against that.",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 38
+      },
+      "revId": "58d376629ac79d342877a0d766d05b19da9bc2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a85e5c_dd17b7f1",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:31:38Z",
+      "side": 1,
+      "message": "They\u0027re not bitmasks but binary coded decimal. From the spec:\n```\nThe Version Data Structure contains the BCD version of the UCSI specification that the PPM is compliant to.\n```\n\nA value of 0xffff is invalid and a firmware implementation bug and errors should result in no writes to the buffer (which is zeros since we kzalloc).\n\nComparing two versions using `\u003c\u003e\u003d` operations seems to be an explicit goal of this design.",
+      "parentUuid": "e6142419_23302a65",
       "range": {
         "startLine": 45,
         "startChar": 5,
@@ -117,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86c2f6c0_dfa11ad4",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:31:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d0c6e0e_d7d48743",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 16
+      },
+      "revId": "58d376629ac79d342877a0d766d05b19da9bc2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e967694_71b10dd9",
@@ -140,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0b518b_a5062928",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:31:38Z",
+      "side": 1,
+      "message": "This gets called on `probe` effectively so it\u0027s desirable and won\u0027t spam. We may want to expand this initial `dev_info` in the future to also include LPM firmware version information (i.e. UCSI `GET_PPM_LPM_INFO`) but I\u0027ll leave that for a future CL.",
+      "parentUuid": "0e967694_71b10dd9",
+      "range": {
+        "startLine": 1572,
+        "startChar": 1,
+        "endLine": 1572,
+        "endChar": 9
+      },
+      "revId": "58d376629ac79d342877a0d766d05b19da9bc2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ab59a3b_e8c6ac1d",
@@ -153,6 +273,30 @@
       "writtenOn": "2024-01-19T00:49:47Z",
       "side": 1,
       "message": "These can be converted into macros GET_MAJ_VERSION(), GET_MIN_VERSION() etc.",
+      "range": {
+        "startLine": 1573,
+        "startChar": 3,
+        "endLine": 1574,
+        "endChar": 24
+      },
+      "revId": "58d376629ac79d342877a0d766d05b19da9bc2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a49db566_48fece7b",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-23T19:31:38Z",
+      "side": 1,
+      "message": "Done. These macros will also be useful for PD revision which also uses BCD.",
+      "parentUuid": "1ab59a3b_e8c6ac1d",
       "range": {
         "startLine": 1573,
         "startChar": 3,

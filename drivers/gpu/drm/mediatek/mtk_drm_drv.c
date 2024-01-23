@@ -826,6 +826,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DPI },
 	{ .compatible = "mediatek,mt8188-dp-intf",
 	  .data = (void *)MTK_DP_INTF },
+	{ .compatible = "mediatek,mt8678-edp-dvo",
+	  .data = (void *)MTK_DVO },
 	{ .compatible = "mediatek,mt8192-dpi",
 	  .data = (void *)MTK_DPI },
 	{ .compatible = "mediatek,mt8195-dp-intf",
@@ -1059,6 +1061,8 @@ static struct platform_driver * const mtk_drm_drivers[] = {
 	&mtk_ethdr_driver,
 	&mtk_mdp_rdma_driver,
 	&mtk_padding_driver,
+	&mtk_dp_phy_driver,
+	&mtk_dvo_driver,
 };
 
 static int __init mtk_drm_init(void)

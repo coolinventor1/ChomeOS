@@ -484,7 +484,7 @@ static int mtk_smi_larb_sleep_ctrl_enable(struct mtk_smi_larb *larb)
 	int ret;
 	u32 tmp;
 
-	writel_relaxed(SLP_PROT_EN, larb->base + SMI_LARB_SLP_CON);
+	writel(SLP_PROT_EN, larb->base + SMI_LARB_SLP_CON);
 	ret = readl_poll_timeout_atomic(larb->base + SMI_LARB_SLP_CON,
 					tmp, !!(tmp & SLP_PROT_RDY), 10, 1000);
 	if (ret) {

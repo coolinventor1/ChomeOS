@@ -83,7 +83,6 @@ endmenu
 
 config MALI_CSF_SUPPORT
 	bool "Enable Mali CSF based GPU support"
-	depends on BROKEN # CHROMIUM: prevent enabling in board=arm64-generic
 	depends on MALI=m
 	default n
 	help
@@ -332,7 +331,7 @@ endchoice
 
 config MALI_PRFCNT_SET_SELECT_VIA_DEBUG_FS
 	bool "Enable runtime selection of performance counters set via debugfs"
-	depends on MALI && MALI_EXPERT && DEBUG_FS
+	depends on MALI && MALI_EXPERT && DEBUG_FS && !MALI_CSF_SUPPORT
 	default n
 	help
 	  Select this option to make the secondary set of performance counters

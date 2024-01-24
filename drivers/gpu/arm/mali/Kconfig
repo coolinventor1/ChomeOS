@@ -83,7 +83,6 @@ endmenu
 
 config MALI_CSF_SUPPORT
 	bool "Enable Mali CSF based GPU support"
-	depends on BROKEN # CHROMIUM: prevent enabling in board=arm64-generic
 	depends on MALI=m
 	default n
 	help

@@ -9,16 +9,14 @@
 #include <linux/pm_domain.h>
 #include <linux/pm_runtime.h>
 
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_debug.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_loadimage.h>
+#include <linux/remoteproc/mtk_apu.h>
 #include <linux/soc/mediatek/mtk_apu_secure.h>
 #include <linux/soc/mediatek/mtk_sip_svc.h>
+#include "mtk_apu_loadimage.h"
+#include "mtk_apu_rproc.h"
 
 MODULE_IMPORT_NS(MTK_APU_MDW_RV);
 MODULE_IMPORT_NS(MTK_APU_HW_LOGGER);
-
-struct mtk_apu *g_apu_struct;
 
 uint32_t mtk_apu_rv_smc_call(struct device *dev, uint32_t smc_id, uint32_t a2)
 {
@@ -40,11 +38,11 @@ static void *mtk_apu_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_
 
 	if (da < DRAM_OFFSET + CODE_BUF_SIZE) {
 		ptr = apu->code_buf + (da - DRAM_OFFSET);
-		dev_info(apu->dev, "%s: (DRAM): da = 0x%llx, len = 0x%lx\n", __func__, da, len);
+		dev_dbg(apu->dev, "%s: (DRAM): da = 0x%llx, len = 0x%lx\n", __func__, da, len);
 	} else if (da >= TCM_OFFSET && da < TCM_OFFSET + TCM_SIZE) {
 		if (apu->md32_tcm)
 			ptr = apu->md32_tcm + (da - TCM_OFFSET);
-		dev_info(apu->dev, "%s: (TCM): da = 0x%llx, len = 0x%lx\n", __func__, da, len);
+		dev_dbg(apu->dev, "%s: (TCM): da = 0x%llx, len = 0x%lx\n", __func__, da, len);
 	}
 	return ptr;
 }
@@ -74,12 +72,12 @@ static int __mtk_apu_run(struct rproc *rproc)
 	ktime_get_ts64(&end);
 
 	if (ret == 0) {
-		dev_info(dev, "APU initialization timeout!!\n");
+		dev_warn(dev, "APU initialization time out\n");
 		apu->bypass_pwr_off_chk = true;
 		goto stop;
+	} else if (ret == -ERESTARTSYS) {
+		dev_dbg(dev, "wait for APU interrupted by a signal\n");
 	}
-	if (ret == -ERESTARTSYS)
-		dev_info(dev, "wait APU interrupted by a signal!!\n");
 
 	apu->boot_done = true;
 	delta = timespec64_sub(end, begin);
@@ -246,14 +244,16 @@ static int mtk_apu_dram_boot_init(struct mtk_apu *apu)
 
 static int mtk_apu_power_genpd_notifier(struct notifier_block *nb, unsigned long event, void *data)
 {
+	struct mtk_apu *apu = container_of(nb, struct mtk_apu, genpd_nb);
+
 	switch (event) {
 	case GENPD_NOTIFY_OFF:
-		g_apu_struct->top_genpd = false;
-		pr_info("%s: apu top off\n", __func__);
+		apu->top_genpd = false;
+		dev_dbg(apu->dev, "%s: apu top off\n", __func__);
 		break;
 	case GENPD_NOTIFY_ON:
-		g_apu_struct->top_genpd = true;
-		pr_info("%s: apu top on\n", __func__);
+		apu->top_genpd = true;
+		dev_dbg(apu->dev, "%s: apu top on\n", __func__);
 		break;
 	default:
 		break;
@@ -274,10 +274,6 @@ static void mtk_apu_setup_sec_mem(struct mtk_apu *apu)
 	dev_info(dev, "%s: %d\n", __func__, ret);
 }
 
-static struct notifier_block mtk_apu_genpd_nb = {
-	.notifier_call = mtk_apu_power_genpd_notifier,
-};
-
 static int mtk_apu_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -289,48 +285,27 @@ static int mtk_apu_probe(struct platform_device *pdev)
 	char *fw_name = "mrv.elf";
 	int ret = 0;
 
-	dev_info(dev, "%s +\n", __func__);
 	data = (struct mtk_apu_platdata *)of_device_get_match_data(dev);
-	if (!data) {
-		dev_info(dev, "%s: of_device_get_match_data fail\n", __func__);
-		return -EINVAL;
-	}
-	dev_info(dev, "%s: platdata flags=0x%08x\n", __func__, data->flags);
 	hw_ops = &data->ops;
 
 	rproc = rproc_alloc(dev, np->name, &mtk_apu_ops, fw_name, sizeof(struct mtk_apu));
+	if (!rproc)
+		return dev_err_probe(dev, -ENOMEM, "unable to allocate remoteproc\n");
 
-	if (!rproc) {
-		dev_info(dev, "unable to allocate remoteproc\n");
-		return -ENOMEM;
-	}
-
-	/*
-	 * auto boot off
-	 * make sure the firmware is in /vendor/firmware/mrv.elf
-	 * before boot up.
-	 *
-	 * use below command to run uP:
-	 * echo start > /sys/class/remoteproc/remoteproc0/state
-	 */
-	if (data->flags & F_AUTO_BOOT)
-		rproc->auto_boot = true;
-	else
-		rproc->auto_boot = false;
+	rproc->auto_boot = !!(data->flags & F_AUTO_BOOT);
 
 	apu = (struct mtk_apu *)rproc->priv;
-	g_apu_struct = apu;
-	dev_info(dev, "%s: apu=%p\n", __func__, apu);
 	apu->rproc = rproc;
 	apu->pdev = pdev;
 	apu->dev = dev;
 	apu->platdata = data;
+	apu->genpd_nb.notifier_call = mtk_apu_power_genpd_notifier;
 	platform_set_drvdata(pdev, apu);
 
 	if (apu->platdata->flags & F_KERNALLOAD_IMAGE) {
 		ret = platform_load_apusys_rv(apu, pdev);
 		if (ret) {
-			pr_info("%s: platform_load_apusys_rv fail %d\n", __func__, ret);
+			dev_err(dev, "platform_load_apusys_rv failed: %d\n", ret);
 			goto out_free_rproc;
 		}
 	}
@@ -339,10 +314,10 @@ static int mtk_apu_probe(struct platform_device *pdev)
 
 	if (apu->platdata->flags & F_PRELOAD_FIRMWARE) {
 		/* prevent MPU violation when F_SECURE_BOOT is enabled */
-		if (((apu->platdata->flags & F_SECURE_BOOT) == 0) ||
+		if (!(apu->platdata->flags & F_SECURE_BOOT) ||
 		    (apu->platdata->flags & F_MAP_IOVA)) {
-			if ((apu->platdata->flags & F_KERNALLOAD_IMAGE) == 0) {
-				pr_err("%s: Only support kernel load image mode\n", __func__);
+			if (!(apu->platdata->flags & F_KERNALLOAD_IMAGE)) {
+				dev_err(dev, "Only support kernel load image mode\n");
 				goto out_free_rproc;
 			}
 
@@ -350,19 +325,17 @@ static int mtk_apu_probe(struct platform_device *pdev)
 					       (apu->apu_sec_mem_base +
 					        apu->platdata->config.up_code_buf_sz);
 
-			pr_debug("up_fw_ofs = 0x%x, up_fw_sz = 0x%x\n",
+			dev_dbg(dev, "up_fw_ofs = 0x%x, up_fw_sz = 0x%x\n",
 				apu->apusys_sec_info->up_fw_ofs,
 				apu->apusys_sec_info->up_fw_sz);
 
-			pr_debug("up_xfile_ofs = 0x%x, up_xfile_sz = 0x%x\n",
+			dev_dbg(dev, "up_xfile_ofs = 0x%x, up_xfile_sz = 0x%x\n",
 				apu->apusys_sec_info->up_xfile_ofs,
 				apu->apusys_sec_info->up_xfile_sz);
 		}
 	}
 
-	pr_debug("before pm_runtime_enable\n");
 	pm_runtime_enable(&pdev->dev);
-
 	pm_runtime_get_sync(&pdev->dev);
 
 	if (!hw_ops->mtk_apu_memmap_init) {
@@ -407,13 +380,9 @@ static int mtk_apu_probe(struct platform_device *pdev)
 	if (ret)
 		goto remove_mtk_apu_timesync;
 
-	ret = mtk_apu_procfs_init(pdev);
-	if (ret)
-		goto remove_mtk_apu_procfs;
-
-	ret = mtk_apu_excep_init(pdev, apu);
+	ret = mtk_apu_exception_init(pdev, apu);
 	if (ret < 0)
-		goto remove_mtk_apu_excep;
+		goto remove_mtk_apu_exception;
 
 	if (data->flags & F_PRELOAD_FIRMWARE)
 		rproc->state = RPROC_DETACHED;
@@ -421,7 +390,7 @@ static int mtk_apu_probe(struct platform_device *pdev)
 	ret = rproc_add(rproc);
 	if (ret < 0) {
 		dev_info(dev, "boot fail ret:%d\n", ret);
-		goto remove_mtk_apu_excep;
+		goto remove_mtk_apu_exception;
 	}
 
 	/* to avoid running state being changed through rproc sysfs */
@@ -429,15 +398,13 @@ static int mtk_apu_probe(struct platform_device *pdev)
 		rproc->state = RPROC_DETACHED;
 
 	pm_runtime_put_sync(&pdev->dev);
-	dev_pm_genpd_add_notifier(dev, &mtk_apu_genpd_nb);
+
+	dev_pm_genpd_add_notifier(dev, &apu->genpd_nb);
 
 	return 0;
 
-remove_mtk_apu_excep:
-	mtk_apu_excep_remove(pdev, apu);
-
-remove_mtk_apu_procfs:
-	mtk_apu_procfs_remove(pdev);
+remove_mtk_apu_exception:
+	mtk_apu_exception_exit(pdev, apu);
 
 remove_mtk_apu_timesync:
 	mtk_apu_timesync_remove(apu);
@@ -473,13 +440,13 @@ static int mtk_apu_remove(struct platform_device *pdev)
 
 	dev_pm_genpd_remove_notifier(&pdev->dev);
 	pm_runtime_put_sync(&pdev->dev);
+	pm_runtime_disable(&pdev->dev);
 
 	rproc_del(apu->rproc);
 
 	mtk_apu_deepidle_exit(apu);
 
-	mtk_apu_excep_remove(pdev, apu);
-	mtk_apu_procfs_remove(pdev);
+	mtk_apu_exception_exit(pdev, apu);
 	mtk_apu_timesync_remove(apu);
 	mtk_apu_debug_remove(apu);
 	mtk_apu_ipi_remove(apu);
@@ -487,7 +454,6 @@ static int mtk_apu_remove(struct platform_device *pdev)
 	mtk_apu_config_remove(apu);
 
 	rproc_free(apu->rproc);
-	g_apu_struct = NULL;
 
 	return 0;
 }
@@ -510,23 +476,6 @@ static struct platform_driver mtk_apu_driver = {
 	},
 };
 
-static int __init mtk_apu_rproc_init(void)
-{
-	int ret;
-
-	ret = platform_driver_register(&mtk_apu_driver);
-	if (ret)
-		pr_info("failed to register mtk_apu_driver\n");
-
-	return ret;
-}
-
-static void __exit mtk_apu_rproc_exit(void)
-{
-	platform_driver_unregister(&mtk_apu_driver);
-}
-
-module_init(mtk_apu_rproc_init);
-module_exit(mtk_apu_rproc_exit);
+module_platform_driver(mtk_apu_driver);
 MODULE_DESCRIPTION("MTK APUSys Driver");
 MODULE_LICENSE("GPL");

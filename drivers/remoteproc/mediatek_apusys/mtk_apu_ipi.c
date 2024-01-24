@@ -6,12 +6,10 @@
 #include <linux/dma-mapping.h>
 #include <linux/pm_runtime.h>
 
-#if IS_ENABLED(CONFIG_DEBUG_FS)
-#include <linux/debugfs.h>
-#endif
-
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi_config.h>
+#include <linux/remoteproc/mtk_apu.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
+#include "mtk_apu_ipi_config.h"
+#include "mtk_apu_rproc.h"
 
 #define APU_MBOX_SEND_CNT 4
 
@@ -108,8 +106,6 @@ static void ipi_usage_cnt_update(struct mtk_apu *apu, u32 id, int diff)
 	spin_unlock(&apu->usage_cnt_lock);
 }
 
-extern int mtk_apu_deepidle_power_on_aputop(struct mtk_apu *apu);
-
 int mtk_apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 		 u32 wait_ms)
 {
@@ -151,7 +147,7 @@ int mtk_apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 	 * copy message payload to share buffer, need to do cache flush if
 	 * the buffer is cacheable. currently not
 	 */
-	memcpy_toio(apu->send_buf, data, len);
+	memcpy(apu->send_buf, data, len);
 
 	send_hdr.send_cnt = APU_MBOX_SEND_CNT;
 	send_hdr.hdr.id = id;
@@ -172,7 +168,7 @@ int mtk_apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 	/* poll ack from remote processor if wait_ms specified */
 	if (wait_ms) {
 		timeout = jiffies + msecs_to_jiffies(wait_ms);
-		ret = wait_event_timeout(apu->ack_wq, &apu->ipi_id_ack[id], timeout);
+		ret = wait_event_timeout(apu->ack_wq, apu->ipi_id_ack[id], timeout);
 
 		apu->ipi_id_ack[id] = false;
 
@@ -329,28 +325,28 @@ static void mtk_apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
 	u32 calc_csum;
 
 	if (hdr->len > MTK_APU_SHARE_BUFFER_SIZE) {
-		dev_info(apu->dev, "IPI message too long(len %d, max %d)",
+		dev_err(apu->dev, "IPI message too long(len %d, max %d)",
 			 hdr->len, MTK_APU_SHARE_BUFFER_SIZE);
 		apu->ipi_task.id = -1;
 		return;
 	}
 
 	if (hdr->id >= MTK_APU_IPI_MAX) {
-		dev_info(apu->dev, "no such IPI id = %d", hdr->id);
+		dev_err(apu->dev, "no such IPI id = %d", hdr->id);
 		apu->ipi_task.id = -1;
 		return;
 	}
 
 	if (hdr->serial_no != rx_serial_no) {
-		dev_info(apu->dev, "unmatched serial_no: curr=%u, recv=%u\n",
+		dev_warn(apu->dev, "unmatched serial_no: curr=%u, recv=%u\n",
 			 rx_serial_no, hdr->serial_no);
 	}
 	rx_serial_no++;
 
-	memcpy_fromio(temp_buf, &recv_obj->share_buf, hdr->len);
+	memcpy(temp_buf, &recv_obj->share_buf, hdr->len);
 	calc_csum = calculate_csum(temp_buf, hdr->len);
 	if (calc_csum != hdr->csum) {
-		dev_info(apu->dev, "csum error: recv=0x%08x, calc=0x%08x\n", hdr->csum, calc_csum);
+		dev_warn(apu->dev, "csum error: recv=0x%08x, calc=0x%08x\n", hdr->csum, calc_csum);
 #if IS_ENABLED(CONFIG_MTK_APU_DEBUG)
 		dump_msg_buf(apu, temp_buf, hdr->len);
 #endif
@@ -430,19 +426,18 @@ int mtk_apu_ipi_config_init(struct mtk_apu *apu)
 	void *ipi_buf = NULL;
 	dma_addr_t ipi_buf_da = 0;
 
-	ipi_config = (struct mtk_apu_ipi_config *)
-		get_mtk_apu_config_user_ptr(apu->conf_buf, eMTK_APU_IPI_CONFIG);
+	ipi_config = get_mtk_apu_config_user_ptr(apu->conf_buf, eMTK_APU_IPI_CONFIG);
 
 	/* initialize shared buffer */
 	ipi_buf = dma_alloc_coherent(dev, MTK_APU_SHARE_BUF_SIZE, &ipi_buf_da, GFP_KERNEL);
 	if (!ipi_buf || !ipi_buf_da) {
-		dev_info(dev, "failed to allocate ipi share memory\n");
+		dev_err(dev, "failed to allocate ipi share memory\n");
 		return -ENOMEM;
 	}
 
-	dev_info(dev, "%s: ipi_buf=%p, ipi_buf_da=%llu\n", __func__, ipi_buf, ipi_buf_da);
+	dev_dbg(dev, "%s: ipi_buf=%p, ipi_buf_da=%llu\n", __func__, ipi_buf, ipi_buf_da);
 
-	memset_io(ipi_buf, 0, sizeof(struct mtk_share_obj)*2);
+	memset(ipi_buf, 0, sizeof(struct mtk_share_obj)*2);
 
 	apu->recv_buf = ipi_buf;
 	apu->recv_buf_da = ipi_buf_da;

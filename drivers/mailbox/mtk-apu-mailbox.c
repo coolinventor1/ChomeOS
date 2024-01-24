@@ -62,7 +62,7 @@ static int mtk_apu_mailbox_send_data(struct mbox_chan *chan, void *data)
 	int i;
 
 	if (send_cnt <= 0 || send_cnt > MSG_MBOX_SLOTS) {
-		pr_err("mtk_apu_mailbox_send_data: invalid send_cnt %d\n", send_cnt);
+		dev_err(mbox->dev, "%s: invalid send_cnt %d\n", __func__, send_cnt);
 		return -EINVAL;
 	}
 
@@ -98,13 +98,13 @@ static const struct mbox_chan_ops mtk_apu_mailbox_ops = {
  */
 void mtk_apu_mbox_write(u32 val, u32 offset)
 {
-	if (offset < SPARE_OFF_START || offset >= SPARE_OFF_END) {
-		pr_err("Invalid offset %d for mtk apu mbox spare register\n", offset);
+	if (!g_mbox) {
+		pr_err("mtk apu mbox was not initialized, stop writing register\n");
 		return;
 	}
 
-	if (g_mbox == NULL) {
-		pr_err("mtk apu mbox was not initialized, stop writing register\n");
+	if (offset < SPARE_OFF_START || offset >= SPARE_OFF_END) {
+		dev_err(g_mbox->dev, "Invalid offset %d for mtk apu mbox spare register\n", offset);
 		return;
 	}
 
@@ -118,12 +118,13 @@ EXPORT_SYMBOL_NS(mtk_apu_mbox_write, MTK_APU_MAILBOX);
  */
 u32 mtk_apu_mbox_read(u32 offset)
 {
-	if (offset < SPARE_OFF_START || offset >= SPARE_OFF_END) {
-		pr_err("Invalid offset %d for mtk apu mbox spare register\n", offset);
+	if (!g_mbox) {
+		pr_err("mtk apu mbox was not initialized, stop reading register\n");
 		return 0;
 	}
-	if (g_mbox == NULL) {
-		pr_err("mtk apu mbox was not initialized, stop reading register\n");
+
+	if (offset < SPARE_OFF_START || offset >= SPARE_OFF_END) {
+		dev_err(g_mbox->dev, "Invalid offset %d for mtk apu mbox spare register\n", offset);
 		return 0;
 	}
 
@@ -140,7 +141,6 @@ static int mtk_apu_mailbox_probe(struct platform_device *pdev)
 	mbox = devm_kzalloc(dev, sizeof(*mbox), GFP_KERNEL);
 	if (!mbox)
 		return -ENOMEM;
-	g_mbox = mbox;
 
 	mbox->dev = dev;
 	platform_set_drvdata(pdev, mbox);
@@ -185,17 +185,26 @@ static int mtk_apu_mailbox_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
+	g_mbox = mbox;
+
+	return 0;
+}
+
+static int mtk_apu_mailbox_remove(struct platform_device *pdev)
+{
+	g_mbox = NULL;
 	return 0;
 }
 
 static const struct of_device_id mtk_apu_mailbox_of_match[] = {
-	{.compatible = "mediatek,mt8188-apu-mailbox"},
+	{ .compatible = "mediatek,mt8188-apu-mailbox" },
 	{}
 };
 MODULE_DEVICE_TABLE(of, mtk_apu_mailbox_of_match);
 
 static struct platform_driver mtk_apu_mailbox_driver = {
 	.probe = mtk_apu_mailbox_probe,
+	.remove = mtk_apu_mailbox_remove,
 	.driver = {
 		.name = "mtk-apu-mailbox",
 		.of_match_table = mtk_apu_mailbox_of_match,

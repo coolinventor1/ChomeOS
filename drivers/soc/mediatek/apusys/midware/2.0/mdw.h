@@ -7,18 +7,6 @@
 #define __MTK_APU_MDW_H__
 
 #include <linux/miscdevice.h>
-#include <linux/iopoll.h>
-#include <linux/irqreturn.h>
-#include <linux/dma-fence.h>
-#include <linux/of_device.h>
-#include <linux/dma-direction.h>
-#include <linux/scatterlist.h>
-#include <linux/hashtable.h>
-#include <linux/types.h>
-#include <linux/slab.h>
-#include <linux/dma-fence.h>
-#include <linux/hashtable.h>
-#include <linux/genalloc.h>
 
 #include <linux/soc/mediatek/mtk_apu_device.h>
 #include "mdw_ioctl.h"

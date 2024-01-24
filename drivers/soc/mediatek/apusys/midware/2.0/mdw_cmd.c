@@ -641,7 +641,7 @@ static int mdw_cmd_run(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 
 static void mdw_cmd_check_rets(struct mdw_cmd *c, int ret)
 {
-	uint32_t idx = 0, is_dma = 0, is_aps = 0;
+	uint32_t idx = 0;
 	DECLARE_BITMAP(tmp, 64);
 
 	memcpy(&tmp, &c->einfos->c.sc_rets, sizeof(c->einfos->c.sc_rets));
@@ -655,16 +655,6 @@ static void mdw_cmd_check_rets(struct mdw_cmd *c, int ret)
 		pr_info("[warn] %s: sc(0x%llx-#%u) type(%u) softlimit(%u) boost(%u) fail\n",
 				__func__, c->kid, idx, c->subcmds[idx].type,
 				c->softlimit, c->subcmds[idx].boost);
-		switch (c->subcmds[idx].type) {
-		case APUSYS_DEVICE_EDMA:
-			is_dma++;
-			break;
-		case APUSYS_DEVICE_APS:
-			is_aps++;
-			break;
-		default:
-			break;
-		}
 
 		idx++;
 	} while (idx < c->num_subcmds);

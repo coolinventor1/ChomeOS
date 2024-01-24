@@ -24,7 +24,7 @@ enum {
 };
 
 #define mdw_debug(mask, x, ...) do { if (mdw_check_log_level(mask)) \
-		pr_info("[debug] %s/%d " x, __func__, __LINE__, ##__VA_ARGS__); \
+		pr_debug("[debug] %s/%d " x, __func__, __LINE__, ##__VA_ARGS__); \
 	} while (0)
 
 #define mdw_drv_debug(x, ...) mdw_debug(MDW_DBG_DRV, x, ##__VA_ARGS__)

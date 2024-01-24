@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: GPL-2.0-only
-if MTK_APUSYS
 
 config MTK_APUSYS_SUPPORT
 	tristate "MediaTek APUSYS driver"
@@ -17,8 +16,8 @@ config MTK_APUSYS_SUPPORT
 
 config MTK_APUSYS_PM
 	tristate "MediaTek APUSYS Power Driver"
-	select REGMAP
-	select PM_GENERIC_DOMAINS if PM
+	select PM_GENERIC_DOMAINS
+	depends on PM
 	help
 	  Enable Mediatek APU_TOP mtcmos control.
 	  Support APU_TOP generic power domain multi-user use.
@@ -33,5 +32,3 @@ config MTK_APUSYS_DEBUG
 	  trace points and trace tags. Recommended for
 	  analysis resource issues, such as starvation.
 	  Disable, if you don't need them.
-
-endif # MTK_APUSYS

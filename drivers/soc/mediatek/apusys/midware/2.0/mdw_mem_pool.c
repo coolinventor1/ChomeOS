@@ -146,14 +146,11 @@ out:
 static void mdw_mem_pool_release(struct kref *ref)
 {
 	struct mdw_mem_pool *pool;
-	struct mdw_fpriv *mpriv;
 	struct mdw_mem *m = NULL, *tmp = NULL;
 
 	pool = container_of(ref, struct mdw_mem_pool, m_ref);
 	if (IS_ERR_OR_NULL(pool->mpriv))
 		return;
-
-	mpriv = pool->mpriv;
 
 	/* release all allocated memories */
 	list_for_each_entry_safe(m, tmp, &pool->m_list, d_node) {
@@ -290,7 +287,6 @@ out:
 void mdw_mem_pool_free(struct mdw_mem *m)
 {
 	struct mdw_mem_pool *pool;
-	uint32_t size = 0, align = 0;
 
 	if (!m)
 		return;
@@ -299,9 +295,6 @@ void mdw_mem_pool_free(struct mdw_mem *m)
 
 	if (!pool || !pool->gp)
 		return;
-
-	size = m->size;
-	align = m->align;
 
 	mdw_mem_debug("pool: 0x%llx, mem: 0x%llx, size: %d, kva: 0x%llx, iova: 0x%llx",
 		(uint64_t)pool, (uint64_t)m, m->size,

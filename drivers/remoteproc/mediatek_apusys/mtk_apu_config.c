@@ -7,14 +7,14 @@
 #include <linux/sched/clock.h>
 
 #include <linux/mailbox/mtk-apu-mailbox.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
+#include "mtk_apu_hw.h"
+#include "mtk_apu_rproc.h"
 
 MODULE_IMPORT_NS(MTK_APU_MAILBOX);
 
 static void mtk_apu_config_user_ptr_init(const struct mtk_apu *apu)
 {
-	struct device *dev;
 	struct config_v1 *config;
 	struct config_v1_entry_table *entry_table;
 
@@ -22,7 +22,6 @@ static void mtk_apu_config_user_ptr_init(const struct mtk_apu *apu)
 		pr_info("%s: error\n", __func__);
 		return;
 	}
-	dev = apu->dev;
 
 	config = apu->conf_buf;
 

@@ -5,7 +5,8 @@
 
 #include <linux/dma-mapping.h>
 
-#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+#include <linux/remoteproc/mtk_apu.h>
+#include "mtk_apu_rproc.h"
 
 int mtk_apu_mem_init(struct mtk_apu *apu)
 {

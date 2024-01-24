@@ -3,10 +3,9 @@
  * Copyright (c) 2023 MediaTek Inc.
  */
 
-#include <linux/mfd/syscon.h>
+#include <linux/arm-smccc.h>
 #include <linux/of_device.h>
 #include <linux/pm_domain.h>
-#include <linux/regmap.h>
 #include <linux/regulator/consumer.h>
 
 #include <linux/soc/mediatek/mtk_apu_secure.h>
@@ -118,14 +117,14 @@ static int mtk_apu_top_power_off(struct generic_pm_domain *genpd)
 		return res.a0;
 	}
 
-	if (apusys->vsram_supply) {
-		tmp = regulator_disable(apusys->vsram_supply);
+	if (pd->domain_supply) {
+		tmp = regulator_disable(pd->domain_supply);
 		if (tmp)
 			ret = tmp;
 	}
 
-	if (pd->domain_supply) {
-		tmp = regulator_disable(pd->domain_supply);
+	if (apusys->vsram_supply) {
+		tmp = regulator_disable(apusys->vsram_supply);
 		if (tmp)
 			ret = tmp;
 	}

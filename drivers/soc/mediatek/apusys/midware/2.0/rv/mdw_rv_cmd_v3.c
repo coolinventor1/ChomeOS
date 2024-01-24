@@ -7,7 +7,7 @@
 #include "mdw_cmn.h"
 #include "mdw_mem_pool.h"
 
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi.h>
+#include <linux/remoteproc/mtk_apu_ipi.h>
 
 #define MDW_IS_HIGHADDR(addr) ((addr & 0xffffffff00000000) ? true : false)
 

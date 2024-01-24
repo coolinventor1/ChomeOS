@@ -7,8 +7,9 @@
 #include <linux/interrupt.h>
 #include <linux/pm_runtime.h>
 
+#include <linux/remoteproc/mtk_apu.h>
 #include <linux/soc/mediatek/mtk_apu_secure.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+#include "../mtk_apu_rproc.h"
 
 enum MTK_APU_SMC_REVISER_CTRL {
 	REVISER_CTRL_INIT = 0,
@@ -52,12 +53,6 @@ static void mtk_apu_reset_mp(struct mtk_apu *apu)
 static void mtk_apu_setup_boot(struct mtk_apu *apu)
 {
 	struct device *dev = apu->dev;
-	int boot_from_tcm;
-
-	if (TCM_OFFSET == 0)
-		boot_from_tcm = 1;
-	else
-		boot_from_tcm = 0;
 
 	if (apu->platdata->flags & F_SECURE_BOOT)
 		mtk_apu_rv_smc_call(dev, MTK_APUSYS_KERNEL_OP_APUSYS_RV_SETUP_BOOT, 0);

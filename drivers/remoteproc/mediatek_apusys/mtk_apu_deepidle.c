@@ -7,9 +7,11 @@
 #include <linux/pm_runtime.h>
 #include <linux/sched/clock.h>
 
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
+#include <linux/remoteproc/mtk_apu.h>
+#include <linux/remoteproc/mtk_apu_config.h>
 #include <linux/rpmsg/mtk_rpmsg.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
+#include "mtk_apu_rproc.h"
 
 /* cmd */
 enum {

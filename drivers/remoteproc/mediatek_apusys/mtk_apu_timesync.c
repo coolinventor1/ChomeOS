@@ -5,7 +5,8 @@
 
 #include <linux/sched/clock.h>
 
-#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+#include <linux/remoteproc/mtk_apu.h>
+#include "mtk_apu_rproc.h"
 
 static struct workqueue_struct *mtk_apu_ts_workq;
 static u64 timesync_stamp;

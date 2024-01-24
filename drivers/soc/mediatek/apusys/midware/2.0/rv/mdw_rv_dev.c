@@ -3,6 +3,7 @@
  * Copyright (c) 2021 MediaTek Inc.
  */
 
+#include <linux/iopoll.h>
 #include <linux/rpmsg.h>
 #include "mdw_cmn.h"
 #include "mdw_rv.h"

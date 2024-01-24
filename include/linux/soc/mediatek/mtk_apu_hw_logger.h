@@ -6,8 +6,8 @@
 #ifndef __HW_LOGGER_H__
 #define __HW_LOGGER_H__
 
-#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
+#include <linux/remoteproc/mtk_apu.h>
+#include <linux/remoteproc/mtk_apu_config.h>
 
 #define APU_LOG_DATA         (apu_logd)
 
@@ -52,10 +52,10 @@
 	APU_LOGTOP_CON_FLAG_SHIFT)
 
 /* bit[11:8] */
-#define LBC_FULL_FLAG (0x1 << 0)
-#define LBC_ERR_FLAG  (0x1 << 1)
-#define OVWRITE_FLAG  (0x1 << 2)
-#define LOCKBUS_FLAG  (0x1 << 3)
+#define LBC_FULL_FLAG	BIT(0)
+#define LBC_ERR_FLAG	BIT(1)
+#define OVWRITE_FLAG	BIT(2)
+#define LOCKBUS_FLAG	BIT(3)
 
 #define APU_LOGTOP_CON_ST_ADDR_HI_ADDR       (APU_LOGTOP_CON)
 #define APU_LOGTOP_CON_ST_ADDR_HI_SHIFT      (4)
@@ -109,9 +109,6 @@ enum {
 	DBG_LOG_INFO,
 	DBG_LOG_DEBUG,
 };
-
-#define hwlogr_hex_dump(prefix_str, buf, len) \
-	print_hex_dump(KERN_ERR, prefix_str, DUMP_PREFIX_OFFSET, 16, 1, buf, len, false)
 
 #define APUSYS_HWLOGR_DIR	"apusys_logger"
 #define HWLOGR_LOG_SIZE		(1024 * 1024)

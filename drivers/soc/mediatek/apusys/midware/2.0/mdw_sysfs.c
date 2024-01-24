@@ -11,8 +11,6 @@
 
 #include "mdw_cmn.h"
 
-static uint32_t g_sched_plcy_show;
-
 static ssize_t reserv_time_remain_show(struct device *dev,
 	struct device_attribute *attr, char *buf)
 {
@@ -121,22 +119,7 @@ static struct attribute_group mdw_devinfo_attr_group = {
 	.attrs	= mdw_task_attrs,
 };
 
-static ssize_t policy_show(struct device *dev,
-	struct device_attribute *attr, char *buf)
-{
-	return -EINVAL;
-}
-
-static ssize_t policy_store(struct device *dev,
-	struct device_attribute *attr, const char *buf,
-	size_t count)
-{
-	return -EINVAL;
-}
-static DEVICE_ATTR_RW(policy);
-
 static struct attribute *mdw_sched_attrs[] = {
-	&dev_attr_policy.attr,
 	&dev_attr_reserv_time_remain.attr,
 	NULL,
 };
@@ -197,10 +180,8 @@ static ssize_t ulog_store(struct device *dev,
 		return -ENODEV;
 	}
 
-	if (!kstrtouint(buf, 0, &val)) {
-		dev_info(dev, "set ulog(%u)\n", val);
+	if (!kstrtouint(buf, 0, &val))
 		mdev->dev_funcs->set_param(mdev, MDW_INFO_ULOG, val);
-	}
 
 	return count;
 }
@@ -263,8 +244,6 @@ static struct attribute_group mdw_log_attr_group = {
 int mdw_sysfs_init(struct mdw_device *mdev)
 {
 	int ret = 0;
-
-	g_sched_plcy_show = 0;
 
 	/* create /sys/class/misc/apusys/xxx */
 	ret = sysfs_create_group(&mdev->misc_dev->this_device->kobj,

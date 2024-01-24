@@ -3,8 +3,12 @@
  * Copyright (c) 2023 MediaTek Inc.
  */
 
-/*add in kernel*/
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_loadimage.h>
+#include <linux/firmware.h>
+#include <linux/of_address.h>
+
+#include <linux/remoteproc/mtk_apu.h>
+#include "mtk_apu_loadimage.h"
+#include "mtk_apu_rproc.h"
 
 #define IMAGE_VERIFICATION_READY	(0)
 
@@ -28,7 +32,7 @@ static int mtk_apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 	apusys_pmsize = apusys_xsize = 0;
 
 	hdr = (void *)apu->fw->data + (0x200);
-	pr_info("%s: hdr->magic is 0x%x\n", __func__, hdr->magic);
+	pr_debug("%s: hdr->magic is 0x%x\n", __func__, hdr->magic);
 	img_size = (void *)apu->fw->data + (0x4);
 	pr_info("%s: apu_partition_sz is 0x%x\n", __func__, *img_size);
 	memcpy(tmp_addr, ((void *)apu->fw->data + (0x200)), (*img_size));
@@ -138,7 +142,7 @@ static int mtk_apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 	return 0;
 }
 
-static int mtk_apusys_load_image(const char *part_name, struct mtk_apu *apu)
+static inline int mtk_apusys_load_image(const char *part_name, struct mtk_apu *apu)
 {
 	int ret = 0;
 
@@ -152,9 +156,9 @@ static int mtk_apusys_load_image(const char *part_name, struct mtk_apu *apu)
 	return ret;
 }
 
-static int mtk_apusys_rv_fill_sec_info(struct mtk_apu_plat_config *config,
-				       uint64_t apusys_part_size,
-				       struct apusys_secure_info_t *sec_info)
+static int mtk_apusys_rv_fill_sec_info(struct apusys_secure_info_t *sec_info,
+				       const struct mtk_apu_plat_config *config,
+				       uint64_t apusys_part_size)
 {
 	size_t tmp_ofs = 0;
 	uint64_t coredump_buf_sz = 0, sec_mem_sz = 0;
@@ -255,7 +259,7 @@ int platform_load_apusys_rv(struct mtk_apu *apu, struct platform_device *pdev)
 
 	resv_mem_pa = r.start;
 	resv_mem_va = memremap(r.start, resource_size(&r), MEMREMAP_WB);
-	pr_info("Allocated reserved memory, vaddr: 0x%llx, paddr: 0x%llx, size:0x%llx\n",
+	dev_dbg(apu->dev, "Allocated reserved memory, vaddr: 0x%llx, paddr: 0x%llx, size:0x%llx\n",
 		(u64)resv_mem_va, resv_mem_pa, resource_size(&r));
 	memset(resv_mem_va, 0, resource_size(&r));
 
@@ -263,19 +267,19 @@ int platform_load_apusys_rv(struct mtk_apu *apu, struct platform_device *pdev)
 	ret = mtk_apusys_load_image(part_name, apu);
 	if (ret != 0) {
 		pr_err("%s: request_firmware fail(%d)\n", __func__, ret);
-		goto err_load_partition;
+		goto err_apusys_rv_get_buf_sz;
 	}
 
 	apusys_part_size = apu->fw->size; //load from apu.image
 	if (apusys_part_size < 0)
 		goto err_apusys_rv_get_buf_sz;
-	pr_info("%s: apusys_part_size is 0x%lx\n", __func__, apusys_part_size);
+	dev_dbg(apu->dev, "%s: apusys_part_size is 0x%lx\n", __func__, apusys_part_size);
 
 	sec_mem_addr_pa = resv_mem_pa;
 	sec_mem_addr_va = resv_mem_va;
 
 	/* fill in dts property sec_info */
-	ret = mtk_apusys_rv_fill_sec_info(&config, apu->fw->size, sec_info);
+	ret = mtk_apusys_rv_fill_sec_info(sec_info, &config, apu->fw->size);
 	if (ret) {
 		pr_info("%s: mtk_apusys_rv_fill_sec_info failed(%d)\n", __func__, ret);
 		goto err_apusys_fill_sec_info;
@@ -285,7 +289,7 @@ int platform_load_apusys_rv(struct mtk_apu *apu, struct platform_device *pdev)
 	ret = mtk_apusys_rv_load_fw(sec_info, sec_mem_addr_va, apu);
 	if (ret) {
 		pr_err("%s: mtk_apusys_rv_load_fw fail(%d)\n", __func__, ret);
-		goto err_load_partition;
+		goto err_apusys_fill_sec_info;
 	}
 
 	/* copy uP firmware to code buffer */
@@ -302,22 +306,20 @@ int platform_load_apusys_rv(struct mtk_apu *apu, struct platform_device *pdev)
 	sec_mem_size = sec_info->total_sz;
 
 	if (config.regdump_buf_sz < 0)
-		goto err_apusys_rv_get_regdump_buf_sz;
-	pr_info("%s: regdump_buf_sz is 0x%llx\n", __func__, config.regdump_buf_sz);
+		goto err_apusys_fill_sec_info;
+	dev_dbg(apu->dev, "%s: regdump_buf_sz is 0x%llx\n", __func__, config.regdump_buf_sz);
 
 	/* set memory addr,size to mtk_apu */
 	apu->apusys_sec_mem_start = (unsigned int)sec_mem_addr_pa;
 	apu->apusys_sec_mem_size = (unsigned int)sec_mem_size;
 	apu->apu_sec_mem_base = sec_mem_addr_va;
-	pr_info("%s: apu_apusys-rv_secure: start = 0x%llx, size = 0x%llx\n",
+	dev_dbg(apu->dev, "%s: apu_apusys-rv_secure: start = 0x%llx, size = 0x%llx\n",
 		__func__, apu->apusys_sec_mem_start, apu->apusys_sec_mem_size);
 
 	kfree(sec_info);
 
 	return ret;
 
-err_apusys_rv_get_regdump_buf_sz:
-err_load_partition:
 err_apusys_fill_sec_info:
 	release_firmware(apu->fw);
 

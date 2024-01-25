@@ -224,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6abceb2_a50bedc9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 57
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T13:47:13Z",
+      "side": 0,
+      "message": "Renamed the phandles and nodenames according to upstream codes and replace `MTK_DRIVE_*mA` to numbers only.",
+      "parentUuid": "3599f497_997766ae",
+      "range": {
+        "startLine": 155,
+        "startChar": 17,
+        "endLine": 155,
+        "endChar": 31
+      },
+      "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7149a51d_18e5e8a8",

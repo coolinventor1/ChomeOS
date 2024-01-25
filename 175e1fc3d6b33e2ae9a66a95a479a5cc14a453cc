@@ -85,6 +85,24 @@
       "message": "Should we also rename these nodenames to match the upstream? (spi and usb-phy below).",
       "revId": "175e1fc3d6b33e2ae9a66a95a479a5cc14a453cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4d27c3_44190640",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 58
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T13:47:13Z",
+      "side": 1,
+      "message": "Renamed nodenames `spi[1-5]` to `spi` and `usb*-phy*` to `t-phy` according to upstream codes.",
+      "parentUuid": "98fe4e59_56b6e8e7",
+      "revId": "175e1fc3d6b33e2ae9a66a95a479a5cc14a453cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

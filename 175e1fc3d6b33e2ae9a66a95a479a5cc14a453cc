@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f82958fc_1cc5f3bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 58
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-25T07:27:13Z",
+      "side": 1,
+      "message": "Am I missing something..? Looks like the code is unchanged",
+      "revId": "175e1fc3d6b33e2ae9a66a95a479a5cc14a453cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "15b21dbd_7abacd60",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
         "patchSetId": 58

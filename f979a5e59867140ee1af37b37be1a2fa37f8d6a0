@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe77a48_c25d7310",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23b7e329_ad0e2dee",
+      "range": {
+        "startLine": 3,
+        "startChar": 20,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c00846c_2f7fd5c3",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-17T05:01:46Z",
       "side": 1,
       "message": "Drop these.",
+      "range": {
+        "startLine": 27,
+        "startChar": 32,
+        "endLine": 27,
+        "endChar": 45
+      },
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17de78b_a5669b4a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c00846c_2f7fd5c3",
       "range": {
         "startLine": 27,
         "startChar": 32,
@@ -110,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06306af4_145170aa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7235d9ea_2ee0129f",
+      "range": {
+        "startLine": 160,
+        "startChar": 19,
+        "endLine": 160,
+        "endChar": 27
+      },
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5960f4e_3eded237",
@@ -123,6 +195,30 @@
       "writtenOn": "2024-01-17T05:01:46Z",
       "side": 1,
       "message": "while at it, please also clean these naming style up.",
+      "range": {
+        "startLine": 198,
+        "startChar": 3,
+        "endLine": 198,
+        "endChar": 12
+      },
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6280dd78_93dd9f49",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 1,
+      "message": "Done. Renamed `mcusysoff` to `mcusys_off`.",
+      "parentUuid": "b5960f4e_3eded237",
       "range": {
         "startLine": 198,
         "startChar": 3,
@@ -150,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd55302_467b036e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7b95673_b4b9e0ea",
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84cc316b_bf7f72e5",
@@ -163,6 +277,30 @@
       "writtenOn": "2024-01-17T05:01:46Z",
       "side": 1,
       "message": "drop this",
+      "range": {
+        "startLine": 347,
+        "startChar": 55,
+        "endLine": 347,
+        "endChar": 69
+      },
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a799299_fc9615f5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84cc316b_bf7f72e5",
       "range": {
         "startLine": 347,
         "startChar": 55,
@@ -196,6 +334,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb78c164_85175efa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5853263e_79bc1ea5",
+      "range": {
+        "startLine": 758,
+        "startChar": 9,
+        "endLine": 758,
+        "endChar": 30
+      },
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be5644d4_f2e54cb3",
@@ -209,6 +371,24 @@
       "writtenOn": "2024-01-17T05:01:46Z",
       "side": 1,
       "message": "keep it in one line, and the same applies to below.",
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ba232e_68dadd27",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be5644d4_f2e54cb3",
       "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -236,6 +416,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a06e1a0_3ced7b97",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c060df21_c384dbfd",
+      "range": {
+        "startLine": 1025,
+        "startChar": 48,
+        "endLine": 1025,
+        "endChar": 58
+      },
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1b0d6c5_49423031",
@@ -249,6 +453,24 @@
       "writtenOn": "2024-01-17T05:01:46Z",
       "side": 1,
       "message": "ditto",
+      "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab10dc6_44e88930",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1b0d6c5_49423031",
       "revId": "f979a5e59867140ee1af37b37be1a2fa37f8d6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

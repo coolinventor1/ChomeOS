@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd6cad0_85c640da",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 57
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "55a19287_8687157c",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4746985c_11bf13db",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-17T05:01:46Z",
       "side": 0,
       "message": "keep this",
+      "range": {
+        "startLine": 39,
+        "startChar": 20,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9cee07_5349cb59",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 57
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "4746985c_11bf13db",
       "range": {
         "startLine": 39,
         "startChar": 20,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "063e5c68_90c88800",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 57
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "a45849fb_2fdd9bf1",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 5
+      },
+      "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42944974_ec948185",
@@ -83,6 +155,24 @@
       "writtenOn": "2024-01-17T05:01:46Z",
       "side": 0,
       "message": "keep these",
+      "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994b3657_0ca8cfcb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 57
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "42944974_ec948185",
       "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -112,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3599f497_997766ae",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 57
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 0,
+      "message": "Do you mean to make it the same as upstream, or keep the downstream code unchanged?",
+      "parentUuid": "395cd5b7_72b8cdc4",
+      "range": {
+        "startLine": 155,
+        "startChar": 17,
+        "endLine": 155,
+        "endChar": 31
+      },
+      "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7149a51d_18e5e8a8",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
         "patchSetId": 57
@@ -123,6 +237,24 @@
       "writtenOn": "2024-01-17T05:01:46Z",
       "side": 0,
       "message": "Use `interrupts-extended` if possible.",
+      "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5089721_f0c4414f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 57
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 0,
+      "message": "Done.",
+      "parentUuid": "7149a51d_18e5e8a8",
       "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +272,30 @@
       "writtenOn": "2024-01-17T05:01:46Z",
       "side": 0,
       "message": "keep the spaces around `\u003d`",
+      "range": {
+        "startLine": 360,
+        "startChar": 7,
+        "endLine": 360,
+        "endChar": 10
+      },
+      "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd2de760_a385a805",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-evb.dts",
+        "patchSetId": 57
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "cf217e90_cc8bb42d",
       "range": {
         "startLine": 360,
         "startChar": 7,
@@ -173,6 +329,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb56bb9f_d78507e9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 0,
+      "message": "Done. So is `cpu_off_b`, `cluster_off[lb]`.",
+      "parentUuid": "d707bfb8_17c62d43",
+      "range": {
+        "startLine": 32,
+        "startChar": 26,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c33e4e0b_fe9a02e5",
@@ -186,6 +366,24 @@
       "writtenOn": "2024-01-17T05:01:46Z",
       "side": 0,
       "message": "Keep these properties",
+      "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38cc5aec_418fc24a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "c33e4e0b_fe9a02e5",
       "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +405,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a875fc8c_5a56108a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "e545128a_1972b99e",
+      "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcdfd3c5_c1590517",
@@ -220,6 +436,24 @@
       "writtenOn": "2024-01-17T05:01:46Z",
       "side": 0,
       "message": "Keep `mediatek,mt8188-pwrap`",
+      "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc246ff_3e0e4105",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "dcdfd3c5_c1590517",
       "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -241,6 +475,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a918ff82_20953dc3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "aa268db7_467dee7f",
+      "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34cee688_75a98c05",
@@ -254,6 +506,30 @@
       "writtenOn": "2024-01-17T05:01:46Z",
       "side": 0,
       "message": "keep these `clock-controller`, and the same for below.",
+      "range": {
+        "startLine": 649,
+        "startChar": 18,
+        "endLine": 649,
+        "endChar": 34
+      },
+      "revId": "d42a8cdfd2ffa0bc9f8dd9144819f6b9bce7eb22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fdd51a7_8e9d3b5d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-25T02:24:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "34cee688_75a98c05",
       "range": {
         "startLine": 649,
         "startChar": 18,

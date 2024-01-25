@@ -188,11 +188,17 @@ static void typec_altmode_put_partner(struct altmode *altmode)
 {
 	struct altmode *partner = altmode->partner;
 	struct typec_altmode *adev;
+	struct typec_altmode *partner_adev;
 
 	if (!partner)
 		return;
 
+<<<<<<< HEAD   (b945fe BACKPORT: drm/i915/display/lspcon: Increase LSPCON mode sett)
 	adev = &partner->adev;
+=======
+	adev = &altmode->adev;
+	partner_adev = &partner->adev;
+>>>>>>> BRANCH (b060cf Linux 4.19.306)
 
 	if (is_typec_plug(adev->dev.parent)) {
 		struct typec_plug *plug = to_typec_plug(adev->dev.parent);
@@ -201,7 +207,7 @@ static void typec_altmode_put_partner(struct altmode *altmode)
 	} else {
 		partner->partner = NULL;
 	}
-	put_device(&adev->dev);
+	put_device(&partner_adev->dev);
 }
 
 static int __typec_port_match(struct device *dev, const void *name)

@@ -614,6 +614,11 @@
 	regulator-max-microvolt = <3100000>;
 };
 
+&mt6359_vm18_ldo_reg {
+	regulator-min-microvolt = <1900000>;
+	regulator-max-microvolt = <1900000>;
+};
+
 &nor_flash {
 	status = "okay";
 	pinctrl-names = "default";

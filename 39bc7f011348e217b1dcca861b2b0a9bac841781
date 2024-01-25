@@ -33,6 +33,24 @@
       "message": "Which CL implemented an alt mechanism of checking DID_VID for allowlist/blocklist instead of sysfs?",
       "revId": "39bc7f011348e217b1dcca861b2b0a9bac841781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b988c7e_1a4a0df9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293547
+      },
+      "writtenOn": "2024-01-25T00:34:29Z",
+      "side": 1,
+      "message": "The usage had been removed in: b/316855987",
+      "parentUuid": "ba6bb90d_3bcc0e36",
+      "revId": "39bc7f011348e217b1dcca861b2b0a9bac841781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "Can you also link to the bug for asurada kernelnext?",
       "revId": "620f569484291d76673de3f1155bcde4d25af7f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5efbae2d_629ae85c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-01-26T08:01:46Z",
+      "side": 1,
+      "message": "Actually I didn\u0027t create one for asurada-kernelnext...",
+      "parentUuid": "24b146df_3ddbf983",
+      "revId": "620f569484291d76673de3f1155bcde4d25af7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

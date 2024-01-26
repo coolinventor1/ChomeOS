@@ -16,6 +16,24 @@
       "message": "It looks like I break something so the kernel fails to probe many devices. Continue to debug tomorrow",
       "revId": "4c9e2b51631a493dc479fdc82907c5e2a39f7698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fee91b0_e2989bce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 60
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-01-26T11:03:39Z",
+      "side": 1,
+      "message": "Fixed by adding \"syscon\" compatible back to some cam related nodes. Verified ToT#195 works well.",
+      "parentUuid": "4d20957b_16114144",
+      "revId": "4c9e2b51631a493dc479fdc82907c5e2a39f7698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

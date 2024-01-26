@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21859595_19ba2f9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2024-01-26T09:07:46Z",
+      "side": 1,
+      "message": "The patch landed on v6.1. we can rebased and drop this.",
+      "revId": "ce21a5c0d7a957a2d8643e14f3d2f1e80e701887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

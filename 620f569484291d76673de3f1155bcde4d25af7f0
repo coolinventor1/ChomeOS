@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b146df_3ddbf983",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-26T07:39:36Z",
+      "side": 1,
+      "message": "Can you also link to the bug for asurada kernelnext?",
+      "revId": "620f569484291d76673de3f1155bcde4d25af7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

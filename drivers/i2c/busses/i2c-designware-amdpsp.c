@@ -6,7 +6,13 @@
 #include <linux/psp.h>
 #include <linux/workqueue.h>
 
+#include <asm/amd_nb.h>
+#include <linux/bitfield.h>
+#include <linux/bits.h>
+
 #include "i2c-designware-core.h"
+
+#define PSP_CMD_TIMEOUT_US	(500 * USEC_PER_MSEC)
 
 #define PSP_I2C_RESERVATION_TIME_MS 100
 
@@ -15,6 +21,18 @@
 #define PSP_I2C_REQ_STS_OK		0x0
 #define PSP_I2C_REQ_STS_BUS_BUSY	0x1
 #define PSP_I2C_REQ_STS_INV_PARAM	0x3
+
+#define PSP_MBOX_FIELDS_STS		GENMASK(15, 0)
+#define PSP_MBOX_FIELDS_CMD		GENMASK(23, 16)
+#define PSP_MBOX_FIELDS_RESERVED	GENMASK(29, 24)
+#define PSP_MBOX_FIELDS_RECOVERY	BIT(30)
+#define PSP_MBOX_FIELDS_READY		BIT(31)
+
+#define CZN_PSP_MBOX_CMD_OFFSET		0x3810570
+#define CZN_PSP_MBOX_BUFFER_L_OFFSET	0x3810574
+#define CZN_PSP_MBOX_BUFFER_H_OFFSET	0x3810578
+#define PSP_MBOX_CMD_OFFSET		0x3810A40
+#define PSP_MBOX_DOORBELL_OFFSET	0x3810A24
 
 enum psp_i2c_req_type {
 	PSP_I2C_REQ_ACQUIRE,
@@ -34,6 +52,77 @@ static bool psp_i2c_mbox_fail;
 static struct device *psp_i2c_dev;
 
 static int (*_psp_send_i2c_req)(struct psp_i2c_req *req);
+
+static int psp_smn_write(u32 smn_addr, u32 value)
+{
+	return amd_smn_write(0, smn_addr, value);
+}
+
+static int psp_smn_read(u32 smn_addr, u32 *value)
+{
+	return amd_smn_read(0, smn_addr, value);
+}
+
+static int psp_mbox_ready(u32 smn_addr)
+{
+	u32 tmp;
+	int ret, status;
+
+	/*
+	 * Check for readiness of PSP mailbox in a tight loop in order to
+	 * process further as soon as command was consumed.
+	 */
+	ret = read_poll_timeout(psp_smn_read, status,
+				(status < 0) || (tmp & PSP_MBOX_FIELDS_READY),
+				0, PSP_CMD_TIMEOUT_US, 0, smn_addr, &tmp);
+	if (status)
+		ret = status;
+
+	return ret;
+}
+
+/* Recovery field should be equal 0 to start sending commands */
+static int czn_psp_check_mbox_recovery(void)
+{
+	u32 tmp;
+	int status;
+
+	status = psp_smn_read(CZN_PSP_MBOX_CMD_OFFSET, &tmp);
+	if (status)
+		return status;
+
+	return FIELD_GET(PSP_MBOX_FIELDS_RECOVERY, tmp);
+}
+
+/* Status equal to 0 means that PSP succeed processing command */
+static u32 czn_psp_check_mbox_sts(void)
+{
+	u32 cmd_reg;
+	int status;
+
+	status = psp_smn_read(CZN_PSP_MBOX_CMD_OFFSET, &cmd_reg);
+	if (status)
+		return status;
+
+	return FIELD_GET(PSP_MBOX_FIELDS_STS, cmd_reg);
+}
+
+static int czn_psp_wr_mbox_buffer(phys_addr_t buf)
+{
+	u32 buf_addr_h = upper_32_bits(buf);
+	u32 buf_addr_l = lower_32_bits(buf);
+	int status;
+
+	status = psp_smn_write(CZN_PSP_MBOX_BUFFER_H_OFFSET, buf_addr_h);
+	if (status)
+		return status;
+
+	status = psp_smn_write(CZN_PSP_MBOX_BUFFER_L_OFFSET, buf_addr_l);
+	if (status)
+		return status;
+
+	return 0;
+}
 
 /* Helper to verify status returned by PSP */
 static int check_i2c_req_sts(struct psp_i2c_req *req)
@@ -64,15 +153,39 @@ static int check_i2c_req_sts(struct psp_i2c_req *req)
  * communication errors on the first level (from CCP symbols) will be passed
  * up and if -EIO is returned the second level will be checked.
  */
+
 static int psp_send_i2c_req_cezanne(struct psp_i2c_req *req)
 {
-	int ret;
+	phys_addr_t req_addr;
+	u32 cmd_reg;
 
-	ret = psp_send_platform_access_msg(PSP_I2C_REQ_BUS_CMD, (struct psp_request *)req);
-	if (ret == -EIO)
-		return check_i2c_req_sts(req);
+	if (czn_psp_check_mbox_recovery())
+		return -EIO;
 
-	return ret;
+	if (psp_mbox_ready(CZN_PSP_MBOX_CMD_OFFSET))
+		return -EBUSY;
+
+	/*
+	 * Fill mailbox with address of command-response buffer, which will be
+	 * used for sending i2c requests as well as reading status returned by
+	 * PSP. Use physical address of buffer, since PSP will map this region.
+	 */
+	req_addr = __psp_pa((void *)req);
+	if (czn_psp_wr_mbox_buffer(req_addr))
+		return -EIO;
+
+	/* Write command register to trigger processing */
+	cmd_reg = FIELD_PREP(PSP_MBOX_FIELDS_CMD, PSP_I2C_REQ_BUS_CMD);
+	if (psp_smn_write(CZN_PSP_MBOX_CMD_OFFSET, cmd_reg))
+		return -EIO;
+
+	if (psp_mbox_ready(CZN_PSP_MBOX_CMD_OFFSET))
+		return -ETIMEDOUT;
+
+	if (czn_psp_check_mbox_sts())
+		return -EIO;
+
+	return check_i2c_req_sts(req);
 }
 
 static int psp_send_i2c_req_doorbell(struct psp_i2c_req *req)
@@ -109,7 +222,7 @@ static int psp_send_i2c_req(enum psp_i2c_req_type i2c_req_type)
 	if (ret) {
 		dev_err(psp_i2c_dev, "Timed out waiting for PSP to %s I2C bus\n",
 			(i2c_req_type == PSP_I2C_REQ_ACQUIRE) ?
-			"release" : "acquire");
+			"acquire" : "release");
 		goto cleanup;
 	}
 

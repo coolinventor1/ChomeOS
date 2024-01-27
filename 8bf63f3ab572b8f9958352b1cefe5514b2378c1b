@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2863fec8_0a95283f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-01-27T00:25:32Z",
+      "side": 1,
+      "message": "I don\u0027t think the failures are related to my change. provisioning failure happened on boards that don\u0027t use the 6.1 kernel.",
+      "revId": "8bf63f3ab572b8f9958352b1cefe5514b2378c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

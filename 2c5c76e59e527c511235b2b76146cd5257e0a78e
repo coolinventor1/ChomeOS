@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e86c719d_8b28cadb",
+        "filename": "arch/x86/include/uapi/asm/kvm_para.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-29T12:54:40Z",
+      "side": 1,
+      "message": "The last value in upstream is 0x4b564d08. HOST_SUSPEND_TIME and PV_SCHED are google specific and is comparitively higher than the the last value in upstream(about ~0x90 apart). Hope that should be enough. what do you think?",
+      "parentUuid": "e3a1ca83_244d69c8",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 35
+      },
+      "revId": "2c5c76e59e527c511235b2b76146cd5257e0a78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f72c5298_c4b1d5c5",
         "filename": "arch/x86/include/uapi/asm/kvm_para.h",
         "patchSetId": 2
@@ -54,6 +78,24 @@
       "writtenOn": "2024-01-17T21:28:33Z",
       "side": 1,
       "message": "nit: newline after define",
+      "revId": "2c5c76e59e527c511235b2b76146cd5257e0a78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc9ed4a_ff7be171",
+        "filename": "arch/x86/include/uapi/asm/kvm_para.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-29T12:54:40Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "f72c5298_c4b1d5c5",
       "revId": "2c5c76e59e527c511235b2b76146cd5257e0a78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +113,24 @@
       "writtenOn": "2024-01-17T21:28:33Z",
       "side": 1,
       "message": "nit: kill newline after ifdef",
+      "revId": "2c5c76e59e527c511235b2b76146cd5257e0a78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e796880_4ed0981f",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10735,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-29T12:54:40Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "42182cf9_518ac8eb",
       "revId": "2c5c76e59e527c511235b2b76146cd5257e0a78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "273a8685_7a7dbbc1",
+        "filename": "virt/kvm/kvm_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3901,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-29T12:54:40Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "1ee61b6a_3b42a4e7",
+      "range": {
+        "startLine": 3895,
+        "startChar": 0,
+        "endLine": 3901,
+        "endChar": 4
+      },
+      "revId": "2c5c76e59e527c511235b2b76146cd5257e0a78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6aa1c0ac_af235bda",
@@ -111,6 +195,24 @@
       "writtenOn": "2024-01-17T21:28:33Z",
       "side": 1,
       "message": "nit: According to style convention, if the earlier blocks have { } , then the else also should have { } braces. Do run checkpatch once on all the patches to see if any style convention errors standout.",
+      "revId": "2c5c76e59e527c511235b2b76146cd5257e0a78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7daf23b_95db6a14",
+        "filename": "virt/kvm/kvm_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3944,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-29T12:54:40Z",
+      "side": 1,
+      "message": "I did run checkpatch.pl before posting and this did not show up as an error or warning. Probably checkpatch is not updated to catch this convention. \n\nfixed.",
+      "parentUuid": "6aa1c0ac_af235bda",
       "revId": "2c5c76e59e527c511235b2b76146cd5257e0a78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

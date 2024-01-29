@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e233a3a3_47e44ad1",
+        "filename": "include/linux/kvm_host.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2401,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-29T12:57:14Z",
+      "side": 1,
+      "message": "The reason I do it before is to avoid extra locking. This is mainly useful in the disabled path. Once I set this to disabled, we can individually take care of the vcpus of a VM without worrying about future boost request from guest. Boost request handling checks this flag before continuing with the boost request. otherwise, we will end up in a situation:\n1. Disable boosting in vcpu1 on this physical cpu\n2. vcpu 1 gets a boost request on another physical cpu and boost it again\n3. We set pv_sched_enabled after we iterate through all vcpus. But vcpu 1 remains boosted.\n\nThe other option is to have locking, but the locking will be in the boost path and I thought we could avoid that",
+      "parentUuid": "741af693_002b8865",
+      "range": {
+        "startLine": 2401,
+        "startChar": 18,
+        "endLine": 2401,
+        "endChar": 33
+      },
+      "revId": "a2ac1b2857b0e6ae7cb9ddb77d9da59ff43838d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70cebe22_4b74a837",
         "filename": "virt/kvm/kvm_main.c",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2024-01-17T22:24:14Z",
       "side": 1,
       "message": "I think static branch should only be enabled I think after kvm_set_pv_sched_enabled is called ? Till then keep the global disabled.\n\nAlternatively, when disabling:\n\n1. Disable for all VMs\n2. Then disable the global static key.\n\nwhen enabling:\n\n1. Enable the global static key.\n2. Enable for all VMs.\n\nThat seems cleaner because if global will be enabled when it is enabled for any VMs and global will be disabled if it is disabled for *all* VMs. And give or take any memory barriers if the order of static key setting and the setting for each VM needs to be seen in a particular order.\n\nAlso for additional safety, would it also make sense to kvm_lock the static key setting in the same critical section as the per-VM enabling/disabling? Otherwise maybe getting and setting can race, not sure.",
+      "revId": "a2ac1b2857b0e6ae7cb9ddb77d9da59ff43838d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938393b7_3c7b6cef",
+        "filename": "virt/kvm/kvm_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-01-29T12:57:14Z",
+      "side": 1,
+      "message": "This was also an optimization to avoid locking.\n\nThe current logic determines if the feature is enabled by checking three things in order(global, per vm and per vcpu). So if global is disabled, it returns the feature is disabled. On the enable path, if we don\u0027t set it first, then the feature detection will return false and the host will report to the guest that the feature is disabled. Guest will not send boost request any more in that case. \n\nSince we check for all the three fields, we will not be having issues with consistency I guess. What do you think?\n\nI will add more comments to clarify this.\n\nI agree with the locking for static_key as well. Will update it.",
+      "parentUuid": "70cebe22_4b74a837",
       "revId": "a2ac1b2857b0e6ae7cb9ddb77d9da59ff43838d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

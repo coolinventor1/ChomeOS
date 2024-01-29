@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26917b35_f9f44d16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2024-01-29T21:15:07Z",
+      "side": 1,
+      "message": "This is what I had in mind for blocking out overlayfs mounts (+ a userspace CL to block it during early boot in verified mode.",
+      "revId": "ac1c277399b74966288f4cb1ec7ef1faf5391632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

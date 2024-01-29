@@ -262,11 +262,17 @@ static void typec_altmode_put_partner(struct altmode *altmode)
 {
 	struct altmode *partner = altmode->partner;
 	struct typec_altmode *adev;
+	struct typec_altmode *partner_adev;
 
 	if (!partner)
 		return;
 
+<<<<<<< HEAD   (5568d9 Merge "CHROMIUM: iwl7000: Merge "core85" driver updates" int)
 	adev = &partner->adev;
+=======
+	adev = &altmode->adev;
+	partner_adev = &partner->adev;
+>>>>>>> BRANCH (988172 Linux 6.6.14)
 
 	if (is_typec_plug(adev->dev.parent)) {
 		struct typec_plug *plug = to_typec_plug(adev->dev.parent);
@@ -275,7 +281,7 @@ static void typec_altmode_put_partner(struct altmode *altmode)
 	} else {
 		partner->partner = NULL;
 	}
-	put_device(&adev->dev);
+	put_device(&partner_adev->dev);
 }
 
 /**

@@ -30,6 +30,7 @@
 
 static struct dentry *chromiumos_dir;
 static struct dentry *chromiumos_inode_policy_dir;
+extern int disable_overlayfs;
 
 struct chromiumos_inode_policy_file_entry {
 	const char *name;
@@ -57,6 +58,17 @@ static int chromiumos_inode_policy_file_flush_write(
 	struct dentry *dentry)
 {
 	return chromiumos_flush_inode_security_policies(dentry->d_sb);
+}
+
+/*
+ * Disables overlayfs mounts.
+ */
+static int chromiumos_global_policy_disable_overlayfs(
+	struct chromiumos_inode_policy_file_entry *file_entry,
+	struct dentry *dentry)
+{
+	disable_overlayfs = 1;
+	return 0;
 }
 
 static struct chromiumos_inode_policy_file_entry
@@ -87,6 +99,8 @@ static struct chromiumos_inode_policy_file_entry
 	 .policy = CHROMIUMOS_INODE_POLICY_INHERIT},
 	{.name = "flush_policies",
 	 .handle_write = &chromiumos_inode_policy_file_flush_write},
+	{.name = "disable_overlayfs",
+	 .handle_write = chromiumos_global_policy_disable_overlayfs},
 };
 
 static int chromiumos_resolve_path(const char __user *buf, size_t len,

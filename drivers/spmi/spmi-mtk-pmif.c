@@ -383,12 +383,15 @@ static int pmif_spmi_write_cmd(struct spmi_controller *ctrl, u8 opc, u8 sid,
 	int ret;
 	u32 data, wdata, cmd;
 	unsigned long flags;
+<<<<<<< HEAD   (e482e5 Merge "CHROMIUM: iwl7000: Merge "core85" driver updates" int)
 
 	/* Check for argument validation. */
 	if (unlikely(sid & ~0xf)) {
 		dev_err(&ctrl->dev, "exceed the max slv id\n");
 		return -EINVAL;
 	}
+=======
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 
 	if (len > 4) {
 		dev_err(&ctrl->dev, "pmif supports 1..4 bytes per trans, but:%zu requested", len);

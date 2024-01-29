@@ -451,7 +451,11 @@ int vmw_overlay_ioctl(struct drm_device *dev, void *data,
 
 	ret = vmw_overlay_update_stream(dev_priv, buf, arg, true);
 
+<<<<<<< HEAD   (e482e5 Merge "CHROMIUM: iwl7000: Merge "core85" driver updates" int)
 	vmw_user_bo_unref(buf);
+=======
+	vmw_user_bo_unref(&buf);
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 
 out_unlock:
 	mutex_unlock(&overlay->mutex);

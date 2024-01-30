@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f605055_efbf020c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-01-30T16:45:28Z",
+      "side": 1,
+      "message": "comment-only CL failing on 87 HW test suites. Sure. Fortunately this is cosmetic.",
+      "revId": "2ab2c353c81f04e8aca795860cf6e30427143a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

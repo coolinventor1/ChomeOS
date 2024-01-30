@@ -16,6 +16,29 @@
       "message": "This is what I had in mind for blocking out overlayfs mounts (+ a userspace CL to block it during early boot in verified mode.",
       "revId": "ac1c277399b74966288f4cb1ec7ef1faf5391632",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758f9011_517b66a8",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2024-01-30T14:10:02Z",
+      "side": 1,
+      "message": "Can this be overridden by kernel command line? If so we could update make_dev_ssd.sh to add this instead of disabling verity when appropriate.",
+      "range": {
+        "startLine": 102,
+        "startChar": 11,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "ac1c277399b74966288f4cb1ec7ef1faf5391632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

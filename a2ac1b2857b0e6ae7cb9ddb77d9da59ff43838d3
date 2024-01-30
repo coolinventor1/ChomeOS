@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10a9acd0_4361ae66",
+        "filename": "include/linux/kvm_host.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2401,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2024-01-30T00:15:02Z",
+      "side": 1,
+      "message": "Sounds good to me, by the way what is the path that can boost a vCPU from a remote pCPU ? Can that happen during interrupt delivery ?\n\nAlso I understand now why you\u0027re doing it, but I am wondering if avoiding the locking causes the race I mentioned. But for v1 this is not an issue.",
+      "parentUuid": "e233a3a3_47e44ad1",
+      "range": {
+        "startLine": 2401,
+        "startChar": 18,
+        "endLine": 2401,
+        "endChar": 33
+      },
+      "revId": "a2ac1b2857b0e6ae7cb9ddb77d9da59ff43838d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70cebe22_4b74a837",
         "filename": "virt/kvm/kvm_main.c",
         "patchSetId": 2

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7dac9be_1fe4ac7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 197
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-01-30T08:47:43Z",
+      "side": 1,
+      "message": "Update vdosys1 patches",
+      "revId": "ee5c2bb1725b3c6dce2ce059f82e085e3e724b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -39,6 +39,30 @@
       },
       "revId": "ac1c277399b74966288f4cb1ec7ef1faf5391632",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "991c7103_a4fa6cab",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2024-01-30T14:14:43Z",
+      "side": 1,
+      "message": "Nvm I see your comment now. I was thinking to have it always set either from a config option on the root-fs (like sysctl.conf) or kernel command line and override it by an update to kernel command line using make_dev_ssd.sh when we need to enable it.\n\nI think setting it from early boot would also be OK, but we need to make sure we cover everything like factory shims, recovery images, etc.",
+      "parentUuid": "758f9011_517b66a8",
+      "range": {
+        "startLine": 102,
+        "startChar": 11,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "ac1c277399b74966288f4cb1ec7ef1faf5391632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

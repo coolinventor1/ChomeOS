@@ -107,8 +107,8 @@ enum mtk_smi_type {
 
 /* larbs: Require apb/smi clocks while gals is optional. */
 static const char * const mtk_smi_larb_clks[] = {"apb", "smi", "gals"};
-#define MTK_SMI_LARB_REQ_CLK_NR		2
-#define MTK_SMI_LARB_OPT_CLK_NR		1
+#define MTK_SMI_LARB_REQ_CLK_NR		0
+#define MTK_SMI_LARB_OPT_CLK_NR		3
 
 /*
  * common: Require these four clocks in has_gals case. Otherwise, only apb/smi are required.
@@ -147,6 +147,7 @@ struct mtk_smi {
 	};
 	struct device			*smi_common_dev; /* for sub common */
 	const struct mtk_smi_common_plat *plat;
+	bool			skip_rpm;
 };
 
 struct mtk_smi_larb { /* larb: local arbiter */
@@ -436,6 +437,12 @@ static const struct mtk_smi_larb_gen mtk_smi_larb_mt8195 = {
 	.ostd		            = mtk_smi_larb_mt8195_ostd,
 };
 
+static const struct mtk_smi_larb_gen mtk_smi_larb_mt8196 = {
+	.config_port                = mtk_smi_larb_config_port_gen2_general,
+	.flags_general	            = MTK_SMI_FLAG_THRT_UPDATE | MTK_SMI_FLAG_SW_FLAG |
+				      MTK_SMI_FLAG_SLEEP_CTL,
+};
+
 static const struct of_device_id mtk_smi_larb_of_ids[] = {
 	{.compatible = "mediatek,mt2701-smi-larb", .data = &mtk_smi_larb_mt2701},
 	{.compatible = "mediatek,mt2712-smi-larb", .data = &mtk_smi_larb_mt2712},
@@ -448,6 +455,7 @@ static const struct of_device_id mtk_smi_larb_of_ids[] = {
 	{.compatible = "mediatek,mt8188-smi-larb", .data = &mtk_smi_larb_mt8188},
 	{.compatible = "mediatek,mt8192-smi-larb", .data = &mtk_smi_larb_mt8192},
 	{.compatible = "mediatek,mt8195-smi-larb", .data = &mtk_smi_larb_mt8195},
+	{.compatible = "mediatek,mt8196-smi-larb", .data = &mtk_smi_larb_mt8196},
 	{}
 };
 
@@ -478,9 +486,11 @@ static int mtk_smi_device_link_common(struct device *dev, struct device **com_de
 	struct device *smi_com_dev;
 	struct device_link *link;
 
-	smi_com_node = of_parse_phandle(dev->of_node, "mediatek,smi", 0);
-	if (!smi_com_node)
+	smi_com_node = of_parse_phandle(dev->of_node, "mediatek,smi-supply", 0);
+	if (!smi_com_node) {
+		dev_err(dev, "can not find smi-supply\n");
 		return -EINVAL;
+	}
 
 	smi_com_pdev = of_find_device_by_node(smi_com_node);
 	of_node_put(smi_com_node);
@@ -513,6 +523,9 @@ static int mtk_smi_dts_clk_init(struct device *dev, struct mtk_smi *smi,
 {
 	int i, ret;
 
+	if (smi->skip_rpm)
+		return 0;
+
 	for (i = 0; i < clk_nr_required; i++)
 		smi->clks[i].id = clks[i];
 	ret = devm_clk_bulk_get(dev, clk_nr_required, smi->clks);
@@ -542,6 +555,10 @@ static int mtk_smi_larb_probe(struct platform_device *pdev)
 	if (IS_ERR(larb->base))
 		return PTR_ERR(larb->base);
 
+	if (of_property_read_bool(dev->of_node, "skip-rpm-cb")) {
+		larb->smi.skip_rpm = true;
+		dev_info(dev, "skip rpm callback\n");
+	}
 	ret = mtk_smi_dts_clk_init(dev, &larb->smi, mtk_smi_larb_clks,
 				   MTK_SMI_LARB_REQ_CLK_NR, MTK_SMI_LARB_OPT_CLK_NR);
 	if (ret)
@@ -549,19 +566,28 @@ static int mtk_smi_larb_probe(struct platform_device *pdev)
 
 	larb->smi.dev = dev;
 
-	ret = mtk_smi_device_link_common(dev, &larb->smi_common_dev);
-	if (ret < 0)
-		return ret;
+	if (!larb->smi.skip_rpm) {
+		ret = mtk_smi_device_link_common(dev, &larb->smi_common_dev);
+		if (ret < 0) {
+			dev_err(dev, "lnk fail %d\n", ret);
+			return ret;
+		}
+	}
 
-	pm_runtime_enable(dev);
+	if (!larb->smi.skip_rpm)
+		pm_runtime_enable(dev);
 	platform_set_drvdata(pdev, larb);
-	ret = component_add(dev, &mtk_smi_larb_component_ops);
-	if (ret)
-		goto err_pm_disable;
+	if (!IS_ENABLED(CONFIG_ARM_SMMU_V3)) {
+		ret = component_add(dev, &mtk_smi_larb_component_ops);
+		if (ret)
+			goto err_pm_disable;
+	}
+	dev_dbg(dev, "probe done");
 	return 0;
 
 err_pm_disable:
-	pm_runtime_disable(dev);
+	if (!larb->smi.skip_rpm)
+		pm_runtime_disable(dev);
 	device_link_remove(dev, larb->smi_common_dev);
 	return ret;
 }
@@ -718,6 +744,16 @@ static const struct mtk_smi_common_plat mtk_smi_common_mt8365 = {
 	.bus_sel  = F_MMU1_LARB(2) | F_MMU1_LARB(4),
 };
 
+static const struct mtk_smi_common_plat mtk_smi_common_mt8196 = {
+	.type     = MTK_SMI_GEN2,
+	.has_gals = true,
+};
+
+static const struct mtk_smi_common_plat mtk_smi_sub_common_mt8196 = {
+	.type     = MTK_SMI_GEN2_SUB_COMM,
+	.has_gals = true,
+};
+
 static const struct of_device_id mtk_smi_common_of_ids[] = {
 	{.compatible = "mediatek,mt2701-smi-common", .data = &mtk_smi_common_gen1},
 	{.compatible = "mediatek,mt2712-smi-common", .data = &mtk_smi_common_gen2},
@@ -734,6 +770,8 @@ static const struct of_device_id mtk_smi_common_of_ids[] = {
 	{.compatible = "mediatek,mt8195-smi-common-vpp", .data = &mtk_smi_common_mt8195_vpp},
 	{.compatible = "mediatek,mt8195-smi-sub-common", .data = &mtk_smi_sub_common_mt8195},
 	{.compatible = "mediatek,mt8365-smi-common", .data = &mtk_smi_common_mt8365},
+	{.compatible = "mediatek,mt8196-smi-common", .data = &mtk_smi_common_mt8196},
+	{.compatible = "mediatek,smi-sub-common", .data = &mtk_smi_sub_common_mt8196},
 	{}
 };
 
@@ -749,15 +787,22 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
 	common->dev = dev;
 	common->plat = of_device_get_match_data(dev);
 
+	if (of_property_read_bool(dev->of_node, "skip-rpm-cb")) {
+		common->skip_rpm = true;
+		dev_info(dev, "skip rpm callback\n");
+	}
 	if (common->plat->has_gals) {
 		if (common->plat->type == MTK_SMI_GEN2)
 			clk_required = MTK_SMI_COM_GALS_REQ_CLK_NR;
 		else if (common->plat->type == MTK_SMI_GEN2_SUB_COMM)
 			clk_required = MTK_SMI_SUB_COM_GALS_REQ_CLK_NR;
+		clk_required = 1; /* FIXME */
 	}
 	ret = mtk_smi_dts_clk_init(dev, common, mtk_smi_common_clks, clk_required, 0);
-	if (ret)
+	if (ret) {
+		dev_info(dev, "clk init fail%d\n", ret);
 		return ret;
+	}
 
 	/*
 	 * for mtk smi gen 1, we need to get the ao(always on) base to config
@@ -784,14 +829,16 @@ static int mtk_smi_common_probe(struct platform_device *pdev)
 	}
 
 	/* link its smi-common if this is smi-sub-common */
-	if (common->plat->type == MTK_SMI_GEN2_SUB_COMM) {
+	if (common->plat->type == MTK_SMI_GEN2_SUB_COMM && !common->skip_rpm) {
 		ret = mtk_smi_device_link_common(dev, &common->smi_common_dev);
 		if (ret < 0)
 			return ret;
 	}
 
-	pm_runtime_enable(dev);
+	if (!common->skip_rpm)
+		pm_runtime_enable(dev);
 	platform_set_drvdata(pdev, common);
+	dev_dbg(dev, "probe done");
 	return 0;
 }
 

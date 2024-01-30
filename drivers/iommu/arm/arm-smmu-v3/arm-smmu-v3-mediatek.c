@@ -10,6 +10,9 @@
 
 #include "arm-smmu-v3.h"
 
+#include <linux/soc/mediatek/mtk_sip_svc.h>
+#include <linux/arm-smccc.h>
+
 #define SMMUWP_GLB_CTL0			(0x0)
 #define CTL0_STD_AXI_MODE_DIS		BIT(0)
 #define CTL0_MON_DIS			BIT(1)
@@ -106,9 +109,19 @@
 
 #define MTK_SMMU_FAULT_IOVA(low, high) ((low) | (((u64)(high) & 0xf) << 32))
 
+#define SMMU_SUCCESS			(0)
+#define SMMU_ID_ERR			(1)
+#define SMMU_CMD_ERR			(2)
+#define SMMU_PARA_INVALID		(3)
+#define SMMU_NEED			(4)
+#define SMMU_NONEED			(5)
+
 enum mtk_smmu_type {
 	MTK_SMMU_MM,
+	MTK_SMMU_APU,
 	MTK_SMMU_SOC,
+	MTK_SMMU_GPU,
+	MTK_SMMU_TYPE_NUM,
 };
 
 struct mtk_smmu_v3_plat {
@@ -133,6 +146,11 @@ static const struct mtk_smmu_v3_plat mt8196_data_soc = {
 	.wp_offset		= WP_OFFSET_MT8196,
 	.tbu_cnt		= 3,
 	.smmu_type		= MTK_SMMU_SOC,
+};
+static const struct mtk_smmu_v3_plat mt8196_data_apu = {
+	.wp_offset		= 0x1e0000,
+	.tbu_cnt		= 3,
+	.smmu_type	= MTK_SMMU_APU,
 };
 
 struct mtk_smmu_v3_of_device_data {
@@ -162,6 +180,86 @@ static const struct mtk_smmu_v3_plat *mtk_smmu_v3_get_plat_data(const struct dev
 	return NULL;
 }
 
+#define SMC_SMMU_SUCCESS			(0)
+#define SMC_SMMU_FAIL				(1)
+#define SMC_SMMU_NOSUPPORT			(-1)
+
+/*
+ * SMMU TF-A SMC cmd format:
+ * sec[11:11] + smmu_type[10:8] + cmd_id[7:0]
+ */
+#define SMMU_ATF_SET_CMD(smmu_type, sec, cmd_id) \
+	((cmd_id) | (smmu_type << 8) | (sec << 11))
+
+enum smmu_atf_cmd {
+	SMMU_SECURE_PM_GET,
+	SMMU_SECURE_PM_PUT,
+	SMMU_CMD_NUM
+};
+
+/*
+ * a0/in0 = MTK_IOMMU_SECURE_CONTROL(IOMMU SMC ID)
+ * a1/in1 = SMMU TF-A SMC cmd (sec + smmu_type + cmd_id)
+ * a2/in2 ~ a7/in7: user defined
+ */
+static int mtk_smmu_atf_call(uint32_t smmu_type, unsigned long cmd,
+			     unsigned long in2, unsigned long in3, unsigned long in4,
+			     unsigned long in5, unsigned long in6, unsigned long in7)
+{
+	struct arm_smccc_res res;
+
+	arm_smccc_smc(MTK_SIP_KERNEL_IOMMU_CONTROL, cmd, in2, in3, in4, in5, in6, in7, &res);
+
+	return res.a0;
+}
+
+static int mtk_smmu_atf_call_common(u32 smmu_type, unsigned long cmd_id)
+{
+	unsigned long cmd = SMMU_ATF_SET_CMD(smmu_type, 1, cmd_id);
+
+	return mtk_smmu_atf_call(smmu_type, cmd, 0, 0, 0, 0, 0, 0);
+}
+
+int mtk_smmu_sec_init(u32 smmu_type)
+{
+	int ret;
+
+	ret = mtk_smmu_atf_call_common(smmu_type, SMMU_SECURE_INIT);
+	if (ret) {
+		pr_info("%s, smc call fail:%d, type:%u\n", __func__, ret, smmu_type);
+		return SMC_SMMU_FAIL;
+	}
+	pr_info("%s, smc call ret:%d, type:%u\n", __func__, ret, smmu_type);
+
+	return SMC_SMMU_SUCCESS;
+}
+
+int mtk_smmu_pm_get(uint32_t smmu_type)
+{
+	int ret;
+
+	ret = mtk_smmu_atf_call_common(smmu_type, SMMU_SECURE_PM_GET);
+	if (ret)
+		return SMC_SMMU_FAIL;
+
+	pr_info("%s, smc call ret:%d, type:%u\n", __func__, ret, smmu_type);
+
+	return SMC_SMMU_SUCCESS;
+}
+
+int mtk_smmu_pm_put(uint32_t smmu_type)
+{
+	int ret;
+
+	ret = mtk_smmu_atf_call_common(smmu_type, SMMU_SECURE_PM_PUT);
+	if (ret) {
+		pr_info("%s, smc call fail:%d, type:%u\n", __func__, ret, smmu_type);
+		return SMC_SMMU_FAIL;
+	}
+
+	return SMC_SMMU_SUCCESS;
+}
+
 static inline void smmu_write_field(void __iomem *base,
 				    unsigned int reg,
 				    unsigned int mask,
@@ -179,8 +277,8 @@ static void smmu_init_wpcfg(struct arm_smmu_device *smmu)
 	struct mtk_smmu_v3 *mtk_smmu_v3 = to_mtk_smmu_v3(smmu);
 	void __iomem *wp_base = mtk_smmu_v3->wp_base;
 
-	dev_info(smmu->dev, "[%s] start, wp_base:0x%llx\n",
-		 __func__, (unsigned long long)wp_base);
+	dev_info(smmu->dev, "[%s] start, wp_base:0x%llx. type %d\n",
+		 __func__, (unsigned long long)wp_base, mtk_smmu_v3->plat_data->smmu_type);
 
 	/* DCM basic setting */
 	smmu_write_field(wp_base, SMMUWP_GLB_CTL0, CTL0_DCM_EN, CTL0_DCM_EN);
@@ -407,6 +505,8 @@ struct arm_smmu_device *arm_smmu_v3_impl_mtk_init(struct arm_smmu_device *smmu)
 	dev_info(dev, "Get wrapper platform data yong. wp %p -io 0x%llx\n",
 		 mtk_smmu_v3->wp_base,  wp_res.start);
 
+	mtk_smmu_sec_init(mtk_smmu_v3->plat_data->smmu_type);
+	mtk_smmu_pm_get(mtk_smmu_v3->plat_data->smmu_type);
 	smmu_init_wpcfg(smmu);
 	return &mtk_smmu_v3->smmu;
 }

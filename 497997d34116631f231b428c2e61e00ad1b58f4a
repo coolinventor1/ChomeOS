@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86dde30d_9b0ab9c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-30T10:39:21Z",
+      "side": 1,
+      "message": "Need another reviewer to stamp +2 since I\u0027m the owner and giver@ is the uploader.\n\nI\u0027d like to land the change first anyway and fix up the minor issues afterwards e.g. format \u0026 style, so that we don\u0027t need to repeatedly add \u0026 rebase the ToT which will further lengthen the process.\n\nI\u0027ll send a fixup for the comments after the CLs land.",
+      "revId": "497997d34116631f231b428c2e61e00ad1b58f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

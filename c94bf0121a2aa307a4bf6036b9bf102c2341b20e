@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41814da1_8d65f689",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-01-30T07:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eb00301_04812e79",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06e9094f_f99e8c79",
@@ -774,6 +798,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d763b566_20cbe089",
+        "filename": "include/linux/soc/mediatek/mtk_apu_hw_logger.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-01-30T07:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdb36c62_e8eeb44a",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87b0b5fb_4d9c09cb",
@@ -787,6 +835,30 @@
       "writtenOn": "2024-01-10T09:44:46Z",
       "side": 1,
       "message": "This is only used once. Please inline it.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 81
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a7eb88_fa730be9",
+        "filename": "include/linux/soc/mediatek/mtk_apu_hw_logger.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-01-30T07:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87b0b5fb_4d9c09cb",
       "range": {
         "startLine": 113,
         "startChar": 0,

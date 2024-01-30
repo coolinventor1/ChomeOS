@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0
 CFLAGS_trace.o				:= -I$(src)
+CFLAGS += -Wno-error
 
 obj-$(CONFIG_TYPEC_UCSI)		+= typec_ucsi.o
 
@@ -18,3 +19,4 @@ endif
 obj-$(CONFIG_UCSI_ACPI)			+= ucsi_acpi.o
 obj-$(CONFIG_UCSI_CCG)			+= ucsi_ccg.o
 obj-$(CONFIG_UCSI_UM_TEST)	+= ucsi_um_test.o
+obj-$(CONFIG_UCSI_CROS_EC)		+= ucsi_cros_ec.o

@@ -57,4 +57,16 @@ config UCSI_UM_TEST
 		To compile the driver as a module, choose M here: the module will be
 		called ucsi_um_test.
 
+config UCSI_CROS_EC
+	tristate "UCSI Usermode Interface Driver for ChromeOS EC"
+	depends on MFD_CROS_EC_DEV
+	depends on CROS_USBPD_NOTIFY
+	depends on !EXTCON_TCSS_CROS_EC
+	default MFD_CROS_EC_DEV
+	help
+		This driver enables UCSI support with a ChromeOS EC.
+
+		To compile the driver as a module, choose M here: the module will be
+		called ucsi_cros_ec.
+
 endif

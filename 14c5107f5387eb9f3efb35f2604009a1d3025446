@@ -16,6 +16,23 @@
       "message": "Verify +1 from MTL",
       "revId": "14c5107f5387eb9f3efb35f2604009a1d3025446",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98bc17ce_345ec3cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557302
+      },
+      "writtenOn": "2024-01-31T12:41:31Z",
+      "side": 1,
+      "message": "Created new hpd CLs on top of Chromeos-6.5 forklift kernel where I was able to reduce backport tag from 8 to 1. Will abandon these patch series once 6.5 forklift kernel change(https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5189707/5) will merge to R121 Branch.\n\nNew HPD Cls Ref link - https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5253487/1",
+      "revId": "14c5107f5387eb9f3efb35f2604009a1d3025446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

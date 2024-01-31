@@ -54,7 +54,6 @@
 #define MTK_IMGSYS_OPP_SET			2
 #define MTK_IMGSYS_CLK_LEVEL_CNT		5
 #define MTK_IMGSYS_DVFS_GROUP			3
-#define MTK_IMGSYS_QOS_GROUP			2
 
 #define MTK_IMGSYS_LOG_LENGTH			1024
 
@@ -200,21 +199,6 @@ struct mtk_imgsys_dvfs {
 	unsigned int smvr_task_cnt;
 };
 
-struct mtk_imgsys_qos_path {
-	struct icc_path *path;	/* cmdq event enum value */
-	char dts_name[256];
-	unsigned long long bw;
-};
-
-struct mtk_imgsys_qos {
-	struct device *dev;
-	struct mtk_imgsys_qos_path *qos_path;
-	unsigned long bw_total[MTK_IMGSYS_DVFS_GROUP][MTK_IMGSYS_QOS_GROUP];
-	unsigned long ts_total[MTK_IMGSYS_DVFS_GROUP];
-	unsigned long req_cnt;
-	bool isIdle;
-};
-
 struct gce_work {
 	struct list_head entry;
 	struct work_pool *pool;
@@ -280,8 +264,6 @@ struct mtk_imgsys_dev {
 	const struct mtk_imgsys_pipe_desc *cust_pipes;
 	const struct module_ops *modules;
 	struct mtk_imgsys_dvfs dvfs_info;
-	struct mtk_imgsys_qos qos_info;
-	struct mutex dvfs_qos_lock;
 	struct mutex power_ctrl_lock;
 	debug_dump dump;
 	atomic_t imgsys_user_cnt;

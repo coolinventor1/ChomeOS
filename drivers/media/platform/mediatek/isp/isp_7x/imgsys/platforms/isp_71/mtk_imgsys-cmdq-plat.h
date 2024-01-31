@@ -10,10 +10,6 @@
 #define _MTK_IMGSYS_CMDQ_PLAT_H_
 
 #define IMGSYS_DVFS_ENABLE     (1)
-#define IMGSYS_QOS_ENABLE      (1)
-#define IMGSYS_QOS_SET_REAL    (0)
-#define IMGSYS_QOS_SET_BY_SCEN (1)
-
 #define IMGSYS_SECURE_ENABLE   (0)
 
 /* Record info definitions */
@@ -29,8 +25,6 @@
 #define IMGSYS_CMD_MAX_SZ_V	0x50000
 
 #define IMGSYS_NOR_THD 10
-
-#define IMGSYS_QOS_MAX 56
 #define IMGSYS_SEC_THD 2
 #define IMGSYS_MAX_FPS 60
 
@@ -56,23 +50,6 @@
 #define DIP0_SMI_PORT_NUM	20
 #define DIP1_SMI_PORT_NUM	19
 #define ADL_SMI_PORT_NUM	2
-
-#define IMGSYS_QOS_UPDATE_FREQ	1000
-#define IMGSYS_QOS_BLANK_INT	100
-#define IMGSYS_QOS_FACTOR		13
-#define IMGSYS_QOS_FHD_SIZE		(1920*1080/2)
-#define IMGSYS_QOS_4K_SIZE		(3840*2160/2)
-#define IMGSYS_QOS_FHD_30_BW_0	1320 //1328
-#define IMGSYS_QOS_FHD_30_BW_1	405 //905
-#define IMGSYS_QOS_FHD_60_BW_0	2458 //2458
-#define IMGSYS_QOS_FHD_60_BW_1	624 //1355
-#define IMGSYS_QOS_4K_30_BW_0	6000 //2350
-#define IMGSYS_QOS_4K_30_BW_1	1300 //1258
-#define IMGSYS_QOS_4K_60_BW_0	6000 //2244
-#define IMGSYS_QOS_4K_60_BW_1	1300 //2360
-#define IMGSYS_QOS_VSS_BW_0	10000
-#define IMGSYS_QOS_VSS_BW_1	0
-
 
 enum mtk_imgsys_event {
 	/* HW event */
@@ -704,130 +681,6 @@ enum mtk_imgsys_m4u_port {
 	IMGSYS_M4U_PORT_MAX
 };
 
-static struct mtk_imgsys_qos_path imgsys_qos_path[IMGSYS_M4U_PORT_MAX] = {
-	{NULL, "l9_imgi_t1_a", 0},
-	{NULL, "l9_ufdi_t1_a", 0},
-	{NULL, "l9_imgbi_t1_a", 0},
-	{NULL, "l9_imgci_t1_a", 0},
-	{NULL, "l9_smti_t1_a", 0},
-	{NULL, "l9_smti_t4_a", 0},
-	{NULL, "l9_tncsti_t1_a", 0},
-	{NULL, "l9_tncsti_t4_a", 0},
-	{NULL, "l9_yuvo_t1_a", 0},
-	{NULL, "l9_yuvbo_t1_a", 0},
-	{NULL, "l9_yuvco_t1_a", 0},
-	{NULL, "l9_timgo_t1_a", 0},
-	{NULL, "l9_yuvo_t2_a", 0},
-	{NULL, "l9_yuvo_t5_a", 0},
-	{NULL, "l9_tncso_t1_a", 0},
-	{NULL, "l9_smto_t1_a", 0},
-	{NULL, "l9_smto_t4_a", 0},
-	{NULL, "l9_tncsto_t1_a", 0},
-	{NULL, "l9_imgi_t1_b", 0},
-	{NULL, "l9_imgbi_t1_b", 0},
-	{NULL, "l9_imgci_t1_b", 0},
-	{NULL, "l9_smti_t4_b", 0},
-	{NULL, "l9_yuvo_t2_b", 0},
-	{NULL, "l9_yuvo_t5_b", 0},
-	{NULL, "l9_smto_t4_b", 0},
-	{NULL, "l11a_imgi_t1_c", 0},
-	{NULL, "l11a_imgbi_t1_c", 0},
-	{NULL, "l11a_imgci_t1_c", 0},
-	{NULL, "l11a_smti_t1_c", 0},
-	{NULL, "l11a_smti_t4_c", 0},
-	{NULL, "l11a_smti_t6_c", 0},
-	{NULL, "l11a_yuvo_t1_c", 0},
-	{NULL, "l11a_yuvbo_t1_c", 0},
-	{NULL, "l11a_yuvco_t1_c", 0},
-	{NULL, "l11a_timgo_t1_c", 0},
-	{NULL, "l11a_yuvo_t2_c", 0},
-	{NULL, "l11a_yuvo_t5_c", 0},
-	{NULL, "l11a_smto_t1_c", 0},
-	{NULL, "l11a_smto_t4_c", 0},
-	{NULL, "l11a_smto_t6_c", 0},
-	{NULL, "l11a_dbgo_t1_c", 0},
-	{NULL, "l10_imgi_d1", 0},
-	{NULL, "l10_imgbi_d1", 0},
-	{NULL, "l10_imgci_d1", 0},
-	{NULL, "l10_imgdi_d1", 0},
-	{NULL, "l10_depi_d1", 0},
-	{NULL, "l10_dmgi_d1", 0},
-	{NULL, "l10_smti_d1", 0},
-	{NULL, "l10_reci_d1", 0},
-	{NULL, "l10_reci_d1_n", 0},
-	{NULL, "l10_tnrwi_d1", 0},
-	{NULL, "l10_tnrci_d1", 0},
-	{NULL, "l10_tnrci_d1_n", 0},
-	{NULL, "l10_img4o_d1", 0},
-	{NULL, "l10_img4bo_d1", 0},
-	{NULL, "l10_smti_d8", 0},
-	{NULL, "l10_smto_d1", 0},
-	{NULL, "l10_tnrmo_d1", 0},
-	{NULL, "l10_tnrmo_d1_n", 0},
-	{NULL, "l10_smto_d8", 0},
-	{NULL, "l10_dbgo_d1", 0},
-	{NULL, "l15_vipi_d1", 0},
-	{NULL, "l15_vipbi_d1", 0},
-	{NULL, "l15_smti_d6", 0},
-	{NULL, "l15_tncsti_d1", 0},
-	{NULL, "l15_tncsti_d4", 0},
-	{NULL, "l15_smti_d4", 0},
-	{NULL, "l15_img3o_d1", 0},
-	{NULL, "l15_img3bo_d1", 0},
-	{NULL, "l15_img3co_d1", 0},
-	{NULL, "l15_img2o_d1", 0},
-	{NULL, "l15_smti_d9", 0},
-	{NULL, "l15_smto_d4", 0},
-	{NULL, "l15_feo_d1", 0},
-	{NULL, "l15_tncso_d1", 0},
-	{NULL, "l15_tncsto_d1", 0},
-	{NULL, "l15_smto_d6", 0},
-	{NULL, "l15_smto_d9", 0},
-	{NULL, "l15_tnco_d1", 0},
-	{NULL, "l15_tnco_d1_n", 0},
-	{NULL, "l11a_pimgi_p1", 0},
-	{NULL, "l11a_pimgbi_p1", 0},
-	{NULL, "l11a_pimgci_p1", 0},
-	{NULL, "l11a_wrot_p1", 0},
-	{NULL, "l11a_tccso_p1", 0},
-	{NULL, "l11a_tccsi_p1", 0},
-	{NULL, "l11b_pimgi_p1", 0},
-	{NULL, "l11b_pimgbi_p1", 0},
-	{NULL, "l11b_pimgci_p1", 0},
-	{NULL, "l11b_wrot_p1", 0},
-	{NULL, "l11b_tccso_p1", 0},
-	{NULL, "l11b_tccsi_p1", 0},
-	{NULL, "l11a_wpe_rdma0", 0},
-	{NULL, "l11a_wpe_rdma1", 0},
-	{NULL, "l11a_wpe_rdma_4p0", 0},
-	{NULL, "l11a_wpe_rdma_4p1", 0},
-	{NULL, "l11a_wpe_cq0", 0},
-	{NULL, "l11a_wpe_cq1", 0},
-	{NULL, "l11a_wpe_wdma0", 0},
-	{NULL, "l11a_wpe_wdma_4p0", 0},
-	{NULL, "l11b_wpe_rdma0", 0},
-	{NULL, "l11b_wpe_rdma1", 0},
-	{NULL, "l11b_wpe_rdma_4p0", 0},
-	{NULL, "l11b_wpe_rdma_4p1", 0},
-	{NULL, "l11b_wpe_cq0", 0},
-	{NULL, "l11b_wpe_cq1", 0},
-	{NULL, "l11b_wpe_wdma0", 0},
-	{NULL, "l11b_wpe_wdma_4p0", 0},
-	{NULL, "l11c_wpe_rdma0", 0},
-	{NULL, "l11c_wpe_rdma1", 0},
-	{NULL, "l11c_wpe_rdma_4p0", 0},
-	{NULL, "l11c_wpe_rdma_4p1", 0},
-	{NULL, "l11c_wpe_cq0", 0},
-	{NULL, "l11c_wpe_cq1", 0},
-	{NULL, "l11c_wpe_wdma0", 0},
-	{NULL, "l11c_wpe_wdma_4p0", 0},
-	{NULL, "l12_me_rdma", 0},
-	{NULL, "l12_me_wdma", 0},
-	{NULL, "l9_common_0", 0},
-	{NULL, "l12_common_1", 0}
-
-};
-
 struct BlockRecord {
 	uint32_t            label_min;
 	uint32_t            label_max;
@@ -910,20 +763,6 @@ static struct imgsys_dvfs_group  dvfs_group[MTK_IMGSYS_DVFS_GROUP] = {
 	{2, (IMGSYS_ENG_WPE_EIS
 			|IMGSYS_ENG_PQDIP_A
 			|IMGSYS_ENG_PQDIP_B)}
-};
-
-static struct imgsys_dvfs_group  qos_group[MTK_IMGSYS_QOS_GROUP] = {
-	{0, (IMGSYS_ENG_WPE_EIS
-			|IMGSYS_ENG_WPE_LITE
-			|IMGSYS_ENG_TRAW
-			|IMGSYS_ENG_LTR
-			|IMGSYS_ENG_XTR
-			|IMGSYS_ENG_DIP
-			|IMGSYS_ENG_PQDIP_A)},
-	{1, (IMGSYS_ENG_WPE_TNR
-			|IMGSYS_ENG_DIP
-			|IMGSYS_ENG_PQDIP_B
-			|IMGSYS_ENG_ME)}
 };
 
 struct smi_port_t {

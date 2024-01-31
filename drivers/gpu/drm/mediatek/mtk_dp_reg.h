@@ -50,6 +50,10 @@
 #define RG_DPAUX_RX_VALID_DEGLITCH_EN		BIT(2)
 #define RG_XTP_GLB_CKDET_EN			BIT(1)
 #define RG_DPAUX_RX_EN				BIT(0)
+#define mtk_DP_10D8 0x10d8
+#define RG_XTP_glb_txpll_ssc_delta1_hbr 0x01fe
+#define RG_XTP_glb_txpll_ssc_delta1_hbr_mask	GENMASK(31, 16)
+
 
 /* offset: TOP_OFFSET (0x2000) */
 #define MTK_DP_TOP_PWR_STATE		0x2000

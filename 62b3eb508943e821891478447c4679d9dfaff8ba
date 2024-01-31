@@ -16,6 +16,24 @@
       "message": "Posting a comment I received from @tfiga@chromium.org in person: This configuration and the one below (RESULT_IN_USER) should be deleted. And we should only have code for the kernel mode, as the user mode will not be favored by upstream.\n\n(Sorry to have you change this again)",
       "revId": "62b3eb508943e821891478447c4679d9dfaff8ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d207bde9_d130324c",
+        "filename": "drivers/media/platform/mediatek/aie/Kconfig",
+        "patchSetId": 140
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-01-31T06:43:24Z",
+      "side": 1,
+      "message": "if RESULT_IN_USER is removed , RESULT_IN_KERNEL is neceesary ?  or keep ?",
+      "parentUuid": "e6ab042f_0c83e0e9",
+      "revId": "62b3eb508943e821891478447c4679d9dfaff8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

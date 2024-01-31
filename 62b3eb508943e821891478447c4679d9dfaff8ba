@@ -34,6 +34,24 @@
       "parentUuid": "e6ab042f_0c83e0e9",
       "revId": "62b3eb508943e821891478447c4679d9dfaff8ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a5be366_06e207fb",
+        "filename": "drivers/media/platform/mediatek/aie/Kconfig",
+        "patchSetId": 140
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-01-31T07:22:24Z",
+      "side": 1,
+      "message": "Let me rephrase it this way.\n\n- For configurations, let\u0027s remove both.\n- For the code, let\u0027s remove the part for RESULT_IN_USER and keep the part for RESULT_IN_KERNEL.\n\nSo in the end, the driver should work as if RESULT_IN_KERNEL is enabled.",
+      "parentUuid": "d207bde9_d130324c",
+      "revId": "62b3eb508943e821891478447c4679d9dfaff8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

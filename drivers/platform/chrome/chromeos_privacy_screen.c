@@ -104,6 +104,8 @@ static const struct drm_privacy_screen_ops chromeos_privacy_screen_ops = {
 	.set_sw_state = chromeos_privacy_screen_set_sw_state,
 };
 
+
+
 static int chromeos_privacy_screen_add(struct acpi_device *adev)
 {
 	struct drm_privacy_screen *drm_privacy_screen =
@@ -147,7 +149,85 @@ static struct acpi_driver chromeos_privacy_screen_driver = {
 	},
 };
 
+
+
 module_acpi_driver(chromeos_privacy_screen_driver);
+
+/*
+static int acpi_device_probe(struct device *dev)
+{
+	struct acpi_device *acpi_dev = to_acpi_device(dev);
+	struct acpi_driver *acpi_drv = to_acpi_driver(dev->driver);
+	int ret;
+
+	if (acpi_dev->handler && !acpi_is_pnp_device(acpi_dev))
+		return -EINVAL;
+
+	if (!acpi_drv->ops.add)
+		return -ENOSYS;
+
+	ret = acpi_drv->ops.add(acpi_dev);
+	if (ret)
+		return ret;
+
+	acpi_dev->driver = acpi_drv;
+
+	pr_debug("Driver [%s] successfully bound to device [%s]\n",
+		 acpi_drv->name, acpi_dev->pnp.bus_id);
+
+	pr_debug("Found driver [%s] for device [%s]\n", acpi_drv->name,
+		 acpi_dev->pnp.bus_id);
+
+	get_device(dev);
+	return 0;
+}
+
+static void acpi_device_remove(struct device *dev)
+{
+	struct acpi_device *acpi_dev = to_acpi_device(dev);
+		struct acpi_driver *acpi_drv = to_acpi_driver(dev->driver);
+
+		if (acpi_drv->ops.remove)
+			acpi_drv->ops.remove(acpi_dev);
+
+		acpi_dev->driver_data = NULL;
+
+		put_device(dev);
+}
+static int privacy_screen_driver_match(struct device *dev, struct device_driver *drv){
+
+	struct acpi_device *adev = to_acpi_device(dev);
+	u64 priv_addr = 0x80010400;
+
+	u64 addr = acpi_device_adr(adev);
+
+	return addr == priv_addr;
+
+}
+
+struct bus_type privacy_screen_acpi_bus_type = {
+	.name		= "acpi",
+	.match		= privacy_screen_driver_match,
+	.probe		= acpi_device_probe,
+	.remove		= acpi_device_remove,
+	//.uevent		= acpi_device_uevent,
+	.uevent		= NULL,
+};
+
+int privacy_sceen_acpi_bus_register_driver(struct acpi_driver *driver)
+{
+	if (acpi_disabled)
+		return -ENODEV;
+	driver->drv.name = driver->name;
+	driver->drv.bus = &privacy_screen_acpi_bus_type;
+	driver->drv.owner = driver->owner;
+
+	return driver_register(&driver->drv);
+}
+
+module_driver(chromeos_privacy_screen_driver, privacy_sceen_acpi_bus_register_driver, acpi_bus_unregister_driver)
+*/
+
 MODULE_LICENSE("GPL v2");
 MODULE_DESCRIPTION("ChromeOS ACPI Privacy Screen driver");
 MODULE_AUTHOR("Rajat Jain <rajatja@google.com>");

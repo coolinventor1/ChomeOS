@@ -1724,7 +1724,7 @@ static int aie_copy_fw(struct mtk_aie_dev *fd, const char *name, void *buf,
 	ret = request_firmware(&fw, name, fd->dev);
 	if (ret) {
 		dev_err(fd->dev, "%s: fail to load firmware %s\n", __func__, name);
-		goto fw_error;
+		return ret;
 	}
 
 	if (size < fw->size) {
@@ -1735,10 +1735,7 @@ static int aie_copy_fw(struct mtk_aie_dev *fd, const char *name, void *buf,
 	memcpy(buf, fw->data, fw->size);
 
 fw_error:
-	if (!fw) {
-		release_firmware(fw);
-		fw = NULL;
-	}
+	release_firmware(fw);
 	return ret;
 }
 

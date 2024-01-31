@@ -32,6 +32,7 @@
 #include <linux/soc/mediatek/mtk_sip_svc.h>
 #include <sound/hdmi-codec.h>
 #include <video/videomode.h>
+#include <linux/delay.h>
 
 #include "mtk_dp_reg.h"
 
@@ -51,6 +52,9 @@
 #define MTK_DP_TRAIN_DOWNSCALE_RETRY 10
 #define MTK_DP_VERSION 0x11
 #define MTK_DP_SDP_AUI 0x4
+
+#define DPTXMSG(fmt, arg...)                                  \
+		pr_info("[DPTX]"pr_fmt(fmt), ##arg)
 
 enum {
 	MTK_DP_CAL_GLB_BIAS_TRIM = 0,
@@ -97,7 +101,6 @@ struct mtk_dp_efuse_fmt {
 	unsigned short max_val;
 	unsigned short default_val;
 };
-
 struct mtk_dp {
 	bool enabled;
 	bool need_debounce;
@@ -485,6 +488,8 @@ static struct regmap_config mtk_dp_regmap_config = {
 	.name = "mtk-dp-registers",
 };
 
+static struct mtk_dp *g_mtk_dp;
+
 static struct mtk_dp *mtk_dp_from_bridge(struct drm_bridge *b)
 {
 	return container_of(b, struct mtk_dp, bridge);
@@ -528,6 +533,72 @@ static int mtk_dp_update_bits(struct mtk_dp *mtk_dp, u32 offset,
 	return ret;
 }
 
+static void mtk_debug_dp_reg(char *opt, unsigned int offset, unsigned int val)
+{
+	u32 read_val;
+
+	if (strncmp(opt, "wr_dp", 5) == 0) {
+		mtk_dp_write(g_mtk_dp, offset, val);
+		DPTXMSG("offest:0x%x, val:0x%x\n", offset, val);
+		}
+	else if (strncmp(opt, "rd_dp", 5) == 0) {
+		read_val = mtk_dp_read(g_mtk_dp, offset);
+		DPTXMSG("offest:0x%x, read_val:0x%x\n", offset, read_val);
+	}
+}
+
+static unsigned int mtk_drm_dp_read_reg_range(const char *str_p)
+{
+	unsigned int u4Data = 0;
+	unsigned int u4Offset = 0;
+	unsigned int u4Count = 0;
+	int ret = 0;
+
+	ret = sscanf(str_p, "0x%x/0x%x", &u4Offset, &u4Count);
+	if (ret < 1)
+		return 0;
+	while (u4Count >= 4) {
+		mtk_debug_dp_reg("rd_dp", u4Offset, u4Data);
+		udelay(2);
+		u4Offset = u4Offset + 4;
+		u4Count = u4Count - 4;
+	}
+
+	return 0;
+}
+
+static void read_reg(void){
+	const char* dptx_top = "0x2000/0x80";
+	const char* dptx_encoder = "0x3000/0x400";
+	const char* dptx_transfer = "0x3400/0x200";
+	const char* dptx_aux = "0x3600/0x200";
+
+	const char* phyd_ana_glb = "0x000/0x88";
+	const char* phyd_ana_lan = "0x100/0x174";
+	const char* phyd_dig_glb = "0x1000/0x100";
+	const char* phyd_dig_lan = "0x1100/0x16c";
+
+	DPTXMSG("dptx_top enable\n");
+	mtk_drm_dp_read_reg_range(dptx_top);
+	DPTXMSG("dptx_encoder enable\n");
+	mtk_drm_dp_read_reg_range(dptx_encoder);
+	DPTXMSG("dptx_transfer enable\n");
+	mtk_drm_dp_read_reg_range(dptx_transfer);
+	DPTXMSG("dptx_aux enable\n");
+	mtk_drm_dp_read_reg_range(dptx_aux);
+
+	DPTXMSG("phyd_ana_glb enable\n");
+	mtk_drm_dp_read_reg_range(phyd_ana_glb);
+	DPTXMSG("phyd_ana_lan enable\n");
+	mtk_drm_dp_read_reg_range(phyd_ana_lan);
+	DPTXMSG("phyd_dig_glb enable\n");
+	mtk_drm_dp_read_reg_range(phyd_dig_glb);
+	DPTXMSG("phyd_dig_lan enable\n");
+	mtk_drm_dp_read_reg_range(phyd_dig_lan);
+
+	DPTXMSG("read_reg end\n");
+
+}
 static void mtk_dp_bulk_16bit_write(struct mtk_dp *mtk_dp, u32 offset, u8 *buf,
 				    size_t length)
 {
@@ -1958,6 +2029,8 @@ static int mtk_dp_training(struct mtk_dp *mtk_dp)
 static void mtk_dp_video_enable(struct mtk_dp *mtk_dp, bool enable)
 {
 	/* the mute sequence is different between enable and disable */
+	pr_notice("[liankun]++++ %s \n",  __func__);
+
 	if (enable) {
 		mtk_dp_msa_bypass_enable(mtk_dp, false);
 		mtk_dp_pg_enable(mtk_dp, false);
@@ -1975,6 +2048,7 @@ static void mtk_dp_audio_sdp_setup(struct mtk_dp *mtk_dp,
 {
 	struct dp_sdp sdp;
 	struct hdmi_audio_infoframe frame;
+	pr_notice("[liankun]++++ %s \n",  __func__);
 
 	hdmi_audio_infoframe_init(&frame);
 	frame.coding_type = HDMI_AUDIO_CODING_TYPE_PCM;
@@ -2003,6 +2077,8 @@ static void mtk_dp_audio_sdp_setup(struct mtk_dp *mtk_dp,
 static void mtk_dp_audio_setup(struct mtk_dp *mtk_dp,
 			       struct mtk_dp_audio_cfg *cfg)
 {
+	pr_notice("[liankun]++++ %s \n",  __func__);
+
 	mtk_dp_audio_sdp_setup(mtk_dp, cfg);
 	mtk_dp_audio_channel_status_set(mtk_dp, cfg);
 
@@ -2012,6 +2088,8 @@ static void mtk_dp_audio_setup(struct mtk_dp *mtk_dp,
 
 static int mtk_dp_video_config(struct mtk_dp *mtk_dp)
 {
+	pr_notice("[liankun]++++ %s \n",  __func__);
+
 	mtk_dp_config_mn_mode(mtk_dp);
 	mtk_dp_set_msa(mtk_dp);
 	mtk_dp_set_color_depth(mtk_dp);
@@ -2020,6 +2098,8 @@ static int mtk_dp_video_config(struct mtk_dp *mtk_dp)
 
 static void mtk_dp_init_port(struct mtk_dp *mtk_dp)
 {
+	pr_notice("[liankun]++++ %s \n",  __func__);
+
 	mtk_dp_set_idle_pattern(mtk_dp, true);
 	mtk_dp_initialize_priv_data(mtk_dp);
 
@@ -2036,6 +2116,7 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 	struct mtk_dp *mtk_dp = dev;
 	unsigned long flags;
 	u32 status;
+	pr_notice("[liankun]++++ %s \n",  __func__);
 
 	if (mtk_dp->need_debounce && mtk_dp->train_info.cable_plugged_in)
 		msleep(100);
@@ -2076,6 +2157,7 @@ static irqreturn_t mtk_dp_hpd_event(int hpd, void *dev)
 
 	if (!irq_status)
 		return IRQ_HANDLED;
+	pr_notice("[liankun]++++ %s \n",  __func__);
 
 	spin_lock_irqsave(&mtk_dp->irq_thread_lock, flags);
 
@@ -2106,6 +2188,7 @@ static int mtk_dp_wait_hpd_asserted(struct drm_dp_aux *mtk_aux, unsigned long wa
 	struct mtk_dp *mtk_dp = container_of(mtk_aux, struct mtk_dp, aux);
 	u32 val;
 	int ret;
+	pr_notice("[liankun]++++ %s \n",  __func__);
 
 	ret = regmap_read_poll_timeout(mtk_dp->regs, MTK_DP_TRANS_P0_3414,
 				       val, !!(val & HPD_DB_DP_TRANS_P0_MASK),
@@ -2135,6 +2218,7 @@ static int mtk_dp_dt_parse(struct mtk_dp *mtk_dp,
 	void __iomem *base;
 	u32 linkrate;
 	int len;
+	pr_notice("[liankun]++++ %s \n",  __func__);
 
 	base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(base))
@@ -2184,6 +2268,7 @@ static enum drm_connector_status mtk_dp_bdg_detect(struct drm_bridge *bridge)
 	enum drm_connector_status ret = connector_status_disconnected;
 	bool enabled = mtk_dp->enabled;
 	u8 sink_count = 0;
+	pr_notice("[liankun]++++ %s \n",  __func__);
 
 	if (!mtk_dp->train_info.cable_plugged_in)
 		return ret;
@@ -2215,7 +2300,7 @@ static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
 	bool enabled = mtk_dp->enabled;
 	struct edid *new_edid = NULL;
 	struct mtk_dp_audio_cfg *audio_caps = &mtk_dp->info.audio_cur_cfg;
-
+	pr_notice("[liankun]++++ %s \n",  __func__);
 	if (!enabled) {
 		drm_atomic_bridge_chain_pre_enable(bridge, connector->state->state);
 		mtk_dp_aux_panel_poweron(mtk_dp, true);
@@ -2229,6 +2314,7 @@ static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
 	 */
 	if (mtk_dp_parse_capabilities(mtk_dp)) {
 		drm_err(mtk_dp->drm_dev, "Can't parse capabilities\n");
+		pr_notice("[liankun]++++ %s Can't parse capabilities\n",  __func__);
 		kfree(new_edid);
 		new_edid = NULL;
 	}
@@ -2258,6 +2344,9 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 	u8 request;
 	size_t accessed_bytes = 0;
 	int ret;
+
+	DPTXMSG("%s\n", __func__);
+	read_reg();
 
 	if (mtk_dp->bridge.type != DRM_MODE_CONNECTOR_eDP &&
 	    !mtk_dp->train_info.cable_plugged_in) {
@@ -2313,7 +2402,7 @@ err:
 static int mtk_dp_poweron(struct mtk_dp *mtk_dp)
 {
 	int ret;
-
+	pr_notice("[liankun]++++ %s \n",  __func__);
 	ret = phy_init(mtk_dp->phy);
 	if (ret) {
 		dev_err(mtk_dp->dev, "Failed to initialize phy: %d\n", ret);
@@ -2328,6 +2417,7 @@ static int mtk_dp_poweron(struct mtk_dp *mtk_dp)
 
 static void mtk_dp_poweroff(struct mtk_dp *mtk_dp)
 {
+	pr_notice("[liankun]++++ %s \n",  __func__);
 	mtk_dp_power_disable(mtk_dp);
 	phy_exit(mtk_dp->phy);
 }
@@ -2337,7 +2427,7 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	int ret;
-
+	pr_notice("[liankun]++++ %s \n",  __func__);
 	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
 		dev_err(mtk_dp->dev, "Driver does not provide a connector!");
 		return -EINVAL;
@@ -2385,7 +2475,7 @@ err_aux_register:
 static void mtk_dp_bridge_detach(struct drm_bridge *bridge)
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
-
+	pr_notice("[liankun]++++ %s \n",  __func__);
 	if (mtk_dp->bridge.type != DRM_MODE_CONNECTOR_eDP) {
 		mtk_dp_hwirq_enable(mtk_dp, false);
 		disable_irq(mtk_dp->irq);
@@ -2400,7 +2490,7 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	int ret;
-
+	pr_notice("[liankun]++++ %s \n",  __func__);
 	mtk_dp->conn = drm_atomic_get_new_connector_for_encoder(old_state->base.state,
 								bridge->encoder);
 	if (!mtk_dp->conn) {
@@ -2438,6 +2528,8 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 	mtk_dp->enabled = true;
 	mtk_dp_update_plugged_status(mtk_dp);
 
+	read_reg();
+
 	return;
 power_off_aux:
 	mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,
@@ -2449,7 +2541,7 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 					 struct drm_bridge_state *old_state)
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
-
+	pr_notice("[liankun]++++ %s \n",  __func__);
 	mtk_dp->enabled = false;
 	mtk_dp_update_plugged_status(mtk_dp);
 	mtk_dp_video_enable(mtk_dp, false);
@@ -2464,7 +2556,7 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 	mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,
 			   DP_PWR_STATE_BANDGAP_TPLL,
 			   DP_PWR_STATE_MASK);
-
+	pr_notice("[liankun]++++ %s \n",  __func__);
 	/* Ensure the sink is muted */
 	msleep(20);
 }
@@ -2483,6 +2575,21 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 			 drm_dp_bw_code_to_link_rate(mtk_dp->max_linkrate) *
 			 lane_count_min);
 
+	pr_notice("[liankun] %s,lanes[%d, %d], rate[%d, %d]\n",
+			__func__, drm_dp_max_lane_count(mtk_dp->rx_cap), mtk_dp->max_lanes,
+			drm_dp_max_link_rate(mtk_dp->rx_cap), drm_dp_bw_code_to_link_rate(mtk_dp->max_linkrate));
+
+	pr_notice("[liankun] %s,total[%d, %d], display[%d, %d], refresh:%d, intl:%d, clock:%d, vic:%d\n",
+		__func__, mode->htotal, mode->vtotal, mode->hdisplay, mode->vdisplay, drm_mode_vrefresh(mode),
+		!!(mode->flags & DRM_MODE_FLAG_INTERLACE), mode->clock * 1000,
+		drm_match_cea_mode(mode));
+
+	if (rate * 97 / 100 < (mode->clock * bpp / 8) ) {
+		pr_notice("[liankun] %s clock high\n", __func__);
+		return MODE_CLOCK_HIGH;
+	}
+
+	pr_notice("[liankun] %s mode ok\n", __func__);
 	if (rate * 97 / 100 < (mode->clock * bpp / 8) ) {
 		return MODE_CLOCK_HIGH;
 	}
@@ -2874,7 +2981,8 @@ static int mtk_dp_probe(struct platform_device *pdev)
 		if (ret)
 			return dev_err_probe(dev, ret, "Failed to add bridge\n");
 	}
-
+	g_mtk_dp = mtk_dp;
+	pr_notice("[liankun] %s dp probe ok\n", __func__);
 	pm_runtime_enable(dev);
 	pm_runtime_get_sync(dev);
 

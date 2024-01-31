@@ -2,7 +2,7 @@
 /*
  * libisp
  *
- * Copyright (C) 2022 Google LLC
+ * Copyright (C) Google LLC
  */
 
 #ifndef LIBISP_H_

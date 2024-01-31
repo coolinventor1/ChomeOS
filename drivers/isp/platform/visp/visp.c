@@ -2,7 +2,7 @@
 /*
  * ISP test device driver
  *
- * Copyright (C) 2022 Google LLC
+ * Copyright (C) Google LLC
  */
 
 #include <linux/isp/isp-buffer.h>
@@ -26,9 +26,9 @@
  * instances handling, etc.).
  */
 
-#define VISP_DEVICE_NAME		"visp"
+#define VISP_DEVICE_NAME	"visp"
 
-#define EVENT_TRIGGER_MS		1010
+#define EVENT_TRIGGER_MS	1010
 
 #define ROOT_ENTITY		0
 

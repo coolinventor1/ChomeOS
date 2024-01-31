@@ -2,7 +2,7 @@
 /*
  * visp objects
  *
- * Copyright (C) 2022 Google LLC
+ * Copyright (C) Google LLC
  */
 
 #ifndef __KISP_OBJECTS_H_

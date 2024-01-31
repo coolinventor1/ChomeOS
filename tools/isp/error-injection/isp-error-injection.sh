@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: LGPL-2.1
-# Copyright (C) 2022 Google LLC
+# Copyright (C) Google LLC
 
 BASE=/sys/kernel/debug/fail_function
 

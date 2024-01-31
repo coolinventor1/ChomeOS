@@ -65,14 +65,6 @@ extern unsigned int nodes_num;
 #define	MTK_IMGSYS_VIDEO_NODE_CTRLMETA_OUT	(nodes_num - 3)
 #define	MTK_IMGSYS_VIDEO_NODE_TUNING_OUT	(nodes_num - 4)
 
-enum mtk_imgsys_pixel_mode {
-	mtk_imgsys_pixel_mode_default = 0,
-	mtk_imgsys_pixel_mode_1,
-	mtk_imgsys_pixel_mode_2,
-	mtk_imgsys_pixel_mode_4,
-	mtk_imgsys_pixel_mode_num,
-};
-
 struct mtk_imgsys_dev_format {
 	u32 format;
 	u32 mdp_color;
@@ -361,21 +353,13 @@ struct mtk_imgsys_request {
 	struct completion done;
 	bool used;
 	int id;
-	//all devicebuf use the same fd and va
-	int buf_fd;
-	u64 buf_va_daddr;
-	bool buf_same;
-	//
 	struct mtk_imgsys_dev_buffer
 				**buf_map;
 	struct list_head list;
 	struct req_frame img_fparam;
 	struct work_struct fw_work;
-	/* It is used only in timeout handling flow */
-	struct work_struct mdpcb_work;
 	struct mtk_imgsys_hw_subframe *working_buf;
 	atomic_t buf_count;
-	atomic_t swfrm_cnt;
 	struct mtk_imgsys_time_state tstate;
 };
 
@@ -495,14 +479,6 @@ static inline struct mtk_imgsys_request*
 mtk_imgsys_hw_mdp_work_to_req(struct work_struct *mdp_work)
 {
 	struct scp_work *swork  = container_of(mdp_work, struct scp_work, work);
-
-	return swork->req;
-}
-
-static inline struct mtk_imgsys_request *
-mtk_imgsys_hw_mdpcb_work_to_req(struct work_struct *mdpcb_work)
-{
-	struct scp_work *swork  = container_of(mdpcb_work, struct scp_work, work);
 
 	return swork->req;
 }

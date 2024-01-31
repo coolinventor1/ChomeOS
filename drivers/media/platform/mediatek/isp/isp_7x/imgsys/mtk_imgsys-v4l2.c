@@ -1226,10 +1226,6 @@ static int mtk_imgsys_vb2_request_validate(struct media_request *req)
 	int buf_count = 0;
 	int i;
 
-	imgsys_req->buf_fd = 0;
-	imgsys_req->buf_va_daddr = 0;
-	imgsys_req->buf_same = false;
-
 	for (i = 0; i < imgsys_dev->imgsys_pipe[0].desc->total_queues; i++)
 		buf_map[i] = NULL;
 
@@ -1272,7 +1268,6 @@ static int mtk_imgsys_vb2_request_validate(struct media_request *req)
 	}
 
 	atomic_set(&imgsys_req->buf_count, buf_count);
-	atomic_set(&imgsys_req->swfrm_cnt, 0);
 	imgsys_req->id = mtk_imgsys_pipe_next_job_id(pipe);
 	imgsys_req->imgsys_pipe = pipe;
 	imgsys_req->tstate.time_sendtask = 0;

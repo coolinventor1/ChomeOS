@@ -11,18 +11,6 @@
 #include <linux/videodev2.h>
 /**/
 
-enum imgsysrotation {
-	imgsysrotation_0      = 0, //
-	imgsysrotation_90,         //90 CW
-	imgsysrotation_180,
-	imgsysrotation_270
-};
-
-enum imgsysflip {
-	imgsysflip_off     = 0, //
-	imgsysflip_on      = 1, //
-};
-
 enum img_resize_ratio {
 	img_resize_anyratio,
 	img_resize_down4,

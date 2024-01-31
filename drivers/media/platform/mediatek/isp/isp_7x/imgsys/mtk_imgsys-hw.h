@@ -11,16 +11,10 @@
 #define _MTK_DIP_HW_H_
 
 #include <linux/clk.h>
-#include "mtk-img-ipi.h"
-#include "mtkdip.h"
 
 #define MTK_MDP_SUPPORT			(1)
 
 #define DIP_COMPOSING_MAX_NUM		30
-
-#define MTK_DIP_CLK_NUM			2
-
-#define SUPPORT_SINGLE_DEVICE_MODE
 
 
 #define DIP_SUB_FRM_SZ		0 //(68*1024) /*  tdri:64k + tpipe_cfg:4k  */
@@ -131,22 +125,6 @@ enum DIP_MDP_COLOR {
 
 #define FRAME_STATE_INIT		0
 #define FRAME_STATE_HW_TIMEOUT		1
-
-enum STREAM_TYPE_ENUM {
-	STREAM_UNKNOWN,
-	STREAM_BITBLT,
-	STREAM_GPU_BITBLT,
-	STREAM_DUAL_BITBLT,
-	STREAM_2ND_BITBLT,
-	STREAM_ISP_IC,
-	STREAM_ISP_VR,
-	STREAM_ISP_ZSD,
-	STREAM_ISP_IP,
-	STREAM_ISP_VSS,
-	STREAM_ISP_ZSD_SLOW,
-	STREAM_WPE,
-	STREAM_WPE2,
-};
 
 struct mtk_imgsys_hw_working_buf {
 	dma_addr_t scp_daddr;

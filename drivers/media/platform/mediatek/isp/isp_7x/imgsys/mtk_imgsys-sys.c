@@ -235,13 +235,9 @@ mtk_imgsys_hw_working_buf_alloc(struct mtk_imgsys_dev *imgsys_dev)
 static void mtk_imgsys_early_notify(struct mtk_imgsys_request *req,
 						struct imgsys_event_status *ev)
 {
-	struct mtk_imgsys_dev *imgsys_dev = req->imgsys_pipe->imgsys_dev;
 	struct mtk_imgsys_pipe *pipe = req->imgsys_pipe;
-	struct req_frameparam *iparam = &req->img_fparam.frameparam;
 	struct v4l2_event event;
 	struct imgsys_event_status *status = (void *)event.u.data;
-	u32 index = iparam->index;
-	u32 frame_no = iparam->frame_no;
 
 	memset(&event, 0, sizeof(event));
 
@@ -253,10 +249,6 @@ static void mtk_imgsys_early_notify(struct mtk_imgsys_request *req,
 	status->frame_number = ev->frame_number;
 	v4l2_event_queue(pipe->subdev.devnode, &event);
 
-	dev_dbg(imgsys_dev->dev,
-		"%s:%s: job id(%d), frame_no(%d), early_no(%d:%d), finished\n",
-		__func__, pipe->desc->name, index, frame_no, ev->req_fd,
-							ev->frame_number);
 	IMGSYS_SYSTRACE_END();
 
 }
@@ -845,7 +837,6 @@ static void imgsys_runner_func(struct work_struct *work)
 	int ret;
 
 	req->tstate.time_runnerStart = ktime_get_boottime_ns()/1000;
-	atomic_read(&req->swfrm_cnt);
 	/* get corresponding setting, adopt is_sent to judge different frames
 	 * in same package/mtk_dip_request
 	 */
@@ -893,7 +884,6 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 	struct img_sw_buffer *swbuf_data = NULL;
 	struct swfrm_info_t *swfrm_info = NULL;
 	struct gce_work *gwork;
-	int swfrm_cnt;
 	u64 time_local_reddonescpStart = 0;
 	int i = 0;
 	void *gce_virt = NULL;
@@ -958,14 +948,6 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 
 	if (!swfrm_info->user_info[0].subfrm_idx)
 		req->tstate.time_reddonescpStart = time_local_reddonescpStart;
-
-	swfrm_cnt = atomic_inc_return(&req->swfrm_cnt);
-	if (swfrm_cnt == 1)
-		dev_dbg(imgsys_dev->dev,
-		"%d:%d:%s: request num(%d)/frame no(%d), request fd(%d) kva(0x%lx) tfnum(%d) sidx(%d)\n",
-		current->pid, current->tgid, __func__, swfrm_info->request_no,
-		swfrm_info->frame_no, swfrm_info->request_fd, (unsigned long)swfrm_info,
-		swfrm_info->total_frmnum, swfrm_info->user_info[0].subfrm_idx);
 
 	/* TODO: log only safe to remove */
 	if (!req->working_buf) {

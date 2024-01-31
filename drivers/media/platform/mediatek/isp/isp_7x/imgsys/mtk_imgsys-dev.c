@@ -26,6 +26,7 @@ struct fd_kva_list_t fd_kva_info_list = {
 };
 
 unsigned int nodes_num;
+phys_addr_t tmp_phy;
 
 int mtk_imgsys_pipe_init(struct mtk_imgsys_dev *imgsys_dev,
 				struct mtk_imgsys_pipe *pipe,
@@ -871,12 +872,15 @@ static void mtk_imgsys_desc_fill_dmabuf(struct mtk_imgsys_pipe *pipe,
 	}
 }
 
-static void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf)
+static void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf, struct mtk_imgsys_pipe *imgsys_pipe)
 {
 	struct list_head *ptr = NULL;
 	bool find = false;
 	struct buf_va_info_t *buf_va_info;
 	struct dma_buf *dbuf;
+	struct dma_buf_attachment *attach;
+	struct sg_table *sgt;
+	dma_addr_t dma_addr;
 	int ret;
 
 	mutex_lock(&(fd_kva_info_list.mymutex));
@@ -928,6 +932,38 @@ static void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf)
 		buf_va_info->buf_fd = dev_buf->vbb.vb2_buf.planes[0].m.fd;
 		buf_va_info->kva = dev_buf->va_daddr[0];
 		buf_va_info->dma_buf_putkva = (void *)dev_buf->dma_buf_putkva;
+
+		attach = dma_buf_attach(buf_va_info->dma_buf_putkva, imgsys_pipe->imgsys_dev->dev);
+		if (IS_ERR(attach)) {
+			dma_buf_vunmap(dbuf, (void *)dev_buf->va_daddr[0]);
+			dma_buf_end_cpu_access(dbuf, DMA_BIDIRECTIONAL);
+			dma_buf_put(dbuf);
+			vfree(buf_va_info);
+			pr_info("dma_buf_attach fail fd:%d\n", buf_va_info->buf_fd);
+			return;
+		}
+		
+		sgt = dma_buf_map_attachment(attach, DMA_BIDIRECTIONAL);
+		if (IS_ERR(sgt)) {
+			dma_buf_vunmap(dbuf, (void *)dev_buf->va_daddr[0]);
+			dma_buf_end_cpu_access(dbuf, DMA_BIDIRECTIONAL);
+			dma_buf_detach(dbuf, attach);
+			dma_buf_put(dbuf);
+			pr_info("%s:dma_buf_map_attachment sgt err: fd %d\n",
+				__func__, buf_va_info->buf_fd);
+			vfree(buf_va_info);
+
+			return;
+		}
+		dma_addr = sg_dma_address(sgt->sgl);
+#if defined(IMGSYS_SCP_SUPPORT)
+		//fd_info->fds_phys_addr[i] =
+			//iommu_iova_to_phys(iommu_get_domain_for_dev(imgsys_pipe->imgsys_dev->dev), dma_addr);
+		tmp_phy = iommu_iova_to_phys(iommu_get_domain_for_dev(imgsys_pipe->imgsys_dev->dev), dma_addr);
+#endif
+		buf_va_info->attach = attach;
+		buf_va_info->sgt = sgt;
+		buf_va_info->dma_addr = dma_addr;
 
 		mutex_lock(&(fd_kva_info_list.mymutex));
 		list_add_tail(vlist_link(buf_va_info, struct buf_va_info_t),
@@ -996,7 +1032,7 @@ static void mtk_imgsys_desc_fill_ipi_param(struct mtk_imgsys_pipe *pipe,
 			"%s : fd(%d)\n",
 				__func__, dev_buf->vbb.vb2_buf.planes[0].m.fd);
 
-			mtk_imgsys_kva_cache(dev_buf);
+			mtk_imgsys_kva_cache(dev_buf, pipe);
 		} else
 			dev_buf->va_daddr[0] = req->buf_va_daddr +
 			dev_buf->dataofst;
@@ -1674,7 +1710,8 @@ void mtk_imgsys_singledevice_ipi_params_config(struct mtk_imgsys_request *req)
 		return;
 
 	if (buf_in->vbb.vb2_buf.memory == VB2_MEMORY_DMABUF)
-		mtk_imgsys_kva_cache(buf_in);
+		mtk_imgsys_kva_cache(buf_in, pipe);
+	req->tmp_phy = tmp_phy;
 	/* TODO:  MMAP imgbuffer path vaddr = 0 */
 
 	dev_dbg(dev,

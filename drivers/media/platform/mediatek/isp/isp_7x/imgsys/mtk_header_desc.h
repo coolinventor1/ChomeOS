@@ -170,13 +170,13 @@ struct singlenode_desc_norm {
 	/* Mediatek warp map 32-bit, 2 plane */
 #define V4L2_PIX_FMT_YUV422      v4l2_fourcc('Y', 'U', '1', '6')
 	/* YUV-8bit packed 4:2:2 3plane */
-#define V4L2_PIX_FMT_YUYV_Y210P    v4l2_fourcc('Y', 'U', '1', 'A')
+#define V4L2_PIX_FMT_YUYV_Y210P    v4l2_fourcc('Y', 'U', '1', 'A') // V4L2_PIX_FMT_MTISP_YUYV10P v4l2_fourcc('Y', 'U', 'A', 'P')
 	/* YUV-10bit packed 4:2:2 1plane, YUYV  */
-#define V4L2_PIX_FMT_YVYU_Y210P    v4l2_fourcc('Y', 'V', '1', 'A')
+#define V4L2_PIX_FMT_YVYU_Y210P    v4l2_fourcc('Y', 'V', '1', 'A') // V4L2_PIX_FMT_MTISP_YVYU10P v4l2_fourcc('Y', 'V', 'A', 'P')
 	/* YUV-10bit packed 4:2:2 1plane, YVYU  */
-#define V4L2_PIX_FMT_UYVY_Y210P    v4l2_fourcc('U', 'Y', '1', 'A')
+#define V4L2_PIX_FMT_UYVY_Y210P    v4l2_fourcc('U', 'Y', '1', 'A') // V4L2_PIX_FMT_MTISP_UYVY10P v4l2_fourcc('U', 'Y', 'A', 'P')
 	/* YUV-10bit packed 4:2:2 1plane, UYVY  */
-#define V4L2_PIX_FMT_VYUY_Y210P    v4l2_fourcc('V', 'Y', '1', 'A')
+#define V4L2_PIX_FMT_VYUY_Y210P    v4l2_fourcc('V', 'Y', '1', 'A') // V4L2_PIX_FMT_MTISP_VYUY10P v4l2_fourcc('V', 'Y', 'A', 'P')
 	/* YUV-10bit packed 4:2:2 1plane, VYUY  */
 #define V4L2_PIX_FMT_YUV_2P210P    v4l2_fourcc('U', '2', '2', 'A')
 	/* YUV-10bit packed 4:2:2 2plane, (Y)(UV)  */
@@ -190,33 +190,33 @@ struct singlenode_desc_norm {
 	/* YUV-10bit packed 4:2:0 2plane, (Y)(VU)  */
 #define V4L2_PIX_FMT_YUV_3P010P    v4l2_fourcc('Y', '0', '3', 'A')
 	/* YUV-10bit packed 4:2:0 3plane */
-#define V4L2_PIX_FMT_YUYV_Y210    v4l2_fourcc('Y', 'U', '1', 'a')
+#define V4L2_PIX_FMT_YUYV_Y210    v4l2_fourcc('Y', 'U', '1', 'a') // V4L2_PIX_FMT_YUYV10  v4l2_fourcc('Y', 'U', 'Y', 'A')
 	/* YUV-10bit unpacked 4:2:2 1plane, YUYV  */
-#define V4L2_PIX_FMT_YVYU_Y210    v4l2_fourcc('Y', 'V', '1', 'a')
+#define V4L2_PIX_FMT_YVYU_Y210    v4l2_fourcc('Y', 'V', '1', 'a') // V4L2_PIX_FMT_YVYU10  v4l2_fourcc('Y', 'V', 'Y', 'A')
 	/* YUV-10bit unpacked 4:2:2 1plane, YVYU  */
-#define V4L2_PIX_FMT_UYVY_Y210    v4l2_fourcc('U', 'Y', '1', 'a')
+#define V4L2_PIX_FMT_UYVY_Y210    v4l2_fourcc('U', 'Y', '1', 'a') // V4L2_PIX_FMT_UYVY10  v4l2_fourcc('U', 'Y', 'V', 'A')
 	/* YUV-10bit unpacked 4:2:2 1plane, UYVY  */
-#define V4L2_PIX_FMT_VYUY_Y210    v4l2_fourcc('V', 'Y', '1', 'a')
+#define V4L2_PIX_FMT_VYUY_Y210    v4l2_fourcc('V', 'Y', '1', 'a') // V4L2_PIX_FMT_VYUY10  v4l2_fourcc('V', 'Y', 'U', 'A')
 	/* YUV-10bit unpacked 4:2:2 1plane, VYUY  */
-#define V4L2_PIX_FMT_YUV_2P210    v4l2_fourcc('U', '2', '2', 'a')
+#define V4L2_PIX_FMT_YUV_2P210    v4l2_fourcc('U', '2', '2', 'a') // V4L2_PIX_FMT_NV16_10 v4l2_fourcc('1', '6', 'A', 'U')
 	/* YUV-10bit unpacked 4:2:2 2plane, (Y)(UV)  */
-#define V4L2_PIX_FMT_YVU_2P210    v4l2_fourcc('V', '2', '2', 'a')
+#define V4L2_PIX_FMT_YVU_2P210    v4l2_fourcc('V', '2', '2', 'a') // V4L2_PIX_FMT_NV61_10 v4l2_fourcc('6', '1', 'A', 'U')
 	/* YUV-10bit unpacked 4:2:2 2plane, (Y)(VU)  */
 #define V4L2_PIX_FMT_YUV_3P210    v4l2_fourcc('Y', '2', '3', 'a')
 	/* YUV-10bit unpacked 4:2:2 3plane */
-#define V4L2_PIX_FMT_YUV_2P010    v4l2_fourcc('U', '0', '2', 'a')
+#define V4L2_PIX_FMT_YUV_2P010    v4l2_fourcc('U', '0', '2', 'a') // V4L2_PIX_FMT_NV12_10 v4l2_fourcc('1', '2', 'A', 'U')
 	/* YUV-10bit unpacked 4:2:0 2plane, (Y)(UV)  */
-#define V4L2_PIX_FMT_YVU_2P010    v4l2_fourcc('V', '0', '2', 'a')
+#define V4L2_PIX_FMT_YVU_2P010    v4l2_fourcc('V', '0', '2', 'a') // V4L2_PIX_FMT_NV21_10 v4l2_fourcc('2', '1', 'A', 'U')
 	/* YUV-10bit unpacked 4:2:0 2plane, (Y)(VU)  */
 #define V4L2_PIX_FMT_YUV_3P010    v4l2_fourcc('Y', '0', '3', 'a')
 	/* YUV-10bit unpacked 4:2:0 3plane */
-#define V4L2_PIX_FMT_YUV_2P012P    v4l2_fourcc('U', '0', '2', 'C')
+#define V4L2_PIX_FMT_YUV_2P012P    v4l2_fourcc('U', '0', '2', 'C') // V4L2_PIX_FMT_MTISP_NV12_12P v4l2_fourcc('1', '2', 'C', 'P')
 	/* YUV-12bit packed 4:2:0 2plane, (Y)(UV)  */
-#define V4L2_PIX_FMT_YVU_2P012P    v4l2_fourcc('V', '0', '2', 'C')
+#define V4L2_PIX_FMT_YVU_2P012P    v4l2_fourcc('V', '0', '2', 'C') // V4L2_PIX_FMT_MTISP_NV21_12P v4l2_fourcc('2', '1', 'C', 'P')
 	/* YUV-12bit packed 4:2:0 2plane, (Y)(VU)  */
-#define V4L2_PIX_FMT_YUV_2P012    v4l2_fourcc('U', '0', '2', 'c')
+#define V4L2_PIX_FMT_YUV_2P012    v4l2_fourcc('U', '0', '2', 'c') // V4L2_PIX_FMT_NV12_12 v4l2_fourcc('1', '2', 'C', 'U')
 	/* YUV-12bit unpacked 4:2:0 2plane, (Y)(UV)  */
-#define V4L2_PIX_FMT_YVU_2P012    v4l2_fourcc('V', '0', '2', 'c')
+#define V4L2_PIX_FMT_YVU_2P012    v4l2_fourcc('V', '0', '2', 'c') // V4L2_PIX_FMT_NV21_12 v4l2_fourcc('2', '1', 'C', 'U')
 	/* YUV-12bit unpacked 4:2:0 2plane, (Y)(VU)  */
 #define V4L2_PIX_FMT_MTISP_RGB3PP8  v4l2_fourcc('M', 'r', '3', '8')
 	/* RGB-8bit-3P-Packed, (R)(G)(B) */
@@ -262,192 +262,119 @@ struct singlenode_desc_norm {
 	/* Y-16bit */
 #define V4L2_PIX_FMT_MTISP_Y8   v4l2_fourcc('M', 'T', '0', '8')
 	/* Y-8bit */
-#define V4L2_PIX_FMT_MTISP_SBGGRU10  v4l2_fourcc('M', 'b', 'B', 'A')
+#define V4L2_PIX_FMT_MTISP_SBGGRU10  v4l2_fourcc('M', 'b', 'B', 'A') // V4L2_PIX_FMT_SBGGR10 v4l2_fourcc('B', 'G', '1', '0')
 	/* Bayer-10bit-Unpacked, (B)(G)(G)(R) */
-#define V4L2_PIX_FMT_MTISP_SGBRGU10  v4l2_fourcc('M', 'b', 'G', 'A')
+#define V4L2_PIX_FMT_MTISP_SGBRGU10  v4l2_fourcc('M', 'b', 'G', 'A') // V4L2_PIX_FMT_SGBRG10 v4l2_fourcc('G', 'B', '1', '0')
 	/* Bayer-10bit-Unpacked, (G)(B)(R)(G) */
-#define V4L2_PIX_FMT_MTISP_SGRBGU10  v4l2_fourcc('M', 'b', 'g', 'A')
+#define V4L2_PIX_FMT_MTISP_SGRBGU10  v4l2_fourcc('M', 'b', 'g', 'A') // V4L2_PIX_FMT_SGRBG10 v4l2_fourcc('B', 'A', '1', '0')
 	/* Bayer-10bit-Unpacked, (G)(R)(B)(G) */
-#define V4L2_PIX_FMT_MTISP_SRGGBU10  v4l2_fourcc('M', 'b', 'R', 'A')
+#define V4L2_PIX_FMT_MTISP_SRGGBU10  v4l2_fourcc('M', 'b', 'R', 'A') // V4L2_PIX_FMT_SRGGB10 v4l2_fourcc('R', 'G', '1', '0')
 	/* Bayer-10bit-Unpacked, (R)(G)(G)(B) */
-#define V4L2_PIX_FMT_MTISP_SBGGRU12  v4l2_fourcc('M', 'b', 'B', 'C')
+#define V4L2_PIX_FMT_MTISP_SBGGRU12  v4l2_fourcc('M', 'b', 'B', 'C') // V4L2_PIX_FMT_SBGGR12 v4l2_fourcc('B', 'G', '1', '2')
 	/* Bayer-12bit-Unpacked, (B)(G)(G)(R) */
-#define V4L2_PIX_FMT_MTISP_SGBRGU12  v4l2_fourcc('M', 'b', 'G', 'C')
+#define V4L2_PIX_FMT_MTISP_SGBRGU12  v4l2_fourcc('M', 'b', 'G', 'C') // V4L2_PIX_FMT_SGBRG12 v4l2_fourcc('G', 'B', '1', '2')
 	/* Bayer-12bit-Unpacked, (G)(B)(R)(G) */
-#define V4L2_PIX_FMT_MTISP_SGRBGU12  v4l2_fourcc('M', 'b', 'g', 'C')
+#define V4L2_PIX_FMT_MTISP_SGRBGU12  v4l2_fourcc('M', 'b', 'g', 'C') // V4L2_PIX_FMT_SGRBG12 v4l2_fourcc('B', 'A', '1', '2')
 	/* Bayer-12bit-Unpacked, (G)(R)(B)(G) */
-#define V4L2_PIX_FMT_MTISP_SRGGBU12  v4l2_fourcc('M', 'b', 'R', 'C')
+#define V4L2_PIX_FMT_MTISP_SRGGBU12  v4l2_fourcc('M', 'b', 'R', 'C') // V4L2_PIX_FMT_SRGGB12 v4l2_fourcc('R', 'G', '1', '2')
 	/* Bayer-12bit-Unpacked, (R)(G)(G)(B) */
 
-/* Vendor specific - Mediatek ISP bayer formats: from videodev2.h */
-#define V4L2_PIX_FMT_MTISP_SBGGR10  v4l2_fourcc('M', 'B', 'B', 'A')
-/*  Packed 10-bit  */
-#define V4L2_PIX_FMT_MTISP_SGBRG10  v4l2_fourcc('M', 'B', 'G', 'A')
-/*  Packed 10-bit  */
-#define V4L2_PIX_FMT_MTISP_SGRBG10  v4l2_fourcc('M', 'B', 'g', 'A')
-/*  Packed 10-bit  */
-#define V4L2_PIX_FMT_MTISP_SRGGB10  v4l2_fourcc('M', 'B', 'R', 'A')
-/*  Packed 10-bit  */
-#define V4L2_PIX_FMT_MTISP_SBGGR12  v4l2_fourcc('M', 'B', 'B', 'C')
-/*  Packed 12-bit  */
-#define V4L2_PIX_FMT_MTISP_SGBRG12  v4l2_fourcc('M', 'B', 'G', 'C')
-/*  Packed 12-bit  */
-#define V4L2_PIX_FMT_MTISP_SGRBG12  v4l2_fourcc('M', 'B', 'g', 'C')
-/*  Packed 12-bit  */
-#define V4L2_PIX_FMT_MTISP_SRGGB12  v4l2_fourcc('M', 'B', 'R', 'C')
-/*  Packed 12-bit  */
-#define V4L2_PIX_FMT_MTISP_SBGGR14  v4l2_fourcc('M', 'B', 'B', 'E')
-/*  Packed 14-bit  */
-#define V4L2_PIX_FMT_MTISP_SGBRG14  v4l2_fourcc('M', 'B', 'G', 'E')
-/*  Packed 14-bit  */
-#define V4L2_PIX_FMT_MTISP_SGRBG14  v4l2_fourcc('M', 'B', 'g', 'E')
-/*  Packed 14-bit  */
-#define V4L2_PIX_FMT_MTISP_SRGGB14  v4l2_fourcc('M', 'B', 'R', 'E')
-/*  Packed 14-bit  */
-#define V4L2_PIX_FMT_MTISP_SBGGR8F   v4l2_fourcc('M', 'F', 'B', '8')
-/*  Full-G  8-bit  */
-#define V4L2_PIX_FMT_MTISP_SGBRG8F   v4l2_fourcc('M', 'F', 'G', '8')
-/*  Full-G  8-bit  */
-#define V4L2_PIX_FMT_MTISP_SGRBG8F   v4l2_fourcc('M', 'F', 'g', '8')
-/*  Full-G  8-bit  */
-#define V4L2_PIX_FMT_MTISP_SRGGB8F   v4l2_fourcc('M', 'F', 'R', '8')
-/*  Full-G  8-bit  */
-#define V4L2_PIX_FMT_MTISP_SBGGR10F  v4l2_fourcc('M', 'F', 'B', 'A')
-/*  Full-G 10-bit  */
-#define V4L2_PIX_FMT_MTISP_SGBRG10F  v4l2_fourcc('M', 'F', 'G', 'A')
-/*  Full-G 10-bit  */
-#define V4L2_PIX_FMT_MTISP_SGRBG10F  v4l2_fourcc('M', 'F', 'g', 'A')
-/*  Full-G 10-bit  */
-#define V4L2_PIX_FMT_MTISP_SRGGB10F  v4l2_fourcc('M', 'F', 'R', 'A')
-/*  Full-G 10-bit  */
-#define V4L2_PIX_FMT_MTISP_SBGGR12F  v4l2_fourcc('M', 'F', 'B', 'C')
-/*  Full-G 12-bit  */
-#define V4L2_PIX_FMT_MTISP_SGBRG12F  v4l2_fourcc('M', 'F', 'G', 'C')
-/*  Full-G 12-bit  */
-#define V4L2_PIX_FMT_MTISP_SGRBG12F  v4l2_fourcc('M', 'F', 'g', 'C')
-/*  Full-G 12-bit  */
-#define V4L2_PIX_FMT_MTISP_SRGGB12F  v4l2_fourcc('M', 'F', 'R', 'C')
-/*  Full-G 12-bit  */
-#define V4L2_PIX_FMT_MTISP_SBGGR14F  v4l2_fourcc('M', 'F', 'B', 'E')
-/*  Full-G 14-bit  */
-#define V4L2_PIX_FMT_MTISP_SGBRG14F  v4l2_fourcc('M', 'F', 'G', 'E')
-/*  Full-G 14-bit  */
-#define V4L2_PIX_FMT_MTISP_SGRBG14F  v4l2_fourcc('M', 'F', 'g', 'E')
-/*  Full-G 14-bit  */
-#define V4L2_PIX_FMT_MTISP_SRGGB14F  v4l2_fourcc('M', 'F', 'R', 'E')
-/*  Full-G 14-bit  */
 /* Vendor specific - Mediatek Luminance+Chrominance formats */
-#define V4L2_PIX_FMT_MTISP_YUYV10P v4l2_fourcc('Y', 'U', 'A', 'P')
-/* 16  YUV 4:2:2 10-bit packed */
-#define V4L2_PIX_FMT_MTISP_YVYU10P v4l2_fourcc('Y', 'V', 'A', 'P')
-/* 16  YUV 4:2:2 10-bit packed */
-#define V4L2_PIX_FMT_MTISP_UYVY10P v4l2_fourcc('U', 'Y', 'A', 'P')
-/* 16  YUV 4:2:2 10-bit packed */
-#define V4L2_PIX_FMT_MTISP_VYUY10P v4l2_fourcc('V', 'Y', 'A', 'P')
-/* 16  YUV 4:2:2 10-bit packed */
-#define V4L2_PIX_FMT_MTISP_NV12_10P v4l2_fourcc('1', '2', 'A', 'P')
-/* 12  Y/CbCr 4:2:0 10 bits packed */
-#define V4L2_PIX_FMT_MTISP_NV21_10P v4l2_fourcc('2', '1', 'A', 'P')
-/* 12  Y/CrCb 4:2:0 10 bits packed */
-#define V4L2_PIX_FMT_MTISP_NV16_10P v4l2_fourcc('1', '6', 'A', 'P')
-/* 16  Y/CbCr 4:2:2 10 bits packed */
-#define V4L2_PIX_FMT_MTISP_NV61_10P v4l2_fourcc('6', '1', 'A', 'P')
-/* 16  Y/CrCb 4:2:2 10 bits packed */
-#define V4L2_PIX_FMT_MTISP_SBGGRU14  v4l2_fourcc('M', 'b', 'B', 'E')
+#define V4L2_PIX_FMT_MTISP_SBGGRU14  v4l2_fourcc('M', 'b', 'B', 'E') // V4L2_PIX_FMT_SBGGR14 v4l2_fourcc('B', 'G', '1', '4')
 	/* Bayer-14bit-Unpacked, (B)(G)(G)(R) */
-#define V4L2_PIX_FMT_MTISP_SGBRGU14  v4l2_fourcc('M', 'b', 'G', 'E')
+#define V4L2_PIX_FMT_MTISP_SGBRGU14  v4l2_fourcc('M', 'b', 'G', 'E') // V4L2_PIX_FMT_SGBRG14 v4l2_fourcc('G', 'B', '1', '4')
 	/* Bayer-14bit-Unpacked, (G)(B)(R)(G) */
-#define V4L2_PIX_FMT_MTISP_SGRBGU14  v4l2_fourcc('M', 'b', 'g', 'E')
+#define V4L2_PIX_FMT_MTISP_SGRBGU14  v4l2_fourcc('M', 'b', 'g', 'E') // V4L2_PIX_FMT_SGRBG14 v4l2_fourcc('G', 'R', '1', '4')
 	/* Bayer-14bit-Unpacked, (G)(R)(B)(G) */
-#define V4L2_PIX_FMT_MTISP_SRGGBU14  v4l2_fourcc('M', 'b', 'R', 'E')
+#define V4L2_PIX_FMT_MTISP_SRGGBU14  v4l2_fourcc('M', 'b', 'R', 'E') // V4L2_PIX_FMT_SRGGB14 v4l2_fourcc('R', 'G', '1', '4')
 	/* Bayer-14bit-Unpacked, (R)(G)(G)(B) */
-#define V4L2_PIX_FMT_MTISP_SBGGRU15  v4l2_fourcc('M', 'b', 'B', 'F')
+#define V4L2_PIX_FMT_MTISP_SBGGRU15  v4l2_fourcc('M', 'b', 'B', 'F') // add
 	/* Bayer-15bit-Unpacked, (B)(G)(G)(R) */
-#define V4L2_PIX_FMT_MTISP_SGBRGU15  v4l2_fourcc('M', 'b', 'G', 'F')
+#define V4L2_PIX_FMT_MTISP_SGBRGU15  v4l2_fourcc('M', 'b', 'G', 'F') // add
 	/* Bayer-15bit-Unpacked, (G)(B)(R)(G) */
-#define V4L2_PIX_FMT_MTISP_SGRBGU15  v4l2_fourcc('M', 'b', 'g', 'F')
+#define V4L2_PIX_FMT_MTISP_SGRBGU15  v4l2_fourcc('M', 'b', 'g', 'F') // add
 	/* Bayer-15bit-Unpacked, (G)(R)(B)(G) */
-#define V4L2_PIX_FMT_MTISP_SRGGBU15  v4l2_fourcc('M', 'b', 'R', 'F')
+#define V4L2_PIX_FMT_MTISP_SRGGBU15  v4l2_fourcc('M', 'b', 'R', 'F') // add
 	/* Bayer-15bit-Unpacked, (R)(G)(G)(B) */
-#define V4L2_PIX_FMT_MTISP_SBGGR16  v4l2_fourcc('M', 'B', 'B', 'G')
+#define V4L2_PIX_FMT_MTISP_SBGGR16  v4l2_fourcc('M', 'B', 'B', 'G') // V4L2_PIX_FMT_SBGGR16 v4l2_fourcc('B', 'Y', 'R', '2')
 	/* Bayer-16bit-Packed, (B)(G)(G)(R) */
-#define V4L2_PIX_FMT_MTISP_SGBRG16  v4l2_fourcc('M', 'B', 'G', 'G')
+#define V4L2_PIX_FMT_MTISP_SGBRG16  v4l2_fourcc('M', 'B', 'G', 'G') // V4L2_PIX_FMT_SGBRG16 v4l2_fourcc('G', 'B', '1', '6')
 	/* Bayer-16bit-Packed, (G)(B)(R)(G) */
-#define V4L2_PIX_FMT_MTISP_SGRBG16  v4l2_fourcc('M', 'B', 'g', 'G')
+#define V4L2_PIX_FMT_MTISP_SGRBG16  v4l2_fourcc('M', 'B', 'g', 'G') // V4L2_PIX_FMT_SGRBG16 v4l2_fourcc('G', 'R', '1', '6')
 	/* Bayer-16bit-Packed, (G)(R)(B)(G) */
-#define V4L2_PIX_FMT_MTISP_SRGGB16  v4l2_fourcc('M', 'B', 'R', 'G')
+#define V4L2_PIX_FMT_MTISP_SRGGB16  v4l2_fourcc('M', 'B', 'R', 'G') // V4L2_PIX_FMT_SRGGB16 v4l2_fourcc('R', 'G', '1', '6')
 	/* Bayer-16bit-Packed, (R)(G)(G)(B) */
-#define V4L2_PIX_FMT_MTISP_SBGGR22  v4l2_fourcc('M', 'B', 'B', 'M')
+#define V4L2_PIX_FMT_MTISP_SBGGR22  v4l2_fourcc('M', 'B', 'B', 'M') // add
 	/* Bayer-22bit-Packed, (B)(G)(G)(R) */
-#define V4L2_PIX_FMT_MTISP_SGBRG22  v4l2_fourcc('M', 'B', 'G', 'M')
+#define V4L2_PIX_FMT_MTISP_SGBRG22  v4l2_fourcc('M', 'B', 'G', 'M') // add
 	/* Bayer-22bit-Packed, (G)(B)(R)(G) */
-#define V4L2_PIX_FMT_MTISP_SGRBG22  v4l2_fourcc('M', 'B', 'g', 'M')
+#define V4L2_PIX_FMT_MTISP_SGRBG22  v4l2_fourcc('M', 'B', 'g', 'M') // add
 	/* Bayer-22bit-Packed, (G)(R)(B)(G) */
-#define V4L2_PIX_FMT_MTISP_SRGGB22  v4l2_fourcc('M', 'B', 'R', 'M')
+#define V4L2_PIX_FMT_MTISP_SRGGB22  v4l2_fourcc('M', 'B', 'R', 'M') // add
 	/* Bayer-22bit-Packed, (R)(G)(G)(B) */
-#define V4L2_PIX_FMT_UFBC_NV12    v4l2_fourcc('U', 'F', '2', '8')
+#define V4L2_PIX_FMT_UFBC_NV12    v4l2_fourcc('U', 'F', '2', '8') // V4L2_PIX_FMT_MTISP_NV12_UFBC v4l2_fourcc('1', '2', '8', 'F')
 	/* YUV-8bit UFBC packed 4:2:0 2plane, (Y)(UV)  */
-#define V4L2_PIX_FMT_UFBC_NV21    v4l2_fourcc('V', 'F', '2', '8')
+#define V4L2_PIX_FMT_UFBC_NV21    v4l2_fourcc('V', 'F', '2', '8') // V4L2_PIX_FMT_MTISP_NV21_UFBC v4l2_fourcc('2', '1', '8', 'F')
 	/* YUV-8bit UFBC packed 4:2:0 2plane, (Y)(VU)  */
-#define V4L2_PIX_FMT_UFBC_YUV_2P010P    v4l2_fourcc('U', 'F', '2', 'A')
+#define V4L2_PIX_FMT_UFBC_YUV_2P010P    v4l2_fourcc('U', 'F', '2', 'A') // V4L2_PIX_FMT_MTISP_NV12_10_UFBC v4l2_fourcc('1', '2', 'A', 'F')
 	/* YUV-10bit UFBC packed 4:2:0 2plane, (Y)(UV)  */
-#define V4L2_PIX_FMT_UFBC_YVU_2P010P    v4l2_fourcc('V', 'F', '2', 'A')
+#define V4L2_PIX_FMT_UFBC_YVU_2P010P    v4l2_fourcc('V', 'F', '2', 'A') // V4L2_PIX_FMT_MTISP_NV21_10_UFBC v4l2_fourcc('2', '1', 'A', 'F')
 	/* YUV-10bit UFBC packed 4:2:0 2plane, (Y)(VU)  */
-#define V4L2_PIX_FMT_UFBC_YUV_2P012P    v4l2_fourcc('U', 'F', '2', 'C')
+#define V4L2_PIX_FMT_UFBC_YUV_2P012P    v4l2_fourcc('U', 'F', '2', 'C') // V4L2_PIX_FMT_MTISP_NV12_12_UFBC v4l2_fourcc('1', '2', 'C', 'F')
 	/* YUV-12bit UFBC packed 4:2:0 2plane, (Y)(UV)  */
-#define V4L2_PIX_FMT_UFBC_YVU_2P012P    v4l2_fourcc('V', 'F', '2', 'C')
+#define V4L2_PIX_FMT_UFBC_YVU_2P012P    v4l2_fourcc('V', 'F', '2', 'C') // V4L2_PIX_FMT_MTISP_NV21_12_UFBC v4l2_fourcc('2', '1', 'C', 'F')
 	/* YUV-12bit UFBC packed 4:2:0 2plane, (Y)(VU)  */
-#define V4L2_PIX_FMT_MTISP_UFBC_SBGGR8 v4l2_fourcc('U', 'B', 'B', '8')
+#define V4L2_PIX_FMT_MTISP_UFBC_SBGGR8 v4l2_fourcc('U', 'B', 'B', '8') // add
 	/* UFBC Bayer format, 8 bits, 1 plane, may be (BGGR) */
-#define V4L2_PIX_FMT_MTISP_UFBC_SGBRG8 v4l2_fourcc('U', 'B', 'G', '8')
+#define V4L2_PIX_FMT_MTISP_UFBC_SGBRG8 v4l2_fourcc('U', 'B', 'G', '8') // add
 	/* UFBC Bayer format, 8 bits, 1 plane, may be (GBRG) */
-#define V4L2_PIX_FMT_MTISP_UFBC_SGRBG8 v4l2_fourcc('U', 'B', 'g', '8')
+#define V4L2_PIX_FMT_MTISP_UFBC_SGRBG8 v4l2_fourcc('U', 'B', 'g', '8') // add
 	/* UFBC Bayer format, 8 bits, 1 plane, may be (GRBG) */
-#define V4L2_PIX_FMT_MTISP_UFBC_SRGGB8 v4l2_fourcc('U', 'B', 'R', '8')
+#define V4L2_PIX_FMT_MTISP_UFBC_SRGGB8 v4l2_fourcc('U', 'B', 'R', '8') // add
 	/* UFBC Bayer format, 8 bits, 1 plane, may be (RGGB) */
-#define V4L2_PIX_FMT_MTISP_UFBC_SBGGR10 v4l2_fourcc('U', 'B', 'B', 'A')
+#define V4L2_PIX_FMT_MTISP_UFBC_SBGGR10 v4l2_fourcc('U', 'B', 'B', 'A') // add
 	/* UFBC Bayer format, 10 bits, 1 plane, may be (BGGR) */
-#define V4L2_PIX_FMT_MTISP_UFBC_SGBRG10 v4l2_fourcc('U', 'B', 'G', 'A')
+#define V4L2_PIX_FMT_MTISP_UFBC_SGBRG10 v4l2_fourcc('U', 'B', 'G', 'A') // add
 	/* UFBC Bayer format, 10 bits, 1 plane, may be (GBRG) */
-#define V4L2_PIX_FMT_MTISP_UFBC_SGRBG10 v4l2_fourcc('U', 'B', 'g', 'A')
+#define V4L2_PIX_FMT_MTISP_UFBC_SGRBG10 v4l2_fourcc('U', 'B', 'g', 'A') // add
 	/* UFBC Bayer format, 10 bits, 1 plane, may be (GRBG) */
-#define V4L2_PIX_FMT_MTISP_UFBC_SRGGB10 v4l2_fourcc('U', 'B', 'R', 'A')
+#define V4L2_PIX_FMT_MTISP_UFBC_SRGGB10 v4l2_fourcc('U', 'B', 'R', 'A') // add
 	/* UFBC Bayer format, 10 bits, 1 plane, may be (RGGB) */
-#define V4L2_PIX_FMT_MTISP_UFBC_SBGGR12 v4l2_fourcc('U', 'B', 'B', 'C')
+#define V4L2_PIX_FMT_MTISP_UFBC_SBGGR12 v4l2_fourcc('U', 'B', 'B', 'C') // add
 	/* UFBC Bayer format, 12 bits, 1 plane, may be (BGGR) */
-#define V4L2_PIX_FMT_MTISP_UFBC_SGBRG12 v4l2_fourcc('U', 'B', 'G', 'C')
+#define V4L2_PIX_FMT_MTISP_UFBC_SGBRG12 v4l2_fourcc('U', 'B', 'G', 'C') // add
 	/* UFBC Bayer format, 12 bits, 1 plane, may be (GBRG) */
-#define V4L2_PIX_FMT_MTISP_UFBC_SGRBG12 v4l2_fourcc('U', 'B', 'g', 'C')
+#define V4L2_PIX_FMT_MTISP_UFBC_SGRBG12 v4l2_fourcc('U', 'B', 'g', 'C') // add
 	/* UFBC Bayer format, 12 bits, 1 plane, may be (GRBG) */
-#define V4L2_PIX_FMT_MTISP_UFBC_SRGGB12 v4l2_fourcc('U', 'B', 'R', 'C')
+#define V4L2_PIX_FMT_MTISP_UFBC_SRGGB12 v4l2_fourcc('U', 'B', 'R', 'C') // add
 	/* UFBC Bayer format, 12 bits, 1 plane, may be (RGGB) */
-#define V4L2_PIX_FMT_MTISP_UFBC_SBGGR14 v4l2_fourcc('U', 'B', 'B', 'E')
+#define V4L2_PIX_FMT_MTISP_UFBC_SBGGR14 v4l2_fourcc('U', 'B', 'B', 'E') // add
 	/* UFBC Bayer format, 14 bits, 1 plane, may be (BGGR) */
-#define V4L2_PIX_FMT_MTISP_UFBC_SGBRG14 v4l2_fourcc('U', 'B', 'G', 'E')
+#define V4L2_PIX_FMT_MTISP_UFBC_SGBRG14 v4l2_fourcc('U', 'B', 'G', 'E') // add
 	/* UFBC Bayer format, 14 bits, 1 plane, may be (GBRG) */
-#define V4L2_PIX_FMT_MTISP_UFBC_SGRBG14 v4l2_fourcc('U', 'B', 'g', 'E')
+#define V4L2_PIX_FMT_MTISP_UFBC_SGRBG14 v4l2_fourcc('U', 'B', 'g', 'E') // add
 	/* UFBC Bayer format, 14 bits, 1 plane, may be (GRBG) */
-#define V4L2_PIX_FMT_MTISP_UFBC_SRGGB14 v4l2_fourcc('U', 'B', 'R', 'E')
+#define V4L2_PIX_FMT_MTISP_UFBC_SRGGB14 v4l2_fourcc('U', 'B', 'R', 'E') // add
 	/* UFBC Bayer format, 14 bits, 1 plane, may be (RGGB) */
-#define V4L2_PIX_FMT_AFBC_RGBA32 v4l2_fourcc('A', 'F', 'R', '8')
+#define V4L2_PIX_FMT_AFBC_RGBA32 v4l2_fourcc('A', 'F', 'R', '8') // unknown
 	/* RGB-8bit AFBC packed, (R)(G)(B)(A) */
-#define V4L2_PIX_FMT_AFBC_BGRA32 v4l2_fourcc('A', 'F', 'B', '8')
+#define V4L2_PIX_FMT_AFBC_BGRA32 v4l2_fourcc('A', 'F', 'B', '8') // unknown
 	/* RGB-8bit AFBC packed, (B)(G)(R)(A) */
-#define V4L2_PIX_FMT_AFBC_NV12 v4l2_fourcc('A', 'F', 'U', '8')
+#define V4L2_PIX_FMT_AFBC_NV12 v4l2_fourcc('A', 'F', 'U', '8') // unknown
 	/* YUV-8bit AFBC packed 4:2:0 2plane, (Y)(UV) */
-#define V4L2_PIX_FMT_AFBC_NV21 v4l2_fourcc('A', 'F', 'V', '8')
+#define V4L2_PIX_FMT_AFBC_NV21 v4l2_fourcc('A', 'F', 'V', '8') // unknown
 	/* YUV-8bit AFBC packed 4:2:0 2plane, (Y)(VU) */
-#define V4L2_PIX_FMT_AFBC_YUV_2P010P v4l2_fourcc('A', 'F', 'U', 'A')
+#define V4L2_PIX_FMT_AFBC_YUV_2P010P v4l2_fourcc('A', 'F', 'U', 'A') // unknown
 	/* YUV-10bit AFBC packed 4:2:0 2plane, (Y)(UV) */
-#define V4L2_PIX_FMT_AFBC_YVU_2P010P v4l2_fourcc('A', 'F', 'V', 'A')
+#define V4L2_PIX_FMT_AFBC_YVU_2P010P v4l2_fourcc('A', 'F', 'V', 'A') // unknown
 	/* YUV-10bit AFBC packed 4:2:0 2plane, (Y)(VU) */
-#define V4L2_PIX_FMT_MTISP_SBGGRM10 v4l2_fourcc('M', 'M', 'B', 'A')
+#define V4L2_PIX_FMT_MTISP_SBGGRM10 v4l2_fourcc('M', 'M', 'B', 'A') // unknown
 	/* MIPI-10bit-Packed, (B)(G)(G)(R) */
-#define V4L2_PIX_FMT_MTISP_SGBRGM10 v4l2_fourcc('M', 'M', 'G', 'A')
+#define V4L2_PIX_FMT_MTISP_SGBRGM10 v4l2_fourcc('M', 'M', 'G', 'A') // unknown
 	/* MIPI-10bit-Packed, (G)(B)(R)(G) */
-#define V4L2_PIX_FMT_MTISP_SGRBGM10 v4l2_fourcc('M', 'M', 'g', 'A')
+#define V4L2_PIX_FMT_MTISP_SGRBGM10 v4l2_fourcc('M', 'M', 'g', 'A') // unknown
 	/* MIPI-10bit-Packed, (G)(R)(B)(G) */
-#define V4L2_PIX_FMT_MTISP_SRGGBM10 v4l2_fourcc('M', 'M', 'R', 'A')
+#define V4L2_PIX_FMT_MTISP_SRGGBM10 v4l2_fourcc('M', 'M', 'R', 'A') // unknown
 	/* MIPI-10bit-Packed, (R)(G)(G)(B) */
 
 /* Vendor specific - Mediatek ISP parameters for firmware */

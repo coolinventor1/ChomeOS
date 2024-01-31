@@ -454,6 +454,7 @@ struct mtk_imgsys_request {
 	bool is_batch_mode;
 	// } V3 added
 #endif
+	phys_addr_t tmp_phy;
 };
 
 #ifdef BATCH_MODE_V3

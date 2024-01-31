@@ -1536,6 +1536,10 @@ static int mtkdip_ioc_add_kva(struct v4l2_subdev *subdev, void *arg)
 	struct iosys_map map = {0};
 	int i;
 
+#if defined(IMGSYS_SCP_SUPPORT)
+		return 0;
+#endif
+
 	if (fd_info->fd_num > FD_MAX)
 		return -EINVAL;
 
@@ -1632,6 +1636,10 @@ static int mtkdip_ioc_del_kva(struct v4l2_subdev *subdev, void *arg)
 	int i;
 	struct iosys_map map = {0};
 
+#if defined(IMGSYS_SCP_SUPPORT)
+		return 0;
+#endif
+
 	if (fd_info->fd_num > FD_MAX)
 		return -EINVAL;
 
@@ -1697,6 +1705,10 @@ static int mtkdip_ioc_add_iova(struct v4l2_subdev *subdev, void *arg)
 	unsigned int *kfd;
 	size_t size;
 	int i, ret;
+
+#if defined(IMGSYS_SCP_SUPPORT)
+	//return 0;
+#endif
 
 	if (!fd_tbl->fds) {
 		dev_info(pipe->imgsys_dev->dev, "%s:NULL usrptr\n", __func__);
@@ -1807,6 +1819,10 @@ static int mtkdip_ioc_del_iova(struct v4l2_subdev *subdev, void *arg)
 	unsigned int *kfd;
 	size_t size;
 	int i, ret;
+
+#if defined(IMGSYS_SCP_SUPPORT)
+	//return 0;
+#endif
 
 	if ((!fd_tbl->fds) || (!fd_tbl->fd_num) || (fd_tbl->fd_num > FD_MAX)) {
 		return -EINVAL;

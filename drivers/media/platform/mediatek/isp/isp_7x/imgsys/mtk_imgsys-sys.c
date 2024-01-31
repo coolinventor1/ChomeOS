@@ -1696,6 +1696,7 @@ static void imgsys_sd_share_buffer(struct mtk_imgsys_request *req,
 	buf_in = req->buf_map[b];
 	ipi_param->frm_param.fd = buf_in->vbb.vb2_buf.planes[0].m.fd;
 	ipi_param->frm_param.offset = buf_in->dataofst;
+	ipi_param->frm_param.scp_addr = req->tmp_phy;
 }
 
 static void imgsys_composer_workfunc(struct work_struct *work)

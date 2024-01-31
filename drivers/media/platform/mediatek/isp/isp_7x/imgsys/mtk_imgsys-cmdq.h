@@ -17,8 +17,6 @@
 #define CMDQ_EXT         (0)
 //#define CMDQ_EXT_TS
 
-#define DVFS_QOS_READY         (0)
-
 #define MAX_FRAME_IN_TASK		64
 
 struct task_timestamp {
@@ -37,8 +35,6 @@ struct mtk_imgsys_cmdq_timestamp {
 	u64 tsUserCbStart;
 	u64 tsUserCbEnd;
 	u64 tsReqEnd;
-	u64 tsDvfsQosStart;
-	u64 tsDvfsQosEnd;
 };
 
 struct imgsys_cb_data {
@@ -162,33 +158,6 @@ int imgsys_cmdq_parser(struct swfrm_info_t *frm_info, struct cmdq_pkt *pkt,
 int imgsys_cmdq_sec_sendtask(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_cmdq_sec_cmd(struct cmdq_pkt *pkt);
 void imgsys_cmdq_clearevent(int event_id);
-
-#if DVFS_QOS_READY
-void mtk_imgsys_mmdvfs_init(struct mtk_imgsys_dev *imgsys_dev);
-void mtk_imgsys_mmdvfs_uninit(struct mtk_imgsys_dev *imgsys_dev);
-void mtk_imgsys_mmdvfs_set(struct mtk_imgsys_dev *imgsys_dev,
-				struct swfrm_info_t *frm_info,
-				bool isSet);
-void mtk_imgsys_mmqos_init(struct mtk_imgsys_dev *imgsys_dev);
-void mtk_imgsys_mmqos_uninit(struct mtk_imgsys_dev *imgsys_dev);
-void mtk_imgsys_mmqos_set(struct mtk_imgsys_dev *imgsys_dev,
-				struct swfrm_info_t *frm_info,
-				bool isSet);
-void mtk_imgsys_mmqos_set_by_scen(struct mtk_imgsys_dev *imgsys_dev,
-				  struct swfrm_info_t *frm_info,
-				  bool isSet);
-void mtk_imgsys_mmqos_reset(struct mtk_imgsys_dev *imgsys_dev);
-void mtk_imgsys_mmdvfs_mmqos_cal(struct mtk_imgsys_dev *imgsys_dev,
-				struct swfrm_info_t *frm_info,
-				bool isSet);
-void mtk_imgsys_mmqos_bw_cal(struct mtk_imgsys_dev *imgsys_dev,
-				void *smi_port, uint32_t hw_comb,
-				uint32_t port_st, uint32_t port_num, uint32_t port_id);
-void mtk_imgsys_mmqos_ts_cal(struct mtk_imgsys_dev *imgsys_dev,
-				struct mtk_imgsys_cb_param *cb_param, uint32_t hw_comb);
-
-void mtk_imgsys_pwr(struct platform_device *pdev, bool on);
-#endif
 
 void mtk_imgsys_power_ctrl(struct mtk_imgsys_dev *imgsys_dev, bool isPowerOn);
 

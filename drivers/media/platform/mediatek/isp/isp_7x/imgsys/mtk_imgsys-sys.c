@@ -1162,14 +1162,10 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 
 	pm_runtime_put_sync(imgsys_dev->dev);
 	if (!imgsys_quick_onoff_en) {
-		#if DVFS_QOS_READY
-		mtk_imgsys_power_ctrl(imgsys_dev, true);
-		#else
 		pm_runtime_get_sync(imgsys_dev->dev);
 		for (i = 0; i < (imgsys_dev->num_mods); i++)
 			if (imgsys_dev->modules[i].set)
 				imgsys_dev->modules[i].set(imgsys_dev);
-		#endif
 	}
 
 	mtk_imgsys_hw_working_buf_pool_reinit(imgsys_dev);
@@ -1263,11 +1259,8 @@ static void mtk_imgsys_hw_disconnect(struct mtk_imgsys_dev *imgsys_dev)
 	gce_work_pool_uninit(imgsys_dev);
 
 	if (!imgsys_quick_onoff_en)
-		#if DVFS_QOS_READY
-		mtk_imgsys_power_ctrl(imgsys_dev, false);
-		#else
 		pm_runtime_put_sync(imgsys_dev->dev);
-		#endif
+
 	mtk_imgsys_mod_put(imgsys_dev);
 
 	user_cnt = atomic_read(&imgsys_dev->imgsys_user_cnt);

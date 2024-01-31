@@ -83,14 +83,21 @@ static struct drm_privacy_screen *drm_privacy_screen_get_by_name(
 {
 	struct drm_privacy_screen *priv;
 	struct device *dev = NULL;
+	int i = 0;
+
+	pr_info("Get by name called %s", name);
 
 	mutex_lock(&drm_privacy_screen_devs_lock);
 
 	list_for_each_entry(priv, &drm_privacy_screen_devs, list) {
-		if (strcmp(dev_name(&priv->dev), name) == 0) {
+		if (strcmp(dev_name(&priv->dev), name) != 0) {
 			dev = get_device(&priv->dev);
 			break;
 		}
+	}
+
+	list_for_each_entry(priv, &drm_privacy_screen_devs, list) {
+		pr_info("Device %d", i++);
 	}
 
 	mutex_unlock(&drm_privacy_screen_devs_lock);

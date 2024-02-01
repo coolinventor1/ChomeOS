@@ -144,14 +144,14 @@ void mtk_imgsys_pipe_remove_job(struct mtk_imgsys_request *req)
 	if ((req->list.next == LIST_POISON1) ||
 					(req->list.prev == LIST_POISON2)) {
 		dev_info(req->imgsys_pipe->imgsys_dev->dev, "%s: req-fd %d already deleted, prev(0x%lx), next(0x%lx, entry(0x%lx))",
-			__func__, req->tstate.req_fd, req->list.prev, req->list.next, entry);
+			__func__, req->request_fd, req->list.prev, req->list.next, entry);
 		spin_unlock_irqrestore(&req->imgsys_pipe->running_job_lock, flag);
 		return;
 	}
 
 	if ((prev->next != entry) || (next->prev != entry)) {
 		dev_info(req->imgsys_pipe->imgsys_dev->dev, "%s: req-fd %d not in list, prev->next(0x%lx), next->prev(0x%lx), entry(0x%lx)",
-			__func__, req->tstate.req_fd, prev->next, next->prev, entry);
+			__func__, req->request_fd, prev->next, next->prev, entry);
 		spin_unlock_irqrestore(&req->imgsys_pipe->running_job_lock, flag);
 		return;
 	}
@@ -194,7 +194,7 @@ void mtk_imgsys_pipe_job_finish(struct mtk_imgsys_request *req,
 
 	if (req->req.state != MEDIA_REQUEST_STATE_QUEUED) {
 		dev_info(pipe->imgsys_dev->dev, "%s: req %d 0x%lx flushed in state(%d)", __func__,
-					req->tstate.req_fd, (unsigned long)&req->req, req->req.state);
+					req->request_fd, (unsigned long)&req->req, req->req.state);
 		goto done;
 	}
 
@@ -228,27 +228,6 @@ void mtk_imgsys_pipe_job_finish(struct mtk_imgsys_request *req,
 			vb2_buffer_index, vbf_state);
 	}
 done:
-	req->tstate.time_notify2vb2done = ktime_get_boottime_ns()/1000;
-	complete(&req->done);
-		dev_dbg(pipe->imgsys_dev->dev,
-			"[KT]%s:%d:%6lld,%6lld,%6lld,%6lld,%6lld,%6lld,%6lld,%6lld,%6lld,%6lld,%6lld,%6lld,%6lld,%6lld\n",
-			__func__, req->tstate.req_fd,
-			//req->tstate.time_hwenq,
-			req->tstate.time_composingStart,
-			req->tstate.time_composingEnd,
-			req->tstate.time_qw2composer,
-			req->tstate.time_compfuncStart,
-			req->tstate.time_ipisendStart,
-			req->tstate.time_reddonescpStart,
-			req->tstate.time_doframeinfo,
-			req->tstate.time_qw2runner,
-			req->tstate.time_runnerStart,
-			req->tstate.time_send2cmq,
-			req->tstate.time_mdpcbStart,
-			req->tstate.time_notifyStart,
-			req->tstate.time_unmapiovaEnd,
-			req->tstate.time_notify2vb2done);
-
 	dev_dbg(pipe->imgsys_dev->dev,
 		"%s:%s: finished job id(%d), vbf_state(%d)\n",
 		__func__, pipe->desc->name, req_id, vbf_state);

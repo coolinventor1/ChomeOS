@@ -266,7 +266,6 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 	pr_debug("%s: +\n", __func__);
 
 	cb_param = container_of(work, struct mtk_imgsys_cb_param, cmdq_cb_work);
-	cb_param->cmdqTs.tsCmdqCbWorkStart = ktime_get_boottime_ns()/1000;
 	imgsys_dev = cb_param->imgsys_dev;
 
 	dev_dbg(imgsys_dev->dev,
@@ -333,18 +332,13 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 		}
 		if (wpestr) {
 			dev_info(imgsys_dev->dev,
-				"%s: wpe_bwlog req fd/no(%d/%d)frameNo(%d)cb(%p)err(%d)frm(%d/%d/%d)hw_comb(0x%x)read_num(%d)-%s(%d/%d/%d/%d)\n",
+				"%s: wpe_bwlog req fd/no(%d/%d)frameNo(%d)cb(%p)err(%d)frm(%d/%d/%d)hw_comb(0x%x)-%s\n",
 				__func__, cb_param->frm_info->request_fd,
 				cb_param->frm_info->request_no,
 				cb_param->frm_info->frame_no,
 				cb_param, cb_param->err, cb_param->frm_idx,
 				cb_param->frm_num, cb_frm_cnt, hw_comb,
-				cb_param->taskTs.num,
-				wpestr,
-				cb_param->taskTs.dma_va[cb_param->taskTs.ofst+0],
-				cb_param->taskTs.dma_va[cb_param->taskTs.ofst+1],
-				cb_param->taskTs.dma_va[cb_param->taskTs.ofst+2],
-				cb_param->taskTs.dma_va[cb_param->taskTs.ofst+3]
+				wpestr
 				);
 		}
 	}
@@ -367,14 +361,10 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 
 		user_cb_data.cmdq_data.sta = cb_param->err;
 		user_cb_data.data = (void *)cb_param->frm_info;
-		cb_param->cmdqTs.tsUserCbStart = ktime_get_boottime_ns()/1000;
 		cb_param->user_cmdq_cb(user_cb_data, cb_param->frm_idx, isLastTaskInReq);
-		cb_param->cmdqTs.tsUserCbEnd = ktime_get_boottime_ns()/1000;
 	}
 
 	imgsys_destroy_pkt(&cb_param->pkt);
-	cb_param->cmdqTs.tsReqEnd = ktime_get_boottime_ns()/1000;
-
 	vfree(cb_param);
 }
 
@@ -391,7 +381,6 @@ static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg)
 	pr_debug("%s: +\n", __func__);
 
 	cb_param->err = data->sta;
-	cb_param->cmdqTs.tsCmdqCbStart = ktime_get_boottime_ns()/1000;
 
 	if (cb_param->err < 0) {
 		pr_info(
@@ -458,8 +447,6 @@ static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg)
 		}
 	}
 
-	cb_param->cmdqTs.tsCmdqCbEnd = ktime_get_boottime_ns()/1000;
-
 	INIT_WORK(&cb_param->cmdq_cb_work, imgsys_cmdq_cb_work);
 	queue_work(imgsys_cmdq_wq, &cb_param->cmdq_cb_work);
 }
@@ -485,7 +472,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 	u32 thd_idx = 0;
 	u32 hw_comb = 0;
 	int ret = 0, ret_flush = 0;
-	u64 tsReqStart = 0;
 	u32 frm_num = 0, frm_idx = 0;
 	u32 cmd_ofst = 0;
 	bool isPack = 0;
@@ -578,8 +564,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 		cmd_idx = 0;
 
 		for (blk_idx = 0; blk_idx < cmd_buf->frame_block; blk_idx++) {
-			tsReqStart = ktime_get_boottime_ns()/1000;
-
 			if (isPack == 0) {
 
 				/* Prepare cb param */
@@ -657,7 +641,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 				cb_param->blk_num = cmd_buf->frame_block;
 				cb_param->is_earlycb = frm_info->user_info[frm_idx].is_earlycb;
 				cb_param->group_id = frm_info->group_id;
-				cb_param->cmdqTs.tsReqStart = tsReqStart;
 				cb_param->imgsys_dev = imgsys_dev;
 				cb_param->thd_idx = thd_idx;
 				cb_param->clt = clt;
@@ -689,8 +672,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 					cb_param->pkt_ofst[4]);
 
 				/* flush synchronized, block API */
-				cb_param->cmdqTs.tsFlushStart = ktime_get_boottime_ns()/1000;
-
 				cmdq_pkt_finalize(&cb_param->pkt);
 				dma_sync_single_for_device(clt->chan->mbox->dev,
 						cb_param->pkt.pa_base,

@@ -22,17 +22,6 @@ struct task_timestamp {
 	uint32_t ofst;
 };
 
-struct mtk_imgsys_cmdq_timestamp {
-	u64 tsReqStart;
-	u64 tsFlushStart;
-	u64 tsCmdqCbStart;
-	u64 tsCmdqCbEnd;
-	u64 tsCmdqCbWorkStart;
-	u64 tsUserCbStart;
-	u64 tsUserCbEnd;
-	u64 tsReqEnd;
-};
-
 struct imgsys_cb_data {
 	struct cmdq_cb_data cmdq_data;
 	void *data;
@@ -43,10 +32,8 @@ struct mtk_imgsys_cb_param {
 	//struct cmdq_pkt *pkt;
 	struct cmdq_pkt pkt;
 	struct swfrm_info_t *frm_info;
-	struct mtk_imgsys_cmdq_timestamp cmdqTs;
 	struct mtk_imgsys_dev *imgsys_dev;
 	struct cmdq_client *clt;
-	struct task_timestamp taskTs;
 	void (*user_cmdq_cb)(struct imgsys_cb_data data, uint32_t subfidx, bool isLastTaskInReq);
 	void (*user_cmdq_err_cb)(struct imgsys_cb_data data, uint32_t fail_subfidx, bool isHWhang);
 	s32 err;

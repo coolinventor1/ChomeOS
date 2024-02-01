@@ -643,6 +643,66 @@ static int ucsi_get_src_pdos(struct ucsi_connector *con)
 	return ret;
 }
 
+static int ucsi_read_identity(struct ucsi_connector *con, u8 recipient, struct usb_pd_identity *id)
+{
+	struct ucsi *ucsi = con->ucsi;
+	u64 command;
+	int ret;
+
+	/*
+	 * Skip identity discovery and registration if UCSI version is less than
+	 * v2.0. Before v2.0 MESSAGE_IN is 16 bytes which cannot fit a complete
+	 * 24 byte identity response.
+	 */
+	if (ucsi->version < UCSI_VERSION_2_0)
+		return -EPROTO;
+
+	command = UCSI_COMMAND(UCSI_GET_PD_MESSAGE) | UCSI_CONNECTOR_NUMBER(con->num);
+	command |= UCSI_GET_PD_MESSAGE_RECIPIENT(recipient);
+	/* Identity response is 6 VDOs (0x18 bytes) without an offset */
+	command |= UCSI_GET_PD_MESSAGE_OFFSET(0);
+	command |= UCSI_GET_PD_MESSAGE_BYTES(0x18);
+	command |= UCSI_GET_PD_MESSAGE_TYPE(UCSI_GET_PD_MESSAGE_TYPE_IDENTITY);
+
+	ret = ucsi_send_command(ucsi, command, id, sizeof(*id));
+	if (ret < 0)
+		dev_err(ucsi->dev, "UCSI_GET_PD_MESSAGE failed (%d)\n", ret);
+
+	return ret;
+}
+
+static int ucsi_get_partner_identity(struct ucsi_connector *con)
+{
+	struct ucsi *ucsi = con->ucsi;
+	int ret;
+
+	ret = ucsi_read_identity(con, UCSI_RECIPIENT_SOP, &con->partner_identity);
+	if (ret < 0)
+		return ret;
+
+	ret = typec_partner_set_identity(con->partner);
+	if (ret < 0)
+		dev_err(ucsi->dev, "failed to set partner identity (%d)\n", ret);
+
+	return ret;
+}
+
+static int ucsi_get_cable_identity(struct ucsi_connector *con)
+{
+	struct ucsi *ucsi = con->ucsi;
+	int ret;
+
+	ret = ucsi_read_identity(con, UCSI_RECIPIENT_SOP_P, &con->cable_identity);
+	if (ret < 0)
+		return ret;
+
+	ret = typec_cable_set_identity(con->cable);
+	if (ret < 0)
+		dev_err(ucsi->dev, "failed to set cable identity (%d)\n", ret);
+
+	return ret;
+}
+
 static int ucsi_check_altmodes(struct ucsi_connector *con)
 {
 	int ret, num_partner_am;
@@ -756,6 +816,7 @@ static int ucsi_register_cable(struct ucsi_connector *con)
 		break;
 	}
 
+	desc.identity = &con->cable_identity;
 	desc.active = !!(UCSI_CABLE_PROP_FLAG_ACTIVE_CABLE & con->cable_prop.flags);
 	desc.pd_revision = UCSI_CABLE_PROP_FLAG_REVISION(con->cable_prop.flags);
 
@@ -778,6 +839,7 @@ static void ucsi_unregister_cable(struct ucsi_connector *con)
 
 	typec_unregister_cable(con->cable);
 	con->cable = NULL;
+	memset(&con->cable_identity, 0, sizeof(con->cable_identity));
 }
 
 static void ucsi_pwr_opmode_change(struct ucsi_connector *con)
@@ -827,6 +889,7 @@ static int ucsi_register_partner(struct ucsi_connector *con)
 		break;
 	}
 
+	desc.identity = &con->partner_identity;
 	desc.usb_pd = pwr_opmode == UCSI_CONSTAT_PWR_OPMODE_PD;
 	desc.pd_revision =
 		UCSI_CONCAP_FLAG_PARTNER_PD_MAJOR_REV_AS_BCD(con->cap.flags);
@@ -857,6 +920,7 @@ static void ucsi_unregister_partner(struct ucsi_connector *con)
 	ucsi_unregister_cable(con);
 	typec_unregister_partner(con->partner);
 	con->partner = NULL;
+	memset(&con->partner_identity, 0, sizeof(con->partner_identity));
 }
 
 static void ucsi_partner_change(struct ucsi_connector *con)
@@ -969,6 +1033,7 @@ static int ucsi_check_cable(struct ucsi_connector *con)
 	}
 
 	ucsi_register_cable(con);
+	ucsi_get_cable_identity(con);
 	return 0;
 }
 
@@ -1018,6 +1083,7 @@ static void ucsi_handle_connector_change(struct work_struct *work)
 			    UCSI_CONSTAT_PWR_OPMODE_PD)
 				ucsi_partner_task(con, ucsi_register_partner_pdos, 1, HZ);
 
+			ucsi_partner_task(con, ucsi_get_partner_identity, 1, HZ);
 			ucsi_partner_task(con, ucsi_check_cable, 1, HZ);
 		} else {
 			ucsi_unregister_partner(con);
@@ -1429,6 +1495,7 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
 	    UCSI_CONSTAT_PWR_OPMODE_PD) {
 		ucsi_get_src_pdos(con);
 		ucsi_check_altmodes(con);
+		ucsi_get_partner_identity(con);
 		ucsi_check_cable(con);
 	}
 

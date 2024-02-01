@@ -31,8 +31,6 @@
 
 #include "mtk_imgsys-data.h"
 
-#define CLK_READY
-
 static struct device *imgsys_pm_dev;
 
 struct mtk_imgsys_larb_device {
@@ -51,13 +49,8 @@ static int mtk_imgsys_larb_probe(struct platform_device *pdev)
 	if (!larb_dev)
 		return -ENOMEM;
 
-/* TODO */
-//#ifdef CONFIG_MTK_IOMMU_PGTABLE_EXT
-//#if (CONFIG_MTK_IOMMU_PGTABLE_EXT > 32)
 	if (dma_set_mask_and_coherent(dev, DMA_BIT_MASK(34)))
 		dev_info(dev, "%s: No suitable DMA available\n", __func__);
-//#endif
-//#endif
 
 	if (!dev->dma_parms) {
 		dev->dma_parms =
@@ -1908,14 +1901,14 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 	imgsys_dev->num_clks = data->clk_num;
 	imgsys_dev->num_mods = data->mod_num;
 	imgsys_dev->dump = data->dump;
-#ifdef CLK_READY
+
 	ret = devm_clk_bulk_get(&pdev->dev, imgsys_dev->num_clks,
 							imgsys_dev->clks);
 	if (ret) {
 		dev_info(&pdev->dev, "Failed to get clks:%d\n",
 			ret);
 	}
-#endif
+
 	if (dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(34)))
 		dev_info(&pdev->dev, "%s:No DMA available\n", __func__);
 

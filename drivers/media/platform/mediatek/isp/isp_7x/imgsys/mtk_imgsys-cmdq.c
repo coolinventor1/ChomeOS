@@ -16,9 +16,6 @@
 #include "mtk_imgsys-cmdq.h"
 #include "mtk_imgsys-cmdq-ext.h"
 #include "mtk_imgsys-cmdq-plat.h"
-#include "mtk_imgsys-trace.h"
-
-
 
 #define WPE_BWLOG_HW_COMB (IMGSYS_ENG_WPE_TNR | IMGSYS_ENG_DIP)
 #define WPE_BWLOG_HW_COMB_ninA (IMGSYS_ENG_WPE_EIS | IMGSYS_ENG_PQDIP_A)
@@ -263,7 +260,6 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 	u32 cb_frm_cnt = 0;
 	int req_fd = 0, req_no = 0, frm_no = 0;
 	bool isLastTaskInReq = 0;
-	u32 tsSwEvent = 0, tsHwEvent = 0, tsHw = 0, tsTaskPending = 0;
 	char *wpestr = NULL;
 	u32 wpebw_en = imgsys_wpe_bwlog_enable();
 
@@ -369,38 +365,15 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 		else
 			isLastTaskInReq = 0;
 
-		IMGSYS_SYSTRACE_END();
-
 		user_cb_data.cmdq_data.sta = cb_param->err;
 		user_cb_data.data = (void *)cb_param->frm_info;
 		cb_param->cmdqTs.tsUserCbStart = ktime_get_boottime_ns()/1000;
-		IMGSYS_SYSTRACE_BEGIN(
-			"%s_%s|Imgsys MWFrame:#%d MWReq:#%d ReqFd:%d Own:%llx\n",
-			__func__, "user_cb", cb_param->frm_info->frame_no,
-			cb_param->frm_info->request_no, cb_param->frm_info->request_fd,
-			cb_param->frm_info->frm_owner);
 		cb_param->user_cmdq_cb(user_cb_data, cb_param->frm_idx, isLastTaskInReq);
-		IMGSYS_SYSTRACE_END();
 		cb_param->cmdqTs.tsUserCbEnd = ktime_get_boottime_ns()/1000;
 	}
 
-	IMGSYS_SYSTRACE_BEGIN(
-		"%s_%s|Imgsys MWFrame:#%d MWReq:#%d ReqFd:%d fidx:%d hw_comb:0x%x Own:%llx cb:%p thd:%d frm(%d/%d/%d) SetCmd(%lld) HW(%lld/%d-%d-%d-%d) Cmdqcb(%lld) WK(%lld) UserCb(%lld)\n",
-		__func__, "wait_pkt", cb_param->frm_info->frame_no,
-		cb_param->frm_info->request_no, cb_param->frm_info->request_fd,
-		cb_param->frm_info->user_info[cb_param->frm_idx].subfrm_idx, hw_comb,
-		cb_param->frm_info->frm_owner, cb_param, cb_param->thd_idx,
-		cb_param->frm_idx, cb_param->frm_num, cb_frm_cnt,
-		(cb_param->cmdqTs.tsFlushStart-cb_param->cmdqTs.tsReqStart),
-		(cb_param->cmdqTs.tsCmdqCbStart-cb_param->cmdqTs.tsFlushStart),
-		tsTaskPending, tsSwEvent, tsHwEvent, tsHw,
-		(cb_param->cmdqTs.tsCmdqCbEnd-cb_param->cmdqTs.tsCmdqCbStart),
-		(cb_param->cmdqTs.tsCmdqCbWorkStart-cb_param->cmdqTs.tsCmdqCbEnd),
-		(cb_param->cmdqTs.tsUserCbEnd-cb_param->cmdqTs.tsUserCbStart));
-
 	imgsys_destroy_pkt(&cb_param->pkt);
 	cb_param->cmdqTs.tsReqEnd = ktime_get_boottime_ns()/1000;
-	IMGSYS_SYSTRACE_END();
 
 	vfree(cb_param);
 }
@@ -639,13 +612,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 				pkt_ts_num = 0;
 			}
 
-			IMGSYS_SYSTRACE_BEGIN(
-				"%s_%s|Imgsys MWFrame:#%d MWReq:#%d ReqFd:%d fidx:%d hw_comb:0x%x Own:%llx frm(%d/%d) blk(%d)\n",
-				__func__, "cmd_parser", frm_info->frame_no, frm_info->request_no,
-				frm_info->request_fd, frm_info->user_info[frm_idx].subfrm_idx,
-				frm_info->user_info[frm_idx].hw_comb, frm_info->frm_owner,
-				frm_idx, frm_num, blk_idx);
-
 			ret = imgsys_cmdq_parser(frm_info, &cb_param->pkt, &cmd[cmd_idx], hw_comb, cmd_num,
 				(pkt_ts_pa + 4 * pkt_ts_ofst), &pkt_ts_num, thd_idx);
 
@@ -663,8 +629,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 				goto sendtask_done;
 			}
 			cmd_idx += ret;
-
-			IMGSYS_SYSTRACE_END();
 
 			/* Check for packing gce task */
 			pkt_ofst[task_cnt] = cb_param->pkt.cmd_buf_size - CMDQ_INST_SIZE;
@@ -726,14 +690,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 
 				/* flush synchronized, block API */
 				cb_param->cmdqTs.tsFlushStart = ktime_get_boottime_ns()/1000;
-				IMGSYS_SYSTRACE_BEGIN(
-					"%s_%s|Imgsys MWFrame:#%d MWReq:#%d ReqFd:%d fidx:%d hw_comb:0x%x Own:%llx cb(%p) frm(%d/%d) blk(%d/%d)\n",
-					__func__, "pkt_flush", frm_info->frame_no,
-					frm_info->request_no, frm_info->request_fd,
-					frm_info->user_info[frm_idx].subfrm_idx,
-					frm_info->user_info[frm_idx].hw_comb,
-					frm_info->frm_owner, cb_param, frm_idx, frm_num,
-					blk_idx, cmd_buf->frame_block);
 
 				cmdq_pkt_finalize(&cb_param->pkt);
 				dma_sync_single_for_device(clt->chan->mbox->dev,
@@ -743,7 +699,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 
 				mbox_send_message(clt->chan, &cb_param->pkt);
 				mbox_client_txdone(clt->chan, 0);
-				IMGSYS_SYSTRACE_END();
 				if (ret_flush < 0)
 					pr_info(
 					"%s: [ERROR] cmdq_pkt_flush_async fail(%d) for frm(%d/%d)!\n",

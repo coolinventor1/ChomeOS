@@ -24,7 +24,6 @@
 #include "mtk_imgsys-sys.h"
 #include "mtk_imgsys-cmdq.h"
 #include "mtk_imgsys-module.h"
-#include "mtk_imgsys-trace.h"
 
 int imgsys_quick_onoff_en;
 module_param(imgsys_quick_onoff_en, int, 0644);
@@ -239,16 +238,10 @@ static void mtk_imgsys_early_notify(struct mtk_imgsys_request *req,
 
 	memset(&event, 0, sizeof(event));
 
-	IMGSYS_SYSTRACE_BEGIN("ReqFd:%d subfrm_idx:%d\n", req->tstate.req_fd,
-							ev->frame_number);
-
 	event.type = V4L2_EVENT_FRAME_SYNC;
 	status->req_fd = ev->req_fd;
 	status->frame_number = ev->frame_number;
 	v4l2_event_queue(pipe->subdev.devnode, &event);
-
-	IMGSYS_SYSTRACE_END();
-
 }
 
 static void mtk_imgsys_notify(struct mtk_imgsys_request *req, uint64_t frm_owner)
@@ -260,8 +253,6 @@ static void mtk_imgsys_notify(struct mtk_imgsys_request *req, uint64_t frm_owner
 	u32 index = iparam->index;
 	u32 frame_no = iparam->frame_no;
 	u64 req_enq, req_done, imgenq;
-
-	IMGSYS_SYSTRACE_BEGIN("ReqFd:%d Own:%s\n", req->tstate.req_fd, ((char *)&frm_owner));
 
 	req->tstate.time_notifyStart = ktime_get_boottime_ns()/1000;
 
@@ -315,13 +306,9 @@ notify:
 		"%s:%s:(reqfd-%d) job id(%d), frame_no(%d) finished\n",
 		__func__, pipe->desc->name, req->tstate.req_fd, index, frame_no);
 
-	IMGSYS_SYSTRACE_END();
 	imgenq = req->tstate.time_qreq - req->tstate.time_qbuf;
 	req_enq = req->tstate.time_send2cmq - req->tstate.time_reddonescpStart;
 	req_done = req->tstate.time_notify2vb2done - req->tstate.time_reddonescpStart;
-	IMGSYS_SYSTRACE_BEGIN("ReqFd:%d Own:%s imgenq:%lld tskdlr2gce:%lld tskhdlr2done:%lld\n",
-		req->tstate.req_fd, ((char *)&frm_owner), imgenq, req_enq, req_done);
-	IMGSYS_SYSTRACE_END();
 	media_request_put(&req->req);
 }
 
@@ -523,9 +510,6 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 		return;
 	}
 
-	IMGSYS_SYSTRACE_BEGIN("ReqFd:%d Own:%s\n", req->tstate.req_fd,
-							((char *)&swfrminfo_cb->frm_owner));
-
 	imgsys_dev = req->imgsys_pipe->imgsys_dev;
 	req->tstate.time_mdpcbStart = ktime_get_boottime_ns()/1000;
 	dev_dbg(imgsys_dev->dev, "%s:(reqfd-%d)frame_no(%d) +", __func__,
@@ -703,9 +687,6 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 			mtk_hcp_put_gce_buffer(imgsys_dev->scp_pdev);
 		}
 	}
-
-	IMGSYS_SYSTRACE_END();
-
 }
 
 static int gce_work_pool_init(struct mtk_imgsys_dev *dev)
@@ -847,14 +828,10 @@ static void imgsys_runner_func(struct work_struct *work)
 	if (!frm_info->user_info[0].subfrm_idx)
 		req->tstate.time_send2cmq = ktime_get_boottime_ns()/1000;
 	stime = ktime_get_boottime_ns()/1000;
-	IMGSYS_SYSTRACE_BEGIN("MWFrame:#%d MWReq:#%d ReqFd:%d owner:%s subfrm_idx:%d\n",
-			frm_info->frame_no, frm_info->request_no, req->tstate.req_fd,
-		((char *)&frm_info->frm_owner), frm_info->user_info[0].subfrm_idx);
 
 	mtk_hcp_get_gce_buffer(imgsys_dev->scp_pdev);
 	ret = imgsys_cmdq_sendtask(imgsys_dev, frm_info, imgsys_mdp_cb_func,
 		imgsys_cmdq_timeout_cb_func);
-	IMGSYS_SYSTRACE_END();
 	req->tstate.time_cmqret = ktime_get_boottime_ns()/1000;
 	req->tstate.time_sendtask +=
 		(req->tstate.time_cmqret - stime);
@@ -939,9 +916,6 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 		WARN_ONCE(!req, "%s: frame_no(%d) is lost\n", __func__, job_id);
 		return;
 	}
-	IMGSYS_SYSTRACE_BEGIN("MWFrame:#%d MWReq:#%d ReqFd:%d owner:%s subfrm_idx:%d\n",
-			swfrm_info->frame_no, swfrm_info->request_no, req->tstate.req_fd,
-		((char *)&swfrm_info->frm_owner), swfrm_info->user_info[0].subfrm_idx);
 
 	if (!swfrm_info->user_info[0].subfrm_idx)
 		req->tstate.time_reddonescpStart = time_local_reddonescpStart;
@@ -1482,8 +1456,6 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 	struct mtk_imgsys_hw_subframe *buf;
 	int ret;
 
-	IMGSYS_SYSTRACE_BEGIN("ReqFd:%d\n", req->tstate.req_fd);
-
 	fill_singledev_buf(req);
 
 	dev_dbg(imgsys_dev->dev,
@@ -1537,9 +1509,6 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 
 	dev_dbg(imgsys_dev->dev, "%s:(reqfd-%d) sent\n", __func__,
 							req->tstate.req_fd);
-
-	IMGSYS_SYSTRACE_END();
-
 }
 
 void mtk_imgsys_hw_enqueue(struct mtk_imgsys_dev *imgsys_dev,
@@ -1547,8 +1516,6 @@ void mtk_imgsys_hw_enqueue(struct mtk_imgsys_dev *imgsys_dev,
 {
 	struct mtk_imgsys_hw_subframe *buf;
 	struct req_frameparam *frameparam = &req->img_fparam.frameparam;
-
-	IMGSYS_SYSTRACE_BEGIN("ReqFd:%d\n", req->tstate.req_fd);
 
 	req->tstate.time_composingStart = ktime_get_boottime_ns()/1000;
 	/* TODO: use user fd + offset */
@@ -1571,6 +1538,4 @@ void mtk_imgsys_hw_enqueue(struct mtk_imgsys_dev *imgsys_dev,
 	INIT_WORK(&req->fw_work, imgsys_composer_workfunc);
 	queue_work(req->imgsys_pipe->imgsys_dev->composer_wq,
 			&req->fw_work);
-
-	IMGSYS_SYSTRACE_END();
 }

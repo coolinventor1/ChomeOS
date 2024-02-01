@@ -230,8 +230,6 @@ mtk_imgsys_hw_working_buf_alloc(struct mtk_imgsys_dev *imgsys_dev)
 	return working_buf;
 }
 
-#if MTK_MDP_SUPPORT /*CHRISTBD: open this after integrating flow with gce com */
-
 static void mtk_imgsys_early_notify(struct mtk_imgsys_request *req,
 						struct imgsys_event_status *ev)
 {
@@ -709,7 +707,6 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 	IMGSYS_SYSTRACE_END();
 
 }
-#endif
 
 static int gce_work_pool_init(struct mtk_imgsys_dev *dev)
 {

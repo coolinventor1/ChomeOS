@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b05de2a9_090d68b1",
+        "filename": "drivers/media/pci/intel/ipu-isys-subdev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-02-01T09:25:52Z",
+      "side": 1,
+      "message": "Obliviously, I don\u0027t compile test my patches....",
+      "range": {
+        "startLine": 608,
+        "startChar": 21,
+        "endLine": 608,
+        "endChar": 29
+      },
+      "revId": "fbad3da920099761c3b52b082214cc6e22243d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

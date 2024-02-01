@@ -401,7 +401,10 @@ void ipu_isys_csi2_cleanup(struct ipu_isys_csi2 *csi2)
 	if (!csi2->isys)
 		return;
 
-	v4l2_device_unregister_subdev(&csi2->asd.sd);
+	if (csi2->asd.initialized) {
+		v4l2_device_unregister_subdev(&csi2->asd.sd);
+		csi2->asd.initialized = false;
+	}
 	ipu_isys_subdev_cleanup(&csi2->asd);
 	ipu_isys_video_cleanup(&csi2->av);
 	csi2->isys = NULL;

@@ -633,6 +633,7 @@ int ipu_isys_subdev_init(struct ipu_isys_subdev *asd,
 	}
 
 	asd->source = -1;
+	asd->initialized = true;
 
 	return 0;
 

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c1426d4_a17c53b7",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5979,
+      "author": {
+        "id": 1163784
+      },
+      "writtenOn": "2024-02-01T00:11:40Z",
+      "side": 1,
+      "message": "I got build issues requiring additional parentheses around these lines",
+      "range": {
+        "startLine": 5979,
+        "startChar": 4,
+        "endLine": 5979,
+        "endChar": 64
+      },
+      "revId": "75bb4fcf532f9a1f882788e7851a4f2230e0ace1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

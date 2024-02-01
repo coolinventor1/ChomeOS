@@ -17,11 +17,6 @@
 #include "mtk_imgsys-cmdq-ext.h"
 #include "mtk_imgsys-cmdq-plat.h"
 #include "mtk_imgsys-trace.h"
-//#include "mtk-interconnect.h"
-#if IMGSYS_SECURE_ENABLE
-#include "cmdq-sec.h"
-#include "cmdq-sec-iwc-common.h"
-#endif
 
 
 
@@ -37,9 +32,7 @@ module_param(imgsys_dvfs_dbg_en, int, 0644);
 
 struct workqueue_struct *imgsys_cmdq_wq;
 static u32 is_stream_off;
-#if IMGSYS_SECURE_ENABLE
-static u32 is_sec_task_create;
-#endif
+
 static struct imgsys_event_history event_hist[IMGSYS_CMDQ_SYNC_POOL_NUM];
 static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg);
 
@@ -132,16 +125,6 @@ void imgsys_cmdq_init(struct mtk_imgsys_dev *imgsys_dev, const int nr_imgsys_dev
 
 		}
 
-
-		#if IMGSYS_SECURE_ENABLE
-		/* request for imgsys secure gce thread */
-		for (idx = IMGSYS_ENG_MAX; idx < (IMGSYS_ENG_MAX + IMGSYS_SEC_THD); idx++) {
-			imgsys_sec_clt[idx-IMGSYS_ENG_MAX] = cmdq_mbox_create(dev, idx);
-			pr_info(
-				"%s: cmdq_mbox_create sec_thd(%d, 0x%x)\n",
-				__func__, idx, imgsys_sec_clt[idx-IMGSYS_ENG_MAX]);
-		}
-		#endif
 		/* parse hardware event */
 		for (idx = 0; idx < IMGSYS_CMDQ_EVENT_MAX; idx++) {
 			of_property_read_u16(dev->of_node,
@@ -170,12 +153,6 @@ void imgsys_cmdq_release(struct mtk_imgsys_dev *imgsys_dev)
 		cmdq_mbox_destroy(imgsys_clt[idx]);
 		imgsys_clt[idx] = NULL;
 	}
-	#if IMGSYS_SECURE_ENABLE
-	for (idx = 0; idx < IMGSYS_SEC_THD; idx++) {
-		cmdq_mbox_destroy(imgsys_sec_clt[idx]);
-		imgsys_sec_clt[idx] = NULL;
-	}
-	#endif
 
 	/* Release work_quque */
 	flush_workqueue(imgsys_cmdq_wq);
@@ -207,14 +184,6 @@ void imgsys_cmdq_streamoff(struct mtk_imgsys_dev *imgsys_dev)
 		dev_dbg(imgsys_dev->dev,
 			"%s: calling cmdq_mbox_stop(%d, 0x%x)\n",
 			__func__, idx, imgsys_clt[idx]);
-	}
-	#endif
-	#if IMGSYS_SECURE_ENABLE
-	if (is_sec_task_create) {
-		cmdq_sec_mbox_stop(imgsys_sec_clt[0]);
-		/* cmdq_pkt_destroy(pkt_sec); */
-		/* pkt_sec = NULL; */
-		is_sec_task_create = 0;
 	}
 	#endif
 }
@@ -568,16 +537,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 	frm_info->total_taskcnt = 0;
 	cmd_ofst = sizeof(struct GCERecoder);
 
-	#if IMGSYS_SECURE_ENABLE
-	if (frm_info->is_secReq && (is_sec_task_create == 0)) {
-		imgsys_cmdq_sec_sendtask(imgsys_dev);
-		is_sec_task_create = 1;
-		pr_info(
-			"%s: create imgsys secure task is_secReq(%d)\n",
-			__func__, frm_info->is_secReq);
-	}
-	#endif
-
 	for (frm_idx = 0; frm_idx < frm_num; frm_idx++) {
 		cmd_buf = (struct GCERecoder *)frm_info->user_info[frm_idx].g_swbuf;
 
@@ -695,11 +654,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 				frm_info->request_fd, frm_info->user_info[frm_idx].subfrm_idx,
 				frm_info->user_info[frm_idx].hw_comb, frm_info->frm_owner,
 				frm_idx, frm_num, blk_idx);
-			// Add secure token begin
-			#if IMGSYS_SECURE_ENABLE
-			if (frm_info->user_info[frm_idx].is_secFrm)
-				imgsys_cmdq_sec_cmd(pkt);
-			#endif
 
 			ret = imgsys_cmdq_parser(frm_info, &cb_param->pkt, &cmd[cmd_idx], hw_comb, cmd_num,
 				(pkt_ts_pa + 4 * pkt_ts_ofst), &pkt_ts_num, thd_idx);
@@ -718,12 +672,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 				goto sendtask_done;
 			}
 			cmd_idx += ret;
-
-			// Add secure token end
-			#if IMGSYS_SECURE_ENABLE
-			if (frm_info->user_info[frm_idx].is_secFrm)
-				imgsys_cmdq_sec_cmd(pkt);
-			#endif
 
 			IMGSYS_SYSTRACE_END();
 
@@ -984,30 +932,6 @@ int imgsys_cmdq_parser(struct swfrm_info_t *frm_info, struct cmdq_pkt *pkt,
 
 	return count;
 }
-
-#if IMGSYS_SECURE_ENABLE
-void imgsys_cmdq_sec_task_cb(struct imgsys_cb_data data)
-{
-	struct cmdq_pkt *pkt_sec = (struct cmdq_pkt *)data.data;
-
-	cmdq_pkt_destroy(pkt_sec);
-}
-
-int imgsys_cmdq_sec_sendtask(struct mtk_imgsys_dev *imgsys_dev)
-{
-	int ret = 0;
-	struct cmdq_client *clt_sec = NULL;
-	struct cmdq_pkt *pkt_sec;
-
-	clt_sec = imgsys_sec_clt[0];
-	pkt_sec = cmdq_pkt_create(clt_sec);
-	cmdq_sec_pkt_set_data(pkt_sec, 0, 0, CMDQ_SEC_DEBUG, CMDQ_METAEX_TZMP);
-	cmdq_sec_pkt_set_mtee(pkt_sec, true);
-	cmdq_pkt_finalize_loop(pkt_sec);
-	cmdq_pkt_flush_threaded(pkt_sec, imgsys_cmdq_sec_task_cb, (void *)pkt_sec);
-	return ret;
-}
-#endif
 
 void imgsys_cmdq_sec_cmd(struct cmdq_pkt *pkt)
 {

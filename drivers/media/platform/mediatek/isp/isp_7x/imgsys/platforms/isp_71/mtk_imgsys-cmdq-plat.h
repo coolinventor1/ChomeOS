@@ -10,7 +10,6 @@
 #define _MTK_IMGSYS_CMDQ_PLAT_H_
 
 #define IMGSYS_DVFS_ENABLE     (1)
-#define IMGSYS_SECURE_ENABLE   (0)
 
 /* Record info definitions */
 #define GCE_REC_MAX_FRAME_BLOCK     (40)

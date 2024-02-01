@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7094688_de2d6f21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-01T20:40:11Z",
+      "side": 1,
+      "message": "Hey Abhishek and Prashant,  \ncan you take a look at this CL to register partner and cable identity from the UCSI driver with GET_PD_MESSAGE. I had to re-write a lot of the previous CLs which added this for the partner, so I\u0027ve just merged all those changes here. Let me know if you have any questions.",
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

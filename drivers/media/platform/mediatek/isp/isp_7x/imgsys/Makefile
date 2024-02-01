@@ -14,8 +14,7 @@ mtk_imgsys-dev.o \
 mtk_imgsys-sys.o \
 mtk_imgsys-v4l2.o \
 mtk_imgsys-cmdq.o \
-mtk_imgsys-of.o \
-mtk_imgsys-trace.o
+mtk_imgsys-of.o
 
 mtk_imgsys_hw_isp-objs := \
 platforms/isp_71/mtk_imgsys-debug.o \

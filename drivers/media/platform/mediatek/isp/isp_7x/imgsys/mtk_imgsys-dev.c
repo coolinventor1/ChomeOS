@@ -17,9 +17,6 @@
 #include "mtk_imgsys-dev.h"
 #include "mtk-img-ipi.h"
 #include "mtk_header_desc.h"
-#include "mtk_imgsys-trace.h"
-#include "mtk_imgsys-vnode_id.h"
-
 
 struct fd_kva_list_t fd_kva_info_list = {
 	.mymutex = __MUTEX_INITIALIZER(fd_kva_info_list.mymutex),

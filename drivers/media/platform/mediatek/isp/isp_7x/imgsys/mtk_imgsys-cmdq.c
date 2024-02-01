@@ -52,33 +52,22 @@ static int imgsys_create_pkt(struct cmdq_pkt *pkt, struct cmdq_client *client, u
 
 	pkt->va_base = kzalloc(size, GFP_KERNEL);
 
-	if (!pkt->va_base) {
-		return ERR_PTR(-ENOMEM);
-	}
+	if (!pkt->va_base)
+		return -ENOMEM;
 
 	pkt->buf_size = size;
 	pkt->cl = (void *)client;
 
-	if ((pkt->cl) == NULL) {
-		return ERR_PTR(-EINVAL);
-	}
-
-	if ((client->chan) == NULL) {
-		return ERR_PTR(-EINVAL);
-	}
-
-	if ((client->chan->mbox) == NULL) {
-		return ERR_PTR(-EINVAL);
-	}
+	if (!pkt->cl || !client->chan || !client->chan->mbox)
+		return -EINVAL;
 
 	dev = client->chan->mbox->dev;
 	dma_addr = dma_map_single(dev, pkt->va_base, pkt->buf_size,
 				  DMA_TO_DEVICE);
-
 	if (dma_mapping_error(dev, dma_addr)) {
 		dev_err(dev, "dma map failed, size=%u\n", (u32)(u64)size);
 		kfree(pkt->va_base);
-		return ERR_PTR(-ENOMEM);
+		return -ENOMEM;
 	}
 
 	pkt->pa_base = dma_addr;
@@ -580,7 +569,7 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 					__func__, cb_param, blk_idx, frm_idx, frm_num);
 
 				/* create pkt and hook clt as pkt's private data */
-				if (imgsys_create_pkt(&cb_param->pkt, clt, 0x00004000) < 0) {
+				if (imgsys_create_pkt(&cb_param->pkt, clt, 0x00004000)) {
 					vfree(cb_param);
 					pr_info(
 							"%s: [ERROR] imgsys_create_pkt fail in block(%d)!\n",

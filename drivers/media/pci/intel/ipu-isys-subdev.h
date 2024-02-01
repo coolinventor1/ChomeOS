@@ -84,6 +84,7 @@ struct ipu_isys_subdev {
 	enum ipu_isl_mode isl_mode;
 	enum ipu_be_mode be_mode;
 	int source;	/* SSI stream source; -1 if unset */
+	bool initialized;
 };
 
 #define to_ipu_isys_subdev(__sd) \

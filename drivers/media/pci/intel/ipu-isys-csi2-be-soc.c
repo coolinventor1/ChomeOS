@@ -221,7 +221,10 @@ static void csi2_be_soc_set_ffmt(struct v4l2_subdev *sd,
 
 void ipu_isys_csi2_be_soc_cleanup(struct ipu_isys_csi2_be_soc *csi2_be_soc)
 {
-	v4l2_device_unregister_subdev(&csi2_be_soc->asd.sd);
+	if (csi2_be_soc->asd.initialized) {
+		v4l2_device_unregister_subdev(&csi2_be_soc->asd.sd);
+		csi2_be_soc->asd.initialized = false;
+	}
 	ipu_isys_subdev_cleanup(&csi2_be_soc->asd);
 	v4l2_ctrl_handler_free(&csi2_be_soc->av.ctrl_handler);
 	ipu_isys_video_cleanup(&csi2_be_soc->av);

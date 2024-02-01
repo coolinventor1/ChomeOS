@@ -1345,6 +1345,7 @@ static int mtk_imgsys_video_device_v4l2_register(struct mtk_imgsys_pipe *pipe,
 	vbq->ops = node->desc->vb2_ops;
 	vbq->mem_ops = &vb2_dma_contig_memops;
 	vbq->supports_requests = true;
+	vbq->requires_requests = true;
 	vbq->buf_struct_size = sizeof(struct mtk_imgsys_dev_buffer);
 	vbq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_COPY;
 	vbq->min_buffers_needed = 0;

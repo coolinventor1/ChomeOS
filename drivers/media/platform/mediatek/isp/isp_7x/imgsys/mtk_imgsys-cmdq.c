@@ -177,15 +177,6 @@ void imgsys_cmdq_streamoff(struct mtk_imgsys_dev *imgsys_dev)
 	dev_info(imgsys_dev->dev,
 		"%s: cmdq stream off (%d) idx(%d)\n", __func__, is_stream_off, idx);
 	is_stream_off = 1;
-
-	#if CMDQ_STOP_FUNC
-	for (idx = 0; idx < IMGSYS_ENG_MAX; idx++) {
-		cmdq_mbox_stop(imgsys_clt[idx]);
-		dev_dbg(imgsys_dev->dev,
-			"%s: calling cmdq_mbox_stop(%d, 0x%x)\n",
-			__func__, idx, imgsys_clt[idx]);
-	}
-	#endif
 }
 
 void imgsys_cmdq_cmd_dump(struct swfrm_info_t *frm_info, u32 frm_idx)

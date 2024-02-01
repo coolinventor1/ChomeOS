@@ -13,8 +13,6 @@
 #include "mtk_imgsys-dev.h"
 #include "mtk_imgsys-sys.h"
 
-#define CMDQ_STOP_FUNC         (0)
-
 #define MAX_FRAME_IN_TASK		64
 
 struct task_timestamp {

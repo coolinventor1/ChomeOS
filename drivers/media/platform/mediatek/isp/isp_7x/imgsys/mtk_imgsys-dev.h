@@ -270,29 +270,6 @@ struct mtk_imgsys_dev {
 	struct kref init_kref;
 };
 
-struct mtk_imgsys_time_state {
-	int req_fd;
-	u64 time_qbuf;
-	u64 time_qreq;
-	u64 time_composingStart;
-	u64 time_composingEnd;
-	u64 time_iovaworkp;
-	u64 time_qw2composer;
-	u64 time_compfuncStart;
-	u64 time_ipisendStart;
-	u64 time_reddonescpStart;
-	u64 time_doframeinfo;
-	u64 time_qw2runner;
-	u64 time_runnerStart;
-	u64 time_send2cmq;
-	u64 time_cmqret;
-	u64 time_sendtask;
-	u64 time_mdpcbStart;
-	u64 time_notifyStart;
-	u64 time_unmapiovaEnd;
-	u64 time_notify2vb2done;
-};
-
 struct scp_work {
 	struct work_struct work;
 	struct mtk_imgsys_request *req;
@@ -342,7 +319,7 @@ struct mtk_imgsys_request {
 	struct work_struct fw_work;
 	struct mtk_imgsys_hw_subframe *working_buf;
 	atomic_t buf_count;
-	struct mtk_imgsys_time_state tstate;
+	int request_fd;
 };
 
 int mtk_imgsys_dev_media_register(struct device *dev,

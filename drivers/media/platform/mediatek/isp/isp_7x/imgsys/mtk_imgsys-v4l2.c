@@ -477,12 +477,11 @@ static void mtk_imgsys_vb2_buf_queue(struct vb2_buffer *vb)
 		dev_dbg(pipe->imgsys_dev->dev,
 			"framo_no: (%d), reqfd-%d\n",
 			req->img_fparam.frameparam.frame_no, b->request_fd);
-		req->tstate.req_fd = b->request_fd;
+		req->request_fd = b->request_fd;
 		mutex_lock(&req->imgsys_pipe->lock);
 		mtk_imgsys_pipe_try_enqueue(req->imgsys_pipe);
 		mutex_unlock(&req->imgsys_pipe->lock);
 	}
-	req->tstate.time_qreq = ktime_get_boottime_ns()/1000;
 }
 
 static int mtk_imgsys_vb2_meta_queue_setup(struct vb2_queue *vq,
@@ -1263,7 +1262,6 @@ static int mtk_imgsys_vb2_request_validate(struct media_request *req)
 	atomic_set(&imgsys_req->buf_count, buf_count);
 	imgsys_req->id = mtk_imgsys_pipe_next_job_id(pipe);
 	imgsys_req->imgsys_pipe = pipe;
-	imgsys_req->tstate.time_sendtask = 0;
 	init_completion(&imgsys_req->done);
 	imgsys_req->used = true;
 	mtk_imgsys_pipe_debug_job(pipe, imgsys_req);

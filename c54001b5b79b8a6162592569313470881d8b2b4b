@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640f9e6f_adae31fa",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-02-01T06:40:34Z",
+      "side": 1,
+      "message": "Some reviewer said \"touchpad\" is a trademark, while the generic term is \"trackpad\".",
+      "revId": "c54001b5b79b8a6162592569313470881d8b2b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9eddf6_23360bdc",
+        "filename": "drivers/hid/hid-google-hammer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-02-01T06:40:34Z",
+      "side": 1,
+      "message": "You can put this on the same line. Also you need to check for error codes returned by `i2c_new_client_device()`\n\nIt\u0027s probably cleaner to update the DT on-the-fly. See https://lore.kernel.org/linux-arm-kernel/20231128084236.157152-3-wenst@chromium.org/ for an example `of_changeset_*`.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 51
+      },
+      "revId": "c54001b5b79b8a6162592569313470881d8b2b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f48a7afd_814d7753",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-01T13:32:54Z",
+      "side": 1,
+      "message": "`input/touchscreen/`\n\nMatch the file path.\n\nCheck out https://www.linaro.org/blog/tips-and-tricks-for-validating-devicetree-sources-with-the-devicetree-schema/ \n\nand run `make dt_binding_check`",
+      "range": {
+        "startLine": 4,
+        "startChar": 35,
+        "endLine": 4,
+        "endChar": 41
+      },
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfedf959_f8f3ef6e",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-01T13:32:54Z",
+      "side": 1,
+      "message": "I\u0027d suggest you use your company email address for this part, if applicable.\n`@hotmail.com` could be considered as an external contributor which is less preferred... but still okay if you insist.\n\nBut anyway, DON\u0027T use `@himax.corp-partner.google.com`. This section should show that Himax employees has the ownership, while Google is just one of the companies that Himax is working with.",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf36733_9b3793f5",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-01T13:32:54Z",
+      "side": 1,
+      "message": "`description: |`\n\nSee https://docs.kernel.org/devicetree/bindings/writing-schema.html#annotated-example-schema",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

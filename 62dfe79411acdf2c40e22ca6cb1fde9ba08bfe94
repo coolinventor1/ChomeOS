@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d048f909_97e1149b",
+        "filename": "drivers/media/pci/intel/ipu-isys-csi2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-02-01T09:13:10Z",
+      "side": 1,
+      "message": "I see the following in the linux-next\n\n```\ndrivers/media/i2c/mt9m114.c:    ret \u003d media_entity_pads_init(\u0026sd-\u003eentity, 2, pads);\ndrivers/media/i2c/mt9m114.c-    if (ret \u003c 0)\ndrivers/media/i2c/mt9m114.c-            return ret;\ndrivers/media/i2c/mt9m114.c-\ndrivers/media/i2c/mt9m114.c-    sensor-\u003eifp.frame_rate \u003d MT9M114_DEF_FRAME_RATE;\ndrivers/media/i2c/mt9m114.c-\n--\ndrivers/media/i2c/mt9p031.c:    ret \u003d media_entity_pads_init(\u0026mt9p031-\u003esubdev.entity, 1, \u0026mt9p031-\u003epad);\ndrivers/media/i2c/mt9p031.c-    if (ret \u003c 0)\ndrivers/media/i2c/mt9p031.c-            goto done;\ndrivers/media/i2c/mt9p031.c-\ndrivers/media/i2c/mt9p031.c-    mt9p031-\u003esubdev.flags |\u003d V4L2_SUBDEV_FL_HAS_DEVNODE;\n\n```\n\nSo media_entity_pads_init() appears to be fine with drivers modifying pad flags after the call.",
+      "parentUuid": "689a6ec5_53638f1c",
+      "revId": "62dfe79411acdf2c40e22ca6cb1fde9ba08bfe94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2002d130_fd67aa43",
         "filename": "drivers/media/pci/intel/ipu-isys-subdev.c",
         "patchSetId": 1

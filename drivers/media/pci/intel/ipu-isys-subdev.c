@@ -582,9 +582,12 @@ int ipu_isys_subdev_init(struct ipu_isys_subdev *asd,
 			 unsigned int num_pads,
 			 unsigned int num_source,
 			 unsigned int num_sink,
-			 unsigned int sd_flags)
+			 unsigned int sd_flags,
+			 unsigned int src_pad_idx,
+			 unsigned int sink_pad_idx)
 {
 	int rval = -EINVAL;
+	int i;
 
 	mutex_init(&asd->mutex);
 
@@ -599,6 +602,19 @@ int ipu_isys_subdev_init(struct ipu_isys_subdev *asd,
 
 	asd->pad = devm_kcalloc(&asd->isys->adev->dev, num_pads,
 				sizeof(*asd->pad), GFP_KERNEL);
+
+	/*
+	 * Out of range IDX means that this particular type of pad
+	 * does not exist.
+	 */
+	if (src_pad_idx != UINT_MAX)
+		asd->pad[src_pad_idx].flags = MEDIA_PAD_FL_SOURCE;
+	if (sink_pad_idx != UINT_MAX)
+		asd->pad[sink_pad_idx].flags = MEDIA_PAD_FL_SINK;
+
+	/* Just a sanity check */
+	for (i = 0; i < num_pads; i++)
+		WARN_ON_ONCE(asd->pad[i].flags == 0);
 
 	asd->ffmt = devm_kcalloc(&asd->isys->adev->dev, num_pads,
 				 sizeof(*asd->ffmt), GFP_KERNEL);

@@ -38,7 +38,7 @@ static int mtk_apu_wdt_irq_register(struct platform_device *pdev, struct mtk_apu
 	struct device *dev = apu->dev;
 	int ret = 0;
 
-	apu->wdt_irq_number = platform_get_irq_byname(pdev, "apu_wdt");
+	apu->wdt_irq_number = platform_get_irq(pdev, 0);
 	dev_dbg(dev, "%s: wdt_irq_number = %d\n", __func__, apu->wdt_irq_number);
 
 	ret = devm_request_irq(&pdev->dev, apu->wdt_irq_number, mtk_apu_wdt_isr,

@@ -15,23 +15,12 @@ static ssize_t reserv_time_remain_show(struct device *dev,
 	struct device_attribute *attr, char *buf)
 {
 	struct mdw_device *mdev = dev_get_drvdata(dev);
-	int ret = 0;
-	uint32_t num = 0;
-
-	if (!mdev) {
-		dev_err(dev, "[error] no mdw device\n");
-		ret = -ENODEV;
-		goto out;
-	}
+	uint32_t num;
 
 	/* get dma normal task num */
 	num = mdev->dev_funcs->get_info(mdev, MDW_INFO_RESERV_TIME_REMAIN);
-	ret = sprintf(buf, "%u\n", num);
-	if (ret < 0)
-		dev_info(dev, "[warn] show reserv_time_remain fail(%d)\n", ret);
 
-out:
-	return ret;
+	return sprintf(buf, "%u\n", num);
 }
 static DEVICE_ATTR_RO(reserv_time_remain);
 
@@ -39,23 +28,12 @@ static ssize_t dsp_task_num_show(struct device *dev,
 	struct device_attribute *attr, char *buf)
 {
 	struct mdw_device *mdev = dev_get_drvdata(dev);
-	int ret = 0;
-	uint32_t num = 0;
-
-	if (!mdev) {
-		dev_err(dev, "[error] no mdw device\n");
-		ret = -ENODEV;
-		goto out;
-	}
+	uint32_t num;
 
 	/* get dma normal task num */
 	num = mdev->dev_funcs->get_info(mdev, MDW_INFO_NORMAL_TASK_DSP);
-	ret = sprintf(buf, "%u\n", num);
-	if (ret < 0)
-		dev_info(dev, "[warn] show dsp task num fail(%d)\n", ret);
 
-out:
-	return ret;
+	return sprintf(buf, "%u\n", num);
 }
 static DEVICE_ATTR_RO(dsp_task_num);
 
@@ -63,23 +41,12 @@ static ssize_t dla_task_num_show(struct device *dev,
 	struct device_attribute *attr, char *buf)
 {
 	struct mdw_device *mdev = dev_get_drvdata(dev);
-	int ret = 0;
-	uint32_t num = 0;
-
-	if (!mdev) {
-		dev_err(dev, "[error] no mdw device\n");
-		ret = -ENODEV;
-		goto out;
-	}
+	uint32_t num;
 
 	/* get dla normal task num */
 	num = mdev->dev_funcs->get_info(mdev, MDW_INFO_NORMAL_TASK_DLA);
-	ret = sprintf(buf, "%u\n", num);
-	if (ret < 0)
-		dev_info(dev, "[warn] show dla task num fail(%d)\n", ret);
 
-out:
-	return ret;
+	return sprintf(buf, "%u\n", num);
 }
 static DEVICE_ATTR_RO(dla_task_num);
 
@@ -87,23 +54,12 @@ static ssize_t dma_task_num_show(struct device *dev,
 	struct device_attribute *attr, char *buf)
 {
 	struct mdw_device *mdev = dev_get_drvdata(dev);
-	int ret = 0;
-	uint32_t num = 0;
-
-	if (!mdev) {
-		dev_err(dev, "[error] no mdw device\n");
-		ret = -ENODEV;
-		goto out;
-	}
+	uint32_t num;
 
 	/* get dma normal task num */
 	num = mdev->dev_funcs->get_info(mdev, MDW_INFO_NORMAL_TASK_DMA);
-	ret = sprintf(buf, "%u\n", num);
-	if (ret < 0)
-		dev_info(dev, "[warn] show dma task num fail(%d)\n", ret);
 
-out:
-	return ret;
+	return sprintf(buf, "%u\n", num);
 }
 static DEVICE_ATTR_RO(dma_task_num);
 
@@ -150,38 +106,31 @@ static ssize_t ulog_show(struct device *dev,
 	struct device_attribute *attr, char *buf)
 {
 	struct mdw_device *mdev = dev_get_drvdata(dev);
-	int ret = 0;
-	uint32_t log_lv = 0;
-
-	if (!mdev) {
-		dev_err(dev, "[error] no mdw device\n");
-		ret = -ENODEV;
-		goto out;
-	}
+	uint32_t log_lv;
 
 	log_lv = mdev->dev_funcs->get_info(mdev, MDW_INFO_ULOG);
-	ret = sprintf(buf, "%u\n", log_lv);
-	if (ret < 0)
-		dev_info(dev, "[warn] show ulog fail(%d)\n", log_lv);
 
-out:
-	return ret;
+	return sprintf(buf, "%u\n", log_lv);
 }
 
 static ssize_t ulog_store(struct device *dev,
-	struct device_attribute *attr, const char *buf,
-	size_t count)
+	struct device_attribute *attr, const char *buf, size_t count)
 {
 	struct mdw_device *mdev = dev_get_drvdata(dev);
-	uint32_t val = 0;
+	uint32_t val;
+	int ret;
 
-	if (!mdev) {
-		dev_err(dev, "[error] no mdw device\n");
-		return -ENODEV;
+	ret = kstrtouint(buf, 0, &val);
+	if (ret) {
+		dev_err(mdev->dev, "failed to parse ulog value\n");
+		return ret;
+	} else {
+		ret = mdev->dev_funcs->set_param(mdev, MDW_INFO_ULOG, val);
+		if (ret) {
+			dev_err(mdev->dev, "failed to set ulog value\n");
+			return ret;
+		}
 	}
-
-	if (!kstrtouint(buf, 0, &val))
-		mdev->dev_funcs->set_param(mdev, MDW_INFO_ULOG, val);
 
 	return count;
 }
@@ -191,22 +140,10 @@ static ssize_t klog_show(struct device *dev,
 	struct device_attribute *attr, char *buf)
 {
 	struct mdw_device *mdev = dev_get_drvdata(dev);
-	int ret = 0;
-	uint32_t log_lv = 0;
-
-	if (!mdev) {
-		dev_err(dev, "[error] no mdw device\n");
-		ret = -ENODEV;
-		goto out;
-	}
+	uint32_t log_lv;
 
 	log_lv = mdev->dev_funcs->get_info(mdev, MDW_INFO_KLOG);
-	ret = sprintf(buf, "%u\n", log_lv);
-	if (ret < 0)
-		dev_info(dev, "[warn] show klog fail(%d)\n", log_lv);
-
-out:
-	return ret;
+	return sprintf(buf, "%u\n", log_lv);
 }
 
 static ssize_t klog_store(struct device *dev,
@@ -214,16 +151,19 @@ static ssize_t klog_store(struct device *dev,
 	size_t count)
 {
 	struct mdw_device *mdev = dev_get_drvdata(dev);
-	uint32_t val = 0;
+	uint32_t val;
+	int ret;
 
-	if (!mdev) {
-		dev_err(dev, "[error] no mdw device\n");
-		return -ENODEV;
-	}
-
-	if (!kstrtouint(buf, 0, &val)) {
-		dev_info(dev, "set klog(%u)\n", val);
-		mdev->dev_funcs->set_param(mdev, MDW_INFO_KLOG, val);
+	ret = kstrtouint(buf, 0, &val);
+	if (ret) {
+		dev_err(mdev->dev, "failed to parse klog value\n");
+		return ret;
+	} else {
+		ret = mdev->dev_funcs->set_param(mdev, MDW_INFO_KLOG, val);
+		if (ret) {
+			dev_err(mdev->dev, "failed to set klog value\n");
+			return ret;
+		}
 	}
 
 	return count;
@@ -241,40 +181,29 @@ static struct attribute_group mdw_log_attr_group = {
 	.attrs	= mdw_log_attrs,
 };
 
+static const struct attribute_group *mdw_attribute_groups[] = {
+	&mdw_devinfo_attr_group,
+	&mdw_sched_attr_group,
+	&mdw_log_attr_group,
+	&mdw_mem_attr_group,
+	NULL
+};
+
 int mdw_sysfs_init(struct mdw_device *mdev)
 {
-	int ret = 0;
+	int ret;
 
-	/* create /sys/class/misc/apusys/xxx */
-	ret = sysfs_create_group(&mdev->misc_dev->this_device->kobj,
-		&mdw_devinfo_attr_group);
+	/* create in
+	 * /sys/devices/platform/soc/19001000.remoteproc/19001000.remoteproc.apu-mdw-rpmsg.4.-1
+	 */
+	ret = device_add_groups(mdev->dev, mdw_attribute_groups);
 	if (ret)
-		dev_err(mdev->dev, "[error] create mdw devinfo attr fail, ret %d\n", ret);
-
-	ret = sysfs_create_group(&mdev->misc_dev->this_device->kobj,
-		&mdw_sched_attr_group);
-	if (ret)
-		dev_err(mdev->dev, "[error] create mdw sched attr fail, ret %d\n", ret);
-
-	ret = sysfs_create_group(&mdev->misc_dev->this_device->kobj,
-		&mdw_log_attr_group);
-	if (ret)
-		dev_err(mdev->dev, "[error] create mdw log attr fail, ret %d\n", ret);
-
-	ret = sysfs_create_group(&mdev->misc_dev->this_device->kobj,
-		&mdw_mem_attr_group);
-	if (ret)
-		dev_err(mdev->dev, "[error] create mdw mem attr fail, ret %d\n", ret);
+		dev_err(mdev->dev, "[error] create mdw sysfs entries failed: %d\n", ret);
 
 	return ret;
 }
 
 void mdw_sysfs_deinit(struct mdw_device *mdev)
 {
-	struct device *dev = mdev->misc_dev->this_device;
-
-	sysfs_remove_group(&dev->kobj, &mdw_mem_attr_group);
-	sysfs_remove_group(&dev->kobj, &mdw_log_attr_group);
-	sysfs_remove_group(&dev->kobj, &mdw_sched_attr_group);
-	sysfs_remove_group(&dev->kobj, &mdw_devinfo_attr_group);
+	device_remove_groups(mdev->dev, mdw_attribute_groups);
 }

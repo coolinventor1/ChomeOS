@@ -70,7 +70,6 @@ static int apu_power_rx_callback(struct rpmsg_device *rpdev, void *data,
 	int cmd = *((int*)data);
 	int ret = 0, temp = -1;
 	struct apupwr_rpmsg_data rpmsg_data;
-	struct thermal_zone_device *apu_tz;
 
 	if (!len) {
 		dev_err(dev, "apu power rpmsg received empty rply\n");
@@ -80,16 +79,15 @@ static int apu_power_rx_callback(struct rpmsg_device *rpdev, void *data,
 
 	switch ((enum apupwr_rpmsg_cmd)cmd) {
 	case APUPWR_THERMAL_GET_TEMP:
-		apu_tz = thermal_zone_get_zone_by_name(apupwr->tz_name);
-		if (IS_ERR(apu_tz)) {
-			dev_err(dev, "%s: thermal zone %s not found\n", __func__, apupwr->tz_name);
+		if (apupwr->apu_tz == NULL) {
+			dev_err(dev, "%s: thermal zone not found\n", __func__);;
+			break;
+		}
+
+		ret = thermal_zone_get_temp(apupwr->apu_tz, &temp);
+		if (ret) {
+			dev_err(dev, "%s: thermal zone get temp failed\n", __func__);
 			temp = THERMAL_TEMP_INVALID;
-		} else {
-			ret = thermal_zone_get_temp(apu_tz, &temp);
-			if (ret) {
-				dev_err(dev, "%s: thermal zone %s get temp failed\n", __func__, apupwr->tz_name);
-				temp = THERMAL_TEMP_INVALID;
-			}
 		}
 
 		rpmsg_data.cmd = APUPWR_THERMAL_GET_TEMP;
@@ -115,6 +113,8 @@ static int apu_power_rx_probe(struct rpmsg_device *rpdev)
 	struct apu_power_rpmsg *power_rpmsg;
 	struct rpmsg_driver *rpdrv = to_rpmsg_driver(rpdev->dev.driver);
 	struct apu_power *apupwr = rx_to_apu_power(rpdrv);
+	struct device_node *node = dev->of_node;
+	const char *tz_name;
 
 	dev_info(dev, "%s: name=%s, src=%d\n", __func__,
 			rpdev->id.name, rpdev->src);
@@ -142,6 +142,16 @@ static int apu_power_rx_probe(struct rpmsg_device *rpdev)
 	dev_set_drvdata(dev, power_rpmsg);
 	apupwr->rx_rpmsg_device = rpdev;
 
+	if (of_property_read_string(node, "apusys,thermal-zones", &tz_name)) {
+		dev_err(dev, "%s: mtk apu thermal-zones name no found\n", __func__);
+	} else {
+		apupwr->apu_tz = thermal_zone_get_zone_by_name(tz_name);
+		if (IS_ERR(apupwr->apu_tz)) {
+			dev_err(dev, "%s: thermal zone %s not found\n", __func__, tz_name);
+			apupwr->apu_tz = NULL;
+		}
+	}
+
 	return 0;
 }
 
@@ -153,6 +163,7 @@ static void apu_power_rx_remove(struct rpmsg_device *rpdev)
 
 	rpmsg_destroy_ept(power_rpmsg->ept);
 	apupwr->rx_rpmsg_device = NULL;
+	apupwr->apu_tz = NULL;
 }
 
 static const struct of_device_id apupwr_rx_rpmsg_of_match[] = {
@@ -173,7 +184,6 @@ static struct rpmsg_driver pwr_rx_rpmsg_drv = {
 int apu_power_ipi_init(struct device *dev)
 {
 	struct apu_power *apupwr = dev_get_drvdata(dev);
-	struct device_node *node = dev->of_node;
 	int ret = 0;
 	int ret_all = 0;
 
@@ -184,11 +194,6 @@ int apu_power_ipi_init(struct device *dev)
 		dev_err(dev, "%s: failed to register rx rpmsg\n", __func__);
 		ret_all |= ret;
 	}
-
-	if (of_property_read_string(node, "apusys,thermal-zones",
-				    &apupwr->tz_name))
-		dev_warn(dev, "%s: mtk apu thermal-zones name no found\n",
-			__func__);
 
 	return ret_all;
 }

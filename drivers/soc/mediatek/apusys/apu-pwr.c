@@ -120,6 +120,8 @@ static int apu_power_remove(struct platform_device *pdev)
 	if (check_pwr_data(apupwr))
 		return -ENODEV;
 
+	pm_runtime_disable(dev);
+
 	apu_power_ipi_exit(dev);
 
 	return 0;

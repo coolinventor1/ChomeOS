@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "000308b9_bce9ae3e",
+        "filename": "drivers/remoteproc/Kconfig",
+        "patchSetId": 36
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e41bc1c5_963c8b57",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c69107ba_e979ef38",
@@ -100,6 +118,30 @@
       "writtenOn": "2024-01-15T10:57:27Z",
       "side": 1,
       "message": "If you want to split out support for various platforms, use proper Kconfig options. Otherwise just always include it and drop the macro.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8004b409_4e7fb40b",
+        "filename": "drivers/remoteproc/Makefile",
+        "patchSetId": 36
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d4f0cca_4ba5f938",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -600,6 +642,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d016e7_30f6a738",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done, we have moved this function to the additional debug patch, which is not included in the downstream ToT.",
+      "parentUuid": "e8fd17ac_13c75867",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 1
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b382c67_21f7ef5f",
@@ -927,6 +993,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54bf7169_8e9decb2",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done, we have moved this function to the additional debug patch, which is not included in the downstream ToT.",
+      "parentUuid": "c1491574_311b57ea",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 6
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a49f0987_b8ac7552",
@@ -1067,6 +1157,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcbf73cf_93b491a2",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "267139ef_4442ef45",
+      "range": {
+        "startLine": 458,
+        "startChar": 3,
+        "endLine": 492,
+        "endChar": 1
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d78bdf1_8992f479",
@@ -1080,6 +1194,30 @@
       "writtenOn": "2024-01-15T08:20:45Z",
       "side": 1,
       "message": "As mentioned before, drop the affinity setting code.",
+      "range": {
+        "startLine": 502,
+        "startChar": 0,
+        "endLine": 503,
+        "endChar": 87
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72f20ec_e036b579",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d78bdf1_8992f479",
       "range": {
         "startLine": 502,
         "startChar": 0,
@@ -1130,6 +1268,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d85cc18a_7b59bcfc",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca0dd6bc_f7b3fe58",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebfa2572_4ead64ee",
@@ -1143,6 +1299,30 @@
       "writtenOn": "2024-01-16T12:02:43Z",
       "side": 1,
       "message": "Shouldn\u0027t need the `(void *)` cast.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 39
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea6b4547_fd7dfd24",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "if we remove the `(void *)` here, it will raise compile error\n`error: incompatible pointer types assigning to \u0027struct ptimg_hdr_t *\u0027 from \u0027const u8 *\u0027 (aka \u0027const unsigned char *\u0027)`",
+      "parentUuid": "ebfa2572_4ead64ee",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -1207,6 +1387,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1417b6d_f7d55419",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "If we remove `(void *)` here, the address of img will seems to be incorrect.\nSince `hdr` is a pointer of `struct ptimg_hdr_t`, without the `(void *)` casting, the added size will be multiplied by `sizeof(struct ptimg_hdr_t)`",
+      "parentUuid": "fecbc9d3_0b49cc41",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "329cc6f1_ad16bb57",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
         "patchSetId": 36
@@ -1218,6 +1416,30 @@
       "writtenOn": "2024-01-16T12:02:43Z",
       "side": 1,
       "message": "Use `round_up()` from `linux/math.h` if rounding up to power-of-2. Use `roundup()` otherwise.\n\nAlso make the debug message debug level.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 44
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0636d1b2_b4ed6e18",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "329cc6f1_ad16bb57",
       "range": {
         "startLine": 122,
         "startChar": 0,
@@ -1335,6 +1557,30 @@
       "writtenOn": "2024-01-16T12:02:43Z",
       "side": 1,
       "message": "Use `round_up()` from `linux/math.h` if rounding up to power-of-2. Use `roundup()` otherwise.",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 31
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e84be50_483a4a0e",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a81d35c7_363141c6",
       "range": {
         "startLine": 203,
         "startChar": 0,
@@ -1766,6 +2012,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa110849_cdf3c64f",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "604992a4_903e0105",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58b27ef0_3cae0fda",
@@ -1900,6 +2170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42441cfb_53bd13be",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59c65416_750e0367",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92d9e294_9281671d",
@@ -1948,6 +2236,24 @@
       "writtenOn": "2024-01-15T10:57:27Z",
       "side": 1,
       "message": "```suggestion\n\tdata \u003d of_device_get_match_data(dev);\n```\n\nNo need to cast.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "361bc388_c42b9d39",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "It seems that removing the casting will cause the compiled error.\n`error: assigning to \u0027struct mtk_apu_platdata *\u0027 from \u0027const void *\u0027 discards qualifiers [-Werror,-Wincompatible-pointer-types-discards-qualifiers]`",
+      "parentUuid": "53e74125_9c119798",
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -2320,6 +2626,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f56b695_eb44eda1",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29242e4e_b8e2fc87",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b18535b_8b4c1955",
@@ -2640,6 +2964,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dac5243_fdd49420",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "880d74d2_e587bf62",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d1383bc_d9f01af7",
@@ -2710,6 +3058,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b371df7_f4f6e8ee",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aafa0f64_9d435f8f",
+      "range": {
+        "startLine": 159,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 1
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f4af238_3b86ec99",
@@ -2723,6 +3095,30 @@
       "writtenOn": "2024-01-16T12:02:43Z",
       "side": 1,
       "message": "This is not used anywhere. Not even in the watchdog exception code.\n\nAlso this can be simplified as below, and `devm_ioremap_resource()` itself prints out error messages, so you don\u0027t need to add them.\n\n```suggestion\n\tapu-\u003eapu_wdt \u003d devm_platform_ioremap_resource_byname(pdev, \"apu_wdt\");\n\tif (IS_ERR(apu-\u003eapu_wdt))\n\t\treturn PTR_ERR(apu-\u003eapu_wdt);\n```",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 2
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ecedf15_af71edf6",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f4af238_3b86ec99",
       "range": {
         "startLine": 197,
         "startChar": 0,
@@ -2756,6 +3152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "462845bb_051ff7a1",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "620fc408_863901b0",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 44
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bab51e56_87dce72d",
@@ -2779,6 +3199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3bd437_48aac31a",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bab51e56_87dce72d",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ac32ffb_74395653",
@@ -2792,6 +3236,30 @@
       "writtenOn": "2024-01-15T10:57:27Z",
       "side": 1,
       "message": "Please use bitfields or boolean fields in `struct mtk_apu_platdata` instead of flags. This makes it easier to read and makes the tests shorter.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7cbf56_ea628cf5",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ac32ffb_74395653",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -3161,6 +3629,24 @@
       "writtenOn": "2024-01-16T12:02:43Z",
       "side": 1,
       "message": "Use `round_up()` from `linux/math.h` if rounding up to power-of-2. Use `roundup()` otherwise.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48cac2e_84c55802",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu_loadimage.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-01T03:02:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cee3cd5f_303d2ede",
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

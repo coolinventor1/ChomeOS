@@ -16,6 +16,57 @@
       "message": "Hey Abhishek and Prashant,  \ncan you take a look at this CL to register partner and cable identity from the UCSI driver with GET_PD_MESSAGE. I had to re-write a lot of the previous CLs which added this for the partner, so I\u0027ve just merged all those changes here. Let me know if you have any questions.",
       "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b7149b_bee66682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-02-01T22:12:41Z",
+      "side": 1,
+      "message": "overall lgtm w/ similar comments as CL before this on cable properties",
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d62d44f_cb43cffc",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-02-01T22:12:41Z",
+      "side": 1,
+      "message": "same nit as previous CL: visually, this probably looks better w/ `ucsi_check_connector_capability` above",
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "089be239_69ac00c0",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-02-01T22:12:41Z",
+      "side": 1,
+      "message": "same question as previous CL: inconsistent with usage in `ucsi_handle_connector_change`",
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

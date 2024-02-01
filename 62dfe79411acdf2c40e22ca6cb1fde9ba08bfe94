@@ -33,6 +33,57 @@
       "message": "Tested on v6.6 and upstream.",
       "revId": "62dfe79411acdf2c40e22ca6cb1fde9ba08bfe94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a62c5c_4a14aaca",
+        "filename": "drivers/media/pci/intel/ipu-isys-csi2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-02-01T09:07:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we actually set all the flags before calling media_entity_pads_init()?",
+      "revId": "62dfe79411acdf2c40e22ca6cb1fde9ba08bfe94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2002d130_fd67aa43",
+        "filename": "drivers/media/pci/intel/ipu-isys-subdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-02-01T09:07:16Z",
+      "side": 1,
+      "message": "Hmm, in what case the flags here would be non-zero?",
+      "revId": "62dfe79411acdf2c40e22ca6cb1fde9ba08bfe94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12151bd_b801fd74",
+        "filename": "drivers/media/pci/intel/ipu-isys-subdev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-02-01T09:07:16Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this be actually a good thing to have inside media_entity_pads_init()?",
+      "revId": "62dfe79411acdf2c40e22ca6cb1fde9ba08bfe94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

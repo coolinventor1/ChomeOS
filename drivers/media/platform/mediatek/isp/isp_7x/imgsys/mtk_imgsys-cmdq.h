@@ -14,8 +14,6 @@
 #include "mtk_imgsys-sys.h"
 
 #define CMDQ_STOP_FUNC         (0)
-#define CMDQ_EXT         (0)
-//#define CMDQ_EXT_TS
 
 #define MAX_FRAME_IN_TASK		64
 
@@ -161,9 +159,7 @@ void imgsys_cmdq_clearevent(int event_id);
 
 void mtk_imgsys_power_ctrl(struct mtk_imgsys_dev *imgsys_dev, bool isPowerOn);
 
-bool imgsys_cmdq_ts_enable(void);
 u32 imgsys_wpe_bwlog_enable(void);
-bool imgsys_cmdq_ts_dbg_enable(void);
 bool imgsys_dvfs_dbg_enable(void);
 
 #endif /* _MTK_IMGSYS_CMDQ_H_ */

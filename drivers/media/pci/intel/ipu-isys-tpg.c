@@ -223,7 +223,10 @@ static struct media_entity_operations tpg_entity_ops = {
 
 void ipu_isys_tpg_cleanup(struct ipu_isys_tpg *tpg)
 {
-	v4l2_device_unregister_subdev(&tpg->asd.sd);
+	if (tpg->asd.initialized) {
+		v4l2_device_unregister_subdev(&tpg->asd.sd);
+		tpg->asd.initialized = false;
+	}
 	ipu_isys_subdev_cleanup(&tpg->asd);
 	ipu_isys_video_cleanup(&tpg->av);
 }

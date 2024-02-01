@@ -78,6 +78,32 @@
 #define DRIVING_PARAM_8_DEFAULT	(XTP_LN_TX_LCTXCP1_SW2_PRE1_DEFAULT | \
 				 XTP_LN_TX_LCTXCP1_SW3_PRE0_DEFAULT)
 
+#define MTK_DP_PHY_DIG_DA_REG_12		(PHY_OFFSET + 0xd0)
+#define RG_XTP_glb_txpll_ssc_delta1_hbr 0x024d
+#define RG_XTP_glb_txpll_ssc_delta1_rbr 0x02c3
+#define DP_PHD_GLOBAL_DA_REGISTER_12 (RG_XTP_glb_txpll_ssc_delta1_hbr | \
+				 RG_XTP_glb_txpll_ssc_delta1_rbr)
+
+#define MTK_DP_PHY_DIG_DA_REG_13		(PHY_OFFSET + 0xd4)
+#define RG_XTP_glb_txpll_ssc_delta1_hbr3 0x01ba
+#define RG_XTP_glb_txpll_ssc_delta1_hbr2 0x024d
+#define DP_PHD_GLOBAL_DA_REGISTER_13 (RG_XTP_glb_txpll_ssc_delta1_hbr3 | \
+				 RG_XTP_glb_txpll_ssc_delta1_hbr2)
+
+
+#define MTK_DP_PHY_DIG_DA_REG_14		(PHY_OFFSET + 0xd8)
+#define RG_XTP_glb_txpll_ssc_delta_hbr	0x01fe
+#define RG_XTP_glb_txpll_ssc_delta_rbr  0x02b0
+#define DP_PHD_GLOBAL_DA_REGISTER_14 (RG_XTP_glb_txpll_ssc_delta_hbr | \
+				 RG_XTP_glb_txpll_ssc_delta_rbr)
+
+#define MTK_DP_PHY_DIG_DA_REG_15		(PHY_OFFSET + 0xdc)
+#define RG_XTP_glb_txpll_ssc_delta_hbr3 0x01ae
+#define RG_XTP_glb_txpll_ssc_delta_hbr2 0x023d
+#define DP_PHD_GLOBAL_DA_REGISTER_15 (RG_XTP_glb_txpll_ssc_delta_hbr3 | \
+				 RG_XTP_glb_txpll_ssc_delta_hbr2)
+
+
 struct mtk_dp_phy {
 	struct regmap *regs;
 };
@@ -136,6 +162,15 @@ static int mtk_dp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
 
 	regmap_update_bits(dp_phy->regs, MTK_DP_PHY_DIG_PLL_CTL_1,
 			   TPLL_SSC_EN, opts->dp.ssc ? TPLL_SSC_EN : 0);
+
+	regmap_write(dp_phy->regs, MTK_DP_PHY_DIG_DA_REG_12,
+				DP_PHD_GLOBAL_DA_REGISTER_12);
+	regmap_write(dp_phy->regs, MTK_DP_PHY_DIG_DA_REG_13,
+				DP_PHD_GLOBAL_DA_REGISTER_13);
+	regmap_write(dp_phy->regs, MTK_DP_PHY_DIG_DA_REG_14,
+				DP_PHD_GLOBAL_DA_REGISTER_14);
+	regmap_write(dp_phy->regs, MTK_DP_PHY_DIG_DA_REG_15,
+				DP_PHD_GLOBAL_DA_REGISTER_15);
 
 	return 0;
 }

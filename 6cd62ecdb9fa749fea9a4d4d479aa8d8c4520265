@@ -37,6 +37,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef23b215_e405b5e3",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-02-01T22:48:43Z",
+      "side": 1,
+      "message": "Is it safe to assume that UCSI uses the exact same struct format (and byte spacing/alignment) as `struct usb_pd_identity`? If not, I would prefer defining a separate struct for UCSI, and then copying the elements to the struct usb_pd_identity struct.\n\nWe should not assume that the Linux kernel struct header is something the UCSI *will* also use.",
+      "range": {
+        "startLine": 646,
+        "startChar": 72,
+        "endLine": 646,
+        "endChar": 94
+      },
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcff26bc_06a45110",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-02-01T22:48:43Z",
+      "side": 1,
+      "message": "nit: This is only being used in 1 place, so just online it on L685.",
+      "range": {
+        "startLine": 676,
+        "startChar": 1,
+        "endLine": 676,
+        "endChar": 31
+      },
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b64ba7_7a81f75a",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-02-01T22:48:43Z",
+      "side": 1,
+      "message": "nit: Failed (since this isn\u0027t a wrapped error).",
+      "range": {
+        "startLine": 685,
+        "startChar": 22,
+        "endLine": 685,
+        "endChar": 28
+      },
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a34817_cecd1686",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-02-01T22:48:43Z",
+      "side": 1,
+      "message": "nit: This is only being used in 1 place, so just inline it on L701",
+      "range": {
+        "startLine": 692,
+        "startChar": 1,
+        "endLine": 692,
+        "endChar": 31
+      },
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd8914e_c270c673",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-02-01T22:48:43Z",
+      "side": 1,
+      "message": "Ditto L685",
+      "range": {
+        "startLine": 701,
+        "startChar": 22,
+        "endLine": 701,
+        "endChar": 28
+      },
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d62d44f_cb43cffc",
         "filename": "drivers/usb/typec/ucsi/ucsi.c",
         "patchSetId": 1

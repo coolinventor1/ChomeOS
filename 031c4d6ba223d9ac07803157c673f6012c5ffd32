@@ -16,6 +16,57 @@
       "message": "Hey Abhishek and Prashant,  \ncan you take a look at this update to register cables from the UCSI driver? Let me know if you have any questions.",
       "revId": "031c4d6ba223d9ac07803157c673f6012c5ffd32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c04817c_3edc7be3",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-02-01T22:05:32Z",
+      "side": 1,
+      "message": "nit: upstream style guide and this file conflict on using parentheses around return values. I\u0027d prefer to stay consistent to this file and just do a large refactor of all the uses at once.\n\n@prashant - What do you think?",
+      "revId": "031c4d6ba223d9ac07803157c673f6012c5ffd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122f6db3_2374c3e3",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-02-01T22:05:32Z",
+      "side": 1,
+      "message": "nit: Should we put this right below `ucsi_check_connector_capability`? Looks cleaner (not sure if there\u0027s a functional reason why it can\u0027t be there).",
+      "revId": "031c4d6ba223d9ac07803157c673f6012c5ffd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b77d2a_669afdb1",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-02-01T22:05:32Z",
+      "side": 1,
+      "message": "`ucsi_handle_connector_change` triggers cable check on any partner connection and not only when the power mode is PD. Which instance is correct?",
+      "revId": "031c4d6ba223d9ac07803157c673f6012c5ffd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

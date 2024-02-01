@@ -1719,8 +1719,7 @@ static int mtk_imgsys_res_init(struct platform_device *pdev,
 	if (!imgsys_dev->mdpcb_wq) {
 		dev_info(imgsys_dev->dev,
 			"%s: unable to alloc mdpcb workqueue\n", __func__);
-		ret = -ENOMEM;
-		goto destroy_mdpcb_wq;
+		return -ENOMEM;
 	}
 
 	imgsys_dev->composer_wq =
@@ -1732,7 +1731,7 @@ static int mtk_imgsys_res_init(struct platform_device *pdev,
 		dev_info(imgsys_dev->dev,
 			"%s: unable to alloc composer workqueue\n", __func__);
 		ret = -ENOMEM;
-		goto destroy_composer_wq;
+		goto destroy_mdpcb_wq;
 	}
 
 	imgsys_dev->runner_wq =
@@ -1744,15 +1743,12 @@ static int mtk_imgsys_res_init(struct platform_device *pdev,
 		dev_info(imgsys_dev->dev,
 			"%s: unable to alloc runner workqueue\n", __func__);
 		ret = -ENOMEM;
-		goto destroy_runner_wq;
+		goto destroy_composer_wq;
 	}
 
 	init_waitqueue_head(&imgsys_dev->flushing_waitq);
 
 	return 0;
-
-destroy_runner_wq:
-	destroy_workqueue(imgsys_dev->runner_wq);
 
 destroy_composer_wq:
 	destroy_workqueue(imgsys_dev->composer_wq);

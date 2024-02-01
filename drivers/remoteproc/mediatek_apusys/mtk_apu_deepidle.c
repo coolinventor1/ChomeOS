@@ -39,7 +39,7 @@ static struct dpidle_msg recv_msg;
 
 int mtk_apu_deepidle_power_on_aputop(struct mtk_apu *apu)
 {
-	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
+	const struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
 	struct device *dev = apu->dev;
 	struct timespec64 begin, end, delta;
 	uint32_t wait_ms = 10000;
@@ -126,7 +126,7 @@ static int mtk_apu_deepidle_send_ack(struct mtk_apu *apu, uint32_t cmd, uint32_t
 
 static void __mtk_apu_deepidle(struct mtk_apu *apu)
 {
-	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
+	const struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
 	struct dpidle_msg *msg = &recv_msg;
 	int ret;
 

@@ -51,7 +51,7 @@ static void *mtk_apu_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_
 static int __mtk_apu_run(struct rproc *rproc)
 {
 	struct mtk_apu *apu = (struct mtk_apu *)rproc->priv;
-	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
+	const struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
 	struct device *dev = apu->dev;
 	struct mtk_apu_run *run = &apu->run;
 	struct timespec64 begin, end, delta;
@@ -129,7 +129,7 @@ static int mtk_apu_attach(struct rproc *rproc)
 static int mtk_apu_stop(struct rproc *rproc)
 {
 	struct mtk_apu *apu = (struct mtk_apu *)rproc->priv;
-	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
+	const struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
 
 	if (!hw_ops->stop) {
 		WARN_ON(1);
@@ -292,11 +292,11 @@ static int mtk_apu_probe(struct platform_device *pdev)
 	struct device_node *np = dev->of_node;
 	struct rproc *rproc;
 	struct mtk_apu *apu;
-	struct mtk_apu_platdata *data;
-	struct mtk_apu_hw_ops *hw_ops;
+	const struct mtk_apu_platdata *data;
+	const struct mtk_apu_hw_ops *hw_ops;
 	int ret = 0;
 
-	data = (struct mtk_apu_platdata *)of_device_get_match_data(dev);
+	data = of_device_get_match_data(dev);
 	hw_ops = &data->ops;
 
 	rproc = rproc_alloc(dev, np->name, &mtk_apu_ops, data->fw_name, sizeof(struct mtk_apu));

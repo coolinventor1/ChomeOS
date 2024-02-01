@@ -24,7 +24,7 @@ struct apu_power {
 	struct rpmsg_device *rx_rpmsg_device;
 
 	/* thermal */
-	const char *tz_name;
+	struct thermal_zone_device *apu_tz;
 };
 
 /* request send from AP to uP */

@@ -16,10 +16,10 @@ static int mtk_apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 				 void *sec_mem_addr_va, struct mtk_apu *apu)
 {
 	unsigned int apusys_pmsize, apusys_xsize;
-	void *apusys_pmimg, *apusys_ximg;
+	const void *apusys_pmimg, *apusys_ximg;
 	void *tmp_addr;
-	void *img;
-	struct ptimg_hdr_t *hdr;
+	const void *img;
+	const struct ptimg_hdr_t *hdr;
 	unsigned int *img_size;
 
 	pr_info("%s: start %s\n", __func__, __func__);
@@ -31,7 +31,7 @@ static int mtk_apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 	apusys_pmimg = apusys_ximg = NULL;
 	apusys_pmsize = apusys_xsize = 0;
 
-	hdr = (void *)apu->fw->data + (0x200);
+	hdr = (const void *)apu->fw->data + (0x200);
 	pr_debug("%s: hdr->magic is 0x%x\n", __func__, hdr->magic);
 	img_size = (void *)apu->fw->data + (0x4);
 	pr_info("%s: apu_partition_sz is 0x%x\n", __func__, *img_size);
@@ -40,7 +40,7 @@ static int mtk_apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 	hdr = tmp_addr;
 
 	while (hdr->magic == PT_MAGIC) {
-		img = ((void *) hdr) + hdr->hdr_size;
+		img = ((const void *) hdr) + hdr->hdr_size;
 		pr_info("Rhdr->hdr_size= 0x%x\n", hdr->hdr_size);
 		pr_info("img address is 0x%llx\n", (u64)img);
 
@@ -126,7 +126,7 @@ static int mtk_apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 		pr_debug("hdr->img_size = 0x%x, roundup(hdr->img_size, hdr->align) = 0x%x\n",
 			hdr->img_size, roundup(hdr->img_size, hdr->align));
 		img += roundup(hdr->img_size, hdr->align);
-		hdr = (struct ptimg_hdr_t *)img;
+		hdr = (const struct ptimg_hdr_t *)img;
 	}
 
 	if (!apusys_pmimg || !apusys_ximg) {

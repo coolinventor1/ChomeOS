@@ -2509,11 +2509,7 @@
 
 			iommus = <&iommu_apu0 M4U_PORT_L0_APU_SECURE>;
 
-			interrupts = <GIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0>,
-					<GIC_SPI 412 IRQ_TYPE_LEVEL_HIGH 0>;
-
-			interrupt-names = "apu_wdt",
-					"mbox0_irq";
+			interrupts = <GIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0>;
 
 			mboxes = <&apu_mailbox 0>;
 
@@ -2532,6 +2528,7 @@
 			apu_pwr_rx {
 				compatible = "mediatek,apupwr-rx-rpmsg";
 				mediatek,rpmsg-name = "apupwr-rx-rpmsg";
+				apusys,thermal-zones = "apu";
 			};
 
 			apu_mdw {
@@ -2590,7 +2587,6 @@
 		apusys_power: apusys-power@0x19020000 {
 			compatible = "mediatek,mt8188-apu-power";
 			power-domains = <&apuspm 0>;
-			apusys,thermal-zones = "apu";
 			status = "disabled";
 		};
 

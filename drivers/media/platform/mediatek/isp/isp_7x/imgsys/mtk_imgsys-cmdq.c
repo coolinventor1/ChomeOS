@@ -29,14 +29,8 @@
 #define WPE_BWLOG_HW_COMB_ninA (IMGSYS_ENG_WPE_EIS | IMGSYS_ENG_PQDIP_A)
 #define WPE_BWLOG_HW_COMB_ninB (IMGSYS_ENG_WPE_EIS | IMGSYS_ENG_PQDIP_B)
 
-int imgsys_cmdq_ts_en;
-module_param(imgsys_cmdq_ts_en, int, 0644);
-
 int imgsys_wpe_bwlog_en;
 module_param(imgsys_wpe_bwlog_en, int, 0644);
-
-int imgsys_cmdq_ts_dbg_en;
-module_param(imgsys_cmdq_ts_dbg_en, int, 0644);
 
 int imgsys_dvfs_dbg_en;
 module_param(imgsys_dvfs_dbg_en, int, 0644);
@@ -192,18 +186,8 @@ void imgsys_cmdq_release(struct mtk_imgsys_dev *imgsys_dev)
 
 void imgsys_cmdq_streamon(struct mtk_imgsys_dev *imgsys_dev)
 {
-#if CMDQ_EXT
-	u32 idx = 0;
-#endif
-
 	dev_info(imgsys_dev->dev, "%s: cmdq stream on (%d)\n", __func__, is_stream_off);
 	is_stream_off = 0;
-#if CMDQ_EXT
-	cmdq_mbox_enable(imgsys_clt[0]->chan);
-	for (idx = IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_START;
-		idx <= IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_END; idx++)
-		cmdq_clear_event(imgsys_clt[0]->chan, imgsys_event[idx].event);
-#endif
 
 	memset((void *)event_hist, 0x0,
 		sizeof(struct imgsys_event_history)*IMGSYS_CMDQ_SYNC_POOL_NUM);
@@ -233,10 +217,6 @@ void imgsys_cmdq_streamoff(struct mtk_imgsys_dev *imgsys_dev)
 		is_sec_task_create = 0;
 	}
 	#endif
-
-#if CMDQ_EXT
-	cmdq_mbox_disable(imgsys_clt[0]->chan);
-#endif
 }
 
 void imgsys_cmdq_cmd_dump(struct swfrm_info_t *frm_info, u32 frm_idx)
@@ -326,12 +306,6 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 	u32 tsSwEvent = 0, tsHwEvent = 0, tsHw = 0, tsTaskPending = 0;
 	char *wpestr = NULL;
 	u32 wpebw_en = imgsys_wpe_bwlog_enable();
-#ifdef CMDQ_EXT_TS
-	u32 tsHwStr = 0, tsHwEnd = 0;
-	char logBuf_temp[MTK_IMGSYS_LOG_LENGTH];
-	u32 real_frm_idx = 0;
-	u32 idx = 0;
-#endif
 
 	pr_debug("%s: +\n", __func__);
 
@@ -348,59 +322,6 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 		cb_param->task_id, cb_param->task_num, cb_param->task_cnt,
 		cb_param->pkt_ofst[0], cb_param->pkt_ofst[1], cb_param->pkt_ofst[2],
 		cb_param->pkt_ofst[3], cb_param->pkt_ofst[4]);
-
-#ifdef CMDQ_EXT_TS
-
-	if (imgsys_cmdq_ts_enable()) {
-		for (idx = 0; idx < cb_param->task_cnt; idx++) {
-			/* Calculating task timestamp */
-			tsSwEvent = cb_param->taskTs.dma_va[cb_param->taskTs.ofst+4*idx+1]
-					- cb_param->taskTs.dma_va[cb_param->taskTs.ofst+4*idx+0];
-			tsHwEvent = cb_param->taskTs.dma_va[cb_param->taskTs.ofst+4*idx+2]
-					- cb_param->taskTs.dma_va[cb_param->taskTs.ofst+4*idx+1];
-			tsHwStr = cb_param->taskTs.dma_va[cb_param->taskTs.ofst+4*idx+2];
-			tsHwEnd = cb_param->taskTs.dma_va[cb_param->taskTs.ofst+4*idx+3];
-			tsHw = cb_param->taskTs.dma_va[cb_param->taskTs.ofst+4*idx+3]
-				- cb_param->taskTs.dma_va[cb_param->taskTs.ofst+4*idx+2];
-			tsTaskPending =
-			cb_param->taskTs.dma_va[cb_param->taskTs.ofst+cb_param->taskTs.num-1]
-			- cb_param->taskTs.dma_va[cb_param->taskTs.ofst+4*idx+0];
-			CMDQ_TICK_TO_US(tsSwEvent);
-			CMDQ_TICK_TO_US(tsHwEvent);
-			CMDQ_TICK_TO_US(tsHw);
-			CMDQ_TICK_TO_US(tsHwStr);
-			CMDQ_TICK_TO_US(tsHwEnd);
-			CMDQ_TICK_TO_US(tsTaskPending);
-			tsTaskPending =
-				(cb_param->cmdqTs.tsCmdqCbStart-cb_param->cmdqTs.tsFlushStart)
-				- tsTaskPending;
-			dev_dbg(imgsys_dev->dev,
-			"%s: TSus cb(%p) err(%d) frm(%d/%d/%d) hw_comb(0x%x) ts_num(%d) sw_event(%d) hw_event(%d) hw_real(%d) (%d/%d/%d/%d)\n",
-				__func__, cb_param, cb_param->err, cb_param->frm_idx,
-				cb_param->frm_num, cb_frm_cnt, hw_comb,
-				cb_param->taskTs.num, tsSwEvent, tsHwEvent, tsHw,
-				cb_param->taskTs.dma_va[cb_param->taskTs.ofst+4*idx+0],
-				cb_param->taskTs.dma_va[cb_param->taskTs.ofst+4*idx+1],
-				cb_param->taskTs.dma_va[cb_param->taskTs.ofst+4*idx+2],
-				cb_param->taskTs.dma_va[cb_param->taskTs.ofst+4*idx+3]
-			);
-			if (imgsys_cmdq_ts_dbg_enable()) {
-				real_frm_idx = cb_param->frm_idx - (cb_param->task_cnt - 1) + idx;
-				hw_comb = cb_param->frm_info->user_info[real_frm_idx].hw_comb;
-				memset((char *)logBuf_temp, 0x0, MTK_IMGSYS_LOG_LENGTH);
-				logBuf_temp[strlen(logBuf_temp)] = '\0';
-				snprintf(logBuf_temp, MTK_IMGSYS_LOG_LENGTH,
-					"/[%d/%d/%d/%d]hw_comb(0x%x)ts(%d-%d-%d-%d)hw(%d-%d)",
-					real_frm_idx, cb_param->frm_num,
-					cb_param->blk_idx, cb_param->blk_num,
-					hw_comb, tsTaskPending, tsSwEvent, tsHwEvent,
-					tsHw, tsHwStr, tsHwEnd);
-				strncat(cb_param->frm_info->hw_ts_log, logBuf_temp,
-						strlen(logBuf_temp));
-			}
-		}
-	}
-#endif
 
 	if (cb_param->err != 0)
 		pr_info(
@@ -483,21 +404,11 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 		((cb_param->frm_info->total_taskcnt == cb_frm_cnt) || cb_param->is_earlycb)) {
 		struct imgsys_cb_data user_cb_data;
 
-		if (cb_param->frm_info->total_taskcnt == cb_frm_cnt) {
-#ifdef CMDQ_EXT_TS
-			if (imgsys_cmdq_ts_enable() || imgsys_wpe_bwlog_enable()) {
-				cmdq_mbox_buf_free(cb_param->clt,
-					cb_param->taskTs.dma_va, cb_param->taskTs.dma_pa);
-				if (imgsys_cmdq_ts_dbg_enable()) {
-					dev_info(imgsys_dev->dev, "%s: %s",
-						__func__, cb_param->frm_info->hw_ts_log);
-					vfree(cb_param->frm_info->hw_ts_log);
-				}
-			}
-#endif
+		if (cb_param->frm_info->total_taskcnt == cb_frm_cnt)
 			isLastTaskInReq = 1;
-		} else
+		else
 			isLastTaskInReq = 0;
+
 		IMGSYS_SYSTRACE_END();
 
 		user_cb_data.cmdq_data.sta = cb_param->err;
@@ -526,27 +437,11 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 		(cb_param->cmdqTs.tsCmdqCbEnd-cb_param->cmdqTs.tsCmdqCbStart),
 		(cb_param->cmdqTs.tsCmdqCbWorkStart-cb_param->cmdqTs.tsCmdqCbEnd),
 		(cb_param->cmdqTs.tsUserCbEnd-cb_param->cmdqTs.tsUserCbStart));
-#if CMDQ_EXT
-	cmdq_pkt_wait_complete(cb_param->pkt);
-#endif
+
 	imgsys_destroy_pkt(&cb_param->pkt);
 	cb_param->cmdqTs.tsReqEnd = ktime_get_boottime_ns()/1000;
 	IMGSYS_SYSTRACE_END();
 
-	if (imgsys_cmdq_ts_dbg_enable())
-		dev_dbg(imgsys_dev->dev,
-			"%s: TSus req fd/no(%d/%d) frame no(%d) thd(%d) cb(%p) err(%d) frm(%d/%d/%d) hw_comb(0x%x) Req(%lld) SetCmd(%lld) HW(%lld/%d-%d-%d-%d) Cmdqcb(%lld) WK(%lld) CmdqCbWk(%lld) UserCb(%lld)\n",
-			__func__, req_fd, req_no, frm_no, cb_param->thd_idx,
-			cb_param, cb_param->err, cb_param->frm_idx,
-			cb_param->frm_num, cb_frm_cnt, hw_comb,
-			(cb_param->cmdqTs.tsReqEnd-cb_param->cmdqTs.tsReqStart),
-			(cb_param->cmdqTs.tsFlushStart-cb_param->cmdqTs.tsReqStart),
-			(cb_param->cmdqTs.tsCmdqCbStart-cb_param->cmdqTs.tsFlushStart),
-			tsTaskPending, tsSwEvent, tsHwEvent, tsHw,
-			(cb_param->cmdqTs.tsCmdqCbEnd-cb_param->cmdqTs.tsCmdqCbStart),
-			(cb_param->cmdqTs.tsCmdqCbWorkStart-cb_param->cmdqTs.tsCmdqCbEnd),
-			(cb_param->cmdqTs.tsReqEnd-cb_param->cmdqTs.tsCmdqCbWorkStart),
-			(cb_param->cmdqTs.tsUserCbEnd-cb_param->cmdqTs.tsUserCbStart));
 	vfree(cb_param);
 }
 
@@ -559,11 +454,6 @@ static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg)
 	struct mtk_imgsys_pipe *pipe;
 	size_t err_ofst;
 	u32 idx = 0, err_idx = 0, real_frm_idx = 0;
-#if CMDQ_EXT
-	u16 event = 0, event_sft = 0;
-	u64 event_diff = 0;
-	bool isHWhang = 0;
-#endif
 
 	pr_debug("%s: +\n", __func__);
 
@@ -623,61 +513,6 @@ static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg)
 				__func__, cb_param, is_stream_off);
 		}
 
-#if CMDQ_EXT
-		event = cb_param->pkt->err_data.event;
-		for (idx = 0; idx < IMGSYS_CMDQ_EVENT_MAX; idx++) {
-			if (imgsys_event[idx].event == event) {
-				event = idx;
-				break;
-			}
-		}
-
-		if ((event >= IMGSYS_CMDQ_HW_EVENT_BEGIN) &&
-			(event <= IMGSYS_CMDQ_HW_EVENT_END)) {
-			isHWhang = 1;
-			pr_info(
-				"%s: [ERROR] HW event timeout! wfe(%d) event(%d) isHW(%d)",
-				__func__,
-				cb_param->pkt->err_data.wfe_timeout,
-				cb_param->pkt->err_data.event, isHWhang);
-		} else if ((event >= IMGSYS_CMDQ_SW_EVENT_BEGIN) &&
-			(event <= IMGSYS_CMDQ_SW_EVENT_END)) {
-			event_sft = event - IMGSYS_CMDQ_SW_EVENT_BEGIN;
-			event_diff = event_hist[event_sft].set.ts >
-						event_hist[event_sft].wait.ts ?
-						(event_hist[event_sft].set.ts -
-						event_hist[event_sft].wait.ts) :
-						(event_hist[event_sft].wait.ts -
-						event_hist[event_sft].set.ts);
-			pr_info(
-				"%s: [ERROR] SW event timeout! wfe(%d) event(%d) isHW(%d); event st(%d)_ts(%lld)_set(%d/%d/%d/%lld)_wait(%d/%d/%d/%lld)",
-				__func__,
-				cb_param->pkt->err_data.wfe_timeout,
-				cb_param->pkt->err_data.event, isHWhang,
-				event_hist[event_sft].st, event_diff,
-				event_hist[event_sft].set.req_fd,
-				event_hist[event_sft].set.req_no,
-				event_hist[event_sft].set.frm_no,
-				event_hist[event_sft].set.ts,
-				event_hist[event_sft].wait.req_fd,
-				event_hist[event_sft].wait.req_no,
-				event_hist[event_sft].wait.frm_no,
-				event_hist[event_sft].wait.ts);
-		} else if ((event >= IMGSYS_CMDQ_GPR_EVENT_BEGIN) &&
-			(event <= IMGSYS_CMDQ_GPR_EVENT_END)) {
-			isHWhang = 1;
-			pr_info(
-				"%s: [ERROR] GPR event timeout! wfe(%d) event(%d) isHW(%d)",
-				__func__,
-				cb_param->pkt->err_data.wfe_timeout,
-				cb_param->pkt->err_data.event, isHWhang);
-		} else
-			pr_info(
-				"%s: [ERROR] Other event timeout! wfe(%d) event(%d) isHW(%d)",
-				__func__,
-				cb_param->pkt->err_data.wfe_timeout,
-				cb_param->pkt->err_data.event, isHWhang);
-#endif
 		imgsys_cmdq_cmd_dump(cb_param->frm_info, real_frm_idx);
 
 		if (cb_param->user_cmdq_err_cb) {
@@ -709,10 +544,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 	struct Command *cmd = NULL;
 	struct mtk_imgsys_cb_param *cb_param = NULL;
 	dma_addr_t pkt_ts_pa = 0;
-#ifdef CMDQ_EXT_TS
-	u32 *pkt_ts_va = NULL;
-	char logBuf_temp[MTK_IMGSYS_LOG_LENGTH];
-#endif
 	u32 pkt_ts_num = 0;
 	u32 pkt_ts_ofst = 0;
 	u32 cmd_num = 0;
@@ -746,26 +577,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 			__func__, frm_info->is_secReq);
 	}
 	#endif
-
-#ifdef CMDQ_EXT_TS
-	/* Allocate cmdq buffer for task timestamp */
-	if (imgsys_cmdq_ts_enable() || imgsys_wpe_bwlog_enable()) {
-		pkt_ts_va = cmdq_mbox_buf_alloc(imgsys_clt[0], &pkt_ts_pa);
-		if (imgsys_cmdq_ts_dbg_enable()) {
-			frm_info->hw_ts_log = vzalloc(sizeof(char)*MTK_IMGSYS_LOG_LENGTH);
-			memset((char *)frm_info->hw_ts_log, 0x0, MTK_IMGSYS_LOG_LENGTH);
-			frm_info->hw_ts_log[strlen(frm_info->hw_ts_log)] = '\0';
-			memset((char *)logBuf_temp, 0x0, MTK_IMGSYS_LOG_LENGTH);
-			logBuf_temp[strlen(logBuf_temp)] = '\0';
-			snprintf(logBuf_temp, MTK_IMGSYS_LOG_LENGTH,
-				"own(%llx/%s)req fd/no(%d/%d) frame no(%d) gid(%d)",
-				frm_info->frm_owner, (char *)(&(frm_info->frm_owner)),
-				frm_info->request_fd, frm_info->request_no, frm_info->frame_no,
-				frm_info->group_id);
-			strncat(frm_info->hw_ts_log, logBuf_temp, strlen(logBuf_temp));
-		}
-	}
-#endif
 
 	for (frm_idx = 0; frm_idx < frm_num; frm_idx++) {
 		cmd_buf = (struct GCERecoder *)frm_info->user_info[frm_idx].g_swbuf;
@@ -876,13 +687,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 
 				/* Reset pkt timestamp num */
 				pkt_ts_num = 0;
-#if CMDQ_EXT
-				/* Assign task priority according to is_time_shared */
-				if (frm_info->user_info[frm_idx].is_time_shared)
-					pkt->priority = IMGSYS_PRI_LOW;
-				else
-					pkt->priority = IMGSYS_PRI_HIGH;
-#endif
 			}
 
 			IMGSYS_SYSTRACE_BEGIN(
@@ -980,16 +784,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 					cb_param->pkt_ofst[0], cb_param->pkt_ofst[1],
 					cb_param->pkt_ofst[2], cb_param->pkt_ofst[3],
 					cb_param->pkt_ofst[4]);
-
-#ifdef CMDQ_EXT_TS
-				if (imgsys_cmdq_ts_enable() || imgsys_wpe_bwlog_enable()) {
-					cb_param->taskTs.dma_pa = pkt_ts_pa;
-					cb_param->taskTs.dma_va = pkt_ts_va;
-					cb_param->taskTs.num = pkt_ts_num;
-					cb_param->taskTs.ofst = pkt_ts_ofst;
-					pkt_ts_ofst += pkt_ts_num;
-				}
-#endif
 
 				/* flush synchronized, block API */
 				cb_param->cmdqTs.tsFlushStart = ktime_get_boottime_ns()/1000;
@@ -1176,21 +970,6 @@ int imgsys_cmdq_parser(struct swfrm_info_t *frm_info, struct cmdq_pkt *pkt,
 				cmd->u.event, imgsys_event[cmd->u.event].event, cmd->u.action);
 				cmdq_pkt_acquire_event(pkt, imgsys_event[cmd->u.event].event);
 			break;
-		case IMGSYS_CMD_TIME:
-			pr_debug(
-				"%s: TIME with addr(0x%08llx) num(0x%08x)\n",
-				__func__, dma_pa, *num);
-#ifdef CMDQ_EXT_TS
-			if (imgsys_cmdq_ts_enable()) {
-				cmdq_pkt_write_indriect(pkt, NULL, dma_pa + (4*(*num)),
-					CMDQ_TPR_ID, ~0);
-				(*num)++;
-			} else
-#endif
-				pr_info(
-					"%s: [ERROR]Not enable imgsys cmdq ts function!!\n",
-					__func__);
-			break;
 		case IMGSYS_CMD_STOP:
 			pr_debug("%s: End Of Cmd!\n", __func__);
 			stop = 1;
@@ -1252,16 +1031,6 @@ void imgsys_cmdq_setevent(u64 u_id)
 			__func__, u_id, event_id, event_val);
 	}
 }
-#if CMDQ_EXT
-void imgsys_cmdq_clearevent(int event_id)
-{
-	cmdq_mbox_enable(imgsys_clt[0]->chan);
-	cmdq_clear_event(imgsys_clt[0]->chan, imgsys_event[event_id].event);
-	pr_debug("%s: cmdq_clear_event with (%d/%d)!\n",
-			__func__, event_id, imgsys_event[event_id].event);
-	cmdq_mbox_disable(imgsys_clt[0]->chan);
-}
-#endif
 
 void mtk_imgsys_power_ctrl(struct mtk_imgsys_dev *imgsys_dev, bool isPowerOn)
 {
@@ -1306,19 +1075,9 @@ void mtk_imgsys_power_ctrl(struct mtk_imgsys_dev *imgsys_dev, bool isPowerOn)
 	}
 }
 
-bool imgsys_cmdq_ts_enable(void)
-{
-	return imgsys_cmdq_ts_en;
-}
-
 u32 imgsys_wpe_bwlog_enable(void)
 {
 	return imgsys_wpe_bwlog_en;
-}
-
-bool imgsys_cmdq_ts_dbg_enable(void)
-{
-	return imgsys_cmdq_ts_dbg_en;
 }
 
 bool imgsys_dvfs_dbg_enable(void)

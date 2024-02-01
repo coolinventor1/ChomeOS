@@ -1038,9 +1038,6 @@ static void imgsys_cleartoken_handler(void *data, unsigned int len, void *priv)
 	struct mtk_imgsys_dev *imgsys_dev = (struct mtk_imgsys_dev *)priv;
 	struct img_sw_buffer *swbuf_data = NULL;
 	struct cleartoken_info_t *cleartoken_info = NULL;
-#if CMDQ_EXT
-	int i = 0;
-#endif
 	void *gce_virt = NULL;
 
 	if (!data) {
@@ -1060,14 +1057,6 @@ static void imgsys_cleartoken_handler(void *data, unsigned int len, void *priv)
 		pr_info("%s: invalid swfrm_info\n", __func__);
 		return;
 	}
-#if CMDQ_EXT
-	for (i = 0 ; i < cleartoken_info->clearnum ; i++) {
-		dev_info(imgsys_dev->dev,
-			"%s:force clear swevent(%d).\n",
-			__func__, cleartoken_info->token[i]);
-		imgsys_cmdq_clearevent(cleartoken_info->token[i]);
-	}
-#endif
 }
 
 static void imgsys_sd_share_buffer(struct mtk_imgsys_request *req,

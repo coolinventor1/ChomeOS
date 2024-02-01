@@ -1335,6 +1335,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "626dc44c_7eaba2c7",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-02-01T04:10:50Z",
+      "side": 1,
+      "message": "I see. You still need to keep the `const` qualifier though. `apu-\u003efw-data` is `const u8 *`. Also `hdr` declared above also needs `const`.",
+      "parentUuid": "ea6b4547_fd7dfd24",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 39
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70318d6d_de37f5cf",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
         "patchSetId": 36
@@ -1399,6 +1423,24 @@
       "side": 1,
       "message": "If we remove `(void *)` here, the address of img will seems to be incorrect.\nSince `hdr` is a pointer of `struct ptimg_hdr_t`, without the `(void *)` casting, the added size will be multiplied by `sizeof(struct ptimg_hdr_t)`",
       "parentUuid": "fecbc9d3_0b49cc41",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7524f5_1a9c8af3",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-02-01T04:10:50Z",
+      "side": 1,
+      "message": "You\u0027re right. The cast should be `(const void *)` though.",
+      "parentUuid": "c1417b6d_f7d55419",
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -2254,6 +2296,24 @@
       "side": 1,
       "message": "It seems that removing the casting will cause the compiled error.\n`error: assigning to \u0027struct mtk_apu_platdata *\u0027 from \u0027const void *\u0027 discards qualifiers [-Werror,-Wincompatible-pointer-types-discards-qualifiers]`",
       "parentUuid": "53e74125_9c119798",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c4461b_8860089e",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-02-01T04:10:50Z",
+      "side": 1,
+      "message": "`data` should be declared with `const` above.\n\n`mt8188_platdata` in the other file is also declared with `const.",
+      "parentUuid": "361bc388_c42b9d39",
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

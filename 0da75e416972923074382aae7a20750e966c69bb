@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41404dd8_4e99948d",
+        "filename": "include/trace/events/kvm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2024-02-02T01:48:15Z",
+      "side": 1,
+      "message": "Sorry for late. You can not save the \u0026attr in the __entry (which is on the ring buffer) because *attr can be changed or it is released after record. Please save the `attr-\u003esched_policy` directly.\n```suggestion\n\t\t__entry-\u003esched_policy \u003d attr-\u003esched_policy;\n\t\t__entry-\u003ert_priority \u003d attr-\u003ert_priority;\n\t\t__entry-\u003esched_nice \u003d attr-\u003esched_nice;\n\t\t__entry-\u003ekern_cs \u003d attr-\u003ekern_cs;\n```",
+      "revId": "0da75e416972923074382aae7a20750e966c69bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

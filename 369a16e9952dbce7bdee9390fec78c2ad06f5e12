@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e142f483_996bd778",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-02-02T15:14:08Z",
+      "side": 1,
+      "message": "Given that this is 6.6 and it\u0027s not unreasonable that we\u0027ll want to pick 8195 patches here, IMO you should pick those now (before your patch) to get a clean pick for 8195.",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 43
+      },
+      "revId": "369a16e9952dbce7bdee9390fec78c2ad06f5e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b546690_cc96c410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-02-02T15:14:08Z",
+      "side": 1,
+      "message": "Not a strong -1 so you can ignore it if you need to, but IMO it would be better to pick the conflicting 8195 patches before this one to avoid future merge conflicts.",
+      "revId": "369a16e9952dbce7bdee9390fec78c2ad06f5e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

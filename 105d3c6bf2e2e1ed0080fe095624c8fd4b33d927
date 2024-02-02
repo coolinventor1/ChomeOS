@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ffca208_f204d092",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-02T14:06:47Z",
+      "side": 1,
+      "message": "Oh I see, then I believe hotmail or gmail domains are fine in your case.\n\nBTW, will you (and/or Po-Yuan) co-maintain the driver and review the future changes, or Allen will be the sole maintainer of this?",
+      "parentUuid": "57fc3240_955797f0",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6dcfc8ac_d25db6a1",
         "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
         "patchSetId": 1

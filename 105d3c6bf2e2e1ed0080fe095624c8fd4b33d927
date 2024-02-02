@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c287218_0fcf5cc6",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-02-02T05:45:45Z",
+      "side": 1,
+      "message": "Acknowledged, will fix in next release",
+      "parentUuid": "f48a7afd_814d7753",
+      "range": {
+        "startLine": 4,
+        "startChar": 35,
+        "endLine": 4,
+        "endChar": 41
+      },
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfedf959_f8f3ef6e",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57fc3240_955797f0",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-02-02T05:45:45Z",
+      "side": 1,
+      "message": "Our company email server can\u0027t use git-sendmail which is why we use corp-partner email at the first place. It seems corp-partner email address can\u0027t be use now. I think the only way left is continue to use hotmal or gmail....",
+      "parentUuid": "dfedf959_f8f3ef6e",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6dcfc8ac_d25db6a1",
         "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
         "patchSetId": 1
@@ -54,6 +96,30 @@
       "writtenOn": "2024-02-02T01:26:12Z",
       "side": 1,
       "message": "As as I understand it we do not use spi-hid protocol but a custom himax protocol over SPI transport.",
+      "range": {
+        "startLine": 13,
+        "startChar": 43,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddbb8ba3_03ed36b8",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-02-02T05:45:45Z",
+      "side": 1,
+      "message": "Acknowledged, Yes, it should be modified as SPI protocol only. This description is imprecisely.",
+      "parentUuid": "6dcfc8ac_d25db6a1",
       "range": {
         "startLine": 13,
         "startChar": 43,
@@ -83,6 +149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9ad8499_a487ac4d",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-02-02T05:45:45Z",
+      "side": 1,
+      "message": "It was planned to fit future coming IC using the same protocol. But maybe I should use const for now. When other IC is going to be included, then modify this document  again.",
+      "parentUuid": "f43f0ad1_178c577d",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45ebec0d_f45eb7a8",
         "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
         "patchSetId": 1
@@ -100,6 +184,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21985829_30c35d53",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-02-02T05:45:45Z",
+      "side": 1,
+      "message": "This is a common properties for a SPI device index of SPI controller block. AS as:\n\u0026spi0 {\n  spidev@0 {\n     reg \u003d \u003c0\u003e;",
+      "parentUuid": "45ebec0d_f45eb7a8",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f4856ed_2ab63645",
         "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
         "patchSetId": 1
@@ -111,6 +213,24 @@
       "writtenOn": "2024-02-02T01:26:12Z",
       "side": 1,
       "message": "I think we are missing properties for the delays.",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f3d3d3_7840935e",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-02-02T05:45:45Z",
+      "side": 1,
+      "message": "We use DRM panel follower in latest driver as Huaqin suggest. So we don\u0027t need the delay anymore. the panel notifier will inform this driver the panel power sequence is ready, so there\u0027s no need to set these delay times.",
+      "parentUuid": "1f4856ed_2ab63645",
       "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -146,6 +266,24 @@
       "side": 1,
       "message": "I think we don\u0027t need a description since this is property from the touchscreen schema that we want to use. Should probably just be `panel: true`",
       "parentUuid": "dcf36733_9b3793f5",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0eaf5eb_ab52f453",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-02-02T05:45:45Z",
+      "side": 1,
+      "message": "Acknowledged, okay I\u0027ll use panel:true in nest release",
+      "parentUuid": "8da4e4c0_82d21f0c",
       "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

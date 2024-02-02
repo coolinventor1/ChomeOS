@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30ca0c22_a99f2ba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 202
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-02T04:42:16Z",
+      "side": 1,
+      "message": "Add CL:5256458 to revert change that prevents local efuse module loading for MT7921 COB fuse process in factory build",
+      "revId": "4ceb1f6834d2261b2b9a7965794e55c6649a44a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

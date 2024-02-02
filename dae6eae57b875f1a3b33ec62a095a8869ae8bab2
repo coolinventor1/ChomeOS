@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "975e527c_d2d74fc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440326
+      },
+      "writtenOn": "2024-02-02T02:47:25Z",
+      "side": 1,
+      "message": "Thank you Bingbu. \nI am thinking if this optimization can apply for MTL timeline.\n\nAlso offline chatted w/ Qingwu on the review and tests.",
+      "parentUuid": "1fe4e49c_4c6ee84c",
+      "revId": "dae6eae57b875f1a3b33ec62a095a8869ae8bab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3a0648b4_ae371284",
         "filename": "drivers/media/pci/intel/ipu-mmu.c",
         "patchSetId": 8
@@ -31,6 +49,30 @@
       "writtenOn": "2024-02-01T09:01:03Z",
       "side": 1,
       "message": "Have you tried to just remove this code to see whether it can still help?\n\nThe \u0027paddr\u0027 here is IOMMU IOVA.",
+      "range": {
+        "startLine": 764,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 32
+      },
+      "revId": "dae6eae57b875f1a3b33ec62a095a8869ae8bab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa62ff6e_206bfaf6",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1440326
+      },
+      "writtenOn": "2024-02-02T02:47:25Z",
+      "side": 1,
+      "message": "This piece of code inherits from original. \n\nLet me check below:\n```c\nsize_t pgsize \u003d ipu_mmu_pgsize(mmu_info-\u003epgsize_bitmap,\n\t\t\t\t\t       iova, size);\n```",
+      "parentUuid": "3a0648b4_ae371284",
       "range": {
         "startLine": 764,
         "startChar": 0,

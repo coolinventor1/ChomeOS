@@ -21,6 +21,10 @@
 #define PSP_CMD_TIMEOUT_US	(500 * USEC_PER_MSEC)
 #define DOORBELL_CMDRESP_STS	GENMASK(7, 0)
 
+#define PSP_I2C_REQ_STS_OK		0x0
+#define PSP_I2C_REQ_STS_BUS_BUSY	0x1
+#define PSP_I2C_REQ_STS_INV_PARAM	0x3
+
 /* Recovery field should be equal 0 to start sending commands */
 static int check_recovery(u32 __iomem *cmd)
 {
@@ -52,6 +56,24 @@ int psp_check_platform_access_status(void)
 	return 0;
 }
 EXPORT_SYMBOL(psp_check_platform_access_status);
+
+static int check_i2c_req_sts(struct psp_request *req)
+{
+	u32 status;
+
+	/* Status field in command-response buffer is updated by PSP */
+	status = READ_ONCE(req->header.status);
+
+	switch (status) {
+	case PSP_I2C_REQ_STS_OK:
+		return 0;
+	case PSP_I2C_REQ_STS_BUS_BUSY:
+		return -EBUSY;
+	case PSP_I2C_REQ_STS_INV_PARAM:
+	default:
+		return -EIO;
+	}
+}
 
 int psp_send_platform_access_msg(enum psp_platform_access_msg msg,
 				 struct psp_request *req)
@@ -120,8 +142,7 @@ int psp_send_platform_access_msg(enum psp_platform_access_msg msg,
 
 	/* Store the status in request header for caller to investigate */
 	cmd_reg = ioread32(cmd);
-	req->header.status = FIELD_GET(PSP_CMDRESP_STS, cmd_reg);
-	if (req->header.status) {
+	if (FIELD_GET(PSP_CMDRESP_STS, cmd_reg)) {
 		ret = -EIO;
 		goto unlock;
 	}
@@ -129,7 +150,7 @@ int psp_send_platform_access_msg(enum psp_platform_access_msg msg,
 	print_hex_dump_debug("<-psp ", DUMP_PREFIX_OFFSET, 16, 2, req,
 			     req->header.payload_size, false);
 
-	ret = 0;
+	ret = check_i2c_req_sts(req);
 
 unlock:
 	mutex_unlock(&pa_dev->mailbox_mutex);

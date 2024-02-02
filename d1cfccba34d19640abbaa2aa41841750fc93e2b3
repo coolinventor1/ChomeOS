@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d993ec_38eebe45",
+        "filename": "drivers/usb/typec/ucsi/ucsi_um_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-02-02T18:08:06Z",
+      "side": 1,
+      "message": "Thanks for this fix. It\u0027s likely this happens because we use UCSI v1.2 data structures in this driver but we\u0027re returning UCSI v3 structures (which are often bigger).\n\nWe should definitely truncate to the buffer size given by the caller.",
+      "revId": "d1cfccba34d19640abbaa2aa41841750fc93e2b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

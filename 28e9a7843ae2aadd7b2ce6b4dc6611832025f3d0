@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee20603f_6154af9e",
+        "filename": "drivers/usb/typec/ucsi/ucsi_um_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-02-02T18:08:06Z",
+      "side": 0,
+      "message": "I think a simpler solution here is going to be creating a new mutex and locking it during the read here.\n\ni.e.\n\n```\n// Serialize all reads.\nmutex_lock(\u0026udata-\u003eread_lock);\n\nmutex_lock(\u0026udata-\u003elock);\nlist_add_tail(\u0026msg-\u003elist, \u0026udata-\u003eread_list);\nmutex_unlock(\u0026udata-\u003elock);\n\n// Maybe reduce the timeout below for reads...\nwake_up_interruptible(\u0026udata-\u003eread_q);\nif (!wait_for_completion_timeout(\u0026udata-\u003ewait_rsp, 60 * HZ))\n    return -ETIMEDOUT;\n    \nmutex_lock(\u0026udata-\u003elock);\nmsg \u003d udata-\u003ersp;\nudata-\u003ersp \u003d NULL;\nmutex_unlock(\u0026udata-\u003elock);\n\nmutex_unlock(\u0026udata-\u003eread_lock);\n\n// ... DO STUFF ...\n```",
+      "revId": "28e9a7843ae2aadd7b2ce6b4dc6611832025f3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

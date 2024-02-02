@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "551923e2_e8779dd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-02T14:16:23Z",
+      "side": 1,
+      "message": "BTW given the amount of comments here, you don\u0027t need to waste your time and acknowledge every single of them right now.\n\nFor the trivial comments, feel free to just upload a new patchset, and use them as check list (press \"DONE\" button to close it etc).\n\nYou can just respond to which you have something want to discuss.",
+      "revId": "bcaeb3e68197c14eb2b6314552f427ef8e2b0975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a731681d_13622157",

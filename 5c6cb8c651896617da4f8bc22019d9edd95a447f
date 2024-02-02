@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4815ea55_481de04f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 203
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-02-02T09:50:44Z",
+      "side": 1,
+      "message": "Update CL:4150843 to drop downstream syscon compatible, reorder CLs to move CL:4952198 dt-bindings series to the bottom of ToT, and rebase ToT on top of a6f350cdcba5.",
+      "revId": "5c6cb8c651896617da4f8bc22019d9edd95a447f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

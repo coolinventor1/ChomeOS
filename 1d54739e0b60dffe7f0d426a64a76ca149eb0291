@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6ed403_a9b4966d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-02-02T21:04:56Z",
+      "side": 1,
+      "message": "Thanks for making this diff Youssef, it was really helpful.\n\nI made some comments below, but while looking at this, and seeing that accounting was going on for EEVDF even when it was off (but not affecting the CFS code), it made me wonder, what are we doing when we turn off the finch experiment. If the user doesn\u0027t reboot their machine, is the switch from EEVDF to CFS going to cause problems? Should it just be \"switch on next reboot\"?\n\nAlso, with regards to having EEVDF enabled, if the system crashes, does the finch experiment turn off? I would hate to have a bug on someone\u0027s machine that constantly causes a crash because the finch experiment keeps enabling it. Maybe that\u0027s normal?",
+      "revId": "1d54739e0b60dffe7f0d426a64a76ca149eb0291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93436521_ae5bc0e9",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-02-02T21:04:56Z",
+      "side": 1,
+      "message": "So we are keeping track of the deadline calculations even when EEVDF isn\u0027t enabled?",
+      "revId": "1d54739e0b60dffe7f0d426a64a76ca149eb0291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39bc9ea5_caebcfe4",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5014,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-02-02T21:04:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the above be `place_entity(cfs_rq, se, 0);` and ignore flags?",
+      "revId": "1d54739e0b60dffe7f0d426a64a76ca149eb0291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "259f5452_d0dc4fcd",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7810,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-02-02T21:04:56Z",
+      "side": 1,
+      "message": "Nit, but was this extra tab added by your backport?",
+      "revId": "1d54739e0b60dffe7f0d426a64a76ca149eb0291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413c7678_a8357bab",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8542,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-02-02T21:04:56Z",
+      "side": 1,
+      "message": "This looks slightly different than what was originally in fair.c. Can you expand more on the `!rq_of(cfs_rq_of(\u0026p-\u003ese))` case?",
+      "revId": "1d54739e0b60dffe7f0d426a64a76ca149eb0291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

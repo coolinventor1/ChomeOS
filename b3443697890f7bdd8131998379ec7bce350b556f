@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15ac7272_1ffaf6f1",
+        "filename": "drivers/media/pci/intel/ipu-isys-subdev.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-02-02T10:11:12Z",
+      "side": 1,
+      "message": "wit the define I do not care :)\n\nThanks for the change",
+      "parentUuid": "e90d0546_cd07c9c4",
+      "range": {
+        "startLine": 586,
+        "startChar": 3,
+        "endLine": 586,
+        "endChar": 16
+      },
+      "revId": "b3443697890f7bdd8131998379ec7bce350b556f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01d82fe9_7172c845",
         "filename": "drivers/media/pci/intel/ipu-isys-subdev.c",
         "patchSetId": 6
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Then I\u0027d need to redo TPG removal patches... :-(",
       "parentUuid": "01d82fe9_7172c845",
+      "range": {
+        "startLine": 609,
+        "startChar": 20,
+        "endLine": 609,
+        "endChar": 28
+      },
+      "revId": "b3443697890f7bdd8131998379ec7bce350b556f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29763fc2_c2bff210",
+        "filename": "drivers/media/pci/intel/ipu-isys-subdev.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-02-02T10:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23e44aac_9c079726",
       "range": {
         "startLine": 609,
         "startChar": 20,

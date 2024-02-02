@@ -185,6 +185,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41f24de7_b9445a7f",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2024-02-02T20:47:46Z",
+      "side": 1,
+      "message": "In that case, I think only the filename needs to be changed to reflect that it will support future ic.",
+      "parentUuid": "f9ad8499_a487ac4d",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45ebec0d_f45eb7a8",
         "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
         "patchSetId": 1
@@ -214,6 +232,24 @@
       "side": 1,
       "message": "This is a common properties for a SPI device index of SPI controller block. AS as:\n\u0026spi0 {\n  spidev@0 {\n     reg \u003d \u003c0\u003e;",
       "parentUuid": "45ebec0d_f45eb7a8",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ef675b_b6fa48d8",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2024-02-02T20:47:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "21985829_30c35d53",
       "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -249,6 +285,24 @@
       "side": 1,
       "message": "We use DRM panel follower in latest driver as Huaqin suggest. So we don\u0027t need the delay anymore. the panel notifier will inform this driver the panel power sequence is ready, so there\u0027s no need to set these delay times.",
       "parentUuid": "1f4856ed_2ab63645",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ae5adf0_9e6266ca",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2024-02-02T20:47:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "37f3d3d3_7840935e",
       "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

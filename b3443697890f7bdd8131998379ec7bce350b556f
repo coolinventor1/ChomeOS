@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e90d0546_cd07c9c4",
+        "filename": "drivers/media/pci/intel/ipu-isys-subdev.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-02-02T09:28:32Z",
+      "side": 1,
+      "message": "If we\u0027d use define then we won\u0027t care about the type and keep uint?",
+      "parentUuid": "1dfe91b1_d720117a",
+      "range": {
+        "startLine": 586,
+        "startChar": 3,
+        "endLine": 586,
+        "endChar": 16
+      },
+      "revId": "b3443697890f7bdd8131998379ec7bce350b556f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "01d82fe9_7172c845",
         "filename": "drivers/media/pci/intel/ipu-isys-subdev.c",
         "patchSetId": 6

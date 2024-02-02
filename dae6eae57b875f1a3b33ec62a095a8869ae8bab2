@@ -81,6 +81,30 @@
       },
       "revId": "dae6eae57b875f1a3b33ec62a095a8869ae8bab2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4d9361_7b26699d",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1440326
+      },
+      "writtenOn": "2024-02-02T03:39:03Z",
+      "side": 1,
+      "message": "Confirmed it works in the basic testing, and update in patchset-9\n\n```c\nsize_t pgsize \u003d ipu_mmu_pgsize(mmu_info-\u003epgsize_bitmap,\n                           iova, size);\n```",
+      "parentUuid": "fa62ff6e_206bfaf6",
+      "range": {
+        "startLine": 764,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 32
+      },
+      "revId": "dae6eae57b875f1a3b33ec62a095a8869ae8bab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

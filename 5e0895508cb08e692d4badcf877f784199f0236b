@@ -16,6 +16,24 @@
       "message": "Looks like our kernel doesn\u0027t have `debugfs_create_str`, so you\u0027ll need to pull in that patch.\n\n```\nchromeos-kernel-6_1-6.1.74-r1016:   LD [M]  drivers/gpu/drm/nouveau/nouveau.o\nchromeos-kernel-6_1-6.1.74-r1016:   AR      drivers/gpu/built-in.a\nchromeos-kernel-6_1-6.1.74-r1016:   AR      drivers/built-in.a\nchromeos-kernel-6_1-6.1.74-r1016:   AR      built-in.a\nchromeos-kernel-6_1-6.1.74-r1016:   AR      vmlinux.a\nchromeos-kernel-6_1-6.1.74-r1016:   LD      vmlinux.o\nchromeos-kernel-6_1-6.1.74-r1016: vmlinux.o: warning: objtool: ibt_selftest+0x14: sibling call from callable instruction with modified stack frame\nchromeos-kernel-6_1-6.1.74-r1016: vmlinux.o: warning: objtool: sync_regs+0x28: call to memcpy() leaves .noinstr.text section\nchromeos-kernel-6_1-6.1.74-r1016: vmlinux.o: warning: objtool: vc_switch_off_ist+0xbe: call to memcpy() leaves .noinstr.text section\nchromeos-kernel-6_1-6.1.74-r1016: vmlinux.o: warning: objtool: fixup_bad_iret+0x3a: call to memset() leaves .noinstr.text section\nchromeos-kernel-6_1-6.1.74-r1016: vmlinux.o: warning: objtool: __sev_get_ghcb+0xb3: call to memcpy() leaves .noinstr.text section\nchromeos-kernel-6_1-6.1.74-r1016: vmlinux.o: warning: objtool: __sev_put_ghcb+0x3d: call to memcpy() leaves .noinstr.text section\nchromeos-kernel-6_1-6.1.74-r1016: vmlinux.o: warning: objtool: ibt_selftest+0x1e: return with modified stack frame\nchromeos-kernel-6_1-6.1.74-r1016: vmlinux.o: warning: objtool: set_ftrace_ops_ro+0x3a: relocation to !ENDBR: machine_kexec_prepare+0x3b7\nchromeos-kernel-6_1-6.1.74-r1016:   OBJCOPY modules.builtin.modinfo\nchromeos-kernel-6_1-6.1.74-r1016:   GEN     modules.builtin\nchromeos-kernel-6_1-6.1.74-r1016:   GEN     .vmlinux.objs\nchromeos-kernel-6_1-6.1.74-r1016:   MODPOST Module.symvers\nchromeos-kernel-6_1-6.1.74-r1016: ERROR: modpost: \"debugfs_create_str\" [drivers/gpu/drm/i915/i915.ko] undefined!\nchromeos-kernel-6_1-6.1.74-r1016: make[2]: *** [/mnt/host/source/src/third_party/kernel/v6.1/scripts/Makefile.modpost:126: Module.symvers] Error 1\nchromeos-kernel-6_1-6.1.74-r1016: make[2]: Target \u0027__modpost\u0027 not remade because of errors.\n```",
       "revId": "5e0895508cb08e692d4badcf877f784199f0236b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8372f59b_d63dd95f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2024-02-02T16:19:02Z",
+      "side": 1,
+      "message": "Will do!",
+      "parentUuid": "46ed94a4_ce41d0a0",
+      "revId": "5e0895508cb08e692d4badcf877f784199f0236b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

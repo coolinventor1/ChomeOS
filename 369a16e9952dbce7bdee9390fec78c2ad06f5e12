@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0266ba1b_d689910e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-02T16:04:14Z",
+      "side": 1,
+      "message": "Sounds fair, will find some time to do that in the upcoming weeks (if I get too bored with the vacation...)",
+      "parentUuid": "e142f483_996bd778",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 43
+      },
+      "revId": "369a16e9952dbce7bdee9390fec78c2ad06f5e12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4b546690_cc96c410",

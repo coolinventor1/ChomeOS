@@ -1141,6 +1141,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4c54caf_f7226276",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-02T11:28:11Z",
+      "side": 1,
+      "message": "After a second thought I want to take that back... everything involved here is static to this driver so it\u0027s actually not that bad.\n\nWhile still, it\u0027d be nice if you can validate the data integrity after the buffer is filled, however it\u0027s not mandatory.",
+      "parentUuid": "7436905f_713a24d1",
+      "range": {
+        "startLine": 564,
+        "startChar": 53,
+        "endLine": 564,
+        "endChar": 59
+      },
+      "revId": "bcaeb3e68197c14eb2b6314552f427ef8e2b0975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce22aa91_807e9303",
         "filename": "drivers/hid/hid-himax-83102j.c",
         "patchSetId": 2

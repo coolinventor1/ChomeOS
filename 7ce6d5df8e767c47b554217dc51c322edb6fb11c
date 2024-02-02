@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e277e5_1c897da6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-02-02T14:12:24Z",
+      "side": 1,
+      "message": "Should we wait for the maintainer to merge this first?",
+      "revId": "7ce6d5df8e767c47b554217dc51c322edb6fb11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

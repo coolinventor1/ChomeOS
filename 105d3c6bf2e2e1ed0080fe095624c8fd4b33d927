@@ -43,6 +43,80 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dcfc8ac_d25db6a1",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2024-02-02T01:26:12Z",
+      "side": 1,
+      "message": "As as I understand it we do not use spi-hid protocol but a custom himax protocol over SPI transport.",
+      "range": {
+        "startLine": 13,
+        "startChar": 43,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f43f0ad1_178c577d",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2024-02-02T01:26:12Z",
+      "side": 1,
+      "message": "Should this be a const given that the file name implies that this binding is for only `hx83102j` or do we want to make it rename the files to make it generic for other himax devices.",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45ebec0d_f45eb7a8",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2024-02-02T01:26:12Z",
+      "side": 1,
+      "message": "I don\u0027t think we use this. What am i forgetting?",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f4856ed_2ab63645",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2024-02-02T01:26:12Z",
+      "side": 1,
+      "message": "I think we are missing properties for the delays.",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dcf36733_9b3793f5",
         "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
         "patchSetId": 1
@@ -54,6 +128,24 @@
       "writtenOn": "2024-02-01T13:32:54Z",
       "side": 1,
       "message": "`description: |`\n\nSee https://docs.kernel.org/devicetree/bindings/writing-schema.html#annotated-example-schema",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da4e4c0_82d21f0c",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1522152
+      },
+      "writtenOn": "2024-02-02T01:26:12Z",
+      "side": 1,
+      "message": "I think we don\u0027t need a description since this is property from the touchscreen schema that we want to use. Should probably just be `panel: true`",
+      "parentUuid": "dcf36733_9b3793f5",
       "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

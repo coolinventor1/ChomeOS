@@ -16,6 +16,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8757159671096192849) is being automatically retried for the following reasons:\n- Some tests are now retryable:amd64-generic-cq.tast_vm.tast_vm_default_shard_1_of_4, amd64-generic-cq.tast_vm.tast_vm_default_shard_2_of_4, amd64-generic-cq.tast_vm.tast_vm_default_shard_3_of_4, amd64-generic-cq.tast_vm.tast_vm_default_shard_4_of_4\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "12618e8d6afd796447e91b217e90b2506f9bb8b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf536aec_7c025849",
+        "filename": "drivers/crypto/ccp/platform-access.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2024-02-03T04:47:21Z",
+      "side": 1,
+      "message": "AFAICT this should be the only hunk actually needed.",
+      "revId": "12618e8d6afd796447e91b217e90b2506f9bb8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -451,7 +451,11 @@ int vmw_overlay_ioctl(struct drm_device *dev, void *data,
 
 	ret = vmw_overlay_update_stream(dev_priv, buf, arg, true);
 
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 	vmw_user_bo_unref(buf);
+=======
+	vmw_user_bo_unref(&buf);
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 
 out_unlock:
 	mutex_unlock(&overlay->mutex);

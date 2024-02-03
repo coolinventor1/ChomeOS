@@ -1151,7 +1151,11 @@ static int vmw_translate_mob_ptr(struct vmw_private *dev_priv,
 				 SVGAMobId *id,
 				 struct vmw_bo **vmw_bo_p)
 {
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 	struct vmw_bo *vmw_bo;
+=======
+	struct vmw_buffer_object *vmw_bo, *tmp_bo;
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 	uint32_t handle = *id;
 	struct vmw_relocation *reloc;
 	int ret;
@@ -1162,9 +1166,15 @@ static int vmw_translate_mob_ptr(struct vmw_private *dev_priv,
 		drm_dbg(&dev_priv->drm, "Could not find or use MOB buffer.\n");
 		return PTR_ERR(vmw_bo);
 	}
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 	vmw_bo_placement_set(vmw_bo, VMW_BO_DOMAIN_MOB, VMW_BO_DOMAIN_MOB);
 	ret = vmw_validation_add_bo(sw_context->ctx, vmw_bo);
 	vmw_user_bo_unref(vmw_bo);
+=======
+	ret = vmw_validation_add_bo(sw_context->ctx, vmw_bo, true, false);
+	tmp_bo = vmw_bo;
+	vmw_user_bo_unref(&tmp_bo);
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 	if (unlikely(ret != 0))
 		return ret;
 
@@ -1206,7 +1216,11 @@ static int vmw_translate_guest_ptr(struct vmw_private *dev_priv,
 				   SVGAGuestPtr *ptr,
 				   struct vmw_bo **vmw_bo_p)
 {
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 	struct vmw_bo *vmw_bo;
+=======
+	struct vmw_buffer_object *vmw_bo, *tmp_bo;
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 	uint32_t handle = ptr->gmrId;
 	struct vmw_relocation *reloc;
 	int ret;
@@ -1217,10 +1231,16 @@ static int vmw_translate_guest_ptr(struct vmw_private *dev_priv,
 		drm_dbg(&dev_priv->drm, "Could not find or use GMR region.\n");
 		return PTR_ERR(vmw_bo);
 	}
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 	vmw_bo_placement_set(vmw_bo, VMW_BO_DOMAIN_GMR | VMW_BO_DOMAIN_VRAM,
 			     VMW_BO_DOMAIN_GMR | VMW_BO_DOMAIN_VRAM);
 	ret = vmw_validation_add_bo(sw_context->ctx, vmw_bo);
 	vmw_user_bo_unref(vmw_bo);
+=======
+	ret = vmw_validation_add_bo(sw_context->ctx, vmw_bo, false, false);
+	tmp_bo = vmw_bo;
+	vmw_user_bo_unref(&tmp_bo);
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 	if (unlikely(ret != 0))
 		return ret;
 

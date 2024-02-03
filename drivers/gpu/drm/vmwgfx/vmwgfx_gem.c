@@ -111,6 +111,41 @@ static const struct drm_gem_object_funcs vmw_gem_object_funcs = {
 	.vm_ops = &vmw_vm_ops,
 };
 
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
+=======
+/**
+ * vmw_gem_destroy - vmw buffer object destructor
+ *
+ * @bo: Pointer to the embedded struct ttm_buffer_object
+ */
+void vmw_gem_destroy(struct ttm_buffer_object *bo)
+{
+	struct vmw_buffer_object *vbo = vmw_buffer_object(bo);
+
+	WARN_ON(vbo->dirty);
+	WARN_ON(!RB_EMPTY_ROOT(&vbo->res_tree));
+	vmw_bo_unmap(vbo);
+	drm_gem_object_release(&vbo->base.base);
+	kfree(vbo);
+}
+
+int vmw_gem_object_create(struct vmw_private *vmw,
+			  size_t size, struct ttm_placement *placement,
+			  bool interruptible, bool pin,
+			  void (*bo_free)(struct ttm_buffer_object *bo),
+			  struct vmw_buffer_object **p_bo)
+{
+	int ret = vmw_bo_create(vmw, size, placement, interruptible, pin, bo_free, p_bo);
+
+	if (ret != 0)
+		goto out_no_bo;
+
+	(*p_bo)->base.base.funcs = &vmw_gem_object_funcs;
+out_no_bo:
+	return ret;
+}
+
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 int vmw_gem_object_create_with_handle(struct vmw_private *dev_priv,
 				      struct drm_file *filp,
 				      uint32_t size,
@@ -126,13 +161,25 @@ int vmw_gem_object_create_with_handle(struct vmw_private *dev_priv,
 		.pin = false
 	};
 
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 	ret = vmw_bo_create(dev_priv, &params, p_vbo);
+=======
+	ret = vmw_gem_object_create(dev_priv, size,
+				    (dev_priv->has_mob) ?
+				    &vmw_sys_placement :
+				    &vmw_vram_sys_placement,
+				    true, false, &vmw_gem_destroy, p_vbo);
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 	if (ret != 0)
 		goto out_no_bo;
 
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 	(*p_vbo)->tbo.base.funcs = &vmw_gem_object_funcs;
 
 	ret = drm_gem_handle_create(filp, &(*p_vbo)->tbo.base, handle);
+=======
+	ret = drm_gem_handle_create(filp, &(*p_vbo)->base.base, handle);
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 out_no_bo:
 	return ret;
 }

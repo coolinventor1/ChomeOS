@@ -440,6 +440,7 @@ void mtk_jpeg_dec_set_config(void __iomem *base,
 	mtk_jpeg_dec_set_pause_mcu_idx(base, cfg->total_mcu);
 }
 EXPORT_SYMBOL_GPL(mtk_jpeg_dec_set_config);
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 
 static void mtk_jpegdec_put_buf(struct mtk_jpegdec_comp_dev *jpeg)
 {
@@ -659,3 +660,5 @@ module_platform_driver(mtk_jpegdec_hw_driver);
 
 MODULE_DESCRIPTION("MediaTek JPEG decode HW driver");
 MODULE_LICENSE("GPL");
+=======
+>>>>>>> BRANCH (883d1a Linux 6.1.75)

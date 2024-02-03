@@ -497,7 +497,11 @@ static int vmw_user_bo_synccpu_release(struct drm_file *filp,
 		if (!(flags & drm_vmw_synccpu_allow_cs)) {
 			atomic_dec(&vmw_bo->cpu_writers);
 		}
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 		vmw_user_bo_unref(vmw_bo);
+=======
+		vmw_user_bo_unref(&vmw_bo);
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 	}
 
 	return ret;
@@ -539,7 +543,11 @@ int vmw_user_bo_synccpu_ioctl(struct drm_device *dev, void *data,
 			return ret;
 
 		ret = vmw_user_bo_synccpu_grab(vbo, arg->flags);
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 		vmw_user_bo_unref(vbo);
+=======
+		vmw_user_bo_unref(&vbo);
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 		if (unlikely(ret != 0)) {
 			if (ret == -ERESTARTSYS || ret == -EBUSY)
 				return -EBUSY;
@@ -611,8 +619,12 @@ int vmw_user_bo_lookup(struct drm_file *filp,
 		return -ESRCH;
 	}
 
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 	*out = to_vmw_bo(gobj);
 	ttm_bo_get(&(*out)->tbo);
+=======
+	*out = gem_to_vmw_bo(gobj);
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 
 	return 0;
 }

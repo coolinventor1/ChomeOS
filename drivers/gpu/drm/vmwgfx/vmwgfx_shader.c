@@ -180,8 +180,13 @@ static int vmw_gb_shader_init(struct vmw_private *dev_priv,
 
 	res->guest_memory_size = size;
 	if (byte_code) {
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 		res->guest_memory_bo = vmw_bo_reference(byte_code);
 		res->guest_memory_offset = offset;
+=======
+		res->backup = vmw_user_bo_ref(byte_code);
+		res->backup_offset = offset;
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 	}
 	shader->size = size;
 	shader->type = type;
@@ -809,7 +814,11 @@ static int vmw_shader_define(struct drm_device *dev, struct drm_file *file_priv,
 				    shader_type, num_input_sig,
 				    num_output_sig, tfile, shader_handle);
 out_bad_arg:
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 	vmw_user_bo_unref(buffer);
+=======
+	vmw_user_bo_unref(&buffer);
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 	return ret;
 }
 

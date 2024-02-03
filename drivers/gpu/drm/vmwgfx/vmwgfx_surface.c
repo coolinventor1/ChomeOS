@@ -686,9 +686,12 @@ static void vmw_user_surface_base_release(struct ttm_base_object **p_base)
 	    container_of(base, struct vmw_user_surface, prime.base);
 	struct vmw_resource *res = &user_srf->srf.res;
 
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 	if (res->guest_memory_bo)
 		drm_gem_object_put(&res->guest_memory_bo->tbo.base);
 
+=======
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 	*p_base = NULL;
 	vmw_resource_unreference(&res);
 }
@@ -855,6 +858,7 @@ int vmw_surface_define_ioctl(struct drm_device *dev, void *data,
 	 * expect a backup buffer to be present.
 	 */
 	if (dev_priv->has_mob && req->shareable) {
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 		uint32_t backup_handle;
 
 		ret = vmw_gem_object_create_with_handle(dev_priv,
@@ -862,16 +866,28 @@ int vmw_surface_define_ioctl(struct drm_device *dev, void *data,
 							res->guest_memory_size,
 							&backup_handle,
 							&res->guest_memory_bo);
+=======
+		ret = vmw_gem_object_create(dev_priv,
+					    res->backup_size,
+					    &vmw_sys_placement,
+					    true,
+					    false,
+					    &vmw_gem_destroy,
+					    &res->backup);
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 		if (unlikely(ret != 0)) {
 			vmw_resource_unreference(&res);
 			goto out_unlock;
 		}
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 		vmw_bo_reference(res->guest_memory_bo);
 		/*
 		 * We don't expose the handle to the userspace and surface
 		 * already holds a gem reference
 		 */
 		drm_gem_handle_delete(file_priv, backup_handle);
+=======
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 	}
 
 	tmp = vmw_resource_reference(&srf->res);
@@ -1512,7 +1528,11 @@ vmw_gb_surface_define_internal(struct drm_device *dev,
 		if (ret == 0) {
 			if (res->guest_memory_bo->tbo.base.size < res->guest_memory_size) {
 				VMW_DEBUG_USER("Surface backup buffer too small.\n");
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 				vmw_bo_unreference(&res->guest_memory_bo);
+=======
+				vmw_user_bo_unref(&res->backup);
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 				ret = -EINVAL;
 				goto out_unlock;
 			} else {
@@ -1525,9 +1545,13 @@ vmw_gb_surface_define_internal(struct drm_device *dev,
 		ret = vmw_gem_object_create_with_handle(dev_priv, file_priv,
 							res->guest_memory_size,
 							&backup_handle,
+<<<<<<< HEAD   (46983b CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c)
 							&res->guest_memory_bo);
 		if (ret == 0)
 			vmw_bo_reference(res->guest_memory_bo);
+=======
+							&res->backup);
+>>>>>>> BRANCH (883d1a Linux 6.1.75)
 	}
 
 	if (unlikely(ret != 0)) {

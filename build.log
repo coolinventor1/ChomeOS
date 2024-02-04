@@ -1,0 +1,51 @@
+---------------------------------
+drivers/gpu/drm/mediatek/mtk_dp.c
+---------------------------------
+Traceback (most recent call last):
+  File "scripts/spdxcheck.py", line 6, in <module>
+    from ply import lex, yacc
+ModuleNotFoundError: No module named 'ply'
+ERROR:SPACING: space prohibited before that close parenthesis ')'
+#2484: FILE: drivers/gpu/drm/mediatek/mtk_dp.c:2484:
++	if (rate * 97 / 100 < (mode->clock * bpp / 8) ) {
+
+WARNING:BRACES: braces {} are not necessary for single statement blocks
+#2484: FILE: drivers/gpu/drm/mediatek/mtk_dp.c:2484:
++	if (rate * 97 / 100 < (mode->clock * bpp / 8) ) {
++		return MODE_CLOCK_HIGH;
++	}
+
+total: 1 errors, 1 warnings, 0 checks, 3124 lines checked
+
+Wrote EXPERIMENTAL --fix correction(s) to 'drivers/gpu/drm/mediatek/mtk_dp.c.EXPERIMENTAL-checkpatch-fixes'
+
+Do _NOT_ trust the results written to this file.
+Do _NOT_ submit these changes without inspecting them for correctness.
+
+This EXPERIMENTAL file is simply a convenience to help rewrite patches.
+No warranties, expressed or implied...
+
+drivers/gpu/drm/mediatek/mtk_dp.c has style problems, please review.
+---------------------------------------------------------------
+drivers/gpu/drm/mediatek/mtk_dp.c.EXPERIMENTAL-checkpatch-fixes
+---------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/spdxcheck.py", line 6, in <module>
+    from ply import lex, yacc
+ModuleNotFoundError: No module named 'ply'
+total: 0 errors, 0 warnings, 0 checks, 3124 lines checked
+
+drivers/gpu/drm/mediatek/mtk_dp.c.EXPERIMENTAL-checkpatch-fixes has no obvious style problems and is ready for submission.
+---------------------------------
+drivers/gpu/drm/mediatek/mtk_dp.h
+---------------------------------
+Traceback (most recent call last):
+  File "scripts/spdxcheck.py", line 6, in <module>
+    from ply import lex, yacc
+ModuleNotFoundError: No module named 'ply'
+total: 0 errors, 0 warnings, 0 checks, 99 lines checked
+
+drivers/gpu/drm/mediatek/mtk_dp.h has no obvious style problems and is ready for submission.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.

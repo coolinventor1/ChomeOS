@@ -684,6 +684,13 @@ config CRYPTO_BLAKE2B
 
 	  See https://blake2.net for further information.
 
+config CRYPTO_BLAKE2B_X86_64
+	tristate "BLAKE2b digest algorithm (x86_64 accelerated versions)"
+	depends on X86 && 64BIT
+	select CRYPTO_BLAKE2B
+	help
+	  Enables SIMD accelerated implementations of BLAKE2b for x86_64.
+
 config CRYPTO_BLAKE2S_X86
 	bool "BLAKE2s digest algorithm (x86 accelerated version)"
 	depends on X86 && 64BIT

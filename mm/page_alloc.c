@@ -3810,6 +3810,7 @@ should_reclaim_retry(gfp_t gfp_mask, unsigned order,
 	else
 		(*no_progress_loops)++;
 
+<<<<<<< HEAD   (2b4b0f Merge "CHROMIUM: Merge 'v6.6.14' into chromeos-6.6" into chr)
 	/*
 	 * Make sure we converge to OOM if we cannot make any progress
 	 * several times in the row.
@@ -3819,6 +3820,11 @@ should_reclaim_retry(gfp_t gfp_mask, unsigned order,
 		/* Before OOM, exhaust highatomic_reserve */
 		return unreserve_highatomic_pageblock(ac, true);
 	}
+=======
+	if (*no_progress_loops > MAX_RECLAIM_RETRIES)
+		goto out;
+
+>>>>>>> BRANCH (51f354 Linux 6.6.15)
 
 	/*
 	 * Keep reclaiming pages while there is a chance this will lead
@@ -3861,6 +3867,11 @@ should_reclaim_retry(gfp_t gfp_mask, unsigned order,
 		schedule_timeout_uninterruptible(1);
 	else
 		cond_resched();
+out:
+	/* Before OOM, exhaust highatomic_reserve */
+	if (!ret)
+		return unreserve_highatomic_pageblock(ac, true);
+
 	return ret;
 }
 

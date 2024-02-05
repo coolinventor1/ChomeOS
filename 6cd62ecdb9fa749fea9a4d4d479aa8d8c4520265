@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fbb33e4_6e166e8d",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T23:11:06Z",
+      "side": 1,
+      "message": "You\u0027re right, there is a bug here. The GET_PD_MESSAGE response should include the VDM header so this is actually off by 32 bits. Switched over to using a new separate struct for UCSI.\n\nFrom the UCSI spec...\n\"The PPM shall return the entire Data Block of Extended Message, the Data Object(s) of Data Message, or the VDM Header and Object(s) of Structured VDM Command in the MESSAGE IN Data Structure\"",
+      "parentUuid": "ef23b215_e405b5e3",
+      "range": {
+        "startLine": 646,
+        "startChar": 72,
+        "endLine": 646,
+        "endChar": 94
+      },
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcff26bc_06a45110",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-02-01T22:48:43Z",
       "side": 1,
       "message": "nit: This is only being used in 1 place, so just online it on L685.",
+      "range": {
+        "startLine": 676,
+        "startChar": 1,
+        "endLine": 676,
+        "endChar": 31
+      },
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f702abd_6e23fb7c",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T23:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcff26bc_06a45110",
       "range": {
         "startLine": 676,
         "startChar": 1,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a50f728_a361fbe0",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T23:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15b64ba7_7a81f75a",
+      "range": {
+        "startLine": 685,
+        "startChar": 22,
+        "endLine": 685,
+        "endChar": 28
+      },
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5a34817_cecd1686",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-02-01T22:48:43Z",
       "side": 1,
       "message": "nit: This is only being used in 1 place, so just inline it on L701",
+      "range": {
+        "startLine": 692,
+        "startChar": 1,
+        "endLine": 692,
+        "endChar": 31
+      },
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6856bb0_176f720c",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T23:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5a34817_cecd1686",
       "range": {
         "startLine": 692,
         "startChar": 1,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78fa1e40_f3e00c76",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T23:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edd8914e_c270c673",
+      "range": {
+        "startLine": 701,
+        "startChar": 22,
+        "endLine": 701,
+        "endChar": 28
+      },
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d62d44f_cb43cffc",
@@ -167,6 +287,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f07a28_5da5e290",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T23:11:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d62d44f_cb43cffc",
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "089be239_69ac00c0",
@@ -180,6 +318,24 @@
       "writtenOn": "2024-02-01T22:12:41Z",
       "side": 1,
       "message": "same question as previous CL: inconsistent with usage in `ucsi_handle_connector_change`",
+      "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a51e315_939a8f77",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T23:11:06Z",
+      "side": 1,
+      "message": "Updated for consistency. I think we should be attempting PD discovery even when the `UCSI_CONSTAT_PWR_OPMODE_PD` bit is not set because there are some USB PD devices which use USB PD for mode entry but not power.",
+      "parentUuid": "089be239_69ac00c0",
       "revId": "6cd62ecdb9fa749fea9a4d4d479aa8d8c4520265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

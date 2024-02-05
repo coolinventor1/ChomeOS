@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe7b1a2_3dc00a02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 204
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-02-05T02:58:37Z",
+      "side": 1,
+      "message": "rebase ToT onto 46983b63a7 CHROMIUM: s/JSL/JASPERLAKE in file intel_rc6.c",
+      "revId": "10cfce89385db83b60c1481b046038326910796d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

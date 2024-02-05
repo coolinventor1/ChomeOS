@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dfe41cd_73c3bb97",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T22:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c174311_36db8a30",
+      "range": {
+        "startLine": 736,
+        "startChar": 1,
+        "endLine": 736,
+        "endChar": 30
+      },
+      "revId": "031c4d6ba223d9ac07803157c673f6012c5ffd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a153669d_fa7ec94e",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54536c58_8816ef71",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T22:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a153669d_fa7ec94e",
+      "range": {
+        "startLine": 739,
+        "startChar": 1,
+        "endLine": 740,
+        "endChar": 11
+      },
+      "revId": "031c4d6ba223d9ac07803157c673f6012c5ffd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46ea9511_6c1e4fac",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-02-01T22:18:36Z",
       "side": 1,
       "message": "This can be dropped (see comment on L736).",
+      "range": {
+        "startLine": 742,
+        "startChar": 0,
+        "endLine": 742,
+        "endChar": 32
+      },
+      "revId": "031c4d6ba223d9ac07803157c673f6012c5ffd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830a6407_927e9301",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T22:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46ea9511_6c1e4fac",
       "range": {
         "startLine": 742,
         "startChar": 0,
@@ -169,6 +241,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebf293b_1850d798",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T22:07:07Z",
+      "side": 1,
+      "message": "Ack. Leaving the parentheses for consistency now. We can clean up later.",
+      "parentUuid": "dfc2220b_f09b5cb3",
+      "revId": "031c4d6ba223d9ac07803157c673f6012c5ffd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b262f73_42d8cf65",
@@ -216,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c054da_7db483c9",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T22:07:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4386fc96_f6e4fed2",
+      "range": {
+        "startLine": 967,
+        "startChar": 53,
+        "endLine": 967,
+        "endChar": 57
+      },
+      "revId": "031c4d6ba223d9ac07803157c673f6012c5ffd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "122f6db3_2374c3e3",
@@ -229,6 +343,24 @@
       "writtenOn": "2024-02-01T22:05:32Z",
       "side": 1,
       "message": "nit: Should we put this right below `ucsi_check_connector_capability`? Looks cleaner (not sure if there\u0027s a functional reason why it can\u0027t be there).",
+      "revId": "031c4d6ba223d9ac07803157c673f6012c5ffd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a1cde7_f27c9d5d",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T22:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "122f6db3_2374c3e3",
       "revId": "031c4d6ba223d9ac07803157c673f6012c5ffd32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -250,6 +382,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eebc630c_2e1533de",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T22:07:07Z",
+      "side": 1,
+      "message": "I think we should check the cable regardless of whether or not the power mode PD is set and I\u0027ve updated this CL accordingly.\n\nMy reading of this bit, is that it will be set when the partner and connector have agreed on a PD contract. There are some cases where we will want to discover the device with USB PD even though USB PD is not used as a \"Power Operation Mode\". The case that comes to mind are adapters or C-to-DP cables, so we may also have to mode the `ucsi_check_altmodes` out of this condition.",
+      "parentUuid": "64b77d2a_669afdb1",
+      "revId": "031c4d6ba223d9ac07803157c673f6012c5ffd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e5710a0_e2fe879a",
@@ -263,6 +413,30 @@
       "writtenOn": "2024-02-01T22:18:36Z",
       "side": 1,
       "message": "Has this changed with a new revision? Or was it earlier an error? If it was earlier an error, please separate it into its own patch.",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 74
+      },
+      "revId": "031c4d6ba223d9ac07803157c673f6012c5ffd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84675e7c_62ceb5ea",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T22:07:07Z",
+      "side": 1,
+      "message": "This was an earlier error. Moved to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5270689/1.\n\nLet me know if you want me to break that patch down further.",
+      "parentUuid": "9e5710a0_e2fe879a",
       "range": {
         "startLine": 265,
         "startChar": 0,
@@ -296,6 +470,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "522ce0a8_64aba802",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T22:07:07Z",
+      "side": 1,
+      "message": "Done.\n\nMoved to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5270689/1.",
+      "parentUuid": "18aff73b_df442ff4",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 48
+      },
+      "revId": "031c4d6ba223d9ac07803157c673f6012c5ffd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb1921da_910cb17b",
@@ -309,6 +507,30 @@
       "writtenOn": "2024-02-01T22:18:36Z",
       "side": 1,
       "message": "nit: Please specific \"PD\" in the name\n```suggestion\n#define UCSI_CABLE_PROP_FLAG_PD_REVISION(_f_)\t(((_f_) \u0026 GENMASK(7, 6)) \u003e\u003e 6)\n```",
+      "range": {
+        "startLine": 271,
+        "startChar": 8,
+        "endLine": 271,
+        "endChar": 37
+      },
+      "revId": "031c4d6ba223d9ac07803157c673f6012c5ffd32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0308a0f_ffa9c153",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T22:07:07Z",
+      "side": 1,
+      "message": "Done, also moved this update to Moved to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5270689/1",
+      "parentUuid": "eb1921da_910cb17b",
       "range": {
         "startLine": 271,
         "startChar": 8,

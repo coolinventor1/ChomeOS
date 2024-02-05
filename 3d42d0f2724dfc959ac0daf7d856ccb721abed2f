@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bcdbbbc_6aedc7da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-05T21:54:26Z",
+      "side": 1,
+      "message": "Hey Abhishek and Prashant,\ncan you take a look at this change? It pulls some of the updates from the GET_CABLE_PROPERTY patch which were not very related into a separate change. Let me know if you have any questions.",
+      "revId": "3d42d0f2724dfc959ac0daf7d856ccb721abed2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

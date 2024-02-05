@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcdfdb5d_c4c14506",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/himax,hx83102j.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-02-05T05:33:28Z",
+      "side": 1,
+      "message": "Allen will help when it involve the kernel.org upload business, but he\u0027s not responsible for the content. I think my ID is black-listed at kernel.org.",
+      "parentUuid": "4ffca208_f204d092",
+      "revId": "105d3c6bf2e2e1ed0080fe095624c8fd4b33d927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dcfc8ac_d25db6a1",

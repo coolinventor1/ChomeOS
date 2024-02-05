@@ -1489,6 +1489,7 @@ struct nftables_pernet {
 	unsigned int		gc_seq;
 };
 
+<<<<<<< HEAD
 extern unsigned int nf_tables_net_id;
 
 static inline u64 nft_net_tstamp(const struct net *net)

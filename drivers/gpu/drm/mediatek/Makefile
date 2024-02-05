@@ -28,6 +28,11 @@ mediatek-drm-hdmi-objs := mtk_cec.o \
 obj-$(CONFIG_DRM_MEDIATEK_HDMI) += mediatek-drm-hdmi.o
 
 mtk-dp-objs := tlc_dp_hdcp.o \
+<<<<<<< HEAD   (b9ade5 FROMLIST: Subject: [PATCH] drm/mediatek/dp: Add tee client a)
+=======
+		  mtk_dp_hdcp1x.o \
+		  mtk_dp_hdcp2.o \
+>>>>>>> CHANGE (7e0a80 FROMLIST: Subject: [PATCH] drm/mediatek/dp: Add HDCP1.x feat)
 		  mtk_dp.o
 
 obj-$(CONFIG_DRM_MEDIATEK_DP) += mtk-dp.o

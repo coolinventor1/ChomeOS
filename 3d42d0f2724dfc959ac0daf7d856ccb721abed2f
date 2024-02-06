@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ff76b6d5_383551d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-06T00:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc97a99d_ed62261c",
+      "range": {
+        "startLine": 9,
+        "startChar": 34,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "3d42d0f2724dfc959ac0daf7d856ccb721abed2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3bcdbbbc_6aedc7da",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-05T22:00:13Z",
       "side": 1,
       "message": "This should be folded into the patch where you are actually using it.",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 76
+      },
+      "revId": "3d42d0f2724dfc959ac0daf7d856ccb721abed2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e479a2d5_2ad8f060",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-06T00:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2037cc7b_3970a088",
       "range": {
         "startLine": 271,
         "startChar": 0,

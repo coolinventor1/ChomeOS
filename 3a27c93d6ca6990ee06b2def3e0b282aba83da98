@@ -69,6 +69,24 @@
       "message": "Just 5 cents from me. I understand those numbers show improvements in loading times, though I think it might be wise to include this change on controlled number of boards first, before we change it globally.\nAs this might seem off but, we also should check if on low perf boards the decompression time is not higher than benefits from image load time.",
       "revId": "3a27c93d6ca6990ee06b2def3e0b282aba83da98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47baf0f5_b7a914b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-02-06T16:53:39Z",
+      "side": 1,
+      "message": "Hi Radoslaw,\n\n\u003e though I think it might be wise to include this change on controlled number of boards first\n\nKconfig changes apply to all boards; there aren\u0027t board-specific versions of these files. Please recommend a way to restrict this change to a smaller number of boards and which boards to restrict it to, if this is the path you\u0027d like to take.\n\n\u003e As this might seem off but, we also should check if on low perf boards the decompression time is not higher than benefits from image load time.\n\nPlease list the boards you\u0027re interested in.",
+      "parentUuid": "78ed8cea_64e27543",
+      "revId": "3a27c93d6ca6990ee06b2def3e0b282aba83da98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18213eb_fe4dbe69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 207
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-02-06T12:49:11Z",
+      "side": 1,
+      "message": "Update CL:5029074 to add `panel` phandle to make CL:5174897 build success",
+      "revId": "d6efb1f252fc317ed61cb7a17a0dad92bc1381c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

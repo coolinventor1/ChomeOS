@@ -16,6 +16,24 @@
       "message": "We should probably wrap this under !CONFIG_SCHED_EEVDF as well for fair.c to build successfully",
       "revId": "b5191f5cd95a1976be8ae3aa6867ea2199b9716d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a828cc0_e6965049",
+        "filename": "kernel/sched/features.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-02-06T18:58:40Z",
+      "side": 0,
+      "message": "This is to keep upstream patches unchanged",
+      "parentUuid": "81505cd5_1175cb29",
+      "revId": "b5191f5cd95a1976be8ae3aa6867ea2199b9716d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

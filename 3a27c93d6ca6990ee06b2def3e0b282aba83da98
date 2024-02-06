@@ -87,6 +87,24 @@
       "parentUuid": "78ed8cea_64e27543",
       "revId": "3a27c93d6ca6990ee06b2def3e0b282aba83da98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5e1f04_b4836f5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2024-02-06T20:26:19Z",
+      "side": 1,
+      "message": "Hi Tim,\n\nThe overlays allow you to use USE flags on per board basis. You need a flag definition which allow you to add custom kernel config fragment.\nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/5216672/2\n\nWe would like to use it in Eve uprev to overcome limitations of image size on 6.6 kernel.",
+      "parentUuid": "47baf0f5_b7a914b6",
+      "revId": "3a27c93d6ca6990ee06b2def3e0b282aba83da98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

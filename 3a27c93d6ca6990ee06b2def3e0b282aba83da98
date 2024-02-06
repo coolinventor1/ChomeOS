@@ -105,6 +105,24 @@
       "parentUuid": "47baf0f5_b7a914b6",
       "revId": "3a27c93d6ca6990ee06b2def3e0b282aba83da98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a667364b_5c52e6db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-02-06T20:41:49Z",
+      "side": 1,
+      "message": "\u003e We would like to use it in Eve uprev to overcome limitations of image size on 6.6 kernel.\n\nI\u0027m still not understanding the compelling reason to limit this rollout, nor is there a plan on what to look for in terms of stopping/progressing it, which boards to enable it for, etc.\n\nPlease provide further details if this is the approach you\u0027d like to take.",
+      "parentUuid": "0a5e1f04_b4836f5d",
+      "revId": "3a27c93d6ca6990ee06b2def3e0b282aba83da98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

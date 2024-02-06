@@ -105,6 +105,30 @@
       },
       "revId": "c54001b5b79b8a6162592569313470881d8b2b4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf084e83_57a6a336",
+        "filename": "drivers/hid/hid-google-hammer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1141739
+      },
+      "writtenOn": "2024-02-06T09:31:44Z",
+      "side": 1,
+      "message": "added `select OF_DYNAMIC` in Kconfig.",
+      "parentUuid": "5bf139ae_44b38288",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 51
+      },
+      "revId": "c54001b5b79b8a6162592569313470881d8b2b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

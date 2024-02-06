@@ -52,6 +52,24 @@
       "parentUuid": "c78383c1_4648b8d5",
       "revId": "7d22bd773744d8cb95df03b02b37f14b12c2fa74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a62f47a_5ad12c96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2024-02-06T09:11:07Z",
+      "side": 1,
+      "message": "Actually we have this on v5.15 but the git history is weird and it doesn\u0027t show up in gerrit as well. Beats me.\n\nAnyway we don\u0027t have it on v6.1 so still need CP to it.\n\nAlso, on second thought, Dedede has been upreved to v6.1 (on R122) so I think we\u0027re pressed on time, let me just CP and we can monitor it via autotest.",
+      "parentUuid": "c78383c1_4648b8d5",
+      "revId": "7d22bd773744d8cb95df03b02b37f14b12c2fa74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

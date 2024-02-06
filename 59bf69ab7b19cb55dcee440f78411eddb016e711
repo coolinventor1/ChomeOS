@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "934dcbfb_0103bc72",
+        "filename": "drivers/remoteproc/Kconfig",
+        "patchSetId": 36
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T08:43:05Z",
+      "side": 1,
+      "message": "Sorry, I later found that this setting would raise some issue. Let me set this comment to unresolved and maybe discuss offline, thanks!",
+      "parentUuid": "000308b9_bce9ae3e",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c69107ba_e979ef38",
         "filename": "drivers/remoteproc/Makefile",
         "patchSetId": 36

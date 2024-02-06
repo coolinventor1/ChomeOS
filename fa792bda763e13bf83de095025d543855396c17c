@@ -16,6 +16,24 @@
       "message": "Can you use `pahole` to check if the structures not marked with `__packed` really don\u0027t have any holes?\n\nSee https://lwn.net/Articles/335942/ for usage examples.\n\nI\u0027m not sure if it\u0027s possible to change the layout of the remaining data structures, since they are passed to/from userspace and would need matching changes in MTK\u0027s Neuron, but they could be optimized so that they are all aligned, don\u0027t have any holes / padding, and thus don\u0027t need `__packed`.\n\n`__packed` would result in the compiler emitting less efficient accessors.",
       "revId": "fa792bda763e13bf83de095025d543855396c17c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd259971_cfb87fad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T08:43:05Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll study this example. Currently let me set this comment to unresolved.",
+      "parentUuid": "53ca85f7_ab70af4a",
+      "revId": "fa792bda763e13bf83de095025d543855396c17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1251,6 +1251,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ccb9bea_ffcd0327",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T08:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54b5ea5a_5a00c49b",
+      "range": {
+        "startLine": 559,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 38
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca0dd6bc_f7b3fe58",
@@ -1359,6 +1383,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32b6dd82_38ab7aff",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T08:17:52Z",
+      "side": 1,
+      "message": "After changing the type of `hdr` to `const struct ptimg_hdr_t`, and removing the `(void *)` casting, the compile error become\n`error: incompatible pointer types assigning to \u0027const struct ptimg_hdr_t *\u0027 from \u0027const u8 *\u0027 (aka \u0027const unsigned char *\u0027) [-Werror,-Wincompatible-pointer-types]`",
+      "parentUuid": "626dc44c_7eaba2c7",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 39
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70318d6d_de37f5cf",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
         "patchSetId": 36
@@ -1441,6 +1489,24 @@
       "side": 1,
       "message": "You\u0027re right. The cast should be `(const void *)` though.",
       "parentUuid": "c1417b6d_f7d55419",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36856859_e899718c",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T08:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e7524f5_1a9c8af3",
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -2314,6 +2380,24 @@
       "side": 1,
       "message": "`data` should be declared with `const` above.\n\n`mt8188_platdata` in the other file is also declared with `const.",
       "parentUuid": "361bc388_c42b9d39",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e604aa1f_1f09e368",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T08:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43c4461b_8860089e",
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -3353,6 +3437,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf2dcf5_ebccb1e6",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T08:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "253124da_15a25ad6",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90f6bc0e_1b77fb62",
@@ -3366,6 +3474,24 @@
       "writtenOn": "2024-01-15T10:57:27Z",
       "side": 1,
       "message": "Drop mbox IRQ.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adcf26b5_cc8dbc21",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T08:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f6bc0e_1b77fb62",
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -3387,6 +3513,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4b1ecf_0635b71f",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu_config.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T08:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23e638e5_e1dff221",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56b2e2a8_baf9a801",
@@ -3400,6 +3544,24 @@
       "writtenOn": "2024-01-16T12:02:43Z",
       "side": 1,
       "message": "This is already properly aligned. Why does it need to be `__packed`?",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ab626b_244c05cf",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu_config.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T08:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56b2e2a8_baf9a801",
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -3421,6 +3583,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f2e6e70_721cf534",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu_config.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T08:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13adb661_082879fc",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0f3a425_c90286cc",
@@ -3434,6 +3614,24 @@
       "writtenOn": "2024-01-16T12:02:43Z",
       "side": 1,
       "message": "This is already properly aligned. Why does it need to be `__packed`?",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11128d31_71a0162f",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu_config.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T08:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0f3a425_c90286cc",
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -3455,6 +3653,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c4342e_00da85d7",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu_config.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T08:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b0ba9e1_ad9df340",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d431373a_8ba83c25",
@@ -3472,6 +3688,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3667a3e8_997426d6",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu_config.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T08:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d431373a_8ba83c25",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6825aec8_d807881a",
@@ -3485,6 +3719,30 @@
       "writtenOn": "2024-01-16T12:02:43Z",
       "side": 1,
       "message": "Why not just inline the data structures? Writing it this way makes no sense and makes it harder to access.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 49
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74bd60e2_50c43d7d",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu_config.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-06T08:17:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6825aec8_d807881a",
       "range": {
         "startLine": 88,
         "startChar": 0,

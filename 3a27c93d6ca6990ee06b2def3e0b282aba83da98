@@ -52,6 +52,23 @@
       "parentUuid": "cf573224_93ab3e67",
       "revId": "3a27c93d6ca6990ee06b2def3e0b282aba83da98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ed8cea_64e27543",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2024-02-06T15:23:04Z",
+      "side": 1,
+      "message": "Just 5 cents from me. I understand those numbers show improvements in loading times, though I think it might be wise to include this change on controlled number of boards first, before we change it globally.\nAs this might seem off but, we also should check if on low perf boards the decompression time is not higher than benefits from image load time.",
+      "revId": "3a27c93d6ca6990ee06b2def3e0b282aba83da98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

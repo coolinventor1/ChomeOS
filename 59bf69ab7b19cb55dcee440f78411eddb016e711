@@ -1407,6 +1407,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7eefb45_ec748e27",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-02-06T08:25:56Z",
+      "side": 1,
+      "message": "A cast will still be needed, but would be a proper typed one. Maybe try:\n\n\n```suggestion\n\thdr \u003d (const struct ptimg_hdr_t *)(apu-\u003efw-\u003edata + 0x200)\n```",
+      "parentUuid": "32b6dd82_38ab7aff",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 39
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70318d6d_de37f5cf",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
         "patchSetId": 36

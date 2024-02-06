@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5450e07_4ad1f0ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2024-02-06T08:53:34Z",
+      "side": 1,
+      "message": "I followed the equivalent class link: https://data.corp.google.com/sites/6au286mw57ea/primary_classes/?f\u003dwifi_bt_chipset_tynq6z:in:%5BRTL8822CE%5D(https:%2F%2Fchromeos.google.com%2Fpartner%2Fdlm%2Favl%2Fcomponent%2F1522),%5BRTL8822CE-VR%5D(https:%2F%2Fchromeos.google.com%2Fpartner%2Fdlm%2Favl%2Fcomponent%2F3647)\n\nand found that there are some models using 5.15 and 6.1 kernel and the chip, do we also need to cp to these?",
+      "revId": "7d22bd773744d8cb95df03b02b37f14b12c2fa74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

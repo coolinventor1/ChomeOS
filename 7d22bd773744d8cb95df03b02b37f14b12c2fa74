@@ -70,6 +70,23 @@
       "parentUuid": "c78383c1_4648b8d5",
       "revId": "7d22bd773744d8cb95df03b02b37f14b12c2fa74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22e8718_0e98dfb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-02-06T17:16:38Z",
+      "side": 1,
+      "message": "From an upstream debt perspective, I\u0027m not convinced. Let\u0027s have a discussion in the bug.",
+      "revId": "7d22bd773744d8cb95df03b02b37f14b12c2fa74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -22,6 +22,30 @@
       },
       "revId": "27a331fef825bec3cf3bb5cfa8cc8084626e07bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee40831_51db4d02",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-07T17:03:16Z",
+      "side": 1,
+      "message": "The UCSI spec enforces little endianness...\n\n\u003e 1.5.4 Byte Ordering\n\u003e All multiple byte fields in this specification are interpreted as and moved over the bus in littleendian order, i.e., LSB to MSB unless otherwise specified.\n\n\nAnd the config to enable UCSI also explicitly depends on little endianness (L5 of [drivers/usb/typec/ucsi/Kconfig](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.6/drivers/usb/typec/ucsi/Kconfig))...\n\n```\nconfig TYPEC_UCSI\n\ttristate \"USB Type-C Connector System Software Interface driver\"\n\tdepends on !CPU_BIG_ENDIAN\n```\n\nSo, I think this is safe. But also, this is not the only place in ucsi.c which uses the `ucsi_send_command` send command to copy data into a ucsi-specific struct. If there we an endianness mismatch, this would be a larger issue. Wouldn\u0027t correct handling of endianness be a better fit for the transport driver which implements the read function in `ucsi_send_command`?",
+      "parentUuid": "15b2aff5_8602e1a2",
+      "range": {
+        "startLine": 674,
+        "startChar": 17,
+        "endLine": 674,
+        "endChar": 31
+      },
+      "revId": "27a331fef825bec3cf3bb5cfa8cc8084626e07bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

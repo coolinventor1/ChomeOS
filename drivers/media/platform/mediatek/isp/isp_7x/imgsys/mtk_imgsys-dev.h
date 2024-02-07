@@ -567,12 +567,6 @@ struct swfrm_info_t {
 	char *hw_ts_log;
 } __attribute((__packed__));
 
-#define HWTOKEN_MAX 100
-struct cleartoken_info_t {
-	int clearnum;
-	int token[HWTOKEN_MAX];
-};
-
 #define REQ_FD_MAX 65536
 struct reqfd_cbinfo_t {
 	int req_fd;

@@ -659,126 +659,9 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 	}
 }
 
-static int gce_work_pool_init(struct mtk_imgsys_dev *dev)
-{
-	struct gce_work *gwork = NULL;
-	struct work_pool *gwork_pool;
-	signed int i;
-	int ret = 0;
-
-	gwork_pool = &dev->gwork_pool;
-	spin_lock_init(&gwork_pool->lock);
-	INIT_LIST_HEAD(&gwork_pool->free_list);
-	INIT_LIST_HEAD(&gwork_pool->used_list);
-	gwork = vzalloc(sizeof(struct gce_work) * GCE_WORK_NR);
-	if (!gwork)
-		return -ENOMEM;
-
-	gwork_pool->_cookie = (void *)gwork;
-	for (i = 0; i < GCE_WORK_NR; i++) {
-		list_add_tail(&gwork[i].entry, &gwork_pool->free_list);
-		gwork[i].pool = gwork_pool;
-	}
-	atomic_set(&gwork_pool->num, i);
-	init_waitqueue_head(&gwork_pool->waitq);
-	kref_init(&gwork_pool->kref);
-
-	return ret;
-}
-
-static void pool_release(struct kref *kref)
-{
-	struct gce_work *gwork, *g0;
-	struct work_pool *pool = container_of(kref, struct work_pool, kref);
-	struct mtk_imgsys_dev *dev = container_of(pool, struct mtk_imgsys_dev, gwork_pool);
-
-	spin_lock(&pool->lock);
-	list_for_each_entry_safe(gwork, g0, &pool->free_list, entry) {
-		list_del(&gwork->entry);
-		atomic_dec(&pool->num);
-	}
-	list_for_each_entry_safe(gwork, g0, &pool->used_list, entry) {
-		list_del(&gwork->entry);
-		atomic_dec(&pool->num);
-	}
-	spin_unlock(&pool->lock);
-
-	if (pool->_cookie) {
-		vfree(pool->_cookie);
-		pool->_cookie = NULL;
-	}
-
-	if (atomic_read(&pool->num))
-		dev_info(dev->dev, "%s: %d works not freed", __func__,
-					atomic_read(&pool->num));
-
-}
-
-static void gce_work_pool_uninit(struct mtk_imgsys_dev *dev)
-{
-	struct work_pool *pool;
-
-	pool = &dev->gwork_pool;
-	kref_put(&pool->kref, pool_release);
-
-}
-
-static bool work_pool_avail(struct work_pool *pool)
-{
-	bool empty;
-
-	spin_lock(&pool->lock);
-	empty = list_empty(&pool->free_list);
-	spin_unlock(&pool->lock);
-
-	return !empty;
-}
-
-static struct gce_work *get_gce_work(struct mtk_imgsys_dev *dev)
-{
-	struct gce_work *gwork = NULL;
-	struct work_pool *gwork_pool;
-	int ret;
-
-	gwork_pool = &dev->gwork_pool;
-	ret = wait_event_interruptible_timeout(gwork_pool->waitq, work_pool_avail(gwork_pool),
-								msecs_to_jiffies(3000));
-
-	if (!ret) {
-		dev_info(dev->dev, "%s wait for gce pool timeout\n", __func__);
-		return NULL;
-	} else if (-ERESTARTSYS == ret) {
-		dev_info(dev->dev, "%s wait for gce pool interrupted !\n", __func__);
-		return NULL;
-	}
-
-	spin_lock(&gwork_pool->lock);
-	gwork = list_first_entry(&gwork_pool->free_list, struct gce_work, entry);
-	list_del(&gwork->entry);
-	list_add_tail(&gwork->entry, &gwork_pool->used_list);
-	kref_get(&gwork->pool->kref);
-	spin_unlock(&gwork_pool->lock);
-
-	return gwork;
-}
-
-static void put_gce_work(struct gce_work *gwork)
-{
-	struct work_pool *gwork_pool;
-
-	gwork_pool = gwork->pool;
-	spin_lock(&gwork_pool->lock);
-	list_del(&gwork->entry);
-	list_add_tail(&gwork->entry, &gwork_pool->free_list);
-	kref_put(&gwork->pool->kref, pool_release);
-	spin_unlock(&gwork_pool->lock);
-
-}
-
 static void imgsys_runner_func(struct work_struct *work)
 {
-	struct gce_work *gwork = container_of(work, struct gce_work, work);
-	struct mtk_imgsys_request *req = gwork->req;
+	struct mtk_imgsys_request *req = container_of(work, struct mtk_imgsys_request, runner_work);
 	struct mtk_imgsys_dev *imgsys_dev = req->imgsys_pipe->imgsys_dev;
 	struct swfrm_info_t *frm_info;
 	int ret;
@@ -786,7 +669,7 @@ static void imgsys_runner_func(struct work_struct *work)
 	/* get corresponding setting, adopt is_sent to judge different frames
 	 * in same package/mtk_dip_request
 	 */
-	frm_info = (struct swfrm_info_t *)(gwork->req_sbuf_kva);
+	frm_info = req->swfrm_info;
 	frm_info->is_sent = true;
 
 	/*
@@ -806,7 +689,6 @@ static void imgsys_runner_func(struct work_struct *work)
 		dev_info(imgsys_dev->dev,
 			"%s: imgsys_cmdq_sendtask fail(%d)\n", __func__, ret);
 	}
-	put_gce_work(gwork);
 	mtk_hcp_put_gce_buffer(imgsys_dev->scp_pdev);
 }
 
@@ -817,9 +699,8 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 	int pipe_id;
 	struct mtk_imgsys_request *req;
 	struct mtk_imgsys_dev *imgsys_dev = (struct mtk_imgsys_dev *)priv;
-	struct img_sw_buffer *swbuf_data = NULL;
-	struct swfrm_info_t *swfrm_info = NULL;
-	struct gce_work *gwork;
+	struct img_sw_buffer *swbuf_data;
+	struct swfrm_info_t *swfrm_info;
 	int i = 0;
 	void *gce_virt = NULL;
 	struct reqfd_cbinfo_t *cb_info = NULL;
@@ -836,25 +717,19 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 
 	swbuf_data = (struct img_sw_buffer *)data;
 	gce_virt = mtk_hcp_get_gce_mem_virt(imgsys_dev->scp_pdev);
-	swfrm_info = (struct swfrm_info_t *)(gce_virt + (swbuf_data->offset));
-
 	if (!gce_virt) {
 		pr_info("%s: invalid gce_virt(%p)\n",
 			__func__, gce_virt);
 		return;
 	}
 
+	swfrm_info = (struct swfrm_info_t *)(gce_virt + (swbuf_data->offset));
+
 	if (((int)(swbuf_data->offset) < 0) ||
 		( swbuf_data->offset > mtk_hcp_get_gce_mem_size(imgsys_dev->scp_pdev))) {
 		pr_info("%s: invalid swbuf_data->offset(%d), max(%llu)\n",
 			__func__, swbuf_data->offset,
 			(u64)mtk_hcp_get_gce_mem_size(imgsys_dev->scp_pdev));
-		return;
-	}
-
-
-	if (!swfrm_info) {
-		pr_info("%s: invalid swfrm_info\n", __func__);
 		return;
 	}
 
@@ -937,26 +812,14 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 		}
 	}
 
-	gwork = get_gce_work(imgsys_dev);
-	if (!gwork) {
-		dev_info(imgsys_dev->dev,
-		"%s:own(%llx/%s)req fd/no(%d/%d) frame no(%d) group_id(%d): fidx/tfnum(%d/%d) No GceWork max(%d).\n",
-		__func__, swfrm_info->frm_owner, ((char *)&swfrm_info->frm_owner),
-		swfrm_info->request_fd, swfrm_info->request_no, swfrm_info->frame_no,
-		swfrm_info->group_id,
-		swfrm_info->user_info[0].subfrm_idx, swfrm_info->total_frmnum,
-		GCE_WORK_NR);
-		return;
-	}
+	req->swfrm_info = swfrm_info;
 	mtk_hcp_get_gce_buffer(imgsys_dev->scp_pdev);
-	gwork->req = req;
-	gwork->req_sbuf_kva = (void *)swfrm_info;
 
 	up(&imgsys_dev->sem);
 
-	INIT_WORK(&gwork->work, imgsys_runner_func);
+	INIT_WORK(&req->runner_work, imgsys_runner_func);
 	queue_work(req->imgsys_pipe->imgsys_dev->runner_wq,
-			&gwork->work);
+			&req->runner_work);
 }
 
 static void imgsys_sd_share_buffer(struct mtk_imgsys_request *req,
@@ -1139,13 +1002,6 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 		return -EBUSY;
 	}
 
-	ret = gce_work_pool_init(imgsys_dev);
-	if (ret) {
-		dev_info(imgsys_dev->dev, "%s: gce work pool allocate failed %d\n",
-			__func__, ret);
-		return -EBUSY;
-	}
-
 	/* calling cmdq stream on */
 	imgsys_cmdq_streamon(imgsys_dev);
 
@@ -1180,8 +1036,6 @@ static void mtk_imgsys_hw_disconnect(struct mtk_imgsys_dev *imgsys_dev)
 	}
 
 	mtk_hcp_purge_msg(imgsys_dev->scp_pdev);
-
-	gce_work_pool_uninit(imgsys_dev);
 
 	if (!imgsys_quick_onoff_en)
 		pm_runtime_put_sync(imgsys_dev->dev);
@@ -1375,7 +1229,7 @@ static void fill_singledev_buf(struct mtk_imgsys_request *req)
 
 static void imgsys_composer_workfunc(struct work_struct *work)
 {
-	struct mtk_imgsys_request *req = mtk_imgsys_hw_fw_work_to_req(work);
+	struct mtk_imgsys_request *req = mtk_imgsys_composer_work_to_req(work);
 	struct mtk_imgsys_dev *imgsys_dev = req->imgsys_pipe->imgsys_dev;
 	struct img_ipi_param ipi_param;
 	struct mtk_imgsys_hw_subframe *buf;
@@ -1456,7 +1310,7 @@ void mtk_imgsys_hw_enqueue(struct mtk_imgsys_dev *imgsys_dev,
 	frameparam->frame_no =
 			atomic_inc_return(&imgsys_dev->imgsys_enqueue_cnt);
 
-	INIT_WORK(&req->fw_work, imgsys_composer_workfunc);
+	INIT_WORK(&req->composer_work, imgsys_composer_workfunc);
 	queue_work(req->imgsys_pipe->imgsys_dev->composer_wq,
-			&req->fw_work);
+			&req->composer_work);
 }

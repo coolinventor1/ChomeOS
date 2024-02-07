@@ -199,26 +199,6 @@ struct mtk_imgsys_dvfs {
 	unsigned int smvr_task_cnt;
 };
 
-struct gce_work {
-	struct list_head entry;
-	struct work_pool *pool;
-	struct work_struct work;
-	struct mtk_imgsys_request *req;
-	void *req_sbuf_kva;
-};
-
-#define GCE_WORK_NR (128)
-struct work_pool {
-	atomic_t num;
-	struct list_head free_list;
-	struct list_head used_list;
-	spinlock_t lock;
-	wait_queue_head_t waitq;
-	void *_cookie;
-	struct kref kref;
-};
-
-#define RUNNER_WQ_NR (4)
 typedef void (*debug_dump)(struct mtk_imgsys_dev *imgsys_dev, 		\
 	const struct module_ops *imgsys_modules, int imgsys_module_num,	\
 	unsigned int hw_comb);
@@ -236,7 +216,6 @@ struct mtk_imgsys_dev {
 	struct workqueue_struct *runner_wq;
 	wait_queue_head_t flushing_waitq;
 
-	struct work_pool gwork_pool;
 	atomic_t num_composing;	/* increase after ipi */
 	/*MDP/GCE callback workqueue */
 	struct workqueue_struct *mdpcb_wq;
@@ -316,8 +295,10 @@ struct mtk_imgsys_request {
 				**buf_map;
 	struct list_head list;
 	struct req_frame img_fparam;
-	struct work_struct fw_work;
+	struct work_struct composer_work;
+	struct work_struct runner_work;
 	struct mtk_imgsys_hw_subframe *working_buf;
+	struct swfrm_info_t * swfrm_info;
 	atomic_t buf_count;
 	int request_fd;
 };
@@ -429,17 +410,9 @@ mtk_imgsys_media_req_to_imgsys_req(struct media_request *req)
 }
 
 static inline struct mtk_imgsys_request*
-mtk_imgsys_hw_fw_work_to_req(struct work_struct *fw_work)
+mtk_imgsys_composer_work_to_req(struct work_struct *composer_work)
 {
-	return container_of(fw_work, struct mtk_imgsys_request, fw_work);
-}
-
-static inline struct mtk_imgsys_request*
-mtk_imgsys_hw_mdp_work_to_req(struct work_struct *mdp_work)
-{
-	struct scp_work *swork  = container_of(mdp_work, struct scp_work, work);
-
-	return swork->req;
+	return container_of(composer_work, struct mtk_imgsys_request, composer_work);
 }
 
 static inline struct mtk_imgsys_request *
@@ -450,16 +423,6 @@ mtk_imgsys_hw_timeout_work_to_req(struct work_struct *gcetimeout_work)
 
 	return gwork->req;
 }
-
-#ifdef GCE_DONE_USE_REQ
-static inline struct mtk_imgsys_request *
-mtk_imgsys_hw_gce_done_work_to_req(struct work_struct *gcecb_work)
-{
-	struct gce_cb_work *gwork  = container_of(gcecb_work, struct gce_cb_work, work);
-
-	return gwork->req;
-}
-#endif
 
 static inline int mtk_imgsys_buf_is_meta(u32 type)
 {

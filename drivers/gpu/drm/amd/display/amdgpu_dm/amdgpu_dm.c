@@ -6837,8 +6837,12 @@ static int dm_encoder_helper_atomic_check(struct drm_encoder *encoder,
 	if (IS_ERR(mst_state))
 		return PTR_ERR(mst_state);
 
+<<<<<<< HEAD   (5478d6 Merge "CHROMIUM: Merge 'v6.1.75' into chromeos-6.1" into chr)
 	if (!mst_state->pbn_div.full)
 		mst_state->pbn_div.full = dfixed_const(dm_mst_get_pbn_divider(aconnector->mst_root->dc_link));
+=======
+	mst_state->pbn_div = dm_mst_get_pbn_divider(aconnector->mst_port->dc_link);
+>>>>>>> BRANCH (e5c3b9 Linux 6.1.76)
 
 	if (!state->duplicated) {
 		int max_bpc = conn_state->max_requested_bpc;

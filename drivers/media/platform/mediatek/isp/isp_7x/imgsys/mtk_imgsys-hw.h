@@ -16,7 +16,7 @@
 
 #define MTK_MDP_SUPPORT			(1)
 
-#define DIP_COMPOSING_MAX_NUM		8
+#define DIP_COMPOSING_MAX_NUM		30
 
 #define MTK_DIP_CLK_NUM			2
 

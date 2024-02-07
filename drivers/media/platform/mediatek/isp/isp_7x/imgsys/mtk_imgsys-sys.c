@@ -50,10 +50,10 @@ static int imgsys_send(struct platform_device *pdev, enum hcp_id id,
 	return ret;
 }
 
-static void imgsys_init_handler(void *data, unsigned int len, void *priv)
-{
-	pr_info("imgsys_init_handler");
-}
+// static void imgsys_init_handler(void *data, unsigned int len, void *priv)
+// {
+// 	pr_info("imgsys_init_handler");
+// }
 
 static int mtk_imgsys_hw_working_buf_pool_reinit(struct mtk_imgsys_dev *imgsys_dev)
 {
@@ -967,7 +967,6 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 		swfrm_info->frame_no, swfrm_info->request_fd, (unsigned long)swfrm_info,
 		swfrm_info->total_frmnum, swfrm_info->user_info[0].subfrm_idx);
 
-	up(&imgsys_dev->sem);
 	/* TODO: log only safe to remove */
 	if (!req->working_buf) {
 		dev_dbg(imgsys_dev->dev,
@@ -1046,46 +1045,11 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 	gwork->req = req;
 	gwork->req_sbuf_kva = (void *)swfrm_info;
 
+	up(&imgsys_dev->sem);
+
 	INIT_WORK(&gwork->work, imgsys_runner_func);
 	queue_work(req->imgsys_pipe->imgsys_dev->runner_wq,
 			&gwork->work);
-}
-
-static void imgsys_cleartoken_handler(void *data, unsigned int len, void *priv)
-{
-	struct mtk_imgsys_dev *imgsys_dev = (struct mtk_imgsys_dev *)priv;
-	struct img_sw_buffer *swbuf_data = NULL;
-	struct cleartoken_info_t *cleartoken_info = NULL;
-#if CMDQ_EXT
-	int i = 0;
-#endif
-	void *gce_virt = NULL;
-
-	if (!data) {
-		WARN_ONCE(!data, "%s: failed due to NULL data\n", __func__);
-		return;
-	}
-
-	if (WARN_ONCE(len != sizeof(struct img_sw_buffer),
-		      "%s: len(%d) not match img_sw_buffer\n", __func__, len))
-		return;
-
-	swbuf_data = (struct img_sw_buffer *)data;
-	gce_virt = mtk_hcp_get_gce_mem_virt(imgsys_dev->scp_pdev);
-	cleartoken_info = (struct cleartoken_info_t *)(gce_virt + (swbuf_data->offset));
-
-	if (!cleartoken_info) {
-		pr_info("%s: invalid swfrm_info\n", __func__);
-		return;
-	}
-#if CMDQ_EXT
-	for (i = 0 ; i < cleartoken_info->clearnum ; i++) {
-		dev_info(imgsys_dev->dev,
-			"%s:force clear swevent(%d).\n",
-			__func__, cleartoken_info->token[i]);
-		imgsys_cmdq_clearevent(cleartoken_info->token[i]);
-	}
-#endif
 }
 
 static void imgsys_sd_share_buffer(struct mtk_imgsys_request *req,
@@ -1261,8 +1225,6 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 	info.sec_tag = imgsys_dev->imgsys_pipe[0].init_info.sec_tag;
 	info.full_wd = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_wd;
 	info.full_ht = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_ht;
-	mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_INIT_ID,
-		imgsys_init_handler, "imgsys_init_handler", imgsys_dev);
 
 	info.smvr_mode = imgsys_dev->imgsys_pipe[0].init_info.is_smvr;
 	ret = imgsys_send(imgsys_dev->scp_pdev, HCP_IMGSYS_INIT_ID,
@@ -1286,8 +1248,6 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 
 	mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_FRAME_ID,
 		imgsys_scp_handler, "imgsys_scp_handler", imgsys_dev);
-	mtk_hcp_register(imgsys_dev->scp_pdev, HCP_IMGSYS_CLEAR_HWTOKEN_ID,
-		imgsys_cleartoken_handler, "imgsys_cleartoken_handler", imgsys_dev);
 
 	return 0;
 }
@@ -1505,12 +1465,12 @@ static void fill_singledev_buf(struct mtk_imgsys_request *req)
 	if (!req->buf_map[MTK_IMGSYS_VIDEO_NODE_CTRLMETA_OUT])
 		return;
 
-	// dma_buf_begin_cpu_access(sd_buf->dma_buf_putkva, DMA_BIDIRECTIONAL);
+	dma_buf_begin_cpu_access(sd_buf->dma_buf_putkva, DMA_BIDIRECTIONAL);
 	memset(sd_norm, 0, sizeof(*sd_norm));
 	for (i = 0; i < req->imgsys_pipe->desc->total_queues; i++)
 		fill_buf_info(i, req->buf_map[i], sd_norm, req);
 
-	// dma_buf_end_cpu_access(sd_buf->dma_buf_putkva, DMA_TO_DEVICE);
+	dma_buf_end_cpu_access(sd_buf->dma_buf_putkva, DMA_TO_DEVICE);
 }
 
 static void imgsys_composer_workfunc(struct work_struct *work)
@@ -1530,7 +1490,9 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 		__func__, req->tstate.req_fd,
 		req->img_fparam.frameparam.frame_no);
 	media_request_get(&req->req);
-	down(&imgsys_dev->sem);
+
+	if (down_interruptible(&imgsys_dev->sem))
+		return;
 
 	buf = req->working_buf;
 
@@ -1554,12 +1516,9 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 	mutex_lock(&imgsys_dev->hw_op_lock);
 	atomic_inc(&imgsys_dev->num_composing);
 
-	req->tstate.time_ipisendStart = ktime_get_boottime_ns()/1000;
-
-	dma_buf_end_cpu_access(req->buf_map[MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT]->dma_buf_putkva, DMA_TO_DEVICE);
 	ret = imgsys_send(imgsys_dev->scp_pdev, HCP_DIP_FRAME_ID,
 		&ipi_param, sizeof(ipi_param),
-		req->tstate.req_fd, 1);
+		req->tstate.req_fd, 0);
 
 	if (ret) {
 		dev_info(imgsys_dev->dev,

@@ -467,7 +467,6 @@ void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf, struct device *
 			return;
 		}
 
-		dma_buf_begin_cpu_access(dbuf, DMA_TO_DEVICE);
 		dev_buf->va_daddr[0] = buf_va_info->kva + dev_buf->dataofst;
 		dev_buf->scp_daddr[0] = iommu_iova_to_phys(iommu_get_domain_for_dev(dev), buf_va_info->dma_addr);
 		mutex_unlock(&(fd_kva_info_list.mymutex));

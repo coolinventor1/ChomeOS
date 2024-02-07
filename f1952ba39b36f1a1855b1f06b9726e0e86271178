@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ce04fb_3a763be5",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "541b02f2_f98061a9",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2d2484d_c75df941",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-02-05T09:15:53Z",
       "side": 1,
       "message": "The shift value should also be a macro",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb18579_ee7b3cf9",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2d2484d_c75df941",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71acc095_5409dfc2",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f73542dd_53dcb485",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2b04504_940c7ef7",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ab596c_ffaf3c74",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2b04504_940c7ef7",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64101e3b_a7fcebeb",
@@ -82,6 +154,24 @@
       "writtenOn": "2024-02-05T09:15:53Z",
       "side": 1,
       "message": "Remove extra empty line",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3914e057_d96e962e",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64101e3b_a7fcebeb",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b12a7fec_8b7afcdc",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "An ID of 0 means an unallocated time slot. If we write 0 to the hardware allocation table, then that time slot is unused and nothing breaks.\n\nFYI: The spec only defines that ID\u003d0 start\u003d0 count\u003d63 should clear the whole table. Other allocations with ID\u003d0 aren\u0027t defined. We clear the range affected by the allocation, so I think this is reasonable.",
+      "parentUuid": "42143018_6bf3f830",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3193f2d1_f0ec117b",
         "filename": "drivers/media/platform/intel/intel-dprx.c",
         "patchSetId": 6
@@ -116,6 +224,24 @@
       "writtenOn": "2024-02-05T09:15:53Z",
       "side": 1,
       "message": "Add a macro for this",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c150715e_6940c618",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3193f2d1_f0ec117b",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +297,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30115c43_29818198",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13cb3e1c_fffe5bbf",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbfe8dd6_bd118c3e",
@@ -190,6 +334,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "103fce5c_defd798a",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "I tried to find a place where these addresses are defined (they\u0027re not a part of DP, but something called E-DDC). I found 0x50 in include/drm/drm_edid.h, and 0x30 seems to only be defined in a source file where it\u0027s needed. I decided to define both in our file.\n\nAlso converted to a switch, PTAL",
+      "parentUuid": "bbfe8dd6_bd118c3e",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31fea549_a0318e57",
         "filename": "drivers/media/platform/intel/intel-dprx.c",
         "patchSetId": 6
@@ -201,6 +363,24 @@
       "writtenOn": "2024-02-05T09:15:53Z",
       "side": 1,
       "message": "You can move this condition up, and remove the one below.\nThis will make it cleaner.",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f4793c_efb178c0",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31fea549_a0318e57",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -273,6 +453,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a866a684_259c647e",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23a70a91_cdb4100a",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ed561dd_9ef24069",
@@ -290,6 +488,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e697dee2_e7585459",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Actually this variable isn\u0027t even used, so I removed it.",
+      "parentUuid": "3ed561dd_9ef24069",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c565b1f8_bf9e479d",
@@ -303,6 +519,24 @@
       "writtenOn": "2024-02-05T09:15:53Z",
       "side": 1,
       "message": "This can be changed into `else if`, this will remove one line of indentation.",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2462f683_beb4f5df",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c565b1f8_bf9e479d",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -337,6 +571,24 @@
       "writtenOn": "2024-02-05T09:15:53Z",
       "side": 1,
       "message": "Shouldn\u0027t we call `intel_dprx_i2c_stop` if the I2C write fails?",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c043322c_78128072",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "You\u0027re right, I added a goto path.\n\nAlso, do you maybe have a better idea how to handle the stop bit? Having to call i2c_stop() every time seems error prone.",
+      "parentUuid": "34e114a9_8b6c64e0",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -411,6 +663,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2599605_a5e3ffac",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "You mean `sizeof(struct drm_dp_port_number_req)`?\n\nIt could work for some of the structs, but we would have to change the definitions from drm_dp_mst.h into bit-packed structs. I don\u0027t think that\u0027s worth it.",
+      "parentUuid": "42a63899_1386aa3f",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c586ffc_a4825d0c",
         "filename": "drivers/media/platform/intel/intel-dprx.c",
         "patchSetId": 6
@@ -477,6 +747,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc639f70_a947c775",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9fb7708_80e56aa5",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db6dfa92_6b6edd31",
@@ -490,6 +778,24 @@
       "writtenOn": "2024-02-05T09:15:53Z",
       "side": 1,
       "message": "Not sure if this check is correct.\nIt could be fine if `num_transactions` \u003d\u003d 0, but otherwise it should be much larger.",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e918e380_9422889e",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "This only checks the first part of the message (`port_number` and `num_transactions`). There are more checks below depending on how many transfers are in the message.",
+      "parentUuid": "db6dfa92_6b6edd31",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -513,6 +819,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8503f18_9006ca3f",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "We extract 4 bits and all values 0-15 are spec-valid. They may not be valid for our device, but that\u0027s checked later in execute_*().",
+      "parentUuid": "a8b8d59c_b9bffaa0",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a40a461e_4b89d9fc",
         "filename": "drivers/media/platform/intel/intel-dprx.c",
         "patchSetId": 6
@@ -524,6 +848,24 @@
       "writtenOn": "2024-02-05T09:15:53Z",
       "side": 1,
       "message": "Maybe check if `num_transactions` is within spec?",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b96e84_2f052833",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "It\u0027s two bits wide (there\u0027s the `\u0026 0x3`) and all values 0-3 are valid.",
+      "parentUuid": "a40a461e_4b89d9fc",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -545,6 +887,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2518d6a_adbab0bd",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1449,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5637ab2_566dccd6",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "102dab33_71bcae29",
@@ -562,6 +922,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "070af8ac_628f43f8",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "102dab33_71bcae29",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52f10e8f_cd3b8c16",
@@ -575,6 +953,24 @@
       "writtenOn": "2024-02-05T09:15:53Z",
       "side": 1,
       "message": "Those values should be defined as macros.",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15af151c_3b977def",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52f10e8f_cd3b8c16",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -598,6 +994,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7669b5b_04b948d4",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Did you mean \"The way it is handled\"?",
+      "parentUuid": "51b7ae9a_dc34e2e4",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e2173d6_5729bba8",
         "filename": "drivers/media/platform/intel/intel-dprx.c",
         "patchSetId": 6
@@ -609,6 +1023,24 @@
       "writtenOn": "2024-02-05T09:15:53Z",
       "side": 1,
       "message": "I don\u0027t think this variable is really needed.\nYou can operate on dprx-\u003ehas_mst directly instead.",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f308c2d_53d11b1d",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2173d6_5729bba8",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -626,6 +1058,24 @@
       "writtenOn": "2024-02-05T09:15:53Z",
       "side": 1,
       "message": "You need to unregister the driver from v4l2 framework around here, from whatI can see there\u0027s a `v4l2_async_unregister_subdev` that should be called, and possibly more.",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8955146b_e46f1277",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2171,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T12:32:06Z",
+      "side": 1,
+      "message": "Done. I looked at other drivers\u0027 unregister code and they also uninit the notifier, but we don\u0027t use one in this driver.",
+      "parentUuid": "caa4371b_9f0365d7",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

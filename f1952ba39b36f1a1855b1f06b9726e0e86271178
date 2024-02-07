@@ -594,6 +594,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1156cd1b_a0355db4",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T14:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d509f22_3e34bc11",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34e114a9_8b6c64e0",
@@ -629,6 +647,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7af91e_60595457",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T14:31:54Z",
+      "side": 1,
+      "message": "As we discussed, i2c_stop() is fine.",
+      "parentUuid": "c043322c_78128072",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c21eb0d1_c19ffbba",
@@ -642,6 +678,24 @@
       "writtenOn": "2024-02-05T09:15:53Z",
       "side": 1,
       "message": "IMO you don\u0027t really need this helper since it\u0027s only called from one place.\nAlso please add a brief comment describing this logic.",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a319bf1b_683e82e7",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T14:31:54Z",
+      "side": 1,
+      "message": "I moved it into `msg_transaction_extract()`, added a comment, and changed the logic so that it\u0027s clearer what\u0027s happening",
+      "parentUuid": "c21eb0d1_c19ffbba",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -676,6 +730,24 @@
       "writtenOn": "2024-02-05T09:15:53Z",
       "side": 1,
       "message": "IMO this empty line shouldn\u0027t be here.",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ca5d60_dbe85c0c",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T14:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae0ae9a_b86db234",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -750,6 +822,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb3afe2_ddb1ae0c",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T14:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c586ffc_a4825d0c",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bd0588f_91ab0b45",
@@ -767,6 +857,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30599011_ee3285a2",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T14:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bd0588f_91ab0b45",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d5043a1_3a30337b",
@@ -780,6 +888,24 @@
       "writtenOn": "2024-02-05T09:15:53Z",
       "side": 1,
       "message": "```suggestion\n\tresource_stat-\u003eavailable_pbn \u003d buf[idx] \u003c\u003c 8 | buf[idx + 1];\n```",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1edb23c5_e28eff60",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T14:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d5043a1_3a30337b",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

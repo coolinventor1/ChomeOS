@@ -46,6 +46,30 @@
       },
       "revId": "27a331fef825bec3cf3bb5cfa8cc8084626e07bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dcdce87_a93061e6",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-02-07T18:55:07Z",
+      "side": 1,
+      "message": "\u003e The UCSI spec enforces little endianness...\n\u003e \n\u003e \u003e 1.5.4 Byte Ordering\n\u003e \u003e All multiple byte fields in this specification are interpreted as and moved over the bus in littleendian order, i.e., LSB to MSB unless otherwise specified.\n\u003e \n\u003e \n\u003e And the config to enable UCSI also explicitly depends on little endianness (L5 of [drivers/usb/typec/ucsi/Kconfig](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.6/drivers/usb/typec/ucsi/Kconfig))...\n\u003e \n\u003e ```\n\u003e config TYPEC_UCSI\n\u003e \ttristate \"USB Type-C Connector System Software Interface driver\"\n\u003e \tdepends on !CPU_BIG_ENDIAN\n\u003e ```\n\u003e \n\u003e So, I think this is safe. \n\nOk. Thanks for confirming this.\n\n\u003e But also, this is not the only place in ucsi.c which uses the `ucsi_send_command` send command to copy data into a ucsi-specific struct. If there we an endianness mismatch, this would be a larger issue. Wouldn\u0027t correct handling of endianness be a better fit for the transport driver which implements the read function in `ucsi_send_command`?\n\nHere it is moot point based on the config, but generally the driver/maintainer needs to agree on a convention. If UCSI always supports Little-Endian, then I\u0027d rather have the conversion in 1 place (`ucsi_send_command` definition) than every transport driver, especially since the transport driver is not interpreting the contents of the UCSI message. Of course, we need to then make sure the transport driver author is not *also* doing the endian-ness conversion.",
+      "parentUuid": "6ee40831_51db4d02",
+      "range": {
+        "startLine": 674,
+        "startChar": 17,
+        "endLine": 674,
+        "endChar": 31
+      },
+      "revId": "27a331fef825bec3cf3bb5cfa8cc8084626e07bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

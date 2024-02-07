@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cab7f21_1962775f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 208
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-02-07T12:35:42Z",
+      "side": 1,
+      "message": "rebase ToT onto 77165a14b8b2: CHROMIUM: arm64: dts: mediatek: mt8188-geralt: Support mt8188 scp 2nd core",
+      "revId": "549a2bbf27121f876d6a12be43113ca68a0eb2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

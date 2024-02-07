@@ -332,7 +332,6 @@ release_req:
 	media_request_put(&req->req);
 
 release_work:
-	mtk_hcp_put_gce_buffer(req->imgsys_pipe->imgsys_dev->scp_pdev);
 	/*vfree(swork);*/
 	pr_debug("%s leave\n", __func__);
 }
@@ -367,7 +366,6 @@ static void imgsys_cmdq_timeout_cb_func(struct imgsys_cb_data data,
 		return;
 	}
 	imgsys_dev = req->imgsys_pipe->imgsys_dev;
-	mtk_hcp_get_gce_buffer(imgsys_dev->scp_pdev);
 	/*frm_info_cb->fail_uinfo_idx = fail_subfidx;*/
 	dev_info(imgsys_dev->dev,
 		"%s:%s:req fd/no(%d/%d) frmNo(%d) tfnum(%d)sidx/fidx/hw(%d/%d_%d/0x%x)timeout(%d/%d) dump cb +",
@@ -455,7 +453,6 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 	struct gce_cb_work gwork;
 	bool need_notify_daemon = false;
 	bool lastfrmInMWReq = false;
-	bool lastin_errcase = false;
 	struct reqfd_cbinfo_t *reqfdcb_info = NULL;
 	struct list_head *head = NULL;
 	struct list_head *temp = NULL;
@@ -535,7 +532,6 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 			if (isLastTaskInReq) {
 				if (swfrminfo_cb->is_lastfrm)
 					lastfrmInMWReq = true;
-				lastin_errcase = true;
 			}
 
 			dev_info(imgsys_dev->dev,
@@ -571,16 +567,11 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 			swfrminfo_cb->total_frmnum,
 			lastfrmInMWReq, can_notify_imgsys,
 			cur_cnt, exp_cnt);
-
-			/*early cb or last frame for non-grouping case*/
-			lastin_errcase = true;
 		}
 
 		if (pipe->streaming && can_notify_imgsys/*lastfrmInMWReq*/)
 			mtk_imgsys_notify(req, swfrminfo_cb->frm_owner);
 
-		if (lastin_errcase)
-			mtk_hcp_put_gce_buffer(imgsys_dev->scp_pdev);
 	} else {
 		if (swfrminfo_cb->is_lastfrm || swfrminfo_cb->is_earlycb ||
 			isLastTaskInReq)
@@ -653,8 +644,6 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 			gwork.req_sbuf_kva = swfrminfo_cb->req_sbuf_kva;
 			gwork.pipe = swfrminfo_cb->pipe;
 			cmdq_cb_done_worker(&gwork.work);
-			/*grouping, paired with scp_handler*/
-			mtk_hcp_put_gce_buffer(imgsys_dev->scp_pdev);
 		}
 	}
 }
@@ -677,7 +666,6 @@ static void imgsys_runner_func(struct work_struct *work)
 	 * Pass the framejob to MDP driver
 	 */
 	/*call gce communicator api*/
-	mtk_hcp_get_gce_buffer(imgsys_dev->scp_pdev);
 	ret = imgsys_cmdq_sendtask(imgsys_dev, frm_info, imgsys_mdp_cb_func,
 		imgsys_cmdq_timeout_cb_func);
 	dev_dbg(imgsys_dev->dev,
@@ -689,7 +677,6 @@ static void imgsys_runner_func(struct work_struct *work)
 		dev_info(imgsys_dev->dev,
 			"%s: imgsys_cmdq_sendtask fail(%d)\n", __func__, ret);
 	}
-	mtk_hcp_put_gce_buffer(imgsys_dev->scp_pdev);
 }
 
 static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
@@ -702,7 +689,7 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 	struct img_sw_buffer *swbuf_data;
 	struct swfrm_info_t *swfrm_info;
 	int i = 0;
-	void *gce_virt = NULL;
+	void *gce_virt;
 	struct reqfd_cbinfo_t *cb_info = NULL;
 	int total_framenum = 0;
 
@@ -813,7 +800,6 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 	}
 
 	req->swfrm_info = swfrm_info;
-	mtk_hcp_get_gce_buffer(imgsys_dev->scp_pdev);
 
 	up(&imgsys_dev->sem);
 

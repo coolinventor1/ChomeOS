@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a26402fb_6468ec43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-02-07T16:38:34Z",
+      "side": 1,
+      "message": "nit: there\u0027s not supposed to be a blank line here. They should both be in the final \"paragraph\"",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 52
+      },
+      "revId": "2680cd3a3eaffb6e182ce9c8e73c29da3dde7cf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "74d0619b_732f7af8",
@@ -14,6 +37,23 @@
       "writtenOn": "2024-02-07T15:00:01Z",
       "side": 1,
       "message": "Hi, PTAL, thanks!",
+      "revId": "2680cd3a3eaffb6e182ce9c8e73c29da3dde7cf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44e8862_2d69366b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-02-07T16:38:34Z",
+      "side": 1,
+      "message": "Given that 5.10 already has the CHROMIUM patch and this (plus the prior revert) just fixes the bug then I\u0027d say it\u0027s fine to land. As per my comment in the 6.6 kernel, though, I think we need a more correct solution for carrying forward.",
       "revId": "2680cd3a3eaffb6e182ce9c8e73c29da3dde7cf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

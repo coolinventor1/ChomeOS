@@ -474,6 +474,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dba74412_a77570e1",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2024-02-07T14:51:12Z",
+      "side": 1,
+      "message": "Added comments describing the different ports",
+      "parentUuid": "ac4c3af6_01eaf339",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23a70a91_cdb4100a",
         "filename": "drivers/media/platform/intel/intel-dprx.c",
         "patchSetId": 6

@@ -16,11 +16,11 @@
 #include <linux/pm_runtime.h>
 #include <linux/regulator/consumer.h>
 #include <media/media-entity.h>
+#include <media/v4l2-cci.h>
 #include <media/v4l2-ctrls.h>
+#include <media/v4l2-event.h>
 #include <media/v4l2-fwnode.h>
 #include <media/v4l2-subdev.h>
-#include <media/v4l2-cci.h>
-#include <media/v4l2-event.h>
 
 #define GC08A3_REG_CHIP_ID CCI_REG16(0x03f0)
 #define GC08A3_CHIP_ID 0x08a3
@@ -32,18 +32,7 @@
 #define GC08A3_REG_TEST_PATTERN_IDX CCI_REG8(0x008d)
 #define GC08A3_TEST_PATTERN_EN 0x01
 
-#define GC08A3_STRAEMING_REG CCI_REG8(0x0100)
-
-#define GC08A3_DEFAULT_CLK_FREQ 24000000
-#define GC08A3_MBUS_CODE MEDIA_BUS_FMT_SRGGB10_1X10
-#define GC08A3_DATA_LANES 4
-
-/* for 1920*1080 */
-#define GC08A3_LINK_FREQ_207MHZ 207000000ULL
-/* for 3264*2448 */
-#define GC08A3_LINK_FREQ_336MHZ 336000000ULL
-
-#define GC08A3_RGB_DEPTH 10
+#define GC08A3_STREAMING_REG CCI_REG8(0x0100)
 
 #define GC08A3_FRAME_LENGTH_REG CCI_REG16(0x0340)
 #define GC08A3_VTS_30FPS 2548
@@ -68,6 +57,17 @@
 #define GC08A3_AGAIN_MIN 1024
 #define GC08A3_AGAIN_MAX (1024 * 16)
 #define GC08A3_AGAIN_STEP 1
+
+#define GC08A3_DEFAULT_CLK_FREQ 24000000
+#define GC08A3_MBUS_CODE MEDIA_BUS_FMT_SRGGB10_1X10
+#define GC08A3_DATA_LANES 4
+
+/* for 1920*1080 */
+#define GC08A3_LINK_FREQ_207MHZ 207000000ULL
+/* for 3264*2448 */
+#define GC08A3_LINK_FREQ_336MHZ 336000000ULL
+
+#define GC08A3_RGB_DEPTH 10
 
 #define GC08A3_MIN_SLEEP_US  2000
 #define GC08A3_MAX_SLEEP_US  3000
@@ -301,7 +301,7 @@ static const struct cci_reg_sequence mode_1920x1080[] = {
 };
 
 static const struct cci_reg_sequence mode_table_common[] = {
-	{ GC08A3_STRAEMING_REG, 0x00 },
+	{ GC08A3_STREAMING_REG, 0x00 },
 	/* system */
 	{ CCI_REG8(0x031c), 0x60 },
 	{ CCI_REG8(0x0337), 0x04 },
@@ -1071,7 +1071,7 @@ static int gc08a3_start_streaming(struct gc08a3 *gc08a3)
 		goto err_rpm_put;
 	}
 
-	ret = cci_write(gc08a3->regmap, GC08A3_STRAEMING_REG, 1, NULL);
+	ret = cci_write(gc08a3->regmap, GC08A3_STREAMING_REG, 1, NULL);
 	if (ret < 0) {
 		dev_err(gc08a3->dev, "write STRAEMING_REG failed: %d\n", ret);
 		goto err_rpm_put;
@@ -1088,7 +1088,7 @@ static int gc08a3_stop_streaming(struct gc08a3 *gc08a3)
 {
 	int ret;
 
-	ret = cci_write(gc08a3->regmap, GC08A3_STRAEMING_REG, 0, NULL);
+	ret = cci_write(gc08a3->regmap, GC08A3_STREAMING_REG, 0, NULL);
 	if (ret < 0)
 		dev_err(gc08a3->dev, "could not sent stop streaming %d\n", ret);
 
@@ -1187,7 +1187,7 @@ static int gc08a3_get_regulators(struct device *dev, struct gc08a3 *gc08a3)
 				       gc08a3->supplies);
 }
 
-static int gc08a3_parse_fwnode(struct device *dev)
+static int gc08a3_parse_fwnode(struct device *dev, struct gc08a3 *gc08a3)
 {
 	struct fwnode_handle *endpoint;
 	struct v4l2_fwnode_endpoint bus_cfg = {
@@ -1230,6 +1230,7 @@ static int gc08a3_parse_fwnode(struct device *dev)
 		}
 	}
 
+	dev_err(gc08a3->dev, "gc08a3_parse_fwnode OK\n");
 done:
 	v4l2_fwnode_endpoint_free(&bus_cfg);
 	fwnode_handle_put(endpoint);
@@ -1334,15 +1335,15 @@ static int gc08a3_probe(struct i2c_client *client)
 	struct gc08a3 *gc08a3;
 	int ret;
 
-	ret = gc08a3_parse_fwnode(dev);
-	if (ret)
-		return ret;
-
 	gc08a3 = devm_kzalloc(dev, sizeof(*gc08a3), GFP_KERNEL);
 	if (!gc08a3)
 		return -ENOMEM;
 
 	gc08a3->dev = dev;
+
+	ret = gc08a3_parse_fwnode(dev, gc08a3);
+	if (ret)
+		return ret;
 
 	gc08a3->regmap = devm_cci_regmap_init_i2c(client, 16);
 	if (IS_ERR(gc08a3->regmap))

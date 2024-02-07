@@ -211,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22ec7e77_f7edaff5",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2024-02-07T12:39:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b12a7fec_8b7afcdc",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3193f2d1_f0ec117b",
@@ -346,6 +364,24 @@
       "side": 1,
       "message": "I tried to find a place where these addresses are defined (they\u0027re not a part of DP, but something called E-DDC). I found 0x50 in include/drm/drm_edid.h, and 0x30 seems to only be defined in a source file where it\u0027s needed. I decided to define both in our file.\n\nAlso converted to a switch, PTAL",
       "parentUuid": "bbfe8dd6_bd118c3e",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a297d7_39f2468b",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2024-02-07T12:39:28Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "103fce5c_defd798a",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -679,6 +715,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8208ff1c_7421bd43",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2024-02-07T12:39:28Z",
+      "side": 1,
+      "message": "Ok, let\u0027s leave this as is.",
+      "parentUuid": "d2599605_a5e3ffac",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c586ffc_a4825d0c",
@@ -800,6 +854,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54ded02b_aaf4edc2",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2024-02-07T12:39:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e918e380_9422889e",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8b8d59c_b9bffaa0",
@@ -835,6 +907,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "873274f4_ef3c3b01",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2024-02-07T12:39:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f8503f18_9006ca3f",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a40a461e_4b89d9fc",
@@ -866,6 +956,24 @@
       "side": 1,
       "message": "It\u0027s two bits wide (there\u0027s the `\u0026 0x3`) and all values 0-3 are valid.",
       "parentUuid": "a40a461e_4b89d9fc",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a93c3a_1229bebd",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2024-02-07T12:39:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d4b96e84_2f052833",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1006,6 +1114,24 @@
       "side": 1,
       "message": "Did you mean \"The way it is handled\"?",
       "parentUuid": "51b7ae9a_dc34e2e4",
+      "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bda91e_77fa2300",
+        "filename": "drivers/media/platform/intel/intel-dprx.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2024-02-07T12:39:28Z",
+      "side": 1,
+      "message": "yes :)\nIMO this version is okay too, so let\u0027s lave this as is.",
+      "parentUuid": "a7669b5b_04b948d4",
       "revId": "f1952ba39b36f1a1855b1f06b9726e0e86271178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

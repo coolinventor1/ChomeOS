@@ -720,6 +720,10 @@
 #define DP_PAYLOAD_ALLOCATE_START_TIME_SLOT 0x1c1
 #define DP_PAYLOAD_ALLOCATE_TIME_SLOT_COUNT 0x1c2
 
+# define DP_PAYLOAD_ALLOCATE_SET_MASK		  0x7f
+# define DP_PAYLOAD_ALLOCATE_START_TIME_SLOT_MASK 0x3f
+# define DP_PAYLOAD_ALLOCATE_TIME_SLOT_COUNT_MASK 0x3f
+
 /* Link/Sink Device Status */
 #define DP_SINK_COUNT			    0x200
 /* prior to 1.2 bit 7 was reserved mbz */

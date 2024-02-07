@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0f125c_51bd30e2",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 4645,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-02-07T02:54:41Z",
+      "side": 1,
+      "message": "nit: extra tab",
+      "range": {
+        "startLine": 4627,
+        "startChar": 4,
+        "endLine": 4645,
+        "endChar": 52
+      },
+      "revId": "e91688f3a3e8cb3485153cc9c884ff87b4c09f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b2aff5_8602e1a2",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-02-07T00:37:29Z",
+      "side": 1,
+      "message": "Next question: Are you sure of the endian-ness here? Is the \"wire\" byte ordering always going to be the same as the CPU?\n\nPlease make sure to handle such cases when parsing data from external microcontrollers.",
+      "range": {
+        "startLine": 674,
+        "startChar": 17,
+        "endLine": 674,
+        "endChar": 31
+      },
+      "revId": "27a331fef825bec3cf3bb5cfa8cc8084626e07bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

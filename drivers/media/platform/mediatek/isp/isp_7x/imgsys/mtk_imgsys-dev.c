@@ -6,6 +6,7 @@
  *
  */
 
+#include "mtk_imgsys-vnode_id.h"
 #include <linux/dma-buf.h>
 #include <linux/dma-direction.h>
 #include <linux/dma-mapping.h>
@@ -198,7 +199,7 @@ void mtk_imgsys_pipe_job_finish(struct mtk_imgsys_request *req,
 		goto done;
 	}
 
-	in_buf = req->buf_map[MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT];
+	in_buf = req->buf_map[MTK_IMGSYS_VIDEO_NODE_ID_SIGDEV_NORM_OUT];
 
 	for (i = 0; i < pipe->desc->total_queues; i++) {
 		struct mtk_imgsys_dev_buffer *dev_buf = req->buf_map[i];

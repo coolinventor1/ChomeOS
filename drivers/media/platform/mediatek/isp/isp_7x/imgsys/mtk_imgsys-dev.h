@@ -24,10 +24,10 @@
 #include <media/videobuf2-core.h>
 #include <media/videobuf2-v4l2.h>
 
+#include "mtk_header_desc.h"
 #include "mtk_imgsys-hw.h"
 #include "mtk_imgsys-module.h"
-#include "mtkdip.h"
-//#include "mtk-interconnect.h"
+#include "mtk-img-ipi.h"
 
 #define MTK_IMGSYS_PIPE_ID_PREVIEW				0
 #define MTK_IMGSYS_PIPE_ID_CAPTURE				1
@@ -50,19 +50,11 @@
 #define MTK_DIP_DEV_DIP_REPROCESS_NAME		"MTK-ISP-DIP-REP-V4L2"
 
 #define MTK_DIP_DEV_META_BUF_DEFAULT_SIZE	(1024 * 128)
-#define MTK_DIP_DEV_META_BUF_POOL_MAX_SIZE	(1024 * 1024 * 16)
 #define MTK_IMGSYS_OPP_SET			2
 #define MTK_IMGSYS_CLK_LEVEL_CNT		5
 #define MTK_IMGSYS_DVFS_GROUP			3
 
-#define MTK_IMGSYS_LOG_LENGTH			1024
-
 extern unsigned int nodes_num;
-
-#define	MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT	(nodes_num - 1)
-#define	MTK_IMGSYS_VIDEO_NODE_SIGDEV_OUT	(nodes_num - 2)
-#define	MTK_IMGSYS_VIDEO_NODE_CTRLMETA_OUT	(nodes_num - 3)
-#define	MTK_IMGSYS_VIDEO_NODE_TUNING_OUT	(nodes_num - 4)
 
 struct mtk_imgsys_dev_format {
 	u32 format;
@@ -152,6 +144,17 @@ struct mtk_imgsys_video_device {
 	int resize_ratio;
 	/* protect the in-device buffer list */
 	spinlock_t buf_list_lock;
+};
+
+struct sensor_info {
+	uint16_t full_wd;
+	uint16_t full_ht;
+};
+
+struct init_info {
+	struct sensor_info sensor;
+	uint32_t sec_tag;
+	uint32_t is_smvr;
 };
 
 struct mtk_imgsys_pipe {
@@ -247,12 +250,6 @@ struct mtk_imgsys_dev {
 	debug_dump dump;
 	atomic_t imgsys_user_cnt;
 	struct kref init_kref;
-};
-
-struct scp_work {
-	struct work_struct work;
-	struct mtk_imgsys_request *req;
-	void *req_sbuf_kva;
 };
 
 struct gce_timeout_work {
@@ -530,7 +527,6 @@ struct swfrm_info_t {
 	char *hw_ts_log;
 } __attribute((__packed__));
 
-#define REQ_FD_MAX 65536
 struct reqfd_cbinfo_t {
 	int req_fd;
 	int exp_cnt;

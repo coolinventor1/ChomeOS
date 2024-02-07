@@ -1144,8 +1144,6 @@ long mtk_imgsys_subdev_compat_ioctl(struct v4l2_subdev *subdev, unsigned int cmd
 								unsigned long arg)
 {
 	struct fd_info fd_data32;
-	//struct fd_tbl_compat fdtbl_data32;
-	struct fd_tbl fdtbl_data;
 
 	pr_debug("%s campat cmd: %d\n", __func__, cmd);
 	switch (cmd) {
@@ -1157,16 +1155,6 @@ long mtk_imgsys_subdev_compat_ioctl(struct v4l2_subdev *subdev, unsigned int cmd
 			return -EFAULT;
 		}
 		return subdev->ops->core->ioctl(subdev, cmd, &fd_data32);
-	case MTKDIP_IOC_ADD_IOVA:
-	case MTKDIP_IOC_DEL_IOVA:
-		if (copy_from_user(&fdtbl_data, (void __user *)arg, sizeof(fdtbl_data))) {
-			pr_info("Failed to copy from user_ptr=%pK size=%zu\n",
-				(void __user *)arg, sizeof(fdtbl_data));
-			return -EFAULT;
-		}
-		//fdtbl_data.fd_num = fdtbl_data32.fd_num;
-		//fdtbl_data.fds = compat_ptr(fdtbl_data32.fds);
-		return subdev->ops->core->ioctl(subdev, cmd, &fdtbl_data);
 	default:
 		pr_info("%s: non-supported cmd(%x)\n", __func__, cmd);
 		return -ENOTTY;

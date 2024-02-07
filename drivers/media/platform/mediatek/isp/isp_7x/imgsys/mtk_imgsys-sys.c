@@ -7,6 +7,7 @@
  *
  */
 
+#include "mtk_header_desc.h"
 #include "mtk_imgsys-vnode_id.h"
 #include <linux/device.h>
 #include <dma-iommu.h>
@@ -21,7 +22,6 @@
 #include "mtk_imgsys-dev.h"
 #include "mtk_imgsys-hw.h"
 #include "mtk-hcp.h"
-#include "mtk_imgsys-sys.h"
 #include "mtk_imgsys-cmdq.h"
 #include "mtk_imgsys-module.h"
 
@@ -48,11 +48,6 @@ static int imgsys_send(struct platform_device *pdev, enum hcp_id id,
 
 	return ret;
 }
-
-// static void imgsys_init_handler(void *data, unsigned int len, void *priv)
-// {
-// 	pr_info("imgsys_init_handler");
-// }
 
 static int mtk_imgsys_hw_working_buf_pool_reinit(struct mtk_imgsys_dev *imgsys_dev)
 {
@@ -86,7 +81,7 @@ static int mtk_imgsys_hw_working_buf_pool_reinit(struct mtk_imgsys_dev *imgsys_d
 int mtk_imgsys_hw_working_buf_pool_init(struct mtk_imgsys_dev *imgsys_dev)
 {
 	int i;
-	const int working_buf_size = round_up(DIP_FRM_SZ, PAGE_SIZE);
+	const int working_buf_size = round_up(0, PAGE_SIZE);
 	const u32 scp_workingbuf_offset = 0;
 
 	INIT_LIST_HEAD(&imgsys_dev->imgsys_freebufferlist.list);
@@ -103,8 +98,6 @@ int mtk_imgsys_hw_working_buf_pool_init(struct mtk_imgsys_dev *imgsys_dev)
 		imgsys_dev->working_buf_mem_vaddr,
 		&imgsys_dev->working_buf_mem_scp_daddr);
 
-	pr_info("%s: working buffer size 0x%lx, pool size should be 0x%lx\n",
-		__func__, DIP_FRM_SZ, (DIP_FRM_SZ * DIP_SUB_FRM_DATA_NUM));
 	for (i = 0; i < DIP_SUB_FRM_DATA_NUM; i++) {
 		struct mtk_imgsys_hw_subframe *buf =
 						&imgsys_dev->working_buf[i];
@@ -155,8 +148,6 @@ int mtk_imgsys_hw_working_buf_pool_init(struct mtk_imgsys_dev *imgsys_dev)
 		buf->frameparam.vaddr =
 			buf->buffer.vaddr + DIP_FRAMEPARAM_OFFSET;
 
-		pr_debug("DIP_FRAMEPARAM_SZ:%ld",
-			sizeof(struct img_ipi_frameparam));
 		dev_dbg(imgsys_dev->dev,
 			"%s: frameparam(%d), scp_daddr(%p), vaddr(%p)\n",
 			__func__, i, &buf->frameparam.scp_daddr,
@@ -665,7 +656,6 @@ static void imgsys_runner_func(struct work_struct *work)
 	 * Call MDP/GCE API to do HW excecution
 	 * Pass the framejob to MDP driver
 	 */
-	/*call gce communicator api*/
 	ret = imgsys_cmdq_sendtask(imgsys_dev, frm_info, imgsys_mdp_cb_func,
 		imgsys_cmdq_timeout_cb_func);
 	dev_dbg(imgsys_dev->dev,
@@ -813,7 +803,7 @@ static void imgsys_sd_share_buffer(struct mtk_imgsys_request *req,
 {
 	struct mtk_imgsys_dev_buffer *buf_in;
 
-	buf_in = req->buf_map[MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT];
+	buf_in = req->buf_map[MTK_IMGSYS_VIDEO_NODE_ID_SIGDEV_NORM_OUT];
 	ipi_param->frm_param.fd = buf_in->vbb.vb2_buf.planes[0].m.fd;
 	ipi_param->frm_param.offset = buf_in->dataofst;
 	ipi_param->frm_param.scp_addr = buf_in->scp_daddr[0];
@@ -958,8 +948,6 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 	memset(&info, 0, sizeof(info));
 	info.drv_data = (u64)&imgsys_dev;
 	info.header_version = HEADER_VER;
-	info.dip_param_size = sizeof(struct dip_param);
-	info.param_pack_size = sizeof(struct frame_param_pack);
 	info.frameparam_size = sizeof(struct img_ipi_frameparam);
 	info.reg_phys_addr = imgsys_dev->imgsys_resource->start;
 	info.reg_range = resource_size(imgsys_dev->imgsys_resource);
@@ -1195,14 +1183,14 @@ static void fill_buf_info(int idx, struct mtk_imgsys_dev_buffer *dev_buf,
 
 static void fill_singledev_buf(struct mtk_imgsys_request *req)
 {
-	struct mtk_imgsys_dev_buffer *sd_buf = req->buf_map[MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT];
+	struct mtk_imgsys_dev_buffer *sd_buf = req->buf_map[MTK_IMGSYS_VIDEO_NODE_ID_SIGDEV_NORM_OUT];
 	struct singlenode_desc_norm *sd_norm;
 	int i;
 
 	mtk_imgsys_kva_cache(sd_buf, req->imgsys_pipe->imgsys_dev->dev);
 	sd_norm = (struct singlenode_desc_norm *)sd_buf->va_daddr[0];
 
-	if (!req->buf_map[MTK_IMGSYS_VIDEO_NODE_CTRLMETA_OUT])
+	if (!req->buf_map[MTK_IMGSYS_VIDEO_NODE_ID_CTRLMETA_OUT])
 		return;
 
 	dma_buf_begin_cpu_access(sd_buf->dma_buf_putkva, DMA_BIDIRECTIONAL);

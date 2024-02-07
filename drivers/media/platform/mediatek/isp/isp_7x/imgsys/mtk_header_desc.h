@@ -128,12 +128,6 @@ struct header_desc_norm {
 #if defined(IMGSYS_VER_ISP71)
 #define IMG_MAX_HW_DMAS     72
 #endif
-struct singlenode_desc {
-	__u8 dmas_enable[IMG_MAX_HW_DMAS][TIME_MAX];
-	struct header_desc	dmas[IMG_MAX_HW_DMAS];
-	struct header_desc	tuning_meta;
-	struct header_desc	ctrl_meta;
-};
 
 struct singlenode_desc_norm {
 	__u8 dmas_enable[IMG_MAX_HW_DMAS][TMAX];

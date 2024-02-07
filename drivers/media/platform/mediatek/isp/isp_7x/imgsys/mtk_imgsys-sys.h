@@ -13,8 +13,4 @@
 #include <linux/kthread.h>
 #include <linux/mutex.h>
 
-#include "mtk-img-ipi.h"
-
-#define DUMP_USING_CMDQ_TH
-
 #endif /* _MTK_DIP_SYS_H_ */

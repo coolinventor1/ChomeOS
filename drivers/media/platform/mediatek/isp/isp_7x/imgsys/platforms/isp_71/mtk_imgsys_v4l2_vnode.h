@@ -77,7 +77,7 @@ static const struct mtk_imgsys_dev_format tuning_fmts[] = {
 	{
 		.format = V4L2_META_FMT_MTISP_DESC,
 		.num_planes = 1,
-		.buffer_size = sizeof(struct header_desc),
+		.buffer_size = 219348,
 	},
 };
 

@@ -1303,10 +1303,19 @@ void btrtl_set_quirks(struct hci_dev *hdev, struct btrtl_device_info *btrtl_dev)
 	if (btrtl_dev->project_id == CHIP_ID_8822C)
 		set_bit(HCI_QUIRK_DISABLE_REMOTE_WAKE, &hdev->quirks);
 
+<<<<<<< HEAD   (334adc FROMLIST: wifi: mac80211: introduce EHT rate support in AQL )
 	/* Force RTL8852A to enable remote wakeup in order to prevent it from
 	 * resetting itself and taking longer to resume from suspend
 	 */
 	if (btrtl_dev->project_id == CHIP_ID_8852A)
+=======
+	/* Force RTL8852A/RTL8852B to enable remote wakeup in order to
+	 * prevent it from resetting itself and taking longer to resume
+	 * from suspend
+	 */
+	if (btrtl_dev->project_id == CHIP_ID_8852A ||
+	    btrtl_dev->project_id == CHIP_ID_8852B)
+>>>>>>> CHANGE (5e2586 CHROMIUM: Bluetooth: Prevent Reset on Suspend for RTL8852)
 		set_bit(HCI_QUIRK_FORCE_REMOTE_WAKE, &hdev->quirks);
 
 	if (!btrtl_dev->ic_info)

@@ -327,6 +327,7 @@ enum {
 	 * it would reset itself. This shouldn't be upstreamed.
 	 */
 	HCI_QUIRK_FORCE_REMOTE_WAKE,
+<<<<<<< HEAD   (334adc FROMLIST: wifi: mac80211: introduce EHT rate support in AQL )
 
 	/*
 	 * When this quirk is set, the HCI_OP_READ_ENC_KEY_SIZE command is
@@ -335,6 +336,8 @@ enum {
 	 * claim to support it.
 	 */
 	HCI_QUIRK_BROKEN_READ_ENC_KEY_SIZE,
+=======
+>>>>>>> CHANGE (5e2586 CHROMIUM: Bluetooth: Prevent Reset on Suspend for RTL8852)
 };
 
 /* HCI device flags */

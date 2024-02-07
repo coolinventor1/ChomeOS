@@ -3822,10 +3822,16 @@ static int hci_set_event_mask_sync(struct hci_dev *hdev)
 	if (lmp_bredr_capable(hdev)) {
 		events[4] |= 0x01; /* Flow Specification Complete */
 
+<<<<<<< HEAD   (0df71a UPSTREAM: drm/msm/dsi: Enable runtime PM)
 		/* Don't set Disconnect Complete when suspended as that
 		 * would wakeup the host when disconnecting due to
 		 * suspend. Also unset Mode Change while suspending for the same
 		 * reason.
+=======
+		/* Don't set Disconnect Complete and mode change when
+		 * suspended as that would wakeup the host when disconnecting
+		 * due to suspend.
+>>>>>>> BRANCH (eb3e29 Linux 6.6.16)
 		 */
 		if (hdev->suspended) {
 			events[0] &= 0xef;

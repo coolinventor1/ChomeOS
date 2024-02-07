@@ -608,7 +608,10 @@ static int panel_edp_get_modes(struct drm_panel *panel,
 {
 	struct panel_edp *p = to_panel_edp(panel);
 	int num = 0;
+<<<<<<< HEAD   (0df71a UPSTREAM: drm/msm/dsi: Enable runtime PM)
 	bool has_hard_coded_modes = p->desc->num_timings || p->desc->num_modes;
+=======
+>>>>>>> BRANCH (eb3e29 Linux 6.6.16)
 	bool has_override_edid_mode = p->detected_panel &&
 				      p->detected_panel != ERR_PTR(-EINVAL) &&
 				      p->detected_panel->override_edid_mode;
@@ -619,11 +622,15 @@ static int panel_edp_get_modes(struct drm_panel *panel,
 
 		if (!p->edid)
 			p->edid = drm_get_edid(connector, p->ddc);
+<<<<<<< HEAD   (0df71a UPSTREAM: drm/msm/dsi: Enable runtime PM)
 		/*
 		 * If both edid and hard-coded modes exists, skip edid modes to
 		 * avoid multiple preferred modes.
 		 */
 		if (p->edid && !has_hard_coded_modes) {
+=======
+		if (p->edid) {
+>>>>>>> BRANCH (eb3e29 Linux 6.6.16)
 			if (has_override_edid_mode) {
 				/*
 				 * override_edid_mode is specified. Use

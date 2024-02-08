@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05098a6b_c7ce6d44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-02-08T17:44:30Z",
+      "side": 1,
+      "message": "Looking more closely, the following commit makes this fix obsolete, which is why it wasn\u0027t carried into upstream 6.6.",
+      "revId": "3f3bb9ae0c1bcd861265d83379c61b2d63a063fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

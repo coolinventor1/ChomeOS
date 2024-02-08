@@ -34,6 +34,24 @@
       "parentUuid": "30985f7f_69dc1875",
       "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48078414_7ed5913f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2024-02-08T22:10:40Z",
+      "side": 1,
+      "message": "As per the stack trace in one of the observed crashes, I see that sound driver is doing dma_alloc_noncontiguous.\n\n```\n[  525.347665] sof-audio-pci-intel-icl 0000:00:1f.3: PM: **** DPM device timeout ****\n[  525.347674] Call Trace:\n[  525.347679]  \u003cIRQ\u003e\n[  525.347683]  dpm_watchdog_handler+0x2f/0x57\n[  525.347691]  call_timer_fn+0x2f/0x140\n[  525.347695]  __run_timers+0x17f/0x254\n[  525.347698]  ? timerqueue_add+0x86/0x97\n[  525.347703]  run_timer_softirq+0x1d/0x32\n[  525.347706]  __do_softirq+0xbb/0x271\n[  525.347710]  __irq_exit_rcu+0x76/0x93\n[  525.347715]  sysvec_apic_timer_interrupt+0x75/0x80\n[  525.347719]  \u003c/IRQ\u003e\n[  525.347721]  \u003cTASK\u003e\n[  525.347723]  asm_sysvec_apic_timer_interrupt+0x16/0x20\n[  525.347727] RIP: 0010:list_lru_count_one+0x6/0x4f\n[  525.347733] Code: c0 74 0f 4d 89 7c 24 08 4d 89 27 4d 89 77 08 4d 89 3e 48 ff 4b 10 5b 41 5c 41 5e 41 5f 5d c3 cc cc cc cc cc 0f 1f 44 00 00 55 \u003c48\u003e 89 e5 41 56 53 89 f3 49 89 fe e8 4c 60 eb ff 49 8b 06 48 63 cb\n[  525.347736] RSP: 0018:ffffa8ecc26a7408 EFLAGS: 00000282\n[  525.347740] RAX: 0000000000000000 RBX: ffff927de12c6430 RCX: 0000000000000000\n[  525.347742] RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffff927de12c6498\n[  525.347745] RBP: ffffa8ecc26a7438 R08: 0000000000000064 R09: 000000000000000a\n[  525.347747] R10: ffffffffa103b3f0 R11: ffffffff9f2f6268 R12: ffff927de12c6450\n[  525.347749] R13: 0000000000046c00 R14: ffffa8ecc26a7490 R15: 0000000000000000\n[  525.347752]  ? shmem_show_options+0x10e/0x10e\n[  525.347757]  super_cache_count+0x68/0xea\n[  525.347762]  shrink_slab+0xb3/0x37e\n[  525.347766]  shrink_node+0x377/0x110e\n[  525.347770]  ? sysvec_apic_timer_interrupt+0x17/0x80\n[  525.347773]  ? asm_sysvec_apic_timer_interrupt+0x16/0x20\n[  525.347777]  ? sysvec_apic_timer_interrupt+0x17/0x80\n[  525.347781]  try_to_free_pages+0x46e/0x857\n[  525.347785]  ? psi_task_change+0x7f/0x9c\n[  525.347789]  __alloc_pages_slowpath+0x4e2/0xe5c\n[  525.347794]  __alloc_pages+0x225/0x2a2\n[  525.347797]  __dma_direct_alloc_pages+0xed/0x1cb\n[  525.347802]  dma_direct_alloc_pages+0x21/0xa3\n[  525.347805]  dma_alloc_noncontiguous+0xd1/0x144\n[  525.347809]  snd_dma_noncontig_alloc+0x45/0xe3\n[  525.347813]  snd_dma_alloc_dir_pages+0x4f/0x81\n[  525.347817]  hda_cl_stream_prepare+0x66/0x15e [snd_sof_intel_hda_common 32cf7450ec5538e311d50885200c824e79501d6b]\n[  525.347828]  hda_dsp_cl_boot_firmware+0xc4/0x2ca [snd_sof_intel_hda_common 32cf7450ec5538e311d50885200c824e79501d6b]\n```\n\nDoes that mean the sound driver is not using fallback approach and hence the solution will fail to allocate the buffer for FW loading. If that is the case, in addition to the crash/hang not happening during suspend/resume I can hear the audio from the DUT. Just FYI, I am using the same setup to test the solution where the crash/hang happened on the first suspend/resume cycle twice.",
+      "parentUuid": "3dd15541_57376f14",
+      "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

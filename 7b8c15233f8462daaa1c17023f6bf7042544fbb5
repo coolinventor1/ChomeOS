@@ -52,6 +52,24 @@
       "parentUuid": "3dd15541_57376f14",
       "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a649f88_92159d34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-02-08T22:21:14Z",
+      "side": 1,
+      "message": "Interesting! `dma_alloc_noncontiguous` does not fall back. The requested size will always be the size of the firmware blob. Which means, after this patch, the GFP flags will always ask for \"NORETRY\".\n\nWhich suggests that after this patch, instead of hanging in suspend, alloc will give up early, and dedede sound will be lost - possibly with a different probability !\n\nBrian and Curtis WDYT?",
+      "parentUuid": "48078414_7ed5913f",
+      "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

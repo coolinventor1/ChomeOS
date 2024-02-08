@@ -16,6 +16,24 @@
       "message": "I\u0027ve tried to follow the path dedede would take starting from `snd_dma_alloc_pages` - it seems to end up in `snd_dma_noncontig_alloc`, does that sound right? (https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.1/sound/core/memalloc.c;drc\u003d0b49da857d32b3162d9465cdfa93043b33b83352;l\u003d540)\n\n`snd_dma_noncontig_alloc` can potentially try 3 possible allocation strategies. Which one does it follow on dedede? Is it ``snd_dma_sg_fallback_alloc``? That function implements a fallback strategy, and seems to call `dma_alloc_coherent` exclusively.\n\nI am not sure this CL has the right strategy. I suspect that we should change the default alloc flags *if and only if* we are certain that there\u0027s a fallback algorithm in place.\n\nThe patched alloc functions in this CL are part of many code paths, certainly not all of them contain backoff code. I suspect they are likely to break the code paths sans backoff.\n\nIf you are certain which backoff code is called by dedede, maybe change the default alloc flags there, depending on whether it\u0027s in its final loop or not?",
       "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd15541_57376f14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-02-08T21:33:13Z",
+      "side": 1,
+      "message": "I agree, `snd_dma_sg_fallback_alloc` seems to be the only place that does the backoff. If we don\u0027t have a way to backoff failing without retrying would probably be bad.",
+      "parentUuid": "30985f7f_69dc1875",
+      "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

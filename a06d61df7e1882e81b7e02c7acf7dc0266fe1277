@@ -16,6 +16,24 @@
       "message": "Not sure why you didn\u0027t use the same Change-ID as CL:5266182. Now all the previous discussion is lost.\n\nIn any case, even if this doesn\u0027t have the bug I think that folks still have concerns from an upstream debt perspective, as talked about in b/323789869. We should figure out how to solve this without a CHROMIUM patch.\n\nMarking with -1 to indicate concerns.",
       "revId": "a06d61df7e1882e81b7e02c7acf7dc0266fe1277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d75280_df97f542",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2024-02-08T03:23:07Z",
+      "side": 1,
+      "message": "I prefer to have a different Change-Id so the CLs in gerrit\u0027s \"cherry-picks\" section are exactly the same CL, not some similar-looking-but-actually-different CLs.\n\nSure, let\u0027s use the bug to discuss the next steps.\nThe discussions in the CL are mostly contained in the bug so I think it\u0027s OK to lose them.",
+      "parentUuid": "5c8cc5c7_3b6f7e15",
+      "revId": "a06d61df7e1882e81b7e02c7acf7dc0266fe1277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

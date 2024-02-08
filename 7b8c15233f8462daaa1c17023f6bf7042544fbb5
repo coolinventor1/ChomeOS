@@ -88,6 +88,24 @@
       "parentUuid": "7a649f88_92159d34",
       "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b0f8cce_cd8bbd38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-02-08T23:59:39Z",
+      "side": 1,
+      "message": "I am not sure I understand - doesn\u0027t the call trace above indicate that the \"hung path\" does not include any fallback code? I find it hard to believe that `snd_dma_sg_fallback_alloc` would be optimized away by the compiler. Can you clarify?",
+      "parentUuid": "e2f7c8bb_dab7a8f1",
+      "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

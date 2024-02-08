@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5f17e0_c3ff17de",
+        "filename": "drivers/usb/typec/ucsi/ucsi_um_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-02-08T18:02:17Z",
+      "side": 1,
+      "message": "How did you come up w/ this number? Should document and turn into `#define`",
+      "revId": "08cd058dc00ad2de200c40ec1fb190ce7254d40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f999071_fb5f72e7",
+        "filename": "drivers/usb/typec/ucsi/ucsi_um_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-02-08T18:02:17Z",
+      "side": 1,
+      "message": "Note, it looks like UCSI is serializing read/write and notify handling to the same workqueue. See https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.6/drivers/usb/typec/ucsi/ucsi.c;l\u003d951?q\u003ducsi.c\n\nThe problem actually seems to be WITHIN this driver because a UCSI_NOTIFY goes to then read CCI and this happens in a context separate from UCSI driver reads (which may be blocked on completion).\n\nI\u0027m ok w/ this solution to fix this as serializing within this driver for reads may be more complicated. Something to be aware of for other driver implementations for UCSI.",
+      "revId": "08cd058dc00ad2de200c40ec1fb190ce7254d40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba411b9_90347181",
+        "filename": "drivers/usb/typec/ucsi/ucsi_um_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-02-08T18:02:17Z",
+      "side": 1,
+      "message": "Timed out completions need to be removed from the `comp_list` (remember to lock mutex too)",
+      "revId": "08cd058dc00ad2de200c40ec1fb190ce7254d40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "472f53aa_1e715b56",
+        "filename": "drivers/usb/typec/ucsi/ucsi_um_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-02-08T18:02:17Z",
+      "side": 1,
+      "message": "This else block is probably no longer necessary if putting the response in the completion struct. Also, the `Msgs in rsp_list` seems like debug logs and can be cleaned up.",
+      "revId": "08cd058dc00ad2de200c40ec1fb190ce7254d40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a0c43fa_d4f5bc1f",
+        "filename": "drivers/usb/typec/ucsi/ucsi_um_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-02-08T18:02:17Z",
+      "side": 1,
+      "message": "Rather than use a separate list for responses, let\u0027s just put responses directly onto the completion structure. It simplifies the completion in the read as well.",
+      "revId": "08cd058dc00ad2de200c40ec1fb190ce7254d40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

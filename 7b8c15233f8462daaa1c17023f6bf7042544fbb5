@@ -70,6 +70,24 @@
       "parentUuid": "48078414_7ed5913f",
       "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f7c8bb_dab7a8f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2024-02-08T23:33:38Z",
+      "side": 1,
+      "message": "With my earlier change to DEFAULT_GFP, dma_alloc_noncontiguous failed immediately. But CONFIG_SND_DMA_SGBUF is enabled by default for all x86 platforms and with no dma_ops defined, snd_dma_noncontig_alloc falls back to snd_dma_sg_fallback_alloc.\n\nI have created a new FALLBACK_GFP and updated the code to use it according to the above explained scenario.",
+      "parentUuid": "7a649f88_92159d34",
+      "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

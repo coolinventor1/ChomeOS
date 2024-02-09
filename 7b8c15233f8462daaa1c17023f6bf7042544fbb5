@@ -124,6 +124,24 @@
       "parentUuid": "2b0f8cce_cd8bbd38",
       "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd6d7f5_2bcb5e19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-02-09T03:07:50Z",
+      "side": 1,
+      "message": "Let\u0027s zoom out a little bit. We never fixed the low-memory hang problem in v5.15 and above, because it did not exist there in the iommu case: the iommu non-contig allocator already implements a fallback.\n\ndedede is a non-iommu system. Its non-contig allocator is \"not properly implemented\" [1] and returns a single contiguous chunk.\n\nalsa\u0027s non-contig allocator used to be smart enough to use the fallback allocator in the non-iommu case. But then it ran into a problem where the fallback allocator created too many non-contig chunks for `sound/hda` to handle: `Too many BDL entries`. This was fixed with a \"quick work-around ... should paper over most cases\" [2] by... trying the non-contig allocator first, which lacks fallback and hangs under lowmem conditions. [2]\n\nNow what? We can only fix the low-memory case by using the fallback allocator. But that would break `sound/hda`.\n\nImplementing the non-iommu non-contig allocator \"properly\" would also break `sound/hda`.\n\n@cujomalainey@chromium.org can you take a look at the `Too many BDL entries` failure reported in [2] ? Are there alternative solutions other than this quick work-around which should paper over most cases?\n\n[1] https://source.chromium.org/chromiumos/_/chromium/chromiumos/third_party/kernel/+/7d5b5738d1514e9dd8ed452660e2a4d25beb9483\n\n[2] https://source.chromium.org/chromiumos/_/chromium/chromiumos/third_party/kernel/+/9d8e536d36e75e76614fe09ffab9a1df95b8b666",
+      "parentUuid": "4b27ad27_818c8f35",
+      "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,24 @@
       "message": "Extraneous newline.",
       "revId": "ac1b12743b5143ce8466cf532647c29dc1bb74fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "351dd64f_1ddc20b4",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-09T22:21:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ffbfba2_cbd33e3c",
+      "revId": "ac1b12743b5143ce8466cf532647c29dc1bb74fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

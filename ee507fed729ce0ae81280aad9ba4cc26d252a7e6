@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa21910a_abce1bd2",
+        "filename": "drivers/usb/typec/ucsi/ucsi.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-09T22:21:02Z",
+      "side": 1,
+      "message": "This is borrowed from a pending upstream change. Once that lands, I\u0027ll rebase the CL which will remove this.",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "ee507fed729ce0ae81280aad9ba4cc26d252a7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

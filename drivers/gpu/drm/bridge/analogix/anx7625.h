@@ -55,18 +55,6 @@
 #define HPD_STATUS_CHANGE 0x80
 #define HPD_STATUS 0x80
 
-#define TCPC_SWITCH_0 0xB4
-#define SW_SEL1_DPTX0_RX2 BIT(0)
-#define SW_SEL1_DPTX0_RX1 BIT(1)
-#define SW_SEL1_SSRX_RX2 BIT(4)
-#define SW_SEL1_SSRX_RX1 BIT(5)
-
-#define TCPC_SWITCH_1 0xB5
-#define SW_SEL2_DPTX1_TX2 BIT(0)
-#define SW_SEL2_DPTX1_TX1 BIT(1)
-#define SW_SEL2_SSTX_TX2 BIT(4)
-#define SW_SEL2_SSTX_TX1 BIT(5)
-
 /******** END of I2C Address 0x58 ********/
 
 /***************************************************************/
@@ -271,6 +259,10 @@
 #define AP_MIPI_RX_EN BIT(5) /* 1: MIPI RX input in  0: no RX in */
 #define AP_DISABLE_PD BIT(6)
 #define AP_DISABLE_DISPLAY BIT(7)
+
+#define GPIO_CTRL_2   0x49
+#define HPD_SOURCE    BIT(6)
+
 /***************************************************************/
 /* Register definition of device address 0x84 */
 #define  MIPI_PHY_CONTROL_3            0x03
@@ -461,12 +453,6 @@ struct anx7625_i2c_client {
 	struct i2c_client *tcpc_client;
 };
 
-struct anx7625_port_data {
-	bool dp_connected;
-	struct typec_mux_dev *typec_mux;
-	struct anx7625_data *ctx;
-};
-
 struct anx7625_data {
 	struct anx7625_platform_data pdata;
 	struct platform_device *audio_pdev;
@@ -476,7 +462,7 @@ struct anx7625_data {
 	int hdcp_cp;
 	/* Lock for work queue */
 	struct mutex lock;
-	struct i2c_client *client;
+	struct device *dev;
 	struct anx7625_i2c_client i2c;
 	struct i2c_client *last_client;
 	struct timer_list hdcp_timer;
@@ -499,8 +485,6 @@ struct anx7625_data {
 	struct drm_connector *connector;
 	struct mipi_dsi_device *dsi;
 	struct drm_dp_aux aux;
-	int num_typec_switches;
-	struct anx7625_port_data *typec_ports;
 };
 
 #endif  /* __ANX7625_H__ */

@@ -42,12 +42,19 @@
 static void virtio_gpu_create_context_locked(struct virtio_gpu_device *vgdev,
 					     struct virtio_gpu_fpriv *vfpriv)
 {
-	char dbgname[TASK_COMM_LEN];
+	if (vfpriv->explicit_debug_name) {
+		virtio_gpu_cmd_context_create(vgdev, vfpriv->ctx_id,
+					      vfpriv->context_init,
+					      strlen(vfpriv->debug_name),
+					      vfpriv->debug_name);
+	} else {
+		char dbgname[TASK_COMM_LEN];
 
-	get_task_comm(dbgname, current);
-	virtio_gpu_cmd_context_create(vgdev, vfpriv->ctx_id,
-				      vfpriv->context_init, strlen(dbgname),
-				      dbgname);
+		get_task_comm(dbgname, current);
+		virtio_gpu_cmd_context_create(vgdev, vfpriv->ctx_id,
+					      vfpriv->context_init, strlen(dbgname),
+					      dbgname);
+	}
 
 	vfpriv->context_created = true;
 }
@@ -106,6 +113,9 @@ static int virtio_gpu_getparam_ioctl(struct drm_device *dev, void *data,
 		break;
 	case VIRTGPU_PARAM_SUPPORTED_CAPSET_IDs:
 		value = vgdev->capset_id_mask;
+		break;
+	case VIRTGPU_PARAM_EXPLICIT_DEBUG_NAME:
+		value = vgdev->has_context_init ? 1 : 0;
 		break;
 	default:
 		return -EINVAL;
@@ -188,20 +198,12 @@ static int virtio_gpu_resource_create_ioctl(struct drm_device *dev, void *data,
 	return 0;
 }
 
-static int virtio_gpu_resource_info_cros_ioctl(struct drm_device *dev,
-					       void *data,
-					       struct drm_file *file)
+static int virtio_gpu_resource_info_ioctl(struct drm_device *dev, void *data,
+					  struct drm_file *file)
 {
-	struct virtio_gpu_device *vgdev = dev->dev_private;
-	struct drm_virtgpu_resource_info_cros *ri = data;
-	const u32 type = ri->type;
+	struct drm_virtgpu_resource_info *ri = data;
 	struct drm_gem_object *gobj = NULL;
 	struct virtio_gpu_object *qobj = NULL;
-	int ret = 0;
-
-	if (type != VIRTGPU_RESOURCE_INFO_TYPE_DEFAULT &&
-	    type != VIRTGPU_RESOURCE_INFO_TYPE_EXTENDED)
-		return -EINVAL;
 
 	gobj = drm_gem_object_lookup(file, ri->bo_handle);
 	if (gobj == NULL)
@@ -211,41 +213,11 @@ static int virtio_gpu_resource_info_cros_ioctl(struct drm_device *dev,
 
 	ri->size = qobj->base.base.size;
 	ri->res_handle = qobj->hw_res_handle;
-
-	if (type == VIRTGPU_RESOURCE_INFO_TYPE_DEFAULT) {
+	if (qobj->host3d_blob || qobj->guest_blob)
 		ri->blob_mem = qobj->blob_mem;
-		goto out;
-	} else if (qobj->blob_mem == VIRTGPU_BLOB_MEM_GUEST) {
-		ret = -EINVAL;
-		goto out;
-	}
 
-	ri->stride = 0;
-	if (qobj->blob_mem)
-		goto out;
-
-	if (!qobj->create_callback_done) {
-		ret = wait_event_interruptible(vgdev->resp_wq,
-					       qobj->create_callback_done);
-		if (ret)
-			goto out;
-	}
-
-	if (qobj->num_planes) {
-		int i;
-
-		ri->num_planes = qobj->num_planes;
-		for (i = 0; i < qobj->num_planes; i++) {
-			ri->strides[i] = qobj->strides[i];
-			ri->offsets[i] = qobj->offsets[i];
-		}
-	}
-
-	ri->format_modifier = qobj->format_modifier;
-
-out:
 	drm_gem_object_put(gobj);
-	return ret;
+	return 0;
 }
 
 static int virtio_gpu_transfer_from_host_ioctl(struct drm_device *dev,
@@ -603,8 +575,8 @@ static int virtio_gpu_context_init_ioctl(struct drm_device *dev,
 					 void *data, struct drm_file *file)
 {
 	int ret = 0;
-	uint32_t num_params, i, param, value;
-	uint64_t valid_ring_mask;
+	uint32_t num_params, i;
+	uint64_t valid_ring_mask, param, value;
 	size_t len;
 	struct drm_virtgpu_context_set_param *ctx_set_params = NULL;
 	struct virtio_gpu_device *vgdev = dev->dev_private;
@@ -618,7 +590,7 @@ static int virtio_gpu_context_init_ioctl(struct drm_device *dev,
 		return -EINVAL;
 
 	/* Number of unique parameters supported at this time. */
-	if (num_params > 3)
+	if (num_params > 4)
 		return -EINVAL;
 
 	ctx_set_params = memdup_user(u64_to_user_ptr(args->ctx_set_params),
@@ -680,6 +652,21 @@ static int virtio_gpu_context_init_ioctl(struct drm_device *dev,
 
 			vfpriv->ring_idx_mask = value;
 			break;
+		case VIRTGPU_CONTEXT_PARAM_DEBUG_NAME:
+			if (vfpriv->explicit_debug_name) {
+				ret = -EINVAL;
+				goto out_unlock;
+			}
+
+			ret = strncpy_from_user(vfpriv->debug_name,
+						u64_to_user_ptr(value),
+						DEBUG_NAME_MAX_LEN - 1);
+			if (ret < 0)
+				goto out_unlock;
+
+			vfpriv->explicit_debug_name = true;
+			ret = 0;
+			break;
 		default:
 			ret = -EINVAL;
 			goto out_unlock;
@@ -720,8 +707,7 @@ struct drm_ioctl_desc virtio_gpu_ioctls[DRM_VIRTIO_NUM_IOCTLS] = {
 			  virtio_gpu_resource_create_ioctl,
 			  DRM_RENDER_ALLOW),
 
-	DRM_IOCTL_DEF_DRV(VIRTGPU_RESOURCE_INFO_CROS,
-			  virtio_gpu_resource_info_cros_ioctl,
+	DRM_IOCTL_DEF_DRV(VIRTGPU_RESOURCE_INFO, virtio_gpu_resource_info_ioctl,
 			  DRM_RENDER_ALLOW),
 
 	/* make transfer async to the main ring? - no sure, can we

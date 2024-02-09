@@ -14,7 +14,6 @@
 #include <drm/drm_gem_dma_helper.h>
 #include <drm/drm_prime.h>
 #include <drm/drm_vma_manager.h>
-#include <drm/rockchip_drm.h>
 
 #include "rockchip_drm_drv.h"
 #include "rockchip_drm_gem.h"
@@ -252,8 +251,7 @@ static int rockchip_drm_gem_object_mmap(struct drm_gem_object *obj,
 	 * We allocated a struct page table for rk_obj, so clear
 	 * VM_PFNMAP flag that was set by drm_gem_mmap_obj()/drm_gem_mmap().
 	 */
-	vma->vm_flags |= VM_IO | VM_DONTEXPAND | VM_DONTDUMP;
-	vma->vm_flags &= ~VM_PFNMAP;
+	vm_flags_mod(vma, VM_IO | VM_DONTEXPAND | VM_DONTDUMP, VM_PFNMAP);
 
 	vma->vm_page_prot = pgprot_writecombine(vm_get_page_prot(vma->vm_flags));
 	vma->vm_page_prot = pgprot_decrypted(vma->vm_page_prot);
@@ -416,26 +414,6 @@ int rockchip_gem_dumb_create(struct drm_file *file_priv,
 	rk_obj = rockchip_gem_create_with_handle(file_priv, dev, args->size,
 						 &args->handle);
 
-	return PTR_ERR_OR_ZERO(rk_obj);
-}
-
-int rockchip_gem_map_offset_ioctl(struct drm_device *drm, void *data,
-				  struct drm_file *file_priv)
-{
-	struct drm_rockchip_gem_map_off *args = data;
-
-	return drm_gem_dumb_map_offset(file_priv, drm, args->handle,
-				       &args->offset);
-}
-
-int rockchip_gem_create_ioctl(struct drm_device *dev, void *data,
-			      struct drm_file *file_priv)
-{
-	struct drm_rockchip_gem_create *args = data;
-	struct rockchip_gem_object *rk_obj;
-
-	rk_obj = rockchip_gem_create_with_handle(file_priv, dev, args->size,
-						 &args->handle);
 	return PTR_ERR_OR_ZERO(rk_obj);
 }
 

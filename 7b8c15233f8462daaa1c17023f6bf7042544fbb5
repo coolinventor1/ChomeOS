@@ -106,6 +106,24 @@
       "parentUuid": "e2f7c8bb_dab7a8f1",
       "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b27ad27_818c8f35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2024-02-09T00:42:30Z",
+      "side": 1,
+      "message": "Before my change:\n\nDEFAULT_GFP flag indicates retry. dma_alloc_noncontiguous gets stuck and hits the watchdog.\n\nAfter my change:\n\nFALLBACK_GFP flag indicates noretry. dma_alloc_noncontiguous fails immediately and sgt is NULL. CONFIG_SND_DMA_SGBUF is enabled by default for x86 platforms and get_dma_ops returns NULL. Hence snd_dma_noncontig_alloc falls back to snd_dma_sg_fallback_alloc in the subsequent code block i.e.\n\n```\n        sgt \u003d dma_alloc_noncontiguous(dmab-\u003edev.dev, size, dmab-\u003edev.dir,\n                                      fallback_alloc ? FALLBACK_GFP(size) : DEFAULT_GFP, 0);\n\n#ifdef CONFIG_SND_DMA_SGBUF\n        if (!sgt \u0026\u0026 !get_dma_ops(dmab-\u003edev.dev))\n                return snd_dma_sg_fallback_alloc(dmab, size);\n#endif\n```",
+      "parentUuid": "2b0f8cce_cd8bbd38",
+      "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

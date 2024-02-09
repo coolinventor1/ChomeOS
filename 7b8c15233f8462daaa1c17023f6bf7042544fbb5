@@ -142,6 +142,24 @@
       "parentUuid": "4b27ad27_818c8f35",
       "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f3cea5_67c1646b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-02-09T14:23:50Z",
+      "side": 1,
+      "message": "@kramasub@google.com can you try if reverting [2] above solves the hang? Thanks.",
+      "parentUuid": "1dd6d7f5_2bcb5e19",
+      "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

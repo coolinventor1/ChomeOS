@@ -675,8 +675,6 @@ tests_list=(
     comma_terminator_tests
     test_percent_splitting
     test_mod_submod
-)
-test_list_2=(
     test_actual_trace
     cycle_tests_normal
     cycle_not_best_practices

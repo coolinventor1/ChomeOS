@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13157aa_43244441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2024-02-11T08:15:20Z",
+      "side": 1,
+      "message": "There is still ongoing issues with this patch. I would wait for the (final ?) fix...",
+      "revId": "e596b295480c7dd21502074fb00fc4b2b5f97795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

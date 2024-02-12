@@ -586,10 +586,9 @@ soc15_asic_reset_method(struct amdgpu_device *adev)
 
 static int soc15_asic_reset(struct amdgpu_device *adev)
 {
-	/* original raven doesn't have full asic reset */
-	if ((adev->apu_flags & AMD_APU_IS_RAVEN) ||
-	    (adev->apu_flags & AMD_APU_IS_RAVEN2))
-		return 0;
+	dev_info(adev->dev, "check apu flag:%lx, reset mode:%d\n",
+			adev->apu_flags,
+			soc15_asic_reset_method(adev));
 
 	switch (soc15_asic_reset_method(adev)) {
 	case AMD_RESET_METHOD_PCI:

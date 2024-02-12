@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b4fe2c_328c29a9",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-02-12T22:38:59Z",
+      "side": 1,
+      "message": "Please handle errors, or alternatively, don\u0027t return the error at all.",
+      "range": {
+        "startLine": 969,
+        "startChar": 1,
+        "endLine": 969,
+        "endChar": 26
+      },
+      "revId": "ee507fed729ce0ae81280aad9ba4cc26d252a7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fa21910a_abce1bd2",

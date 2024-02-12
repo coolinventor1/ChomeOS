@@ -34,6 +34,24 @@
       "parentUuid": "a1423b37_40e3983a",
       "revId": "b812a0cdfd743b091280d5eadea5a30596512e46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a494d5_1da0293f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2024-02-12T20:15:45Z",
+      "side": 1,
+      "message": "ah i was suggesting keeping both, but this is ok as well, thanks",
+      "parentUuid": "a79be371_75ab0216",
+      "revId": "b812a0cdfd743b091280d5eadea5a30596512e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

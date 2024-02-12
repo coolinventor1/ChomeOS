@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab68bc6_0f328b3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-02-12T17:48:53Z",
+      "side": 1,
+      "message": "Should we take https://patchwork.freedesktop.org/patch/572233 as well so that we have the full series?",
+      "revId": "f1205df5fbb259c0b57757ede38541551bc4072f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

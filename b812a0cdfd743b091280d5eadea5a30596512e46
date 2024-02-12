@@ -16,6 +16,24 @@
       "message": "also add the reason for revert bug, also add the test",
       "revId": "b812a0cdfd743b091280d5eadea5a30596512e46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a79be371_75ab0216",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2024-02-12T20:14:13Z",
+      "side": 1,
+      "message": "Updated the bug id. There is a separate reason for revert at the top of the commit message. Please check.",
+      "parentUuid": "a1423b37_40e3983a",
+      "revId": "b812a0cdfd743b091280d5eadea5a30596512e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

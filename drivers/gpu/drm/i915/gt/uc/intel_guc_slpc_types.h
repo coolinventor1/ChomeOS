@@ -34,6 +34,8 @@ struct intel_guc_slpc {
 	bool ignore_eff_freq;
 
 	u32 power_profile;
+	bool ibc_enable;
+	bool ifl_enable;
 
 	/* cached media ratio mode */
 	u32 media_ratio_mode;

@@ -266,6 +266,8 @@ int intel_guc_slpc_init(struct intel_guc_slpc *slpc)
 	slpc->media_ratio_mode = SLPC_MEDIA_RATIO_MODE_DYNAMIC_CONTROL;
 
 	slpc->power_profile = SLPC_POWER_PROFILES_BASE;
+	slpc->ibc_enable = false;
+	slpc->ifl_enable = false;
 
 	mutex_init(&slpc->lock);
 	INIT_WORK(&slpc->boost_work, slpc_boost_work);
@@ -369,8 +371,9 @@ static void slpc_shared_data_reset(struct slpc_shared_data *data)
 	slpc_mem_set_enabled(data, SLPC_PARAM_TASK_ENABLE_GTPERF,
 			     SLPC_PARAM_TASK_DISABLE_GTPERF);
 
-	slpc_mem_set_disabled(data, SLPC_PARAM_TASK_ENABLE_BALANCER,
-			      SLPC_PARAM_TASK_DISABLE_BALANCER);
+	/* Enable Balancer, but IBC and IFL need to be toggled as well */
+	slpc_mem_set_enabled(data, SLPC_PARAM_TASK_ENABLE_BALANCER,
+			     SLPC_PARAM_TASK_DISABLE_BALANCER);
 
 	slpc_mem_set_disabled(data, SLPC_PARAM_TASK_ENABLE_DCC,
 			      SLPC_PARAM_TASK_DISABLE_DCC);
@@ -583,6 +586,56 @@ int intel_guc_slpc_set_power_profile(struct intel_guc_slpc *slpc, u32 val)
 	return ret;
 }
 
+int intel_guc_slpc_set_ibc_enable(struct intel_guc_slpc *slpc, bool val)
+{
+	struct drm_i915_private *i915 = slpc_to_i915(slpc);
+	intel_wakeref_t wakeref;
+	int ret = 0;
+
+	mutex_lock(&slpc->lock);
+	wakeref = intel_runtime_pm_get(&i915->runtime_pm);
+
+	ret = slpc_set_param(slpc,
+			     SLPC_PARAM_GLOBAL_ENABLE_IA_GT_BALANCING,
+			     val);
+	if (ret)
+		guc_err(slpc_to_guc(slpc),
+			"Failed to set ibc enable to %d: %pe\n",
+			 val, ERR_PTR(ret));
+	else
+		slpc->ibc_enable = val;
+
+	intel_runtime_pm_put(&i915->runtime_pm, wakeref);
+	mutex_unlock(&slpc->lock);
+
+	return ret;
+}
+
+int intel_guc_slpc_set_ifl_enable(struct intel_guc_slpc *slpc, bool val)
+{
+	struct drm_i915_private *i915 = slpc_to_i915(slpc);
+	intel_wakeref_t wakeref;
+	int ret = 0;
+
+	mutex_lock(&slpc->lock);
+	wakeref = intel_runtime_pm_get(&i915->runtime_pm);
+
+	ret = slpc_set_param(slpc,
+			     SLPC_PARAM_ENABLE_IA_FREQ_LIMITING,
+			     val);
+	if (ret)
+		guc_err(slpc_to_guc(slpc),
+			"Failed to set ifl enable to %d: %pe\n",
+			 val, ERR_PTR(ret));
+	else
+		slpc->ifl_enable = val;
+
+	intel_runtime_pm_put(&i915->runtime_pm, wakeref);
+	mutex_unlock(&slpc->lock);
+
+	return ret;
+}
+
 void intel_guc_pm_intrmsk_enable(struct intel_gt *gt)
 {
 	u32 pm_intrmsk_mbz = 0;
@@ -744,6 +797,9 @@ int intel_guc_slpc_enable(struct intel_guc_slpc *slpc)
 	/* Set cached value of power_profile */
 	intel_guc_slpc_set_power_profile(slpc, slpc->power_profile);
 
+	intel_guc_slpc_set_ibc_enable(slpc, slpc->ibc_enable);
+	intel_guc_slpc_set_ifl_enable(slpc, slpc->ifl_enable);
+
 	return 0;
 }
 
@@ -807,6 +863,14 @@ int intel_guc_slpc_print_info(struct intel_guc_slpc *slpc, struct drm_printer *p
 			drm_printf(p, "\tSLPC state: %s\n", slpc_get_state_string(slpc));
 			drm_printf(p, "\tGTPERF task active: %s\n",
 				   str_yes_no(slpc_tasks->status & SLPC_GTPERF_TASK_ENABLED));
+			drm_printf(p, "\tBalancer task enabled: %s\n",
+				   str_yes_no(slpc_tasks->status & SLPC_BALANCER_ENABLED));
+			drm_printf(p, "\tIBC task enabled: %s\n",
+				   str_yes_no(slpc_tasks->status & SLPC_IBC_TASK_ENABLED));
+			drm_printf(p, "\tIFL task enabled: %s\n",
+				   str_yes_no(slpc_tasks->status & SLPC_BALANCER_IA_LMT_ENABLED));
+			drm_printf(p, "\tIFL task active: %s\n",
+				   str_yes_no(slpc_tasks->status & SLPC_BALANCER_IA_LMT_ACTIVE));
 			drm_printf(p, "\tMax freq: %u MHz\n",
 				   slpc_decode_max_freq(slpc));
 			drm_printf(p, "\tMin freq: %u MHz\n",

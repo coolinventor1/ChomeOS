@@ -144,6 +144,7 @@ static int cros_typec_parse_port_props(struct typec_capability *cap,
 	cap->prefer_role = ret;
 
 	cros_typec_role_switch_quirk(fwnode);
+
 	cap->fwnode = fwnode;
 
 	return 0;

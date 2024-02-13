@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5cb833f_4a291c36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-02-13T23:59:22Z",
+      "side": 1,
+      "message": "Updated commit msg suggestion (cannot edit):\n```\nALSA: memalloc: fix indefinite hang in non-iommu case\n\nBefore 9d8e536 (\"ALSA: memalloc: Try dma_alloc_noncontiguous() at first\")\nthe alsa non-contiguous allocator always called the alsa fallback allocator\nin the non-iommu case. This allocated non-contig memory consisting of\nprogressively smaller contiguous chunks. Allocation was fast due to the\nOR-ing in of __GFP_NORETRY.\n\nAfter 9d8e536 the code tries the dma non-contig allocator first, then \nfalls back to the alsa fallback allocator. In the non-iommu case,\nthe former supports only a single contiguous chunk.\n\nWe have observed experimentally that under heavy memory fragmentation,\nallocating a large-ish contiguous chunk with __GFP_RETRY_MAYFAIL triggers an\nindefinite hang in the dma non-contig allocator. This has high-impact, as an\noccurrence will trigger a device reboot, resulting in loss of user state.\n\nFix the non-iommu path by letting dma_alloc_noncontiguous() fail quickly so it\ndoes not get stuck looking for that elusive large contiguous chunk, in which\ncase we will fall back to the alsa fallback allocator.\n\nNote that the iommu dma non-contiguous allocator is not affected. While\nassembling an array of pages, it tries consecutively smaller contig allocations,\nand lets higher-order chunk allocations fail quickly.\n```",
+      "parentUuid": "b1aba55e_09ea76df",
+      "revId": "78c5aa709ebe328e7ab2c84bffe725864daea3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07f64244_3d010783",
         "filename": "sound/core/memalloc.c",
         "patchSetId": 4

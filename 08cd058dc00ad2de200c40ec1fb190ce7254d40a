@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f0c77f5_fcb3038d",
+        "filename": "drivers/usb/typec/ucsi/ucsi_um_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2024-02-13T00:33:27Z",
+      "side": 1,
+      "message": "Good question. I just realized this is not correct because HZ defines number of ticks per seconds. In our (Brya) case it is:\n```\nredrix-rev3 ~ # zcat /proc/config.gz  | grep HZ\n...\nCONFIG_HZ_1000\u003dy\nCONFIG_HZ\u003d1000\n```\n\nSo previous value of `60 * HZ` means 60 seconds. I guess this was not your intention for the timeout value to be so high ?\n\nAlso my value of 60 milliseconds seems to be too small. Probably a few hundreds of ms should do. I will make 500 ms but if you have a different suggestion please let me know.",
+      "parentUuid": "6a5f17e0_c3ff17de",
+      "revId": "08cd058dc00ad2de200c40ec1fb190ce7254d40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f999071_fb5f72e7",
         "filename": "drivers/usb/typec/ucsi/ucsi_um_test.c",
         "patchSetId": 3
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aacf29df_164dcadf",
+        "filename": "drivers/usb/typec/ucsi/ucsi_um_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2024-02-13T00:33:27Z",
+      "side": 1,
+      "message": "We had a discussion with Pavan about this today.",
+      "parentUuid": "3f999071_fb5f72e7",
+      "revId": "08cd058dc00ad2de200c40ec1fb190ce7254d40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ba411b9_90347181",
         "filename": "drivers/usb/typec/ucsi/ucsi_um_test.c",
         "patchSetId": 3
@@ -48,6 +84,24 @@
       "writtenOn": "2024-02-08T18:02:17Z",
       "side": 1,
       "message": "Timed out completions need to be removed from the `comp_list` (remember to lock mutex too)",
+      "revId": "08cd058dc00ad2de200c40ec1fb190ce7254d40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24996ba_28ee8f08",
+        "filename": "drivers/usb/typec/ucsi/ucsi_um_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2024-02-13T00:33:27Z",
+      "side": 1,
+      "message": "I remove completion from the `comp_list in the ucsi_um_test_device_write().",
+      "parentUuid": "5ba411b9_90347181",
       "revId": "08cd058dc00ad2de200c40ec1fb190ce7254d40a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +136,24 @@
       "writtenOn": "2024-02-08T18:02:17Z",
       "side": 1,
       "message": "Rather than use a separate list for responses, let\u0027s just put responses directly onto the completion structure. It simplifies the completion in the read as well.",
+      "revId": "08cd058dc00ad2de200c40ec1fb190ce7254d40a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b69c770c_036ba8dc",
+        "filename": "drivers/usb/typec/ucsi/ucsi_um_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2024-02-13T00:33:27Z",
+      "side": 1,
+      "message": "Good point. I will do the change.",
+      "parentUuid": "1a0c43fa_d4f5bc1f",
       "revId": "08cd058dc00ad2de200c40ec1fb190ce7254d40a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

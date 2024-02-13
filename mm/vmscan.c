@@ -7484,7 +7484,7 @@ static void kswapd_try_to_sleep(pg_data_t *pgdat, int alloc_order, int reclaim_o
 		 */
 		wakeup_kcompactd(pgdat, alloc_order, highest_zoneidx);
 
-		remaining = schedule_timeout(HZ/10);
+		remaining = schedule_timeout(1 /*HZ/10*/);
 
 		/*
 		 * If woken prematurely then reset kswapd_highest_zoneidx and
@@ -7523,7 +7523,7 @@ static void kswapd_try_to_sleep(pg_data_t *pgdat, int alloc_order, int reclaim_o
 		set_pgdat_percpu_threshold(pgdat, calculate_normal_threshold);
 
 		if (!kthread_should_stop())
-			schedule();
+			schedule_timeout(1); // schedule();
 
 		set_pgdat_percpu_threshold(pgdat, calculate_pressure_threshold);
 	} else {
@@ -7593,6 +7593,12 @@ kswapd_try_sleep:
 							highest_zoneidx);
 		WRITE_ONCE(pgdat->kswapd_order, 0);
 		WRITE_ONCE(pgdat->kswapd_highest_zoneidx, MAX_NR_ZONES);
+
+		if (freezing(current)) {
+			pr_info("DOUG: pausing the freeze for 5 seconds\n");
+			msleep(5000);
+			pr_info("DOUG: done pausing the freeze for 5 seconds\n");
+		}
 
 		ret = try_to_freeze();
 		if (kthread_should_stop())

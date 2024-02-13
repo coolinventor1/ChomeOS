@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1aba55e_09ea76df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-02-13T23:50:08Z",
+      "side": 1,
+      "message": "Commit msg suggestion:\n```\nALSA: memalloc: fix indefinite hang in non-iommu case\n\nBefore 9d8e536 (\"ALSA: memalloc: Try dma_alloc_noncontiguous() at first\")\nthe alsa non-contiguous allocator always called the alsa fallback allocator\nin the non-iommu case. This allocated non-contig memory consisting of\nprogressively smaller contiguous chunks. Allocation was fast due to the\nOR-ing in of __GFP_NORETRY.\n\nAfter 9d8e536 the code tries the dma non-contig allocator first, then \nfalls back to the alsa fallback allocator. In the non-iommu case,\nthe former supports only a single contiguous chunk.\n\nWe have observed experimentally that under heavy memory fragmentation, allocating\na large-ish contiguous chunk with __GFP_RETRY_MAYFAIL triggers an indefinite hang\nin the dma non-contig allocator. This has high-impact, as an occurrence will\ntrigger a device reboot, resulting in loss of user state.\n\nFix by letting dma_alloc_noncontiguous() fail quickly so it does not get stuck\nlooking for that elusive large contiguous chunk - only in the non-iommu path.\n\nNote that the iommu path already fails quickly except for minimum-order allocs,\nwhich prevents the indefinite hang.\n```",
+      "revId": "78c5aa709ebe328e7ab2c84bffe725864daea3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f64244_3d010783",
+        "filename": "sound/core/memalloc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-02-13T23:50:08Z",
+      "side": 1,
+      "message": "Comment suggestion - we will provide detailed explanation in the commit msg:\n```\nNon-iommu case: prevent allocator from searching forever\n```",
+      "revId": "78c5aa709ebe328e7ab2c84bffe725864daea3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

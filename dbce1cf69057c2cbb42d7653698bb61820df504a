@@ -16,6 +16,24 @@
       "message": "I don\u0027t really understand what problem is fixed with this patch. It changes \"set status from PSP_CMDRESP_STS response\" to \"set status only if it was not 0\". What exactly does that fix ? How does it avoid discarding errors ?\nAlso, this will only change behavior if req-\u003eheader.status was !\u003d 0 before this call, and it will return -EIO in that case. Which caller would have req-\u003eheader.status already set, and why would that generate an error here (in line 126) and not in the calling code ?",
       "revId": "dbce1cf69057c2cbb42d7653698bb61820df504a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae5c5e3_d79d639f",
+        "filename": "drivers/crypto/ccp/platform-access.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2024-02-13T17:35:36Z",
+      "side": 1,
+      "message": "A similar comment happened on the upstream review.  I\u0027ve reworded the comment and the commit message in v2 submitted upstream.",
+      "parentUuid": "6489e5a6_59a0b246",
+      "revId": "dbce1cf69057c2cbb42d7653698bb61820df504a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

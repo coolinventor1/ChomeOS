@@ -178,6 +178,24 @@
       "parentUuid": "25f3cea5_67c1646b",
       "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665de98e_ffe518d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2024-02-13T01:24:48Z",
+      "side": 1,
+      "message": "@sven can you clarify what you are looking for? Sorry I am not a mm guys so I am learning a lot just about the different types of allocators in this bug.\n\nIf you are looking to see if we can do this as a multishot DMA I can ask intel but given the nature of the CSME and how it auth\u0027s the firmware I highly doubt it will be possible.",
+      "parentUuid": "4c3c2e98_65a76d4e",
+      "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

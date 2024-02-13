@@ -196,6 +196,24 @@
       "parentUuid": "4c3c2e98_65a76d4e",
       "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06524b97_c1c981cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-02-13T14:06:19Z",
+      "side": 1,
+      "message": "Hi Curtis, by Brian\u0027s request we have moved the discussion from this CL to go/cros-sof-suspend-resume-hangs. This CL can be closed.",
+      "parentUuid": "665de98e_ffe518d7",
+      "revId": "7b8c15233f8462daaa1c17023f6bf7042544fbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

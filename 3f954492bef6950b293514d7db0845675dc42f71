@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d68a7004_cfb07517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-02-14T21:58:00Z",
+      "side": 1,
+      "message": "IMHO this needs many more reviewers. Let\u0027s start with @rajatja@google.com. Rajat can you suggest more? Thanks.",
+      "revId": "3f954492bef6950b293514d7db0845675dc42f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd80982f_45ce9d14",
+        "filename": "drivers/platform/x86/intel/socwatch/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-02-14T21:58:00Z",
+      "side": 1,
+      "message": "Does this mean socwatch will get built on AMD aswell?",
+      "revId": "3f954492bef6950b293514d7db0845675dc42f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b1dcec_b56cfb57",
+        "filename": "drivers/platform/x86/intel/socwatch/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-02-14T21:58:00Z",
+      "side": 1,
+      "message": "We absolutely do not want this to be inserted outside of the install script. How can we make sure ChromeOS never inserts this module outside of a manual/scripted insmod?",
+      "revId": "3f954492bef6950b293514d7db0845675dc42f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

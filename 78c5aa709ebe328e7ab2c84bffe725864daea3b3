@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "88af53e3_da4f7968",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2024-02-14T19:31:07Z",
+      "side": 1,
+      "message": "Unfortunately UPSTREAM-TASK is not getting stripped by Patman even after moving behind BUG\u003d or TEST\u003d lines. I guess I have to strip that one and CHROMIUM tag manually before I use patman to send the mail.\n\nHere is the output from my dry-run:\n```\nCleaned 1 patch\nCc processing complete                                                             \nDry run, so not doing much. But I would do this:\n\nSend a total of 1 patch with no cover letter.\n   0001-CHROMIUM-ALSA-memalloc-Fix-indefinite-hang-in-non-io.patch\n      Cc:  Jaroslav Kysela \u003cperex@perex.cz\u003e\n      Cc:  Karthikeyan Ramasubramanian \u003ckramasub@google.com\u003e\n      Cc:  Takashi Iwai \u003ctiwai@suse.com\u003e\n      Cc:  alsa-devel@alsa-project.org\n      Cc:  linux-kernel@vger.kernel.org\nTo:\t  LKML \u003clinux-kernel@vger.kernel.org\u003e\nTo:\t  Takashi Iwai \u003ctiwai@suse.de\u003e\nVersion:  1\nPrefix:\t  None\nPostfix:\t  None\nGit command: git send-email --annotate --to \"LKML \u003clinux-kernel@vger.kernel.org\u003e\" --to \"Takashi Iwai \u003ctiwai@suse.de\u003e\" --cc-cmd \"/home/kramasub/workspace/cros/src/third_party/u-boot/files/tools/patman/patman send --cc-cmd /tmp/patman.3093270\" 0001-CHROMIUM-ALSA-memalloc-Fix-indefinite-hang-in-non-io.patch\n```\n\nDoes that look good?",
+      "parentUuid": "597f031e_200f74a5",
+      "revId": "78c5aa709ebe328e7ab2c84bffe725864daea3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1e132646_59dfded2",

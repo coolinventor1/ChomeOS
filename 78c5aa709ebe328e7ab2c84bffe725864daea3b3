@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f06592b_c1ed8694",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-02-14T18:04:58Z",
+      "side": 1,
+      "message": "Consider using patman to send patches upstream:\n- strips Chromium-specific stuff like Change-Id, BUG\u003d etc\n- automatically adds all necessary e-mail addresses\n- creates a cover letter and sends the patches out as a series\n\n... and many more.\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#3b_option-2_send-out-the-patch-using-patman",
+      "parentUuid": "3fdbb95b_c0dd7c36",
+      "revId": "78c5aa709ebe328e7ab2c84bffe725864daea3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1e132646_59dfded2",

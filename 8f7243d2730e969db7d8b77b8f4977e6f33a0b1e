@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7e8f1c8_2d68a99f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-02-14T18:04:58Z",
+      "side": 1,
+      "message": "I believe that before posting this upstream, we should also test this CL with the continuous rebase upstream kernel (`src/kernel/upstream`). Ideally this should just involve building upstream and pushing to the test device.\n\n@kramasub@google.com are you familiar with this process? If not, lalithkraj@ should be able to help.",
+      "revId": "8f7243d2730e969db7d8b77b8f4977e6f33a0b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bdc7dbc_8cd8f90b",
         "filename": "sound/core/memalloc.c",
         "patchSetId": 5

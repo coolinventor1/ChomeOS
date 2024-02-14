@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "597f031e_200f74a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-02-14T18:59:08Z",
+      "side": 1,
+      "message": "Questions from Karthik:\n\u003e Few questions:\n\u003e 1) Should I use Series-to?\n\u003e 2) In future how to update the patch Version if there are any comments?\n\u003e 3) For this single patch, we don\u0027t need a cover letter. But should we have to prepare the contents when we send a patch series\n\u003e 4) The generated patch file in my workspace is not clean. Contains CHROMIUM tag, contains UPSTREAM-TASK line. It removed the change-Id, BUG\u003d and TEST\u003d lines though.\n\nMy responses:\n1) Yes. Specify LKML and people you definitely want the patch to go to, even if not identified as a maintainer by the script. Suggestion: `Series-to: LKML \u003clinux-kernel@vger.kernel.org\u003e, Takashi Iwai \u003ctiwai@suse.de\u003e`\n2) by updating `Series-version:`, see below example.\n3) when you update series-version, also add `Series-changes:` and patman will extract and add the patch history automatically. See below example.\n4) Unfortunately patman does not strip `CHROMIUM`. Move `UPSTREAM-TASK\u003d` to underneath `BUG\u003d` and patman should strip it.\n\nExample of an upstream contribution with patman:\n- my v1 https://chromium.googlesource.com/chromiumos/third_party/kernel/+/2c4a8eb1b694e731b9e3c8694f0ee93b2c7f0e1a\n- my v2 https://chromium.googlesource.com/chromiumos/third_party/kernel/+/15a3ea349e0330f2af6b8d17e2a46efc2c4fbbeb\n- my v3 https://chromium.googlesource.com/chromiumos/third_party/kernel/+/e2ca0ec48d360b6845be92ff549daa5f3a6e41cf\n- v3 merged upstream https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/mmc/host/sdhci-pci-gli.c?h\u003dv6.8-rc4\u0026id\u003d1202d617e3d04c8d27a14ef30784a698c48170b3",
+      "parentUuid": "3f06592b_c1ed8694",
+      "revId": "78c5aa709ebe328e7ab2c84bffe725864daea3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1e132646_59dfded2",

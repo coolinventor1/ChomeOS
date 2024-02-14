@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3fdbb95b_c0dd7c36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2024-02-14T17:21:14Z",
+      "side": 1,
+      "message": "Done. We have to remove the CHROMIUM tag from the subject, UPSTREAM_TASK, BUG and TEST lines if I am not wrong while sending the patch to the upstream. But repo upload hook scripts need them. Hence kept them here.",
+      "parentUuid": "d5cb833f_4a291c36",
+      "revId": "78c5aa709ebe328e7ab2c84bffe725864daea3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1e132646_59dfded2",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -49,6 +67,24 @@
       "writtenOn": "2024-02-14T14:58:38Z",
       "side": 1,
       "message": "I think is more complicated than it needs to be, why not just do something like this:\n\n```\ndiff --git a/sound/core/memalloc.c b/sound/core/memalloc.c\nindex f901504b5afc..91acf63b8e6a 100644\n--- a/sound/core/memalloc.c\n+++ b/sound/core/memalloc.c\n@@ -540,13 +540,18 @@ static void *snd_dma_noncontig_alloc(struct snd_dma_buffer *dmab, size_t size)\n {\n        struct sg_table *sgt;\n        void *p;\n+       int gfp_flags \u003d DEFAULT_GFP;\n \n #ifdef CONFIG_SND_DMA_SGBUF\n        if (cpu_feature_enabled(X86_FEATURE_XENPV))\n                return snd_dma_sg_fallback_alloc(dmab, size);\n+\n+       /* Non-iommu case: prevent allocator from searching forever */\n+       if (!get_dma_ops(dmab-\u003edev.dev))\n+               gfp_flags |\u003d __GFP_NORETRY;\n #endif\n        sgt \u003d dma_alloc_noncontiguous(dmab-\u003edev.dev, size, dmab-\u003edev.dir,\n-                                     DEFAULT_GFP, 0);\n+                                     gfp_flags, 0);\n #ifdef CONFIG_SND_DMA_SGBUF\n        if (!sgt \u0026\u0026 !get_dma_ops(dmab-\u003edev.dev))\n                return snd_dma_sg_fallback_alloc(dmab, size);\n\n```",
+      "revId": "78c5aa709ebe328e7ab2c84bffe725864daea3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229931bf_1fcf368b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2024-02-14T17:21:14Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1e132646_59dfded2",
       "revId": "78c5aa709ebe328e7ab2c84bffe725864daea3b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +102,24 @@
       "writtenOn": "2024-02-13T23:50:08Z",
       "side": 1,
       "message": "Comment suggestion - we will provide detailed explanation in the commit msg:\n```\nNon-iommu case: prevent allocator from searching forever\n```",
+      "revId": "78c5aa709ebe328e7ab2c84bffe725864daea3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ee2227_a8c4fa4e",
+        "filename": "sound/core/memalloc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2024-02-14T17:21:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07f64244_3d010783",
       "revId": "78c5aa709ebe328e7ab2c84bffe725864daea3b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

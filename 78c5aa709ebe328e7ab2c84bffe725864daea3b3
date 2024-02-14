@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3890a0d_e29beb20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-02-14T20:02:30Z",
+      "side": 1,
+      "message": "Unfortunately patman doesn\u0027t seem to strip CHROMIUM or UPSTREAM-TASK - I\u0027ll check if it got fixed upstream.\n\nTo verify if a dry-run patch looks good, examine the patch file that got saved to the directory where you ran the script `0001-CHROMIUM-ALSA-memalloc-Fix-indefinite-hang-in-non-io.patch`\n\nAlso don\u0027t forget to cc us - `Suggested-by`does not appear to CC.\n\nIn addition, posting to LKML using a @google.com address isn\u0027t technically allowed, although some people seem to get away with it. See https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#how-do-i-send-a-patch-upstream\n\n\u003e NOTE: For Googlers, note that DMARC restrictions prevent usage of your @google.com email address. Use http://go/chromium-account to obtain an @chromium.org address.\n\nThe next hurdle you\u0027ll probably run into is `git send-email` credentials. Carefully read the \"how to send a patch upstream\" instructions in the above link.",
+      "parentUuid": "88af53e3_da4f7968",
+      "revId": "78c5aa709ebe328e7ab2c84bffe725864daea3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1e132646_59dfded2",

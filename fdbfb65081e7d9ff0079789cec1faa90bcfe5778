@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea02115_4d7b6968",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2024-02-15T17:05:55Z",
+      "side": 1,
+      "message": "For the record, I landed cbd6e56df3f7af023c4b27e6de10426ff4a9b404\n(crrev/c/5250916) because I wanted to revert\na BACKPORT: FROMLIST: CL and apply it cleanly.\nSee crrev/c/5250914.",
+      "revId": "fdbfb65081e7d9ff0079789cec1faa90bcfe5778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

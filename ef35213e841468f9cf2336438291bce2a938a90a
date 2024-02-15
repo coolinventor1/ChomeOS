@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b613ef6e_b3034f33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 209
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-02-15T03:22:51Z",
+      "side": 1,
+      "message": "rebase ToT onto e2ff00b95c: BACKPORT: ANDROID: power: wakeup_reason: Move back to upstream logging for suspend aborts",
+      "revId": "ef35213e841468f9cf2336438291bce2a938a90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

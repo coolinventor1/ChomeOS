@@ -16,6 +16,24 @@
       "message": "The change should be applied to the file in correct path.",
       "revId": "1c6e22e3b83419b3ab44ddab73795fb157026ceb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f563d93_2d428769",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525872
+      },
+      "writtenOn": "2024-02-15T10:13:58Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5299914\nI\u0027ve re-upload CL with correct path and I will abandon this CL.",
+      "parentUuid": "2cafec36_efa1cd6f",
+      "revId": "1c6e22e3b83419b3ab44ddab73795fb157026ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

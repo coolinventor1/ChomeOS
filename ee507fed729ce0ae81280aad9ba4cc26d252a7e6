@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c3aef4cb_d212b636",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-02-16T21:52:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4b4fe2c_328c29a9",
+      "range": {
+        "startLine": 969,
+        "startChar": 1,
+        "endLine": 969,
+        "endChar": 26
+      },
+      "revId": "ee507fed729ce0ae81280aad9ba4cc26d252a7e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fa21910a_abce1bd2",
         "filename": "drivers/usb/typec/ucsi/ucsi.h",
         "patchSetId": 4

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69dcdcea_e33870b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-02-16T21:00:20Z",
+      "side": 1,
+      "message": "seanbot is pointing out we probably also want this CL (link to v5.10 CL):\n\n[UPSTREAM: wifi: mt76: mt7921: use driver flags rather than mac80211 flags to mcu (4497276)](https://crrev.com/c/4497276)",
+      "revId": "675d703d67d6277acd43ec27f1884aabc3a3bf9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

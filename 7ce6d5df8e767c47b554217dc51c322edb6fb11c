@@ -16,6 +16,24 @@
       "message": "Should we wait for the maintainer to merge this first?",
       "revId": "7ce6d5df8e767c47b554217dc51c322edb6fb11c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a22fc4a_1f7f3034",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-02-17T03:49:24Z",
+      "side": 1,
+      "message": "This can be respun as FROMGIT: https://git.kernel.org/pub/scm/linux/kernel/git/srini/nvmem.git/commit/?h\u003dfor-next\u0026id\u003d2c8df24cc166478910c4e9e870adf44d157330fa",
+      "parentUuid": "27e277e5_1c897da6",
+      "revId": "7ce6d5df8e767c47b554217dc51c322edb6fb11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

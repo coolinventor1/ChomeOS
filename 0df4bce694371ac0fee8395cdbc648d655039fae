@@ -22,6 +22,30 @@
       },
       "revId": "0df4bce694371ac0fee8395cdbc648d655039fae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31bc26db_0120f5d1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-17T09:15:29Z",
+      "side": 1,
+      "message": "The `BACKPORT:` tag comes from fromupstream.py, but Seanbot seems okay with that so maybe I can just drop it...\n\nAnd I didn\u0027t notice the missing blank line as Git rerere resolved it silently, I\u0027ll add them back.",
+      "parentUuid": "930766a0_eda929a8",
+      "range": {
+        "startLine": 602,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 5
+      },
+      "revId": "0df4bce694371ac0fee8395cdbc648d655039fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

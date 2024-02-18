@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63edb330_2c4cd295",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-02-18T04:15:54Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8755794890935795089) is being automatically retried for the following reasons:\n- Some child builders are now retryable:amd64-generic-cq, amd64-generic-kernel-v5_4-buildtest-cq, amd64-generic-ubsan-cq, amd64-generic-vm-optimized-cq, arm-generic-slim-cq,...\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "872f5d2704d1894502de7c355501a2f3e743fd0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

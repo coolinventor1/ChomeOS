@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b7df28_8fd5d3e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-02-18T06:39:27Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8755784994236062721) is being automatically retried for the following reasons:\n- Some child builders are now retryable:asurada-cq, brya-cq, cherry-cq, corsola-cq, dedede-cq,...\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "764ff56482252acb16c5502e106993f42305fb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

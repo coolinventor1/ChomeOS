@@ -51,6 +51,24 @@
       "message": "Hi Douglas,\n\nBased on https://buganizer.corp.google.com/issues/323789869#comment17, can we land this to unblock the Guybrush kernel uprev?",
       "revId": "a06d61df7e1882e81b7e02c7acf7dc0266fe1277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c98cbe_7236e419",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-02-20T17:22:46Z",
+      "side": 1,
+      "message": "\u003e Hi Douglas,\n\u003e \n\u003e Based on b/323789869#comment17, can we land this to unblock the Guybrush kernel uprev?\n\nI guess so, though I\u0027d love to see some sort of commitment from the team for actually addressing this. I asked for some sort of \"warm fuzzy\" that this would actually get addressed and not dropped on the floor. My request was met with silence which was neither warm nor fuzzy. ;-) Even the bug is still titled \"Maintain\" instead of \"Upstream\".",
+      "parentUuid": "b5b9d83a_3ba87dbc",
+      "revId": "a06d61df7e1882e81b7e02c7acf7dc0266fe1277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

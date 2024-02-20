@@ -50,6 +50,24 @@
       "message": "Actually the nvmem_device_find() doesn\u0027t exist in v5.4, let\u0027s skip it as Asurada is upreving to 6.1?",
       "revId": "1b2888edc28bdda1d489d9063f78f29fd7505685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d158380a_9dea30d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-02-20T08:37:50Z",
+      "side": 1,
+      "message": "Fine with me.",
+      "parentUuid": "77f30155_a0154096",
+      "revId": "1b2888edc28bdda1d489d9063f78f29fd7505685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

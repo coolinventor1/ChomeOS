@@ -122,6 +122,24 @@
       "parentUuid": "745ffa2c_aefecb29",
       "revId": "05c185b298e0dd459017a2d59301d4a0c7a7bd18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0cde1fd_4105fa01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2024-02-20T19:45:40Z",
+      "side": 1,
+      "message": "Hi, I\u0027ve applied Mike\u0027s suggestion to remove the dependency on CONFIG_MEMCG, added the #ifdefs and squashed into the original patch.\n\nI will reword the patch a bit (for eg to remove the mention this is unlikely to be accepted upstream) and rename the configs, then I will send it.\n\nRight now I\u0027m creating a bootable image for my local mt8183 jacuzzi board with a vanilla kernel-next branch to verify the patch works before I send it.\n\nI will CC you both on the upstream ML discussion.\n\nDepending on how the upstream discussion goes, I will update this CL.",
+      "parentUuid": "6efab379_9bdf3e79",
+      "revId": "05c185b298e0dd459017a2d59301d4a0c7a7bd18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

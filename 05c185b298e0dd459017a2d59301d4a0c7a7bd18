@@ -33,6 +33,23 @@
       "message": "i don\u0027t think we want to tie this to mem cgroup.  seems more like the code should fail-close rather than fail-open: if we can\u0027t determine the ptracer, then assume it has one.  i.e. put the new logic behind some ifdef check for memcp support, but keep it otherwise.\n\nmaybe when upstream will have tips for how to make this work w/out memcg enabled.",
       "revId": "05c185b298e0dd459017a2d59301d4a0c7a7bd18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da109326_73811441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-02-20T18:52:20Z",
+      "side": 1,
+      "message": "From a debt point of view, it would be better to post a solution to the mailing lists and work there. Then pick FROMLIST or FROMGIT. I\u0027ve suggested this in the bug.",
+      "revId": "05c185b298e0dd459017a2d59301d4a0c7a7bd18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -34,6 +34,23 @@
       "parentUuid": "5c8cc5c7_3b6f7e15",
       "revId": "a06d61df7e1882e81b7e02c7acf7dc0266fe1277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b9d83a_3ba87dbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-02-20T17:08:57Z",
+      "side": 1,
+      "message": "Hi Douglas,\n\nBased on https://buganizer.corp.google.com/issues/323789869#comment17, can we land this to unblock the Guybrush kernel uprev?",
+      "revId": "a06d61df7e1882e81b7e02c7acf7dc0266fe1277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

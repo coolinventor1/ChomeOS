@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f7f7d8_4053e8c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-02-20T10:39:23Z",
+      "side": 1,
+      "message": "V+1, as Ricardo already tested this implementation as a part of his work on b/291728341.",
+      "revId": "6f74cf9e75193b0b766ec69e378395014c8da83a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

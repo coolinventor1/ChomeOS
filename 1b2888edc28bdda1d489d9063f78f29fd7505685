@@ -16,6 +16,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8755605764411726161) is being automatically retried for the following reasons:\n- Some child builders are now retryable:asurada-cq, amd64-generic-kernel-v5_4-buildtest-cq, arm-generic-kernel-v5_4-buildtest-cq, arm64-generic-kernel-v5_4-buildtest-cq, arm64-generic-kernel-v5_4-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "1b2888edc28bdda1d489d9063f78f29fd7505685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02d684e2_7bc86610",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-02-20T08:25:49Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8755605764411726161) is being automatically retried for the following reasons:\n- Some child builders are now retryable:asurada-cq, amd64-generic-kernel-v5_4-buildtest-cq, arm-generic-kernel-v5_4-buildtest-cq, arm64-generic-kernel-v5_4-buildtest-cq, arm64-generic-kernel-v5_4-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "1b2888edc28bdda1d489d9063f78f29fd7505685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

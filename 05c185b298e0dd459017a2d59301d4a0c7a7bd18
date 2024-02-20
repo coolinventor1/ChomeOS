@@ -140,6 +140,24 @@
       "parentUuid": "6efab379_9bdf3e79",
       "revId": "05c185b298e0dd459017a2d59301d4a0c7a7bd18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f1142e_d2bc79b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2024-02-20T19:47:07Z",
+      "side": 1,
+      "message": "https://crrev.com/c/753406 is the original CL.  at that time, i assumed it was something that\u0027d be NAK-ed which is why i didn\u0027t bother trying.  based on Adrian\u0027s research, it seems the rest of the world might have caught up, so it might be upstreamable.\n\ni\u0027m fine with sending something to upstream sooner rather than later, but i wouldn\u0027t wait around on the CrOS side to hear back.\n\nmy point wrt kconfig is that it isn\u0027t simply `git send-email -1` this one CL from our tree.  it\u0027d require an upstream kernel tree with a one-off commit to get started, and there isn\u0027t much value in generalizing the code in the CrOS tree if upstream kicks it back.  if anything, it\u0027d be negative effort because we\u0027d have to revert the generalization if it stays CHROMIUM.",
+      "parentUuid": "6efab379_9bdf3e79",
+      "revId": "05c185b298e0dd459017a2d59301d4a0c7a7bd18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

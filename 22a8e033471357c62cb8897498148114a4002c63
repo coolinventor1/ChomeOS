@@ -22,6 +22,30 @@
       },
       "revId": "22a8e033471357c62cb8897498148114a4002c63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbdba98e_a4eb009b",
+        "filename": "drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3375,
+      "author": {
+        "id": 1483273
+      },
+      "writtenOn": "2024-02-20T06:16:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1df7494a_d332d667",
+      "range": {
+        "startLine": 3368,
+        "startChar": 0,
+        "endLine": 3375,
+        "endChar": 11
+      },
+      "revId": "22a8e033471357c62cb8897498148114a4002c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

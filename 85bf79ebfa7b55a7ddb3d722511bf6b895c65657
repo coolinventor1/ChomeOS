@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27cc4a5b_33f9c030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-02-20T09:09:49Z",
+      "side": 1,
+      "message": "We can get the 6.1 fix patch in first as the revert has not landed.",
+      "revId": "85bf79ebfa7b55a7ddb3d722511bf6b895c65657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "I\u0027ve targeted the 5.10 kernel for now but I\u0027ll post CLs for the other branches once this gets approval. Thanks!",
       "revId": "05c185b298e0dd459017a2d59301d4a0c7a7bd18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38272484_e39d1041",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2024-02-20T06:43:38Z",
+      "side": 1,
+      "message": "i don\u0027t think we want to tie this to mem cgroup.  seems more like the code should fail-close rather than fail-open: if we can\u0027t determine the ptracer, then assume it has one.  i.e. put the new logic behind some ifdef check for memcp support, but keep it otherwise.\n\nmaybe when upstream will have tips for how to make this work w/out memcg enabled.",
+      "revId": "05c185b298e0dd459017a2d59301d4a0c7a7bd18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

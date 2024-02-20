@@ -68,6 +68,24 @@
       "parentUuid": "da109326_73811441",
       "revId": "05c185b298e0dd459017a2d59301d4a0c7a7bd18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d4aff1c_bca533bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-02-20T19:26:58Z",
+      "side": 1,
+      "message": "\u003e i think we all agree we want to upstream this logic, but i think we want a quick patch to unblock gdb upgrades\n\nSure, if we need to we can. ...but there really shouldn\u0027t be anything slow about posting a patch to the mailing lists and picking it FROMLIST unless we somehow think that what we have is totally unsuitable for UPSTREAM. The only reason why we\u0027d land a CHROMIUM patch instead of a FROMLIST patch is if we thought upstream would hard-NAK our patch and we needed a band-aid while we worked out something that would work for everyone.",
+      "parentUuid": "b658590c_d2443935",
+      "revId": "05c185b298e0dd459017a2d59301d4a0c7a7bd18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

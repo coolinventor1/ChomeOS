@@ -50,6 +50,24 @@
       "message": "From a debt point of view, it would be better to post a solution to the mailing lists and work there. Then pick FROMLIST or FROMGIT. I\u0027ve suggested this in the bug.",
       "revId": "05c185b298e0dd459017a2d59301d4a0c7a7bd18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b658590c_d2443935",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2024-02-20T19:23:29Z",
+      "side": 1,
+      "message": "i think we all agree we want to upstream this logic, but i think we want a quick patch to unblock gdb upgrades",
+      "parentUuid": "da109326_73811441",
+      "revId": "05c185b298e0dd459017a2d59301d4a0c7a7bd18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -86,6 +86,24 @@
       "parentUuid": "b658590c_d2443935",
       "revId": "05c185b298e0dd459017a2d59301d4a0c7a7bd18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "745ffa2c_aefecb29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2024-02-20T19:30:27Z",
+      "side": 1,
+      "message": "the upstream part wouldn\u0027t be just this patch.  it would involve adding a new kconfig knob to control /proc/self/mem read-only and we\u0027d have to rename SECURITY_CHROMIUMOS_READONLY_PROC_SELF_MEM in the process.\n\nif read-only /proc/self/mem were already upstream, then relaxing the check based on ptracer would be a more straightforward discussion.  but that isn\u0027t upstream at all.",
+      "parentUuid": "8d4aff1c_bca533bd",
+      "revId": "05c185b298e0dd459017a2d59301d4a0c7a7bd18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

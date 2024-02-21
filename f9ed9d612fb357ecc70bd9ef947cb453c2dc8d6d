@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce480cf_79b02dee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 211
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-21T08:21:54Z",
+      "side": 1,
+      "message": "For wifi suspend/resume issue:\n- Update CL:4486582\n- Add CL:5313160, CL:5313161",
+      "revId": "f9ed9d612fb357ecc70bd9ef947cb453c2dc8d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

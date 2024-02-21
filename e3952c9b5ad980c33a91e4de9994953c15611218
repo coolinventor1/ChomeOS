@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec806308_00475bb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310243
+      },
+      "writtenOn": "2024-02-21T18:30:08Z",
+      "side": 1,
+      "message": "Cherry-pick not needed, we don\u0027t use kernel 5.15 for CfMs.",
+      "revId": "e3952c9b5ad980c33a91e4de9994953c15611218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

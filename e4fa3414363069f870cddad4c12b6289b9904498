@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080a05e5_4886a3a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-02-21T21:59:16Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8755459219863895633) is being automatically retried for the following reasons:\n- Some child builders are now retryable:jacuzzi-cq, octopus-kernelnext-slim-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "e4fa3414363069f870cddad4c12b6289b9904498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

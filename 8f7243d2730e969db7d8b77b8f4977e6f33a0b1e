@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a7898b_86a07f80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2024-02-21T20:48:31Z",
+      "side": 1,
+      "message": "Acknowledged - For reference this is the upstream solution being tested: https://lore.kernel.org/lkml/20240221114357.13655-2-vbabka@suse.cz/",
+      "parentUuid": "cc81189e_a3184cd8",
+      "revId": "8f7243d2730e969db7d8b77b8f4977e6f33a0b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bdc7dbc_8cd8f90b",

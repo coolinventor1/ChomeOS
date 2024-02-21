@@ -2602,7 +2602,7 @@ static int hi1339_power_on(struct device *dev)
 		return ret;
 	}
 
-	gpiod_set_value_cansleep(hi1339->reset_gpio, 1);
+	gpiod_set_value_cansleep(hi1339->reset_gpio, 0);
 	usleep_range(HI1339_MIN_SLEEP_US, HI1339_MAX_SLEEP_US);
 
 	return 0;
@@ -2615,9 +2615,8 @@ static int hi1339_power_off(struct device *dev)
 	struct hi1339 *hi1339 = to_hi1339(sd);
 
 	clk_disable_unprepare(hi1339->xclk);
-
+	gpiod_set_value_cansleep(hi1339->reset_gpio, 1);
 	regulator_bulk_disable(HI1339_NUM_SUPPLIES, hi1339->supplies);
-	usleep_range(HI1339_MIN_SLEEP_US, HI1339_MAX_SLEEP_US);
 
 	return 0;
 }

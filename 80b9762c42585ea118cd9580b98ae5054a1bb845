@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d816492_c51d2e7c",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-02-22T14:26:53Z",
+      "side": 1,
+      "message": "`dma_alloc_coherent()` always returns zeroed memory. The memset is not needed.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "80b9762c42585ea118cd9580b98ae5054a1bb845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "305920c5_404b7a2f",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-02-22T14:26:53Z",
+      "side": 1,
+      "message": "`dma_alloc_coherent()` always returns zeroed memory. The memset is not needed.",
+      "range": {
+        "startLine": 389,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 52
+      },
+      "revId": "80b9762c42585ea118cd9580b98ae5054a1bb845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e381d9e8_a61348eb",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-02-22T14:26:53Z",
+      "side": 1,
+      "message": "`dma_alloc_coherent()` always returns zeroed memory. The memset is not needed.",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 41
+      },
+      "revId": "80b9762c42585ea118cd9580b98ae5054a1bb845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

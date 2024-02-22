@@ -39,7 +39,12 @@
  */
 #define DPU_DEBUG_DRIVER(fmt, ...) DRM_DEBUG_DRIVER(fmt, ##__VA_ARGS__)
 
+<<<<<<< HEAD   (06877a CHROMIUM: drm/mediatek: Disable broken gamma ramp)
 #define DPU_ERROR(fmt, ...) DRM_ERROR(fmt, ##__VA_ARGS__)
+=======
+#define DPU_ERROR(fmt, ...) pr_err("[dpu error]" fmt, ##__VA_ARGS__)
+#define DPU_ERROR_RATELIMITED(fmt, ...) pr_err_ratelimited("[dpu error]" fmt, ##__VA_ARGS__)
+>>>>>>> BRANCH (5e1f15 Linux 5.4.269-rc1)
 
 /**
  * ktime_compare_safe - compare two ktime structures

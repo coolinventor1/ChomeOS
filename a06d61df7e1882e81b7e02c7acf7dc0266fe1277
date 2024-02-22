@@ -69,6 +69,24 @@
       "parentUuid": "b5b9d83a_3ba87dbc",
       "revId": "a06d61df7e1882e81b7e02c7acf7dc0266fe1277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9614b0e1_e5832a87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2024-02-22T05:16:35Z",
+      "side": 1,
+      "message": "Updated the bug, sorry for the trouble/confusion.",
+      "parentUuid": "29c98cbe_7236e419",
+      "revId": "a06d61df7e1882e81b7e02c7acf7dc0266fe1277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

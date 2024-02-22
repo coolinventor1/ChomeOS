@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ec8ce5_205ade21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 212
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-22T10:13:53Z",
+      "side": 1,
+      "message": "Refresh and move some MTEE related FROMLIST into MTEE ToT",
+      "revId": "0a3c78acbe361d28f82e5b8be38ed9f9d6a93532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -201,7 +201,10 @@ static inline struct vmw_bo *vmw_user_bo_ref(struct vmw_bo *vbo)
 	return vbo;
 }
 
+<<<<<<< HEAD   (9e0bc3 UPSTREAM: PM: sleep: Restore asynchronous device resume opti)
 
+=======
+>>>>>>> BRANCH (a5af6a UPSTREAM: fbdev/acornfb: Fix name of fb_ops initializer macr)
 static inline void vmw_user_bo_unref(struct vmw_bo **buf)
 {
 	struct vmw_bo *tmp_buf = *buf;

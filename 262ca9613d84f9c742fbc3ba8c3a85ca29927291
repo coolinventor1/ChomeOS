@@ -81,6 +81,24 @@
       "parentUuid": "01487933_ebbd656f",
       "revId": "262ca9613d84f9c742fbc3ba8c3a85ca29927291",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073ce475_540abcde",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-02-23T08:05:57Z",
+      "side": 1,
+      "message": "CONFIG_DRM_MEDIATEK_DP should be placed before CONFIG_DRM_MEDIATEK_HDMI for the lexicographical order.\n\nI found this by running `./chromeos/scripts/kernelconfig olddefconfig` with this patch and I think it\u0027s easier to always run the script after each config update.",
+      "parentUuid": "b9bbfee4_0bb30b86",
+      "revId": "262ca9613d84f9c742fbc3ba8c3a85ca29927291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

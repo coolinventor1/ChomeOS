@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58284ade_7bf048ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-02-23T03:34:29Z",
+      "side": 1,
+      "message": "We don\u0027t include these email fields in the UPSTREAM patches. How did you create this patch? You can use fromupstream.py (see go/fromupstream.py for documentation) to prepare the patch for you.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "d27b0e3e4efb03409d4a04555a47271fdc636783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

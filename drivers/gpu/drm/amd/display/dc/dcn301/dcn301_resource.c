@@ -1014,7 +1014,11 @@ static struct stream_encoder *dcn301_stream_encoder_create(enum engine_id eng_id
 	vpg = dcn301_vpg_create(ctx, vpg_inst);
 	afmt = dcn301_afmt_create(ctx, afmt_inst);
 
+<<<<<<< HEAD   (51373b UPSTREAM: platform/x86: intel-vbtn: Stop calling "VBDL" from)
 	if (!enc1 || !vpg || !afmt) {
+=======
+	if (!enc1 || !vpg || !afmt || eng_id >= ARRAY_SIZE(stream_enc_regs)) {
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 		kfree(enc1);
 		kfree(vpg);
 		kfree(afmt);

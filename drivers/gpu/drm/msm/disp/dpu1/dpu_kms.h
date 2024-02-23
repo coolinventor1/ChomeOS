@@ -38,7 +38,12 @@
  */
 #define DPU_DEBUG_DRIVER(fmt, ...) DRM_DEBUG_DRIVER(fmt, ##__VA_ARGS__)
 
+<<<<<<< HEAD   (51373b UPSTREAM: platform/x86: intel-vbtn: Stop calling "VBDL" from)
 #define DPU_ERROR(fmt, ...) DRM_ERROR(fmt, ##__VA_ARGS__)
+=======
+#define DPU_ERROR(fmt, ...) pr_err("[dpu error]" fmt, ##__VA_ARGS__)
+#define DPU_ERROR_RATELIMITED(fmt, ...) pr_err_ratelimited("[dpu error]" fmt, ##__VA_ARGS__)
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 
 /**
  * ktime_compare_safe - compare two ktime structures

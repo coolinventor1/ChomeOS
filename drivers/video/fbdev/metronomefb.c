@@ -473,10 +473,18 @@ static void metronomefb_dpy_deferred_io(struct fb_info *info, struct list_head *
 
 	/* walk the written page list and swizzle the data */
 	list_for_each_entry(pageref, pagereflist, list) {
+<<<<<<< HEAD   (51373b UPSTREAM: platform/x86: intel-vbtn: Stop calling "VBDL" from)
 		unsigned long pgoffset = pageref->offset >> PAGE_SHIFT;
 		cksum = metronomefb_dpy_update_page(par, pageref->offset);
 		par->metromem_img_csum -= par->csum_table[pgoffset];
 		par->csum_table[pgoffset] = cksum;
+=======
+		struct page *cur = pageref->page;
+		cksum = metronomefb_dpy_update_page(par,
+					(cur->index << PAGE_SHIFT));
+		par->metromem_img_csum -= par->csum_table[cur->index];
+		par->csum_table[cur->index] = cksum;
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 		par->metromem_img_csum += cksum;
 	}
 

@@ -1863,9 +1863,17 @@
 
 			cpu = <&CPU4>;
 
+<<<<<<< HEAD   (51373b UPSTREAM: platform/x86: intel-vbtn: Stop calling "VBDL" from)
 			port {
 				etm4_out: endpoint {
 					remote-endpoint = <&apss_funnel_in4>;
+=======
+			out-ports {
+				port{
+					etm4_out: endpoint {
+						remote-endpoint = <&apss_funnel_in4>;
+					};
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 				};
 			};
 		};
@@ -1880,9 +1888,17 @@
 
 			cpu = <&CPU5>;
 
+<<<<<<< HEAD   (51373b UPSTREAM: platform/x86: intel-vbtn: Stop calling "VBDL" from)
 			port {
 				etm5_out: endpoint {
 					remote-endpoint = <&apss_funnel_in5>;
+=======
+			out-ports {
+				port{
+					etm5_out: endpoint {
+						remote-endpoint = <&apss_funnel_in5>;
+					};
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 				};
 			};
 		};
@@ -1897,9 +1913,17 @@
 
 			cpu = <&CPU6>;
 
+<<<<<<< HEAD   (51373b UPSTREAM: platform/x86: intel-vbtn: Stop calling "VBDL" from)
 			port {
 				etm6_out: endpoint {
 					remote-endpoint = <&apss_funnel_in6>;
+=======
+			out-ports {
+				port{
+					etm6_out: endpoint {
+						remote-endpoint = <&apss_funnel_in6>;
+					};
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 				};
 			};
 		};
@@ -1914,9 +1938,17 @@
 
 			cpu = <&CPU7>;
 
+<<<<<<< HEAD   (51373b UPSTREAM: platform/x86: intel-vbtn: Stop calling "VBDL" from)
 			port {
 				etm7_out: endpoint {
 					remote-endpoint = <&apss_funnel_in7>;
+=======
+			out-ports {
+				port{
+					etm7_out: endpoint {
+						remote-endpoint = <&apss_funnel_in7>;
+					};
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 				};
 			};
 		};

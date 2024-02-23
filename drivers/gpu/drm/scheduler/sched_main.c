@@ -841,10 +841,14 @@ drm_sched_get_cleanup_job(struct drm_gpu_scheduler *sched)
 
 		if (next) {
 			next->s_fence->scheduled.timestamp =
+<<<<<<< HEAD   (51373b UPSTREAM: platform/x86: intel-vbtn: Stop calling "VBDL" from)
 				job->s_fence->finished.timestamp;
 			/* start TO timer for next job */
 			drm_sched_start_timeout(sched);
 		}
+=======
+				dma_fence_timestamp(&job->s_fence->finished);
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 	} else {
 		job = NULL;
 	}

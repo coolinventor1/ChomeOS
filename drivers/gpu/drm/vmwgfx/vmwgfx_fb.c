@@ -328,7 +328,12 @@ static void vmw_deferred_io(struct fb_info *info, struct list_head *pagereflist)
 	min = ULONG_MAX;
 	max = 0;
 	list_for_each_entry(pageref, pagereflist, list) {
+<<<<<<< HEAD   (51373b UPSTREAM: platform/x86: intel-vbtn: Stop calling "VBDL" from)
 		start = pageref->offset;
+=======
+		struct page *page = pageref->page;
+		start = page->index << PAGE_SHIFT;
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 		end = start + PAGE_SIZE - 1;
 		min = min(min, start);
 		max = max(max, end);

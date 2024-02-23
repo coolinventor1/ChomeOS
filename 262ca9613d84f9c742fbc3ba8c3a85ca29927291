@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4ac853_43f5b9ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-02-23T03:39:08Z",
+      "side": 1,
+      "message": "MT8195.",
+      "range": {
+        "startLine": 9,
+        "startChar": 21,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "262ca9613d84f9c742fbc3ba8c3a85ca29927291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01487933_ebbd656f",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-02-23T03:39:08Z",
+      "side": 1,
+      "message": "Did you run `./chromeos/scripts/kernelconfig olddefconfig`? It seems the DP configs are not needed because they are selected by CONFIG_DRM_MEDIATEK_DP.",
+      "revId": "262ca9613d84f9c742fbc3ba8c3a85ca29927291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

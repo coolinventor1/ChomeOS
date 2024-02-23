@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e857787a_51cce1e2",
+        "filename": "chromeos/config/chromeos/x86_64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2024-02-23T17:29:16Z",
+      "side": 1,
+      "message": "Can we restrict this to \"intel-pineview\" for now? We don\u0027t have any AMD board which is using this, so let us not enable it on those platforms till the firmware and hardware is ready for it.",
+      "revId": "2a76be55d8f2c24bfee1069b8654ea07630e1ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

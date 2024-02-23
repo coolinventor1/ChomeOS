@@ -2880,14 +2880,14 @@ int hci_recv_frame(struct hci_dev *hdev, struct sk_buff *skb)
 	case HCI_EVENT_PKT:
 		break;
 	case HCI_ACLDATA_PKT:
-		/* Detect if ISO packet has been sent as ACL */
-		if (hci_conn_num(hdev, ISO_LINK)) {
+		{
+			/* Detect if ISO packet has been sent as ACL */
 			__u16 handle = __le16_to_cpu(hci_acl_hdr(skb)->handle);
-			__u8 type;
-
-			type = hci_conn_lookup_type(hdev, hci_handle(handle));
-			if (type == ISO_LINK)
+			bt_dev_err(hdev, "jrwu hci_recv_frame ACL handle=%u", handle);
+			// This is a horrible hack just to make it work temporarily
+			if (handle != 10240) {
 				hci_skb_pkt_type(skb) = HCI_ISODATA_PKT;
+			}
 		}
 		break;
 	case HCI_SCODATA_PKT:

@@ -92,7 +92,7 @@
 
 		clocks = <&topckgen CLK_TOP_CAMTG>;
 
-		reset-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 19 GPIO_ACTIVE_LOW>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam0>;
@@ -133,7 +133,7 @@
 
 		clocks = <&topckgen CLK_TOP_CAMTG>;
 
-		reset-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 19 GPIO_ACTIVE_LOW>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam0>;
@@ -177,7 +177,7 @@
 
 		clocks = <&topckgen CLK_TOP_CAMTG2>;
 
-		reset-gpios = <&pio 21 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 21 GPIO_ACTIVE_LOW>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam1>;
@@ -204,7 +204,7 @@
 
 		clocks = <&topckgen CLK_TOP_CAMTG2>;
 
-		reset-gpios = <&pio 21 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 21 GPIO_ACTIVE_LOW>;
 
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam1>;

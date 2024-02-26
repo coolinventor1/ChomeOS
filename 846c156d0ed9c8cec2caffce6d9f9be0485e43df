@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db48bea_018d86b2",
+        "filename": "drivers/crypto/ccp/platform-access.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-02-26T18:28:08Z",
+      "side": 1,
+      "message": "I assume this means that the PSP writes into req-\u003eheader.status. Doesn\u0027t that status have to be checked ? What happens if req-\u003eheader.status, as written by the PSP, is !\u003d 0 ? Is it guaranteed that FIELD_GET(PSP_CMDRESP_STS, cmd_reg) is also !\u003d 0 in that case, even though the command was not processed ?\nThe code might be easier to understand if it was something like\n    if (!req-\u003eheader.status \u0026\u0026 FIELD_GET(...))\n        req-\u003eheader.status \u003d FIELD_GET(PSP_CMDRESP_STS, cmd_reg);\nbut that isn\u0027t the case. The code above does _not_ report req-\u003eheader.status !\u003d 0 amd FIELD_GET(PSP_CMDRESP_STS, cmd_reg) \u003d\u003d 0. I think that should be explained as well, for example with\n    \"If the command was not processed, the PSP will return an error code\n     in FIELD_GET(PSP_CMDRESP_STS, cmd_reg). It is therefore not necessary to \n     check req-\u003eheader.status in addition to checking FIELD_GET(PSP_CMDRESP_STS, \n     cmd_reg).\"\nfor those looking at the code later.\nAnother question is the number space of returned error codes. Do errors reported as status from unprocessed commands match the error codes returned in FIELD_GET(PSP_CMDRESP_STS, cmd_reg) ? This is a bit confusing since the calling code expects different error codes for similar problems (PSP_I2C_REQ_STS_INV_PARAM\u003d\u003d3 vs. DBC_ERROR_BAD_PARAMETERS\u003d\u003d6, or PSP_I2C_REQ_STS_BUS_BUSY\u003d\u003d1 vs. DBC_ERROR_BUSY\u003d\u003d0x0d, while at the same time DBC_ERROR_ACCESS_DENIED\u003d\u003d1 matches PSP_I2C_REQ_STS_BUS_BUSY).",
+      "revId": "846c156d0ed9c8cec2caffce6d9f9be0485e43df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

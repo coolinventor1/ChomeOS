@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ba0ca2c_33e56c8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:15:39Z",
+      "side": 1,
+      "message": "Done.\nFor the voltage, although the buck can be adjusted in the recommand voltage range, we only sign the voltage in some point of them. The highest signed voltage is 0.775, so here we set apu default voltage to 0.775.",
+      "parentUuid": "51abc219_e93fda8c",
+      "revId": "9139baaf7a138b8fb5f668354bd9a0a554c7b2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c64fad29_a05deaa6",
@@ -49,6 +67,30 @@
       "writtenOn": "2024-01-09T08:42:23Z",
       "side": 1,
       "message": "Move this into `apu_power_rx_probe()`, and make `tz_name` a field of `struct apu_power_rpmsg` instead.\n\nDepending on whether you want the rpmsg to return \"invalid temperature\" or wait until the thermal zone is valid, you could move `thermal_zone_get_zone_by_name()` into `apu_power_rx_probe()`, and store the thermal zone pointer instead of the name.\n\nWith all these changes, `apu_power_ipi_init()` and `apu_power_ipi_exit()` can be switched out for `module_rpmsg_driver(pwr_rx_rpmsg_drv)`.",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 13
+      },
+      "revId": "9139baaf7a138b8fb5f668354bd9a0a554c7b2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7081b78b_2e2be79e",
+        "filename": "drivers/soc/mediatek/apusys/apu-pwr-ipi.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:15:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c64fad29_a05deaa6",
       "range": {
         "startLine": 188,
         "startChar": 0,

@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7bc1cb_77bad46b",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dabd07d_f74d8652",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 70
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8feb5226_f1e8a913",
@@ -229,6 +253,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1d8969b_66089bd4",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8ecbe4_f4ab0152",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "271024fc_975d79b7",
@@ -242,6 +284,30 @@
       "writtenOn": "2024-01-10T09:44:46Z",
       "side": 1,
       "message": "Once the remaining data is dropped from this entry as the comment below suggests, this entry should just output the value directly.",
+      "range": {
+        "startLine": 638,
+        "startChar": 1,
+        "endLine": 640,
+        "endChar": 28
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ed7869_faf07e1e",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "271024fc_975d79b7",
       "range": {
         "startLine": 638,
         "startChar": 1,
@@ -967,6 +1033,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6743c2_4e471646",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d66cd124_8a54e982",
+      "range": {
+        "startLine": 1194,
+        "startChar": 0,
+        "endLine": 1195,
+        "endChar": 38
+      },
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22208770_80ce66ee",
@@ -1425,6 +1515,24 @@
       "writtenOn": "2024-01-10T09:44:46Z",
       "side": 1,
       "message": "Please move all implementation details to the .c file.",
+      "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8313c12b_db9b2825",
+        "filename": "include/linux/soc/mediatek/mtk_apu_hw_logger.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c599089_17e9d40c",
       "revId": "c94bf0121a2aa307a4bf6036b9bf102c2341b20e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

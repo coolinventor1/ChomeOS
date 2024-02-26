@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc5a02e_744b9a96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 215
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-26T08:37:21Z",
+      "side": 1,
+      "message": "Add CL:5320635 to fix an issue where the display can\u0027t be lit up after applying CL:5317134",
+      "revId": "01bbb4aa42b0b5f17411c16955c5c77c47115bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

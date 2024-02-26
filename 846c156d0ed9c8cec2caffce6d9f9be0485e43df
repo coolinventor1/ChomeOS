@@ -34,6 +34,24 @@
       "parentUuid": "3db48bea_018d86b2",
       "revId": "846c156d0ed9c8cec2caffce6d9f9be0485e43df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e583ae_bce812f1",
+        "filename": "drivers/crypto/ccp/platform-access.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-02-26T18:58:47Z",
+      "side": 1,
+      "message": "Ah yes, you are right. Not enough coffee I guess. The code overwrites req-\u003eheader.status unconditionally if FIELD_GET(PSP_CMDRESP_STS, cmd_reg) !\u003d 0 (meaning FIELD_GET has preference) which I guess is ok. Sorry for the noise.",
+      "parentUuid": "f95e3f0d_be778d5d",
+      "revId": "846c156d0ed9c8cec2caffce6d9f9be0485e43df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

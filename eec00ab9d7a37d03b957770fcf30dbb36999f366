@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc3a89db_06110f1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 216
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-26T09:04:07Z",
+      "side": 1,
+      "message": "Replace CL:5320635 with CL:5320854",
+      "revId": "eec00ab9d7a37d03b957770fcf30dbb36999f366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

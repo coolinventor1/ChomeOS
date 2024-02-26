@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c7d17aa_def2c143",
+        "filename": "drivers/remoteproc/Kconfig",
+        "patchSetId": 36
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "934dcbfb_0103bc72",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c69107ba_e979ef38",
@@ -1437,6 +1455,30 @@
       "side": 1,
       "message": "A cast will still be needed, but would be a proper typed one. Maybe try:\n\n\n```suggestion\n\thdr \u003d (const struct ptimg_hdr_t *)(apu-\u003efw-\u003edata + 0x200)\n```",
       "parentUuid": "32b6dd82_38ab7aff",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 39
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc55d4e9_31418bf1",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7eefb45_ec748e27",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -2999,6 +3041,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e5906e_38e3df80",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e958f210_bc561501",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc336896_647d5f94",
@@ -3808,6 +3868,24 @@
       "writtenOn": "2024-01-16T12:02:43Z",
       "side": 1,
       "message": "Instead of `__packed`, please consider aligning and reordering the data structure so that there will be no holes. That way you can guarantee the size and layout won\u0027t change. You can even write static asserts to check the size.",
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86cf470_d22536e1",
+        "filename": "include/linux/remoteproc/mediatek_apusys/mtk_apu_config.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "226287ae_3018313f",
       "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

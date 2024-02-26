@@ -34,6 +34,24 @@
       "parentUuid": "53ca85f7_ab70af4a",
       "revId": "fa792bda763e13bf83de095025d543855396c17c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba993ed2_5f1b55ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-02-26T02:16:21Z",
+      "side": 1,
+      "message": "Done, there\u0027s no holes after removing the packed properties.",
+      "parentUuid": "dd259971_cfb87fad",
+      "revId": "fa792bda763e13bf83de095025d543855396c17c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

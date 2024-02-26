@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3577712_42ecaa6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-02-26T18:29:30Z",
+      "side": 1,
+      "message": "I seem to be missing something. Why did you abandon this CL instead of updating it with the fromgit patch ?",
+      "revId": "dbce1cf69057c2cbb42d7653698bb61820df504a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6489e5a6_59a0b246",

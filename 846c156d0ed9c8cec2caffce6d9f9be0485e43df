@@ -16,6 +16,24 @@
       "message": "I assume this means that the PSP writes into req-\u003eheader.status. Doesn\u0027t that status have to be checked ? What happens if req-\u003eheader.status, as written by the PSP, is !\u003d 0 ? Is it guaranteed that FIELD_GET(PSP_CMDRESP_STS, cmd_reg) is also !\u003d 0 in that case, even though the command was not processed ?\nThe code might be easier to understand if it was something like\n    if (!req-\u003eheader.status \u0026\u0026 FIELD_GET(...))\n        req-\u003eheader.status \u003d FIELD_GET(PSP_CMDRESP_STS, cmd_reg);\nbut that isn\u0027t the case. The code above does _not_ report req-\u003eheader.status !\u003d 0 amd FIELD_GET(PSP_CMDRESP_STS, cmd_reg) \u003d\u003d 0. I think that should be explained as well, for example with\n    \"If the command was not processed, the PSP will return an error code\n     in FIELD_GET(PSP_CMDRESP_STS, cmd_reg). It is therefore not necessary to \n     check req-\u003eheader.status in addition to checking FIELD_GET(PSP_CMDRESP_STS, \n     cmd_reg).\"\nfor those looking at the code later.\nAnother question is the number space of returned error codes. Do errors reported as status from unprocessed commands match the error codes returned in FIELD_GET(PSP_CMDRESP_STS, cmd_reg) ? This is a bit confusing since the calling code expects different error codes for similar problems (PSP_I2C_REQ_STS_INV_PARAM\u003d\u003d3 vs. DBC_ERROR_BAD_PARAMETERS\u003d\u003d6, or PSP_I2C_REQ_STS_BUS_BUSY\u003d\u003d1 vs. DBC_ERROR_BUSY\u003d\u003d0x0d, while at the same time DBC_ERROR_ACCESS_DENIED\u003d\u003d1 matches PSP_I2C_REQ_STS_BUS_BUSY).",
       "revId": "846c156d0ed9c8cec2caffce6d9f9be0485e43df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95e3f0d_be778d5d",
+        "filename": "drivers/crypto/ccp/platform-access.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-02-26T18:45:38Z",
+      "side": 1,
+      "message": "\u003e I assume this means that the PSP writes into req-\u003eheader.status. Doesn\u0027t that status have to be checked ?\n\nIt is; see line 131.\n\n\u003e What happens if req-\u003eheader.status, as written by the PSP, is !\u003d 0 ?\n\n`-EIO` is returned to the caller to indicate the command failed. See line 131-134.\n\n\u003e Is it guaranteed that FIELD_GET(PSP_CMDRESP_STS, cmd_reg) is also !\u003d 0 in that case, even though the command was not processed ?\n\nNo, which is why both fields are checked.\n\nThis also the source of the bug being fixed by this CL. Previously, the non-zero value in `req-\u003eheader.status` was always being overwritten by the (possibly zero) value in `PSP_CMDRESP_STS`, so the caller could be told everything was processed correctly even if `req-\u003eheader.status` previously indicated an error (it was non-zero). Now, we only overwrite the value in `req-\u003eheader.status` if it\u0027s non-zero, forcing it to \"bad\" if `PSP_CMDRESP_STS` contains an error value, (preserving the \"bad\" state of `req-\u003eheader.status` if it is already non-zero).\n\n\u003e The code above does not report req-\u003eheader.status !\u003d 0 amd FIELD_GET(PSP_CMDRESP_STS, cmd_reg) \u003d\u003d 0. \n\nYes it does; see line 131-134.",
+      "parentUuid": "3db48bea_018d86b2",
+      "revId": "846c156d0ed9c8cec2caffce6d9f9be0485e43df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

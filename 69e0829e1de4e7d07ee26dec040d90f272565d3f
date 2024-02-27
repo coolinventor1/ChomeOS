@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd02f7b5_189ce5ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 217
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-27T09:53:59Z",
+      "side": 1,
+      "message": "- reorder DT patches\n- Refresh FROMLIST CL:5034627,CL:5034628,CL:5034629,CL:5326063\n- Drop CL:4893953",
+      "revId": "69e0829e1de4e7d07ee26dec040d90f272565d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

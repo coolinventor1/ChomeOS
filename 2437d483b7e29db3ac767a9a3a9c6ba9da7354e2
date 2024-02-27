@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e5e5aa_aa9e4dba",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-sys.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-02-27T07:56:51Z",
+      "side": 1,
+      "message": "Why do we remove this line? I think it breaks the camera with the latest SCP image.",
+      "range": {
+        "startLine": 1699,
+        "startChar": 1,
+        "endLine": 1699,
+        "endChar": 54
+      },
+      "revId": "2437d483b7e29db3ac767a9a3a9c6ba9da7354e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

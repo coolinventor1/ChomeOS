@@ -118,14 +118,6 @@ static int mtk_apu_start(struct rproc *rproc)
 	return __mtk_apu_run(rproc);
 }
 
-static int mtk_apu_attach(struct rproc *rproc)
-{
-	struct mtk_apu *apu = (struct mtk_apu *)rproc->priv;
-
-	dev_info(apu->dev, "%s: try to boot uP\n", __func__);
-	return __mtk_apu_run(rproc);
-}
-
 static int mtk_apu_stop(struct rproc *rproc)
 {
 	struct mtk_apu *apu = (struct mtk_apu *)rproc->priv;
@@ -143,7 +135,6 @@ static int mtk_apu_stop(struct rproc *rproc)
 static const struct rproc_ops mtk_apu_ops = {
 	.start		= mtk_apu_start,
 	.stop		= mtk_apu_stop,
-	.attach		= mtk_apu_attach,
 	.da_to_va	= mtk_apu_da_to_va,
 };
 
@@ -298,6 +289,7 @@ static int mtk_apu_probe(struct platform_device *pdev)
 	struct device_node *hw_logger_np;
 	struct platform_device *hw_logger_pdev;
 	struct rproc *rproc;
+	struct rproc_subdev *subdev;
 	struct mtk_apu *apu;
 	const struct mtk_apu_platdata *data;
 	const struct mtk_apu_hw_ops *hw_ops;
@@ -391,11 +383,9 @@ static int mtk_apu_probe(struct platform_device *pdev)
 	if (ret)
 		goto remove_mtk_apu_dram_boot;
 
-	if (data->flags.auto_boot) {
-		ret = mtk_apu_deepidle_init(apu);
-		if (ret < 0)
-			goto remove_mtk_apu_ipi;
-	}
+	ret = mtk_apu_deepidle_init(apu);
+	if (ret)
+		goto remove_mtk_apu_ipi;
 
 	ret = mtk_apu_debug_init(apu);
 	if (ret)
@@ -409,18 +399,27 @@ static int mtk_apu_probe(struct platform_device *pdev)
 	if (ret < 0)
 		goto remove_mtk_apu_timesync;
 
-	if (data->flags.preload_firmware)
-		rproc->state = RPROC_DETACHED;
-
 	ret = rproc_add(rproc);
 	if (ret < 0) {
 		dev_info(dev, "boot fail ret:%d\n", ret);
 		goto remove_mtk_apu_exception;
 	}
 
-	/* to avoid running state being changed through rproc sysfs/debugfs */
-	if (data->flags.preload_firmware && data->flags.auto_boot)
-		rproc->state = RPROC_OFFLINE;
+	list_for_each_entry(subdev, &rproc->subdevs, node) {
+		if (subdev->prepare) {
+			ret = subdev->prepare(subdev);
+			if (ret) {
+				dev_err(dev, "subdev prepare fail\n");
+				goto remove_mtk_apu_exception;
+			}
+		}
+	}
+
+	ret = mtk_apu_start(rproc);
+	if (ret) {
+		dev_err(dev, "mtk_apu_start fail\n");
+		goto remove_mtk_apu_exception;
+	}
 
 	pm_runtime_put_sync(&pdev->dev);
 

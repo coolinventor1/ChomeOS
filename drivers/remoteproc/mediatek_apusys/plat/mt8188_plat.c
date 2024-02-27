@@ -157,7 +157,7 @@ static int mt8188_apu_memmap_init(struct mtk_apu *apu)
 const struct mtk_apu_platdata mt8188_platdata = {
 	.flags	= {
 		.preload_firmware = true,
-		.auto_boot = true,
+		.auto_boot = false,
 		.kernel_load_image = true,
 		.map_iova = true,
 		.secure_boot = true

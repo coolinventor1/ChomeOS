@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-only
 menu "Remoteproc drivers"
 
+source "drivers/remoteproc/vcp/Kconfig"
+
 config REMOTEPROC
 	bool "Support for Remote Processor subsystem"
 	depends on HAS_DMA
@@ -60,6 +62,15 @@ config MTK_SCP
 	select RPMSG_MTK_SCP
 	help
 	  Say y here to support Mediatek's System Companion Processor (SCP) via
+	  the remote processor framework.
+
+	  It's safe to say N here.
+
+config MTK_VCP
+	tristate "Mediatek VCP support"
+	depends on ARCH_MEDIATEK || COMPILE_TEST
+	help
+	  Say y here to support Mediatek's Video Companion Processor (VCP) via
 	  the remote processor framework.
 
 	  It's safe to say N here.

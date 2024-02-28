@@ -4357,6 +4357,13 @@ static void alc269_fixup_hp_gpio_led(struct hda_codec *codec,
 static void alc285_fixup_hp_gpio_led(struct hda_codec *codec,
 				const struct hda_fixup *fix, int action)
 {
+<<<<<<< HEAD   (a0ac5b BACKPORT: drm/amdgpu: reset gpu for s3 suspend abort case)
+=======
+	struct alc_spec *spec = codec->spec;
+
+	spec->micmute_led_polarity = 1;
+
+>>>>>>> BRANCH (331c26 Linux 5.4.270-rc1)
 	alc_fixup_hp_gpio_led(codec, action, 0x04, 0x01);
 }
 

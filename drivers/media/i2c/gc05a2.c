@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * gc05a2.c - gc05a2 sensor driver
+ * Driver for GalaxyCore gc05a2 image sensor
  *
- * Copyright 2023 MediaTek
+ * Copyright 2024 MediaTek
  *
  * Zhi Mao <zhi.mao@mediatek.com>
  */
 #include <linux/clk.h>
 #include <linux/delay.h>
-#include <linux/gpio/consumer.h>
+// #include <linux/gpio/consumer.h>
 #include <linux/pm_runtime.h>
-#include <linux/regulator/consumer.h>
+// #include <linux/regulator/consumer.h>
 #include <linux/units.h>
 
 #include <media/v4l2-cci.h>
@@ -1394,9 +1394,12 @@ static const struct of_device_id gc05a2_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, gc05a2_of_match);
 
-static const struct dev_pm_ops gc05a2_pm_ops = {
-	RUNTIME_PM_OPS(gc05a2_power_off, gc05a2_power_on, NULL)
-};
+// static const struct dev_pm_ops gc05a2_pm_ops = {
+//	RUNTIME_PM_OPS(gc05a2_power_off, gc05a2_power_on, NULL)
+// };
+static DEFINE_SIMPLE_DEV_PM_OPS(gc05a2_pm_ops,
+				gc05a2_power_off,
+				gc05a2_power_on);
 
 static struct i2c_driver gc05a2_i2c_driver = {
 	.driver = {
@@ -1407,7 +1410,6 @@ static struct i2c_driver gc05a2_i2c_driver = {
 	.probe_new  = gc05a2_probe,
 	.remove = gc05a2_remove,
 };
-
 module_i2c_driver(gc05a2_i2c_driver);
 
 MODULE_DESCRIPTION("GalaxyCore gc05a2 Camera driver");

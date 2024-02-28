@@ -9759,6 +9759,21 @@ static struct trace_array *trace_array_create(const char *name)
 	return trace_array_create_systems(name, NULL, 0, 0);
 }
 
+unsigned long trace_buffer_start;
+unsigned long trace_buffer_size;
+
+static int __init trace_range_tr(void)
+{
+	if (!trace_buffer_start || !trace_buffer_size)
+		return 0;
+
+	trace_array_create_systems("boot_mapped", NULL,
+			   trace_buffer_start, trace_buffer_size);
+	return 0;
+}
+
+fs_initcall(trace_range_tr);
+
 static int instance_mkdir(const char *name)
 {
 	struct trace_array *tr;

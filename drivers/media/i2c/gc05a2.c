@@ -1,16 +1,25 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * gc05a2.c - gc05a2 sensor driver
+ * Driver for GalaxyCore gc05a2 image sensor
  *
- * Copyright 2023 MediaTek
+ * Copyright 2024 MediaTek
  *
  * Zhi Mao <zhi.mao@mediatek.com>
  */
+// #include <linux/array_size.h>
+#include <linux/bits.h>
 #include <linux/clk.h>
+#include <linux/container_of.h>
 #include <linux/delay.h>
+#include <linux/device.h>
+#include <linux/err.h>
 #include <linux/gpio/consumer.h>
+#include <linux/math64.h>
+#include <linux/mod_devicetable.h>
 #include <linux/pm_runtime.h>
+#include <linux/property.h>
 #include <linux/regulator/consumer.h>
+#include <linux/types.h>
 #include <linux/units.h>
 
 #include <media/v4l2-cci.h>
@@ -160,7 +169,7 @@ static const struct cci_reg_sequence mode_2592x1944[] = {
 	{ CCI_REG8(0x03f5), 0xbc },
 	{ CCI_REG8(0x0d02), 0x73 },
 
-	/* auto load  start */
+	/* auto load start */
 	{ CCI_REG8(0x00cb), 0x00 },
 
 	/* OUT 2592*1944 */
@@ -553,17 +562,6 @@ static const struct cci_reg_sequence mode_table_common[] = {
 	{ CCI_REG8(0x0a91), 0x0e },
 	{ CCI_REG8(0x0a94), 0x80 },
 	{ CCI_REG8(0x03fe), 0x00 },
-	// { CCI_REG8(0x03fe), 0x00 },
-	// { CCI_REG8(0x03fe), 0x00 },
-	// { CCI_REG8(0x03fe), 0x00 },
-	// { CCI_REG8(0x03fe), 0x00 },
-	// { CCI_REG8(0x03fe), 0x00 },
-	// { CCI_REG8(0x03fe), 0x00 },
-	// { CCI_REG8(0x03fe), 0x00 },
-	// { CCI_REG8(0x03fe), 0x00 },
-	// { CCI_REG8(0x03fe), 0x00 },
-	// { CCI_REG8(0x03fe), 0x00 },
-	// { CCI_REG8(0x03fe), 0x00 },
 	{ CCI_REG8(0x0a90), 0x00 },
 	{ CCI_REG8(0x0a70), 0x00 },
 	{ CCI_REG8(0x0a67), 0x00 },
@@ -581,9 +579,6 @@ static const struct cci_reg_sequence mode_table_common[] = {
 	{ CCI_REG8(0x0d17), 0x00 },
 	{ CCI_REG8(0x031c), 0x93 },
 	{ CCI_REG8(0x03fe), 0x00 },
-	// { CCI_REG8(0x03fe), 0x00 },
-	// { CCI_REG8(0x03fe), 0x00 },
-	// { CCI_REG8(0x03fe), 0x00 },
 	{ CCI_REG8(0x031c), 0x80 },
 	{ CCI_REG8(0x03fe), 0x30 },
 	{ CCI_REG8(0x0d17), 0x06 },
@@ -778,12 +773,12 @@ static int gc05a2_set_format(struct v4l2_subdev *sd,
 				      width, height, fmt->format.width,
 				      fmt->format.height);
 
-	/*update crop info to subdev state*/
+	/* update crop info to subdev state */
 	crop = v4l2_subdev_get_pad_crop(sd, sd_state, fmt->pad);
 	crop->width = mode->width;
 	crop->height = mode->height;
 
-	/*update fmt info to subdev state*/
+	/* update fmt info to subdev state */
 	gc05a2_update_pad_format(gc05a2, mode, &fmt->format);
 	mbus_fmt = v4l2_subdev_get_pad_format(sd, sd_state, fmt->pad);
 	*mbus_fmt = fmt->format;
@@ -870,7 +865,7 @@ static int gc05a2_set_ctrl_vflip(struct gc05a2 *gc05a2, u32 ctrl_val)
 
 static int gc05a2_test_pattern(struct gc05a2 *gc05a2, u32 pattern_menu)
 {
-	u32 pattern = 0;
+	u32 pattern;
 	int ret;
 
 	if (pattern_menu) {
@@ -892,6 +887,9 @@ static int gc05a2_test_pattern(struct gc05a2 *gc05a2, u32 pattern_menu)
 		case 9:
 			pattern = 4;
 			break;
+		default:
+			pattern = 0x00;
+			break;
 		}
 
 		ret = cci_write(gc05a2->regmap, GC05A2_REG_TEST_PATTERN_IDX,
@@ -899,18 +897,12 @@ static int gc05a2_test_pattern(struct gc05a2 *gc05a2, u32 pattern_menu)
 		if (ret)
 			return ret;
 
-		ret = cci_write(gc05a2->regmap, GC05A2_REG_TEST_PATTERN_EN,
+		return cci_write(gc05a2->regmap, GC05A2_REG_TEST_PATTERN_EN,
 				GC05A2_TEST_PATTERN_EN, NULL);
-		if (ret)
-			return ret;
 	} else {
-		ret = cci_write(gc05a2->regmap, GC05A2_REG_TEST_PATTERN_EN,
+		return cci_write(gc05a2->regmap, GC05A2_REG_TEST_PATTERN_EN,
 				0x00, NULL);
-		if (ret)
-			return ret;
 	}
-
-	return 0;
 }
 
 static int gc05a2_set_ctrl(struct v4l2_ctrl *ctrl)
@@ -936,7 +928,7 @@ static int gc05a2_set_ctrl(struct v4l2_ctrl *ctrl)
 
 	/*
 	 * Applying V4L2 control value only happens
-	 * when power is up for streaming
+	 * when power is up for streaming.
 	 */
 	if (!pm_runtime_get_if_in_use(gc05a2->dev))
 		return 0;
@@ -1394,9 +1386,10 @@ static const struct of_device_id gc05a2_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, gc05a2_of_match);
 
-static const struct dev_pm_ops gc05a2_pm_ops = {
-	RUNTIME_PM_OPS(gc05a2_power_off, gc05a2_power_on, NULL)
-};
+static _DEFINE_DEV_PM_OPS(gc05a2_pm_ops, NULL, NULL,
+			  gc05a2_power_off,
+			  gc05a2_power_on,
+			  NULL);
 
 static struct i2c_driver gc05a2_i2c_driver = {
 	.driver = {
@@ -1407,7 +1400,6 @@ static struct i2c_driver gc05a2_i2c_driver = {
 	.probe_new  = gc05a2_probe,
 	.remove = gc05a2_remove,
 };
-
 module_i2c_driver(gc05a2_i2c_driver);
 
 MODULE_DESCRIPTION("GalaxyCore gc05a2 Camera driver");

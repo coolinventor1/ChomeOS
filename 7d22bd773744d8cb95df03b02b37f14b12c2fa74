@@ -87,6 +87,23 @@
       "message": "From an upstream debt perspective, I\u0027m not convinced. Let\u0027s have a discussion in the bug.",
       "revId": "7d22bd773744d8cb95df03b02b37f14b12c2fa74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5824202e_60b7cd38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-02-29T19:17:30Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8754741402054910385) is being automatically retried for the following reasons:\n- Some tests are now retryable:trogdor-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "7d22bd773744d8cb95df03b02b37f14b12c2fa74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

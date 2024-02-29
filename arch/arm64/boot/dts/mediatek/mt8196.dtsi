@@ -842,6 +842,55 @@
 			reg = <0 0x14500000 0 0x3000>;
 		};
 
+		soc_smmu: iommu@14900000 {
+			compatible = "arm,smmu-v3", "mtk,smmu-v700", "mediatek,mt8196-soc-smmu";
+			reg = <0 0x14900000 0 0x1e0000>,
+			      <0 0x14ae0000 0 0x10000>;
+			interrupts = <GIC_SPI 831 IRQ_TYPE_EDGE_RISING 0>;
+			interrupt-names = "combined";
+			#iommu-cells = <1>;
+			mediatek,axslc;
+			status = "disabled";
+
+			iommu-groups {
+				soc_iommu_group_0: soc-iommu-group-common {
+					label = "soc_common";
+					#address-cells = <2>;
+					#size-cells = <2>;
+					mtk,iommu-dma-range = <0x0 0x0 0x4 0x0>;
+					mtk,smmu-mode = "dma";
+				};
+			};
+		};
+
+		soc_smmu_tcu_pmu: smmu-pmu@14902000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x14902000 0 0x1000>,
+			      <0 0x14922000 0 0x1000>;
+			mtk,smmu = <&soc_smmu>;
+		};
+
+		soc_smmu_tbu_0_pmu: smmu-pmu@14942000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x14942000 0 0x1000>,
+			      <0 0x14952000 0 0x1000>;
+			mtk,smmu = <&soc_smmu>;
+		};
+
+		soc_smmu_tbu_1_pmu: smmu-pmu@14962000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x14962000 0 0x1000>,
+			      <0 0x14972000 0 0x1000>;
+			mtk,smmu = <&soc_smmu>;
+		};
+
+		soc_smmu_tbu_2_pmu: smmu-pmu@14982000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x14982000 0 0x1000>,
+			      <0 0x14992000 0 0x1000>;
+			mtk,smmu = <&soc_smmu>;
+		};
+
 		uart0: serial@16000000 {
 			compatible = "mediatek,mt6577-uart";
 			reg = <0 0x16000000 0 0x1000>;
@@ -1311,6 +1360,92 @@
 			skip-rpm-cb;
 			mediatek,vcp-supply = <&vcp>;
 			smi-user-id = <MTK_SMI_MMINFRA>;
+		};
+
+		mm_smmu: iommu@30800000 {
+			compatible = "arm,smmu-v3", "mtk,smmu-v700", "mediatek,mt8196-mm-smmu";
+			reg = <0 0x30800000 0 0x1e0000>,
+			      <0 0x309e0000 0 0x10000>;
+			interrupts = <GIC_SPI 477 IRQ_TYPE_EDGE_RISING 0>;
+			interrupt-names = "combined";
+			#iommu-cells = <1>;
+			tcu-prefetch = <2>;
+			mediatek,axslc;
+
+			/* global mpam: partid, pmg */
+			mtk,gmpam-cfg = <1 0>;
+			/* ste mpam: sid, partid, pmg */
+			mtk,mpam-cfg = <128 1 0>,
+				       <130 1 0>,
+				       <131 1 0>,
+				       <132 1 0>,
+				       <137 1 0>,
+				       <138 1 0>,
+				       <139 1 0>,
+				       <140 1 0>,
+				       <144 1 0>,
+				       <145 1 0>,
+				       <147 1 0>,
+				       <160 1 0>,
+				       <161 1 0>,
+				       <176 1 0>,
+				       <177 1 0>,
+				       <183 1 0>,
+				       <199 1 0>;
+
+			iommu-groups {
+				mm_iommu_group_0: mm-iommu-group-common {
+					label = "mm_common";
+					#address-cells = <2>;
+					#size-cells = <2>;
+					mtk,iommu-dma-range = <
+						0x0 0x0 0x0 0xfe000000
+						0x0 0xfffff000 0x3 0x00001000>;
+					mtk,smmu-mode = "dma";
+				};
+				mm_iommu_group_1: mm-iommu-group-hfrp {
+					label = "mm_hfrp";
+					#address-cells = <2>;
+					#size-cells = <2>;
+					mtk,iommu-dma-range = <0x1 0x40000000 0x0 0x80000000>;
+					mtk,smmu-mode = "dma";
+				};
+			};
+		};
+
+		mm_smmu_tcu_pmu: smmu-pmu@30802000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x30802000 0 0x1000>,
+			      <0 0x30822000 0 0x1000>;
+			mtk,smmu = <&mm_smmu>;
+		};
+
+		mm_smmu_tbu_0_pmu: smmu-pmu@30842000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x30842000 0 0x1000>,
+			      <0 0x30852000 0 0x1000>;
+			mtk,smmu = <&mm_smmu>;
+		};
+
+		mm_smmu_tbu_1_pmu: smmu-pmu@30862000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x30862000 0 0x1000>,
+			      <0 0x30872000 0 0x1000>;
+			mtk,smmu = <&mm_smmu>;
+		};
+
+		mm_smmu_tbu_2_pmu: smmu-pmu@30882000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x30882000 0 0x1000>,
+			      <0 0x30892000 0 0x1000>;
+			mtk,smmu = <&mm_smmu>;
+		};
+
+		mm_smmu_tbu_3_pmu: smmu-pmu@308a2000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x308a2000 0 0x1000>,
+			      <0 0x308b2000 0 0x1000>;
+			mtk,smmu = <&mm_smmu>;
 		};
 
 		disp_ssc0_smi_2x1_sub_comm: disp-ssc0-smi-2x1-sub-comm@30a30000 {
@@ -2523,6 +2658,50 @@
 			smi-user-id = <MTK_SMI_DISP MTK_SMI_MML1>;
 		};
 
+		gpu_smmu: iommu@48600000 {
+			#iommu-cells = <1>;
+			compatible = "arm,smmu-v3", "mtk,smmu-v700", "mediatek,mt8196-gpu-smmu";
+			reg = <0 0x48600000 0 0x1e0000>,
+			      <0 0x487e0000 0 0x10000>;
+			interrupts = <GIC_SPI 616 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupt-names = "combined";
+		};
+
+		gpu_smmu_tbu_0_pmu: smmu-pmu@48642000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x48642000 0 0x1000>,
+			      <0 0x48652000 0 0x1000>;
+			mtk,smmu = <&gpu_smmu>;
+		};
+
+		gpu_smmu_tbu_1_pmu: smmu-pmu@48662000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x48662000 0 0x1000>,
+			      <0 0x48672000 0 0x1000>;
+			mtk,smmu = <&gpu_smmu>;
+		};
+
+		gpu_smmu_tbu_2_pmu: smmu-pmu@48682000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x48682000 0 0x1000>,
+			      <0 0x48692000 0 0x1000>;
+			mtk,smmu = <&gpu_smmu>;
+		};
+
+		gpu_smmu_tbu_3_pmu: smmu-pmu@486a2000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x486a2000 0 0x1000>,
+			      <0 0x486b2000 0 0x1000>;
+			mtk,smmu = <&gpu_smmu>;
+		};
+
+		gpu_smmu_tcu_pmu: smmu-pmu@48602000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x48602000 0 0x1000>,
+			      <0 0x48622000 0 0x1000>;
+			mtk,smmu = <&gpu_smmu>;
+		};
+
 		mfgpll_pll_ctrl_clk: syscon@4b810000 {
 			compatible = "mediatek,mt8196-mfgpll_pll_ctrl", "syscon";
 			reg = <0 0x4b810000 0 0x400>;
@@ -2539,6 +2718,65 @@
 			compatible = "mediatek,mt8196-mfgpll_sc1_pll_ctrl", "syscon";
 			reg = <0 0x4b810800 0 0x1000>;
 			#clock-cells = <1>;
+		};
+
+		apu_smmu: iommu@4c000000 {
+			compatible = "arm,smmu-v3", "mtk,smmu-v700", "mediatek,mt8196-apu-smmu";
+			reg = <0 0x4c000000 0 0x1e0000>,
+			      <0 0x4c1e0000 0 0x10000>;
+			interrupts = <GIC_SPI 651 IRQ_TYPE_EDGE_RISING 0>;
+			interrupt-names = "combined";
+			#iommu-cells = <1>;
+			tcu-prefetch = <2>;
+			mediatek,axslc;
+
+			iommu-groups {
+				apu_iommu_group_0: apu-iommu-group-code {
+					label = "apu_code";
+					mtk,iommu-dma-range = <0x0 0x40000000 0x0 0xc0000000>;
+					mtk,smmu-mode = "dma";
+				};
+				apu_iommu_group_1: apu-iommu-group-data {
+					label = "apu_data";
+					mtk,iommu-dma-range = <0x1 0x0 0x3 0x0>;
+					mtk,smmu-mode = "dma";
+				};
+			};
+		};
+
+		apu_smmu_tcu_pmu: smmu-pmu@4c002000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x4c002000 0 0x1000>,
+			      <0 0x4c022000 0 0x1000>;
+			mtk,smmu = <&apu_smmu>;
+		};
+
+		apu_smmu_tbu_0_pmu: smmu-pmu@4c042000 {
+				compatible = "arm,smmu-v3-pmcg";
+				reg = <0 0x4c042000 0 0x1000>,
+				      <0 0x4c052000 0 0x1000>;
+				mtk,smmu = <&apu_smmu>;
+		};
+
+		apu_smmu_tbu_1_pmu: smmu-pmu@4c062000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x4c062000 0 0x1000>,
+			      <0 0x4c072000 0 0x1000>;
+			mtk,smmu = <&apu_smmu>;
+		};
+
+		apu_smmu_tbu_2_pmu: smmu-pmu@4c082000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x4c082000 0 0x1000>,
+			      <0 0x4c092000 0 0x1000>;
+			mtk,smmu = <&apu_smmu>;
+		};
+
+		apu_smmu_tbu_3_pmu: smmu-pmu@4c0a2000 {
+			compatible = "arm,smmu-v3-pmcg";
+			reg = <0 0x4c0a2000 0 0x1000>,
+			      <0 0x4c0b2000 0 0x1000>;
+			mtk,smmu = <&apu_smmu>;
 		};
 	};
 };

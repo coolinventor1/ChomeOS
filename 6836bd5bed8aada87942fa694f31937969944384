@@ -51,6 +51,24 @@
       "parentUuid": "458addcb_2f6adac4",
       "revId": "6836bd5bed8aada87942fa694f31937969944384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa9fa9b_6ed06849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502653
+      },
+      "writtenOn": "2024-02-29T15:23:03Z",
+      "side": 1,
+      "message": "sure, np.\n\nThis only accesses data in the (local) request struct, so doesn\u0027t need to be in the locked section",
+      "parentUuid": "90a29dc3_914eb9e2",
+      "revId": "6836bd5bed8aada87942fa694f31937969944384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

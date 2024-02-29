@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d563704d_d803ca7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2024-02-29T15:04:53Z",
+      "side": 1,
+      "message": "crrev/c/5335615 and crrev/c/5332058 for patches referenced by Sean Paul bot",
+      "revId": "90a3129149ac554d11705457d55312a8b0c9b88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

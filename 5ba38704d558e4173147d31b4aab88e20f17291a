@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "704abc63_4eaeb52c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-02-29T23:07:09Z",
+      "side": 1,
+      "message": "I always like the circular depend so CQ doesn\u0027t do something stupid.\n\n```\nCq-Depend: chromium:5335035\n```",
+      "revId": "5ba38704d558e4173147d31b4aab88e20f17291a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

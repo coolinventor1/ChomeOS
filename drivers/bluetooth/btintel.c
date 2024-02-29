@@ -2566,6 +2566,7 @@ static int btintel_setup_combined(struct hci_dev *hdev)
 			err = btintel_legacy_rom_setup(hdev, &ver);
 			break;
 		case 0x0b:      /* SfP */
+			set_bit(HCI_QUIRK_VALID_LE_STATES, &hdev->quirks);
 		case 0x11:      /* JfP */
 		case 0x12:      /* ThP */
 		case 0x13:      /* HrP */
@@ -2691,6 +2692,9 @@ static int btintel_setup_combined(struct hci_dev *hdev)
 
 exit_error:
 	kfree_skb(skb);
+
+	if (test_bit(HCI_QUIRK_USE_PACKET_SIZE_24_FOR_FLEX, &hdev->quirks))
+		hdev->wbs_pkt_len = 24;
 
 	return err;
 }

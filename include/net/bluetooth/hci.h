@@ -270,6 +270,11 @@ enum {
 	 * This quirk must be set before hci_register_dev is called.
 	 */
 	HCI_QUIRK_USE_MSFT_EXT_ADDRESS_FILTER,
+
+	/* CHROMIUM-only: When this quirk is set, BT Controller will
+	 * use packet size of 24
+	 */
+	HCI_QUIRK_USE_PACKET_SIZE_24_FOR_FLEX,
 };
 
 /* HCI device flags */

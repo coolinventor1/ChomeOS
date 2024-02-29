@@ -16,6 +16,24 @@
       "message": "The error:\n\n```\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/gpu/drm/mediatek/mtk_disp_aal.c:73:7: error: \n      call to undeclared function \u0027FIELD_PREP\u0027; ISO C99 and later do not support\n      implicit function declarations [-Wimplicit-function-declaration]\n   73 |         sz \u003d FIELD_PREP(DISP_AAL_SIZE_HSIZE, w);\n      |              ^\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/gpu/drm/mediatek/mtk_disp_aal.c:119:10: error: \n      call to undeclared function \u0027FIELD_PREP\u0027; ISO C99 and later do not support\n      implicit function declarations [-Wimplicit-function-declaration]\n  119 |                 word \u003d FIELD_PREP(D  CC [M]  drivers/gpu/drm/mediatek/mtk_disp_ccorr.o\nISP_AAL_GAMMA_LUT_R, hwlut.red);\n      |                        ^\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/gpu/drm/mediatek/mtk_disp_aal.c:128:13: error: \n      call to undeclared function \u0027FIELD_PREP\u0027; ISO C99 and later do not support\n      implicit function declarations [-Wimplicit-function-declaration]\n  128 |         cfg_val |\u003d FIELD_PREP(AAL_GAMMA_LUT_EN, 1);\n      |                    ^\n  CC [M]  drivers/gpu/drm/mediatek/mtk_disp_color.o\n3 errors generated.\nmake[6]: *** [/mnt/host/source/src/third_party/kernel/v6.1/scripts/Makefile.build:250: drivers/gpu/drm/mediatek/mtk_disp_aal.o] Error 1\n```",
       "revId": "7f4428b31a9e55ee530f8e5c6da5b533d271db26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c6569c1_d0be3e3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-29T07:00:28Z",
+      "side": 1,
+      "message": "We\u0027ll testing with CL:5334559",
+      "parentUuid": "6b10994c_75a65fbf",
+      "revId": "7f4428b31a9e55ee530f8e5c6da5b533d271db26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

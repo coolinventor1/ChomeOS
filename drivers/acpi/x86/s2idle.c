@@ -416,7 +416,7 @@ static int lps0_device_attach(struct acpi_device *adev,
 	 * set from the command line.
 	 */
 	if (mem_sleep_default > PM_SUSPEND_MEM && !acpi_sleep_default_s3)
-		mem_sleep_current = PM_SUSPEND_TO_IDLE;
+		mem_sleep_current = mem_sleep_initial = PM_SUSPEND_TO_IDLE;
 
 	/*
 	 * Some LPS0 systems, like ASUS Zenbook UX430UNR/i7-8550U, require the

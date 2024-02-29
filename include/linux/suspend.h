@@ -202,6 +202,7 @@ struct platform_s2idle_ops {
 #ifdef CONFIG_SUSPEND
 extern suspend_state_t mem_sleep_current;
 extern suspend_state_t mem_sleep_default;
+extern suspend_state_t mem_sleep_initial;
 
 /**
  * suspend_set_ops - set platform dependent suspend operations

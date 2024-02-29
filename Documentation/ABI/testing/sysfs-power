@@ -39,6 +39,16 @@ Description:
 		See Documentation/admin-guide/pm/sleep-states.rst for more
 		information.
 
+What:		/sys/power/mem_sleep_initial
+Date:		March 2024
+Contact:	Jeffery Miller <jefferymiller@google.com>
+Description:
+		The /sys/power/mem_sleep_initial file contains the selected default
+		value for /sys/power/mem_sleep after the suspend methods are registered.
+		This is affected by any s2idle quirks as well as the command line
+		setting. It does not change when the /sys/power/mem_sleep is modified
+		from userland.
+
 What:		/sys/power/disk
 Date:		September 2006
 Contact:	Rafael J. Wysocki <rjw@rjwysocki.net>

@@ -191,6 +191,16 @@ static ssize_t mem_sleep_store(struct kobject *kobj, struct kobj_attribute *attr
 
 power_attr(mem_sleep);
 
+static ssize_t mem_sleep_initial_show(struct kobject *kobj, struct kobj_attribute *attr,
+				      char *buf)
+{
+	if (mem_sleep_initial >= PM_SUSPEND_MAX)
+		return -EINVAL;
+	return sprintf(buf, "%s\n", mem_sleep_states[mem_sleep_initial]);
+}
+
+power_attr_ro(mem_sleep_initial);
+
 /*
  * sync_on_suspend: invoke ksys_sync_helper() before suspend.
  *
@@ -912,6 +922,7 @@ static struct attribute * g[] = {
 	&wakeup_count_attr.attr,
 #ifdef CONFIG_SUSPEND
 	&mem_sleep_attr.attr,
+	&mem_sleep_initial_attr.attr,
 	&sync_on_suspend_attr.attr,
 #endif
 #ifdef CONFIG_PM_AUTOSLEEP

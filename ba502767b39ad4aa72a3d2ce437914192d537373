@@ -49,6 +49,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c946175e_201a288b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1585128
+      },
+      "writtenOn": "2024-03-01T01:27:39Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi,we judge according to the specifications of the screen, and the actual test results do not meet the specifications.So we need change it according the actual test results.Thank you.",
+      "parentUuid": "b4e1d21d_d4ef59cc",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "ba502767b39ad4aa72a3d2ce437914192d537373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "09326099_81bc70c3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

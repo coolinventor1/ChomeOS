@@ -1127,6 +1127,26 @@ static int btusb_recv_acl(struct btusb_data *data, struct sk_buff *skb)
 	return 0;
 }
 
+static bool btusb_is_isodata_pkt(const void *buffer, const int count)
+{
+	/* Magic number that identifies a descriptor following a
+	 * HCI ACL data packet.
+	 */
+	const u16 magic_number = 0xffff;
+
+	/* Predefined descriptor following an HCI ISO data packet. */
+	const struct hci_acl_hdr isodata_desc = {
+		/* Repurpose handle field as HCI data type. */
+		.handle = __cpu_to_le16(HCI_ISODATA_PKT),
+		/* Repurpose dlen field to match the magic number. */
+		.dlen   = __cpu_to_le16(magic_number)};
+
+	if (count != sizeof(isodata_desc))
+		return false;
+
+	return memcmp(buffer, &isodata_desc, sizeof(isodata_desc)) == 0;
+}
+
 static int btusb_recv_bulk(struct btusb_data *data, void *buffer, int count)
 {
 	struct sk_buff *skb;
@@ -1174,6 +1194,11 @@ static int btusb_recv_bulk(struct btusb_data *data, void *buffer, int count)
 
 		if (!hci_skb_expect(skb)) {
 			/* Complete frame */
+			if (btusb_is_isodata_pkt(buffer, count)) {
+				hci_skb_pkt_type(skb) = HCI_ISODATA_PKT;
+				count -= HCI_ACL_HDR_SIZE;
+				buffer += HCI_ACL_HDR_SIZE;
+			}
 			btusb_recv_acl(data, skb);
 			skb = NULL;
 		}

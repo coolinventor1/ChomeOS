@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d362640_7a94ce8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-03-01T01:00:24Z",
+      "side": 1,
+      "message": "FIXUP: CHROMIUM: Restrict swapon() to \"zram\" devices / lock down zram",
+      "revId": "def3fb5e06299c2ba0944d88675c40d9efcdd38b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

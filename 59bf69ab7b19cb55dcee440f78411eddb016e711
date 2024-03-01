@@ -2251,6 +2251,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae06286_56807867",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-01T02:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58b27ef0_3cae0fda",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 29
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bac9b9f_df48be7e",
@@ -3082,6 +3106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5148ed84_ae892ba1",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-01T02:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc336896_647d5f94",
+      "range": {
+        "startLine": 418,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 32
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7a59382_9ee0f62f",
@@ -3095,6 +3143,30 @@
       "writtenOn": "2024-01-15T10:57:27Z",
       "side": 1,
       "message": "Changing the state after it is added to the subsystem without going through the subsystem APIs might not be a good idea.\n\nAlso this needs much more explanation on why this is needed.",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 32
+      },
+      "revId": "59bf69ab7b19cb55dcee440f78411eddb016e711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad2651f_8f2488b2",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-01T02:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7a59382_9ee0f62f",
       "range": {
         "startLine": 427,
         "startChar": 0,

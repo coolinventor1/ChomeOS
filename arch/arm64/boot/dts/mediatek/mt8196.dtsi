@@ -1370,6 +1370,85 @@
 			#clock-cells = <1>;
 		};
 
+		xhci0: usb0@16700000 {
+			compatible = "mediatek,mtk-xhci";
+			reg = <0 0x16700000 0 0x1000>,
+				<0 0x16703e00 0 0x0100>;
+			reg-names = "mac", "ippc";
+			interrupts = <GIC_SPI 600 IRQ_TYPE_LEVEL_HIGH 0>;
+			phy-cells = <1>;
+			phys = <&u2port0 PHY_TYPE_USB2>,
+				   <&u3port0 PHY_TYPE_USB3>;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			clocks = <&clk26m>;
+			clock-names = "sys_ck";
+			status = "disabled";
+		};
+
+		xhci1: usb1@16710000 {
+			compatible = "mediatek,mtk-xhci";
+			reg = <0 0x16710000 0 0x1000>,
+			      <0 0x16713e00 0 0x0100>;
+			reg-names = "mac", "ippc";
+			interrupts = <GIC_SPI 603 IRQ_TYPE_LEVEL_HIGH 0>;
+			phys = <&u2port1 PHY_TYPE_USB2>;
+			clocks = <&clk26m>;
+			clock-names = "sys_ck";
+			status = "disabled";
+		};
+
+		u2phy0: usb-phy0@16730000 {
+			compatible = "mediatek,xsphy";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			status = "disabled";
+
+			u2port0: usb2-phy0@16730000 {
+				reg = <0 0x16730000 0 0x400>;
+				clocks = <&clk26m>;
+				clock-names = "ref";
+				#phy-cells = <1>;
+				mediatek,hwpll-mode;
+				mediatek,refclk-sel;
+				usb2jtag = <&infracfg_ao_clk 1>;
+			};
+		};
+
+		u2phy1: usb-phy1@16740000 {
+			compatible = "mediatek,xsphy";
+			ranges;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			status = "disabled";
+
+			u2port1: usb2-phy1@16740000 {
+				reg = <0 0x16740000 0 0x400>;
+				clocks = <&clk26m>;
+				clock-names = "ref";
+				#phy-cells = <1>;
+				mediatek,refclk-sel;
+			};
+		};
+
+		u3phy0: usb3-phy0@16773000 {
+			compatible = "mediatek,xsphy";
+			ranges;
+			reg = <0 0x16773000 0 0x200>;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			status = "disabled";
+
+			u3port0: usb3-phy0@16773400 {
+				reg = <0 0x16773400 0 0x500>;
+				clocks = <&clk26m>;
+				clock-names = "ref";
+				#phy-cells = <1>;
+				mediatek,u3-sw-efuse;
+			};
+		};
+
 		ufscfg_ao_sec_clk: syscon@16890000 {
 			compatible = "mediatek,mt8196-ufscfg_ao_sec", "syscon";
 			reg = <0 0x16890000 0 0x1000>;

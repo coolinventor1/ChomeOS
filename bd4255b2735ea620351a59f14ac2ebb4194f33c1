@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aca74dd_a0d25be7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2024-03-04T23:28:03Z",
+      "side": 1,
+      "message": "Nit: respective.",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "bd4255b2735ea620351a59f14ac2ebb4194f33c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

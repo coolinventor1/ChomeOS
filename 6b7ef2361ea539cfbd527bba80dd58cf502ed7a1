@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cef2e5d4_0ee2d222",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2024-03-04T07:45:19Z",
+      "side": 0,
+      "message": "Looks like we must follow the HW spec to map by page.\n\nJianhui, could you try CL:5339308 to check the performance?",
+      "parentUuid": "a21e54a0_2695aafc",
+      "range": {
+        "startLine": 680,
+        "startChar": 0,
+        "endLine": 682,
+        "endChar": 0
+      },
+      "revId": "6b7ef2361ea539cfbd527bba80dd58cf502ed7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8083769_b3f0e409",
         "filename": "drivers/media/pci/intel/ipu-mmu.c",
         "patchSetId": 9

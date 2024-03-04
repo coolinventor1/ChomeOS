@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa3d858c_c229984e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2024-03-04T21:51:54Z",
+      "side": 1,
+      "message": "From https://b.corp.google.com/issues/327508225#comment5 it looks like CONFIG_EMULATED_SYSRQ is not enabled for Brya. Is it enabled? The other issue could be that sysrq has to be processed by kernel driver which sometimes doesn\u0027t even resume if the resume is blocked indefinitely even before those drivers are enbaled.\n\n1. dpm_watchdog gives two backtraces with one backtrace of dpm_watchdog_timeout and the other backtrace of the thread/device that is taking too long for suspend/resume.\n2. Crashes and reboots the kernel.\n3. The order of preference should be\n   a. dpm_watchdog as it is in the kernel itself and gives more direct debug data.\n   b. Recovery from EC. I will test for what happens if they trigger together. I think whatever is initiated first will happen.\n So we always need dpm_watchdog to trigger first. EC recovery of SYSRQ is next step. If required I can reduce the dpm_watchdog timeout to 2 seconds as suspend/resume SLA is .5 seconds now.\n \n dpm_watchdog logs -\n \u003c0\u003e[ 1238.128297] usb 1-1: **** DPM device timeout ****\n\u003c0\u003e[ 1238.128309] Call Trace:\n\u003c0\u003e[ 1238.128322] __schedule+0x328/0xcf1\n\u003c0\u003e[ 1238.128330] ? __mod_timer+0x104/0x54c\n\u003c0\u003e[ 1238.128334] schedule+0x44/0xa8\n\u003c0\u003e[ 1238.128339] schedule_timeout+0xa6/0x122\n\u003c0\u003e[ 1238.128343] ? run_local_timers+0x4e/0x4e\n\u003c0\u003e[ 1238.128348] wait_for_completion_timeout+0xbd/0xf4\n\u003c0\u003e[ 1238.128354] usb_start_wait_urb+0x99/0x10b\n\u003c0\u003e[ 1238.128359] usb_control_msg+0xda/0x13e\n\u003c0\u003e[ 1238.128364] hub_port_init+0x333/0xad6\n\u003c0\u003e[ 1238.128369] usb_reset_and_verify_device+0x100/0x3a9\n\u003c0\u003e[ 1238.128375] ? usb_set_isoch_delay+0xc/0x50\n\u003c0\u003e[ 1238.128379] usb_port_resume+0x4ee/0x5a9\n\u003c0\u003e[ 1238.128384] usb_generic_driver_resume+0x1e/0x43\n\u003c0\u003e[ 1238.128389] usb_resume_both+0xc5/0x151\n\u003c0\u003e[ 1238.128393] ? usb_dev_suspend+0x14/0x14\n\u003c0\u003e[ 1238.128396] usb_resume+0x20/0x68",
+      "parentUuid": "ada7140d_83d2d91c",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "f5d00d6ce02a956463538b33a3ab252565619cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12d9f3a3_7a903b4b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

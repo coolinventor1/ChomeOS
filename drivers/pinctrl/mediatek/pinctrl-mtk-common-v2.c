@@ -14,6 +14,7 @@
 #include <linux/io.h>
 #include <linux/module.h>
 #include <linux/of_irq.h>
+#include <linux/of_address.h>
 
 #include "mtk-eint.h"
 #include "pinctrl-mtk-common-v2.h"
@@ -367,7 +368,7 @@ static const struct mtk_eint_xt mtk_eint_xt = {
 int mtk_build_eint(struct mtk_pinctrl *hw, struct platform_device *pdev)
 {
 	struct device_node *np = pdev->dev.of_node;
-	int ret;
+	unsigned int ret, i, j, count_reg_names;
 
 	if (!IS_ENABLED(CONFIG_EINT_MTK))
 		return 0;
@@ -375,24 +376,35 @@ int mtk_build_eint(struct mtk_pinctrl *hw, struct platform_device *pdev)
 	if (!of_property_read_bool(np, "interrupt-controller"))
 		return -ENODEV;
 
+	if (!hw->soc->eint_hw)
+		return -ENODEV;
+
 	hw->eint = devm_kzalloc(hw->dev, sizeof(*hw->eint), GFP_KERNEL);
 	if (!hw->eint)
 		return -ENOMEM;
 
-	hw->eint->base = devm_platform_ioremap_resource_byname(pdev, "eint");
+	count_reg_names = of_property_count_strings(np, "reg-names");
+	if (count_reg_names < hw->nbase)
+		return -ENOMEM;
+
+	hw->eint->nbase = count_reg_names - hw->soc->nbase_names;
+
+	hw->eint->base = devm_kmalloc_array(&pdev->dev, hw->eint->nbase,
+					    sizeof(*hw->eint->base), GFP_KERNEL);
 	if (IS_ERR(hw->eint->base)) {
 		ret = PTR_ERR(hw->eint->base);
 		goto err_free_eint;
 	}
 
+	for (i = hw->nbase, j = 0; i < count_reg_names; i++, j++) {
+		hw->eint->base[j] = of_iomap(np, i);
+		if (IS_ERR(hw->base[j]))
+			return PTR_ERR(hw->base[j]);
+	}
+
 	hw->eint->irq = irq_of_parse_and_map(np, 0);
 	if (!hw->eint->irq) {
 		ret = -EINVAL;
-		goto err_free_eint;
-	}
-
-	if (!hw->soc->eint_hw) {
-		ret = -ENODEV;
 		goto err_free_eint;
 	}
 

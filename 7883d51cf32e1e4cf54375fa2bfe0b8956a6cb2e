@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb2f989a_8d2a40a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-03-04T07:40:49Z",
+      "side": 1,
+      "message": "ps45: for yong.wu\n1. remove 4812602/4768799\n2. checkout 5195141 (11 commit cherrypick)\n3. need optee 6609715\n4. power on ok\n5. 3 WIPs left wait jason-jh/yunfei",
+      "revId": "7883d51cf32e1e4cf54375fa2bfe0b8956a6cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4c5dd4c_4aa5e38f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-03-04T22:05:28Z",
+      "side": 1,
+      "message": "\u003e From https://b.corp.google.com/issues/327508225#comment5 it looks like CONFIG_EMULATED_SYSRQ is not enabled for Brya. Is it enabled? \n\nThis CL needs to be tested on more than Brya devices, since it will affect all devices running kernel v6.6 (and any other kernels this is CPed to), which includes devices that have `CONFIG_EMULATED_SYSRQ` enabled.\n\nAdmittedly, I\u0027m not sure which devices have had a FW qual to pick up those changes, if any. That doesn\u0027t mean we can ignore it though, since we don\u0027t want to kick the testing can down the road and (potentially) delay a FW qual to debug any issues.\n\nWe may need to build some FW branch binaries to test the interactions. Let me know if you need help with that.\n\n----\n\nThat\u0027s good to see the DPM watchdog gives the stacks we\u0027re looking for.\n\n\u003e If required I can reduce the dpm_watchdog timeout to 2 seconds as suspend/resume SLA is .5 seconds now.\n\nI don\u0027t think we want to go too close to the SLO value. I\u0027m fine with leaving it at 5 seconds, and reducing it if we still aren\u0027t catching issues or we see the DPM/EC watchdogs stepping on each other.",
+      "parentUuid": "aa3d858c_c229984e",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "f5d00d6ce02a956463538b33a3ab252565619cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12d9f3a3_7a903b4b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

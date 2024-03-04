@@ -1410,6 +1410,7 @@ static void update_curr_dl_se(struct rq *rq, struct sched_dl_entity *dl_se, s64 
 		if (!dl_se->dl_defer_armed && runtime_diff > 0)
 			return;
 
+		dequeue_dl_entity(dl_se, 0);
 		hrtimer_try_to_cancel(&dl_se->dl_timer);
 
 		replenish_dl_new_period(dl_se, dl_se->rq);

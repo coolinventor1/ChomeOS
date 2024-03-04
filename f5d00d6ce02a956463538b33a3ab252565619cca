@@ -87,6 +87,24 @@
       "message": "I think you\u0027ll need to do some suspend/resume stress testing on a couple devices to verify we aren\u0027t hitting any false-positives before this is landed.\n\nSpecifically, doing the steps listed here and running `power_SuspendStress/control.bareFSI` on some sample DUTs:\n\nhttps://testtracker.googleplex.com/tc/761ae606-9e78-4844-8c73-1595ceff1b87?tp_id\u003d382\n\n```\ntest_that --autotest_dir ~/trunk/src/third_party/autotest/files/ --board\u003d$BOARD $DUT_IP f:.*power_SuspendStress/control.bareFSI\n```\n\n----\n\nYou\u0027ll also want to force a suspend and/or resume hang to determine the DPM watchdog behaves as expected. We also want to verify that the EC timeout isn\u0027t fighting it and (possibly) initiating a second reset to recover the AP.",
       "revId": "f5d00d6ce02a956463538b33a3ab252565619cca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eeb0256_9b110483",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2024-03-04T22:11:14Z",
+      "side": 1,
+      "message": "I already tested this when we originally enabled it for 60 seconds. In crosbolt I see that all chrome platforms takes roughly less than 8 seconds to suspend/resume. Maybe it is safe to set this to 8 seconds.",
+      "parentUuid": "12d9f3a3_7a903b4b",
+      "revId": "f5d00d6ce02a956463538b33a3ab252565619cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1412,6 +1412,7 @@ static void update_curr_dl_se(struct rq *rq, struct sched_dl_entity *dl_se, s64 
 
 		hrtimer_try_to_cancel(&dl_se->dl_timer);
 
+		dequeue_dl_entity(dl_se, 0);
 		replenish_dl_new_period(dl_se, dl_se->rq);
 		start_dl_timer(dl_se);
 

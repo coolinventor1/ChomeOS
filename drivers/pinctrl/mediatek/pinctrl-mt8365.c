@@ -465,13 +465,6 @@ static const struct mtk_pinctrl_devdata mt8365_pinctrl_data = {
 	.mode_mask = 0x1f,
 	.mode_per_reg = 10,
 	.mode_shf = 5,
-	.eint_hw = {
-		.port_mask = 7,
-		.ports     = 5,
-		.ap_num = 160,
-		.db_cnt = 160,
-		.db_time   = debounce_time_mt6765,
-	},
 };
 
 static const struct of_device_id mt8365_pctrl_match[] = {

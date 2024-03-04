@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1325edc0_3b6ef1c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-03-04T16:26:59Z",
+      "side": 1,
+      "message": "@Lalith, should the other change https://crrev.com/c/4977626 also be reverted until this is resolved? What\u0027s the effect of just reverting one of the series?",
+      "revId": "914f59eaae7a4072651523b1cd6c14d9d7575da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

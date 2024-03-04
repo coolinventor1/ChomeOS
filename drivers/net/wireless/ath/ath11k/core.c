@@ -102,6 +102,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.current_cc_support = false,
 		.bios_sar_capa = NULL,
 		.support_off_channel_tx = false,
+		.rtscts_profile = 0,
 	},
 	{
 		.hw_rev = ATH11K_HW_IPQ6018_HW10,
@@ -171,6 +172,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.bios_sar_capa = NULL,
 		.support_fw_mac_sequence = false,
 		.support_off_channel_tx = false,
+		.rtscts_profile = 0,
 	},
 	{
 		.name = "qca6390 hw2.0",
@@ -238,6 +240,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.bios_sar_capa = NULL,
 		.support_fw_mac_sequence = true,
 		.support_off_channel_tx = true,
+		.rtscts_profile = 0,
 	},
 	{
 		.name = "qcn9074 hw1.0",
@@ -306,6 +309,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.bios_sar_capa = NULL,
 		.support_fw_mac_sequence = false,
 		.support_off_channel_tx = false,
+		.rtscts_profile = 0,
 	},
 	{
 		.name = "wcn6855 hw2.0",
@@ -373,6 +377,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.bios_sar_capa = &ath11k_hw_sar_capa_wcn6855,
 		.support_fw_mac_sequence = true,
 		.support_off_channel_tx = true,
+		.rtscts_profile = 0x21,
 	},
 	{
 		.name = "wcn6855 hw2.1",
@@ -443,6 +448,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.bios_sar_capa = &ath11k_hw_sar_capa_wcn6855,
 		.support_fw_mac_sequence = true,
 		.support_off_channel_tx = true,
+		.rtscts_profile = 0x21,
 	},
 };
 

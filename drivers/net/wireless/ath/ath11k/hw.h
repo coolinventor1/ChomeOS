@@ -197,6 +197,7 @@ struct ath11k_hw_params {
 	const struct cfg80211_sar_capa *bios_sar_capa;
 	bool support_fw_mac_sequence;
 	bool support_off_channel_tx;
+	u32  rtscts_profile;
 };
 
 struct ath11k_hw_ops {

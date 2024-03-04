@@ -6424,6 +6424,17 @@ static int ath11k_mac_op_add_interface(struct ieee80211_hw *hw,
 			    arvif->vdev_id, ret);
 	}
 
+	if (ab->hw_params.rtscts_profile) {
+		param_id = WMI_VDEV_PARAM_ENABLE_RTSCTS;
+		param_value = ab->hw_params.rtscts_profile;
+		ret = ath11k_wmi_vdev_set_param_cmd(ar, arvif->vdev_id,
+						    param_id, param_value);
+		if (ret) {
+			ath11k_warn(ab, "failed to set rtscts profile for vdev %d: %d\n",
+				    arvif->vdev_id, ret);
+		}
+	}
+
 	ath11k_dp_vdev_tx_attach(ar, arvif);
 
 	if (vif->type != NL80211_IFTYPE_MONITOR &&

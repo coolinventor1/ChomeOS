@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da35639_9e1d44da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2024-03-05T02:01:59Z",
+      "side": 1,
+      "message": "Approved for M123\nhttps://partnerissuetracker.corp.google.com/issues/326503029#comment6",
+      "revId": "819eb61701e8f80d22c678bc529be4826982b54f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

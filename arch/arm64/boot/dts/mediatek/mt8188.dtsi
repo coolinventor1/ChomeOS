@@ -3147,7 +3147,16 @@
 			max-linkrate-mhz = <8100>;
 			status = "disabled";
 		};
+/*
+		dp_phy: dp-phy@1 {
+			compatible = "mediatek,mt8188-dp-phy";
+			ssc-delta-hbr2 = <0x01fe>;
+			status = "disabled";
 
+		};
+
+
+*/
 		dp_tx: dp-tx@1c600000 {
 			#sound-dai-cells = <0>;
 			compatible = "mediatek,mt8188-dp-tx";

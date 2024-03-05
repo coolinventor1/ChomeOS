@@ -317,7 +317,14 @@
 		};
 	};
 };
+/*
+&dp_phy {
 
+	ssc-setting {
+		ssc-delta-hbr-rbr = <0x01fe02b0>;
+	};
+};
+*/
 &edp_tx {
 	status = "disabled";
 

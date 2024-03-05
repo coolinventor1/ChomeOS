@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d02d5b4_f9cf8127",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-05T10:48:29Z",
+      "side": 1,
+      "message": "Please add the following for module autoloading:\n```\nMODULE_DEVICE_TABLE(of, mtk_apu_of_match);\n```",
+      "revId": "476a8cd19421f0981027b9f781fc7e9085f65347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "@Lalith, should the other change https://crrev.com/c/4977626 also be reverted until this is resolved? What\u0027s the effect of just reverting one of the series?",
       "revId": "914f59eaae7a4072651523b1cd6c14d9d7575da8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a4b02ac_e2ead45a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330491
+      },
+      "writtenOn": "2024-03-05T13:25:48Z",
+      "side": 1,
+      "message": "Hi Drew,\n also revert CL https://crrev.com/c/4977625, and create relation chain together.",
+      "parentUuid": "1325edc0_3b6ef1c5",
+      "revId": "914f59eaae7a4072651523b1cd6c14d9d7575da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

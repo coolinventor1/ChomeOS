@@ -1798,7 +1798,7 @@ static enum da7219_mic_amp_in_sel
 static struct da7219_pdata *da7219_fw_to_pdata(struct device *dev)
 {
 	struct da7219_pdata *pdata;
-	const char *of_str;
+	const char *of_str, *mclk_name;
 	u32 of_val32;
 
 	pdata = devm_kzalloc(dev, sizeof(*pdata), GFP_KERNEL);
@@ -1815,6 +1815,9 @@ static struct da7219_pdata *da7219_fw_to_pdata(struct device *dev)
 		dev_warn(dev, "Using default DAI clk names: %s, %s\n",
 			 pdata->dai_clk_names[DA7219_DAI_WCLK_IDX],
 			 pdata->dai_clk_names[DA7219_DAI_BCLK_IDX]);
+
+	if (!device_property_read_string(dev, "dlg,mclk-name", &mclk_name))
+		clk_add_alias("mclk", dev_name(dev), mclk_name, NULL);
 
 	if (device_property_read_u32(dev, "dlg,micbias-lvl", &of_val32) >= 0)
 		pdata->micbias_lvl = da7219_fw_micbias_lvl(dev, of_val32);

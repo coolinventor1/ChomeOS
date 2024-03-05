@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "628c3758_92769875",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 218
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564063
+      },
+      "writtenOn": "2024-03-05T11:12:44Z",
+      "side": 1,
+      "message": "migrate camera kernel (SCP + standard v4l2 mode)",
+      "revId": "19e71287f81f82a7a9c72e3939272026e6e17956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

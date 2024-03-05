@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4504fda2_8f5694c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-03-05T02:31:30Z",
+      "side": 1,
+      "message": "ps47: remove 4768798",
+      "revId": "57cf6bb06cf957e5de4995c7a0d4395855deed8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

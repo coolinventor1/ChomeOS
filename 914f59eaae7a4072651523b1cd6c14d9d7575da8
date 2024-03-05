@@ -34,6 +34,24 @@
       "parentUuid": "1325edc0_3b6ef1c5",
       "revId": "914f59eaae7a4072651523b1cd6c14d9d7575da8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3f00d4_6e7dc749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330491
+      },
+      "writtenOn": "2024-03-05T13:28:56Z",
+      "side": 1,
+      "message": "only revert https://crrev.com/c/4977626, it will be show kernel warning message as \n`WARNING: CPU: 1 PID: 5497 at drivers/gpu/drm/i915/intel_runtime_pm.c:638 intel_runtime_pm_driver_release+0x55/0x59`, but no hang up happened.",
+      "parentUuid": "0a4b02ac_e2ead45a",
+      "revId": "914f59eaae7a4072651523b1cd6c14d9d7575da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

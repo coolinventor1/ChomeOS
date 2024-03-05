@@ -16,6 +16,23 @@
       "message": "Approved for M123\nhttps://partnerissuetracker.corp.google.com/issues/326503029#comment6",
       "revId": "819eb61701e8f80d22c678bc529be4826982b54f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb650d39_d702274e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2024-03-05T02:02:41Z",
+      "side": 1,
+      "message": "Thanks for approval link",
+      "revId": "819eb61701e8f80d22c678bc529be4826982b54f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

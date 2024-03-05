@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13565fc_e4196426",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-05T10:46:54Z",
+      "side": 1,
+      "message": "Please also make the static variables and functions have `mtk_apu_pwr_`  prefix.",
+      "revId": "1bca0e1ebcec1e229c5883dc2b4696054a610b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c882e3e_0d60f8e1",
+        "filename": "drivers/soc/mediatek/apusys/Makefile",
+        "patchSetId": 29
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-05T10:46:54Z",
+      "side": 1,
+      "message": "Can you rename `apu-pwr-ipi-rx.c` to `mtk_apu_pwr.c` and simplify this? And the name should be `mtk_apu_pwr_ipi_rx.c` instead, now that this is a singular driver.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "1bca0e1ebcec1e229c5883dc2b4696054a610b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146b096b_bdea0988",
+        "filename": "drivers/soc/mediatek/apusys/apu-pwr-ipi-rx.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-05T10:46:54Z",
+      "side": 1,
+      "message": "```suggestion\n\tret \u003d rpmsg_send(power_rpmsg-\u003eept, rpmsg_data, sizeof(*rpmsg_data));\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 37
+      },
+      "revId": "1bca0e1ebcec1e229c5883dc2b4696054a610b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1ca546_5b49ac91",
+        "filename": "drivers/soc/mediatek/apusys/apu-pwr-ipi-rx.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-05T10:46:54Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tdev_info(\u0026power_rpmsg-\u003erpdev-\u003edev, \"send reply failed: %d\\n\", ret);\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "1bca0e1ebcec1e229c5883dc2b4696054a610b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65fbcfc5_4b5a69cd",
+        "filename": "drivers/soc/mediatek/apusys/apu-pwr-ipi-rx.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-05T10:46:54Z",
+      "side": 1,
+      "message": "Please add MTK or MediaTek.",
+      "revId": "1bca0e1ebcec1e229c5883dc2b4696054a610b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

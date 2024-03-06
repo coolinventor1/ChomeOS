@@ -52,6 +52,24 @@
       "parentUuid": "0a4b02ac_e2ead45a",
       "revId": "914f59eaae7a4072651523b1cd6c14d9d7575da8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a73d2f_1b911cd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2024-03-06T15:19:56Z",
+      "side": 1,
+      "message": "I prefer we revert both the CLs.",
+      "parentUuid": "ad3f00d4_6e7dc749",
+      "revId": "914f59eaae7a4072651523b1cd6c14d9d7575da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

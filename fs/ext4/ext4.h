@@ -2548,7 +2548,7 @@ static inline int ext4_dir_htree_level(struct super_block *sb)
 /*
  * Timeout and state flag for lazy initialization inode thread.
  */
-#define EXT4_DEF_LI_WAIT_MULT			10
+#define EXT4_DEF_LI_WAIT_MULT			0
 #define EXT4_DEF_LI_MAX_START_DELAY		5
 #define EXT4_LAZYINIT_QUIT			0x0001
 #define EXT4_LAZYINIT_RUNNING			0x0002

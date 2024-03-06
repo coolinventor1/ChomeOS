@@ -102,14 +102,36 @@ struct ipu_psys_pg *__get_pg_buf(struct ipu_psys *psys, size_t pg_size)
 
 struct ipu_psys_kbuffer *ipu_psys_lookup_kbuffer(struct ipu_psys_fh *fh, int fd)
 {
+	struct ipu_psys_kbuffer *fd_kbuf = NULL;
 	struct ipu_psys_kbuffer *kbuf;
+	struct dma_buf *dma_buf;
+	bool found = false;
+
+	dma_buf = dma_buf_get(fd);
+	if (IS_ERR(dma_buf))
+		return NULL;
 
 	list_for_each_entry(kbuf, &fh->bufs_list, list) {
+		/* Our priority is to lookup by dma_buf, not by fd. */
+		if (kbuf->dbuf == dma_buf) {
+			found = true;
+			break;
+		}
+
+		/*
+		 * Even if we found a matching fd carry on, we still can find
+		 * a matching dma_buf.
+		 */
 		if (kbuf->fd == fd)
-			return kbuf;
+			fd_kbuf = kbuf;
 	}
 
-	return NULL;
+	dma_buf_put(dma_buf);
+
+	if (found)
+		return kbuf;
+
+	return fd_kbuf;
 }
 
 struct ipu_psys_kbuffer *

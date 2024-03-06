@@ -113,9 +113,9 @@ static int __verify_length(struct vb2_buffer *vb, const struct v4l2_buffer *b)
 			if (b->m.planes[plane].bytesused > length)
 				return -EINVAL;
 
-			if (b->m.planes[plane].data_offset > 0 &&
-			    b->m.planes[plane].data_offset >= bytesused)
-				return -EINVAL;
+			// if (b->m.planes[plane].data_offset > 0 &&
+			//     b->m.planes[plane].data_offset >= bytesused)
+			//	return -EINVAL;
 		}
 	} else {
 		length = (b->memory == VB2_MEMORY_USERPTR)
@@ -700,6 +700,8 @@ static void fill_buf_caps(struct vb2_queue *q, u32 *caps)
 	if (q->supports_requests)
 		*caps |= V4L2_BUF_CAP_SUPPORTS_REQUESTS;
 #endif
+	if (q->allow_restricted_mem && q->io_modes & VB2_DMABUF)
+		*caps |= V4L2_BUF_CAP_SUPPORTS_RESTRICTED_MEM;
 }
 
 static void validate_memory_flags(struct vb2_queue *q,
@@ -714,7 +716,7 @@ static void validate_memory_flags(struct vb2_queue *q,
 		*flags = 0;
 	} else {
 		/* Clear all unknown flags. */
-		*flags &= V4L2_MEMORY_FLAG_NON_COHERENT;
+		*flags &= V4L2_MEMORY_FLAG_NON_COHERENT | V4L2_MEMORY_FLAG_RESTRICTED;
 	}
 }
 

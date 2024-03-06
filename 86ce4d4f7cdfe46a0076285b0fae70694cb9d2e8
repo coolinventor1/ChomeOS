@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2c4383_7a99e0e4",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-03-06T23:31:24Z",
+      "side": 1,
+      "message": "Instead of doing all this calculation when `ignore_curr` is true, why not check it first. C `||` is a shortcut operation. That is, it will not process anything after the `||` if it finds the first operand true.\n\n```\nif (ignore_curr || (curr \u0026\u0026 (!curr-\u003eon_rq || !entity_eligble(cfs_rq, curr))\n```",
+      "revId": "86ce4d4f7cdfe46a0076285b0fae70694cb9d2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef6b858_d13bb347",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 8133,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-03-06T23:31:24Z",
+      "side": 1,
+      "message": "I don\u0027t often see `some_bool !\u003d true`, why not just `SCHED_WARN_ON(!ignore_curr)`?",
+      "revId": "86ce4d4f7cdfe46a0076285b0fae70694cb9d2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

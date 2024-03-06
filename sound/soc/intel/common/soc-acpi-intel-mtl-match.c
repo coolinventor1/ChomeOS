@@ -182,12 +182,12 @@ static const struct snd_soc_acpi_adr_device rt1712_3_single_adr[] = {
 };
 
 static const struct snd_soc_acpi_adr_device rt722_0_single_adr[] = {
-	{
-		.adr = 0x000030025d072201ull,
-		.num_endpoints = ARRAY_SIZE(rt722_endpoints),
-		.endpoints = rt722_endpoints,
-		.name_prefix = "rt722"
-	}
+       {
+               .adr = 0x000330025d072201ull,
+               .num_endpoints = ARRAY_SIZE(rt722_endpoints),
+               .endpoints = rt722_endpoints,
+               .name_prefix = "rt722"
+       }
 };
 
 static const struct snd_soc_acpi_adr_device mx8373_0_adr[] = {
@@ -281,7 +281,7 @@ static const struct snd_soc_acpi_link_adr mtl_rvp[] = {
 
 static const struct snd_soc_acpi_link_adr mtl_rt722_only[] = {
 	{
-		.mask = BIT(0),
+		.mask = BIT(3),
 		.num_adr = ARRAY_SIZE(rt722_0_single_adr),
 		.adr_d = rt722_0_single_adr,
 	},
@@ -385,10 +385,10 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_mtl_sdw_machines[] = {
 		.sof_tplg_filename = "sof-mtl-rt711-l0-rt1316-l23-rt714-l1.tplg",
 	},
 	{
-		.link_mask = BIT(0),
+		.link_mask = BIT(3),
 		.links = mtl_rt722_only,
 		.drv_name = "sof_sdw",
-		.sof_tplg_filename = "sof-mtl-rt722-l0.tplg",
+		.sof_tplg_filename = "sof-mtl-rt722-l3.tplg",
 	},
 	{
 		.link_mask = BIT(0),

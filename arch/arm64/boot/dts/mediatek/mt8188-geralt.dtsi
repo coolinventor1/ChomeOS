@@ -78,7 +78,21 @@
 		kaslr-seed = <0 0>;
 	};
 
-	dmic_codec: dmic-codec {
+	firmware {
+		optee {
+			compatible = "linaro,optee-tz";
+			method = "smc";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI 547 IRQ_TYPE_LEVEL_HIGH 0>;
+		};
+
+		mtk_svp_heap {
+			compatible = "mediatek,secure_heap";
+			memory-region = <&secure_cma_reserved>;
+		};
+	};
+
+        dmic_codec: dmic-codec {
 		compatible = "dmic-codec";
 		num-channels = <2>;
 		wakeup-delay-ms = <50>;
@@ -183,8 +197,20 @@
 
 		scp_dual_mem_reserved: scp-dual-mem-region {
 			compatible = "shared-dma-pool";
-			reg = <0 0x70000000 0 0xd000000>;
+			reg = <0 0x70000000 0 0x0C000000>;
 			no-map;
+		};
+
+		scp_isp_cma_reserved: cma@7A000000 {
+			compatible = "shared-dma-pool";
+			reg = <0 0x7C000000 0 0x05000000>;
+			reusable;
+		};
+
+		secure_cma_reserved: secure_cma_region {
+			compatible = "mediatek,dynamic-restricted-region";
+			reusable;
+			reg = <0 0x81000000 0 0x18000000>;
 		};
 	};
 
@@ -195,6 +221,11 @@
 		regulator-max-microvolt = <5000000>;
 		enable-active-high;
 		gpio = <&pio 150 GPIO_ACTIVE_HIGH>;
+	};
+
+	mtk_fsource: fsource {
+		compatible = "mtk-fsource";
+		vfsource-supply = <&mt6359_vefuse_ldo_reg>;
 	};
 };
 
@@ -211,6 +242,10 @@
 	mediatek,etdm-out1-cowork-source = <0>; /* in1 */
 	mediatek,etdm-in2-cowork-source = <3>; /* out2 */
 	status = "okay";
+};
+
+&camisp {
+	memory-region = <&scp_isp_cma_reserved>;
 };
 
 &auxadc {
@@ -628,6 +663,16 @@
 	pcie1v8-supply = <&mt6359_vcn18_ldo_reg>;
 	dsc-reset-gpios = <&pio 145 1>;
 	status = "okay";
+
+	pcie@0,0 {
+		#address-cells = <3>;
+		#size-cells = <2>;
+		reg = <0x0000 0 0 0 0>;
+		wifi: pcie@1,0 {
+			reg = <0x0000 0 0 0 0>;
+			wakeup-source;
+		};
+	};
 };
 
 &pciephy {

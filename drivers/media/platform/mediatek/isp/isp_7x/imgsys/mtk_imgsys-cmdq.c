@@ -384,8 +384,16 @@ static int imgsys_cmdq_parser(struct swfrm_info_t *frm_info, struct cmdq_pkt *pk
 			}
 			pr_debug("%s: WRITE with addr(0x%08llx) value(0x%08x) mask(0x%08x)\n",
 				 __func__, cmd->u.address, cmd->u.value, cmd->u.mask);
-			cmdq_pkt_write_value_addr(pkt, (dma_addr_t)cmd->u.address,
-						  cmd->u.value, cmd->u.mask);
+			/* assign address high bit to temp SPR0 */
+			cmdq_pkt_assign(pkt, CMDQ_THR_SPR_IDX0, CMDQ_ADDR_HIGH((dma_addr_t)cmd->u.address));
+			if (cmd->u.mask != GENMASK(31, 0))
+				cmdq_pkt_write_s_mask_value(pkt, CMDQ_THR_SPR_IDX0,
+							    CMDQ_ADDR_LOW((dma_addr_t)cmd->u.address),
+							    cmd->u.value, cmd->u.mask);
+			else
+				cmdq_pkt_write_s_value(pkt, CMDQ_THR_SPR_IDX0,
+						       CMDQ_ADDR_LOW((dma_addr_t)cmd->u.address),
+						       cmd->u.value);
 			break;
 		case IMGSYS_CMD_POLL:
 			if (cmd->u.address < IMGSYS_REG_START ||
@@ -396,9 +404,7 @@ static int imgsys_cmdq_parser(struct swfrm_info_t *frm_info, struct cmdq_pkt *pk
 			}
 			pr_debug("%s: POLL with addr(0x%08llx) value(0x%08x) mask(0x%08x) thd(%d)\n",
 				 __func__, cmd->u.address, cmd->u.value, cmd->u.mask, thd_idx);
-			/* cmdq_pkt_poll(pkt, NULL, cmd->u.value, cmd->u.address, */
-			/* cmd->u.mask, CMDQ_GPR_R15); */
-			cmdq_pkt_poll_addr(pkt, cmd->u.value, cmd->u.address, cmd->u.mask, 1);
+			cmdq_pkt_poll_addr(pkt, (dma_addr_t)cmd->u.address, cmd->u.value, cmd->u.mask);
 			break;
 		case IMGSYS_CMD_WAIT:
 			if (cmd->u.event < 0 || cmd->u.event >= IMGSYS_CMDQ_EVENT_MAX) {

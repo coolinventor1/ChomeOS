@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b415519_2cd79279",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-03-06T09:55:06Z",
+      "side": 1,
+      "message": "ps50: rebase on camera tot",
+      "revId": "d54b3722ddc0cbedc25279cf39fb0dc227fc206a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

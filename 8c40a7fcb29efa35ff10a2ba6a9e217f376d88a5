@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "658fe456_aef27088",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4981,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-03-06T00:18:55Z",
+      "side": 0,
+      "message": "crrev/c/5040977 reverted 40a33a129d. The stable version seems to have fixed the issue.",
+      "revId": "8c40a7fcb29efa35ff10a2ba6a9e217f376d88a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

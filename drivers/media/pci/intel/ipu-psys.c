@@ -102,14 +102,42 @@ struct ipu_psys_pg *__get_pg_buf(struct ipu_psys *psys, size_t pg_size)
 
 struct ipu_psys_kbuffer *ipu_psys_lookup_kbuffer(struct ipu_psys_fh *fh, int fd)
 {
+	struct ipu_psys_kbuffer *fd_kbuf = NULL;
 	struct ipu_psys_kbuffer *kbuf;
+	struct dma_buf *dma_buf;
+	bool found = false;
 
+	/*
+	 * IPU_IOC_UNMAPBUF can be called after final close(). In which
+	 * case dma_buf_get(fd) will fail, because file-table doesn't have
+	 * that fd anymore (or, worse, that fd is already assigned to a
+	 * different file), while psys still holds kbuffer with dma_buf,
+	 * which holds file->f_count. In this case we need to fallback to
+	 * pure fd-lookup and ignore dma_buf_get() failure.
+	 */
+	dma_buf = dma_buf_get(fd);
 	list_for_each_entry(kbuf, &fh->bufs_list, list) {
+		/* Our priority is to lookup by dma_buf, not by fd. */
+		if (!IS_ERR(dma_buf) && kbuf->dbuf == dma_buf) {
+			found = true;
+			break;
+		}
+
+		/*
+		 * Even if we found a matching fd carry on, we still can find
+		 * a matching dma_buf.
+		 */
 		if (kbuf->fd == fd)
-			return kbuf;
+			fd_kbuf = kbuf;
 	}
 
-	return NULL;
+	if (!IS_ERR(dma_buf))
+		dma_buf_put(dma_buf);
+
+	if (found)
+		return kbuf;
+
+	return fd_kbuf;
 }
 
 struct ipu_psys_kbuffer *

@@ -5610,6 +5610,7 @@ static inline int l2cap_conn_param_update_req(struct l2cap_conn *conn,
 
 	memset(&rsp, 0, sizeof(rsp));
 
+<<<<<<< HEAD   (ac4208 BACKPORT: selinux: remove the SELinux lockdown implementatio)
 	err = hci_check_conn_params(min, max, latency, to_multiplier);
 	if (err) {
 		BT_WARN("Invalid conn params min 0x%4.4x max 0x%4.4x latency: 0x%4.4x TO: 0x%4.4x",
@@ -5621,6 +5622,13 @@ static inline int l2cap_conn_param_update_req(struct l2cap_conn *conn,
 			/* latency is invalid, cap it to the max allowed */
 			latency = min(499, (to_multiplier * 4 / max) - 1);
 		}
+=======
+	if (max > hcon->le_conn_max_interval) {
+		BT_DBG("requested connection interval exceeds current bounds.");
+		err = -EINVAL;
+	} else {
+		err = hci_check_conn_params(min, max, latency, to_multiplier);
+>>>>>>> BRANCH (7cfcd0 Linux 5.10.212)
 	}
 
 	if (err)

@@ -118,6 +118,8 @@ struct ipu_psys {
 	int power_gating;
 };
 
+#define IPU_PSYS_MAX_NUM_INACTIVE	8
+
 struct ipu_psys_fh {
 	struct ipu_psys *psys;
 	struct mutex mutex;	/* Protects bufs lists & kcmds fields */

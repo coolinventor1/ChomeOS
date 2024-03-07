@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ee7714c_f5618484",
+        "filename": "drivers/gpu/drm/meson/meson_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-03-07T07:59:10Z",
+      "side": 1,
+      "message": "The incoming patch ae5f10ed95398 is already in the CrOS branch as 1d456750a25f7. Keep using the CrOS version.",
+      "revId": "3e997d8584eb24265a0d7e3be19803bc2b85ca9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b4fd39_c8e2251a",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5308,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-03-07T07:59:10Z",
+      "side": 1,
+      "message": "The conflict is caused by 91f0cd15d20b2 (the revert of 40a33a129d996). The incoming patch 30a5e812f78e3 has fixed the reason of the revert.",
+      "revId": "3e997d8584eb24265a0d7e3be19803bc2b85ca9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

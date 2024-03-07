@@ -36,6 +36,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b50f6f08_47db070f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2024-03-07T20:49:29Z",
+      "side": 1,
+      "message": "There is a bug in the current implementation and we can end up failing can_migrate_task but again choosing the same task in the next iteration since we are relying on pick_task.\n\nI will think about a solution and update the patch.",
+      "revId": "86ce4d4f7cdfe46a0076285b0fae70694cb9d2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae11ec8f_57990c35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2024-03-07T20:49:29Z",
+      "side": 1,
+      "message": "I want to post it upstream, but I was thinking of getting some perf numbers first. Just reasoning about this change is not a clear win because of potential cache implications.",
+      "parentUuid": "447a658a_a370a1e9",
+      "revId": "86ce4d4f7cdfe46a0076285b0fae70694cb9d2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be2c4383_7a99e0e4",
@@ -151,6 +186,24 @@
       "writtenOn": "2024-03-07T14:28:23Z",
       "side": 1,
       "message": "A quick thought: would list_first_entry() give the same effect as this? can_migrate_task will make sure that this is not on src_rq, so we should be safe. One thing to make sure if we go this route is to change `list_move` at line 8944 to `list_move_tail` if sched_feat(DEADLINE_LOAD_BALANCE)",
+      "revId": "86ce4d4f7cdfe46a0076285b0fae70694cb9d2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75854f0b_23ac8f4d",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 8847,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2024-03-07T20:49:29Z",
+      "side": 1,
+      "message": "I don\u0027t think it will give the same effect because the order in the list is based on the time we touched the task not the deadline of the task. So if the task was recently inserted in the rq it will be in the head even if it has a far away deadline.",
+      "parentUuid": "02e7f002_fff4ca2a",
       "revId": "86ce4d4f7cdfe46a0076285b0fae70694cb9d2e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

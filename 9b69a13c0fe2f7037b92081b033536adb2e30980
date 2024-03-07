@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f441a8ea_68f2d3c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 220
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-03-07T07:14:22Z",
+      "side": 1,
+      "message": "rebase ToT onto c35fc1a498 UPSTREAM: platform/x86: p2sb: On Goldmont only cache P2SB and SPI devfn BAR",
+      "revId": "9b69a13c0fe2f7037b92081b033536adb2e30980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

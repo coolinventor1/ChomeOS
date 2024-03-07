@@ -55,6 +55,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ed6dd74_033f95aa",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 8123,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-03-07T13:45:05Z",
+      "side": 1,
+      "message": "Is calling this from the load balance path going to cause side effects?",
+      "revId": "86ce4d4f7cdfe46a0076285b0fae70694cb9d2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fef6b858_d13bb347",
         "filename": "kernel/sched/fair_eevdf.c",
         "patchSetId": 3
@@ -66,6 +83,40 @@
       "writtenOn": "2024-03-06T23:31:24Z",
       "side": 1,
       "message": "I don\u0027t often see `some_bool !\u003d true`, why not just `SCHED_WARN_ON(!ignore_curr)`?",
+      "revId": "86ce4d4f7cdfe46a0076285b0fae70694cb9d2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b55436c8_afff4908",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 8844,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-03-07T13:45:05Z",
+      "side": 1,
+      "message": "Use /* */ for comments.",
+      "revId": "86ce4d4f7cdfe46a0076285b0fae70694cb9d2e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6784be6_1cfdbf5c",
+        "filename": "kernel/sched/fair_eevdf.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 8846,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-03-07T13:45:05Z",
+      "side": 1,
+      "message": "This statement isn\u0027t needed.",
       "revId": "86ce4d4f7cdfe46a0076285b0fae70694cb9d2e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

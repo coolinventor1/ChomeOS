@@ -1616,6 +1616,134 @@
 			};
 		};
 
+		pciephy0: phy@16900000 {
+			compatible = "mediatek,mt8196-pcie-phy";
+			#phy-cells = <0>;
+			reg = <0 0x16900000 0 0x10000>,
+			      <0 0x16920000 0 0x10000>;
+			reg-names = "sif", "ckm";
+			num-lanes = <1>;
+			status = "disabled";
+		};
+
+		pcie0: pcie@16910000 {
+			device_type = "pci";
+			compatible = "mediatek,mt8196-pcie", "mediatek,mt8192-pcie";
+			reg = <0 0x16910000 0 0x4000>;
+			reg-names = "pcie-mac";
+			#address-cells = <3>;
+			#size-cells = <2>;
+			interrupts = <GIC_SPI 337 IRQ_TYPE_LEVEL_HIGH 0>;
+			bus-range = <0x00 0xff>;
+			ranges = <0x82000000 0 0x50000000
+				  0x0 0x50000000 0 0x8000000>;
+			status = "disabled";
+			linux,pci-domain = <0>;
+
+			resets = <&pextp0ao_rst 0>, <&pextp0ao_rst 1>;
+			reset-names = "mac", "phy";
+
+			phys = <&pciephy0>;
+			phy-names = "pcie-phy";
+
+			#interrupt-cells = <1>;
+			interrupt-map-mask = <0 0 0 7>;
+			interrupt-map = <0 0 0 1 &pcie_intc0 0>,
+					<0 0 0 2 &pcie_intc0 1>,
+					<0 0 0 3 &pcie_intc0 2>,
+					<0 0 0 4 &pcie_intc0 3>;
+			pcie_intc0: interrupt-controller {
+				interrupt-controller;
+				#address-cells = <0>;
+				#interrupt-cells = <1>;
+			};
+		};
+
+		pciephy1: phy@16930000 {
+			compatible = "mediatek,mt8196-pcie-phy";
+			#phy-cells = <0>;
+			reg = <0 0x16930000 0 0x10000>,
+			      <0 0x16950000 0 0x10000>;
+			reg-names = "sif", "ckm";
+			num-lanes = <2>;
+			status = "disabled";
+		};
+
+		pcie1: pcie@16940000 {
+			device_type = "pci";
+			compatible = "mediatek,mt8196-pcie", "mediatek,mt8192-pcie";
+			reg = <0 0x16940000 0 0x4000>;
+			reg-names = "pcie-mac";
+			#address-cells = <3>;
+			#size-cells = <2>;
+			interrupts = <GIC_SPI 338 IRQ_TYPE_LEVEL_HIGH 0>;
+			bus-range = <0x00 0xff>;
+			ranges = <0x82000000 0 0x58000000
+				  0x0 0x58000000 0 0x18000000>;
+			status = "disabled";
+			linux,pci-domain = <1>;
+
+			resets = <&pextp1ao_rst 0>, <&pextp1ao_rst 1>;
+			reset-names = "mac", "phy";
+			phys = <&pciephy1>;
+			phy-names = "pcie-phy";
+
+			#interrupt-cells = <1>;
+			interrupt-map-mask = <0 0 0 7>;
+			interrupt-map = <0 0 0 1 &pcie_intc1 0>,
+					<0 0 0 2 &pcie_intc1 1>,
+					<0 0 0 3 &pcie_intc1 2>,
+					<0 0 0 4 &pcie_intc1 3>;
+			pcie_intc1: interrupt-controller {
+				interrupt-controller;
+				#address-cells = <0>;
+				#interrupt-cells = <1>;
+			};
+		};
+
+		pciephy2: phy@16960000 {
+			compatible = "mediatek,mt8196-pcie-phy";
+			#phy-cells = <0>;
+			reg = <0 0x16960000 0 0x10000>,
+			      <0 0x16980000 0 0x10000>;
+			reg-names = "sif", "ckm";
+			num-lanes = <1>;
+			status = "disabled";
+		};
+
+		pcie2: pcie@16970000 {
+			device_type = "pci";
+			compatible = "mediatek,mt8196-pcie", "mediatek,mt8192-pcie";
+			reg = <0 0x16970000 0 0x4000>;
+			reg-names = "pcie-mac";
+			#address-cells = <3>;
+			#size-cells = <2>;
+			interrupts = <GIC_SPI 339 IRQ_TYPE_LEVEL_HIGH 0>;
+			bus-range = <0x00 0xff>;
+			ranges = <0x82000000 0 0x70000000
+				  0x0 0x70000000 0 0x8000000>;
+			status = "disabled";
+			linux,pci-domain = <2>;
+
+			resets = <&pextp1ao_rst 2>, <&pextp1ao_rst 3>;
+			reset-names = "mac", "phy";
+
+			phys = <&pciephy2>;
+			phy-names = "pcie-phy";
+
+			#interrupt-cells = <1>;
+			interrupt-map-mask = <0 0 0 7>;
+			interrupt-map = <0 0 0 1 &pcie_intc2 0>,
+					<0 0 0 2 &pcie_intc2 1>,
+					<0 0 0 3 &pcie_intc2 2>,
+					<0 0 0 4 &pcie_intc2 3>;
+			pcie_intc2: interrupt-controller {
+				interrupt-controller;
+				#address-cells = <0>;
+				#interrupt-cells = <1>;
+			};
+		};
+
 		pextp0cfg_ao_clk: syscon@169b0000 {
 			compatible = "mediatek,mt8196-pextp0cfg_ao", "syscon", "simple-mfd";
 			reg = <0 0x169b0000 0 0x1000>;

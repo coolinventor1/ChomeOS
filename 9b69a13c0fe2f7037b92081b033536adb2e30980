@@ -16,6 +16,23 @@
       "message": "rebase ToT onto c35fc1a498 UPSTREAM: platform/x86: p2sb: On Goldmont only cache P2SB and SPI devfn BAR",
       "revId": "9b69a13c0fe2f7037b92081b033536adb2e30980",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5672c036_344ba3e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 220
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-03-07T07:17:52Z",
+      "side": 1,
+      "message": "The thermal patches seem to have caused conflicts and there appears to have been an architectural change. We need to consult bayliber for support regarding the patches for the 8188 LVTS.\n\n```\nerror: could not apply 86a25bf8d7f56... FROMLIST: thermal: mediatek: Relocate driver to mediatek folder\nerror: could not apply 8396a528e8a97... FROMLIST: thermal: mediatek: Add LVTS drivers for SoC theraml zones for mt8192\nerror: could not apply d5bfd22b72673... FROMLIST: thermal: mediatek: Add thermal zone settings for mt8195\nerror: could not apply 9e9b0bccba653... WIP: thermal: mediatek: Add thermal zone settings for mt8188\nerror: could not apply 0975ddeeedda2... WIP: thermal: mediatek: Switch to new API\nerror: could not apply 4a30ac064d9a9... TEST-ONLY: enable thermal throttle with virtual sensor\n```",
+      "revId": "9b69a13c0fe2f7037b92081b033536adb2e30980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -120,10 +120,14 @@ struct ipu_psys {
 
 struct ipu_psys_fh {
 	struct ipu_psys *psys;
-	struct mutex mutex;	/* Protects bufs_list & kcmds fields */
+	struct mutex mutex;	/* Protects bufs lists & kcmds fields */
 	struct list_head list;
+	struct list_head active_bufs;
+	/* Cache of buffers that "changed" their fd:dma_buf association */
+	struct list_head inactive_bufs;
 	/* Holds all buffers that this fh owns */
-	struct list_head bufs_list;
+	struct list_head bufs;
+	u32 num_inactive;
 	wait_queue_head_t wait;
 	struct ipu_psys_scheduler sched;
 };
@@ -177,7 +181,9 @@ struct ipu_psys_kbuffer {
 	u32 flags;
 	int fd;
 	void *kaddr;
-	struct list_head list;
+	struct list_head active;
+	struct list_head inactive;
+	struct list_head entry;
 	dma_addr_t dma_addr;
 	struct sg_table *sgt;
 	struct dma_buf_attachment *db_attach;

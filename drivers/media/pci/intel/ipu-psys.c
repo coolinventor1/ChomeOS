@@ -114,6 +114,94 @@ struct ipu_psys_pg *__get_pg_buf(struct ipu_psys *psys, size_t pg_size)
 	return kpg;
 }
 
+static inline void ipu_psys_kbuf_unmap(struct ipu_psys_kbuffer *kbuf)
+{
+	if (!kbuf)
+		return;
+
+	kbuf->valid = false;
+	if (kbuf->kaddr) {
+		struct iosys_map dmap;
+
+		iosys_map_set_vaddr(&dmap, kbuf->kaddr);
+		dma_buf_vunmap(kbuf->dbuf, &dmap);
+	}
+	if (kbuf->sgt)
+		dma_buf_unmap_attachment(kbuf->db_attach,
+					 kbuf->sgt,
+					 DMA_BIDIRECTIONAL);
+	if (kbuf->db_attach)
+		dma_buf_detach(kbuf->dbuf, kbuf->db_attach);
+	dma_buf_put(kbuf->dbuf);
+
+	kbuf->db_attach = NULL;
+	kbuf->dbuf = NULL;
+	kbuf->sgt = NULL;
+}
+
+static void __ipu_psys_unmapbuf_locked(struct ipu_psys_fh *fh,
+				       struct ipu_psys_kbuffer *kbuf)
+{
+	struct ipu_psys *psys = fh->psys;
+
+	/* From now on it is not safe to use this kbuffer */
+	ipu_psys_kbuf_unmap(kbuf);
+
+	list_del(&kbuf->entry);
+	list_del(&kbuf->active);
+	list_del(&kbuf->inactive);
+
+	if (!kbuf->userptr)
+		kfree(kbuf);
+
+	dev_dbg(&psys->adev->dev, "%s fd %d unmapped\n", __func__, kbuf->fd);
+}
+
+static struct ipu_psys_kbuffer *
+ipu_psys_kbuffer_activate(int fd, struct ipu_psys_fh *fh)
+{
+	struct ipu_psys_kbuffer *kbuf;
+	struct dma_buf *dma_buf;
+	bool found = false;
+
+	dma_buf = dma_buf_get(fd);
+	if (IS_ERR(dma_buf))
+		return NULL;
+
+	list_for_each_entry(kbuf, &fh->inactive_bufs, inactive) {
+		/* Lookup only by dma_buf */
+		if (kbuf->dbuf == dma_buf) {
+			found = true;
+			break;
+		}
+	}
+
+	dma_buf_put(dma_buf);
+
+	if (!found)
+		return NULL;
+
+	list_del_init(&kbuf->inactive);
+	list_add(&kbuf->active, &fh->active_bufs);
+	return kbuf;
+}
+
+static void ipu_psys_kbuffer_deactivate(struct ipu_psys_fh *fh,
+					struct ipu_psys_kbuffer *kbuf)
+{
+	fh->num_inactive++;
+	list_del_init(&kbuf->active);
+	list_add_tail(&kbuf->inactive, &fh->inactive_bufs);
+
+	while (fh->num_inactive > IPU_PSYS_MAX_NUM_INACTIVE) {
+		kbuf = list_first_entry(&fh->inactive_bufs,
+					struct ipu_psys_kbuffer,
+					inactive);
+		__ipu_psys_unmapbuf_locked(fh, kbuf);
+		fh->num_inactive--;
+	}
+}
+
 struct ipu_psys_kbuffer *ipu_psys_lookup_kbuffer(struct ipu_psys_fh *fh, int fd)
 {
 	struct ipu_psys_kbuffer *fd_kbuf = NULL;
@@ -145,6 +233,15 @@ struct ipu_psys_kbuffer *ipu_psys_lookup_kbuffer(struct ipu_psys_fh *fh, int fd)
 	if (found)
 		return kbuf;
 
+	/* Try to activate buffer */
+	kbuf = ipu_psys_kbuffer_activate(fd, fh);
+	if (kbuf)
+		return kbuf;
+
+	/*
+	 * Return one with the matching fd (if any), but that buffer
+	 * most likely will be deactivated
+	 */
 	return fd_kbuf;
 }
 
@@ -470,31 +567,6 @@ open_failed:
 	return rval;
 }
 
-static inline void ipu_psys_kbuf_unmap(struct ipu_psys_kbuffer *kbuf)
-{
-	if (!kbuf)
-		return;
-
-	kbuf->valid = false;
-	if (kbuf->kaddr) {
-		struct iosys_map dmap;
-
-		iosys_map_set_vaddr(&dmap, kbuf->kaddr);
-		dma_buf_vunmap(kbuf->dbuf, &dmap);
-	}
-	if (kbuf->sgt)
-		dma_buf_unmap_attachment(kbuf->db_attach,
-					 kbuf->sgt,
-					 DMA_BIDIRECTIONAL);
-	if (kbuf->db_attach)
-		dma_buf_detach(kbuf->dbuf, kbuf->db_attach);
-	dma_buf_put(kbuf->dbuf);
-
-	kbuf->db_attach = NULL;
-	kbuf->dbuf = NULL;
-	kbuf->sgt = NULL;
-}
-
 static int ipu_psys_unmapbuf_locked(int fd, struct ipu_psys_fh *fh,
 				    struct ipu_psys_kbuffer *kbuf)
 {
@@ -505,17 +577,7 @@ static int ipu_psys_unmapbuf_locked(int fd, struct ipu_psys_fh *fh,
 		return -EINVAL;
 	}
 
-	/* From now on it is not safe to use this kbuffer */
-	ipu_psys_kbuf_unmap(kbuf);
-
-	list_del(&kbuf->entry);
-	list_del(&kbuf->active);
-
-	if (!kbuf->userptr)
-		kfree(kbuf);
-
-	dev_dbg(&psys->adev->dev, "%s fd %d unmapped\n", __func__, fd);
-
+	__ipu_psys_unmapbuf_locked(fh, kbuf);
 	return 0;
 }
 
@@ -535,6 +597,7 @@ static int ipu_psys_release(struct inode *inode, struct file *file)
 
 		list_del(&kbuf->entry);
 		list_del(&kbuf->active);
+		list_del(&kbuf->inactive);
 		db_attach = kbuf->db_attach;
 
 		/* Unmap and release buffers */
@@ -657,21 +720,16 @@ int ipu_psys_mapbuf_locked(int fd, struct ipu_psys_fh *fh,
 		dev_dbg(&psys->adev->dev,
 			"dmabuf fd %d with kbuf %p changed, need remap.\n",
 			fd, kbuf);
-		ret = ipu_psys_unmapbuf_locked(fd, fh, kbuf);
-		if (ret)
-			goto mapbuf_fail;
 
-		kbuf = ipu_psys_lookup_kbuffer(fh, fd);
-		/* changed external dmabuf */
+		ipu_psys_kbuffer_deactivate(fh, kbuf);
+
+		kbuf = ipu_psys_kbuffer_alloc();
 		if (!kbuf) {
-			kbuf = ipu_psys_kbuffer_alloc();
-			if (!kbuf) {
-				ret = -ENOMEM;
-				goto mapbuf_fail;
-			}
-			list_add(&kbuf->entry, &fh->bufs);
-			list_add(&kbuf->active, &fh->active_bufs);
+			ret = -ENOMEM;
+			goto mapbuf_fail;
 		}
+		list_add(&kbuf->entry, &fh->bufs);
+		list_add(&kbuf->active, &fh->active_bufs);
 	}
 
 	if (kbuf->sgt) {
@@ -724,6 +782,7 @@ kbuf_map_fail:
 
 	list_del(&kbuf->entry);
 	list_del(&kbuf->active);
+	list_del(&kbuf->inactive);
 	if (!kbuf->userptr)
 		kfree(kbuf);
 

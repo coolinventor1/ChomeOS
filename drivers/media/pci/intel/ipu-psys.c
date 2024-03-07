@@ -574,7 +574,7 @@ static int ipu_psys_unmapbuf_locked(int fd, struct ipu_psys_fh *fh,
 {
 	struct ipu_psys *psys = fh->psys;
 
-	if (!kbuf || fd != kbuf->fd) {
+	if (WARN_ON_ONCE(!kbuf || !kbuf->dbuf)) {
 		dev_err(&psys->adev->dev, "invalid kbuffer\n");
 		return -EINVAL;
 	}

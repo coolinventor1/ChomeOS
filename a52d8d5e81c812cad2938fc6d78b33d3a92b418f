@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d8e269_2c4ea6c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 225
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-03-07T15:57:55Z",
+      "side": 1,
+      "message": "Remove CMDQ WIP patches and fix conflict and build error.\n\nThe change history from ps224 to ps225:\n```\n9b69a13c0fe2 (HEAD) DO-NOT-SUBMIT: MT8188 Geralt ToT - Kernel 6.1\n...snip...\n752839b8f306 WIP: media: mediatek: vcodec: tmp patch to test svp decoder\n\nREMOVE -- 6db168ec137c WIP: mailbox: mtk-cmdq: Add cmdq_mbox_set_thread_timeout()\n\n05f7ec12c015 CHROMIUM: config: mediatek: Rename SVP config to RESTRICTED\n...snip...\n4a83d9e85709 BACKPORT: FROMLIST: mailbox: mediatek: Add secure CMDQ driver support for CMDQ driver\n\nMODIFY \u003e\u003e 48c15204c67f BACKPORT: FROMLIST: mailbox: mediatek: Add CMDQ secure mailbox driver\nMODIFY \u003e\u003e 5d3b9a55801f BACKPORT: FROMLIST: mailbox: mediatek: Move reuseable definition to header for secure driver\n\na2dd31f24712 BACKPORT: FROMLIST: soc: mediatek: cmdq: Add cmdq_pkt_finalize_loop for looping cmd with irq\n\nMODIFY \u003e\u003e fede0900c46c BACKPORT: FROMLIST: mailbox: mtk-cmdq: Support GCE loop packets in interrupt handler\nMODIFY \u003e\u003e 8837bf208db0 BACKPORT: FROMLIST: soc: mediatek: cmdq: Add cmdq_pkt_write_s_reg_value to support write value to reg\nMODIFY \u003e\u003e e483bf77e58c BACKPORT: FROMLIST: soc: mediatek: cmdq: Add cmdq_pkt_logic_command to support math operation\n\n127c017e2614 BACKPORT: FROMLIST: dt-bindings: mailbox: Add mboxes property for CMDQ secure driver\n...snip...\nab11716bf354 WIP: config: enable Mediatek ISP7x IMGSYS drivers\n\nADD \u003e\u003e 27c4807f2973 WIP: media: platform: mediatek: isp: mtk_imgsys-cmdq: Fix build error\n\nb397055d9037 WIP: media: platform: mediatek: isp: add V4L2 IMGSYS driver\n...snip...\ne44704f1590d TEST-ONLY: config: arm64: mediatek: Enable MTK_FSOURCE\n\nREMOVE -- da49aafdc116 CHROMIUM: Driver: mailbox: change hw timeout to sw timeout\nREMOVE -- 2910daaf71a6 Driver: cmdq: cmdq API for isp driver\n\n8cca57582ad0 WIP: memory: mtk-smi: add clamp function to protect ISP SW reset\n...snip...\n0c97704b3bbc FROMLIST: PCI: mediatek-gen3: Add power and reset control feature for downstream component\n\nADD ++ e3553012c8e5 FROMLIST: soc: mediatek: mtk-cmdq: Add cmdq_pkt_acquire_event() function\nADD ++ edf4a871d2d7 FROMLIST: soc: mediatek: mtk-cmdq: Add cmdq_pkt_poll_addr() function\nADD ++ 43eeb3825b64 FROMLIST: soc: mediatek: mtk-cmdq: Add cmdq_pkt_mem_move() function\nADD ++ db355e38cfb9 FROMLIST: soc: mediatek: mtk-cmdq: Add specific purpose register definitions for GCE\nADD ++ 5677e77a33f4 CHROMIUM: arm64: dts: mt8188: Change the 2nd compatible of gamma\n\nbd6cc28581f3 CHROMIUM: arm64: dts: mediatek: mt8188: Add MT8183 in disp ovl compatible\n...snip...\n9af0c25b80e8 FROMGIT: drm/udl: Add ARGB8888 as a format\nHEAD chromeos-6.1\n```",
+      "revId": "a52d8d5e81c812cad2938fc6d78b33d3a92b418f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

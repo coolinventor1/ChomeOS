@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6da062_791b7a9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 228
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-08T07:45:39Z",
+      "side": 1,
+      "message": "Apply for AIE driver comment\n#1484\n#469",
+      "revId": "9183c46612e806b016a40be7490bcecdcae27e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

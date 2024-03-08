@@ -51,6 +51,24 @@
       "message": "Could you double check that we don\u0027t really need to take the mutex in vfd_open and vfd_release?",
       "revId": "63b9a7ac1491c1e1b386b9a8abd3ce1efc1ab4e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3997121a_c0b3196c",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-08T07:05:59Z",
+      "side": 1,
+      "message": "As I mentioned, our AIE driver does not support multiple instances. Therefore, even if we implement a mutex, any operations within this function will still fail when a second client attempts to open it, correct?",
+      "parentUuid": "b2fc1651_a3aea354",
+      "revId": "63b9a7ac1491c1e1b386b9a8abd3ce1efc1ab4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

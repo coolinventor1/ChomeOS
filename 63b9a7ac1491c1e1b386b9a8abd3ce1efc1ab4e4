@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bfffbd2d_97aea437",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-08T06:44:43Z",
+      "side": 1,
+      "message": "In original design , AIE driver flow only support open one time.\nSo skip open/release pair after first time .\nOr probe tool will lead to problem on this issue \n\nhttps://partnerissuetracker.corp.google.com/issues/325896948",
+      "parentUuid": "d07456c6_4d2ca419",
+      "revId": "63b9a7ac1491c1e1b386b9a8abd3ce1efc1ab4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2fc1651_a3aea354",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 166

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a03cbb_1a8b8bd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 226
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-08T06:01:48Z",
+      "side": 1,
+      "message": "AIE driver: Added state checks to prevent an unexpected sequence of operations",
+      "revId": "a64ccf7c88f02a772db71fc5048efff580374250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

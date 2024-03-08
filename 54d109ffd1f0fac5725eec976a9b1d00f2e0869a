@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dedcedaf_94c56e36",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_header_desc.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-08T06:24:55Z",
+      "side": 1,
+      "message": "I guess the correct content is\nreserved[0] -\u003e isp_addr\nreserved[1] -\u003e size\n?",
+      "parentUuid": "89662461_35e62b9c",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "54d109ffd1f0fac5725eec976a9b1d00f2e0869a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf41fa11_48d58300",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_header_desc.h",
         "patchSetId": 14
@@ -157,6 +181,29 @@
         "startChar": 0,
         "endLine": 116,
         "endChar": 2
+      },
+      "revId": "54d109ffd1f0fac5725eec976a9b1d00f2e0869a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f21bd6c3_d963d6e4",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_header_desc.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-08T06:24:55Z",
+      "side": 1,
+      "message": "Can this just be struct buf_info bufs[TMAX?]",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 44
       },
       "revId": "54d109ffd1f0fac5725eec976a9b1d00f2e0869a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

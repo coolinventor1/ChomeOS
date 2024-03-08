@@ -1,0 +1,29 @@
+--- arch/arm64/boot/dts/mediatek/mt8188.dtsi
++++ arch/arm64/boot/dts/mediatek/mt8188.dtsi
+@@ -1303,7 +1303,15 @@ spmi: spmi@10027000 {
+ 				      "pmif_tmr_ck",
+ 				      "spmimst_clk_mux";
+ 			assigned-clocks = <&topckgen CLK_TOP_SPMI_M_MST>;
+-			assigned-clock-parents = <&topckgen CLK_TOP_MAINPLL_D7_D8>;
++			assigned-clock-parents = <&topckgen CLK_TOP_ULPOSC1_D10>;
++		};
++
++		systracker: systracker@10208000 {
++			compatible = "mediatek,bus_dbg-v2";
++			reg = <0 0x10208000 0 0x1000>,
++			      <0 0x10001000 0 0x1000>;
++			mediatek,bus_dbg_con_offset = <0x2fc>;
++			interrupts = <GIC_SPI 207 IRQ_TYPE_LEVEL_HIGH 0>;
+ 		};
+ 
+ 		infra_iommu: iommu@10315000 {
+@@ -4325,7 +6074,8 @@ jpgdec@1a040000 {
+ 
+ 		ovl0: ovl@1c000000 {
+ 			compatible = "mediatek,mt8188-disp-ovl",
+-				     "mediatek,mt8195-disp-ovl";
++				     "mediatek,mt8195-disp-ovl",
++				     "mediatek,mt8183-disp-ovl";
+ 			reg = <0 0x1c000000 0 0x1000>;
+ 			interrupts = <GIC_SPI 636 IRQ_TYPE_LEVEL_HIGH 0>;
+ 			power-domains = <&spm MT8188_POWER_DOMAIN_VDOSYS0>;

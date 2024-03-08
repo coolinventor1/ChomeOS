@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f96fa98_e410a0cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2024-03-08T18:47:43Z",
+      "side": 1,
+      "message": "Is this meant to be part of the same CL chain?",
+      "revId": "dab67f2cb6a9d7f5645f1798a93f46a90951b144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

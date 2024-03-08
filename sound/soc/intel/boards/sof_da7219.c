@@ -272,8 +272,6 @@ SND_SOC_DAILINK_DEF(ssp1_pin,
 
 SND_SOC_DAILINK_DEF(ssp2_pin,
 	DAILINK_COMP_ARRAY(COMP_CPU("SSP2 Pin")));
-SND_SOC_DAILINK_DEF(dummy_codec,
-	DAILINK_COMP_ARRAY(COMP_CODEC("snd-soc-dummy", "snd-soc-dummy-dai")));
 
 SND_SOC_DAILINK_DEF(dmic_pin,
 	DAILINK_COMP_ARRAY(COMP_CPU("DMIC01 Pin")));
@@ -430,21 +428,13 @@ static struct snd_soc_dai_link adl_dais[] = {
 		SND_SOC_DAILINK_REG(idisp4_pin, idisp4_codec, platform),
 	},
 	{
-		.name = "SSP1-Codec",
+		.name = "SSP2-Codec",
 		.id = 7,
 		.no_pcm = 1,
 		.dpcm_playback = 1,
 		/* feedback stream or firmware-generated echo reference */
 		.dpcm_capture = 1,
-		SND_SOC_DAILINK_REG(ssp1_pin, max_98373_components, platform),
-	},
-	{
-		.name = "SSP2-BT",
-		.id = 8,
-		.no_pcm = 1,
-		.dpcm_playback = 1,
-		.dpcm_capture = 1,
-		SND_SOC_DAILINK_REG(ssp2_pin, dummy_codec, platform),
+		SND_SOC_DAILINK_REG(ssp2_pin, max_98373_components, platform),
 	},
 };
 

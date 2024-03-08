@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc08fa83_7ab72993",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 165
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-08T06:25:26Z",
+      "side": 1,
+      "message": "Do we have a function to clean-up to pair with this?",
+      "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c9f2bc_08e31113",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 165
+      },
+      "lineNbr": 1684,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-08T06:25:26Z",
+      "side": 1,
+      "message": "Could we delete this sysfs entry if we get rid of the configs to change the USER/KERNEL mode?",
+      "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f06648b3_5c34861d",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 165
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-08T06:25:26Z",
+      "side": 1,
+      "message": "How do the system suspend and runtime suspend work?\n\nWhat I can read from the code is: The runtime suspend does not check num_composing so it disables the clock regardless of any in-flight request, whereas the system suspend actually wait for the completion. Is that correct?\n\nI\u0027m wondering why you can disable the clock when the AIE hardware can be busy.",
+      "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7a5c7c_b0fb75b5",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 165
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-08T06:25:26Z",
+      "side": 1,
+      "message": "I suppose you can combine the following assignment line?\n\nPlease also check for similar places in this file.",
+      "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

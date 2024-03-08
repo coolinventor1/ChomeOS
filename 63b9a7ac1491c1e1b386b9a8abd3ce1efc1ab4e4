@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d07456c6_4d2ca419",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-08T06:25:26Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t get this logic.\n\nI suppose when there\u0027s a second open, it sets STATE_MULTI. But what if there\u0027s a third one?",
+      "revId": "63b9a7ac1491c1e1b386b9a8abd3ce1efc1ab4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

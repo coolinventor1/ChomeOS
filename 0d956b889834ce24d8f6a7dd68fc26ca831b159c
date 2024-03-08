@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99fb6a17_6865c9e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 231
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-03-08T10:19:17Z",
+      "side": 1,
+      "message": "change CL:5183875 to CL:5355790, change CL:5173269 to CL:5355791, change CL:5173271 to CL:5355792",
+      "revId": "0d956b889834ce24d8f6a7dd68fc26ca831b159c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

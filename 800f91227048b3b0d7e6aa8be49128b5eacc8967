@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1bfd7c7_0d8d691a",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 165
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-08T06:59:46Z",
+      "side": 1,
+      "message": "System suspend is normal suspend , I mean it happened when you press power key or some suspend event \nAbout runtime suspend , the target is to reduce power consumption under used state .\nFor example:\nWhen job is done, nothing to do before next frame .\nSo we put those api to \n\nstatic void mtk_aie_hw_job_finish(struct mtk_aie_dev *fd,\n\t\t\t\t  enum vb2_buffer_state vb_state)\n{\n\u003d\u003e\n\tpm_runtime_put(fd-\u003edev);\n\n\nstatic int mtk_aie_hw_job_exec(struct mtk_aie_dev *fd)\n{\n\u003d\u003e\n\tpm_runtime_get_sync(fd-\u003edev);",
+      "parentUuid": "f06648b3_5c34861d",
+      "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf7a5c7c_b0fb75b5",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
         "patchSetId": 165

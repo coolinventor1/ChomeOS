@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed88da42_8c89abaf",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_header_desc.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-08T06:10:54Z",
+      "side": 1,
+      "message": "What does these mean the number mean? Downsize to 1/4, 1/2? What about 42?\nCan you add some comment or documentation? I think we need to expose this for the userspace, therefore need some explanation.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "54d109ffd1f0fac5725eec976a9b1d00f2e0869a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad05be6a_d7b031c7",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_header_desc.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-08T06:10:54Z",
+      "side": 1,
+      "message": "What is COMPACT_USE? Can we get rid of the non-compact version?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "54d109ffd1f0fac5725eec976a9b1d00f2e0869a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294bad94_b78f6a8a",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_header_desc.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-08T06:10:54Z",
+      "side": 1,
+      "message": "We need to support V4L2 MMAP buffer allocation, so a buffer does not necessarily have a fd passed from the userspace.\n\nNow that we use SCP, can we get rid of this FD?\nI tried to not setting the FD, SCP seems to crash in that case.",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "54d109ffd1f0fac5725eec976a9b1d00f2e0869a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89662461_35e62b9c",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_header_desc.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-08T06:10:54Z",
+      "side": 1,
+      "message": "Can we give the fields proper names instead of using reserved?",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "54d109ffd1f0fac5725eec976a9b1d00f2e0869a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf41fa11_48d58300",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_header_desc.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-08T06:10:54Z",
+      "side": 1,
+      "message": "Can we clean this up? I don\u0027t think we need this struct as a layer in between.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 2
+      },
+      "revId": "54d109ffd1f0fac5725eec976a9b1d00f2e0869a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d37e3ff_10aee9bd",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_header_desc.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-08T06:10:54Z",
+      "side": 1,
+      "message": "Do we need this?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 13
+      },
+      "revId": "54d109ffd1f0fac5725eec976a9b1d00f2e0869a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb9554e_8b0ec353",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_header_desc.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-08T06:10:54Z",
+      "side": 1,
+      "message": "Can we get rid of this struct? I see this is used in struct img_ipi_frameparam, whose size is passed to scp\ninfo.frameparam_size \u003d sizeof(struct img_ipi_frameparam);\n\nWhere do we actually use this struct? I don\u0027t think the driver uses it.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 2
+      },
+      "revId": "54d109ffd1f0fac5725eec976a9b1d00f2e0869a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

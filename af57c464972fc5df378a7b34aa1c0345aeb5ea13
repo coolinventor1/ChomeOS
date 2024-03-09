@@ -33,6 +33,23 @@
       "message": "Pin-yen is reviewing this patch upstream. I\u0027ll let him decide if the patch is good to be merged or still need some major fixes.",
       "revId": "af57c464972fc5df378a7b34aa1c0345aeb5ea13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a176ef_bc00c74f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-03-09T06:49:32Z",
+      "side": 1,
+      "message": "I still have some concern about the code quality like code comments and why we need to do a loop in the irq handler.\nBut I have no concern on functionality or stability given that this has been well verified by the Huaqin team. Let\u0027s unblock the FROMLIST patch but continue the review process on the mailing list.",
+      "revId": "af57c464972fc5df378a7b34aa1c0345aeb5ea13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

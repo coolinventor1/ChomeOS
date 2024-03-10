@@ -1507,6 +1507,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb85d7b_1ce10d69",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a11f45d_f540328f",
+      "revId": "bcaeb3e68197c14eb2b6314552f427ef8e2b0975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88443b19_4fda35ef",
@@ -1629,6 +1647,24 @@
       "writtenOn": "2024-02-01T13:39:59Z",
       "side": 1,
       "message": "nit: I\u0027d put the u32-type members together if there\u0027s no restriction that `icid` needs to be the last one.",
+      "revId": "bcaeb3e68197c14eb2b6314552f427ef8e2b0975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec089437_abdd5850",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ee85191_61306e86",
       "revId": "bcaeb3e68197c14eb2b6314552f427ef8e2b0975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

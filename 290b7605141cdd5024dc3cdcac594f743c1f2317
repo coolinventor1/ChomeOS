@@ -1,0 +1,492 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4481528a_328d36ee",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "This is unused (because you just use ts-\u003exfer_data directly).\n\nAnd since the command is always an `u8`, it makes no sense to put the fixed command sequence into `xfer_data` - you can always construct a local u8 array in here, something like:\n\n```\nstatic int himax_spi_read(struct himax_ts_data *ts, u8 tx_cmd, u8 *rx_buf, u32 rx_len)\n{\n\tint ret;\n\tint retry;\n\tu8 tx_buf[3] \u003d { HIMAX_SPI_FUNCTION_READ, tx_cmd, 0 };\n\tstruct spi_message msg;\n\tstruct spi_transfer xfer[2] \u003d {\n\t\t{ .tx_buf \u003d \u0026tx_buf, .len \u003d HIMAX_BUS_R_HLEN },\n\t\t{ .rx_buf \u003d rx_buf, .len \u003d rx_len },\n\t};\n\t...\n}\n```\n\nAnd with this you can drop some redundant code on the caller side.",
+      "range": {
+        "startLine": 26,
+        "startChar": 56,
+        "endLine": 26,
+        "endChar": 59
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ac3890_6f343840",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "You\u0027re sharing the same tx \u0026 rx buf in one `spi_transfer`, and with no offset i.e. the data you read will overwrite the commands you send...\n\nI don\u0027t know if the behavior was properly defined or would ever work as you expected (i.e. whether `spi_sync()` would be smart enough to write with the `tx_buf` then read from `rx_buf`)...\n\nI\u0027m not very familiar with SPI interface but it just looks weird to me. You probably want to separate it into two `spi_transfer` - one for tx then one for rx, and add them to the same `spi_message`.\nAt least that seems to be the common case for other drivers. You can search for usages with `spi_message_add_tail()` for more examples.",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cbc30a6_38acd5f3",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "In any cases, initialize them along with the declaration",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdd8e43a_bd8da75c",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "It\u0027s not _that_ unlikely to happen (given the expected retry count is 3)?\nJust `(!ret)` is enough.",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9844ee0_1fba69ea",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "`u8 *tx_buf, u32 tx_len`",
+      "range": {
+        "startLine": 74,
+        "startChar": 53,
+        "endLine": 74,
+        "endChar": 72
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8db4386_8c9c80a6",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "This is for u32, so `%u`\n\nThe same applies to the other dev prints",
+      "range": {
+        "startLine": 124,
+        "startChar": 28,
+        "endLine": 124,
+        "endChar": 30
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aecbaf96_00b1f2a6",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "`-EINVAL`",
+      "range": {
+        "startLine": 126,
+        "startChar": 10,
+        "endLine": 126,
+        "endChar": 16
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e50a608_1c69b531",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "Just `HIMAX_SPI_FUNCTION_READ` here and drop `hw_addr`",
+      "range": {
+        "startLine": 134,
+        "startChar": 20,
+        "endLine": 134,
+        "endChar": 27
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8be6c95_fe43cbd2",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "You already have a `himax_spi_write()` which stands for SPI bus write, so you don\u0027t have to emphasize \"bus\" here.\n\nSo maybe just `himax_write()`. Also \"Himax bus\" doesn\u0027t make any sense.\n\nSame applies to the read side.",
+      "range": {
+        "startLine": 147,
+        "startChar": 23,
+        "endLine": 147,
+        "endChar": 46
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722d9ab4_12efc0df",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "You probably mean Himax IC?",
+      "range": {
+        "startLine": 154,
+        "startChar": 29,
+        "endLine": 154,
+        "endChar": 42
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419ed83e_eae58fdc",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "memset ts-\u003exfer_data, just to be safe (and you did that for the read part)",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d9bbaa5_419a4cdf",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "```\nif (!ret) {\n\tdev_err(ts-\u003edev, \"%s: failed, ret \u003d %d\\n\", __func__, ret);\n\treturn ret;\n}\n\nif (written !\u003d len + HIMAX_BUS_W_HLEN) {\n\tdev_err(ts-\u003edev, \"%s: actual write length mismatched: %u !\u003d %u\\n\",\n\t\t__func__, written, len + HIMAX_BUS_W_HLEN);\n\treturn -EIO;\n}\n\nreturn 0;\n```",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 59
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609c9acd_78dbf554",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "`himax_enable_burst_mode()`.\n\nThe naming is confusing when putting it with `himax_mcu_burst_enable()`.",
+      "range": {
+        "startLine": 244,
+        "startChar": 3,
+        "endLine": 244,
+        "endChar": 25
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc9e6edf_9db8a0c6",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "Gerrit UI shows tabs in width of 8, and the macros in .h are still not fully aligned.\n\nI expect at least same group of macros have the same indentation level.",
+      "range": {
+        "startLine": 39,
+        "startChar": 42,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4334a9f_d1481a10",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "nit: space before `\\`",
+      "range": {
+        "startLine": 41,
+        "startChar": 36,
+        "endLine": 41,
+        "endChar": 37
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73416ac3_b67cfc30",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "register",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 10
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e985e56a_308e7826",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "hx83102j-specific",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d6c8cf_7c3cc75e",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "`HIMAX_HX83102J_REG_ADDR_TCON_RST`",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 36
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a949bbd_6cd64ab1",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "register",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 15
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d652fcde_eca2d74e",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "nit: Add a comment for `HIMAX_SPI_FUNCTION_*`",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea3d4b9b_3caff676",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "This name doesn\u0027t explain itself... maybe `touch_data_sz` or `data_sz`?",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 18
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c2eef8_80f6f3b5",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-10T18:05:30Z",
+      "side": 1,
+      "message": "xfer_buf_sz",
+      "range": {
+        "startLine": 251,
+        "startChar": 5,
+        "endLine": 251,
+        "endChar": 19
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

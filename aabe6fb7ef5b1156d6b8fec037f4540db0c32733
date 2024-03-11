@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "122f952c_8b5533f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2024-03-11T03:12:08Z",
+      "side": 1,
+      "message": "M123 merge approval: b/328025464#comment17",
+      "revId": "aabe6fb7ef5b1156d6b8fec037f4540db0c32733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

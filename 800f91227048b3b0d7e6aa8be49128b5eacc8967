@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8b5faf6_03e6733a",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 165
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-11T02:09:26Z",
+      "side": 1,
+      "message": "Where is the \"remove\" API? Which function?",
+      "parentUuid": "5d062279_8b090ea9",
+      "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85c9f2bc_08e31113",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 165
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "System suspend is normal suspend , I mean it happened when you press power key or some suspend event \nAbout runtime suspend , the target is to reduce power consumption under used state .\nFor example:\nWhen job is done, nothing to do before next frame .\nSo we put those api to \n\nstatic void mtk_aie_hw_job_finish(struct mtk_aie_dev *fd,\n\t\t\t\t  enum vb2_buffer_state vb_state)\n{\n\u003d\u003e\n\tpm_runtime_put(fd-\u003edev);\n\n\nstatic int mtk_aie_hw_job_exec(struct mtk_aie_dev *fd)\n{\n\u003d\u003e\n\tpm_runtime_get_sync(fd-\u003edev);",
       "parentUuid": "f06648b3_5c34861d",
+      "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850e8bd1_cd34d71c",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 165
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-11T02:09:26Z",
+      "side": 1,
+      "message": "Okay, so this driver only does pm_runtime_put() when there\u0027s no more in-flight operations. That makes sense.\n\nProbably what confuses me is that this driver checks if the device is runtime suspended in mtk_aie_resume(). Why do we need that then?",
+      "parentUuid": "b1bfd7c7_0d8d691a",
       "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +191,24 @@
       "side": 1,
       "message": "Combination done in the latest version",
       "parentUuid": "6b427c2f_1e2dd032",
+      "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55bf1783_3d16102a",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 165
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-11T02:09:26Z",
+      "side": 1,
+      "message": "Hmm, could you check if the latest version is in a state that you intended? It might have been replaced with something else by rebase.",
+      "parentUuid": "ef7c48d2_13d685b5",
       "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

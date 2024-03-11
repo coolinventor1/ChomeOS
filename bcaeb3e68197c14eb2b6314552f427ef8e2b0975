@@ -1483,6 +1483,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e1a691_beb06463",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa604b1c_e25a0102",
+      "revId": "bcaeb3e68197c14eb2b6314552f427ef8e2b0975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a037c62e_d1985ebb",
@@ -1635,6 +1653,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c4a6ac_e0867f7f",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "785eecfd_66fef3d0",
+      "range": {
+        "startLine": 317,
+        "startChar": 42,
+        "endLine": 317,
+        "endChar": 44
+      },
+      "revId": "bcaeb3e68197c14eb2b6314552f427ef8e2b0975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f984f469_c52f7bd2",
@@ -1736,6 +1778,24 @@
       "side": 1,
       "message": "Explained in doc of function, it maybe another Himax IC.",
       "parentUuid": "bdedc25e_46812ca3",
+      "revId": "bcaeb3e68197c14eb2b6314552f427ef8e2b0975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a79db9d_85021752",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "df7e958f_0da4fff4",
       "revId": "bcaeb3e68197c14eb2b6314552f427ef8e2b0975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -2299,6 +2359,24 @@
       "side": 1,
       "message": "Use memcmp() for first 8 bytes compare.",
       "parentUuid": "aa42e888_4492f89c",
+      "revId": "bcaeb3e68197c14eb2b6314552f427ef8e2b0975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55890d1b_320875da",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2e97a4aa_85dda554",
       "revId": "bcaeb3e68197c14eb2b6314552f427ef8e2b0975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

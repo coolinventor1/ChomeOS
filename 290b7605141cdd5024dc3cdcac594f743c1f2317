@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3abd9ba_6c02f6b6",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "Acknowledged, then maybe keep that as-is and see how maintainers think... or you can add a comment for this in the code.",
+      "parentUuid": "14953108_c50aff61",
+      "range": {
+        "startLine": 26,
+        "startChar": 56,
+        "endLine": 26,
+        "endChar": 59
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89ac3890_6f343840",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "The buffer for spi full-duplex mode works in a strange way. It\u0027ll treat rx_buf and tx_buf as they are the same buffer even when you use different one. When you use two buffer the data of HIMAX SPI read would look like this:\ntx_buf : [ F3 XX 00 00 00 00 00 00 .... ]\nrx_buf : [ XX XX XX AA BB CC DD EE .... ]\nAnd one buffer:\ntx_buf/rx_buf : [ F3 XX 00 AA BB CC DD EE .... ]\nThis has been valid for all platforms we encountered before. Sure I can use two buffer for publish.",
       "parentUuid": "89ac3890_6f343840",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e78356_1ab10dfb",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "Thanks for explaining and good to know it has been verified.\n\nIf that\u0027s the case then it\u0027s up to you, as long as the upstream reviewers don\u0027t complain on this.\n(I personally still prefer having two buffers though, but that\u0027s just my 2 cents)",
+      "parentUuid": "f6024e9a_45d9e2c2",
       "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -494,6 +536,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c771aa_ea7c13e2",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "Acknowledged, it\u0027s up to you.",
+      "parentUuid": "c928a685_e83efb09",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d9bbaa5_419a4cdf",
@@ -642,6 +702,30 @@
       "side": 1,
       "message": "I\u0027ll rename himax_mcu_burst_enable() to himax_mcu_set_burst_mode() and rename this one from himax_enable_burst_mode() to himax_burst_mode_enable(). Maybe this looks more reasonable?",
       "parentUuid": "609c9acd_78dbf554",
+      "range": {
+        "startLine": 244,
+        "startChar": 3,
+        "endLine": 244,
+        "endChar": 25
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb0b244_981b7008",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "That also SGTM",
+      "parentUuid": "74725b2c_480ba9e9",
       "range": {
         "startLine": 244,
         "startChar": 3,
@@ -1158,6 +1242,149 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90f13060_62258af1",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "`const u8 header[8] \u003d {};`",
+      "range": {
+        "startLine": 901,
+        "startChar": 1,
+        "endLine": 903,
+        "endChar": 3
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab36f44f_575345f2",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "Use for loop if possible unless you have strong need of do...while",
+      "range": {
+        "startLine": 905,
+        "startChar": 1,
+        "endLine": 905,
+        "endChar": 5
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46284f07_3c4b95af",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "```\nif (!bin_desc_flag) {\n\tif (memcmp(fw_buf, header, 8) \u003d\u003d 0 \u0026\u0026 fw_buf[0x0E] \u003d\u003d 0x87)\n\t\tbin_desc_flag \u003d true;\n\telse {\n\t\tdev_err(ts-\u003edev, \"%s: fw_buf[0x00] \u003d %2X, fw_buf[0x0E] \u003d %2X\\n\", __func__,\n\t\t\tfw_buf[0x00], fw_buf[0x0E]);\n\t\tdev_err(ts-\u003edev, \"%s: No description table\\n\", __func__);\n\t\tbreak;\n\t}\n}\n```",
+      "range": {
+        "startLine": 908,
+        "startChar": 0,
+        "endLine": 918,
+        "endChar": 3
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc37d6e8_fa9e0c72",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "It\u0027s weird if this happens... print a warning so that people can track and fix potential issues.",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e87c0375_44c33440",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "why have this lock here? There\u0027s nowhere else using it and I don\u0027t think it\u0027s common to see a race here?",
+      "range": {
+        "startLine": 1165,
+        "startChar": 17,
+        "endLine": 1165,
+        "endChar": 31
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b495e492_3578e60c",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "How often will this happen? I think as long as the actual buffer size \u003e\u003d `touch_all_size` then you don\u0027t need to make the buffer size perfectly matched, unless the buffer size can inflate too much from time to time.\n\nOr you just alloc a big enough buffer and stick with that forever.",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb0fa69_ad4e56a3",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "In general cases, if you use `devm_kzalloc` then you rarely do `devm_kfree` manually... the memory will be freed automatically on driver detach.\n\nIn `ts-\u003ehimax_fw_data` case, it\u0027s life cycle is all within `himax_load_config()` (if I read it correctly), so you just use normal `kzalloc()` and `kfree()` here.",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc9e6edf_9db8a0c6",
         "filename": "drivers/hid/hid-himax-83102j.h",
         "patchSetId": 6
@@ -1193,6 +1420,30 @@
       "side": 1,
       "message": "Pardon, I though all indent between macro name and macro content use 2 tabs.\nSo I should use 1 tab by condition to make them aligned?",
       "parentUuid": "bc9e6edf_9db8a0c6",
+      "range": {
+        "startLine": 39,
+        "startChar": 42,
+        "endLine": 39,
+        "endChar": 43
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "356181c9_f491b58c",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T10:43:22Z",
+      "side": 1,
+      "message": "Oh the point is for visual alignment, so the tab count may vary in order to keep on the same indent level.",
+      "parentUuid": "64a6b8dd_7202fef4",
       "range": {
         "startLine": 39,
         "startChar": 42,

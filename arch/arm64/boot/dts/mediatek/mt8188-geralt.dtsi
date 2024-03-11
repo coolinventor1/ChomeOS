@@ -1273,6 +1273,13 @@
 			bias-disable;
 		};
 	};
+
+	touch_reset: touch-reset {
+		pins-rst {
+			pinmux = <PINMUX_GPIO5__FUNC_B_GPIO5>;
+			output-high;
+		};
+	};
 };
 
 &pmic {

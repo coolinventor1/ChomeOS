@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e6d912_b7b32abe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 28
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T04:26:41Z",
+      "side": 1,
+      "message": "```\nBUG\u003db:327094391,b:311139883\nTEST\u003demerge-geralt chromeos-kernel-6_1\n```\n\nAnd/or other relevant bugs",
+      "revId": "449d4585a05380aa4fac005bdb5371bb69015293",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

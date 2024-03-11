@@ -204,6 +204,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c57102f0_013ada82",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "Alternatively, rename this one to `himax_spi_write()`, and use `__himax_spi_write()` for its helper function.\n\nIn this case you can still explicitly mark these as SPI operations in their names.",
+      "parentUuid": "c8be6c95_fe43cbd2",
+      "range": {
+        "startLine": 147,
+        "startChar": 23,
+        "endLine": 147,
+        "endChar": 46
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "722d9ab4_12efc0df",
         "filename": "drivers/hid/hid-himax-83102j.c",
         "patchSetId": 6
@@ -267,6 +291,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e59f8c8_862b53be",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "I\u0027d just use `__himax_burst_mode_enable()` to represent it\u0027s a exclusive helper function of its caller.",
+      "range": {
+        "startLine": 209,
+        "startChar": 3,
+        "endLine": 209,
+        "endChar": 25
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd24e3e2_a59cf8b8",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "To make sure: if `auto_add_4_byte` is false, `HIMAX_AHB_CMD_CONTI` will be written to `HIMAX_AHB_ADDR_INCR4`.\n\nIs this expected?",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "609c9acd_78dbf554",
         "filename": "drivers/hid/hid-himax-83102j.c",
         "patchSetId": 6
@@ -283,6 +347,534 @@
         "startChar": 3,
         "endLine": 244,
         "endChar": 25
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fcd1e55_c7c448dd",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "... or `himax_burst_mode_enable()`. Up to you.",
+      "parentUuid": "609c9acd_78dbf554",
+      "range": {
+        "startLine": 244,
+        "startChar": 3,
+        "endLine": 244,
+        "endChar": 25
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6d3961_65f84701",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "u32",
+      "range": {
+        "startLine": 295,
+        "startChar": 12,
+        "endLine": 295,
+        "endChar": 30
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a69c992_a8fe5fb1",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "Is this `min(HIMAX_HX83102J_REG_XFER_MAX, ts-\u003espi_xfer_max_sz - HIMAX_BUS_R_HLEN)`?",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 72
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "672407b2_53915f1a",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "What do you want to protect with this lock?\nOnly write operation to `HIMAX_AHB_ADDR_BYTE_0`? Or every register read/write operation via `himax_bus_read` and `himax_bus_write`?\n\nIf it\u0027s the latter, you\u0027re missing lots of of locking in your driver... search for `himax_bus_read` and `himax_bus_write` and make sure you cover them all.",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5614029_1d9452d2",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "I don\u0027t get the point why `do...while()` is used here but `for` in `himax_mcu_register_write()`.",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed87aa9_94107486",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "Just `min()`? This also have a bug when `remain_sz \u003d\u003d max_trans_sz` - `read_sz` will be 0 in this case.",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48c7f351_98aec772",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "And in this case the loop will go on. Just to make sure - is this expected?",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6e0211_6da0b0d5",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "`buf` or `tx_buf`",
+      "range": {
+        "startLine": 361,
+        "startChar": 82,
+        "endLine": 361,
+        "endChar": 85
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23406f6f_8339e928",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "`write_sz`. Keep the coding style consistent.",
+      "range": {
+        "startLine": 365,
+        "startChar": 5,
+        "endLine": 365,
+        "endChar": 13
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e959bc97_576f9f8f",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "Same, temp_len (write_sz) can be 0.\n\nTry to align the loop usage style for both register read and write.",
+      "range": {
+        "startLine": 381,
+        "startChar": 14,
+        "endLine": 381,
+        "endChar": 32
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c80340c_50c9cbef",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "`u8 buf[2][HIMAX_REG_SZ];`",
+      "range": {
+        "startLine": 418,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 28
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f683badc_4df44576",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "For example, you may have forgotten to lock these read/write operations.",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca9255c6_1e417769",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "Use for loop",
+      "range": {
+        "startLine": 429,
+        "startChar": 1,
+        "endLine": 429,
+        "endChar": 5
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95d2b56_e3811861",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "bool",
+      "range": {
+        "startLine": 498,
+        "startChar": 55,
+        "endLine": 498,
+        "endChar": 58
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a6f61f7_040bc1ba",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "configured",
+      "range": {
+        "startLine": 527,
+        "startChar": 3,
+        "endLine": 527,
+        "endChar": 9
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ebe7cba_073b9684",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "So you just reset data to the safe mode code every time? that means only the first attempt will ever\n\nUse a separate `const himax_dword_data tx_buf \u003d cpu_to_le32(HIMAX_REG_DATA_FW_GO_SAFEMODE)` for register write, then you don\u0027t need `data.byte[0] !\u003d HIMAX_REG_DATA_FW_GO_SAFEMODE` in the first `if`",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c5eca96_e4515800",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "I wonder if you really need these.\n\n- The first line is to work around putting `HIMAX_REG_DATA_FW_GO_SAFEMODE` in data, which can be avoided by having a separate `tx_buf`.\n- The third line will always be true for cnt \u003e\u003d 1 if you drop line#544. See your condition in while.\n- For the second line I don\u0027t know if it\u0027s necessary.\n\nMaybe think about if you can write `HIMAX_REG_ADDR_CTRL_FW` unconditionally in every loop?",
+      "range": {
+        "startLine": 546,
+        "startChar": 6,
+        "endLine": 548,
+        "endChar": 52
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "743746cd_7569d1e8",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "So if check_en is false then no warning will be printed?",
+      "range": {
+        "startLine": 576,
+        "startChar": 54,
+        "endLine": 576,
+        "endChar": 62
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f00cc2_78235056",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "Use for loop",
+      "range": {
+        "startLine": 579,
+        "startChar": 1,
+        "endLine": 580,
+        "endChar": 5
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba52355_905bc68b",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "false",
+      "range": {
+        "startLine": 684,
+        "startChar": 23,
+        "endLine": 684,
+        "endChar": 24
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc93d735_3f6e8c62",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "true",
+      "range": {
+        "startLine": 689,
+        "startChar": 23,
+        "endLine": 689,
+        "endChar": 24
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58baf3d_dc794628",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "`__himax_ts_register_interrupt()`",
+      "range": {
+        "startLine": 710,
+        "startChar": 3,
+        "endLine": 710,
+        "endChar": 29
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb21618_1f44e157",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "`le32_to_cpup()` returns u32, and you have `image_offset` as `unsigned long`.\n\nDo you expect `image_offset` will reach UINT_MAX i.e. `image_offset + 1` will overflow with u32?\n\n- If yes, many if not all members in fw_info_table should be u64;\n- If no, declare `image_offset` as u32.",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c3a63f_7a581a7a",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "print error in default, in case nothing was matched.",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edcee65b_763a350c",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T09:49:25Z",
+      "side": 1,
+      "message": "init them in the beginning of the loop, and drop the initialization in their declaration.",
+      "range": {
+        "startLine": 876,
+        "startChar": 0,
+        "endLine": 877,
+        "endChar": 14
       },
       "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

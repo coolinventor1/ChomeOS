@@ -268,6 +268,7 @@ int intel_guc_slpc_init(struct intel_guc_slpc *slpc)
 	slpc->power_profile = SLPC_POWER_PROFILES_BASE;
 	slpc->ibc_enable = false;
 	slpc->ifl_enable = false;
+	slpc->dcc_enable = false;
 
 	mutex_init(&slpc->lock);
 	INIT_WORK(&slpc->boost_work, slpc_boost_work);
@@ -636,6 +637,39 @@ int intel_guc_slpc_set_ifl_enable(struct intel_guc_slpc *slpc, bool val)
 	return ret;
 }
 
+int intel_guc_slpc_set_dcc_enable(struct intel_guc_slpc *slpc, bool val)
+{
+	struct drm_i915_private *i915 = slpc_to_i915(slpc);
+	intel_wakeref_t wakeref;
+	int ret = 0;
+
+	mutex_lock(&slpc->lock);
+	wakeref = intel_runtime_pm_get(&i915->runtime_pm);
+
+	ret = slpc_set_param(slpc,
+			     SLPC_PARAM_TASK_ENABLE_DCC,
+			     val);
+	if (ret)
+		guc_err(slpc_to_guc(slpc),
+			"Failed to set DCC enable to %d: %pe\n",
+			 val, ERR_PTR(ret));
+
+	/* Also need to set disable flag to the opposite value */
+	ret = slpc_set_param(slpc,
+			     SLPC_PARAM_TASK_DISABLE_DCC,
+			     !val);
+	if (ret)
+		guc_err(slpc_to_guc(slpc),
+			"Failed to set DCC disable to %d: %pe\n",
+			 val, ERR_PTR(ret));
+	else
+		slpc->dcc_enable = val;
+
+	intel_runtime_pm_put(&i915->runtime_pm, wakeref);
+	mutex_unlock(&slpc->lock);
+
+	return ret;
+}
 void intel_guc_pm_intrmsk_enable(struct intel_gt *gt)
 {
 	u32 pm_intrmsk_mbz = 0;
@@ -800,6 +834,8 @@ int intel_guc_slpc_enable(struct intel_guc_slpc *slpc)
 	intel_guc_slpc_set_ibc_enable(slpc, slpc->ibc_enable);
 	intel_guc_slpc_set_ifl_enable(slpc, slpc->ifl_enable);
 
+	intel_guc_slpc_set_dcc_enable(slpc, slpc->dcc_enable);
+
 	return 0;
 }
 
@@ -871,6 +907,10 @@ int intel_guc_slpc_print_info(struct intel_guc_slpc *slpc, struct drm_printer *p
 				   str_yes_no(slpc_tasks->status & SLPC_BALANCER_IA_LMT_ENABLED));
 			drm_printf(p, "\tIFL task active: %s\n",
 				   str_yes_no(slpc_tasks->status & SLPC_BALANCER_IA_LMT_ACTIVE));
+			drm_printf(p, "\tDCC enabled: %s\n",
+				   str_yes_no(slpc_tasks->status & SLPC_DCC_TASK_ENABLED));
+			drm_printf(p, "\tDCC currently active: %s\n",
+				   str_yes_no(slpc_tasks->status & SLPC_IN_DCC));
 			drm_printf(p, "\tMax freq: %u MHz\n",
 				   slpc_decode_max_freq(slpc));
 			drm_printf(p, "\tMin freq: %u MHz\n",

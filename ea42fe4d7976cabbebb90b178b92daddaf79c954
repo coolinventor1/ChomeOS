@@ -56,6 +56,23 @@
       "message": "When does aie_prepare() fail?\n\nDoes it only fail when the control values given from the user space is invalid? Could we check that when they are set, instead?",
       "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e14a08_1f05612d",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 3504,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-11T09:03:41Z",
+      "side": 1,
+      "message": "I was told that this is requesting larger than a page. Could you give us the actual number (in bytes) for `sizeof(*tmp_aie_cfg)`, please?\n\nCould we also use a less demanding variant?",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

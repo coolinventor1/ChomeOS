@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec23c015_bb1c646b",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-11T06:30:26Z",
+      "side": 1,
+      "message": "When do these happen? I feel there\u0027s no chance these would occur when the device is properly opened and release is also synchronized.",
+      "range": {
+        "startLine": 1182,
+        "startChar": 1,
+        "endLine": 1193,
+        "endChar": 0
+      },
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab854140_1812c376",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-11T06:30:26Z",
+      "side": 1,
+      "message": "It looks like the configuration is held in the destination buffer. Is this a requirement of the hardware?",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6095332d_2070997e",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-11T06:30:26Z",
+      "side": 1,
+      "message": "When does aie_prepare() fail?\n\nDoes it only fail when the control values given from the user space is invalid? Could we check that when they are set, instead?",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

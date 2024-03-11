@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bac278a_2893ada1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 32
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T04:28:42Z",
+      "side": 1,
+      "message": "```\nBUG\u003db:327094391,b:311139883\nTEST\u003demerge-geralt chromeos-kernel-6_1\n```\n\nAnd/or other relevant bugs",
+      "revId": "8561aaf31104825359ca24ce86d095ef117cc84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b58856b7_1179c2a4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T04:28:42Z",
+      "side": 1,
+      "message": "Drop this empty line",
+      "revId": "8561aaf31104825359ca24ce86d095ef117cc84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85d282a_9e906bdd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-11T04:28:42Z",
+      "side": 1,
+      "message": "Drop it or fix it to match the actual address (0x7C000000)",
+      "range": {
+        "startLine": 204,
+        "startChar": 27,
+        "endLine": 204,
+        "endChar": 36
+      },
+      "revId": "8561aaf31104825359ca24ce86d095ef117cc84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

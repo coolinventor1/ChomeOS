@@ -56,6 +56,29 @@
       },
       "revId": "8561aaf31104825359ca24ce86d095ef117cc84c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677f0c83_d3998728",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2024-03-11T18:50:48Z",
+      "side": 1,
+      "message": "Change to 0x80000000 to match OPTEE configuration.",
+      "range": {
+        "startLine": 213,
+        "startChar": 12,
+        "endLine": 213,
+        "endChar": 22
+      },
+      "revId": "8561aaf31104825359ca24ce86d095ef117cc84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

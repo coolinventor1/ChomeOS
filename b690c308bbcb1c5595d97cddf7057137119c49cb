@@ -93,6 +93,24 @@
       "parentUuid": "f8500e66_bd441fb8",
       "revId": "b690c308bbcb1c5595d97cddf7057137119c49cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb062d34_ffb4b698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-03-12T20:50:12Z",
+      "side": 1,
+      "message": "\u003e Yeah I think so, which is why the configs are left enabled on mediatek.\n\nOh. Yeah. I would have eventually noticed that when my brain started working.",
+      "parentUuid": "924570ef_51d11744",
+      "revId": "b690c308bbcb1c5595d97cddf7057137119c49cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "Please add the following for module autoloading:\n```\nMODULE_DEVICE_TABLE(of, apusys_hw_logger_of_match);\n```",
       "revId": "67e40e42ff7ec9962bf213fd1488110b1c616eff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff1056f_7dd3b70b",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:29:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33b8167b_8e301357",
+      "revId": "67e40e42ff7ec9962bf213fd1488110b1c616eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

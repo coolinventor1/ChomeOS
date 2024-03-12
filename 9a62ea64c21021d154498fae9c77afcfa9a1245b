@@ -16,6 +16,23 @@
       "message": "Fix camsys checkpatch error and warnings.\nAnd remove unused code.",
       "revId": "9a62ea64c21021d154498fae9c77afcfa9a1245b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1b5c99_dd22e7f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 232
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-12T08:03:32Z",
+      "side": 1,
+      "message": "Jason, please pick up the following patches into ToT:\n- CL:5362457\n- CL:5362458\n- CL:5362459 (squash into CL:5029075)\n\nThese changes are not supposed to be in the WIP Himax driver patches, so I separated them out as individual patches.",
+      "revId": "9a62ea64c21021d154498fae9c77afcfa9a1245b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

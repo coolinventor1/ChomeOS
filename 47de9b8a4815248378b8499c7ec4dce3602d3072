@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24feded5_85b202bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2024-03-12T11:42:43Z",
+      "side": 1,
+      "message": "repo has had this functionality since 2008\n\nhttps://gerrit.googlesource.com/git-repo/+/HEAD/docs/manifest-format.md#Element-remove_project",
+      "revId": "47de9b8a4815248378b8499c7ec4dce3602d3072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

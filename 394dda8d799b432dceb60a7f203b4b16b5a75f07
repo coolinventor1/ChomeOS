@@ -16,6 +16,24 @@
       "message": "FWIW, I think all or nearly all of this series can now be converted to FROMGIT and/or UPSTREAM.",
       "revId": "394dda8d799b432dceb60a7f203b4b16b5a75f07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a15706_6facefdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1517162
+      },
+      "writtenOn": "2024-03-12T15:45:39Z",
+      "side": 1,
+      "message": "True. I\u0027ll update them once we are done with evaluation and decide to merge the patchset.",
+      "parentUuid": "b80b107f_c6079ee5",
+      "revId": "394dda8d799b432dceb60a7f203b4b16b5a75f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

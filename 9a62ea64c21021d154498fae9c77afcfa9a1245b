@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7aab28_ebdf2719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 232
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-03-12T02:06:33Z",
+      "side": 1,
+      "message": "Fix camsys checkpatch error and warnings.\nAnd remove unused code.",
+      "revId": "9a62ea64c21021d154498fae9c77afcfa9a1245b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88249364_819883b7",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-12T14:56:13Z",
+      "side": 1,
+      "message": "Move `himax_shutdown()` and `himax_table` to where after `himax_spi_drv_remove()`",
+      "revId": "43a211f8ad8b4aca7303a0bad7ac435a5eaead21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e53bee2_53073a46",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1564,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-12T14:56:13Z",
+      "side": 1,
+      "message": "Duplicated",
+      "revId": "43a211f8ad8b4aca7303a0bad7ac435a5eaead21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1612238_0a496367",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1662,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-12T14:56:13Z",
+      "side": 1,
+      "message": "Just expand them in himax_ic_*()",
+      "revId": "43a211f8ad8b4aca7303a0bad7ac435a5eaead21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

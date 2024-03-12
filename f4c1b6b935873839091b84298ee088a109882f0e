@@ -60,6 +60,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bab4014_994b1f94",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pwr.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T10:25:07Z",
+      "side": 1,
+      "message": "```suggestion\n\tstruct apu_power_rpmsg *power_rpmsg \u003d dev_get_drvdata(dev);\n```\n\nOr, with power_rpmsg passed in as priv data, it can be used directly, instead of through `dev_get_drvdata()`:\n\n```\n\tstruct apu_power_rpmsg *power_rpmsg \u003d priv;\n```\n\nEither way works.",
+      "revId": "f4c1b6b935873839091b84298ee088a109882f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77ad379_a4c9558c",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pwr.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T10:25:07Z",
+      "side": 1,
+      "message": "As mentioned, with some code reordering in the probe function, this can be removed.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "f4c1b6b935873839091b84298ee088a109882f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d664f8e_631c3a67",
         "filename": "drivers/soc/mediatek/apusys/mtk_apu_pwr.c",
         "patchSetId": 31
@@ -123,6 +163,23 @@
         "endLine": 106,
         "endChar": 51
       },
+      "revId": "f4c1b6b935873839091b84298ee088a109882f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c4a6a56_c2cef1e9",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pwr.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T10:25:07Z",
+      "side": 1,
+      "message": "power_rpmsg can be passed in as priv data.\n```suggestion\n\tept \u003d rpmsg_create_ept(rpdev, apu_power_rx_callback, power_rpmsg, chinfo);\n```",
       "revId": "f4c1b6b935873839091b84298ee088a109882f0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

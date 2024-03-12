@@ -39,6 +39,24 @@
       "message": "Are we certain that Mediatek ARC++ devices won\u0027t uprev to 6.6?",
       "revId": "b690c308bbcb1c5595d97cddf7057137119c49cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e1dbd5_6d5f9c1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-03-12T20:41:19Z",
+      "side": 1,
+      "message": "I\u0027m not certain, but if they do this CL won\u0027t break them.",
+      "parentUuid": "60fd8840_2f7875e8",
+      "revId": "b690c308bbcb1c5595d97cddf7057137119c49cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

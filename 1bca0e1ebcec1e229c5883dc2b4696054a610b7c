@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ca60e2_9d2fc9e0",
+        "filename": "drivers/soc/mediatek/apusys/Makefile",
+        "patchSetId": 29
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c882e3e_0d60f8e1",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "1bca0e1ebcec1e229c5883dc2b4696054a610b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "146b096b_bdea0988",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-05T10:46:54Z",
       "side": 1,
       "message": "```suggestion\n\tret \u003d rpmsg_send(power_rpmsg-\u003eept, rpmsg_data, sizeof(*rpmsg_data));\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 37
+      },
+      "revId": "1bca0e1ebcec1e229c5883dc2b4696054a610b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af277978_bbe32cfa",
+        "filename": "drivers/soc/mediatek/apusys/apu-pwr-ipi-rx.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "146b096b_bdea0988",
       "range": {
         "startLine": 36,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a58f07d_a857fbd2",
+        "filename": "drivers/soc/mediatek/apusys/apu-pwr-ipi-rx.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf1ca546_5b49ac91",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 19
+      },
+      "revId": "1bca0e1ebcec1e229c5883dc2b4696054a610b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65fbcfc5_4b5a69cd",
@@ -100,6 +172,24 @@
       "writtenOn": "2024-03-05T10:46:54Z",
       "side": 1,
       "message": "Please add MTK or MediaTek.",
+      "revId": "1bca0e1ebcec1e229c5883dc2b4696054a610b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a683d30_d0b4ac28",
+        "filename": "drivers/soc/mediatek/apusys/apu-pwr-ipi-rx.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-12T03:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65fbcfc5_4b5a69cd",
       "revId": "1bca0e1ebcec1e229c5883dc2b4696054a610b7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -160,6 +160,8 @@
 		panel=<&panel>;
 		himax_gpio_irq = <&pio 143  IRQ_TYPE_LEVEL_LOW>;
 		himax,pid = <0x1002>;
+		himax,ic-det-delay-ms = <1000>;
+		himax,ic-resume-delay-ms = <150>;
 
 		interrupt-parent = <&pio>;
 		interrupts = <143 IRQ_TYPE_LEVEL_LOW>;

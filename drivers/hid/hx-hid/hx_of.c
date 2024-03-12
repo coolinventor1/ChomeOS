@@ -157,8 +157,14 @@ GET_PID_VALUE:
 
 	// himax,ic_det_delay unit is millisecond
 	if (of_property_read_u32(dt, "himax,ic_det_delay", &data)) {
-		pdata->ic_det_delay = 0;
-		D(" DT:himax,ic_det_delay not found");
+		W(" DT:himax,ic_det_delay not found");
+		if (of_property_read_u32(dt, "himax,ic-det-delay-ms", &data)) {
+			pdata->ic_det_delay = 0;
+			E(" DT:himax,ic-det-delay-ms not found");
+		} else {
+			pdata->ic_det_delay = data;
+			I(" DT:himax,ic-det-delay-ms=%d", pdata->ic_det_delay);
+		}
 	} else {
 		pdata->ic_det_delay = data;
 		I(" DT:himax,ic_det_delay=%d", pdata->ic_det_delay);
@@ -167,8 +173,14 @@ GET_PID_END:
 
 	//himax,ic_resume_delay unit is millisecond
 	if (of_property_read_u32(dt, "himax,ic_resume_delay", &data)) {
-		pdata->ic_resume_delay = 0;
-		D(" DT:himax,ic_resume_delay not found");
+		W(" DT:himax,ic_resume_delay not found");
+		if (of_property_read_u32(dt, "himax,ic-resume-delay-ms", &data)) {
+			pdata->ic_resume_delay = 0;
+			E(" DT:himax,ic_resume_delay not found");
+		} else {
+			pdata->ic_resume_delay = data;
+			I(" DT:himax,ic-resume-delay-ms=%d", pdata->ic_resume_delay);
+		}
 	} else {
 		pdata->ic_resume_delay = data;
 		I(" DT:himax,ic_resume_delay=%d", pdata->ic_resume_delay);

@@ -1428,6 +1428,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25835bb7_4ff3474d",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-12T11:42:02Z",
+      "side": 1,
+      "message": "Okay so the readback can still be FW_GO_SAFEMODE, that makes sense now.",
+      "parentUuid": "c992e7f5_aa137640",
+      "range": {
+        "startLine": 546,
+        "startChar": 6,
+        "endLine": 548,
+        "endChar": 52
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "743746cd_7569d1e8",
@@ -1465,6 +1489,30 @@
       "side": 1,
       "message": "Yes, when check_en is false we don\u0027t confirm if FW has stopped by itself. In this case, usually followed a FW update procedure so we con\u0027t care whats left in IC\u0027s memory. I\u0027ll ignore the FW stop sequence if check_en is false in next update.",
       "parentUuid": "743746cd_7569d1e8",
+      "range": {
+        "startLine": 576,
+        "startChar": 54,
+        "endLine": 576,
+        "endChar": 62
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd29b73_9ae141c2",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-12T11:42:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "39d37506_6bb1c9e2",
       "range": {
         "startLine": 576,
         "startChar": 54,
@@ -1709,6 +1757,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17276c8_86c9e482",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-12T11:42:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dedacebb_0b3067fa",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edcee65b_763a350c",
@@ -1873,6 +1939,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c66b04_a09e844a",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-12T11:42:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "465159d8_f45fe8b7",
+      "range": {
+        "startLine": 908,
+        "startChar": 0,
+        "endLine": 918,
+        "endChar": 3
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc37d6e8_fa9e0c72",
@@ -1992,6 +2082,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "531805a1_790a04dc",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-12T11:42:02Z",
+      "side": 1,
+      "message": "Yes you can use kzalloc(), and perhaps change the condition to `(ts-\u003etouch_data_sz \u003e ts-\u003exfer_buf_sz)`.\n\nAlso, I guess you might want to protect  all accesses to `xfer_buff` with a lock since the interrupt can be triggered anytime?",
+      "parentUuid": "c199eacd_25a24798",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fb0fa69_ad4e56a3",
         "filename": "drivers/hid/hid-himax-83102j.c",
         "patchSetId": 6
@@ -2021,6 +2129,24 @@
       "side": 1,
       "message": "You\u0027re right, this is one-time case. I\u0027ll remove devm_kfree() here.",
       "parentUuid": "1fb0fa69_ad4e56a3",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43aa80eb_c5a4f90d",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-12T11:42:02Z",
+      "side": 1,
+      "message": "Yeah if `himax_load_config()` will be only run once then I think this is good enough.",
+      "parentUuid": "e34dbb45_e7ff50ca",
       "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

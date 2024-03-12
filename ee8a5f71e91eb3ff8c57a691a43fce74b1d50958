@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b75dc9_b455c97d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-12T11:42:02Z",
+      "side": 1,
+      "message": "I\u0027ll be OOO tomorrow, and I\u0027ll move on to the next patch and rest later this week - at least this patch is getting close to a relatively okay state.\n\n(of course it\u0027s not a promise that maintainers would like it...)",
+      "revId": "ee8a5f71e91eb3ff8c57a691a43fce74b1d50958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b684df26_6034d04a",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-12T11:42:02Z",
+      "side": 1,
+      "message": "Merge two mutex_unlock() into one before `if`.",
+      "revId": "ee8a5f71e91eb3ff8c57a691a43fce74b1d50958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4950b8e_7e6b3f4c",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-12T11:42:02Z",
+      "side": 1,
+      "message": "Init it alone with other mutexes in probe function?",
+      "revId": "ee8a5f71e91eb3ff8c57a691a43fce74b1d50958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61f20c7_e6165589",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-12T11:42:02Z",
+      "side": 1,
+      "message": "Utilize `hx83102j_pin_reset()`?",
+      "revId": "ee8a5f71e91eb3ff8c57a691a43fce74b1d50958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

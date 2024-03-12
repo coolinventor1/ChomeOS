@@ -24,6 +24,9 @@
 
 #include "uvcvideo.h"
 
+extern bool uvc_disable_memcpy_param;
+extern bool uvc_disable_worker_param;
+
 /* ------------------------------------------------------------------------
  * UVC Controls
  */
@@ -1187,6 +1190,7 @@ static void uvc_video_copy_data_work(struct work_struct *work)
 	for (i = 0; i < uvc_urb->async_operations; i++) {
 		struct uvc_copy_op *op = &uvc_urb->copy_operations[i];
 
+		if (!uvc_disable_memcpy_param)
 		memcpy(op->dst, op->src, op->len);
 
 		/* Release reference taken on this buffer. */
@@ -1212,6 +1216,7 @@ static void uvc_video_decode_data(struct uvc_urb *uvc_urb,
 	maxlen = buf->length - buf->bytesused;
 
 	/* Take a buffer reference for async work. */
+	if (!uvc_disable_worker_param)
 	kref_get(&buf->ref);
 
 	op->buf = buf;
@@ -1229,6 +1234,7 @@ static void uvc_video_decode_data(struct uvc_urb *uvc_urb,
 		buf->state = UVC_BUF_STATE_READY;
 	}
 
+	if (!uvc_disable_worker_param)
 	uvc_urb->async_operations++;
 }
 
@@ -1636,6 +1642,7 @@ static void uvc_video_complete(struct urb *urb)
 		return;
 	}
 
+	if (!uvc_disable_worker_param)
 	queue_work(stream->async_wq, &uvc_urb->work);
 }
 
@@ -2246,6 +2253,16 @@ int uvc_video_start_streaming(struct uvc_streaming *stream)
 		goto error_video;
 
 	uvc_gpio_privacy_quirks(stream, true);
+
+	if (uvc_disable_memcpy_param)
+		printk(KERN_EMERG "uvcvideo: memcpy() off\n");
+	else
+		printk(KERN_EMERG "uvcvideo: memcpy() ACTIVE\n");
+
+	if (uvc_disable_worker_param)
+		printk(KERN_EMERG "uvcvideo: work off\n");
+	else
+		printk(KERN_EMERG "uvcvideo: work ACTIVE\n");
 
 	return 0;
 

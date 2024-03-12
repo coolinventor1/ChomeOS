@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbd92b0_aa8a530b",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pwr.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T08:40:09Z",
+      "side": 1,
+      "message": "This does not guard anything other than the completion, which is not used meaningfully, and `rpmsg_send()`, which is already serialized in the underlying IPI.\n\nPlease consider removing.",
+      "revId": "f4c1b6b935873839091b84298ee088a109882f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba23d65d_c324804c",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pwr.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T08:40:09Z",
+      "side": 1,
+      "message": "Nothing is waiting for this. Also the reinit and complete calls are backwards.\n\nPlease remove if not needed.",
+      "revId": "f4c1b6b935873839091b84298ee088a109882f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a7eff9_a11ab2b9",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pwr.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T08:40:09Z",
+      "side": 1,
+      "message": "Without the completion and mutex, all the code can be removed and `rpmsg_send()` inlined into `apu_power_rx_callback()`.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "f4c1b6b935873839091b84298ee088a109882f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d664f8e_631c3a67",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pwr.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T08:40:09Z",
+      "side": 1,
+      "message": "Should this send back `THERMAL_TEMP_INVALID`?\n\nIf not, then please make the driver probe function error out when the thermal zone is not found.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "f4c1b6b935873839091b84298ee088a109882f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a60bf4c_a7bcf520",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pwr.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T08:40:09Z",
+      "side": 1,
+      "message": "Drop trace log.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 31
+      },
+      "revId": "f4c1b6b935873839091b84298ee088a109882f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f90c1b3d_3b4fbb0c",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pwr.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T08:40:09Z",
+      "side": 1,
+      "message": "```suggestion\n\tpower_rpmsg \u003d devm_kzalloc(dev, sizeof(*power_rpmsg), GFP_KERNEL);\n```",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 51
+      },
+      "revId": "f4c1b6b935873839091b84298ee088a109882f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f78b440_ad26b6bf",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pwr.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T08:40:09Z",
+      "side": 1,
+      "message": "This part should be done last. Calling this makes the rpmsg endpoint active and processing incoming messages. Much like interrupts and `request_irq`, the callback can be called any time after this call returns successfully.\n\nThe `if (!power_rpmsg || !power_rpmsg-\u003einitialized)` check in the callback can then be removed.\nThe `initialized` field can be removed as well.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 0
+      },
+      "revId": "f4c1b6b935873839091b84298ee088a109882f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac602e4_4f800153",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pwr.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T08:40:09Z",
+      "side": 1,
+      "message": "Redundant since power_rpmsg will get freed after remove returns.\n\nPlease remove.",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 28
+      },
+      "revId": "f4c1b6b935873839091b84298ee088a109882f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

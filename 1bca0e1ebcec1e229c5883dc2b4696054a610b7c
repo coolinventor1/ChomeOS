@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93274315_55531aa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T08:40:09Z",
+      "side": 1,
+      "message": "Please follow this one as well. Make all symbols have a common prefix.",
+      "parentUuid": "f13565fc_e4196426",
+      "revId": "1bca0e1ebcec1e229c5883dc2b4696054a610b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c882e3e_0d60f8e1",
         "filename": "drivers/soc/mediatek/apusys/Makefile",
         "patchSetId": 29
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "7c882e3e_0d60f8e1",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "1bca0e1ebcec1e229c5883dc2b4696054a610b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b91a2f1_c73aa90c",
+        "filename": "drivers/soc/mediatek/apusys/Makefile",
+        "patchSetId": 29
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T08:40:09Z",
+      "side": 1,
+      "message": "Please rename the files to `mtk_apu_pwr_ipi_rx.c` and `mtk_apu_pwr_ipi_rx.h`.",
+      "parentUuid": "47ca60e2_9d2fc9e0",
       "range": {
         "startLine": 33,
         "startChar": 0,

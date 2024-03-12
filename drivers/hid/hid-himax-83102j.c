@@ -1550,6 +1550,54 @@ static int himax_mcu_tp_info_check(struct himax_ts_data *ts)
 }
 
 /**
+ * himax_mcu_ic_excp_check() - Check the exception type
+ * @ts: Himax touch screen data
+ * @excp_cnt: Exception event count
+ * @zero_cnt: All zero event count
+ * @length: Length of the interrupt data
+ *
+ * This function is used to categorize the exception type and report the exception
+ * event to caller. The event type is categorized into exception event, all zero
+ * event and no match event. The function will check the exception count if it is
+ * equal to interrupt data length, it will return exception event matched. If the
+ * zero count is equal to interrupt data length, it will check the all zero event
+ * count reached reset threshold first. If reached reset threahold, it will return
+ * HIMAX_TS_EXCP_EVENT, otherwise, it will increment the all zero event count and
+ * return HIMAX_TS_ZERO_EVENT_CNT. If none above is match, it will return
+ * HIMAX_TS_EXCP_NO_MATCH for simply checksum error event.
+ *
+ * return: HIMAX_TS_EXCP_EVENT when recovery is needed, HIMAX_TS_ZERO_EVENT_CNT
+ * when all zero event checked. HIMAX_TS_EXCP_NO_MATCH when data is simply checksum
+ * error.
+ */
+static int himax_mcu_ic_excp_check(struct himax_ts_data *ts, u32 excp_cnt,
+				   u32 zero_cnt, u32 length)
+{
+	const u32 all_zero_excp_event_threshold = 5;
+
+	if (excp_cnt == length) {
+		ts->excp_zero_event_count = 0;
+		return HIMAX_TS_EXCP_EVENT;
+	}
+
+	if (zero_cnt == length) {
+		if (ts->excp_zero_event_count > all_zero_excp_event_threshold) {
+			ts->excp_zero_event_count = 0;
+			dev_info(ts->dev, "%s: EXCEPTION event checked - ALL Zero\n", __func__);
+			return HIMAX_TS_EXCP_EVENT;
+		}
+
+		ts->excp_zero_event_count++;
+		dev_info(ts->dev, "%s: ALL Zero event is %d times\n", __func__,
+			 ts->excp_zero_event_count);
+
+		return HIMAX_TS_ZERO_EVENT_CNT;
+	}
+
+	return HIMAX_TS_EXCP_NO_MATCH;
+}
+
+/**
  * himax_disable_fw_reload() - Disable the FW reload data from flash
  * @ts: Himax touch screen data
  *
@@ -1874,6 +1922,49 @@ load_firmware_error:
 }
 
 /**
+ * himax_input_check() - Check the interrupt data
+ * @ts: Himax touch screen data
+ * @buf: Buffer of interrupt data
+ *
+ * This function is used to check the interrupt data. The function will check
+ * the interrupt data to see if it is normal or abnormal. If the interrupt data
+ * is all the same, it will return HIMAX_TS_ABNORMAL_PATTERN, otherwise, it will
+ * return HIMAX_TS_REPORT_DATA.
+ *
+ * Return: HIMAX_TS_ABNORMAL_PATTERN when all data is the same, HIMAX_TS_REPORT_DATA
+ * when data is normal.
+ */
+static int himax_input_check(struct himax_ts_data *ts, u8 *buf)
+{
+	int i;
+	int length;
+	int same_cnt = 1;
+	u8 last_data;
+
+	/* Check all interrupt data */
+	length = ts->touch_data_sz;
+	if (!length)
+		return HIMAX_TS_REPORT_DATA;
+	last_data = buf[0];
+
+	for (i = 1; i < length; i++) {
+		if (buf[i] == last_data) {
+			same_cnt++;
+		} else {
+			last_data = buf[i];
+			same_cnt = 1;
+		}
+	}
+
+	if (same_cnt == length) {
+		dev_warn(ts->dev, "%s: [HIMAX TP MSG] All Same data\n", __func__);
+		return HIMAX_TS_ABNORMAL_PATTERN;
+	}
+
+	return HIMAX_TS_REPORT_DATA;
+}
+
+/**
  * himax_hid_parse() - Parse the HID report descriptor
  * @hid: HID device
  *
@@ -2119,11 +2210,174 @@ static void himax_hid_remove(struct himax_ts_data *ts)
 }
 
 /**
+ * himax_excp_hw_reset() - Do the ESD recovery
+ * @ts: Himax touch screen data
+ *
+ * This function is used to do the ESD recovery. It will remove the HID device,
+ * reload the firmware, and probe the HID device again. Because finger/stylus
+ * may stuck on the touch screen, it will remove the HID device first to avoid
+ * this situation.
+ *
+ * Return: 0 on success, negative error code on failure
+ */
+static int himax_excp_hw_reset(struct himax_ts_data *ts)
+{
+	int ret;
+
+	dev_info(ts->dev, "%s: START EXCEPTION Reset\n", __func__);
+	himax_hid_remove(ts);
+	ret = himax_0f_op_file_dirly(ts->firmware_name, ts);
+	if (ret) {
+		dev_err(ts->dev, "%s: update FW fail, error: %d\n", __func__, ret);
+		return ret;
+	}
+
+	dev_info(ts->dev, "%s: update FW success\n", __func__);
+	ret = himax_hid_probe(ts);
+	if (ret) {
+		dev_err(ts->dev, "%s: hid probe fail, error: %d\n", __func__, ret);
+		return ret;
+	}
+	dev_info(ts->dev, "%s: END EXCEPTION Reset\n", __func__);
+
+	return 0;
+}
+
+/**
+ * himax_ts_event_check() - Check the abnormal interrupt data
+ * @ts: Himax touch screen data
+ * @buf: Interrupt data
+ *
+ * This function is used to check the abnormal interrupt data.
+ * If the data pattern matched the exception pattern, it will try to do
+ * the ESD recovery. For all zero data, it needs to be continuous reported
+ * for several times to trigger the ESD recovery(checked by himax_mcu_ic_excp_check())
+ *
+ * Return: HIMAX_TS_EXCP_EVENT on exception recovery event, HIMAX_TS_ZERO_EVENT_CNT
+ * on zero event count, HIMAX_TS_EXCP_REC_OK on exception recovery done,
+ * HIMAX_TS_EXCP_REC_FAIL on exception recovery error,
+ * HIMAX_TS_EXCP_NO_MATCH on no match.
+ */
+static int himax_ts_event_check(struct himax_ts_data *ts, const u8 *buf)
+{
+	int ret;
+	u32 i;
+	u32 eb_count = 0;
+	u32 ec_count = 0;
+	u32 ed_count = 0;
+	u32 excp_count = 0;
+	u32 zero_count = 0;
+	u32 length;
+
+	/* Check size equal to interrupt size */
+	length = ts->touch_data_sz;
+
+	for (i = 0; i < length; i++) {
+		switch (buf[i]) {
+		case 0xeb:
+			eb_count++;
+			break;
+		case 0xec:
+			ec_count++;
+			break;
+		case 0xed:
+			ed_count++;
+			break;
+		case 0x00:
+			zero_count++;
+			break;
+		}
+	}
+
+	if (eb_count == length) {
+		excp_count = length;
+		dev_info(ts->dev, "%s: [HIMAX TP MSG]: EXCEPTION event checked - ALL 0xEB\n",
+			 __func__);
+	} else if (ec_count == length) {
+		excp_count = length;
+		dev_info(ts->dev, "%s: [HIMAX TP MSG]: EXCEPTION event checked - ALL 0xEC\n",
+			 __func__);
+	} else if (ed_count == length) {
+		excp_count = length;
+		dev_info(ts->dev, "%s: [HIMAX TP MSG]: EXCEPTION event checked - ALL 0xED\n",
+			 __func__);
+	} else if (zero_count == length) {
+		ts->excp_zero_event_count++;
+		dev_info(ts->dev, "%s: [HIMAX TP MSG]: EXCEPTION event checked - ALL 0x00\n",
+			 __func__);
+	} else {
+		/* Not exception pattern, global counter reset */
+		ts->excp_zero_event_count = 0;
+	}
+
+	/* No data after reset, check exception pattern */
+	if (!ts->excp_reset_active) {
+		ret = himax_mcu_ic_excp_check(ts, excp_count, zero_count, length);
+		switch (ret) {
+		/* Exception pattern matched, do recovery */
+		case HIMAX_TS_EXCP_EVENT:
+			/* Print debug message only, no check return */
+			himax_mcu_read_FW_status(ts);
+			ret = himax_excp_hw_reset(ts);
+			if (ret) {
+				dev_err(ts->dev, "%s: Recovery error!\n", __func__);
+				return HIMAX_TS_EXCP_REC_FAIL;
+			}
+			ts->excp_reset_active = true;
+			return HIMAX_TS_EXCP_EVENT;
+		/* All zero event, but not reach reset threshold print debug message only */
+		case HIMAX_TS_ZERO_EVENT_CNT:
+			/* Print debug message only, no check return */
+			himax_mcu_read_FW_status(ts);
+		}
+		return ret;
+	}
+
+	/* drop checksum fail/all zero data after chip reset, may be buffered data */
+	ts->excp_reset_active = false;
+	dev_info(ts->dev, "%s: Skip data after reset\n", __func__);
+
+	return HIMAX_TS_EXCP_REC_OK;
+}
+
+/**
+ * himax_err_ctrl() - ESD check and recovery
+ * @ts: Himax touch screen data
+ * @buf: Interrupt data
+ *
+ * This function is used to check the interrupt data. Use himax_input_check()
+ * to check the data. If the data is not valid, it will call himax_ts_event_check()
+ * to see if data match the exception pattern and do the ESD recovery when needed.
+ * If the data is valid, it will clear the exception counters and return
+ * HIMAX_TS_REPORT_DATA.
+ *
+ * Return: HIMAX_TS_REPORT_DATA on valid data, HIMAX_TS_EXCP_EVENT on exception match,
+ * HIMAX_TS_ZERO_EVENT_CNT on zero event count, HIMAX_TS_EXCP_REC_OK on exception recovery done,
+ * HIMAX_TS_EXCP_REC_FAIL on exception recovery error, HIMAX_TS_EXCP_NO_MATCH on no match.
+ */
+static int himax_err_ctrl(struct himax_ts_data *ts, u8 *buf)
+{
+	int ret;
+
+	ret = himax_input_check(ts, buf);
+	if (ret == HIMAX_TS_ABNORMAL_PATTERN)
+		return himax_ts_event_check(ts, buf);
+
+	/* data check passed, clear excp counters */
+	ts->excp_zero_event_count = 0;
+	ts->excp_reset_active = 0;
+
+	return ret;
+}
+
+/**
  * himax_ts_operation() - Process the touch interrupt data
  * @ts: Himax touch screen data
  *
  * This function is used to process the touch interrupt data. It will
  * call the himax_touch_get() to get the touch data.
+ * Check the data by calling the himax_err_ctrl() to see if the data is
+ * valid. If the data is not valid, it also process the ESD recovery.
  * If the hid is probed, it will call the himax_hid_report() to report the
  * touch data to the HID core. Due to the report data must match the HID
  * report descriptor, the size of report data is fixed. To prevent next report
@@ -2141,6 +2395,9 @@ static int himax_ts_operation(struct himax_ts_data *ts)
 	memset(ts->xfer_buf, 0x00, ts->xfer_buf_sz);
 	ret = himax_touch_get(ts, ts->xfer_buf);
 	if (ret == HIMAX_TS_GET_DATA_FAIL)
+		return ret;
+	ret = himax_err_ctrl(ts, ts->xfer_buf);
+	if (!(ret == HIMAX_TS_REPORT_DATA))
 		return ret;
 	if (ts->hid_probed) {
 		offset = ts->hid_desc.max_input_length;

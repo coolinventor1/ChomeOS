@@ -52,6 +52,24 @@
       "parentUuid": "65a15706_6facefdc",
       "revId": "394dda8d799b432dceb60a7f203b4b16b5a75f07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23647f2f_c99c7ca5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-03-12T15:47:17Z",
+      "side": 1,
+      "message": "OK! ...there is always the chance that what landed upstream has different performance characteristics than the current WIP patches, but I guess we can find that out when we get there?",
+      "parentUuid": "65a15706_6facefdc",
+      "revId": "394dda8d799b432dceb60a7f203b4b16b5a75f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

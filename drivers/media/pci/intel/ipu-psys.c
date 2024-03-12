@@ -209,13 +209,18 @@ struct ipu_psys_kbuffer *ipu_psys_lookup_kbuffer(struct ipu_psys_fh *fh, int fd)
 	struct dma_buf *dma_buf;
 	bool found = false;
 
+	/*
+	 * IPU_IOC_UNMAPBUF can be called after final close(). In which
+	 * case dma_buf_get(fd) will fail, because file-table doesn't have
+	 * that fd anymore (or, worse, that fd is already assigned to a
+	 * different file), while psys still holds kbuffer with dma_buf,
+	 * which holds file->f_count. In this case we need to fallback to
+	 * pure fd-lookup and ignore dma_buf_get() failure.
+	 */
 	dma_buf = dma_buf_get(fd);
-	if (IS_ERR(dma_buf))
-		return NULL;
-
 	list_for_each_entry(kbuf, &fh->active_bufs, active) {
 		/* Our priority is to lookup by dma_buf, not by fd. */
-		if (kbuf->dbuf == dma_buf) {
+		if (!IS_ERR(dma_buf) && kbuf->dbuf == dma_buf) {
 			found = true;
 			break;
 		}
@@ -228,7 +233,8 @@ struct ipu_psys_kbuffer *ipu_psys_lookup_kbuffer(struct ipu_psys_fh *fh, int fd)
 			fd_kbuf = kbuf;
 	}
 
-	dma_buf_put(dma_buf);
+	if (!IS_ERR(dma_buf))
+		dma_buf_put(dma_buf);
 
 	if (found)
 		return kbuf;

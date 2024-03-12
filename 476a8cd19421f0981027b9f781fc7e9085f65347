@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df1e7cf7_3b2f4e6c",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T07:58:01Z",
+      "side": 1,
+      "message": "Sorry, `apu-\u003econf_da` should be passed in by reference:\n\n```suggestion\n\tdev_dbg(dev, \"%s: apu-\u003econf_buf \u003d %p, apu-\u003econf_da \u003d %pad\\n\", __func__,\n\t\tapu-\u003econf_buf, \u0026apu-\u003econf_da);\n```",
+      "parentUuid": "615a3c3a_da23d19e",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 54
+      },
+      "revId": "476a8cd19421f0981027b9f781fc7e9085f65347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca9409b2_8d1d35bd",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
         "patchSetId": 52
@@ -1809,6 +1833,30 @@
       "side": 1,
       "message": "Actually it won\u0027t take 10s in normal cases, we just set this number by experience. \nBut I prefer not to reduce the wait time since this number has been tested on many products. I\u0027m afraid that reducing the timeout number would cause unexpected behavior in some cases.",
       "parentUuid": "17788105_88d899bc",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 13
+      },
+      "revId": "476a8cd19421f0981027b9f781fc7e9085f65347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01158284_028fe0f8",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-12T07:58:01Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "3d750405_a3b3a937",
       "range": {
         "startLine": 130,
         "startChar": 0,

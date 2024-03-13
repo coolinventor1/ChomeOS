@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c63f942e_0b66efd2",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-13T07:32:30Z",
+      "side": 1,
+      "message": "Yes , vale from user space.\nSome is filled in mtk_aie_fill_user_param();\nSome is filed in mtk_aie_fill_init_param();\nWe can move checking condition from aie_prepare() to mtk_aie_job_ready()",
+      "parentUuid": "6095332d_2070997e",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4e14a08_1f05612d",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
         "patchSetId": 171

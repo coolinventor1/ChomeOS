@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "342b47ec_92dd55dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-03-13T12:16:57Z",
+      "side": 1,
+      "message": "Hi Hsin-yi,\nWe would like to submit the first two patches (this one and the revert before this) to make the performance tests pass. Both of them are dts patches so they shouldn\u0027t affect other boards on v6.1 like geralt.",
+      "revId": "7ae4634ab739f0b969d4e48a9ff3427f5a1eb6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ea1fde_619c004e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2458,
+      "author": {
+        "id": 3253801
+      },
+      "writtenOn": "2024-03-13T09:21:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "39a5b7e1_049469cb",
+      "range": {
+        "startLine": 2458,
+        "startChar": 1,
+        "endLine": 2458,
+        "endChar": 46
+      },
+      "revId": "f62735c92620806c4bca0e577de811ad022616e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c86a7bf_de0a09dc",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-11T12:23:57Z",
       "side": 1,
       "message": "why info-\u003ecolor_formats is different from mtk_dp-\u003einfo.format?",
+      "range": {
+        "startLine": 2479,
+        "startChar": 11,
+        "endLine": 2479,
+        "endChar": 30
+      },
+      "revId": "f62735c92620806c4bca0e577de811ad022616e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43fce441_9e0f6f67",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2479,
+      "author": {
+        "id": 3253801
+      },
+      "writtenOn": "2024-03-13T09:21:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7c86a7bf_de0a09dc",
       "range": {
         "startLine": 2479,
         "startChar": 11,

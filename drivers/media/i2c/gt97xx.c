@@ -1,30 +1,37 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * gt97xx.c - gt97xx vcm driver
+ * Driver for Giantec gt97xx VCM lens device
  *
- * Copyright 2023 MediaTek
+ * Copyright 2024 MediaTek
  *
  * Zhi Mao <zhi.mao@mediatek.com>
  */
-
+#include <linux/bits.h>
+#include <linux/clk.h>
+#include <linux/container_of.h>
 #include <linux/delay.h>
-#include <linux/i2c.h>
-#include <linux/module.h>
+#include <linux/device.h>
+#include <linux/err.h>
+#include <linux/gpio/consumer.h>
+#include <linux/math64.h>
+#include <linux/mod_devicetable.h>
 #include <linux/pm_runtime.h>
+#include <linux/property.h>
 #include <linux/regulator/consumer.h>
-#include <linux/of.h>
-#include <linux/of_device.h>
-#include <media/v4l2-async.h>
+#include <linux/types.h>
+#include <linux/units.h>
+
+#include <media/v4l2-cci.h>
 #include <media/v4l2-ctrls.h>
-#include <media/v4l2-device.h>
+#include <media/v4l2-event.h>
 #include <media/v4l2-fwnode.h>
 #include <media/v4l2-subdev.h>
 
+/* gt97xx chip info register and name */
+#define GT97XX_IC_INFO_REG CCI_REG8(0x00)
 #define GT9768_ID 0xE9
 #define GT9769_ID 0xE1
 #define GT97XX_NAME "gt97xx"
-
-#define GT97XX_IC_INFO_REG 0x00
 
 /*
  * Ring control and Power control register
@@ -36,7 +43,7 @@
  * 1: Power down mode
  * gt97xx requires waiting time of Topr after PD reset takes place.
  */
-#define GT97XX_RING_PD_CONTROL_REG 0x02
+#define GT97XX_RING_PD_CONTROL_REG CCI_REG8(0x02)
 #define GT97XX_PD_MODE_OFF 0x00
 #define GT97XX_PD_MODE_EN BIT(0)
 #define GT97XX_AAC_MODE_EN BIT(1)
@@ -48,9 +55,7 @@
  * DAC_LSB: D[7:0] (ADD: 0x04)
  * D[9:0] DAC data input: positive output current = D[9:0] / 1023 * 100[mA]
  */
-#define GT97XX_MSB_ADDR_REG 0x03
-#define GT97XX_LSB_ADDR_REG 0x04
-#define GT97XX_STATUS_ADDR_REG 0x05
+#define GT97XX_MSB_ADDR_REG CCI_REG16(0x03)
 
 /*
  * AAC mode control & prescale register
@@ -67,7 +72,7 @@
  * 100 8
  * 101 4
  */
-#define GT97XX_AAC_PRESC_REG 0x06
+#define GT97XX_AAC_PRESC_REG CCI_REG8(0x06)
 #define GT97XX_AAC_MODE_SEL_MASK GENMASK(7, 5)
 #define GT97XX_CLOCK_PRE_SCALE_SEL_MASK GENMASK(2, 0)
 
@@ -78,7 +83,7 @@
  * Dividing Rate is the internal clock dividing rate that is defined at
  * PRESCALE register (ADD: 0x06)
  */
-#define GT97XX_AAC_TIME_REG 0x07
+#define GT97XX_AAC_TIME_REG CCI_REG8(0x07)
 
 /*
  * gt97xx requires waiting time (delay time) of t_OPR after power-up,
@@ -97,8 +102,8 @@
  * number of control steps.
  */
 #define GT97XX_MOVE_STEPS 16
-
 #define GT97XX_MAX_FOCUS_POS (1024 - 1)
+
 /*
  * This sets the minimum granularity for the focus positions.
  * A value of 1 gives maximum accuracy for a desired focus position
@@ -110,8 +115,6 @@ enum vcm_giantec_reg_desc {
 	GT_IC_INFO_REG = GT_IC_COM_REGS_START,
 	GT_RING_PD_CONTROL_REG,
 	GT_MSB_ADDR_REG,
-	GT_LSB_ADDR_REG,
-	GT_STATUS_ADDR_REG,
 	GT_AAC_PRESC_REG,
 	GT_AAC_TIME_REG,
 	GT_IC_COM_REGS_END = GT_AAC_TIME_REG,
@@ -143,6 +146,8 @@ struct gt97xx {
 	u32 aac_timing;
 	u32 clock_presc;
 	u32 move_delay_us;
+
+	struct regmap *regmap;
 
 	const struct vcm_giantec_of_data *chip;
 };
@@ -231,40 +236,41 @@ static inline u32 gt97xx_cal_move_delay(u32 aac_mode_param, u32 presc_param,
 	return tvib_us * ot_multi_base100 / 100;
 }
 
-static int gt97xx_mod_reg(struct gt97xx *gt97xx, u8 reg, u8 mask, u8 val)
+static int gt97xx_mod_reg(struct gt97xx *gt97xx, u32 reg, u8 mask, u8 val)
 {
-	struct i2c_client *client = v4l2_get_subdevdata(&gt97xx->sd);
+	u64 read_val;
 	int ret;
 
-	ret = i2c_smbus_read_byte_data(client, reg);
+	ret = cci_read(gt97xx->regmap, reg, &read_val, NULL);
 	if (ret < 0)
 		return ret;
 
-	val = ((unsigned char)ret & ~mask) | (val & mask);
+	val = ((unsigned char)read_val & ~mask) | (val & mask);
 
-	return i2c_smbus_write_byte_data(client, reg, val);
+	return cci_write(gt97xx->regmap, reg, val, NULL);
 }
 
 static int gt97xx_set_dac(struct gt97xx *gt97xx, u16 val)
 {
-	struct i2c_client *client = v4l2_get_subdevdata(&gt97xx->sd);
-
 	/* Write VCM position to registers */
-	return i2c_smbus_write_word_swapped(client,
-				gt97xx->chip->regs[GT_MSB_ADDR_REG], val);
+	return cci_write(gt97xx->regmap,
+			 gt97xx->chip->regs[GT_MSB_ADDR_REG], val, NULL);
 }
 
 static int gt97xx_identify_module(struct gt97xx *gt97xx)
 {
-	int ic_id = 0xff;
+	int ret;
+	u64 ic_id;
 	struct i2c_client *client = v4l2_get_subdevdata(&gt97xx->sd);
 
-	ic_id = i2c_smbus_read_byte_data(client,
-					 gt97xx->chip->regs[GT_IC_INFO_REG]);
+	ret = cci_read(gt97xx->regmap, gt97xx->chip->regs[GT_IC_INFO_REG],
+		       &ic_id, NULL);
+	if (ret < 0)
+		return ret;
 
 	if (ic_id != gt97xx->chip->id) {
-		dev_err(&client->dev, "gt97xx_id:0x%x fail!!!",
-			gt97xx->chip->id);
+		dev_err(&client->dev, "chip id mismatch: 0x%x!=0x%llx",
+			gt97xx->chip->id, ic_id);
 		return -1;
 	}
 
@@ -273,7 +279,6 @@ static int gt97xx_identify_module(struct gt97xx *gt97xx)
 
 static int gt97xx_init(struct gt97xx *gt97xx)
 {
-	struct i2c_client *client = v4l2_get_subdevdata(&gt97xx->sd);
 	int ret, val;
 
 	ret = gt97xx_identify_module(gt97xx);
@@ -281,9 +286,9 @@ static int gt97xx_init(struct gt97xx *gt97xx)
 		return ret;
 
 	/* Reset GT97xx_RING_PD_CONTROL_REG to default status 0x00 */
-	ret = i2c_smbus_write_byte_data(client,
-					gt97xx->chip->regs[GT_RING_PD_CONTROL_REG],
-					GT97XX_PD_MODE_OFF);
+	ret = cci_write(gt97xx->regmap,
+			gt97xx->chip->regs[GT_RING_PD_CONTROL_REG],
+			GT97XX_PD_MODE_OFF, NULL);
 	if (ret < 0)
 		return ret;
 
@@ -293,10 +298,10 @@ static int gt97xx_init(struct gt97xx *gt97xx)
 	 */
 	usleep_range(GT97XX_T_OPR_US, GT97XX_T_OPR_US + 100);
 
-	/* Set GT97xx_RING_PD_CONTROL_REG to GT9768_AAC_MODE_EN(0x01) */
-	ret = i2c_smbus_write_byte_data(client,
-					gt97xx->chip->regs[GT_RING_PD_CONTROL_REG],
-					GT97XX_AAC_MODE_EN);
+	/* Set GT97xx_RING_PD_CONTROL_REG to GT97xx_AAC_MODE_EN(0x01) */
+	ret = cci_write(gt97xx->regmap,
+			gt97xx->chip->regs[GT_RING_PD_CONTROL_REG],
+			GT97XX_AAC_MODE_EN, NULL);
 	if (ret < 0)
 		return ret;
 
@@ -318,9 +323,9 @@ static int gt97xx_init(struct gt97xx *gt97xx)
 
 	/* Set AAC Timing */
 	if (gt97xx->aac_timing != GT97XX_AAC_TIME_DEFAULT) {
-		ret = i2c_smbus_write_byte_data(client,
-						gt97xx->chip->regs[GT_AAC_TIME_REG],
-						gt97xx->aac_timing);
+		ret = cci_write(gt97xx->regmap,
+				gt97xx->chip->regs[GT_AAC_TIME_REG],
+				gt97xx->aac_timing, NULL);
 		if (ret < 0)
 			return ret;
 	}
@@ -328,10 +333,9 @@ static int gt97xx_init(struct gt97xx *gt97xx)
 	for (val = gt97xx->focus->val % GT97XX_MOVE_STEPS;
 	     val <= gt97xx->focus->val; val += GT97XX_MOVE_STEPS) {
 		ret = gt97xx_set_dac(gt97xx, val);
-		if (ret) {
-			dev_err(&client->dev, "I2C failure: %d", ret);
+		if (ret)
 			return ret;
-		}
+
 		usleep_range(gt97xx->move_delay_us,
 			     gt97xx->move_delay_us + 1000);
 	}
@@ -341,16 +345,14 @@ static int gt97xx_init(struct gt97xx *gt97xx)
 
 static int gt97xx_release(struct gt97xx *gt97xx)
 {
-	struct i2c_client *client = v4l2_get_subdevdata(&gt97xx->sd);
 	int ret, val;
 
 	val = round_down(gt97xx->focus->val, GT97XX_MOVE_STEPS);
 	for (; val >= 0; val -= GT97XX_MOVE_STEPS) {
 		ret = gt97xx_set_dac(gt97xx, val);
-		if (ret) {
-			dev_err(&client->dev, "I2C write fail: %d", ret);
+		if (ret)
 			return ret;
-		}
+
 		usleep_range(gt97xx->move_delay_us,
 			     gt97xx->move_delay_us + 1000);
 	}
@@ -495,6 +497,11 @@ static int gt97xx_probe(struct i2c_client *client)
 	if (!gt97xx)
 		return -ENOMEM;
 
+	gt97xx->regmap = devm_cci_regmap_init_i2c(client, 8);
+	if (IS_ERR(gt97xx->regmap))
+		return dev_err_probe(dev, PTR_ERR(gt97xx->regmap),
+				     "failed to init CCI\n");
+
 	/* Initialize subdev */
 	v4l2_i2c_subdev_init(&gt97xx->sd, client, &gt97xx_ops);
 
@@ -525,10 +532,9 @@ static int gt97xx_probe(struct i2c_client *client)
 
 	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(gt97xx_supply_names),
 				      gt97xx->supplies);
-	if (ret) {
-		dev_err(dev, "failed to get regulators\n");
-		return ret;
-	}
+	if (ret < 0)
+		return dev_err_probe(dev, ret,
+				     "failed to get regulators\n");
 
 	/* Initialize controls */
 	ret = gt97xx_init_controls(gt97xx);
@@ -600,8 +606,6 @@ static const struct vcm_giantec_of_data gt9768_data = {
 	.regs[GT_IC_INFO_REG] = GT97XX_IC_INFO_REG,
 	.regs[GT_RING_PD_CONTROL_REG] = GT97XX_RING_PD_CONTROL_REG,
 	.regs[GT_MSB_ADDR_REG] = GT97XX_MSB_ADDR_REG,
-	.regs[GT_LSB_ADDR_REG] = GT97XX_LSB_ADDR_REG,
-	.regs[GT_STATUS_ADDR_REG] = GT97XX_STATUS_ADDR_REG,
 	.regs[GT_AAC_PRESC_REG] = GT97XX_AAC_PRESC_REG,
 	.regs[GT_AAC_TIME_REG] = GT97XX_AAC_TIME_REG,
 };
@@ -611,8 +615,6 @@ static const struct vcm_giantec_of_data gt9769_data = {
 	.regs[GT_IC_INFO_REG] = GT97XX_IC_INFO_REG,
 	.regs[GT_RING_PD_CONTROL_REG] = GT97XX_RING_PD_CONTROL_REG,
 	.regs[GT_MSB_ADDR_REG] = GT97XX_MSB_ADDR_REG,
-	.regs[GT_LSB_ADDR_REG] = GT97XX_LSB_ADDR_REG,
-	.regs[GT_STATUS_ADDR_REG] = GT97XX_STATUS_ADDR_REG,
 	.regs[GT_AAC_PRESC_REG] = GT97XX_AAC_PRESC_REG,
 	.regs[GT_AAC_TIME_REG] = GT97XX_AAC_TIME_REG,
 };

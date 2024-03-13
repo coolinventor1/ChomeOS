@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f87b899c_e164e492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-03-13T22:42:32Z",
+      "side": 1,
+      "message": "I\u0027m guessing this fixes tast.power.SuspendPerf on chromeos-6.6",
+      "revId": "fc5f34ef7ddb2c635656256f692f7e1b986db487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

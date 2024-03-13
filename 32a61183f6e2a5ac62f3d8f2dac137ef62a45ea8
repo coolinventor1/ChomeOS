@@ -16,6 +16,24 @@
       "message": "Hmm, maybe this is not actually possible...",
       "revId": "32a61183f6e2a5ac62f3d8f2dac137ef62a45ea8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d04911_0f9e4ea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-13T08:20:48Z",
+      "side": 1,
+      "message": "For the buffer to be inactive, we should have successfully looked it up (perhaps by fd) and then figure out that kbuf-\u003edbuf is different so we\u0027d deactivated that buffer and created a new one, which landed in the active list. UNMAP(fd) hence should find that buffer in the active list.\n\nAnd we will destroy deactivated buffer from fh close() release path.",
+      "parentUuid": "280ff0e5_78fa38a8",
+      "revId": "32a61183f6e2a5ac62f3d8f2dac137ef62a45ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

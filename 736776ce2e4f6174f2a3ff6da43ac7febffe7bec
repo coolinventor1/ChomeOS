@@ -151,6 +151,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68d6fa42_50ca7e56",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T07:14:13Z",
+      "side": 1,
+      "message": "Is this something planned to be removed or something that stays?\n\nEither way, do we need a define for it?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32329eea_e095267e",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
         "patchSetId": 1
@@ -191,6 +208,57 @@
         "endLine": 54,
         "endChar": 27
       },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a35dab_9d72c9d6",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T07:14:13Z",
+      "side": 1,
+      "message": "What is this? Will this be eventually removed?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d3bc38_4bb31783",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T07:14:13Z",
+      "side": 1,
+      "message": "What is this? Will this be eventually removed?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5938ae1c_4187e6c2",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T07:14:13Z",
+      "side": 1,
+      "message": "Looks like we don\u0027t need this declaration any more?",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

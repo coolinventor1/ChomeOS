@@ -87,6 +87,30 @@
       },
       "revId": "ac1c277399b74966288f4cb1ec7ef1faf5391632",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f629e72a_c2659292",
+        "filename": "security/chromiumos/securityfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2024-03-13T18:56:37Z",
+      "side": 1,
+      "message": "actually the kernel cmdline opt will end up adding an extra reboot since we\u0027ll need this even with verified mode enabled dev mode (eg. Lab tests). I\u0027ll revert these CLs back to the original handling.",
+      "parentUuid": "60803b12_1b97439e",
+      "range": {
+        "startLine": 102,
+        "startChar": 11,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "ac1c277399b74966288f4cb1ec7ef1faf5391632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

@@ -725,8 +725,8 @@ int ipu_psys_mapbuf_locked(int fd, struct ipu_psys_fh *fh,
 		 */
 		kbuf = ipu_psys_kbuffer_alloc();
 		if (!kbuf) {
-			ret = -ENOMEM;
-			goto mapbuf_fail;
+			dma_buf_put(dbuf);
+			return -ENOMEM;
 		}
 
 		list_add(&kbuf->entry, &fh->bufs);
@@ -786,9 +786,6 @@ kbuf_map_fail:
 	list_del(&kbuf->inactive);
 	if (!kbuf->userptr)
 		kfree(kbuf);
-
-mapbuf_fail:
-	dma_buf_put(dbuf);
 
 	dev_err(&psys->adev->dev, "%s failed for fd %d\n", __func__, fd);
 	return ret;

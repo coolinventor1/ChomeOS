@@ -210,6 +210,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7801df8c_71a2f540",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4699,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-13T04:12:00Z",
+      "side": 1,
+      "message": "Why do we need both scp_dual_mem_reserved and scp_isp_cma_reserved? I see HAL allocates buffers for IMGSYS from the same CMA heap. What is scp_dual_mem_reserved used for? Can we just allocate the buffers from scp_dual_mem_reserved instead?",
+      "parentUuid": "bf3d6bf7_a6add3d6",
+      "range": {
+        "startLine": 4689,
+        "startChar": 0,
+        "endLine": 4699,
+        "endChar": 2
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "619d1d83_8a6ec732",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
         "patchSetId": 1

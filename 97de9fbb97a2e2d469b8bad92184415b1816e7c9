@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "387b6f56_68053fee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525637
+      },
+      "writtenOn": "2024-03-13T15:28:15Z",
+      "side": 1,
+      "message": "Hi Michael, this is a Merge to M123.",
+      "revId": "97de9fbb97a2e2d469b8bad92184415b1816e7c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

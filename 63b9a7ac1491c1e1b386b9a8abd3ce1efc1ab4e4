@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24c3361e_7715bfe6",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T08:06:00Z",
+      "side": 1,
+      "message": "Let\u0027s talk about this first, because this could affect other comments.\n\nSo I suppose you are saying that the problem is two opens, such as the ones in your last comment. Do you want the second open to fail? If you return 0, I suppose that means the second open also succeeds.",
+      "parentUuid": "4c4163eb_d2a2cc4e",
+      "revId": "63b9a7ac1491c1e1b386b9a8abd3ce1efc1ab4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2fc1651_a3aea354",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 166

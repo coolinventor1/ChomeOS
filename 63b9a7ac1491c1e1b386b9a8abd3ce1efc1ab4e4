@@ -123,6 +123,24 @@
       "parentUuid": "3997121a_c0b3196c",
       "revId": "63b9a7ac1491c1e1b386b9a8abd3ce1efc1ab4e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d325cd7_e228c514",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-13T08:01:04Z",
+      "side": 1,
+      "message": "You mean we need another lock to protect some of same be accessed in vfd_open / release ?\nIndeed it\u0027s weak now",
+      "parentUuid": "54382fd3_6b3ddfc5",
+      "revId": "63b9a7ac1491c1e1b386b9a8abd3ce1efc1ab4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

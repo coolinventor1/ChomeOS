@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6df2de7_dcd209e4",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df1e7cf7_3b2f4e6c",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 54
+      },
+      "revId": "476a8cd19421f0981027b9f781fc7e9085f65347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca9409b2_8d1d35bd",

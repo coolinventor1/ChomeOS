@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c117848_2f34f1b0",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc510972_46c20e83",
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53d572b0_a4fc20be",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-12T07:58:01Z",
       "side": 1,
       "message": "```suggestion\n\t\t\tdev_dbg(apu-\u003edev, \"up_xfile_ofs \u003d 0x%x, up_xfile_sz \u003d 0x%x\\n\",\n\t\t\t\tsec_info-\u003eup_xfile_ofs, sec_info-\u003eup_xfile_sz);\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 51
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad8b38c3_85625775",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53d572b0_a4fc20be",
       "range": {
         "startLine": 61,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e012765d_cd485109",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9ba2643_e60121f6",
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "071cb6f2_e5a026c9",
@@ -71,6 +131,30 @@
       "writtenOn": "2024-03-12T07:58:01Z",
       "side": 1,
       "message": "```suggestion\n\t\t\tdev_dbg(apu-\u003edev, \"mdla_fw_boot_ofs \u003d 0x%x, mdla_fw_boot_sz \u003d 0x%x\\n\",\n\t\t\t\tsec_info-\u003emdla_fw_boot_ofs, sec_info-\u003emdla_fw_boot_sz);\n```",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c247d32a_59d0f22d",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "071cb6f2_e5a026c9",
       "range": {
         "startLine": 68,
         "startChar": 0,
@@ -98,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c492b203_824ed090",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfe2c561_6949e6d0",
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f99e107_6a378e39",
@@ -111,6 +213,30 @@
       "writtenOn": "2024-03-12T07:58:01Z",
       "side": 1,
       "message": "```suggestion\n\t\t\tdev_dbg(apu-\u003edev, \"mdla_fw_main_ofs \u003d 0x%x, mdla_fw_main_sz \u003d 0x%x\\n\",\n\t\t\t\tsec_info-\u003emdla_fw_main_ofs, sec_info-\u003emdla_fw_main_sz);\n```",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 31
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd8c611_6ceb68f8",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f99e107_6a378e39",
       "range": {
         "startLine": 76,
         "startChar": 0,
@@ -138,6 +264,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c90d5c09_b1ba2ce4",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d0111a5_053acfaf",
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "942bfebe_5f72c2e3",
@@ -151,6 +295,30 @@
       "writtenOn": "2024-03-12T07:58:01Z",
       "side": 1,
       "message": "```suggestion\n\t\t\tdev_dbg(apu-\u003edev, \"mdla_xfile_ofs \u003d 0x%x, mdla_xfile_sz \u003d 0x%x\\n\",\n\t\t\t\tsec_info-\u003emdla_xfile_ofs, sec_info-\u003emdla_xfile_sz);\n```",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 29
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36a9407_898ed7fe",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "942bfebe_5f72c2e3",
       "range": {
         "startLine": 84,
         "startChar": 0,
@@ -178,6 +346,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db3261dc_282fece3",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a2313cf_da2d5dbf",
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29cea451_03b16ae7",
@@ -191,6 +377,30 @@
       "writtenOn": "2024-03-12T07:58:01Z",
       "side": 1,
       "message": "```suggestion\n\t\t\tdev_dbg(apu-\u003edev, \"mvpu_fw_ofs \u003d 0x%x, mvpu_fw_sz \u003d 0x%x\\n\",\n\t\t\t\tsec_info-\u003emvpu_fw_ofs, sec_info-\u003emvpu_fw_sz);\n```",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 49
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82fd1f0e_5e9c74d9",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29cea451_03b16ae7",
       "range": {
         "startLine": 92,
         "startChar": 0,
@@ -224,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52344ac1_7022edda",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25c30b12_ee459a50",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 34
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2e42455_1b9b1864",
@@ -237,6 +471,30 @@
       "writtenOn": "2024-03-12T07:58:01Z",
       "side": 1,
       "message": "```suggestion\n\t\t\tdev_dgb(apu-\u003edev, \"mvpu_xfile_ofs \u003d 0x%x, mvpu_xfile_sz \u003d 0x%x\\n\",\n\t\t\t\tsec_info-\u003emvpu_xfile_ofs, sec_info-\u003emvpu_xfile_sz);\n```",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 29
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f224e55_2d3054fe",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2e42455_1b9b1864",
       "range": {
         "startLine": 99,
         "startChar": 0,
@@ -264,6 +522,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e7352c_a6894dc0",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd6e949_b1f849dd",
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6485e79f_62aff2d4",
@@ -277,6 +553,30 @@
       "writtenOn": "2024-03-12T07:58:01Z",
       "side": 1,
       "message": "```suggestion\n\t\t\tdev_dbg(apu-\u003edev, \"mvpu_sec_fw_ofs \u003d 0x%x, mvpu_sec_fw_sz \u003d 0x%x\\n\",\n\t\t\t\tsec_info-\u003emvpu_sec_fw_ofs, sec_info-\u003emvpu_sec_fw_sz);\n```",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ce211b_c5a230be",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6485e79f_62aff2d4",
       "range": {
         "startLine": 107,
         "startChar": 0,
@@ -304,6 +604,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2d4e71_77257047",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2228d95c_5ee69cc5",
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2242206_6bbcc347",
@@ -327,6 +645,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a4721ee_7021ae08",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2242206_6bbcc347",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 33
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfcc3ee2_901406ac",
@@ -340,6 +682,30 @@
       "writtenOn": "2024-03-12T07:58:01Z",
       "side": 1,
       "message": "Type cast shouldn\u0027t be necessary.\n\n```suggestion\n\tmemcpy(apu-\u003eresv_mem_va + sec_info-\u003eup_code_buf_ofs,\n\t       apu-\u003eresv_mem_va + sec_info-\u003eup_fw_ofs, sec_info-\u003eup_fw_sz);\n```\n\nAlso",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 28
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4854e8c8_2916345f",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfcc3ee2_901406ac",
       "range": {
         "startLine": 235,
         "startChar": 0,
@@ -375,6 +741,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cea2e26c_4ad4019c",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Thanks for suggestion! The hw_logger requirement is only apply on 8188 platform. For other platform, apu rproc could possibly not need hw_logger to run normally.\nSo I think it\u0027s better to just print error log here to keep the flexibility supporting further platforms.\n\nAnd for 8188, if something wrong happens on hw_logger such that it cannot prob successfully, apu rproc will fail on its probing process, so it will not run on unexpected state.",
+      "parentUuid": "40ee7e6a_8766e59c",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 55
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0c3833e_6e5fcfc8",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
         "patchSetId": 54
@@ -386,6 +776,30 @@
       "writtenOn": "2024-03-12T07:58:01Z",
       "side": 1,
       "message": "Use devres to make this get freed automatically. Also move this before getting hw-logger. The error path can be made cleaner.\n\n```suggestion\n\trproc \u003d devm_rproc_alloc(dev, np-\u003ename, \u0026mtk_apu_ops, data-\u003efw_name, sizeof(struct mtk_apu));\n\tif (!rproc)\n\t\treturn dev_err_probe(dev, -ENOMEM, \"unable to allocate remoteproc\\n\");\n```",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 72
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "780ce16a_eb6436df",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0c3833e_6e5fcfc8",
       "range": {
         "startLine": 416,
         "startChar": 0,
@@ -413,6 +827,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0e9d36_a2c49bfa",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48c95da6_52d27509",
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b40f0539_5d8e9d13",
@@ -430,6 +862,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aaa9a1e_46080a95",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b40f0539_5d8e9d13",
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "061ca2de_b75f74fd",
@@ -443,6 +893,30 @@
       "writtenOn": "2024-03-12T07:58:01Z",
       "side": 1,
       "message": "pm_runtime_disable is missing. Also some changes to match comment above mentioning switch to devm_rproc_alloc() and reordering.\n\n```suggestion\nerr_put_device:\n\tpm_runtime_put_sync(\u0026pdev-\u003edev);\n\tpm_runtime_disable(\u0026pdev-\u003edev);\n\tput_device(apu-\u003ehw_logger_dev);\n```",
+      "range": {
+        "startLine": 449,
+        "startChar": 0,
+        "endLine": 451,
+        "endChar": 19
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "903d1e59_0d7eb17d",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "061ca2de_b75f74fd",
       "range": {
         "startLine": 449,
         "startChar": 0,
@@ -493,6 +967,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c43fdb_fe55c62c",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0e2f2c8_ccc90ce7",
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c10234fb_ac659436",
@@ -506,6 +998,24 @@
       "writtenOn": "2024-03-12T07:58:01Z",
       "side": 1,
       "message": "You also need to put the reference to the hw-logger device:\n\n```suggestion\n\tput_device(apu-\u003ehw_logger_dev);\n```",
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7298452_019f83aa",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-13T07:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c10234fb_ac659436",
       "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

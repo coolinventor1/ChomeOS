@@ -109,6 +109,24 @@
       "parentUuid": "2d6f3450_ae34961c",
       "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c916af17_81b18a4c",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 3504,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-13T03:31:17Z",
+      "side": 1,
+      "message": "The older version before CONFIG_VIDEO_MTK_AIE_RESULT_IN_KERNEL only vfd_lock is used for v4l2(vb2).\nAfter new architecture ,yes , fd_lock is protected for someone modify fd-\u003eaie_cfg (struct aie_enq_info ) at the same time in kernel driver .",
+      "parentUuid": "d2fb65e1_bee6dae2",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

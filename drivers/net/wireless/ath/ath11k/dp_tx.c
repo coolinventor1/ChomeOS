@@ -11,6 +11,10 @@
 #include "peer.h"
 #include "mac.h"
 
+#include <linux/udp.h>
+#include <linux/tcp.h>
+#include <linux/ip.h>
+
 static enum hal_tcl_encap_type
 ath11k_dp_tx_get_encap_type(struct ath11k_vif *arvif, struct sk_buff *skb)
 {
@@ -211,6 +215,46 @@ tcl_ring_sel:
 		goto fail_remove_idr;
 	}
 
+	{
+		struct ieee80211_hdr *hdr = (void *)skb->data;
+		u32 offset = 24 + 8;
+		struct iphdr *iphdr;
+		u8 iphdr_len;
+		u16 type;
+
+		ATH11K_INC_TX();
+		if (ieee80211_is_data_qos(hdr->frame_control))
+			offset += 2;
+
+		type = *(u16 *)((char *)skb->data + offset - 2);
+		if (type != 0x08)
+			goto out;
+
+		iphdr = (struct iphdr *)((char *)skb->data + offset);
+		iphdr_len = iphdr->ihl * 4;
+
+		if (iphdr->version != 4)
+			goto out;
+
+		if (iphdr->protocol == 0x11) {
+			struct udphdr *udphdr = (struct udphdr *)((char *)(iphdr) + iphdr_len);
+			u32 payload_len = ntohs(udphdr->len) - 8;
+
+			ATH11K_INC_TX_UDP();
+			ATH11K_ADD_TX_UDP_BYTES(payload_len);
+		} else if (iphdr->protocol == 0x6) {
+			struct tcphdr *tcphdr = (struct tcphdr *)((char *)(iphdr) + iphdr_len);
+			u8 tcphdr_len  = tcphdr->doff * 4;
+			u16 payload_len = ntohs(iphdr->tot_len) - iphdr_len - tcphdr_len;
+
+			ATH11K_INC_TX_TCP();
+			if (!payload_len)
+				ATH11k_INC_TX_TCP_ACK();
+			else
+				ATH11K_ADD_TX_TCP_BYTES(payload_len);
+		}
+	}
+out:
 	ti.paddr = dma_map_single(ab->dev, skb->data, skb->len, DMA_TO_DEVICE);
 	if (unlikely(dma_mapping_error(ab->dev, ti.paddr))) {
 		atomic_inc(&ab->soc_stats.tx_err.misc_fail);
@@ -268,6 +312,7 @@ tcl_ring_sel:
 			skb->data, skb->len);
 
 	atomic_inc(&ar->dp.num_tx_pending);
+	ATH11K_INC_TX_PENDING();
 
 	return 0;
 
@@ -310,6 +355,7 @@ static void ath11k_dp_tx_free_txbuf(struct ath11k_base *ab, u8 mac_id,
 	dev_kfree_skb_any(msdu);
 
 	ar = ab->pdevs[mac_id].ar;
+	ATH11K_DEC_TX_PENDING();
 	if (atomic_dec_and_test(&ar->dp.num_tx_pending))
 		wake_up(&ar->dp.tx_empty_waitq);
 }
@@ -339,6 +385,7 @@ ath11k_dp_tx_htt_tx_complete_buf(struct ath11k_base *ab,
 
 	ar = skb_cb->ar;
 
+	ATH11K_DEC_TX_PENDING();
 	if (atomic_dec_and_test(&ar->dp.num_tx_pending))
 		wake_up(&ar->dp.tx_empty_waitq);
 
@@ -547,6 +594,13 @@ static void ath11k_dp_tx_complete_msdu(struct ath11k *ar,
 	/* skip tx rate update from ieee80211_status*/
 	info->status.rates[0].idx = -1;
 
+	if (ts->status != HAL_WBM_TQM_REL_REASON_FRAME_ACKED) {
+		if (ts->status == HAL_WBM_TQM_REL_REASON_CMD_REMOVE_TX)
+			ATH11K_INC_TX_NO_ACK();
+		else
+			ATH11K_INC_TX_ERRORS();
+	}
+
 	if (ts->status == HAL_WBM_TQM_REL_REASON_FRAME_ACKED &&
 	    !(info->flags & IEEE80211_TX_CTL_NO_ACK)) {
 		info->flags |= IEEE80211_TX_STAT_ACK;
@@ -694,6 +748,7 @@ void ath11k_dp_tx_completion_handler(struct ath11k_base *ab, int ring_id)
 
 		ar = ab->pdevs[mac_id].ar;
 
+		ATH11K_DEC_TX_PENDING();
 		if (atomic_dec_and_test(&ar->dp.num_tx_pending))
 			wake_up(&ar->dp.tx_empty_waitq);
 

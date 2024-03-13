@@ -18,6 +18,10 @@
 #include "dp_tx.h"
 #include "peer.h"
 
+#include <linux/udp.h>
+#include <linux/tcp.h>
+#include <linux/ip.h>
+
 #define ATH11K_DP_RX_FRAGMENT_TIMEOUT_MS (2 * HZ)
 
 static inline
@@ -2254,6 +2258,7 @@ static void ath11k_dp_rx_h_mpdu(struct ath11k *ar,
 	rxcb->is_mcbc = fill_crypto_hdr;
 
 	if (rxcb->is_mcbc) {
+		ATH11K_INC_RX_MCBC();
 		rxcb->peer_id = ath11k_dp_rx_h_mpdu_start_peer_id(ar->ab, rx_desc);
 		rxcb->seq_no = ath11k_dp_rx_h_mpdu_start_seq_no(ar->ab, rx_desc);
 	}
@@ -2575,6 +2580,50 @@ static int ath11k_dp_rx_process_msdu(struct ath11k *ar,
 		}
 	}
 
+	{
+		struct sk_buff *skb = msdu;
+		struct ieee80211_hdr *hdr = (void *)skb->data;
+		u32 offset = 24 + 8;
+		struct iphdr *iphdr;
+		u8 iphdr_len;
+		u16 type;
+
+		ATH11K_INC_RX();
+		if (hdr->addr1[0] & 0x1)
+			ATH11K_INC_RX_MCBC1();
+
+		if (ieee80211_is_data_qos(hdr->frame_control))
+			offset += 2;
+
+		type = *(u16 *)((char *)skb->data + offset - 2);
+		if (type != 0x08)
+			goto out;
+
+		iphdr = (struct iphdr *)((char *)skb->data + offset);
+		iphdr_len = iphdr->ihl * 4;
+
+		if (iphdr->version != 4)
+			goto out;
+
+		if (iphdr->protocol == 0x11) {
+			struct udphdr *udphdr = (struct udphdr *)((char *)(iphdr) + iphdr_len);
+			u32 payload_len = ntohs(udphdr->len) - 8;
+
+			ATH11K_INC_RX_UDP();
+			ATH11K_ADD_RX_UDP_BYTES(payload_len);
+		} else if (iphdr->protocol == 0x6) {
+			struct tcphdr *tcphdr = (struct tcphdr *)((char *)(iphdr) + iphdr_len);
+			u8 tcphdr_len  = tcphdr->doff * 4;
+			u16 payload_len = ntohs(iphdr->tot_len) - iphdr_len - tcphdr_len;
+
+			ATH11K_INC_RX_TCP();
+			if (!payload_len)
+				ATH11K_INC_RX_TCP_ACK();
+			else
+				ATH11K_ADD_RX_TCP_BYTES(payload_len);
+		}
+	}
+out:
 	ath11k_dp_rx_h_ppdu(ar, rx_desc, rx_status);
 	ath11k_dp_rx_h_mpdu(ar, msdu, rx_desc, rx_status);
 

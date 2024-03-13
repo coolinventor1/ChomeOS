@@ -88,6 +88,71 @@ static inline enum wme_ac ath11k_tid_to_ac(u32 tid)
 		WME_AC_VO);
 }
 
+struct ath11k_data_stats {
+	u64 tx;
+	u64 tcp_tx_nums;
+	u64 tcp_tx_acks;
+	u64 tcp_tx_bytes;
+
+	u64 udp_tx_nums;
+	u64 udp_tx_bytes;
+
+	u64 rx;
+	u64 tcp_rx_nums;
+	u64 tcp_rx_acks;
+	u64 tcp_rx_bytes;
+
+	u64 udp_rx_nums;
+	u64 udp_rx_bytes;
+
+	u32 mcbc;
+	u32 mcbc1;
+
+	u32 tx_no_acks;
+	u32 tx_errors;
+
+	atomic_t tx_pending;
+};
+
+struct ath11k_tput_stats {
+	struct ath11k_data_stats stats;
+
+	struct ath11k_base *ab;
+	struct timer_list timer;
+	u32    interval;
+	u32	   start;
+	u32	   cnt;
+};
+
+extern struct ath11k_tput_stats ath11k_tput;
+
+#define ATH11K_TPUT_INTERVAL				1000
+#define ATH11K_GET_TPUT()				(&ath11k_tput)
+#define ATH11K_INC_TX()					(ath11k_tput.stats.tx++)
+#define ATH11K_INC_TX_NO_ACK()				(ath11k_tput.stats.tx_no_acks++)
+#define ATH11K_INC_TX_ERRORS()				(ath11k_tput.stats.tx_errors++)
+#define ATH11K_INC_TX_UDP()				(ath11k_tput.stats.udp_tx_nums++)
+#define ATH11K_ADD_TX_UDP_BYTES(bytes)			(ath11k_tput.stats.udp_tx_bytes += (bytes))
+#define ATH11K_INC_TX_TCP()				(ath11k_tput.stats.tcp_tx_nums++)
+#define ATH11k_INC_TX_TCP_ACK()				(ath11k_tput.stats.tcp_tx_acks++)
+#define ATH11K_ADD_TX_TCP_BYTES(bytes)			(ath11k_tput.stats.tcp_tx_bytes += (bytes))
+
+#define ATH11K_INC_RX()					(ath11k_tput.stats.rx++)
+#define ATH11K_INC_RX_TCP()				(ath11k_tput.stats.tcp_rx_nums++)
+#define ATH11K_INC_RX_TCP_ACK()				(ath11k_tput.stats.tcp_rx_acks++)
+#define ATH11K_ADD_RX_TCP_BYTES(bytes)			(ath11k_tput.stats.tcp_rx_bytes += (bytes))
+#define	ATH11K_INC_RX_UDP()				(ath11k_tput.stats.udp_rx_nums++)
+#define ATH11K_ADD_RX_UDP_BYTES(bytes)			(ath11k_tput.stats.udp_rx_bytes += (bytes))
+
+#define ATH11K_INC_RX_MCBC()				(ath11k_tput.stats.mcbc++)
+#define ATH11K_INC_RX_MCBC1()				(ath11k_tput.stats.mcbc1++)
+
+#define ATH11K_INC_TX_PENDING()				atomic_inc(&ath11k_tput.stats.tx_pending)
+#define ATH11K_DEC_TX_PENDING()				atomic_dec(&ath11k_tput.stats.tx_pending)
+
+void ath11k_stop_tput_timer(struct ath11k_base *ab);
+void ath11k_start_tput_timer(struct ath11k_base *ab);
+
 enum ath11k_skb_flags {
 	ATH11K_SKB_HW_80211_ENCAP = BIT(0),
 	ATH11K_SKB_CIPHER_SET = BIT(1),

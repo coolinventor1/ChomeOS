@@ -484,6 +484,8 @@ int ath11k_core_suspend(struct ath11k_base *ab)
 		return ret;
 	}
 
+	ath11k_stop_tput_timer(ab);
+
 	ath11k_ce_stop_shadow_timers(ab);
 	ath11k_dp_stop_shadow_timers(ab);
 
@@ -528,6 +530,8 @@ int ath11k_core_resume(struct ath11k_base *ab)
 		ath11k_warn(ab, "failed to wakeup wow during resume: %d\n", ret);
 		return ret;
 	}
+
+	ath11k_start_tput_timer(ab);
 
 	return 0;
 }
@@ -1535,6 +1539,85 @@ static void ath11k_core_reset(struct work_struct *work)
 	ath11k_dbg(ab, ATH11K_DBG_BOOT, "reset started\n");
 }
 
+struct ath11k_tput_stats ath11k_tput;
+
+void ath11k_stop_tput_timer(struct ath11k_base *ab)
+{
+	struct ath11k_tput_stats *tput_stats = ATH11K_GET_TPUT();
+
+	if (!tput_stats->start)
+		return;
+	del_timer_sync(&tput_stats->timer);
+	tput_stats->start = 0;
+}
+
+void ath11k_start_tput_timer(struct ath11k_base *ab)
+{
+	struct ath11k_tput_stats *tput_stats = ATH11K_GET_TPUT();
+
+	mod_timer(&tput_stats->timer, jiffies +
+		  msecs_to_jiffies(tput_stats->interval));
+	tput_stats->start = 1;
+}
+
+static void ath11k_tput_timer_handler(struct timer_list *t)
+{
+	struct ath11k_tput_stats *tput_stats = from_timer(tput_stats,
+								 t, timer);
+	struct ath11k_data_stats data_stats = tput_stats->stats;
+	static struct ath11k_data_stats old_data_stats = { 0 };
+	struct ath11k_base *ab = tput_stats->ab;
+	u64 tx_rate, rx_rate, tx_bytes, rx_bytes, tx_nums, rx_nums;
+
+	ath11k_debug_mask |= ATH11K_DBG_TPUT;
+
+	tx_bytes = data_stats.tcp_tx_bytes + data_stats.udp_tx_bytes -
+		old_data_stats.tcp_tx_bytes - old_data_stats.udp_tx_bytes;
+	rx_bytes = data_stats.tcp_rx_bytes + data_stats.udp_rx_bytes -
+		old_data_stats.tcp_rx_bytes - old_data_stats.udp_rx_bytes;
+
+	tx_rate = tx_bytes * 8 / 1000;
+	rx_rate = rx_bytes * 8 / 1000;
+
+	tx_nums = data_stats.tx - old_data_stats.tx;
+	rx_nums = data_stats.rx - old_data_stats.rx;
+
+	if (tx_nums || rx_nums) {
+		ath11k_dbg(ab, ATH11K_DBG_TPUT, "cnt:%u, tx rate:%llu kbps, rx rate:%llu kbps, tx:%llu, diff:%llu, rx:%llu, diff:%llu, pending:%u, no_acks:%u, error:%u, misc_fail:%u, na:%u, mcbc:%u\n",
+			   tput_stats->cnt, tx_rate, rx_rate,
+			   data_stats.tx, tx_nums,
+			   data_stats.rx, rx_nums,
+			   atomic_read(&data_stats.tx_pending),
+			   data_stats.tx_no_acks, data_stats.tx_errors,
+			   atomic_read(&ab->soc_stats.tx_err.misc_fail),
+			   ab->soc_stats.tx_err.desc_na[0], data_stats.mcbc);
+
+		ath11k_dbg(ab, ATH11K_DBG_TPUT, "tcp_tx:%llu, tcp_tx_ack:%llu, tcp_tx_bytes:%llu, udp_tx:%llu, udp_tx_bytes:%llu, tcp_rx:%llu, tcp_rx_ack:%llu, tcp_rx_bytes:%llu, udp_rx:%llu, udp_rx_bytes:%llu, mcbc1:%u\n",
+			   data_stats.tcp_tx_nums, data_stats.tcp_tx_acks,
+			   data_stats.tcp_tx_bytes, data_stats.udp_tx_nums,
+			   data_stats.udp_tx_bytes,
+			   data_stats.tcp_rx_nums, data_stats.tcp_rx_acks,
+			   data_stats.tcp_rx_bytes, data_stats.udp_rx_nums,
+			   data_stats.udp_rx_bytes,
+			   data_stats.mcbc1);
+	}
+
+	tput_stats->cnt++;
+	old_data_stats = data_stats;
+
+	ath11k_start_tput_timer(ab);
+}
+
+static void ath11k_init_tput_timer(struct ath11k_base *ab)
+{
+	struct ath11k_tput_stats *tput_stats = ATH11K_GET_TPUT();
+
+	tput_stats->ab = ab;
+	tput_stats->interval = ATH11K_TPUT_INTERVAL;
+	timer_setup(&tput_stats->timer,
+		    ath11k_tput_timer_handler, 0);
+}
+
 static int ath11k_init_hw_params(struct ath11k_base *ab)
 {
 	const struct ath11k_hw_params *hw_params = NULL;
@@ -1583,6 +1666,9 @@ int ath11k_core_init(struct ath11k_base *ab)
 		return ret;
 	}
 
+	ath11k_init_tput_timer(ab);
+	ath11k_start_tput_timer(ab);
+
 	return 0;
 }
 EXPORT_SYMBOL(ath11k_core_init);
@@ -1595,7 +1681,7 @@ void ath11k_core_deinit(struct ath11k_base *ab)
 	ath11k_core_stop(ab);
 
 	mutex_unlock(&ab->core_lock);
-
+	ath11k_stop_tput_timer(ab);
 	ath11k_hif_power_down(ab);
 	ath11k_mac_destroy(ab);
 	ath11k_core_soc_destroy(ab);

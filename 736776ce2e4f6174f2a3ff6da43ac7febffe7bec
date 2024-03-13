@@ -382,6 +382,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e80e320a_f4864d07",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T04:25:58Z",
+      "side": 1,
+      "message": "Please add a comment on what it protects, for each lock.",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bf30497_39203b4b",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/mtk_camera-v4l2-controls.h",
         "patchSetId": 1

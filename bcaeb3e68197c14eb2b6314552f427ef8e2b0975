@@ -839,6 +839,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c20e6e07_dec2c2d3",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3858db2_d451cb56",
+      "revId": "bcaeb3e68197c14eb2b6314552f427ef8e2b0975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "488baebf_b76b23b3",
@@ -1847,6 +1865,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "156ae595_a6dab841",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "518dbce0_8bd03c46",
+      "range": {
+        "startLine": 380,
+        "startChar": 19,
+        "endLine": 380,
+        "endChar": 29
+      },
+      "revId": "bcaeb3e68197c14eb2b6314552f427ef8e2b0975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31454c45_1dcfcc7c",
@@ -1995,6 +2037,24 @@
       "side": 1,
       "message": "Modify in next update.",
       "parentUuid": "a74c720f_eab34a81",
+      "revId": "bcaeb3e68197c14eb2b6314552f427ef8e2b0975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "839d324c_f96ba844",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "126e8e55_10d7e59d",
       "revId": "bcaeb3e68197c14eb2b6314552f427ef8e2b0975",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

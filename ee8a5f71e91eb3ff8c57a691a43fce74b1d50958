@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8539cf7_6057afd2",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b684df26_6034d04a",
+      "revId": "ee8a5f71e91eb3ff8c57a691a43fce74b1d50958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4950b8e_7e6b3f4c",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "000c7503_a4450c94",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a4950b8e_7e6b3f4c",
+      "revId": "ee8a5f71e91eb3ff8c57a691a43fce74b1d50958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d61f20c7_e6165589",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-03-12T11:42:02Z",
       "side": 1,
       "message": "Utilize `hx83102j_pin_reset()`?",
+      "revId": "ee8a5f71e91eb3ff8c57a691a43fce74b1d50958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49751899_01ae2806",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d61f20c7_e6165589",
       "revId": "ee8a5f71e91eb3ff8c57a691a43fce74b1d50958",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

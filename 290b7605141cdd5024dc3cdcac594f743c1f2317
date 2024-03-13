@@ -143,6 +143,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f684e2_24db7d1f",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5245d23e_5da157bd",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cbc30a6_38acd5f3",
@@ -284,6 +302,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bba9214_f1a4c777",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5412195a_b5e80b81",
+      "range": {
+        "startLine": 74,
+        "startChar": 53,
+        "endLine": 74,
+        "endChar": 72
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8db4386_8c9c80a6",
@@ -321,6 +363,30 @@
       "side": 1,
       "message": "Fix in next update.",
       "parentUuid": "e8db4386_8c9c80a6",
+      "range": {
+        "startLine": 124,
+        "startChar": 28,
+        "endLine": 124,
+        "endChar": 30
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99de5224_b850e11d",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f64569c_bb724a44",
       "range": {
         "startLine": 124,
         "startChar": 28,
@@ -378,6 +444,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0780bf8_6c505071",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a573d841_a4206f03",
+      "range": {
+        "startLine": 126,
+        "startChar": 10,
+        "endLine": 126,
+        "endChar": 16
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e50a608_1c69b531",
@@ -415,6 +505,30 @@
       "side": 1,
       "message": "Followed in next update.",
       "parentUuid": "8e50a608_1c69b531",
+      "range": {
+        "startLine": 134,
+        "startChar": 20,
+        "endLine": 134,
+        "endChar": 27
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb57767_aa232ac8",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c748dfef_872e85af",
       "range": {
         "startLine": 134,
         "startChar": 20,
@@ -510,6 +624,30 @@
       "side": 1,
       "message": "Use himax_wrtie/himax_read in next update.",
       "parentUuid": "e2812e03_a2655a83",
+      "range": {
+        "startLine": 147,
+        "startChar": 23,
+        "endLine": 147,
+        "endChar": 46
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92780324_2fdc6b97",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "424b9bc2_724bbee6",
       "range": {
         "startLine": 147,
         "startChar": 23,
@@ -667,6 +805,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35beceeb_c4a538d3",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d78c119_7bbbb23f",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 59
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e59f8c8_862b53be",
@@ -680,6 +842,30 @@
       "writtenOn": "2024-03-11T09:49:25Z",
       "side": 1,
       "message": "I\u0027d just use `__himax_burst_mode_enable()` to represent it\u0027s a exclusive helper function of its caller.",
+      "range": {
+        "startLine": 209,
+        "startChar": 3,
+        "endLine": 209,
+        "endChar": 25
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa47d25_541a5304",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0e59f8c8_862b53be",
       "range": {
         "startLine": 209,
         "startChar": 3,
@@ -721,6 +907,24 @@
       "side": 1,
       "message": "Use your editon as below in next update:\ntmp_data[0] \u003d ahb_cmd_incr4;\nif (auto_add_4_byte)\n       tmp_data[0] |\u003d ahb_cmd_incr4_add_4_byte;",
       "parentUuid": "bd24e3e2_a59cf8b8",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd15e98b_61f1e6e7",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73dde361_8ae60f44",
       "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -820,6 +1024,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f283f7_f0bb6a08",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cb0b244_981b7008",
+      "range": {
+        "startLine": 244,
+        "startChar": 3,
+        "endLine": 244,
+        "endChar": 25
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d6d3961_65f84701",
@@ -867,6 +1095,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdfb8bb2_ec9ff6a7",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4363ad1a_38552d14",
+      "range": {
+        "startLine": 295,
+        "startChar": 12,
+        "endLine": 295,
+        "endChar": 30
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a69c992_a8fe5fb1",
@@ -904,6 +1156,30 @@
       "side": 1,
       "message": "yes, I\u0027ll use min in next update.",
       "parentUuid": "3a69c992_a8fe5fb1",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 72
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2da3d4f_f1095417",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f04b9117_82fb4163",
       "range": {
         "startLine": 299,
         "startChar": 2,
@@ -984,6 +1260,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5700b6_76bed6ad",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ce626ae_9186a98f",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bed87aa9_94107486",
@@ -1015,6 +1309,24 @@
       "side": 1,
       "message": "Use min in next update.",
       "parentUuid": "bed87aa9_94107486",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e8b0b89_85434bf9",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57a26bff_02fc1090",
       "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1054,6 +1366,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "482fd933_3809ea38",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "317df137_f0560445",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f6e0211_6da0b0d5",
@@ -1067,6 +1397,30 @@
       "writtenOn": "2024-03-11T09:49:25Z",
       "side": 1,
       "message": "`buf` or `tx_buf`",
+      "range": {
+        "startLine": 361,
+        "startChar": 82,
+        "endLine": 361,
+        "endChar": 85
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9efabdeb_23cc15fc",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f6e0211_6da0b0d5",
       "range": {
         "startLine": 361,
         "startChar": 82,
@@ -1100,6 +1454,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df5b074_3fcd7158",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23406f6f_8339e928",
+      "range": {
+        "startLine": 365,
+        "startChar": 5,
+        "endLine": 365,
+        "endChar": 13
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e959bc97_576f9f8f",
@@ -1113,6 +1491,30 @@
       "writtenOn": "2024-03-11T09:49:25Z",
       "side": 1,
       "message": "Same, temp_len (write_sz) can be 0.\n\nTry to align the loop usage style for both register read and write.",
+      "range": {
+        "startLine": 381,
+        "startChar": 14,
+        "endLine": 381,
+        "endChar": 32
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "264bc681_77fd651a",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e959bc97_576f9f8f",
       "range": {
         "startLine": 381,
         "startChar": 14,
@@ -1160,6 +1562,30 @@
       "side": 1,
       "message": "fix in next update.",
       "parentUuid": "7c80340c_50c9cbef",
+      "range": {
+        "startLine": 418,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 28
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7cd69a8_92db834a",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b167081_6a3c8a24",
       "range": {
         "startLine": 418,
         "startChar": 0,
@@ -1252,6 +1678,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae39e0e_7f19c78c",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bebd7936_95e4ec9a",
+      "range": {
+        "startLine": 429,
+        "startChar": 1,
+        "endLine": 429,
+        "endChar": 5
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a95d2b56_e3811861",
@@ -1289,6 +1739,30 @@
       "side": 1,
       "message": "fix in next update.",
       "parentUuid": "a95d2b56_e3811861",
+      "range": {
+        "startLine": 498,
+        "startChar": 55,
+        "endLine": 498,
+        "endChar": 58
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30f9b8d_0d190178",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d66ccb6c_e5d66ad0",
       "range": {
         "startLine": 498,
         "startChar": 55,
@@ -1346,6 +1820,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20156d15_f91eb11c",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4770cf38_9f9271b7",
+      "range": {
+        "startLine": 527,
+        "startChar": 3,
+        "endLine": 527,
+        "endChar": 9
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ebe7cba_073b9684",
@@ -1377,6 +1875,24 @@
       "side": 1,
       "message": "I\u0027ll use:\nconst himax_dword_data safe_mode \u003d {\n        .dword \u003d cpu_to_le32(reg_data_fw_go_safemode)\n};\nTo replace this line.",
       "parentUuid": "2ebe7cba_073b9684",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9162e7d7_290ff218",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d19196b_35013370",
       "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1570,6 +2086,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df432bd4_1ff1bde2",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ad6f7f3_3ca764f5",
+      "range": {
+        "startLine": 579,
+        "startChar": 1,
+        "endLine": 580,
+        "endChar": 5
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fba52355_905bc68b",
@@ -1607,6 +2147,30 @@
       "side": 1,
       "message": "fix in next update.",
       "parentUuid": "fba52355_905bc68b",
+      "range": {
+        "startLine": 684,
+        "startChar": 23,
+        "endLine": 684,
+        "endChar": 24
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4346ddfd_e1d45a40",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44ab3cdb_f017331b",
       "range": {
         "startLine": 684,
         "startChar": 23,
@@ -1664,6 +2228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbbc4113_ee314326",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b86d2747_19163924",
+      "range": {
+        "startLine": 689,
+        "startChar": 23,
+        "endLine": 689,
+        "endChar": 24
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e58baf3d_dc794628",
@@ -1677,6 +2265,30 @@
       "writtenOn": "2024-03-11T09:49:25Z",
       "side": 1,
       "message": "`__himax_ts_register_interrupt()`",
+      "range": {
+        "startLine": 710,
+        "startChar": 3,
+        "endLine": 710,
+        "endChar": 29
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "765a0d1b_3c8b6dc8",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e58baf3d_dc794628",
       "range": {
         "startLine": 710,
         "startChar": 3,
@@ -1718,6 +2330,24 @@
       "side": 1,
       "message": "image_offset as u32, in next update.",
       "parentUuid": "eeb21618_1f44e157",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c568017_1bf926b8",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "189297e0_1245fbb7",
       "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1822,6 +2452,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae87af4_a0472748",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae13d26c_a866dec7",
+      "range": {
+        "startLine": 876,
+        "startChar": 0,
+        "endLine": 877,
+        "endChar": 14
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90f13060_62258af1",
@@ -1869,6 +2523,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af9f11f_62f08167",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "603b29fe_bad17486",
+      "range": {
+        "startLine": 901,
+        "startChar": 1,
+        "endLine": 903,
+        "endChar": 3
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab36f44f_575345f2",
@@ -1882,6 +2560,30 @@
       "writtenOn": "2024-03-11T10:43:22Z",
       "side": 1,
       "message": "Use for loop if possible unless you have strong need of do...while",
+      "range": {
+        "startLine": 905,
+        "startChar": 1,
+        "endLine": 905,
+        "endChar": 5
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "685f67d5_43213e57",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab36f44f_575345f2",
       "range": {
         "startLine": 905,
         "startChar": 1,
@@ -1998,6 +2700,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "529e33fa_16adbcd3",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bba811a0_a433544c",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e87c0375_44c33440",
@@ -2035,6 +2755,30 @@
       "side": 1,
       "message": "Use in later patch, remove at this one in next update.",
       "parentUuid": "e87c0375_44c33440",
+      "range": {
+        "startLine": 1165,
+        "startChar": 17,
+        "endLine": 1165,
+        "endChar": 31
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6c6f15_74e38b66",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "188022e5_c43aa206",
       "range": {
         "startLine": 1165,
         "startChar": 17,
@@ -2100,6 +2844,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b19d05e_79919c5b",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "These are conditions to access xfer_buf:\na. free/alloc xfer_buf : hid_report_data_init, platform_init/deinit\nb. write/read : ts_operation in irq_thread\nIn condition a, interrupt is disabled before the function.\nIn condition b, when irq_thread is processing, the irq is temporarily disabled\nSo I think it ok....",
+      "parentUuid": "531805a1_790a04dc",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fb0fa69_ad4e56a3",
         "filename": "drivers/hid/hid-himax-83102j.c",
         "patchSetId": 6
@@ -2147,6 +2909,24 @@
       "side": 1,
       "message": "Yeah if `himax_load_config()` will be only run once then I think this is good enough.",
       "parentUuid": "e34dbb45_e7ff50ca",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e850eeb4_783999cd",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:09:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43aa80eb_c5a4f90d",
       "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2c009e_41f094d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-03-13T13:44:28Z",
+      "side": 1,
+      "message": "The v6 should be FROMGIT from \u003chttps://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git/log/?h\u003dmm-stable\u003e since akpm\u0027s stable branch has stable git hashes... Maybe these to start:\n\n```\nf0c2264958e1 arm64/mm: automatically fold contpte mappings\nb972fc6afba0 arm64/mm: __always_inline to improve fork() perf\nfb5451e5f72b arm64/mm: implement pte_batch_hint()\nc6ec76a2ebc5 mm: add pte_batch_hint() to reduce scanning in folio_pte_batch()\n6b1e4efb6f54 arm64/mm: implement new [get_and_]clear_full_ptes() batch APIs\n311a6cf29690 arm64/mm: implement new wrprotect_ptes() batch API\n4602e5757bcc arm64/mm: wire up PTE_CONT for user mappings\nd9d8dc2bd3fb arm64/mm: dplit __flush_tlb_range() to elide trailing DSB\n5a00bfd6a52c arm64/mm: new ptep layer to manage contig bit\ncbb0294fdd72 arm64/mm: convert ptep_clear() to ptep_get_and_clear()\n659e19302791 arm64/mm: convert set_pte_at() to set_ptes(..., 1)\n532736558e8e arm64/mm: convert READ_ONCE(*ptep) to ptep_get(ptep)\nfb23bf6bd288 mm: tidy up pte_next_pfn() definition\n506b586769ec x86/mm: convert pte_next_pfn() to pte_advance_pfn()\nc1bd2b4028ae arm64/mm: convert pte_next_pfn() to pte_advance_pfn()\n583ceaaa3399 mm: introduce pte_advance_pfn() and use for pte_next_pfn()\n2bdba9868a4f mm: thp: batch-collapse PMD with set_ptes()\n6280d7317cca mm: clarify the spec for set_ptes()\n```\n\n...but there may be additional commits after that...",
+      "revId": "7d68d688943a36c101153520669aa5d97fc63087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

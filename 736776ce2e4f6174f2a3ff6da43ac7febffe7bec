@@ -3,6 +3,91 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5272a1bf_20e06a6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T04:13:01Z",
+      "side": 1,
+      "message": "Could we also get a list of instructions on how to capture frames using standard v4l2 utilities? An example: https://docs.kernel.org/admin-guide/media/ipu3.html\n\nUpstream will probably ask for the same information.",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d60a19_673e5124",
+        "filename": "drivers/media/platform/mediatek/isp/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T04:13:01Z",
+      "side": 1,
+      "message": "Do these configurations accept \"m\"?\n\nIs it possible to turn off this driver?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9db9341_92ce0d4b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T04:13:01Z",
+      "side": 1,
+      "message": "Do we remove \"src\" directory by now?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b74aab_df79b628",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T04:13:01Z",
+      "side": 1,
+      "message": "Please don\u0027t make this file executable.",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b76c8606_35bdc47f",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T04:13:01Z",
+      "side": 1,
+      "message": "Why do we need this include path?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7125266_97939475",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.c",
         "patchSetId": 1
@@ -274,6 +359,23 @@
         "endLine": 89,
         "endChar": 25
       },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf30497_39203b4b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/mtk_camera-v4l2-controls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T04:13:01Z",
+      "side": 1,
+      "message": "Is this header for needed for user space programs?\n\nI\u0027m wondering because of the __u32 types, for example.",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7125266_97939475",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3446,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-13T04:02:25Z",
+      "side": 1,
+      "message": "Does CAMSYS have a range of supported fps?\nAlso, what is the behavior where the FPS here does not match the sensor\u0027s FPS?",
+      "range": {
+        "startLine": 3446,
+        "startChar": 1,
+        "endLine": 3446,
+        "endChar": 48
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32329eea_e095267e",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-13T04:02:25Z",
+      "side": 1,
+      "message": "I prefer removing this control.\n\nPrevious discussion: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4938092/comment/5b87162b_37b116dd/",
+      "range": {
+        "startLine": 1262,
+        "startChar": 0,
+        "endLine": 1277,
+        "endChar": 8
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b87c924_e974b42f",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-hw.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-13T04:02:25Z",
+      "side": 1,
+      "message": "We have only one implementation for this. Is it necessary to have this layer of indirection?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8db838_294286a9",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-timesync.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-13T04:02:25Z",
+      "side": 1,
+      "message": "It seems these are not used anymore.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c296791_cd12319d",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-13T04:02:25Z",
+      "side": 1,
+      "message": "We probably should remove dynamic_exposure_num_max?\nI also think the current behavior is wrong, we are setting num_planes \u003d 3 while\nthe format claims it only has one plane.\nuserspace cannot queue a normal buffer with 1 plane.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 22
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d8f3faf_6052f80e",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-13T04:02:25Z",
+      "side": 1,
+      "message": "Do we still need buf_finish and buf_prepare?",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 1
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "691e705a_758c3d94",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-13T04:02:25Z",
+      "side": 1,
+      "message": "Are these still relevant? If so, we need to find a proper way to implement them.",
+      "range": {
+        "startLine": 1675,
+        "startChar": 0,
+        "endLine": 1699,
+        "endChar": 0
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995eee9e_307ba35f",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-13T04:02:25Z",
+      "side": 1,
+      "message": "As discussed in chat, let\u0027s remove mstream/hdr as well.",
+      "range": {
+        "startLine": 1410,
+        "startChar": 12,
+        "endLine": 1410,
+        "endChar": 38
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf3d6bf7_a6add3d6",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4699,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-13T04:02:25Z",
+      "side": 1,
+      "message": "From Tomasz,\n\"\nWe don\u0027t want this to be a CMA heap, for many reasons, especially the following:\n\n1) This memory will be always accessible to the SCP so for security reasons we don\u0027t want other parts of the system to use it (and CMA is about reusability of the pool).\n\n2) CMA introduces a lot of unpredictability to the memory management code in various code paths and for the sake of memory allocation reliability we don\u0027t enable it in ChromeOS kernels.\n\nIf we really want to use DMA-buf heaps as the means of userspace memory allocations, we should have something like a DMA heap instead, which is backed by dma_alloc() on the given struct device, which would in turn just do a simple page allocation from the reserved pool.\n\"",
+      "range": {
+        "startLine": 4689,
+        "startChar": 0,
+        "endLine": 4699,
+        "endChar": 2
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619d1d83_8a6ec732",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-13T04:02:25Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 56
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325f9bb5_0dabd6b6",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-13T04:02:25Z",
+      "side": 1,
+      "message": "Is this used?",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 25
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

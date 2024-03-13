@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33555054_97eaa846",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 165
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-13T11:01:58Z",
+      "side": 1,
+      "message": "\"mtk_aie_debugfs_free\" is done in the latest version.",
+      "parentUuid": "a8b5faf6_03e6733a",
+      "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85c9f2bc_08e31113",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 165
@@ -209,6 +227,24 @@
       "side": 1,
       "message": "Hmm, could you check if the latest version is in a state that you intended? It might have been replaced with something else by rebase.",
       "parentUuid": "ef7c48d2_13d685b5",
+      "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "417ce176_04393799",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 165
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-13T11:01:58Z",
+      "side": 1,
+      "message": "Change is done in the latest version.",
+      "parentUuid": "55bf1783_3d16102a",
       "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

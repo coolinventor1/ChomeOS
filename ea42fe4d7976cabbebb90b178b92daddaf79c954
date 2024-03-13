@@ -43,6 +43,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a37da34b_367155ae",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-13T07:44:47Z",
+      "side": 1,
+      "message": "It\u0027s mapping to v4l2 buffer, not hardware\n\nWhen user mode call xioctl with VIDIOC_QUERYBUF and mmap .\nUser mode and kernel mode can share virtual memory.\nThen setting something in aie_prepare for hardware now .",
+      "parentUuid": "ab854140_1812c376",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf74cd8d_102becf9",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-13T07:44:47Z",
+      "side": 1,
+      "message": "Those data keeping in v4l2\u0027s address to share with use space",
+      "parentUuid": "ab854140_1812c376",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6095332d_2070997e",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 171

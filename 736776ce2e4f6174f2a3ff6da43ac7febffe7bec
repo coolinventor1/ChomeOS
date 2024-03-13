@@ -88,6 +88,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6632984a_68e7871b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/imgsensor-user.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T04:22:40Z",
+      "side": 1,
+      "message": "Are all the definitions in this header really necessary?\n\nFor example, I don\u0027t see any use of mtk_hdr_ae under mediatek/isp. If there\u0027s anything that\u0027s not necessary any more, please remove them from all the headers.\n\nHaving said that, the name of this header makes me wonder if this is for the user space though.",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7125266_97939475",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.c",
         "patchSetId": 1

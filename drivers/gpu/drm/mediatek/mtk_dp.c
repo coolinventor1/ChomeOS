@@ -2474,11 +2474,11 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 			 const struct drm_display_mode *mode)
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
-	u32 bpp = mtk_dp->info.format & DRM_COLOR_FORMAT_YCBCR422 ? 16 : 24;
+	u32 bpp = info->color_formats & DRM_COLOR_FORMAT_YCBCR422 ? 16 : 24;
 	u32 lane_count_min = mtk_dp->train_info.lane_count;
 	u32 rate = drm_dp_bw_code_to_link_rate(mtk_dp->train_info.link_rate) *
 			 lane_count_min;
-
+pr_info("%s, color_formats 0x%x, DRM_COLOR_FORMAT_YCBCR422 :0x%x\n", __func__, info->color_formats, DRM_COLOR_FORMAT_YCBCR422);
 	if (rate * 97 / 100 < (mode->clock * bpp / 8) ) {
 		return MODE_CLOCK_HIGH;
 	}
@@ -2520,11 +2520,14 @@ static u32 *mtk_dp_bridge_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
 	struct drm_display_mode *mode = &crtc_state->adjusted_mode;
 	struct drm_display_info *display_info =
 		&conn_state->connector->display_info;
+
+
+
 	u32 rate = min_t(u32, drm_dp_max_link_rate(mtk_dp->rx_cap) *
 			      drm_dp_max_lane_count(mtk_dp->rx_cap),
 			 drm_dp_bw_code_to_link_rate(mtk_dp->max_linkrate) *
 			 mtk_dp->max_lanes);
-
+pr_info("%s, color_formats 0x%x, DRM_COLOR_FORMAT_YCBCR422 :0x%x\n",__func__,  display_info->color_formats, DRM_COLOR_FORMAT_YCBCR422);
 	*num_input_fmts = 0;
 
 	/*
@@ -2539,6 +2542,8 @@ static u32 *mtk_dp_bridge_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
 		if (!input_fmts)
 			return NULL;
 		*num_input_fmts = 1;
+pr_info("%s input_fmts\n",__func__);
+
 		input_fmts[0] = MEDIA_BUS_FMT_YUYV8_1X16;
 	} else {
 		input_fmts = kcalloc(ARRAY_SIZE(mt8195_input_fmts),

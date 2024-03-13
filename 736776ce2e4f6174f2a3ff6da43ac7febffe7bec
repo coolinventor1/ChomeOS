@@ -329,6 +329,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b25280d_1ad78377",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4577,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T05:07:25Z",
+      "side": 1,
+      "message": "Could you double check that this driver works without DEBUGFS please?\n\nIt looks like we don\u0027t initialize these workqueues to me (but I\u0027m not sure).",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b4383a6_4a611988",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
         "patchSetId": 1

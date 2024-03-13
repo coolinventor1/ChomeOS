@@ -69,11 +69,10 @@ int sof_sdw_rt722_spk_init(struct snd_soc_card *card,
 
 	return 0;
 }
-
 static int rt722_sdca_dmic_rtd_init(struct snd_soc_pcm_runtime *rtd)
 {
 	struct snd_soc_card *card = rtd->card;
-	struct snd_soc_dai *codec_dai = snd_soc_rtd_to_codec(rtd, 0);
+	struct snd_soc_dai *codec_dai = asoc_rtd_to_codec(rtd, 0);
 	struct snd_soc_component *component = codec_dai->component;
 
 	card->components = devm_kasprintf(card->dev, GFP_KERNEL,
@@ -84,7 +83,6 @@ static int rt722_sdca_dmic_rtd_init(struct snd_soc_pcm_runtime *rtd)
 
 	return 0;
 }
-
 int sof_sdw_rt722_sdca_dmic_init(struct snd_soc_card *card,
 				 const struct snd_soc_acpi_link_adr *link,
 				 struct snd_soc_dai_link *dai_links,

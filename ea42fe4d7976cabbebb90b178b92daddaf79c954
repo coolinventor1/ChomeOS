@@ -145,6 +145,24 @@
       "parentUuid": "c916af17_81b18a4c",
       "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec351954_a7365cd4",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 3504,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-13T05:59:25Z",
+      "side": 1,
+      "message": "About irq_status , it has two functions for our AIE engine .\none is to read register-AIE_INT_EN_REG , it will clear interrupt after reading.\nanother is keeping for debug only currently.",
+      "parentUuid": "ef3b42df_cd55e993",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

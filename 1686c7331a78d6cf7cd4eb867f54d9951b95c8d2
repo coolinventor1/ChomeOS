@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abfa1c1e_c19033bf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-kyogre.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-03-13T20:34:44Z",
+      "side": 1,
+      "message": "since most of the component choose is the same as krabby, except anx7625, please also consider inherit this file from krabby.dtsi, and delete[1]/add/modify the different nodes.\n\n[1] https://elinux.org/Device_Tree_Source_Undocumented#Deleting_nodes_and_properties",
+      "range": {
+        "startLine": 34,
+        "startChar": 68,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "1686c7331a78d6cf7cd4eb867f54d9951b95c8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

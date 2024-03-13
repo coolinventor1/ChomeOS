@@ -163,6 +163,24 @@
       "parentUuid": "ef3b42df_cd55e993",
       "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f6ccb4_0934d7be",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 3504,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T06:06:35Z",
+      "side": 1,
+      "message": "Thanks for clarifying! Could we remove that field from struct and just use a local variable? That way, we don\u0027t need to take fd_lock for irq_status even if we make it a prerequisite to modify something in aie_cfg.",
+      "parentUuid": "ec351954_a7365cd4",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

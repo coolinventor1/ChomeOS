@@ -53,66 +53,66 @@ static int mtk_apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 				sec_info->up_fw_ofs, sec_info->up_fw_sz);
 			break;
 		case PT_ID_APUSYS_XFILE:
-			pr_debug("PT_ID_APUSYS_XFILE\n");
+			dev_dbg(apu->dev, "PT_ID_APUSYS_XFILE\n");
 			apusys_ximg = img;
 			apusys_xsize = hdr->img_size;
 			sec_info->up_xfile_ofs = (u64)hdr - (u64)sec_mem_addr_va;
 			sec_info->up_xfile_sz = hdr->hdr_size + apusys_xsize;
-			pr_debug("up_xfile_ofs = 0x%x, up_xfile_sz = 0x%x\n",
+			dev_dbg(apu->dev, "up_xfile_ofs = 0x%x, up_xfile_sz = 0x%x\n",
 				sec_info->up_xfile_ofs, sec_info->up_xfile_sz);
 			break;
 		case PT_ID_MDLA_FW_BOOT:
-			pr_debug("PT_ID_MDLA_FW_BOOT\n");
+			dev_dbg(apu->dev, "PT_ID_MDLA_FW_BOOT\n");
 			sec_info->mdla_fw_boot_ofs = (u64)img - (u64)sec_mem_addr_va;
 			sec_info->mdla_fw_boot_sz = hdr->img_size;
-			pr_debug("mdla_fw_boot_ofs = 0x%x, mdla_fw_boot_sz = 0x%x\n",
+			dev_dbg(apu->dev, "mdla_fw_boot_ofs = 0x%x, mdla_fw_boot_sz = 0x%x\n",
 				sec_info->mdla_fw_boot_ofs,
 				sec_info->mdla_fw_boot_sz);
 			break;
 		case PT_ID_MDLA_FW_MAIN:
-			pr_debug("PT_ID_MDLA_FW_MAIN\n");
+			dev_dbg(apu->dev, "PT_ID_MDLA_FW_MAIN\n");
 			sec_info->mdla_fw_main_ofs = (u64)img - (u64)sec_mem_addr_va;
 			sec_info->mdla_fw_main_sz = hdr->img_size;
-			pr_debug("mdla_fw_main_ofs = 0x%x, mdla_fw_main_sz = 0x%x\n",
+			dev_dbg(apu->dev, "mdla_fw_main_ofs = 0x%x, mdla_fw_main_sz = 0x%x\n",
 				sec_info->mdla_fw_main_ofs,
 				sec_info->mdla_fw_main_sz);
 			break;
 		case PT_ID_MDLA_XFILE:
-			pr_debug("PT_ID_MDLA_XFILE\n");
+			dev_dbg(apu->dev, "PT_ID_MDLA_XFILE\n");
 			sec_info->mdla_xfile_ofs = (u64)hdr - (u64)sec_mem_addr_va;
 			sec_info->mdla_xfile_sz = hdr->hdr_size + hdr->img_size;
-			pr_debug("mdla_xfile_ofs = 0x%x, mdla_xfile_sz = 0x%x\n",
+			dev_dbg(apu->dev, "mdla_xfile_ofs = 0x%x, mdla_xfile_sz = 0x%x\n",
 				sec_info->mdla_xfile_ofs,
 				sec_info->mdla_xfile_sz);
 			break;
 		case PT_ID_MVPU_FW:
-			pr_debug("PT_ID_MVPU_FW\n");
+			dev_dbg(apu->dev, "PT_ID_MVPU_FW\n");
 			sec_info->mvpu_fw_ofs = (u64)img - (u64)sec_mem_addr_va;
 			sec_info->mvpu_fw_sz = hdr->img_size;
-			pr_debug("mvpu_fw_ofs = 0x%x, mvpu_fw_sz = 0x%x\n",
+			dev_dbg(apu->dev, "mvpu_fw_ofs = 0x%x, mvpu_fw_sz = 0x%x\n",
 				sec_info->mvpu_fw_ofs, sec_info->mvpu_fw_sz);
 			break;
 		case PT_ID_MVPU_XFILE:
-			pr_debug("PT_ID_MVPU_XFILE\n");
+			dev_dbg(apu->dev, "PT_ID_MVPU_XFILE\n");
 			sec_info->mvpu_xfile_ofs = (u64)hdr - (u64)sec_mem_addr_va;
 			sec_info->mvpu_xfile_sz = hdr->hdr_size + hdr->img_size;
-			pr_debug("mvpu_xfile_ofs = 0x%x, mvpu_xfile_sz = 0x%x\n",
+			dev_dbg(apu->dev, "mvpu_xfile_ofs = 0x%x, mvpu_xfile_sz = 0x%x\n",
 				sec_info->mvpu_xfile_ofs,
 				sec_info->mvpu_xfile_sz);
 			break;
 		case PT_ID_MVPU_SEC_FW:
-			pr_debug("PT_ID_MVPU_SEC_FW\n");
+			dev_dbg(apu->dev, "PT_ID_MVPU_SEC_FW\n");
 			sec_info->mvpu_sec_fw_ofs = (u64)img - (u64)sec_mem_addr_va;
 			sec_info->mvpu_sec_fw_sz = hdr->img_size;
-			pr_debug("mvpu_sec_fw_ofs = 0x%x, mvpu_sec_fw_sz = 0x%x\n",
+			dev_dbg(apu->dev, "mvpu_sec_fw_ofs = 0x%x, mvpu_sec_fw_sz = 0x%x\n",
 				sec_info->mvpu_sec_fw_ofs,
 				sec_info->mvpu_sec_fw_sz);
 			break;
 		case PT_ID_MVPU_SEC_XFILE:
-			pr_debug("PT_ID_MVPU_SEC_XFILE\n");
+			dev_dbg(apu->dev, "PT_ID_MVPU_SEC_XFILE\n");
 			sec_info->mvpu_sec_xfile_ofs = (u64)hdr - (u64)sec_mem_addr_va;
 			sec_info->mvpu_sec_xfile_sz = hdr->hdr_size + hdr->img_size;
-			pr_debug("mvpu_sec_xfile_ofs = 0x%x, mvpu_sec_xfile_sz = 0x%x\n",
+			dev_dbg(apu->dev, "mvpu_sec_xfile_ofs = 0x%x, mvpu_sec_xfile_sz = 0x%x\n",
 				sec_info->mvpu_sec_xfile_ofs,
 				sec_info->mvpu_sec_xfile_sz);
 			break;
@@ -232,9 +232,8 @@ int mtk_apu_load(struct rproc *rproc, const struct firmware *fw)
 	}
 
 	/* copy uP firmware to code buffer */
-	memcpy((void *)(apu->resv_mem_va + sec_info->up_code_buf_ofs),
-	       (void *)(apu->resv_mem_va + sec_info->up_fw_ofs),
-	       sec_info->up_fw_sz);
+	memcpy(apu->resv_mem_va + sec_info->up_code_buf_ofs,
+	       apu->resv_mem_va + sec_info->up_fw_ofs, sec_info->up_fw_sz);
 
 	/* initialize apusys sec_info */
 	memcpy((void *)(sec_info->up_code_buf_ofs + sec_info->up_code_buf_sz + apu->resv_mem_va),

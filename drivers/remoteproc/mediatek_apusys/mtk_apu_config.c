@@ -53,8 +53,8 @@ int mtk_apu_config_setup(struct mtk_apu *apu)
 		return -ENOMEM;
 	}
 
-	dev_dbg(dev, "%s: apu->conf_buf = %p, apu->conf_da = %llx\n", __func__,
-		apu->conf_buf, (uint64_t) apu->conf_da);
+	dev_dbg(dev, "%s: apu->conf_buf = %p, apu->conf_da = %pad\n", __func__,
+		apu->conf_buf, &apu->conf_da);
 
 	mtk_apu_config_user_ptr_init(apu);
 

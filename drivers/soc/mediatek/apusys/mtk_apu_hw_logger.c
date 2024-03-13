@@ -127,7 +127,7 @@ static int hw_logger_buf_alloc(struct mtk_apu_hw_logger_data *hw_logger_data)
 
 	ret = dma_set_coherent_mask(hw_logger_data->dev, DMA_BIT_MASK(64));
 	if (ret) {
-		pr_err("dma_set_coherent_mask fail (%d)\n", ret);
+		dev_err(hw_logger_data->dev, "dma_set_coherent_mask fail (%d)\n", ret);
 		ret = -ENOMEM;
 		goto out;
 	}
@@ -150,7 +150,7 @@ static int hw_logger_buf_alloc(struct mtk_apu_hw_logger_data *hw_logger_data)
 		hw_logger_data->hw_log_buf.hw_log_buf, HWLOG_LOG_SIZE, DMA_FROM_DEVICE);
 	ret = dma_mapping_error(hw_logger_data->dev, hw_logger_data->hw_log_buf.hw_log_buf_dma_addr);
 	if (ret) {
-		pr_err("dma_map_single fail for hw_log_buf_dma_addr (%d)\n", ret);
+		dev_err(hw_logger_data->dev, "dma_map_single fail for hw_log_buf_dma_addr (%d)\n", ret);
 		ret = -ENOMEM;
 		goto out;
 	}
@@ -196,7 +196,7 @@ static unsigned long long get_w_ptr(struct mtk_apu_hw_logger_data *hw_logger_dat
 		 */
 		/* only print the first error */
 		if (!err_log)
-			pr_warn("st_addr = 0x%llx, t_size = 0x%x\n", st_addr, t_size);
+			dev_warn(hw_logger_data->dev, "st_addr = 0x%llx, t_size = 0x%x\n", st_addr, t_size);
 		err_log = true;
 		return 0;
 	}
@@ -207,7 +207,7 @@ static unsigned long long get_w_ptr(struct mtk_apu_hw_logger_data *hw_logger_dat
 
 	/* print when back to normal */
 	if (err_log) {
-		pr_info("[ok] w_ptr = 0x%llx, st_addr = 0x%llx, t_size = 0x%x\n",
+		dev_info(hw_logger_data->dev, "[ok] w_ptr = 0x%llx, st_addr = 0x%llx, t_size = 0x%x\n",
 			w_ptr, st_addr, t_size);
 		err_log = false;
 	}
@@ -275,7 +275,7 @@ int mtk_apu_hw_logger_config_init(struct mtk_apu *apu)
 			upper_32_bits(hw_logger_data->hw_log_buf.hw_log_buf_dma_addr);
 	}
 
-	pr_debug("set st_logger_init_info iova = 0x%x, iova_h = 0x%x\n",
+	dev_dbg(hw_logger_data->dev, "set st_logger_init_info iova = 0x%x, iova_h = 0x%x\n",
 		st_logger_init_info->iova,
 		st_logger_init_info->iova_h);
 
@@ -308,7 +308,7 @@ static int __apu_logtop_copy_buf(unsigned int w_ofs, unsigned int r_ofs, unsigne
 	    || !hw_logger_data->local_log_buf)
 		return 0;
 
-	pr_debug("w_ofs = 0x%x, r_ofs = 0x%x, t_size = 0x%x\n", w_ofs, r_ofs, t_size);
+	dev_dbg(hw_logger_data->dev, "w_ofs = 0x%x, r_ofs = 0x%x, t_size = 0x%x\n", w_ofs, r_ofs, t_size);
 
 	if (w_ofs == r_ofs)
 		goto out;
@@ -335,7 +335,7 @@ static int __apu_logtop_copy_buf(unsigned int w_ofs, unsigned int r_ofs, unsigne
 	    t_size == 0 || t_size > HWLOG_LOG_SIZE) {
 		/* only print the first error */
 		if (!err_log)
-			pr_warn("w_ofs = 0x%x, r_ofs = 0x%x, t_size = 0x%x\n",
+			dev_warn(hw_logger_data->dev, "w_ofs = 0x%x, r_ofs = 0x%x, t_size = 0x%x\n",
 				 w_ofs, r_ofs, t_size);
 		err_log = true;
 		return 0;
@@ -344,14 +344,15 @@ static int __apu_logtop_copy_buf(unsigned int w_ofs, unsigned int r_ofs, unsigne
 	if (log_w_ofs + HWLOG_LINE_MAX_LENS > LOCAL_LOG_SIZE) {
 		/* only print the first error */
 		if (!err_log)
-			pr_warn("log_w_ofs = 0x%x\n", log_w_ofs);
+			dev_warn(hw_logger_data->dev, "log_w_ofs = 0x%x\n", log_w_ofs);
 		err_log = true;
 		return 0;
 	}
 
 	/* print when back to normal */
 	if (err_log) {
-		pr_info("[ok] w_ofs = 0x%x, r_ofs = 0x%x, t_size = 0x%x\n", w_ofs, r_ofs, t_size);
+		dev_info(hw_logger_data->dev, "[ok] w_ofs = 0x%x, r_ofs = 0x%x, t_size = 0x%x\n",
+			 w_ofs, r_ofs, t_size);
 		err_log = false;
 	}
 
@@ -360,7 +361,7 @@ static int __apu_logtop_copy_buf(unsigned int w_ofs, unsigned int r_ofs, unsigne
 
 	while (r_size > 0) {
 #ifdef HW_LOG_DEBUG
-		pr_debug("(%x)(%03x):(%d) %s",
+		dev_dbg(hw_logger_data->dev, "(%x)(%03x):(%d) %s",
 			r_ofs, r_size, (int)strlen(hw_logger_data->hw_log_buf.hw_log_buf + r_ofs),
 			hw_logger_data->hw_log_buf.hw_log_buf + r_ofs);
 		print_hex_dump(KERN_ERR, " ", DUMP_PREFIX_OFFSET, 16, 1,
@@ -405,9 +406,9 @@ out:
 static void __get_r_w_sz(unsigned int *w_ofs, unsigned int *r_ofs, unsigned int *t_size,
 			 unsigned int *st_addr, struct mtk_apu_hw_logger_data *hw_logger_data)
 {
-	pr_debug("get_w_ptr() = 0x%llx, get_r_ptr() = 0x%llx\n",
+	dev_dbg(hw_logger_data->dev, "get_w_ptr() = 0x%llx, get_r_ptr() = 0x%llx\n",
 		get_w_ptr(hw_logger_data), get_r_ptr(hw_logger_data));
-	pr_debug("get_st_addr() = 0x%llx, get_t_size() = 0x%x\n",
+	dev_dbg(hw_logger_data->dev, "get_st_addr() = 0x%llx, get_t_size() = 0x%x\n",
 		get_st_addr(hw_logger_data), get_t_size(hw_logger_data));
 
 	/*
@@ -441,7 +442,7 @@ static void __get_r_w_sz_mbox(unsigned int *w_ofs, unsigned int *r_ofs, unsigned
 	if (st_addr)
 		*st_addr = (get_st_addr(hw_logger_data) >> 2);
 
-	pr_debug("ST_ADDR() = 0x%x, W_OFS = 0x%x, T_SIZE = 0x%x\n",
+	dev_dbg(hw_logger_data->dev, "ST_ADDR() = 0x%x, W_OFS = 0x%x, T_SIZE = 0x%x\n",
 		l_st_ofs, *w_ofs, *t_size);
 }
 
@@ -453,12 +454,12 @@ static int apu_logtop_copy_buf(struct mtk_apu_hw_logger_data *hw_logger_data)
 
 	if (!mutex_trylock(&hw_logger_data->mutex)) {
 		if (!lock_fail) {
-			pr_debug("lock fail\n");
+			dev_dbg(hw_logger_data->dev, "lock fail\n");
 			lock_fail = true;
 		}
 		return ret;
 	} else if (lock_fail) {
-		pr_debug("lock success\n");
+		dev_dbg(hw_logger_data->dev, "lock success\n");
 		lock_fail = false;
 	}
 
@@ -470,7 +471,7 @@ static int apu_logtop_copy_buf(struct mtk_apu_hw_logger_data *hw_logger_data)
 	 * can not be trusted.
 	 */
 	if (atomic_read(&hw_logger_data->apu_toplog_deep_idle)) {
-		pr_info("in deep idle skip copy");
+		dev_info(hw_logger_data->dev, "in deep idle skip copy");
 		goto out;
 	}
 
@@ -487,7 +488,7 @@ static void apu_logtop_copy_buf_wq(struct work_struct *work)
 	struct mtk_apu_hw_logger_data *hw_logger_data =
 		container_of(wq_data, struct mtk_apu_hw_logger_data, wq_data);
 
-	pr_debug("in\n");
+	dev_dbg(hw_logger_data->dev, "in\n");
 
 	mutex_lock(&hw_logger_data->mutex);
 
@@ -500,14 +501,14 @@ static void apu_logtop_copy_buf_wq(struct work_struct *work)
 
 	mutex_unlock(&hw_logger_data->mutex);
 
-	pr_debug("out\n");
+	dev_dbg(hw_logger_data->dev, "out\n");
 }
 
 static int hw_logger_copy_buf(struct mtk_apu_hw_logger_data *hw_logger_data)
 {
 	int ret = 0;
 
-	pr_debug("in\n");
+	dev_dbg(hw_logger_data->dev, "in\n");
 
 	if (!hw_logger_data->apu_logtop)
 		return 0;
@@ -526,7 +527,7 @@ int mtk_apu_hw_logger_deep_idle_enter_pre(struct mtk_apu *apu)
 {
 	struct mtk_apu_hw_logger_data *hw_logger_data = mtk_apu_to_hw_logger_data(apu);
 
-	pr_debug("in\n");
+	dev_dbg(hw_logger_data->dev, "in\n");
 
 	if (!hw_logger_data->apu_logtop)
 		return 0;
@@ -544,7 +545,7 @@ int mtk_apu_hw_logger_deep_idle_enter_post(struct mtk_apu *apu)
 {
 	struct mtk_apu_hw_logger_data *hw_logger_data = mtk_apu_to_hw_logger_data(apu);
 
-	pr_debug("in\n");
+	dev_dbg(hw_logger_data->dev, "in\n");
 
 	if (!hw_logger_data->apu_logtop)
 		return 0;
@@ -560,7 +561,7 @@ int mtk_apu_hw_logger_deep_idle_leave(struct mtk_apu *apu)
 {
 	struct mtk_apu_hw_logger_data *hw_logger_data = mtk_apu_to_hw_logger_data(apu);
 
-	pr_debug("in\n");
+	dev_dbg(hw_logger_data->dev, "in\n");
 
 	if (!hw_logger_data->apu_logtop)
 		return 0;
@@ -597,11 +598,11 @@ static int mtk_apu_set_dbglv(void *data, u64 val)
 	struct mtk_apu_hw_logger_data *hw_logger_data = data;
 
 	if (!hw_logger_data->apu_ipi_send_ptr) {
-		pr_err("apu_ipi_send is not registered\n");
+		dev_err(hw_logger_data->dev, "apu_ipi_send is not registered\n");
 		return -EINVAL;
 	}
 
-	pr_debug("set uP debug lv = 0x%llx\n", val);
+	dev_dbg(hw_logger_data->dev, "set uP debug lv = 0x%llx\n", val);
 
 	hw_logger_data->hw_ipi_loglv_data.level = val;
 
@@ -610,7 +611,7 @@ static int mtk_apu_set_dbglv(void *data, u64 val)
 			sizeof(hw_logger_data->hw_ipi_loglv_data),
 			1000);
 	if (ret)
-		pr_err("Failed for hw_logger log level send.\n");
+		dev_err(hw_logger_data->dev, "Failed for hw_logger log level send.\n");
 
 	return 0;
 }
@@ -676,7 +677,7 @@ static void *mtk_apu_hw_logger_seq_start(struct seq_file *s, loff_t *pos)
 	}
 	spin_unlock_irqrestore(&hw_logger_data->spinlock, flags);
 
-	pr_debug("w_ptr = %d, r_ptr = %d, ov_flg = %d, *pos = %d\n",
+	dev_dbg(hw_logger_data->dev, "w_ptr = %d, r_ptr = %d, ov_flg = %d, *pos = %d\n",
 		w_ptr, r_ptr, ov_flg, (unsigned int)*pos);
 
 	if (w_ptr == r_ptr) {
@@ -757,13 +758,13 @@ static void *mtk_apu_hw_logger_seq_startl(struct seq_file *s, loff_t *pos)
 		else if (pSData->nonblock) {
 			/* free here and return NULL, seq will stop */
 			kfree(pSData);
-			pr_debug("END\n");
+			dev_dbg(hw_logger_data->dev, "END\n");
 			return NULL;
 		}
 		usleep_range(10000, 15000);
 	} while (!signal_pending(current) && w_ptr == r_ptr);
 
-	pr_debug("w_ptr = %d, r_ptr = %d, ov_flg = %d, *pos = %d\n",
+	dev_dbg(hw_logger_data->dev, "w_ptr = %d, r_ptr = %d, ov_flg = %d, *pos = %d\n",
 		  w_ptr, r_ptr, ov_flg, (unsigned int)*pos);
 
 	pSData->w_ptr = w_ptr;
@@ -771,7 +772,8 @@ static void *mtk_apu_hw_logger_seq_startl(struct seq_file *s, loff_t *pos)
 	pSData->ov_flg = ov_flg;
 
 	if (signal_pending(current)) {
-		pr_debug("BREAK w_ptr = %d, r_ptr = %d, ov_flg = %d\n", w_ptr, r_ptr, ov_flg);
+		dev_dbg(hw_logger_data->dev, "BREAK w_ptr = %d, r_ptr = %d, ov_flg = %d\n",
+			w_ptr, r_ptr, ov_flg);
 		spin_lock_irqsave(&hw_logger_data->spinlock, flags);
 		gpSData->r_ptr = U32_MAX;
 		spin_unlock_irqrestore(&hw_logger_data->spinlock, flags);
@@ -789,7 +791,7 @@ static void *mtk_apu_hw_logger_seq_next(struct seq_file *s, void *v, loff_t *pos
 	unsigned long flags;
 	struct mtk_apu_hw_logger_data *hw_logger_data = s->private;
 
-	pr_debug(
+	dev_dbg(hw_logger_data->dev, 
 		"w_ptr = %d, r_ptr = %d, ov_flg = %d, *pos = %d\n",
 		pSData->w_ptr, pSData->r_ptr,
 		pSData->ov_flg, (unsigned int)*pos);
@@ -804,7 +806,7 @@ static void *mtk_apu_hw_logger_seq_next(struct seq_file *s, void *v, loff_t *pos
 	if (pSData->r_ptr != pSData->w_ptr)
 		return pSData;
 
-	pr_debug(
+	dev_dbg(hw_logger_data->dev, 
 		"END norm_log.w_ptr = %d, norm_log.r_ptr = %d, lock_log.ov_flg = %d\n",
 		hw_logger_data->g_log.norm_mode.w_ptr, hw_logger_data->g_log.norm_mode.r_ptr,
 		hw_logger_data->g_log.lock_mode.ov_flg);
@@ -824,7 +826,7 @@ static void *mtk_apu_hw_logger_seq_nextl(struct seq_file *s, void *v, loff_t *po
 	else
 		gpSData = &hw_logger_data->g_log.lock_mode;
 
-	pr_debug(
+	dev_dbg(hw_logger_data->dev, 
 		"w_ptr = %d, r_ptr = %d, ov_flg = %d, nonblock = %d, *pos = %d\n",
 		pSData->w_ptr, pSData->r_ptr,
 		pSData->ov_flg, pSData->nonblock, (unsigned int)*pos);
@@ -840,7 +842,7 @@ static void *mtk_apu_hw_logger_seq_nextl(struct seq_file *s, void *v, loff_t *po
 	if (pSData->r_ptr != pSData->w_ptr)
 		return pSData;
 
-	pr_debug(
+	dev_dbg(hw_logger_data->dev, 
 		"END gpSData w_ptr = %d, r_ptr = %d, nonblock = %d, ov_flg = %d\n",
 		gpSData->w_ptr, gpSData->r_ptr, gpSData->nonblock,
 		gpSData->ov_flg);
@@ -860,7 +862,7 @@ static int mtk_apu_hw_logger_seq_show(struct seq_file *s, void *v)
 	static unsigned int prevIsBinary;
 	struct mtk_apu_hw_logger_data *hw_logger_data = s->private;
 
-	pr_debug("(%04d)(%d) %s", pSData->r_ptr,
+	dev_dbg(hw_logger_data->dev, "(%04d)(%d) %s", pSData->r_ptr,
 		(int)strlen(hw_logger_data->local_log_buf + pSData->r_ptr),
 		hw_logger_data->local_log_buf + pSData->r_ptr);
 
@@ -1013,7 +1015,7 @@ static int hw_logger_create_debugfs(struct mtk_apu_hw_logger_data *hw_logger_dat
 	hw_logger_data->log_root = debugfs_create_dir(APUSYS_HWLOGR_DIR, NULL);
 	ret = IS_ERR_OR_NULL(hw_logger_data->log_root);
 	if (ret) {
-		pr_err("create dir fail (%d)\n", ret);
+		dev_err(hw_logger_data->dev, "create dir fail (%d)\n", ret);
 		goto out;
 	}
 
@@ -1022,7 +1024,7 @@ static int hw_logger_create_debugfs(struct mtk_apu_hw_logger_data *hw_logger_dat
 					   hw_logger_data, &mtk_apu_hwlogger_dbglv_fops);
 	ret = IS_ERR_OR_NULL(log_devinfo);
 	if (ret) {
-		pr_err("create devinfo fail (%d)\n", ret);
+		dev_err(hw_logger_data->dev, "create devinfo fail (%d)\n", ret);
 		goto out;
 	}
 
@@ -1030,7 +1032,7 @@ static int hw_logger_create_debugfs(struct mtk_apu_hw_logger_data *hw_logger_dat
 					  hw_logger_data, &hw_loggerSeqLog_ops);
 	ret = IS_ERR_OR_NULL(log_seqlog);
 	if (ret) {
-		pr_err("create seqlog fail (%d)\n", ret);
+		dev_err(hw_logger_data->dev, "create seqlog fail (%d)\n", ret);
 		goto out;
 	}
 
@@ -1038,7 +1040,7 @@ static int hw_logger_create_debugfs(struct mtk_apu_hw_logger_data *hw_logger_dat
 					   hw_logger_data, &hw_loggerSeqLogL_ops);
 	ret = IS_ERR_OR_NULL(log_seqlogL);
 	if (ret) {
-		pr_err("create seqlogL fail (%d)\n", ret);
+		dev_err(hw_logger_data->dev, "create seqlogL fail (%d)\n", ret);
 		goto out;
 	}
 
@@ -1046,7 +1048,7 @@ static int hw_logger_create_debugfs(struct mtk_apu_hw_logger_data *hw_logger_dat
 					   hw_logger_data, &mtk_apu_hwlogger_attr_fops);
 	ret = IS_ERR_OR_NULL(log_devattr);
 	if (ret) {
-		pr_err("create attr fail (%d)\n", ret);
+		dev_err(hw_logger_data->dev, "create attr fail (%d)\n", ret);
 		goto out;
 	}
 
@@ -1054,7 +1056,7 @@ static int hw_logger_create_debugfs(struct mtk_apu_hw_logger_data *hw_logger_dat
 					 hw_logger_data, &mtk_apu_hwlogger_clear_fops);
 	ret = IS_ERR_OR_NULL(log_clear);
 	if (ret) {
-		pr_err("create clear fail (%d)\n", ret);
+		dev_err(hw_logger_data->dev, "create clear fail (%d)\n", ret);
 		goto out;
 	}
 

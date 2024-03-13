@@ -407,20 +407,25 @@ static int mtk_apu_probe(struct platform_device *pdev)
 	data = of_device_get_match_data(dev);
 	hw_ops = &data->ops;
 
-	hw_logger_np = of_parse_phandle(np, "mediatek,hw-logger", 0);
-	if (!hw_logger_np) {
-		dev_err(dev, "failed to get hw-logger phandle\n");
-	}
-	hw_logger_pdev = of_find_device_by_node(hw_logger_np);
-
-	rproc = rproc_alloc(dev, np->name, &mtk_apu_ops, data->fw_name, sizeof(struct mtk_apu));
+	rproc = devm_rproc_alloc(dev, np->name, &mtk_apu_ops, data->fw_name, sizeof(struct mtk_apu));
 	if (!rproc)
 		return dev_err_probe(dev, -ENOMEM, "unable to allocate remoteproc\n");
+
+	hw_logger_np = of_parse_phandle(np, "mediatek,hw-logger", 0);
+	if (!hw_logger_np)
+		dev_err(dev, "failed to get hw-logger phandle\n");
+
+	hw_logger_pdev = of_find_device_by_node(hw_logger_np);
+	if (!hw_logger_pdev)
+		dev_err(dev, "failed to get hw-logger device\n");
+
+	if (hw_logger_np)
+		of_node_put(hw_logger_np);
 
 	rproc->auto_boot = data->flags.auto_boot;
 	rproc->sysfs_read_only = true;
 
-	apu = (struct mtk_apu *)rproc->priv;
+	apu = rproc->priv;
 	apu->rproc = rproc;
 	apu->pdev = pdev;
 	apu->dev = dev;
@@ -437,7 +442,7 @@ static int mtk_apu_probe(struct platform_device *pdev)
 	ret = rproc_add(rproc);
 	if (ret < 0) {
 		dev_info(dev, "boot fail ret:%d\n", ret);
-		goto out_free_rproc;
+		goto err_put_device;
 	}
 
 	pm_runtime_put_sync(&pdev->dev);
@@ -446,9 +451,10 @@ static int mtk_apu_probe(struct platform_device *pdev)
 
 	return 0;
 
-out_free_rproc:
+err_put_device:
 	pm_runtime_put_sync(&apu->pdev->dev);
-	rproc_free(rproc);
+	pm_runtime_disable(&pdev->dev);
+	put_device(apu->hw_logger_dev);
 
 	return ret;
 }
@@ -472,7 +478,7 @@ static int mtk_apu_remove(struct platform_device *pdev)
 	mtk_apu_dram_boot_remove(apu);
 	mtk_apu_config_remove(apu);
 
-	rproc_free(apu->rproc);
+	put_device(apu->hw_logger_dev);
 
 	return 0;
 }

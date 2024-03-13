@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d3b6903_044323b2",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-03-13T09:23:22Z",
+      "side": 0,
+      "message": "\u003e Looks like we must follow the HW spec to map by page.\n\nThis CL just changes how the driver fills in the page tables and synchronizes the CPU caches. How is any hardware specification related to that? The end result visible to the HW would be exactly the same (unless there is a bug in the new implementation).",
+      "parentUuid": "cbcb0c29_620e40b1",
+      "range": {
+        "startLine": 680,
+        "startChar": 0,
+        "endLine": 682,
+        "endChar": 0
+      },
+      "revId": "6b7ef2361ea539cfbd527bba80dd58cf502ed7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8083769_b3f0e409",
         "filename": "drivers/media/pci/intel/ipu-mmu.c",
         "patchSetId": 9

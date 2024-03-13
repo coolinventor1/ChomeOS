@@ -16,6 +16,7 @@
 #include <linux/interrupt.h>
 #include <linux/module.h>
 #include <linux/of.h>
+#include <linux/power_supply.h>
 #include <linux/spi/spi.h>
 
 /* Constants */
@@ -94,6 +95,7 @@
 #define HIMAX_DSRAM_ADDR_SORTING_MODE_EN		0x10007f04
 #define HIMAX_DSRAM_ADDR_STYLUS_FUNCTION		0x1000719c
 #define HIMAX_DSRAM_ADDR_STYLUS_VERSION			0x100071fc
+#define HIMAX_DSRAM_ADDR_USB_DETECT			0x10007f38
 #define HIMAX_DSRAM_ADDR_VENDOR				0x10007000
 #define HIMAX_DSRAM_ADDR_X_Y_RES			0x100070fc
 /* dsram flags data */
@@ -101,6 +103,9 @@
 #define HIMAX_DSRAM_DATA_AP_NOTIFY_FW_RESUME		0x00000000
 #define HIMAX_DSRAM_DATA_DISABLE_FLASH_RELOAD		0x00009aa9
 #define HIMAX_DSRAM_DATA_FW_RELOAD_DONE			0x000072c0
+#define HIMAX_DSRAM_DATA_USB_ATTACH			0xa55aa55a
+#define HIMAX_DSRAM_DATA_USB_DETACH			0x00000000
+#define HIMAX_DSRAM_DATA_SAFE_MODE_RELEASE		0x00000000
 /* hx83102j-specific register/dsram flags/data */
 #define HIMAX_HX83102J_REG_ADDR_HW_CRC			0x80010000
 #define HIMAX_HX83102J_DSRAM_ADDR_RAW_OUT_SEL		0x100072ec
@@ -405,6 +410,8 @@ struct himax_platform_data {
 
 /**
  * struct himax_ts_data - Touchscreen data holder
+ * @latest_power_status: Latest power status
+ * @usb_connected: USB connected status
  * @xfer_buf: Interrupt data buffer
  * @xfer_rx_data: SPI Transfer receive data buffer
  * @xfer_tx_data: SPI Transfer transmit data buffer
@@ -436,10 +443,14 @@ struct himax_platform_data {
  * @fw_info_table: Firmware information address table of firmware image
  * @hid_desc: HID descriptor
  * @hid_rd_data: HID report descriptor data
+ * @power_notif: Power change notifier
+ * @himax_pwr_wq: Workqueue for power check
+ * @work_pwr: Delayed work for power check
  * @himax_initial_work_wq: Workqueue for TP initialize
  * @initial_work: Delayed work for TP initialize
  */
 struct himax_ts_data {
+	u8 latest_power_status;
 	u8 *xfer_buf;
 	u8 *xfer_rx_data;
 	u8 *xfer_tx_data;
@@ -458,6 +469,7 @@ struct himax_ts_data {
 	bool ic_boot_done;
 	bool hid_probed;
 	bool resume_success;
+	bool usb_connected;
 	bool zf_update_flag;
 	char firmware_name[64];
 	int touch_data_sz;
@@ -474,6 +486,9 @@ struct himax_ts_data {
 	struct himax_fw_address_table fw_info_table;
 	struct himax_hid_desc hid_desc;
 	struct himax_hid_rd_data hid_rd_data;
+	struct notifier_block power_notif;
+	struct workqueue_struct *himax_pwr_wq;
+	struct delayed_work work_pwr;
 	struct workqueue_struct *himax_initial_work_wq;
 	struct delayed_work initial_work;
 };

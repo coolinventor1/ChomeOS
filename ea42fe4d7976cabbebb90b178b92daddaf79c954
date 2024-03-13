@@ -73,6 +73,24 @@
       "message": "I was told that this is requesting larger than a page. Could you give us the actual number (in bytes) for `sizeof(*tmp_aie_cfg)`, please?\n\nCould we also use a less demanding variant?",
       "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6f3450_ae34961c",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 3504,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-13T02:46:06Z",
+      "side": 1,
+      "message": "sizeof(*tmp_aie_cfg) \u003d 106504 bytes \ndefault page size is 4k , right ?\nI think maybe we can remove tmp buffer .\n\"fd_lock\" mutex already protect it . if no other concern , we will do that",
+      "parentUuid": "b4e14a08_1f05612d",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

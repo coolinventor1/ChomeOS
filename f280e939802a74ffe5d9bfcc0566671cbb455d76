@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346c37eb_02288335",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2024-03-13T16:00:44Z",
+      "side": 1,
+      "message": "Should this be reverted on 6.6 (kernelnext) as well?",
+      "revId": "f280e939802a74ffe5d9bfcc0566671cbb455d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

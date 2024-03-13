@@ -3296,6 +3296,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea0a339_59d28192",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94681b09_383c7ffe",
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea3d4b9b_3caff676",
@@ -3343,6 +3361,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b03d1dc_ed3e6788",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "919a07fe_77402c91",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 18
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59c2eef8_80f6f3b5",
@@ -3380,6 +3422,30 @@
       "side": 1,
       "message": "Update in next one.",
       "parentUuid": "59c2eef8_80f6f3b5",
+      "range": {
+        "startLine": 251,
+        "startChar": 5,
+        "endLine": 251,
+        "endChar": 19
+      },
+      "revId": "290b7605141cdd5024dc3cdcac594f743c1f2317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d053506_85fd0f22",
+        "filename": "drivers/hid/hid-himax-83102j.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-13T09:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e266422b_b2f8f054",
       "range": {
         "startLine": 251,
         "startChar": 5,

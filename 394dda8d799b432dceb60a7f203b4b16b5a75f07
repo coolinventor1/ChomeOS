@@ -70,6 +70,24 @@
       "parentUuid": "65a15706_6facefdc",
       "revId": "394dda8d799b432dceb60a7f203b4b16b5a75f07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3bec585_9459dea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-03-13T11:57:48Z",
+      "side": 1,
+      "message": "The series is v4.\n\nv6 (https://patchwork.kernel.org/project/linux-mm/list/?series\u003d826294\u0026state\u003d*) is available.  The commit counts are different.\n\nWill see how to refresh the whole series to the latest.",
+      "parentUuid": "23647f2f_c99c7ca5",
+      "revId": "394dda8d799b432dceb60a7f203b4b16b5a75f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

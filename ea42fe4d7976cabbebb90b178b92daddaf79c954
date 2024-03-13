@@ -295,6 +295,24 @@
       "parentUuid": "ec351954_a7365cd4",
       "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83fbf8c8_2a0cacd4",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 3504,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-13T11:04:32Z",
+      "side": 1,
+      "message": "Large size allocated is removing in latest version",
+      "parentUuid": "a4f6ccb4_0934d7be",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

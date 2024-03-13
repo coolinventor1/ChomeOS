@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c4163eb_d2a2cc4e",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-13T07:57:39Z",
+      "side": 1,
+      "message": "Original problem is not open and release at the same time\nAfter triggering probe tool, I could see vfd_open -\u003e vfd_open -\u003e fd_release -\u003e  running with FD\nCurrent method to do nothing when receiving second or more vfd open / release .",
+      "parentUuid": "de057a41_86948ce7",
+      "revId": "63b9a7ac1491c1e1b386b9a8abd3ce1efc1ab4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2fc1651_a3aea354",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 166

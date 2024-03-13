@@ -132,6 +132,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbc3d43c_30df5164",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-13T07:51:21Z",
+      "side": 1,
+      "message": "Current design flow is difficult to do that.\nComplete data flow:\nMW is starting to enque per frame -\u003e FD Hal -\u003e AIE user layer library -\u003e AIE kernel driver\nbeside image data , some of config value will change per frame ( picture )",
+      "parentUuid": "78c48524_673455b0",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4e14a08_1f05612d",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
         "patchSetId": 171

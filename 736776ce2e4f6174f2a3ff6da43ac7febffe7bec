@@ -312,6 +312,154 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccbefb98_87a86d4f",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3967,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T05:49:30Z",
+      "side": 1,
+      "message": "static?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe658780_74f434bd",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3971,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T05:49:30Z",
+      "side": 1,
+      "message": "The indentation looks strange.",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f42521_c8f92324",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4007,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T05:49:30Z",
+      "side": 1,
+      "message": "Do we still need this?",
+      "range": {
+        "startLine": 4007,
+        "startChar": 5,
+        "endLine": 4007,
+        "endChar": 22
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2933c51c_d94b5b82",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4099,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T05:49:30Z",
+      "side": 1,
+      "message": "If this is strictly necessary, could this be done outside the spin lock?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a07736b1_04ac12f0",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4105,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T05:49:30Z",
+      "side": 1,
+      "message": "Could we move this up by one line, please?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c9f0d7_22ddacad",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4239,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T05:49:30Z",
+      "side": 1,
+      "message": "So we do nothing for i starting from 0 until MTKCAM_SUBDEV_RAW_START? Could \"i\" start from RAW_START instead?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78dcb1ed_cd42fc62",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4253,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T05:49:30Z",
+      "side": 1,
+      "message": "Doesn\u0027t this deserve dev_warn or dev_err?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c1b884_70e2a5f0",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4273,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T05:49:30Z",
+      "side": 1,
+      "message": "Could there be more than num_seninfo_devices, yet this driver still works fine?\n\nCould you describe how this driver behaves in that case, please?",
+      "range": {
+        "startLine": 4273,
+        "startChar": 6,
+        "endLine": 4273,
+        "endChar": 34
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3dc122e4_c86e9c57",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
         "patchSetId": 1
@@ -323,6 +471,23 @@
       "writtenOn": "2024-03-13T05:01:48Z",
       "side": 1,
       "message": "If things haven\u0027t changed, I think upstream will not favor drivers using the component framework. FYI: https://lore.kernel.org/all/ed43d910-d293-fb27-39fe-119836672738@xs4all.nl/",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d05eb94_fc161b6f",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4471,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T05:49:30Z",
+      "side": 1,
+      "message": "This function seems to be called only from mtk_cam_link_validate. Could we actually merge this to the caller?",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

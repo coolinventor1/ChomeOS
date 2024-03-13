@@ -91,6 +91,24 @@
       "parentUuid": "b4e14a08_1f05612d",
       "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2fb65e1_bee6dae2",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 3504,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T03:17:41Z",
+      "side": 1,
+      "message": "Oh, that\u0027s quite huge. Yes, the default is 4K.\n\nIf concurrent accesses were the reason for the temporary buffer, I guess memcpy did not help much because that copy is not atomic unless, as you say, there\u0027s proper locking. So I guess removing the tmp buffer itself would not cause regression.\n\nMeanwhile, should the driver always take fd_lock mutex when aie_cfg is accessed? As I\u0027m looking at the comment in struct mtk_aie_dev, fd_lock seems to be originally added for performance reasons. So are we changing the purpose of that lock?",
+      "parentUuid": "2d6f3450_ae34961c",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -329,6 +329,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cd54c3b_74306334",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3625,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T05:59:41Z",
+      "side": 1,
+      "message": "This looks overly complicated. Is this same as the following?\n```\nif (seninf)\n    mtk_cam_seninf_dump(seninf);\n```",
+      "range": {
+        "startLine": 3619,
+        "startChar": 0,
+        "endLine": 3625,
+        "endChar": 5
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccbefb98_87a86d4f",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
         "patchSetId": 1

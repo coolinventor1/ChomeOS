@@ -266,6 +266,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9033c953_6b4db621",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T07:04:06Z",
+      "side": 1,
+      "message": "Is it really okay to return 0 on this case?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6ceacb_93852672",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T07:04:06Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this function propagate the error to its caller? Otherwise what\u0027s the point of returning an error in mtk_cam_fill_pixfmt_mp()?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "691e705a_758c3d94",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
         "patchSetId": 1

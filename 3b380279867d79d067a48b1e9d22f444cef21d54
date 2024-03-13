@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d68c27_f62f6793",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 234
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-03-13T03:31:27Z",
+      "side": 1,
+      "message": "ps234: add 5369290",
+      "revId": "3b380279867d79d067a48b1e9d22f444cef21d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

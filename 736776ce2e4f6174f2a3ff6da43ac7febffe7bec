@@ -191,6 +191,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02639cd8_f55d681b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T07:35:00Z",
+      "side": 1,
+      "message": "Maybe related to the use of component framework, but it looks strange that these have to be exported to other files.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b87c924_e974b42f",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-hw.h",
         "patchSetId": 1
@@ -259,6 +282,23 @@
       "writtenOn": "2024-03-13T07:14:13Z",
       "side": 1,
       "message": "Looks like we don\u0027t need this declaration any more?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878ee3a7_58f4ee63",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T07:35:00Z",
+      "side": 1,
+      "message": "Is this just used for testing this driver? Or do we have a production use case?",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

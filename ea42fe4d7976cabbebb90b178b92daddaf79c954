@@ -127,6 +127,24 @@
       "parentUuid": "d2fb65e1_bee6dae2",
       "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef3b42df_cd55e993",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 3504,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-13T03:41:36Z",
+      "side": 1,
+      "message": "Thanks! I see. In that case, please also update the comment on fd_lock.\n\nLet me ask two more questions. I think we are heading the right direction.\n- How about irq_status? It looks like fd_lock is not taken in mtk_aie_job_timeout_work, but it also looks like we don\u0027t need this field in aie_cfg. Can we just use a local variable?\n- Why is reading while writing okay?",
+      "parentUuid": "c916af17_81b18a4c",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -765,6 +765,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "677583af_eacc75b0",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-13T08:34:30Z",
+      "side": 1,
+      "message": "I don\u0027t see where it would error out. That is why I suggested the change.",
+      "parentUuid": "cea2e26c_4ad4019c",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 55
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0c3833e_6e5fcfc8",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
         "patchSetId": 54

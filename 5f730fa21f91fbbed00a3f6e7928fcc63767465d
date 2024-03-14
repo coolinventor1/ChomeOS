@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc4f870a_6928bb6a",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 179
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-14T02:05:53Z",
+      "side": 1,
+      "message": "I think the convention for this case is to return EBUSY. (not 100% sure though)",
+      "revId": "5f730fa21f91fbbed00a3f6e7928fcc63767465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

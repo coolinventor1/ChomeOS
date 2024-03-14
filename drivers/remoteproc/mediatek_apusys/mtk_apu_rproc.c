@@ -230,27 +230,6 @@ stop:
 static int mtk_apu_start(struct rproc *rproc)
 {
 	struct mtk_apu *apu = (struct mtk_apu *)rproc->priv;
-
-	dev_info(apu->dev, "%s: try to boot uP\n", __func__);
-	return __mtk_apu_run(rproc);
-}
-
-static int mtk_apu_stop(struct rproc *rproc)
-{
-	struct mtk_apu *apu = (struct mtk_apu *)rproc->priv;
-	const struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
-
-	if (!hw_ops->stop) {
-		WARN_ON(1);
-		return -EINVAL;
-	}
-	hw_ops->stop(apu);
-
-	return 0;
-}
-
-int mtk_apu_init(struct mtk_apu *apu)
-{
 	int ret;
 
 	/* prevent MPU violation when secure_boot is enabled */
@@ -268,13 +247,9 @@ int mtk_apu_init(struct mtk_apu *apu)
 			apu->apusys_sec_info->up_xfile_sz);
 	}
 
-	ret = mtk_apu_mem_init(apu);
-	if (ret)
-		goto out;
-
 	ret = mtk_apu_config_setup(apu);
 	if (ret)
-		goto out;
+		goto out_mtk_apu_start;
 
 	ret = mtk_apu_dram_boot_init(apu);
 	if (ret)
@@ -282,39 +257,12 @@ int mtk_apu_init(struct mtk_apu *apu)
 
 	mtk_apu_setup_sec_mem(apu);
 
-	ret = mtk_apu_ipi_init(apu->pdev, apu);
+	dev_info(apu->dev, "%s: try to boot uP\n", __func__);
+	ret = __mtk_apu_run(rproc);
 	if (ret)
 		goto remove_mtk_apu_dram_boot;
 
-	ret = mtk_apu_deepidle_init(apu);
-	if (ret)
-		goto remove_mtk_apu_ipi;
-
-	ret = mtk_apu_debug_init(apu);
-	if (ret)
-		goto remove_mtk_apu_deepidle;
-
-	ret = mtk_apu_timesync_init(apu);
-	if (ret)
-		goto remove_mtk_apu_debug;
-
-	ret = mtk_apu_exception_init(apu->pdev, apu);
-	if (ret < 0)
-		goto remove_mtk_apu_timesync;
-
 	return ret;
-
-remove_mtk_apu_timesync:
-	mtk_apu_timesync_remove(apu);
-
-remove_mtk_apu_debug:
-	mtk_apu_debug_remove(apu);
-
-remove_mtk_apu_deepidle:
-	mtk_apu_deepidle_exit(apu);
-
-remove_mtk_apu_ipi:
-	mtk_apu_ipi_remove(apu);
 
 remove_mtk_apu_dram_boot:
 	mtk_apu_dram_boot_remove(apu);
@@ -322,8 +270,25 @@ remove_mtk_apu_dram_boot:
 remove_mtk_apu_config_setup:
 	mtk_apu_config_remove(apu);
 
-out:
+out_mtk_apu_start:
 	return ret;
+}
+
+static int mtk_apu_stop(struct rproc *rproc)
+{
+	struct mtk_apu *apu = (struct mtk_apu *)rproc->priv;
+	const struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
+
+	if (!hw_ops->stop) {
+		WARN_ON(1);
+		return -EINVAL;
+	}
+	hw_ops->stop(apu);
+
+	mtk_apu_dram_boot_remove(apu);
+	mtk_apu_config_remove(apu);
+
+	return 0;
 }
 
 static int mtk_apu_prepare(struct rproc *rproc)
@@ -353,6 +318,45 @@ static int mtk_apu_prepare(struct rproc *rproc)
 	dev_dbg(apu->dev, "Reserved memory %pR mapped to %p\n\n", &r, apu->resv_mem_va);
 	memset(apu->resv_mem_va, 0, resource_size(&r));
 
+	ret = mtk_apu_mem_init(apu);
+	if (ret)
+		goto out_mtk_apu_prepare;
+
+	ret = mtk_apu_ipi_init(apu->pdev, apu);
+	if (ret)
+		goto out_mtk_apu_prepare;
+
+	ret = mtk_apu_deepidle_init(apu);
+	if (ret)
+		goto remove_mtk_apu_ipi;
+
+	ret = mtk_apu_debug_init(apu);
+	if (ret)
+		goto remove_mtk_apu_deepidle;
+
+	ret = mtk_apu_timesync_init(apu);
+	if (ret)
+		goto remove_mtk_apu_debug;
+
+	ret = mtk_apu_exception_init(apu->pdev, apu);
+	if (ret)
+		goto remove_mtk_apu_timesync;
+
+	return ret;
+
+remove_mtk_apu_timesync:
+	mtk_apu_timesync_remove(apu);
+
+remove_mtk_apu_debug:
+	mtk_apu_debug_remove(apu);
+
+remove_mtk_apu_deepidle:
+	mtk_apu_deepidle_exit(apu);
+
+remove_mtk_apu_ipi:
+	mtk_apu_ipi_remove(apu);
+
+out_mtk_apu_prepare:
 	return ret;
 }
 
@@ -360,6 +364,13 @@ static int mtk_apu_unprepare(struct rproc *rproc)
 {
 	struct mtk_apu *apu = rproc->priv;
 	memunmap(apu->resv_mem_va);
+
+	mtk_apu_exception_exit(apu->pdev, apu);
+	mtk_apu_timesync_remove(apu);
+	mtk_apu_debug_remove(apu);
+	mtk_apu_deepidle_exit(apu);
+	mtk_apu_ipi_remove(apu);
+
 	return 0;
 }
 
@@ -411,17 +422,6 @@ static int mtk_apu_probe(struct platform_device *pdev)
 	if (!rproc)
 		return dev_err_probe(dev, -ENOMEM, "unable to allocate remoteproc\n");
 
-	hw_logger_np = of_parse_phandle(np, "mediatek,hw-logger", 0);
-	if (!hw_logger_np)
-		dev_err(dev, "failed to get hw-logger phandle\n");
-
-	hw_logger_pdev = of_find_device_by_node(hw_logger_np);
-	if (!hw_logger_pdev)
-		dev_err(dev, "failed to get hw-logger device\n");
-
-	if (hw_logger_np)
-		of_node_put(hw_logger_np);
-
 	rproc->auto_boot = data->flags.auto_boot;
 	rproc->sysfs_read_only = true;
 
@@ -431,7 +431,23 @@ static int mtk_apu_probe(struct platform_device *pdev)
 	apu->dev = dev;
 	apu->platdata = data;
 	apu->genpd_nb.notifier_call = mtk_apu_power_genpd_notifier;
-	apu->hw_logger_dev = &hw_logger_pdev->dev;
+
+	hw_logger_np = of_parse_phandle(np, "mediatek,hw-logger", 0);
+	if (!hw_logger_np)
+		dev_err(dev, "failed to get hw-logger phandle\n");
+
+	hw_logger_pdev = of_find_device_by_node(hw_logger_np);
+	if (!hw_logger_pdev) {
+		dev_err(dev, "failed to get hw-logger device\n");
+		apu->hw_logger_dev = NULL;
+	}
+	else {
+		apu->hw_logger_dev = &hw_logger_pdev->dev;
+	}
+
+	if (hw_logger_np)
+		of_node_put(hw_logger_np);
+
 	platform_set_drvdata(pdev, apu);
 
 	spin_lock_init(&apu->reg_lock);
@@ -454,7 +470,8 @@ static int mtk_apu_probe(struct platform_device *pdev)
 err_put_device:
 	pm_runtime_put_sync(&apu->pdev->dev);
 	pm_runtime_disable(&pdev->dev);
-	put_device(apu->hw_logger_dev);
+	if (apu->hw_logger_dev != NULL)
+		put_device(apu->hw_logger_dev);
 
 	return ret;
 }
@@ -469,16 +486,8 @@ static int mtk_apu_remove(struct platform_device *pdev)
 
 	rproc_del(apu->rproc);
 
-	mtk_apu_deepidle_exit(apu);
-
-	mtk_apu_exception_exit(pdev, apu);
-	mtk_apu_timesync_remove(apu);
-	mtk_apu_debug_remove(apu);
-	mtk_apu_ipi_remove(apu);
-	mtk_apu_dram_boot_remove(apu);
-	mtk_apu_config_remove(apu);
-
-	put_device(apu->hw_logger_dev);
+	if (apu->hw_logger_dev != NULL)
+		put_device(apu->hw_logger_dev);
 
 	return 0;
 }

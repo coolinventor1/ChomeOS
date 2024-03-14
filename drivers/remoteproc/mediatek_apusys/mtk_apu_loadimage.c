@@ -202,8 +202,8 @@ int mtk_apu_load(struct rproc *rproc, const struct firmware *fw)
 {
 	int ret = 0;
 	struct apusys_secure_info_t *sec_info = NULL;
-	off_t sec_mem_size = 0;
-	off_t apusys_part_size = 0;
+	size_t sec_mem_size = 0;
+	size_t apusys_part_size = 0;
 	struct mtk_apu *apu = rproc->priv;
 	struct mtk_apu_plat_config config = apu->platdata->config;
 
@@ -213,21 +213,19 @@ int mtk_apu_load(struct rproc *rproc, const struct firmware *fw)
 		return -ENOMEM;
 
 	apusys_part_size = fw->size; //load from apu.image
-	if (apusys_part_size < 0)
-		goto err_apusys_rv_get_buf_sz;
 	dev_dbg(apu->dev, "%s: apusys_part_size is 0x%lx\n", __func__, apusys_part_size);
 
 	/* fill in dts property sec_info */
 	ret = mtk_apusys_rv_fill_sec_info(sec_info, &config, apusys_part_size, apu);
 	if (ret) {
-		pr_info("%s: mtk_apusys_rv_fill_sec_info failed(%d)\n", __func__, ret);
+		dev_err(apu->dev, "%s: mtk_apusys_rv_fill_sec_info failed: %d\n", __func__, ret);
 		goto err_apusys_rv_get_buf_sz;
 	}
 
 	/* load apusys FWs to rv_secure mem */
 	ret = mtk_apusys_rv_load_fw(sec_info, apu->resv_mem_va, apu, fw);
 	if (ret) {
-		pr_err("%s: mtk_apusys_rv_load_fw fail(%d)\n", __func__, ret);
+		dev_err(apu->dev, "%s: mtk_apusys_rv_load_fw failed: %d\n", __func__, ret);
 		goto err_apusys_rv_get_buf_sz;
 	}
 
@@ -248,17 +246,13 @@ int mtk_apu_load(struct rproc *rproc, const struct firmware *fw)
 	dev_dbg(apu->dev, "%s: regdump_buf_sz is 0x%llx\n", __func__, config.regdump_buf_sz);
 
 	/* set memory addr,size to mtk_apu */
-	apu->apusys_sec_mem_start = (unsigned int)apu->resv_mem_pa;
-	apu->apusys_sec_mem_size = (unsigned int)sec_mem_size;
+	apu->apusys_sec_mem_start = apu->resv_mem_pa;
+	apu->apusys_sec_mem_size = sec_mem_size;
 	apu->apu_sec_mem_base = apu->resv_mem_va;
 	dev_dbg(apu->dev, "%s: apu_apusys-rv_secure: start = 0x%llx, size = 0x%llx\n",
 		__func__, apu->apusys_sec_mem_start, apu->apusys_sec_mem_size);
 
 	kfree(sec_info);
-
-	ret = mtk_apu_init(apu);
-	if (ret)
-		goto err_apusys_rv_get_buf_sz;
 
 	return ret;
 

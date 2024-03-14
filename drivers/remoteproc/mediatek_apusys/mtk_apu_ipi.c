@@ -213,13 +213,12 @@ int mtk_apu_ipi_register(struct mtk_apu *apu, u32 id, ipi_handler_t handler, voi
 {
 	if (!apu || id >= MTK_APU_IPI_MAX || WARN_ON(!handler)) {
 		if (apu)
-			dev_err(apu->dev, "%s failed. apu=%p, id=%d, handler=%p, priv=%p\n",
-				__func__, apu, id, handler, priv);
+			dev_err(apu->dev, "%s failed. id=%d, handler=%ps, priv=%p\n",
+				__func__, id, handler, priv);
 		return -EINVAL;
 	}
 
-	dev_dbg(apu->dev, "%s: apu=%p, ipi=%d, handler=%p, priv=%p",
-		__func__, apu, id, handler, priv);
+	dev_dbg(apu->dev, "%s: ipi=%d, handler=%ps, priv=%p", __func__, id, handler, priv);
 
 	mutex_lock(&apu->ipi_desc[id].lock);
 	apu->ipi_desc[id].handler = handler;

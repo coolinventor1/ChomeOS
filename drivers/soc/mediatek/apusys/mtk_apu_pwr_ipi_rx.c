@@ -39,7 +39,6 @@ static int mtk_apu_pwr_rx_callback(struct rpmsg_device *rpdev, void *data,
 	switch ((enum mtk_apu_pwr_cmd)cmd) {
 	case MTK_APU_PWR_THERMAL_GET_TEMP:
 		if (power_rpmsg->mtk_apu_tz == NULL) {
-			dev_err(dev, "%s: thermal zone not found\n", __func__);;
 			temp = THERMAL_TEMP_INVALID;
 		}
 		else {

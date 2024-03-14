@@ -111,7 +111,10 @@ struct mtk_apu_hw_logger_data {
 
 static inline struct mtk_apu_hw_logger_data* mtk_apu_to_hw_logger_data(struct mtk_apu *apu)
 {
-	return dev_get_drvdata(apu->hw_logger_dev);
+	if (apu->hw_logger_dev != NULL)
+		return dev_get_drvdata(apu->hw_logger_dev);
+	else
+		return NULL;
 }
 
 static void hw_logger_buf_invalidate(struct mtk_apu_hw_logger_data *hw_logger_data)
@@ -245,6 +248,8 @@ int mtk_apu_hw_logger_config_init(struct mtk_apu *apu)
 	}
 
 	hw_logger_data = mtk_apu_to_hw_logger_data(apu);
+	if (hw_logger_data == NULL)
+		return 0;
 
 	if (!hw_logger_data->apu_logtop)
 		return 0;
@@ -286,6 +291,9 @@ EXPORT_SYMBOL_NS(mtk_apu_hw_logger_config_init, MTK_APU_HW_LOGGER);
 int mtk_apu_hw_logger_ipi_init(struct mtk_apu *apu)
 {
 	struct mtk_apu_hw_logger_data *hw_logger_data = mtk_apu_to_hw_logger_data(apu);
+	if (hw_logger_data == NULL)
+		return 0;
+
 	/* return 1 if not probed */
 	if (!hw_logger_data->apu_logtop)
 		return 1;
@@ -526,6 +534,8 @@ out:
 int mtk_apu_hw_logger_deep_idle_enter_pre(struct mtk_apu *apu)
 {
 	struct mtk_apu_hw_logger_data *hw_logger_data = mtk_apu_to_hw_logger_data(apu);
+	if (hw_logger_data == NULL)
+		return 0;
 
 	dev_dbg(hw_logger_data->dev, "in\n");
 
@@ -544,6 +554,8 @@ EXPORT_SYMBOL_NS(mtk_apu_hw_logger_deep_idle_enter_pre, MTK_APU_HW_LOGGER);
 int mtk_apu_hw_logger_deep_idle_enter_post(struct mtk_apu *apu)
 {
 	struct mtk_apu_hw_logger_data *hw_logger_data = mtk_apu_to_hw_logger_data(apu);
+	if (hw_logger_data == NULL)
+		return 0;
 
 	dev_dbg(hw_logger_data->dev, "in\n");
 
@@ -560,6 +572,8 @@ EXPORT_SYMBOL_NS(mtk_apu_hw_logger_deep_idle_enter_post, MTK_APU_HW_LOGGER);
 int mtk_apu_hw_logger_deep_idle_leave(struct mtk_apu *apu)
 {
 	struct mtk_apu_hw_logger_data *hw_logger_data = mtk_apu_to_hw_logger_data(apu);
+	if (hw_logger_data == NULL)
+		return 0;
 
 	dev_dbg(hw_logger_data->dev, "in\n");
 
@@ -579,6 +593,8 @@ void mtk_apu_hw_register_apu_ipi_send(struct mtk_apu *apu,
 	int (*func)(struct mtk_apu*, u32, void*, u32, u32))
 {
 	struct mtk_apu_hw_logger_data *hw_logger_data = mtk_apu_to_hw_logger_data(apu);
+	if (hw_logger_data == NULL)
+		return;
 	hw_logger_data->apu_ipi_send_ptr = func;
 }
 EXPORT_SYMBOL_NS(mtk_apu_hw_register_apu_ipi_send, MTK_APU_HW_LOGGER);

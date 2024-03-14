@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e42364_da2812c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2024-03-14T19:19:26Z",
+      "side": 1,
+      "message": "Tests done are captured here along with tests in this CL - https://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/5369987",
+      "parentUuid": "c4c5dd4c_4aa5e38f",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "f5d00d6ce02a956463538b33a3ab252565619cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12d9f3a3_7a903b4b",
@@ -103,6 +127,24 @@
       "side": 1,
       "message": "I already tested this when we originally enabled it for 60 seconds. In crosbolt I see that all chrome platforms takes roughly less than 8 seconds to suspend/resume. Maybe it is safe to set this to 8 seconds.",
       "parentUuid": "12d9f3a3_7a903b4b",
+      "revId": "f5d00d6ce02a956463538b33a3ab252565619cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d18b108_ea2b0a11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2024-03-14T19:19:26Z",
+      "side": 1,
+      "message": "Tests done are captured here along with tests in this CL - https://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/5369987",
+      "parentUuid": "7eeb0256_9b110483",
       "revId": "f5d00d6ce02a956463538b33a3ab252565619cca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

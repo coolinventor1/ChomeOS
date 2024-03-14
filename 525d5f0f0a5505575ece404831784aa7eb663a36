@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "568cda16_8e1ba49f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 243
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-14T15:39:14Z",
+      "side": 1,
+      "message": "Update Himax driver:\n- drop CL:5029076, CL:5125352, CL:5151195, CL:5148405\n- add CL:5223729, CL:5369477, CL:5362457, CL:5362458\n- squash CL:5362459 into CL:5029075",
+      "revId": "525d5f0f0a5505575ece404831784aa7eb663a36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

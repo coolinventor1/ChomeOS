@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbfa7db1_ee99e578",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/mtk-hcp/Makefile",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-14T02:28:24Z",
+      "side": 1,
+      "message": "As discussed before, we can probably remove the mtk-hcp driver.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "a93aed207cc8c141f333b488a974d8dc1311a56a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4dc1d4c_5cfceb13",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/mtk-ipesys-me/Makefile",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-14T02:28:24Z",
+      "side": 1,
+      "message": "Why does ipesys-me need a separate driver? Can we merge it to the imgsys driver?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 34
+      },
+      "revId": "a93aed207cc8c141f333b488a974d8dc1311a56a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db15db6_5bb97c56",
+        "filename": "include/linux/remoteproc/mtk_scp.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-14T02:28:24Z",
+      "side": 1,
+      "message": "Can you help moving the remoteproc/ changes into the SCP CL? I don\u0027t think they belong here.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "a93aed207cc8c141f333b488a974d8dc1311a56a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

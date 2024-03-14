@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80d2cc63_c306458e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 181
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-14T07:53:03Z",
+      "side": 1,
+      "message": "(Somewhat related to the new comment)\nCould you separate out the data structures intended for user space to a different header file(s) and put it under linux/uapi?",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63ea4d44_5aae1394",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 181
@@ -71,6 +88,23 @@
       "writtenOn": "2024-03-14T07:42:34Z",
       "side": 1,
       "message": "Can this also be p_cur?",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f95ef4_0e1707cf",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-14T07:53:03Z",
+      "side": 1,
+      "message": "For this to work, I think the first part of `struct aie_enq_info` to have the same layout as `struct user_param`. I suppose it is for now, because it\u0027s working, but could we do better to ensure that by the code?",
       "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bad590a_cb6f368f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2024-03-14T12:43:21Z",
+      "side": 1,
+      "message": "It\u0027s because the author of this patch series is preparing v11 so we don\u0027t want to take it.\nhttps://lore.kernel.org/all/89ffed64-508e-41be-a81c-b662f33e6d91@ddn.com/\n\nHowever, we also don\u0027t want to be blocked by the author because our users are experiencing kernel crashes due to this bug (b/329569948)",
+      "parentUuid": "3b51d7c8_d56a31a9",
+      "revId": "705987e9f02a094c2be69b3f595190b797ad8fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bab20fc_895c4fb0",

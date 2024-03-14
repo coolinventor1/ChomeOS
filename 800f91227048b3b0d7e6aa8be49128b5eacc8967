@@ -252,6 +252,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3a03db6_bde9f2f5",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 165
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-14T07:42:34Z",
+      "side": 1,
+      "message": "Thanks! I think I now see why that check is needed. It\u0027s probably because force_suspend and force_resume have to be paired always: either call both in one suspend/resume cycle or not call any of them.\n\nBy the way, what happens if you don\u0027t wait for num_composing to become 0?\nI feel those (waited) results won\u0027t be very useful, since the system will be suspended for a while.",
+      "parentUuid": "02ed7f12_6e09a26a",
+      "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf7a5c7c_b0fb75b5",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
         "patchSetId": 165

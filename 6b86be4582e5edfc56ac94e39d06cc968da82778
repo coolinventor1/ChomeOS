@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63ea4d44_5aae1394",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-14T07:42:34Z",
+      "side": 1,
+      "message": "Is it intentional to use `p_new`? Reading the kernel documentation, we should probably use `p_cur`?",
+      "range": {
+        "startLine": 359,
+        "startChar": 26,
+        "endLine": 359,
+        "endChar": 32
+      },
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14bf3f22_e8b5b237",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-14T07:42:34Z",
+      "side": 1,
+      "message": "I feel `struct user_init` is small enough to keep on the stack. What do you think?",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "736f5c27_8cca67a3",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-14T07:42:34Z",
+      "side": 1,
+      "message": "Could we have used COMPOUND_TYPE?\n(I need to think more about your reply on the parameter verification, but let me still add this comment so that I don\u0027t forget it)",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb28b47_861c0673",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-14T07:42:34Z",
+      "side": 1,
+      "message": "Can this also be p_cur?",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a3c4c5_0e7e2173",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-14T07:42:34Z",
+      "side": 1,
+      "message": "Could we have a different name for this function? It\u0027s strange that the function name says it \"gets the size\", but it returns nothing. Looks like what it\u0027s actually doing is calculating and initializing all the size fields.",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

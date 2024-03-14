@@ -1001,7 +1001,7 @@ static void fill_img_buf(struct mtk_imgsys_dev_buffer *dev_buf,
 		buf_info->buf.planes[i].reserved[0] = *dma_addr;
 		buf_info->buf.planes[i].reserved[1] = dev_buf->vbb.vb2_buf.planes[i].dbuf->size;
 		buf_info->fmt.fmt.pix_mp.plane_fmt[i].sizeimage =
-			dev_buf->fmt.fmt.pix_mp.plane_fmt[i].sizeimage;
+			dev_buf->vbb.vb2_buf.planes[i].min_length;
 		buf_info->fmt.fmt.pix_mp.plane_fmt[i].bytesperline =
 			dev_buf->fmt.fmt.pix_mp.plane_fmt[i].bytesperline;
 	}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c0e11e_a668b4e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 236
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-14T01:15:02Z",
+      "side": 1,
+      "message": "ps236:\nupdate imgsysdriver and squash 5334673 into it\nmove CoP before camera drivers",
+      "revId": "d9a0bc18c6f94bd898cfc05a1da6c7d8f2f6522a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

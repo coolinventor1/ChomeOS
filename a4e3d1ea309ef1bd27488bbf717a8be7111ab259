@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d590a01c_25175e3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511343
+      },
+      "writtenOn": "2024-03-14T13:41:36Z",
+      "side": 1,
+      "message": "This whole patchset reverts chromium patches, then applies Pawel\u0027s fromlist patches and put back not yet upstreamed workarounds on top of that.\n\nI have two reasons to do that:\nFirstly, from list patches have some fixes in regards of link training procedure.\nSecondly, there were some architectural changes and it will be easier to rebase new CLs for upstream when they are based on fromlist code",
+      "revId": "a4e3d1ea309ef1bd27488bbf717a8be7111ab259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

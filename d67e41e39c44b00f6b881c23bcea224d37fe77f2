@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0841e2a_9b23eb95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-14T04:26:44Z",
+      "side": 1,
+      "message": "FYI CL:5366883 is a dup of this, but some more reverts are missing there.",
+      "revId": "d67e41e39c44b00f6b881c23bcea224d37fe77f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

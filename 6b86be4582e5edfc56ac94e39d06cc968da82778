@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "033606c4_6d85e7aa",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-14T08:38:11Z",
+      "side": 1,
+      "message": "The original intent was to avoid a stack overflow. This function is called within several nested functions. But you are right, it is quite small. It\u0027s not necessary to worry about stack overflow in this case",
+      "parentUuid": "14bf3f22_e8b5b237",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "736f5c27_8cca67a3",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 181

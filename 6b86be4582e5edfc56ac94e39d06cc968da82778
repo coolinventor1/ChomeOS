@@ -129,6 +129,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96fbe516_f8916810",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-14T08:44:49Z",
+      "side": 1,
+      "message": "original design change is base on this comment ,\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3139727/43..99/drivers/media/platform/mtk-aie/mtk_aie_53.c#b977\n\nDid I be confused ?",
+      "parentUuid": "77f95ef4_0e1707cf",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22a3c4c5_0e7e2173",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
         "patchSetId": 181

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b787141d_f636aa65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2024-03-14T10:53:23Z",
+      "side": 1,
+      "message": "This is a bug fix for a FROMLIST patch https://crrev.com/c/5029080",
+      "revId": "705987e9f02a094c2be69b3f595190b797ad8fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

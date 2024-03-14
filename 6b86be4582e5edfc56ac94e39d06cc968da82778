@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31d52264_8dbf0797",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 181
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-14T11:05:22Z",
+      "side": 1,
+      "message": "I got it.\nCurrently, indeed we must care the structure is same in the two files \nkernel driver:\nstruct aie_enq_info in \n...\\src\\third_party\\kernel\\v6.1\\drivers\\media\\platform\\mediatek\\aie\\mtk_aie.h\nuser space:\nstruct FdDrv_output_struct in \n...\\src\\platform\\camera\\hal\\mediatek\\mtkcam_tinymw\\mtkcam-core\\hw\\aie\\3.1\\hardware\\v4l2\\cam_fdvt_v4l2.h\n\nYou mean we should share them in uapi like other definitions ?",
+      "parentUuid": "ddeeeae5_c29ee0a1",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63ea4d44_5aae1394",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 181

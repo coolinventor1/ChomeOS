@@ -70,6 +70,24 @@
       "parentUuid": "5a5be366_06e207fb",
       "revId": "62b3eb508943e821891478447c4679d9dfaff8ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db4d745_64c278ca",
+        "filename": "drivers/media/platform/mediatek/aie/Kconfig",
+        "patchSetId": 140
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-14T03:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "357500e1_119d53ed",
+      "revId": "62b3eb508943e821891478447c4679d9dfaff8ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

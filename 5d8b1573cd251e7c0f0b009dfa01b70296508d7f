@@ -50,6 +50,24 @@
       "message": "I\u0027ve just tested all these patches on Cherry with kernel 6.6. Dmesg is looking good, suspend/resume works and devfreq tasts are passing.",
       "revId": "5d8b1573cd251e7c0f0b009dfa01b70296508d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "655a2525_bcbeae1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-14T08:56:09Z",
+      "side": 1,
+      "message": "Thanks for the confirmation!",
+      "parentUuid": "5f30739e_21d73832",
+      "revId": "5d8b1573cd251e7c0f0b009dfa01b70296508d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

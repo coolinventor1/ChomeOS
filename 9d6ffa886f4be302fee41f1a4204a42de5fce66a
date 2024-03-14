@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b83e775_abacb869",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 238
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-14T02:11:38Z",
+      "side": 1,
+      "message": "ps238 add CAMSYS makefile back to the CL",
+      "revId": "9d6ffa886f4be302fee41f1a4204a42de5fce66a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

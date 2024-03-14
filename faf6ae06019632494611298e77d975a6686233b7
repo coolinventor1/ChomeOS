@@ -22,6 +22,30 @@
       },
       "revId": "faf6ae06019632494611298e77d975a6686233b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff426433_e87d49d4",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-03-14T06:18:48Z",
+      "side": 1,
+      "message": "It\u0027s in 5318940.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5318940/28/drivers/media/platform/mediatek/isp/common/mtk_cam-fmt.h\n\nI think it\u0027s an common file for camsys and imgsys. When I split the camera migration patch into two patches for camsys and imgsys, it remained within the imgsys patch at that time.",
+      "parentUuid": "af878a4f_551c1906",
+      "range": {
+        "startLine": 1142,
+        "startChar": 6,
+        "endLine": 1142,
+        "endChar": 31
+      },
+      "revId": "faf6ae06019632494611298e77d975a6686233b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

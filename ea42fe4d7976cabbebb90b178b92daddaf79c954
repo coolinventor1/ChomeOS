@@ -121,6 +121,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7213652d_35b216fd",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-14T11:40:00Z",
+      "side": 1,
+      "message": "struct aie_enq_info {\n\tunsigned int sel_mode;\n\tunsigned int src_img_fmt;\n\tunsigned int src_img_width;\n\tunsigned int src_img_height;\n\tunsigned int src_img_stride;\n\tunsigned int pyramid_base_width;\n\tunsigned int pyramid_base_height;\n\tunsigned int number_of_pyramid;\n\tunsigned int rotate_degree;\n\tint en_roi;\n\tstruct aie_roi src_roi;\n\tint en_padding;\n\tstruct aie_padding src_padding;\n\tunsigned int freq_level;\n\t// AIE 3.X\n\tunsigned int fld_face_num;\n\tstruct fld_crop_rip_rop fld_input[FLD_MAX_FRAME];\n\tu32 src_img_addr;\n\tu32 src_img_addr_uv;\n\tu32 fd_version;\n\tu32 attr_version;\n\tu32 pose_version;\n\tstruct fd_result fd_out;\n\tstruct attr_result attr_out;\n// AIE 3.X\n\tstruct fld_result fld_out[FLD_MAX_FRAME];\n\tu32 irq_status;\n};\n\nThese structure is in v4l2 m2m queue buffer.\nUser space transfer something to kernel then aie hardware could do FD.\nThen kernel driver put result to user space after doing some mapping and calculation.\n\nBoth of them use same structure",
+      "parentUuid": "fb017571_d4be1e53",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6095332d_2070997e",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 171

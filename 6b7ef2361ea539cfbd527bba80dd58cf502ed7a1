@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1733b8b7_d30b3403",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1455998
+      },
+      "writtenOn": "2024-03-14T04:32:44Z",
+      "side": 0,
+      "message": "Tomasz, \nMy previous comment is a little misunderstanding.\nAs I had an offline discussion with Jianhui, I tried to try multi-page level mapping but then I realized I was wrong. So please ignore this comment, it is not related to HW spec at all.",
+      "parentUuid": "9d3b6903_044323b2",
+      "range": {
+        "startLine": 680,
+        "startChar": 0,
+        "endLine": 682,
+        "endChar": 0
+      },
+      "revId": "6b7ef2361ea539cfbd527bba80dd58cf502ed7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8083769_b3f0e409",

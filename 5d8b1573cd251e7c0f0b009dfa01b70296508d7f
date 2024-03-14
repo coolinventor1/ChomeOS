@@ -33,6 +33,23 @@
       "message": "CL:5366884 is doing the same update for cherry uprev, though it haven\u0027t merged.",
       "revId": "5d8b1573cd251e7c0f0b009dfa01b70296508d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f30739e_21d73832",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1558197
+      },
+      "writtenOn": "2024-03-14T08:53:34Z",
+      "side": 1,
+      "message": "I\u0027ve just tested all these patches on Cherry with kernel 6.6. Dmesg is looking good, suspend/resume works and devfreq tasts are passing.",
+      "revId": "5d8b1573cd251e7c0f0b009dfa01b70296508d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

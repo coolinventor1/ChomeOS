@@ -813,6 +813,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a73fda6b_d77debf8",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-14T04:06:13Z",
+      "side": 1,
+      "message": "I think it is better if the hw-logger driver provides an API that returns `struct mtk_apu_hw_logger_data *` given a device node.\n\nThis part would be written like:\n\n```\n\thw_logger_np \u003d of_parse_phandle(np, \"mediatek,hw-logger\", 0);\n\tif (hw_logger_np) {\n\t\tapu-\u003ehw_logger \u003d mtk_apu_get_hw_logger(hw_logger_np);\n\t\tif (!apu-\u003ehw_logger)\n\t\t\tdev_err(dev, \"Failed to get hw-logger\\n\");\t\t\n\telse {\n\t\tdev_err(dev, \"Failed to get hw-logger phandle\\n\");\n\t}\n```",
+      "parentUuid": "084a50e4_549b60fc",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 55
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0c3833e_6e5fcfc8",
         "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
         "patchSetId": 54

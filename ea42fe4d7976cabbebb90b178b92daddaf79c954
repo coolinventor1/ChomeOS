@@ -349,6 +349,24 @@
       "parentUuid": "83fbf8c8_2a0cacd4",
       "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae045730_bd04d22d",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 3504,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-14T11:18:13Z",
+      "side": 1,
+      "message": "About irq_status , I found also transfer to user space for debug.\nSo we can\u0027t remove now.",
+      "parentUuid": "5dd9d08e_8d258eba",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

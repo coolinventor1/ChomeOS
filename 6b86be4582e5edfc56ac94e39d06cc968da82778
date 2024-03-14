@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c62ef18d_a4b14bb8",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-14T08:54:19Z",
+      "side": 1,
+      "message": "Some of our driver use p_new , I will check if p_cur is OK",
+      "parentUuid": "63ea4d44_5aae1394",
+      "range": {
+        "startLine": 359,
+        "startChar": 26,
+        "endLine": 359,
+        "endChar": 32
+      },
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14bf3f22_e8b5b237",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 181
@@ -176,6 +200,24 @@
       "writtenOn": "2024-03-14T07:42:34Z",
       "side": 1,
       "message": "Could we have a different name for this function? It\u0027s strange that the function name says it \"gets the size\", but it returns nothing. Looks like what it\u0027s actually doing is calculating and initializing all the size fields.",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "233d32ab_ae4e9313",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-14T08:54:19Z",
+      "side": 1,
+      "message": "how about \"updateBufParams\" ?",
+      "parentUuid": "22a3c4c5_0e7e2173",
       "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

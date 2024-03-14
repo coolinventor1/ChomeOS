@@ -234,6 +234,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02ed7f12_6e09a26a",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 165
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-14T06:42:02Z",
+      "side": 1,
+      "message": "I have checked with RD owner.\nIt\u0027s necessary reference procedure with our hardware.\nIf removing those code, it could not be awaked in resume function.",
+      "parentUuid": "2011ea9e_86722a2e",
+      "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf7a5c7c_b0fb75b5",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
         "patchSetId": 165

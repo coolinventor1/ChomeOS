@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a52790_02c12891",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-sys.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-14T03:12:30Z",
+      "side": 1,
+      "message": "What does quick_onoff do?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 47
+      },
+      "revId": "1af76c8c18271e80ea466c27d64593d6951bc56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0690b82d_b3929596",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-sys.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-14T03:12:30Z",
+      "side": 1,
+      "message": "What does this command do? What kind of state does SCP keep?",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 23
+      },
+      "revId": "1af76c8c18271e80ea466c27d64593d6951bc56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

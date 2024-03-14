@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "7dc5a5bf3ccf9ddb1a0ff7255c98d02c5f03408d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaa64362_8278218f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2024-03-14T04:47:56Z",
+      "side": 1,
+      "message": "It needs a prior patch\nhttps://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/drivers/bluetooth/hci_h5.c?id\u003d7a6d793e9ca8bc0c1d2f0aa0a02ec380d1124c74",
+      "revId": "7dc5a5bf3ccf9ddb1a0ff7255c98d02c5f03408d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

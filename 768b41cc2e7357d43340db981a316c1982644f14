@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bccfc2c_efa75c38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 237
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-14T01:48:10Z",
+      "side": 1,
+      "message": "Apply for AIE driver comment:\n#1484\n#469\n#3504\n#1068\nFix patch for HQ issue:\n328544467,325896948",
+      "revId": "768b41cc2e7357d43340db981a316c1982644f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

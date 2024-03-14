@@ -16,6 +16,23 @@
       "message": "FYI CL:5366883 is a dup of this, but some more reverts are missing there.",
       "revId": "d67e41e39c44b00f6b881c23bcea224d37fe77f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08691939_5a832d30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1558197
+      },
+      "writtenOn": "2024-03-14T08:54:02Z",
+      "side": 1,
+      "message": "I\u0027ve just tested all these patches on Cherry with kernel 6.6. Dmesg is looking good, suspend/resume works and devfreq tasts are passing.",
+      "revId": "d67e41e39c44b00f6b881c23bcea224d37fe77f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

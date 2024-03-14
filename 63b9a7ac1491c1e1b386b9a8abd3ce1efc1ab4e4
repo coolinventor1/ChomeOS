@@ -249,6 +249,24 @@
       "parentUuid": "6d325cd7_e228c514",
       "revId": "63b9a7ac1491c1e1b386b9a8abd3ce1efc1ab4e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca76df82_ea0e4491",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2024-03-14T03:43:37Z",
+      "side": 1,
+      "message": "Our vfd_lock look like same as \"ctx-\u003evb_mutex\" in vim2m.c.\nIt is protected for m2m data transfer.\nSo we need another mutex lock is like \"dev-\u003edev_mutex\" in vim2m.c, right ?",
+      "parentUuid": "ca8082f8_b645721d",
+      "revId": "63b9a7ac1491c1e1b386b9a8abd3ce1efc1ab4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

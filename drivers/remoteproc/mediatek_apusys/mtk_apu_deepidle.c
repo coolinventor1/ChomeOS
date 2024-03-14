@@ -56,10 +56,13 @@ int mtk_apu_deepidle_power_on_aputop(struct mtk_apu *apu)
 	apu->conf_buf->time_offset = sched_clock();
 	ret = hw_ops->power_on(apu);
 
-	if (ret == 0)
-		mtk_apu_hw_logger_deep_idle_leave(apu);
-	else
+	if (ret == 0) {
+		if (apu->hw_logger_data != NULL)
+			mtk_apu_hw_logger_deep_idle_leave(apu->hw_logger_data);
+	}
+	else {
 		return ret;
+	}
 
 	if (!apu->platdata->flags.secure_boot)
 		dev_err(dev, "Not support non-secure boot\n");
@@ -145,19 +148,23 @@ static void __mtk_apu_deepidle(struct mtk_apu *apu)
 		break;
 
 	case DPIDLE_CMD_PDN_UNLOCK:
-		mtk_apu_hw_logger_deep_idle_enter_pre(apu);
+		if (apu->hw_logger_data != NULL)
+			mtk_apu_hw_logger_deep_idle_enter_pre(apu->hw_logger_data);
+
 		mtk_apu_deepidle_send_ack(apu, DPIDLE_CMD_PDN_UNLOCK, DPIDLE_ACK_OK);
 
 		ret = hw_ops->power_off(apu);
 		if (ret) {
 			dev_info(apu->dev, "failed to power off ret=%d\n", ret);
-			mtk_apu_hw_logger_deep_idle_enter_post(apu);
+			if (apu->hw_logger_data != NULL)
+				mtk_apu_hw_logger_deep_idle_enter_post(apu->hw_logger_data);
 			mtk_apu_ipi_unlock(apu);
 			WARN_ON(0);
 			return;
 		}
 
-		mtk_apu_hw_logger_deep_idle_enter_post(apu);
+		if (apu->hw_logger_data != NULL)
+			mtk_apu_hw_logger_deep_idle_enter_post(apu->hw_logger_data);
 		mtk_apu_ipi_unlock(apu);
 		dev_dbg(apu->dev, "power off done\n");
 		break;

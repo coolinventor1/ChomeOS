@@ -213,13 +213,12 @@ int mtk_apu_ipi_register(struct mtk_apu *apu, u32 id, ipi_handler_t handler, voi
 {
 	if (!apu || id >= MTK_APU_IPI_MAX || WARN_ON(!handler)) {
 		if (apu)
-			dev_err(apu->dev, "%s failed. apu=%p, id=%d, handler=%p, priv=%p\n",
-				__func__, apu, id, handler, priv);
+			dev_err(apu->dev, "%s failed. id=%d, handler=%ps, priv=%p\n",
+				__func__, id, handler, priv);
 		return -EINVAL;
 	}
 
-	dev_dbg(apu->dev, "%s: apu=%p, ipi=%d, handler=%p, priv=%p",
-		__func__, apu, id, handler, priv);
+	dev_dbg(apu->dev, "%s: ipi=%d, handler=%ps, priv=%p", __func__, id, handler, priv);
 
 	mutex_lock(&apu->ipi_desc[id].lock);
 	apu->ipi_desc[id].handler = handler;
@@ -407,6 +406,8 @@ int mtk_apu_ipi_config_init(struct mtk_apu *apu)
 
 void mtk_apu_ipi_remove(struct mtk_apu *apu)
 {
+	if (apu->hw_logger_data != NULL)
+		mtk_apu_hw_logger_unset_ipi_send(apu->hw_logger_data);
 	if (!IS_ERR(apu->ch))
 		mbox_free_channel(apu->ch);
 	mtk_apu_remove_rpmsg_subdev(apu);
@@ -463,7 +464,8 @@ int mtk_apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 		goto remove_rpmsg_subdev;
 	}
 
-	mtk_apu_hw_register_apu_ipi_send(apu, &mtk_apu_ipi_send);
+	if (apu->hw_logger_data != NULL)
+		mtk_apu_hw_logger_set_ipi_send(apu->hw_logger_data, apu, &mtk_apu_ipi_send);
 
 	return 0;
 

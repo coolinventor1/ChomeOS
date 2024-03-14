@@ -99,7 +99,7 @@ struct mtk_apu {
 	uint64_t apusys_sec_mem_size;
 
 	/* hw_logger */
-	struct device *hw_logger_dev;
+	struct mtk_apu_hw_logger *hw_logger_data;
 
 	/* mailbox */
 	struct mbox_client cl;

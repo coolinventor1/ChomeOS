@@ -7,6 +7,8 @@
 #include <linux/sched/clock.h>
 
 #include <linux/mailbox/mtk-apu-mailbox.h>
+#include <linux/remoteproc/mtk_apu.h>
+#include <linux/remoteproc/mtk_apu_config.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 #include "mtk_apu_hw.h"
 #include "mtk_apu_rproc.h"
@@ -44,6 +46,8 @@ int mtk_apu_config_setup(struct mtk_apu *apu)
 {
 	struct device *dev = apu->dev;
 	unsigned long flags;
+	dma_addr_t hw_log_buf_dma_addr;
+	struct logger_init_info *st_logger_init_info;
 	int ret;
 
 	apu->conf_buf = dma_alloc_coherent(apu->dev, CONFIG_SIZE, &apu->conf_da, GFP_KERNEL);
@@ -71,16 +75,24 @@ int mtk_apu_config_setup(struct mtk_apu *apu)
 		goto free_apu_conf_buf;
 	}
 
-	ret = mtk_apu_hw_logger_config_init(apu);
-	if (ret) {
-		dev_err(apu->dev, "hw logger config init failed: %d\n", ret);
-		goto remove_apu_ipi_config;
+	if (apu->hw_logger_data != NULL) {
+		hw_log_buf_dma_addr = mtk_apu_hw_logger_config_init(apu->hw_logger_data);
+		st_logger_init_info = (struct logger_init_info *)
+			get_mtk_apu_config_user_ptr(apu->conf_buf, eLOGGER_INIT_INFO);
+
+		if (hw_log_buf_dma_addr) {
+			st_logger_init_info->iova = lower_32_bits(hw_log_buf_dma_addr);
+			st_logger_init_info->iova_h = upper_32_bits(hw_log_buf_dma_addr);
+			dev_dbg(dev, "set st_logger_init_info iova = 0x%x, iova_h = 0x%x\n",
+				st_logger_init_info->iova,
+				st_logger_init_info->iova_h);
+		}
+		else {
+			dev_err(dev, "hw_log_buf_dma_addr is NULL\n");
+		}
 	}
 
 	return 0;
-
-remove_apu_ipi_config:
-	mtk_apu_ipi_config_remove(apu);
 
 free_apu_conf_buf:
 	dma_free_coherent(apu->dev, CONFIG_SIZE, apu->conf_buf, apu->conf_da);

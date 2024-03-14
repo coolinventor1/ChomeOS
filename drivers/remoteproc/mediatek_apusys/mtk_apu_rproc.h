@@ -31,6 +31,5 @@ int mtk_apu_timesync_init(struct mtk_apu *apu);
 void mtk_apu_timesync_remove(struct mtk_apu *apu);
 
 int mtk_apu_load(struct rproc *rproc, const struct firmware *fw);
-int mtk_apu_init(struct mtk_apu *apu);
 
 #endif /* MTK_APU_RPROC_H */

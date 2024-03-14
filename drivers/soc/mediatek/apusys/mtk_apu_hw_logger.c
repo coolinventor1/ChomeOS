@@ -6,9 +6,12 @@
 #include <linux/debugfs.h>
 #include <linux/delay.h>
 #include <linux/dma-mapping.h>
+#include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/syscalls.h>
 
+#include <linux/remoteproc/mtk_apu.h>
+#include <linux/remoteproc/mtk_apu_config.h>
 #include <linux/mailbox/mtk-apu-mailbox.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 
@@ -38,12 +41,9 @@ MODULE_IMPORT_NS(MTK_APU_MAILBOX);
 	iowrite32(((ioread32(y##_ADDR) & ~y##_MASK) | ((x << y##_SHIFT) & y##_MASK)), y##_ADDR)
 
 #define APUSYS_HWLOGR_DIR	"apusys_logger"
-#define CLEAR_LOG_CMD		"clear"
 #define HWLOG_DEV_NAME		"apu_hw_logger"
 
-#define DBG_WRITE_BUFSIZE	16
 #define HWLOG_LINE_MAX_LENS	128
-#define IPI_DEBUG_LEVEL		4
 
 #define HWLOG_LOG_SIZE		(1024 * 1024)
 #define LOCAL_LOG_SIZE		(1024 * 1024)
@@ -91,10 +91,10 @@ struct global_log_data {
 	struct hw_log_seq_data mobile_lock_mode;	/* for debugfs mobile logger lock dump */
 };
 
-struct mtk_apu_hw_logger_data {
+struct mtk_apu_hw_logger {
 	/* dev */
 	struct device *dev;
-	void *apu_logtop;
+	void __iomem *apu_logtop;
 	atomic_t apu_toplog_deep_idle;
 	struct buf_tracking buf_track;
 	struct global_log_data g_log;
@@ -105,23 +105,18 @@ struct mtk_apu_hw_logger_data {
 	struct dentry *log_root;
 	struct hw_log_level_data hw_ipi_loglv_data;
 	int (*apu_ipi_send_ptr)(struct mtk_apu*, u32, void*, u32, u32);
-	struct mutex mutex;
-	struct spinlock spinlock;
+	struct mutex mutex;			/* for buffer copying */
+	struct spinlock spinlock;	/* for accessing hw_logger members*/
 };
 
-static inline struct mtk_apu_hw_logger_data* mtk_apu_to_hw_logger_data(struct mtk_apu *apu)
-{
-	return dev_get_drvdata(apu->hw_logger_dev);
-}
-
-static void hw_logger_buf_invalidate(struct mtk_apu_hw_logger_data *hw_logger_data)
+static void hw_logger_buf_invalidate(struct mtk_apu_hw_logger *hw_logger_data)
 {
 	dma_sync_single_for_cpu(
 		hw_logger_data->dev, hw_logger_data->hw_log_buf.hw_log_buf_dma_addr,
 		HWLOG_LOG_SIZE, DMA_FROM_DEVICE);
 }
 
-static int hw_logger_buf_alloc(struct mtk_apu_hw_logger_data *hw_logger_data)
+static int hw_logger_buf_alloc(struct mtk_apu_hw_logger *hw_logger_data)
 {
 	int ret = 0;
 
@@ -164,7 +159,18 @@ out:
 	return ret;
 }
 
-static unsigned long long get_st_addr(struct mtk_apu_hw_logger_data *hw_logger_data)
+static void hw_logger_buf_free(struct device *dev, struct mtk_apu_hw_logger *hw_logger_data)
+{
+	dma_unmap_single(dev, hw_logger_data->hw_log_buf.hw_log_buf_dma_addr, HWLOG_LOG_SIZE,
+			 DMA_FROM_DEVICE);
+
+	kfree(hw_logger_data->hw_log_buf.hw_log_buf);
+	hw_logger_data->hw_log_buf.hw_log_buf = NULL;
+	kfree(hw_logger_data->local_log_buf);
+	hw_logger_data->local_log_buf = NULL;
+}
+
+static unsigned long long get_st_addr(struct mtk_apu_hw_logger *hw_logger_data)
 {
 	unsigned long long st_addr;
 
@@ -174,12 +180,12 @@ static unsigned long long get_st_addr(struct mtk_apu_hw_logger_data *hw_logger_d
 	return st_addr;
 }
 
-static unsigned int get_t_size(struct mtk_apu_hw_logger_data *hw_logger_data)
+static unsigned int get_t_size(struct mtk_apu_hw_logger *hw_logger_data)
 {
 	return ioread32(APU_LOG_BUF_T_SIZE);
 }
 
-static unsigned long long get_w_ptr(struct mtk_apu_hw_logger_data *hw_logger_data)
+static unsigned long long get_w_ptr(struct mtk_apu_hw_logger *hw_logger_data)
 {
 	unsigned long long st_addr, w_ptr;
 	unsigned int t_size;
@@ -215,15 +221,44 @@ static unsigned long long get_w_ptr(struct mtk_apu_hw_logger_data *hw_logger_dat
 	return w_ptr;
 }
 
-static unsigned long long get_r_ptr(struct mtk_apu_hw_logger_data *hw_logger_data)
+static unsigned long long get_r_ptr(struct mtk_apu_hw_logger *hw_logger_data)
 {
 	return (unsigned long long)hw_logger_data->buf_track.__hw_log_r_ofs << 2;
 }
 
-static void set_r_ptr(unsigned long long r_ptr, struct mtk_apu_hw_logger_data *hw_logger_data)
+static void set_r_ptr(unsigned long long r_ptr, struct mtk_apu_hw_logger *hw_logger_data)
 {
 	hw_logger_data->buf_track.__hw_log_r_ofs = lower_32_bits(r_ptr >> 2);
 }
+
+static struct platform_driver hw_logger_driver;
+static int match(struct device *dev, const void *data)
+{
+	const struct device_node *node = (const struct device_node *)data;
+	return dev->of_node == node && dev->driver == &hw_logger_driver.driver;
+}
+
+struct mtk_apu_hw_logger* get_mtk_apu_hw_logger_device(struct device_node *hw_logger_np)
+{
+	struct device *dev;
+	struct mtk_apu_hw_logger *hw_logger_data;
+
+	dev = bus_find_device(&platform_bus_type, NULL, hw_logger_np, match);
+	if (!dev) {
+		pr_err("hw_logger device not found\n");
+		return NULL;
+	}
+
+	hw_logger_data = dev_get_drvdata(dev);
+	put_device(dev);
+	if (!hw_logger_data) {
+		dev_err(dev, "hw_logger data not found\n");
+		return NULL;
+	}
+
+	return hw_logger_data;
+}
+EXPORT_SYMBOL_NS(get_mtk_apu_hw_logger_device, MTK_APU_HW_LOGGER);
 
 void mtk_apu_hw_log_level_ipi_handler(void *data, unsigned int len, void *priv)
 {
@@ -233,24 +268,10 @@ void mtk_apu_hw_log_level_ipi_handler(void *data, unsigned int len, void *priv)
 }
 EXPORT_SYMBOL_NS(mtk_apu_hw_log_level_ipi_handler, MTK_APU_HW_LOGGER);
 
-int mtk_apu_hw_logger_config_init(struct mtk_apu *apu)
+// int mtk_apu_hw_logger_config_init(struct mtk_apu *apu)
+dma_addr_t mtk_apu_hw_logger_config_init(struct mtk_apu_hw_logger *hw_logger_data)
 {
 	unsigned long flags;
-	struct logger_init_info *st_logger_init_info;
-	struct mtk_apu_hw_logger_data *hw_logger_data;
-
-	if (!apu || !apu->conf_buf) {
-		pr_err("invalid argument: apu\n");
-		return -EINVAL;
-	}
-
-	hw_logger_data = mtk_apu_to_hw_logger_data(apu);
-
-	if (!hw_logger_data->apu_logtop)
-		return 0;
-
-	st_logger_init_info = (struct logger_init_info *)
-		get_mtk_apu_config_user_ptr(apu->conf_buf, eLOGGER_INIT_INFO);
 
 	spin_lock_irqsave(&hw_logger_data->spinlock, flags);
 	hw_logger_data->g_log.norm_mode.w_ptr = 0;
@@ -263,40 +284,15 @@ int mtk_apu_hw_logger_config_init(struct mtk_apu *apu)
 	hw_logger_data->g_log.mobile_lock_mode.r_ptr = U32_MAX;
 	hw_logger_data->g_log.mobile_lock_mode.ov_flg = 0;
 	hw_logger_data->buf_track.__loc_log_sz = 0;
-
 	atomic_set(&hw_logger_data->apu_toplog_deep_idle, 0);
-
 	spin_unlock_irqrestore(&hw_logger_data->spinlock, flags);
 
-	if (hw_logger_data->hw_log_buf.hw_log_buf_dma_addr) {
-		st_logger_init_info->iova =
-			lower_32_bits(hw_logger_data->hw_log_buf.hw_log_buf_dma_addr);
-		st_logger_init_info->iova_h =
-			upper_32_bits(hw_logger_data->hw_log_buf.hw_log_buf_dma_addr);
-	}
-
-	dev_dbg(hw_logger_data->dev, "set st_logger_init_info iova = 0x%x, iova_h = 0x%x\n",
-		st_logger_init_info->iova,
-		st_logger_init_info->iova_h);
-
-	return 0;
+	return hw_logger_data->hw_log_buf.hw_log_buf_dma_addr;
 }
 EXPORT_SYMBOL_NS(mtk_apu_hw_logger_config_init, MTK_APU_HW_LOGGER);
 
-int mtk_apu_hw_logger_ipi_init(struct mtk_apu *apu)
-{
-	struct mtk_apu_hw_logger_data *hw_logger_data = mtk_apu_to_hw_logger_data(apu);
-	/* return 1 if not probed */
-	if (!hw_logger_data->apu_logtop)
-		return 1;
-
-	hw_logger_data->apu = apu;
-	return 0;
-}
-EXPORT_SYMBOL_NS(mtk_apu_hw_logger_ipi_init, MTK_APU_HW_LOGGER);
-
 static int __apu_logtop_copy_buf(unsigned int w_ofs, unsigned int r_ofs, unsigned int t_size,
-	unsigned int st_addr, struct mtk_apu_hw_logger_data *hw_logger_data)
+	unsigned int st_addr, struct mtk_apu_hw_logger *hw_logger_data)
 {
 	unsigned long flags;
 	unsigned int r_size;
@@ -404,7 +400,7 @@ out:
 }
 
 static void __get_r_w_sz(unsigned int *w_ofs, unsigned int *r_ofs, unsigned int *t_size,
-			 unsigned int *st_addr, struct mtk_apu_hw_logger_data *hw_logger_data)
+			 unsigned int *st_addr, struct mtk_apu_hw_logger *hw_logger_data)
 {
 	dev_dbg(hw_logger_data->dev, "get_w_ptr() = 0x%llx, get_r_ptr() = 0x%llx\n",
 		get_w_ptr(hw_logger_data), get_r_ptr(hw_logger_data));
@@ -427,7 +423,7 @@ static void __get_r_w_sz(unsigned int *w_ofs, unsigned int *r_ofs, unsigned int 
 }
 
 static void __get_r_w_sz_mbox(unsigned int *w_ofs, unsigned int *r_ofs, unsigned int *t_size,
-			      unsigned int *st_addr, struct mtk_apu_hw_logger_data *hw_logger_data)
+			      unsigned int *st_addr, struct mtk_apu_hw_logger *hw_logger_data)
 {
 	unsigned long long l_st_addr;
 	unsigned int l_st_ofs;
@@ -446,7 +442,7 @@ static void __get_r_w_sz_mbox(unsigned int *w_ofs, unsigned int *r_ofs, unsigned
 		l_st_ofs, *w_ofs, *t_size);
 }
 
-static int apu_logtop_copy_buf(struct mtk_apu_hw_logger_data *hw_logger_data)
+static int apu_logtop_copy_buf(struct mtk_apu_hw_logger *hw_logger_data)
 {
 	unsigned int w_ofs, r_ofs, t_size, st_addr;
 	int ret = 0;
@@ -485,8 +481,8 @@ out:
 static void apu_logtop_copy_buf_wq(struct work_struct *work)
 {
 	struct hw_log_wq *wq_data = container_of(work, struct hw_log_wq, apusys_hwlog_task);
-	struct mtk_apu_hw_logger_data *hw_logger_data =
-		container_of(wq_data, struct mtk_apu_hw_logger_data, wq_data);
+	struct mtk_apu_hw_logger *hw_logger_data =
+		container_of(wq_data, struct mtk_apu_hw_logger, wq_data);
 
 	dev_dbg(hw_logger_data->dev, "in\n");
 
@@ -504,14 +500,11 @@ static void apu_logtop_copy_buf_wq(struct work_struct *work)
 	dev_dbg(hw_logger_data->dev, "out\n");
 }
 
-static int hw_logger_copy_buf(struct mtk_apu_hw_logger_data *hw_logger_data)
+static int hw_logger_copy_buf(struct mtk_apu_hw_logger *hw_logger_data)
 {
 	int ret = 0;
 
 	dev_dbg(hw_logger_data->dev, "in\n");
-
-	if (!hw_logger_data->apu_logtop)
-		return 0;
 
 	if (atomic_read(&hw_logger_data->apu_toplog_deep_idle))
 		goto out;
@@ -523,14 +516,9 @@ out:
 	return ret;
 }
 
-int mtk_apu_hw_logger_deep_idle_enter_pre(struct mtk_apu *apu)
+int mtk_apu_hw_logger_deep_idle_enter_pre(struct mtk_apu_hw_logger *hw_logger_data)
 {
-	struct mtk_apu_hw_logger_data *hw_logger_data = mtk_apu_to_hw_logger_data(apu);
-
 	dev_dbg(hw_logger_data->dev, "in\n");
-
-	if (!hw_logger_data->apu_logtop)
-		return 0;
 
 	atomic_set(&hw_logger_data->apu_toplog_deep_idle, 1);
 
@@ -541,14 +529,9 @@ int mtk_apu_hw_logger_deep_idle_enter_pre(struct mtk_apu *apu)
 }
 EXPORT_SYMBOL_NS(mtk_apu_hw_logger_deep_idle_enter_pre, MTK_APU_HW_LOGGER);
 
-int mtk_apu_hw_logger_deep_idle_enter_post(struct mtk_apu *apu)
+int mtk_apu_hw_logger_deep_idle_enter_post(struct mtk_apu_hw_logger *hw_logger_data)
 {
-	struct mtk_apu_hw_logger_data *hw_logger_data = mtk_apu_to_hw_logger_data(apu);
-
 	dev_dbg(hw_logger_data->dev, "in\n");
-
-	if (!hw_logger_data->apu_logtop)
-		return 0;
 
 	queue_work(hw_logger_data->wq_data.apusys_hwlog_wq,
 		   &hw_logger_data->wq_data.apusys_hwlog_task);
@@ -557,14 +540,9 @@ int mtk_apu_hw_logger_deep_idle_enter_post(struct mtk_apu *apu)
 }
 EXPORT_SYMBOL_NS(mtk_apu_hw_logger_deep_idle_enter_post, MTK_APU_HW_LOGGER);
 
-int mtk_apu_hw_logger_deep_idle_leave(struct mtk_apu *apu)
+int mtk_apu_hw_logger_deep_idle_leave(struct mtk_apu_hw_logger *hw_logger_data)
 {
-	struct mtk_apu_hw_logger_data *hw_logger_data = mtk_apu_to_hw_logger_data(apu);
-
 	dev_dbg(hw_logger_data->dev, "in\n");
-
-	if (!hw_logger_data->apu_logtop)
-		return 0;
 
 	/* clear read pointer */
 	set_r_ptr(get_st_addr(hw_logger_data), hw_logger_data);
@@ -575,17 +553,24 @@ int mtk_apu_hw_logger_deep_idle_leave(struct mtk_apu *apu)
 }
 EXPORT_SYMBOL_NS(mtk_apu_hw_logger_deep_idle_leave, MTK_APU_HW_LOGGER);
 
-void mtk_apu_hw_register_apu_ipi_send(struct mtk_apu *apu,
-	int (*func)(struct mtk_apu*, u32, void*, u32, u32))
+void mtk_apu_hw_logger_set_ipi_send(struct mtk_apu_hw_logger *hw_logger_data, struct mtk_apu *apu,
+				    int (*func)(struct mtk_apu*, u32, void*, u32, u32))
 {
-	struct mtk_apu_hw_logger_data *hw_logger_data = mtk_apu_to_hw_logger_data(apu);
+	hw_logger_data->apu = apu;
 	hw_logger_data->apu_ipi_send_ptr = func;
 }
-EXPORT_SYMBOL_NS(mtk_apu_hw_register_apu_ipi_send, MTK_APU_HW_LOGGER);
+EXPORT_SYMBOL_NS(mtk_apu_hw_logger_set_ipi_send, MTK_APU_HW_LOGGER);
+
+void mtk_apu_hw_logger_unset_ipi_send(struct mtk_apu_hw_logger *hw_logger_data)
+{
+	hw_logger_data->apu = NULL;
+	hw_logger_data->apu_ipi_send_ptr = NULL;
+}
+EXPORT_SYMBOL_NS(mtk_apu_hw_logger_unset_ipi_send, MTK_APU_HW_LOGGER);
 
 static int mtk_apu_get_dbglv(void *data, u64 *val)
 {
-	struct mtk_apu_hw_logger_data *hw_logger_data = data;
+	struct mtk_apu_hw_logger *hw_logger_data = data;
 
 	*val = hw_logger_data->hw_ipi_loglv_data.level;
 
@@ -595,7 +580,7 @@ static int mtk_apu_get_dbglv(void *data, u64 *val)
 static int mtk_apu_set_dbglv(void *data, u64 val)
 {
 	int ret;
-	struct mtk_apu_hw_logger_data *hw_logger_data = data;
+	struct mtk_apu_hw_logger *hw_logger_data = data;
 
 	if (!hw_logger_data->apu_ipi_send_ptr) {
 		dev_err(hw_logger_data->dev, "apu_ipi_send is not registered\n");
@@ -622,9 +607,9 @@ DEFINE_DEBUGFS_ATTRIBUTE(mtk_apu_hwlogger_dbglv_fops, mtk_apu_get_dbglv, mtk_apu
 static int mtk_apu_hwlogger_attr_show(struct seq_file *s, void *data)
 {
 	unsigned long flags;
-	struct mtk_apu_hw_logger_data *hw_logger_data = s->private;
+	struct mtk_apu_hw_logger *hw_logger_data = s->private;
 
-	seq_printf(s, "hw_log_buf = %pad\n", hw_logger_data->hw_log_buf.hw_log_buf);
+	seq_printf(s, "hw_log_buf = %pK\n", hw_logger_data->hw_log_buf.hw_log_buf);
 
 	spin_lock_irqsave(&hw_logger_data->spinlock, flags);
 	seq_printf(s, "__loc_log_w_ofs = %d\n", hw_logger_data->buf_track.__loc_log_w_ofs);
@@ -655,7 +640,7 @@ static void *mtk_apu_hw_logger_seq_start(struct seq_file *s, loff_t *pos)
 	struct hw_log_seq_data *pSData;
 	unsigned int w_ptr, r_ptr, ov_flg = 0;
 	unsigned long flags;
-	struct mtk_apu_hw_logger_data *hw_logger_data = s->private;
+	struct mtk_apu_hw_logger *hw_logger_data = s->private;
 
 	hw_logger_copy_buf(hw_logger_data);
 
@@ -706,7 +691,7 @@ static void *mtk_apu_hw_logger_seq_startl(struct seq_file *s, loff_t *pos)
 	uint32_t w_ptr, r_ptr, ov_flg;
 	struct hw_log_seq_data *pSData, *gpSData;
 	unsigned long flags;
-	struct mtk_apu_hw_logger_data *hw_logger_data = s->private;
+	struct mtk_apu_hw_logger *hw_logger_data = s->private;
 
 	pSData = kzalloc(sizeof(struct hw_log_seq_data), GFP_KERNEL);
 	if (!pSData)
@@ -789,7 +774,7 @@ static void *mtk_apu_hw_logger_seq_next(struct seq_file *s, void *v, loff_t *pos
 {
 	struct hw_log_seq_data *pSData = v;
 	unsigned long flags;
-	struct mtk_apu_hw_logger_data *hw_logger_data = s->private;
+	struct mtk_apu_hw_logger *hw_logger_data = s->private;
 
 	dev_dbg(hw_logger_data->dev,
 		"w_ptr = %d, r_ptr = %d, ov_flg = %d, *pos = %d\n",
@@ -819,7 +804,7 @@ static void *mtk_apu_hw_logger_seq_nextl(struct seq_file *s, void *v, loff_t *po
 {
 	struct hw_log_seq_data *pSData = v, *gpSData;
 	unsigned long flags;
-	struct mtk_apu_hw_logger_data *hw_logger_data = s->private;
+	struct mtk_apu_hw_logger *hw_logger_data = s->private;
 
 	if (pSData->nonblock)
 		gpSData = &hw_logger_data->g_log.mobile_lock_mode;
@@ -860,7 +845,7 @@ static int mtk_apu_hw_logger_seq_show(struct seq_file *s, void *v)
 {
 	struct hw_log_seq_data *pSData = v;
 	static unsigned int prevIsBinary;
-	struct mtk_apu_hw_logger_data *hw_logger_data = s->private;
+	struct mtk_apu_hw_logger *hw_logger_data = s->private;
 
 	dev_dbg(hw_logger_data->dev, "(%04d)(%d) %s", pSData->r_ptr,
 		(int)strlen(hw_logger_data->local_log_buf + pSData->r_ptr),
@@ -889,7 +874,7 @@ static int mtk_apu_hw_logger_seq_show(struct seq_file *s, void *v)
 static unsigned int seq_poll(struct file *file, poll_table *wait)
 {
 	unsigned int ret = 0;
-	struct mtk_apu_hw_logger_data *hw_logger_data;
+	struct mtk_apu_hw_logger *hw_logger_data;
 
 	if (!(file->f_mode & FMODE_READ))
 		return ret;
@@ -907,7 +892,7 @@ static unsigned int seq_poll(struct file *file, poll_table *wait)
 	return ret;
 }
 
-static const struct seq_operations seq_ops = {
+static const struct seq_operations mtk_apu_hw_logger_log_sops = {
 	.start = mtk_apu_hw_logger_seq_start,
 	.next  = mtk_apu_hw_logger_seq_next,
 	.stop  = mtk_apu_hw_logger_seq_stop,
@@ -933,26 +918,10 @@ static int debug_sqopen_lock(struct inode *inode, struct file *file)
 	return res;
 }
 
-static int debug_sqopen(struct inode *inode, struct file *file)
-{
-	int res = seq_open(file, &seq_ops);
-
-	if (!res)
-		((struct seq_file *)file->private_data)->private = inode->i_private;
-	else
-		pr_err("%s: seq_open failed\n", __func__);
-
-	return res;
-}
-
-static const struct file_operations hw_loggerSeqLog_ops = {
-	.open    = debug_sqopen,
-	.read    = seq_read,
-	.llseek  = seq_lseek,
-	.release = seq_release
-};
+DEFINE_SEQ_ATTRIBUTE(mtk_apu_hw_logger_log);
 
 static const struct file_operations hw_loggerSeqLogL_ops = {
+	.owner   = THIS_MODULE,
 	.open    = debug_sqopen_lock,
 	.poll    = seq_poll,
 	.read    = seq_read,
@@ -960,7 +929,7 @@ static const struct file_operations hw_loggerSeqLogL_ops = {
 	.release = seq_release
 };
 
-static void clear_local_log_buf(struct mtk_apu_hw_logger_data *hw_logger_data)
+static void clear_local_log_buf(struct mtk_apu_hw_logger *hw_logger_data)
 {
 	unsigned long flags;
 
@@ -989,7 +958,7 @@ static void clear_local_log_buf(struct mtk_apu_hw_logger_data *hw_logger_data)
 
 static int mtk_apu_hwlogger_clear_show(struct seq_file *s, void *data)
 {
-	struct mtk_apu_hw_logger_data *hw_logger_data = s->private;
+	struct mtk_apu_hw_logger *hw_logger_data = s->private;
 
 	clear_local_log_buf(hw_logger_data);
 
@@ -997,13 +966,13 @@ static int mtk_apu_hwlogger_clear_show(struct seq_file *s, void *data)
 }
 DEFINE_SHOW_ATTRIBUTE(mtk_apu_hwlogger_clear);
 
-static void hw_logger_remove_debugfs(struct mtk_apu_hw_logger_data *hw_logger_data)
+static void hw_logger_remove_debugfs(struct mtk_apu_hw_logger *hw_logger_data)
 {
 	if (hw_logger_data->log_root)
 		debugfs_remove_recursive(hw_logger_data->log_root);
 }
 
-static int hw_logger_create_debugfs(struct mtk_apu_hw_logger_data *hw_logger_data)
+static int hw_logger_create_debugfs(struct mtk_apu_hw_logger *hw_logger_data)
 {
 	struct dentry *log_devinfo;
 	struct dentry *log_devattr;
@@ -1029,7 +998,7 @@ static int hw_logger_create_debugfs(struct mtk_apu_hw_logger_data *hw_logger_dat
 	}
 
 	log_seqlog = debugfs_create_file("seq_log", 0440, hw_logger_data->log_root,
-					  hw_logger_data, &hw_loggerSeqLog_ops);
+					  hw_logger_data, &mtk_apu_hw_logger_log_fops);
 	ret = IS_ERR_OR_NULL(log_seqlog);
 	if (ret) {
 		dev_err(hw_logger_data->dev, "create seqlog fail (%d)\n", ret);
@@ -1071,7 +1040,7 @@ static int hw_logger_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	int ret = 0;
-	struct mtk_apu_hw_logger_data *hw_logger_data;
+	struct mtk_apu_hw_logger *hw_logger_data;
 
 	dev_dbg(dev, "%s ++\n", __func__);
 
@@ -1092,7 +1061,7 @@ static int hw_logger_probe(struct platform_device *pdev)
 	if (IS_ERR((void const *)hw_logger_data->apu_logtop)) {
 		dev_err(dev, "apu_logtop remap base fail\n");
 		ret = -ENOMEM;
-		goto remove_ioremap;
+		return ret;
 	}
 
 	ret = hw_logger_buf_alloc(hw_logger_data);
@@ -1121,21 +1090,9 @@ static int hw_logger_probe(struct platform_device *pdev)
 
 remove_debugfs:
 	hw_logger_remove_debugfs(hw_logger_data);
-	devm_kfree(dev, hw_logger_data);
 
 remove_hw_log_buf:
-	kfree(hw_logger_data->hw_log_buf.hw_log_buf);
-	hw_logger_data->hw_log_buf.hw_log_buf = NULL;
-	kfree(hw_logger_data->local_log_buf);
-	hw_logger_data->local_log_buf = NULL;
-
-remove_ioremap:
-	if (hw_logger_data->apu_logtop) {
-		iounmap(hw_logger_data->apu_logtop);
-		hw_logger_data->apu_logtop = NULL;
-	}
-
-	dev_err(dev, "mtk_apu_hw_logger probe error!!\n");
+	hw_logger_buf_free(dev, hw_logger_data);
 
 	return ret;
 }
@@ -1143,25 +1100,15 @@ remove_ioremap:
 static int hw_logger_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
-	struct mtk_apu_hw_logger_data *hw_logger_data = dev_get_drvdata(dev);
+	struct mtk_apu_hw_logger *hw_logger_data = dev_get_drvdata(dev);
 
 	pm_runtime_disable(dev);
 
 	flush_workqueue(hw_logger_data->wq_data.apusys_hwlog_wq);
 	destroy_workqueue(hw_logger_data->wq_data.apusys_hwlog_wq);
 	hw_logger_remove_debugfs(hw_logger_data);
-	dma_unmap_single(dev, hw_logger_data->hw_log_buf.hw_log_buf_dma_addr, HWLOG_LOG_SIZE,
-			 DMA_FROM_DEVICE);
 
-	kfree(hw_logger_data->hw_log_buf.hw_log_buf);
-	hw_logger_data->hw_log_buf.hw_log_buf = NULL;
-	kfree(hw_logger_data->local_log_buf);
-	hw_logger_data->local_log_buf = NULL;
-
-	iounmap(hw_logger_data->apu_logtop);
-	hw_logger_data->apu_logtop = NULL;
-
-	devm_kfree(dev, hw_logger_data);
+	hw_logger_buf_free(dev, hw_logger_data);
 
 	return 0;
 }

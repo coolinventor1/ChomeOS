@@ -103,6 +103,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb017571_d4be1e53",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-14T10:32:13Z",
+      "side": 1,
+      "message": "Ah, okay. I think I misunderstood the code. So, aie_cfg is not directly accessed by hardware. Is that correct?\n\nI guess, then, my only remaining concern is whether the destination buffer contains something that is not \"result\". I need to spend more time here.",
+      "parentUuid": "cf74cd8d_102becf9",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6095332d_2070997e",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 171

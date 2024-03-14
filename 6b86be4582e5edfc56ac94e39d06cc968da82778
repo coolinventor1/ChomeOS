@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddeeeae5_c29ee0a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 181
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-14T10:32:13Z",
+      "side": 1,
+      "message": "To be honest, I\u0027m not sure which one should be used by/shared with the user space. I guess the user space need things like `struct user_init` and `struct user_param` to set controls through ioctl()? How about the data structure for the result?",
+      "parentUuid": "3c7abab5_9d2fbc76",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63ea4d44_5aae1394",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 181
@@ -120,6 +138,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9e10dc1_6f3887ba",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-14T10:32:13Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s a matter of balance. I didn\u0027t check the call graph, so I want to honor your decision here.",
+      "parentUuid": "033606c4_6d85e7aa",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "736f5c27_8cca67a3",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 181
@@ -189,6 +225,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a348d25_689df40f",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-14T10:32:13Z",
+      "side": 1,
+      "message": "Hmm, I think the referred comment essentially wanted to say: \"don\u0027t call v4l2_ctrl_find() for the same control many times\".\n\nIn contrast, I wanted to ask if you could make the source and the destination of memcpy() to be of the same type. What made me worry was that one was `__packed` and the other was not. Also, it might become hard to maintain the code and keep them in sync.\n\nWould it semantically be wrong to replace those topentries of `struct aie_enq_info` (from `sel_mode` to `fld_input`) with `struct user_param`?",
+      "parentUuid": "96fbe516_f8916810",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22a3c4c5_0e7e2173",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
         "patchSetId": 181
@@ -236,6 +290,24 @@
       "side": 1,
       "message": "or update_buf_params ?",
       "parentUuid": "233d32ab_ae4e9313",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b468fe16_5453ec45",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-14T10:32:13Z",
+      "side": 1,
+      "message": "Sure. aie_update_buf_params sounds good to me. If you want to keep the \"size\" in the function, it\u0027s also okay.",
+      "parentUuid": "47ca1446_ddf71a21",
       "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

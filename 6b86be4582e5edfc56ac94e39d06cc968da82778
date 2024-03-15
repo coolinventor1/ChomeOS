@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c523d5d4_7d30c6a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 181
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-15T01:41:53Z",
+      "side": 1,
+      "message": "Yes. When we upstream this driver (which I expect it to be very soon thanks to your hard work!), we need an uapi header to be used by the user space. And the user space programs like tinymw and libcamera should include them, so that both kernel and user space are seeing the same definitions. When you do that, please also be careful not to put anything not required by the user space, and also put enough comments.\n\n---\nThere\u0027s a caveat however. ChromeOS uses a separate package for Linux headers. That means the uapi header added in this CL would not be visible when we use ChromeOS build system to build libcamera until we also modify the header package. But that\u0027s an ChromeOS specific issue. We should nevertheless follow the upstream requirement.",
+      "parentUuid": "31d52264_8dbf0797",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63ea4d44_5aae1394",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 181

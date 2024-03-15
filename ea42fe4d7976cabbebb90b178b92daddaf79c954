@@ -139,6 +139,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7bc8c23_7a5c2dfb",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-15T01:41:53Z",
+      "side": 1,
+      "message": "Right. Please help me understand the structure here.\n\nI\u0027m looking at a header in the user space side (i.e. our libcamera branch). I had imagined that `FdDrv_input_struct` is used for the request and `FdDrv_output_struct` is used for the result. So there are two data structures in the user space. On the other hand, the kernel driver uses just one data structure for both of them. Is this correct?\n\nAlso the user space actually uses only part of the `FdDrv_output_struct` (maybe `FD_V_RESULT` only?). Is this also correct?",
+      "parentUuid": "7213652d_35b216fd",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6095332d_2070997e",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 171
@@ -383,6 +401,24 @@
       "side": 1,
       "message": "About irq_status , I found also transfer to user space for debug.\nSo we can\u0027t remove now.",
       "parentUuid": "5dd9d08e_8d258eba",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd323268_719580ca",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 3504,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-15T01:41:53Z",
+      "side": 1,
+      "message": "Okay, that should probably be better removed and replaced with some other mechanisms, such as trace events. We might also emit a log for unexpected cases, if that doesn\u0027t occur too often ;)\n\nBack to the original topic, it looks like your change solved the low memory issue. Thanks for the fix! I think we still need to make sure that we haven\u0027t missed anywhere that needs lock, but let\u0027s close this one!",
+      "parentUuid": "ae045730_bd04d22d",
       "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

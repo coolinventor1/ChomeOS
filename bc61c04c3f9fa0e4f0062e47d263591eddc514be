@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "741d4e4f_5c8689e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2024-03-15T00:29:55Z",
+      "side": 1,
+      "message": "Merge approval for M123 : https://buganizer.corp.google.com/issues/315069447#comment32",
+      "revId": "bc61c04c3f9fa0e4f0062e47d263591eddc514be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

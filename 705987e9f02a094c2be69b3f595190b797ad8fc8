@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd10572_d0f35d8a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2024-03-15T02:41:34Z",
+      "side": 1,
+      "message": "I think the original patch is correct, the ```d_splice_alias will``` return ```NULL``` when it succeeds with normal file. It will return error when there is a bad inode or there is a non-IS_ROOT directory is found with alias. Or it will return a new d_entry only in the case a IS_ROOT directory is found with alias.",
+      "parentUuid": "f32da515_8769faca",
+      "range": {
+        "startLine": 9,
+        "startChar": 29,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "705987e9f02a094c2be69b3f595190b797ad8fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b787141d_f636aa65",

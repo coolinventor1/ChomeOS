@@ -33,6 +33,23 @@
       "message": "Add CL:5373999, CL:5373999 and CL:5374001",
       "revId": "8c95c3ba88ce24e9979ce7e832e10b4a5aa5ff48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "503a3a02_19c2b6d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 245
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-03-15T06:47:54Z",
+      "side": 1,
+      "message": "To ensure that ToT ps#245 can properly utilize scp, please download the SCP images and replace the scp inside /lib/firmware/mediatek/mt8188 of the Chromebook.\n\nlink: https://partnerissuetracker.corp.google.com/issues/291845154#comment18",
+      "revId": "8c95c3ba88ce24e9979ce7e832e10b4a5aa5ff48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d870ce_fd9462e4",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-03-15T17:06:27Z",
+      "side": 1,
+      "message": "Doesn\u0027t that mean it can be dropped entirely for x86_64 ? It doesn\u0027t seem to make sense to keep it alive just for generic x86_64 builds.",
+      "parentUuid": "0053878a_fcdfec15",
+      "revId": "6dacf04a5bd5771ed590631c970b3b2bf7d54eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "46916ee1_606fe199",

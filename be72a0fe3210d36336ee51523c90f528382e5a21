@@ -69,6 +69,24 @@
       "message": "LGTM, already applied on 6.1 and 6.6.",
       "revId": "be72a0fe3210d36336ee51523c90f528382e5a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "635ba25d_9ca11eaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1496163
+      },
+      "writtenOn": "2024-03-15T16:27:23Z",
+      "side": 1,
+      "message": "The full story of this is:\n- I\u0027ve used the script to cherry-pick and it has given BACKPORT: FROMGIT subject\n- then the bot had two complaints:\n  * this shouldn\u0027t be FROMGIT but UPSTREAM since the commit is in the upstream repo\n  * this shouldn\u0027t be BACKPORT since there is no difference in the patch itself\n\nFor the second it is kind of true - there is no difference in the lines that has been added/removed, but there was a conflict during cherry-pick due to the context line being different:\n```\nchanctx_conf \u003d rcu_dereference(sdata-\u003evif.chanctx_conf);\n```\nvs\n```\nchanctx_conf \u003d rcu_dereference(sdata-\u003evif.bss_conf.chanctx_conf);\n```\nI\u0027ve removed the conflicts section now from the commit message.",
+      "parentUuid": "b57dd8ec_d3b05cf0",
+      "revId": "be72a0fe3210d36336ee51523c90f528382e5a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

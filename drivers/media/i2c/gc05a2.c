@@ -974,6 +974,26 @@ static const struct v4l2_ctrl_ops gc05a2_ctrl_ops = {
 	.s_ctrl = gc05a2_set_ctrl,
 };
 
+static int gc05a2_identify_module(struct gc05a2 *gc05a2)
+{
+	u64 val;
+	int ret;
+
+	ret = cci_read(gc05a2->regmap, GC05A2_REG_CHIP_ID, &val, NULL);
+	if (ret) {
+		dev_err(gc05a2->dev, "failed to read chip id");
+		return ret;
+	}
+
+	if (val != GC05A2_CHIP_ID) {
+		dev_err(gc05a2->dev, "chip id mismatch: 0x%x!=0x%llx",
+			GC05A2_CHIP_ID, val);
+		return -ENXIO;
+	}
+
+	return 0;
+}
+
 static int gc05a2_start_streaming(struct gc05a2 *gc05a2)
 {
 	const struct gc05a2_mode *mode;
@@ -983,6 +1003,12 @@ static int gc05a2_start_streaming(struct gc05a2 *gc05a2)
 	ret = pm_runtime_resume_and_get(gc05a2->dev);
 	if (ret < 0)
 		return ret;
+
+	ret = gc05a2_identify_module(gc05a2);
+	if (ret) {
+		dev_err(gc05a2->dev, "failed to find sensor: %d\n", ret);
+		goto err_rpm_put;
+	}
 
 	ret = cci_multi_reg_write(gc05a2->regmap,
 				  mode_table_common,
@@ -1235,26 +1261,6 @@ error_ctrls:
 	return ret;
 }
 
-static int gc05a2_identify_module(struct gc05a2 *gc05a2)
-{
-	u64 val;
-	int ret;
-
-	ret = cci_read(gc05a2->regmap, GC05A2_REG_CHIP_ID, &val, NULL);
-	if (ret) {
-		dev_err(gc05a2->dev, "failed to read chip id");
-		return ret;
-	}
-
-	if (val != GC05A2_CHIP_ID) {
-		dev_err(gc05a2->dev, "chip id mismatch: 0x%x!=0x%llx",
-			GC05A2_CHIP_ID, val);
-		return -ENXIO;
-	}
-
-	return 0;
-}
-
 static int gc05a2_probe(struct i2c_client *client)
 {
 	struct device *dev = &client->dev;
@@ -1299,16 +1305,6 @@ static int gc05a2_probe(struct i2c_client *client)
 	v4l2_i2c_subdev_init(&gc05a2->sd, client, &gc05a2_subdev_ops);
 
 	gc05a2->cur_mode = &gc05a2_modes[0];
-	ret = gc05a2_power_on(gc05a2->dev);
-	if (ret)
-		return dev_err_probe(dev, ret,
-				     "failed to sensor power on\n");
-
-	ret = gc05a2_identify_module(gc05a2);
-	if (ret) {
-		dev_err(&client->dev, "failed to find sensor: %d\n", ret);
-		goto err_power_off;
-	}
 
 	ret = gc05a2_init_controls(gc05a2);
 	if (ret) {
@@ -1334,7 +1330,6 @@ static int gc05a2_probe(struct i2c_client *client)
 		dev_err(dev, "v4l2 subdev init error: %d\n", ret);
 		goto err_media_entity_cleanup;
 	}
-	pm_runtime_set_active(gc05a2->dev);
 	pm_runtime_enable(gc05a2->dev);
 	pm_runtime_set_autosuspend_delay(gc05a2->dev, 1000);
 	pm_runtime_use_autosuspend(gc05a2->dev);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2522ffc9_fcb72489",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2024-03-15T19:48:05Z",
+      "side": 1,
+      "message": "Might have to pick this into the later kernels as well.\n\nWill this additional sof firmware as well?",
+      "revId": "f71f14ca1aa6ea5348e3a6e27b934a9d98c07df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

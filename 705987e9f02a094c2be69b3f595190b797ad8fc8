@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32da515_8769faca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2024-03-15T02:27:19Z",
+      "side": 1,
+      "message": "NULL is not error here, for normal files, the d_splice_alias just serves as function ```d_add```.",
+      "range": {
+        "startLine": 9,
+        "startChar": 29,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "705987e9f02a094c2be69b3f595190b797ad8fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b787141d_f636aa65",

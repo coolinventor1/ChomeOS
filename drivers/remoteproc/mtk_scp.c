@@ -1231,6 +1231,27 @@ static int scp_probe(struct platform_device *pdev)
 	return 0;
 }
 
+int scp_boot(struct mtk_scp *scp)
+{
+	struct rproc *rproc;
+	struct mtk_scp_of_cluster *scp_cluster = scp->cluster;
+	struct mtk_scp *scp_node;
+	int ret = 0;
+
+	list_for_each_entry(scp_node, &scp_cluster->mtk_scp_list, elem) {
+		rproc = scp_node->rproc;
+
+		/* scp already booted when power > 0 */
+		if (atomic_read(&rproc->power) <= 0) {
+			ret = rproc_boot(rproc);
+			if (ret != 0) return ret;
+		}
+	}
+
+	return ret;
+}
+EXPORT_SYMBOL_GPL(scp_boot);
+
 static void scp_remove(struct platform_device *pdev)
 {
 	struct mtk_scp *scp = platform_get_drvdata(pdev);

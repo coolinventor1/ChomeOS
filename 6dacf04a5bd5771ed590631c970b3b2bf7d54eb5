@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15d29c7_c12ba33a",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-03-15T00:09:41Z",
+      "side": 1,
+      "message": "Is that needed ? On a higher level, can this file be removed entirely ? Looks like Kevin etc AUE is in 2024, with no uprev planned.",
+      "revId": "6dacf04a5bd5771ed590631c970b3b2bf7d54eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "46916ee1_606fe199",

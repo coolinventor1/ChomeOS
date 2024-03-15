@@ -34,6 +34,41 @@
       "parentUuid": "3e643d78_b56b63f1",
       "revId": "be72a0fe3210d36336ee51523c90f528382e5a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b57dd8ec_d3b05cf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2024-03-15T15:47:10Z",
+      "side": 1,
+      "message": "+1 to removing conflicts section.",
+      "parentUuid": "0d95975b_a60e9e7c",
+      "revId": "be72a0fe3210d36336ee51523c90f528382e5a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "087e1494_d4700915",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2024-03-15T15:47:10Z",
+      "side": 1,
+      "message": "LGTM, already applied on 6.1 and 6.6.",
+      "revId": "be72a0fe3210d36336ee51523c90f528382e5a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

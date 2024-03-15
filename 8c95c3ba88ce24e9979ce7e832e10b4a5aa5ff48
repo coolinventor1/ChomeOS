@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5b669ff_50ab1258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 245
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-03-15T06:42:22Z",
+      "side": 1,
+      "message": "Change CL:4506718 to CL:5373998 and its related chain as follows:\n\n```\nUPSTREAM: remoteproc: mediatek: Refactor single core check and fix retrocompatibility\nUPSTREAM: remoteproc: mediatek: Refine ipi handler error message\nUPSTREAM: remoteproc: mediatek: Report watchdog crash to all cores\nUPSTREAM: remoteproc: mediatek: Handle MT8195 SCP core 1 watchdog timeout\nUPSTREAM: remoteproc: mediatek: Setup MT8195 SCP core 1 SRAM offset\nUPSTREAM: remoteproc: mediatek: Remove dependency of MT8195 SCP L2TCM power control on dual-core SCP\nUPSTREAM: remoteproc: mediatek: Probe SCP cluster on multi-core SCP\nUPSTREAM: remoteproc: mediatek: Probe SCP cluster on single-core SCP\nUPSTREAM: remoteproc: mediatek: Revise SCP rproc initialization flow for multi-core SCP\nUPSTREAM: remoteproc: mediatek: Extract SCP common registers\nUPSTREAM: remoteproc: mediatek: Add MT8195 SCP core 1 operations\nUPSTREAM: remoteproc: mtk_scp: Convert to platform remove callback returning void\nUPSTREAM: remoteproc/mtk_scpi_ipi: Fix one kernel-doc comment\nUPSTREAM: remoteproc/mtk_scp: Remove timeout variable from scp_ipi_send()\nUPSTREAM: remoteproc/mtk_scp: Use readl_poll_timeout_atomic() for polling\n```",
+      "revId": "8c95c3ba88ce24e9979ce7e832e10b4a5aa5ff48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb1f922a_10a9e007",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-03-15T17:07:34Z",
+      "side": 1,
+      "message": "Still, that suggests that this change isn\u0027t really needed because no rockchip board will ever run 6.6+ kernels.",
+      "parentUuid": "4a1d75ad_b16a393c",
+      "revId": "6dacf04a5bd5771ed590631c970b3b2bf7d54eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0053878a_fcdfec15",
         "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
         "patchSetId": 2

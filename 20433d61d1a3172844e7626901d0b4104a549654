@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "901f4815_b4c209b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2024-03-15T15:40:41Z",
+      "side": 1,
+      "message": "Please don\u0027t paste the whole original commit message here, most information is for original CL only.",
+      "revId": "20433d61d1a3172844e7626901d0b4104a549654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ae275118_8f9bc7a3",
@@ -32,6 +49,23 @@
       "side": 1,
       "message": "Hi Eric，\nthanks for your comments. \nunfortunately, it is still an issue in upstream kernel… even 6.8 or 6.9",
       "parentUuid": "ae275118_8f9bc7a3",
+      "revId": "20433d61d1a3172844e7626901d0b4104a549654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348e8464_65df5ce0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2024-03-15T15:40:41Z",
+      "side": 1,
+      "message": "Pending on display team\u0027s decision on b/323265231",
       "revId": "20433d61d1a3172844e7626901d0b4104a549654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

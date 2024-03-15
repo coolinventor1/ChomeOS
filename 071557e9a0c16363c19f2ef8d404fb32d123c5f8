@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "223e5ec4_fa35689e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 248
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-03-15T09:34:46Z",
+      "side": 1,
+      "message": "ps248: change msg",
+      "revId": "071557e9a0c16363c19f2ef8d404fb32d123c5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

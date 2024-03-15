@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af768b6b_fdca43c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 244
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-15T01:43:47Z",
+      "side": 1,
+      "message": "ps244 Add CL:5366792 , a TEST-ONLY workaround",
+      "revId": "82732d77e906d3843c2d4b6489a7dcc8c46c6948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

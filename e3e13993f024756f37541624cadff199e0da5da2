@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3062bce9_d35e5f11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 246
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-03-15T07:03:43Z",
+      "side": 1,
+      "message": "reorder ToT and remove CL:4506720",
+      "revId": "e3e13993f024756f37541624cadff199e0da5da2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

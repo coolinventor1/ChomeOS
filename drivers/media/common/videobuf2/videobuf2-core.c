@@ -1288,8 +1288,7 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 		}
 
 		/* Skip the plane if already verified */
-		if (dbuf == vb->planes[plane].dbuf &&
-			vb->planes[plane].length == planes[plane].length) {
+		if (dbuf == vb->planes[plane].dbuf) {
 			dma_buf_put(dbuf);
 			continue;
 		}

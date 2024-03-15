@@ -16,6 +16,24 @@
       "message": "I\u0027m surprised this was still an issue in recent kernels... someone from the graphics team should sign off on it though.",
       "revId": "20433d61d1a3172844e7626901d0b4104a549654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "367300ff_06fe1095",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330491
+      },
+      "writtenOn": "2024-03-15T14:43:30Z",
+      "side": 1,
+      "message": "Hi Eric，\nthanks for your comments. \nunfortunately, it is still an issue in upstream kernel… even 6.8 or 6.9",
+      "parentUuid": "ae275118_8f9bc7a3",
+      "revId": "20433d61d1a3172844e7626901d0b4104a549654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

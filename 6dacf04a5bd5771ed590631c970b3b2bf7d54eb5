@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0053878a_fcdfec15",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-03-15T16:27:44Z",
+      "side": 1,
+      "message": "We aren\u0027t planning on supporting any AMD boards running v6.6 and ARC++, so this change can be dropped.\n\nThe only AMD board still running ARC++ is grunt, which will be uprev\u0027ed to v5.15 (currently in process) and then drop ARC++ support before going beyond that.",
+      "revId": "6dacf04a5bd5771ed590631c970b3b2bf7d54eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "46916ee1_606fe199",

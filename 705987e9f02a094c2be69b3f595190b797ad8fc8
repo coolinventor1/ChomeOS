@@ -73,6 +73,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1325df16_ba518c03",
+        "filename": "fs/fuse/dir.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2024-03-15T02:20:33Z",
+      "side": 1,
+      "message": "d_splice_alias will also return errors, so we can not just emit IS_ERR check.\n```\nif (IS_ERR(inode))\n\t\treturn ERR_CAST(inode);\n```",
+      "range": {
+        "startLine": 916,
+        "startChar": 11,
+        "endLine": 916,
+        "endChar": 25
+      },
+      "revId": "705987e9f02a094c2be69b3f595190b797ad8fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bab20fc_895c4fb0",
         "filename": "fs/fuse/dir.c",
         "patchSetId": 2

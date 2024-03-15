@@ -34,6 +34,24 @@
       "parentUuid": "00da9dbb_c0529c12",
       "revId": "ab930dc9b2edb5b2cb99764c11c59014eedec94d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2278cfc_3e1439b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322832
+      },
+      "writtenOn": "2024-03-15T09:36:30Z",
+      "side": 1,
+      "message": "Quote from https://patchwork.kernel.org/comment/25748711/,\n\nHistorically, the point was, if you\u0027re enabling the display and\nbacklight, you don\u0027t want it to be at 0 brightness, because for most\ndisplays that means a black screen.\n\nBR,\nJani.\n\nThe concern from Jani doesn\u0027t happen in Chromium.",
+      "parentUuid": "fa615b4f_6269792a",
+      "revId": "ab930dc9b2edb5b2cb99764c11c59014eedec94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

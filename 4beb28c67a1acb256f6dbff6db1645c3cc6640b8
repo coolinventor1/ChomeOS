@@ -16,6 +16,23 @@
       "message": "+Sergey for visibility",
       "revId": "4beb28c67a1acb256f6dbff6db1645c3cc6640b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7399ada2_a873acf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440326
+      },
+      "writtenOn": "2024-03-15T07:01:11Z",
+      "side": 1,
+      "message": "This CL is no longer necessary due to other changes being made. Abandoning this CL.",
+      "revId": "4beb28c67a1acb256f6dbff6db1645c3cc6640b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

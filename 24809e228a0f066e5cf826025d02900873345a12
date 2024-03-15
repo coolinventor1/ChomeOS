@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fbfa06c_e9ec0ece",
+        "filename": "drivers/media/platform/mediatek/isp/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-15T02:02:32Z",
+      "side": 1,
+      "message": "Do we need these two configs? I only see the ISP_71_CAMSYS one being used in the Makefile.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 13
+      },
+      "revId": "24809e228a0f066e5cf826025d02900873345a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88df36f7_2e3b5fad",
+        "filename": "drivers/media/platform/mediatek/isp/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-15T02:02:32Z",
+      "side": 1,
+      "message": "I don\u0027t think we use vmalloc in the camsys driver.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "24809e228a0f066e5cf826025d02900873345a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

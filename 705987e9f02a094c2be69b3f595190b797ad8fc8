@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e1aa33_57219dee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2024-03-15T13:11:11Z",
+      "side": 1,
+      "message": "You\u0027re totally right. The original commit was totally correct.\nLet me abandon this CL.",
+      "parentUuid": "fcd10572_d0f35d8a",
+      "range": {
+        "startLine": 9,
+        "startChar": 29,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "705987e9f02a094c2be69b3f595190b797ad8fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b787141d_f636aa65",
@@ -114,6 +138,23 @@
       "side": 1,
       "message": "It\u0027s because the author of this patch series is preparing v11 so we don\u0027t want to take it.\nhttps://lore.kernel.org/all/89ffed64-508e-41be-a81c-b662f33e6d91@ddn.com/\n\nHowever, we also don\u0027t want to be blocked by the author because our users are experiencing kernel crashes due to this bug (b/329569948)",
       "parentUuid": "3b51d7c8_d56a31a9",
+      "revId": "705987e9f02a094c2be69b3f595190b797ad8fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c67e1b9_56503656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2024-03-15T13:11:11Z",
+      "side": 1,
+      "message": "I misunderstood the original code, and this patch was wrong.\nLet me withdraw this CL.",
       "revId": "705987e9f02a094c2be69b3f595190b797ad8fc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

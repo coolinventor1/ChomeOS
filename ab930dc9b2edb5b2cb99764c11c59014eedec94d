@@ -16,6 +16,24 @@
       "message": "Hi Eric,\n\nDo you have any comments about this? it\u0027s the same scenario as kernel v3.14 and v3.18/ v4.14. such as crrev/c/230510, crrev/c/431063.\n\nwe are still work with Intel Jani (jani.nikula@intel.com\n) and Gareth Yu to land this to upstream, but not sure if it can really be landed because of some oldest device or something else reason.",
       "revId": "ab930dc9b2edb5b2cb99764c11c59014eedec94d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa615b4f_6269792a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330491
+      },
+      "writtenOn": "2024-03-15T08:05:58Z",
+      "side": 1,
+      "message": "another way is return \n`if (panel-\u003ebacklight.level \u003c\u003d panel-\u003ebacklight.min) {` to  \n`if (panel-\u003ebacklight.level \u003d\u003d 0) {` \n\nor just remove `\u003c\u003d` to `\u003c` as `panel-\u003ebacklight.level \u003c panel-\u003ebacklight.min` , it also can be worked.",
+      "parentUuid": "00da9dbb_c0529c12",
+      "revId": "ab930dc9b2edb5b2cb99764c11c59014eedec94d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

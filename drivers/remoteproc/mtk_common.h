@@ -78,7 +78,7 @@
 #define MT8195_L2TCM_OFFSET			0x850d0
 
 #define SCP_FW_VER_LEN			32
-#define SCP_SHARE_BUFFER_SIZE		288
+#define SCP_SHARE_BUFFER_SIZE		600
 
 struct scp_run {
 	u32 signaled;
@@ -110,6 +110,7 @@ struct mtk_scp_of_data {
 	u32 host_to_scp_int_bit;
 
 	size_t ipi_buf_offset;
+	uint32_t max_code_size;
 };
 
 struct mtk_scp_of_cluster {

@@ -34,6 +34,7 @@ static void intel_shim_vs_init(struct sdw_intel *sdw)
 
 static int intel_shim_check_wake(struct sdw_intel *sdw)
 {
+#if 0
 	void __iomem *shim_vs;
 	u16 wake_sts;
 
@@ -41,6 +42,8 @@ static int intel_shim_check_wake(struct sdw_intel *sdw)
 	wake_sts = intel_readw(shim_vs, SDW_SHIM2_INTEL_VS_WAKESTS);
 
 	return wake_sts & SDW_SHIM2_INTEL_VS_WAKEEN_PWS;
+#endif
+	return 1;
 }
 
 static void intel_shim_wake(struct sdw_intel *sdw, bool wake_enable)

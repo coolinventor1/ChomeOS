@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a1d75ad_b16a393c",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-03-15T00:25:59Z",
+      "side": 1,
+      "message": "I can upload another CL to remove this file.",
+      "parentUuid": "b15d29c7_c12ba33a",
+      "revId": "6dacf04a5bd5771ed590631c970b3b2bf7d54eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "46916ee1_606fe199",

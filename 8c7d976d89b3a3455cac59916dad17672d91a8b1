@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf941b1_df71df77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 249
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-16T02:49:27Z",
+      "side": 1,
+      "message": "Update Himax touchscreen driver squash change ID. No functional change.",
+      "revId": "8c7d976d89b3a3455cac59916dad17672d91a8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

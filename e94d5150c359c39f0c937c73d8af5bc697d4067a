@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d634e1b_d07a590c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 250
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-03-16T08:11:55Z",
+      "side": 1,
+      "message": "ps250: fix camsys cop and review comments in CL:5368771",
+      "revId": "e94d5150c359c39f0c937c73d8af5bc697d4067a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -37,10 +37,8 @@
 #define IPI_FRAME_BUF_SIZE ALIGN(sizeof(struct mtkcam_ipi_frame_param), SZ_1K)
 #define CAM_IMG_BUF_NUM (6)
 #define MAX_PIPES_PER_STREAM 5
-#define MAX_SV_PIPES_PER_STREAM (MAX_PIPES_PER_STREAM-1)
 #define MTK_CAM_CTX_WATCHDOG_INTERVAL	100
 
-struct mtk_rpmsg_device;
 struct mtk_cam_debug_fs;
 struct mtk_cam_request;
 struct mtk_raw_pipeline;
@@ -77,21 +75,13 @@ struct mtk_cam_working_buf {
 	void *va;
 	dma_addr_t iova;
 	dma_addr_t scp_addr;
-	int size;
+	unsigned int size;
 };
 
 struct mtk_cam_msg_buf {
 	void *va;
 	dma_addr_t scp_addr;
-	int size;
-};
-
-struct mtk_cam_dmao_buf {
-	void *va;
-	dma_addr_t iova;
-	dma_addr_t scp_addr;
-	int size;
-	int fd;
+	unsigned int size;
 };
 
 struct mtk_cam_working_buf_entry {
@@ -101,9 +91,9 @@ struct mtk_cam_working_buf_entry {
 	struct mtk_cam_msg_buf msg_buffer;
 	struct list_head list_entry;
 	int cq_desc_offset;
-	int cq_desc_size;
+	unsigned int cq_desc_size;
 	int sub_cq_desc_offset;
-	int sub_cq_desc_size;
+	unsigned int sub_cq_desc_size;
 };
 
 struct mtk_cam_img_working_buf_entry {
@@ -261,7 +251,7 @@ struct mtk_cam_request {
 	unsigned int pipe_used;
 	unsigned int ctx_used;
 	unsigned int done_status;
-	spinlock_t done_status_lock;
+	spinlock_t done_status_lock; /* protect done_status */
 	atomic_t state;
 	struct mtk_cam_frame_sync fs;
 	struct list_head list;
@@ -281,21 +271,21 @@ struct mtk_cam_working_buf_pool {
 	void *working_buf_va;
 	dma_addr_t working_buf_iova;
 	dma_addr_t working_buf_scp_addr;
-	int working_buf_size;
+	unsigned int working_buf_size;
 
 	void *msg_buf_va;
 	dma_addr_t msg_buf_scp_addr;
-	int msg_buf_size;
+	unsigned int msg_buf_size;
 
 	void *raw_workbuf_va;
 	dma_addr_t raw_workbuf_scp_addr;
-	int raw_workbuf_size;
+	unsigned int raw_workbuf_size;
 	void *priv_workbuf_va;
 	dma_addr_t priv_workbuf_scp_addr;
-	int priv_workbuf_size;
+	unsigned int priv_workbuf_size;
 	void *session_buf_va;
 	dma_addr_t session_buf_scp_addr;
-	int session_buf_size;
+	unsigned int session_buf_size;
 
 	struct mtk_cam_working_buf_entry working_buf[CAM_CQ_BUF_NUM];
 	struct mtk_cam_working_buf_list cam_freelist;
@@ -307,7 +297,7 @@ struct mtk_cam_img_working_buf_pool {
 	void *working_img_buf_va;
 	dma_addr_t working_img_buf_iova;
 	dma_addr_t working_img_buf_scp_addr;
-	int working_img_buf_size;
+	unsigned int working_img_buf_size;
 	struct mtk_cam_img_working_buf_entry img_working_buf[CAM_IMG_BUF_NUM];
 	struct mtk_cam_working_buf_list cam_freeimglist;
 };
@@ -344,9 +334,6 @@ struct mtk_cam_ctx {
 	struct completion m2m_complete;
 	int session_created;
 
-	struct rpmsg_channel_info rpmsg_channel;
-	struct mtk_rpmsg_device *rpmsg_dev;
-
 	struct mtk_cam_working_buf_pool buf_pool;
 	struct mtk_cam_working_buf_list using_buffer_list;
 	struct mtk_cam_working_buf_list composed_buffer_list;
@@ -365,8 +352,8 @@ struct mtk_cam_ctx {
 	unsigned int next_sof_mask_frame_seq_no;
 	unsigned int working_request_seq;
 
-	spinlock_t streaming_lock;
-	spinlock_t first_cq_lock;
+	spinlock_t streaming_lock; /* protect streaming */
+	spinlock_t first_cq_lock; /* protect is_first_cq_done */
 
 	/* watchdog */
 	int watchdog_timeout_tg;
@@ -377,7 +364,6 @@ struct mtk_cam_ctx {
 
 	/* To support debug dump */
 	struct mtkcam_ipi_config_param config_params;
-
 };
 
 struct mtk_cam_device {
@@ -409,10 +395,10 @@ struct mtk_cam_device {
 
 	/* request related */
 	struct list_head pending_job_list;
-	spinlock_t pending_job_lock;
+	spinlock_t pending_job_lock; /* protect pending_job_list */
 	struct list_head running_job_list;
 	unsigned int running_job_count;
-	spinlock_t running_job_lock;
+	spinlock_t running_job_lock; /* protect running_job_list */
 
 	struct mtk_cam_debug_fs *debug_fs;
 	struct workqueue_struct *debug_wq;
@@ -731,10 +717,7 @@ void mtk_cam_dev_job_done(struct mtk_cam_ctx *ctx,
 			  int pipe_id,
 			  enum vb2_buffer_state state);
 
-int mtk_cam_dev_config(struct mtk_cam_ctx *ctx, bool streaming, bool config_pipe);
 void mtk_cam_apply_pending_dev_config(struct mtk_cam_request_stream_data *s_data);
-int mtk_cam_s_data_dev_config(struct mtk_cam_request_stream_data *s_data,
-	bool streaming, bool config_pipe);
 
 int mtk_cam_link_validate(struct v4l2_subdev *sd,
 			  struct media_link *link,
@@ -759,6 +742,5 @@ struct mtk_raw_device *get_sub2_raw_dev(struct mtk_cam_device *cam,
 					  struct mtk_raw_pipeline *pipe);
 int isp_composer_create_session(struct mtk_cam_ctx *ctx);
 void isp_composer_destroy_session(struct mtk_cam_ctx *ctx);
-int PipeIDtoTGIDX(int pipe_id);
 
 #endif /*__MTK_CAM_H*/

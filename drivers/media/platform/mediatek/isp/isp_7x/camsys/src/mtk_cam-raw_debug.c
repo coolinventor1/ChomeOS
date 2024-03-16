@@ -62,7 +62,7 @@ struct buffered_logger {
 
 	char prefix[LOGGER_PREFIX_SIZE];
 	char buf[LOGGER_BUFSIZE + 1];
-	int size;
+	unsigned int size;
 };
 
 #define _INIT_LOGGER(logger, _dev, _hdl)	\

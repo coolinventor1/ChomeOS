@@ -74,26 +74,6 @@ static uint64_t get_filter_output(struct moving_average *filter)
 	return READ_ONCE(filter->output);
 }
 
-static void filter_algo_init(struct moving_average *filter)
-{
-	spin_lock(&moving_average_lock);
-	memset(filter, 0, sizeof(*filter));
-	spin_unlock(&moving_average_lock);
-}
-
-void mtk_cam_timesync_init(uint8_t status)
-{
-	if (status) {
-		filter_algo_init(&moving_average_algo_mono);
-		filter_algo_init(&moving_average_algo_boot);
-	}
-}
-
-u64 mtk_cam_get_time(u64 cyc)
-{
-	return arch_counter_to_ns(cyc);
-}
-
 uint64_t mtk_cam_timesync_to_monotonic(uint64_t hwclock)
 {
 	unsigned long flags = 0;

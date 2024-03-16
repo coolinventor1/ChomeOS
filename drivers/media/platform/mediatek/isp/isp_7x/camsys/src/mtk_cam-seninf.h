@@ -14,10 +14,7 @@
 #include "mtk_cam-seninf-regs.h"
 
 #define SENINF_VC_ROUTING
-
 #define CSI_EFUSE_SET
-
-struct seninf_ctx;
 
 struct seninf_mux {
 	struct list_head list;
@@ -80,6 +77,7 @@ struct seninf_core {
 	int settle_delay_ck;
 	int hs_trail_parameter;
 
+	/* protect variables in irq handler */
 	spinlock_t spinlock_irq;
 
 	/* mipi error detection count */
@@ -99,9 +97,9 @@ struct seninf_ctx {
 	struct list_head list;
 
 	int port;
-	int portNum;
-	int portA;
-	int portB;
+	int port_a;
+	int port_b;
+	int port_num;
 	int num_data_lanes;
 	s64 mipi_pixel_rate;
 	s64 buffered_pixel_rate;
@@ -118,7 +116,7 @@ struct seninf_ctx {
 #endif
 	unsigned int is_secure:1;
 	unsigned int SecInfo_addr;
-	int seninfIdx;
+	int seninf_idx;
 	int pad2cam[PAD_MAXCNT];
 
 	/* remote sensor */

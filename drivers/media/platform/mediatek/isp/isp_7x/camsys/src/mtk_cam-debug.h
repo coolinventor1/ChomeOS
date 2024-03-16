@@ -186,7 +186,7 @@ struct mtk_cam_dump_buf_ctrl {
 
 struct mtk_cam_debug_ops {
 	int (*init)(struct mtk_cam_debug_fs *debug_fs,
-		    struct mtk_cam_device *cam, int content_size);
+		    struct mtk_cam_device *cam, u32 content_size);
 	int (*dump)(struct mtk_cam_debug_fs *debug_fs,
 		    struct mtk_cam_dump_param *param);
 	int (*exp_dump)(struct mtk_cam_debug_fs *debug_fs,
@@ -204,7 +204,7 @@ struct mtk_cam_debug_fs {
 	atomic_t exp_dump_state;
 	struct mutex exp_dump_buf_lock;
 	struct dentry *exp_dump_entry;
-	int buf_size;
+	u32 buf_size;
 	struct dentry *dbg_entry;
 	struct mtk_cam_dump_buf_ctrl ctrl[MTKCAM_SUBDEV_MAX];
 	struct mtk_cam_debug_ops *ops;

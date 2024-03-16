@@ -1508,6 +1508,7 @@ static void mtk_cam_handle_m2m_frame_done(struct mtk_cam_ctx *ctx,
 		mutex_unlock(&ctx->cam->queue_lock);
 	}
 }
+
 static bool hdr_apply_cq_at_first_sof(struct mtk_raw_device *raw_dev,
 				       struct mtk_camsys_ctrl_state *cur_state,
 				       int state_ret)
@@ -2237,7 +2238,7 @@ static int mtk_camsys_event_handle_raw(struct mtk_cam_device *cam,
 	raw_dev = dev_get_drvdata(cam->raw.devs[engine_id]);
 	ctx = mtk_cam_find_ctx(cam, &raw_dev->pipeline->subdev.entity);
 	if (!ctx) {
-		dev_dbg(raw_dev->dev, "cannot find ctx\n");
+		dev_err(raw_dev->dev, "cannot find ctx\n");
 		return -EINVAL;
 	}
 

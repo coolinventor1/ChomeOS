@@ -367,7 +367,7 @@ static int seninf_core_probe(struct platform_device *pdev)
 
 	ret = get_seninf_ops(dev, core);
 	if (ret) {
-		dev_dbg(dev, "failed to get seninf ops\n");
+		dev_err(dev, "failed to get seninf ops\n");
 		return ret;
 	}
 	mtk_cam_seninf_init_res(core);
@@ -375,14 +375,14 @@ static int seninf_core_probe(struct platform_device *pdev)
 	spin_lock_init(&core->spinlock_irq);
 	irq = platform_get_irq(pdev, 0);
 	if (!irq) {
-		dev_dbg(dev, "failed to get irq\n");
+		dev_err(dev, "failed to get irq\n");
 		return -ENODEV;
 	}
 
 	ret = devm_request_irq(dev, irq, mtk_irq_seninf, 0,
 			       dev_name(dev), core);
 	if (ret) {
-		dev_dbg(dev, "failed to request irq=%d\n", irq);
+		dev_err(dev, "failed to request irq=%d\n", irq);
 		return ret;
 	}
 	dev_dbg(dev, "registered irq=%d\n", irq);
@@ -439,7 +439,7 @@ static int seninf_core_probe(struct platform_device *pdev)
 	if (ret)
 		dev_info(dev, "failed to create sysfs status\n");
 
-	dev_info(dev, "camsys | start %s\n", __func__);
+	dev_dbg(dev, "camsys | start %s\n", __func__);
 
 	return 0;
 }
@@ -455,7 +455,7 @@ static int seninf_core_remove(struct platform_device *pdev)
 	of_platform_depopulate(dev);
 	seninf_core_pm_runtime_disable(core);
 
-	dev_info(dev, "camsys | start %s\n", __func__);
+	dev_dbg(dev, "camsys | start %s\n", __func__);
 
 	return 0;
 }
@@ -745,12 +745,12 @@ static int set_test_model(struct seninf_ctx *ctx, char enable)
 static int config_hw(struct seninf_ctx *ctx)
 {
 	int i, intf, skip_mux_ctrl;
-	int hsPol, vsPol, vc_sel, dt_sel, dt_en;
+	int hs_pol, vs_pol, vc_sel, dt_sel, dt_en;
 	struct seninf_vcinfo *vcinfo;
 	struct seninf_vc *vc;
 	struct seninf_mux *mux, *mux_by_grp[SENINF_VC_MAXCNT] = { 0 };
 
-	intf = ctx->seninfIdx;
+	intf = ctx->seninf_idx;
 	vcinfo = &ctx->vcinfo;
 
 	g_seninf_ops->_reset(ctx, intf);
@@ -760,8 +760,8 @@ static int config_hw(struct seninf_ctx *ctx)
 	g_seninf_ops->_set_csi_mipi(ctx);
 
 	/* should set false */
-	hsPol = 0;
-	vsPol = 0;
+	hs_pol = 0;
+	vs_pol = 0;
 
 	for (i = 0; i < vcinfo->cnt; i++) {
 		vc = &vcinfo->vc[i];
@@ -798,7 +798,7 @@ static int config_hw(struct seninf_ctx *ctx)
 		if (!skip_mux_ctrl) {
 			g_seninf_ops->_mux(ctx, vc->mux);
 			g_seninf_ops->_set_mux_ctrl(ctx, vc->mux,
-						    hsPol, vsPol,
+						    hs_pol, vs_pol,
 				MIPI_SENSOR + vc->group,
 				vc->pixel_mode);
 
@@ -1733,7 +1733,7 @@ static int seninf_remove(struct platform_device *pdev)
 
 	mutex_destroy(&ctx->mutex);
 
-	dev_info(dev, "camsys | start %s\n", __func__);
+	dev_dbg(dev, "camsys | start %s\n", __func__);
 
 	return 0;
 }

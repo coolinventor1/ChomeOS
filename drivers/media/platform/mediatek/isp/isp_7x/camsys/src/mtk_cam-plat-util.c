@@ -116,7 +116,7 @@ uint64_t *camsys_get_timestamp_addr(void *vaddr)
 	stats0 = (struct mtk_cam_uapi_meta_raw_stats_0 *)vaddr;
 	return (uint64_t *)(stats0->timestamp.timestamp_buf);
 }
-EXPORT_SYMBOL(camsys_get_timestamp_addr);
+EXPORT_SYMBOL_GPL(camsys_get_timestamp_addr);
 
 void camsys_set_meta_stats_info(u32 dma_port, struct vb2_buffer *vb,
 				 struct mtk_raw_pde_config *pde_cfg)
@@ -166,7 +166,7 @@ void camsys_set_meta_stats_info(u32 dma_port, struct vb2_buffer *vb,
 		break;
 	}
 }
-EXPORT_SYMBOL(camsys_set_meta_stats_info);
+EXPORT_SYMBOL_GPL(camsys_set_meta_stats_info);
 
 int camsys_get_meta_version(bool major)
 {
@@ -175,7 +175,7 @@ int camsys_get_meta_version(bool major)
 	else
 		return MTK_CAM_META_VERSION_MINOR;
 }
-EXPORT_SYMBOL(camsys_get_meta_version);
+EXPORT_SYMBOL_GPL(camsys_get_meta_version);
 
 int camsys_get_meta_size(u32 video_id)
 {
@@ -193,11 +193,11 @@ int camsys_get_meta_size(u32 video_id)
 	}
 	return 0;
 }
-EXPORT_SYMBOL(camsys_get_meta_size);
+EXPORT_SYMBOL_GPL(camsys_get_meta_size);
 
 const struct mtk_cam_format_desc *camsys_get_meta_fmts(void)
 {
 	return meta_fmts;
 }
-EXPORT_SYMBOL(camsys_get_meta_fmts);
+EXPORT_SYMBOL_GPL(camsys_get_meta_fmts);
 

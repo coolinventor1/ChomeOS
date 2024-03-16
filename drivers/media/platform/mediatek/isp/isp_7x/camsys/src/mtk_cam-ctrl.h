@@ -12,7 +12,6 @@
 #define MTK_CAM_INITIAL_REQ_SYNC 0
 
 struct mtk_cam_device;
-struct mtk_raw_device;
 
 enum MTK_CAMSYS_ENGINE_TYPE {
 	CAMSYS_ENGINE_RAW,
@@ -117,7 +116,7 @@ struct mtk_camsys_sensor_ctrl {
 	int initial_cq_done;
 	atomic_t initial_drop_frame_cnt;
 	struct list_head camsys_state_list;
-	spinlock_t camsys_state_lock;
+	spinlock_t camsys_state_lock; /* protect camsys_state_list */
 	/* link change ctrl */
 	struct mtk_camsys_link_ctrl link_ctrl;
 	struct mtk_cam_request *link_change_req;

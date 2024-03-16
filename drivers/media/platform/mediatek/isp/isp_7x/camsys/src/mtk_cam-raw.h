@@ -224,7 +224,6 @@ struct mtk_raw_pipeline {
 	struct v4l2_ctrl_handler ctrl_handler;
 	s64 feature_pending;
 	s64 feature_active;
-	int dynamic_exposure_num_max;
 
 	struct mtk_cam_resource user_res;
 	struct mtk_cam_resource_config res_config;
@@ -253,7 +252,7 @@ struct mtk_raw_device {
 	struct notifier_block pm_notifier;
 #endif
 
-	int		fifo_size;
+	unsigned int	fifo_size;
 	void		*msg_buffer;
 	struct kfifo	msg_fifo;
 	atomic_t	is_fifo_overflow;

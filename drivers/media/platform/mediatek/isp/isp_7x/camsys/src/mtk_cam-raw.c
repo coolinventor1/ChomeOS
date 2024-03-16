@@ -259,7 +259,7 @@ mtk_cam_res_copy_fmt_from_user(struct mtk_raw_pipeline *pipeline,
 	struct device *dev = pipeline->raw->devs[pipeline->id];
 
 	if (!res_user->sink_fmt) {
-		dev_info(dev,
+		dev_err(dev,
 			"%s:pipe(%d): sink_fmt can't be NULL for res ctrl\n",
 			__func__, pipeline->id);
 
@@ -269,7 +269,7 @@ mtk_cam_res_copy_fmt_from_user(struct mtk_raw_pipeline *pipeline,
 	bytes = copy_from_user(dest, (void *)res_user->sink_fmt,
 			       sizeof(*dest));
 	if (bytes) {
-		dev_info(dev,
+		dev_err(dev,
 			"%s:pipe(%d): copy_from_user on sink_fmt failed (%ld)\n",
 			__func__, pipeline->id, bytes);
 		return -EINVAL;
@@ -289,7 +289,7 @@ mtk_cam_res_copy_fmt_to_user(struct mtk_raw_pipeline *pipeline,
 	/* return the fmt to the users */
 	bytes = copy_to_user((void *)res_user->sink_fmt, src, sizeof(*src));
 	if (bytes) {
-		dev_info(dev,
+		dev_err(dev,
 			"%s:pipe(%d): copy_to_user on sink_fmt failed (%ld)\n",
 			__func__, pipeline->id, bytes);
 
@@ -433,7 +433,7 @@ mtk_cam_raw_try_res_ctrl(struct mtk_raw_pipeline *pipeline,
 		sink_fmt->height, &width, &height);
 
 	if (res_user->raw_res.bin && !res_cfg->bin_enable) {
-		dev_info(dev,
+		dev_err(dev,
 			"%s:pipe(%d): res calc failed on fource bin: user(%d)/bin_enable(%d)\n",
 			__func__, pipeline->id,	res_user->raw_res.bin,
 			res_cfg->bin_enable);
@@ -442,7 +442,7 @@ mtk_cam_raw_try_res_ctrl(struct mtk_raw_pipeline *pipeline,
 
 	if (res_cfg->raw_num_used > res_user->raw_res.raw_max ||
 		res_cfg->raw_num_used < res_user->raw_res.raw_min) {
-		dev_info(dev,
+		dev_err(dev,
 			"%s:pipe(%d): res calc failed on raw used: user(%d/%d)/raw_num_used(%d)\n",
 			__func__, pipeline->id, res_user->raw_res.raw_max,
 			res_user->raw_res.raw_min, res_cfg->raw_num_used);
@@ -1322,7 +1322,7 @@ static void set_fifo_size(void __iomem *dma_base, int fifo_size)
 
 static void set_fifo_threshold(void __iomem *dma_base)
 {
-	int fifo_size = 0;
+	u32 fifo_size = 0;
 
 	fifo_size = readl_relaxed(dma_base + DMA_OFFSET_CON0) & 0xFFF;
 	writel_relaxed((0x1 << 28) | FIFO_THRESHOLD(fifo_size, 1/4, 1/8),
@@ -2514,7 +2514,7 @@ static int mtk_raw_of_probe(struct platform_device *pdev,
 	}
 
 	if (dma_set_mask_and_coherent(dev, DMA_BIT_MASK(34))) {
-		dev_info(dev, "%s: No suitable DMA available\n", __func__);
+		dev_err(dev, "%s: No suitable DMA available\n", __func__);
 		return -EIO;
 	}
 
@@ -2526,33 +2526,33 @@ static int mtk_raw_of_probe(struct platform_device *pdev,
 	}
 
 	if (dma_set_max_seg_size(dev, UINT_MAX)) {
-		dev_info(dev, "Failed to set DMA segment size\n");
+		dev_err(dev, "Failed to set DMA segment size\n");
 		return -EIO;
 	}
 
 	/* base outer register */
 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "base");
 	if (!res) {
-		dev_info(dev, "failed to get mem\n");
+		dev_err(dev, "failed to get mem\n");
 		return -ENODEV;
 	}
 
 	raw->base = devm_ioremap_resource(dev, res);
 	if (IS_ERR(raw->base)) {
-		dev_dbg(dev, "failed to map register base\n");
+		dev_err(dev, "failed to map register base\n");
 		return PTR_ERR(raw->base);
 	}
 
 	/* base inner register */
 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "inner_base");
 	if (!res) {
-		dev_dbg(dev, "failed to get mem\n");
+		dev_err(dev, "failed to get mem\n");
 		return -ENODEV;
 	}
 
 	raw->base_inner = devm_ioremap_resource(dev, res);
 	if (IS_ERR(raw->base_inner)) {
-		dev_dbg(dev, "failed to map register inner base\n");
+		dev_err(dev, "failed to map register inner base\n");
 		return PTR_ERR(raw->base_inner);
 	}
 
@@ -2561,7 +2561,7 @@ static int mtk_raw_of_probe(struct platform_device *pdev,
 
 	raw->irq = platform_get_irq(pdev, 0);
 	if (raw->irq < 0) {
-		dev_dbg(dev, "failed to get irq\n");
+		dev_err(dev, "failed to get irq\n");
 		return -ENODEV;
 	}
 
@@ -2570,7 +2570,7 @@ static int mtk_raw_of_probe(struct platform_device *pdev,
 					mtk_thread_irq_raw,
 					0, dev_name(dev), raw);
 	if (ret) {
-		dev_dbg(dev, "failed to request irq=%d\n", raw->irq);
+		dev_err(dev, "failed to request irq=%d\n", raw->irq);
 		return ret;
 	}
 	dev_dbg(dev, "registered irq=%d\n", raw->irq);
@@ -2579,7 +2579,7 @@ static int mtk_raw_of_probe(struct platform_device *pdev,
 
 	n_clks = devm_clk_bulk_get_all(dev, &raw->clk_b);
 	if (n_clks < 0) {
-		dev_dbg(dev, "failed to devm_clk_bulk_get_all=%d\n", n_clks);
+		dev_err(dev, "failed to devm_clk_bulk_get_all=%d\n", n_clks);
 		return n_clks;
 	}
 
@@ -3262,7 +3262,6 @@ static int mtk_raw_try_pad_fmt(struct v4l2_subdev *sd,
 	return 0;
 }
 
-/* To be deplicated */
 static int mtk_raw_call_set_fmt(struct v4l2_subdev *sd,
 				struct v4l2_subdev_state *sd_state,
 				struct v4l2_subdev_format *fmt,
@@ -5061,7 +5060,7 @@ static void mtk_raw_pipeline_ctrl_setup(struct mtk_raw_pipeline *pipe)
 
 static int mtk_raw_pipeline_register(unsigned int id, struct device *dev,
 				     struct mtk_raw_pipeline *pipe,
-			       struct v4l2_device *v4l2_dev)
+				     struct v4l2_device *v4l2_dev)
 {
 	struct mtk_cam_device *cam = dev_get_drvdata(pipe->raw->cam_dev);
 	struct v4l2_subdev *sd = &pipe->subdev;
@@ -5070,7 +5069,6 @@ static int mtk_raw_pipeline_register(unsigned int id, struct device *dev,
 	int ret;
 
 	pipe->id = id;
-	pipe->dynamic_exposure_num_max = 3;
 
 	/* Initialize subdev */
 	v4l2_subdev_init(sd, &mtk_raw_subdev_ops);
@@ -5109,7 +5107,7 @@ static int mtk_raw_pipeline_register(unsigned int id, struct device *dev,
 			video->uid.pipe_id = pipe->id;
 			break;
 		default:
-			dev_dbg(dev, "invalid pipe id\n");
+			dev_err(dev, "invalid pipe id\n");
 			return -EINVAL;
 		}
 
@@ -5181,7 +5179,7 @@ int mtk_raw_setup_dependencies(struct mtk_raw *raw)
 				       DL_FLAG_AUTOREMOVE_CONSUMER |
 				       DL_FLAG_PM_RUNTIME);
 		if (!link) {
-			dev_info(dev, "Unable to create link between %s and %s\n",
+			dev_err(dev, "Unable to create link between %s and %s\n",
 				 dev_name(consumer), dev_name(supplier));
 			return -ENODEV;
 		}
@@ -5262,7 +5260,7 @@ static int mtk_raw_probe(struct platform_device *pdev)
 	struct mtk_raw_device *raw_dev;
 	int ret;
 
-	dev_info(dev, "camsys | start %s\n", __func__);
+	dev_dbg(dev, "camsys | start %s\n", __func__);
 
 	raw_dev = devm_kzalloc(dev, sizeof(*raw_dev), GFP_KERNEL);
 	if (!raw_dev)
@@ -5291,7 +5289,7 @@ static int mtk_raw_remove(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct mtk_raw_device *raw_dev = dev_get_drvdata(dev);
 
-	dev_info(dev, "camsys | start %s\n", __func__);
+	dev_dbg(dev, "camsys | start %s\n", __func__);
 
 	unregister_pm_notifier(&raw_dev->pm_notifier);
 
@@ -5383,7 +5381,7 @@ static void mtk_yuv_component_unbind(struct device *dev, struct device *master,
 	struct mtk_cam_device *cam_dev = data;
 	struct mtk_raw *raw = &cam_dev->raw;
 
-	dev_info(dev, "camsys | trigger %s\n", __func__);
+	dev_dbg(dev, "camsys | trigger %s\n", __func__);
 	raw->yuvs[drvdata->id] = NULL;
 }
 
@@ -5491,7 +5489,7 @@ static int mtk_yuv_of_probe(struct platform_device *pdev,
 	}
 
 	if (dma_set_mask_and_coherent(dev, DMA_BIT_MASK(34))) {
-		dev_info(dev, "%s: No suitable DMA available\n", __func__);
+		dev_err(dev, "%s: No suitable DMA available\n", __func__);
 		return -EIO;
 	}
 
@@ -5503,14 +5501,14 @@ static int mtk_yuv_of_probe(struct platform_device *pdev,
 	}
 
 	if (dma_set_max_seg_size(dev, UINT_MAX)) {
-		dev_info(dev, "Failed to set DMA segment size\n");
+		dev_err(dev, "Failed to set DMA segment size\n");
 		return -EIO;
 	}
 
 	/* base outer register */
 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "base");
 	if (!res) {
-		dev_info(dev, "failed to get mem\n");
+		dev_err(dev, "failed to get mem\n");
 		return -ENODEV;
 	}
 
@@ -5522,21 +5520,21 @@ static int mtk_yuv_of_probe(struct platform_device *pdev,
 
 	irq = platform_get_irq(pdev, 0);
 	if (irq < 0) {
-		dev_dbg(dev, "failed to get irq\n");
+		dev_err(dev, "failed to get irq\n");
 		return -ENODEV;
 	}
 
 	ret = devm_request_irq(dev, irq, mtk_irq_yuv, 0,
 			       dev_name(dev), drvdata);
 	if (ret) {
-		dev_dbg(dev, "failed to request irq=%d\n", irq);
+		dev_err(dev, "failed to request irq=%d\n", irq);
 		return ret;
 	}
 	dev_dbg(dev, "registered irq=%d\n", irq);
 
 	n_clks = devm_clk_bulk_get_all(dev, &drvdata->clk_b);
 	if (n_clks < 0) {
-		dev_dbg(dev, "failed to devm_clk_bulk_get_all=%d\n", n_clks);
+		dev_err(dev, "failed to devm_clk_bulk_get_all=%d\n", n_clks);
 		return n_clks;
 	}
 
@@ -5547,7 +5545,7 @@ static int mtk_yuv_of_probe(struct platform_device *pdev,
 	drvdata->pm_notifier.notifier_call = yuv_pm_notifier;
 	ret = register_pm_notifier(&drvdata->pm_notifier);
 	if (ret) {
-		dev_info(dev, "failed to register notifier block.\n");
+		dev_err(dev, "failed to register notifier block.\n");
 		return ret;
 	}
 #endif
@@ -5561,7 +5559,7 @@ static int mtk_yuv_probe(struct platform_device *pdev)
 	struct mtk_yuv_device *drvdata;
 	int ret;
 
-	dev_info(dev, "camsys | start %s\n", __func__);
+	dev_dbg(dev, "camsys | start %s\n", __func__);
 
 	drvdata = devm_kzalloc(dev, sizeof(*drvdata), GFP_KERNEL);
 	if (!drvdata)
@@ -5586,7 +5584,7 @@ static int mtk_yuv_remove(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct mtk_yuv_device *yuv_dev = dev_get_drvdata(dev);
 
-	dev_info(dev, "camsys | start %s\n", __func__);
+	dev_dbg(dev, "camsys | start %s\n", __func__);
 
 	unregister_pm_notifier(&yuv_dev->pm_notifier);
 

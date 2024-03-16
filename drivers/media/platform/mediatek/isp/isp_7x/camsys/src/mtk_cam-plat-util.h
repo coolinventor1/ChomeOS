@@ -15,10 +15,6 @@ const struct mtk_cam_format_desc *camsys_get_meta_fmts(void);
 void camsys_set_meta_stats_info(u32 dma_port, struct vb2_buffer *vb,
 				 struct mtk_raw_pde_config *pde_cfg);
 
-void camsys_sv_set_meta_stats_info(u32 dma_port, void *vaddr,
-				   unsigned int width, unsigned int height,
-				   unsigned int stride);
-
 uint64_t *camsys_get_timestamp_addr(void *vaddr);
 
 #endif /*__MTK_CAM_PLAT_UTIL_H*/

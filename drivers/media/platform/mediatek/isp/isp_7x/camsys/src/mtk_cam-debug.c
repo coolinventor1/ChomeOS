@@ -74,14 +74,14 @@ static int mtk_cam_debug_init_dump_param(struct mtk_cam_ctx *ctx,
 	/* add mtkcam_ipi_frame_param to dump */
 	param->frame_params = &stream_data->frame_params;
 	param->frame_param_size = sizeof(stream_data->frame_params);
-	dev_dbg(cam->dev, "%s:ctx(%d):req(%d), frame_param size(%d)\n",
+	dev_dbg(cam->dev, "%s:ctx(%d):req(%d), frame_param size(%u)\n",
 		__func__, ctx->stream_id, param->sequence,
 		param->frame_param_size);
 
 	/* add mtkcam_ipi_config_param to dump */
 	param->config_params = &ctx->config_params;
 	param->config_param_size = sizeof(ctx->config_params);
-	dev_dbg(cam->dev, "%s:ctx(%d):req(%d), cofig_param size(%d)\n",
+	dev_dbg(cam->dev, "%s:ctx(%d):req(%d), cofig_param size(%u)\n",
 		__func__, ctx->stream_id, param->sequence,
 		param->config_param_size);
 
@@ -282,7 +282,7 @@ static int mtk_cam_debug_dump(struct mtk_cam_debug_fs *debug_fs,
 	mtk_cam_debug_dump_all_content(debug_fs, ctrl_block->buf, param);
 	atomic_set(&ctrl_block->state, CTRL_BLOCK_STATE_READY);
 
-	dev_dbg(dev, "%s:pipe(%d):req(%d):dump(%p) is ready to read, sz(%d)\n",
+	dev_dbg(dev, "%s:pipe(%d):req(%d):dump(%p) is ready to read, sz(%u)\n",
 		__func__, param->stream_id, param->sequence, ctrl_block->buf,
 		debug_fs->buf_size);
 
@@ -296,7 +296,7 @@ static int mtk_cam_debug_exp_dump(struct mtk_cam_debug_fs *debug_fs,
 	void *dump_buf = debug_fs->exp_dump_buf;
 
 	if (!dump_buf) {
-		dev_info(dev, "%s:pipe(%d):req(%d):no dump buffer. sz(%d)\n",
+		dev_info(dev, "%s:pipe(%d):req(%d):no dump buffer. sz(%u)\n",
 			 __func__, param->stream_id, param->sequence,
 			 debug_fs->buf_size);
 		return -EINVAL;
@@ -304,7 +304,7 @@ static int mtk_cam_debug_exp_dump(struct mtk_cam_debug_fs *debug_fs,
 
 	mutex_lock(&debug_fs->exp_dump_buf_lock);
 	if (atomic_read(&debug_fs->exp_dump_state) != CAMSYS_DUMP_SATATE_INIT) {
-		dev_info(dev, "%s:pipe(%d):req(%d):dump can't be written, state(%d), buf(%p), sz(%d)\n",
+		dev_info(dev, "%s:pipe(%d):req(%d):dump can't be written, state(%d), buf(%p), sz(%u)\n",
 			 __func__, param->stream_id, param->sequence,
 			 atomic_read(&debug_fs->exp_dump_state), dump_buf,
 			 debug_fs->buf_size);
@@ -462,7 +462,7 @@ static int mtk_cam_dump_buf_realloc(struct mtk_cam_dump_buf_ctrl *ctrl,
 	}
 
 	mtk_cam_dump_ctrl_init(debug_fs, ctrl, num_of_alloc);
-	dev_info(dev, "%s:pipe(%d):cnt(%d), head(%d), tail(%d), entry_sz(%d), entry_num(%d)\n",
+	dev_info(dev, "%s:pipe(%d):cnt(%d), head(%d), tail(%d), entry_sz(%u), entry_num(%d)\n",
 		 __func__, ctrl->pipe_id, ctrl->count, ctrl->head,
 		 ctrl->tail, debug_fs->buf_size, ctrl->num);
 	mutex_unlock(&ctrl->ctrl_lock);
@@ -482,7 +482,7 @@ static int dbg_ctrl_open(struct inode *inode, struct file *file)
 	debug_fs = ctrl->debug_fs;
 
 	dev_dbg(debug_fs->cam->dev,
-		"%s:pipe(%d):cnt(%d), head(%d), tail(%d), entry_sz(%d), entry_num(%d)\n",
+		"%s:pipe(%d):cnt(%d), head(%d), tail(%d), entry_sz(%u), entry_num(%d)\n",
 		__func__, ctrl->pipe_id, ctrl->count, ctrl->head, ctrl->tail,
 		debug_fs->buf_size, ctrl->num);
 
@@ -578,7 +578,7 @@ static int dbg_data_open(struct inode *inode, struct file *file)
 	debug_fs = ctrl->debug_fs;
 
 	dev_dbg(debug_fs->cam->dev,
-		"%s:pipe(%d):cnt(%d), head(%d), tail(%d), entry_sz(%d), entry_num(%d)\n",
+		"%s:pipe(%d):cnt(%d), head(%d), tail(%d), entry_sz(%u), entry_num(%d)\n",
 		__func__, ctrl->pipe_id, ctrl->count, ctrl->head, ctrl->tail,
 		debug_fs->buf_size, ctrl->num);
 
@@ -734,11 +734,12 @@ static int mtk_cam_debug_reinit(struct mtk_cam_debug_fs *debug_fs,
 }
 
 static int mtk_cam_debug_init(struct mtk_cam_debug_fs *debug_fs,
-			      struct mtk_cam_device *cam, int content_size)
+			      struct mtk_cam_device *cam, u32 content_size)
 {
 	struct mtk_cam_dump_buf_ctrl *ctrl;
 	void *exp_dump_buf;
-	int dump_mem_size, i;
+	int i;
+	u32 dump_mem_size;
 
 	dump_mem_size = content_size + sizeof(struct mtk_cam_dump_header);
 	debug_fs->cam = cam;
@@ -757,7 +758,7 @@ static int mtk_cam_debug_init(struct mtk_cam_debug_fs *debug_fs,
 						       0444, NULL, cam->dev,
 						       &exp_fops);
 	if (!debug_fs->exp_dump_entry) {
-		dev_info(cam->dev, "Can't create debug fs\n");
+		dev_err(cam->dev, "Can't create debug fs\n");
 		return -ENOMEM;
 	}
 
@@ -774,7 +775,7 @@ static int mtk_cam_debug_init(struct mtk_cam_debug_fs *debug_fs,
 		snprintf(name, 4, "%d", i);
 		ctrl->dir_entry = debugfs_create_dir(name, debug_fs->dbg_entry);
 		if (!ctrl->dir_entry) {
-			dev_info(cam->dev,
+			dev_err(cam->dev,
 				 "Can't create dir for pipe:%d\n", i);
 			return -ENOMEM;
 		}
@@ -783,7 +784,7 @@ static int mtk_cam_debug_init(struct mtk_cam_debug_fs *debug_fs,
 						       ctrl->dir_entry, ctrl,
 						       &dbg_ctrl_fops);
 		if (!ctrl->ctrl_entry) {
-			dev_info(cam->dev,
+			dev_err(cam->dev,
 				 "Can't create ctrl file for pipe:%d\n", i);
 			return -ENOMEM;
 		}
@@ -792,7 +793,7 @@ static int mtk_cam_debug_init(struct mtk_cam_debug_fs *debug_fs,
 						       ctrl->dir_entry, ctrl,
 						       &dbg_data_fops);
 		if (!ctrl->data_entry) {
-			dev_info(cam->dev,
+			dev_err(cam->dev,
 				 "Can't create data file for pipe:%d\n", i);
 			return -ENOMEM;
 		}

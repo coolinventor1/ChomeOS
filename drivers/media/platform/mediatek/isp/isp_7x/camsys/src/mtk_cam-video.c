@@ -97,13 +97,8 @@ static int mtk_cam_vb2_queue_setup(struct vb2_queue *vq,
 		if (is_raw_subdev(node->uid.pipe_id)) {
 			raw_pipeline = mtk_cam_dev_get_raw_pipeline(cam, node->uid.pipe_id);
 			if (raw_pipeline && node->desc.id == MTK_RAW_MAIN_STREAM_OUT) {
-				if (raw_pipeline->dynamic_exposure_num_max >
-				    fmt->fmt.pix_mp.num_planes) {
-					*num_planes = raw_pipeline->dynamic_exposure_num_max;
-					for (i = 0; i < *num_planes; i++)
-						sizes[i] = size;
-				} else if (raw_pipeline && raw_pipeline->user_res.raw_res.feature &&
-					fmt->fmt.pix_mp.num_planes > 1) {
+				if (raw_pipeline && raw_pipeline->user_res.raw_res.feature &&
+				    fmt->fmt.pix_mp.num_planes > 1) {
 					*num_planes = fmt->fmt.pix_mp.num_planes;
 
 					for (i = 0; i < *num_planes; i++)
@@ -112,8 +107,8 @@ static int mtk_cam_vb2_queue_setup(struct vb2_queue *vq,
 					*num_planes = 1;
 					sizes[0] = size;
 				}
-			} else if (raw_pipeline && raw_pipeline->user_res.raw_res.feature
-				&& fmt->fmt.pix_mp.num_planes > 1) {
+			} else if (raw_pipeline && raw_pipeline->user_res.raw_res.feature &&
+				   fmt->fmt.pix_mp.num_planes > 1) {
 				*num_planes = fmt->fmt.pix_mp.num_planes;
 				for (i = 0; i < *num_planes; i++)
 					sizes[i] = size;
@@ -177,15 +172,12 @@ static int mtk_cam_vb2_buf_prepare(struct vb2_buffer *vb)
 	if (vb2_plane_size(vb, 0) < size) {
 		dev_info(vb->vb2_queue->dev, "plane size is too small:%lu<%u\n",
 			vb2_plane_size(vb, 0), size);
-		/* return -EINVAL; */
 	}
 
 	if (V4L2_TYPE_IS_OUTPUT(vb->vb2_queue->type)) {
 		if ((vb2_get_plane_payload(vb, 0) != size) && (vb->vb2_queue->streaming)) {
 			dev_dbg(vb->vb2_queue->dev, "plane payload is mismatch:%lu:%u\n",
 				vb2_get_plane_payload(vb, 0), size);
-			/* user must set correct byteused */
-			/* return -EINVAL;*/
 		}
 		return 0;
 	}
@@ -1629,7 +1621,7 @@ int mtk_cam_vidioc_g_meta_fmt(struct file *file, void *fh,
 			node->active_fmt.fmt.meta.buffersize =
 				default_fmt->fmt.meta.buffersize
 				+ pde_info->pdi_max_size;
-			dev_dbg(cam->dev, "PDE: node(%d), enlarge meta size(%d)",
+			dev_dbg(cam->dev, "PDE: node(%d), enlarge meta size(%u)",
 				node->desc.dma_port,
 				node->active_fmt.fmt.meta.buffersize);
 		}
@@ -1641,7 +1633,7 @@ int mtk_cam_vidioc_g_meta_fmt(struct file *file, void *fh,
 			node->active_fmt.fmt.meta.buffersize =
 				default_fmt->fmt.meta.buffersize
 				+ pde_info->pdo_max_size;
-			dev_dbg(cam->dev, "PDE: node(%d), enlarge meta size(%d)",
+			dev_dbg(cam->dev, "PDE: node(%d), enlarge meta size(%u)",
 				node->desc.dma_port,
 				node->active_fmt.fmt.meta.buffersize);
 		}

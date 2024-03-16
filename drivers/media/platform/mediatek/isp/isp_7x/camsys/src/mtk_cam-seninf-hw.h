@@ -68,10 +68,10 @@ struct mtk_cam_seninf_ops {
 					 int vc_sel, int dt_sel, int vc_en, int dt_en);
 	int (*_set_cammux_src)(struct seninf_ctx *ctx, int src,
 					  int target, int exp_hsize, int exp_vsize);
-	int (*_set_vc)(struct seninf_ctx *ctx, int seninfIdx,
+	int (*_set_vc)(struct seninf_ctx *ctx, int seninf_idx,
 				  struct seninf_vcinfo *vcinfo);
 	int (*_set_mux_ctrl)(struct seninf_ctx *ctx, int mux,
-					int hsPol, int vsPol, int src_sel,
+					int hs_pol, int vs_pol, int src_sel,
 					int pixel_mode);
 	int (*_set_mux_crop)(struct seninf_ctx *ctx, int mux,
 					int start_x, int end_x, int enable);
@@ -85,7 +85,7 @@ struct mtk_cam_seninf_ops {
 					  int mux, int cam_mux, int pixelMode);
 	int (*_set_csi_mipi)(struct seninf_ctx *ctx);
 	int (*_poweroff)(struct seninf_ctx *ctx);
-	int (*_reset)(struct seninf_ctx *ctx, int seninfIdx);
+	int (*_reset)(struct seninf_ctx *ctx, int seninf_idx);
 	int (*_set_idle)(struct seninf_ctx *ctx);
 	int (*_get_mux_meter)(struct seninf_ctx *ctx, int mux,
 					 struct mtk_cam_seninf_mux_meter *meter);

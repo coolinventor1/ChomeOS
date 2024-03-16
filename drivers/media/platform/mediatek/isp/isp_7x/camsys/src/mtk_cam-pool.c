@@ -6,7 +6,6 @@
  */
 
 #include <linux/device.h>
-//#include <linux/dma-iommu.h>
 #include <linux/dma-mapping.h>
 #include <linux/dma-buf.h>
 #include <linux/mm.h>
@@ -22,8 +21,8 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx, struct device *dev)
 	void *ptr;
 	dma_addr_t addr;
 	struct mtk_cam_device *cam = ctx->cam;
-	const int working_buf_size = round_up(CQ_BUF_SIZE, PAGE_SIZE);
-	const int msg_buf_size = round_up(IPI_FRAME_BUF_SIZE, PAGE_SIZE);
+	const unsigned int working_buf_size = round_up(CQ_BUF_SIZE, PAGE_SIZE);
+	const unsigned int msg_buf_size = round_up(IPI_FRAME_BUF_SIZE, PAGE_SIZE);
 
 	INIT_LIST_HEAD(&ctx->buf_pool.cam_freelist.list);
 	spin_lock_init(&ctx->buf_pool.cam_freelist.lock);
@@ -41,7 +40,7 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx, struct device *dev)
 		return -ENOMEM;
 	ctx->buf_pool.raw_workbuf_scp_addr = addr;
 	ctx->buf_pool.raw_workbuf_va = ptr;
-	dev_dbg(dev, "[%s] raw working buf scp addr:%llx va:%pK size %d\n",
+	dev_dbg(dev, "[%s] raw working buf scp addr:%llx va:%pK size %u\n",
 		__func__,
 		ctx->buf_pool.raw_workbuf_scp_addr,
 		ctx->buf_pool.raw_workbuf_va,
@@ -54,7 +53,7 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx, struct device *dev)
 		return -ENOMEM;
 	ctx->buf_pool.priv_workbuf_scp_addr = addr;
 	ctx->buf_pool.priv_workbuf_va = ptr;
-	dev_dbg(dev, "[%s] raw pri working buf scp addr:%llx va:%pK size %d\n",
+	dev_dbg(dev, "[%s] raw pri working buf scp addr:%llx va:%pK size %u\n",
 		__func__,
 		ctx->buf_pool.priv_workbuf_scp_addr,
 		ctx->buf_pool.priv_workbuf_va,
@@ -67,7 +66,7 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx, struct device *dev)
 		return -ENOMEM;
 	ctx->buf_pool.session_buf_scp_addr = addr;
 	ctx->buf_pool.session_buf_va = ptr;
-	dev_dbg(dev, "[%s] session buf scp addr:%llx va:%pK size %d\n",
+	dev_dbg(dev, "[%s] session buf scp addr:%llx va:%pK size %u\n",
 		__func__,
 		ctx->buf_pool.session_buf_scp_addr,
 		ctx->buf_pool.session_buf_va,
@@ -88,7 +87,7 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx, struct device *dev)
 		goto fail_free_mem;
 	}
 	ctx->buf_pool.working_buf_iova = addr;
-	dev_dbg(dev, "[%s] CQ buf scp addr:%llx va:%pK iova:%llx size %d\n",
+	dev_dbg(dev, "[%s] CQ buf scp addr:%llx va:%pK iova:%llx size %u\n",
 		__func__,
 		ctx->buf_pool.working_buf_scp_addr,
 		ctx->buf_pool.working_buf_va,
@@ -98,18 +97,20 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx, struct device *dev)
 	/* msg buffer */
 	ptr = dma_alloc_coherent(cam->smem_dev, ctx->buf_pool.msg_buf_size,
 				 &addr, GFP_KERNEL);
-	if (!ptr)
-		return -ENOMEM;
+	if (!ptr) {
+		ret = -ENOMEM;
+		goto fail_free_mem;
+	}
 	ctx->buf_pool.msg_buf_scp_addr = addr;
 	ctx->buf_pool.msg_buf_va = ptr;
-	dev_dbg(dev, "[%s] msg buf scp addr:%llx va:%pK size %d\n",
+	dev_dbg(dev, "[%s] msg buf scp addr:%llx va:%pK size %u\n",
 		__func__, ctx->buf_pool.msg_buf_scp_addr,
 		ctx->buf_pool.msg_buf_va, ctx->buf_pool.msg_buf_size);
 
 	for (i = 0; i < CAM_CQ_BUF_NUM; i++) {
 		struct mtk_cam_working_buf_entry *buf = &ctx->buf_pool.working_buf[i];
-		int offset = i * working_buf_size;
-		int offset_msg = i * msg_buf_size;
+		unsigned int offset = i * working_buf_size;
+		unsigned int offset_msg = i * msg_buf_size;
 
 		buf->ctx = ctx;
 		buf->buffer.va = ctx->buf_pool.working_buf_va + offset;
@@ -148,7 +149,7 @@ void mtk_cam_working_buf_pool_release(struct mtk_cam_ctx *ctx, struct device *de
 			  ctx->buf_pool.msg_buf_va,
 			  ctx->buf_pool.msg_buf_scp_addr);
 	dev_dbg(dev,
-		"%s:ctx(%d):msg buffers release, va:%pK scp_addr %llx sz %d\n",
+		"%s:ctx(%d):msg buffers release, va:%pK scp_addr %llx sz %u\n",
 		__func__, ctx->stream_id,
 		ctx->buf_pool.msg_buf_va,
 		ctx->buf_pool.msg_buf_scp_addr,
@@ -163,7 +164,7 @@ void mtk_cam_working_buf_pool_release(struct mtk_cam_ctx *ctx, struct device *de
 			  ctx->buf_pool.working_buf_va,
 			  ctx->buf_pool.working_buf_scp_addr);
 	dev_dbg(dev,
-		"%s:ctx(%d):cq buffers release, iova %llx scp_addr %llx sz %d\n",
+		"%s:ctx(%d):cq buffers release, iova %llx scp_addr %llx sz %u\n",
 		__func__, ctx->stream_id,
 		ctx->buf_pool.working_buf_iova,
 		ctx->buf_pool.working_buf_scp_addr,
@@ -174,7 +175,7 @@ void mtk_cam_working_buf_pool_release(struct mtk_cam_ctx *ctx, struct device *de
 			  ctx->buf_pool.session_buf_va,
 			  ctx->buf_pool.session_buf_scp_addr);
 	dev_dbg(dev,
-		"%s:ctx(%d):session buffers release, scp_addr %llx sz %d\n",
+		"%s:ctx(%d):session buffers release, scp_addr %llx sz %u\n",
 		__func__, ctx->stream_id,
 		ctx->buf_pool.session_buf_scp_addr,
 		ctx->buf_pool.session_buf_size);
@@ -184,7 +185,7 @@ void mtk_cam_working_buf_pool_release(struct mtk_cam_ctx *ctx, struct device *de
 			  ctx->buf_pool.priv_workbuf_va,
 			  ctx->buf_pool.priv_workbuf_scp_addr);
 	dev_dbg(dev,
-		"%s:ctx(%d):raw pri working buffers release, scp_addr %llx sz %d\n",
+		"%s:ctx(%d):raw pri working buffers release, scp_addr %llx sz %u\n",
 		__func__, ctx->stream_id,
 		ctx->buf_pool.priv_workbuf_scp_addr,
 		ctx->buf_pool.priv_workbuf_size);
@@ -194,7 +195,7 @@ void mtk_cam_working_buf_pool_release(struct mtk_cam_ctx *ctx, struct device *de
 			  ctx->buf_pool.raw_workbuf_va,
 			  ctx->buf_pool.raw_workbuf_scp_addr);
 	dev_dbg(dev,
-		"%s:ctx(%d):raw working buffers release, scp_addr %llx sz %d\n",
+		"%s:ctx(%d):raw working buffers release, scp_addr %llx sz %u\n",
 		__func__, ctx->stream_id,
 		ctx->buf_pool.raw_workbuf_scp_addr,
 		ctx->buf_pool.raw_workbuf_size);
@@ -252,7 +253,8 @@ mtk_cam_working_buf_get(struct mtk_cam_ctx *ctx)
 int mtk_cam_img_working_buf_pool_init(struct mtk_cam_ctx *ctx, int buf_num,
 				      struct device *dev)
 {
-	int i, ret, working_buf_size;
+	int i, ret;
+	u32 working_buf_size;
 	void *ptr;
 	dma_addr_t addr;
 	struct mtk_cam_device *cam = ctx->cam;
@@ -332,7 +334,7 @@ void mtk_cam_img_working_buf_pool_release(struct mtk_cam_ctx *ctx,
 			  ctx->img_buf_pool.working_img_buf_va,
 			  ctx->img_buf_pool.working_img_buf_scp_addr);
 	dev_dbg(dev,
-		"%s:ctx(%d):img working buf release, scp addr %llx va %pK iova %llx, sz %d\n",
+		"%s:ctx(%d):img working buf release, scp addr %llx va %pK iova %llx, sz %u\n",
 		__func__, ctx->stream_id,
 		ctx->img_buf_pool.working_img_buf_scp_addr,
 		ctx->img_buf_pool.working_img_buf_va,

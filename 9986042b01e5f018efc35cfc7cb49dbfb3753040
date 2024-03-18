@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77994a1_f0631967",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/mtk-hcp/mtk-hcp.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-18T05:01:01Z",
+      "side": 1,
+      "message": "[    0.905540] \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n[    0.905570] BUG: KASAN: global-out-of-bounds in __of_match_node+0xcc/0x11c\n[    0.905608] Read of size 1 at addr ffffffee1679b908 by task swapper/0/1\n\n[    0.905637] CPU: 7 PID: 1 Comm: swapper/0 Not tainted 6.1.80-lockdep-CL4259239-v216 #1 afdd9cc1320e6787d950fffcf644452643fd2436\n[    0.905659] Hardware name: Google Ciri sku0/unprovisioned board (DT)\n[    0.905671] Call trace:\n[    0.905681]  dump_backtrace+0x100/0x14c\n[    0.905701]  show_stack+0x20/0x2c\n[    0.905716]  dump_stack_lvl+0x6c/0x90\n[    0.905735]  print_report+0x170/0x47c\n[    0.905753]  kasan_report+0x90/0xc0\n[    0.905769]  __asan_report_load1_noabort+0x2c/0x38\n[    0.905787]  __of_match_node+0xcc/0x11c\n[    0.905804]  of_match_node+0x44/0x6c\n[    0.905820]  of_match_device+0x70/0xac\n[    0.905837]  platform_match+0xa0/0x1dc\n[    0.905852]  __driver_attach+0x7c/0x28c\n[    0.905870]  bus_for_each_dev+0xf4/0x144\n[    0.905886]  driver_attach+0x50/0x60\n[    0.905904]  bus_add_driver+0x2ac/0x498\n[    0.905919]  driver_register+0x16c/0x29c\n[    0.905938]  __platform_driver_register+0x78/0x90\n[    0.905952]  mtk_hcp_driver_init+0x24/0x30\n[    0.905971]  do_one_initcall+0x134/0x6d0\n[    0.905987]  do_initcall_level+0x120/0x384\n[    0.906004]  do_initcalls+0x5c/0xa0\n[    0.906019]  do_basic_setup+0x80/0x94\n[    0.906033]  kernel_init_freeable+0x208/0x31c\n[    0.906049]  kernel_init+0x28/0x138\n[    0.906067]  ret_from_fork+0x10/0x20\n\n[    0.906093] The buggy address belongs to the variable:\n[    0.906102]  0xffffffee1679b908\n\n[    0.906129] The buggy address belongs to the virtual mapping at\n                [ffffffee162b0000, ffffffee16cc0000) created by:\n                map_kernel+0x134/0x3cc\n\n[    0.906160] The buggy address belongs to the physical page:\n[    0.906172] page:00000000a5843126 refcount:1 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x4259b\n[    0.906191] flags: 0x1000(reserved|zone\u003d0)\n[    0.906211] raw: 0000000000001000 fffffffe000966c8 fffffffe000966c8 0000000000000000\n[    0.906225] raw: 0000000000000000 0000000000000000 00000001ffffffff 0000000000000000\n[    0.906235] page dumped because: kasan: bad access detected\n\n[    0.906252] Memory state around the buggy address:\n[    0.906264]  ffffffee1679b800: 00 00 06 f9 f9 f9 f9 f9 00 00 00 00 00 00 00 00\n[    0.906275]  ffffffee1679b880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n[    0.906287] \u003effffffee1679b900: 00 f9 f9 f9 f9 f9 f9 f9 00 00 05 f9 f9 f9 f9 f9\n[    0.906296]                       ^\n[    0.906309]  ffffffee1679b980: 00 00 00 07 f9 f9 f9 f9 00 00 00 00 f9 f9 f9 f9\n[    0.906320]  ffffffee1679ba00: 00 00 00 05 f9 f9 f9 f9 00 00 00 00 f9 f9 f9 f9\n[    0.906329] \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 48
+      },
+      "revId": "9986042b01e5f018efc35cfc7cb49dbfb3753040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -6033,6 +6033,10 @@ create_stream_for_sink(struct amdgpu_dm_connector *aconnector,
 	int mode_refresh;
 	int preferred_refresh = 0;
 	enum color_transfer_func tf = TRANSFER_FUNC_UNKNOWN;
+<<<<<<< HEAD   (36904d FROMGIT: drm/mediatek: Filter modes according to hardware ca)
+=======
+#if defined(CONFIG_DRM_AMD_DC_DCN)
+>>>>>>> BRANCH (d75431 Linux 6.1.82)
 	struct dsc_dec_dpcd_caps dsc_caps;
 
 	struct dc_sink *sink = NULL;
@@ -10439,11 +10443,22 @@ static int amdgpu_dm_atomic_check(struct drm_device *dev,
 			goto fail;
 		}
 
+<<<<<<< HEAD   (36904d FROMGIT: drm/mediatek: Filter modes according to hardware ca)
 		ret = compute_mst_dsc_configs_for_state(state, dm_state->context, vars);
 		if (ret) {
 			DRM_DEBUG_DRIVER("compute_mst_dsc_configs_for_state() failed\n");
 			ret = -EINVAL;
 			goto fail;
+=======
+#if defined(CONFIG_DRM_AMD_DC_DCN)
+		if (dc_resource_is_dsc_encoding_supported(dc)) {
+			ret = compute_mst_dsc_configs_for_state(state, dm_state->context, vars);
+			if (ret) {
+				DRM_DEBUG_DRIVER("compute_mst_dsc_configs_for_state() failed\n");
+				ret = -EINVAL;
+				goto fail;
+			}
+>>>>>>> BRANCH (d75431 Linux 6.1.82)
 		}
 
 		ret = dm_update_mst_vcpi_slots_for_dsc(state, dm_state->context, vars);

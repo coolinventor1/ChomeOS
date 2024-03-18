@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d760194_c08cf367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-03-18T22:22:05Z",
+      "side": 1,
+      "message": "Nit, but 991d8d814 (\"topology: Remove unused cpu_cluster_mask()\") is a minor fix to this commit. It just removes an unused function.",
+      "revId": "9d733c12fd62de683307bc1c1c351b8e3e8b4ff6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

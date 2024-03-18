@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ace970a_cceaffad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-03-18T09:50:38Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8753146411461822513) is being automatically retried for the following reasons:\n- Some tests are now retryable:zork-cq.hw.cq-medium\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "6b782f337c76beaa7bbcce1df758a17f27d73dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

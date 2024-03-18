@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c683d546_cf4a78b4",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d536b21_882758ad",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 38
+      },
+      "revId": "0db299cfffdacdf73ab0c27f7fe394769b04c08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f4f73aa_61e596fe",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-13T08:34:30Z",
       "side": 1,
       "message": "`apu` pointer could be dropped from log, since `dev_dbg(apu-\u003edev, ...)` already gives the device name.\n\nAlso, use `%ps` for function pointer. It will print out symbol name instead of pointer value if KALLSYMS is enabled. I think this works better?\n\n```suggestion\n\tdev_dbg(apu-\u003edev, \"%s: ipi\u003d%d, handler\u003d%ps, priv\u003d%p\", __func__, id, handler, priv);\n```",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 36
+      },
+      "revId": "0db299cfffdacdf73ab0c27f7fe394769b04c08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29aa21a_f6cc43e2",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f4f73aa_61e596fe",
       "range": {
         "startLine": 221,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12634e85_6f11163d",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68cb7ebc_a52e6460",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 28
+      },
+      "revId": "0db299cfffdacdf73ab0c27f7fe394769b04c08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30f87c9b_fd5b9534",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-03-13T08:34:30Z",
       "side": 1,
       "message": "This will never happen. `fw-\u003esize` is `size_t`, which is unsigned. Also, if firmware request failed, then `mtk_apu_load()` would not be called, i.e. `fw` is never NULL.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 32
+      },
+      "revId": "0db299cfffdacdf73ab0c27f7fe394769b04c08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd5c86fc_900eeb47",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30f87c9b_fd5b9534",
       "range": {
         "startLine": 216,
         "startChar": 0,
@@ -110,6 +206,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d12941_4c760af9",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bb45fd0_7b341463",
+      "revId": "0db299cfffdacdf73ab0c27f7fe394769b04c08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36aec093_b7a264ac",
@@ -127,6 +241,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a49ffaeb_efdcab13",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36aec093_b7a264ac",
+      "revId": "0db299cfffdacdf73ab0c27f7fe394769b04c08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ed1f6f2_bcdcb83b",
@@ -140,6 +272,30 @@
       "writtenOn": "2024-03-13T08:34:30Z",
       "side": 1,
       "message": "The cast is not the correct type. And you risk truncating the value, especially for the PA.\n\n```suggestion\n\tapu-\u003eapusys_sec_mem_start \u003d apu-\u003eresv_mem_pa;\n\tapu-\u003eapusys_sec_mem_size \u003d sec_mem_size;\n```",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 55
+      },
+      "revId": "0db299cfffdacdf73ab0c27f7fe394769b04c08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c6f754_52bd3bc7",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 55
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ed1f6f2_bcdcb83b",
       "range": {
         "startLine": 251,
         "startChar": 0,

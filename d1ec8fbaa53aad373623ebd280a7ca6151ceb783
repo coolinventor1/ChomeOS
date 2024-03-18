@@ -835,6 +835,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d827df_8f7961a3",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:45:20Z",
+      "side": 1,
+      "message": "With a second thought, we currently don\u0027t have a device without hw_logger, and it would be more appropriate to defer probe for 8188. So I think we could follow your first suggestion. Thanks a lot!",
+      "parentUuid": "a73fda6b_d77debf8",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 55
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0c3833e_6e5fcfc8",
@@ -1012,6 +1036,30 @@
       "writtenOn": "2024-03-12T07:58:01Z",
       "side": 1,
       "message": "This part is hard to follow and error prone. The init/add counterparts of the following functions are called from mtk_apu_init(), which itself is called during the -\u003eload op. Some init/setup may not be called because of an earlier error return, but the exit/remove functions still get called here.\n\nCan the `mtk_apu_init()` call be moved into `mtk_apu_start()`, and all the exit/remove calls here be moved to `mtk_apu_stop()`? That way the core handles the sequencing, and there won\u0027t be any mismatches.",
+      "range": {
+        "startLine": 466,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 28
+      },
+      "revId": "d1ec8fbaa53aad373623ebd280a7ca6151ceb783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73202fe0_21919a01",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "976c901e_c0d197ec",
       "range": {
         "startLine": 466,
         "startChar": 0,

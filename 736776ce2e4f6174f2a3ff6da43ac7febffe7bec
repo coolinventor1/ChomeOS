@@ -172,6 +172,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fca4753_80bd5147",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-ctrl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "492014d0_054d0eba",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77a4113d_19a3d7db",
@@ -203,6 +221,24 @@
       "side": 1,
       "message": "done",
       "parentUuid": "77a4113d_19a3d7db",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d736311d_750941c3",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-plat-util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69bc0fa4_cbf6b7b9",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -242,6 +278,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55f259f_92c332d0",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-plat-util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9362825d_a02d1448",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "517fcdac_c74a62bf",
@@ -273,6 +327,24 @@
       "side": 1,
       "message": "done",
       "parentUuid": "517fcdac_c74a62bf",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "371d409f_1018b4dc",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-pool.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d11b700f_4a81faa4",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -738,6 +810,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73782096_dc790309",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a416c5c2_c6507a98",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99cc5dc3_c403c293",
@@ -769,6 +859,24 @@
       "side": 1,
       "message": "done",
       "parentUuid": "99cc5dc3_c403c293",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab73d610_f35be8a1",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7030d6e3_1f5332ab",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -808,6 +916,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8831030c_95ea6538",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1004204c_03cfbd1a",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8961875_048176e2",
@@ -843,6 +969,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "599938f0_0ae0cc5d",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74840b21_ea4208ac",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd6e57c0_da3b46b1",
@@ -874,6 +1018,24 @@
       "side": 1,
       "message": "We would read u32 data from this address.",
       "parentUuid": "fd6e57c0_da3b46b1",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb685722_d910e575",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Just to be sure, could you double check the disassembly to see that there\u0027s no unaligned access is generated by the code in this function?",
+      "parentUuid": "a781fc2f_54a6a57a",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -925,6 +1087,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba0140f0_885d5dda",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef0d1243_d4b0af9c",
+      "range": {
+        "startLine": 473,
+        "startChar": 2,
+        "endLine": 499,
+        "endChar": 3
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bca693ec_4a0cafe9",
@@ -956,6 +1142,24 @@
       "side": 1,
       "message": "done",
       "parentUuid": "bca693ec_4a0cafe9",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "658de04d_3d9fb5c2",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66f0ceca_fd5ad607",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1035,6 +1239,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e9c35d_b7d7e7f4",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2729,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de9572c8_f3db4287",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9edf0bf0_2afc50f6",
@@ -1070,6 +1292,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4cddccb_0b02b8b8",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3335,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1076ec79_e2df5eba",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9d855c5_f4213be5",
@@ -1101,6 +1341,24 @@
       "side": 1,
       "message": "done",
       "parentUuid": "a9d855c5_f4213be5",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f720bc5_5bcae53b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3437,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a81ab60d_02a7bf6e",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1152,6 +1410,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e59fd72f_2ccc72ef",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3625,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe7cc3c4_32909de4",
+      "range": {
+        "startLine": 3619,
+        "startChar": 0,
+        "endLine": 3625,
+        "endChar": 5
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccbefb98_87a86d4f",
@@ -1187,6 +1469,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c0bcbd_f03ec782",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3967,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "085ade6b_610f2a7e",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe658780_74f434bd",
@@ -1218,6 +1518,24 @@
       "side": 1,
       "message": "done",
       "parentUuid": "fe658780_74f434bd",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0077a849_69a94217",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3971,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b1a3d7e_6b8f3d0d",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1269,6 +1587,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9921f8_06b0d50f",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4007,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36459484_a0c4e2ed",
+      "range": {
+        "startLine": 4007,
+        "startChar": 5,
+        "endLine": 4007,
+        "endChar": 22
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2933c51c_d94b5b82",
@@ -1300,6 +1642,24 @@
       "side": 1,
       "message": "Move to outside of the spin lock.",
       "parentUuid": "2933c51c_d94b5b82",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d1b928_f14c0319",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4099,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4e2bb46_a684de50",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1339,6 +1699,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a206ae1_82f2351e",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4105,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6941a4d_47bf2877",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06c9f0d7_22ddacad",
@@ -1374,6 +1752,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "986b3d46_934cad1c",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4239,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0014d08_0527dc67",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78dcb1ed_cd42fc62",
@@ -1405,6 +1801,24 @@
       "side": 1,
       "message": "done",
       "parentUuid": "78dcb1ed_cd42fc62",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98568014_52638b21",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4253,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cff2d3cb_ca76ba0f",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1484,6 +1898,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16099bde_98e661ae",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4471,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8eef8aa_2e64fdf1",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b25280d_1ad78377",
@@ -1521,6 +1953,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1d93b01_c2444b20",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4577,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Since this driver has a code for !CONFIG_DEBUG_FS, I had imagined that this has to work for both cases.\n\nThen I looked at mtk_cam_debug_fs_init(). It first calls mtk_cam_get_debugfs, which returns NULL when !CONFIG_DEBUG_FS. In that case, mtk_cam_debug_fs_init() actually does nothing; returns before these dbug_wq are allocated. If that is correct, I\u0027m wondering if this function here would pass NULL to drain and destroy. Am I missing something?",
+      "parentUuid": "c3ceece2_5db5d4e6",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b4383a6_4a611988",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
         "patchSetId": 1
@@ -1550,6 +2000,24 @@
       "side": 1,
       "message": "change to dev_dbg.",
       "parentUuid": "9b4383a6_4a611988",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "441ecd6c_ada93c31",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4665,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36a437a9_590f3029",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1724,6 +2192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe78e2d2_0a80e517",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c597fa05_6c0ebce7",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "325f9bb5_0dabd6b6",
@@ -1826,6 +2312,24 @@
       "side": 1,
       "message": "done",
       "parentUuid": "e80e320a_f4864d07",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc7fc382_bb17c170",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-18T03:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59326837_c363b01a",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

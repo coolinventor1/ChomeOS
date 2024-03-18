@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e7db0b7_77b8243e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-03-18T22:29:30Z",
+      "side": 1,
+      "message": "Commit e795707703b (\"topology/sysfs: export cluster attributes only if an architectures has support\") may want to be included, if we support anything other than arm64, x86 or riscv.",
+      "revId": "aecce2b45c4a8840f1c1188655ee8609bb3c7225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

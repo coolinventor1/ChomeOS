@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a9e1aa8_8e694369",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-18T06:58:56Z",
+      "side": 1,
+      "message": "fix in next update.",
+      "parentUuid": "aad231da_609293a2",
+      "range": {
+        "startLine": 602,
+        "startChar": 16,
+        "endLine": 602,
+        "endChar": 39
+      },
+      "revId": "4fd4b61ad8f5a1e9fd09c492313a4dddb6c0f91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91d1713c_d388df05",
         "filename": "drivers/hid/hid-himax-83102j.c",
         "patchSetId": 10
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-18T05:06:40Z",
       "side": 1,
       "message": "`le32_to_cpu()`?\n\nI\u0027m going through all the .word and .dword and trying to ensure everything is properly converted.\n\nIf some of them are false positive warnings then feel free to ignore.",
+      "range": {
+        "startLine": 661,
+        "startChar": 7,
+        "endLine": 661,
+        "endChar": 17
+      },
+      "revId": "4fd4b61ad8f5a1e9fd09c492313a4dddb6c0f91b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8e84a9_0f6a6177",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-18T06:58:56Z",
+      "side": 1,
+      "message": "Yep, you\u0027re right. Fix in next update.",
+      "parentUuid": "91d1713c_d388df05",
       "range": {
         "startLine": 661,
         "startChar": 7,

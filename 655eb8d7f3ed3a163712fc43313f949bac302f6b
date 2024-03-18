@@ -259,6 +259,30 @@
       },
       "revId": "655eb8d7f3ed3a163712fc43313f949bac302f6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d63305a5_3cc9d0ed",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-psys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-18T09:44:09Z",
+      "side": 1,
+      "message": "sgtm. Thanks!",
+      "parentUuid": "b1cfcae6_a6919a5d",
+      "range": {
+        "startLine": 344,
+        "startChar": 17,
+        "endLine": 344,
+        "endChar": 30
+      },
+      "revId": "655eb8d7f3ed3a163712fc43313f949bac302f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

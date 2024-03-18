@@ -16,6 +16,23 @@
       "message": "Commit e795707703b (\"topology/sysfs: export cluster attributes only if an architectures has support\") may want to be included, if we support anything other than arm64, x86 or riscv.",
       "revId": "aecce2b45c4a8840f1c1188655ee8609bb3c7225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f35609_b9564364",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-03-18T22:31:57Z",
+      "side": 1,
+      "message": "We may also want to consider including commit cbc917a1b03 (\"perf stat: Support per-cluster aggregation\") if we want perf support for this new interface. Doesn\u0027t have to be part of this CL, but something to think about.",
+      "revId": "aecce2b45c4a8840f1c1188655ee8609bb3c7225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

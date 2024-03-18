@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f55106d_c29fbdd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 254
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-03-18T08:53:25Z",
+      "side": 1,
+      "message": "Update CL:5334668, CL:4263136. Remove CL:4339006",
+      "revId": "77891781146defba1c39867ee54b920801130e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

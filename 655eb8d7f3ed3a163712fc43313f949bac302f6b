@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22100ff7_818b0641",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-18T09:00:15Z",
+      "side": 1,
+      "message": "No idea.",
+      "parentUuid": "b99f6d8d_de946e6f",
+      "range": {
+        "startLine": 786,
+        "startChar": 1,
+        "endLine": 786,
+        "endChar": 34
+      },
+      "revId": "655eb8d7f3ed3a163712fc43313f949bac302f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b37ab0a_a33eabfa",
         "filename": "drivers/media/pci/intel/ipu-psys.c",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-18T08:11:20Z",
       "side": 1,
       "message": "What about using ERR_PTR?. In the old code there was some -ENOMEM.",
+      "range": {
+        "startLine": 881,
+        "startChar": 6,
+        "endLine": 881,
+        "endChar": 13
+      },
+      "revId": "655eb8d7f3ed3a163712fc43313f949bac302f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b7e0fc5_a8af4409",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-18T09:00:15Z",
+      "side": 1,
+      "message": "I had it initially, but we don\u0027t really use that ret value anywhere.\nAnd most of error paths have dev_err().",
+      "parentUuid": "9b37ab0a_a33eabfa",
       "range": {
         "startLine": 881,
         "startChar": 6,
@@ -83,6 +131,30 @@
       "writtenOn": "2024-03-18T08:11:20Z",
       "side": 1,
       "message": "Can this happen?\n\n`if (IS_ERR_OR_NULL(kbuf-\u003esgt))` you returning NULL",
+      "range": {
+        "startLine": 344,
+        "startChar": 17,
+        "endLine": 344,
+        "endChar": 30
+      },
+      "revId": "655eb8d7f3ed3a163712fc43313f949bac302f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df95bb8_cc1c07aa",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-psys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-18T09:00:15Z",
+      "side": 1,
+      "message": "What do you mean?",
+      "parentUuid": "8ca8aa02_4fd5adc5",
       "range": {
         "startLine": 344,
         "startChar": 17,

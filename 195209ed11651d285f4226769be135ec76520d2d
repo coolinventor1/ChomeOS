@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b784898_e1e77d31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 32
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55adee5a_061d9cd8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "195209ed11651d285f4226769be135ec76520d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0120b23_73a7b947",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9d3a93_1046ce42",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pwr_ipi_rx.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0120b23_73a7b947",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 31
+      },
+      "revId": "195209ed11651d285f4226769be135ec76520d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1f8c463_868dee84",
@@ -60,6 +108,24 @@
       "writtenOn": "2024-03-13T08:16:26Z",
       "side": 1,
       "message": "I think this message should be dropped. At probe time there is already an error about thermal zone not found. If the driver continues despite not having a TZ, then this message gets print every time the firmware sends a request. I assume it does so periodically.",
+      "revId": "195209ed11651d285f4226769be135ec76520d2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3facc37_5f13054f",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pwr_ipi_rx.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:46:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1f8c463_868dee84",
       "revId": "195209ed11651d285f4226769be135ec76520d2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec2c7a2_310a3a68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2024-03-18T16:47:41Z",
+      "side": 1,
+      "message": "Hi QF, I think we need to re-add the clause from the 5.15 patch, so that the bot can recognize the source of the FROMLIST patch:\n\n(am from https://patchwork.kernel.org/project/netdevbpf/patch/ME3P282MB270385E81F0FF71C2BA64895BBF1A@ME3P282MB2703.AUSP282.PROD.OUTLOOK.COM/)\nPick the modifications about remove function from the patch in the link above for kernel 5.15.\n\n^ This is copied from crrev/c/4769994",
+      "revId": "335eef3f85efb075f59ce6d42ef81e1c0f27b574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

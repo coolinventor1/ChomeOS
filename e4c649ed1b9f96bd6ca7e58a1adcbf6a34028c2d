@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a58ca109_c2361892",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1425417
+      },
+      "writtenOn": "2024-03-18T17:17:43Z",
+      "side": 1,
+      "message": "Looks like a PPM reset is allowed when busy is set. We may have to account for this in the PPM. This is what I found in the spec\n\nUpon receiving the Busy bit indicator, the \nOPM may do one of the following:\n• Reset the timer and continue waiting for the command completion. OPM shall reset \nthe timer when it sends ACK_CCI + Tppm_ack. On the other hand, the PPM/LPM \nresets the timer when it receives the last bit of ACK_CCI from OPM\n• Cancel the command\n• Reset PPM/LPM",
+      "parentUuid": "0004657b_686ff237",
+      "revId": "e4c649ed1b9f96bd6ca7e58a1adcbf6a34028c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75b85ed8_68035a4d",
         "filename": "drivers/usb/typec/ucsi/ucsi.c",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2024-03-16T00:02:41Z",
       "side": 1,
       "message": "I think the bigger problem is this msleep(20). Effectively, you\u0027re providing 20ms to do a PPM reset and if it doesn\u0027t complete in that time, you\u0027re sending ANOTHER ppm reset. Not sending a reset if the PPM is busy isn\u0027t the correct thing to do here and I think the original code is also suspect. \n\nThe correct thing to do might be to set the `msleep` duration in the driver instead. You could also increase the msleep duration for each iteration of this loop (maybe it just needs longer to complete?).",
+      "revId": "e4c649ed1b9f96bd6ca7e58a1adcbf6a34028c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7323098c_c38501c1",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1425417
+      },
+      "writtenOn": "2024-03-18T17:17:43Z",
+      "side": 1,
+      "message": "The issue with our PPM implementation is that we return a transport error if a PPM reset is issued while we are busy processing the previous reset. \n\nAck to the sleep duration being dependent on the PPM implementation and belonging to the transport driver. However, it looks like 20ms is good for all drivers. Please note that there is no sleep between the async write and CCI read, and that\u0027s not enough time for our EC + LPM implementation. I think we can do a few things here:\n\n1) Add an msleep(20) after the async_write in line 1268 for consistency. The msleep(20) had a comment saying \"/* Letting the PPM settle down. */\" so adding msleep(20) for the first reset might make sense.\n\n2) Make our PPM respect a reset even if it were busy. Some of this code will likely be shared with the UCSI_CANCEL implementation.",
+      "parentUuid": "530ef30b_c387c152",
       "revId": "e4c649ed1b9f96bd6ca7e58a1adcbf6a34028c2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

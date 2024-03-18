@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2782c2_177e0418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-18T03:24:29Z",
+      "side": 1,
+      "message": "This series has been reviewed on the mailing list.\nI think we can merge and track it as FROMLIST.",
+      "revId": "d44858f3f6a91c5f8ca9eabf1b46819991e300c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

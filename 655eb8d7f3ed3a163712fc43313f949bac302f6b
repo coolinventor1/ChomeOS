@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99f6d8d_de946e6f",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-18T08:11:20Z",
+      "side": 1,
+      "message": "nit: (please don\u0027t kill me...) Any reason why you moved this?",
+      "range": {
+        "startLine": 786,
+        "startChar": 1,
+        "endLine": 786,
+        "endChar": 34
+      },
+      "revId": "655eb8d7f3ed3a163712fc43313f949bac302f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b37ab0a_a33eabfa",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-18T08:11:20Z",
+      "side": 1,
+      "message": "What about using ERR_PTR?. In the old code there was some -ENOMEM.",
+      "range": {
+        "startLine": 881,
+        "startChar": 6,
+        "endLine": 881,
+        "endChar": 13
+      },
+      "revId": "655eb8d7f3ed3a163712fc43313f949bac302f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97147b7d_d614cee6",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-psys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-18T08:11:20Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 253,
+        "startChar": 16,
+        "endLine": 253,
+        "endChar": 28
+      },
+      "revId": "655eb8d7f3ed3a163712fc43313f949bac302f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca8aa02_4fd5adc5",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-psys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-18T08:11:20Z",
+      "side": 1,
+      "message": "Can this happen?\n\n`if (IS_ERR_OR_NULL(kbuf-\u003esgt))` you returning NULL",
+      "range": {
+        "startLine": 344,
+        "startChar": 17,
+        "endLine": 344,
+        "endChar": 30
+      },
+      "revId": "655eb8d7f3ed3a163712fc43313f949bac302f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

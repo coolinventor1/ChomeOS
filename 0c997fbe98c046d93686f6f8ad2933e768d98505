@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f22bf7e6_2ac5206f",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91ec2dbc_74452a44",
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc47d3b7_7c85bfe6",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-14T06:42:03Z",
       "side": 1,
       "message": "Unused. Drop.",
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25e4ce0f_5ce4700e",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc47d3b7_7c85bfe6",
       "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1af8ce_38da82de",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c86f396_9ad08d05",
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b93d7be8_05575910",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-03-14T06:42:03Z",
       "side": 1,
       "message": "You can drop the `_data` suffix to make it shorter.",
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43456f90_55ee606d",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b93d7be8_05575910",
       "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f954e21b_092d545b",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6b71566_d7ae0663",
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "352cac70_785d3e03",
@@ -99,6 +189,30 @@
       "writtenOn": "2024-03-14T06:42:03Z",
       "side": 1,
       "message": "Please add comments describing what the locks protect.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 26
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8498af1e_30e2adb6",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "352cac70_785d3e03",
       "range": {
         "startLine": 108,
         "startChar": 0,
@@ -132,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce9ea240_40bf5604",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30dcf03d_cfae5bc1",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 1
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75dffb9b_48c2e7fd",
@@ -145,6 +283,30 @@
       "writtenOn": "2024-03-14T06:42:03Z",
       "side": 1,
       "message": "Decouple this from `mtk_apu`: Return the buffer DMA address and let the caller handle assigning it into eLOGGER_INIT_INFO.\n\n```suggestion\ndma_addr_t mtk_apu_hw_logger_config_init(struct mtk_apu_hw_logger_data *data)\n{\n\tunsigned long flags;\n\n\tspin_lock_irqsave(\u0026hw_logger_data-\u003espinlock, flags);\n\thw_logger_data-\u003eg_log.norm_mode.w_ptr \u003d 0;\n\thw_logger_data-\u003eg_log.norm_mode.r_ptr \u003d U32_MAX;\n\thw_logger_data-\u003eg_log.norm_mode.ov_flg \u003d 0;\n\thw_logger_data-\u003eg_log.lock_mode.w_ptr \u003d 0;\n\thw_logger_data-\u003eg_log.lock_mode.r_ptr \u003d U32_MAX;\n\thw_logger_data-\u003eg_log.lock_mode.ov_flg \u003d 0;\n\thw_logger_data-\u003eg_log.mobile_lock_mode.w_ptr \u003d 0;\n\thw_logger_data-\u003eg_log.mobile_lock_mode.r_ptr \u003d U32_MAX;\n\thw_logger_data-\u003eg_log.mobile_lock_mode.ov_flg \u003d 0;\n\thw_logger_data-\u003ebuf_track.__loc_log_sz \u003d 0;\n\tatomic_set(\u0026hw_logger_data-\u003eapu_toplog_deep_idle, 0);\n\tspin_unlock_irqrestore(\u0026hw_logger_data-\u003espinlock, flags);\n\n\treturn hw_logger_data-\u003ehw_log_buf.hw_log_buf_dma_addr;\n}\nEXPORT_SYMBOL_NS(mtk_apu_hw_logger_config_init, MTK_APU_HW_LOGGER);\n```",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 67
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d1c0c90_0fd0137a",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75dffb9b_48c2e7fd",
       "range": {
         "startLine": 236,
         "startChar": 0,
@@ -178,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cacc571d_a4ef9e24",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3f71e6f_a0cf7477",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 64
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b176e22_1a015d15",
@@ -191,6 +377,30 @@
       "writtenOn": "2024-03-14T06:42:03Z",
       "side": 1,
       "message": "Drop the ifdef, and use KERN_CONT in print_hex_dump so that the hex dump is (hopefully) part of the same message.\n\n```suggestion\n\t\tdev_dbg(hw_logger_data-\u003edev, \"(%x)(%03x):(%d) %s\",\n\t\t\tr_ofs, r_size, (int)strlen(hw_logger_data-\u003ehw_log_buf.hw_log_buf + r_ofs),\n\t\t\thw_logger_data-\u003ehw_log_buf.hw_log_buf + r_ofs);\n\t\tprint_hex_dump(KERN_CONT, \" \", DUMP_PREFIX_OFFSET, 16, 1,\n\t\t\t       hw_logger_data-\u003ehw_log_buf.hw_log_buf + r_ofs,\n\t\t\t       HWLOG_LINE_MAX_LENS, false);\n\n```",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 6
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcaa8a1f_239cdd61",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Sadly the KERN_CONT level still print on the screen. I\u0027ve move this dbg log printing to dbg patch, thanks!",
+      "parentUuid": "2b176e22_1a015d15",
       "range": {
         "startLine": 363,
         "startChar": 0,
@@ -224,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99416cd6_42f132f1",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6ab36b9_9b352e78",
+      "range": {
+        "startLine": 512,
+        "startChar": 0,
+        "endLine": 514,
+        "endChar": 11
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9ca1dca_45d14368",
@@ -237,6 +471,30 @@
       "writtenOn": "2024-03-14T06:42:03Z",
       "side": 1,
       "message": "Please make the function take `struct mtk_apu_hw_logger_data *` directly.",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 528,
+        "endChar": 80
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3631a8c4_67f52b63",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9ca1dca_45d14368",
       "range": {
         "startLine": 526,
         "startChar": 0,
@@ -270,6 +528,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f12529_7995c6a9",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cf140fd_10b9c642",
+      "range": {
+        "startLine": 531,
+        "startChar": 0,
+        "endLine": 533,
+        "endChar": 11
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4dfe99c_afed7807",
@@ -283,6 +565,30 @@
       "writtenOn": "2024-03-14T06:42:03Z",
       "side": 1,
       "message": "Please make the function take `struct mtk_apu_hw_logger_data *` directly.",
+      "range": {
+        "startLine": 544,
+        "startChar": 0,
+        "endLine": 546,
+        "endChar": 80
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31aceb31_9d834e87",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4dfe99c_afed7807",
       "range": {
         "startLine": 544,
         "startChar": 0,
@@ -316,6 +622,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a9ca77_13829b39",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60e74cd3_3ff2fe33",
+      "range": {
+        "startLine": 549,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 0
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6fe3a8d_74465a07",
@@ -329,6 +659,30 @@
       "writtenOn": "2024-03-14T06:42:03Z",
       "side": 1,
       "message": "Please make the function take `struct mtk_apu_hw_logger_data *` directly.",
+      "range": {
+        "startLine": 560,
+        "startChar": 0,
+        "endLine": 563,
+        "endChar": 0
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7443e6ef_038a02bd",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6fe3a8d_74465a07",
       "range": {
         "startLine": 560,
         "startChar": 0,
@@ -362,6 +716,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c5138a3_13b57073",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c865d71_a8d8505b",
+      "range": {
+        "startLine": 565,
+        "startChar": 0,
+        "endLine": 568,
+        "endChar": 0
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27863519_bae4a9fe",
@@ -375,6 +753,30 @@
       "writtenOn": "2024-03-14T06:42:03Z",
       "side": 1,
       "message": "Do not derive hw_logger from mtk_apu struct. Also save the mtk_apu pointer here, because you can\u0027t send IPI without it.\n\n```suggestion\nvoid mtk_apu_hw_logger_set_ipi_send(struct mtk_apu_hw_logger_data *logger, struct mtk_apu *apu,\n\t\t\t\t    int (*func)(struct mtk_apu*, u32, void*, u32, u32));\n{\n\tlogger-\u003eapu \u003d apu;\n\tlogger-\u003eapu_ipi_send_ptr \u003d func;\n}\nEXPORT_SYMBOL_NS(mtk_apu_hw_register_apu_ipi_send, MTK_APU_HW_LOGGER);\n```",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 70
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3330980f_6227a2df",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27863519_bae4a9fe",
       "range": {
         "startLine": 578,
         "startChar": 0,
@@ -402,6 +804,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a05dfc_330dd6b9",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b758230_6bae63b5",
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aebb4428_34a2dc1f",
@@ -415,6 +835,24 @@
       "writtenOn": "2024-03-14T06:42:03Z",
       "side": 1,
       "message": "```suggestion\nstatic const struct seq_operations mtk_apu_hw_logger_log_sops \u003d {\n```",
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a9bb8ec_1887c54b",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aebb4428_34a2dc1f",
       "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -442,6 +880,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "297b0f29_69c17621",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3703e47_cf542ad3",
+      "range": {
+        "startLine": 935,
+        "startChar": 0,
+        "endLine": 953,
+        "endChar": 2
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7283663_6c880697",
@@ -459,6 +921,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d965169_2db22321",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7283663_6c880697",
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bdb3c20_5d1c4da3",
@@ -472,6 +952,30 @@
       "writtenOn": "2024-03-14T06:42:03Z",
       "side": 1,
       "message": "With changes on lines 910 and 935:\n```suggestion\n\tlog_seqlog \u003d debugfs_create_file(\"seq_log\", 0440, hw_logger_data-\u003elog_root,\n\t\t\t\t\t  hw_logger_data, \u0026mtk_apu_hw_logger_log_fops);\n```",
+      "range": {
+        "startLine": 1031,
+        "startChar": 0,
+        "endLine": 1032,
+        "endChar": 45
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6191c2ff_0bc02810",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bdb3c20_5d1c4da3",
       "range": {
         "startLine": 1031,
         "startChar": 0,
@@ -505,6 +1009,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebfc897f_f048437a",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6379a14d_98b59191",
+      "range": {
+        "startLine": 1124,
+        "startChar": 0,
+        "endLine": 1124,
+        "endChar": 33
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a69747ce_2c1379c0",
@@ -518,6 +1046,30 @@
       "writtenOn": "2024-03-14T06:42:03Z",
       "side": 1,
       "message": "This does not unmap DMA.\n\nPlease add a `hw_logger_buf_free()` function to undo `hw_logger_buf_alloc()` and call it from here.",
+      "range": {
+        "startLine": 1127,
+        "startChar": 0,
+        "endLine": 1130,
+        "endChar": 38
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "552c8a9f_8b592587",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a69747ce_2c1379c0",
       "range": {
         "startLine": 1127,
         "startChar": 0,
@@ -551,6 +1103,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4539244_5aad3446",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dd8efa5_a7d37609",
+      "range": {
+        "startLine": 1132,
+        "startChar": 0,
+        "endLine": 1137,
+        "endChar": 0
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc844f5d_806d6e8b",
@@ -568,6 +1144,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2be4964_8428c8c6",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc844f5d_806d6e8b",
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89b3f5d7_68a0080e",
@@ -581,6 +1175,30 @@
       "writtenOn": "2024-03-14T06:42:03Z",
       "side": 1,
       "message": "Can you move this to a `hw_logger_buf_free()` function and call it from there?",
+      "range": {
+        "startLine": 1153,
+        "startChar": 0,
+        "endLine": 1159,
+        "endChar": 38
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b6b096_623967f3",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89b3f5d7_68a0080e",
       "range": {
         "startLine": 1153,
         "startChar": 0,
@@ -614,6 +1232,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfbc0242_7276a7e6",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 1164,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2979947_b33e48a4",
+      "range": {
+        "startLine": 1161,
+        "startChar": 0,
+        "endLine": 1164,
+        "endChar": 33
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6c3ff26_f608e51c",
@@ -631,6 +1273,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df440c35_680bd84d",
+        "filename": "include/linux/soc/mediatek/mtk_apu_hw_logger.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6c3ff26_f608e51c",
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a8f16c2_a9f4ce88",
@@ -644,6 +1304,24 @@
       "writtenOn": "2024-03-14T06:42:03Z",
       "side": 1,
       "message": "This is not used here. Please move it to `mtk_apu_hw_logger.c`.",
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc7d404c_a1071ecb",
+        "filename": "include/linux/soc/mediatek/mtk_apu_hw_logger.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a8f16c2_a9f4ce88",
       "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -671,6 +1349,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0afbb95_cd2d0557",
+        "filename": "include/linux/soc/mediatek/mtk_apu_hw_logger.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a165e55f_6b3c833b",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 59
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "465d4748_06489459",
@@ -684,6 +1386,30 @@
       "writtenOn": "2024-03-14T06:42:03Z",
       "side": 1,
       "message": "Do not derive hw_logger from mtk_apu struct.\n\n```suggestion\nvoid mtk_apu_hw_logger_set_ipi_send(struct mtk_apu_hw_logger_data *logger, struct mtk_apu *apu,\n\t\t\t\t    int (*func)(struct mtk_apu*, u32, void*, u32, u32));\n```",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 53
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a55d99_424b2852",
+        "filename": "include/linux/soc/mediatek/mtk_apu_hw_logger.h",
+        "patchSetId": 49
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-18T02:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "465d4748_06489459",
       "range": {
         "startLine": 18,
         "startChar": 0,

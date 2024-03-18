@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f085cef7_0f679315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 253
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-03-18T07:45:30Z",
+      "side": 1,
+      "message": "rebase ToT onto 36904d9fb0 FROMGIT: drm/mediatek: Filter modes according to hardware capability",
+      "revId": "630d5ef479aba0ea9ad978877c4cfc43dc825e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

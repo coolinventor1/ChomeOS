@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa88467_cfe018ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-03-18T03:39:04Z",
+      "side": 1,
+      "message": "ok I will do this",
+      "parentUuid": "78fa46c3_79f9000f",
+      "revId": "bb949d20df526fe0a3f219041da5fa8b4cc5e7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa9f230a_c3a4518e",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-15T09:05:56Z",
       "side": 1,
       "message": "do we need to identify the module every time we stream?\n\nWe could add a `identified` variable into `struct gc05a2`.\n\nSomething like\n\nif (!gc05a2-\u003eidentified) {\n  ret \u003d gc05a2_identify_module(gc05a2);\n  if (ret) {\n\t\tdev_err(gc05a2-\u003edev, \"failed to find sensor: %d\\n\", ret);\n\t\tgoto err_rpm_put;\n\t}\n  gc05a2-\u003eidentified \u003d true;\n}",
+      "range": {
+        "startLine": 1007,
+        "startChar": 2,
+        "endLine": 1007,
+        "endChar": 36
+      },
+      "revId": "bb949d20df526fe0a3f219041da5fa8b4cc5e7e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "764d2420_01256bc9",
+        "filename": "drivers/media/i2c/gc05a2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-03-18T03:39:04Z",
+      "side": 1,
+      "message": "ok，thanks",
+      "parentUuid": "aa9f230a_c3a4518e",
       "range": {
         "startLine": 1007,
         "startChar": 2,

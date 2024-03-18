@@ -187,6 +187,30 @@
       },
       "revId": "655eb8d7f3ed3a163712fc43313f949bac302f6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b3e383_39963c15",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-psys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-18T09:11:02Z",
+      "side": 1,
+      "message": "It can. For some reason the original code explicitly set is to NULL\n\n```\n        kbuf-\u003esgt \u003d dma_buf_map_attachment(kbuf-\u003edb_attach, DMA_BIDIRECTIONAL);\n        if (IS_ERR_OR_NULL(kbuf-\u003esgt)) {\n                kbuf-\u003esgt \u003d NULL;\n                dev_dbg(\u0026psys-\u003eadev-\u003edev, \"dma buf map attachment failed\\n\");\n                goto kbuf_map_fail;\n        }\n```\n\nand I don\u0027t want to change it. Not in this patch set at least.",
+      "parentUuid": "5c1365a5_d09c41e9",
+      "range": {
+        "startLine": 344,
+        "startChar": 17,
+        "endLine": 344,
+        "endChar": 30
+      },
+      "revId": "655eb8d7f3ed3a163712fc43313f949bac302f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

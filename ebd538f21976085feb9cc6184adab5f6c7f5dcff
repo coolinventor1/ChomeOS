@@ -16,6 +16,24 @@
       "message": "I just happened to stumble over this in 6.1. Guess we should revert it in 6.6 as well.",
       "revId": "ebd538f21976085feb9cc6184adab5f6c7f5dcff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21294ee4_40b4a9b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2024-03-19T16:51:30Z",
+      "side": 1,
+      "message": "actually there is already a CL for 6.6, it just hasn\u0027t landed yet: https://crrev.com/c/5379003/",
+      "parentUuid": "5d64368e_d4231e37",
+      "revId": "ebd538f21976085feb9cc6184adab5f6c7f5dcff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

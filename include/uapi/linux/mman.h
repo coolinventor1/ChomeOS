@@ -54,5 +54,9 @@ struct cachestat {
 	__u64 nr_evicted;
 	__u64 nr_recently_evicted;
 };
+/*
+ * Flags for pkey_alloc
+ */
+#define PKEY_SIGALTSTACK (1 << 0)
 
 #endif /* _UAPI_LINUX_MMAN_H */

@@ -113,31 +113,19 @@ mt7921_regd_channel_update(struct wiphy *wiphy, struct mt792x_dev *dev)
 	}
 }
 
-void mt7921_regd_update(struct mt792x_dev *dev)
-{
-	struct mt76_dev *mdev = &dev->mt76;
-	struct ieee80211_hw *hw = mdev->hw;
-	struct wiphy *wiphy = hw->wiphy;
-
-	mt7921_mcu_set_clc(dev, mdev->alpha2, dev->country_ie_env);
-	mt7921_regd_channel_update(wiphy, dev);
-	mt76_connac_mcu_set_channel_domain(hw->priv);
-	mt7921_set_tx_sar_pwr(hw, NULL);
-}
-EXPORT_SYMBOL_GPL(mt7921_regd_update);
-
 static void
 mt7921_regd_notifier(struct wiphy *wiphy,
 		     struct regulatory_request *request)
 {
 	struct ieee80211_hw *hw = wiphy_to_ieee80211_hw(wiphy);
 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
-	struct mt76_connac_pm *pm = &dev->pm;
 
 	memcpy(dev->mt76.alpha2, request->alpha2, sizeof(dev->mt76.alpha2));
 	dev->mt76.region = request->dfs_region;
 	dev->country_ie_env = request->country_ie_env;
 
+<<<<<<< PATCH SET (adb68e Revert "BACKPORT: wifi: mt76: mt7921: fix CLC command timeou)
+=======
 	if (request->initiator == NL80211_REGDOM_SET_BY_USER) {
 		if (dev->mt76.alpha2[0] == '0' && dev->mt76.alpha2[1] == '0')
 			wiphy->regulatory_flags &= ~REGULATORY_COUNTRY_IE_IGNORE;
@@ -150,12 +138,19 @@ mt7921_regd_notifier(struct wiphy *wiphy,
 
 	dev->regd_in_progress = true;
 
+>>>>>>> BASE      (489f66 CHROMIUM: drm/amdgpu: add back AMDGPU_DEFAULT_GTT_SIZE_MB)
 	mt792x_mutex_acquire(dev);
-	mt7921_regd_update(dev);
+	mt7921_mcu_set_clc(dev, request->alpha2, request->country_ie_env);
+	mt76_connac_mcu_set_channel_domain(hw->priv);
+	mt7921_set_tx_sar_pwr(hw, NULL);
 	mt792x_mutex_release(dev);
 
+<<<<<<< PATCH SET (adb68e Revert "BACKPORT: wifi: mt76: mt7921: fix CLC command timeou)
+	mt7921_regd_channel_update(wiphy, dev);
+=======
 	dev->regd_in_progress = false;
 	wake_up(&dev->wait);
+>>>>>>> BASE      (489f66 CHROMIUM: drm/amdgpu: add back AMDGPU_DEFAULT_GTT_SIZE_MB)
 }
 
 int mt7921_mac_init(struct mt792x_dev *dev)

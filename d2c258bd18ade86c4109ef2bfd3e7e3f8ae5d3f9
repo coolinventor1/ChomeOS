@@ -34,6 +34,24 @@
       "parentUuid": "4222a5c7_db4ef605",
       "revId": "d2c258bd18ade86c4109ef2bfd3e7e3f8ae5d3f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4ea88c_804828e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-03-19T17:47:09Z",
+      "side": 1,
+      "message": "Yes, I think instantiating with i2c_new_client_dveice() will work on box x86 and arm.\n\nRegarding \"all HID devices\" being supported: this is not really correct, because the OF (and ACPI) node for I2C-HID devices contains address of the descriptor register, which varies between different vendors.",
+      "parentUuid": "eb2079c8_b1bb0533",
+      "revId": "d2c258bd18ade86c4109ef2bfd3e7e3f8ae5d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

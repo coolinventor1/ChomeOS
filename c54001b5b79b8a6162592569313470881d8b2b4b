@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a0630e_c4405aab",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-03-19T17:47:09Z",
+      "side": 1,
+      "message": "Just FYI:\n\ndtor@dtor-ws:~/kernel/work $ git grep -i touchpad | wc -l\n1078\n\nmoreover:\n\ndtor@dtor-ws:~/kernel/work $ git grep -i touchpad -- Documentation/devicetree/bindings/ | wc -l\n14",
+      "parentUuid": "e6729675_2d4526e6",
+      "revId": "c54001b5b79b8a6162592569313470881d8b2b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa9eddf6_23360bdc",

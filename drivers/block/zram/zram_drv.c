@@ -1453,9 +1453,11 @@ static int __zram_bvec_read(struct zram *zram, struct page *page, u32 index,
 		/* Slot should be locked through out the function call */
 		ret = zram_read_from_zspool(zram, page, index);
 		zram_slot_unlock(zram, index);
+		trace_printk("page_fault swap-in from zram");
 	} else {
 		/* Slot should be unlocked before the function call */
 		zram_slot_unlock(zram, index);
+		trace_printk("page_fault swap-in from disk");
 
 		/* A null bio means rw_page was used, we must fallback to bio */
 		if (!bio)

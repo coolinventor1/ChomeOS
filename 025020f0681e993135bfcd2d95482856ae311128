@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511755df_9f5716e4",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_pwr_ipi_rx.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-19T03:07:38Z",
+      "side": 1,
+      "message": "This should be on the same line.\n```suggestion\n\t\t} else {\n```\n\nThis is the last change needed for this CL.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 8
+      },
+      "revId": "025020f0681e993135bfcd2d95482856ae311128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

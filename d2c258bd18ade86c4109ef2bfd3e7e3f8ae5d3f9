@@ -16,6 +16,24 @@
       "message": "This is very clever, but I worry that it will only work on ARM devices and not on x86. I would rather we had something that worked on all platforms. Also, if there is a possibility of a 3rd party accessory with the same connector, we would not have DT for it.",
       "revId": "d2c258bd18ade86c4109ef2bfd3e7e3f8ae5d3f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2079c8_b1bb0533",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141739
+      },
+      "writtenOn": "2024-03-19T08:04:25Z",
+      "side": 1,
+      "message": "Sorry for the late reply.\n\n\u003e I would rather we had something that worked on all platforms.\n\nHow about the `cbas_ec_hotplug_tp` in patchset 3?\n\n\u003e Also, if there is a possibility of a 3rd party accessory with the same connector, we would not have DT for it\n\nThe DT node only specifies the i2c bus and IRQ. Although the node is named \"touchpad\", theoretically all HID device is supported, if the client (EC in this case) sends different report descriptor.",
+      "parentUuid": "4222a5c7_db4ef605",
+      "revId": "d2c258bd18ade86c4109ef2bfd3e7e3f8ae5d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

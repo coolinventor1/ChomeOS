@@ -411,6 +411,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0324e3c8_5bb8df8e",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-19T07:53:56Z",
+      "side": 1,
+      "message": "Ah, that\u0027s right. Because `dev_dbg` compiles to nothing if `DEBUG` is not defined. So the next log has nothing to continue from.",
+      "parentUuid": "fcaa8a1f_239cdd61",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 6
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6ab36b9_9b352e78",
@@ -818,6 +842,29 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "9b758230_6bae63b5",
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7a4cc1e_b95401a7",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-19T07:53:56Z",
+      "side": 1,
+      "message": "Saves a pointer :p\n```suggestion\n\t\t\tseq_putc(s, \u0027\\n\u0027);\n```\n\nJust a note, not really needed.",
+      "range": {
+        "startLine": 875,
+        "startChar": 0,
+        "endLine": 875,
+        "endChar": 21
+      },
       "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

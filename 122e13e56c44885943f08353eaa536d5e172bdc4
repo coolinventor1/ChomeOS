@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae8c147a_f5f4ae18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468912
+      },
+      "writtenOn": "2024-03-20T10:21:33Z",
+      "side": 1,
+      "message": "This patch is fixing the PAVP / HDCP protected content playback over 5k External Display Panel. for detail, refer bug ID- 330461236\nIt\u0027s verified working fine. Thanks!",
+      "revId": "122e13e56c44885943f08353eaa536d5e172bdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

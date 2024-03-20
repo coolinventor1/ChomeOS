@@ -16,6 +16,8 @@
 #define CMDQ_STOP_FUNC         (0)
 #define CMDQ_EXT         (0)
 //#define CMDQ_EXT_TS
+#define CMDQ_TIMEOUT_NOT_SUPPORT (1)
+
 
 #define DVFS_QOS_READY         (0)
 
@@ -72,6 +74,9 @@ struct mtk_imgsys_cb_param {
 	bool isBlkLast;
 	bool isFrmLast;
 	bool isTaskLast;
+#if CMDQ_TIMEOUT_NOT_SUPPORT
+	struct completion *cmdq_cb_complete;
+#endif
 };
 
 enum mtk_imgsys_cmd {

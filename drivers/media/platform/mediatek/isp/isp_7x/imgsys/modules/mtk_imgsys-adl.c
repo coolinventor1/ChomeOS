@@ -14,6 +14,7 @@
 #include <linux/arm-smccc.h>
 
 #include "mtk_imgsys-adl.h"
+#include "../mtk_imgsys-debug.h"
 #include "../mtk_imgsys-engine.h"
 
 static bool have_adl;

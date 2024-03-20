@@ -16,6 +16,24 @@
       "message": "Can we add this to 6.6 as well?  Adding mrisaacb@ for visibility.",
       "revId": "377232feec91dc6711c542d2c127d432c33dbcc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d878f9_29857fc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-03-20T18:16:50Z",
+      "side": 1,
+      "message": "The feature is not merged in 6.6 kernel. I shall work on it and get it merged soon. Thanks",
+      "parentUuid": "6725e73c_4f0190d9",
+      "revId": "377232feec91dc6711c542d2c127d432c33dbcc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

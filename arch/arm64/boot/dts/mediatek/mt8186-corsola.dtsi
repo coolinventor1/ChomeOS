@@ -996,6 +996,8 @@
 				 <PINMUX_GPIO100__FUNC_GPIO100>,
 				 <PINMUX_GPIO102__FUNC_GPIO102>,
 				 <PINMUX_GPIO99__FUNC_GPIO99>;
+				 <PINMUX_GPIO132__FUNC_SDA2>;
+				 <PINMUX_GPIO131__FUNC_SCL2>;
 			drive-strength = <MTK_DRIVE_6mA>;
 			output-low;
 		};

@@ -52,6 +52,24 @@
       "parentUuid": "09a6308e_72c8634d",
       "revId": "60c66c1eb0e420b65ce7920b470f0b8184b7d4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58285dfa_190552aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-20T09:38:08Z",
+      "side": 1,
+      "message": "No I don\u0027t think so, it\u0027s not a hard blocker.",
+      "parentUuid": "3865b185_f989a12d",
+      "revId": "60c66c1eb0e420b65ce7920b470f0b8184b7d4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

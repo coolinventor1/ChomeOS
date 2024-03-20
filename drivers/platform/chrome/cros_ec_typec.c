@@ -602,7 +602,9 @@ static int cros_typec_enable_dp(struct cros_typec_data *typec,
 	if (cable_dp_vdo & DP_CAP_DPAM_VERSION) {
 		dp_data.conf |= cable_dp_vdo;
 	} else if (cable_tbt_vdo) {
-		dp_data.conf |=  TBT_CABLE_SPEED(cable_tbt_vdo) << DP_CONF_SIGNALLING_SHIFT;
+		u8 dp_speeds = DP_CONF_SIGNALLING_FROM_PD(TBT_CABLE_SPEED(cable_tbt_vdo));
+
+		dp_data.conf |= dp_speeds << DP_CONF_SIGNALLING_SHIFT;
 
 		/* Cable Type */
 		if (cable_tbt_vdo & TBT_CABLE_OPTICAL)
@@ -612,8 +614,10 @@ static int cros_typec_enable_dp(struct cros_typec_data *typec,
 		else if (cable_tbt_vdo & TBT_CABLE_ACTIVE_PASSIVE)
 			dp_data.conf |= DP_CONF_CABLE_TYPE_RE_DRIVER << DP_CONF_CABLE_TYPE_SHIFT;
 	} else if (PD_IDH_PTYPE(port->c_identity.id_header) == IDH_PTYPE_PCABLE) {
-		dp_data.conf |= VDO_TYPEC_CABLE_SPEED(port->c_identity.vdo[0]) <<
-				DP_CONF_SIGNALLING_SHIFT;
+		u8 cable_speed = VDO_TYPEC_CABLE_SPEED(port->c_identity.vdo[0]);
+		u8 dp_speeds = DP_CONF_SIGNALLING_FROM_PD(cable_speed);
+
+		dp_data.conf |=  dp_speeds << DP_CONF_SIGNALLING_SHIFT;
 	}
 
 	ret = cros_typec_retimer_set(port->retimer, port->state);

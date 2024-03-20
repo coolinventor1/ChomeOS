@@ -34,6 +34,24 @@
       "parentUuid": "6725e73c_4f0190d9",
       "revId": "377232feec91dc6711c542d2c127d432c33dbcc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3791e0_8e44efc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2024-03-20T20:35:46Z",
+      "side": 1,
+      "message": "Is there an ETA on that? We are planning to migrate 6.6 relatively soon.",
+      "parentUuid": "92d878f9_29857fc7",
+      "revId": "377232feec91dc6711c542d2c127d432c33dbcc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

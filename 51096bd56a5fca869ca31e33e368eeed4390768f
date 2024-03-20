@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7404211_fe37352d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 259
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564063
+      },
+      "writtenOn": "2024-03-20T07:56:08Z",
+      "side": 1,
+      "message": "add 5382063 (for fix camera reserved region node name), and 5379866",
+      "revId": "51096bd56a5fca869ca31e33e368eeed4390768f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

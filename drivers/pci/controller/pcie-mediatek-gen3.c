@@ -28,6 +28,11 @@
 
 #include "../pci.h"
 
+#define PEXTP_CFG_BASE			0x169e0000
+#define PEXTP_CFG_MAP_SIZE		0x100
+#define PEXTP_REQ_CTRL_0		0x7c
+#define PEXTP_PCIE26M_BYPASS		BIT(4)
+
 #define PCIE_SETTING_REG		0x80
 #define PCIE_PCI_IDS_1			0x9c
 #define PCI_CLASS(class)		(class << 8)
@@ -72,6 +77,9 @@
 #define PCIE_MSI_SET_ENABLE_REG		0x190
 #define PCIE_MSI_SET_ENABLE		GENMASK(PCIE_MSI_SET_NUM - 1, 0)
 
+#define PCIE_AXI_IF_CTRL_REG		0x1a8
+#define PCIE_AXI0_SLV_RESP_MASK		BIT(12)
+
 #define PCIE_MSI_SET_BASE_REG		0xc00
 #define PCIE_MSI_SET_OFFSET		0x10
 #define PCIE_MSI_SET_STATUS_OFFSET	0x04
@@ -109,6 +117,12 @@ static const char *const dsc_power_supplies[] = {
 	"pcie1v8",
 	"pcie3v3",
 	"pcie12v",
+};
+
+struct mtk_gen3_pcie;
+
+struct mtk_pcie_data {
+	int (*pre_init)(struct mtk_gen3_pcie *pcie);
 };
 
 /**
@@ -160,6 +174,7 @@ struct mtk_gen3_pcie {
 	int num_supplies;
 	struct gpio_desc *dsc_reset;
 	u32 dsc_reset_delay_ms;
+	struct mtk_pcie_data *data;
 
 	int irq;
 	u32 saved_irq_state;
@@ -358,6 +373,9 @@ static int mtk_pcie_startup_port(struct mtk_gen3_pcie *pcie)
 	unsigned int table_index = 0;
 	int err;
 	u32 val;
+
+	if (pcie->data && pcie->data->pre_init)
+		pcie->data->pre_init(pcie);
 
 	/* Set as RC mode */
 	val = readl_relaxed(pcie->base + PCIE_SETTING_REG);
@@ -1037,6 +1055,7 @@ static int mtk_pcie_probe(struct platform_device *pdev)
 	pcie = pci_host_bridge_priv(host);
 
 	pcie->dev = dev;
+	pcie->data = (struct mtk_pcie_data *)of_device_get_match_data(dev);
 	platform_set_drvdata(pdev, pcie);
 
 	err = mtk_pcie_setup(pcie);
@@ -1172,8 +1191,39 @@ static const struct dev_pm_ops mtk_pcie_pm_ops = {
 				  mtk_pcie_resume_noirq)
 };
 
+static int mt8196_pcie_pre_init(struct mtk_gen3_pcie *pcie)
+{
+	struct device *dev = pcie->dev;
+	void __iomem *pextp;
+	u32 val;
+	int port_num;
+
+	port_num = of_get_pci_domain_nr(dev->of_node);
+	if (port_num == 0)
+		return 0;
+
+	/* Don't let PCIe AXI0 reply slave error */
+	val = readl_relaxed(pcie->base + PCIE_AXI_IF_CTRL_REG);
+	val |= PCIE_AXI0_SLV_RESP_MASK;
+	writel_relaxed(val, pcie->base + PCIE_AXI_IF_CTRL_REG);
+
+	/* PCIe 1 and 2 need to bypass PMRC signal */
+	pextp = ioremap(PEXTP_CFG_BASE, PEXTP_CFG_MAP_SIZE);
+	val = readl_relaxed(pextp + PEXTP_REQ_CTRL_0);
+	val |= PEXTP_PCIE26M_BYPASS;
+	writel_relaxed(val, pextp + PEXTP_REQ_CTRL_0);
+	iounmap(pextp);
+
+	return 0;
+}
+
+static const struct mtk_pcie_data mt8196_data = {
+	.pre_init = mt8196_pcie_pre_init,
+};
+
 static const struct of_device_id mtk_pcie_of_match[] = {
 	{ .compatible = "mediatek,mt8192-pcie" },
+	{ .compatible = "mediatek,mt8196-pcie", .data = &mt8196_data },
 	{},
 };
 MODULE_DEVICE_TABLE(of, mtk_pcie_of_match);

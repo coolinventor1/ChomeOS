@@ -6,7 +6,7 @@
 #ifndef __ARCHCOUNTER_TIMESYNC__
 #define __ARCHCOUNTER_TIMESYNC__
 
-uint64_t mtk_cam_timesync_to_monotonic(uint64_t hwclock);
-uint64_t mtk_cam_timesync_to_boot(uint64_t hwclock);
+u64 mtk_cam_timesync_to_monotonic(u64 hwclock);
+u64 mtk_cam_timesync_to_boot(u64 hwclock);
 
 #endif

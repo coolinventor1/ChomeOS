@@ -20,8 +20,10 @@
 #include "mtk_cam-seninf-route.h"
 #include "mtk_cam-seninf-if.h"
 #include "mtk_cam-seninf-hw.h"
+#include "mtk_cam-seninf-drv.h"
 #include "imgsensor-user.h"
 
+extern struct mtk_cam_seninf_ops *g_seninf_ops;
 #define to_std_fmt_code(code) \
 	((code) & 0xFFFF)
 
@@ -256,7 +258,7 @@ int mtk_cam_seninf_get_vcinfo(struct seninf_ctx *ctx)
 
 	if (ret || fd.type != MTK_MBUS_FRAME_DESC_TYPE_CSI2 || !fd.num_entries) {
 		dev_info(ctx->dev, "%s get_ctrl ret:%d num_entries:%d type:%d\n", __func__,
-			ret, fd.num_entries, fd.type);
+			 ret, fd.num_entries, fd.type);
 		return get_vcinfo_by_pad_fmt(ctx);
 	}
 
@@ -329,7 +331,7 @@ int mtk_cam_seninf_get_vcinfo(struct seninf_ctx *ctx)
 			    vc->dt == 0x2c) {
 				if (raw_cnt >= 3) {
 					dev_info(ctx->dev,
-						"too much raw data\n");
+						 "too much raw data\n");
 					continue;
 				}
 
@@ -358,7 +360,7 @@ int mtk_cam_seninf_get_vcinfo(struct seninf_ctx *ctx)
 				vc->group = grp++;
 			} else {
 				dev_info(ctx->dev, "unknown desc %d, dt 0x%x\n",
-					desc, vc->dt);
+					 desc, vc->dt);
 				continue;
 			}
 			break;
@@ -398,7 +400,7 @@ int mtk_cam_seninf_get_vcinfo(struct seninf_ctx *ctx)
 					       NULL, &raw_fmt);
 			if (ret) {
 				dev_info(ctx->dev, "no get_fmt in %s\n",
-					ctx->sensor_sd->name);
+					 ctx->sensor_sd->name);
 				ctx->fmt[vc->out_pad].format.code =
 					get_mbus_format_by_dt(vc->dt);
 			} else {
@@ -411,10 +413,10 @@ int mtk_cam_seninf_get_vcinfo(struct seninf_ctx *ctx)
 		}
 
 		dev_info(ctx->dev, "%s vc[%d] vc 0x%x dt 0x%x pad %d exp %dx%d grp 0x%x code 0x%x\n",
-			__func__,
-			vcinfo->cnt, vc->vc, vc->dt, vc->out_pad,
-			vc->exp_hsize, vc->exp_vsize, vc->group,
-			ctx->fmt[vc->out_pad].format.code);
+			 __func__,
+			 vcinfo->cnt, vc->vc, vc->dt, vc->out_pad,
+			 vc->exp_hsize, vc->exp_vsize, vc->group,
+			 ctx->fmt[vc->out_pad].format.code);
 		vcinfo->cnt++;
 	}
 
@@ -447,8 +449,8 @@ int mtk_cam_seninf_is_vc_enabled(struct seninf_ctx *ctx, struct seninf_vc *vc)
 #endif
 
 	if (vc->out_pad != PAD_SRC_RAW0 &&
-		vc->out_pad != PAD_SRC_RAW1 &&
-		vc->out_pad != PAD_SRC_RAW2) {
+	    vc->out_pad != PAD_SRC_RAW1 &&
+	    vc->out_pad != PAD_SRC_RAW2) {
 		if (media_entity_remote_pad(&ctx->pads[vc->out_pad]))
 			return 1;
 		else
@@ -459,9 +461,9 @@ int mtk_cam_seninf_is_vc_enabled(struct seninf_ctx *ctx, struct seninf_vc *vc)
 		u8 out_pad = vcinfo->vc[i].out_pad;
 
 		if ((out_pad == PAD_SRC_RAW0 ||
-			 out_pad == PAD_SRC_RAW1 ||
-			 out_pad == PAD_SRC_RAW2) &&
-			media_entity_remote_pad(&ctx->pads[out_pad]))
+		     out_pad == PAD_SRC_RAW1 ||
+		     out_pad == PAD_SRC_RAW2) &&
+		    media_entity_remote_pad(&ctx->pads[out_pad]))
 			return 1;
 	}
 
@@ -536,7 +538,7 @@ void mtk_cam_seninf_alloc_cam_mux(struct seninf_ctx *ctx)
 #endif
 
 int mtk_cam_seninf_get_pixelmode(struct v4l2_subdev *sd,
-				 int pad_id, int *pixelMode)
+				 int pad_id, int *pixel_mode)
 {
 	struct seninf_ctx *ctx = container_of(sd, struct seninf_ctx, subdev);
 	struct seninf_vc *vc;
@@ -547,13 +549,13 @@ int mtk_cam_seninf_get_pixelmode(struct v4l2_subdev *sd,
 		return -1;
 	}
 
-	*pixelMode = vc->pixel_mode;
+	*pixel_mode = vc->pixel_mode;
 
 	return 0;
 }
 
 int mtk_cam_seninf_set_pixelmode(struct v4l2_subdev *sd,
-				 int pad_id, int pixelMode)
+				 int pad_id, int pixel_mode)
 {
 	struct seninf_ctx *ctx = container_of(sd, struct seninf_ctx, subdev);
 	struct seninf_vc *vc;
@@ -564,17 +566,17 @@ int mtk_cam_seninf_set_pixelmode(struct v4l2_subdev *sd,
 		return -1;
 	}
 
-	vc->pixel_mode = pixelMode;
+	vc->pixel_mode = pixel_mode;
 	if (ctx->streaming) {
 		update_isp_clk(ctx);
-		g_seninf_ops->_update_mux_pixel_mode(ctx, vc->mux, pixelMode);
+		g_seninf_ops->_update_mux_pixel_mode(ctx, vc->mux, pixel_mode);
 	}
-	// if streaming, update ispclk and update pixle mode seninf mux and reset
 
 	return 0;
 }
 
-static int _mtk_cam_seninf_set_camtg(struct v4l2_subdev *sd, int pad_id, int camtg, bool disable_last)
+static int _mtk_cam_seninf_set_camtg(struct v4l2_subdev *sd,
+				     int pad_id, int camtg, bool disable_last)
 {
 	int vc_en, old_camtg;
 	struct seninf_ctx *ctx = container_of(sd, struct seninf_ctx, subdev);
@@ -633,7 +635,7 @@ static int _mtk_cam_seninf_set_camtg(struct v4l2_subdev *sd, int pad_id, int cam
 		}
 
 		dev_info(ctx->dev, "%s: pad %d mux %d cam %d -> %d\n",
-				__func__, vc->out_pad, vc->mux, old_camtg, vc->cam);
+			 __func__, vc->out_pad, vc->mux, old_camtg, vc->cam);
 	} else {
 		dev_info(ctx->dev, "%s: pad_id %d, camtg %d, ctx->streaming %d, vc_en %d, vc->cam %d\n",
 			 __func__, pad_id, camtg, ctx->streaming, vc_en, vc->cam);
@@ -641,7 +643,6 @@ static int _mtk_cam_seninf_set_camtg(struct v4l2_subdev *sd, int pad_id, int cam
 
 	return 0;
 }
-
 
 int mtk_cam_seninf_set_camtg(struct v4l2_subdev *sd, int pad_id, int camtg)
 {
@@ -672,10 +673,9 @@ mtk_cam_seninf_streaming_mux_change(struct mtk_cam_seninf_mux_param *param)
 
 		if (param->num > MAX_MUX_CHANNEL) {
 			dev_info(ctx->dev, "%s: invalid param->num %d\n",
-				__func__, param->num);
+				 __func__, param->num);
 			return false;
 		}
-
 
 		g_seninf_ops->_reset_cam_mux_dyn_en(ctx, index);
 

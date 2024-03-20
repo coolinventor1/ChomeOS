@@ -20,6 +20,7 @@
 
 #define DEBUG_LOG_MORE 0
 
+struct mtk_cam_seninf_ops mtk_csi_phy_2_0;
 static struct mtk_cam_seninf_ops *_seninf_ops = &mtk_csi_phy_2_0;
 
 static inline void mtk_cam_seninf_set_di_ch_ctrl(void *pseninf,

@@ -24,9 +24,9 @@
 #define CTRL_BLOCK_STATE_READ		3
 
 static int mtk_cam_debug_init_dump_param(struct mtk_cam_ctx *ctx,
-				   struct mtk_cam_dump_param *param,
-				   struct mtk_cam_request_stream_data *stream_data,
-				   char *desc)
+					 struct mtk_cam_dump_param *param,
+					 struct mtk_cam_request_stream_data *stream_data,
+					 char *desc)
 {
 	struct mtk_cam_device *cam = ctx->cam;
 	struct mtk_cam_buffer *buf;
@@ -38,12 +38,12 @@ static int mtk_cam_debug_init_dump_param(struct mtk_cam_ctx *ctx,
 	param->sequence = stream_data->frame_seq_no;
 	param->timestamp = stream_data->timestamp;
 
-	if (stream_data->working_buf)
+	if (stream_data->working_buf) {
 		param->cq_cpu_addr = stream_data->working_buf->buffer.va;
-	else {
+	} else {
 		dev_info(cam->dev,
-			"%s:ctx(%d):req(%d):stream_data->working_buf is null\n",
-			__func__, ctx->stream_id, param->sequence);
+			 "%s:ctx(%d):req(%d):stream_data->working_buf is null\n",
+			 __func__, ctx->stream_id, param->sequence);
 		return -EINVAL;
 	}
 
@@ -776,7 +776,7 @@ static int mtk_cam_debug_init(struct mtk_cam_debug_fs *debug_fs,
 		ctrl->dir_entry = debugfs_create_dir(name, debug_fs->dbg_entry);
 		if (!ctrl->dir_entry) {
 			dev_err(cam->dev,
-				 "Can't create dir for pipe:%d\n", i);
+				"Can't create dir for pipe:%d\n", i);
 			return -ENOMEM;
 		}
 
@@ -785,7 +785,7 @@ static int mtk_cam_debug_init(struct mtk_cam_debug_fs *debug_fs,
 						       &dbg_ctrl_fops);
 		if (!ctrl->ctrl_entry) {
 			dev_err(cam->dev,
-				 "Can't create ctrl file for pipe:%d\n", i);
+				"Can't create ctrl file for pipe:%d\n", i);
 			return -ENOMEM;
 		}
 
@@ -794,7 +794,7 @@ static int mtk_cam_debug_init(struct mtk_cam_debug_fs *debug_fs,
 						       &dbg_data_fops);
 		if (!ctrl->data_entry) {
 			dev_err(cam->dev,
-				 "Can't create data file for pipe:%d\n", i);
+				"Can't create data file for pipe:%d\n", i);
 			return -ENOMEM;
 		}
 	}
@@ -835,7 +835,7 @@ static void mtk_cam_debug_dump_work(struct work_struct *work)
 	int ret = 0;
 
 	ret = mtk_cam_debug_init_dump_param(ctx, &dump_param, s_data,
-				      dbg_work->desc);
+					    dbg_work->desc);
 	if (ret < 0) {
 		atomic_set(&dbg_work->state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
 		return;
@@ -859,7 +859,7 @@ static void mtk_cam_exception_work(struct work_struct *work)
 	char title_desc[48];
 	int ret = 0;
 
-	if (s_data == NULL)
+	if (!s_data)
 		return;
 
 	if (atomic_read(&s_data->dbg_exception_work.state) == MTK_CAM_REQ_DBGWORK_S_CANCEL) {
@@ -870,7 +870,7 @@ static void mtk_cam_exception_work(struct work_struct *work)
 	}
 
 	ret = mtk_cam_debug_init_dump_param(ctx, &dump_param, s_data,
-				      dbg_work->desc);
+					    dbg_work->desc);
 
 	if (ret < 0) {
 		atomic_set(&dbg_work->state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
@@ -931,9 +931,9 @@ static void mtk_cam_exceptoin_detect_work(struct work_struct *work)
 	if (ret) {
 		if (!streamoff) {
 			dev_info(ctx->cam->dev,
-				"%s:ctx(%d):%s:req(%d):skip dump since job done\n",
-				__func__, ctx->stream_id, req->req.debug_str,
-				s_data->frame_seq_no);
+				 "%s:ctx(%d):%s:req(%d):skip dump since job done\n",
+				 __func__, ctx->stream_id, req->req.debug_str,
+				 s_data->frame_seq_no);
 			atomic_set(&dbg_work->state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
 		} else {
 			/**
@@ -958,8 +958,8 @@ static void mtk_cam_exceptoin_detect_work(struct work_struct *work)
 	if (ctx->seninf) {
 		ret = mtk_cam_seninf_dump(ctx->seninf);
 		dev_info(ctx->cam->dev,
-			"%s:ctx(%d):used_raw(0x%x):mtk_cam_seninf_dump() ret=%d\n",
-			__func__, ctx->stream_id, ctx->used_raw_dev, ret);
+			 "%s:ctx(%d):used_raw(0x%x):mtk_cam_seninf_dump() ret=%d\n",
+			 __func__, ctx->stream_id, ctx->used_raw_dev, ret);
 	} else {
 		dev_info(ctx->cam->dev, "%s: cannot find ctx->seninf\n",
 			 __func__);
@@ -1060,11 +1060,12 @@ mtk_cam_debug_detect_dequeue_failed(struct mtk_cam_request_stream_data *s_data,
 		s_data->no_frame_done_cnt++;
 		if (s_data->no_frame_done_cnt > 1)
 			dev_info(ctx->cam->dev,
-			 "%s:SOF[ctx:%d-#%d] no p1 done for %d sofs, FBC_CNT %d dump req(%d) state(%d) ts(%llu)\n",
-			 req->req.debug_str, ctx->stream_id,
-			 ctx->dequeued_frame_seq_no,
-			 s_data->no_frame_done_cnt, irq_info->fbc_cnt,
-			 s_data->frame_seq_no, s_data->state.estate, irq_info->ts_ns / 1000);
+				 "%s:SOF[ctx:%d-#%d] no p1 done for %d sofs, FBC_CNT %d dump req(%d) state(%d) ts(%llu)\n",
+				 req->req.debug_str, ctx->stream_id,
+				 ctx->dequeued_frame_seq_no,
+				 s_data->no_frame_done_cnt, irq_info->fbc_cnt,
+				 s_data->frame_seq_no, s_data->state.estate,
+				 irq_info->ts_ns / 1000);
 	}
 	if (s_data->no_frame_done_cnt >= NO_P1_DONE_DEBUG_START) {
 		dev_info(raw_dev->dev,
@@ -1102,7 +1103,7 @@ mtk_cam_debug_detect_dequeue_failed(struct mtk_cam_request_stream_data *s_data,
 	}
 
 	if (s_data->no_frame_done_cnt > frame_no_update_limit &&
-		s_data->dbg_work.dump_flags == 0) {
+	    s_data->dbg_work.dump_flags == 0) {
 		dev_info(ctx->cam->dev,
 			 "%s:SOF[ctx:%d-#%d] no p1 done for %d sofs, FBC_CNT %d dump req(%d) state(%d) ts(%llu)\n",
 			 req->req.debug_str, ctx->stream_id,
@@ -1113,13 +1114,14 @@ mtk_cam_debug_detect_dequeue_failed(struct mtk_cam_request_stream_data *s_data,
 		mtk_cam_req_dump(s_data, MTK_CAM_REQ_DUMP_DEQUEUE_FAILED,
 				 "No P1 done", false);
 	} else if (s_data->no_frame_done_cnt > frame_no_update_limit &&
-		s_data->dbg_work.dump_flags != 0)
+		s_data->dbg_work.dump_flags != 0) {
 		dev_info(ctx->cam->dev,
 			 "%s:SOF[ctx:%d-#%d] no p1 done for %d sofs, s_data->dbg_work.dump_flags(%d) state(%d) ts(%llu)\n",
 			 req->req.debug_str, ctx->stream_id,
 			 ctx->dequeued_frame_seq_no,
 			 s_data->no_frame_done_cnt, s_data->dbg_work.dump_flags,
 			 s_data->state.estate, irq_info->ts_ns / 1000);
+	}
 }
 
 void mtk_cam_debug_wakeup(struct wait_queue_head *wq_head)
@@ -1188,7 +1190,6 @@ mtk_cam_debug_seninf_dump(struct mtk_cam_request_stream_data *s_data)
 			 __func__, ctx->stream_id, s_data->frame_seq_no);
 	else
 		atomic_set(&s_data->seninf_dump_state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
-
 }
 
 void mtk_cam_req_dump_work_init(struct mtk_cam_request_stream_data *s_data)
@@ -1239,7 +1240,6 @@ void mtk_cam_req_dbg_works_clean(struct mtk_cam_request_stream_data *s_data)
 			 s_data->frame_seq_no, state, cost);
 		atomic_set(&s_data->dbg_work.state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
 	}
-
 }
 
 static struct mtk_cam_debug_ops debug_ops = {

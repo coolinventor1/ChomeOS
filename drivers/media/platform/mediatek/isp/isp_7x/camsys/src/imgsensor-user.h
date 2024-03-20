@@ -75,6 +75,7 @@ struct mtk_mbus_frame_desc_entry {
 		struct mtk_mbus_frame_desc_entry_csi2 csi2;
 	} bus;
 };
+
 #define MTK_FRAME_DESC_ENTRY_MAX 8
 
 enum mtk_mbus_frame_desc_type {

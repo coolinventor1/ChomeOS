@@ -17,11 +17,11 @@
 #define FILTER_FREQ		10000000ULL /* 10 ms */
 
 struct moving_average {
-	uint64_t last_time;
-	int64_t input[FILTER_DATAPOINTS];
-	int64_t output;
-	uint8_t cnt;
-	uint8_t tail;
+	u64 last_time;
+	s64 input[FILTER_DATAPOINTS];
+	s64 output;
+	u8 cnt;
+	u8 tail;
 };
 
 static struct moving_average moving_average_algo_mono;
@@ -29,7 +29,7 @@ static struct moving_average moving_average_algo_boot;
 static DEFINE_SPINLOCK(moving_average_lock);
 
 /* arch counter is 13M, mult is 161319385, shift is 21 */
-static uint64_t arch_counter_to_ns(uint64_t cyc)
+static u64 arch_counter_to_ns(u64 cyc)
 {
 	u64 num, max = ULLONG_MAX;
 	u32 mult = 161319385;
@@ -39,19 +39,19 @@ static uint64_t arch_counter_to_ns(uint64_t cyc)
 	do_div(max, mult);
 	if (cyc > max) {
 		num = div64_u64(cyc, max);
-		nsec = (((u64) max * mult) >> shift) * num;
+		nsec = (((u64)max * mult) >> shift) * num;
 		cyc -= num * max;
 	}
-	nsec += ((u64) cyc * mult) >> shift;
+	nsec += ((u64)cyc * mult) >> shift;
 	return nsec;
 }
 
 static void moving_average_filter(struct moving_average *filter,
-	uint64_t base_time, uint64_t archcounter_time)
+				  u64 base_time, u64 archcounter_time)
 {
 	int i = 0;
-	int64_t avg = 0;
-	int64_t ret_avg = 0;
+	s64 avg = 0;
+	s64 ret_avg = 0;
 
 	if (base_time < filter->last_time + FILTER_FREQ)
 		return;
@@ -69,17 +69,17 @@ static void moving_average_filter(struct moving_average *filter,
 	WRITE_ONCE(filter->output, ret_avg);
 }
 
-static uint64_t get_filter_output(struct moving_average *filter)
+static u64 get_filter_output(struct moving_average *filter)
 {
 	return READ_ONCE(filter->output);
 }
 
-uint64_t mtk_cam_timesync_to_monotonic(uint64_t hwclock)
+u64 mtk_cam_timesync_to_monotonic(u64 hwclock)
 {
 	unsigned long flags = 0;
-	uint64_t base_time = 0;
-	uint64_t archcounter_time = 0;
-	uint64_t reslut_time = 0;
+	u64 base_time = 0;
+	u64 archcounter_time = 0;
+	u64 reslut_time = 0;
 
 	spin_lock(&moving_average_lock);
 
@@ -90,7 +90,7 @@ uint64_t mtk_cam_timesync_to_monotonic(uint64_t hwclock)
 	local_irq_restore(flags);
 
 	moving_average_filter(&moving_average_algo_mono,
-		base_time, archcounter_time);
+			      base_time, archcounter_time);
 
 	reslut_time = arch_counter_to_ns(hwclock) +
 		get_filter_output(&moving_average_algo_mono);
@@ -99,12 +99,12 @@ uint64_t mtk_cam_timesync_to_monotonic(uint64_t hwclock)
 	return reslut_time;
 }
 
-uint64_t mtk_cam_timesync_to_boot(uint64_t hwclock)
+u64 mtk_cam_timesync_to_boot(u64 hwclock)
 {
 	unsigned long flags = 0;
-	uint64_t base_time = 0;
-	uint64_t archcounter_time = 0;
-	uint64_t reslut_time = 0;
+	u64 base_time = 0;
+	u64 archcounter_time = 0;
+	u64 reslut_time = 0;
 
 	spin_lock(&moving_average_lock);
 
@@ -115,7 +115,7 @@ uint64_t mtk_cam_timesync_to_boot(uint64_t hwclock)
 	local_irq_restore(flags);
 
 	moving_average_filter(&moving_average_algo_boot,
-		base_time, archcounter_time);
+			      base_time, archcounter_time);
 
 	reslut_time = arch_counter_to_ns(hwclock) +
 		get_filter_output(&moving_average_algo_boot);

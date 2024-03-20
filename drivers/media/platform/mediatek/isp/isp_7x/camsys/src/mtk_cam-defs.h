@@ -33,9 +33,9 @@ enum mtkcam_pipe_subdev {
 };
 
 #define MTKCAM_MSTREAM_MAX 2
-#define MTKCAM_SUBDEV_RAW_MASK (1 << MTKCAM_SUBDEV_RAW_0| \
-				1 << MTKCAM_SUBDEV_RAW_1| \
-				1 << MTKCAM_SUBDEV_RAW_2)
+#define MTKCAM_SUBDEV_RAW_MASK (BIT(MTKCAM_SUBDEV_RAW_0) | \
+				BIT(MTKCAM_SUBDEV_RAW_1) | \
+				BIT(MTKCAM_SUBDEV_RAW_2))
 
 static inline int is_raw_subdev(unsigned char subdev_id)
 {

@@ -66,7 +66,7 @@ struct seninf_core {
 	struct list_head list_cam_mux;
 	struct seninf_cam_mux cam_mux[SENINF_CAM_MUX_NUM];
 #endif
-	struct mutex mutex;
+	struct mutex mutex;  /* protect seninf core operations */
 	void __iomem *reg_if;
 	void __iomem *reg_ana;
 	int refcnt;
@@ -115,7 +115,7 @@ struct seninf_ctx {
 	unsigned int m_csi_efuse;
 #endif
 	unsigned int is_secure:1;
-	unsigned int SecInfo_addr;
+	unsigned int sec_info_addr;
 	int seninf_idx;
 	int pad2cam[PAD_MAXCNT];
 
@@ -160,7 +160,7 @@ struct seninf_ctx {
 	struct mtk_csi_param csi_param;
 
 	int open_refcnt;
-	struct mutex mutex;
+	struct mutex mutex;  /* protect seninf context */
 
 	/* csi irq */
 	unsigned int data_not_enough_cnt;

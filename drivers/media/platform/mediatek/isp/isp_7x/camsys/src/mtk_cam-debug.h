@@ -30,8 +30,6 @@ struct mtk_cam_debug_fs;
  * dump if the state does not change.
  */
 #define MTK_CAM_REQ_DUMP_CHK_DEQUEUE_FAILED	BIT(2)
-
-
 #define MTK_CAM_REQ_DBGWORK_S_INIT		0
 #define MTK_CAM_REQ_DBGWORK_S_PREPARED		1
 #define MTK_CAM_REQ_DBGWORK_S_FINISHED		2
@@ -174,7 +172,7 @@ struct mtk_cam_dump_buf_ctrl {
 	struct dentry *dir_entry;
 	struct dentry *ctrl_entry;
 	struct dentry *data_entry;
-	struct mutex ctrl_lock;
+	struct mutex ctrl_lock; /* protect blocks */
 	int head;
 	int tail;
 	int num;
@@ -202,7 +200,7 @@ struct mtk_cam_debug_fs {
 	uint force_dump;
 	void *exp_dump_buf; /* kernel exception dump */
 	atomic_t exp_dump_state;
-	struct mutex exp_dump_buf_lock;
+	struct mutex exp_dump_buf_lock; /* protect exp_dump_buf */
 	struct dentry *exp_dump_entry;
 	u32 buf_size;
 	struct dentry *dbg_entry;
@@ -260,14 +258,9 @@ mtk_cam_debug_detect_dequeue_failed(struct mtk_cam_request_stream_data *s_data,
 				    struct mtk_camsys_irq_info *irq_info,
 				    struct mtk_raw_device *raw_dev);
 void mtk_cam_debug_wakeup(struct wait_queue_head *wq_head);
-
 void mtk_cam_req_dump_work_init(struct mtk_cam_request_stream_data *s_data);
-
 void mtk_cam_req_dbg_works_clean(struct mtk_cam_request_stream_data *s_data);
-
-void
-mtk_cam_debug_seninf_dump(struct mtk_cam_request_stream_data *s_data);
-
+void mtk_cam_debug_seninf_dump(struct mtk_cam_request_stream_data *s_data);
 #endif /* CONFIG_DEBUG_FS */
 
 static inline struct mtk_cam_req_dbg_work *

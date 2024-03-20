@@ -119,7 +119,7 @@ uint64_t *camsys_get_timestamp_addr(void *vaddr)
 EXPORT_SYMBOL_GPL(camsys_get_timestamp_addr);
 
 void camsys_set_meta_stats_info(u32 dma_port, struct vb2_buffer *vb,
-				 struct mtk_raw_pde_config *pde_cfg)
+				struct mtk_raw_pde_config *pde_cfg)
 {
 	struct mtk_cam_uapi_meta_raw_stats_0 *stats0;
 	struct mtk_cam_uapi_meta_raw_stats_1 *stats1;
@@ -133,7 +133,7 @@ void camsys_set_meta_stats_info(u32 dma_port, struct vb2_buffer *vb,
 		offset = sizeof(*stats0);
 		set_payload(&stats0->ae_awb_stats.aao_buf, MTK_CAM_UAPI_AAO_MAX_BUF_SIZE, &offset);
 		set_payload(&stats0->ae_awb_stats.aaho_buf,
-			MTK_CAM_UAPI_AAHO_MAX_BUF_SIZE, &offset);
+			    MTK_CAM_UAPI_AAHO_MAX_BUF_SIZE, &offset);
 		set_payload(&stats0->ltm_stats.ltmso_buf, MTK_CAM_UAPI_LTMSO_SIZE, &offset);
 		set_payload(&stats0->flk_stats.flko_buf, MTK_CAM_UAPI_FLK_MAX_BUF_SIZE, &offset);
 		set_payload(&stats0->tsf_stats.tsfo_r1_buf, MTK_CAM_UAPI_TSFSO_SIZE, &offset);

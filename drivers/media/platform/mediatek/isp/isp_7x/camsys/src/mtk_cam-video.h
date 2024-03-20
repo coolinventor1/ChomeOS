@@ -190,7 +190,7 @@ int mtk_cam_vidioc_meta_enum_fmt(struct file *file, void *fh,
 				 struct v4l2_fmtdesc *f);
 
 int mtk_cam_vidioc_s_selection(struct file *file, void *fh,
-				struct v4l2_selection *s);
+			       struct v4l2_selection *s);
 
 int mtk_cam_vidioc_g_meta_fmt(struct file *file, void *fh,
 			      struct v4l2_format *f);

@@ -65,19 +65,16 @@ struct buffered_logger {
 	unsigned int size;
 };
 
-#define _INIT_LOGGER(logger, _dev, _hdl)	\
-({						\
-	(logger)->dev = _dev;			\
-	(logger)->log_handler = _hdl;		\
-	(logger)->prefix[0] = '\0';		\
-	(logger)->buf[LOGGER_BUFSIZE] = '\0';	\
-	(logger)->size = 0;			\
-})
-
-#define INIT_LOGGER_ALWAYS(logger, dev)		\
-	_INIT_LOGGER(logger, dev, mtk_cam_log_handle_info)
-#define INIT_LOGGER_LIMITED(logger, dev)	\
-	_INIT_LOGGER(logger, dev, mtk_cam_log_handle_limited)
+static void mtk_cam_init_logger(struct buffered_logger *logger,
+				struct device *dev,
+				void (*_hdl)(struct buffered_logger *))
+{
+	logger->dev = dev;
+	logger->log_handler = _hdl;
+	logger->prefix[0] = '\0';
+	logger->buf[LOGGER_BUFSIZE] = '\0';
+	logger->size = 0;
+}
 
 static __printf(2, 3)
 void mtk_cam_log_set_prefix(struct buffered_logger *log, const char *fmt, ...)
@@ -152,7 +149,7 @@ void mtk_cam_raw_dump_fbc(struct device *dev,
 	for (i = 0; i < ARRAY_SIZE(fbc_r2_list); i++)
 		fbc_r2_ctl2[i] = readl(yuvbase + REG_FBC_CTL2(FBC_R2A_BASE, i));
 
-	INIT_LOGGER_ALWAYS(&log, dev);
+	mtk_cam_init_logger(&log, dev, mtk_cam_log_handle_info);
 
 	mtk_cam_log_set_prefix(&log, "%s", "RAW FBC");
 	for (i = 0; i < ARRAY_SIZE(fbc_r1_list); i++)
@@ -246,7 +243,7 @@ static void mtk_cam_dump_dma_err_st(struct device *dev, void __iomem *base,
 	int err_found = 0;
 	int err_st;
 
-	INIT_LOGGER_LIMITED(&log, dev);
+	mtk_cam_init_logger(&log, dev, mtk_cam_log_handle_limited);
 	mtk_cam_log_set_prefix(&log, "%s", prefix);
 
 	while (from < to) {

@@ -62,6 +62,7 @@ enum raw_module_id {
 	RAW_C = 2,
 	RAW_NUM,
 };
+
 /* feature mask to categorize all raw functions */
 #define MTK_CAM_FEATURE_HDR_MASK		0x0000000F
 #define MTK_CAM_FEATURE_SUBSAMPLE_MASK		0x000000F0
@@ -167,7 +168,7 @@ struct mtk_raw_pde_config {
 
 struct mtk_cam_resource_config {
 	struct v4l2_subdev *seninf;
-	struct mutex resource_lock;
+	struct mutex resource_lock; /* protect resource calculation */
 	struct v4l2_fract interval;
 	s64 pixel_rate;
 	u32 bin_limit;
@@ -285,11 +286,11 @@ struct mtk_yuv_device {
 
 /* AE information */
 struct mtk_ae_debug_data {
-	u64 OBC_R1_Sum[4];
-	u64 OBC_R2_Sum[4];
-	u64 OBC_R3_Sum[4];
-	u64 AA_Sum[4];
-	u64 LTM_Sum[4];
+	u64 obc_r1_sum[4];
+	u64 obc_r2_sum[4];
+	u64 obc_r3_sum[4];
+	u64 aa_sum[4];
+	u64 ltm_sum[4];
 };
 
 /*
@@ -339,18 +340,17 @@ void apply_cq(struct mtk_raw_device *dev,
 	      unsigned int sub_cq_size, unsigned int sub_cq_offset);
 
 void trigger_rawi(struct mtk_raw_device *dev, struct mtk_cam_ctx *ctx,
-		signed int hw_scene);
+		  signed int hw_scene);
 
 void reset(struct mtk_raw_device *dev);
 
-void dump_aa_info(struct mtk_cam_ctx *ctx,
-				 struct mtk_ae_debug_data *ae_info);
+void dump_aa_info(struct mtk_cam_ctx *ctx, struct mtk_ae_debug_data *ae_info);
 
 struct v4l2_subdev *mtk_cam_find_sensor(struct mtk_cam_ctx *ctx,
 					struct media_entity *entity);
 
 struct mtk_raw_pipeline*
-	mtk_cam_get_link_enabled_raw(struct v4l2_subdev *seninf);
+mtk_cam_get_link_enabled_raw(struct v4l2_subdev *seninf);
 
 bool
 mtk_raw_fmt_get_res(struct v4l2_subdev *sd, struct v4l2_subdev_format *fmt,
@@ -358,27 +358,27 @@ mtk_raw_fmt_get_res(struct v4l2_subdev *sd, struct v4l2_subdev_format *fmt,
 
 unsigned int mtk_raw_get_hdr_scen_id(struct mtk_cam_ctx *ctx);
 
-struct v4l2_mbus_framefmt*
+struct v4l2_mbus_framefmt *
 mtk_raw_pipeline_get_fmt(struct mtk_raw_pipeline *pipe,
-			struct v4l2_subdev_state *sd_state,
-			int padid, int which);
-struct v4l2_rect*
+			 struct v4l2_subdev_state *sd_state, int padid,
+			 int which);
+struct v4l2_rect *
 mtk_raw_pipeline_get_selection(struct mtk_raw_pipeline *pipe,
-			struct v4l2_subdev_state *sd_state,
-			int pad, int which);
-int
-mtk_cam_raw_try_res_ctrl(struct mtk_raw_pipeline *pipeline,
-			struct mtk_cam_resource *res_user,
-			struct mtk_cam_resource_config *res_cfg,
-			struct v4l2_mbus_framefmt *sink_fmt);
-int
-mtk_cam_res_copy_fmt_from_user(struct mtk_raw_pipeline *pipeline,
-			struct mtk_cam_resource *res_user,
-			struct v4l2_mbus_framefmt *dest);
-int
-mtk_cam_res_copy_fmt_to_user(struct mtk_raw_pipeline *pipeline,
-			struct mtk_cam_resource *res_user,
-			struct v4l2_mbus_framefmt *src);
+			       struct v4l2_subdev_state *sd_state, int pad,
+			       int which);
+
+int mtk_cam_raw_try_res_ctrl(struct mtk_raw_pipeline *pipeline,
+			     struct mtk_cam_resource *res_user,
+			     struct mtk_cam_resource_config *res_cfg,
+			     struct v4l2_mbus_framefmt *sink_fmt);
+
+int mtk_cam_res_copy_fmt_from_user(struct mtk_raw_pipeline *pipeline,
+				   struct mtk_cam_resource *res_user,
+				   struct v4l2_mbus_framefmt *dest);
+
+int mtk_cam_res_copy_fmt_to_user(struct mtk_raw_pipeline *pipeline,
+				 struct mtk_cam_resource *res_user,
+				 struct v4l2_mbus_framefmt *src);
 extern struct platform_driver mtk_cam_raw_driver;
 extern struct platform_driver mtk_cam_yuv_driver;
 

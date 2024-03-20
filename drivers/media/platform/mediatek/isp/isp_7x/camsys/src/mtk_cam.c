@@ -160,9 +160,9 @@ static void mtk_cam_req_return_pipe_buffers(struct mtk_cam_request *req,
 		node = mtk_cam_vbq_to_vdev(vb->vb2_queue);
 		if (node->uid.pipe_id != pipe_id) {
 			dev_info(cam->dev,
-				"%s:%s:node(%s): invalid pipe id (%d), should be (%d)\n",
-				__func__, req->req.debug_str,
-				node->desc.name, node->uid.pipe_id, pipe_id);
+				 "%s:%s:node(%s): invalid pipe id (%d), should be (%d)\n",
+				 __func__, req->req.debug_str,
+				 node->desc.name, node->uid.pipe_id, pipe_id);
 			continue;
 		}
 
@@ -241,8 +241,8 @@ static bool finish_cq_buf(struct mtk_cam_request_stream_data *req_stream_data)
 	if (!cq_buf_entry || !cq_buf_entry->s_data) {
 		dev_info(ctx->cam->dev,
 			 "%s:%s:ctx(%d):req(%d):working_buf is already release\n", __func__,
-			req_stream_data->req->req.debug_str, ctx->stream_id,
-			req_stream_data->frame_seq_no);
+			 req_stream_data->req->req.debug_str, ctx->stream_id,
+			 req_stream_data->frame_seq_no);
 		spin_unlock(&ctx->processing_buffer_list.lock);
 		return false;
 	}
@@ -255,8 +255,8 @@ static bool finish_cq_buf(struct mtk_cam_request_stream_data *req_stream_data)
 	mtk_cam_working_buf_put(cq_buf_entry);
 
 	dev_dbg(ctx->cam->dev, "put cq buf:%pad, %s\n",
-			&cq_buf_entry->buffer.iova,
-			req_stream_data->req->req.debug_str);
+		&cq_buf_entry->buffer.iova,
+		req_stream_data->req->req.debug_str);
 
 	return true;
 }
@@ -299,8 +299,8 @@ static void mtk_cam_req_works_clean(struct mtk_cam_request_stream_data *s_data)
 	if (atomic_read(&s_data->sensor_work.is_queued)) {
 		kthread_flush_work(&s_data->sensor_work.work);
 		dev_dbg(ctx->cam->dev,
-				"%s:ctx(%d):%s:seq(%d): flushed sensor_work\n",
-				__func__, ctx->stream_id, dbg_str, s_data->frame_seq_no);
+			"%s:ctx(%d):%s:seq(%d): flushed sensor_work\n",
+			__func__, ctx->stream_id, dbg_str, s_data->frame_seq_no);
 	}
 }
 
@@ -311,7 +311,7 @@ static void mtk_cam_get_timestamp(struct mtk_cam_ctx *ctx,
 	struct vb2_buffer *vb;
 	void *vaddr;
 	int subsample = 0;
-	uint64_t *pTimestamp;
+	u64 *timestamp_addr;
 	u32 *fho_va;
 	int i;
 
@@ -343,8 +343,8 @@ static void mtk_cam_get_timestamp(struct mtk_cam_ctx *ctx,
 		return;
 	}
 
-	if ((s_data->working_buf->buffer.va == (void *)NULL) ||
-		s_data->working_buf->buffer.size == 0) {
+	if (!s_data->working_buf->buffer.va ||
+	    s_data->working_buf->buffer.size == 0) {
 		dev_info(ctx->cam->dev,
 			 "%s:ctx(%d): can't get working_buf\n",
 			 __func__, ctx->stream_id);
@@ -354,19 +354,17 @@ static void mtk_cam_get_timestamp(struct mtk_cam_ctx *ctx,
 	fho_va = (u32 *)(s_data->working_buf->buffer.va +
 		s_data->working_buf->buffer.size - 64 * (subsample + 1));
 
-	pTimestamp = camsys_get_timestamp_addr(vaddr);
+	timestamp_addr = camsys_get_timestamp_addr(vaddr);
 	for (i = 0; i < (subsample + 1); i++) {
 		/* timstamp_LSB + timestamp_MSB << 32 */
-		*(pTimestamp + i*2) = mtk_cam_timesync_to_monotonic
-		((u64) (*(fho_va + i*16)) + ((u64)(*(fho_va + i*16 + 1)) << 32))
-		/1000;
-		*(pTimestamp + i*2 + 1) = mtk_cam_timesync_to_boot
-		((u64) (*(fho_va + i*16)) + ((u64)(*(fho_va + i*16 + 1)) << 32))
-		/1000;
+		*(timestamp_addr + i * 2) = mtk_cam_timesync_to_monotonic
+		((u64)(*(fho_va + i * 16)) + ((u64)(*(fho_va + i * 16 + 1)) << 32)) / 1000;
+		*(timestamp_addr + i * 2 + 1) = mtk_cam_timesync_to_boot
+		((u64)(*(fho_va + i * 16)) + ((u64)(*(fho_va + i * 16 + 1)) << 32)) / 1000;
 		dev_dbg(ctx->cam->dev,
 			"timestamp TS:momo %lld us boot %lld us, LSB:%d MSB:%d\n",
-			*(pTimestamp + i*2), *(pTimestamp + i*2 + 1),
-			*(fho_va + i*16), *(fho_va + i*16 + 1));
+			*(timestamp_addr + i * 2), *(timestamp_addr + i * 2 + 1),
+			*(fho_va + i * 16), *(fho_va + i * 16 + 1));
 	}
 }
 
@@ -396,8 +394,8 @@ int mtk_cam_dequeue_req_frame(struct mtk_cam_ctx *ctx,
 		s_data = mtk_cam_req_get_s_data(req, ctx->stream_id, 0);
 		if (!s_data) {
 			dev_info(ctx->cam->dev,
-				"frame_seq:%d[ctx=%d,pipe=%d], de-queue request not found\n",
-				dequeued_frame_seq_no, ctx->stream_id, pipe_id);
+				 "frame_seq:%d[ctx=%d,pipe=%d], de-queue request not found\n",
+				 dequeued_frame_seq_no, ctx->stream_id, pipe_id);
 			continue;
 		}
 
@@ -426,9 +424,9 @@ STOP_SCAN:
 		req = mtk_cam_s_data_get_req(s_data);
 		if (!req) {
 			dev_info(ctx->cam->dev,
-				"%s:ctx(%d):pipe(%d):seq(%d) req not found\n",
-				__func__, ctx->stream_id, pipe_id,
-				s_data->frame_seq_no);
+				 "%s:ctx(%d):pipe(%d):seq(%d) req not found\n",
+				 __func__, ctx->stream_id, pipe_id,
+				 s_data->frame_seq_no);
 			continue;
 		}
 
@@ -445,7 +443,6 @@ STOP_SCAN:
 		if ((req->done_status & ctx->streaming_pipe) ==
 		    (req->pipe_used & ctx->streaming_pipe))
 			del_job = true;
-
 
 		if ((req->done_status & ctx->cam->streaming_pipe) ==
 		    (req->pipe_used & ctx->cam->streaming_pipe)) {
@@ -467,16 +464,16 @@ STOP_SCAN:
 				req->pipe_used, ctx->streaming_pipe, ctx->cam->streaming_pipe,
 				del_job, del_req,
 				pipe->res_config.sink_fmt.width, pipe->res_config.sink_fmt.height,
-				ae_data.OBC_R1_Sum[0], ae_data.OBC_R1_Sum[1],
-				ae_data.OBC_R1_Sum[2], ae_data.OBC_R1_Sum[3],
-				ae_data.OBC_R2_Sum[0], ae_data.OBC_R2_Sum[1],
-				ae_data.OBC_R2_Sum[2], ae_data.OBC_R2_Sum[3],
-				ae_data.OBC_R3_Sum[0], ae_data.OBC_R3_Sum[1],
-				ae_data.OBC_R3_Sum[2], ae_data.OBC_R3_Sum[3],
-				ae_data.AA_Sum[0], ae_data.AA_Sum[1],
-				ae_data.AA_Sum[2], ae_data.AA_Sum[3],
-				ae_data.LTM_Sum[0], ae_data.LTM_Sum[1],
-				ae_data.LTM_Sum[2], ae_data.LTM_Sum[3]);
+				ae_data.obc_r1_sum[0], ae_data.obc_r1_sum[1],
+				ae_data.obc_r1_sum[2], ae_data.obc_r1_sum[3],
+				ae_data.obc_r2_sum[0], ae_data.obc_r2_sum[1],
+				ae_data.obc_r2_sum[2], ae_data.obc_r2_sum[3],
+				ae_data.obc_r3_sum[0], ae_data.obc_r3_sum[1],
+				ae_data.obc_r3_sum[2], ae_data.obc_r3_sum[3],
+				ae_data.aa_sum[0], ae_data.aa_sum[1],
+				ae_data.aa_sum[2], ae_data.aa_sum[3],
+				ae_data.ltm_sum[0], ae_data.ltm_sum[1],
+				ae_data.ltm_sum[2], ae_data.ltm_sum[3]);
 		} else {
 			dev_dbg(ctx->cam->dev,
 				"%s:%s:ctx(%d):pipe(%d):de-queue seq(%d):handle seq(%d),done(0x%x),pipes(req:0x%x,ctx:0x%x,all:0x%x),del_job(%d),del_req(%d)\n",
@@ -532,9 +529,9 @@ STOP_SCAN:
 		s_data_pipe = mtk_cam_req_get_s_data(req, pipe_id, 0);
 		if (!s_data_pipe) {
 			dev_info(ctx->cam->dev,
-				"%s:%s:ctx(%d):pipe(%d):seq(%d) s_data_pipe not found\n",
-				__func__, req->req.debug_str, ctx->stream_id, pipe_id,
-				s_data->frame_seq_no);
+				 "%s:%s:ctx(%d):pipe(%d):seq(%d) s_data_pipe not found\n",
+				 __func__, req->req.debug_str, ctx->stream_id, pipe_id,
+				 s_data->frame_seq_no);
 			continue;
 		}
 
@@ -680,10 +677,10 @@ STOP_SCAN:
 		if (ctx->used_raw_num != 0) {
 			if (s_data->index > 0)
 				dev_info(cam->dev,
-					"%s:%s:pipe(%d):seq(%d): clean s_data_%d, raw_feature(%lld)\n",
-					__func__, req->req.debug_str, pipe_id,
-					s_data->frame_seq_no, s_data->index,
-					ctx->pipe->feature_pending);
+					 "%s:%s:pipe(%d):seq(%d): clean s_data_%d, raw_feature(%lld)\n",
+					 __func__, req->req.debug_str, pipe_id,
+					 s_data->frame_seq_no, s_data->index,
+					 ctx->pipe->feature_pending);
 			else
 				dev_dbg(cam->dev,
 					"%s:%s:pipe(%d):seq(%d): clean s_data_%d, raw_feature(%lld)\n",
@@ -870,7 +867,7 @@ static void config_img_in_fmt_mstream(struct mtk_cam_device *cam,
 	struct mtk_cam_ctx *ctx = req_stream_data->ctx;
 
 	if (node->desc.dma_port != MTKCAM_IPI_RAW_IMGO &&
-			node->desc.dma_port != MTKCAM_IPI_RAW_RAWI_2)
+	    node->desc.dma_port != MTKCAM_IPI_RAW_RAWI_2)
 		return;
 
 	if (mtk_cam_feature_is_m2m(feature)) {
@@ -881,12 +878,12 @@ static void config_img_in_fmt_mstream(struct mtk_cam_device *cam,
 			if (exp == 1) {
 				req_stream_data =
 					mtk_cam_req_get_s_data(req,
-					ctx->stream_id, 1);
+							       ctx->stream_id, 1);
 				input_node = MTKCAM_IPI_RAW_RAWI_2;
 			} else {
 				req_stream_data =
 					mtk_cam_req_get_s_data(req,
-					ctx->stream_id, 0);
+							       ctx->stream_id, 0);
 				if (exp == 2)
 					input_node = MTKCAM_IPI_RAW_RAWI_2;
 				else
@@ -903,11 +900,11 @@ static void config_img_in_fmt_mstream(struct mtk_cam_device *cam,
 			in_fmt->fmt.stride[0] =
 				cfg_fmt->fmt.pix_mp.plane_fmt[0].bytesperline;
 			dev_dbg(cam->dev,
-				"[m-stream] ctx: %d dma_port:%d size=%dx%d, stride:%d, fmt:0x%x (0x%lx/0x%lx)\n",
+				"[m-stream] ctx: %d dma_port:%d size=%dx%d, stride:%d, fmt:0x%x (0x%llx/0x%llx)\n",
 				ctx->stream_id, input_node, in_fmt->fmt.s.w,
 				in_fmt->fmt.s.h, in_fmt->fmt.stride[0],
-				in_fmt->fmt.format, (unsigned long)in_fmt->buf[0].iova,
-				(unsigned long)req_stream_data->frame_params.img_outs[0].buf[0][0].iova);
+				in_fmt->fmt.format, in_fmt->buf[0].iova,
+				req_stream_data->frame_params.img_outs[0].buf[0][0].iova);
 		}
 	} else {
 		input_node = MTKCAM_IPI_RAW_RAWI_2;
@@ -928,7 +925,6 @@ static void config_img_in_fmt_mstream(struct mtk_cam_device *cam,
 			in_fmt->fmt.format, (unsigned long)in_fmt->buf[0].iova,
 			(unsigned long)req_stream_data->frame_params.img_outs[0].buf[0][0].iova);
 	}
-
 }
 
 static int config_img_in_fmt(struct mtk_cam_device *cam,
@@ -948,8 +944,8 @@ static int config_img_in_fmt(struct mtk_cam_device *cam,
 		mtk_cam_get_img_fmt(cfg_fmt->fmt.pix_mp.pixelformat);
 	if (in_fmt->fmt.format == MTKCAM_IPI_IMG_FMT_UNKNOWN) {
 		dev_info(cam->dev, "pipe: %d, node:%d unknown pixel fmt:%d\n",
-			node->uid.pipe_id, node->desc.dma_port,
-			cfg_fmt->fmt.pix_mp.pixelformat);
+			 node->uid.pipe_id, node->desc.dma_port,
+			 cfg_fmt->fmt.pix_mp.pixelformat);
 		return -EINVAL;
 	}
 
@@ -1075,14 +1071,13 @@ static void check_mstream_buffer(struct mtk_cam_device *cam,
 
 		feature = req_stream_data->feature.raw_feature &
 				MTK_CAM_FEATURE_HDR_MASK;
-		is_m2m = mtk_cam_feature_is_mstream_m2m(
-				req_stream_data->feature.raw_feature);
+		is_m2m = mtk_cam_feature_is_mstream_m2m(req_stream_data->feature.raw_feature);
 
 		/* prepare working buffer */
 		buf_entry = mtk_cam_img_working_buf_get(ctx);
 		if (!buf_entry) {
 			dev_info(cam->dev, "%s: No img buf availablle: req:%d\n",
-			__func__, req_stream_data->frame_seq_no);
+				 __func__, req_stream_data->frame_seq_no);
 			WARN_ON(1);
 			return;
 		}
@@ -1197,19 +1192,19 @@ static int mtk_cam_req_set_fmt(struct mtk_cam_device *cam,
 				stream_data = mtk_cam_req_get_s_data(req, pipe_id, 0);
 				raw_pipeline = &cam->raw.pipelines[pipe_id];
 				mtk_cam_req_set_vfmt(cam, raw_pipeline,
-							stream_data);
+						     stream_data);
 				sd = &raw_pipeline->subdev;
 				pad = MTK_RAW_SINK;
 
 				/* Set MEDIA_PAD_FL_SINK pad's fmt */
 				for (pad = MTK_RAW_SINK_BEGIN;
-					pad < MTK_RAW_SOURCE_BEGIN; pad++) {
+				     pad < MTK_RAW_SOURCE_BEGIN; pad++) {
 					stream_data->pad_fmt[pad].format =
 						raw_pipeline->cfg[pad].mbus_fmt;
 				}
 				/* Set MEDIA_PAD_FL_SOURCE pad's fmt */
 				for (pad = MTK_RAW_SOURCE_BEGIN;
-					 pad < MTK_RAW_PIPELINE_PADS_NUM; pad++) {
+				     pad < MTK_RAW_PIPELINE_PADS_NUM; pad++) {
 					stream_data->pad_fmt[pad].format =
 						raw_pipeline->cfg[pad].mbus_fmt;
 				}
@@ -1305,7 +1300,6 @@ static int mtk_cam_fill_img_buf(struct mtkcam_ipi_img_output *img_out,
 	u32 aligned_width;
 	unsigned int addr_offset = 0;
 	int i;
-	(void) width;
 
 	if (is_mtk_format(pixelformat)) {
 		const struct mtk_format_info *info;
@@ -1326,11 +1320,11 @@ static int mtk_cam_fill_img_buf(struct mtkcam_ipi_img_output *img_out,
 				img_out->buf[0][0].size += ALIGN((aligned_width / 64), 8) * height;
 				img_out->buf[0][0].size += ALIGN((aligned_width / 64), 8) * height
 							   / 2;
-				img_out->buf[0][0].size += sizeof(struct UfbcBufferHeader);
+				img_out->buf[0][0].size += sizeof(struct ufbc_buffer_header);
 
 				pr_debug("plane:%d stride:%d plane_size:%d addr:0x%lx\n",
-					0, img_out->fmt.stride[0], img_out->buf[0][0].size,
-					(unsigned long)img_out->buf[0][0].iova);
+					 0, img_out->fmt.stride[0], img_out->buf[0][0].size,
+					 (unsigned long)img_out->buf[0][0].iova);
 			} else if (is_raw_ufo(pixelformat)) {
 				aligned_width = ALIGN(width, 64);
 				img_out->buf[0][0].iova = daddr;
@@ -1338,11 +1332,11 @@ static int mtk_cam_fill_img_buf(struct mtkcam_ipi_img_output *img_out,
 							 info->bit_r_den;
 				img_out->buf[0][0].size = img_out->fmt.stride[0] * height;
 				img_out->buf[0][0].size += ALIGN((aligned_width / 64), 8) * height;
-				img_out->buf[0][0].size += sizeof(struct UfbcBufferHeader);
+				img_out->buf[0][0].size += sizeof(struct ufbc_buffer_header);
 
 				pr_debug("plane:%d stride:%d plane_size:%d addr:0x%lx\n",
-					0, img_out->fmt.stride[0], img_out->buf[0][0].size,
-					(unsigned long)img_out->buf[0][0].iova);
+					 0, img_out->fmt.stride[0], img_out->buf[0][0].size,
+					 (unsigned long)img_out->buf[0][0].iova);
 			} else {
 				for (i = 0; i < info->comp_planes; i++) {
 					unsigned int hdiv = (i == 0) ? 1 : info->hdiv;
@@ -1355,8 +1349,8 @@ static int mtk_cam_fill_img_buf(struct mtkcam_ipi_img_output *img_out,
 						* DIV_ROUND_UP(height, vdiv);
 					addr_offset += img_out->buf[0][i].size;
 					pr_debug("plane:%d stride:%d plane_size:%d addr:0x%lx\n",
-						i, img_out->fmt.stride[i], img_out->buf[0][i].size,
-						(unsigned long)img_out->buf[0][i].iova);
+						 i, img_out->fmt.stride[i], img_out->buf[0][i].size,
+						 (unsigned long)img_out->buf[0][i].iova);
 				}
 			}
 		} else {
@@ -1382,8 +1376,8 @@ static int mtk_cam_fill_img_buf(struct mtkcam_ipi_img_output *img_out,
 					* DIV_ROUND_UP(height, vdiv);
 				addr_offset += img_out->buf[0][i].size;
 				pr_debug("stride:%d plane_size:%d addr:0x%lx\n",
-					img_out->fmt.stride[i], img_out->buf[0][i].size,
-					(unsigned long)img_out->buf[0][i].iova);
+					 img_out->fmt.stride[i], img_out->buf[0][i].size,
+					 (unsigned long)img_out->buf[0][i].iova);
 			}
 		} else {
 			pr_debug("do not support non contiguous mplane\n");
@@ -1459,10 +1453,21 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 						f->fmt.pix_mp.plane_fmt[0].sizeimage;
 
 					pr_debug("mstream ne_se m2m ne imgo:0x%lx size:%d se imgo:0x%lx size:%d\n",
-					(unsigned long)mstream_frame_param->img_outs[desc_id].buf[0][0].iova,
-					mstream_frame_param->img_outs[desc_id].buf[0][0].size,
-					(unsigned long)frame_param->img_outs[desc_id].buf[0][0].iova,
-					frame_param->img_outs[desc_id].buf[0][0].size);
+						 (unsigned long)mstream_frame_param
+							->img_outs[desc_id]
+							.buf[0][0]
+							.iova,
+						 mstream_frame_param
+							->img_outs[desc_id]
+							.buf[0][0]
+							.size,
+						 (unsigned long)frame_param
+							->img_outs[desc_id]
+							.buf[0][0]
+							.iova,
+						 frame_param->img_outs[desc_id]
+							.buf[0][0]
+							.size);
 
 					/**
 					 * 4. 2nd exp SE Intput =
@@ -1478,11 +1483,11 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 						f->fmt.pix_mp.plane_fmt[i].sizeimage;
 
 					pr_debug("mstream ne_se m2m se rawi2:0x%lx size:%d\n",
-						(unsigned long)frame_param->img_ins[in_node -
-						MTKCAM_IPI_RAW_RAWI_2].
-						buf[0].iova, frame_param->img_ins[in_node -
-						MTKCAM_IPI_RAW_RAWI_2].
-						buf[0].size);
+						 (unsigned long)frame_param->img_ins[in_node -
+						 MTKCAM_IPI_RAW_RAWI_2].
+						 buf[0].iova, frame_param->img_ins[in_node -
+						 MTKCAM_IPI_RAW_RAWI_2].
+						 buf[0].size);
 				} else if (node->desc.id == MTK_RAW_RAWI_2_IN) {
 					// 1. 1st exp NE input
 					int in_node = MTKCAM_IPI_RAW_RAWI_2;
@@ -1494,11 +1499,16 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 						f->fmt.pix_mp.plane_fmt[0].sizeimage;
 
 					pr_debug("mstream ne_se m2m ne rawi2:0x%lx size:%d\n",
-						(unsigned long)mstream_frame_param->img_ins[
-						in_node -
-						MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
-						mstream_frame_param->img_ins[in_node -
-						MTKCAM_IPI_RAW_RAWI_2].buf[0].size);
+						 (unsigned long)mstream_frame_param
+							->img_ins[in_node -
+								  MTKCAM_IPI_RAW_RAWI_2]
+							.buf[0]
+							.iova,
+						 mstream_frame_param
+							->img_ins[in_node -
+								  MTKCAM_IPI_RAW_RAWI_2]
+							.buf[0]
+							.size);
 				}
 			} else if (i == 1) {
 				if (node->desc.id == MTK_RAW_MAIN_STREAM_OUT) {
@@ -1515,10 +1525,10 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 						f->fmt.pix_mp.plane_fmt[i].sizeimage;
 
 					pr_debug("mstream ne_se m2m se rawi6:0x%lx size:%d\n",
-						(unsigned long)frame_param->img_ins[in_node -
-						MTKCAM_IPI_RAW_RAWI_2].
-						buf[0].iova, frame_param->img_ins[in_node -
-						MTKCAM_IPI_RAW_RAWI_2].buf[0].size);
+						 (unsigned long)frame_param->img_ins[in_node -
+						 MTKCAM_IPI_RAW_RAWI_2].
+						 buf[0].iova, frame_param->img_ins[in_node -
+						 MTKCAM_IPI_RAW_RAWI_2].buf[0].size);
 				}
 			}
 		} else { // MSTREAM_SE_NE
@@ -1527,7 +1537,6 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 					int in_node;
 					unsigned int desc_id =
 						node->desc.id - MTK_RAW_SOURCE_BEGIN;
-
 
 					// 3. 1st exp SE output
 					// as normal 1 exposure flow
@@ -1542,10 +1551,21 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 						f->fmt.pix_mp.plane_fmt[i].sizeimage;
 
 					pr_debug("mstream se_ne m2m se imgo:0x%lx size:%d ne imgo:0x%lx size:%d\n",
-					(unsigned long)mstream_frame_param->img_outs[desc_id].buf[0][0].iova,
-					mstream_frame_param->img_outs[desc_id].buf[0][0].size,
-					(unsigned long)frame_param->img_outs[desc_id].buf[0][0].iova,
-					frame_param->img_outs[desc_id].buf[0][0].size);
+						 (unsigned long)mstream_frame_param
+							->img_outs[desc_id]
+							.buf[0][0]
+							.iova,
+						 mstream_frame_param
+							->img_outs[desc_id]
+							.buf[0][0]
+							.size,
+						 (unsigned long)frame_param
+							->img_outs[desc_id]
+							.buf[0][0]
+							.iova,
+						 frame_param->img_outs[desc_id]
+							.buf[0][0]
+							.size);
 
 					/**
 					 * 4. 2nd exp NE Intput =
@@ -1561,10 +1581,10 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 						f->fmt.pix_mp.plane_fmt[i].sizeimage;
 
 					pr_debug("mstream se_ne m2m ne rawi2:0x%lx size:%d\n",
-						(unsigned long)frame_param->img_ins[in_node -
-						MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
-						frame_param->img_ins[in_node -
-						MTKCAM_IPI_RAW_RAWI_2].buf[0].size);
+						 (unsigned long)frame_param->img_ins[in_node -
+						 MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
+						 frame_param->img_ins[in_node -
+						 MTKCAM_IPI_RAW_RAWI_2].buf[0].size);
 				} else if (node->desc.id == MTK_RAW_RAWI_2_IN) {
 					// 1. 1st exp SE input
 					int in_node = MTKCAM_IPI_RAW_RAWI_2;
@@ -1577,10 +1597,16 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 						f->fmt.pix_mp.plane_fmt[i].sizeimage;
 
 					pr_debug("mstream se_ne m2m se rawi2:0x%lx size:%d\n",
-						(unsigned long)mstream_frame_param->img_ins[
-						in_node - MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
-						mstream_frame_param->img_ins[in_node -
-						MTKCAM_IPI_RAW_RAWI_2].buf[0].size);
+						 (unsigned long)mstream_frame_param
+							->img_ins[in_node -
+								  MTKCAM_IPI_RAW_RAWI_2]
+							.buf[0]
+							.iova,
+						 mstream_frame_param
+							->img_ins[in_node -
+								  MTKCAM_IPI_RAW_RAWI_2]
+							.buf[0]
+							.size);
 				}
 			} else if (i == 1) {
 				if (node->desc.id == MTK_RAW_MAIN_STREAM_OUT) {
@@ -1596,10 +1622,10 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 						f->fmt.pix_mp.plane_fmt[i].sizeimage;
 
 					pr_debug("mstream se_ne m2m ne rawi6:0x%lx size:%d\n",
-						(unsigned long)frame_param->img_ins[in_node -
-						MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
-						frame_param->img_ins[in_node -
-						MTKCAM_IPI_RAW_RAWI_2].buf[0].size);
+						 (unsigned long)frame_param->img_ins[in_node -
+						 MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
+						 frame_param->img_ins[in_node -
+						 MTKCAM_IPI_RAW_RAWI_2].buf[0].size);
 				}
 			}
 		}
@@ -1621,8 +1647,13 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 					f->fmt.pix_mp.plane_fmt[i].sizeimage;
 
 				pr_debug("mstream ne_se ne imgo:0x%lx size:%d\n",
-				(unsigned long)mstream_frame_param->img_outs[desc_id].buf[0][0].iova,
-				mstream_frame_param->img_outs[desc_id].buf[0][0].size);
+					 (unsigned long)mstream_frame_param
+						->img_outs[desc_id]
+						.buf[0][0]
+						.iova,
+					 mstream_frame_param->img_outs[desc_id]
+						.buf[0][0]
+						.size);
 			} else if (i == 1) { // then SE
 				// in = NE output
 				int in_node = MTKCAM_IPI_RAW_RAWI_2;
@@ -1638,12 +1669,23 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 				frame_param->img_outs[desc_id].buf[0][0].size =
 					f->fmt.pix_mp.plane_fmt[i].sizeimage;
 				pr_debug("mstream ne_se se rawi:0x%lx size:%d, imgo:0x%lx size:%d\n",
-					(unsigned long)frame_param->img_ins[in_node -
-					MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
-					frame_param->img_ins[in_node -
-					MTKCAM_IPI_RAW_RAWI_2].buf[0].size,
-					(unsigned long)frame_param->img_outs[desc_id].buf[0][0].iova,
-					frame_param->img_outs[desc_id].buf[0][0].size);
+					 (unsigned long)frame_param
+						->img_ins[in_node -
+							  MTKCAM_IPI_RAW_RAWI_2]
+						.buf[0]
+						.iova,
+					 frame_param
+						->img_ins[in_node -
+							  MTKCAM_IPI_RAW_RAWI_2]
+						.buf[0]
+						.size,
+					 (unsigned long)frame_param
+						->img_outs[desc_id]
+						.buf[0][0]
+						.iova,
+					 frame_param->img_outs[desc_id]
+						.buf[0][0]
+						.size);
 			}
 		} else {
 			if (i == 0) { // normal output SE(plane[1]) first
@@ -1652,8 +1694,13 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 				mstream_frame_param->img_outs[desc_id].buf[0][0].size =
 					f->fmt.pix_mp.plane_fmt[i].sizeimage;
 				pr_debug("mstream se_ne se imgo:0x%lx size:%d\n",
-				(unsigned long)mstream_frame_param->img_outs[desc_id].buf[0][0].iova,
-				mstream_frame_param->img_outs[desc_id].buf[0][0].size);
+					 (unsigned long)mstream_frame_param
+						->img_outs[desc_id]
+						.buf[0][0]
+						.iova,
+					 mstream_frame_param->img_outs[desc_id]
+						.buf[0][0]
+						.size);
 			} else if (i == 1) { // then NE
 				// in = SE output
 				int in_node = MTKCAM_IPI_RAW_RAWI_2;
@@ -1669,12 +1716,23 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 				frame_param->img_outs[desc_id].buf[0][0].size =
 					f->fmt.pix_mp.plane_fmt[i].sizeimage;
 				pr_debug("mstream se_ne ne rawi:0x%lx size:%d, imgo:0x%lx size:%d\n",
-					(unsigned long)frame_param->img_ins[in_node -
-					MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
-					frame_param->img_ins[in_node -
-					MTKCAM_IPI_RAW_RAWI_2].buf[0].size,
-					(unsigned long)frame_param->img_outs[desc_id].buf[0][0].iova,
-					frame_param->img_outs[desc_id].buf[0][0].size);
+					 (unsigned long)frame_param
+						->img_ins[in_node -
+							  MTKCAM_IPI_RAW_RAWI_2]
+						.buf[0]
+						.iova,
+					 frame_param
+						->img_ins[in_node -
+							  MTKCAM_IPI_RAW_RAWI_2]
+						.buf[0]
+						.size,
+					 (unsigned long)frame_param
+						->img_outs[desc_id]
+						.buf[0][0]
+						.iova,
+					 frame_param->img_outs[desc_id]
+						.buf[0][0]
+						.size);
 			}
 		}
 	}
@@ -1697,9 +1755,9 @@ static int mtk_cam_hdr_buf_update(struct vb2_buffer *vb,
 		vb->planes[i].data_offset =
 			i * f->fmt.pix_mp.plane_fmt[i].sizeimage;
 		if (mtk_cam_feature_is_mstream(feature) ||
-				mtk_cam_feature_is_mstream_m2m(feature)) {
+		    mtk_cam_feature_is_mstream_m2m(feature)) {
 			mtk_cam_mstream_buf_update(req, pipe_id, feature,
-						desc_id, i, vb, f);
+						   desc_id, i, vb, f);
 		}
 	}
 
@@ -1708,7 +1766,7 @@ static int mtk_cam_hdr_buf_update(struct vb2_buffer *vb,
 
 /* Update raw_param.imgo_path_sel */
 static void mtk_cam_config_raw_path(struct mtk_cam_request_stream_data *s_data,
-				   struct mtk_cam_buffer *buf)
+				    struct mtk_cam_buffer *buf)
 {
 	struct mtk_cam_ctx *ctx;
 	struct mtk_cam_device *cam;
@@ -1785,13 +1843,13 @@ static int mtk_cam_config_raw_img_out_imgo(struct mtk_cam_request_stream_data *s
 		mtk_cam_fill_img_buf(img_out, cfg_fmt, buf->daddr);
 
 	if ((feature & MTK_CAM_FEATURE_HDR_MASK) &&
-		!(feature & MTK_CAM_FEATURE_OFFLINE_M2M_MASK)) {
+	    !(feature & MTK_CAM_FEATURE_OFFLINE_M2M_MASK)) {
 		hdr_feature = feature & MTK_CAM_FEATURE_HDR_MASK;
 		if (hdr_feature == MSTREAM_NE_SE ||
 		    hdr_feature == MSTREAM_SE_NE) {
 			scenario = MSTREAM;
 			mtk_cam_hdr_buf_update(vb, scenario, req, node->uid.pipe_id,
-							feature, cfg_fmt);
+					       feature, cfg_fmt);
 		}
 	} else if (mtk_cam_feature_is_mstream_m2m(feature)) {
 		mtk_cam_hdr_buf_update(vb, MSTREAM_M2M, req,
@@ -1878,8 +1936,8 @@ static int mtk_cam_config_raw_img_out(struct mtk_cam_request_stream_data *s_data
 			img_out->buf[i][0].size = img_out->buf[0][0].size;
 			for (plane = 1 ; plane < comp_planes; plane++) {
 				img_out->buf[i][plane].iova =
-					img_out->buf[i][plane-1].iova +
-					img_out->buf[i][plane-1].size;
+					img_out->buf[i][plane - 1].iova +
+					img_out->buf[i][plane - 1].size;
 				img_out->buf[i][plane].size =
 					img_out->buf[0][plane].size;
 			}
@@ -1894,8 +1952,8 @@ static int mtk_cam_config_raw_img_out(struct mtk_cam_request_stream_data *s_data
 
 				for (p = 1 ; p < comp_planes; p++) {
 					img_out->buf[i][p].iova =
-						img_out->buf[i][p-1].iova +
-						img_out->buf[i][p-1].size;
+						img_out->buf[i][p - 1].iova +
+						img_out->buf[i][p - 1].size;
 					img_out->buf[i][p].size =
 						img_out->buf[0][p].size;
 				}
@@ -1910,16 +1968,14 @@ static int mtk_cam_config_raw_img_out(struct mtk_cam_request_stream_data *s_data
 				img_out->buf[i][0].size = img_out->buf[0][0].size;
 				for (p = 1 ; p < comp_planes; p++) {
 					img_out->buf[i][p].iova =
-						img_out->buf[i][p-1].iova +
-						img_out->buf[i][p-1].size;
+						img_out->buf[i][p - 1].iova +
+						img_out->buf[i][p - 1].size;
 					img_out->buf[i][p].size =
 						img_out->buf[0][p].size;
 				}
 			}
 		}
-
 	}
-
 	return 0;
 }
 
@@ -1974,8 +2030,9 @@ mtk_cam_config_raw_img_fmt(struct mtk_cam_request_stream_data *s_data,
 	if (ret)
 		return ret;
 
-	if ((mtk_cam_feature_is_mstream(feature) || mtk_cam_feature_is_mstream_m2m(feature))
-	    && node->desc.dma_port == MTKCAM_IPI_RAW_IMGO) {
+	if ((mtk_cam_feature_is_mstream(feature) ||
+	     mtk_cam_feature_is_mstream_m2m(feature)) &&
+	    node->desc.dma_port == MTKCAM_IPI_RAW_IMGO) {
 		ret = config_img_fmt_mstream(ctx, req,
 					     cfg_fmt, node,
 					     sd_width, sd_height, feature);
@@ -2018,7 +2075,7 @@ mtk_cam_config_raw_img_in_rawi2(struct mtk_cam_request_stream_data *s_data,
 	}
 
 	if (feature & MTK_CAM_FEATURE_OFFLINE_M2M_MASK &&
-		feature & MTK_CAM_FEATURE_HDR_MASK) {
+	    feature & MTK_CAM_FEATURE_HDR_MASK) {
 		if (mtk_cam_feature_is_mstream_m2m(feature)) {
 			mtk_cam_hdr_buf_update(vb, MSTREAM_M2M,
 					       req, node->uid.pipe_id,
@@ -2180,7 +2237,7 @@ static int mtk_cam_dev_req_is_stream_on(struct mtk_cam_device *cam,
 }
 
 static void mtk_cam_req_work_init(struct mtk_cam_req_work *work,
-	struct mtk_cam_request_stream_data *s_data)
+				  struct mtk_cam_request_stream_data *s_data)
 {
 	work->s_data = s_data;
 }
@@ -2219,23 +2276,22 @@ static void fill_mstream_s_data(struct mtk_cam_ctx *ctx,
 	atomic_set(&ctx->enqueued_frame_seq_no, req_stream_data->frame_seq_no);
 
 	pr_debug("%s: frame_seq:%d, frame_mstream_seq:%d\n",
-		__func__, req_stream_data->frame_seq_no,
-		req_stream_data_mstream->frame_seq_no);
+		 __func__, req_stream_data->frame_seq_no,
+		 req_stream_data_mstream->frame_seq_no);
 
 	req_stream_data_mstream->ctx = ctx;
 	req_stream_data_mstream->no_frame_done_cnt = 0;
 	atomic_set(&req_stream_data_mstream->sensor_work.is_queued, 0);
 	atomic_set(&req_stream_data_mstream->dbg_work.state,
-			MTK_CAM_REQ_DBGWORK_S_INIT);
+		   MTK_CAM_REQ_DBGWORK_S_INIT);
 	req_stream_data_mstream->dbg_work.dump_flags = 0;
 	atomic_set(&req_stream_data_mstream->dbg_exception_work.state,
-			MTK_CAM_REQ_DBGWORK_S_INIT);
+		   MTK_CAM_REQ_DBGWORK_S_INIT);
 	req_stream_data_mstream->dbg_exception_work.dump_flags = 0;
 	atomic_set(&req_stream_data_mstream->frame_done_work.is_queued, 0);
 
 	frame_work = &req_stream_data_mstream->frame_work;
 	mtk_cam_req_work_init(frame_work, req_stream_data_mstream);
-
 
 	for (j = MTKCAM_SUBDEV_RAW_START;
 	     j < MTKCAM_SUBDEV_RAW_START + cam->num_raw_devices; j++) {
@@ -2267,19 +2323,15 @@ static void mtk_cam_req_s_data_init(struct mtk_cam_request *req,
 	 * and may by updated by qbuf before request enqueue
 	 * so we don't reset it here.
 	 */
-	mtk_cam_req_work_init(&req_stream_data->seninf_s_fmt_work,
-			req_stream_data);
-		mtk_cam_req_work_init(&req_stream_data->frame_work,
-			req_stream_data);
-		mtk_cam_req_work_init(&req_stream_data->frame_done_work,
-			req_stream_data);
-		mtk_cam_req_work_init(&req_stream_data->meta1_done_work,
-			req_stream_data);
-		/**
-		 * clean the param structs since we support req reinit.
-		 * the mtk_cam_request may not be "zero" when it is
-		 * enqueued.
-		 */
+	mtk_cam_req_work_init(&req_stream_data->seninf_s_fmt_work, req_stream_data);
+	mtk_cam_req_work_init(&req_stream_data->frame_work, req_stream_data);
+	mtk_cam_req_work_init(&req_stream_data->frame_done_work, req_stream_data);
+	mtk_cam_req_work_init(&req_stream_data->meta1_done_work, req_stream_data);
+	/**
+	 * clean the param structs since we support req reinit.
+	 * the mtk_cam_request may not be "zero" when it is
+	 * enqueued.
+	 */
 	memset(&req_stream_data->frame_params, 0,
 	       sizeof(req_stream_data->frame_params));
 	memset(&req_stream_data->mtk_cam_exposure, 0,
@@ -2287,7 +2339,6 @@ static void mtk_cam_req_s_data_init(struct mtk_cam_request *req,
 
 	/* generally is single exposure */
 	req_stream_data->frame_params.raw_param.exposure_num = 1;
-
 }
 
 void mtk_cam_dev_req_try_queue(struct mtk_cam_device *cam)
@@ -2322,7 +2373,7 @@ void mtk_cam_dev_req_try_queue(struct mtk_cam_device *cam)
 			if (job_count + enqueue_req_cnt >=
 			    RAW_PIPELINE_NUM * MTK_CAM_MAX_RUNNING_JOBS) {
 				dev_dbg(cam->dev, "jobs are full, job cnt(%d)\n",
-					 job_count);
+					job_count);
 				break;
 			}
 			dev_dbg(cam->dev, "%s job cnt(%d), allow req_enqueue(%s)\n",
@@ -2564,7 +2615,7 @@ static unsigned int mtk_cam_req_get_pipe_used(struct media_request *req)
 				feature = raw_pipeline->feature_pending;
 			}
 			if (mtk_cam_feature_is_mstream(feature) ||
-					mtk_cam_feature_is_mstream_m2m(feature))
+			    mtk_cam_feature_is_mstream_m2m(feature))
 				mtk_cam_req_p_data_init(cam_req, i, 2);
 			else
 				mtk_cam_req_p_data_init(cam_req, i, 1);
@@ -2622,7 +2673,7 @@ static int mtk_cam_link_notify(struct media_link *link, u32 flags,
 	struct mtk_cam_device *cam;
 
 	if (source->function != MEDIA_ENT_F_VID_IF_BRIDGE ||
-		notification != MEDIA_DEV_NOTIFY_POST_LINK_CH)
+	    notification != MEDIA_DEV_NOTIFY_POST_LINK_CH)
 		return v4l2_pipeline_link_notify(link, flags, notification);
 
 	subdev = media_entity_to_v4l2_subdev(sink);
@@ -2633,7 +2684,7 @@ static int mtk_cam_link_notify(struct media_link *link, u32 flags,
 		return v4l2_pipeline_link_notify(link, flags, notification);
 
 	dev_info(cam->dev, "stream_id(%d) is streaming, can't change link\n",
-		ctx->stream_id);
+		 ctx->stream_id);
 
 	return -EBUSY;
 }
@@ -2777,11 +2828,10 @@ static int isp_composer_handle_ack(struct mtk_cam_device *cam,
 
 	/* Do nothing if the user doesn't enable force dump */
 	if (mtk_cam_feature_is_mstream(s_data->feature.raw_feature) ||
-			mtk_cam_feature_is_mstream_m2m(s_data->feature.raw_feature)) {
+	    mtk_cam_feature_is_mstream_m2m(s_data->feature.raw_feature)) {
 		struct mtk_cam_request_stream_data *mstream_s_data;
 
-		mstream_s_data = mtk_cam_req_get_s_data(
-							s_data->req, ctx->stream_id, 0);
+		mstream_s_data = mtk_cam_req_get_s_data(s_data->req, ctx->stream_id, 0);
 		if (s_data->frame_seq_no ==
 		    mstream_s_data->frame_seq_no) {
 			mtk_cam_req_dump(s_data,
@@ -2796,8 +2846,8 @@ static int isp_composer_handle_ack(struct mtk_cam_device *cam,
 
 	if (ipi_msg->ack_data.ret) {
 		mtk_cam_req_dump(s_data,
-			MTK_CAM_REQ_DUMP_DEQUEUE_FAILED,
-			"Camsys compose error", false);
+				 MTK_CAM_REQ_DUMP_DEQUEUE_FAILED,
+				 "Camsys compose error", false);
 	}
 	if (mtk_cam_is_m2m(ctx)) {
 		spin_lock(&ctx->composed_buffer_list.lock);
@@ -2815,7 +2865,7 @@ static int isp_composer_handle_ack(struct mtk_cam_device *cam,
 		spin_unlock(&ctx->processing_buffer_list.lock);
 	}
 
-	if ((ctx->composed_frame_seq_no == 1) || is_m2m_apply_cq) {
+	if (ctx->composed_frame_seq_no == 1 || is_m2m_apply_cq) {
 		struct device *dev;
 		/* apply raw CQ */
 		spin_lock(&ctx->processing_buffer_list.lock);
@@ -3038,8 +3088,7 @@ static int mtk_cam_s_data_dev_config(struct mtk_cam_request_stream_data *s_data)
 	/* Update cfg_in_param */
 	cfg_in_param = &config_param.input;
 	cfg_in_param->pixel_mode = ctx->pipe->res_config.tgo_pxl_mode;
-	cfg_in_param->subsample = mtk_cam_get_subsample_ratio(
-					ctx->pipe->feature_active);
+	cfg_in_param->subsample = mtk_cam_get_subsample_ratio(ctx->pipe->feature_active);
 
 	cfg_in_param->data_pattern = MTKCAM_IPI_SENSOR_PATTERN_NORMAL;
 	img_fmt = &pipe->vdev_nodes[MTK_RAW_SINK].pending_fmt;
@@ -3061,7 +3110,7 @@ static int mtk_cam_s_data_dev_config(struct mtk_cam_request_stream_data *s_data)
 	config_param.flags = MTK_CAM_IPI_CONFIG_TYPE_INPUT_CHANGE;
 
 	dev_dbg(dev, "%s: config_param flag:0x%x enabled_raw:0x%x\n", __func__,
-			config_param.flags, s_raw_pipe_data->enabled_raw);
+		config_param.flags, s_raw_pipe_data->enabled_raw);
 
 	update_hw_mapping(ctx, &config_param);
 
@@ -3164,7 +3213,7 @@ static void isp_tx_frame_worker(struct work_struct *work)
 	if (req_stream_data->flags & MTK_CAM_REQ_S_DATA_FLAG_SINK_FMT_UPDATE)
 		mtk_cam_s_data_dev_config(req_stream_data);
 
-	if (s_raw_pipe_data == NULL) {
+	if (!s_raw_pipe_data) {
 		dev_info(cam->dev, "error: %s: s_raw_pipe_data = NULL\n", __func__);
 		return;
 	}
@@ -3197,29 +3246,29 @@ static void isp_tx_frame_worker(struct work_struct *work)
 	session->frame_no = req_stream_data->frame_seq_no;
 
 	if (!(mtk_cam_is_mstream(ctx) &&
-		req_stream_data->frame_params.raw_param.exposure_num == 1)) {
+	      req_stream_data->frame_params.raw_param.exposure_num == 1)) {
 		frame_param = &req_stream_data->frame_params;
 		for (i = 0; i < CAM_MAX_IMAGE_INPUT; i++) {
 			if (frame_param->img_ins[i].buf[0].iova != 0 &&
-				frame_param->img_ins[i].uid.id != 0)
+			    frame_param->img_ins[i].uid.id != 0)
 				req_stream_data->raw_dmas |=
 					(1ULL << frame_param->img_ins[i].uid.id);
 		}
 		for (i = 0; i < CAM_MAX_IMAGE_OUTPUT; i++) {
 			if (frame_param->img_outs[i].buf[0][0].iova != 0 &&
-				frame_param->img_outs[i].uid.id != 0)
+			    frame_param->img_outs[i].uid.id != 0)
 				req_stream_data->raw_dmas |=
 					(1ULL << frame_param->img_outs[i].uid.id);
 		}
 		for (i = 0; i < CAM_MAX_META_OUTPUT; i++) {
 			if (frame_param->meta_outputs[i].buf.iova != 0 &&
-				frame_param->meta_outputs[i].uid.id != 0)
+			    frame_param->meta_outputs[i].uid.id != 0)
 				req_stream_data->raw_dmas |=
 					(1ULL << frame_param->meta_outputs[i].uid.id);
 		}
 		for (i = 0; i < CAM_MAX_PIPE_USED; i++) {
 			if (frame_param->meta_inputs[i].buf.iova != 0 &&
-				frame_param->meta_outputs[i].uid.id != 0)
+			    frame_param->meta_outputs[i].uid.id != 0)
 				req_stream_data->raw_dmas |=
 					(1ULL << frame_param->meta_inputs[i].uid.id);
 		}
@@ -3245,10 +3294,10 @@ static void isp_tx_frame_worker(struct work_struct *work)
 	scp_ipi_send(cam->scp, SCP_IPI_ISP_FRAME, &event,
 		     sizeof(event), MTK_CAM_IPI_SEND_TIMEOUT);
 	dev_dbg(cam->dev,
-		 "%s: IPI send id: %d, ctx:%d, seq:%d, bin:(0x%x)\n",
-		 req->req.debug_str, event.cmd_id, session->session_id,
-		 req_stream_data->frame_seq_no,
-		 frame_data->raw_param.bin_flag);
+		"%s: IPI send id: %d, ctx:%d, seq:%d, bin:(0x%x)\n",
+		req->req.debug_str, event.cmd_id, session->session_id,
+		req_stream_data->frame_seq_no,
+		frame_data->raw_param.bin_flag);
 }
 
 void mtk_cam_dev_req_enqueue(struct mtk_cam_device *cam,
@@ -3270,7 +3319,7 @@ void mtk_cam_dev_req_enqueue(struct mtk_cam_device *cam,
 			if (!ctx->streaming)
 				continue;
 			atomic_set(&ctx->sensor_ctrl.sensor_enq_seq_no,
-				atomic_read(&ctx->enqueued_frame_seq_no));
+				   atomic_read(&ctx->enqueued_frame_seq_no));
 			/*sensor setting after request drained check*/
 			if (ctx->used_raw_num) {
 				if (ctx->pipe->feature_active == 0 &&
@@ -3278,17 +3327,16 @@ void mtk_cam_dev_req_enqueue(struct mtk_cam_device *cam,
 					drained_seq_no =
 						atomic_read(&sensor_ctrl->last_drained_seq_no);
 					if (atomic_read(&sensor_ctrl->sensor_enq_seq_no) ==
-						drained_seq_no)
-						mtk_cam_submit_kwork_in_sensorctrl(
-							sensor_ctrl->sensorsetting_wq,
-							sensor_ctrl);
+					    drained_seq_no)
+						mtk_cam_submit_kwork_in_sensorctrl
+						(sensor_ctrl->sensorsetting_wq, sensor_ctrl);
 				}
 			}
 			req_stream_data = mtk_cam_req_get_s_data(req, stream_id, 0);
 
 			if (req_stream_data->frame_seq_no == 1 ||
 			    ((mtk_cam_is_mstream(ctx) || mtk_cam_is_mstream_m2m(ctx)) &&
-			    (req_stream_data->frame_seq_no == 2)))
+			    req_stream_data->frame_seq_no == 2))
 				initial_frame = 1;
 			frame_work = &req_stream_data->frame_work;
 			mtk_cam_req_work_init(frame_work, req_stream_data);
@@ -3305,22 +3353,24 @@ void mtk_cam_dev_req_enqueue(struct mtk_cam_device *cam,
 				}
 			}
 
-			if (ctx->sensor && (initial_frame ||
-					mtk_cam_is_m2m(ctx))) {
+			if (ctx->sensor &&
+			    (initial_frame || mtk_cam_is_m2m(ctx))) {
 				if (mtk_cam_is_mstream(ctx) || mtk_cam_is_mstream_m2m(ctx))
 					mtk_cam_mstream_initial_sensor_setup(req, ctx);
 				else
 					mtk_cam_initial_sensor_setup(req, ctx);
 			}
 			if (ctx->used_raw_num != 0) {
-				if (ctx->sensor && MTK_CAM_INITIAL_REQ_SYNC == 0 &&
-					(ctx->pipe->feature_active == 0) &&
-					req_stream_data->frame_seq_no == 2) {
+				if (ctx->sensor &&
+				    MTK_CAM_INITIAL_REQ_SYNC == 0 &&
+				    ctx->pipe->feature_active == 0 &&
+				    req_stream_data->frame_seq_no == 2) {
 					mtk_cam_initial_sensor_setup(req, ctx);
 				}
 			} else {
-				if (ctx->sensor && MTK_CAM_INITIAL_REQ_SYNC == 0 &&
-					req_stream_data->frame_seq_no == 2) {
+				if (ctx->sensor &&
+				    MTK_CAM_INITIAL_REQ_SYNC == 0 &&
+				    req_stream_data->frame_seq_no == 2) {
 					mtk_cam_initial_sensor_setup(req, ctx);
 				}
 			}
@@ -3329,27 +3379,28 @@ void mtk_cam_dev_req_enqueue(struct mtk_cam_device *cam,
 			if (mtk_cam_is_mstream(ctx) || mtk_cam_is_mstream_m2m(ctx)) {
 				int frame_cnt;
 
-				for (frame_cnt = 1; frame_cnt <= MTKCAM_MSTREAM_MAX;
-						frame_cnt++) {
+				for (frame_cnt = 1;
+				     frame_cnt <= MTKCAM_MSTREAM_MAX;
+				     frame_cnt++) {
 					if (frame_cnt == 1) { // first exposure
 						dev_dbg(cam->dev, "%s: mstream 1st exp frame\n",
 							__func__);
 						req_stream_data =
 							mtk_cam_req_get_s_data(req,
-							stream_id, 1);
+									       stream_id, 1);
 					} else { // second exposure
 						dev_dbg(cam->dev, "%s: mstream 2nd exp frame\n",
 							__func__);
 						req_stream_data =
 							mtk_cam_req_get_s_data(req,
-							stream_id, 0);
+									       stream_id, 0);
 					}
 					frame_work = &req_stream_data->frame_work;
 					mtk_cam_req_dump_work_init(req_stream_data);
 					INIT_WORK(&frame_work->work,
-						isp_tx_frame_worker);
+						  isp_tx_frame_worker);
 					queue_work(ctx->composer_wq,
-						&frame_work->work);
+						   &frame_work->work);
 				}
 			} else {
 				mtk_cam_req_dump_work_init(req_stream_data);
@@ -3389,7 +3440,7 @@ mtk_cam_raw_pipeline_config(struct mtk_cam_ctx *ctx,
 		for (i = 0; i < ARRAY_SIZE(raw->devs); i++) {
 			if (pipe->enabled_raw & 1 << i) {
 				dev_info(raw->cam_dev, "%s: power off raw (%d) for reset\n",
-						 __func__, i);
+					 __func__, i);
 				pm_runtime_put_sync(raw->devs[i]);
 			}
 		}
@@ -3398,7 +3449,7 @@ mtk_cam_raw_pipeline_config(struct mtk_cam_ctx *ctx,
 	ret = mtk_cam_raw_select(ctx, cfg_in_param);
 	if (ret) {
 		dev_info(raw->cam_dev, "failed select raw: %d\n",
-			ctx->stream_id);
+			 ctx->stream_id);
 		return ret;
 	}
 
@@ -3409,14 +3460,14 @@ mtk_cam_raw_pipeline_config(struct mtk_cam_ctx *ctx,
 
 			if (ret < 0) {
 				dev_info(raw->cam_dev,
-					"failed at pm_runtime_get_sync: %s\n",
-					dev_driver_string(raw->devs[i]));
+					 "failed at pm_runtime_get_sync: %s\n",
+					 dev_driver_string(raw->devs[i]));
 
 				/* put devices already get */
 				for (; i >= 0; i--) {
 					pm_runtime_put_sync(raw->devs[i]);
 					dev_info(raw->cam_dev, "%s: power off raw (%d)\n",
-							__func__, i);
+						 __func__, i);
 				}
 
 				return ret;
@@ -3426,7 +3477,7 @@ mtk_cam_raw_pipeline_config(struct mtk_cam_ctx *ctx,
 
 	ctx->used_raw_dev = pipe->enabled_raw;
 	dev_info(raw->cam_dev, "ctx_id %d used_raw_dev 0x%x pipe_id %d\n",
-		ctx->stream_id, ctx->used_raw_dev, pipe->id);
+		 ctx->stream_id, ctx->used_raw_dev, pipe->id);
 	return 0;
 }
 
@@ -3444,11 +3495,11 @@ void mtk_cam_apply_pending_dev_config(struct mtk_cam_request_stream_data *s_data
 	ctx->used_raw_dev = s_raw_pipe_data->enabled_raw;
 
 	dev_info(ctx->cam->dev,
-		"%s:%s:pipe(%d):seq(%d):feature_active(0x%llx), ctx->pipe->user_res.raw_res.feature(%lld), enabled_raw(0x%x)\n",
-		__func__, debug_str, ctx->stream_id, s_data->frame_seq_no,
-		ctx->pipe->feature_active,
-		ctx->pipe->user_res.raw_res.feature,
-		ctx->pipe->enabled_raw);
+		 "%s:%s:pipe(%d):seq(%d):feature_active(0x%llx), ctx->pipe->user_res.raw_res.feature(%lld), enabled_raw(0x%x)\n",
+		 __func__, debug_str, ctx->stream_id, s_data->frame_seq_no,
+		 ctx->pipe->feature_active,
+		 ctx->pipe->user_res.raw_res.feature,
+		 ctx->pipe->enabled_raw);
 }
 
 static int mtk_cam_dev_config(struct mtk_cam_ctx *ctx)
@@ -3478,8 +3529,8 @@ static int mtk_cam_dev_config(struct mtk_cam_ctx *ctx)
 	/* Update cfg_in_param */
 	cfg_in_param = &config_param.input;
 	cfg_in_param->pixel_mode = ctx->pipe->res_config.tgo_pxl_mode;
-	cfg_in_param->subsample = mtk_cam_get_subsample_ratio(
-					ctx->pipe->feature_active);
+	cfg_in_param->subsample =
+		mtk_cam_get_subsample_ratio(ctx->pipe->feature_active);
 
 	cfg_in_param->data_pattern = MTKCAM_IPI_SENSOR_PATTERN_NORMAL;
 	cfg_in_param->in_crop.s.w = mf->width;
@@ -3512,7 +3563,7 @@ static int mtk_cam_dev_config(struct mtk_cam_ctx *ctx)
 		config_param.flags |= MTK_CAM_IPI_CONFIG_TYPE_EXEC_TWICE;
 
 	dev_dbg(dev, "%s: config_param flag:0x%x enabled_raw:0x%x\n", __func__,
-			config_param.flags, ctx->pipe->enabled_raw);
+		config_param.flags, ctx->pipe->enabled_raw);
 
 	update_hw_mapping(ctx, &config_param);
 	if (mtk_cam_feature_is_mstream(feature_active) ||
@@ -3556,8 +3607,6 @@ static int mtk_cam_dev_config(struct mtk_cam_ctx *ctx)
 
 	return 0;
 }
-
-
 
 static int __maybe_unused mtk_cam_runtime_suspend(struct device *dev)
 {
@@ -3858,10 +3907,10 @@ void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node
 		dev_dbg(cam->dev,
 			"%s:ctx(%d): session_created, wait for composer session destroy\n",
 			__func__, ctx->stream_id);
-		if (wait_for_completion_timeout(
-			&ctx->session_complete, msecs_to_jiffies(300)) == 0)
+		if (wait_for_completion_timeout(&ctx->session_complete,
+						msecs_to_jiffies(300)) == 0)
 			dev_info(cam->dev, "%s:ctx(%d): complete timeout\n",
-			__func__, ctx->stream_id);
+				 __func__, ctx->stream_id);
 	}
 
 	/* For M2M feature, signal all waiters */
@@ -3880,16 +3929,6 @@ void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node
 					dev_err(cam->dev,
 						"failed to streamoff %s:%d\n",
 						sd->name, ret);
-
-			/*
-			 * if(!sd->entity.pipe) {
-			 *     dev_err(cam->dev, "%s() entity.pipe is empty for sensor\n",
-			 *             __func__);
-			 * } else {
-			 *     sd->entity.pipe->streaming_count = 0;
-			 *     sd->entity.pipe = NULL;
-			 * }
-			 */
 			}
 		}
 	}
@@ -3930,7 +3969,7 @@ void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node
 		cam->composer_cnt--;
 
 	dev_info(cam->dev, "%s: ctx-%d:  composer_cnt:%d\n",
-		__func__, ctx->stream_id, cam->composer_cnt);
+		 __func__, ctx->stream_id, cam->composer_cnt);
 
 	mtk_cam_working_buf_pool_release(ctx, dev);
 
@@ -3941,7 +3980,7 @@ void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node
 	}
 }
 
-static int PipeIDtoTGIDX(int pipe_id)
+static int pipeid_to_tgidx(int pipe_id)
 {
 	switch (pipe_id) {
 	case MTKCAM_SUBDEV_RAW_0:
@@ -3995,7 +4034,7 @@ int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *
 				       s_stream, 1);
 		if (ret) {
 			dev_info(cam->dev, "failed to stream on %s: %d\n",
-				ctx->pipe_subdevs[i]->name, ret);
+				 ctx->pipe_subdevs[i]->name, ret);
 			goto fail_pipe_off;
 		}
 	}
@@ -4030,7 +4069,7 @@ int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *
 							  PAD_SRC_RAW0,
 							  tgo_pxl_mode);
 			mtk_cam_seninf_set_camtg(ctx->seninf, PAD_SRC_RAW0,
-						 PipeIDtoTGIDX(raw_dev->id));
+						 pipeid_to_tgidx(raw_dev->id));
 		}
 	}
 	if (!mtk_cam_is_m2m(ctx)) {
@@ -4120,7 +4159,7 @@ int mtk_cam_ctx_stream_off(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device 
 
 	if (!ctx->streaming) {
 		dev_info(cam->dev, "ctx-%d is already streaming off\n",
-			ctx->stream_id);
+			 ctx->stream_id);
 		return 0;
 	}
 
@@ -4131,7 +4170,7 @@ int mtk_cam_ctx_stream_off(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device 
 		mtk_ctx_watchdog_stop(ctx);
 
 	dev_info(cam->dev, "%s: ctx-%d:  composer_cnt:%d, streaming_pipe:0x%x\n",
-		__func__, ctx->stream_id, cam->composer_cnt, ctx->streaming_pipe);
+		 __func__, ctx->stream_id, cam->composer_cnt, ctx->streaming_pipe);
 
 	spin_lock(&ctx->streaming_lock);
 	ctx->streaming = false;
@@ -4145,7 +4184,7 @@ int mtk_cam_ctx_stream_off(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device 
 		ret = v4l2_subdev_call(ctx->seninf, video, s_stream, 0);
 		if (ret) {
 			dev_err(cam->dev, "failed to stream off %s:%d\n",
-				 ctx->seninf->name, ret);
+				ctx->seninf->name, ret);
 			return -EPERM;
 		}
 	}
@@ -4213,7 +4252,7 @@ static int config_bridge_pad_links(struct mtk_cam_device *cam,
 		pipe_entity = &cam->raw.pipelines[i].subdev.entity;
 
 		dev_info(cam->dev, "create pad link %s %s\n",
-			seninf->entity.name, pipe_entity->name);
+			 seninf->entity.name, pipe_entity->name);
 
 		ret = media_create_pad_link(&seninf->entity,
 					    MTK_CAM_CIO_PAD_SRC,
@@ -4223,9 +4262,9 @@ static int config_bridge_pad_links(struct mtk_cam_device *cam,
 
 		if (ret) {
 			dev_warn(cam->dev,
-				"failed to create pad link %s %s err:%d\n",
-				seninf->entity.name, pipe_entity->name,
-				ret);
+				 "failed to create pad link %s %s err:%d\n",
+				 seninf->entity.name, pipe_entity->name,
+				 ret);
 			return ret;
 		}
 	}
@@ -4353,7 +4392,7 @@ static int compare_dev(struct device *dev, void *data)
 
 static void mtk_cam_match_remove(struct device *dev)
 {
-	(void) dev;
+	(void)dev;
 }
 
 static int add_match_by_driver(struct device *dev,
@@ -4513,8 +4552,9 @@ static int mtk_cam_debug_fs_init(struct mtk_cam_device *cam)
 		return -EINVAL;
 
 	cam->debug_exception_wq = alloc_ordered_workqueue(dev_name(cam->dev),
-						__WQ_LEGACY | WQ_MEM_RECLAIM |
-						WQ_FREEZABLE);
+							  __WQ_LEGACY |
+							  WQ_MEM_RECLAIM |
+							  WQ_FREEZABLE);
 	if (!cam->debug_exception_wq) {
 		destroy_workqueue(cam->debug_wq);
 		return -EINVAL;
@@ -4527,7 +4567,6 @@ static int mtk_cam_debug_fs_init(struct mtk_cam_device *cam)
 
 static void mtk_cam_debug_fs_deinit(struct mtk_cam_device *cam)
 {
-
 	drain_workqueue(cam->debug_wq);
 	destroy_workqueue(cam->debug_wq);
 	drain_workqueue(cam->debug_exception_wq);

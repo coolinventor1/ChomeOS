@@ -33,8 +33,7 @@ enum MTK_CAMSYS_IRQ_EVENT {
 	CAMSYS_IRQ_ERROR,
 };
 
-struct mtk_camsys_irq_normal_data {
-};
+struct mtk_camsys_irq_normal_data {};
 
 struct mtk_camsys_irq_error_data {
 	int err_status;
@@ -49,8 +48,8 @@ struct mtk_camsys_irq_info {
 	int write_cnt;
 	int fbc_cnt;
 	union {
-		struct mtk_camsys_irq_normal_data	n;
-		struct mtk_camsys_irq_error_data	e;
+		struct mtk_camsys_irq_normal_data n;
+		struct mtk_camsys_irq_error_data e;
 	};
 };
 
@@ -135,25 +134,22 @@ enum {
 };
 
 void mtk_camsys_state_delete(struct mtk_cam_ctx *ctx,
-				struct mtk_camsys_sensor_ctrl *sensor_ctrl,
-				struct mtk_cam_request *req);
-void mtk_camsys_frame_done(struct mtk_cam_ctx *ctx,
-				  unsigned int frame_seq_no,
-				  unsigned int pipe_id);
-
+			     struct mtk_camsys_sensor_ctrl *sensor_ctrl,
+			     struct mtk_cam_request *req);
+void mtk_camsys_frame_done(struct mtk_cam_ctx *ctx, unsigned int frame_seq_no,
+			   unsigned int pipe_id);
 int mtk_camsys_isr_event(struct mtk_cam_device *cam,
 			 enum MTK_CAMSYS_ENGINE_TYPE engine_type,
 			 unsigned int engine_id,
 			 struct mtk_camsys_irq_info *irq_info);
 bool mtk_cam_submit_kwork_in_sensorctrl(struct kthread_worker *worker,
-				 struct mtk_camsys_sensor_ctrl *sensor_ctrl);
-
+					struct mtk_camsys_sensor_ctrl *sensor_ctrl);
 void mtk_cam_initial_sensor_setup(struct mtk_cam_request *req,
-			 struct mtk_cam_ctx *ctx);
+				  struct mtk_cam_ctx *ctx);
 void mtk_cam_mstream_initial_sensor_setup(struct mtk_cam_request *req,
-			 struct mtk_cam_ctx *ctx);
+					  struct mtk_cam_ctx *ctx);
 void mtk_cam_req_ctrl_setup(struct mtk_raw_pipeline *raw_pipe,
-			 struct mtk_cam_request *req);
+			    struct mtk_cam_request *req);
 int mtk_camsys_ctrl_start(struct mtk_cam_ctx *ctx); /* ctx_stream_on */
 void mtk_camsys_ctrl_update(struct mtk_cam_ctx *ctx);
 void mtk_camsys_ctrl_stop(struct mtk_cam_ctx *ctx); /* ctx_stream_off */
@@ -161,15 +157,12 @@ void mtk_cam_frame_done_work(struct work_struct *work);
 void mtk_cam_meta1_done_work(struct work_struct *work);
 void mtk_cam_m2m_enter_cq_state(struct mtk_camsys_ctrl_state *ctrl_state);
 bool is_first_request_sync(struct mtk_cam_ctx *ctx);
-void
-mtk_cam_set_sensor_full(struct mtk_cam_request_stream_data *s_data,
-			struct mtk_camsys_sensor_ctrl *sensor_ctrl);
-
+void mtk_cam_set_sensor_full(struct mtk_cam_request_stream_data *s_data,
+			     struct mtk_camsys_sensor_ctrl *sensor_ctrl);
 void state_transition(struct mtk_camsys_ctrl_state *state_entry,
 		      enum MTK_CAMSYS_STATE_IDX from,
 		      enum MTK_CAMSYS_STATE_IDX to);
-void
-mtk_cam_set_sensor_switch(struct mtk_cam_request_stream_data *s_data,
-			  struct mtk_camsys_sensor_ctrl *sensor_ctrl);
+void mtk_cam_set_sensor_switch(struct mtk_cam_request_stream_data *s_data,
+			       struct mtk_camsys_sensor_ctrl *sensor_ctrl);
 
 #endif

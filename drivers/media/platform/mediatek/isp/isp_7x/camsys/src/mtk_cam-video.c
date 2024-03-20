@@ -22,9 +22,9 @@
 static inline
 int mtk_cam_is_fullg(unsigned int ipi_fmt)
 {
-	return (ipi_fmt == MTKCAM_IPI_IMG_FMT_FG_BAYER8)
-		|| (ipi_fmt == MTKCAM_IPI_IMG_FMT_FG_BAYER10)
-		|| (ipi_fmt == MTKCAM_IPI_IMG_FMT_FG_BAYER12);
+	return (ipi_fmt == MTKCAM_IPI_IMG_FMT_FG_BAYER8) ||
+	       (ipi_fmt == MTKCAM_IPI_IMG_FMT_FG_BAYER10) ||
+	       (ipi_fmt == MTKCAM_IPI_IMG_FMT_FG_BAYER12);
 }
 
 static inline
@@ -171,11 +171,11 @@ static int mtk_cam_vb2_buf_prepare(struct vb2_buffer *vb)
 
 	if (vb2_plane_size(vb, 0) < size) {
 		dev_info(vb->vb2_queue->dev, "plane size is too small:%lu<%u\n",
-			vb2_plane_size(vb, 0), size);
+			 vb2_plane_size(vb, 0), size);
 	}
 
 	if (V4L2_TYPE_IS_OUTPUT(vb->vb2_queue->type)) {
-		if ((vb2_get_plane_payload(vb, 0) != size) && (vb->vb2_queue->streaming)) {
+		if ((vb2_get_plane_payload(vb, 0) != size) && vb->vb2_queue->streaming) {
 			dev_dbg(vb->vb2_queue->dev, "plane payload is mismatch:%lu:%u\n",
 				vb2_get_plane_payload(vb, 0), size);
 		}
@@ -208,8 +208,8 @@ static int mtk_cam_vb2_start_streaming(struct vb2_queue *vq,
 	/* check entity is linked */
 	if (!node->enabled) {
 		dev_info(cam->dev,
-			"%s: stream on failed, node is not enabled\n",
-			node->desc.name);
+			 "%s: stream on failed, node is not enabled\n",
+			 node->desc.name);
 		ret = -ENOLINK;
 		goto fail_return_buffer;
 	}
@@ -583,9 +583,8 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 	/* update buffer internal address */
 	switch (dma_port) {
 	case MTKCAM_IPI_RAW_META_STATS_CFG:
-		desc_id = node->desc.id-MTK_RAW_SINK_NUM;
+		desc_id = node->desc.id - MTK_RAW_SINK_NUM;
 		meta_in = &frame_param->meta_inputs[desc_id];
-		/* ignore vb->planes[0].bytesused */
 		meta_in->buf.size = node->active_fmt.fmt.meta.buffersize;
 		meta_in->buf.iova = buf->daddr;
 		meta_in->buf.scp_addr = buf->scp_addr;
@@ -596,7 +595,7 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 	case MTKCAM_IPI_RAW_META_STATS_1:
 	case MTKCAM_IPI_RAW_META_STATS_2:
 		pde_cfg = &cam->raw.pipelines[node->uid.pipe_id].pde_config;
-		desc_id = node->desc.id-MTK_RAW_META_OUT_BEGIN;
+		desc_id = node->desc.id - MTK_RAW_META_OUT_BEGIN;
 		meta_out = &frame_param->meta_outputs[desc_id];
 		meta_out->buf.size = node->active_fmt.fmt.meta.buffersize;
 		meta_out->buf.iova = buf->daddr;
@@ -609,7 +608,6 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 			__func__, pipe_id, dma_port);
 		break;
 	}
-
 }
 
 static void mtk_cam_vb2_buf_cleanup(struct vb2_buffer *vb)
@@ -625,7 +623,7 @@ static void mtk_cam_vb2_buf_cleanup(struct vb2_buffer *vb)
 
 	buf = mtk_cam_vb2_buf_to_dev_buf(vb);
 	dma_unmap_page_attrs(dev, buf->daddr, vb->planes[0].length,
-			DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
+			     DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
 }
 
 static void mtk_cam_vb2_request_complete(struct vb2_buffer *vb)
@@ -1003,7 +1001,7 @@ unsigned int mtk_cam_get_img_fmt(unsigned int fourcc)
 }
 
 static int mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
-			u32 pixelformat, u32 width, u32 height)
+				  u32 pixelformat, u32 width, u32 height)
 {
 	struct v4l2_plane_pix_format *plane;
 	unsigned int ipi_fmt = mtk_cam_get_img_fmt(pixelformat);
@@ -1042,7 +1040,7 @@ static int mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
 				plane->sizeimage += stride * height / 2;
 				plane->sizeimage += ALIGN((aligned_width / 64), 8) * height;
 				plane->sizeimage += ALIGN((aligned_width / 64), 8) * height / 2;
-				plane->sizeimage += sizeof(struct UfbcBufferHeader);
+				plane->sizeimage += sizeof(struct ufbc_buffer_header);
 			} else if (is_raw_ufo(pixelformat)) {
 				/* UFO format width should align 64 pixel */
 				aligned_width = ALIGN(width, 64);
@@ -1052,7 +1050,7 @@ static int mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
 					plane->bytesperline = stride;
 				plane->sizeimage = stride * height;
 				plane->sizeimage += ALIGN((aligned_width / 64), 8) * height;
-				plane->sizeimage += sizeof(struct UfbcBufferHeader);
+				plane->sizeimage += sizeof(struct ufbc_buffer_header);
 			} else {
 				/* width should be bus_size align */
 				aligned_width = ALIGN(DIV_ROUND_UP(width
@@ -1066,11 +1064,13 @@ static int mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
 					unsigned int hdiv = (i == 0) ? 1 : info->hdiv;
 					unsigned int vdiv = (i == 0) ? 1 : info->vdiv;
 
-					if ((plane->bytesperline > stride) && is_fullg_rb(pixelformat)) {
+					if (plane->bytesperline > stride &&
+					    is_fullg_rb(pixelformat)) {
 						plane->sizeimage +=
 							DIV_ROUND_UP(plane->bytesperline, hdiv)
 							* DIV_ROUND_UP(height, vdiv);
-					} else if ((plane->bytesperline > stride) && !is_fullg_rb(pixelformat)) {
+					} else if (plane->bytesperline > stride &&
+						   !is_fullg_rb(pixelformat)) {
 						plane->sizeimage += plane->bytesperline
 							* DIV_ROUND_UP(height, vdiv);
 					} else {
@@ -1081,7 +1081,7 @@ static int mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
 				}
 			}
 			pr_debug("%s stride %d sizeimage %d\n", __func__,
-				plane->bytesperline, plane->sizeimage);
+				 plane->bytesperline, plane->sizeimage);
 		} else {
 			pr_debug("do not support non contiguous mplane\n");
 		}
@@ -1096,7 +1096,6 @@ static int mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
 			return -EINVAL;
 
 		if (info->mem_planes == 1) {
-
 			aligned_width = ALIGN(width, bus_size);
 			stride = aligned_width * info->bpp[0];
 			if (stride > plane->bytesperline)
@@ -1111,7 +1110,7 @@ static int mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
 					* DIV_ROUND_UP(height, vdiv);
 			}
 			pr_debug("%s stride %d sizeimage %d\n", __func__,
-				plane->bytesperline, plane->sizeimage);
+				 plane->bytesperline, plane->sizeimage);
 		} else {
 			pr_debug("do not support non contiguous mplane\n");
 		}
@@ -1310,7 +1309,7 @@ int mtk_cam_video_register(struct mtk_cam_video_device *video,
 	ret = media_entity_pads_init(&vdev->entity, 1, pad);
 	if (ret < 0) {
 		dev_info(v4l2_dev->dev, "Failed to init video entity: %d\n",
-			ret);
+			 ret);
 		goto error_media_init;
 	}
 
@@ -1337,7 +1336,7 @@ int mtk_cam_video_register(struct mtk_cam_video_device *video,
 	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
 	if (ret < 0) {
 		dev_info(v4l2_dev->dev, "Failed to register video device: %d\n",
-			ret);
+			 ret);
 		goto error_video_register;
 	}
 	video_set_drvdata(vdev, cam);
@@ -1457,8 +1456,8 @@ int mtk_cam_vidioc_s_fmt(struct file *file, void *fh,
 	}
 
 	dev_info(cam->dev,
-		"%s:pipe(%d):%s:Cannot change format while streaming\n",
-		__func__, node->uid.pipe_id, node->desc.name);
+		 "%s:pipe(%d):%s:Cannot change format while streaming\n",
+		 __func__, node->uid.pipe_id, node->desc.name);
 
 	return -EBUSY;
 }
@@ -1473,8 +1472,8 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 	u32 is_hdr = 0, is_hdr_m2m = 0;
 
 	dev_dbg(cam->dev,
-			"%s:pipe(%d):%s:feature(0x%x)\n",
-			__func__, node->uid.pipe_id, node->desc.name, raw_feature);
+		"%s:pipe(%d):%s:feature(0x%x)\n",
+		__func__, node->uid.pipe_id, node->desc.name, raw_feature);
 
 	memset(&try_fmt, 0, sizeof(try_fmt));
 	try_fmt.type = f->type;
@@ -1509,8 +1508,7 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 	/* Note: vhdr m2m main stream is implicitly multiple plane */
 	/* but not nego through try format */
 	if ((node->desc.id == MTK_RAW_MAIN_STREAM_OUT && is_hdr) ||
-		(node->desc.id == MTK_RAW_RAWI_2_IN && is_hdr_m2m)) {
-
+	    (node->desc.id == MTK_RAW_RAWI_2_IN && is_hdr_m2m)) {
 		switch (raw_feature & MTK_CAM_FEATURE_HDR_MASK) {
 		case MSTREAM_NE_SE:
 		case MSTREAM_SE_NE:
@@ -1530,8 +1528,8 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 
 	/* subsample */
 	if (node->desc.id >= MTK_RAW_MAIN_STREAM_OUT &&
-		node->desc.id < MTK_RAW_RZH1N2TO_1_OUT &&
-		(mtk_cam_feature_is_subsample(raw_feature))) {
+	    node->desc.id < MTK_RAW_RZH1N2TO_1_OUT &&
+	    (mtk_cam_feature_is_subsample(raw_feature))) {
 		switch (raw_feature) {
 		case HIGHFPS_2_SUBSAMPLE:
 			try_fmt.fmt.pix_mp.num_planes = 2;
@@ -1558,8 +1556,8 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 				sizeimage;
 		}
 		dev_info(cam->dev, "%s id:%d raw_feature:0x%x stride:%d size:%d\n",
-			__func__, node->desc.id, raw_feature,
-			bytesperline, sizeimage);
+			 __func__, node->desc.id, raw_feature,
+			 bytesperline, sizeimage);
 	}
 
 	/* Constant format fields */
@@ -1645,7 +1643,7 @@ int mtk_cam_vidioc_g_meta_fmt(struct file *file, void *fh,
 }
 
 int mtk_cam_vidioc_s_selection(struct file *file, void *fh,
-				struct v4l2_selection *s)
+			       struct v4l2_selection *s)
 {
 	struct mtk_cam_device *cam = video_drvdata(file);
 	struct mtk_cam_video_device *node = file_to_mtk_cam_node(file);

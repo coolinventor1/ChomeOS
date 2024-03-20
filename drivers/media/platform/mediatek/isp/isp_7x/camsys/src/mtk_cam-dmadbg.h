@@ -16,12 +16,12 @@ static __maybe_unused struct dma_debug_item dbg_RAWI_R2[] = {
 	{0x00000500, "rawi_r2 smi_debug_data (case 0)"},
 	{0x00010600, "rawi_r2 aff(fifo)_debug_data (case 1)"},
 	{0x00030600, "rawi_r2 aff(fifo)_debug_data (case 3)"},
-	{0x01000040, "rawi_r2_smi_port / plane-0 / data-crc"},
-	{0x01000041, "rawi_r2_smi_port / plane-0 / addr-crc"},
-	{0x00000080, "rawi_r2_smi_port / smi_latency_mon output"},
-	{0x000000A0, "rawi_r2_smi_port / plane-0 / { len-cnt, dle-cnt }"},
-	{0x000000C0, "rawi_r2_smi_port / plane-0 / maddr_max record"},
-	{0x000000C1, "rawi_r2_smi_port / plane-0 / maddr_min record"},
+	{0x01000040, "rawi_r2_smi / plane-0 / data-crc"},
+	{0x01000041, "rawi_r2_smi / plane-0 / addr-crc"},
+	{0x00000080, "rawi_r2_smi / smi_latency_mon output"},
+	{0x000000A0, "rawi_r2_smi / plane-0 / { len-cnt, dle-cnt }"},
+	{0x000000C0, "rawi_r2_smi / plane-0 / maddr_max record"},
+	{0x000000C1, "rawi_r2_smi / plane-0 / maddr_min record"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_RAWI_R2_UFD[] = {
@@ -39,12 +39,12 @@ static __maybe_unused struct dma_debug_item dbg_RAWI_R3[] = {
 	{0x00000503, "rawi_r3 smi_debug_data (case 0)"},
 	{0x00010603, "rawi_r3 aff(fifo)_debug_data (case 1)"},
 	{0x00030603, "rawi_r3 aff(fifo)_debug_data (case 3)"},
-	{0x01000043, "rawi_r3_smi_port / plane-0 / data-crc"},
-	{0x01000044, "rawi_r3_smi_port / plane-0 / addr-crc"},
-	{0x00000082, "rawi_r3_smi_port / smi_latency_mon output"},
-	{0x000000A2, "rawi_r3_smi_port / plane-0 / { len-cnt, dle-cnt }"},
-	{0x000002C0, "rawi_r3_smi_port / plane-0 / maddr_max record"},
-	{0x000002C1, "rawi_r3_smi_port / plane-0 / maddr_min record"},
+	{0x01000043, "rawi_r3_smi / plane-0 / data-crc"},
+	{0x01000044, "rawi_r3_smi / plane-0 / addr-crc"},
+	{0x00000082, "rawi_r3_smi / smi_latency_mon output"},
+	{0x000000A2, "rawi_r3_smi / plane-0 / { len-cnt, dle-cnt }"},
+	{0x000002C0, "rawi_r3_smi / plane-0 / maddr_max record"},
+	{0x000002C1, "rawi_r3_smi / plane-0 / maddr_min record"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_IMGO_R1[] = {
@@ -56,15 +56,15 @@ static __maybe_unused struct dma_debug_item dbg_IMGO_R1[] = {
 	{0x00010719, "imgo_r1 aff(fifo)_debug_data (case 1)"},
 	{0x00030719, "imgo_r1 aff(fifo)_debug_data (case 3)"},
 
-	{0x01000059, "imgo_r1_smi_port / plane-0 (i.e. imgo_r1) / data-crc"},
+	{0x01000059, "imgo_r1_smi / plane-0 - imgo_r1 / data-crc"},
 
-	{0x0000008B, "imgo_r1_smi_port / smi_latency_mon output"},
+	{0x0000008B, "imgo_r1_smi / smi_latency_mon output"},
 
-	{0x000000AB, "imgo_r1_smi_port / plane-0 / {len-cnt, dle-cnt}"},
-	{0x000000AC, "imgo_r1_smi_port / plane-0 / {load_com-cnt, bvalid-cnt}"},
+	{0x000000AB, "imgo_r1_smi / plane-0 / {len-cnt, dle-cnt}"},
+	{0x000000AC, "imgo_r1_smi / plane-0 / {load_com-cnt, bvalid-cnt}"},
 
-	{0x000013C0, "imgo_r1_smi_port / plane-0 / maddr_max record"},
-	{0x000013C1, "imgo_r1_smi_port / plane-0 / maddr_min record"},
+	{0x000013C0, "imgo_r1_smi / plane-0 / maddr_max record"},
+	{0x000013C1, "imgo_r1_smi / plane-0 / maddr_min record"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_AAHO_R1[] = {
@@ -76,14 +76,14 @@ static __maybe_unused struct dma_debug_item dbg_AAHO_R1[] = {
 	{0x0001071B, "aff(fifo)_debug_data (case 1)"},
 	{0x0003071B, "aff(fifo)_debug_data (case 3)"},
 
-	{0x0100005B, "fho_r1_smi_port / plane-1 (i.e. aaho_r1) / data-crc"},
+	{0x0100005B, "fho_r1_smi / plane-1 - aaho_r1 / data-crc"},
 
-	{0x000000AD, "fho_r1_smi_port / plane-0 (i.e. fho_r1) / len-cnt, dle-cnt"},
-	{0x000000AE, "fho_r1_smi_port / plane-0 (i.e. fho_r1) / load_com-cnt, bvalid-cnt"},
-	{0x000000AF, "fho_r1_smi_port / plane-1 (i.e. aaho_r1) / len-cnt, dle-cnt"},
-	{0x000000B0, "fho_r1_smi_port / plane-1 (i.e. aaho_r1) / load_com-cnt, bvalid-cnt"},
-	{0x000000B1, "fho_r1_smi_port / plane-2 (i.e. pdo_r1) / len-cnt, dle-cnt"},
-	{0x000000B2, "fho_r1_smi_port / plane-2 (i.e. pdo_r1) / load_com-cnt, bvalid-cnt"},
+	{0x000000AD, "fho_r1_smi / plane-0 - fho_r1 / len-cnt, dle-cnt"},
+	{0x000000AE, "fho_r1_smi / plane-0 - fho_r1 / load_com-cnt, bvalid-cnt"},
+	{0x000000AF, "fho_r1_smi / plane-1 - aaho_r1 / len-cnt, dle-cnt"},
+	{0x000000B0, "fho_r1_smi / plane-1 - aaho_r1 / load_com-cnt, bvalid-cnt"},
+	{0x000000B1, "fho_r1_smi / plane-2 - pdo_r1 / len-cnt, dle-cnt"},
+	{0x000000B2, "fho_r1_smi / plane-2 - pdo_r1 / load_com-cnt, bvalid-cnt"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_PDO_R1[] = {
@@ -95,12 +95,12 @@ static __maybe_unused struct dma_debug_item dbg_PDO_R1[] = {
 	{0x0001071C, "aff(fifo)_debug_data (case 1)"},
 	{0x0003071C, "aff(fifo)_debug_data (case 3)"},
 
-	{0x000000AD, "fho_r1_smi_port / plane-0 (i.e. fho_r1) / len-cnt, dle-cnt"},
-	{0x000000AE, "fho_r1_smi_port / plane-0 (i.e. fho_r1) / load_com-cnt, bvalid-cnt"},
-	{0x000000AF, "fho_r1_smi_port / plane-1 (i.e. aaho_r1) / len-cnt, dle-cnt"},
-	{0x000000B0, "fho_r1_smi_port / plane-1 (i.e. aaho_r1) / load_com-cnt, bvalid-cnt"},
-	{0x000000B1, "fho_r1_smi_port / plane-2 (i.e. pdo_r1) / len-cnt, dle-cnt"},
-	{0x000000B2, "fho_r1_smi_port / plane-2 (i.e. pdo_r1) / load_com-cnt, bvalid-cnt"},
+	{0x000000AD, "fho_r1_smi / plane-0 - fho_r1 / len-cnt, dle-cnt"},
+	{0x000000AE, "fho_r1_smi / plane-0 - fho_r1 / load_com-cnt, bvalid-cnt"},
+	{0x000000AF, "fho_r1_smi / plane-1 - aaho_r1 / len-cnt, dle-cnt"},
+	{0x000000B0, "fho_r1_smi / plane-1 - aaho_r1 / load_com-cnt, bvalid-cnt"},
+	{0x000000B1, "fho_r1_smi / plane-2 - pdo_r1 / len-cnt, dle-cnt"},
+	{0x000000B2, "fho_r1_smi / plane-2 - pdo_r1 / load_com-cnt, bvalid-cnt"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_PDI_R1[] = {
@@ -133,24 +133,24 @@ static __maybe_unused struct dma_debug_item dbg_YUVO_R1[] = {
 	{0x00010701, "yuvbo_r1 aff(fifo)_debug_data (case 1)"},
 	{0x00030701, "yuvbo_r1 aff(fifo)_debug_data (case 3)"},
 
-	{0x01000040, "yuvo_r1_smi_port / plane-0 (i.e. yuvo_r1) / data-crc"},
-	{0x01000041, "yuvo_r1_smi_port / plane-1 (i.e. yuvbo_r1) / data-crc"},
+	{0x01000040, "yuvo_r1_smi / plane-0 - yuvo_r1 / data-crc"},
+	{0x01000041, "yuvo_r1_smi / plane-1 - yuvbo_r1 / data-crc"},
 
-	{0x00000080, "yuvo_r1_smi_port / smi_latency_mon output"},
+	{0x00000080, "yuvo_r1_smi / smi_latency_mon output"},
 
-	{0x000000AD, "yuvo_r1_smi_port / plane-0 (i.e. yuvo_r1) / { len-cnt, dle-cnt }"},
-	{0x000000AE, "yuvo_r1_smi_port / plane-0 (i.e. yuvo_r1) / { load_com-cnt, bvalid-cnt }"},
-	{0x000000AF, "yuvo_r1_smi_port / plane-1 (i.e. yuvbo_r1) / { len-cnt, dle-cnt }"},
-	{0x000000B0, "yuvo_r1_smi_port / plane-1 (i.e. yuvbo_r1) / { load_com-cnt, bvalid-cnt }"},
+	{0x000000AD, "yuvo_r1_smi / plane-0 - yuvo_r1 / { len-cnt, dle-cnt }"},
+	{0x000000AE, "yuvo_r1_smi / plane-0 - yuvo_r1 / { load_com-cnt, bvalid-cnt }"},
+	{0x000000AF, "yuvo_r1_smi / plane-1 - yuvbo_r1 / { len-cnt, dle-cnt }"},
+	{0x000000B0, "yuvo_r1_smi / plane-1 - yuvbo_r1 / { load_com-cnt, bvalid-cnt }"},
 
 	{0x000000C0,
-	 "yuvo_r1_smi_port / plane-0 - yuvo_r1_smi_port / plane-0 (i.e. yuvo_r1) / maddr_max record"},
+	 "yuvo_r1_smi / plane-0 - yuvo_r1_smi / plane-0 - yuvo_r1 / maddr_max"},
 	{0x000000C1,
-	 "yuvo_r1_smi_port / plane-0 - yuvo_r1_smi_port / plane-0 (i.e. yuvo_r1) / maddr_min record"},
+	 "yuvo_r1_smi / plane-0 - yuvo_r1_smi / plane-0 - yuvo_r1 / maddr_min"},
 	{0x000001C0,
-	 "yuvo_r1_smi_port / plane-1 - yuvo_r1_smi_port / plane-0 (i.e. yuvbo_r1) / maddr_max record"},
+	 "yuvo_r1_smi / plane-1 - yuvo_r1_smi / plane-0 - yuvbo_r1 / maddr_max"},
 	{0x000001C1,
-	 "yuvo_r1_smi_port / plane-1 - yuvo_r1_smi_port / plane-0 (i.e. yuvbo_r1) / maddr_min record"},
+	 "yuvo_r1_smi / plane-1 - yuvo_r1_smi / plane-0 - yuvbo_r1 / maddr_min"},
 };
 
 // M4U_PORT CAM3_YUVO_R3 : yuvo_r3 + yuvbo_r3
@@ -171,24 +171,24 @@ static __maybe_unused struct dma_debug_item dbg_YUVO_R3[] = {
 	{0x00010705, "yuvbo_r3 aff(fifo)_debug_data (case 1)"},
 	{0x00030705, "yuvbo_r3 aff(fifo)_debug_data (case 3)"},
 
-	{0x01000042, "yuvo_r3_smi_port / plane-0 (i.e. yuvo_r3) / data-crc"},
-	{0x01000043, "yuvo_r3_smi_port / plane-1 (i.e. yuvbo_r1) / data-crc"},
+	{0x01000042, "yuvo_r3_smi / plane-0 - yuvo_r3 / data-crc"},
+	{0x01000043, "yuvo_r3_smi / plane-1 - yuvbo_r1 / data-crc"},
 
-	{0x00000081, "yuvo_r3_smi_port / smi_latency_mon output"},
+	{0x00000081, "yuvo_r3_smi / smi_latency_mon output"},
 
-	{0x000000B1, "yuvo_r3_smi_port / plane-0 (i.e. yuvo_r3) / { len-cnt, dle-cnt }"},
-	{0x000000B2, "yuvo_r3_smi_port / plane-0 (i.e. yuvo_r3) / { load_com-cnt, bvalid-cnt }"},
-	{0x000000B3, "yuvo_r3_smi_port / plane-1 (i.e. yuvbo_r3) / { len-cnt, dle-cnt }"},
-	{0x000000B4, "yuvo_r3_smi_port / plane-1 (i.e. yuvbo_r3) / { load_com-cnt, bvalid-cnt }"},
+	{0x000000B1, "yuvo_r3_smi / plane-0 - yuvo_r3 / { len-cnt, dle-cnt }"},
+	{0x000000B2, "yuvo_r3_smi / plane-0 - yuvo_r3 / { load_com-cnt, bvalid-cnt }"},
+	{0x000000B3, "yuvo_r3_smi / plane-1 - yuvbo_r3 / { len-cnt, dle-cnt }"},
+	{0x000000B4, "yuvo_r3_smi / plane-1 - yuvbo_r3 / { load_com-cnt, bvalid-cnt }"},
 
 	{0x000002C0,
-	 "yuvo_r3_smi_port / plane-0 - yuvo_r3_smi_port / plane-0 (i.e. yuvo_r3) / maddr_max record"},
+	 "yuvo_r3_smi / plane-0 - yuvo_r3_smi / plane-0 - yuvo_r3 / maddr_max"},
 	{0x000002C1,
-	 "yuvo_r3_smi_port / plane-0 - yuvo_r3_smi_port / plane-0 (i.e. yuvo_r3) / maddr_min record"},
+	 "yuvo_r3_smi / plane-0 - yuvo_r3_smi / plane-0 - yuvo_r3 / maddr_min"},
 	{0x000003C0,
-	 "yuvo_r3_smi_port / plane-1 - yuvo_r3_smi_port / plane-0 (i.e. yuvbo_r3) / maddr_max record"},
+	 "yuvo_r3_smi / plane-1 - yuvo_r3_smi / plane-0 - yuvbo_r3 / maddr_max"},
 	{0x000003C1,
-	 "yuvo_r3_smi_port / plane-1 - yuvo_r3_smi_port / plane-0 (i.e. yuvbo_r3) / maddr_min record"},
+	 "yuvo_r3_smi / plane-1 - yuvo_r3_smi / plane-0 - yuvbo_r3 / maddr_min"},
 };
 
 // M4U_PORT CAM3_YUVCO_R1 : yuvco_r1 + yuvdo_r1 + yuvco_r3 + yuvdo_r3
@@ -209,21 +209,21 @@ static __maybe_unused struct dma_debug_item dbg_YUVCO_R1[] = {
 	{0x00010703, "yuvdo_r1 aff(fifo)_debug_data (case 1)"},
 	{0x00030703, "yuvdo_r1 aff(fifo)_debug_data (case 3)"},
 
-	{0x01000044, "yuvco_r1_smi_port / plane-0 (i.e. yuvco_r1) / data-crc"},
-	{0x01000045, "yuvco_r1_smi_port / plane-1 (i.e. yuvco_r1) / data-crc"},
-	{0x01000046, "yuvco_r1_smi_port / plane-2 (i.e. yuvco_r1) / data-crc"},
-	{0x01000047, "yuvco_r1_smi_port / plane-3 (i.e. yuvco_r1) / data-crc"},
+	{0x01000044, "yuvco_r1_smi / plane-0 - yuvco_r1 / data-crc"},
+	{0x01000045, "yuvco_r1_smi / plane-1 - yuvco_r1 / data-crc"},
+	{0x01000046, "yuvco_r1_smi / plane-2 - yuvco_r1 / data-crc"},
+	{0x01000047, "yuvco_r1_smi / plane-3 - yuvco_r1 / data-crc"},
 
-	{0x00000082, "yuvco_r1_smi_port / smi_latency_mon output"},
+	{0x00000082, "yuvco_r1_smi / smi_latency_mon output"},
 
 	{0x000004C0,
-	 "yuvco_r1_smi_port / plane-0 - yuvco_r1_smi_port / plane-0 (i.e. yuvco_r1) / maddr_max record"},
+	 "yuvco_r1_smi / plane-0 - yuvco_r1_smi / plane-0 - yuvco_r1 / maddr_max"},
 	{0x000004C1,
-	 "yuvco_r1_smi_port / plane-0 - yuvco_r1_smi_port / plane-0 (i.e. yuvco_r1) / maddr_min record"},
+	 "yuvco_r1_smi / plane-0 - yuvco_r1_smi / plane-0 - yuvco_r1 / maddr_min"},
 	{0x000005C0,
-	 "yuvco_r1_smi_port / plane-1 - yuvco_r1_smi_port / plane-0 (i.e. yuvdo_r1) / maddr_max record"},
+	 "yuvco_r1_smi / plane-1 - yuvco_r1_smi / plane-0 - yuvdo_r1 / maddr_max"},
 	{0x000005C1,
-	 "yuvco_r1_smi_port / plane-1 - yuvco_r1_smi_port / plane-0 (i.e. yuvdo_r1) / maddr_min record"},
+	 "yuvco_r1_smi / plane-1 - yuvco_r1_smi / plane-0 - yuvdo_r1 / maddr_min"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_YUVCO_R3[] = {
@@ -243,21 +243,21 @@ static __maybe_unused struct dma_debug_item dbg_YUVCO_R3[] = {
 	{0x00010707, "yuvdo_r3 aff(fifo)_debug_data (case 1)"},
 	{0x00030707, "yuvdo_r3 aff(fifo)_debug_data (case 3)"},
 
-	{0x01000044, "yuvco_r1_smi_port / plane-0 (i.e. yuvco_r1) / data-crc"},
-	{0x01000045, "yuvco_r1_smi_port / plane-1 (i.e. yuvco_r1) / data-crc"},
-	{0x01000046, "yuvco_r1_smi_port / plane-2 (i.e. yuvco_r1) / data-crc"},
-	{0x01000047, "yuvco_r1_smi_port / plane-3 (i.e. yuvco_r1) / data-crc"},
+	{0x01000044, "yuvco_r1_smi / plane-0 - yuvco_r1 / data-crc"},
+	{0x01000045, "yuvco_r1_smi / plane-1 - yuvco_r1 / data-crc"},
+	{0x01000046, "yuvco_r1_smi / plane-2 - yuvco_r1 / data-crc"},
+	{0x01000047, "yuvco_r1_smi / plane-3 - yuvco_r1 / data-crc"},
 
-	{0x00000082, "yuvco_r1_smi_port / smi_latency_mon output"},
+	{0x00000082, "yuvco_r1_smi / smi_latency_mon output"},
 
 	{0x000006C0,
-	 "yuvco_r1_smi_port / plane-2 - yuvco_r1_smi_port / plane-0 (i.e. yuvco_r3) / maddr_max record"},
+	 "yuvco_r1_smi / plane-2 - yuvco_r1_smi / plane-0 - yuvco_r3 / maddr_max"},
 	{0x000006C1,
-	 "yuvco_r1_smi_port / plane-2 - yuvco_r1_smi_port / plane-0 (i.e. yuvco_r3) / maddr_max record"},
+	 "yuvco_r1_smi / plane-2 - yuvco_r1_smi / plane-0 - yuvco_r3 / maddr_max"},
 	{0x000007C0,
-	 "yuvco_r1_smi_port / plane-3 - yuvco_r1_smi_port / plane-0 (i.e. yuvdo_r3) / maddr_max record"},
+	 "yuvco_r1_smi / plane-3 - yuvco_r1_smi / plane-0 - yuvdo_r3 / maddr_max"},
 	{0x000007C1,
-	 "yuvco_r1_smi_port / plane-3 - yuvco_r1_smi_port / plane-0 (i.e. yuvdo_r3) / maddr_min record"},
+	 "yuvco_r1_smi / plane-3 - yuvco_r1_smi / plane-0 - yuvdo_r3 / maddr_min"},
 };
 
 // M4U_PORT CAM3_YUVO_R2 : yuvo_r2 + yuvbo_r2 + yuvo_r4 + yuvbo_r4 + yuvo_r5 + yuvbo_r5
@@ -284,19 +284,19 @@ static __maybe_unused struct dma_debug_item dbg_YUVO_R2[] = {
 	{0x00000809, "yuvbo_r2 input_v_cnt"},
 	{0x00000909, "yuvbo_r2 xfer_y_cnt"},
 
-	{0x01000048, "yuvo_r2_smi_port / plane-0 (i.e. yuvo_r2) / data-crc"},
-	{0x01000049, "yuvo_r2_smi_port / plane-1 (i.e. yuvbo_r2) / data-crc"},
+	{0x01000048, "yuvo_r2_smi / plane-0 - yuvo_r2 / data-crc"},
+	{0x01000049, "yuvo_r2_smi / plane-1 - yuvbo_r2 / data-crc"},
 
-	{0x00000083, "yuvo_r2_smi_port / smi_latency_mon output"},
+	{0x00000083, "yuvo_r2_smi / smi_latency_mon output"},
 
 	{0x000008C0,
-	 "yuvo_r2_smi_port / plane-0 - yuvo_r2_smi_port / plane-1 (i.e. cqi_r3) / maddr_max record"},
+	 "yuvo_r2_smi / plane-0 - yuvo_r2_smi / plane-1 - cqi_r3 / maddr_max"},
 	{0x000008C1,
-	 "yuvo_r2_smi_port / plane-0 - yuvo_r2_smi_port / plane-1 (i.e. cqi_r3) / maddr_min record"},
+	 "yuvo_r2_smi / plane-0 - yuvo_r2_smi / plane-1 - cqi_r3 / maddr_min"},
 	{0x000009C0,
-	 "yuvo_r2_smi_port / plane-1 - yuvo_r2_smi_port / plane-1 (i.e. cqi_r4) / maddr_max record"},
+	 "yuvo_r2_smi / plane-1 - yuvo_r2_smi / plane-1 - cqi_r4 / maddr_max"},
 	{0x000009C1,
-	 "yuvo_r2_smi_port / plane-1 - yuvo_r2_smi_port / plane-1 (i.e. cqi_r4) / maddr_min record"},
+	 "yuvo_r2_smi / plane-1 - yuvo_r2_smi / plane-1 - cqi_r4 / maddr_min"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_YUVO_R4[] = {
@@ -322,19 +322,19 @@ static __maybe_unused struct dma_debug_item dbg_YUVO_R4[] = {
 	{0x0000080B, "yuvbo_r4 input_v_cnt"},
 	{0x0000090B, "yuvbo_r4 xfer_y_cnt"},
 
-	{0x0100004A, "yuvo_r2_smi_port / plane-2 (i.e. yuvo_r4) / data-crc"},
-	{0x0100004B, "yuvo_r2_smi_port / plane-3 (i.e. yuvbo_r4) / data-crc"},
+	{0x0100004A, "yuvo_r2_smi / plane-2 - yuvo_r4 / data-crc"},
+	{0x0100004B, "yuvo_r2_smi / plane-3 - yuvbo_r4 / data-crc"},
 
-	{0x00000083, "yuvo_r2_smi_port / smi_latency_mon output"},
+	{0x00000083, "yuvo_r2_smi / smi_latency_mon output"},
 
 	{0x00000AC0,
-	 "yuvo_r2_smi_port / plane-2 - yuvo_r2_smi_port / plane-0 (i.e. lsci_r1) / maddr_max record"},
+	 "yuvo_r2_smi / plane-2 - yuvo_r2_smi / plane-0 - lsci_r1 / maddr_max"},
 	{0x00000AC1,
-	 "yuvo_r2_smi_port / plane-2 - yuvo_r2_smi_port / plane-0 (i.e. lsci_r1) / maddr_min record"},
+	 "yuvo_r2_smi / plane-2 - yuvo_r2_smi / plane-0 - lsci_r1 / maddr_min"},
 	{0x00000BC0,
-	 "yuvo_r2_smi_port / plane-3 - yuvo_r2_smi_port / plane-0 (i.e. bpci_r1) / maddr_max record"},
+	 "yuvo_r2_smi / plane-3 - yuvo_r2_smi / plane-0 - bpci_r1 / maddr_max"},
 	{0x00000BC1,
-	 "yuvo_r2_smi_port / plane-3 - yuvo_r2_smi_port / plane-0 (i.e. bpci_r1) / maddr_min record"},
+	 "yuvo_r2_smi / plane-3 - yuvo_r2_smi / plane-0 - bpci_r1 / maddr_min"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_YUVO_R5[] = {
@@ -360,19 +360,19 @@ static __maybe_unused struct dma_debug_item dbg_YUVO_R5[] = {
 	{0x0000080D, "yuvbo_r5 input_v_cnt"},
 	{0x0000090D, "yuvbo_r5 xfer_y_cnt"},
 
-	{0x0100004C, "yuvo_r2_smi_port / plane-4 (i.e. yuvo_r5) / data-crc"},
-	{0x0100004D, "yuvo_r2_smi_port / plane-5 (i.e. yuvbo_r5) / data-crc"},
+	{0x0100004C, "yuvo_r2_smi / plane-4 - yuvo_r5 / data-crc"},
+	{0x0100004D, "yuvo_r2_smi / plane-5 - yuvbo_r5 / data-crc"},
 
-	{0x00000083, "yuvo_r2_smi_port / smi_latency_mon output"},
+	{0x00000083, "yuvo_r2_smi / smi_latency_mon output"},
 
 	{0x00000CC0,
-	 "yuvo_r2_smi_port / plane-4 - yuvo_r2_smi_port / plane-1 (i.e. bpci_r2) / maddr_max record"},
+	 "yuvo_r2_smi / plane-4 - yuvo_r2_smi / plane-1 - bpci_r2 / maddr_max"},
 	{0x00000CC1,
-	 "yuvo_r2_smi_port / plane-4 - yuvo_r2_smi_port / plane-1 (i.e. bpci_r2) / maddr_min record"},
+	 "yuvo_r2_smi / plane-4 - yuvo_r2_smi / plane-1 - bpci_r2 / maddr_min"},
 	{0x00000DC0,
-	 "yuvo_r2_smi_port / plane-5 - yuvo_r2_smi_port / plane-2 (i.e. bpci_r3) / maddr_max record"},
+	 "yuvo_r2_smi / plane-5 - yuvo_r2_smi / plane-2 - bpci_r3 / maddr_max"},
 	{0x00000DC1,
-	 "yuvo_r2_smi_port / plane-5 - yuvo_r2_smi_port / plane-2 (i.e. bpci_r3) / maddr_min record"},
+	 "yuvo_r2_smi / plane-5 - yuvo_r2_smi / plane-2 - bpci_r3 / maddr_min"},
 };
 
 // M4U_PORT CAM3_RZH1N2TO_R1 : rzh1n2to_r1 + rzh1n2tbo_r1 + rzh1n2to_r2 + rzh1n2to_r3 + rzh1n2tbo_r3
@@ -399,16 +399,16 @@ static __maybe_unused struct dma_debug_item dbg_RZH1N2TO_R1[] = {
 	{0x0000080F, "rzh1n2tbo_r1 input_v_cnt"},
 	{0x0000090F, "rzh1n2tbo_r1 xfer_y_cnt"},
 
-	{0x00000084, "rzh1n2to_r1_smi_port / smi_latency_mon output"},
+	{0x00000084, "rzh1n2to_r1_smi / smi_latency_mon output"},
 
 	{0x00000EC0,
-	 "rzh1n2to_r1_smi_port / plane-0 - rzh1n2to_r1_smi_port / plane-3 (i.e. rzh1n2to_r1) / maddr_max record"},
+	 "rzh1n2to_r1_smi / plane-0 - rzh1n2to_r1_smi / plane-3 - rzh1n2to_r1 / maddr_max"},
 	{0x00000EC1,
-	 "rzh1n2to_r1_smi_port / plane-0 - rzh1n2to_r1_smi_port / plane-3 (i.e. rzh1n2to_r1) / maddr_min record"},
+	 "rzh1n2to_r1_smi / plane-0 - rzh1n2to_r1_smi / plane-3 - rzh1n2to_r1 / maddr_min"},
 	{0x00000FC0,
-	 "rzh1n2to_r1_smi_port / plane-1 - rzh1n2to_r1_smi_port / plane-4 (i.e. rzh1n2tbo_r1) / maddr_max record"},
+	 "rzh1n2to_r1_smi / plane-1 - rzh1n2to_r1_smi / plane-4 - rzh1n2tbo_r1 / maddr_max"},
 	{0x00000FC1,
-	 "rzh1n2to_r1_smi_port / plane-1 - rzh1n2to_r1_smi_port / plane-4 (i.e. rzh1n2tbo_r1) / maddr_min record"},
+	 "rzh1n2to_r1_smi / plane-1 - rzh1n2to_r1_smi / plane-4 - rzh1n2tbo_r1 / maddr_min"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_RZH1N2TO_R2[] = {
@@ -423,14 +423,14 @@ static __maybe_unused struct dma_debug_item dbg_RZH1N2TO_R2[] = {
 	{0x00000810, "rzh1n2to_r2 input_v_cnt"},
 	{0x00000910, "rzh1n2to_r2 xfer_y_cnt"},
 
-	{0x01000050, "rzh1n2to_r1_smi_port / plane-2 (i.e. rzh1n2to_r2) / data-crc"},
+	{0x01000050, "rzh1n2to_r1_smi / plane-2 - rzh1n2to_r2 / data-crc"},
 
-	{0x00000084, "rzh1n2to_r1_smi_port / smi_latency_mon output"},
+	{0x00000084, "rzh1n2to_r1_smi / smi_latency_mon output"},
 
 	{0x000010C0,
-	 "rzh1n2to_r1_smi_port / plane-2 - rzh1n2to_r1_smi_port / plane-0 (i.e. rzh1n2to_r2) / maddr_max record"},
+	 "rzh1n2to_r1_smi / plane-2 - rzh1n2to_r1_smi / plane-0 - rzh1n2to_r2 / maddr_max"},
 	{0x000010C1,
-	 "rzh1n2to_r1_smi_port / plane-2 - rzh1n2to_r1_smi_port / plane-0 (i.e. rzh1n2to_r2) / maddr_min record"},
+	 "rzh1n2to_r1_smi / plane-2 - rzh1n2to_r1_smi / plane-0 - rzh1n2to_r2 / maddr_min"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_RZH1N2TO_R3[] = {
@@ -456,19 +456,19 @@ static __maybe_unused struct dma_debug_item dbg_RZH1N2TO_R3[] = {
 	{0x00000812, "rzh1n2tbo_r3 input_v_cnt"},
 	{0x00000912, "rzh1n2tbo_r3 xfer_y_cnt"},
 
-	{0x01000051, "rzh1n2to_r1_smi_port / plane-3 (i.e. rzh1n2to_r3) / data-crc"},
-	{0x01000052, "rzh1n2to_r1_smi_port / plane-4 (i.e. rzh1n2tbo_r3) / data-crc"},
+	{0x01000051, "rzh1n2to_r1_smi / plane-3 - rzh1n2to_r3 / data-crc"},
+	{0x01000052, "rzh1n2to_r1_smi / plane-4 - rzh1n2tbo_r3 / data-crc"},
 
-	{0x00000084, "rzh1n2to_r1_smi_port / smi_latency_mon output"},
+	{0x00000084, "rzh1n2to_r1_smi / smi_latency_mon output"},
 
 	{0x000011C0,
-	 "rzh1n2to_r1_smi_port / plane-3 - rzh1n2to_r1_smi_port / plane-1 (i.e. rzh1n2to_r3) / maddr_max record"},
+	 "rzh1n2to_r1_smi / plane-3 - rzh1n2to_r1_smi / plane-1 - rzh1n2to_r3 / maddr_max"},
 	{0x000011C1,
-	 "rzh1n2to_r1_smi_port / plane-3 - rzh1n2to_r1_smi_port / plane-1 (i.e. rzh1n2to_r3) / maddr_min record"},
+	 "rzh1n2to_r1_smi / plane-3 - rzh1n2to_r1_smi / plane-1 - rzh1n2to_r3 / maddr_min"},
 	{0x000012C0,
-	 "rzh1n2to_r1_smi_port / plane-4 - rzh1n2to_r1_smi_port / plane-2 (i.e. rzh1n2tbo_r3) / maddr_max record"},
+	 "rzh1n2to_r1_smi / plane-4 - rzh1n2to_r1_smi / plane-2 - rzh1n2tbo_r3 / maddr_max"},
 	{0x000012C1,
-	 "rzh1n2to_r1_smi_port / plane-4 - rzh1n2to_r1_smi_port / plane-2 (i.e. rzh1n2tbo_r3) / maddr_min record"},
+	 "rzh1n2to_r1_smi / plane-4 - rzh1n2to_r1_smi / plane-2 - rzh1n2tbo_r3 / maddr_min"},
 };
 
 // M4U_PORT CAM3_DRZS4NO_R1 : drzs4no_r1 + drzs4no_r2 + drzs4no_r3 + lmvo_r1 + actso_r1
@@ -484,14 +484,14 @@ static __maybe_unused struct dma_debug_item dbg_DRZS4NO_R1[] = {
 	{0x00000813, "drzs4no_r1 input_v_cnt"},
 	{0x00000913, "drzs4no_r1 xfer_y_cnt"},
 
-	{0x01000053, "drzs4no_r1_smi_port / plane-0 (i.e. drzs4no_r1) / data-crc"},
+	{0x01000053, "drzs4no_r1_smi / plane-0 - drzs4no_r1 / data-crc"},
 
-	{0x00000085, "drzs4no_r1_smi_port / smi_latency_mon output"},
+	{0x00000085, "drzs4no_r1_smi / smi_latency_mon output"},
 
 	{0x000013C0,
-	 "drzs4no_r1_smi_port / plane-0 - drzs4no_r1_smi_port / plane-0 (i.e. drzs4no_r1) / maddr_max record"},
+	 "drzs4no_r1_smi / plane-0 - drzs4no_r1_smi / plane-0 - drzs4no_r1 / maddr_max"},
 	{0x000013C1,
-	 "drzs4no_r1_smi_port / plane-0 - drzs4no_r1_smi_port / plane-0 (i.e. drzs4no_r1) / maddr_min record"},
+	 "drzs4no_r1_smi / plane-0 - drzs4no_r1_smi / plane-0 - drzs4no_r1 / maddr_min"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_DRZS4NO_R2[] = {
@@ -506,14 +506,14 @@ static __maybe_unused struct dma_debug_item dbg_DRZS4NO_R2[] = {
 	{0x00000814, "drzs4no_r2 input_v_cnt"},
 	{0x00000914, "drzs4no_r2 xfer_y_cnt"},
 
-	{0x01000054, "drzs4no_r1_smi_port / plane-1 (i.e. drzs4no_r2) / data-crc"},
+	{0x01000054, "drzs4no_r1_smi / plane-1 - drzs4no_r2 / data-crc"},
 
-	{0x00000085, "drzs4no_r1_smi_port / smi_latency_mon output"},
+	{0x00000085, "drzs4no_r1_smi / smi_latency_mon output"},
 
 	{0x000014C0,
-	 "drzs4no_r1_smi_port / plane-1 - drzs4no_r1_smi_port / plane-0 (i.e. drzs4no_r2) / maddr_max record"},
+	 "drzs4no_r1_smi / plane-1 - drzs4no_r1_smi / plane-0 - drzs4no_r2 / maddr_max"},
 	{0x000014C1,
-	 "drzs4no_r1_smi_port / plane-1 - drzs4no_r1_smi_port / plane-0 (i.e. drzs4no_r2) / maddr_min record"},
+	 "drzs4no_r1_smi / plane-1 - drzs4no_r1_smi / plane-0 - drzs4no_r2 / maddr_min"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_DRZS4NO_R3[] = {
@@ -528,14 +528,14 @@ static __maybe_unused struct dma_debug_item dbg_DRZS4NO_R3[] = {
 	{0x00000815, "drzs4no_r3 input_v_cnt"},
 	{0x00000915, "drzs4no_r3 xfer_y_cnt"},
 
-	{0x01000055, "drzs4no_r1_smi_port / plane-2 (i.e. drzs4no_r3) / data-crc"},
+	{0x01000055, "drzs4no_r1_smi / plane-2 - drzs4no_r3 / data-crc"},
 
-	{0x00000085, "drzs4no_r1_smi_port / smi_latency_mon output"},
+	{0x00000085, "drzs4no_r1_smi / smi_latency_mon output"},
 
 	{0x000015C0,
-	 "drzs4no_r1_smi_port / plane-2 - drzs4no_r1_smi_port / plane-1 (i.e. drzs4no_r3) / maddr_max record"},
+	 "drzs4no_r1_smi / plane-2 - drzs4no_r1_smi / plane-1 - drzs4no_r3 / maddr_max record"},
 	{0x000015C1,
-	 "drzs4no_r1_smi_port / plane-2 - drzs4no_r1_smi_port / plane-1 (i.e. drzs4no_r3) / maddr_min record"},
+	 "drzs4no_r1_smi / plane-2 - drzs4no_r1_smi / plane-1 - drzs4no_r3 / maddr_min record"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_LMVO_R1[] = {
@@ -550,14 +550,14 @@ static __maybe_unused struct dma_debug_item dbg_LMVO_R1[] = {
 	{0x00000816, "lmvo_r1 input_v_cnt"},
 	{0x00000916, "lmvo_r1 xfer_y_cnt"},
 
-	{0x01000056, "drzs4no_r1_smi_port / plane-3 (i.e. lmvo_r1) / data-crc"},
+	{0x01000056, "drzs4no_r1_smi / plane-3 - lmvo_r1 / data-crc"},
 
-	{0x00000085, "drzs4no_r1_smi_port / smi_latency_mon output"},
+	{0x00000085, "drzs4no_r1_smi / smi_latency_mon output"},
 
 	{0x000016C0,
-	 "drzs4no_r1_smi_port / plane-3 - drzs4no_r1_smi_port / plane-2 (i.e. lmvo_r1) / maddr_max record"},
+	 "drzs4no_r1_smi / plane-3 - drzs4no_r1_smi / plane-2 - lmvo_r1 / maddr_max"},
 	{0x000016C1,
-	 "drzs4no_r1_smi_port / plane-3 - drzs4no_r1_smi_port / plane-2 (i.e. lmvo_r1) / maddr_min record"},
+	 "drzs4no_r1_smi / plane-3 - drzs4no_r1_smi / plane-2 - lmvo_r1 / maddr_min"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_ACTSO_R1[] = {
@@ -572,14 +572,14 @@ static __maybe_unused struct dma_debug_item dbg_ACTSO_R1[] = {
 	{0x00000817, "actso_r1 input_v_cnt"},
 	{0x00000917, "actso_r1 xfer_y_cnt"},
 
-	{0x01000057, "drzs4no_r1_smi_port / plane-4 (i.e. actso_r1) / data-crc"},
+	{0x01000057, "drzs4no_r1_smi / plane-4 - actso_r1) / data-crc"},
 
-	{0x00000085, "drzs4no_r1_smi_port / smi_latency_mon output"},
+	{0x00000085, "drzs4no_r1_smi / smi_latency_mon output"},
 
 	{0x000017C0,
-	 "drzs4no_r1_smi_port / plane-4 - drzs4no_r1_smi_port / plane-0 (i.e. actsoo_r1) / maddr_max record"},
+	 "drzs4no_r1_smi / plane-4 - drzs4no_r1_smi / plane-0 - actsoo_r1 / maddr_max record"},
 	{0x000017C1,
-	 "drzs4no_r1_smi_port / plane-4 - drzs4no_r1_smi_port / plane-0 (i.e. actsoo_r1) / maddr_min record"},
+	 "drzs4no_r1_smi / plane-4 - drzs4no_r1_smi / plane-0 - actsoo_r1 / maddr_min record"},
 };
 
 // M4U_PORT CAM3_TNCSO_R1 : tncso_r1 + tncsbo_r1 + tncsho_r1 + tncsyo_r1
@@ -595,14 +595,14 @@ static __maybe_unused struct dma_debug_item dbg_TNCSO_R1[] = {
 	{0x00000818, "tncso_r1 input_v_cnt"},
 	{0x00000918, "tncso_r1 xfer_y_cnt"},
 
-	{0x01000058, "tncso_r1_smi_port / plane-0 (i.e. tncso_r1) / data-crc"},
+	{0x01000058, "tncso_r1_smi / plane-0 - tncso_r1) / data-crc"},
 
-	{0x00000086, "tncso_r1_smi_port / smi_latency_mon output"},
+	{0x00000086, "tncso_r1_smi / smi_latency_mon output"},
 
 	{0x000018C0,
-	 "tncso_r1_smi_port / plane-0 - tncso_r1_smi_port / plane-1 (i.e. tncso_r1) / maddr_max record"},
+	 "tncso_r1_smi / plane-0 - tncso_r1_smi / plane-1 - tncso_r1 / maddr_max record"},
 	{0x000018C1,
-	 "tncso_r1_smi_port / plane-0 - tncso_r1_smi_port / plane-1 (i.e. tncso_r1) / maddr_min record"},
+	 "tncso_r1_smi / plane-0 - tncso_r1_smi / plane-1 - tncso_r1 / maddr_min record"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_TNCSBO_R1[] = {
@@ -617,14 +617,14 @@ static __maybe_unused struct dma_debug_item dbg_TNCSBO_R1[] = {
 	{0x00000819, "tncsbo_r1 input_v_cnt"},
 	{0x00000919, "tncsbo_r1 xfer_y_cnt"},
 
-	{0x01000059, "tncso_r1_smi_port / plane-1 (i.e. tncsbo_r1) / data-crc"},
+	{0x01000059, "tncso_r1_smi / plane-1 - tncsbo_r1 / data-crc"},
 
-	{0x00000086, "tncso_r1_smi_port / smi_latency_mon output"},
+	{0x00000086, "tncso_r1_smi / smi_latency_mon output"},
 
 	{0x000019C0,
-	 "tncso_r1_smi_port / plane-1 - tncso_r1_smi_port / plane-0 (i.e. tncsbo_r1) / maddr_max record"},
+	 "tncso_r1_smi / plane-1 - tncso_r1_smi / plane-0 - tncsbo_r1 / maddr_max"},
 	{0x000019C1,
-	 "tncso_r1_smi_port / plane-1 - tncso_r1_smi_port / plane-0 (i.e. tncsbo_r1) / maddr_min record"},
+	 "tncso_r1_smi / plane-1 - tncso_r1_smi / plane-0 - tncsbo_r1 / maddr_min"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_TNCSHO_R1[] = {
@@ -639,14 +639,14 @@ static __maybe_unused struct dma_debug_item dbg_TNCSHO_R1[] = {
 	{0x0000081A, "tncsho_r1 input_v_cnt"},
 	{0x0000091A, "tncsho_r1 xfer_y_cnt"},
 
-	{0x0100005A, "tncso_r1_smi_port / plane-2 (i.e. tncsho_r1) / data-crc"},
+	{0x0100005A, "tncso_r1_smi / plane-2 - tncsho_r1 / data-crc"},
 
-	{0x00000086, "tncso_r1_smi_port / smi_latency_mon output"},
+	{0x00000086, "tncso_r1_smi / smi_latency_mon output"},
 
 	{0x00001AC0,
-	 "tncso_r1_smi_port / plane-2 - tncso_r1_smi_port / plane-1 (i.e. tncsho_r1) / maddr_max record"},
+	 "tncso_r1_smi / plane-2 - tncso_r1_smi / plane-1 - tncsho_r1 / maddr_max"},
 	{0x00001AC1,
-	 "tncso_r1_smi_port / plane-2 - tncso_r1_smi_port / plane-1 (i.e. tncsho_r1) / maddr_max record"},
+	 "tncso_r1_smi / plane-2 - tncso_r1_smi / plane-1 - tncsho_r1 / maddr_max"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_TNCSYO_R1[] = {
@@ -661,14 +661,14 @@ static __maybe_unused struct dma_debug_item dbg_TNCSYO_R1[] = {
 	{0x0000081B, "tncsyo_r1 input_v_cnt"},
 	{0x0000091B, "tncsyo_r1 xfer_y_cnt"},
 
-	{0x0100005B, "tncso_r1_smi_port / plane-3 (i.e. tncsyo_r1) / data-crc"},
+	{0x0100005B, "tncso_r1_smi / plane-3 - tncsyo_r1 / data-crc"},
 
-	{0x00000086, "tncso_r1_smi_port / smi_latency_mon output"},
+	{0x00000086, "tncso_r1_smi / smi_latency_mon output"},
 
 	{0x00001BC0,
-	 "tncso_r1_smi_port / plane-3 - tncso_r1_smi_port / plane-2 (i.e. tncsyo_r1) / maddr_max record"},
+	 "tncso_r1_smi / plane-3 - tncso_r1_smi / plane-2 - tncsyo_r1) / maddr_max"},
 	{0x00001BC0,
-	 "tncso_r1_smi_port / plane-3 - tncso_r1_smi_port / plane-2 (i.e. tncsyo_r1) / maddr_min record"},
+	 "tncso_r1_smi / plane-3 - tncso_r1_smi / plane-2 - tncsyo_r1) / maddr_min"},
 };
 
 static __maybe_unused struct dma_debug_item dbg_ulc_cmd_cnt[] = {
@@ -692,29 +692,29 @@ static __maybe_unused struct dma_debug_item dbg_ulc_cmd_cnt[] = {
 };
 
 static __maybe_unused struct dma_debug_item dbg_ori_cmd_cnt[] = {
-	{0x000000A0, "rawi_r2_smi_port / plane-0 (i.e. rawi_r2) / { len-cnt, dle-cnt }"},
-	{0x000000A1, "ufdi_r2_smi_port / plane-0 (i.e. ufdi_r2) / { len-cnt, dle-cnt }"},
-	{0x000000A2, "rawi_r3_smi_port / plane-0 (i.e. rawi_r3) / { len-cnt, dle-cnt }"},
-	{0x000000A3, "ufdi_r3_smi_port / plane-0 (i.e. ufdi_r3) / { len-cnt, dle-cnt }"},
-	{0x000000A4, "rawi_r4_smi_port / plane-0 (i.e. rawi_r4) / { len-cnt, dle-cnt }"},
-	{0x000000A5, "rawi_r5_smi_port / plane-0 (i.e. rawi_r5) / { len-cnt, dle-cnt }"},
-	{0x000000A6, "cqi_r1_smi_port / plane-0 (i.e. cqi_r1) / { len-cnt, dle-cnt }"},
-	{0x000000A7, "cqi_r1_smi_port / plane-1 (i.e. cqi_r3) / { len-cnt, dle-cnt }"},
-	{0x000000A8, "cqi_r2_smi_port / plane-0 (i.e. cqi_r2) / { len-cnt, dle-cnt }"},
-	{0x000000A9, "cqi_r2_smi_port / plane-1 (i.e. cqi_r4) / { len-cnt, dle-cnt }"},
-	{0x000000AA, "lsci_r1_smi_port / plane-0 (i.e. lsci_r1) / { len-cnt, dle-cnt }"},
-	{0x000000AB, "imgo_r1_smi_port / plane-0 (i.e. imgo_r1) / { len-cnt, dle-cnt }"},
-	{0x000000AC, "imgo_r1_smi_port / plane-0 (i.e. imgo_r1) / { load_com-cnt, bvalid-cnt }"},
-	{0x000000AD, "fho_r1_smi_port / plane-0 (i.e. fho_r1) / { len-cnt, dle-cnt }"},
-	{0x000000AE, "fho_r1_smi_port / plane-0 (i.e. fho_r1) / { load_com-cnt, bvalid-cnt }"},
-	{0x000000AF, "fho_r1_smi_port / plane-1 (i.e. aaho_r1) / { len-cnt, dle-cnt }"},
-	{0x000000B0, "fho_r1_smi_port / plane-1 (i.e. aaho_r1) / { load_com-cnt, bvalid-cnt }"},
-	{0x000000B1, "fho_r1_smi_port / plane-2 (i.e. pdo_r1) / { len-cnt, dle-cnt }"},
-	{0x000000B2, "fho_r1_smi_port / plane-2 (i.e. pdo_r1) / { load_com-cnt, bvalid-cnt }"},
-	{0x000000B3, "aao_r1_smi_port / plane-0 (i.e. aao_r1) / { len-cnt, dle-cnt }"},
-	{0x000000B4, "aao_r1_smi_port / plane-0 (i.e. aao_r1) / { load_com-cnt, bvalid-cnt }"},
-	{0x000000B5, "aao_r1_smi_port / plane-1 (i.e. afo_r1) / { len-cnt, dle-cnt }"},
-	{0x000000B6, "aao_r1_smi_port / plane-1 (i.e. afo_r1) / { load_com-cnt, bvalid-cnt }"},
-	{0x000000B7, "ufdi_r5_smi_port / plane-0 (i.e. ufdi_r5) / { len-cnt, dle-cnt }"},
+	{0x000000A0, "rawi_r2_smi / plane-0 - rawi_r2 / { len-cnt, dle-cnt }"},
+	{0x000000A1, "ufdi_r2_smi / plane-0 - ufdi_r2 / { len-cnt, dle-cnt }"},
+	{0x000000A2, "rawi_r3_smi / plane-0 - rawi_r3 / { len-cnt, dle-cnt }"},
+	{0x000000A3, "ufdi_r3_smi / plane-0 - ufdi_r3 / { len-cnt, dle-cnt }"},
+	{0x000000A4, "rawi_r4_smi / plane-0 - rawi_r4 / { len-cnt, dle-cnt }"},
+	{0x000000A5, "rawi_r5_smi / plane-0 - rawi_r5 / { len-cnt, dle-cnt }"},
+	{0x000000A6, "cqi_r1_smi / plane-0 - cqi_r1 / { len-cnt, dle-cnt }"},
+	{0x000000A7, "cqi_r1_smi / plane-1 - cqi_r3 / { len-cnt, dle-cnt }"},
+	{0x000000A8, "cqi_r2_smi / plane-0 - cqi_r2 / { len-cnt, dle-cnt }"},
+	{0x000000A9, "cqi_r2_smi / plane-1 - cqi_r4 / { len-cnt, dle-cnt }"},
+	{0x000000AA, "lsci_r1_smi / plane-0 - lsci_r1 / { len-cnt, dle-cnt }"},
+	{0x000000AB, "imgo_r1_smi / plane-0 - imgo_r1 / { len-cnt, dle-cnt }"},
+	{0x000000AC, "imgo_r1_smi / plane-0 - imgo_r1 / { load_com-cnt, bvalid-cnt }"},
+	{0x000000AD, "fho_r1_smi / plane-0 - fho_r1 / { len-cnt, dle-cnt }"},
+	{0x000000AE, "fho_r1_smi / plane-0 - fho_r1 / { load_com-cnt, bvalid-cnt }"},
+	{0x000000AF, "fho_r1_smi / plane-1 - aaho_r1 / { len-cnt, dle-cnt }"},
+	{0x000000B0, "fho_r1_smi / plane-1 - aaho_r1 / { load_com-cnt, bvalid-cnt }"},
+	{0x000000B1, "fho_r1_smi / plane-2 - pdo_r1 / { len-cnt, dle-cnt }"},
+	{0x000000B2, "fho_r1_smi / plane-2 - pdo_r1 / { load_com-cnt, bvalid-cnt }"},
+	{0x000000B3, "aao_r1_smi / plane-0 - aao_r1 / { len-cnt, dle-cnt }"},
+	{0x000000B4, "aao_r1_smi / plane-0 - aao_r1 / { load_com-cnt, bvalid-cnt }"},
+	{0x000000B5, "aao_r1_smi / plane-1 - afo_r1 / { len-cnt, dle-cnt }"},
+	{0x000000B6, "aao_r1_smi / plane-1 - afo_r1 / { load_com-cnt, bvalid-cnt }"},
+	{0x000000B7, "ufdi_r5_smi / plane-0 - ufdi_r5 / { len-cnt, dle-cnt }"},
 };
 #endif /*__MTK_CAM_RAW_DMADBG_H*/

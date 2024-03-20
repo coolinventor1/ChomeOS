@@ -71,8 +71,7 @@ MODULE_PARM_DESC(debug_dump_fbc, "debug: dump fbc");
 /* ISP7_1 */
 #define TGO_MAX_PXLMODE				1
 #define MTK_CAMSYS_PROC_DEFAULT_PIXELMODE	1
-
-#define sizeof_u32(__struct__) ((sizeof(__struct__) + sizeof(u32) - 1)/ \
+#define sizeof_u32(__struct__) ((sizeof(__struct__) + sizeof(u32) - 1) / \
 				sizeof(u32))
 
 enum MTK_CAMSYS_RES_STEP {
@@ -107,7 +106,6 @@ enum MTK_CAMSYS_MAXLB_CHECK_RESULT {
 	LB_CHECK_TWIN,
 	LB_CHECK_RAW,
 };
-
 
 #define CAM_RAW_PROCESS_MAX_LINE_BUFFER		(6632)
 #define CAM_RAW_FRZ_MAX_LINE_BUFFER		(6632)
@@ -159,9 +157,9 @@ static const struct v4l2_mbus_framefmt mfmt_default = {
 };
 
 static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
-	struct mtk_cam_resource_config *res,
-	s64 pixel_rate, int res_plan,
-	int in_w, int in_h, int *out_w, int *out_h);
+				  struct mtk_cam_resource_config *res,
+				  s64 pixel_rate, int res_plan, int in_w,
+				  int in_h, int *out_w, int *out_h);
 
 static int mtk_raw_get_ctrl(struct v4l2_ctrl *ctrl)
 {
@@ -179,8 +177,9 @@ static int mtk_raw_get_ctrl(struct v4l2_ctrl *ctrl)
 		user_res->raw_res = pipeline->user_res.raw_res;
 		if (user_res->sink_fmt)
 			ret = mtk_cam_res_copy_fmt_to_user(pipeline,
-							user_res,
-							(struct v4l2_mbus_framefmt *)pipeline->user_res.sink_fmt);
+							   user_res,
+							   (struct v4l2_mbus_framefmt *)
+							   pipeline->user_res.sink_fmt);
 	} else if (ctrl->id == V4L2_CID_MTK_CAM_RAW_RESOURCE_UPDATE) {
 		ctrl->val = pipeline->sensor_mode_update;
 		dev_info(dev,
@@ -242,7 +241,6 @@ static int mtk_raw_get_ctrl(struct v4l2_ctrl *ctrl)
 			break;
 		}
 		mutex_unlock(&pipeline->res_config.resource_lock);
-
 	}
 
 	dev_dbg(dev, "%s:pipe(%d):id(%s) val(%d)\n",
@@ -250,10 +248,9 @@ static int mtk_raw_get_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
-int
-mtk_cam_res_copy_fmt_from_user(struct mtk_raw_pipeline *pipeline,
-								struct mtk_cam_resource *res_user,
-								struct v4l2_mbus_framefmt *dest)
+int mtk_cam_res_copy_fmt_from_user(struct mtk_raw_pipeline *pipeline,
+				   struct mtk_cam_resource *res_user,
+				   struct v4l2_mbus_framefmt *dest)
 {
 	long bytes;
 	struct device *dev = pipeline->raw->devs[pipeline->id];
@@ -278,10 +275,9 @@ mtk_cam_res_copy_fmt_from_user(struct mtk_raw_pipeline *pipeline,
 	return 0;
 }
 
-int
-mtk_cam_res_copy_fmt_to_user(struct mtk_raw_pipeline *pipeline,
-						struct mtk_cam_resource *res_user,
-						struct v4l2_mbus_framefmt *src)
+int mtk_cam_res_copy_fmt_to_user(struct mtk_raw_pipeline *pipeline,
+				 struct mtk_cam_resource *res_user,
+				 struct v4l2_mbus_framefmt *src)
 {
 	long bytes;
 	struct device *dev = pipeline->raw->devs[pipeline->id];
@@ -300,15 +296,15 @@ mtk_cam_res_copy_fmt_to_user(struct mtk_raw_pipeline *pipeline,
 }
 
 static int mtk_cam_raw_res_store(struct mtk_raw_pipeline *pipeline,
-			  struct mtk_cam_resource *res_user)
+				 struct mtk_cam_resource *res_user)
 {
 	struct device *dev = pipeline->raw->devs[pipeline->id];
 
 	dev_info(dev,
 		 "%s:pipe(%d): from user: sensor:%d/%d/%lld/%lld/%d/%d, raw:%lld/%d/%d/%d/%d/%d/%d/%d/%lld\n",
-		__func__, pipeline->id,
-		res_user->sensor_res.hblank, res_user->sensor_res.vblank,
-		res_user->sensor_res.pixel_rate,
+		 __func__, pipeline->id,
+		 res_user->sensor_res.hblank, res_user->sensor_res.vblank,
+		 res_user->sensor_res.pixel_rate,
 		 res_user->sensor_res.cust_pixel_rate,
 		 res_user->sensor_res.interval.denominator,
 		 res_user->sensor_res.interval.numerator,
@@ -320,10 +316,10 @@ static int mtk_cam_raw_res_store(struct mtk_raw_pipeline *pipeline,
 
 	/* check user value of sensor input parameters */
 	if (!mtk_cam_feature_is_pure_m2m(res_user->raw_res.feature) &&
-		 (!res_user->sensor_res.pixel_rate || !res_user->sensor_res.hblank ||
-		!res_user->sensor_res.vblank ||
-		!res_user->sensor_res.interval.denominator ||
-	    !res_user->sensor_res.interval.numerator)) {
+	    (!res_user->sensor_res.pixel_rate || !res_user->sensor_res.hblank ||
+	     !res_user->sensor_res.vblank ||
+	     !res_user->sensor_res.interval.denominator ||
+	     !res_user->sensor_res.interval.numerator)) {
 		dev_info(dev,
 			 "%s:pipe(%d): sensor info MUST be provided (TEST_PATTERN case)\n",
 			 __func__, pipeline->id);
@@ -361,19 +357,19 @@ static int mtk_cam_raw_res_store(struct mtk_raw_pipeline *pipeline,
 		res_user->raw_res.path_sel = 0;
 
 	dev_info(dev,
-		"%s:pipe(%d): driver adjusted: raw:%lld/%d/%d/%d/%d/%d/%d/%d/%lld\n",
-		__func__, pipeline->id,
-		res_user->raw_res.feature, res_user->raw_res.bin,
-		res_user->raw_res.path_sel, res_user->raw_res.raw_max,
-		res_user->raw_res.raw_min, res_user->raw_res.raw_used,
-		res_user->raw_res.strategy, res_user->raw_res.pixel_mode,
-		res_user->raw_res.throughput);
+		 "%s:pipe(%d): driver adjusted: raw:%lld/%d/%d/%d/%d/%d/%d/%d/%lld\n",
+		 __func__, pipeline->id,
+		 res_user->raw_res.feature, res_user->raw_res.bin,
+		 res_user->raw_res.path_sel, res_user->raw_res.raw_max,
+		 res_user->raw_res.raw_min, res_user->raw_res.raw_used,
+		 res_user->raw_res.strategy, res_user->raw_res.pixel_mode,
+		 res_user->raw_res.throughput);
 
 	return 0;
 }
 
 static s64 mtk_cam_calc_pure_m2m_pixelrate(s64 width, s64 height,
-					struct v4l2_fract *interval)
+					   struct v4l2_fract *interval)
 {
 /* process + r/wdma margin = (1 + 5%) x (1 + 10%) */
 #define PURE_M2M_PROCESS_MARGIN_N 11550
@@ -390,11 +386,10 @@ static s64 mtk_cam_calc_pure_m2m_pixelrate(s64 width, s64 height,
 	return prate;
 }
 
-int
-mtk_cam_raw_try_res_ctrl(struct mtk_raw_pipeline *pipeline,
-			 struct mtk_cam_resource *res_user,
-			 struct mtk_cam_resource_config *res_cfg,
-			 struct v4l2_mbus_framefmt *sink_fmt)
+int mtk_cam_raw_try_res_ctrl(struct mtk_raw_pipeline *pipeline,
+			     struct mtk_cam_resource *res_user,
+			     struct mtk_cam_resource_config *res_cfg,
+			     struct v4l2_mbus_framefmt *sink_fmt)
 {
 	s64 prate = 0;
 	int width, height;
@@ -414,23 +409,21 @@ mtk_cam_raw_try_res_ctrl(struct mtk_raw_pipeline *pipeline,
 	if (res_user->sensor_res.cust_pixel_rate)
 		prate = res_user->sensor_res.cust_pixel_rate;
 	else if (mtk_cam_feature_is_pure_m2m(res_cfg->raw_feature))
-		prate = mtk_cam_calc_pure_m2m_pixelrate(
-				sink_fmt->width, sink_fmt->height,
-				&res_cfg->interval);
+		prate = mtk_cam_calc_pure_m2m_pixelrate(sink_fmt->width, sink_fmt->height,
+							&res_cfg->interval);
 	else
-		prate = mtk_cam_seninf_calc_pixelrate(
-				pipeline->raw->cam_dev, sink_fmt->width,
-				sink_fmt->height,
-				res_user->sensor_res.hblank,
-				res_user->sensor_res.vblank,
-				res_user->sensor_res.interval.denominator,
-				res_user->sensor_res.interval.numerator,
-				res_user->sensor_res.pixel_rate);
+		prate = mtk_cam_seninf_calc_pixelrate(pipeline->raw->cam_dev,
+						      sink_fmt->width,
+						      sink_fmt->height,
+						      res_user->sensor_res.hblank,
+						      res_user->sensor_res.vblank,
+						      res_user->sensor_res.interval.denominator,
+						      res_user->sensor_res.interval.numerator,
+						      res_user->sensor_res.pixel_rate);
 
-	mtk_raw_resource_calc(dev_get_drvdata(pipeline->raw->cam_dev),
-		res_cfg, prate,
-		res_cfg->res_plan, sink_fmt->width,
-		sink_fmt->height, &width, &height);
+	mtk_raw_resource_calc(dev_get_drvdata(pipeline->raw->cam_dev), res_cfg,
+			      prate, res_cfg->res_plan, sink_fmt->width,
+			      sink_fmt->height, &width, &height);
 
 	if (res_user->raw_res.bin && !res_cfg->bin_enable) {
 		dev_err(dev,
@@ -441,7 +434,7 @@ mtk_cam_raw_try_res_ctrl(struct mtk_raw_pipeline *pipeline,
 	}
 
 	if (res_cfg->raw_num_used > res_user->raw_res.raw_max ||
-		res_cfg->raw_num_used < res_user->raw_res.raw_min) {
+	    res_cfg->raw_num_used < res_user->raw_res.raw_min) {
 		dev_err(dev,
 			"%s:pipe(%d): res calc failed on raw used: user(%d/%d)/raw_num_used(%d)\n",
 			__func__, pipeline->id, res_user->raw_res.raw_max,
@@ -477,7 +470,6 @@ mtk_cam_raw_try_res_ctrl(struct mtk_raw_pipeline *pipeline,
 	}
 
 	return 0;
-
 }
 
 static int mtk_cam_raw_set_res_ctrl(struct v4l2_ctrl *ctrl)
@@ -613,22 +605,22 @@ static int mtk_raw_try_ctrl(struct v4l2_ctrl *ctrl)
 		dev_dbg(dev, "%s:pipe(%d): res ctrl start\n", __func__,
 			pipeline->id);
 			ret = mtk_cam_raw_try_res_ctrl(pipeline, res_user, &res_cfg,
-							   &res_cfg.sink_fmt);
+						       &res_cfg.sink_fmt);
 			if (ret)
 				break;
 
 		dev_dbg(dev,
-				"%s:pipe(%d):streaming(%d), feature_pending(0x%llx), feature_active(0x%llx)\n",
-				__func__, pipeline->id, media_entity_is_streaming(&pipeline->subdev.entity),
-				pipeline->feature_pending, pipeline->feature_active);
+			"%s:pipe(%d):streaming(%d), feature_pending(0x%llx), feature_active(0x%llx)\n",
+			__func__, pipeline->id, media_entity_is_streaming(&pipeline->subdev.entity),
+			pipeline->feature_pending, pipeline->feature_active);
 
 		dev_dbg(dev, "%s:pipe(%d): res ctrl end\n", __func__,
 			pipeline->id);
 			break;
 	case V4L2_CID_MTK_CAM_RAW_RESOURCE_UPDATE:
 		dev_info(dev,
-				 "%s:pipe(%d): skip V4L2_CID_MTK_CAM_RAW_RESOURCE_UPDATE: %d\n",
-				 __func__, pipeline->id, ctrl->val);
+			 "%s:pipe(%d): skip V4L2_CID_MTK_CAM_RAW_RESOURCE_UPDATE: %d\n",
+			 __func__, pipeline->id, ctrl->val);
 		ret = 0; /* no support */
 		break;
 	/* skip control value checks */
@@ -639,9 +631,8 @@ static int mtk_raw_try_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 	default:
 		ret = mtk_raw_set_res_ctrl(pipeline->raw->devs[pipeline->id],
-				ctrl,
-				&pipeline->try_res_config,
-				pipeline->id);
+					   ctrl, &pipeline->try_res_config,
+					   pipeline->id);
 		break;
 	}
 
@@ -672,7 +663,8 @@ static int mtk_raw_set_ctrl(struct v4l2_ctrl *ctrl)
 		 */
 		pipeline->sensor_mode_update = ctrl->val;
 		dev_info(dev, "%s:pipe(%d):streaming(%d), sensor_mode_update(%d)\n",
-			 __func__, pipeline->id, media_entity_is_streaming(&pipeline->subdev.entity),
+			 __func__, pipeline->id,
+			 media_entity_is_streaming(&pipeline->subdev.entity),
 			 pipeline->sensor_mode_update);
 		break;
 	case V4L2_CID_MTK_CAM_FEATURE:
@@ -696,8 +688,8 @@ static int mtk_raw_set_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 	default:
 		ret = mtk_raw_set_res_ctrl(pipeline->raw->devs[pipeline->id],
-			ctrl, &pipeline->res_config,
-			pipeline->id);
+					   ctrl, &pipeline->res_config,
+					   pipeline->id);
 		break;
 	}
 
@@ -1001,7 +993,7 @@ static const struct v4l2_ctrl_config mtk_camsys_hw_mode = {
 };
 
 void trigger_rawi(struct mtk_raw_device *dev, struct mtk_cam_ctx *ctx,
-		signed int hw_scene)
+		  signed int hw_scene)
 {
 #define TRIGGER_RAWI_R6 0x10
 #define TRIGGER_RAWI_R2 0x01
@@ -1019,7 +1011,7 @@ void trigger_rawi(struct mtk_raw_device *dev, struct mtk_cam_ctx *ctx,
 	}
 
 	writel_relaxed(cmd, dev->base + REG_CTL_RAWI_TRIG);
-	wmb(); /* TBC */
+	wmb(); /* make sure committed */
 }
 
 void apply_cq(struct mtk_raw_device *dev,
@@ -1052,9 +1044,9 @@ void apply_cq(struct mtk_raw_device *dev,
 		       dev->base + REG_CQ_SUB_THR0_DESC_SIZE_2);
 	if (trigger) {
 		writel_relaxed(CAMCTL_CQ_THR0_DONE_ST,
-		       dev->base + REG_CTL_RAW_INT6_EN);
+			       dev->base + REG_CTL_RAW_INT6_EN);
 		writel_relaxed(CAMCTL_CQ_THRSUB_DONE_EN,
-		       dev->base + REG_CTL_RAW_INT7_EN);
+			       dev->base + REG_CTL_RAW_INT7_EN);
 		writel(CTL_CQ_THR0_START, dev->base + REG_CTL_START);
 	}
 
@@ -1083,9 +1075,9 @@ static bool is_dma_idle(struct mtk_raw_device *dev)
 		 (readl(dev->base + REG_RAWI_R2_BASE + DMA_OFFSET_SPECIAL_DCIF)
 			& DC_CAMSV_STAGER_EN) &&
 		 (readl(dev->base + REG_CTL_MOD6_EN) & 0x1))
-			? true:false;
+			? true : false;
 		dev_info(dev->dev, "%s: chasing_stat: 0x%x ret=%d\n",
-				__func__, chasing_stat, ret);
+			 __func__, chasing_stat, ret);
 	}
 	if (~raw_rst_stat & RST_STAT_RAWI_R3) {
 		chasing_stat = readl(dev->base + REG_DMA_DBG_CHASING_STATUS);
@@ -1093,9 +1085,9 @@ static bool is_dma_idle(struct mtk_raw_device *dev)
 		 (readl(dev->base + REG_RAWI_R3_BASE + DMA_OFFSET_SPECIAL_DCIF)
 			& DC_CAMSV_STAGER_EN) &&
 		 (readl(dev->base + REG_CTL_MOD6_EN) & 0x80))
-			? true:false;
+			? true : false;
 		dev_info(dev->dev, "%s: chasing_stat: 0x%x, ret=%d\n",
-				__func__, chasing_stat, ret);
+			 __func__, chasing_stat, ret);
 	}
 	if (~raw_rst_stat & RST_STAT_RAWI_R5) {
 		chasing_stat = readl(dev->base + REG_DMA_DBG_CHASING_STATUS2);
@@ -1103,9 +1095,9 @@ static bool is_dma_idle(struct mtk_raw_device *dev)
 		 (readl(dev->base + REG_RAWI_R5_BASE + DMA_OFFSET_SPECIAL_DCIF)
 			& DC_CAMSV_STAGER_EN) &&
 		 (readl(dev->base + REG_CTL_MOD6_EN) & 0x1000))
-			? true:false;
+			? true : false;
 		dev_info(dev->dev, "%s: chasing_stat: 0x%x, ret=%d\n",
-				__func__, chasing_stat, ret);
+			 __func__, chasing_stat, ret);
 	}
 
 	return ret;
@@ -1171,14 +1163,14 @@ static void reset_reg(struct mtk_raw_device *dev)
 	int cq_en, sw_done;
 
 	dev_dbg(dev->dev,
-			 "[%s++] CQ_EN/SW_SUB_CTL/SW_DONE [in] 0x%x/0x%x/0x%x [out] 0x%x/0x%x/0x%x\n",
-			 __func__,
-			 readl_relaxed(dev->base_inner + REG_CQ_EN),
-			 readl_relaxed(dev->base_inner + REG_CTL_SW_SUB_CTL),
-			 readl_relaxed(dev->base_inner + REG_CTL_SW_PASS1_DONE),
-			 readl_relaxed(dev->base + REG_CQ_EN),
-			 readl_relaxed(dev->base + REG_CTL_SW_SUB_CTL),
-			 readl_relaxed(dev->base + REG_CTL_SW_PASS1_DONE));
+		"[%s++] CQ_EN/SW_SUB_CTL/SW_DONE [in] 0x%x/0x%x/0x%x [out] 0x%x/0x%x/0x%x\n",
+		__func__,
+		readl_relaxed(dev->base_inner + REG_CQ_EN),
+		readl_relaxed(dev->base_inner + REG_CTL_SW_SUB_CTL),
+		readl_relaxed(dev->base_inner + REG_CTL_SW_PASS1_DONE),
+		readl_relaxed(dev->base + REG_CQ_EN),
+		readl_relaxed(dev->base + REG_CTL_SW_SUB_CTL),
+		readl_relaxed(dev->base + REG_CTL_SW_PASS1_DONE));
 
 	cq_en = readl_relaxed(dev->base_inner + REG_CQ_EN);
 	sw_done = readl_relaxed(dev->base_inner + REG_CTL_SW_PASS1_DONE);
@@ -1199,18 +1191,16 @@ static void reset_reg(struct mtk_raw_device *dev)
 	wmb(); /* make sure committed */
 
 	dev_dbg(dev->dev,
-			 "[%s--] CQ_EN/SW_SUB_CTL/SW_DONE [in] 0x%x/0x%x/0x%x [out] 0x%x/0x%x/0x%x\n",
-			 __func__,
-			 readl_relaxed(dev->base_inner + REG_CQ_EN),
-			 readl_relaxed(dev->base_inner + REG_CTL_SW_SUB_CTL),
-			 readl_relaxed(dev->base_inner + REG_CTL_SW_PASS1_DONE),
-			 readl_relaxed(dev->base + REG_CQ_EN),
-			 readl_relaxed(dev->base + REG_CTL_SW_SUB_CTL),
-			 readl_relaxed(dev->base + REG_CTL_SW_PASS1_DONE));
+		"[%s--] CQ_EN/SW_SUB_CTL/SW_DONE [in] 0x%x/0x%x/0x%x [out] 0x%x/0x%x/0x%x\n",
+		__func__, readl_relaxed(dev->base_inner + REG_CQ_EN),
+		readl_relaxed(dev->base_inner + REG_CTL_SW_SUB_CTL),
+		readl_relaxed(dev->base_inner + REG_CTL_SW_PASS1_DONE),
+		readl_relaxed(dev->base + REG_CQ_EN),
+		readl_relaxed(dev->base + REG_CTL_SW_SUB_CTL),
+		readl_relaxed(dev->base + REG_CTL_SW_PASS1_DONE));
 }
 
-void dump_aa_info(struct mtk_cam_ctx *ctx,
-					struct mtk_ae_debug_data *ae_info)
+void dump_aa_info(struct mtk_cam_ctx *ctx, struct mtk_ae_debug_data *ae_info)
 {
 	struct mtk_raw_device *raw_dev = NULL;
 	struct mtk_raw_pipeline *pipe = ctx->pipe;
@@ -1221,67 +1211,67 @@ void dump_aa_info(struct mtk_cam_ctx *ctx,
 			struct device *dev = ctx->cam->raw.devs[i];
 
 			raw_dev = dev_get_drvdata(dev);
-			ae_info->OBC_R1_Sum[0] +=
+			ae_info->obc_r1_sum[0] +=
 				((u64)readl(raw_dev->base + OFFSET_OBC_R1_R_SUM_H) << 32) |
 				readl(raw_dev->base + OFFSET_OBC_R1_R_SUM_L);
-			ae_info->OBC_R2_Sum[0] +=
+			ae_info->obc_r2_sum[0] +=
 				((u64)readl(raw_dev->base + OFFSET_OBC_R2_R_SUM_H) << 32) |
 				readl(raw_dev->base + OFFSET_OBC_R2_R_SUM_L);
-			ae_info->OBC_R3_Sum[0] +=
+			ae_info->obc_r3_sum[0] +=
 				((u64)readl(raw_dev->base + OFFSET_OBC_R3_R_SUM_H) << 32) |
 				readl(raw_dev->base + OFFSET_OBC_R3_R_SUM_L);
-			ae_info->LTM_Sum[0] +=
+			ae_info->ltm_sum[0] +=
 				((u64)readl(raw_dev->base + REG_LTM_AE_DEBUG_R_MSB) << 32) |
 				readl(raw_dev->base + REG_LTM_AE_DEBUG_R_LSB);
-			ae_info->AA_Sum[0] +=
+			ae_info->aa_sum[0] +=
 				((u64)readl(raw_dev->base + REG_AA_R_SUM_H) << 32) |
 				readl(raw_dev->base + REG_AA_R_SUM_L);
 
-			ae_info->OBC_R1_Sum[1] +=
+			ae_info->obc_r1_sum[1] +=
 				((u64)readl(raw_dev->base + OFFSET_OBC_R1_B_SUM_H) << 32) |
 				readl(raw_dev->base + OFFSET_OBC_R1_B_SUM_L);
-			ae_info->OBC_R2_Sum[1] +=
+			ae_info->obc_r2_sum[1] +=
 				((u64)readl(raw_dev->base + OFFSET_OBC_R2_B_SUM_H) << 32) |
 				readl(raw_dev->base + OFFSET_OBC_R2_B_SUM_L);
-			ae_info->OBC_R3_Sum[1] +=
+			ae_info->obc_r3_sum[1] +=
 				((u64)readl(raw_dev->base + OFFSET_OBC_R3_B_SUM_H) << 32) |
 				readl(raw_dev->base + OFFSET_OBC_R3_B_SUM_L);
-			ae_info->LTM_Sum[1] +=
+			ae_info->ltm_sum[1] +=
 				((u64)readl(raw_dev->base + REG_LTM_AE_DEBUG_B_MSB) << 32) |
 				readl(raw_dev->base + REG_LTM_AE_DEBUG_B_LSB);
-			ae_info->AA_Sum[1] +=
+			ae_info->aa_sum[1] +=
 				((u64)readl(raw_dev->base + REG_AA_B_SUM_H) << 32) |
 				readl(raw_dev->base + REG_AA_B_SUM_L);
 
-			ae_info->OBC_R1_Sum[2] +=
+			ae_info->obc_r1_sum[2] +=
 				((u64)readl(raw_dev->base + OFFSET_OBC_R1_GR_SUM_H) << 32) |
 				readl(raw_dev->base + OFFSET_OBC_R1_GR_SUM_L);
-			ae_info->OBC_R2_Sum[2] +=
+			ae_info->obc_r2_sum[2] +=
 				((u64)readl(raw_dev->base + OFFSET_OBC_R2_GR_SUM_H) << 32) |
 				readl(raw_dev->base + OFFSET_OBC_R2_GR_SUM_L);
-			ae_info->OBC_R3_Sum[2] +=
+			ae_info->obc_r3_sum[2] +=
 				((u64)readl(raw_dev->base + OFFSET_OBC_R3_GR_SUM_H) << 32) |
 				readl(raw_dev->base + OFFSET_OBC_R3_GR_SUM_L);
-			ae_info->LTM_Sum[2] +=
+			ae_info->ltm_sum[2] +=
 				((u64)readl(raw_dev->base + REG_LTM_AE_DEBUG_GR_MSB) << 32) |
 				readl(raw_dev->base + REG_LTM_AE_DEBUG_GR_LSB);
-			ae_info->AA_Sum[2] +=
+			ae_info->aa_sum[2] +=
 				((u64)readl(raw_dev->base + REG_AA_GR_SUM_H) << 32) |
 				readl(raw_dev->base + REG_AA_GR_SUM_L);
 
-			ae_info->OBC_R1_Sum[3] +=
+			ae_info->obc_r1_sum[3] +=
 				((u64)readl(raw_dev->base + OFFSET_OBC_R1_GB_SUM_H) << 32) |
 				readl(raw_dev->base + OFFSET_OBC_R1_GB_SUM_L);
-			ae_info->OBC_R2_Sum[3] +=
+			ae_info->obc_r2_sum[3] +=
 				((u64)readl(raw_dev->base + OFFSET_OBC_R2_GB_SUM_H) << 32) |
 				readl(raw_dev->base + OFFSET_OBC_R2_GB_SUM_L);
-			ae_info->OBC_R3_Sum[3] +=
+			ae_info->obc_r3_sum[3] +=
 				((u64)readl(raw_dev->base + OFFSET_OBC_R3_GB_SUM_H) << 32) |
 				readl(raw_dev->base + OFFSET_OBC_R3_GB_SUM_L);
-			ae_info->LTM_Sum[3] +=
+			ae_info->ltm_sum[3] +=
 				((u64)readl(raw_dev->base + REG_LTM_AE_DEBUG_GB_MSB) << 32) |
 				readl(raw_dev->base + REG_LTM_AE_DEBUG_GB_LSB);
-			ae_info->AA_Sum[3] +=
+			ae_info->aa_sum[3] +=
 				((u64)readl(raw_dev->base + REG_AA_GB_SUM_H) << 32) |
 				readl(raw_dev->base + REG_AA_GB_SUM_L);
 		}
@@ -1310,14 +1300,10 @@ static int push_msgfifo(struct mtk_raw_device *dev,
 	return 0;
 }
 
-#define FIFO_THRESHOLD(FIFO_SIZE, HEIGHT_RATIO, LOW_RATIO) \
-	(((FIFO_SIZE * HEIGHT_RATIO) & 0xFFF) << 16 | \
-	((FIFO_SIZE * LOW_RATIO) & 0xFFF))
-
 static void set_fifo_size(void __iomem *dma_base, int fifo_size)
 {
 	writel_relaxed((0x1 << 28) | (fifo_size & 0xFFF),
-			dma_base + DMA_OFFSET_CON0);
+		       dma_base + DMA_OFFSET_CON0);
 }
 
 static void set_fifo_threshold(void __iomem *dma_base)
@@ -1325,14 +1311,22 @@ static void set_fifo_threshold(void __iomem *dma_base)
 	u32 fifo_size = 0;
 
 	fifo_size = readl_relaxed(dma_base + DMA_OFFSET_CON0) & 0xFFF;
-	writel_relaxed((0x1 << 28) | FIFO_THRESHOLD(fifo_size, 1/4, 1/8),
-			dma_base + DMA_OFFSET_CON1);
-	writel_relaxed((0x1 << 28) | FIFO_THRESHOLD(fifo_size, 1/2, 3/8),
-			dma_base + DMA_OFFSET_CON2);
-	writel_relaxed((0x1 << 31) | FIFO_THRESHOLD(fifo_size, 2/3, 13/24),
-			dma_base + DMA_OFFSET_CON3);
-	writel_relaxed((0x1 << 31) | FIFO_THRESHOLD(fifo_size, 3/8, 1/4),
-			dma_base + DMA_OFFSET_CON4);
+	writel_relaxed((0x1 << 28) |
+		       ((fifo_size * 1 / 4) & 0xFFF) << 16 |
+		       ((fifo_size * 1 / 8) & 0xFFF),
+		       dma_base + DMA_OFFSET_CON1);
+	writel_relaxed((0x1 << 28) |
+		       ((fifo_size * 1 / 2) & 0xFFF) << 16 |
+		       ((fifo_size * 3 / 8) & 0xFFF),
+		       dma_base + DMA_OFFSET_CON2);
+	writel_relaxed((0x1 << 31) |
+		       ((fifo_size * 2 / 3) & 0xFFF) << 16 |
+		       ((fifo_size * 13 / 24) & 0xFFF),
+		       dma_base + DMA_OFFSET_CON3);
+	writel_relaxed((0x1 << 31) |
+		       ((fifo_size * 3 / 8) & 0xFFF) << 16 |
+		       ((fifo_size * 1 / 4) & 0xFFF),
+		       dma_base + DMA_OFFSET_CON4);
 }
 
 void toggle_db(struct mtk_raw_device *dev)
@@ -1345,17 +1339,15 @@ void toggle_db(struct mtk_raw_device *dev)
 	val_dcif_ctl = readl_relaxed(dev->base_inner + REG_TG_DCIF_CTL);
 	val_sen = readl_relaxed(dev->base_inner + REG_TG_SEN_MODE);
 	writel_relaxed(value & ~CTL_DB_EN, dev->base + REG_CTL_MISC);
-	wmb(); /* TBC */
+	wmb(); /* make sure committed */
 	writel_relaxed(value | CTL_DB_EN, dev->base + REG_CTL_MISC);
-	wmb(); /* TBC */
-	dev_info(dev->dev, "%s,  read inner AsIs->ToBe TG_PATH_CFG:0x%x->0x%x, TG_DCIF:0x%x->0x%x, TG_SEN:0x%x->0x%x\n",
-		__func__,
-			val_cfg,
-			readl_relaxed(dev->base_inner + REG_TG_PATH_CFG),
-			val_dcif_ctl,
-			readl_relaxed(dev->base_inner + REG_TG_DCIF_CTL),
-			val_sen,
-			readl_relaxed(dev->base_inner + REG_TG_SEN_MODE));
+	wmb(); /* make sure committed */
+	dev_info(dev->dev,
+		 "%s,  read inner AsIs->ToBe TG_PATH_CFG:0x%x->0x%x, TG_DCIF:0x%x->0x%x, TG_SEN:0x%x->0x%x\n",
+		 __func__, val_cfg,
+		 readl_relaxed(dev->base_inner + REG_TG_PATH_CFG), val_dcif_ctl,
+		 readl_relaxed(dev->base_inner + REG_TG_DCIF_CTL), val_sen,
+		 readl_relaxed(dev->base_inner + REG_TG_SEN_MODE));
 }
 
 void enable_tg_db(struct mtk_raw_device *dev, int en)
@@ -1364,23 +1356,25 @@ void enable_tg_db(struct mtk_raw_device *dev, int en)
 	u32 val_cfg, val_dcif_ctl, val_sen;
 
 	value = readl_relaxed(dev->base_inner + REG_TG_PATH_CFG);
-	if (en == 0) { /*disable tg db*/
+	if (en == 0) {
+		/* disable tg db */
 		val_cfg = readl_relaxed(dev->base_inner + REG_TG_PATH_CFG);
 		val_dcif_ctl = readl_relaxed(dev->base_inner + REG_TG_DCIF_CTL);
 		val_sen = readl_relaxed(dev->base_inner + REG_TG_SEN_MODE);
 		writel_relaxed(value | TG_DB_LOAD_DIS, dev->base + REG_TG_PATH_CFG);
-		wmb(); /* TBC */
+		wmb(); /* make sure committed */
 		dev_dbg(dev->dev, "%s disable,  TG_PATH_CFG:0x%x->0x%x, TG_DCIF:0x%x->0x%x, TG_SEN:0x%x->0x%x\n",
-		__func__,
+			__func__,
 			val_cfg,
 			readl_relaxed(dev->base_inner + REG_TG_PATH_CFG),
 			val_dcif_ctl,
 			readl_relaxed(dev->base_inner + REG_TG_DCIF_CTL),
 			val_sen,
 			readl_relaxed(dev->base_inner + REG_TG_SEN_MODE));
-	} else { /*enable tg db*/
+	} else {
+		/*enable tg db*/
 		writel_relaxed(value & ~TG_DB_LOAD_DIS, dev->base + REG_TG_PATH_CFG);
-		wmb(); /* TBC */
+		wmb(); /* make sure committed */
 		dev_dbg(dev->dev, "%s enable, TG_PATH_CFG:0x%x\n", __func__, value);
 	}
 }
@@ -1478,7 +1472,6 @@ static void init_dma_threshold(struct mtk_raw_device *dev)
 	writel_relaxed(0x1, cam_dev->base + REG_PREULTRA_HALT4_EN);
 	writel_relaxed(0x1, cam_dev->base + REG_PREULTRA_HALT5_EN);
 	writel_relaxed(0x1, cam_dev->base + REG_PREULTRA_HALT6_EN);
-
 }
 
 static int get_fps_ratio(struct mtk_raw_device *dev)
@@ -1524,22 +1517,21 @@ static void subsample_set_sensor_time(struct mtk_raw_device *dev)
 void subsample_enable(struct mtk_raw_device *dev)
 {
 	u32 val;
-	u32 sub_ratio = mtk_cam_get_subsample_ratio(
-			dev->pipeline->feature_active);
+	u32 sub_ratio = mtk_cam_get_subsample_ratio(dev->pipeline->feature_active);
 
 	subsample_set_sensor_time(dev);
 
 	val = readl_relaxed(dev->base + REG_CQ_EN);
 	writel_relaxed(val | SCQ_SUBSAMPLE_EN, dev->base + REG_CQ_EN);
 	writel_relaxed(SW_DONE_SAMPLE_EN | sub_ratio,
-		dev->base + REG_CTL_SW_PASS1_DONE);
+		       dev->base + REG_CTL_SW_PASS1_DONE);
 	writel_relaxed(SW_DONE_SAMPLE_EN | sub_ratio,
-		dev->base_inner + REG_CTL_SW_PASS1_DONE);
-	wmb(); /* TBC */
+		       dev->base_inner + REG_CTL_SW_PASS1_DONE);
+	wmb(); /* make sure committed */
 	dev_dbg(dev->dev, "%s - REG_CQ_EN:0x%x ,REG_CTL_SW_PASS1_DONE:0x%8x\n",
-			__func__,
-			readl_relaxed(dev->base + REG_CQ_EN),
-			readl_relaxed(dev->base + REG_CTL_SW_PASS1_DONE));
+		__func__,
+		readl_relaxed(dev->base + REG_CQ_EN),
+		readl_relaxed(dev->base + REG_CTL_SW_PASS1_DONE));
 }
 
 void initialize(struct mtk_raw_device *dev, int is_sub)
@@ -1549,10 +1541,8 @@ void initialize(struct mtk_raw_device *dev, int is_sub)
 
 	val = readl_relaxed(dev->base + REG_CQ_EN);
 	writel_relaxed(val | SCQ_EN, dev->base + REG_CQ_EN);
-
 	writel_relaxed(0xffffffff, dev->base + REG_SCQ_START_PERIOD);
 #endif
-
 	writel_relaxed(CQ_THR0_MODE_IMMEDIATE | CQ_THR0_EN,
 		       dev->base + REG_CQ_THR0_CTL);
 	writel_relaxed(CQ_THR0_MODE_IMMEDIATE | CQ_THR0_EN,
@@ -1569,19 +1559,13 @@ void initialize(struct mtk_raw_device *dev, int is_sub)
 
 	init_dma_threshold(dev);
 
-	/* Workaround: disable FLKO error_sof: double sof error
-	 *   HW will send FLKO dma error when
-	 *      FLKO rcnt = 0 (not going to output this frame)
-	 *      However, HW_PASS1_DONE still comes as expected
-	 */
 	writel_relaxed(0xFFFE0000,
 		       dev->base + REG_FLKO_R1_BASE + DMA_OFFSET_ERR_STAT);
 
 	dev_dbg(dev->dev, "%s - REG_CQ_EN:0x%x ,REG_CQ_THR0_CTL:0x%8x\n",
 		__func__,
-			readl_relaxed(dev->base + REG_CQ_EN),
-			readl_relaxed(dev->base + REG_CQ_THR0_CTL));
-
+		readl_relaxed(dev->base + REG_CQ_EN),
+		readl_relaxed(dev->base + REG_CQ_THR0_CTL));
 }
 
 static void immediate_stream_off_log(struct mtk_raw_device *dev, char *reg_name,
@@ -1606,8 +1590,6 @@ void immediate_stream_off(struct mtk_raw_device *dev)
 	u32 offset;
 
 	atomic_set(&dev->vf_en, 0);
-
-
 	writel_relaxed((u32)~CQ_THR0_EN, dev->base + REG_CQ_THR0_CTL);
 	wmb(); /* make sure committed */
 
@@ -1619,7 +1601,6 @@ void immediate_stream_off(struct mtk_raw_device *dev)
 	wmb(); /* make sure committed */
 	immediate_stream_off_log(dev, "TG_PATH_CFG", dev->base, dev->base_inner,
 				 offset, cur_val, cfg_val);
-
 
 	/* Disable MISC CTRL */
 	offset = REG_CTL_MISC;
@@ -1707,19 +1688,19 @@ void stream_on(struct mtk_raw_device *dev, int on)
 		val = (val == 0) ? 1 : val;
 		fps_ratio = get_fps_ratio(dev);
 		dev_info(dev->dev, "VF on - REG_TG_TIME_STAMP_CNT val:%d fps(30x):%d\n",
-			val, fps_ratio);
-			writel_relaxed(SCQ_DEADLINE_MS * 1000 * SCQ_DEFAULT_CLK_RATE /
-				(val * 2) / fps_ratio, dev->base + REG_SCQ_START_PERIOD);
+			 val, fps_ratio);
+		writel_relaxed(SCQ_DEADLINE_MS * 1000 * SCQ_DEFAULT_CLK_RATE /
+			       (val * 2) / fps_ratio, dev->base + REG_SCQ_START_PERIOD);
 #else
 		writel_relaxed(CQ_THR0_MODE_CONTINUOUS | CQ_THR0_EN,
-				dev->base + REG_CQ_THR0_CTL);
+			       dev->base + REG_CQ_THR0_CTL);
 		writel_relaxed(CQ_DB_EN | CQ_DB_LOAD_MODE,
-				dev->base + REG_CQ_EN);
-		wmb(); /* TBC */
+			       dev->base + REG_CQ_EN);
+		wmb(); /* make sure committed */
 #endif
 
 		mtk_cam_set_topdebug_rdyreq(dev->dev, dev->base, dev->yuv_base,
-					     TG_OVERRUN);
+					    TG_OVERRUN);
 		dev->overrun_debug_dump_cnt = 0;
 		if (mtk_cam_is_m2m(ctx)) {
 			dev_info(dev->dev, "[%s] M2M view finder disable\n", __func__);
@@ -1727,22 +1708,22 @@ void stream_on(struct mtk_raw_device *dev, int on)
 			val = readl_relaxed(dev->base + REG_TG_VF_CON);
 			val |= TG_VFDATA_EN;
 			writel_relaxed(val, dev->base + REG_TG_VF_CON);
-			wmb(); /* TBC */
+			wmb(); /* make sure committed */
 		}
 		atomic_set(&dev->vf_en, 1);
 		dev_info(dev->dev,
-			"%s - CQ_EN:0x%x, CQ_THR0_CTL:0x%8x, TG_VF_CON:0x%8x, SCQ_START_PERIOD:%d\n",
-			__func__,
-			readl_relaxed(dev->base + REG_CQ_EN),
-			readl_relaxed(dev->base + REG_CQ_THR0_CTL),
-			readl_relaxed(dev->base + REG_TG_VF_CON),
-			readl_relaxed(dev->base + REG_SCQ_START_PERIOD));
+			 "%s - CQ_EN:0x%x, CQ_THR0_CTL:0x%8x, TG_VF_CON:0x%8x, SCQ_START_PERIOD:%d\n",
+			 __func__,
+			 readl_relaxed(dev->base + REG_CQ_EN),
+			 readl_relaxed(dev->base + REG_CQ_THR0_CTL),
+			 readl_relaxed(dev->base + REG_TG_VF_CON),
+			 readl_relaxed(dev->base + REG_SCQ_START_PERIOD));
 	} else {
 		dev_info(dev->dev, "VF off\n");
 		atomic_set(&dev->vf_en, 0);
 
 		writel_relaxed((u32)~CQ_THR0_EN, dev->base + REG_CQ_THR0_CTL);
-		wmb(); /* TBC */
+		wmb(); /* make sure committed */
 
 		cfg_val = readl_relaxed(dev->base + REG_TG_PATH_CFG);
 		cfg_val |= 0x100;
@@ -1756,16 +1737,12 @@ void stream_on(struct mtk_raw_device *dev, int on)
 		cfg_val &= ~0x100;
 		writel(cfg_val, dev->base + REG_TG_PATH_CFG);
 
-		//writel_relaxed(val, dev->base_inner + REG_CTL_EN);
-		//writel_relaxed(val, dev->base_inner + REG_CTL_EN2);
-
-		wmb(); /* TBC */
+		wmb(); /* make sure committed */
 		/* reset hw after vf off */
 		if (readx_poll_timeout(readl, dev->base_inner + REG_TG_VF_CON,
 				       chk_val, chk_val == val,
 				       1 /* sleep, us */,
 				       33000 /* timeout, us*/) < 0) {
-
 			dev_info(dev->dev, "%s: wait vf off timeout: TG_VF_CON 0x%x\n",
 				 __func__, chk_val);
 		}
@@ -1864,7 +1841,6 @@ static void mtk_raw_update_debug_param(struct mtk_cam_device *cam,
 		__func__, res->bin_enable, res->frz_enable, res->frz_ratio,
 		res->raw_num_used, *clk_idx, res->tgo_pxl_mode,
 		res->clk_target);
-
 }
 
 static bool is_cbn_en(int bin_flag)
@@ -1958,7 +1934,7 @@ static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 		/*try 1-pixel mode first*/
 		for (p = 1; p <= MTK_CAMSYS_PROC_DEFAULT_PIXELMODE; p++) {
 			tgo_pxl_mode = mtk_raw_pixelmode_calc(p, twin_en, bin_en, frz_en,
-								res->frz_ratio);
+							      res->frz_ratio);
 			/**
 			 * isp throughput along resource strategy
 			 * (compared with pixel rate)
@@ -1967,7 +1943,7 @@ static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 
 				/* only support 1-pixel mode */
 			if (p == 1 &&
-				lb_chk_res == LB_CHECK_OK) {
+			    lb_chk_res == LB_CHECK_OK) {
 				if (!res_found) {
 					res->bin_enable = bin_en;
 					res->frz_enable = frz_en;
@@ -2006,8 +1982,8 @@ static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 
 	if (res_found) {
 		dev_info(cam->dev, "Res-end:%d BIN/FRZ/HWN/CLK/pxl=%d/%d(%d)/%d/%d/%d, clk:%d\n",
-			idx_res, res->bin_enable, res->frz_enable, res->frz_ratio,
-			res->raw_num_used, clk_res, res->tgo_pxl_mode, res->clk_target);
+			 idx_res, res->bin_enable, res->frz_enable, res->frz_ratio,
+			 res->raw_num_used, clk_res, res->tgo_pxl_mode, res->clk_target);
 	} else {
 		dev_dbg(cam->dev, "[%s] Error resource result\n",
 			__func__);
@@ -2027,7 +2003,7 @@ static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 }
 
 static void raw_irq_handle_tg_grab_err(struct mtk_raw_device *raw_dev,
-					int dequeued_frame_seq_no);
+				       int dequeued_frame_seq_no);
 static void raw_irq_handle_dma_err(struct mtk_raw_device *raw_dev);
 static void raw_irq_handle_tg_overrun_err(struct mtk_raw_device *raw_dev,
 					  int dequeued_frame_seq_no);
@@ -2039,26 +2015,9 @@ static void raw_handle_error(struct mtk_raw_device *raw_dev,
 	int frame_idx_inner = data->frame_idx_inner;
 
 	/* Show DMA errors in detail */
-	if (err_status & DMA_ERR_ST) {
-
-		/*
-		 * mtk_cam_dump_topdebug_rdyreq(dev,
-		 *                              raw_dev->base, raw_dev->yuv_base);
-		 */
-
+	if (err_status & DMA_ERR_ST)
 		raw_irq_handle_dma_err(raw_dev);
 
-		/*
-		 * mtk_cam_dump_req_rdy_status(raw_dev->dev, raw_dev->base,
-		 *		    raw_dev->yuv_base);
-		 */
-
-		/*
-		 * mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->base + CAMDMATOP_BASE,
-		 *                        "IMGO_R1",
-		 *                        dbg_IMGO_R1, ARRAY_SIZE(dbg_IMGO_R1));
-		 */
-	}
 	/* Show TG register for more error detail*/
 	if (err_status & TG_GBERR_ST)
 		raw_irq_handle_tg_grab_err(raw_dev, frame_idx_inner);
@@ -2066,7 +2025,7 @@ static void raw_handle_error(struct mtk_raw_device *raw_dev,
 	if (err_status & TG_OVRUN_ST) {
 		if (raw_dev->overrun_debug_dump_cnt < 4) {
 			mtk_cam_dump_topdebug_rdyreq(raw_dev->dev,
-				raw_dev->base, raw_dev->yuv_base);
+						     raw_dev->base, raw_dev->yuv_base);
 			raw_dev->overrun_debug_dump_cnt++;
 		} else {
 			dev_dbg(raw_dev->dev, "%s: TG_OVRUN_ST repeated skip dump raw_id:%d\n",
@@ -2156,8 +2115,8 @@ static irqreturn_t mtk_irq_raw(int irq, void *data)
 	if (irq_status & VS_INT_ST)
 		raw_dev->vsync_count++;
 
-	if (raw_dev->sub_sensor_ctrl_en && irq_status & TG_VS_INT_ORG_ST
-	    && raw_dev->cur_vsync_idx >= 0) {
+	if (raw_dev->sub_sensor_ctrl_en && irq_status & TG_VS_INT_ORG_ST &&
+	    raw_dev->cur_vsync_idx >= 0) {
 		if (is_sub_sample_sensor_timing(raw_dev)) {
 			raw_dev->cur_vsync_idx = -1;
 			irq_info.irq_type |= 1 << CAMSYS_IRQ_SUBSAMPLE_SENSOR_SET;
@@ -2230,7 +2189,7 @@ static irqreturn_t mtk_thread_irq_raw(int irq, void *data)
 }
 
 void raw_irq_handle_tg_grab_err(struct mtk_raw_device *raw_dev,
-					int dequeued_frame_seq_no)
+				int dequeued_frame_seq_no)
 {
 	struct mtk_cam_ctx *ctx;
 	struct mtk_cam_request_stream_data *s_data;
@@ -2242,30 +2201,30 @@ void raw_irq_handle_tg_grab_err(struct mtk_raw_device *raw_dev,
 	val = val | TG_TG_FULL_SEL;
 	writel_relaxed(val, raw_dev->base + REG_TG_PATH_CFG);
 	writel_relaxed(val, raw_dev->base_inner + REG_TG_PATH_CFG);
-	wmb(); /* TBC */
+	wmb(); /* make sure committed */
 	val2 = readl_relaxed(raw_dev->base + REG_TG_SEN_MODE);
 	val2 = val2 | TG_CMOS_RDY_SEL;
 	writel_relaxed(val2, raw_dev->base + REG_TG_SEN_MODE);
-	wmb(); /* TBC */
+	wmb(); /* make sure committed */
 
 	dev_info_ratelimited(raw_dev->dev,
-		"%d Grab_Err [Outter] TG PATHCFG/SENMODE FRMSIZE/R GRABPXL/LIN:%x/%x %x/%x %x/%x\n",
-		dequeued_frame_seq_no,
-		readl_relaxed(raw_dev->base + REG_TG_PATH_CFG),
-		readl_relaxed(raw_dev->base + REG_TG_SEN_MODE),
-		readl_relaxed(raw_dev->base + REG_TG_FRMSIZE_ST),
-		readl_relaxed(raw_dev->base + REG_TG_FRMSIZE_ST_R),
-		readl_relaxed(raw_dev->base + REG_TG_SEN_GRAB_PXL),
-		readl_relaxed(raw_dev->base + REG_TG_SEN_GRAB_LIN));
+			     "%d Grab_Err [Outter] TG PATHCFG/SENMODE FRMSIZE/R GRABPXL/LIN:%x/%x %x/%x %x/%x\n",
+			     dequeued_frame_seq_no,
+			     readl_relaxed(raw_dev->base + REG_TG_PATH_CFG),
+			     readl_relaxed(raw_dev->base + REG_TG_SEN_MODE),
+			     readl_relaxed(raw_dev->base + REG_TG_FRMSIZE_ST),
+			     readl_relaxed(raw_dev->base + REG_TG_FRMSIZE_ST_R),
+			     readl_relaxed(raw_dev->base + REG_TG_SEN_GRAB_PXL),
+			     readl_relaxed(raw_dev->base + REG_TG_SEN_GRAB_LIN));
 	dev_info_ratelimited(raw_dev->dev,
-		"%d Grab_Err [Inner] TG PATHCFG/SENMODE FRMSIZE/R GRABPXL/LIN:%x/%x %x/%x %x/%x\n",
-		dequeued_frame_seq_no,
-		readl_relaxed(raw_dev->base_inner + REG_TG_PATH_CFG),
-		readl_relaxed(raw_dev->base_inner + REG_TG_SEN_MODE),
-		readl_relaxed(raw_dev->base_inner + REG_TG_FRMSIZE_ST),
-		readl_relaxed(raw_dev->base_inner + REG_TG_FRMSIZE_ST_R),
-		readl_relaxed(raw_dev->base_inner + REG_TG_SEN_GRAB_PXL),
-		readl_relaxed(raw_dev->base_inner + REG_TG_SEN_GRAB_LIN));
+			     "%d Grab_Err [Inner] TG PATHCFG/SENMODE FRMSIZE/R GRABPXL/LIN:%x/%x %x/%x %x/%x\n",
+			     dequeued_frame_seq_no,
+			     readl_relaxed(raw_dev->base_inner + REG_TG_PATH_CFG),
+			     readl_relaxed(raw_dev->base_inner + REG_TG_SEN_MODE),
+			     readl_relaxed(raw_dev->base_inner + REG_TG_FRMSIZE_ST),
+			     readl_relaxed(raw_dev->base_inner + REG_TG_FRMSIZE_ST_R),
+			     readl_relaxed(raw_dev->base_inner + REG_TG_SEN_GRAB_PXL),
+			     readl_relaxed(raw_dev->base_inner + REG_TG_SEN_GRAB_LIN));
 
 	ctx = mtk_cam_find_ctx(raw_dev->cam, &raw_dev->pipeline->subdev.entity);
 	if (!ctx) {
@@ -2280,15 +2239,14 @@ void raw_irq_handle_tg_grab_err(struct mtk_raw_device *raw_dev,
 
 		if (tg_full_sel == 1)
 			mtk_cam_req_dump(s_data, MTK_CAM_REQ_DUMP_CHK_DEQUEUE_FAILED,
-					"TG Grab Err", false);
+					 "TG Grab Err", false);
 		else
 			dev_info(raw_dev->dev, "%s: tg_full_sel 0x%x\n", __func__, tg_full_sel);
 	} else {
 		dev_info(raw_dev->dev,
-			"%s: req(%d) can't be found for seninf dump\n",
-			__func__, dequeued_frame_seq_no);
+			 "%s: req(%d) can't be found for seninf dump\n",
+			 __func__, dequeued_frame_seq_no);
 	}
-
 }
 
 void raw_irq_handle_dma_err(struct mtk_raw_device *raw_dev)
@@ -2305,24 +2263,20 @@ void raw_irq_handle_dma_err(struct mtk_raw_device *raw_dev)
 	if (raw_dev->pipeline->pde_config.pde_info.pd_table_offset) {
 		dev_dbg_ratelimited(raw_dev->dev,
 				    "DMA_ERR:%x,PDI_R1:%x,PDO_R1:%x\n",
-			readl_relaxed(raw_dev->base + 0x4060),
-			readl_relaxed(raw_dev->base + REG_PDI_R1_BASE + DMA_OFFSET_ERR_STAT),
-			readl_relaxed(raw_dev->base + REG_PDO_R1_BASE + DMA_OFFSET_ERR_STAT)
-			);
+				     readl_relaxed(raw_dev->base + 0x4060),
+				     readl_relaxed(raw_dev->base + REG_PDI_R1_BASE +
+						   DMA_OFFSET_ERR_STAT),
+				     readl_relaxed(raw_dev->base + REG_PDO_R1_BASE +
+						   DMA_OFFSET_ERR_STAT));
 		dev_dbg_ratelimited(raw_dev->dev,
 				    "TG_FRMSIZE_ST:%x,TG_FRMSIZE_ST_R:%x\n",
-				readl_relaxed(raw_dev->base + 0x0738),
-				readl_relaxed(raw_dev->base + 0x076c)
-				);
+				    readl_relaxed(raw_dev->base + 0x0738),
+				    readl_relaxed(raw_dev->base + 0x076c));
 		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->base + CAMDMATOP_BASE,
-				"PDO_R1", dbg_PDO_R1, ARRAY_SIZE(dbg_PDO_R1));
+				       "PDO_R1", dbg_PDO_R1, ARRAY_SIZE(dbg_PDO_R1));
 		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->base + CAMDMATOP_BASE,
-				"PDI_R1", dbg_PDI_R1, ARRAY_SIZE(dbg_PDI_R1));
+				       "PDI_R1", dbg_PDI_R1, ARRAY_SIZE(dbg_PDI_R1));
 	}
-	/*
-	 * mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->base + CAMDMATOP_BASE,
-	 *                        "IMGO_R1", dbg_IMGO_R1, ARRAY_SIZE(dbg_IMGO_R1));
-	 */
 }
 
 static void raw_irq_handle_tg_overrun_err(struct mtk_raw_device *raw_dev,
@@ -2348,12 +2302,12 @@ static void raw_irq_handle_tg_overrun_err(struct mtk_raw_device *raw_dev,
 	dev_info(raw_dev->dev,
 		 "%d Overrun_Err [Outter] TG PATHCFG/SENMODE FRMSIZE/R GRABPXL/LIN:%x/%x %x/%x %x/%x\n",
 		 dequeued_frame_seq_no,
-			 readl_relaxed(raw_dev->base + REG_TG_PATH_CFG),
-			 readl_relaxed(raw_dev->base + REG_TG_SEN_MODE),
-			 readl_relaxed(raw_dev->base + REG_TG_FRMSIZE_ST),
-			 readl_relaxed(raw_dev->base + REG_TG_FRMSIZE_ST_R),
-			 readl_relaxed(raw_dev->base + REG_TG_SEN_GRAB_PXL),
-			 readl_relaxed(raw_dev->base + REG_TG_SEN_GRAB_LIN));
+		 readl_relaxed(raw_dev->base + REG_TG_PATH_CFG),
+		 readl_relaxed(raw_dev->base + REG_TG_SEN_MODE),
+		 readl_relaxed(raw_dev->base + REG_TG_FRMSIZE_ST),
+		 readl_relaxed(raw_dev->base + REG_TG_FRMSIZE_ST_R),
+		 readl_relaxed(raw_dev->base + REG_TG_SEN_GRAB_PXL),
+		 readl_relaxed(raw_dev->base + REG_TG_SEN_GRAB_LIN));
 	dev_info(raw_dev->dev,
 		 "%d Overrun_Err [Inner] TG PATHCFG/SENMODE FRMSIZE/R GRABPXL/LIN:%x/%x %x/%x %x/%x\n",
 		 dequeued_frame_seq_no,
@@ -2364,33 +2318,33 @@ static void raw_irq_handle_tg_overrun_err(struct mtk_raw_device *raw_dev,
 		 readl_relaxed(raw_dev->base_inner + REG_TG_SEN_GRAB_PXL),
 		 readl_relaxed(raw_dev->base_inner + REG_TG_SEN_GRAB_LIN));
 	dev_info(raw_dev->dev,
-			 "REQ RAW/2/3 DMA/2:%08x/%08x/%08x/%08x/%08x\n",
-			 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD_REQ_STAT),
-			 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD2_REQ_STAT),
-			 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD3_REQ_STAT),
-			 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD5_REQ_STAT),
-			 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD6_REQ_STAT));
+		 "REQ RAW/2/3 DMA/2:%08x/%08x/%08x/%08x/%08x\n",
+		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD_REQ_STAT),
+		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD2_REQ_STAT),
+		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD3_REQ_STAT),
+		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD5_REQ_STAT),
+		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD6_REQ_STAT));
 	dev_info(raw_dev->dev,
-			 "RDY RAW/2/3 DMA/2:%08x/%08x/%08x/%08x/%08x\n",
-			 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD_RDY_STAT),
-			 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD2_RDY_STAT),
-			 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD3_RDY_STAT),
-			 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD5_RDY_STAT),
-			 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD6_RDY_STAT));
+		 "RDY RAW/2/3 DMA/2:%08x/%08x/%08x/%08x/%08x\n",
+		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD_RDY_STAT),
+		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD2_RDY_STAT),
+		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD3_RDY_STAT),
+		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD5_RDY_STAT),
+		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD6_RDY_STAT));
 	dev_info(raw_dev->dev,
-			 "REQ YUV/2/3/4 WDMA:%08x/%08x/%08x/%08x/%08x\n",
-			 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD_REQ_STAT),
-			 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD2_REQ_STAT),
-			 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD3_REQ_STAT),
-			 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD4_REQ_STAT),
-			 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD5_REQ_STAT));
+		 "REQ YUV/2/3/4 WDMA:%08x/%08x/%08x/%08x/%08x\n",
+		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD_REQ_STAT),
+		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD2_REQ_STAT),
+		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD3_REQ_STAT),
+		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD4_REQ_STAT),
+		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD5_REQ_STAT));
 	dev_info(raw_dev->dev,
-			 "RDY YUV/2/3/4 WDMA:%08x/%08x/%08x/%08x/%08x\n",
-			 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD_RDY_STAT),
-			 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD2_RDY_STAT),
-			 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD3_RDY_STAT),
-			 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD4_RDY_STAT),
-			 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD5_RDY_STAT));
+		 "RDY YUV/2/3/4 WDMA:%08x/%08x/%08x/%08x/%08x\n",
+		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD_RDY_STAT),
+		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD2_RDY_STAT),
+		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD3_RDY_STAT),
+		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD4_RDY_STAT),
+		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD5_RDY_STAT));
 
 	ctx = mtk_cam_find_ctx(raw_dev->cam, &raw_dev->pipeline->subdev.entity);
 	if (!ctx) {
@@ -2411,12 +2365,12 @@ static void raw_irq_handle_tg_overrun_err(struct mtk_raw_device *raw_dev,
 		tg_full_sel = ((inner_val & TG_FULLSEL_BIT_MASK) >> 15);
 		if (tg_full_sel == 1)
 			mtk_cam_req_dump(s_data, MTK_CAM_REQ_DUMP_CHK_DEQUEUE_FAILED,
-					"TG Overrun Err", true);
+					 "TG Overrun Err", true);
 		else
 			dev_info(raw_dev->dev, "%s: tg_full_sel 0x%x:\n", __func__, tg_full_sel);
 	} else {
 		dev_info(raw_dev->dev, "%s: req(%d) can't be found for dump\n",
-			__func__, dequeued_frame_seq_no);
+			 __func__, dequeued_frame_seq_no);
 		if (0 && raw_dev->sof_count > 3 && ctx->seninf)
 			mtk_cam_seninf_dump(ctx->seninf);
 	}
@@ -2479,7 +2433,7 @@ static int mtk_raw_pm_post_suspend(struct mtk_raw_device *dev)
 }
 
 static int raw_pm_notifier(struct notifier_block *nb,
-							unsigned long action, void *data)
+			   unsigned long action, void *data)
 {
 	struct mtk_raw_device *raw_dev =
 			container_of(nb, struct mtk_raw_device, pm_notifier);
@@ -2632,16 +2586,16 @@ static int mtk_raw_available_resource(struct mtk_raw *raw)
 		}
 	}
 	dev_dbg(raw->cam_dev, "%s raw_status:0x%x Available Engine:A/B/C:%d/%d/%d\n",
-		 __func__, res_status,
-			!(res_status & (1 << MTKCAM_SUBDEV_RAW_0)),
-			!(res_status & (1 << MTKCAM_SUBDEV_RAW_1)),
-			!(res_status & (1 << MTKCAM_SUBDEV_RAW_2)));
+		__func__, res_status,
+		!(res_status & (1 << MTKCAM_SUBDEV_RAW_0)),
+		!(res_status & (1 << MTKCAM_SUBDEV_RAW_1)),
+		!(res_status & (1 << MTKCAM_SUBDEV_RAW_2)));
 
 	return res_status;
 }
 
 int mtk_cam_s_data_raw_select(struct mtk_cam_request_stream_data *s_data,
-			    struct mtkcam_ipi_input_param *cfg_in_param)
+			      struct mtkcam_ipi_input_param *cfg_in_param)
 {
 	struct mtk_cam_ctx *ctx;
 	struct mtk_raw_pipeline *pipe;
@@ -2664,7 +2618,6 @@ int mtk_cam_s_data_raw_select(struct mtk_cam_request_stream_data *s_data,
 
 	return 0;
 }
-
 
 int mtk_cam_raw_select(struct mtk_cam_ctx *ctx,
 		       struct mtkcam_ipi_input_param *cfg_in_param)
@@ -2780,7 +2733,7 @@ static int mtk_raw_init_cfg(struct v4l2_subdev *sd,
 }
 
 static bool mtk_raw_try_fmt(struct v4l2_subdev *sd,
-			   struct v4l2_subdev_format *fmt)
+			    struct v4l2_subdev_format *fmt)
 {
 	struct mtk_raw_pipeline *pipe =
 		container_of(sd, struct mtk_raw_pipeline, subdev);
@@ -2803,8 +2756,8 @@ static bool mtk_raw_try_fmt(struct v4l2_subdev *sd,
 
 struct v4l2_mbus_framefmt*
 mtk_raw_pipeline_get_fmt(struct mtk_raw_pipeline *pipe,
-					struct v4l2_subdev_state *sd_state,
-					int padid, int which)
+			 struct v4l2_subdev_state *sd_state, int padid,
+			 int which)
 {
 	/* format invalid and return default format */
 	if (which == V4L2_SUBDEV_FORMAT_TRY)
@@ -2818,8 +2771,8 @@ mtk_raw_pipeline_get_fmt(struct mtk_raw_pipeline *pipe,
 
 struct v4l2_rect*
 mtk_raw_pipeline_get_selection(struct mtk_raw_pipeline *pipe,
-					struct v4l2_subdev_state *sd_state,
-					int pad, int which)
+			       struct v4l2_subdev_state *sd_state, int pad,
+			       int which)
 {
 	/* format invalid and return default format */
 	if (which == V4L2_SUBDEV_FORMAT_TRY)
@@ -2842,8 +2795,8 @@ static void propagate_fmt(struct v4l2_mbus_framefmt *sink_mf,
 }
 
 bool mtk_raw_fmt_get_res(struct v4l2_subdev *sd,
-				struct v4l2_subdev_format *fmt,
-				struct mtk_cam_resource *res)
+			 struct v4l2_subdev_format *fmt,
+			 struct mtk_cam_resource *res)
 {
 	void *user_ptr;
 	u64 addr;
@@ -2852,13 +2805,13 @@ bool mtk_raw_fmt_get_res(struct v4l2_subdev *sd,
 	user_ptr = (void *)addr;
 	if (!user_ptr) {
 		dev_info(sd->v4l2_dev->dev, "%s: mtk_cam_resource is null\n",
-			__func__);
+			 __func__);
 		return false;
 	}
 
 	if (copy_from_user(res, user_ptr, sizeof(*res))) {
 		dev_info(sd->v4l2_dev->dev, "%s: copy_from_user failedm user_ptr:%p\n",
-			__func__, user_ptr);
+			 __func__, user_ptr);
 		return false;
 	}
 
@@ -2876,34 +2829,30 @@ bool mtk_raw_fmt_get_res(struct v4l2_subdev *sd,
 }
 
 static int mtk_raw_set_src_pad_selection_default(struct v4l2_subdev *sd,
-				struct v4l2_subdev_state *sd_state,
-				struct v4l2_mbus_framefmt *sink_fmt,
-				struct mtk_cam_resource *res,
-				int pad, int which)
+						 struct v4l2_subdev_state *sd_state,
+						 struct v4l2_mbus_framefmt *sink_fmt,
+						 struct mtk_cam_resource *res,
+						 int pad, int which)
 {
 	struct v4l2_rect *source_sel;
 	struct mtk_raw_pipeline *pipe;
 
 	pipe = container_of(sd, struct mtk_raw_pipeline, subdev);
 	source_sel = mtk_raw_pipeline_get_selection(pipe, sd_state, pad, which);
-	if (source_sel->width > sink_fmt->width) {
+	if (source_sel->width > sink_fmt->width)
 		source_sel->width = sink_fmt->width;
-		/* may need some log */
-	}
 
-	if (source_sel->height > sink_fmt->height) {
+	if (source_sel->height > sink_fmt->height)
 		source_sel->height = sink_fmt->height;
-		/* may need some log */
-	}
 
 	return 0;
 }
 
 static int mtk_raw_set_src_pad_selection_yuv(struct v4l2_subdev *sd,
-				struct v4l2_subdev_state *sd_state,
-				struct v4l2_mbus_framefmt *sink_fmt,
-				struct mtk_cam_resource *res,
-				int pad, int which)
+					     struct v4l2_subdev_state *sd_state,
+					     struct v4l2_mbus_framefmt *sink_fmt,
+					     struct mtk_cam_resource *res,
+					     int pad, int which)
 {
 	int i;
 	struct v4l2_rect *prev_yuv = NULL, *source_sel, *tmp_sel;
@@ -2942,7 +2891,7 @@ static int mtk_raw_set_src_pad_selection_yuv(struct v4l2_subdev *sd,
 
 static struct v4l2_mbus_framefmt*
 mtk_raw_get_sink_pad_framefmt(struct v4l2_subdev *sd,
-				struct v4l2_subdev_state *sd_state, int which)
+			      struct v4l2_subdev_state *sd_state, int which)
 {
 	struct v4l2_mbus_framefmt *sink_fmt = NULL, *tmp_fmt;
 	struct mtk_raw_pipeline *pipe;
@@ -2952,7 +2901,7 @@ mtk_raw_get_sink_pad_framefmt(struct v4l2_subdev *sd,
 	for (i = MTK_RAW_SINK; i < MTK_RAW_SOURCE_BEGIN; i++) {
 		tmp_fmt = mtk_raw_pipeline_get_fmt(pipe, sd_state, i, which);
 		if (i != MTK_RAW_META_IN &&
-			mtk_cam_is_pad_fmt_enable(tmp_fmt)) {
+		    mtk_cam_is_pad_fmt_enable(tmp_fmt)) {
 			sink_fmt = tmp_fmt;
 			break;
 		}
@@ -2962,8 +2911,8 @@ mtk_raw_get_sink_pad_framefmt(struct v4l2_subdev *sd,
 }
 
 static int mtk_raw_set_pad_selection(struct v4l2_subdev *sd,
-				struct v4l2_subdev_state *sd_state,
-				struct v4l2_subdev_selection *sel)
+				     struct v4l2_subdev_state *sd_state,
+				     struct v4l2_subdev_selection *sel)
 {
 	struct v4l2_mbus_framefmt *sink_fmt = NULL;
 	struct mtk_raw_pipeline *pipe;
@@ -2993,7 +2942,8 @@ static int mtk_raw_set_pad_selection(struct v4l2_subdev *sd,
 	node = &pipe->vdev_nodes[sel->pad - MTK_RAW_SINK_NUM];
 	crop = mtk_raw_pipeline_get_selection(pipe, sd_state, sel->pad, sel->which);
 	*crop = sel->r;
-	ret = node->desc.pad_ops->set_pad_selection(sd, sd_state, sink_fmt, res, sel->pad, sel->which);
+	ret = node->desc.pad_ops->set_pad_selection(sd, sd_state, sink_fmt,
+						    res, sel->pad, sel->which);
 	if (ret)
 		return -EINVAL;
 
@@ -3003,15 +2953,15 @@ static int mtk_raw_set_pad_selection(struct v4l2_subdev *sd,
 }
 
 static int mtk_raw_get_pad_selection(struct v4l2_subdev *sd,
-				struct v4l2_subdev_state *sd_state,
-				struct v4l2_subdev_selection *sel)
+				     struct v4l2_subdev_state *sd_state,
+				     struct v4l2_subdev_selection *sel)
 {
 	return 0;
 }
 
 static int mtk_raw_set_sink_pad_fmt(struct v4l2_subdev *sd,
-				struct v4l2_subdev_state *sd_state,
-				struct v4l2_subdev_format *fmt)
+				    struct v4l2_subdev_state *sd_state,
+				    struct v4l2_subdev_format *fmt)
 {
 	struct device *dev;
 	struct mtk_cam_video_device *node;
@@ -3051,8 +3001,8 @@ static int mtk_raw_set_sink_pad_fmt(struct v4l2_subdev *sd,
 		fmt_desc = &node->desc.fmts[node->desc.default_fmt_idx];
 		framefmt->code = fmt_desc->pfmt.code;
 		dev_info(dev,
-			"%s(%d): Adjust unaccept fmt code on sink pad:%d, 0x%x->0x%x\n",
-			__func__, fmt->which, fmt->pad, fmt->format.code, framefmt->code);
+			 "%s(%d): Adjust unaccept fmt code on sink pad:%d, 0x%x->0x%x\n",
+			 __func__, fmt->which, fmt->pad, fmt->format.code, framefmt->code);
 	}
 
 	/* Reset pads' enable state*/
@@ -3073,9 +3023,9 @@ static int mtk_raw_set_sink_pad_fmt(struct v4l2_subdev *sd,
 	mtk_cam_pad_fmt_enable(framefmt);
 
 	dev_info(dev,
-		"%s(%d): Set fmt pad:%d(%s), code/w/h = 0x%x/%d/%d\n",
-		__func__, fmt->which, fmt->pad, node_str,
-		framefmt->code, framefmt->width, framefmt->height);
+		 "%s(%d): Set fmt pad:%d(%s), code/w/h = 0x%x/%d/%d\n",
+		 __func__, fmt->which, fmt->pad, node_str,
+		 framefmt->code, framefmt->width, framefmt->height);
 
 	/* Propagation inside subdev */
 	for (i = MTK_RAW_SOURCE_BEGIN; i < MTK_RAW_META_OUT_BEGIN; i++) {
@@ -3102,17 +3052,16 @@ static int mtk_raw_set_sink_pad_fmt(struct v4l2_subdev *sd,
 			"%s(%d): Propagate to pad:%d(%s), (0x%x/%d/%d)\n",
 			__func__, fmt->which, fmt->pad, node->desc.name,
 			source_fmt->code, source_fmt->width, source_fmt->height);
-
 	}
 
 	return 0;
 }
 
 static int mtk_raw_set_src_pad_fmt_default(struct v4l2_subdev *sd,
-				struct v4l2_subdev_state *sd_state,
-				struct v4l2_mbus_framefmt *sink_fmt,
-				struct mtk_cam_resource *res,
-				int pad, int which)
+					   struct v4l2_subdev_state *sd_state,
+					   struct v4l2_mbus_framefmt *sink_fmt,
+					   struct mtk_cam_resource *res,
+					   int pad, int which)
 {
 	struct device *dev;
 	struct v4l2_mbus_framefmt *source_fmt;
@@ -3125,39 +3074,41 @@ static int mtk_raw_set_src_pad_fmt_default(struct v4l2_subdev *sd,
 	source_fmt = mtk_raw_pipeline_get_fmt(pipe, sd_state, pad, which);
 	if (source_fmt->width > sink_fmt->width) {
 		dev_info(dev,
-			"%s(%d): adjusted: width(%d) over sink (%d)\n",
-			__func__, which, source_fmt->width, sink_fmt->width);
+			 "%s(%d): adjusted: width(%d) over sink (%d)\n",
+			 __func__, which, source_fmt->width, sink_fmt->width);
 		source_fmt->width = sink_fmt->width;
 	}
 
 	if (source_fmt->height > sink_fmt->height) {
 		dev_info(dev,
-			"%s(%d): adjusted: width(%d) over sink (%d)\n",
-			__func__, which, source_fmt->height, sink_fmt->height);
+			 "%s(%d): adjusted: width(%d) over sink (%d)\n",
+			 __func__, which, source_fmt->height, sink_fmt->height);
 		source_fmt->height = sink_fmt->height;
 	}
 
 	if (source_fmt->width > node->desc.frmsizes->stepwise.max_width) {
 		dev_info(dev,
-			"%s(%d): adjusted: width(%d) over max (%d)\n",
-			__func__, which, source_fmt->width, node->desc.frmsizes->stepwise.max_width);
+			 "%s(%d): adjusted: width(%d) over max (%d)\n",
+			 __func__, which, source_fmt->width,
+			 node->desc.frmsizes->stepwise.max_width);
 		source_fmt->width = node->desc.frmsizes->stepwise.max_width;
 	}
 
 	if (source_fmt->height > node->desc.frmsizes->stepwise.max_height) {
 		dev_info(dev,
-			"%s(%d): adjusted: height(%d) over max (%d)\n",
-			__func__, which, source_fmt->height, node->desc.frmsizes->stepwise.max_height);
+			 "%s(%d): adjusted: height(%d) over max (%d)\n",
+			 __func__, which, source_fmt->height,
+			 node->desc.frmsizes->stepwise.max_height);
 	}
 
 	return 0;
 }
 
 static int mtk_raw_set_src_pad_fmt_rzh1n2(struct v4l2_subdev *sd,
-				struct v4l2_subdev_state *sd_state,
-				struct v4l2_mbus_framefmt *sink_fmt,
-				struct mtk_cam_resource *res,
-				int pad, int which)
+					  struct v4l2_subdev_state *sd_state,
+					  struct v4l2_mbus_framefmt *sink_fmt,
+					  struct mtk_cam_resource *res, int pad,
+					  int which)
 {
 	struct device *dev;
 	struct v4l2_mbus_framefmt *source_fmt;
@@ -3173,12 +3124,12 @@ static int mtk_raw_set_src_pad_fmt_rzh1n2(struct v4l2_subdev *sd,
 	if (pad == MTK_RAW_RZH1N2TO_3_OUT) {
 		tmp_fmt = mtk_raw_pipeline_get_fmt(pipe, sd_state, MTK_RAW_RZH1N2TO_1_OUT, which);
 		if (mtk_cam_is_pad_fmt_enable(tmp_fmt) &&
-			source_fmt->height != tmp_fmt->height &&
-			source_fmt->width != tmp_fmt->width) {
+		    source_fmt->height != tmp_fmt->height &&
+		    source_fmt->width != tmp_fmt->width) {
 			dev_info(dev,
-				"%s(%d): adjusted: rzh1n2to_r3(%d,%d) and rzh1n2to_r1(%d,%d) must have the same sz\n",
-				__func__, which, source_fmt->width,
-				source_fmt->height, tmp_fmt->width, tmp_fmt->height);
+				 "%s(%d): adjusted: rzh1n2to_r3(%d,%d) and rzh1n2to_r1(%d,%d) must have the same sz\n",
+				 __func__, which, source_fmt->width,
+				 source_fmt->height, tmp_fmt->width, tmp_fmt->height);
 			source_fmt->width = tmp_fmt->width;
 			source_fmt->height = tmp_fmt->height;
 		}
@@ -3188,8 +3139,8 @@ static int mtk_raw_set_src_pad_fmt_rzh1n2(struct v4l2_subdev *sd,
 }
 
 static int mtk_raw_set_src_pad_fmt(struct v4l2_subdev *sd,
-	struct v4l2_subdev_state *sd_state,
-	struct v4l2_subdev_format *fmt)
+				   struct v4l2_subdev_state *sd_state,
+				   struct v4l2_subdev_format *fmt)
 {
 	struct device *dev;
 	struct mtk_cam_resource res;
@@ -3212,15 +3163,15 @@ static int mtk_raw_set_src_pad_fmt(struct v4l2_subdev *sd,
 	sink_fmt = mtk_raw_get_sink_pad_framefmt(sd, sd_state, fmt->which);
 	if (!sink_fmt) {
 		dev_info(dev,
-			"%s(%d): Set fmt pad:%d(%s), no s_fmt on sink pad\n",
-			__func__, fmt->which, fmt->pad, node->desc.name);
+			 "%s(%d): Set fmt pad:%d(%s), no s_fmt on sink pad\n",
+			 __func__, fmt->which, fmt->pad, node->desc.name);
 		return -EINVAL;
 	}
 
 	if (!mtk_raw_fmt_get_res(sd, fmt, &res)) {
 		dev_info(dev,
-			"%s(%d): Set fmt pad:%d(%s), no mtk_cam_resource found\n",
-			__func__, fmt->which, fmt->pad, node->desc.name);
+			 "%s(%d): Set fmt pad:%d(%s), no mtk_cam_resource found\n",
+			 __func__, fmt->which, fmt->pad, node->desc.name);
 		return -EINVAL;
 	}
 
@@ -3248,10 +3199,9 @@ static int mtk_raw_set_src_pad_fmt(struct v4l2_subdev *sd,
 }
 
 static int mtk_raw_try_pad_fmt(struct v4l2_subdev *sd,
-				struct v4l2_subdev_state *sd_state,
-				struct v4l2_subdev_format *fmt)
+			       struct v4l2_subdev_state *sd_state,
+			       struct v4l2_subdev_format *fmt)
 {
-
 	if (fmt->pad >= MTK_RAW_SINK && fmt->pad < MTK_RAW_SOURCE_BEGIN)
 		mtk_raw_set_sink_pad_fmt(sd, sd_state, fmt);
 	else if (fmt->pad < MTK_RAW_PIPELINE_PADS_NUM)
@@ -3285,13 +3235,12 @@ static int mtk_raw_call_set_fmt(struct v4l2_subdev *sd,
 	}
 
 	if (!mtk_raw_try_fmt(sd, fmt) &&
-			!mtk_cam_feature_is_pure_m2m(
-			pipe->feature_pending)) {
+	    !mtk_cam_feature_is_pure_m2m(pipe->feature_pending)) {
 		mf = mtk_raw_pipeline_get_fmt(pipe, sd_state, fmt->pad, fmt->which);
 		fmt->format = *mf;
 		dev_info(raw->cam_dev,
-			"sd:%s pad:%d didn't apply and keep format w/h/code %d/%d/0x%x\n",
-			sd->name, fmt->pad, mf->width, mf->height, mf->code);
+			 "sd:%s pad:%d didn't apply and keep format w/h/code %d/%d/0x%x\n",
+			 sd->name, fmt->pad, mf->width, mf->height, mf->code);
 	} else {
 		mf = mtk_raw_pipeline_get_fmt(pipe, sd_state, fmt->pad, fmt->which);
 		*mf = fmt->format;
@@ -3305,12 +3254,11 @@ static int mtk_raw_call_set_fmt(struct v4l2_subdev *sd,
 		struct v4l2_mbus_framefmt *source_mf;
 
 		source_mf = mtk_raw_pipeline_get_fmt(pipe, sd_state,
-								MTK_RAW_MAIN_STREAM_OUT,
-								fmt->which);
+						     MTK_RAW_MAIN_STREAM_OUT,
+						     fmt->which);
 
 		if (streaming) {
 			propagate_fmt(mf, source_mf, mf->width, mf->height);
-
 			return 0;
 		}
 
@@ -3325,8 +3273,8 @@ static int mtk_raw_call_set_fmt(struct v4l2_subdev *sd,
 }
 
 static int mtk_raw_set_fmt(struct v4l2_subdev *sd,
-				struct v4l2_subdev_state *sd_state,
-				struct v4l2_subdev_format *fmt)
+			   struct v4l2_subdev_state *sd_state,
+			   struct v4l2_subdev_format *fmt)
 {
 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
 		return mtk_raw_try_pad_fmt(sd, sd_state, fmt);
@@ -3335,9 +3283,8 @@ static int mtk_raw_set_fmt(struct v4l2_subdev *sd,
 	if (!media_entity_is_streaming(&sd->entity))
 		return mtk_raw_call_set_fmt(sd, sd_state, fmt, false);
 
-
 	dev_info(sd->v4l2_dev->dev,
-		"Pipeline is streaming, cannot change format\n");
+		 "Pipeline is streaming, cannot change format\n");
 	return -EBUSY;
 }
 
@@ -4950,8 +4897,9 @@ static void mtk_raw_pipeline_queue_setup(struct mtk_raw_pipeline *pipe)
 
 		/* set partial meta and external meta format */
 		if (pipe->vdev_nodes[node_idx].desc.id >= MTK_RAW_META_OUT_BEGIN &&
-			pipe->vdev_nodes[node_idx].desc.id <= MTK_RAW_META_OUT_2)
+		    pipe->vdev_nodes[node_idx].desc.id <= MTK_RAW_META_OUT_2)
 			pipe->vdev_nodes[node_idx].desc.fmts = camsys_get_meta_fmts();
+
 		pipe->vdev_nodes[node_idx++].desc.name =
 			capture_queue_names[pipe->id][i];
 	}
@@ -5016,9 +4964,9 @@ static void mtk_raw_pipeline_ctrl_setup(struct mtk_raw_pipeline *pipe)
 			       V4L2_CTRL_FLAG_EXECUTE_ON_WRITE;
 
 	v4l2_ctrl_new_std(ctrl_hdlr, &cam_ctrl_ops,
-				    V4L2_CID_HBLANK, 0, 65535, 1, 0);
+			  V4L2_CID_HBLANK, 0, 65535, 1, 0);
 	v4l2_ctrl_new_std(ctrl_hdlr, &cam_ctrl_ops,
-				    V4L2_CID_VBLANK, 0, 65535, 1, 0);
+			  V4L2_CID_VBLANK, 0, 65535, 1, 0);
 
 	/* PDE */
 	ctrl = v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_pde_info, NULL);
@@ -5039,7 +4987,7 @@ static void mtk_raw_pipeline_ctrl_setup(struct mtk_raw_pipeline *pipe)
 			V4L2_CTRL_FLAG_EXECUTE_ON_WRITE;
 
 	ctrl = v4l2_ctrl_new_custom(ctrl_hdlr,
-		&mtk_camsys_hw_mode, NULL);
+				    &mtk_camsys_hw_mode, NULL);
 	if (ctrl)
 		ctrl->flags |= V4L2_CTRL_FLAG_EXECUTE_ON_WRITE;
 
@@ -5180,7 +5128,7 @@ int mtk_raw_setup_dependencies(struct mtk_raw *raw)
 				       DL_FLAG_PM_RUNTIME);
 		if (!link) {
 			dev_err(dev, "Unable to create link between %s and %s\n",
-				 dev_name(consumer), dev_name(supplier));
+				dev_name(consumer), dev_name(supplier));
 			return -ENODEV;
 		}
 	}
@@ -5454,7 +5402,7 @@ static int mtk_yuv_pm_post_suspend(struct mtk_yuv_device *dev)
 }
 
 static int yuv_pm_notifier(struct notifier_block *nb,
-							unsigned long action, void *data)
+			   unsigned long action, void *data)
 {
 	struct mtk_yuv_device *yuv_dev =
 			container_of(nb, struct mtk_yuv_device, pm_notifier);

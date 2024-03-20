@@ -51,7 +51,6 @@ static const char * const csi_phy_versions[] = {
 	MTK_CSI_PHY_VERSIONS
 };
 
-
 static const char * const csi_port_names[] = {
 	SENINF_CSI_PORT_NAMES
 };
@@ -121,7 +120,7 @@ static ssize_t debug_ops_store(struct device *dev,
 	memcpy(sbuf, buf, count);
 
 	token = strsep(&s, delim);
-	while (token != NULL && num_para < REG_OPS_CMD_MAX_NUM) {
+	while (!token && num_para < REG_OPS_CMD_MAX_NUM) {
 		if (strlen(token)) {
 			arg[num_para] = token;
 			num_para++;
@@ -182,8 +181,8 @@ static int seninf_core_pm_runtime_enable(struct seninf_core *core)
 	int i, ret;
 
 	core->pm_domain_cnt = of_count_phandle_with_args(core->dev->of_node,
-					"power-domains",
-					"#power-domain-cells");
+							 "power-domains",
+							 "#power-domain-cells");
 	if (core->pm_domain_cnt == 1) {
 		pm_runtime_enable(core->dev);
 	} else if (core->pm_domain_cnt > 1) {
@@ -223,9 +222,9 @@ static int seninf_core_pm_runtime_disable(struct seninf_core *core)
 {
 	int i;
 
-	if (core->pm_domain_cnt == 1)
+	if (core->pm_domain_cnt == 1) {
 		pm_runtime_disable(core->dev);
-	else {
+	} else {
 		if (!core->pm_domain_devs)
 			return -EINVAL;
 
@@ -275,9 +274,9 @@ static int seninf_core_pm_runtime_put(struct seninf_core *core)
 {
 	int i;
 
-	if (core->pm_domain_cnt == 1)
+	if (core->pm_domain_cnt == 1) {
 		pm_runtime_put_sync(core->dev);
-	else {
+	} else {
 		if (!core->pm_domain_devs && core->pm_domain_cnt < 1)
 			return -EINVAL;
 
@@ -326,7 +325,7 @@ static int get_seninf_ops(struct device *dev, struct seninf_core *core)
 					     &g_seninf_ops->pref_mux_num);
 
 			dev_info(dev,
-				"%s: seninf_num = %d, mux_num = %d, cam_mux_num = %d, pref_mux_num =%d\n",
+				 "%s: seninf_num = %d, mux_num = %d, cam_mux_num = %d, pref_mux_num =%d\n",
 				 __func__,
 				 g_seninf_ops->seninf_num,
 				 g_seninf_ops->mux_num,
@@ -592,7 +591,7 @@ static int mtk_cam_seninf_set_fmt(struct v4l2_subdev *sd,
 {
 	struct seninf_ctx *ctx = sd_to_ctx(sd);
 	struct v4l2_mbus_framefmt *format;
-	char bSinkFormatChanged = 0;
+	char sink_format_changed = 0;
 
 	if (fmt->pad < PAD_SINK || fmt->pad >= PAD_MAXCNT)
 		return -EINVAL;
@@ -614,25 +613,25 @@ static int mtk_cam_seninf_set_fmt(struct v4l2_subdev *sd,
 	} else {
 		/* NOTE: update vcinfo once the SINK format changed */
 		if (fmt->pad == PAD_SINK)
-			bSinkFormatChanged = 1;
+			sink_format_changed = 1;
 
 		format->code = fmt->format.code;
 		format->width = fmt->format.width;
 		format->height = fmt->format.height;
 
-		if (bSinkFormatChanged && !ctx->is_test_model)
+		if (sink_format_changed && !ctx->is_test_model)
 			mtk_cam_seninf_get_vcinfo(ctx);
 
 		dev_info(ctx->dev,
-			"s_fmt pad %d code/res 0x%x/%dx%d which %d=> 0x%x/%dx%d\n",
-			fmt->pad,
-			fmt->format.code,
-			fmt->format.width,
-			fmt->format.height,
-			fmt->which,
-			format->code,
-			format->width,
-			format->height);
+			 "s_fmt pad %d code/res 0x%x/%dx%d which %d=> 0x%x/%dx%d\n",
+			 fmt->pad,
+			 fmt->format.code,
+			 fmt->format.width,
+			 fmt->format.height,
+			 fmt->which,
+			 format->code,
+			 format->width,
+			 format->height);
 	}
 
 	return 0;
@@ -725,7 +724,7 @@ static int set_test_model(struct seninf_ctx *ctx, char enable)
 			if (vc[i]->out_pad == PAD_SRC_PDAF0)
 				mdelay(40);
 			else
-				udelay(40);
+				usleep_range(40, 60);
 		}
 	} else {
 		g_seninf_ops->_set_idle(ctx);
@@ -780,10 +779,11 @@ static int config_hw(struct seninf_ctx *ctx)
 		} else {
 			int pref_idx[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
 					10, 11, 12, 13, 14, 15,	16, 17, 18, 19, 20, 21 };
-			mux = mux_by_grp[vc->group] =
+			mux_by_grp[vc->group] =
 				mtk_cam_seninf_mux_get_pref(ctx,
-					pref_idx,
-					g_seninf_ops->pref_mux_num);
+							    pref_idx,
+							    g_seninf_ops->pref_mux_num);
+			mux = mux_by_grp[vc->group];
 			skip_mux_ctrl = 0;
 		}
 
@@ -807,7 +807,7 @@ static int config_hw(struct seninf_ctx *ctx)
 			/* disable mtk_cam_seninf_set_mux_crop length limit */
 		}
 		dev_info(ctx->dev, "ctx->pad2cam[%d] %d vc->out_pad %d vc->cam %d, i %d",
-			vc->out_pad, ctx->pad2cam[vc->out_pad], vc->out_pad, vc->cam, i);
+			 vc->out_pad, ctx->pad2cam[vc->out_pad], vc->out_pad, vc->cam, i);
 
 		if (vc->cam != 0xff) {
 			vc_sel = vc->vc;
@@ -821,8 +821,9 @@ static int config_hw(struct seninf_ctx *ctx)
 			g_seninf_ops->_set_cammux_src(ctx, vc->mux, vc->cam,
 						      vc->exp_hsize,
 						      vc->exp_vsize);
-			g_seninf_ops->_set_cammux_chk_pixel_mode(
-				ctx, vc->cam, vc->pixel_mode);
+			g_seninf_ops->_set_cammux_chk_pixel_mode(ctx,
+								 vc->cam,
+								 vc->pixel_mode);
 			g_seninf_ops->_cammux(ctx, vc->cam);
 
 			dev_info(ctx->dev, "vc[%d] pad %d intf %d mux %d cam %d\n",
@@ -864,11 +865,10 @@ static int calc_buffered_pixel_rate(struct device *dev,
 	do_div(buffered_pixel_rate, (width + hblank - k));
 	*result = buffered_pixel_rate;
 
-	dev_info(
-		dev,
-		"%s: w %lld h %lld hb %lld vb %lld fps %d/%d pclk %lld->%lld orig %lld k %lld hbe %d\n",
-		__func__, width, height, hblank, vblank,
-		fps_n, fps_d, pclk, buffered_pixel_rate, orig_pixel_rate, k, HW_BUF_EFFECT);
+	dev_info(dev,
+		 "%s: w %lld h %lld hb %lld vb %lld fps %d/%d pclk %lld->%lld orig %lld k %lld hbe %d\n",
+		 __func__, width, height, hblank, vblank,
+		 fps_n, fps_d, pclk, buffered_pixel_rate, orig_pixel_rate, k, HW_BUF_EFFECT);
 
 	return 0;
 }
@@ -961,9 +961,9 @@ int update_isp_clk(struct seninf_ctx *ctx)
 		return -1;
 	}
 	dev_info(ctx->dev,
-		"%s dfs->cnt %d pixel mode %d customized_pixel_rate %lld, buffered_pixel_rate %lld mipi_pixel_rate %lld\n",
-		__func__, dfs->cnt, vc->pixel_mode, ctx->customized_pixel_rate,
-		ctx->buffered_pixel_rate, ctx->mipi_pixel_rate);
+		 "%s dfs->cnt %d pixel mode %d customized_pixel_rate %lld, buffered_pixel_rate %lld mipi_pixel_rate %lld\n",
+		 __func__, dfs->cnt, vc->pixel_mode, ctx->customized_pixel_rate,
+		 ctx->buffered_pixel_rate, ctx->mipi_pixel_rate);
 
 	/* Use SensorPixelrate */
 	if (ctx->customized_pixel_rate) {
@@ -1372,7 +1372,7 @@ static const struct v4l2_ctrl_config cfg_s_frame_desc = {
 	.max = 0xFFFFFFFF,
 	.step = 1,
 	.def = 0x0,
-	.dims = { sizeof_u32(struct mtk_mbus_frame_desc) },
+	.dims = {sizeof_u32(struct mtk_mbus_frame_desc)},
 };
 
 static int seninf_initialize_controls(struct seninf_ctx *ctx)
@@ -1504,7 +1504,8 @@ static int register_subdev(struct seninf_ctx *ctx, struct v4l2_device *v4l2_dev)
 
 	v4l2_async_nf_init(notifier);
 	ret = v4l2_async_nf_parse_fwnode_endpoints(dev, notifier,
-		sizeof(struct sensor_async_subdev), seninf_parse_endpoint);
+						   sizeof(struct sensor_async_subdev),
+						   seninf_parse_endpoint);
 	if (ret < 0)
 		dev_info(dev, "no endpoint\n");
 
@@ -1619,11 +1620,11 @@ static int seninf_probe(struct platform_device *pdev)
 			     &ctx->hs_trail_parameter);
 
 	dev_info(dev,
-		"seninf d_settlte/d_settle_ck/d_trail/c_settle= 0x%x/0x%x/0x%x/0x%x\n",
-		ctx->dphy_settle_delay_dt,
-		ctx->settle_delay_ck,
-		ctx->hs_trail_parameter,
-		ctx->cphy_settle_delay_dt);
+		 "seninf d_settlte/d_settle_ck/d_trail/c_settle= 0x%x/0x%x/0x%x/0x%x\n",
+		 ctx->dphy_settle_delay_dt,
+		 ctx->settle_delay_ck,
+		 ctx->hs_trail_parameter,
+		 ctx->cphy_settle_delay_dt);
 
 #ifdef CSI_EFUSE_SET
 	ret = dev_read_csi_efuse(ctx);
@@ -1835,12 +1836,12 @@ int mtk_cam_seninf_dump(struct v4l2_subdev *sd)
 }
 
 void mtk_cam_seninf_set_secure(struct v4l2_subdev *sd,
-			       int enable, unsigned int SecInfo_addr)
+			       int enable, unsigned int sec_info_addr)
 {
 	struct seninf_ctx *ctx = sd_to_ctx(sd);
 
-	ctx->SecInfo_addr = SecInfo_addr;
+	ctx->sec_info_addr = sec_info_addr;
 	dev_info(ctx->dev, "[%s]: %x, enable: %d\n",
-		 __func__, SecInfo_addr, enable);
+		 __func__, sec_info_addr, enable);
 	ctx->is_secure = enable ? 1 : 0;
 }

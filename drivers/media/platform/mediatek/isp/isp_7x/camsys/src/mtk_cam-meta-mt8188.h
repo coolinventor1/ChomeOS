@@ -3,11 +3,8 @@
  * Copyright (c) 2022 MediaTek Inc.
  */
 
-
 #ifndef __MTK_CAM_META_H__
 #define __MTK_CAM_META_H__
-
-
 /**
  * struct mtk_cam_uapi_meta_rect - rect info
  *
@@ -67,7 +64,7 @@ struct mtk_cam_uapi_ae_hist_cfg {
 	u16 hist_x_low;
 };
 
-#define MTK_CAM_UAPI_ROI_MAP_BLK_NUM (128*128)
+#define MTK_CAM_UAPI_ROI_MAP_BLK_NUM (128 * 128)
 /*
  *  struct mtk_cam_uapi_ae_param - parameters for AE configurtion
  *
@@ -603,8 +600,8 @@ struct mtk_cam_uapi_timestamp {
 /**
  *  T O N E
  */
-#define MTK_CAM_UAPI_LTMSO_SIZE ((37*12*9 + 258) * 8)
-#define MTK_CAM_UAPI_TNCSO_SIZE (680*510*2)
+#define MTK_CAM_UAPI_LTMSO_SIZE ((37 * 12 * 9 + 258) * 8)
+#define MTK_CAM_UAPI_TNCSO_SIZE (680 * 510 * 2)
 #define MTK_CAM_UAPI_TNCSHO_SIZE (1544)
 #define MTK_CAM_UAPI_TNCSBO_SIZE (3888)
 #define MTK_CAM_UAPI_TNCSYO_SIZE (68)
@@ -681,7 +678,6 @@ struct mtk_cam_uapi_tncy_stats {
 struct mtk_cam_uapi_act_stats {
 	struct mtk_cam_uapi_meta_hw_buf actso_buf;
 };
-
 
 /**
  *  V 4 L 2  M E T A  B U F F E R  L A Y O U T
@@ -822,6 +818,5 @@ struct mtk_cam_uapi_meta_camsv_stats_0 {
 #define MTK_CAM_META_VERSION_MINOR 3
 #define MTK_CAM_META_PLATFORM_NAME "isp71"
 #define MTK_CAM_META_CHIP_NAME "mt8188"
-
 
 #endif /* __MTK_CAM_META_H__ */

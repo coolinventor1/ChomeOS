@@ -114,6 +114,21 @@ enum {
 #define DP_CONF_PIN_ASSIGNEMENT_SHIFT	8
 #define DP_CONF_PIN_ASSIGNEMENT_MASK	GENMASK(15, 8)
 
+/*
+ * Helper for converting PD or TBT cable speed enums to DP_CONF_SIGNALLING
+ * Table 4-4: SOP' Cable DP Capabilities indicates that bits 5:2 are
+ * Signaling for Transport of DisplayPort Protocol, and that the rates
+ * are defined as a bitfield.
+ * (e.g., 0111b supports all DP bit rates, including UHBR10 and UHBR20)
+ * This will convert from enums used in both PD Passive Cable VDO and TBT VDO
+ * ensuring all lower rates are set below the highest.
+ * This macro is up to date as of DPAM 2.1 and UHBR20 as highest speed.
+ */
+#define DP_CONF_SIGNALLING_MAX_FROM_PD(_speed_)	((_speed_) ? (1 << (_speed_ - 1)) : 0)
+#define DP_CONF_SIGNALLING_FROM_PD(_speed_)	((DP_CONF_SIGNALLING_MAX_FROM_PD(_speed_) | \
+						(DP_CONF_SIGNALLING_MAX_FROM_PD(_speed_) - 1)) &\
+						GENMASK(2, 0))
+
 /* Helper for setting/getting the pin assignment value to the configuration */
 #define DP_CONF_SET_PIN_ASSIGN(_a_)	((_a_) << 8)
 #define DP_CONF_GET_PIN_ASSIGN(_conf_)	(((_conf_) & GENMASK(15, 8)) >> 8)

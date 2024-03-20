@@ -52,6 +52,24 @@
       "parentUuid": "eb2079c8_b1bb0533",
       "revId": "d2c258bd18ade86c4109ef2bfd3e7e3f8ae5d3f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b6bbb3_5c3c35ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141739
+      },
+      "writtenOn": "2024-03-20T09:49:10Z",
+      "side": 1,
+      "message": "updated.\n\nYeah I forgot the register, but register is also hard-coded in the EC (the hid-i2c device exposed to kernel is actually our EC, communication between OS and the accessory is proxied through EC), so it won\u0027t change either.",
+      "parentUuid": "df4ea88c_804828e1",
+      "revId": "d2c258bd18ade86c4109ef2bfd3e7e3f8ae5d3f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

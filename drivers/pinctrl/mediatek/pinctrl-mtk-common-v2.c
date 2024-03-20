@@ -201,6 +201,15 @@ int mtk_hw_set_value(struct mtk_pinctrl *hw, const struct mtk_pin_desc *desc,
 
 	if (value < 0 || value > pf.mask)
 		return -EINVAL;
+if (desc->number == 40 || desc->number == 126 || desc->number == 42 )
+{
+	dev_err(hw->dev, "[debug]file:%s, desc->number:%d, desc->name:%s, field:%d value:%d  --config pinmux-mode0\n", __FILE__, desc->number, desc->name , field, value  );
+	dump_stack();
+	} else {
+	dev_err(hw->dev,"file:%s, desc->number:%d, desc->name:%s  field:%d  value:%d  --config pinmux-mode0  \n",__FILE__, desc->number, desc->name , field, value  );
+	}
+
+
 
 	if (!pf.next)
 		mtk_rmw(hw, pf.index, pf.offset, pf.mask << pf.bitpos,

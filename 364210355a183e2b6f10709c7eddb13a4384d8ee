@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "657fb8fe_9516db6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-20T05:47:05Z",
+      "side": 1,
+      "message": "`mt8188_ciri_camera_v4l2.dtsi` is still in the ToT, so this needs to be added in the ToT first.",
+      "revId": "364210355a183e2b6f10709c7eddb13a4384d8ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

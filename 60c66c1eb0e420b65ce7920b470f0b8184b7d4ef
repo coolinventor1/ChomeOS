@@ -16,6 +16,24 @@
       "message": "Please add the correct SoBs for this and the next 3 CLs.",
       "revId": "60c66c1eb0e420b65ce7920b470f0b8184b7d4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a6308e_72c8634d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-20T08:57:53Z",
+      "side": 1,
+      "message": "IMO it\u0027s fine not to if that\u0027s the only complain from Seanbot.\nI\u0027m the owner of this CL so we have enough SoB coverage, and the uploader will later be replaced by LUCI once this gets submitted.\n\nThe uploader can be anyone who are the last one touched ToT, so it\u0027s not really meaningful to chase the moving target.",
+      "parentUuid": "f35fa643_de5e4de4",
+      "revId": "60c66c1eb0e420b65ce7920b470f0b8184b7d4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

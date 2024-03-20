@@ -186,6 +186,7 @@
  * @HIMAX_ID_FW_UPDATE: Firmware update report ID
  * @HIMAX_ID_FW_UPDATE_HANDSHAKING: Firmware update handshaking report ID
  * @HIMAX_ID_INPUT_RD_DE: Input report data disable report ID
+ * @HIMAX_ID_WINDOWS_BLOB_VALID: Windows blob validation report ID
  */
 enum himax_hidraw_id_function {
 	HIMAX_ID_CONTACT_COUNT = 0x03,
@@ -194,6 +195,7 @@ enum himax_hidraw_id_function {
 	HIMAX_ID_FW_UPDATE = 0x0a,
 	HIMAX_ID_FW_UPDATE_HANDSHAKING,
 	HIMAX_ID_INPUT_RD_DE = 0x31,
+	HIMAX_ID_WINDOWS_BLOB_VALID = 0x44,
 };
 
 /**
@@ -507,6 +509,8 @@ union himax_host_ext_rd {
 		struct himax_rd_feature_unit fw_update_handshaking;
 		/* HIMAX_ID_INPUT_RD_DE */
 		struct himax_rd_feature_unit input_rd_en;
+		/* HIMAX_HIMAX_ID_WINDOWS_BLOB_VALIDATION */
+		struct himax_rd_feature_unit windows_blob;
 		u8 end_collection;
 	} rd_struct;
 	u8 host_report_descriptor[sizeof(struct _rd_struct)];

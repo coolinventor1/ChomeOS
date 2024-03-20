@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d00668_f7125b54",
+        "filename": "include/linux/usb/typec_dp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-03-20T16:17:52Z",
+      "side": 1,
+      "message": "I am a little concerned about subtracting one here. It looks like the cros_ec_typec update is calling this for any e-marked passive cables without a DP or TBT SVID. Wouldn\u0027t we run into an underflow issue for embarked, passive, USB 2.0 cables?",
+      "range": {
+        "startLine": 127,
+        "startChar": 55,
+        "endLine": 127,
+        "endChar": 62
+      },
+      "revId": "b39ab892400c67fcea4871f27720e68434325681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

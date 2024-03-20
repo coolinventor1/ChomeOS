@@ -69,6 +69,23 @@ static inline int is_x32_frame(struct ksignal *ksig)
 
 #define MAX_FRAME_PADDING	(FRAME_ALIGNMENT - 1)
 
+static void addAccessToAltStack(u32 old_pkru)
+{
+#ifdef CONFIG_PKEY_SIGSTACK
+	if (current->sas_ss_pkey) {
+		if (!__pkru_allows_write(old_pkru, current->sas_ss_pkey)) {
+			u32 new_pkru;
+			int pkey_shift;
+			pkey_shift = current->sas_ss_pkey * PKRU_BITS_PER_PKEY;
+			new_pkru = old_pkru;
+			//mask off both bit to give all access.
+			new_pkru &= ~((PKRU_AD_BIT|PKRU_WD_BIT) << pkey_shift);
+			write_pkru(new_pkru);
+		}
+	}
+#endif
+}
+
 /*
  * Determine which stack to use..
  */
@@ -84,6 +101,7 @@ get_sigframe(struct ksignal *ksig, struct pt_regs *regs, size_t frame_size,
 	unsigned long math_size = 0;
 	unsigned long sp = regs->sp;
 	unsigned long buf_fx = 0;
+	u32 pkru = read_pkru();
 
 	/* redzone */
 	if (!ia32_frame)
@@ -97,6 +115,7 @@ get_sigframe(struct ksignal *ksig, struct pt_regs *regs, size_t frame_size,
 		 * programs that don't use SS_AUTODISARM get compatible.
 		 */
 		if (sas_ss_flags(sp) == 0) {
+			addAccessToAltStack(pkru);
 			sp = current->sas_ss_sp + current->sas_ss_size;
 			entering_altstack = true;
 		}
@@ -139,7 +158,7 @@ get_sigframe(struct ksignal *ksig, struct pt_regs *regs, size_t frame_size,
 	}
 
 	/* save i387 and extended state */
-	if (!copy_fpstate_to_sigframe(*fpstate, (void __user *)buf_fx, math_size))
+	if (!copy_fpstate_to_sigframe(*fpstate, (void __user *)buf_fx, math_size, pkru))
 		return (void __user *)-1L;
 
 	return (void __user *)sp;
@@ -229,6 +248,8 @@ handle_signal(struct ksignal *ksig, struct pt_regs *regs)
 {
 	bool stepping, failed;
 	struct fpu *fpu = &current->thread.fpu;
+	u32 pkru = read_pkru();
+	u32 pkru_new;
 
 	if (v8086_mode(regs))
 		save_v86_state((struct kernel_vm86_regs *) regs, VM86_SIGNAL);
@@ -281,6 +302,10 @@ handle_signal(struct ksignal *ksig, struct pt_regs *regs)
 		 * Ensure the signal handler starts with the new fpu state.
 		 */
 		fpu__clear_user_states(fpu);
+		pkru_new = read_pkru();
+		if (pkru_new != pkru)
+			write_pkru(pkru);
+		addAccessToAltStack(read_pkru());
 	}
 	signal_setup_done(failed, ksig, stepping);
 }

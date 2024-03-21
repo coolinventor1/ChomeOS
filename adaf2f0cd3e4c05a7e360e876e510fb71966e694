@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce59e0c_0514df5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 261
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-03-21T05:46:51Z",
+      "side": 1,
+      "message": "patch 261: update CL:5377372",
+      "revId": "adaf2f0cd3e4c05a7e360e876e510fb71966e694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

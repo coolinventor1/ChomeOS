@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de4f36b9_cb9d0244",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-03-21T11:29:41Z",
+      "side": 1,
+      "message": "... I see Miguel\u0027s comment after I pulled the v2 down. Please disregard my update and let\u0027s wait for the FROMGIT patch then.",
+      "revId": "924b04796f63e01a0c1591280ffd2ef135cdb6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -869,6 +869,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f1ab33_f762a2b4",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-21T09:38:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7a4cc1e_b95401a7",
+      "range": {
+        "startLine": 875,
+        "startChar": 0,
+        "endLine": 875,
+        "endChar": 21
+      },
+      "revId": "0c997fbe98c046d93686f6f8ad2933e768d98505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aebb4428_34a2dc1f",

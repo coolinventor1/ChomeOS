@@ -15,6 +15,9 @@
 #include <asm/sigframe.h>
 #include <asm/trace/fpu.h>
 
+#include <asm/tlbflush.h>
+
+
 static struct _fpx_sw_bytes fx_sw_reserved __ro_after_init;
 static struct _fpx_sw_bytes fx_sw_reserved_ia32 __ro_after_init;
 
@@ -25,10 +28,12 @@ static struct _fpx_sw_bytes fx_sw_reserved_ia32 __ro_after_init;
 static inline int check_xstate_in_sigframe(struct fxregs_state __user *fxbuf,
 					   struct _fpx_sw_bytes *fx_sw)
 {
+
 	int min_xstate_size = sizeof(struct fxregs_state) +
 			      sizeof(struct xstate_header);
 	void __user *fpstate = fxbuf;
 	unsigned int magic2;
+
 
 	if (__copy_from_user(fx_sw, &fxbuf->sw_reserved[0], sizeof(*fx_sw)))
 		return -EFAULT;
@@ -133,12 +138,12 @@ static inline int save_xstate_epilog(void __user *buf, int ia32_frame)
 	return err;
 }
 
-static inline int copy_fpregs_to_sigframe(struct xregs_state __user *buf)
+static inline int copy_fpregs_to_sigframe(struct xregs_state __user *buf, u32 pkru)
 {
 	int err;
 
 	if (use_xsave())
-		err = xsave_to_user_sigframe(buf);
+		err = xsave_to_user_sigframe(buf, pkru);
 	else if (use_fxsr())
 		err = fxsave_to_user_sigframe((struct fxregs_state __user *) buf);
 	else
@@ -170,7 +175,7 @@ static inline int copy_fpregs_to_sigframe(struct xregs_state __user *buf)
  * For [f]xsave state, update the SW reserved fields in the [f]xsave frame
  * indicating the absence/presence of the extended state to the user.
  */
-int copy_fpstate_to_sigframe(void __user *buf, void __user *buf_fx, int size)
+int copy_fpstate_to_sigframe(void __user *buf, void __user *buf_fx, int size, u32 pkru)
 {
 	struct task_struct *tsk = current;
 	int ia32_fxstate = (buf != buf_fx);
@@ -181,9 +186,14 @@ int copy_fpstate_to_sigframe(void __user *buf, void __user *buf_fx, int size)
 
 	if (!static_cpu_has(X86_FEATURE_FPU)) {
 		struct user_i387_ia32_struct fp;
+		int rc;
+
 		fpregs_soft_get(current, NULL, (struct membuf){.p = &fp,
 						.left = sizeof(fp)});
-		return copy_to_user(buf, &fp, sizeof(fp)) ? -EFAULT : 0;
+
+		rc = copy_to_user(buf, &fp, sizeof(fp));
+
+		return rc ? -EFAULT : 0;
 	}
 
 	if (!access_ok(buf, size))
@@ -195,18 +205,20 @@ retry:
 	 * userland's stack frame which will likely succeed. If it does not,
 	 * resolve the fault in the user memory and try again.
 	 */
+
 	fpregs_lock();
 	if (test_thread_flag(TIF_NEED_FPU_LOAD))
 		fpregs_restore_userregs();
 
 	pagefault_disable();
-	ret = copy_fpregs_to_sigframe(buf_fx);
+	ret = copy_fpregs_to_sigframe(buf_fx, pkru);
 	pagefault_enable();
 	fpregs_unlock();
 
 	if (ret) {
 		if (!fault_in_writeable(buf_fx, fpu_user_xstate_size))
 			goto retry;
+
 		return -EFAULT;
 	}
 
@@ -217,20 +229,25 @@ retry:
 	if (use_fxsr() && save_xstate_epilog(buf_fx, ia32_fxstate))
 		return -1;
 
+
 	return 0;
 }
 
 static int __restore_fpregs_from_user(void __user *buf, u64 xrestore,
 				      bool fx_only)
 {
+
+
 	if (use_xsave()) {
 		u64 init_bv = xfeatures_mask_uabi() & ~xrestore;
 		int ret;
 
-		if (likely(!fx_only))
+		if (likely(!fx_only)) {
 			ret = xrstor_from_user_sigframe(buf, xrestore);
-		else
+			}
+		else {
 			ret = fxrstor_from_user_sigframe(buf);
+			}
 
 		if (!ret && unlikely(init_bv))
 			os_xrstor(&init_fpstate.xsave, init_bv);
@@ -253,6 +270,7 @@ static int restore_fpregs_from_user(void __user *buf, u64 xrestore,
 	int ret;
 
 retry:
+
 	fpregs_lock();
 	pagefault_disable();
 	ret = __restore_fpregs_from_user(buf, xrestore, fx_only);
@@ -407,6 +425,7 @@ static int __fpu_restore_sig(void __user *buf, void __user *buf_fx,
 		 * Preserve supervisor states!
 		 */
 		u64 mask = user_xfeatures | xfeatures_mask_supervisor();
+
 
 		fpu->state.xsave.header.xfeatures &= mask;
 		ret = os_xrstor_safe(&fpu->state.xsave, xfeatures_mask_all);

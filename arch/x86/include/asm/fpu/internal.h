@@ -22,6 +22,7 @@
 #include <asm/fpu/xcr.h>
 #include <asm/cpufeature.h>
 #include <asm/trace/fpu.h>
+#include <asm/tlbflush.h>
 
 /*
  * High level FPU state handling functions:
@@ -317,6 +318,22 @@ static inline void os_xrstor(struct xregs_state *xstate, u64 mask)
 	XSTATE_XRESTORE(xstate, lmask, hmask);
 }
 
+static inline void xsave_op(struct xregs_state __user *buf, int err)
+{
+	/*
+	 * Include the features which are not xsaved/rstored by the kernel
+	 * internally, e.g. PKRU. That's user space ABI and also required
+	 * to allow the signal handler to modify PKRU.
+	 */
+	u64 mask = xfeatures_mask_uabi();
+	u32 lmask = mask;
+	u32 hmask = mask >> 32;
+
+	stac();
+	XSTATE_OP(XSAVE, buf, lmask, hmask, err);
+	clac();
+}
+
 /*
  * Save xstate to user space xsave area.
  *
@@ -327,18 +344,10 @@ static inline void os_xrstor(struct xregs_state *xstate, u64 mask)
  * backward compatibility for old applications which don't understand
  * compacted format of xsave area.
  */
-static inline int xsave_to_user_sigframe(struct xregs_state __user *buf)
+static inline int xsave_to_user_sigframe(struct xregs_state __user *buf, u32 pkru)
 {
-	/*
-	 * Include the features which are not xsaved/rstored by the kernel
-	 * internally, e.g. PKRU. That's user space ABI and also required
-	 * to allow the signal handler to modify PKRU.
-	 */
-	u64 mask = xfeatures_mask_uabi();
-	u32 lmask = mask;
-	u32 hmask = mask >> 32;
 	int err;
-
+	u32 pkru_curr = read_pkru();
 	/*
 	 * Clear the xsave header first, so that reserved fields are
 	 * initialized to zero.
@@ -347,9 +356,25 @@ static inline int xsave_to_user_sigframe(struct xregs_state __user *buf)
 	if (unlikely(err))
 		return -EFAULT;
 
-	stac();
-	XSTATE_OP(XSAVE, buf, lmask, hmask, err);
-	clac();
+
+#ifdef CONFIG_PKEY_SIGSTACK
+	{
+		if (pkru != pkru_curr) {
+			write_pkru(pkru);
+			cr4_clear_bits(X86_CR4_PKE);
+
+			xsave_op(buf, err);
+
+			cr4_set_bits(X86_CR4_PKE);
+			write_pkru(pkru_curr);
+		}
+		else
+			xsave_op(buf, err);
+
+	}
+#else
+	xsave_op(buf, err);
+#endif
 
 	return err;
 }
@@ -396,7 +421,7 @@ static inline void restore_fpregs_from_fpstate(union fpregs_state *fpstate)
 	__restore_fpregs_from_fpstate(fpstate, xfeatures_mask_fpstate());
 }
 
-extern int copy_fpstate_to_sigframe(void __user *buf, void __user *fp, int size);
+extern int copy_fpstate_to_sigframe(void __user *buf, void __user *fp, int size, u32 pkru);
 
 /*
  * FPU context switch related helper methods:

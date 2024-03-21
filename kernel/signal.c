@@ -4179,9 +4179,9 @@ int do_sigaction(int sig, struct k_sigaction *act, struct k_sigaction *oact)
 	return 0;
 }
 
+#ifdef CONFIG_PKEY_SIGSTACK
 static int update_pkey_sigstack(void __user *ss_sp, size_t ss_size)
 {
-#ifdef CONFIG_PKEY_SIGSTACK
 	struct task_struct *t = current;
 	int pkey;
 
@@ -4195,9 +4195,14 @@ static int update_pkey_sigstack(void __user *ss_sp, size_t ss_size)
 			t->sas_ss_pkey = pkey;
 
 	}
-#endif
 	return 0;
 }
+#else
+static int update_pkey_sigstack(void __user *ss_sp, size_t ss_size)
+{
+	return 0;
+}
+#endif
 
 static int
 do_sigaltstack (const stack_t *ss, stack_t *oss, unsigned long sp,

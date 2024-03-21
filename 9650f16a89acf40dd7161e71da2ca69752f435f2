@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7108b028_f38ef0fb",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_excep.c",
+        "patchSetId": 59
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-21T04:07:19Z",
+      "side": 1,
+      "message": "The core will handle getting the trigger type. You don\u0027t need to do it yourself. This also fixes compile error stating an undeclared function is called.\n\n```suggestion\n\tret \u003d devm_request_irq(\u0026pdev-\u003edev, apu-\u003ewdt_irq_number, mtk_apu_wdt_isr,\n\t\t\t       0, \"apusys_wdt\", apu);\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "9650f16a89acf40dd7161e71da2ca69752f435f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

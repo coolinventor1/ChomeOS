@@ -52,6 +52,7 @@ void mtk_vdec_h264_fill_dpb_info(struct mtk_vcodec_dec_ctx *ctx,
 	struct vb2_buffer *vb;
 	struct vb2_v4l2_buffer *vb2_v4l2;
 	int index;
+	unsigned int *va;
 
 	vq = v4l2_m2m_get_vq(ctx->m2m_ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
 
@@ -65,8 +66,8 @@ void mtk_vdec_h264_fill_dpb_info(struct mtk_vcodec_dec_ctx *ctx,
 		vb = vb2_find_buffer(vq, dpb->reference_ts);
 		if (!vb) {
 			dev_err(&ctx->dev->plat_dev->dev,
-				"Reference invalid: dpb_index(%d) reference_ts(%lld)",
-				index, dpb->reference_ts);
+				"Reference invalid: dpb_index(%d) reference_ts(%lld) %d",
+				index, dpb->reference_ts, dpb->flags);
 			continue;
 		}
 
@@ -81,6 +82,18 @@ void mtk_vdec_h264_fill_dpb_info(struct mtk_vcodec_dec_ctx *ctx,
 
 		h264_dpb_info[index].y_dma_addr = vb2_dma_contig_plane_dma_addr(vb, 0);
 		if (!ctx->is_secure_playback) {
+			va = (unsigned int*)vb2_plane_vaddr(vb, 0);
+			if (!va[0] && !va[1] && !va[2] && !va[3] && !va[4])
+				dev_err(&ctx->dev->plat_dev->dev,
+					"Reference zero: dpb_index(%d) reference_ts(%lld) %d",
+					index, dpb->reference_ts, dpb->flags);
+
+			va = (unsigned int*)vb2_plane_vaddr(vb, 1);
+			if (!va[0] && !va[1] && !va[2] && !va[3] && !va[4])
+				dev_err(&ctx->dev->plat_dev->dev,
+					"Reference zero c: dpb_index(%d) reference_ts(%lld) %d",
+					index, dpb->reference_ts, dpb->flags);
+
 			if (ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes == 2)
 				h264_dpb_info[index].c_dma_addr =
 					vb2_dma_contig_plane_dma_addr(vb, 1);

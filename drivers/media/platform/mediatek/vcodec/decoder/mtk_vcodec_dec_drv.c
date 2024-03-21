@@ -380,6 +380,12 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 		dev_dbg(&pdev->dev, "Could not get vdec IPI device");
 		return -ENODEV;
 	}
+
+	if (dma_set_mask(&pdev->dev, DMA_BIT_MASK(36)) ||
+		dma_set_coherent_mask(&pdev->dev, DMA_BIT_MASK(36)))
+		dev_err(&pdev->dev, "dyf failed to set 36bit DMA mask\n");
+	else
+		dev_err(&pdev->dev, "dyf sucess to set 36bit DMA mask\n");
 	dma_set_max_seg_size(&pdev->dev, UINT_MAX);
 
 	dev->fw_handler = mtk_vcodec_fw_select(dev, fw_type, DECODER);

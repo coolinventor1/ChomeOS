@@ -22,6 +22,7 @@
 #include <asm/fpu/xcr.h>
 #include <asm/cpufeature.h>
 #include <asm/trace/fpu.h>
+#include <asm/tlbflush.h>
 
 /*
  * High level FPU state handling functions:
@@ -327,7 +328,7 @@ static inline void os_xrstor(struct xregs_state *xstate, u64 mask)
  * backward compatibility for old applications which don't understand
  * compacted format of xsave area.
  */
-static inline int xsave_to_user_sigframe(struct xregs_state __user *buf)
+static inline int xsave_to_user_sigframe(struct xregs_state __user *buf, u32 pkru_orig)
 {
 	/*
 	 * Include the features which are not xsaved/rstored by the kernel
@@ -338,6 +339,9 @@ static inline int xsave_to_user_sigframe(struct xregs_state __user *buf)
 	u32 lmask = mask;
 	u32 hmask = mask >> 32;
 	int err;
+#ifdef CONFIG_PKEY_SIGSTACK
+	u32 pkru_curr = read_pkru();
+#endif
 
 	/*
 	 * Clear the xsave header first, so that reserved fields are
@@ -347,9 +351,34 @@ static inline int xsave_to_user_sigframe(struct xregs_state __user *buf)
 	if (unlikely(err))
 		return -EFAULT;
 
+#ifdef CONFIG_PKEY_SIGSTACK
+	if (pkru_orig != pkru_curr) {
+		/*
+		 * This is needed because the thread's original
+		 * PKRU doesn't have write access to the buf, i.e.
+		 * SigAltStack is used to set an altstack
+		 * that is tagged with PKEY_SIGSTACK.
+		 * We disable the PKE for current thread,
+		 * so XSAVE can write the pkur_orig to signal frame.
+		 */
+		write_pkru(pkru_orig);
+		cr4_clear_bits(X86_CR4_PKE);
+	}
+#endif
+
 	stac();
 	XSTATE_OP(XSAVE, buf, lmask, hmask, err);
 	clac();
+
+#ifdef CONFIG_PKEY_SIGSTACK
+	if (pkru_orig != pkru_curr) {
+		/*
+		 * reenable PKE for current thread.
+		 */
+		cr4_set_bits(X86_CR4_PKE);
+		write_pkru(pkru_curr);
+	}
+#endif
 
 	return err;
 }
@@ -396,7 +425,7 @@ static inline void restore_fpregs_from_fpstate(union fpregs_state *fpstate)
 	__restore_fpregs_from_fpstate(fpstate, xfeatures_mask_fpstate());
 }
 
-extern int copy_fpstate_to_sigframe(void __user *buf, void __user *fp, int size);
+extern int copy_fpstate_to_sigframe(void __user *buf, void __user *fp, int size, u32 pkru_orig);
 
 /*
  * FPU context switch related helper methods:

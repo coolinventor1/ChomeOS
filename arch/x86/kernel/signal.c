@@ -41,6 +41,7 @@
 #include <linux/compat.h>
 #include <asm/proto.h>
 #include <asm/ia32_unistd.h>
+#include <asm/tlbflush.h>
 #endif /* CONFIG_X86_64 */
 
 #include <asm/syscall.h>
@@ -234,6 +235,23 @@ static unsigned long align_sigframe(unsigned long sp)
 	return sp;
 }
 
+static void addAccessToAltStack(u32 old_pkru)
+{
+#ifdef CONFIG_PKEY_SIGSTACK
+	if (current->sas_ss_pkey) {
+		if (!__pkru_allows_write(old_pkru, current->sas_ss_pkey)) {
+			u32 new_pkru;
+			int pkey_shift;
+			pkey_shift = current->sas_ss_pkey * PKRU_BITS_PER_PKEY;
+			new_pkru = old_pkru;
+			//mask off both bit to give all access.
+			new_pkru &= ~((PKRU_AD_BIT|PKRU_WD_BIT) << pkey_shift);
+			write_pkru(new_pkru);
+		}
+	}
+#endif
+}
+
 static void __user *
 get_sigframe(struct k_sigaction *ka, struct pt_regs *regs, size_t frame_size,
 	     void __user **fpstate)
@@ -245,6 +263,8 @@ get_sigframe(struct k_sigaction *ka, struct pt_regs *regs, size_t frame_size,
 	unsigned long sp = regs->sp;
 	unsigned long buf_fx = 0;
 	int ret;
+	u32 pkru = read_pkru();
+
 
 	/* redzone */
 	if (IS_ENABLED(CONFIG_X86_64))
@@ -258,8 +278,10 @@ get_sigframe(struct k_sigaction *ka, struct pt_regs *regs, size_t frame_size,
 		 * programs that don't use SS_AUTODISARM get compatible.
 		 */
 		if (sas_ss_flags(sp) == 0) {
+			addAccessToAltStack(pkru);
 			sp = current->sas_ss_sp + current->sas_ss_size;
 			entering_altstack = true;
+
 		}
 	} else if (IS_ENABLED(CONFIG_X86_32) &&
 		   !nested_altstack &&
@@ -284,17 +306,19 @@ get_sigframe(struct k_sigaction *ka, struct pt_regs *regs, size_t frame_size,
 	if (unlikely((nested_altstack || entering_altstack) &&
 		     !__on_sig_stack(sp))) {
 
-		if (show_unhandled_signals && printk_ratelimit())
+		if (printk_ratelimit())
 			pr_info("%s[%d] overflowed sigaltstack\n",
 				current->comm, task_pid_nr(current));
 
 		return (void __user *)-1L;
 	}
 
+
 	/* save i387 and extended state */
-	ret = copy_fpstate_to_sigframe(*fpstate, (void __user *)buf_fx, math_size);
-	if (ret < 0)
+	ret = copy_fpstate_to_sigframe(*fpstate, (void __user *)buf_fx, math_size, pkru);
+	if (ret < 0) {
 		return (void __user *)-1L;
+	}
 
 	return (void __user *)sp;
 }
@@ -329,11 +353,11 @@ __setup_frame(int sig, struct ksignal *ksig, sigset_t *set,
 	struct sigframe __user *frame;
 	void __user *restorer;
 	void __user *fp = NULL;
-
 	frame = get_sigframe(&ksig->ka, regs, sizeof(*frame), &fp);
 
-	if (!user_access_begin(frame, sizeof(*frame)))
+	if (!user_access_begin(frame, sizeof(*frame))) {
 		return -EFAULT;
+	}
 
 	unsafe_put_user(sig, &frame->sig, Efault);
 	unsafe_put_sigcontext(&frame->sc, fp, regs, set, Efault);
@@ -378,21 +402,26 @@ Efault:
 	return -EFAULT;
 }
 
+
 static int __setup_rt_frame(int sig, struct ksignal *ksig,
 			    sigset_t *set, struct pt_regs *regs)
 {
 	struct rt_sigframe __user *frame;
 	void __user *restorer;
 	void __user *fp = NULL;
+	int pkru;
 
+	pkru = read_pkru();
 	frame = get_sigframe(&ksig->ka, regs, sizeof(*frame), &fp);
 
-	if (!user_access_begin(frame, sizeof(*frame)))
+	if (!user_access_begin(frame, sizeof(*frame))) {
 		return -EFAULT;
+	}
 
 	unsafe_put_user(sig, &frame->sig, Efault);
 	unsafe_put_user(&frame->info, &frame->pinfo, Efault);
 	unsafe_put_user(&frame->uc, &frame->puc, Efault);
+
 
 	/* Create the ucontext.  */
 	if (static_cpu_has(X86_FEATURE_XSAVE))
@@ -401,6 +430,7 @@ static int __setup_rt_frame(int sig, struct ksignal *ksig,
 		unsafe_put_user(0, &frame->uc.uc_flags, Efault);
 	unsafe_put_user(0, &frame->uc.uc_link, Efault);
 	unsafe_save_altstack(&frame->uc.uc_stack, regs->sp, Efault);
+
 
 	/* Set up to return from userspace.  */
 	restorer = current->mm->context.vdso +
@@ -420,9 +450,11 @@ static int __setup_rt_frame(int sig, struct ksignal *ksig,
 	unsafe_put_sigcontext(&frame->uc.uc_mcontext, fp, regs, set, Efault);
 	unsafe_put_sigmask(set, frame, Efault);
 	user_access_end();
-	
+
+
 	if (copy_siginfo_to_user(&frame->info, &ksig->info))
 		return -EFAULT;
+
 
 	/* Set up registers for signal handler */
 	regs->sp = (unsigned long)frame;
@@ -436,9 +468,11 @@ static int __setup_rt_frame(int sig, struct ksignal *ksig,
 	regs->ss = __USER_DS;
 	regs->cs = __USER_CS;
 
+
 	return 0;
 Efault:
 	user_access_end();
+
 	return -EFAULT;
 }
 #else /* !CONFIG_X86_32 */
@@ -463,6 +497,8 @@ static int __setup_rt_frame(int sig, struct ksignal *ksig,
 	struct rt_sigframe __user *frame;
 	void __user *fp = NULL;
 	unsigned long uc_flags;
+	//unsigned long flags;
+
 
 	/* x86-64 should always use SA_RESTORER. */
 	if (!(ksig->ka.sa.sa_flags & SA_RESTORER))
@@ -470,9 +506,9 @@ static int __setup_rt_frame(int sig, struct ksignal *ksig,
 
 	frame = get_sigframe(&ksig->ka, regs, sizeof(struct rt_sigframe), &fp);
 	uc_flags = frame_uc_flags(regs);
-
 	if (!user_access_begin(frame, sizeof(*frame)))
 		return -EFAULT;
+
 
 	/* Create the ucontext.  */
 	unsafe_put_user(uc_flags, &frame->uc.uc_flags, Efault);
@@ -486,10 +522,12 @@ static int __setup_rt_frame(int sig, struct ksignal *ksig,
 	unsafe_put_sigmask(set, frame, Efault);
 	user_access_end();
 
+
 	if (ksig->ka.sa.sa_flags & SA_SIGINFO) {
 		if (copy_siginfo_to_user(&frame->info, &ksig->info))
 			return -EFAULT;
 	}
+
 
 	/* Set up registers for signal handler */
 	regs->di = sig;
@@ -574,6 +612,7 @@ static int x32_setup_rt_frame(struct ksignal *ksig,
 
 	frame = get_sigframe(&ksig->ka, regs, sizeof(*frame), &fp);
 
+
 	uc_flags = frame_uc_flags(regs);
 
 	if (!user_access_begin(frame, sizeof(*frame)))
@@ -589,6 +628,7 @@ static int x32_setup_rt_frame(struct ksignal *ksig,
 	unsafe_put_sigcontext(&frame->uc.uc_mcontext, fp, regs, set, Efault);
 	unsafe_put_sigmask(set, frame, Efault);
 	user_access_end();
+
 
 	if (ksig->ka.sa.sa_flags & SA_SIGINFO) {
 		if (x32_copy_siginfo_to_user(&frame->info, &ksig->info))
@@ -645,9 +685,11 @@ SYSCALL_DEFINE0(sigreturn)
 	 */
 	if (restore_sigcontext(regs, &frame->sc, 0))
 		goto badframe;
+
 	return regs->ax;
 
 badframe:
+
 	signal_fault(regs, frame, "sigreturn");
 
 	return 0;
@@ -662,6 +704,8 @@ SYSCALL_DEFINE0(rt_sigreturn)
 	unsigned long uc_flags;
 
 	frame = (struct rt_sigframe __user *)(regs->sp - sizeof(long));
+
+
 	if (!access_ok(frame, sizeof(*frame)))
 		goto badframe;
 	if (__get_user(*(__u64 *)&set, (__u64 __user *)&frame->uc.uc_sigmask))
@@ -670,6 +714,7 @@ SYSCALL_DEFINE0(rt_sigreturn)
 		goto badframe;
 
 	set_current_blocked(&set);
+
 
 	if (restore_sigcontext(regs, &frame->uc.uc_mcontext, uc_flags))
 		goto badframe;
@@ -764,28 +809,33 @@ setup_rt_frame(struct ksignal *ksig, struct pt_regs *regs)
 	int usig = ksig->sig;
 	sigset_t *set = sigmask_to_save();
 	compat_sigset_t *cset = (compat_sigset_t *) set;
+	int ret;
 
 	/* Perform fixup for the pre-signal frame. */
 	rseq_signal_deliver(ksig, regs);
 
 	/* Set up the stack frame */
 	if (is_ia32_frame(ksig)) {
-		if (ksig->ka.sa.sa_flags & SA_SIGINFO)
+		if (ksig->ka.sa.sa_flags & SA_SIGINFO) {
 			return ia32_setup_rt_frame(usig, ksig, cset, regs);
+		}
 		else
 			return ia32_setup_frame(usig, ksig, cset, regs);
 	} else if (is_x32_frame(ksig)) {
 		return x32_setup_rt_frame(ksig, cset, regs);
 	} else {
-		return __setup_rt_frame(ksig->sig, ksig, set, regs);
+		ret = __setup_rt_frame(ksig->sig, ksig, set, regs);
+		return ret;
 	}
 }
 
-static void
-handle_signal(struct ksignal *ksig, struct pt_regs *regs)
+static void handle_signal(struct ksignal *ksig, struct pt_regs *regs)
 {
 	bool stepping, failed;
 	struct fpu *fpu = &current->thread.fpu;
+	u32 pkru = read_pkru();
+	u32 pkru_new;
+
 
 	if (v8086_mode(regs))
 		save_v86_state((struct kernel_vm86_regs *) regs, VM86_SIGNAL);
@@ -838,6 +888,12 @@ handle_signal(struct ksignal *ksig, struct pt_regs *regs)
 		 * Ensure the signal handler starts with the new fpu state.
 		 */
 		fpu__clear_user_states(fpu);
+		pkru_new = read_pkru();
+
+		if (pkru_new != pkru) {
+			write_pkru(pkru);
+		}
+		addAccessToAltStack(read_pkru());
 	}
 	signal_setup_done(failed, ksig, stepping);
 }
@@ -899,7 +955,7 @@ void signal_fault(struct pt_regs *regs, void __user *frame, char *where)
 {
 	struct task_struct *me = current;
 
-	if (show_unhandled_signals && printk_ratelimit()) {
+	if (printk_ratelimit()) {
 		printk("%s"
 		       "%s[%d] bad frame in %s frame:%p ip:%lx sp:%lx orax:%lx",
 		       task_pid_nr(current) > 1 ? KERN_INFO : KERN_EMERG,
@@ -919,6 +975,7 @@ COMPAT_SYSCALL_DEFINE0(x32_rt_sigreturn)
 	struct rt_sigframe_x32 __user *frame;
 	sigset_t set;
 	unsigned long uc_flags;
+	int pkru = read_pkru();
 
 	frame = (struct rt_sigframe_x32 __user *)(regs->sp - 8);
 

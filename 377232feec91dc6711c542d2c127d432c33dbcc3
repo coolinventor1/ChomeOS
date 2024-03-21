@@ -70,6 +70,24 @@
       "parentUuid": "0f3791e0_8e44efc8",
       "revId": "377232feec91dc6711c542d2c127d432c33dbcc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1013ff8_4f21275d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2024-03-21T16:14:54Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m likely not getting to the 6.6 transition for us for 1-2 months so this works well.",
+      "parentUuid": "8674e5fd_fd6876c0",
+      "revId": "377232feec91dc6711c542d2c127d432c33dbcc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

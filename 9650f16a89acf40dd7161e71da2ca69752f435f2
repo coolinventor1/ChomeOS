@@ -22,6 +22,103 @@
       },
       "revId": "9650f16a89acf40dd7161e71da2ca69752f435f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5f983d1_036cc2cf",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 59
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-21T04:41:56Z",
+      "side": 1,
+      "message": "Use correct format type.\n\n```suggestion\n\tdev_dbg(dev, \"%s: ipi_buf\u003d%p, ipi_buf_da\u003d%pad\\n\", __func__, ipi_buf, \u0026ipi_buf_da);\n```",
+      "revId": "9650f16a89acf40dd7161e71da2ca69752f435f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8088254_4da962b4",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 59
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-21T04:41:56Z",
+      "side": 1,
+      "message": "Compiler error: format specifies type \u0027unsigned long\u0027 but the argument has type \u0027size_t\u0027\n\n```suggestion\n\tdev_dbg(apu-\u003edev, \"%s: apusys_part_size is 0x%zx\\n\", __func__, apusys_part_size);\n```",
+      "revId": "9650f16a89acf40dd7161e71da2ca69752f435f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20349133_295d53e3",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 59
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-21T04:41:56Z",
+      "side": 1,
+      "message": "Please include `linux/arm-smccc.h` for this function.",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "9650f16a89acf40dd7161e71da2ca69752f435f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c6bf83_0da38070",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 59
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-21T04:41:56Z",
+      "side": 1,
+      "message": "Compiler error: format specifies type \u0027unsigned long\u0027 but the argument has type \u0027size_t\u0027\n\n```suggestion\n\t\tdev_dbg(apu-\u003edev, \"%s: (DRAM): da \u003d 0x%llx, len \u003d 0x%zx\\n\", __func__, da, len);\n```",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 81
+      },
+      "revId": "9650f16a89acf40dd7161e71da2ca69752f435f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce632e2_4e91c3aa",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_rproc.c",
+        "patchSetId": 59
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-21T04:41:56Z",
+      "side": 1,
+      "message": "Compiler error: format specifies type \u0027unsigned long\u0027 but the argument has type \u0027size_t\u0027\n\n```suggestion\n\t\tdev_dbg(apu-\u003edev, \"%s: (TCM): da \u003d 0x%llx, len \u003d 0x%zx\\n\", __func__, da, len);\n```",
+      "revId": "9650f16a89acf40dd7161e71da2ca69752f435f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

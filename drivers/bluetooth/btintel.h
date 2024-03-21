@@ -247,6 +247,7 @@ int btintel_shutdown_combined(struct hci_dev *hdev);
 void btintel_hw_error(struct hci_dev *hdev, u8 code);
 bool btintel_is_quality_report_evt(struct sk_buff *skb);
 bool btintel_pull_quality_report_data(struct sk_buff *skb);
+u8 btintel_classify_pkt_type(struct hci_dev *hdev, struct sk_buff *skb);
 #else
 
 static inline int btintel_check_bdaddr(struct hci_dev *hdev)
@@ -385,5 +386,10 @@ static inline bool btintel_is_quality_report_evt(struct sk_buff *skb)
 static inline bool btintel_pull_quality_report_data(struct sk_buff *skb)
 {
 	return false;
+}
+
+static inline u8 btintel_classify_pkt_type(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	return hci_skb_pkt_type(skb);
 }
 #endif

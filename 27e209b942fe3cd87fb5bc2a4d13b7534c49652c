@@ -34,6 +34,24 @@
       "parentUuid": "368ca416_c8f14f78",
       "revId": "27e209b942fe3cd87fb5bc2a4d13b7534c49652c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0948b2f0_a54a88cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-03-22T18:31:28Z",
+      "side": 1,
+      "message": "Oops, the crash was due to a bad merge. I\u0027ve updated the gpaste/ without the crash:\n\nhttps://paste.googleplex.com/5386946521595904\n\nSpecifically, `i915` is unable to register the display with this CL:\n\n```\n[    0.608351] pci 0000:00:02.0: attach allowed to drvr i915 [internal device]\n[    0.609592] i915 0000:00:02.0: [drm] VT-d active for gfx access\n[    0.609665] i915 0000:00:02.0: [drm] Using Transparent Hugepages\n[    0.667441] i915 0000:00:02.0: [drm] Finished loading DMC firmware i915/adlp_dmc.bin (v2.20)\n[    0.684666] i915 0000:00:02.0: [drm] GT0: GuC firmware i915/adlp_guc_70.bin version 70.13.1\n[    0.684672] i915 0000:00:02.0: [drm] GT0: HuC firmware i915/tgl_huc.bin version 7.9.3\n[    0.699434] i915 0000:00:02.0: [drm] GT0: HuC: authenticated for all workloads\n[    0.700100] i915 0000:00:02.0: [drm] GT0: GUC: submission enabled\n[    0.700102] i915 0000:00:02.0: [drm] GT0: GUC: SLPC enabled\n[    0.700524] i915 0000:00:02.0: [drm] GT0: GUC: RC enabled\n[    0.701220] i915 0000:00:02.0: [drm] Protected Xe Path (PXP) protected content support initialized\n[    0.701567] i915 0000:00:02.0: DP SDP: VSC, revision 0, length 0\n[    0.701569] i915 0000:00:02.0:     pixelformat: RGB\n[    0.701570] i915 0000:00:02.0:     colorimetry: sRGB\n[    0.701571] i915 0000:00:02.0:     bpc: 0\n[    0.701572] i915 0000:00:02.0:     dynamic range: VESA range\n[    0.701573] i915 0000:00:02.0:     content type: Not defined\n[    2.049488] i915 0000:00:02.0: [drm] *ERROR* Failed to register driver for userspace access!\n```",
+      "parentUuid": "4151d580_31f94903",
+      "revId": "27e209b942fe3cd87fb5bc2a4d13b7534c49652c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

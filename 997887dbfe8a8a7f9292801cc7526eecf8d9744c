@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd741c7_68e092f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 262
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1558817
+      },
+      "writtenOn": "2024-03-22T03:22:20Z",
+      "side": 1,
+      "message": "ps262: Add NDD kernel flow for IMGSYS RED SCP migration in CL:5202494 ps25",
+      "revId": "997887dbfe8a8a7f9292801cc7526eecf8d9744c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

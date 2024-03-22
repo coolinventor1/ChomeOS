@@ -60,6 +60,15 @@ enum mtk_dpi_out_color_format {
 	MTK_DPI_COLOR_FORMAT_YCBCR_422
 };
 
+enum TVDPLL_CLK {
+	TCK_26M = 0,
+	TVDPLL_D2 = 1,
+	TVDPLL_D4 = 2,
+	TVDPLL_D8 = 3,
+	TVDPLL_D16 = 4,
+	TVDPLL_PLL = 5,
+};
+
 struct mtk_dpi {
 	struct drm_encoder encoder;
 	struct drm_bridge bridge;
@@ -71,6 +80,10 @@ struct mtk_dpi {
 	struct clk *engine_clk;
 	struct clk *pixel_clk;
 	struct clk *tvd_clk;
+	struct clk *hf_fmm_ck;
+	struct clk *hf_fdp_ck;
+	struct clk *pclk;
+	struct clk *pclk_src[6];
 	int irq;
 	struct drm_display_mode mode;
 	const struct mtk_dpi_conf *conf;
@@ -393,14 +406,13 @@ static void mtk_dpi_config_channel_swap(struct mtk_dpi *dpi,
 
 static void mtk_dpi_config_yuv422_enable(struct mtk_dpi *dpi, bool enable)
 {
-	mtk_dpi_mask(dpi, DPI_CON, enable ? dpi->conf->yuv422_en_bit : 0,
-		     dpi->conf->yuv422_en_bit);
-}
-
-static void mtk_dpi_config_csc_enable(struct mtk_dpi *dpi, bool enable)
-{
-	mtk_dpi_mask(dpi, DPI_CON, enable ? dpi->conf->csc_enable_bit : 0,
-		     dpi->conf->csc_enable_bit);
+	if (enable) {
+		mtk_dpi_mask(dpi, DPI_YUV, DPI_YUV_EN, DPI_YUV_EN);
+		mtk_dpi_mask(dpi, DPI_YUV, DPI_YUV422_EN, DPI_YUV422_EN);
+	} else {
+		mtk_dpi_mask(dpi, DPI_YUV, 0, DPI_YUV_EN);
+		mtk_dpi_mask(dpi, DPI_YUV, 0, DPI_YUV422_EN);
+	}
 }
 
 static void mtk_dpi_config_swap_input(struct mtk_dpi *dpi, bool enable)
@@ -426,7 +438,6 @@ static void mtk_dpi_config_color_format(struct mtk_dpi *dpi,
 
 	if (format == MTK_DPI_COLOR_FORMAT_YCBCR_422) {
 		mtk_dpi_config_yuv422_enable(dpi, true);
-		mtk_dpi_config_csc_enable(dpi, true);
 
 		/*
 		 * If height is smaller than 720, we need to use RGB_TO_BT601
@@ -437,7 +448,6 @@ static void mtk_dpi_config_color_format(struct mtk_dpi *dpi,
 			     INT_MATRIX_SEL_MASK);
 	} else {
 		mtk_dpi_config_yuv422_enable(dpi, false);
-		mtk_dpi_config_csc_enable(dpi, false);
 		if (dpi->conf->swap_input_support)
 			mtk_dpi_config_swap_input(dpi, false);
 	}
@@ -470,8 +480,11 @@ static void mtk_dpi_power_off(struct mtk_dpi *dpi)
 		return;
 
 	mtk_dpi_disable(dpi);
-	clk_disable_unprepare(dpi->pixel_clk);
-	clk_disable_unprepare(dpi->engine_clk);
+
+	clk_disable_unprepare(dpi->pclk);
+	clk_disable_unprepare(dpi->pclk_src[TVDPLL_PLL]);
+	clk_disable_unprepare(dpi->hf_fdp_ck);
+	clk_disable_unprepare(dpi->hf_fmm_ck);
 }
 
 static int mtk_dpi_power_on(struct mtk_dpi *dpi)
@@ -481,13 +494,25 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 	if (++dpi->refcount != 1)
 		return 0;
 
-	ret = clk_prepare_enable(dpi->engine_clk);
+	ret = clk_prepare_enable(dpi->hf_fmm_ck);
 	if (ret) {
-		dev_err(dpi->dev, "Failed to enable engine clock: %d\n", ret);
+		dev_err(dpi->dev, "Failed to enable hf_fmm_ck clock: %d\n", ret);
 		goto err_refcount;
 	}
 
-	ret = clk_prepare_enable(dpi->pixel_clk);
+	ret = clk_prepare_enable(dpi->hf_fdp_ck);
+	if (ret) {
+		dev_err(dpi->dev, "Failed to enable hf_fdp_ck clock: %d\n", ret);
+		goto err_pixel;
+	}
+
+	ret = clk_prepare_enable(dpi->pclk_src[TVDPLL_PLL]);
+	if (ret) {
+		dev_err(dpi->dev, "Failed to enable pclk_src: %d\n", ret);
+		goto err_pixel;
+	}
+
+	ret = clk_prepare_enable(dpi->pclk);
 	if (ret) {
 		dev_err(dpi->dev, "Failed to enable pixel clock: %d\n", ret);
 		goto err_pixel;
@@ -496,7 +521,7 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 	return 0;
 
 err_pixel:
-	clk_disable_unprepare(dpi->engine_clk);
+	clk_disable_unprepare(dpi->hf_fmm_ck);
 err_refcount:
 	dpi->refcount--;
 	return ret;
@@ -514,6 +539,8 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 	struct videomode vm = { 0 };
 	unsigned long pll_rate;
 	unsigned int factor;
+	unsigned int clksrc = TCK_26M;
+	int ret = 0;
 
 	/* let pll_rate can fix the valid range of tvdpll (1G~2GHz) */
 	factor = dpi->conf->cal_factor(mode->clock);
@@ -523,28 +550,63 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 	dev_dbg(dpi->dev, "Want PLL %lu Hz, pixel clock %lu Hz\n",
 		pll_rate, vm.pixelclock);
 
-	clk_set_rate(dpi->tvd_clk, pll_rate);
-	pll_rate = clk_get_rate(dpi->tvd_clk);
+	vm.pixelclock = mode->clock * 1000;
 
-	/*
-	 * Depending on the IP version, we may output a different amount of
-	 * pixels for each iteration: divide the clock by this number and
-	 * adjust the display porches accordingly.
-	 */
-	vm.pixelclock = pll_rate / factor;
-	vm.pixelclock /= dpi->conf->pixels_per_iter;
-
-	if ((dpi->output_fmt == MEDIA_BUS_FMT_RGB888_2X12_LE) ||
-	    (dpi->output_fmt == MEDIA_BUS_FMT_RGB888_2X12_BE))
-		clk_set_rate(dpi->pixel_clk, vm.pixelclock * 2);
+	if (vm.pixelclock < 70000000)
+		clksrc = TVDPLL_D16;
+	else if (vm.pixelclock < 200000000)
+		clksrc = TVDPLL_D8;
 	else
-		clk_set_rate(dpi->pixel_clk, vm.pixelclock);
+		clksrc = TVDPLL_D4;
 
+	pll_rate = vm.pixelclock * (1 << clksrc);
 
-	vm.pixelclock = clk_get_rate(dpi->pixel_clk);
+	dev_info(dpi->dev, "%s pixel %lu clksrc %d pll_rate %lu\n",
+		 __func__, vm.pixelclock, clksrc, pll_rate);
 
-	dev_dbg(dpi->dev, "Got  PLL %lu Hz, pixel clock %lu Hz\n",
-		pll_rate, vm.pixelclock);
+	ret = clk_set_rate(dpi->pclk_src[TVDPLL_PLL], pll_rate / 4);
+	if (ret) {
+		dev_err(dpi->dev, "%s cannot set pclk_src[TVDPLL_PLL]: err=%d\n",
+			__func__, ret);
+	}
+
+	ret = clk_prepare_enable(dpi->pclk_src[TVDPLL_PLL]);
+	if (ret) {
+		dev_err(dpi->dev, "%s clk_prepare_enable pclk_src[TVDPLL_PLL]: err=%d\n",
+			__func__, ret);
+	}
+
+	ret = clk_prepare_enable(dpi->pclk);
+	if (ret) {
+		dev_err(dpi->dev, "%s clk_prepare_enable dp_intf->pclk: err=%d\n",
+			__func__, ret);
+	}
+
+	ret = clk_set_parent(dpi->pclk, dpi->pclk_src[clksrc]);
+	if (ret) {
+		dev_err(dpi->dev, "%s clk_set_parent dp_intf->pclk: err=%d\n",
+			__func__, ret);
+	}
+
+	ret = clk_prepare_enable(dpi->hf_fmm_ck);
+	if (ret < 0)
+		dev_err(dpi->dev, "%s Failed to enable hf_fmm_ck clock: %d\n",
+			__func__, ret);
+	ret = clk_prepare_enable(dpi->hf_fdp_ck);
+	if (ret < 0)
+		dev_err(dpi->dev, "%s Failed to enable hf_fdp_ck clock: %d\n",
+			__func__, ret);
+
+	dev_info(dpi->dev, "%s dpintf->pclk_src[TVDPLL_PLL] =  %ld\n",
+		 __func__, clk_get_rate(dpi->pclk_src[TVDPLL_PLL]));
+	dev_info(dpi->dev, "%s dpintf->pclk_src[clksrc] =  %ld\n",
+		 __func__, clk_get_rate(dpi->pclk_src[clksrc]));
+	dev_info(dpi->dev, "%s dpintf->pclk =  %ld\n",
+		 __func__, clk_get_rate(dpi->pclk));
+	dev_info(dpi->dev, "%s dpintf->hf_fmm_ck =	%ld\n",
+		 __func__, clk_get_rate(dpi->hf_fmm_ck));
+	dev_info(dpi->dev, "%s dpintf->hf_fdp_ck =	%ld\n",
+		 __func__, clk_get_rate(dpi->hf_fdp_ck));
 
 	dpi_pol.ck_pol = MTK_DPI_POLARITY_FALLING;
 	dpi_pol.de_pol = MTK_DPI_POLARITY_RISING;
@@ -885,6 +947,16 @@ static unsigned int mt8195_dpintf_calculate_factor(int clock)
 		return 1;
 }
 
+static unsigned int mt8196_dpintf_calculate_factor(int clock)
+{
+	if (clock < 70000)
+		return 4;
+	else if (clock < 200000)
+		return 2;
+	else
+		return 1;
+}
+
 static const u32 mt8173_output_fmts[] = {
 	MEDIA_BUS_FMT_RGB888_1X24,
 };
@@ -896,6 +968,11 @@ static const u32 mt8183_output_fmts[] = {
 
 static const u32 mt8195_output_fmts[] = {
 	MEDIA_BUS_FMT_RGB888_1X24,
+	MEDIA_BUS_FMT_YUYV8_1X16,
+};
+
+static const u32 mt8196_output_fmts[] = {
+	/* MEDIA_BUS_FMT_RGB888_1X24, */
 	MEDIA_BUS_FMT_YUYV8_1X16,
 };
 
@@ -1000,6 +1077,46 @@ static const struct mtk_dpi_conf mt8195_dpintf_conf = {
 	.csc_enable_bit = DPINTF_CSC_ENABLE,
 };
 
+static const struct mtk_dpi_conf mt8196_dpintf_conf = {
+	.cal_factor = mt8196_dpintf_calculate_factor,
+	.max_clock_khz = 600000,
+	.output_fmts = mt8196_output_fmts,
+	.num_output_fmts = ARRAY_SIZE(mt8196_output_fmts),
+	.pixels_per_iter = 4,
+	.input_2pixel = true,
+	.dimension_mask = DPINTF_HPW_MASK,
+	.hvsize_mask = DPINTF_HSIZE_MASK,
+	.channel_swap_shift = DPINTF_CH_SWAP,
+	.yuv422_en_bit = DPINTF_YUV422_EN,
+	.csc_enable_bit = DPINTF_CSC_ENABLE,
+};
+
+static void mt8196_get_clk(struct mtk_dpi *dp_intf)
+{
+	dev_info(dp_intf->dev, "%s+\n", __func__);
+
+	dp_intf->pclk = devm_clk_get(dp_intf->dev, "MUX_DP");
+	dp_intf->pclk_src[TCK_26M] = devm_clk_get(dp_intf->dev, "DPI_26M");
+	dp_intf->pclk_src[TVDPLL_D4] = devm_clk_get(dp_intf->dev, "TVDPLL_D4");
+	dp_intf->pclk_src[TVDPLL_D8] = devm_clk_get(dp_intf->dev, "TVDPLL_D8");
+	dp_intf->pclk_src[TVDPLL_D16] = devm_clk_get(dp_intf->dev, "TVDPLL_D16");
+	dp_intf->pclk_src[TVDPLL_PLL] = devm_clk_get(dp_intf->dev, "DPI_CK");
+
+	if (IS_ERR(dp_intf->pclk) ||
+	    IS_ERR(dp_intf->pclk_src[TCK_26M]) ||
+		IS_ERR(dp_intf->pclk_src[TVDPLL_D4]) ||
+		IS_ERR(dp_intf->pclk_src[TVDPLL_D8]) ||
+		IS_ERR(dp_intf->pclk_src[TVDPLL_D16]) ||
+		IS_ERR(dp_intf->pclk_src[TVDPLL_PLL]))
+		dev_err(dp_intf->dev, "Failed to get pclk andr src clock, -%d-%d-%d-%d-%d-%d-\n",
+			IS_ERR(dp_intf->pclk),
+			IS_ERR(dp_intf->pclk_src[TCK_26M]),
+			IS_ERR(dp_intf->pclk_src[TVDPLL_D4]),
+			IS_ERR(dp_intf->pclk_src[TVDPLL_D8]),
+			IS_ERR(dp_intf->pclk_src[TVDPLL_D16]),
+			IS_ERR(dp_intf->pclk_src[TVDPLL_PLL]));
+}
+
 static int mtk_dpi_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -1039,29 +1156,30 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		return dev_err_probe(dev, PTR_ERR(dpi->regs),
 				     "Failed to ioremap mem resource\n");
 
-	dpi->engine_clk = devm_clk_get(dev, "engine");
-	if (IS_ERR(dpi->engine_clk))
-		return dev_err_probe(dev, PTR_ERR(dpi->engine_clk),
-				     "Failed to get engine clock\n");
+	dpi->hf_fmm_ck = devm_clk_get(dev, "hf_fmm_ck");
+	if (IS_ERR(dpi->hf_fmm_ck)) {
+		ret = PTR_ERR(dpi->hf_fmm_ck);
+		dev_err(dev, "Failed to get hf_fmm_ck clock: %d\n", ret);
+		return ret;
+	}
+	dpi->hf_fdp_ck = devm_clk_get(dev, "hf_fdp_ck");
+	if (IS_ERR(dpi->hf_fdp_ck)) {
+		ret = PTR_ERR(dpi->hf_fdp_ck);
+		dev_err(dev, "Failed to get hf_fdp_ck clock: %d\n", ret);
+		return ret;
+	}
 
-	dpi->pixel_clk = devm_clk_get(dev, "pixel");
-	if (IS_ERR(dpi->pixel_clk))
-		return dev_err_probe(dev, PTR_ERR(dpi->pixel_clk),
-				     "Failed to get pixel clock\n");
-
-	dpi->tvd_clk = devm_clk_get(dev, "pll");
-	if (IS_ERR(dpi->tvd_clk))
-		return dev_err_probe(dev, PTR_ERR(dpi->tvd_clk),
-				     "Failed to get tvdpll clock\n");
+	mt8196_get_clk(dpi);
 
 	dpi->irq = platform_get_irq(pdev, 0);
 	if (dpi->irq < 0)
 		return dpi->irq;
 
 	dpi->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 0, 0);
-	if (IS_ERR(dpi->next_bridge))
-		return dev_err_probe(dev, PTR_ERR(dpi->next_bridge),
-				     "Failed to get bridge\n");
+	if (IS_ERR(dpi->next_bridge)) {
+		dev_err(dev, "Can not find next_bridge");
+		return -EPROBE_DEFER;
+	}
 
 	dev_info(dev, "Found bridge node: %pOF\n", dpi->next_bridge->of_node);
 
@@ -1079,6 +1197,19 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	if (ret)
 		return dev_err_probe(dev, ret, "Failed to add component.\n");
 
+	ret = clk_prepare_enable(dpi->pclk);
+	if (ret < 0)
+		dev_err(dev, "%s Failed to enable pclk:%d\n",
+			  __func__, ret);
+
+	ret = clk_set_parent(dpi->pclk, dpi->pclk_src[TCK_26M]);
+	if (ret < 0)
+		dev_err(dev, "%s Failed to clk_set_parent:%d\n",
+			  __func__, ret);
+
+	dev_info(dev, "%s dpintf->pclk:%ld\n",
+		  __func__, clk_get_rate(dpi->pclk));
+
 	return 0;
 }
 
@@ -1095,6 +1226,7 @@ static const struct of_device_id mtk_dpi_of_ids[] = {
 	{ .compatible = "mediatek,mt8188-dp-intf", .data = &mt8195_dpintf_conf },
 	{ .compatible = "mediatek,mt8192-dpi", .data = &mt8192_conf },
 	{ .compatible = "mediatek,mt8195-dp-intf", .data = &mt8195_dpintf_conf },
+	{ .compatible = "mediatek,mt8196-dp-intf", .data = &mt8196_dpintf_conf },
 	{ /* sentinel */ },
 };
 MODULE_DEVICE_TABLE(of, mtk_dpi_of_ids);

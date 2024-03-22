@@ -16,6 +16,24 @@
       "message": "I think we can avoid this backport if we also pull in this upstream patch -\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/gpu/drm/i915/display/intel_dp.c?h\u003dv6.8\u0026id\u003d84fd19644aefea24c7245c6f34e7d614a31b2e66",
       "revId": "27e209b942fe3cd87fb5bc2a4d13b7534c49652c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4151d580_31f94903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-03-22T18:24:00Z",
+      "side": 1,
+      "message": "Sorry for the late reply. Looking through my notes, I thought the same thing and tried to pull it in. Unfortunately, this CL breaks Brya:\n\nhttps://paste.googleplex.com/5386946521595904\n\nAdmittedly, we should open a bug to chase this, since we\u0027ll pick it up eventually via DRM forklift or the next uprev.",
+      "parentUuid": "368ca416_c8f14f78",
+      "revId": "27e209b942fe3cd87fb5bc2a4d13b7534c49652c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

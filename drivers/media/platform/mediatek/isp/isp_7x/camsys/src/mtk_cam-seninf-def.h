@@ -132,8 +132,7 @@ enum SENINF_PHY_VER_ENUM {
 	SENINF_PHY_VER_NUM,
 };
 
-#define MTK_CSI_PHY_VERSIONS \
-"mtk_csi_phy_2_0", \
+#define MTK_CSI_PHY_VERSIONS "mtk_csi_phy_2_0"
 
 enum SENINF_ENUM {
 	SENINF_1,

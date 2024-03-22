@@ -30,14 +30,14 @@ void mtk_cam_seninf_init_res(struct seninf_core *core)
 	int i;
 
 	INIT_LIST_HEAD(&core->list_mux);
-	for (i = 0; i < g_seninf_ops->mux_num; i++) {
+	for (i = 0; i < g_seninf_cfg->mux_num; i++) {
 		core->mux[i].idx = i;
 		list_add_tail(&core->mux[i].list, &core->list_mux);
 	}
 
 #ifdef SENINF_DEBUG
 	INIT_LIST_HEAD(&core->list_cam_mux);
-	for (i = 0; i < g_seninf_ops->cam_mux_num; i++) {
+	for (i = 0; i < g_seninf_cfg->cam_mux_num; i++) {
 		core->cam_mux[i].idx = i;
 		list_add_tail(&core->cam_mux[i].list, &core->list_cam_mux);
 	}
@@ -567,7 +567,7 @@ int mtk_cam_seninf_set_pixelmode(struct v4l2_subdev *sd,
 	vc->pixel_mode = pixelMode;
 	if (ctx->streaming) {
 		update_isp_clk(ctx);
-		g_seninf_ops->_update_mux_pixel_mode(ctx, vc->mux, pixelMode);
+		mtk_cam_seninf_update_mux_pixel_mode(ctx, vc->mux, pixelMode);
 	}
 	// if streaming, update ispclk and update pixle mode seninf mux and reset
 
@@ -596,37 +596,37 @@ static int _mtk_cam_seninf_set_camtg(struct v4l2_subdev *sd, int pad_id, int cam
 		if (camtg == 0xff) {
 			old_camtg = vc->cam;
 			vc->cam = 0xff;
-			g_seninf_ops->_switch_to_cammux_inner_page(ctx, true);
-			g_seninf_ops->_set_cammux_next_ctrl(ctx, 0x1f, old_camtg);
-			g_seninf_ops->_disable_cammux(ctx, old_camtg);
+			mtk_cam_seninf_switch_to_cammux_inner_page(ctx, true);
+			mtk_cam_seninf_set_cammux_next_ctrl(ctx, 0x1f, old_camtg);
+			mtk_cam_seninf_disable_cammux(ctx, old_camtg);
 		} else {
 			/* disable old */
 			old_camtg = vc->cam;
 			/* enable new */
 			vc->cam = camtg;
-			g_seninf_ops->_switch_to_cammux_inner_page(ctx, true);
-			g_seninf_ops->_set_cammux_next_ctrl(ctx, 0x1f, vc->cam);
+			mtk_cam_seninf_switch_to_cammux_inner_page(ctx, true);
+			mtk_cam_seninf_set_cammux_next_ctrl(ctx, 0x1f, vc->cam);
 
-			g_seninf_ops->_switch_to_cammux_inner_page(ctx, false);
+			mtk_cam_seninf_switch_to_cammux_inner_page(ctx, false);
 
-			g_seninf_ops->_set_cammux_vc(ctx, vc->cam,
+			mtk_cam_seninf_set_cammux_vc(ctx, vc->cam,
 							vc->vc, vc->dt,
 							!!vc->dt, !!vc->dt);
-			g_seninf_ops->_set_cammux_src(ctx, vc->mux, vc->cam,
+			mtk_cam_seninf_set_cammux_src(ctx, vc->mux, vc->cam,
 							vc->exp_hsize,
 							vc->exp_vsize);
-			g_seninf_ops->_set_cammux_chk_pixel_mode(ctx,
+			mtk_cam_seninf_set_cammux_chk_pixel_mode(ctx,
 								vc->cam,
 								vc->pixel_mode);
 			if (old_camtg != 0xff && disable_last) {
 				/* disable old in next sof */
-				g_seninf_ops->_disable_cammux(ctx, old_camtg);
+				mtk_cam_seninf_disable_cammux(ctx, old_camtg);
 			}
-			g_seninf_ops->_cammux(ctx, vc->cam); /* enable in next sof */
-			g_seninf_ops->_switch_to_cammux_inner_page(ctx, true);
-			g_seninf_ops->_set_cammux_next_ctrl(ctx, vc->mux, vc->cam);
+			mtk_cam_seninf_cammux(ctx, vc->cam); /* enable in next sof */
+			mtk_cam_seninf_switch_to_cammux_inner_page(ctx, true);
+			mtk_cam_seninf_set_cammux_next_ctrl(ctx, vc->mux, vc->cam);
 			if (old_camtg != 0xff && disable_last)
-				g_seninf_ops->_set_cammux_next_ctrl(ctx,
+				mtk_cam_seninf_set_cammux_next_ctrl(ctx,
 								vc->mux, old_camtg);
 
 			/* user control sensor fsync after change cam-mux */
@@ -676,8 +676,7 @@ mtk_cam_seninf_streaming_mux_change(struct mtk_cam_seninf_mux_param *param)
 			return false;
 		}
 
-
-		g_seninf_ops->_reset_cam_mux_dyn_en(ctx, index);
+		mtk_cam_seninf_reset_cam_mux_dyn_en(ctx, index);
 
 		dev_info(ctx->dev, "%s: param->num %d,", __func__, param->num);
 		for (index = 0; index < param->num; ++index) {

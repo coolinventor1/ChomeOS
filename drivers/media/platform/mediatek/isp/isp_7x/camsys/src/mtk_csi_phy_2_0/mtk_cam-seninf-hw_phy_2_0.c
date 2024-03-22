@@ -20,7 +20,14 @@
 
 #define DEBUG_LOG_MORE 0
 
-static struct mtk_cam_seninf_ops *_seninf_ops = &mtk_csi_phy_2_0;
+struct mtk_cam_seninf_cfg _seninf_cfg = {
+	.mux_num = 8,
+	.seninf_num = 4,
+	.cam_mux_num = 11,
+	.pref_mux_num = 11,
+};
+
+struct mtk_cam_seninf_cfg *g_seninf_cfg = &_seninf_cfg;
 
 #define SET_DI_CTRL(ptr, s, vc)                                    \
 	do {                                                       \
@@ -57,9 +64,8 @@ static struct mtk_cam_seninf_ops *_seninf_ops = &mtk_csi_phy_2_0;
 				##__VA_ARGS__);                  \
 	}
 
-static int mtk_cam_seninf_init_iomem(struct seninf_ctx *ctx,
-			  	     void __iomem *if_base,
-				     void __iomem *ana_base)
+int mtk_cam_seninf_init_iomem(struct seninf_ctx *ctx, void __iomem *if_base,
+			      void __iomem *ana_base)
 {
 	int i;
 
@@ -113,13 +119,13 @@ static int mtk_cam_seninf_init_iomem(struct seninf_ctx *ctx,
 
 	ctx->reg_if_top = if_base;
 
-	for (i = SENINF_1; i < _seninf_ops->seninf_num; i++) {
+	for (i = SENINF_1; i < _seninf_cfg.seninf_num; i++) {
 		ctx->reg_if_ctrl[i] = if_base + 0x0200 + (0x1000 * i);
 		ctx->reg_if_tg[i] = if_base + 0x0F00 + (0x1000 * i);
 		ctx->reg_if_csi2[i] = if_base + 0x0a00 + (0x1000 * i);
 	}
 
-	for (i = SENINF_MUX1; i < _seninf_ops->mux_num; i++)
+	for (i = SENINF_MUX1; i < _seninf_cfg.mux_num; i++)
 		ctx->reg_if_mux[i] = if_base + 0x0d00 + (0x1000 * i);
 
 	ctx->reg_if_cam_mux = if_base + 0x0400;
@@ -127,7 +133,7 @@ static int mtk_cam_seninf_init_iomem(struct seninf_ctx *ctx,
 	return 0;
 }
 
-static int mtk_cam_seninf_init_port(struct seninf_ctx *ctx, int port)
+int mtk_cam_seninf_init_port(struct seninf_ctx *ctx, int port)
 {
 	int portNum;
 
@@ -187,15 +193,15 @@ static int mtk_cam_seninf_init_port(struct seninf_ctx *ctx, int port)
 	return 0;
 }
 
-static int mtk_cam_seninf_is_cammux_used(struct seninf_ctx *ctx, int cam_mux)
+int mtk_cam_seninf_is_cammux_used(struct seninf_ctx *ctx, int cam_mux)
 {
 	void *pSeninf_cam_mux = ctx->reg_if_cam_mux;
 	unsigned int temp = SENINF_READ_REG(pSeninf_cam_mux, SENINF_CAM_MUX_EN);
 
-	if (cam_mux >= _seninf_ops->cam_mux_num) {
+	if (cam_mux >= _seninf_cfg.cam_mux_num) {
 		dev_dbg(ctx->dev,
 			"%s err cam_mux %d >= SENINF_CAM_MUX_NUM %d\n",
-			__func__, cam_mux, _seninf_ops->cam_mux_num);
+			__func__, cam_mux, _seninf_cfg.cam_mux_num);
 
 		return 0;
 	}
@@ -203,15 +209,15 @@ static int mtk_cam_seninf_is_cammux_used(struct seninf_ctx *ctx, int cam_mux)
 	return !!(temp & (1 << cam_mux));
 }
 
-static int mtk_cam_seninf_cammux(struct seninf_ctx *ctx, int cam_mux)
+int mtk_cam_seninf_cammux(struct seninf_ctx *ctx, int cam_mux)
 {
 	void *pSeninf_cam_mux = ctx->reg_if_cam_mux;
 	u32 temp;
 
-	if (cam_mux >= _seninf_ops->cam_mux_num) {
+	if (cam_mux >= _seninf_cfg.cam_mux_num) {
 		dev_dbg(ctx->dev,
 			"%s err cam_mux %d >= SENINF_CAM_MUX_NUM %d\n",
-			__func__, cam_mux, _seninf_ops->cam_mux_num);
+			__func__, cam_mux, _seninf_cfg.cam_mux_num);
 
 		return 0;
 	}
@@ -231,15 +237,15 @@ static int mtk_cam_seninf_cammux(struct seninf_ctx *ctx, int cam_mux)
 	return 0;
 }
 
-static int mtk_cam_seninf_disable_cammux(struct seninf_ctx *ctx, int cam_mux)
+int mtk_cam_seninf_disable_cammux(struct seninf_ctx *ctx, int cam_mux)
 {
 	void *base = ctx->reg_if_cam_mux;
 	u32 temp;
 
-	if (cam_mux >= _seninf_ops->cam_mux_num) {
+	if (cam_mux >= _seninf_cfg.cam_mux_num) {
 		dev_dbg(ctx->dev,
 			"%s err cam_mux %d >= SENINF_CAM_MUX_NUM %d\n",
-			__func__, cam_mux, _seninf_ops->cam_mux_num);
+			__func__, cam_mux, _seninf_cfg.cam_mux_num);
 
 		return 0;
 	}
@@ -259,7 +265,7 @@ static int mtk_cam_seninf_disable_cammux(struct seninf_ctx *ctx, int cam_mux)
 	return 0;
 }
 
-static int mtk_cam_seninf_disable_all_cammux(struct seninf_ctx *ctx)
+int mtk_cam_seninf_disable_all_cammux(struct seninf_ctx *ctx)
 {
 	void *pSeninf_cam_mux = ctx->reg_if_cam_mux;
 
@@ -271,8 +277,8 @@ static int mtk_cam_seninf_disable_all_cammux(struct seninf_ctx *ctx)
 	return 0;
 }
 
-static int mtk_cam_seninf_set_top_mux_ctrl(struct seninf_ctx *ctx, int mux_idx,
-					   int seninf_src)
+int mtk_cam_seninf_set_top_mux_ctrl(struct seninf_ctx *ctx, int mux_idx,
+				    int seninf_src)
 {
 	void *pSeninf = ctx->reg_if_top;
 
@@ -344,7 +350,7 @@ static int mtk_cam_seninf_set_top_mux_ctrl(struct seninf_ctx *ctx, int mux_idx,
 	return 0;
 }
 
-static int mtk_cam_seninf_get_top_mux_ctrl(struct seninf_ctx *ctx, int mux_idx)
+int mtk_cam_seninf_get_top_mux_ctrl(struct seninf_ctx *ctx, int mux_idx)
 {
 	void *pSeninf = ctx->reg_if_top;
 	unsigned int seninf_src = 0;
@@ -410,15 +416,15 @@ static int mtk_cam_seninf_get_top_mux_ctrl(struct seninf_ctx *ctx, int mux_idx)
 	return seninf_src;
 }
 
-static int mtk_cam_seninf_get_cammux_ctrl(struct seninf_ctx *ctx, int cam_mux)
+int mtk_cam_seninf_get_cammux_ctrl(struct seninf_ctx *ctx, int cam_mux)
 {
 	void *pSeninf_cam_mux = ctx->reg_if_cam_mux;
 	unsigned int seninfMuxSrc = 0;
 
-	if (cam_mux >= _seninf_ops->cam_mux_num) {
+	if (cam_mux >= _seninf_cfg.cam_mux_num) {
 		dev_dbg(ctx->dev,
 			"%s err cam_mux %d >= SENINF_CAM_MUX_NUM %d\n",
-			__func__, cam_mux, _seninf_ops->cam_mux_num);
+			__func__, cam_mux, _seninf_cfg.cam_mux_num);
 
 		return 0;
 	}
@@ -496,12 +502,12 @@ static int mtk_cam_seninf_get_cammux_ctrl(struct seninf_ctx *ctx, int cam_mux)
 	return seninfMuxSrc;
 }
 
-static u32 mtk_cam_seninf_get_cammux_res(struct seninf_ctx *ctx, int cam_mux)
+u32 mtk_cam_seninf_get_cammux_res(struct seninf_ctx *ctx, int cam_mux)
 {
-	if (cam_mux >= _seninf_ops->cam_mux_num) {
+	if (cam_mux >= _seninf_cfg.cam_mux_num) {
 		dev_dbg(ctx->dev,
 			"%s err cam_mux %d >= SENINF_CAM_MUX_NUM %d\n",
-			__func__, cam_mux, _seninf_ops->cam_mux_num);
+			__func__, cam_mux, _seninf_cfg.cam_mux_num);
 
 		return 0;
 	}
@@ -512,10 +518,10 @@ static u32 mtk_cam_seninf_get_cammux_res(struct seninf_ctx *ctx, int cam_mux)
 
 static u32 mtk_cam_seninf_get_cammux_exp(struct seninf_ctx *ctx, int cam_mux)
 {
-	if (cam_mux >= _seninf_ops->cam_mux_num) {
+	if (cam_mux >= _seninf_cfg.cam_mux_num) {
 		dev_dbg(ctx->dev,
 			"%s err cam_mux %d >= SENINF_CAM_MUX_NUM %d\n",
-			__func__, cam_mux, _seninf_ops->cam_mux_num);
+			__func__, cam_mux, _seninf_cfg.cam_mux_num);
 
 		return 0;
 	}
@@ -524,16 +530,16 @@ static u32 mtk_cam_seninf_get_cammux_exp(struct seninf_ctx *ctx, int cam_mux)
 			       SENINF_CAM_MUX0_CHK_CTL_1 + (0x10 * cam_mux));
 }
 
-static int mtk_cam_seninf_set_cammux_vc(struct seninf_ctx *ctx, int cam_mux,
+int mtk_cam_seninf_set_cammux_vc(struct seninf_ctx *ctx, int cam_mux,
 					int vc_sel, int dt_sel,
 					int vc_en, int dt_en)
 {
 	void *mpSeninfCamMuxVCAddr = ctx->reg_if_cam_mux + (4 * cam_mux);
 
-	if (cam_mux >= _seninf_ops->cam_mux_num) {
+	if (cam_mux >= _seninf_cfg.cam_mux_num) {
 		dev_dbg(ctx->dev,
 			"%s err cam_mux %d >= SENINF_CAM_MUX_NUM %d\n",
-			__func__, cam_mux, _seninf_ops->cam_mux_num);
+			__func__, cam_mux, _seninf_cfg.cam_mux_num);
 
 		return 0;
 	}
@@ -554,8 +560,8 @@ static int mtk_cam_seninf_set_cammux_vc(struct seninf_ctx *ctx, int cam_mux,
 	return 0;
 }
 
-static int mtk_cam_seninf_switch_to_cammux_inner_page(struct seninf_ctx *ctx,
-						      bool inner)
+int mtk_cam_seninf_switch_to_cammux_inner_page(struct seninf_ctx *ctx,
+					       bool inner)
 {
 	void *mpSeninfCamMuxAddr = ctx->reg_if_cam_mux;
 
@@ -568,15 +574,15 @@ static int mtk_cam_seninf_switch_to_cammux_inner_page(struct seninf_ctx *ctx,
 	return 0;
 }
 
-static int mtk_cam_seninf_set_cammux_next_ctrl(struct seninf_ctx *ctx,
-					       int src, int target)
+int mtk_cam_seninf_set_cammux_next_ctrl(struct seninf_ctx *ctx, int src,
+					int target)
 {
 	void *mpSeninfCamMux_base = ctx->reg_if_cam_mux;
 
-	if (target >= _seninf_ops->cam_mux_num) {
+	if (target >= _seninf_cfg.cam_mux_num) {
 		dev_dbg(ctx->dev,
 			"%s err cam_mux %d >= SENINF_CAM_MUX_NUM %d\n",
-			__func__, target, _seninf_ops->cam_mux_num);
+			__func__, target, _seninf_cfg.cam_mux_num);
 
 		return 0;
 	}
@@ -657,16 +663,15 @@ static int mtk_cam_seninf_set_cammux_next_ctrl(struct seninf_ctx *ctx,
 	return 0;
 }
 
-static int mtk_cam_seninf_set_cammux_src(struct seninf_ctx *ctx, int src,
-					 int target, int exp_hsize,
-					 int exp_vsize)
+int mtk_cam_seninf_set_cammux_src(struct seninf_ctx *ctx, int src, int target,
+				  int exp_hsize, int exp_vsize)
 {
 	void *mpSeninfCamMux_base = ctx->reg_if_cam_mux;
 
-	if (target >= _seninf_ops->cam_mux_num) {
+	if (target >= _seninf_cfg.cam_mux_num) {
 		dev_dbg(ctx->dev,
 			"%s err cam_mux %d >= SENINF_CAM_MUX_NUM %d\n",
-			__func__, target, _seninf_ops->cam_mux_num);
+			__func__, target, _seninf_cfg.cam_mux_num);
 
 		return 0;
 	}
@@ -812,8 +817,8 @@ static int mtk_cam_seninf_set_cammux_src(struct seninf_ctx *ctx, int src,
 	return 0;
 }
 
-static int mtk_cam_seninf_set_vc(struct seninf_ctx *ctx, int intf,
-				 struct seninf_vcinfo *vcinfo)
+int mtk_cam_seninf_set_vc(struct seninf_ctx *ctx, int intf,
+			  struct seninf_vcinfo *vcinfo)
 {
 	void *pSeninf_csi2 = ctx->reg_if_csi2[intf];
 	int i;
@@ -892,9 +897,8 @@ static int mtk_cam_seninf_set_vc(struct seninf_ctx *ctx, int intf,
 	return 0;
 }
 
-static int mtk_cam_seninf_set_mux_ctrl(struct seninf_ctx *ctx, int mux,
-				       int hsPol, int vsPol, int src_sel,
-				       int pixel_mode)
+int mtk_cam_seninf_set_mux_ctrl(struct seninf_ctx *ctx, int mux, int hsPol,
+				int vsPol, int src_sel, int pixel_mode)
 {
 	unsigned int temp = 0;
 	void *pSeninf_mux;
@@ -926,8 +930,8 @@ static int mtk_cam_seninf_set_mux_ctrl(struct seninf_ctx *ctx, int mux,
 	return 0;
 }
 
-static int mtk_cam_seninf_update_mux_pixel_mode(struct seninf_ctx *ctx, int mux,
-						int pixel_mode)
+int mtk_cam_seninf_update_mux_pixel_mode(struct seninf_ctx *ctx, int mux,
+					 int pixel_mode)
 {
 	unsigned int temp = 0;
 	void *pSeninf_mux;
@@ -950,8 +954,8 @@ static int mtk_cam_seninf_update_mux_pixel_mode(struct seninf_ctx *ctx, int mux,
 	return 0;
 }
 
-static int mtk_cam_seninf_set_mux_crop(struct seninf_ctx *ctx, int mux,
-				       int start_x, int end_x, int enable)
+int mtk_cam_seninf_set_mux_crop(struct seninf_ctx *ctx, int mux, int start_x,
+				int end_x, int enable)
 {
 	void *pSeninf_mux = ctx->reg_if_mux[mux];
 
@@ -974,14 +978,14 @@ static int mtk_cam_seninf_set_mux_crop(struct seninf_ctx *ctx, int mux,
 	return 0;
 }
 
-static int mtk_cam_seninf_is_mux_used(struct seninf_ctx *ctx, int mux)
+int mtk_cam_seninf_is_mux_used(struct seninf_ctx *ctx, int mux)
 {
 	void *pSeninf_mux = ctx->reg_if_mux[mux];
 
 	return SENINF_READ_BITS(pSeninf_mux, SENINF_MUX_CTRL_0, SENINF_MUX_EN);
 }
 
-static int mtk_cam_seninf_mux(struct seninf_ctx *ctx, int mux)
+int mtk_cam_seninf_mux(struct seninf_ctx *ctx, int mux)
 {
 	void *pSeninf_mux = ctx->reg_if_mux[mux];
 
@@ -989,7 +993,7 @@ static int mtk_cam_seninf_mux(struct seninf_ctx *ctx, int mux)
 	return 0;
 }
 
-static int mtk_cam_seninf_disable_mux(struct seninf_ctx *ctx, int mux)
+int mtk_cam_seninf_disable_mux(struct seninf_ctx *ctx, int mux)
 {
 	int i;
 	void *pSeninf_mux = ctx->reg_if_mux[mux];
@@ -997,7 +1001,7 @@ static int mtk_cam_seninf_disable_mux(struct seninf_ctx *ctx, int mux)
 	SENINF_BITS(pSeninf_mux, SENINF_MUX_CTRL_0, SENINF_MUX_EN, 0);
 
 	/* also disable CAM_MUX with input from mux */
-	for (i = SENINF_CAM_MUX0; i < _seninf_ops->cam_mux_num; i++) {
+	for (i = SENINF_CAM_MUX0; i < _seninf_cfg.cam_mux_num; i++) {
 		if (mux == mtk_cam_seninf_get_cammux_ctrl(ctx, i))
 			mtk_cam_seninf_disable_cammux(ctx, i);
 	}
@@ -1005,12 +1009,12 @@ static int mtk_cam_seninf_disable_mux(struct seninf_ctx *ctx, int mux)
 	return 0;
 }
 
-static int mtk_cam_seninf_disable_all_mux(struct seninf_ctx *ctx)
+int mtk_cam_seninf_disable_all_mux(struct seninf_ctx *ctx)
 {
 	int i;
 	void *pSeninf_mux;
 
-	for (i = 0; i < _seninf_ops->mux_num; i++) {
+	for (i = 0; i < _seninf_cfg.mux_num; i++) {
 		pSeninf_mux = ctx->reg_if_mux[i];
 		SENINF_BITS(pSeninf_mux, SENINF_MUX_CTRL_0, SENINF_MUX_EN, 0);
 	}
@@ -1018,15 +1022,15 @@ static int mtk_cam_seninf_disable_all_mux(struct seninf_ctx *ctx)
 	return 0;
 }
 
-static int mtk_cam_seninf_set_cammux_chk_pixel_mode(struct seninf_ctx *ctx,
-						    int cam_mux, int pixel_mode)
+int mtk_cam_seninf_set_cammux_chk_pixel_mode(struct seninf_ctx *ctx,
+					     int cam_mux, int pixel_mode)
 {
 	void *mpSeninfCamMux_base = ctx->reg_if_cam_mux;
 
-	if (cam_mux >= _seninf_ops->cam_mux_num) {
+	if (cam_mux >= _seninf_cfg.cam_mux_num) {
 		dev_dbg(ctx->dev,
 			"%s err cam_mux %d >= SENINF_CAM_MUX_NUM %d\n",
-			__func__, cam_mux, _seninf_ops->cam_mux_num);
+			__func__, cam_mux, _seninf_cfg.cam_mux_num);
 
 		return 0;
 	}
@@ -1109,8 +1113,8 @@ static int mtk_cam_seninf_set_cammux_chk_pixel_mode(struct seninf_ctx *ctx,
 	return 0;
 }
 
-static int mtk_cam_seninf_set_test_model(struct seninf_ctx *ctx, int mux,
-					 int cam_mux, int pixel_mode)
+int mtk_cam_seninf_set_test_model(struct seninf_ctx *ctx, int mux, int cam_mux,
+				  int pixel_mode)
 {
 	int intf;
 	void *pSeninf;
@@ -1121,7 +1125,7 @@ static int mtk_cam_seninf_set_test_model(struct seninf_ctx *ctx, int mux,
 	pSeninf = ctx->reg_if_ctrl[intf];
 	pSeninf_tg = ctx->reg_if_tg[intf];
 
-	_seninf_ops->_reset(ctx, intf);
+	mtk_cam_seninf_reset(ctx, intf);
 	mtk_cam_seninf_mux(ctx, mux);
 	mtk_cam_seninf_set_mux_ctrl(ctx, mux, 0, 0, TEST_MODEL, pixel_mode);
 	mtk_cam_seninf_set_top_mux_ctrl(ctx, mux, intf);
@@ -1902,7 +1906,7 @@ static int csirx_phy_setting(struct seninf_ctx *ctx)
 	return 0;
 }
 
-static int mtk_cam_seninf_set_csi_mipi(struct seninf_ctx *ctx)
+int mtk_cam_seninf_set_csi_mipi(struct seninf_ctx *ctx)
 {
 	csirx_phy_init(ctx);
 
@@ -1921,7 +1925,7 @@ static int mtk_cam_seninf_set_csi_mipi(struct seninf_ctx *ctx)
 	return 0;
 }
 
-static int mtk_cam_seninf_poweroff(struct seninf_ctx *ctx)
+int mtk_cam_seninf_poweroff(struct seninf_ctx *ctx)
 {
 	void *pSeninf_csi2;
 
@@ -1939,7 +1943,7 @@ static int mtk_cam_seninf_poweroff(struct seninf_ctx *ctx)
 	return 0;
 }
 
-static int mtk_cam_seninf_reset(struct seninf_ctx *ctx, int seninfIdx)
+int mtk_cam_seninf_reset(struct seninf_ctx *ctx, int seninfIdx)
 {
 	int i;
 	void *pSeninf_mux;
@@ -1951,7 +1955,7 @@ static int mtk_cam_seninf_reset(struct seninf_ctx *ctx, int seninfIdx)
 
 	dev_dbg(ctx->dev, "reset seninf %d\n", seninfIdx);
 
-	for (i = SENINF_MUX1; i < _seninf_ops->mux_num; i++)
+	for (i = SENINF_MUX1; i < _seninf_cfg.mux_num; i++)
 		if (mtk_cam_seninf_get_top_mux_ctrl(ctx, i) == seninfIdx &&
 		    mtk_cam_seninf_is_mux_used(ctx, i)) {
 			pSeninf_mux = ctx->reg_if_mux[i];
@@ -1966,7 +1970,7 @@ static int mtk_cam_seninf_reset(struct seninf_ctx *ctx, int seninfIdx)
 	return 0;
 }
 
-static int mtk_cam_seninf_set_idle(struct seninf_ctx *ctx)
+int mtk_cam_seninf_set_idle(struct seninf_ctx *ctx)
 {
 	int i;
 	struct seninf_vcinfo *vcinfo = &ctx->vcinfo;
@@ -1984,8 +1988,8 @@ static int mtk_cam_seninf_set_idle(struct seninf_ctx *ctx)
 	return 0;
 }
 
-static int mtk_cam_seninf_get_mux_meter(struct seninf_ctx *ctx, int mux,
-					struct mtk_cam_seninf_mux_meter *meter)
+int mtk_cam_seninf_get_mux_meter(struct seninf_ctx *ctx, int mux,
+				 struct mtk_cam_seninf_mux_meter *meter)
 {
 	void *pSeninf_mux;
 	s64 hv, hb, vv, vb, w, h, mipi_pixel_rate;
@@ -2045,9 +2049,8 @@ static int mtk_cam_seninf_get_mux_meter(struct seninf_ctx *ctx, int mux,
 	return 0;
 }
 
-static ssize_t mtk_cam_seninf_show_status(struct device *dev,
-					  struct device_attribute *attr,
-					  char *buf)
+ssize_t mtk_cam_seninf_show_status(struct device *dev,
+				   struct device_attribute *attr, char *buf)
 {
 	int i, len;
 	struct seninf_core *core;
@@ -2211,7 +2214,7 @@ static ssize_t mtk_cam_seninf_show_status(struct device *dev,
 		}                                                              \
 	} while (0)
 
-static int mtk_cam_seninf_debug(struct seninf_ctx *ctx)
+int mtk_cam_seninf_debug(struct seninf_ctx *ctx)
 {
 	void *base_ana, *base_cphy, *base_dphy, *base_csi, *base_mux;
 	unsigned int temp = 0;
@@ -2312,7 +2315,7 @@ static int mtk_cam_seninf_debug(struct seninf_ctx *ctx)
 	}
 
 	/* Seninf_csi status IRQ */
-	for (j = SENINF_1; j < _seninf_ops->seninf_num; j++) {
+	for (j = SENINF_1; j < _seninf_cfg.seninf_num; j++) {
 		base_csi = ctx->reg_if_csi2[j];
 		temp = SENINF_READ_REG(base_csi, SENINF_CSI2_IRQ_STATUS);
 		if (temp & ~(0x324)) {
@@ -2376,7 +2379,7 @@ static int mtk_cam_seninf_debug(struct seninf_ctx *ctx)
 		ret = -2; /* multi lanes sync error, crc error, ecc error */
 
 	/* SENINF_MUX */
-	for (j = SENINF_MUX1; j < _seninf_ops->mux_num; j++) {
+	for (j = SENINF_MUX1; j < _seninf_cfg.mux_num; j++) {
 		base_mux = ctx->reg_if_mux[j];
 		dev_dbg(ctx->dev,
 			"SENINF%d_MUX_CTRL0(0x%x) SENINF%d_MUX_CTRL1(0x%x) SENINF_MUX_IRQ_STATUS(0x%x) SENINF%d_MUX_SIZE(0x%x) SENINF_MUX_ERR_SIZE(0x%x) SENINF_MUX_EXP_SIZE(0x%x)\n",
@@ -2514,9 +2517,8 @@ static int mtk_cam_seninf_debug(struct seninf_ctx *ctx)
 	return ret;
 }
 
-static ssize_t mtk_cam_seninf_show_err_status(struct device *dev,
-					      struct device_attribute *attr,
-					      char *buf)
+ssize_t mtk_cam_seninf_show_err_status(struct device *dev,
+				       struct device_attribute *attr, char *buf)
 {
 	int i, len;
 	struct seninf_core *core;
@@ -2563,7 +2565,7 @@ static ssize_t mtk_cam_seninf_show_err_status(struct device *dev,
 }
 
 #define SBUF 256
-static int mtk_cam_seninf_irq_handler(int irq, void *data)
+int mtk_cam_seninf_irq_handler(int irq, void *data)
 {
 	struct seninf_core *core = (struct seninf_core *)data;
 	unsigned long flags; /* for mipi err detection */
@@ -2691,8 +2693,8 @@ static int mtk_cam_seninf_irq_handler(int irq, void *data)
 	return 0;
 }
 
-static int mtk_cam_seninf_set_sw_cfg_busy(struct seninf_ctx *ctx, bool enable,
-					  int index)
+int mtk_cam_seninf_set_sw_cfg_busy(struct seninf_ctx *ctx, bool enable,
+				   int index)
 {
 	void *pSeninf_cam_mux = ctx->reg_if_cam_mux;
 
@@ -2705,9 +2707,8 @@ static int mtk_cam_seninf_set_sw_cfg_busy(struct seninf_ctx *ctx, bool enable,
 	return 0;
 }
 
-static int mtk_cam_seninf_set_cam_mux_dyn_en(struct seninf_ctx *ctx,
-					     bool enable, int cam_mux,
-					     int index)
+int mtk_cam_seninf_set_cam_mux_dyn_en(struct seninf_ctx *ctx, bool enable,
+				      int cam_mux, int index)
 {
 	void *pSeninf_cam_mux = ctx->reg_if_cam_mux;
 	int tmp = 0;
@@ -2735,8 +2736,7 @@ static int mtk_cam_seninf_set_cam_mux_dyn_en(struct seninf_ctx *ctx,
 	return 0;
 }
 
-static int mtk_cam_seninf_reset_cam_mux_dyn_en(struct seninf_ctx *ctx,
-					       int index)
+int mtk_cam_seninf_reset_cam_mux_dyn_en(struct seninf_ctx *ctx, int index)
 {
 	void *pSeninf_cam_mux = ctx->reg_if_cam_mux;
 
@@ -2749,8 +2749,8 @@ static int mtk_cam_seninf_reset_cam_mux_dyn_en(struct seninf_ctx *ctx,
 	return 0;
 }
 
-static int mtk_cam_seninf_enable_global_drop_irq(struct seninf_ctx *ctx,
-						 bool enable, int index)
+int mtk_cam_seninf_enable_global_drop_irq(struct seninf_ctx *ctx, bool enable,
+					  int index)
 {
 	void *pSeninf_cam_mux = ctx->reg_if_cam_mux;
 
@@ -2763,8 +2763,8 @@ static int mtk_cam_seninf_enable_global_drop_irq(struct seninf_ctx *ctx,
 	return 0;
 }
 
-static int mtk_cam_seninf_enable_cam_mux_vsync_irq(struct seninf_ctx *ctx,
-						   bool enable, int cam_mux)
+int mtk_cam_seninf_enable_cam_mux_vsync_irq(struct seninf_ctx *ctx, bool enable,
+					    int cam_mux)
 {
 	void *pSeninf_cam_mux = ctx->reg_if_cam_mux;
 	int tmp = 0;
@@ -2780,7 +2780,7 @@ static int mtk_cam_seninf_enable_cam_mux_vsync_irq(struct seninf_ctx *ctx,
 	return 0;
 }
 
-static int mtk_cam_seninf_disable_all_cam_mux_vsync_irq(struct seninf_ctx *ctx)
+int mtk_cam_seninf_disable_all_cam_mux_vsync_irq(struct seninf_ctx *ctx)
 {
 	void *pSeninf_cam_mux = ctx->reg_if_cam_mux;
 
@@ -2789,7 +2789,7 @@ static int mtk_cam_seninf_disable_all_cam_mux_vsync_irq(struct seninf_ctx *ctx)
 	return 0;
 }
 
-static int mtk_cam_seninf_set_reg(struct seninf_ctx *ctx, u32 key, u32 val)
+int mtk_cam_seninf_set_reg(struct seninf_ctx *ctx, u32 key, u32 val)
 {
 	int i;
 	void *base = ctx->reg_ana_dphy_top[ctx->port];
@@ -2884,51 +2884,4 @@ static int mtk_cam_seninf_set_reg(struct seninf_ctx *ctx, u32 key, u32 val)
 
 	return 0;
 }
-
-struct mtk_cam_seninf_ops mtk_csi_phy_2_0 = {
-	._init_iomem = mtk_cam_seninf_init_iomem,
-	._init_port = mtk_cam_seninf_init_port,
-	._is_cammux_used = mtk_cam_seninf_is_cammux_used,
-	._cammux = mtk_cam_seninf_cammux,
-	._disable_cammux = mtk_cam_seninf_disable_cammux,
-	._disable_all_cammux = mtk_cam_seninf_disable_all_cammux,
-	._set_top_mux_ctrl = mtk_cam_seninf_set_top_mux_ctrl,
-	._get_top_mux_ctrl = mtk_cam_seninf_get_top_mux_ctrl,
-	._get_cammux_ctrl = mtk_cam_seninf_get_cammux_ctrl,
-	._get_cammux_res = mtk_cam_seninf_get_cammux_res,
-	._set_cammux_vc = mtk_cam_seninf_set_cammux_vc,
-	._set_cammux_src = mtk_cam_seninf_set_cammux_src,
-	._set_vc = mtk_cam_seninf_set_vc,
-	._set_mux_ctrl = mtk_cam_seninf_set_mux_ctrl,
-	._set_mux_crop = mtk_cam_seninf_set_mux_crop,
-	._is_mux_used = mtk_cam_seninf_is_mux_used,
-	._mux = mtk_cam_seninf_mux,
-	._disable_mux = mtk_cam_seninf_disable_mux,
-	._disable_all_mux = mtk_cam_seninf_disable_all_mux,
-	._set_cammux_chk_pixel_mode = mtk_cam_seninf_set_cammux_chk_pixel_mode,
-	._set_test_model = mtk_cam_seninf_set_test_model,
-	._set_csi_mipi = mtk_cam_seninf_set_csi_mipi,
-	._poweroff = mtk_cam_seninf_poweroff,
-	._reset = mtk_cam_seninf_reset,
-	._set_idle = mtk_cam_seninf_set_idle,
-	._get_mux_meter = mtk_cam_seninf_get_mux_meter,
-	._show_status = mtk_cam_seninf_show_status,
-	._switch_to_cammux_inner_page = mtk_cam_seninf_switch_to_cammux_inner_page,
-	._set_cammux_next_ctrl = mtk_cam_seninf_set_cammux_next_ctrl,
-	._update_mux_pixel_mode = mtk_cam_seninf_update_mux_pixel_mode,
-	._irq_handler = mtk_cam_seninf_irq_handler,
-	._set_sw_cfg_busy = mtk_cam_seninf_set_sw_cfg_busy,
-	._set_cam_mux_dyn_en = mtk_cam_seninf_set_cam_mux_dyn_en,
-	._reset_cam_mux_dyn_en = mtk_cam_seninf_reset_cam_mux_dyn_en,
-	._enable_global_drop_irq = mtk_cam_seninf_enable_global_drop_irq,
-	._enable_cam_mux_vsync_irq = mtk_cam_seninf_enable_cam_mux_vsync_irq,
-	._disable_all_cam_mux_vsync_irq = mtk_cam_seninf_disable_all_cam_mux_vsync_irq,
-	._debug = mtk_cam_seninf_debug,
-	._set_reg = mtk_cam_seninf_set_reg,
-	.mux_num = 8,
-	.seninf_num = 4,
-	.cam_mux_num = 11,
-	.pref_mux_num = 11,
-	._show_err_status = mtk_cam_seninf_show_err_status,
-};
 

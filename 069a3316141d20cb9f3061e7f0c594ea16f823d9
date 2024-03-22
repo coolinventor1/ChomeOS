@@ -16,6 +16,23 @@
       "message": "Hi,Fei:  \n Please help squash this cl to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5029075/53 and https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5174896/38 .Thanks.",
       "revId": "069a3316141d20cb9f3061e7f0c594ea16f823d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d341d03c_fc760024",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-22T04:38:06Z",
+      "side": 1,
+      "message": "I\u0027ll do that tomorrow.",
+      "revId": "069a3316141d20cb9f3061e7f0c594ea16f823d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae48821_f97267c7",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-22T11:26:45Z",
+      "side": 0,
+      "message": "No. You\u0027re deleting unrelated changes.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 36
+      },
+      "revId": "7aaa4f45bdb03c1c29a27f8ec4fc50ee48ebad96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1824731_dc8a3772",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-22T11:26:45Z",
+      "side": 0,
+      "message": "And this one also. Don\u0027t remove it.",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 82
+      },
+      "revId": "7aaa4f45bdb03c1c29a27f8ec4fc50ee48ebad96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

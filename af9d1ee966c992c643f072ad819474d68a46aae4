@@ -16,6 +16,23 @@
       "message": "Verified locally with guybrush-kernelnext (kernel v6.6).",
       "revId": "af9d1ee966c992c643f072ad819474d68a46aae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "609a2b74_6d26c743",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-03-22T17:00:57Z",
+      "side": 1,
+      "message": "What does the test have to do with reality ? Maybe fix or skip the test instead ?",
+      "revId": "af9d1ee966c992c643f072ad819474d68a46aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

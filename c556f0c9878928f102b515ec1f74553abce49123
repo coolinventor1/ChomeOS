@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a21e83b8_e486c242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-03-22T16:34:07Z",
+      "side": 1,
+      "message": "I worry a little bit about this one that it might depend on earlier patches in the series (this is patch #8 and I wonder about whether patches 1-7 matter). Specifically since this patch modifies a different flags variable I could imagine that it would change the alignment of something that it shouldn\u0027t and (possibly) we need things in patches 1-7 to account for that? Maybe I\u0027m being paranoid, but it doesn\u0027t seem super easy to analyze.\n\nAlthough I usually advocate for picking more patches to get clean backports, this change seems far-reaching and hard enough to test that I\u0027d suggest that we try to make the future patches work without picking this one. I don\u0027t think there\u0027s _too_ hard of a dependency.\n\nWhat do you think?",
+      "revId": "c556f0c9878928f102b515ec1f74553abce49123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

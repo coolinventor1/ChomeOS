@@ -51,6 +51,24 @@
       "parentUuid": "609a2b74_6d26c743",
       "revId": "af9d1ee966c992c643f072ad819474d68a46aae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "390b1ca9_d367b788",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-03-22T17:06:53Z",
+      "side": 1,
+      "message": "I think that logic is broken. Nothing is shipping with chromeos-6.6. There is no urgent need for a revert.",
+      "parentUuid": "8b97bdbb_ccaf6230",
+      "revId": "af9d1ee966c992c643f072ad819474d68a46aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

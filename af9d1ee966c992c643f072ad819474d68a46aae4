@@ -69,6 +69,23 @@
       "parentUuid": "8b97bdbb_ccaf6230",
       "revId": "af9d1ee966c992c643f072ad819474d68a46aae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eec06066_7cf3fa38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2024-03-22T17:29:30Z",
+      "side": 1,
+      "message": "Given that 6.6 is not currently shipping, and that the fix is straightforward (replicate https://chromium-review.googlesource.com/c/chromiumos/platform/tast-tests/+/5371876 for run_oci.go) I think we can fix this forward.",
+      "revId": "af9d1ee966c992c643f072ad819474d68a46aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

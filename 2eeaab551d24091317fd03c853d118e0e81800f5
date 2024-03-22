@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a066975d_b7597ead",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 82
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-22T10:49:11Z",
+      "side": 1,
+      "message": "Drop the redundant space",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "2eeaab551d24091317fd03c853d118e0e81800f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf9a0582_37e676db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 82
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-22T10:49:11Z",
+      "side": 1,
+      "message": "(CR-1 to track unresolved comment)",
+      "revId": "2eeaab551d24091317fd03c853d118e0e81800f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -49,6 +49,7 @@
 #define I2C_HID_QUIRK_RESET_ON_RESUME		BIT(5)
 #define I2C_HID_QUIRK_BAD_INPUT_SIZE		BIT(6)
 #define I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET	BIT(7)
+#define I2C_HID_QUIRK_SKIP_DRIVER_RESET		BIT(8)
 
 
 /* flags */
@@ -194,6 +195,8 @@ static const struct i2c_hid_quirks {
 	{ USB_VENDOR_ID_ELAN, HID_ANY_ID,
 		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
 		 I2C_HID_QUIRK_BOGUS_IRQ },
+	{ USB_VENDOR_ID_PIXART, USB_DEVICE_ID_PIXART_TOUCHPAD,
+		I2C_HID_QUIRK_SKIP_DRIVER_RESET},
 	{ 0, 0 }
 };
 
@@ -502,7 +505,8 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
 		/* host or device initiated RESET completed */
 		if (test_and_clear_bit(I2C_HID_RESET_PENDING, &ihid->flags))
 			wake_up(&ihid->wait);
-		if (ihid->hid && ihid->hid->driver && ihid->hid->driver->reset)
+		if (!(ihid->quirks & I2C_HID_QUIRK_SKIP_DRIVER_RESET) &&
+		    ihid->hid && ihid->hid->driver && ihid->hid->driver->reset)
 			ihid->hid->driver->reset(ihid->hid);
 		return;
 	}

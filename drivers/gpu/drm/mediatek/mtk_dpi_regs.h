@@ -159,6 +159,10 @@
 #define DPI_DUMMY		0x50
 #define DPI_DUMMY_MASK			(0xFFFFFFFF << 0)
 
+#define DPI_YUV			0x54
+#define DPI_YUV_EN			BIT(0)
+#define DPI_YUV422_EN		BIT(2)
+
 #define DPI_TGEN_VWIDTH_LEVEN	0x68
 #define DPI_TGEN_VPORCH_LEVEN	0x6C
 #define DPI_TGEN_VWIDTH_RODD	0x70
@@ -230,8 +234,9 @@
 #define EDGE_SEL_EN			BIT(5)
 #define H_FRE_2N			BIT(25)
 
-#define DPI_MATRIX_SET		0xB4
-#define INT_MATRIX_SEL_MASK		GENMASK(4, 0)
+#define DPI_MATRIX_SET		0x54
+#define INT_MATRIX_SEL_MASK		GENMASK(7, 4)
+
 #define MATRIX_SEL_RGB_TO_JPEG		0
 #define MATRIX_SEL_RGB_TO_BT601		2
 

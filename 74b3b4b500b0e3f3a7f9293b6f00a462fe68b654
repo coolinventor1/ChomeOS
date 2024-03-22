@@ -122,6 +122,24 @@
       "parentUuid": "7dee4373_c7ba539c",
       "revId": "74b3b4b500b0e3f3a7f9293b6f00a462fe68b654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f303356c_2da4089f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3329707
+      },
+      "writtenOn": "2024-03-22T23:44:06Z",
+      "side": 1,
+      "message": "`(cherry picked from commit 9fc999beb76abbbf3e65903d83892a94a2090532)` This was required to remove because bot wasn\u0027t finding that on the ChromeOS gerrit and it doesn\u0027t allow anything bug signed-off after change ID, too.",
+      "parentUuid": "f2c3a428_6ed72418",
+      "revId": "74b3b4b500b0e3f3a7f9293b6f00a462fe68b654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf38d86_da5a9774",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 263
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-03-22T05:47:56Z",
+      "side": 1,
+      "message": "remove temp delay, need use optee 5380816. Or user will meet optee print hang.",
+      "revId": "a7c7da8a3ebfee32c8cd4e4dd884bc4f9224da12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

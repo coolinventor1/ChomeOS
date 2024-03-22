@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82535551_8b26d234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-03-22T17:00:37Z",
+      "side": 1,
+      "message": "Verified locally with guybrush-kernelnext (kernel v6.6).",
+      "revId": "af9d1ee966c992c643f072ad819474d68a46aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

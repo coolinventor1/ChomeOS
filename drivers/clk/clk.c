@@ -37,6 +37,8 @@ static HLIST_HEAD(clk_root_list);
 static HLIST_HEAD(clk_orphan_list);
 static LIST_HEAD(clk_notifier_list);
 
+static HLIST_HEAD(clk_rpm_list);
+
 static const struct hlist_head *all_lists[] = {
 	&clk_root_list,
 	&clk_orphan_list,
@@ -59,6 +61,7 @@ struct clk_core {
 	struct clk_hw		*hw;
 	struct module		*owner;
 	struct device		*dev;
+	struct hlist_node	rpm_node;
 	struct device_node	*of_node;
 	struct clk_core		*parent;
 	struct clk_parent_map	*parents;
@@ -120,6 +123,16 @@ static void clk_pm_runtime_put(struct clk_core *core)
 		return;
 
 	pm_runtime_put_sync(core->dev);
+}
+
+static void clk_core_rpm_remember(struct clk_core *core)
+{
+	hlist_add_head(&core->rpm_node, &clk_rpm_list);
+}
+
+static void clk_core_rpm_forget(struct clk_core *core)
+{
+	hlist_del(&core->rpm_node);
 }
 
 /***           locking             ***/
@@ -189,6 +202,61 @@ static void clk_enable_unlock(unsigned long flags)
 	}
 	enable_owner = NULL;
 	spin_unlock_irqrestore(&enable_lock, flags);
+}
+
+static void __clk_release(struct kref *ref);
+
+static int clk_core_rpm_unused_get(struct hlist_head *head)
+{
+	int ret;
+	struct clk_core *core, *failed;
+
+	clk_prepare_lock();
+	hlist_move_list(&clk_rpm_list, head);
+	/* Prevent a clk from getting unregistered during disable unused */
+	hlist_for_each_entry(core, head, rpm_node)
+		kref_get(&core->ref);
+	clk_prepare_unlock();
+
+	hlist_for_each_entry(core, head, rpm_node) {
+		ret = clk_pm_runtime_get(core);
+		if (ret) {
+			failed = core;
+			pr_err("clk: Failed to runtime PM get '%s' for clk '%s'\n",
+			       failed->name, dev_name(failed->dev));
+			goto out;
+		}
+	}
+
+	return 0;
+
+out:
+	hlist_for_each_entry(core, head, rpm_node) {
+		if (core == failed)
+			break;
+
+		clk_pm_runtime_put(core);
+	}
+
+	clk_prepare_lock();
+	hlist_for_each_entry(core, head, rpm_node)
+		kref_put(&core->ref, __clk_release);
+	clk_prepare_unlock();
+
+	return ret;
+}
+
+static void clk_core_rpm_unused_put(struct hlist_head *head)
+{
+	struct clk_core *core;
+
+	hlist_for_each_entry(core, head, rpm_node)
+		clk_pm_runtime_put(core);
+
+	clk_prepare_lock();
+	hlist_for_each_entry(core, head, rpm_node)
+		kref_put(&core->ref, __clk_release);
+	clk_prepare_unlock();
 }
 
 static bool clk_core_rate_is_protected(struct clk_core *core)
@@ -1431,6 +1499,8 @@ __setup("clk_ignore_unused", clk_ignore_unused_setup);
 static int __init clk_disable_unused(void)
 {
 	struct clk_core *core;
+	HLIST_HEAD(rpm_list);
+	int ret;
 
 	if (clk_ignore_unused) {
 		pr_warn("clk: Not disabling unused clocks\n");
@@ -1438,6 +1508,10 @@ static int __init clk_disable_unused(void)
 	}
 
 	pr_info("clk: Disabling unused clocks\n");
+
+	ret = clk_core_rpm_unused_get(&rpm_list);
+	if (ret)
+		return ret;
 
 	clk_prepare_lock();
 
@@ -1454,6 +1528,8 @@ static int __init clk_disable_unused(void)
 		clk_unprepare_unused_subtree(core);
 
 	clk_prepare_unlock();
+
+	clk_core_rpm_unused_put(&rpm_list);
 
 	return 0;
 }
@@ -4190,9 +4266,11 @@ __clk_register(struct device *dev, struct device_node *np, struct clk_hw *hw)
 	}
 	core->ops = init->ops;
 
-	if (dev && pm_runtime_enabled(dev))
-		core->rpm_enabled = true;
 	core->dev = dev;
+	if (dev && pm_runtime_enabled(dev)) {
+		core->rpm_enabled = true;
+		clk_core_rpm_remember(core);
+	}
 	core->of_node = np;
 	if (dev && dev->driver)
 		core->owner = dev->driver->owner;
@@ -4234,6 +4312,7 @@ __clk_register(struct device *dev, struct device_node *np, struct clk_hw *hw)
 fail_create_clk:
 	clk_core_free_parent_map(core);
 fail_parents:
+	clk_core_rpm_forget(core);
 fail_ops:
 	kfree_const(core->name);
 fail_name:
@@ -4324,6 +4403,7 @@ static void __clk_release(struct kref *ref)
 
 	lockdep_assert_held(&prepare_lock);
 
+	clk_core_rpm_forget(core);
 	clk_core_free_parent_map(core);
 	kfree_const(core->name);
 	kfree(core);
@@ -4443,7 +4523,6 @@ void clk_unregister(struct clk *clk)
 	}
 
 	clk_core_evict_parent_cache(clk->core);
-
 	hlist_del_init(&clk->core->child_node);
 
 	if (clk->core->prepare_count)

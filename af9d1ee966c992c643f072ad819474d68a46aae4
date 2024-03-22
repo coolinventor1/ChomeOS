@@ -33,6 +33,24 @@
       "message": "What does the test have to do with reality ? Maybe fix or skip the test instead ?",
       "revId": "af9d1ee966c992c643f072ad819474d68a46aae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b97bdbb_ccaf6230",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-03-22T17:05:05Z",
+      "side": 1,
+      "message": "\u003e Maybe fix or skip the test instead ?\n\nThat\u0027s an option, but we should revert breaking CLs first rather than fix forward so we don\u0027t have broken tests for an indeterminate amount of time. Once the test is skipped/fixed, we can reland.",
+      "parentUuid": "609a2b74_6d26c743",
+      "revId": "af9d1ee966c992c643f072ad819474d68a46aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

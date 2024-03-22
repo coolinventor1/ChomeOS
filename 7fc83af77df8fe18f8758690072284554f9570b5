@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b4c781f_4c212f9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-22T11:01:00Z",
+      "side": 1,
+      "message": "Please either refetch the FROMLIST patch, or re-upstream your revised patch.",
+      "revId": "7fc83af77df8fe18f8758690072284554f9570b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05dcf53_1bdf431e",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-22T11:01:00Z",
+      "side": 1,
+      "message": "Why this? This is not in the patch in the mailing list and I don\u0027t see it\u0027s used anywhere.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 53
+      },
+      "revId": "7fc83af77df8fe18f8758690072284554f9570b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee93dcb_3fbf8ae2",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-22T11:01:00Z",
+      "side": 1,
+      "message": "This differs from what you sent to the mailing list.",
+      "range": {
+        "startLine": 502,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 29
+      },
+      "revId": "7fc83af77df8fe18f8758690072284554f9570b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

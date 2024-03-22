@@ -22,6 +22,30 @@
       },
       "revId": "d08828e10fde5749795c81a0d5b715617a7faaee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50577d66_8c945454",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-22T03:37:27Z",
+      "side": 1,
+      "message": "Thanks for review. This entire comment is removed in patch `media: ipu6: introduce psys descriptors`, given that I think I\u0027d prefer not be rebase. Any objections?",
+      "parentUuid": "24807eb9_10c2965c",
+      "range": {
+        "startLine": 491,
+        "startChar": 13,
+        "endLine": 491,
+        "endChar": 23
+      },
+      "revId": "d08828e10fde5749795c81a0d5b715617a7faaee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

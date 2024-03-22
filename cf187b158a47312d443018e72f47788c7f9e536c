@@ -16,6 +16,23 @@
       "message": "Note, see https://chromium.googlesource.com/website/+/HEAD/site/chromium-os/developer-library/guides/kernel/kernel-development/index.md#commit-messages-summary-lines-chromium_upstream_fromlist_backport\n\nThis should at a minimum have `CHROMIUM:` prefix on subject line, and s-o-b.  And I think an `UPSTREAM-TASK\u003db/xyz` to point to buganizer issue filed to track replacing this CL with an upstream solution.\n\nBut it would be better to post the revert on list first, and then cherry-pick the revert FROMLIST",
       "revId": "cf187b158a47312d443018e72f47788c7f9e536c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48372d0_af34f787",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2024-03-22T21:49:29Z",
+      "side": 1,
+      "message": "Could you try https://patchwork.freedesktop.org/series/131521/ instead",
+      "revId": "cf187b158a47312d443018e72f47788c7f9e536c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

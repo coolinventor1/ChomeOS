@@ -86,6 +86,24 @@
       "message": "Given that 6.6 is not currently shipping, and that the fix is straightforward (replicate https://chromium-review.googlesource.com/c/chromiumos/platform/tast-tests/+/5371876 for run_oci.go) I think we can fix this forward.",
       "revId": "af9d1ee966c992c643f072ad819474d68a46aae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "082791a8_f8472d5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-03-22T18:05:21Z",
+      "side": 1,
+      "message": "\u003e Nothing is shipping with chromeos-6.6.\n\nThere are at least 7 uprevs to kernel v6.6 in progress, and are considered shipping.\n\nhttps://chromium.googlesource.com/website/+/HEAD/site/chromium-os/developer-library/guides/testing/breakages-and-flakes/index.md#reverting-bad-cls\n\n\u003e ChromiumOS is a revert-first project.\n\n----\n\nI\u0027ll drop this to CQ+1, since it looks like b/330591090 is getting some progress. I\u0027ll bump back up to CQ+2 if we don\u0027t have anything by EoD Monday (3/25).",
+      "parentUuid": "390b1ca9_d367b788",
+      "revId": "af9d1ee966c992c643f072ad819474d68a46aae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

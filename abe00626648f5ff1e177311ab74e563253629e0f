@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa460ba2_cc59246b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-03-22T04:51:58Z",
+      "side": 1,
+      "message": "Just saying but https://lore.kernel.org/all/20230915124852.1696857-4-yung-chuan.liao@linux.intel.com/ is not included in this chain. Since there are no functional change I think that is fine.",
+      "revId": "abe00626648f5ff1e177311ab74e563253629e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

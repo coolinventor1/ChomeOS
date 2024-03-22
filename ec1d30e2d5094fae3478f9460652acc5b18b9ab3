@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce7969de_7ea90a60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 123
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-22T10:52:15Z",
+      "side": 1,
+      "message": "Drop this line, this can only be used to reference a commit in Linus\u0027 tree.",
+      "revId": "ec1d30e2d5094fae3478f9460652acc5b18b9ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

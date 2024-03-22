@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "931bb282_c3d40168",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 53
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-22T08:31:47Z",
+      "side": 1,
+      "message": "Please include `asm/io.h` for `ioread32()`/`iowrite32()` function prototypes.",
+      "revId": "ceb7a220ac9099af59f087fcd1b82cda34ebd7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8c8a37_d3332331",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 53
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-22T08:31:47Z",
+      "side": 1,
+      "message": "This needs to be rewritten to not directly do modulo, which compiles to a helper function call and will fail to link on ARMv7.\n\n```suggestion\n#include \u003casm/div64.h\u003e\n\n\tunsigned long tmp \u003d (2ULL \u003c\u003c 34) + (unsigned long long)ioread32(APU_LOG_BUF_W_PTR) \u003c\u003c 2 - st_addr;\n\tw_ptr \u003d do_div(tmp, t_size) + st_addr;\n```\n\nBTW, why is `(2ULL \u003c\u003c 34)` added?",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 10
+      },
+      "revId": "ceb7a220ac9099af59f087fcd1b82cda34ebd7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c313ca_3d4be6a8",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 53
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-22T08:31:47Z",
+      "side": 1,
+      "message": "Same here:\n\n```suggestion\n\t\tunsigned int tmp \u003d r_ofs + HWLOG_LINE_MAX_LENS;\n\t\tr_ofs \u003d do_div(tmp, t_size);\n```",
+      "revId": "ceb7a220ac9099af59f087fcd1b82cda34ebd7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

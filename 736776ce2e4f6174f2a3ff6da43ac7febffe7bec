@@ -2106,6 +2106,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a96092bd_a3a3d473",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4699,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-03-23T09:13:45Z",
+      "side": 1,
+      "message": "I guess the problem is that the current uP can only access contiguous buffers, we have to prepare a reserved buffer and cannot use interfaces such as dma_alloc_attrs.\n\nIndeed, CMA has some unpredictability behavior, but this \"unpredictability\"\nmay be its advantage. kernel could reuse this CMA when the system free buffer is lower.\n\nIf CMA is not allowed, Could we reserve a buffer and use gen_pool to manage it?\n\nAlso, I\u0027m not sure the special dmabuf heap is necessary, Could v4l2 manage this reserve buffer directly?",
+      "parentUuid": "7801df8c_71a2f540",
+      "range": {
+        "startLine": 4689,
+        "startChar": 0,
+        "endLine": 4699,
+        "endChar": 2
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "619d1d83_8a6ec732",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
         "patchSetId": 1

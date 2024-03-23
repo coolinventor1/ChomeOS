@@ -308,6 +308,11 @@ static const struct mtk_ddp_comp_funcs ddp_dpi = {
 	.encoder_index = mtk_dpi_encoder_index,
 };
 
+static const struct mtk_ddp_comp_funcs ddp_dvo = {
+	.start = mtk_dvo_start,
+	.stop = mtk_dvo_stop,
+};
+
 static const struct mtk_ddp_comp_funcs ddp_dsc = {
 	.clk_enable = mtk_ddp_clk_enable,
 	.clk_disable = mtk_ddp_clk_disable,
@@ -421,6 +426,27 @@ static const struct mtk_ddp_comp_funcs ddp_ovl_adaptor = {
 	.mode_valid = mtk_ovl_adaptor_mode_valid,
 };
 
+static const struct mtk_ddp_comp_funcs ddp_ovlsys_adaptor = {
+	.clk_enable = mtk_ovlsys_adaptor_clk_enable,
+	.clk_disable = mtk_ovlsys_adaptor_clk_disable,
+	.config = mtk_ovlsys_adaptor_config,
+	.start = mtk_ovlsys_adaptor_start,
+	.stop = mtk_ovlsys_adaptor_stop,
+	.layer_nr = mtk_ovlsys_adaptor_layer_nr,
+	.layer_config = mtk_ovlsys_adaptor_layer_config,
+	.register_vblank_cb = mtk_ovlsys_adaptor_register_vblank_cb,
+	.unregister_vblank_cb = mtk_ovlsys_adaptor_unregister_vblank_cb,
+	.enable_vblank = mtk_ovlsys_adaptor_enable_vblank,
+	.disable_vblank = mtk_ovlsys_adaptor_disable_vblank,
+	.dma_dev_get = mtk_ovlsys_adaptor_dma_dev_get,
+	.connect = mtk_ovlsys_adaptor_connect,
+	.disconnect = mtk_ovlsys_adaptor_disconnect,
+	.add = mtk_ovlsys_adaptor_add_comp,
+	.remove = mtk_ovlsys_adaptor_remove_comp,
+	.get_formats = mtk_ovlsys_adaptor_get_formats,
+	.get_num_formats = mtk_ovlsys_adaptor_get_num_formats,
+};
+
 static const char * const mtk_ddp_comp_stem[MTK_DDP_COMP_TYPE_MAX] = {
 	[MTK_DISP_AAL] = "aal",
 	[MTK_DISP_BLS] = "bls",
@@ -435,14 +461,20 @@ static const char * const mtk_ddp_comp_stem[MTK_DDP_COMP_TYPE_MAX] = {
 	[MTK_DISP_OVL] = "ovl",
 	[MTK_DISP_OVL_2L] = "ovl-2l",
 	[MTK_DISP_OVL_ADAPTOR] = "ovl_adaptor",
+	[MTK_DISP_OVLSYS_ADAPTOR] = "ovlsys_adaptor",
 	[MTK_DISP_POSTMASK] = "postmask",
 	[MTK_DISP_PWM] = "pwm",
 	[MTK_DISP_RDMA] = "rdma",
 	[MTK_DISP_UFOE] = "ufoe",
+	[MTK_DISP_VIRTUAL] = "virtual",
 	[MTK_DISP_WDMA] = "wdma",
 	[MTK_DP_INTF] = "dp-intf",
 	[MTK_DPI] = "dpi",
 	[MTK_DSI] = "dsi",
+	[MTK_DVO] = "dvo",
+	[MTK_OVL_EXDMA] = "exdma",
+	[MTK_OVL_BLENDER] = "blender",
+	[MTK_OVL_OUTPROC] = "outproc",
 };
 
 struct mtk_ddp_comp_match {
@@ -495,6 +527,22 @@ static const struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_DRM_ID_MAX]
 	[DDP_COMPONENT_UFOE]		= { MTK_DISP_UFOE,		0, &ddp_ufoe },
 	[DDP_COMPONENT_WDMA0]		= { MTK_DISP_WDMA,		0, NULL },
 	[DDP_COMPONENT_WDMA1]		= { MTK_DISP_WDMA,		1, NULL },
+//Nancy test+
+	//ovl
+	[DDP_COMPONENT_OVL0_DLO_ASYNC5]	= { MTK_DISP_VIRTUAL,		-1, NULL },
+	[DDP_COMPONENT_OVL0_DLO_ASYNC6] = { MTK_DISP_VIRTUAL,		-1, NULL },
+	//disp0
+	[DDP_COMPONENT_DLI_ASYNC0]	= { MTK_DISP_VIRTUAL,		-1, NULL },
+	[DDP_COMPONENT_DLI_ASYNC1]	= { MTK_DISP_VIRTUAL,		-1, NULL },
+	[DDP_COMPONENT_DLO_ASYNC1]	= { MTK_DISP_VIRTUAL,		-1, NULL },
+	[DDP_COMPONENT_DLO_ASYNC2]	= { MTK_DISP_VIRTUAL,		-1, NULL },
+	//disp1
+	[DDP_COMPONENT_DLI_ASYNC21]	= { MTK_DISP_VIRTUAL,		-1, NULL },
+	[DDP_COMPONENT_DLI_ASYNC22]	= { MTK_DISP_VIRTUAL,		-1, NULL },
+	[DDP_COMPONENT_DVO0]		= { MTK_DVO,			0, &ddp_dvo },
+	[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0] = { MTK_DISP_OVLSYS_ADAPTOR, 0, &ddp_ovlsys_adaptor},
+	[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1] = { MTK_DISP_OVLSYS_ADAPTOR, 1, &ddp_ovlsys_adaptor},
+//Nancy test-
 };
 
 static bool mtk_ddp_comp_find(struct device *dev,
@@ -565,6 +613,11 @@ int mtk_ddp_comp_get_id(struct device_node *node,
 	}
 
 	return -EINVAL;
+}
+
+enum mtk_ddp_comp_type mtk_ddp_comp_get_type(unsigned int comp_id)
+{
+	return mtk_ddp_matches[comp_id].type;
 }
 
 int mtk_find_possible_crtcs(struct drm_device *drm, struct device *dev)
@@ -660,7 +713,8 @@ int mtk_ddp_comp_init(struct device_node *node, struct mtk_ddp_comp *comp,
 	    type == MTK_DISP_RDMA ||
 	    type == MTK_DPI ||
 	    type == MTK_DP_INTF ||
-	    type == MTK_DSI)
+	    type == MTK_DSI ||
+	    type == MTK_DVO)
 		return 0;
 
 	priv = devm_kzalloc(comp->dev, sizeof(*priv), GFP_KERNEL);

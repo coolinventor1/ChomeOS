@@ -140,6 +140,24 @@
       "parentUuid": "f2c3a428_6ed72418",
       "revId": "74b3b4b500b0e3f3a7f9293b6f00a462fe68b654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ede52d7_6e10c407",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505674
+      },
+      "writtenOn": "2024-03-23T00:54:50Z",
+      "side": 1,
+      "message": "Ah, looks like the issue is with aosp/2961444. IMHO, that change shouldn\u0027t have used FROMLIST because it\u0027s not actually using the commit that was sent to a list. It point to the lore link that has my signed off by, but this aosp change doesn\u0027t.\n\nThanks Ramji. I think what you did here is correct because you are just following the aosp patch.",
+      "parentUuid": "f303356c_2da4089f",
+      "revId": "74b3b4b500b0e3f3a7f9293b6f00a462fe68b654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

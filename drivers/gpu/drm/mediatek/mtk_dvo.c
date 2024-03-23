@@ -28,8 +28,8 @@
 
 #include "mtk_dvo_regs.h"
 #include "mtk_drm_drv.h"
-#include "mtk_drm_crtc.h"
-#include "mtk_drm_ddp_comp.h"
+#include "mtk_crtc.h"
+#include "mtk_ddp_comp.h"
 
 enum mtk_dvo_out_bit_num {
 	MTK_DVO_OUT_BIT_NUM_8BITS,
@@ -972,7 +972,7 @@ static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)
 		dev_err(dev, "Failed to initialize decoder: %d\n", ret);
 		return ret;
 	}
-	dvo->encoder.possible_crtcs = mtk_drm_find_possible_crtc_by_comp(drm_dev, dvo->dev);
+	dvo->encoder.possible_crtcs = mtk_find_possible_crtcs(drm_dev, dvo->dev);
 
 	ret = drm_bridge_attach(&dvo->encoder, &dvo->bridge, NULL,
 				DRM_BRIDGE_ATTACH_NO_CONNECTOR);

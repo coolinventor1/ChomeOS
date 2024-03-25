@@ -52,6 +52,24 @@
       "parentUuid": "afbfecf8_b40f211f",
       "revId": "6ac71d32ce0f4c6b8bad98a644e35a799d8cfeb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db299e39_64ef1f29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-25T09:36:43Z",
+      "side": 1,
+      "message": "As for regulator/power supply part, I\u0027m not intend to add them back. Usually its controlled by device vendor, because disable/enable regulator may also disable other common source device. I think it\u0027s device vendor\u0027s duty to control these power properly. Control this usually lead to more problems. Or I add the property and code back, not describe as not required/must?\n\nUser defined fw-name code is ready, should I upload here for pre-review?",
+      "parentUuid": "094c20c0_b2719abb",
+      "revId": "6ac71d32ce0f4c6b8bad98a644e35a799d8cfeb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

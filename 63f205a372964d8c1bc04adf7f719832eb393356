@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebf6e49_ef5658a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1224519
+      },
+      "writtenOn": "2024-03-25T08:04:06Z",
+      "side": 1,
+      "message": "The patch has been merged on commit 45514a0e77ac2c036b401f1dc8300d87efd1a756",
+      "revId": "63f205a372964d8c1bc04adf7f719832eb393356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

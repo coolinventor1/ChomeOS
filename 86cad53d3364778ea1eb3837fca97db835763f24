@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45fbebf9_1d2d9c1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-03-25T16:40:36Z",
+      "side": 1,
+      "message": "Formatting. Please reduce to \u003c72 chars.",
+      "revId": "86cad53d3364778ea1eb3837fca97db835763f24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c628177_0abeee91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-03-25T16:40:36Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "86cad53d3364778ea1eb3837fca97db835763f24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

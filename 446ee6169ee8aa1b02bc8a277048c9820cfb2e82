@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3885de_0127b0d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-03-25T02:52:48Z",
+      "side": 1,
+      "message": "This is not a platform we use. There\u0027s no need to pick it directly. Instead just let it come in through -stable.",
+      "revId": "446ee6169ee8aa1b02bc8a277048c9820cfb2e82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

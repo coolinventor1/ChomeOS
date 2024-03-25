@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa86177f_b3de1228",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509302
+      },
+      "writtenOn": "2024-03-25T22:22:34Z",
+      "side": 1,
+      "message": "Please drop `b/297494372` from the 3 changes given that one is not related so far.",
+      "revId": "4ae803b8e381d6d2a7f8b88b489fadcdae9cbae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

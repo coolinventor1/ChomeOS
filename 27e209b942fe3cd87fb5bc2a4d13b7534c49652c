@@ -52,6 +52,24 @@
       "parentUuid": "4151d580_31f94903",
       "revId": "27e209b942fe3cd87fb5bc2a4d13b7534c49652c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa53d76_27bc7755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-03-25T20:58:51Z",
+      "side": 1,
+      "message": "I\u0027ve opened b/331258110 to chase the bad patch.",
+      "parentUuid": "0948b2f0_a54a88cc",
+      "revId": "27e209b942fe3cd87fb5bc2a4d13b7534c49652c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

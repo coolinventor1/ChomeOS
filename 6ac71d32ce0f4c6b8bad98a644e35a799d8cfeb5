@@ -34,6 +34,24 @@
       "parentUuid": "a32bf402_8ef1ea65",
       "revId": "6ac71d32ce0f4c6b8bad98a644e35a799d8cfeb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "094c20c0_b2719abb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T08:45:52Z",
+      "side": 1,
+      "message": "As for another discussion on the thread... looks like there used to be properties for power supplies but now they are dropped.\n\nI guess down the line a 3.3V power supply (or maybe others/more) needs to be provided to the Himax IC, and if that\u0027s the case you\u0027ll need to describe them in the binding also.\n\nPlease follow maintainers\u0027 discussion and reevaluate this part.",
+      "parentUuid": "afbfecf8_b40f211f",
+      "revId": "6ac71d32ce0f4c6b8bad98a644e35a799d8cfeb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

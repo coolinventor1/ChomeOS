@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb664f64_aa41b2b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 265
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T13:53:24Z",
+      "side": 1,
+      "message": "Panel clock tuning: split-squash CL:5382091 into CL:5029075 and CL:5174896",
+      "revId": "6d70d6d85bece3ca42aed613821c52c6e46c67b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

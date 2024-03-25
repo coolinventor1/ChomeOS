@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "697d6d85_02d38c17",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 53
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-25T05:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "931bb282_c3d40168",
+      "revId": "ceb7a220ac9099af59f087fcd1b82cda34ebd7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e8c8a37_d3332331",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b964bff_dcbd00ee",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 53
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-25T05:59:20Z",
+      "side": 1,
+      "message": "Done.\nI think the reason might be related to the calculation with the high bits of `get_st_addr`, but the detail reason need to ask the core team members.",
+      "parentUuid": "7e8c8a37_d3332331",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 10
+      },
+      "revId": "ceb7a220ac9099af59f087fcd1b82cda34ebd7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52c313ca_3d4be6a8",
@@ -54,6 +96,24 @@
       "writtenOn": "2024-03-22T08:31:47Z",
       "side": 1,
       "message": "Same here:\n\n```suggestion\n\t\tunsigned int tmp \u003d r_ofs + HWLOG_LINE_MAX_LENS;\n\t\tr_ofs \u003d do_div(tmp, t_size);\n```",
+      "revId": "ceb7a220ac9099af59f087fcd1b82cda34ebd7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f98e8b_8ed5602d",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 53
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-25T05:59:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52c313ca_3d4be6a8",
       "revId": "ceb7a220ac9099af59f087fcd1b82cda34ebd7eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

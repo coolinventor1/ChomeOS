@@ -70,6 +70,24 @@
       "parentUuid": "094c20c0_b2719abb",
       "revId": "6ac71d32ce0f4c6b8bad98a644e35a799d8cfeb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95535b62_ea5e04c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T10:01:54Z",
+      "side": 1,
+      "message": "This is just my 2 cents, but I think one of the purposes of device tree is to describe the hardware of the system, and it\u0027s not a must that a driver need to control/implement everything described in its corresponding node. I think it\u0027d fine to add it back as an optional property, and leave the implementation empty until there\u0027s a need to control that from a within a driver (which may not happen but it\u0027s fine).\n\nAnyway, I\u0027d suggest Allen to explain your thoughts also to the maintainers and ask if they want to see power supply is defined as an optional property in this case, and follow their feedback.\n\n\u003e User defined fw-name code is ready, should I upload here for pre-review?\n\nYes please. And also reply to the maintainers that this will be addressed in the next revision.",
+      "parentUuid": "db299e39_64ef1f29",
+      "revId": "6ac71d32ce0f4c6b8bad98a644e35a799d8cfeb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

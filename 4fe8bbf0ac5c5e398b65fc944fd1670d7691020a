@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2cb73bb5_ba32fd00",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1564183
+      },
+      "writtenOn": "2024-03-26T09:54:02Z",
+      "side": 1,
+      "message": "secure one plane  c not used",
+      "parentUuid": "85783df5_5048855f",
+      "range": {
+        "startLine": 1698,
+        "startChar": 12,
+        "endLine": 1698,
+        "endChar": 21
+      },
+      "revId": "4fe8bbf0ac5c5e398b65fc944fd1670d7691020a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f00fb4e_0d936748",
         "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c",
         "patchSetId": 6

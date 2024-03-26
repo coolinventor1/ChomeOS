@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b64dd91_e27bd997",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-03-26T04:54:27Z",
+      "side": 1,
+      "message": "Does it make sense if we reorder the series to remove the Kconfig first, and then apply this revert?",
+      "revId": "897e61acbb55771a4dadd5b2a475686ad5314a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

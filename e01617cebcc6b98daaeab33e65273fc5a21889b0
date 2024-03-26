@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9928c1ce_3461ed6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 271
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-26T14:33:29Z",
+      "side": 1,
+      "message": "Restore virtual_temp.c in CL:4344303",
+      "revId": "e01617cebcc6b98daaeab33e65273fc5a21889b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

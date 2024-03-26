@@ -2154,6 +2154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02642d1d_eefbb65c",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4699,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-03-26T05:14:34Z",
+      "side": 1,
+      "message": "Thanks Yong. The problem with CMA is that it\u0027s not really a good fit for the problem that we\u0027re trying to solve here:\n - we want the memory to be exclusive for SCP specifically, so we don\u0027t risk some kernel memory being corrupted by SCP firmware bugs,\n - we don\u0027t necessarily need the memory to be contiguous actually - it\u0027s just the current assumption of the SCP firmware, but I don\u0027t see why it couldn\u0027t be improved to accept scatterlists.\n \nI\u0027m currently working with other ChromeOS teams to see if we can use CMA as an interim solution, but I think in the long term we may want to replace it with something that is a better fit, probably involving some SCP firmware improvements.\n\n\u003e Why do we need both scp_dual_mem_reserved and scp_isp_cma_reserved?\n\nYunke\u0027s question still remains valid, though. Why do we need two different heaps?",
+      "parentUuid": "a96092bd_a3a3d473",
+      "range": {
+        "startLine": 4689,
+        "startChar": 0,
+        "endLine": 4699,
+        "endChar": 2
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "619d1d83_8a6ec732",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
         "patchSetId": 1

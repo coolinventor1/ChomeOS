@@ -40,7 +40,7 @@
 #define SDW_INTEL_MASTER_DISABLE_PM_RUNTIME_IDLE	BIT(2)
 #define SDW_INTEL_MASTER_DISABLE_MULTI_LINK		BIT(3)
 
-static int md_flags;
+static int md_flags=0x01010101;
 module_param_named(sdw_md_flags, md_flags, int, 0444);
 MODULE_PARM_DESC(sdw_md_flags, "SoundWire Intel Master device flags (0x0 all off)");
 

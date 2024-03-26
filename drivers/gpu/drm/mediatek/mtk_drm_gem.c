@@ -303,7 +303,7 @@ struct drm_gem_object *mtk_gem_prime_import_sg_table(struct drm_device *dev,
 	if (IS_ERR(mtk_gem))
 		return ERR_CAST(mtk_gem);
 
-	mtk_gem->secure = !sg_page(sg->sgl);
+	mtk_gem->secure = sg_dma_is_restricted(sg->sgl);
 	mtk_gem->dma_addr = sg_dma_address(sg->sgl);
 	mtk_gem->size = attach->dmabuf->size;
 	mtk_gem->sg = sg;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e4af53_31679c24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 270
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2024-03-26T13:37:15Z",
+      "side": 1,
+      "message": "Modify CL:5368771\nAdd CL:5379572 and wait squash into CL:5368771",
+      "revId": "00187752fd4f96c89fa36467c2e7b7862bd17dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

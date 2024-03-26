@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b7f89cf_4b93df76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 269
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-03-26T11:32:07Z",
+      "side": 1,
+      "message": "Add CL:5394655, CL:4339005, CL:4339007, CL:4339008, CL:4339010, CL:4339011, CL:4344303 to enable virtual thermal. Add CL:5395289.",
+      "revId": "f9840f24921aa328241226e47772c1352622834d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

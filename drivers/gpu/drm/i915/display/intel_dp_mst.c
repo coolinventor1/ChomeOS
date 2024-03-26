@@ -1384,7 +1384,7 @@ intel_dp_mst_mode_valid_ctx(struct drm_connector *connector,
 		return 0;
 	}
 
-	if (mode_rate > max_rate && !dsc) {
+	if (mode_rate > max_rate && (DISPLAY_VER(dev_priv) > 13 || !dsc)) {
 		*status = MODE_CLOCK_HIGH;
 		return 0;
 	}

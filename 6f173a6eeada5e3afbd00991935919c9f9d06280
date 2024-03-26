@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6bdf437_421e87c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330491
+      },
+      "writtenOn": "2024-03-26T04:05:31Z",
+      "side": 1,
+      "message": "do we still need this CL? Seems upstream have no this.\nand we found it cause some Touchpad device reset via cmd `22 00 36 03 23 00 04 00 06 03` (three 22 00 37/35/36 cmd)",
+      "revId": "6f173a6eeada5e3afbd00991935919c9f9d06280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

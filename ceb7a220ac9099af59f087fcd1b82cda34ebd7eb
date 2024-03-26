@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2347b277_607009a2",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 53
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-26T01:50:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e4d1767_30f5262e",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 10
+      },
+      "revId": "ceb7a220ac9099af59f087fcd1b82cda34ebd7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52c313ca_3d4be6a8",
@@ -156,6 +180,24 @@
       "side": 1,
       "message": "`do_div()` needs `uint64_t` for the first parameter.\n\nBut, turns out this didn\u0027t need to be changed. Sorry. Could you revert it to the original code?",
       "parentUuid": "64f98e8b_8ed5602d",
+      "revId": "ceb7a220ac9099af59f087fcd1b82cda34ebd7eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b070dba_1fb4ad55",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 53
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-03-26T01:50:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dd5edf8_4c5fe5cc",
       "revId": "ceb7a220ac9099af59f087fcd1b82cda34ebd7eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

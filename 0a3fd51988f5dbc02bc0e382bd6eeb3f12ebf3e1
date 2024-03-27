@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c170657e_f1a88219",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-27T09:07:30Z",
+      "side": 1,
+      "message": "nit: I would have moved the spin_unlock after the `error:`",
+      "range": {
+        "startLine": 277,
+        "startChar": 5,
+        "endLine": 277,
+        "endChar": 44
+      },
+      "revId": "0a3fd51988f5dbc02bc0e382bd6eeb3f12ebf3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14bed41a_79d9ba16",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-27T09:07:30Z",
+      "side": 1,
+      "message": "Not related to this patch, but what happens when we run out of l2_idx: `(l2_idx \u003e\u003d ISP_L2PT_PTES)`. Can that happen?",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 3
+      },
+      "revId": "0a3fd51988f5dbc02bc0e382bd6eeb3f12ebf3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e88a1c_2d5601fb",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-27T09:07:30Z",
+      "side": 1,
+      "message": "do we need this if(). I think there should always be at laeast one entry",
+      "range": {
+        "startLine": 323,
+        "startChar": 2,
+        "endLine": 323,
+        "endChar": 17
+      },
+      "revId": "0a3fd51988f5dbc02bc0e382bd6eeb3f12ebf3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6383498_30648bd7",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-27T09:07:30Z",
+      "side": 1,
+      "message": "Why do you need size here?",
+      "range": {
+        "startLine": 334,
+        "startChar": 5,
+        "endLine": 334,
+        "endChar": 10
+      },
+      "revId": "0a3fd51988f5dbc02bc0e382bd6eeb3f12ebf3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89bed5c_a343d0e9",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-27T10:28:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "91b00263_6c43a9ff",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 3
+      },
+      "revId": "0a3fd51988f5dbc02bc0e382bd6eeb3f12ebf3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7e88a1c_2d5601fb",
@@ -226,6 +250,30 @@
       "writtenOn": "2024-03-27T10:27:27Z",
       "side": 1,
       "message": "We can likely remove the size check here since it is always triggered by an early exit.",
+      "parentUuid": "ad5054a6_de03d677",
+      "range": {
+        "startLine": 334,
+        "startChar": 5,
+        "endLine": 334,
+        "endChar": 10
+      },
+      "revId": "0a3fd51988f5dbc02bc0e382bd6eeb3f12ebf3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bdd9568_eed7f313",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-03-27T10:28:18Z",
+      "side": 1,
+      "message": "But if you are returning an error, shouldn\u0027t you always unroll all the mappings?",
       "parentUuid": "ad5054a6_de03d677",
       "range": {
         "startLine": 334,

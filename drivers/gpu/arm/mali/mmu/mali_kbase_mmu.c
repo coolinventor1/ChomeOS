@@ -63,6 +63,65 @@ static int mmu_insert_pages_no_flush(struct kbase_device *kbdev, struct kbase_mm
 				     unsigned long flags, int const group_id, u64 *dirty_pgds,
 				     struct kbase_va_region *reg, bool ignore_page_migration);
 
+static void dump_region_info(struct kbase_device *kbdev, struct kbase_va_region *reg)
+{
+	if (!reg)
+		return;
+
+#if MALI_JIT_PRESSURE_LIMIT_BASE
+	dev_err(kbdev->dev, "Region info: GPU VA %llx, nr_pages %zu, used_pages %zu, commit_pages %zu, initial_commit %zu, flags %lx, type %d",
+		reg->start_pfn << PAGE_SHIFT,
+		reg->nr_pages, reg->used_pages, reg->gpu_alloc->nents, reg->initial_commit,
+		reg->flags, reg->gpu_alloc->type);
+#else
+	dev_err(kbdev->dev, "Region info: GPU VA %llx, nr_pages %zu, commit_pages %zu, initial_commit %zu, flags %lx, type %d",
+		reg->start_pfn << PAGE_SHIFT,
+		reg->nr_pages, reg->gpu_alloc->nents, reg->initial_commit,
+		reg->flags, reg->gpu_alloc->type);
+#endif
+}
+
+static void dump_zones_info(struct kbase_context *const kctx)
+{
+	enum kbase_memory_zone zone_idx;
+
+	for (zone_idx = 0; zone_idx < CONTEXT_ZONE_MAX; zone_idx++) {
+		struct kbase_reg_zone *reg_zone = &kctx->reg_zone[zone_idx];
+
+		if (!reg_zone->base_pfn)
+			continue;
+		dev_warn(
+			kctx->kbdev->dev,
+			"%15s %u 0x%.16llx 0x%.16llx",
+			kbase_reg_zone_get_name(zone_idx), zone_idx, reg_zone->base_pfn,
+			reg_zone->va_size_pages);
+	}
+}
+
+static void dump_custom_va_zone_regions_info(struct kbase_context *const kctx, u64 insert_vpfn)
+{
+	struct kbase_reg_zone *reg_zone = &kctx->reg_zone[CUSTOM_VA_ZONE];
+
+	if (reg_zone->base_pfn &&
+	    (insert_vpfn >= reg_zone->base_pfn) &&
+	    (insert_vpfn < kbase_reg_zone_end_pfn(reg_zone))) {
+		struct rb_root *rbtree = &reg_zone->reg_rbtree;
+		struct rb_node *p;
+
+		dev_err(kctx->kbdev->dev, "Dumping CUSTOM_VA regions info");
+
+		for (p = rb_first(rbtree); p; p = rb_next(p)) {
+			struct kbase_va_region *reg = rb_entry(p, struct kbase_va_region, rblink);
+
+			/* Empty region - ignore */
+			if (reg->gpu_alloc == NULL)
+				continue;
+
+			dump_region_info(kctx->kbdev, reg);
+		}
+	}
+}
+
 /* Small wrapper function to factor out GPU-dependent context releasing */
 static void release_ctx(struct kbase_device *kbdev,
 		struct kbase_context *kctx)
@@ -384,6 +443,7 @@ static void kbase_mmu_account_freed_pgd(struct kbase_device *kbdev, struct kbase
 	if (mmut->kctx) {
 		kbase_process_page_usage_dec(mmut->kctx, 1);
 		atomic_sub(1, &mmut->kctx->used_pages);
+		mmut->kctx->pgd_cnt--;
 	}
 
 	kbase_trace_gpu_mem_usage_dec(kbdev, mmut->kctx, 1);
@@ -1171,12 +1231,19 @@ page_fault_retry:
 
 	if (fault_rel_pfn < current_backed_size) {
 		struct kbase_mmu_hw_op_param op_param;
+		static unsigned long duplicate_pf_cnt;
 
-		dev_dbg(kbdev->dev,
-			"Page fault @ 0x%llx in allocated region 0x%llx-0x%llx of growable TMEM: Ignoring",
-				fault->addr, region->start_pfn,
-				region->start_pfn +
-				current_backed_size);
+		if (duplicate_pf_cnt++ < 20) {
+			dev_warn_ratelimited(kbdev->dev,
+				"Page fault @VA 0x%llx in allocated region 0x%llx-0x%llx (status %x) of kctx %d_%d (as %d)",
+				fault->addr, region->start_pfn << PAGE_SHIFT,
+				(region->start_pfn + current_backed_size) << PAGE_SHIFT,
+				fault_status, kctx->tgid, kctx->id, as_no);
+			dump_region_info(kbdev, region);
+			if (duplicate_pf_cnt == 1)
+				dump_zones_info(kctx);
+			dump_custom_va_zone_regions_info(kctx, fault->addr >> PAGE_SHIFT);
+		}
 
 		mutex_lock(&kbdev->mmu_hw_mutex);
 
@@ -1513,6 +1580,7 @@ static phys_addr_t kbase_mmu_alloc_pgd(struct kbase_device *kbdev,
 			mmut->kctx->id,
 			(u64)new_page_count);
 		kbase_process_page_usage_inc(mmut->kctx, 1);
+		mmut->kctx->pgd_cnt++;
 	}
 
 	atomic_add(1, &kbdev->memdev.used_pages);
@@ -1849,6 +1917,7 @@ static void mmu_flush_invalidate_insert_pages(struct kbase_device *kbdev,
  *                  the physical addresses of newly allocated PGDs from index
  *                  insert_level+1 to cur_level, and an existing PGD at index
  *                  insert_level.
+ * @reg:            Pointer to the VA region that needs to be mapped.
  *
  * The newly allocated PGDs are linked from the bottom level up and inserted into the PGD
  * at insert_level which already exists in the MMU Page Tables. Migration status is also
@@ -1861,7 +1930,8 @@ static void mmu_flush_invalidate_insert_pages(struct kbase_device *kbdev,
  */
 static int update_parent_pgds(struct kbase_device *kbdev, struct kbase_mmu_table *mmut,
 			      int cur_level, int insert_level, u64 insert_vpfn,
-			      phys_addr_t *pgds_to_insert)
+			      phys_addr_t *pgds_to_insert,
+			      struct kbase_va_region *reg)
 {
 	int pgd_index;
 	int err = 0;
@@ -1896,8 +1966,24 @@ static int update_parent_pgds(struct kbase_device *kbdev, struct kbase_mmu_table
 		current_valid_entries = kbdev->mmu_mode->get_num_valid_entries(parent_page_va);
 
 		kbdev->mmu_mode->entry_set_pte(&pte, target_pgd);
+		if (WARN_ON_ONCE((parent_page_va[parent_vpfn] & 1UL) != 0)) {
+			dev_err(kbdev->dev, "Valid PTE found at index %lld of Level %d table page for VA %llx of kctx %d_%d",
+					parent_vpfn, parent_index, insert_vpfn << 12, mmut->kctx->tgid, mmut->kctx->id);
+			dump_region_info(kbdev, reg);
+			dev_err(kbdev->dev, "cur_level %d insert_level %d current_valid_entries %u", cur_level, insert_level, current_valid_entries);
+			dump_zones_info(mmut->kctx);
+			dump_custom_va_zone_regions_info(mmut->kctx, insert_vpfn);
+		}
 		parent_page_va[parent_vpfn] = kbdev->mgm_dev->ops.mgm_update_gpu_pte(
 			kbdev->mgm_dev, MGM_DEFAULT_PTE_GROUP, parent_index, pte);
+		if (unlikely((current_valid_entries + 1) > KBASE_MMU_PAGE_ENTRIES)) {
+			dev_err(kbdev->dev, "Unexpected valid entry count after updating entry at index %lld of Level %d table page for VA %llx of kctx %d_%d",
+				parent_vpfn, parent_index, insert_vpfn << 12, mmut->kctx->tgid, mmut->kctx->id);
+			dump_region_info(kbdev, reg);
+			dev_err(kbdev->dev, "cur_level %d insert_level %d current_valid_entries %u", cur_level, insert_level, current_valid_entries);
+			dump_zones_info(mmut->kctx);
+			dump_custom_va_zone_regions_info(mmut->kctx, insert_vpfn);
+		}
 		kbdev->mmu_mode->set_num_valid_entries(parent_page_va, current_valid_entries + 1);
 		kbase_kunmap(parent_page, parent_page_va);
 
@@ -1990,10 +2076,12 @@ static int mmu_insert_alloc_pgds(struct kbase_device *kbdev, struct kbase_mmu_ta
 			if (new_pgds[i] != KBASE_MMU_INVALID_PGD_ADDRESS)
 				break;
 
+			mmut->growing = true;
 			mutex_unlock(&mmut->mmu_lock);
 			err = kbase_mem_pool_grow(&kbdev->mem_pools.small[mmut->group_id],
 						  level_high, NULL);
 			mutex_lock(&mmut->mmu_lock);
+			mmut->growing = false;
 			if (err) {
 				dev_err(kbdev->dev, "%s: kbase_mem_pool_grow() returned error %d",
 					__func__, err);
@@ -2155,7 +2243,7 @@ static int kbase_mmu_insert_single_page(struct kbase_context *kctx, u64 start_vp
 
 		if (newly_created_pgd) {
 			err = update_parent_pgds(kbdev, mmut, cur_level, insert_level, insert_vpfn,
-						 new_pgds);
+						 new_pgds, NULL);
 			if (err) {
 				dev_err(kbdev->dev, "%s: update_parent_pgds() failed (%d)",
 					__func__, err);
@@ -2413,6 +2501,15 @@ static int mmu_insert_pages_no_flush(struct kbase_device *kbdev, struct kbase_mm
 
 		if (cur_level == MIDGARD_MMU_LEVEL(2)) {
 			int level_index = (insert_vpfn >> 9) & 0x1FF;
+
+			if (WARN_ON((pgd_page[level_index] & 1UL) != 0)) {
+				dev_err(kbdev->dev, "valid PTE found at entry %u of Level 2 table page for VA %llx",
+						level_index, insert_vpfn << 12);
+				dump_region_info(kbdev, reg);
+				dev_err(kbdev->dev, "newly_created_pgd %d insert_level %d num_of_valid_entries %u", newly_created_pgd, insert_level, num_of_valid_entries);
+				dump_zones_info(mmut->kctx);
+				dump_custom_va_zone_regions_info(mmut->kctx, insert_vpfn);
+			}
 			pgd_page[level_index] =
 				kbase_mmu_create_ate(kbdev, *phys, flags, cur_level, group_id);
 
@@ -2429,7 +2526,14 @@ static int mmu_insert_pages_no_flush(struct kbase_device *kbdev, struct kbase_mm
 				 * should be performed with
 				 * kbase_mmu_update_pages()
 				 */
-				WARN_ON((*target & 1UL) != 0);
+				if (WARN_ON((*target & 1UL) != 0)) {
+					dev_err(kbdev->dev, "valid ATE found at entry %u of Level 3 table page for VA %llx",
+						ofs, insert_vpfn << 12);
+					dump_region_info(kbdev, reg);
+					dev_err(kbdev->dev, "newly_created_pgd %d insert_level %d num_of_valid_entries %u", newly_created_pgd, insert_level, num_of_valid_entries);
+					dump_zones_info(mmut->kctx);
+					dump_custom_va_zone_regions_info(mmut->kctx, insert_vpfn);
+				}
 
 				*target = kbase_mmu_create_ate(kbdev,
 					phys[i], flags, cur_level, group_id);
@@ -2445,6 +2549,14 @@ static int mmu_insert_pages_no_flush(struct kbase_device *kbdev, struct kbase_mm
 			num_of_valid_entries += count;
 		}
 
+		if (unlikely(num_of_valid_entries > KBASE_MMU_PAGE_ENTRIES)) {
+			dev_err(kbdev->dev, "Unexpected valid entry count after updating %u entries at index %d of Level %d table page for VA %llx of kctx %d_%d",
+				count, vindex, cur_level, insert_vpfn << 12, mmut->kctx->tgid, mmut->kctx->id);
+			dump_region_info(kbdev, reg);
+			dev_err(kbdev->dev, "newly_created_pgd %d insert_level %d num_of_valid_entries %u", newly_created_pgd, insert_level, num_of_valid_entries);
+			dump_zones_info(mmut->kctx);
+			dump_custom_va_zone_regions_info(mmut->kctx, insert_vpfn);
+		}
 		mmu_mode->set_num_valid_entries(pgd_page, num_of_valid_entries);
 
 		if (dirty_pgds)
@@ -2465,7 +2577,7 @@ static int mmu_insert_pages_no_flush(struct kbase_device *kbdev, struct kbase_mm
 
 		if (newly_created_pgd) {
 			err = update_parent_pgds(kbdev, mmut, cur_level, insert_level, insert_vpfn,
-						 new_pgds);
+						 new_pgds, reg);
 			if (err) {
 				dev_err(kbdev->dev, "%s: update_parent_pgds() failed (%d)",
 					__func__, err);
@@ -2861,6 +2973,11 @@ static int kbase_mmu_teardown_pgd_pages(struct kbase_device *kbdev, struct kbase
 			if (mmu_mode->ate_is_valid(page[index], level))
 				break; /* keep the mapping */
 			else if (!mmu_mode->pte_is_valid(page[index], level)) {
+				dev_warn(kbdev->dev, "Invalid PTE found @ level %d for VA %llx (nr %zu, valid entries %u) of kctx %d_%d",
+					 level, vpfn << PAGE_SHIFT, nr,
+					 mmu_mode->get_num_valid_entries(page),
+					 mmut->kctx->tgid, mmut->kctx->id);
+				WARN_ON_ONCE(1);
 				/* nothing here, advance */
 				switch (level) {
 				case MIDGARD_MMU_LEVEL(0):
@@ -3074,6 +3191,12 @@ static int mmu_teardown_pages(struct kbase_device *kbdev, struct kbase_mmu_table
 		kbase_mmu_progress_migration_on_teardown(kbdev, phys, nr_phys_pages);
 
 	kbase_mmu_free_pgds_list(kbdev, mmut);
+
+	if (mmut->growing) {
+		dev_warn(kbdev->dev, "Teardown happened for VA %llx (nr %zu) of kctx %d_%d when growing is in progress ",
+				 start_vpfn << PAGE_SHIFT, nr_virt_pages,
+				 mmut->kctx->tgid, mmut->kctx->id);
+	}
 
 	mutex_unlock(&mmut->mmu_lock);
 
@@ -3717,6 +3840,7 @@ int kbase_mmu_init(struct kbase_device *const kbdev,
 	mutex_init(&mmut->mmu_lock);
 	mmut->kctx = kctx;
 	mmut->pgd = KBASE_MMU_INVALID_PGD_ADDRESS;
+	mmut->growing = false;
 
 	/* We allocate pages into the kbdev memory pool, then
 	 * kbase_mmu_alloc_pgd will allocate out of that pool. This is done to

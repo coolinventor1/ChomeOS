@@ -358,6 +358,7 @@ struct kbase_mmu_table {
 			size_t head_index;
 		} free_pgds;
 	} scratch_mem;
+	bool growing;
 };
 
 /**
@@ -2061,6 +2062,7 @@ struct kbase_context {
 	atomic_t used_pages;
 	atomic_t nonmapped_pages;
 	atomic_t permanent_mapped_pages;
+	u32 pgd_cnt;
 
 	struct kbase_mem_pool_group mem_pools;
 

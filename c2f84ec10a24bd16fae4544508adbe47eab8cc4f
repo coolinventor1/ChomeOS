@@ -16,6 +16,23 @@
       "message": "so so intelligent.im in oar of the amazing minds at work.hello mum",
       "revId": "c2f84ec10a24bd16fae4544508adbe47eab8cc4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00280ffd_ed47aab4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1160139
+      },
+      "writtenOn": "2024-03-27T00:44:06Z",
+      "side": 1,
+      "message": "Build completed but no UI upon boot, only serial console.",
+      "revId": "c2f84ec10a24bd16fae4544508adbe47eab8cc4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

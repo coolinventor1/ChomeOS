@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d86ba331_32c6415a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 273
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2024-03-27T12:15:01Z",
+      "side": 1,
+      "message": "Update CL:5368771",
+      "revId": "50c5962bd9efc0d45b1399008dffee28e6142e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b2f0e2_beac4667",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-03-27T17:02:55Z",
+      "side": 1,
+      "message": "This change log is highly confusing. When Daniel posts another series (which I believe he will hopefully do this week), I\u0027ll comment on it.",
+      "revId": "a6bd009ac3b8a42e844338d56ec0afe11478dca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

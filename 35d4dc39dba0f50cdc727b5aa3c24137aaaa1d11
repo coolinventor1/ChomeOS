@@ -16,6 +16,24 @@
       "message": "By the latest reply of https://patchwork.kernel.org/project/linux-input/patch/TY0PR06MB56116F0902017225C78EDDDD9E312@TY0PR06MB5611.apcprd06.prod.outlook.com/\nIt seems Conor want us to list all the power src include DD part?",
       "revId": "35d4dc39dba0f50cdc727b5aa3c24137aaaa1d11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3c9c902_5c66ec45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-27T11:32:59Z",
+      "side": 1,
+      "message": "Conor mentioned one point:\n\n```\nWhat drivers control things doesn\u0027t really matter here, we\u0027re just\ndescribing the hardware. If there\u0027s another supply to the controller,\nthen document it too please.\n```\n\nThe point here is all about describing the hardware, more like a documentation.\nIt\u0027s not necessarily that driver must control the power supplies given the reason you mentioned earlier.\n\nConsider a case: the driver is sent to upstream but without controlling power supply, OTOH the supplies are described in the device tree.\n\nOne day someone figures out how to properly delegate the power supply control to panels in the driver, but they may not be involved in the system bringup and/or have the hardware schematics.\nIn that case, they can simply add the support in the driver and relies on the existing device tree description, and things should work without issues.\n\nSo I think you should follow Conor\u0027s suggestion and describe the power supply, but you don\u0027t need to do anything to that on the driver side... HID reviewers may suggest how that should be implemented in a separate thread.",
+      "parentUuid": "5f170759_1abb0864",
+      "revId": "35d4dc39dba0f50cdc727b5aa3c24137aaaa1d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

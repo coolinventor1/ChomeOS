@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91b00263_6c43a9ff",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2024-03-27T09:28:25Z",
+      "side": 1,
+      "message": "if l2_idx exceeds the ISP_L2PT_PTES, it will continue to the next l1_idx.",
+      "parentUuid": "14bed41a_79d9ba16",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 3
+      },
+      "revId": "0a3fd51988f5dbc02bc0e382bd6eeb3f12ebf3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7e88a1c_2d5601fb",
         "filename": "drivers/media/pci/intel/ipu-mmu.c",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2024-03-27T09:07:30Z",
       "side": 1,
       "message": "do we need this if(). I think there should always be at laeast one entry",
+      "range": {
+        "startLine": 323,
+        "startChar": 2,
+        "endLine": 323,
+        "endChar": 17
+      },
+      "revId": "0a3fd51988f5dbc02bc0e382bd6eeb3f12ebf3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01584c47_72c54946",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2024-03-27T09:28:25Z",
+      "side": 1,
+      "message": "Yes. It could be safe to remove the if() here. \n@Jianhui, what do you think?",
+      "parentUuid": "a7e88a1c_2d5601fb",
       "range": {
         "startLine": 323,
         "startChar": 2,

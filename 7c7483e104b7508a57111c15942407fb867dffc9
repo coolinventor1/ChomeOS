@@ -16,6 +16,29 @@
       "message": "Move the secure handle into our file.",
       "revId": "7c7483e104b7508a57111c15942407fb867dffc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1db99ad4_f099daf6",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2024-03-27T16:47:55Z",
+      "side": 1,
+      "message": "Move this logic into restricted_heap.c. It is not MTK specific.",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 1
+      },
+      "revId": "7c7483e104b7508a57111c15942407fb867dffc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b9ae89b_c491d6a7",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2024-03-27T16:44:23Z",
+      "side": 1,
+      "message": "if sg_num \u003d\u003d 1, then you shouldn\u0027t need to send MTK_TZCMD_SECMEM_RETRIEVE_SG. It\u0027s only one address.",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 30
+      },
+      "revId": "b5a44cca582903d60d2d6401e4702b445cc410ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f170759_1abb0864",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-03-27T03:26:31Z",
+      "side": 1,
+      "message": "By the latest reply of https://patchwork.kernel.org/project/linux-input/patch/TY0PR06MB56116F0902017225C78EDDDD9E312@TY0PR06MB5611.apcprd06.prod.outlook.com/\nIt seems Conor want us to list all the power src include DD part?",
+      "revId": "35d4dc39dba0f50cdc727b5aa3c24137aaaa1d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

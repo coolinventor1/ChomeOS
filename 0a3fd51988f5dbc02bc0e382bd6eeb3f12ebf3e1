@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "596de09e_291384b9",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1440326
+      },
+      "writtenOn": "2024-03-27T10:24:18Z",
+      "side": 1,
+      "message": "Right.\nHow about `BUG_ON` instead?",
+      "parentUuid": "01584c47_72c54946",
+      "range": {
+        "startLine": 323,
+        "startChar": 2,
+        "endLine": 323,
+        "endChar": 17
+      },
+      "revId": "0a3fd51988f5dbc02bc0e382bd6eeb3f12ebf3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6383498_30648bd7",
         "filename": "drivers/media/pci/intel/ipu-mmu.c",
         "patchSetId": 1
@@ -155,6 +179,30 @@
       "writtenOn": "2024-03-27T09:07:30Z",
       "side": 1,
       "message": "Why do you need size here?",
+      "range": {
+        "startLine": 334,
+        "startChar": 5,
+        "endLine": 334,
+        "endChar": 10
+      },
+      "revId": "0a3fd51988f5dbc02bc0e382bd6eeb3f12ebf3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad5054a6_de03d677",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1440326
+      },
+      "writtenOn": "2024-03-27T10:24:18Z",
+      "side": 1,
+      "message": "A `size` greater than zero indicates that some pages remain unmapped, because the error in previous steps. We should unroll all mapping.",
+      "parentUuid": "d6383498_30648bd7",
       "range": {
         "startLine": 334,
         "startChar": 5,

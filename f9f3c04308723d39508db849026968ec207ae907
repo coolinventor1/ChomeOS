@@ -16,6 +16,23 @@
       "message": "Trogdor uprev to 6.6. Floss needs this patch to suspend/resume.",
       "revId": "f9f3c04308723d39508db849026968ec207ae907",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62690522_a15a796a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-03-27T06:35:35Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8752340083307595905) is being automatically retried for the following reasons:\n- Some child builders are now retryable:amd64-generic-kernel-v6_6-cq, arm64-generic-kernel-v6_6-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "f9f3c04308723d39508db849026968ec207ae907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

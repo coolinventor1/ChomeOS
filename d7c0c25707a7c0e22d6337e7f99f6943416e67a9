@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f85219b1_ad7355de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-03-27T05:29:47Z",
+      "side": 1,
+      "message": "chromeos-4.14 should be obsoleted.  We don\u0027t need to land anything there.",
+      "revId": "d7c0c25707a7c0e22d6337e7f99f6943416e67a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -210,7 +210,7 @@
 		secure_cma_reserved: secure_cma_region {
 			compatible = "mediatek,dynamic-restricted-region";
 			reusable;
-			reg = <0 0x81000000 0 0x18000000>;
+			reg = <0 0xB4200000 0 0x18000000>;
 		};
 	};
 

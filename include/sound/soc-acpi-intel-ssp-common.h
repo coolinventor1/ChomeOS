@@ -70,7 +70,7 @@ snd_soc_acpi_intel_detect_codec_type(struct device *dev);
 enum snd_soc_acpi_intel_codec
 snd_soc_acpi_intel_detect_amp_type(struct device *dev);
 
-#if IS_ENABLED(CONFIG_SND_SOC_INTEL_SOF_SSP_COMMON)
+#if IS_ENABLED(CONFIG_SND_SOC_ACPI_INTEL_SSP_COMMON)
 const char *
 snd_soc_acpi_intel_get_codec_name(enum snd_soc_acpi_intel_codec codec_type);
 #else

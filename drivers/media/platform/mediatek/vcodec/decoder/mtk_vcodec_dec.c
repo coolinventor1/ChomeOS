@@ -49,9 +49,8 @@ static bool mtk_vdec_get_cap_fmt(struct mtk_vcodec_dec_ctx *ctx, int format_inde
 		num_frame_count++;
 	}
 
-	if ((!ctx->is_10bit_bitstream && fmt->fourcc == V4L2_PIX_FMT_MM21) ||
-	    (ctx->is_secure_playback && fmt->fourcc == V4L2_PIX_FMT_MM21) ||
-	    num_frame_count == 1)
+	if (!ctx->is_10bit_bitstream && (fmt->fourcc == V4L2_PIX_FMT_MM21 ||
+	    num_frame_count == 1))
 		return true;
 
 	q_data = &ctx->q_data[MTK_Q_DATA_SRC];
@@ -569,6 +568,8 @@ static int vidioc_enum_framesizes(struct file *file, void *priv,
 	struct mtk_vcodec_dec_ctx *ctx = fh_to_dec_ctx(priv);
 	const struct mtk_vcodec_dec_pdata *dec_pdata = ctx->dev->vdec_pdata;
 
+	mtk_v4l2_vdec_dbg(1, ctx, "dyf %d 0x%x", fsize->index, fsize->pixel_format);
+
 	if (fsize->index != 0)
 		return -EINVAL;
 
@@ -603,6 +604,8 @@ static int vidioc_enum_fmt(struct v4l2_fmtdesc *f, void *priv,
 	const struct mtk_video_fmt *fmt;
 	int i, j = 0;
 
+	mtk_v4l2_vdec_dbg(1, ctx, "dyf %d ", f->index);
+
 	for (i = 0; i < *dec_pdata->num_formats; i++) {
 		if (output_queue &&
 		    dec_pdata->vdec_formats[i].type != MTK_FMT_DEC)
@@ -625,6 +628,7 @@ static int vidioc_enum_fmt(struct v4l2_fmtdesc *f, void *priv,
 	fmt = &dec_pdata->vdec_formats[i];
 	f->pixelformat = fmt->fourcc;
 	f->flags = fmt->flags;
+	mtk_v4l2_vdec_dbg(1, ctx, "dyf %d 0x%x", f->index, f->pixelformat);
 
 	return 0;
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "980e51be_d77c8630",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4687,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-03-28T16:57:13Z",
+      "side": 1,
+      "message": "IMO, these quirks don\u0027t quite encompass reset_resume. Maybe add a new field, \"needs reset resume\" that gets set for the Realtek controllers only and use the value from that to assign a value.",
+      "revId": "b7d4cef8ead9a4ba74fc41edc49e8c31850a074a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

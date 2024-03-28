@@ -46,6 +46,30 @@
       },
       "revId": "491d2fa7f2720e69452410b1cd620bb381ed838a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b575263_c28e671e",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2024-03-28T08:07:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4281bb84_3a4b6757",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 32
+      },
+      "revId": "491d2fa7f2720e69452410b1cd620bb381ed838a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

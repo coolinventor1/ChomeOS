@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf88c39_819ed75e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-03-28T10:55:22Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8752236199334766545) is being automatically retried for the following reasons:\n- Some tests are now retryable:rammus-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "bae59ccc868c0606177c8a72347acd33826bdc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

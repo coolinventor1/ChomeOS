@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6ab5ef3_40b2f076",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-28T04:40:16Z",
+      "side": 1,
+      "message": "A nit: why is `mapped_size` calculated in `ISP_PAGE_SIZE` but `unmapped` is calculated in `l2_entries`?",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 26
+      },
+      "revId": "d09f0094aa5258783e245ec900c0fce90a57e0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24f3626f_2be0b864",
         "filename": "drivers/media/pci/intel/ipu-mmu.c",
         "patchSetId": 2

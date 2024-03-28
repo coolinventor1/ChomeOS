@@ -22,6 +22,30 @@
       },
       "revId": "491d2fa7f2720e69452410b1cd620bb381ed838a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4281bb84_3a4b6757",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-28T07:44:42Z",
+      "side": 1,
+      "message": "I assume because `size` is 0. We keep decrementing it the loop by `ISP_PAGE_SIZE`.",
+      "parentUuid": "3e1b007d_1ee7f0ac",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 32
+      },
+      "revId": "491d2fa7f2720e69452410b1cd620bb381ed838a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

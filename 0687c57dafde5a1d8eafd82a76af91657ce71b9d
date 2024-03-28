@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3196170_f2848905",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1566639
+      },
+      "writtenOn": "2024-03-28T12:17:37Z",
+      "side": 1,
+      "message": "Previous patch in the relation chain modified to fix the build errors",
+      "revId": "0687c57dafde5a1d8eafd82a76af91657ce71b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

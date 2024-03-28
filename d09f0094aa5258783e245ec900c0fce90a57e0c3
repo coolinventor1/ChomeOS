@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f3626f_2be0b864",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-28T04:32:03Z",
+      "side": 1,
+      "message": "Does this need to have `if` or can it look like the similar code in `l2_map()`?",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 3
+      },
+      "revId": "d09f0094aa5258783e245ec900c0fce90a57e0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

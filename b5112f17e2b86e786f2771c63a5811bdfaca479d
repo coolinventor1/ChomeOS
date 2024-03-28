@@ -16,6 +16,24 @@
       "message": "nit: you\u0027ve fixed v5 on the LKML this part, if so better to comment it. Is there any updated patch?(v6?)",
       "revId": "b5112f17e2b86e786f2771c63a5811bdfaca479d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "431b18f1_b4306ecb",
+        "filename": "drivers/cpufreq/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1556222
+      },
+      "writtenOn": "2024-03-28T19:43:37Z",
+      "side": 1,
+      "message": "Right, this was a fix up that didn\u0027t make it to v5, this will be included in v6.",
+      "parentUuid": "b5689d70_7a42a2cf",
+      "revId": "b5112f17e2b86e786f2771c63a5811bdfaca479d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

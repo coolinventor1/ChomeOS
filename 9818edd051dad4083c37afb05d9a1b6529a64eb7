@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcaee6c0_3dc045fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-28T04:43:30Z",
+      "side": 1,
+      "message": "Just a few nits.",
+      "revId": "9818edd051dad4083c37afb05d9a1b6529a64eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a49510f_ea5b9689",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3399,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-28T04:43:30Z",
+      "side": 1,
+      "message": "Do you have a naming rule for functions?\n\nIf there\u0027s a distinction between the ones with prefix mtk_ and ones without, please let me know. That helps understanding the code structure.",
+      "revId": "9818edd051dad4083c37afb05d9a1b6529a64eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7572f5a1_1d61d557",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3421,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-28T04:43:30Z",
+      "side": 1,
+      "message": "Maybe return here? I feel this line is just abusing `dev_num`.",
+      "revId": "9818edd051dad4083c37afb05d9a1b6529a64eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

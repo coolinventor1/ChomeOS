@@ -16,6 +16,23 @@
       "message": "crrev/c/5246688 - 5.15 GoodTG",
       "revId": "99a8e4a3bb39906de5a469403856700f7b6b00a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2d230d_1a5c6724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2024-03-28T21:01:31Z",
+      "side": 1,
+      "message": "https://crrev.com/c/5246688 (5.15) landed so this is good to go.",
+      "revId": "99a8e4a3bb39906de5a469403856700f7b6b00a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

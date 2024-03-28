@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5689d70_7a42a2cf",
+        "filename": "drivers/cpufreq/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2024-03-28T01:28:45Z",
+      "side": 1,
+      "message": "nit: you\u0027ve fixed v5 on the LKML this part, if so better to comment it. Is there any updated patch?(v6?)",
+      "revId": "b5112f17e2b86e786f2771c63a5811bdfaca479d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

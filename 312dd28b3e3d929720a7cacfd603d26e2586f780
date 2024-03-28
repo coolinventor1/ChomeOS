@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26458231_b2c49376",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 2888,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-28T06:39:11Z",
+      "side": 1,
+      "message": "Are we missing a call to media_graph_walk_cleanup()? I think we are leaking some mory here.",
+      "range": {
+        "startLine": 2888,
+        "startChar": 1,
+        "endLine": 2888,
+        "endChar": 61
+      },
+      "revId": "312dd28b3e3d929720a7cacfd603d26e2586f780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

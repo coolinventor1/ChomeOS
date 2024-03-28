@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1b007d_1ee7f0ac",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-28T07:44:01Z",
+      "side": 1,
+      "message": "This triggers:\n\n```\n[    9.153686] WARNING: CPU: 8 PID: 4066 at drivers/media/pci/intel/ipu6/../ipu-mmu.c:395 l2_unmap+0x13d/0x150 [intel_ipu6]\n[    9.153782] Call Trace:\n[    9.153786]  \u003cTASK\u003e\n[    9.153788]  ? __warn+0xa4/0x160\n[    9.153793]  ? l2_unmap+0x13d/0x150 [intel_ipu6 6145f4cfd85c2825abc71329ba118e6f23966199]\n[    9.153800]  ? report_bug+0xd5/0x170\n[    9.153805]  ? handle_bug+0x41/0x70\n[    9.153808]  ? exc_invalid_op+0x1b/0x50\n[    9.153811]  ? asm_exc_invalid_op+0x16/0x20\n[    9.153816]  ? l2_unmap+0x13d/0x150 [intel_ipu6 6145f4cfd85c2825abc71329ba118e6f23966199]\n[    9.153822]  ? l2_unmap+0xea/0x150 [intel_ipu6 6145f4cfd85c2825abc71329ba118e6f23966199]\n[    9.153829]  ipu_dma_free+0x1a2/0x210 [intel_ipu6 6145f4cfd85c2825abc71329ba118e6f23966199]\n[    9.153836]  dma_free_attrs+0x56/0x90\n[    9.153840]  ipu_fw_com_release+0x39/0x60 [intel_ipu6 6145f4cfd85c2825abc71329ba118e6f23966199]\n[    9.153847]  ipu_fw_isys_close+0x88/0x100 [intel_ipu6_isys df1431f5568ab4777e977730f3beba70c1bf21af]\n[    9.153856]  video_release+0x58/0xc0 [intel_ipu6_isys df1431f5568ab4777e977730f3beba70c1bf21af]\n[    9.153863]  v4l2_release+0x9b/0x100\n[    9.153868]  __fput+0x100/0x270\n[    9.153872]  __se_sys_close+0x3b/0x70\n[    9.153876]  do_syscall_64+0x41/0x90\n[    9.153880]  ? exit_to_user_mode_prepare+0x3c/0x90\n[    9.153883]  entry_SYSCALL_64_after_hwframe+0x6e/0xd8\n```",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 32
+      },
+      "revId": "491d2fa7f2720e69452410b1cd620bb381ed838a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -467,6 +467,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8c49e03_4d8c147a",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2024-03-28T01:43:32Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "63c02b38_63e5cb08",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68d6fa42_50ca7e56",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-def.h",
         "patchSetId": 1
@@ -495,6 +513,30 @@
       "writtenOn": "2024-03-13T04:02:25Z",
       "side": 1,
       "message": "I prefer removing this control.\n\nPrevious discussion: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4938092/comment/5b87162b_37b116dd/",
+      "range": {
+        "startLine": 1262,
+        "startChar": 0,
+        "endLine": 1277,
+        "endChar": 8
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8193296a_b943b2f6",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2024-03-28T01:43:32Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "32329eea_e095267e",
       "range": {
         "startLine": 1262,
         "startChar": 0,
@@ -553,6 +595,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1320931d_21afa121",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-hw.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2024-03-28T01:43:32Z",
+      "side": 1,
+      "message": "Removed `struct mtk_cam_seninf_ops`",
+      "parentUuid": "8b87c924_e974b42f",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4a35dab_9d72c9d6",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
         "patchSetId": 1
@@ -587,6 +653,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d529321_f00e2eec",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2024-03-28T01:43:32Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "69d3bc38_4bb31783",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5938ae1c_4187e6c2",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
         "patchSetId": 1
@@ -598,6 +682,24 @@
       "writtenOn": "2024-03-13T07:14:13Z",
       "side": 1,
       "message": "Looks like we don\u0027t need this declaration any more?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7510ba5e_42a2c313",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2024-03-28T01:43:32Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "5938ae1c_4187e6c2",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1907,6 +2009,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "113c0e84_1bfb7290",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4433,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2024-03-28T01:43:32Z",
+      "side": 1,
+      "message": "modify component at CL:5379572",
+      "parentUuid": "3dc122e4_c86e9c57",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d05eb94_fc161b6f",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
         "patchSetId": 1
@@ -2437,6 +2557,24 @@
       "writtenOn": "2024-03-13T09:22:16Z",
       "side": 1,
       "message": "Why is this file not named Makefile, like others?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09bbad11_793cdc56",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_csi_phy_2_0/sub_drv.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2024-03-28T01:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1f926e_0989655d",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

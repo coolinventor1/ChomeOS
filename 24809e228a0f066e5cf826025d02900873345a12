@@ -45,6 +45,30 @@
       },
       "revId": "24809e228a0f066e5cf826025d02900873345a12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d882a80_2bf624f2",
+        "filename": "drivers/media/platform/mediatek/isp/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2024-03-28T01:43:32Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "88df36f7_2e3b5fad",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "24809e228a0f066e5cf826025d02900873345a12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

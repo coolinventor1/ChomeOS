@@ -22,6 +22,30 @@
       },
       "revId": "b5a44cca582903d60d2d6401e4702b445cc410ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e843825_bb68acb9",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-03-28T04:49:16Z",
+      "side": 1,
+      "message": "Yes. I did do this in v1 of this patch.\n\nBut from Gavin, \"params[3].u.value.c\" only is for RPC. we can not use that.",
+      "parentUuid": "7b9ae89b_c491d6a7",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 30
+      },
+      "revId": "b5a44cca582903d60d2d6401e4702b445cc410ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

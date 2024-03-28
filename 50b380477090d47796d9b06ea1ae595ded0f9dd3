@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6972e167_d8d8ffa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 277
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-03-28T08:27:09Z",
+      "side": 1,
+      "message": "update `BUG\u003d` and `TEST\u003d` to CL:5401133",
+      "revId": "50b380477090d47796d9b06ea1ae595ded0f9dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

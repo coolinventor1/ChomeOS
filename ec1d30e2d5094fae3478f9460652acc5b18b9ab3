@@ -16,6 +16,24 @@
       "message": "Drop this line, this can only be used to reference a commit in Linus\u0027 tree.",
       "revId": "ec1d30e2d5094fae3478f9460652acc5b18b9ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe9d766_fe8778b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 123
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-03-28T08:40:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce7969de_7ea90a60",
+      "revId": "ec1d30e2d5094fae3478f9460652acc5b18b9ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

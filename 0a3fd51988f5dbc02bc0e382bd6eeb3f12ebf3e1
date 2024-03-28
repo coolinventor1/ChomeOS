@@ -427,6 +427,30 @@
       },
       "revId": "0a3fd51988f5dbc02bc0e382bd6eeb3f12ebf3e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3165d8a9_2656f161",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2024-03-28T05:56:03Z",
+      "side": 1,
+      "message": "l2_map() knows how many entries are mapped, so it is better to unroll the mapping in l2_map() instead of ipu6_mmu_map().",
+      "parentUuid": "7fa0e365_a30252d0",
+      "range": {
+        "startLine": 334,
+        "startChar": 5,
+        "endLine": 334,
+        "endChar": 10
+      },
+      "revId": "0a3fd51988f5dbc02bc0e382bd6eeb3f12ebf3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

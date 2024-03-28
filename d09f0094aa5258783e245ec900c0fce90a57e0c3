@@ -45,6 +45,30 @@
       },
       "revId": "d09f0094aa5258783e245ec900c0fce90a57e0c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e14e5e8_6934f808",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-28T04:50:03Z",
+      "side": 1,
+      "message": "Can it look something like this? To unify it with `l2_map()`:\n\n```\n@@ -373,7 +373,7 @@ static size_t l2_unmap(struct ipu_mmu_info *mmu_info, unsigned long iova,\n                        dev_err(mmu_info-\u003edev,\n                                \"unmap iova 0x%8.8lx l1 idx %u which was not mapped\\n\",\n                                iova, l1_idx);\n-                       return unmapped \u003c\u003c ISP_PAGE_SHIFT;\n+                       return unmapped;\n                }\n                l2_pt \u003d mmu_info-\u003el2_pts[l1_idx];\n \n@@ -386,20 +386,20 @@ static size_t l2_unmap(struct ipu_mmu_info *mmu_info, unsigned long iova,\n                        l2_pt[l2_idx] \u003d mmu_info-\u003edummy_page_pteval;\n \n                        iova +\u003d ISP_PAGE_SIZE;\n+                       unmapped +\u003d ISP_PAGE_SIZE;\n                        size -\u003d ISP_PAGE_SIZE;\n+\n                        l2_entries++;\n                }\n \n-               if (l2_entries) {\n-                       clflush_cache_range(\u0026l2_pt[l2_idx - l2_entries],\n-                                           sizeof(l2_pt[0]) * l2_entries);\n-                       unmapped +\u003d l2_entries;\n-               }\n+               WARN_ON_ONCE(!l2_entries);\n+               clflush_cache_range(\u0026l2_pt[l2_idx - l2_entries],\n+                                   sizeof(l2_pt[0]) * l2_entries);\n        }\n \n        spin_unlock_irqrestore(\u0026mmu_info-\u003elock, flags);\n \n-       return unmapped \u003c\u003c ISP_PAGE_SHIFT;\n+       return unmapped;\n }\n```",
+      "parentUuid": "24f3626f_2be0b864",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 3
+      },
+      "revId": "d09f0094aa5258783e245ec900c0fce90a57e0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

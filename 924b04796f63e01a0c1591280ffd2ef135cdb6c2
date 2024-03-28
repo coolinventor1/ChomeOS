@@ -33,6 +33,23 @@
       "message": "Copy-pasting what I said in \nhttps://buganizer.corp.google.com/issues/326222561#comment60\n\n\nGiven:\n\n- The need to let the patch bake in Chrome for a while to see results (beta channels etc),\n- The fact that the patch is only a few lines (essentially adding an \"if nullptr --\u003e return error\")\n- As treapking@ says the patch got a first review and only cosmetic changes were found\n\nwe can make an **exception** and land the FROMLIST patch, with a firm commitment of flipping it for an UPSTREAM as soon as it lands : )",
       "revId": "924b04796f63e01a0c1591280ffd2ef135cdb6c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4558b5f_69bf087b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115680
+      },
+      "writtenOn": "2024-03-28T16:31:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure if my +2 would be enough, but just leaving it here.",
+      "revId": "924b04796f63e01a0c1591280ffd2ef135cdb6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

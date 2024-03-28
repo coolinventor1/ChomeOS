@@ -116,6 +116,30 @@
       },
       "revId": "d09f0094aa5258783e245ec900c0fce90a57e0c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14132267_c34a1591",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-28T07:11:17Z",
+      "side": 1,
+      "message": "Sounds good.\n\nI looked into it as well, doesn\u0027t seem like anyone is checking its return value anyway.",
+      "parentUuid": "09e089f6_e47dd84f",
+      "range": {
+        "startLine": 390,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 3
+      },
+      "revId": "d09f0094aa5258783e245ec900c0fce90a57e0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

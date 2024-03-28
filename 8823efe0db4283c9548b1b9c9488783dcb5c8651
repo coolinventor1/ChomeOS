@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be510004_4f4189be",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_header_desc.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-28T06:11:36Z",
+      "side": 1,
+      "message": "The formats will be used by the userspace, so I think they need to be in /include/uapi.\n\nThere are also some overlaps and mismatches between camsys/imgsys (maybe aie)? For example, V4L2_PIX_FMT_YUV_2P012P seems to be V4L2_PIX_FMT_MTISP_NV12_12P in camsys.\n\nCan you work with camsys driver owner to consolidate them?",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 1
+      },
+      "revId": "8823efe0db4283c9548b1b9c9488783dcb5c8651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

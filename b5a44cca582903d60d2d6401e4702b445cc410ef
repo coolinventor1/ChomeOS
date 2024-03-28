@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bea8362e_80036fbf",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2024-03-28T18:10:09Z",
+      "side": 1,
+      "message": "You should use explicitly sized integer values like u32 and u64 here to ensure the structure size matches OP-TEE.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "b5a44cca582903d60d2d6401e4702b445cc410ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b9ae89b_c491d6a7",
         "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
         "patchSetId": 2
@@ -38,6 +61,30 @@
       "side": 1,
       "message": "Yes. I did do this in v1 of this patch.\n\nBut from Gavin, \"params[3].u.value.c\" only is for RPC. we can not use that.",
       "parentUuid": "7b9ae89b_c491d6a7",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 30
+      },
+      "revId": "b5a44cca582903d60d2d6401e4702b445cc410ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c32b6a1_fea0b962",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2024-03-28T18:10:09Z",
+      "side": 1,
+      "message": "You don\u0027t need to use \u0027c\u0027.\n\nif (sg_num \u003d\u003d 1) {\n sg_set_page(\u0026buf-\u003esg_table, phys_to_page(r_addr), buf-\u003esize, 0);\n}",
+      "parentUuid": "8e843825_bb68acb9",
       "range": {
         "startLine": 178,
         "startChar": 0,

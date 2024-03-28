@@ -565,6 +565,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7b2fa40_0a7d463c",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-28T02:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8193296a_b943b2f6",
+      "range": {
+        "startLine": 1262,
+        "startChar": 0,
+        "endLine": 1277,
+        "endChar": 8
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02639cd8_f55d681b",
@@ -625,6 +649,30 @@
       "side": 1,
       "message": "Removed `struct mtk_cam_seninf_ops`",
       "parentUuid": "8b87c924_e974b42f",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab4b11c_e10bafed",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-hw.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-03-28T02:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1320931d_21afa121",
       "range": {
         "startLine": 54,
         "startChar": 0,

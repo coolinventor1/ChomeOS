@@ -16,6 +16,24 @@
       "message": "IMO, these quirks don\u0027t quite encompass reset_resume. Maybe add a new field, \"needs reset resume\" that gets set for the Realtek controllers only and use the value from that to assign a value.",
       "revId": "b7d4cef8ead9a4ba74fc41edc49e8c31850a074a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a64dccbf_689db46f",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4687,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2024-03-28T18:55:49Z",
+      "side": 1,
+      "message": "Since we know reset resume is specific to RTK, should we just use `BTUSB_WAKEUP_AUTOSUSPEND` instead? Granted, the name is a misnomer...\n\n```\nif (data-\u003eforce_enable_remote_wake) {\n\tdata-\u003eudev-\u003edo_remote_wakeup \u003d 1;\n\tif (test_bit(BTUSB_WAKEUP_AUTOSUSPEND, \u0026data-\u003eflags))\n\t\tdata-\u003eudev-\u003ereset_resume \u003d 0;\n} else if (data-\u003eforce_disable_remote_wake) {\n\tdata-\u003eudev-\u003edo_remote_wakeup \u003d 0;\n\tif (test_bit(BTUSB_WAKEUP_AUTOSUSPEND, \u0026data-\u003eflags))\n\t\tdata-\u003eudev-\u003ereset_resume \u003d 1;\n}\n```",
+      "parentUuid": "980e51be_d77c8630",
+      "revId": "b7d4cef8ead9a4ba74fc41edc49e8c31850a074a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

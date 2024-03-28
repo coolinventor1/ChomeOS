@@ -36,9 +36,12 @@
 #include "hci_request.h"
 #include "hci_debugfs.h"
 #include "hci_codec.h"
+<<<<<<< HEAD   (6cc505 UPSTREAM: arm64: dts: mediatek: mt8195-cherry: Add MFG0 doma)
 #include "a2mp.h"
 #include "amp.h"
 #include "aosp.h"
+=======
+>>>>>>> BRANCH (5c7587 Linux 6.6.23)
 #include "smp.h"
 #include "msft.h"
 #include "eir.h"
@@ -3576,8 +3579,6 @@ static void hci_remote_name_evt(struct hci_dev *hdev, void *data,
 	struct hci_conn *conn;
 
 	bt_dev_dbg(hdev, "status 0x%2.2x", ev->status);
-
-	hci_conn_check_pending(hdev);
 
 	hci_dev_lock(hdev);
 

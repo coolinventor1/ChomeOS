@@ -483,6 +483,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abd6e50_2a2c72e7",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-28T01:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8c49e03_4d8c147a",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68d6fa42_50ca7e56",
@@ -700,6 +718,24 @@
       "side": 1,
       "message": "Removed",
       "parentUuid": "5938ae1c_4187e6c2",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ffc310_26e0ac34",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-28T01:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7510ba5e_42a2c313",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -2575,6 +2611,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "8d1f926e_0989655d",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bba9b3f_aeb030b5",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_csi_phy_2_0/sub_drv.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-03-28T01:52:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09bbad11_793cdc56",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -123,4 +123,43 @@ static inline int vma_pkey(struct vm_area_struct *vma)
 	return (vma->vm_flags & vma_pkey_mask) >> VM_PKEY_SHIFT;
 }
 
+/*
+ * Check if a given sigaltstack has one and only PKEY assigned.
+ * return:
+ *  > 0: pkey found
+ *  0  : no pkey found.
+ *  -EINVAL: multiple PKEYs on sigaltstack is not supported.
+ */
+#ifdef CONFIG_ARCH_HAS_PKEYS
+static inline int arch_check_pkey_sigaltstack(struct mm_struct *mm,
+					      unsigned long start,
+					      unsigned long end)
+{
+	struct vm_area_struct *vma;
+	int pkey = 0;
+	int res = -EINVAL;
+	VMA_ITERATOR(vmi, mm, start);
+
+	if (!arch_pkeys_enabled())
+		return 0;
+
+	for_each_vma_range(vmi, vma, end) {
+		pkey = vma_pkey(vma);
+		if (res == -EINVAL)
+			res = pkey;
+		else if (res != pkey)
+			return -EINVAL;
+	}
+
+	return res;
+}
+#else
+static inline int arch_check_pkey_sigaltstack(struct mm_struct *mm,
+					      unsigned long start,
+					      unsigned long end)
+{
+	return 0;
+}
+#endif
+
 #endif /*_ASM_X86_PKEYS_H */

@@ -47,6 +47,7 @@
 #include <linux/cgroup.h>
 #include <linux/audit.h>
 #include <linux/sysctl.h>
+#include <linux/pkeys.h>
 
 #define CREATE_TRACE_POINTS
 #include <trace/events/signal.h>
@@ -4202,6 +4203,30 @@ static inline void sigaltstack_lock(void) { }
 static inline void sigaltstack_unlock(void) { }
 #endif
 
+/*
+ * return:
+ * pkey retrieved from memory
+ * -EINVAL: error
+ */
+static int get_pkey_from_sigstack(void __user *ss_sp, size_t ss_size)
+{
+	struct task_struct *t = current;
+	int pkey;
+
+	if (ss_sp && ss_size) {
+		pkey = arch_check_pkey_sigaltstack(t->mm,
+				(unsigned long) ss_sp,
+				(unsigned long) ss_sp + ss_size);
+		if (pkey < 0)
+			return -EINVAL;
+
+		return pkey;
+
+	}
+
+	return 0;
+}
+
 static int
 do_sigaltstack (const stack_t *ss, stack_t *oss, unsigned long sp,
 		size_t min_ss_size)
@@ -4222,6 +4247,7 @@ do_sigaltstack (const stack_t *ss, stack_t *oss, unsigned long sp,
 		size_t ss_size = ss->ss_size;
 		unsigned ss_flags = ss->ss_flags;
 		int ss_mode;
+		int pkey = 0;
 
 		if (unlikely(on_sig_stack(sp)))
 			return -EPERM;
@@ -4231,13 +4257,18 @@ do_sigaltstack (const stack_t *ss, stack_t *oss, unsigned long sp,
 				ss_mode != 0))
 			return -EINVAL;
 
+		pkey = get_pkey_from_sigstack(ss_sp, ss_size);
+		if (pkey < 0)
+			return -EINVAL;
+
 		/*
 		 * Return before taking any locks if no actual
 		 * sigaltstack changes were requested.
 		 */
 		if (t->sas_ss_sp == (unsigned long)ss_sp &&
 		    t->sas_ss_size == ss_size &&
-		    t->sas_ss_flags == ss_flags)
+		    t->sas_ss_flags == ss_flags &&
+		    t->sas_ss_pkey == pkey)
 			return 0;
 
 		sigaltstack_lock();
@@ -4254,6 +4285,7 @@ do_sigaltstack (const stack_t *ss, stack_t *oss, unsigned long sp,
 			t->sas_ss_sp = (unsigned long) ss_sp;
 			t->sas_ss_size = ss_size;
 			t->sas_ss_flags = ss_flags;
+			t->sas_ss_pkey = pkey;
 		}
 		sigaltstack_unlock();
 	}

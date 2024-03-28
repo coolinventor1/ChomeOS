@@ -523,6 +523,30 @@
       },
       "revId": "0a3fd51988f5dbc02bc0e382bd6eeb3f12ebf3e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b02aec2_f9376664",
+        "filename": "drivers/media/pci/intel/ipu-mmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1440326
+      },
+      "writtenOn": "2024-03-28T06:42:52Z",
+      "side": 1,
+      "message": "\u003e Ricardo wants the l2_map() return error and the caller to unroll all the mapping, maybe it is our misunderstanding.\n\nIt\u0027s the original logic.",
+      "parentUuid": "f1237748_7b22aa9d",
+      "range": {
+        "startLine": 334,
+        "startChar": 5,
+        "endLine": 334,
+        "endChar": 10
+      },
+      "revId": "0a3fd51988f5dbc02bc0e382bd6eeb3f12ebf3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

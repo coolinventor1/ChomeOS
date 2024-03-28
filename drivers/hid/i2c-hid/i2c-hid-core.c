@@ -477,6 +477,33 @@ out_unlock:
 	return ret;
 }
 
+static ssize_t i2c_reset_store(struct device *dev,
+			       struct device_attribute *attr, const char *buf,
+			       size_t count)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct i2c_hid *ihid = i2c_get_clientdata(client);
+	int ret = i2c_hid_hwreset(ihid);
+
+	if (ret)
+		return ret;
+
+	return count;
+}
+static DEVICE_ATTR_WO(i2c_reset);
+
+static const struct attribute_group i2c_hid_attr_group = {
+	.attrs = (struct attribute *[]) {
+		  &dev_attr_i2c_reset.attr,
+		  NULL
+	}
+};
+
+static const struct attribute_group *i2c_hid_sysfs_groups[] = {
+	&i2c_hid_attr_group,
+	NULL
+};
+
 static void i2c_hid_get_input(struct i2c_hid *ihid)
 {
 	int ret;
@@ -499,6 +526,7 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
 	ret_size = ihid->inbuf[0] | ihid->inbuf[1] << 8;
 
 	if (!ret_size) {
+		dev_info(&ihid->client->dev, "Device reset completed.\n");
 		/* host or device initiated RESET completed */
 		if (test_and_clear_bit(I2C_HID_RESET_PENDING, &ihid->flags))
 			wake_up(&ihid->wait);
@@ -1243,6 +1271,14 @@ int i2c_hid_core_probe(struct i2c_client *client, struct i2chid_ops *ops,
 		ret = __i2c_hid_core_probe(ihid);
 		if (ret < 0)
 			goto err_power_down;
+	}
+
+	/* Add sysfs group here */
+	ret = devm_device_add_groups(&client->dev, i2c_hid_sysfs_groups);
+	if (ret < 0) {
+		dev_err(&client->dev,
+			"Failed to create sysfs entries: %d\n", ret);
+		goto err_power_down;
 	}
 
 	ret = i2c_hid_init_irq(client);

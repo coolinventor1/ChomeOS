@@ -50,6 +50,23 @@
       "message": "I\u0027m not sure if my +2 would be enough, but just leaving it here.",
       "revId": "924b04796f63e01a0c1591280ffd2ef135cdb6c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d23dfa_a37a9b9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2024-03-29T17:15:51Z",
+      "side": 1,
+      "message": "Some bots seem to be failing but I don\u0027t see the reason\nwhile diving into the bot pages, let\u0027s try again. I\ncould rebase on ToT but then Gerrit would think I\u0027m\nthe Uploader and won\u0027t consider my +2 enough. So I\u0027m\nthinking  about chumping the CQ altogether.",
+      "revId": "924b04796f63e01a0c1591280ffd2ef135cdb6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

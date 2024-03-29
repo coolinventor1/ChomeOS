@@ -123,6 +123,24 @@
       "parentUuid": "8e508dec_b20902e4",
       "revId": "27e209b942fe3cd87fb5bc2a4d13b7534c49652c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d993bcde_cccc4640",
+        "filename": "drivers/gpu/drm/i915/display/intel_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6237,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2024-03-29T20:00:17Z",
+      "side": 1,
+      "message": "It doesn\u0027t have to move unless there is a merge conflict while applying https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/gpu/drm/i915/display/intel_dp.c?h\u003dv6.8\u0026id\u003d84fd19644aefea24c7245c6f34e7d614a31b2e66  or another patch in the future.\n\nBut it is a good point you brought up and I am not as inclined with this suggestion as I was when I initially gave this suggestion.",
+      "parentUuid": "0f510ef2_8116dec8",
+      "revId": "27e209b942fe3cd87fb5bc2a4d13b7534c49652c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

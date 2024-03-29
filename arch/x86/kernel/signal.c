@@ -69,6 +69,21 @@ static inline int is_x32_frame(struct ksignal *ksig)
 
 #define MAX_FRAME_PADDING	(FRAME_ALIGNMENT - 1)
 
+static void addAccessToAltStack(u32 old_pkru)
+{
+	if (current->sas_ss_pkey) {
+		if (!__pkru_allows_write(old_pkru, current->sas_ss_pkey)) {
+			u32 new_pkru;
+			int pkey_shift;
+			pkey_shift = current->sas_ss_pkey * PKRU_BITS_PER_PKEY;
+			new_pkru = old_pkru;
+			//mask off both bit to give all access.
+			new_pkru &= ~((PKRU_AD_BIT|PKRU_WD_BIT) << pkey_shift);
+			write_pkru(new_pkru);
+		}
+	}
+}
+
 /*
  * Determine which stack to use..
  */
@@ -84,6 +99,7 @@ get_sigframe(struct ksignal *ksig, struct pt_regs *regs, size_t frame_size,
 	unsigned long math_size = 0;
 	unsigned long sp = regs->sp;
 	unsigned long buf_fx = 0;
+	u32 pkru_orig = read_pkru();
 
 	/* redzone */
 	if (!ia32_frame)
@@ -97,6 +113,7 @@ get_sigframe(struct ksignal *ksig, struct pt_regs *regs, size_t frame_size,
 		 * programs that don't use SS_AUTODISARM get compatible.
 		 */
 		if (sas_ss_flags(sp) == 0) {
+			addAccessToAltStack(pkru_orig);
 			sp = current->sas_ss_sp + current->sas_ss_size;
 			entering_altstack = true;
 		}
@@ -139,7 +156,7 @@ get_sigframe(struct ksignal *ksig, struct pt_regs *regs, size_t frame_size,
 	}
 
 	/* save i387 and extended state */
-	if (!copy_fpstate_to_sigframe(*fpstate, (void __user *)buf_fx, math_size))
+	if (!copy_fpstate_to_sigframe(*fpstate, (void __user *)buf_fx, math_size, pkru_orig))
 		return (void __user *)-1L;
 
 	return (void __user *)sp;

@@ -70,6 +70,23 @@
       "parentUuid": "0948b2f0_a54a88cc",
       "revId": "27e209b942fe3cd87fb5bc2a4d13b7534c49652c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2535ab31_d7c1d8e2",
+        "filename": "drivers/gpu/drm/i915/display/intel_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6237,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2024-03-29T17:05:18Z",
+      "side": 1,
+      "message": "Instead of moving intel_dp_aux_init to here.. we can do the\nintel_connector-\u003edp.dsc_decompression_aux \u003d \u0026intel_dp-\u003eaux; after intel_dp_aux_init();\n\nThat seems to me to be the shortest path to backport.",
+      "revId": "27e209b942fe3cd87fb5bc2a4d13b7534c49652c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

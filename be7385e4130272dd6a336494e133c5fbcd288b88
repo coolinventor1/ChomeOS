@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aaa8fa3_090debd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 285
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-03-29T05:49:39Z",
+      "side": 1,
+      "message": "ps285 : remove 5369290 (temp delay)",
+      "revId": "be7385e4130272dd6a336494e133c5fbcd288b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

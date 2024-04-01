@@ -490,6 +490,17 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+
+		hfrp_resv_mem: hfrp-reserved-memory@40000000 {
+			compatible = "mediatek,hfrp-resv-mem";
+			iommu-addresses = <0 0x00000000 1 0x40000000>; /* 1G */
+		};
+
+		vcp_resv_mem: vcp-reserved-memory@a0200000 {
+			compatible = "mediatek,me-vcp-reserved";
+			reg = <0 0xa0200000 0 0x01e00000>; /* 30MB */
+			no-map;
+		};
 	};
 
 	timer: timer {
@@ -1799,13 +1810,6 @@
 						0x0 0xfffff000 0x3 0x00001000>;
 					mtk,smmu-mode = "dma";
 				};
-				mm_iommu_group_1: mm-iommu-group-hfrp {
-					label = "mm_hfrp";
-					#address-cells = <2>;
-					#size-cells = <2>;
-					mtk,iommu-dma-range = <0x1 0x40000000 0x0 0x80000000>;
-					mtk,smmu-mode = "dma";
-				};
 			};
 		};
 
@@ -1892,6 +1896,175 @@
 			smi-user-id = <MTK_SMI_MMINFRA>;
 		};
 
+		vcp: vcp@31800000 {
+			compatible = "mediatek,vcp";
+			vcp-support = <1>;
+			power-domains = <&scpsys MT8196_POWER_DOMAIN_MM_PROC_DORMANT>;
+			iommus = <&mm_smmu 160>;
+			memory-region = <&hfrp_resv_mem>;
+			status = "okay";
+			reg = <0 0x31800000 0 0x60000>, /* tcm */
+				<0 0x31900000 0 0x1000>, /* bus tracker */
+				<0 0x31a04000 0 0x1000>, /* cfg */
+				<0 0x31a0a000 0 0x1000>, /* cfg core0 */
+				<0 0x31a0b000 0 0x1000>, /* intc core0 */
+				<0 0x31a0d000 0 0x1000>, /* cfg core1 */
+				<0 0x31a0e000 0 0x1000>, /* intc core1 */
+				<0 0x31a22000 0 0x1000>, /* bus dbg */
+				<0 0x31a70450 0 0x40>, /* bus prot */
+				<0 0x31aa0000 0 0x1000>, /* pwr ctrl */
+				<0 0x31b80000 0 0x100>, /* mbox0 base */
+				<0 0x31b80100 0 0x4>, /* mbox0 set */
+				<0 0x31b8010c 0 0x4>, /* mbox0 clr */
+				<0 0x31a70020 0 0x4>, /* mbox0 init */
+				<0 0x31b90000 0 0x100>, /* mbox1 base */
+				<0 0x31b90100 0 0x4>, /* mbox1 set */
+				<0 0x31b9010c 0 0x4>, /* mbox1 clr */
+				<0 0x31a70024 0 0x4>, /* mbox1 init */
+				<0 0x31ba0000 0 0x100>, /* mbox2 base */
+				<0 0x31ba0100 0 0x4>, /* mbox2 set */
+				<0 0x31ba010c 0 0x4>, /* mbox2 clr */
+				<0 0x31a70028 0 0x4>, /* mbox2 init */
+				<0 0x31bd0000 0 0x1000>, /* cfg ap*/
+				<0 0x31a70040 0 0x10>, /* cfg sec gpr */
+				<0 0x1c00091c 0 0x4>; /* vcp rdy */
+
+			reg-names = "vcp_sram_base",
+				"vcp_bus_tracker",
+				"vcp_cfgreg",
+				"vcp_cfgreg_core0",
+				"vcp_intc_core0",
+				"vcp_cfgreg_core1",
+				"vcp_intc_core1",
+				"vcp_bus_debug",
+				"vcp_bus_prot",
+				"vcp_pwr_ctl",
+				"mbox0_base",
+				"mbox0_set",
+				"mbox0_clr",
+				"mbox0_init",
+				"mbox1_base",
+				"mbox1_set",
+				"mbox1_clr",
+				"mbox1_init",
+				"mbox2_base",
+				"mbox2_set",
+				"mbox2_clr",
+				"mbox2_init",
+				"vcp_cfgreg_ap",
+				"vcp_sec_gpr",
+				"vcp_vlp_ao_rsvd7";
+
+			interrupts = <GIC_SPI 787 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 788 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 789 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 790 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 791 IRQ_TYPE_LEVEL_HIGH 0>;
+
+			interrupt-names = "wdt",
+				"reserved",
+				"mbox0",
+				"mbox1",
+				"mbox2";
+
+			vcp-sram-size = <0x00060000>;
+			vcp-dram-size = <0x01e00000>;
+			core-nums = <2>;	/* core number */
+			twohart = <1>;		/* two hart arch */
+			fmeter-ck = <24>;	/* clk table fmeter f_fmmup_ck */
+			fmeter-type = <5>;	/* fmeter type */
+			mbox-count = <3>;
+			vcp-ee-enable = <0>;
+			bus-debug-num-ports = <25>;
+			/*res-req-status = <0x1c00186c>;*/
+			/* id, mbox, send_size*/
+			send-table =
+				< 0 0 18>,/* IPI_OUT_VDEC_1 */
+				<15 1  8>,/* IPI_OUT_C_VCP_HWVOTER_DEBUG */
+				<16 1 18>,/* IPI_OUT_VENC_0 */
+				< 9 1  2>,/* IPI_OUT_MMDVFS_VCP */
+				<11 2 18>,/* IPI_OUT_MMQOS */
+				< 2 2  2>,/* IPI_OUT_C_SLEEP_0 */
+				< 3 2  3>,/* IPI_OUT_TEST_0 */
+				<32 2  2>;/* IPI_OUT_VCPCTL_0 */
+
+			/* id, mbox, recv_size, recv_opt */
+			recv-table =
+				< 1 0 18 0>,/* IPI_IN_VDEC_1 */
+				<15 1  8 1>,/* IPI_OUT_C_VCP_HWVOTER_DEBUG */
+				<17 1 18 0>,/* IPI_IN_VENC_0 */
+				<10 1  2 0>,/* IPI_IN_MMDVFS_VCP */
+				<12 2 18 0>,/* IPI_IN_MMQOS */
+				< 5 2  1 0>,/* IPI_IN_VCP_READY_0 */
+				< 2 2  1 1>;/* IPI_OUT_C_SLEEP_0 */
+
+			vcp-secure-dump = <0>;   /* enable dump via secure world*/
+			vcp-reserved-mem-key = "mediatek,me-vcp-reserved";
+			memorydump = <0x60000>, /* l2tcm */
+				<0x020000>, /* l1c */
+				<0x003f00>, /* regdump */
+				<0x000400>, /* trace buffer */
+				<0x160000>; /* dram */
+
+			vcp-mem-tbl = <0 0x30000>, /* VDEC_MEM_ID 192KB */
+				<1 0x12000>, /* VENC_MEM_ID 72KB */
+				<2 0x1000>, /* LOGGER 4KB*/
+				<3 0x400>, /* VDEC_SET_PROP_MEM_ID 1KB */
+				<4 0x400>, /* VENC_SET_PROP_MEM_ID 1KB */
+				<5 0x400>, /* VDEC_VCP_LOG_INFO_ID 1KB */
+				<6 0x400>, /* VENC_VCP_LOG_INFO_ID 1KB */
+				<8 0x1000>, /* MMDVFS_MEM_ID 4KB */
+				<9 0x1000>, /* MMQOS_MEM_ID 4KB */
+				<10 0x0>, /* secure dump, its size is in secure_dump_size */
+				<11 0x1000>; /* MMDVFS_MMUP_MEM_ID 4KB */
+		};
+
+		mmup: mmup@31a00000 {
+			compatible = "mediatek,mmup";
+			status = "okay";
+			l2tcm-offset = <0x031000>;
+			twohart = <0>;		/* two hart arch */
+			reg = <0 0x31bb0000 0 0x100>, /* mbox0 base, is actully mbox3 hw */
+				<0 0x31bb0100 0 0x4>, /* mbox0 set, is actully mbox3 hw*/
+				<0 0x31bb010c 0 0x4>, /* mbox0 clr, is actully mbox3 hw */
+				<0 0x31a7002c 0 0x4>, /* mbox0 init, is actully mbox3 hw */
+				<0 0x31bc0000 0 0x100>, /* mbox1 base, is actully mbox4 hw */
+				<0 0x31bc0100 0 0x4>, /* mbox1 set, is actully mbox4 hw */
+				<0 0x31bc010c 0 0x4>, /* mbox1 clr, is actully mbox4 hw*/
+				<0 0x31a70030 0 0x4>; /* mbox1 init, is actully mbox4 hw */
+
+			reg-names = "mbox0_base",
+				"mbox0_set",
+				"mbox0_clr",
+				"mbox0_init",
+				"mbox1_base",
+				"mbox1_set",
+				"mbox1_clr",
+				"mbox1_init";
+
+			mbox-count = <2>;
+			/* id, mbox, send_size*/
+			send-table =
+				<33 0  2>,/* IPI_OUT_MMDVFS_MMUP */
+				<13 0  2>,/* IPI_OUT_MMDEBUG */
+				<35 0  2>,/* IPI_OUT_VDISP */
+				<20 1  2>,/* IPI_OUT_C_SLEEP_1 */
+				<21 1  3>,/* IPI_OUT_TEST_1 */
+				<23 1  2>;/* IPI_OUT_VCPCTL_1 */
+
+			/* id, mbox, recv_size, recv_opt */
+			recv-table =
+				<34 0  2 0>,/* IPI_IN_MMDVFS_MMUP */
+				<14 0  2 0>,/* IPI_IN_MMDEBUG */
+				<26 1  1 0>,/* IPI_IN_VCP_READY_1 */
+				<20 1  1 1>;/* IPI_OUT_C_SLEEP_1 */
+
+			interrupts = <GIC_SPI 792 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 793 IRQ_TYPE_LEVEL_HIGH 0>;
+
+			interrupt-names = "mbox0",
+				"mbox1";
+		};
 
 		mminfra_hwv: syscon@31a80000 {
 			compatible = "mediatek,mt8196-mminfra_hwv", "syscon";
@@ -3173,6 +3346,27 @@
 			reg = <0 0x4c0a2000 0 0x1000>,
 			      <0 0x4c0b2000 0 0x1000>;
 			mtk,smmu = <&apu_smmu>;
+		};
+
+		vcp_io2: vcp-iommu-vdec {
+			compatible =  "mediatek,vcp-io-vdec";
+			vcp-support = <2>;
+		};
+
+		vcp_io3: vcp-iommu-venc {
+			compatible =  "mediatek,vcp-io-venc";
+			vcp-support = <3>;
+		};
+
+		vcp_io4: vcp-iommu-work {
+			compatible = "mediatek,vcp-io-work";
+			vcp-support = <4>;
+		};
+
+		vcp_io5: vcp-iommu-sec {
+			compatible =  "mediatek,vcp-io-sec";
+			#iommus = <&mm_smmu 173>;
+			vcp-support = <7>;
 		};
 	};
 };

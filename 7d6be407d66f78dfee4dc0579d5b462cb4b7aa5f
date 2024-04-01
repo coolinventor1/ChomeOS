@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7fa05bf_b6fcce0a",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-04-01T21:34:44Z",
+      "side": 1,
+      "message": "Does this list iteration need some sort of lock? It\u0027s added to with `mutex_lock(\u0026iommu_cb_set.cb_info[idx].lock)` taken in `cam_smmu_map_user_iova()`",
+      "revId": "7d6be407d66f78dfee4dc0579d5b462cb4b7aa5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

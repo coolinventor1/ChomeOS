@@ -16,6 +16,29 @@
       "message": "Conflicts:\n* drivers/gpu/drm/tegra/Kconfig\nThe change has already been included in the cros branch. Keep using the cros version.\n* drivers/gpu/drm/tegra/dpaux.c\napply the only new change of 56ec754fd767 on top of the cros version.\n* drivers/net/wireless/marvell/mwifiex/main.c\nthe incoming patch  [0454915c836b wireless: Remove redundant \u0027flush_workqueue()\u0027 calls] conflicts with [9d3f34ee1ddd1 CHROMIUM: wifi: mwifiex: Replace RX workqueues with kthreads]\nresolution: keep the change of 9d3f34ee1ddd1 in the cros branch.",
       "revId": "4b218e9e96ec0801c5fb89f4cb4d2feb37b65ab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51de0dfc_cb31946f",
+        "filename": "drivers/net/wireless/marvell/mwifiex/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-04-01T09:05:59Z",
+      "side": 1,
+      "message": "Hi Pin-yen, could you take a look and see if the change of 9d3f34ee1ddd1 still make sense? Thanks.\n\n[9d3f34ee1ddd1 CHROMIUM: wifi: mwifiex: Replace RX workqueues with kthreads] conflicts with the incoming patch  [0454915c836b wireless: Remove redundant \u0027flush_workqueue()\u0027 calls]. Keep the change of the Chromium patch here.",
+      "range": {
+        "startLine": 505,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 28
+      },
+      "revId": "4b218e9e96ec0801c5fb89f4cb4d2feb37b65ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

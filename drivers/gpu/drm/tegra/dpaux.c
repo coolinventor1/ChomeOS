@@ -18,8 +18,13 @@
 #include <linux/reset.h>
 #include <linux/workqueue.h>
 
+<<<<<<< HEAD   (c3c0f9 CHROMIUM: ARM64: Enable CONFIG_ANDROID_V_CPUFREQ_VIRT)
 #include <drm/display/drm_dp_helper.h>
 #include <drm/display/drm_dp_aux_bus.h>
+=======
+#include <drm/drm_dp_helper.h>
+#include <drm/drm_dp_aux_bus.h>
+>>>>>>> BRANCH (9465fe Linux 5.15.153)
 #include <drm/drm_panel.h>
 
 #include "dp.h"
@@ -524,7 +529,7 @@ static int tegra_dpaux_probe(struct platform_device *pdev)
 	if (err < 0) {
 		dev_err(dpaux->dev, "failed to request IRQ#%u: %d\n",
 			dpaux->irq, err);
-		return err;
+		goto err_pm_disable;
 	}
 
 	disable_irq(dpaux->irq);
@@ -544,7 +549,7 @@ static int tegra_dpaux_probe(struct platform_device *pdev)
 	 */
 	err = tegra_dpaux_pad_config(dpaux, DPAUX_PADCTL_FUNC_I2C);
 	if (err < 0)
-		return err;
+		goto err_pm_disable;
 
 #ifdef CONFIG_GENERIC_PINCONF
 	dpaux->desc.name = dev_name(&pdev->dev);
@@ -557,7 +562,8 @@ static int tegra_dpaux_probe(struct platform_device *pdev)
 	dpaux->pinctrl = devm_pinctrl_register(&pdev->dev, &dpaux->desc, dpaux);
 	if (IS_ERR(dpaux->pinctrl)) {
 		dev_err(&pdev->dev, "failed to register pincontrol\n");
-		return PTR_ERR(dpaux->pinctrl);
+		err = PTR_ERR(dpaux->pinctrl);
+		goto err_pm_disable;
 	}
 #endif
 	/* enable and clear all interrupts */
@@ -573,10 +579,19 @@ static int tegra_dpaux_probe(struct platform_device *pdev)
 	err = devm_of_dp_aux_populate_ep_devices(&dpaux->aux);
 	if (err < 0) {
 		dev_err(dpaux->dev, "failed to populate AUX bus: %d\n", err);
+<<<<<<< HEAD   (c3c0f9 CHROMIUM: ARM64: Enable CONFIG_ANDROID_V_CPUFREQ_VIRT)
 		return err;
+=======
+		goto err_pm_disable;
+>>>>>>> BRANCH (9465fe Linux 5.15.153)
 	}
 
 	return 0;
+
+err_pm_disable:
+	pm_runtime_put_sync(&pdev->dev);
+	pm_runtime_disable(&pdev->dev);
+	return err;
 }
 
 static int tegra_dpaux_remove(struct platform_device *pdev)

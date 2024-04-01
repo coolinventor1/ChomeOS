@@ -81,6 +81,12 @@ static int amdgpu_preempt_mgr_new(struct ttm_resource_manager *man,
 static void amdgpu_preempt_mgr_del(struct ttm_resource_manager *man,
 				   struct ttm_resource *res)
 {
+<<<<<<< HEAD   (c3c0f9 CHROMIUM: ARM64: Enable CONFIG_ANDROID_V_CPUFREQ_VIRT)
+=======
+	struct amdgpu_preempt_mgr *mgr = to_preempt_mgr(man);
+
+	atomic64_sub(res->num_pages, &mgr->used);
+>>>>>>> BRANCH (9465fe Linux 5.15.153)
 	ttm_resource_fini(man, res);
 	kfree(res);
 }

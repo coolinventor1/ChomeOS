@@ -30,6 +30,7 @@
 #include <drm/ttm/ttm_bo_driver.h>
 
 /**
+<<<<<<< HEAD   (c3c0f9 CHROMIUM: ARM64: Enable CONFIG_ANDROID_V_CPUFREQ_VIRT)
  * ttm_lru_bulk_move_init - initialize a bulk move structure
  * @bulk: the structure to init
  *
@@ -172,6 +173,14 @@ void ttm_resource_move_to_lru_tail(struct ttm_resource *res)
  * @res: the resource object to inistilize
  *
  * Initialize a new resource object. Counterpart of ttm_resource_fini().
+=======
+ * ttm_resource_init - resource object constructure
+ * @bo: buffer object this resources is allocated for
+ * @place: placement of the resource
+ * @res: the resource object to inistilize
+ *
+ * Initialize a new resource object. Counterpart of &ttm_resource_fini.
+>>>>>>> BRANCH (9465fe Linux 5.15.153)
  */
 void ttm_resource_init(struct ttm_buffer_object *bo,
                        const struct ttm_place *place,
@@ -206,6 +215,7 @@ EXPORT_SYMBOL(ttm_resource_init);
  * @res: the resource to clean up
  *
  * Should be used by resource manager backends to clean up the TTM resource
+<<<<<<< HEAD   (c3c0f9 CHROMIUM: ARM64: Enable CONFIG_ANDROID_V_CPUFREQ_VIRT)
  * objects before freeing the underlying structure. Makes sure the resource is
  * removed from the LRU before destruction.
  * Counterpart of ttm_resource_init().
@@ -219,6 +229,14 @@ void ttm_resource_fini(struct ttm_resource_manager *man,
 	list_del_init(&res->lru);
 	man->usage -= res->num_pages << PAGE_SHIFT;
 	spin_unlock(&bdev->lru_lock);
+=======
+ * objects before freeing the underlying structure. Counterpart of
+ * &ttm_resource_init
+ */
+void ttm_resource_fini(struct ttm_resource_manager *man,
+		       struct ttm_resource *res)
+{
+>>>>>>> BRANCH (9465fe Linux 5.15.153)
 }
 EXPORT_SYMBOL(ttm_resource_fini);
 

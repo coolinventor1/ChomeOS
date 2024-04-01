@@ -498,15 +498,20 @@ static void mwifiex_free_adapter(struct mwifiex_adapter *adapter)
 static void mwifiex_terminate_workqueue(struct mwifiex_adapter *adapter)
 {
 	if (adapter->workqueue) {
-		flush_workqueue(adapter->workqueue);
 		destroy_workqueue(adapter->workqueue);
 		adapter->workqueue = NULL;
 	}
 
+<<<<<<< HEAD   (c3c0f9 CHROMIUM: ARM64: Enable CONFIG_ANDROID_V_CPUFREQ_VIRT)
 	if (adapter->rx_thread) {
 		kthread_flush_worker(adapter->rx_thread);
 		kthread_destroy_worker(adapter->rx_thread);
 		adapter->rx_thread = NULL;
+=======
+	if (adapter->rx_workqueue) {
+		destroy_workqueue(adapter->rx_workqueue);
+		adapter->rx_workqueue = NULL;
+>>>>>>> BRANCH (9465fe Linux 5.15.153)
 	}
 }
 

@@ -1860,9 +1860,15 @@ int tegra_dc_state_setup_clock(struct tegra_dc *dc,
 	return 0;
 }
 
+<<<<<<< HEAD   (c3c0f9 CHROMIUM: ARM64: Enable CONFIG_ANDROID_V_CPUFREQ_VIRT)
 static void tegra_dc_update_voltage_state(struct tegra_dc *dc,
 					  struct tegra_dc_state *state)
+=======
+static void tegra_dc_set_clock_rate(struct tegra_dc *dc,
+				    struct tegra_dc_state *state)
+>>>>>>> BRANCH (9465fe Linux 5.15.153)
 {
+<<<<<<< HEAD   (c3c0f9 CHROMIUM: ARM64: Enable CONFIG_ANDROID_V_CPUFREQ_VIRT)
 	unsigned long rate, pstate;
 	struct dev_pm_opp *opp;
 	int err;
@@ -1909,6 +1915,8 @@ static void tegra_dc_update_voltage_state(struct tegra_dc *dc,
 static void tegra_dc_set_clock_rate(struct tegra_dc *dc,
 				    struct tegra_dc_state *state)
 {
+=======
+>>>>>>> BRANCH (9465fe Linux 5.15.153)
 	int err;
 
 	err = clk_set_parent(dc->clk, state->clk);
@@ -1939,8 +1947,11 @@ static void tegra_dc_set_clock_rate(struct tegra_dc *dc,
 	DRM_DEBUG_KMS("rate: %lu, div: %u\n", clk_get_rate(dc->clk),
 		      state->div);
 	DRM_DEBUG_KMS("pclk: %lu\n", state->pclk);
+<<<<<<< HEAD   (c3c0f9 CHROMIUM: ARM64: Enable CONFIG_ANDROID_V_CPUFREQ_VIRT)
 
 	tegra_dc_update_voltage_state(dc, state);
+=======
+>>>>>>> BRANCH (9465fe Linux 5.15.153)
 }
 
 static void tegra_dc_stop(struct tegra_dc *dc)

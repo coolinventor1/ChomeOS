@@ -152,7 +152,11 @@ static int amdgpu_gtt_mgr_new(struct ttm_resource_manager *man,
 	return 0;
 
 err_free:
+<<<<<<< HEAD   (c3c0f9 CHROMIUM: ARM64: Enable CONFIG_ANDROID_V_CPUFREQ_VIRT)
 	ttm_resource_fini(man, &node->base);
+=======
+	ttm_resource_fini(man, &node->base.base);
+>>>>>>> BRANCH (9465fe Linux 5.15.153)
 	kfree(node);
 	return r;
 }
@@ -176,6 +180,12 @@ static void amdgpu_gtt_mgr_del(struct ttm_resource_manager *man,
 		drm_mm_remove_node(&node->mm_nodes[0]);
 	spin_unlock(&mgr->lock);
 
+<<<<<<< HEAD   (c3c0f9 CHROMIUM: ARM64: Enable CONFIG_ANDROID_V_CPUFREQ_VIRT)
+=======
+	if (!(res->placement & TTM_PL_FLAG_TEMPORARY))
+		atomic64_sub(res->num_pages, &mgr->used);
+
+>>>>>>> BRANCH (9465fe Linux 5.15.153)
 	ttm_resource_fini(man, res);
 	kfree(node);
 }

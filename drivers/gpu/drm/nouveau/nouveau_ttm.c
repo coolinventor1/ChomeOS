@@ -40,6 +40,7 @@ nouveau_manager_del(struct ttm_resource_manager *man,
 		    struct ttm_resource *reg)
 {
 	nouveau_mem_del(man, reg);
+<<<<<<< HEAD   (c3c0f9 CHROMIUM: ARM64: Enable CONFIG_ANDROID_V_CPUFREQ_VIRT)
 }
 
 static bool
@@ -58,6 +59,8 @@ nouveau_manager_compatible(struct ttm_resource_manager *man,
 			   size_t size)
 {
 	return nouveau_mem_compatible(res, place, size);
+=======
+>>>>>>> BRANCH (9465fe Linux 5.15.153)
 }
 
 static int

@@ -89,7 +89,11 @@ static int ttm_range_man_alloc(struct ttm_resource_manager *man,
 	spin_unlock(&rman->lock);
 
 	if (unlikely(ret)) {
+<<<<<<< HEAD   (c3c0f9 CHROMIUM: ARM64: Enable CONFIG_ANDROID_V_CPUFREQ_VIRT)
 		ttm_resource_fini(man, &node->base);
+=======
+		ttm_resource_fini(man, *res);
+>>>>>>> BRANCH (9465fe Linux 5.15.153)
 		kfree(node);
 		return ret;
 	}

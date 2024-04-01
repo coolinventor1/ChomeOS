@@ -554,12 +554,21 @@ static int amdgpu_vram_mgr_new(struct ttm_resource_manager *man,
 	*res = &vres->base;
 	return 0;
 
+<<<<<<< HEAD   (c3c0f9 CHROMIUM: ARM64: Enable CONFIG_ANDROID_V_CPUFREQ_VIRT)
 error_free_blocks:
 	drm_buddy_free_list(mm, &vres->blocks);
 	mutex_unlock(&mgr->lock);
 error_fini:
 	ttm_resource_fini(man, &vres->base);
 	kfree(vres);
+=======
+error_free:
+	while (i--)
+		drm_mm_remove_node(&node->mm_nodes[i]);
+	spin_unlock(&mgr->lock);
+	ttm_resource_fini(man, &node->base);
+	kvfree(node);
+>>>>>>> BRANCH (9465fe Linux 5.15.153)
 
 	return r;
 }
@@ -594,7 +603,11 @@ static void amdgpu_vram_mgr_del(struct ttm_resource_manager *man,
 	atomic64_sub(vis_usage, &mgr->vis_usage);
 
 	ttm_resource_fini(man, res);
+<<<<<<< HEAD   (c3c0f9 CHROMIUM: ARM64: Enable CONFIG_ANDROID_V_CPUFREQ_VIRT)
 	kfree(vres);
+=======
+	kvfree(node);
+>>>>>>> BRANCH (9465fe Linux 5.15.153)
 }
 
 /**

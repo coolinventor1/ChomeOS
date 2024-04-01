@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7455d745_28b9e039",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 287
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-04-01T10:09:14Z",
+      "side": 1,
+      "message": "ps287: revise 5317133",
+      "revId": "58f04aa19110718b3298f3792b9582a37846edfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8360da4_1405f331",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-04-01T15:01:04Z",
+      "side": 1,
+      "message": "drivers/cpufreq/brcmstb-avs-cpufreq.c:486:23: error: \n      mixing declarations and code is incompatible with standards before C99\n      [-Werror,-Wdeclaration-after-statement]\n  486 |         struct private_data *priv \u003d policy-\u003edriver_data;\n  \nThis needs to be fixed, similar to what I did in the most recent 5.10 merge.",
+      "revId": "4b218e9e96ec0801c5fb89f4cb4d2feb37b65ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51de0dfc_cb31946f",

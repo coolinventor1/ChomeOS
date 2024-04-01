@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6326d2d0_c864f135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-01T12:50:04Z",
+      "side": 1,
+      "message": "Mostly minor comments, looks okay to me in general",
+      "revId": "e64885b78172be5eeb7b25940daae3e1d865d372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1924b8c9_f9444809",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-01T12:50:04Z",
+      "side": 1,
+      "message": "This works, but not as intuitive while reading... I\u0027d say this `rdata` and the above one in `himax_mcu_register_write` as `wdata`.",
+      "range": {
+        "startLine": 1367,
+        "startChar": 65,
+        "endLine": 1367,
+        "endChar": 72
+      },
+      "revId": "e64885b78172be5eeb7b25940daae3e1d865d372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "089ae3f0_5a1dab8b",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2559,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-01T12:50:04Z",
+      "side": 1,
+      "message": "`himax_check_power_status()` uses the return value, so this is incorrct.",
+      "range": {
+        "startLine": 2557,
+        "startChar": 54,
+        "endLine": 2559,
+        "endChar": 58
+      },
+      "revId": "e64885b78172be5eeb7b25940daae3e1d865d372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fabd140_aa168d9b",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 3240,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-01T12:50:04Z",
+      "side": 1,
+      "message": "Why not just register directly but put it in a workqueue?",
+      "range": {
+        "startLine": 3240,
+        "startChar": 34,
+        "endLine": 3240,
+        "endChar": 52
+      },
+      "revId": "e64885b78172be5eeb7b25940daae3e1d865d372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

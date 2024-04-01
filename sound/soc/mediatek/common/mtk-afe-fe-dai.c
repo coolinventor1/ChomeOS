@@ -15,10 +15,38 @@
 #include <sound/pcm_params.h>
 #include "mtk-afe-fe-dai.h"
 #include "mtk-base-afe.h"
+#include "mtk-afe-external.h"
 
+#if IS_ENABLED(CONFIG_SND_SOC_MTK_SRAM)
+#include "mtk-sram-manager.h"
+#endif
+#include "mtk-mmap-ion.h"
 #define AFE_BASE_END_OFFSET 8
+static unsigned int g_channel;
 
-static int mtk_regmap_update_bits(struct regmap *map, int reg,
+int mtk_get_channel_value(void)
+{
+	return g_channel;
+}
+EXPORT_SYMBOL(mtk_get_channel_value);
+
+static bool is_semaphore_control_need(bool is_scp_sema_support)
+{
+	bool is_adsp_active = false;
+
+#if defined(CONFIG_MTK_AUDIODSP_SUPPORT)
+	is_adsp_active = is_adsp_feature_in_active();
+#endif
+
+	/* If is_scp_sema_support is true,
+	 * scp semaphore is to ensure AP/SCP/ADSP synchronization.
+	 * Otherwise, using adsp semaphore for synchronization
+	 * if adsp feature is active.
+	 */
+	return is_scp_sema_support | is_adsp_active;
+}
+
+int mtk_regmap_update_bits(struct regmap *map, int reg,
 			   unsigned int mask,
 			   unsigned int val, int shift)
 {
@@ -26,13 +54,16 @@ static int mtk_regmap_update_bits(struct regmap *map, int reg,
 		return 0;
 	return regmap_update_bits(map, reg, mask << shift, val << shift);
 }
+EXPORT_SYMBOL(mtk_regmap_update_bits);
 
-static int mtk_regmap_write(struct regmap *map, int reg, unsigned int val)
+int mtk_regmap_write(struct regmap *map, int reg, unsigned int val)
+
 {
 	if (reg < 0)
 		return 0;
 	return regmap_write(map, reg, val);
 }
+EXPORT_SYMBOL(mtk_regmap_write);
 
 int mtk_afe_fe_startup(struct snd_pcm_substream *substream,
 		       struct snd_soc_dai *dai)
@@ -124,23 +155,149 @@ int mtk_afe_fe_hw_params(struct snd_pcm_substream *substream,
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	int id = snd_soc_rtd_to_cpu(rtd, 0)->id;
 	struct mtk_base_afe_memif *memif = &afe->memif[id];
-	int ret;
+	int ret = 0;
 	unsigned int channels = params_channels(params);
 	unsigned int rate = params_rate(params);
 	snd_pcm_format_t format = params_format(params);
+	struct snd_dma_buffer *dmab = NULL;
+	bool using_dram = false;
 
-	if (afe->request_dram_resource)
-		afe->request_dram_resource(afe->dev);
+	// mmap don't alloc buffer
+	if (memif->use_mmap_share_mem != 0) {
+		unsigned long phy_addr;
+		void *vir_addr;
 
-	dev_dbg(afe->dev, "%s(), %s, ch %d, rate %d, fmt %d, dma_addr %pad, dma_area %p, dma_bytes 0x%zx\n",
-		__func__, memif->data->name,
-		channels, rate, format,
-		&substream->runtime->dma_addr,
-		substream->runtime->dma_area,
-		substream->runtime->dma_bytes);
+		substream->runtime->dma_bytes = params_buffer_bytes(params);
+		if (substream->runtime->dma_bytes > MMAP_BUFFER_SIZE) {
+			substream->runtime->dma_bytes = MMAP_BUFFER_SIZE;
+			dev_warn(afe->dev, "%s(), mmap error buffer size\n",
+				 __func__);
+		}
+		if (memif->use_mmap_share_mem == 1) {
+			mtk_get_mmap_dl_buffer(&phy_addr, &vir_addr);
+			dev_info(afe->dev, "%s, DL assign area %p, addr %ld\n",
+				 __func__, vir_addr, phy_addr);
+			substream->runtime->dma_area = vir_addr;
+			substream->runtime->dma_addr = phy_addr;
+		} else if (memif->use_mmap_share_mem == 2) {
+			mtk_get_mmap_ul_buffer(&phy_addr, &vir_addr);
+			dev_info(afe->dev, "%s, UL assign area %p, addr %ld\n",
+				 __func__, vir_addr, phy_addr);
+			substream->runtime->dma_area = vir_addr;
+			substream->runtime->dma_addr = phy_addr;
+		} else {
+			dev_warn(afe->dev, "mmap share mem %d not support\n",
+				 memif->use_mmap_share_mem);
+		}
+		goto MEM_ALLOCATE_DONE;
+	}
 
-	memset_io((void __force __iomem *)substream->runtime->dma_area, 0,
+#if IS_ENABLED(CONFIG_SND_SOC_MTK_SRAM)
+	/*
+	 * hw_params may be called several time,
+	 * free sram of this substream first
+	 */
+	mtk_audio_sram_free(afe->sram, substream);
+
+	substream->runtime->dma_bytes = params_buffer_bytes(params);
+
+	if (memif->use_dram_only == 0 &&
+	    mtk_audio_sram_allocate(afe->sram,
+				    &substream->runtime->dma_addr,
+				    &substream->runtime->dma_area,
+				    substream->runtime->dma_bytes,
+				    substream,
+				    params_format(params), false, false) == 0) {
+		memif->using_sram = 1;
+#if IS_ENABLED(CONFIG_MTK_VOW_SUPPORT)
+		if (memif->vow_barge_in_enable)
+			memif->vow_barge_in_using_dram = false;
+#endif
+	} else
+#endif
+	{
+		memif->using_sram = 0;
+#if IS_ENABLED(CONFIG_MTK_VOW_SUPPORT)
+		if (memif->vow_barge_in_enable) {
+			ret = notify_allocate_mem(NOTIFIER_VOW_ALLOCATE_MEM, substream);
+			if (ret != NOTIFY_STOP) {
+				dev_err(afe->dev,
+					"%s(), vow_barge_in allocate mem err: %d\n",
+					__func__, ret);
+				return -EINVAL;
+			}
+			memif->vow_barge_in_using_dram = true;
+			goto MEM_ALLOCATE_DONE;
+		}
+#endif
+
+#if IS_ENABLED(CONFIG_SND_SOC_MTK_AUDIO_DSP)
+		if (memif->use_adsp_share_mem) {
+			ret = mtk_adsp_allocate_mem(substream,
+						    params_buffer_bytes(params));
+			using_dram = true;
+			if (ret < 0) {
+				dev_err(afe->dev, "%s(), adsp_share_mem: %d, err: %d\n",
+					__func__, memif->use_adsp_share_mem, ret);
+				return ret;
+			}
+
+			goto MEM_ALLOCATE_DONE;
+		}
+#endif
+
+#if IS_ENABLED(CONFIG_MTK_SCP_AUDIO)
+		if (memif->use_scp_share_mem) {
+			ret = mtk_scp_allocate_mem(substream,
+						    params_buffer_bytes(params));
+			if (ret < 0) {
+				dev_info(afe->dev, "%s(), scp_share_mem: %d, err: %d\n",
+					__func__, memif->use_scp_share_mem, ret);
+				return ret;
+			}
+
+			goto MEM_ALLOCATE_DONE;
+		}
+#endif
+
+#if IS_ENABLED(CONFIG_MTK_ULTRASND_PROXIMITY)
+	if (memif->scp_ultra_enable) {
+		ret = notify_allocate_mem(NOTIFIER_ULTRASOUND_ALLOCATE_MEM, substream);
+		if (ret != NOTIFY_STOP) {
+			dev_err(afe->dev, "%s(), scp_ultra_enable: %d, err: %d\n",
+				__func__, memif->scp_ultra_enable, ret);
+			return -EINVAL;
+		}
+
+		goto MEM_ALLOCATE_DONE;
+	}
+#endif
+		ret = snd_pcm_lib_malloc_pages(substream,
+					       params_buffer_bytes(params));
+		using_dram = true;
+		if (ret < 0) {
+			dev_err(afe->dev,
+				"%s(), snd_pcm_lib_malloc_pages err: %d\n",
+				__func__, ret);
+			return ret;
+		}
+	}
+MEM_ALLOCATE_DONE:
+	dev_info(afe->dev,
+		 "%s(), %s, use_adsp_share_mem %d, using_sram %d, use_dram_only %d, ch %d, rate %d, fmt %d, dma_addr %pad, dma_area %p, dma_bytes 0x%zx\n",
+		 __func__, memif->data->name,
+		 memif->use_adsp_share_mem,
+		 memif->using_sram, memif->use_dram_only,
+		 channels, rate, format,
+		 &substream->runtime->dma_addr,
+		 substream->runtime->dma_area,
+		 substream->runtime->dma_bytes);
+
+	memset_io(substream->runtime->dma_area, 0,
 		  substream->runtime->dma_bytes);
+
+	if (memif->using_sram == 0 && afe->request_dram_resource)
+		afe->request_dram_resource(afe->dev);
 
 	/* set addr */
 	ret = mtk_memif_set_addr(afe, id,
@@ -176,6 +333,25 @@ int mtk_afe_fe_hw_params(struct snd_pcm_substream *substream,
 			__func__, id, format, ret);
 		return ret;
 	}
+#if IS_ENABLED(CONFIG_SND_SOC_MTK_AUDIO_DSP)
+	afe_pcm_ipi_to_dsp(AUDIO_DSP_TASK_PCM_HWPARAM,
+			   substream, params, dai, afe);
+#endif
+	if (!using_dram) {
+		dmab = kzalloc(sizeof(*dmab), GFP_KERNEL);
+		if (!dmab)
+			return -ENOMEM;
+		dmab->area = substream->runtime->dma_area;
+		dmab->addr = substream->runtime->dma_addr;
+		dmab->bytes = substream->runtime->dma_bytes;
+		dmab->dev = substream->dma_buffer.dev;
+		snd_pcm_set_runtime_buffer(substream, dmab);
+	}
+
+#if IS_ENABLED(CONFIG_MTK_SCP_AUDIO)
+	afe_pcm_ipi_to_scp(AUDIO_DSP_TASK_PCM_HWPARAM,
+			   substream, params, dai, afe);
+#endif
 
 	return 0;
 }
@@ -185,11 +361,92 @@ int mtk_afe_fe_hw_free(struct snd_pcm_substream *substream,
 		       struct snd_soc_dai *dai)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct mtk_base_afe_memif *memif = &afe->memif[cpu_dai->id];
 
-	if (afe->release_dram_resource)
+	dev_info(afe->dev,
+		 "%s(), %s, use_adsp_share_mem %d, using_sram %d, use_dram_only %d, dma_addr %pad, dma_area %p, dma_bytes 0x%zx, vow_barge_in_enable %d\n",
+		 __func__, memif->data->name,
+		 memif->use_adsp_share_mem,
+		 memif->using_sram, memif->use_dram_only,
+		 &substream->runtime->dma_addr,
+		 substream->runtime->dma_area,
+		 substream->runtime->dma_bytes,
+		 memif->vow_barge_in_enable);
+
+	if (memif->err_close_order)
+		dump_stack();
+
+#if IS_ENABLED(CONFIG_SND_SOC_MTK_AUDIO_DSP)
+	afe_pcm_ipi_to_dsp(AUDIO_DSP_TASK_PCM_HWFREE,
+			   substream, NULL, dai, afe);
+#endif
+
+#if IS_ENABLED(CONFIG_MTK_SCP_AUDIO)
+	afe_pcm_ipi_to_scp(AUDIO_DSP_TASK_PCM_HWFREE,
+			   substream, NULL, dai, afe);
+#endif
+
+#if IS_ENABLED(CONFIG_MTK_VOW_SUPPORT)
+	if (memif->vow_barge_in_enable) {
+		// audio irq stop
+		vow_barge_in_disable_memif(afe, memif);
+		// send ipi to SCP
+		vow_barge_in_hw_free(afe);
+	}
+#endif
+
+#if IS_ENABLED(CONFIG_MTK_ULTRASND_PROXIMITY)
+	if (memif->scp_ultra_enable)
+		ultra_stop_memif(afe);
+#endif
+
+	if (memif->using_sram == 0 && afe->release_dram_resource)
 		afe->release_dram_resource(afe->dev);
 
-	return 0;
+	// mmap do not free buffer
+	if (memif->use_mmap_share_mem) {
+		kfree(substream->runtime->dma_buffer_p);
+		snd_pcm_set_runtime_buffer(substream, NULL);
+		return 0;
+	}
+
+#if IS_ENABLED(CONFIG_SND_SOC_MTK_SRAM)
+	if (memif->using_sram) {
+		memif->using_sram = 0;
+		kfree(substream->runtime->dma_buffer_p);
+		snd_pcm_set_runtime_buffer(substream, NULL);
+		return mtk_audio_sram_free(afe->sram, substream);
+	}
+#endif
+	{
+#if IS_ENABLED(CONFIG_SND_SOC_MTK_AUDIO_DSP)
+		if (is_adsp_genpool_addr_valid(substream))
+			return mtk_adsp_free_mem(substream);
+#endif
+#if IS_ENABLED(CONFIG_MTK_SCP_AUDIO)
+		if (is_scp_genpool_addr_valid(substream))
+			return mtk_scp_free_mem(substream);
+#endif
+#if IS_ENABLED(CONFIG_MTK_ULTRASND_PROXIMITY)
+		// ultrasound uses reserve dram, ignore free
+		if (is_ultra_reserved_dram_addr_valid(substream)) {
+			kfree(substream->runtime->dma_buffer_p);
+			snd_pcm_set_runtime_buffer(substream, NULL);
+			return 0;
+		}
+#endif
+#if IS_ENABLED(CONFIG_MTK_VOW_SUPPORT)
+		// vow uses reserve dram, ignore free
+		if (memif->vow_barge_in_using_dram) {
+			memif->vow_barge_in_using_dram = false;
+			return 0;
+		}
+#endif
+
+		return snd_pcm_lib_free_pages(substream);
+	}
 }
 EXPORT_SYMBOL_GPL(mtk_afe_fe_hw_free);
 
@@ -370,6 +627,23 @@ int mtk_afe_resume(struct snd_soc_component *component)
 }
 EXPORT_SYMBOL_GPL(mtk_afe_resume);
 
+unsigned int is_afe_need_triggered(struct mtk_base_afe_memif *memif)
+{
+	/* memif and irq enable control of SCP and ADSP
+	 * features will be set in ADSP and SCP side.
+	 */
+
+	if (memif->use_adsp_share_mem ||
+	    memif->vow_barge_in_enable ||
+#if IS_ENABLED(CONFIG_MTK_SCP_AUDIO)
+	    memif->use_scp_share_mem ||
+#endif
+	    memif->scp_ultra_enable)
+		return false;
+
+	return true;
+}
+EXPORT_SYMBOL_GPL(is_afe_need_triggered);
 int mtk_memif_set_enable(struct mtk_base_afe *afe, int id)
 {
 	struct mtk_base_afe_memif *memif = &afe->memif[id];
@@ -397,6 +671,89 @@ int mtk_memif_set_disable(struct mtk_base_afe *afe, int id)
 				      1, 0, memif->data->enable_shift);
 }
 EXPORT_SYMBOL_GPL(mtk_memif_set_disable);
+int mtk_irq_set_enable(struct mtk_base_afe *afe,
+		       const struct mtk_base_irq_data *irq_data,
+		       int afe_id)
+{
+	int ret = 0;
+	int adsp_sem_ret = NOTIFY_STOP;
+	int get_sema_type;
+	int release_sema_type;
+
+	if (!afe)
+		return -ENODEV;
+	if (!irq_data)
+		return -ENODEV;
+
+	get_sema_type = afe->is_scp_sema_support ?
+			    NOTIFIER_SCP_3WAY_SEMAPHORE_GET :
+			    NOTIFIER_ADSP_3WAY_SEMAPHORE_GET;
+	release_sema_type = afe->is_scp_sema_support ?
+				NOTIFIER_SCP_3WAY_SEMAPHORE_RELEASE :
+				NOTIFIER_ADSP_3WAY_SEMAPHORE_RELEASE;
+
+	if (!is_semaphore_control_need(afe->is_scp_sema_support))
+		return regmap_update_bits(afe->regmap, irq_data->irq_en_reg,
+					  1 << irq_data->irq_en_shift,
+					  1 << irq_data->irq_en_shift);
+
+	adsp_sem_ret =
+		notify_3way_semaphore_control(get_sema_type, NULL);
+	if (adsp_sem_ret != NOTIFY_STOP) {
+		pr_info("%s error, adsp_sem_ret[%d]\n", __func__, ret);
+		return -EBUSY;
+	}
+
+	regmap_update_bits(afe->regmap, irq_data->irq_en_reg,
+			   1 << irq_data->irq_en_shift,
+			   1 << irq_data->irq_en_shift);
+	notify_3way_semaphore_control(release_sema_type, NULL);
+
+	return ret;
+}
+EXPORT_SYMBOL_GPL(mtk_irq_set_enable);
+
+int mtk_irq_set_disable(struct mtk_base_afe *afe,
+			const struct mtk_base_irq_data *irq_data,
+			int afe_id)
+{
+	int ret = 0;
+	int adsp_sem_ret = NOTIFY_STOP;
+	int get_sema_type;
+	int release_sema_type;
+
+	if (!afe)
+		return -EPERM;
+	if (!irq_data)
+		return -EPERM;
+
+	get_sema_type = afe->is_scp_sema_support ?
+			    NOTIFIER_SCP_3WAY_SEMAPHORE_GET :
+			    NOTIFIER_ADSP_3WAY_SEMAPHORE_GET;
+	release_sema_type = afe->is_scp_sema_support ?
+				NOTIFIER_SCP_3WAY_SEMAPHORE_RELEASE :
+				NOTIFIER_ADSP_3WAY_SEMAPHORE_RELEASE;
+
+	if (!is_semaphore_control_need(afe->is_scp_sema_support))
+		return regmap_update_bits(afe->regmap, irq_data->irq_en_reg,
+					  1 << irq_data->irq_en_shift,
+					  0 << irq_data->irq_en_shift);
+
+	adsp_sem_ret =
+		notify_3way_semaphore_control(get_sema_type, NULL);
+	if (adsp_sem_ret != NOTIFY_STOP) {
+		pr_info("%s error, adsp_sem_ret[%d]\n", __func__, ret);
+		return -EBUSY;
+	}
+
+	regmap_update_bits(afe->regmap, irq_data->irq_en_reg,
+			   1 << irq_data->irq_en_shift,
+			   0 << irq_data->irq_en_shift);
+	notify_3way_semaphore_control(release_sema_type, NULL);
+
+	return ret;
+}
+EXPORT_SYMBOL_GPL(mtk_irq_set_disable);
 
 int mtk_memif_set_addr(struct mtk_base_afe *afe, int id,
 		       unsigned char *dma_area,
@@ -606,6 +963,23 @@ int mtk_memif_set_pbuf_size(struct mtk_base_afe *afe,
 	return 0;
 }
 EXPORT_SYMBOL_GPL(mtk_memif_set_pbuf_size);
+
+int mtk_memif_set_min_max_len(struct mtk_base_afe *afe, int id, int min_l, int max_l)
+{
+	const struct mtk_base_memif_data *memif_data = afe->memif[id].data;
+
+	if (memif_data->minlen_mask == 0 || memif_data->maxlen_mask == 0)
+		return 0;
+
+	mtk_regmap_update_bits(afe->regmap, memif_data->minlen_reg,
+			       memif_data->minlen_mask,
+			       min_l, memif_data->minlen_shift);
+	mtk_regmap_update_bits(afe->regmap, memif_data->maxlen_reg,
+			       memif_data->maxlen_mask,
+			       max_l, memif_data->maxlen_shift);
+	return 0;
+}
+EXPORT_SYMBOL_GPL(mtk_memif_set_min_max_len);
 
 MODULE_DESCRIPTION("Mediatek simple fe dai operator");
 MODULE_AUTHOR("Garlic Tseng <garlic.tseng@mediatek.com>");

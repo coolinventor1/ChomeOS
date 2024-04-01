@@ -56,6 +56,30 @@
       },
       "revId": "4b218e9e96ec0801c5fb89f4cb4d2feb37b65ab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890d305a_8d4fb8c0",
+        "filename": "drivers/net/wireless/marvell/mwifiex/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-04-01T20:22:44Z",
+      "side": 1,
+      "message": "Those patches are orthogonal / unrelated to each other.",
+      "parentUuid": "51de0dfc_cb31946f",
+      "range": {
+        "startLine": 505,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 28
+      },
+      "revId": "4b218e9e96ec0801c5fb89f4cb4d2feb37b65ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

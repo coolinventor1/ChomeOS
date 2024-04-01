@@ -16,6 +16,24 @@
       "message": "The following seems to fix the KASAN warning on my end:\n\n```\n{.compatible \u003d \"mediatek,hcp\", .data \u003d (void *)\u0026isp71_hcp_data },\n{ /* sentinel */ }\n```",
       "revId": "23c989328a64ff45f59701a31e34687584cd2099",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "138378e5_6046f6f4",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/mtk-hcp/mtk-hcp.c",
+        "patchSetId": 58
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-01T03:48:51Z",
+      "side": 1,
+      "message": "Applied this change, thanks!",
+      "parentUuid": "df7001f5_f0a02e39",
+      "revId": "23c989328a64ff45f59701a31e34687584cd2099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

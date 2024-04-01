@@ -53,9 +53,11 @@ struct mtk_base_memif_data {
 	int enable_reg;
 	int enable_shift;
 	int hd_reg;
+	int hd_mask;
 	int hd_shift;
 	int hd_align_reg;
 	int hd_align_mshift;
+	int hd_msb_shift;
 	int msb_reg;
 	int msb_shift;
 	int msb_end_reg;
@@ -65,13 +67,19 @@ struct mtk_base_memif_data {
 	int ch_num_reg;
 	int ch_num_shift;
 	int ch_num_maskbit;
-	/* playback memif only */
+	/* VUL 24~26 only for CM2 */
+	int out_on_use_reg;
+	int out_on_use_mask;
+	int out_on_use_shift;
 	int pbuf_reg;
 	int pbuf_mask;
 	int pbuf_shift;
 	int minlen_reg;
 	int minlen_mask;
 	int minlen_shift;
+	int maxlen_reg;
+	int maxlen_mask;
+	int maxlen_shift;
 };
 
 struct mtk_base_irq_data {
@@ -87,6 +95,10 @@ struct mtk_base_irq_data {
 	int irq_clr_reg;
 	int irq_clr_shift;
 	int irq_status_shift;
+	int irq_ap_en_reg;
+	int irq_ap_en_shift;
+	int irq_scp_en_reg;
+	int irq_scp_en_shift;
 };
 
 struct device;
@@ -98,6 +110,9 @@ struct regmap;
 struct snd_pcm_substream;
 struct snd_soc_dai;
 
+typedef int (*mtk_sp_copy_f)(struct snd_pcm_substream *substream,
+				 int channel, unsigned long hwoff,
+				 struct iov_iter *iter, unsigned long bytes);
 struct mtk_base_afe {
 	void __iomem *base_addr;
 	struct device *dev;
@@ -114,9 +129,17 @@ struct mtk_base_afe {
 
 	struct mtk_base_afe_memif *memif;
 	int memif_size;
+	int memif_32bit_supported;
 	struct mtk_base_afe_irq *irqs;
 	int irqs_size;
-	int memif_32bit_supported;
+
+	/* using scp semaphore to protect reg access */
+	int is_scp_sema_support;
+
+	/* Bit banding of memif use AFE_AGEN_ON_SET/CLR
+	 * to control memif enable bit.
+	 */
+	int is_memif_bit_banding;
 
 	struct list_head sub_dais;
 	struct snd_soc_dai_driver *dai_drivers;
@@ -131,10 +154,20 @@ struct mtk_base_afe {
 			  int dai_id, unsigned int rate);
 	int (*get_memif_pbuf_size)(struct snd_pcm_substream *substream);
 
+	void *sram;
 	int (*request_dram_resource)(struct device *dev);
 	int (*release_dram_resource)(struct device *dev);
 
+	struct dentry *debugfs;
+	const struct mtk_afe_debug_cmd *debug_cmds;
+
 	void *platform_priv;
+
+	int (*copy)(struct snd_pcm_substream *substream,
+		    int channel, unsigned long hwoff,
+		    struct iov_iter *iter, unsigned long bytes,
+		    mtk_sp_copy_f sp_copy);
+
 };
 
 struct mtk_base_afe_memif {
@@ -144,9 +177,23 @@ struct mtk_base_afe_memif {
 	const struct mtk_base_memif_data *data;
 	int irq_usage;
 	int const_irq;
+
+	int using_sram;
+	int use_dram_only;
 	unsigned char *dma_area;
 	dma_addr_t dma_addr;
 	size_t dma_bytes;
+	int use_adsp_share_mem;
+	bool err_close_order;
+	bool ack_enable;
+	int (*ack)(struct snd_pcm_substream *substream);
+	int use_mmap_share_mem;  // 1: dl, 2: ul
+	bool vow_barge_in_enable;
+	bool vow_barge_in_using_dram;
+	bool scp_ultra_enable;
+	int use_scp_share_mem;
+	int fast_palyback;
+
 };
 
 struct mtk_base_afe_irq {

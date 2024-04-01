@@ -16,6 +16,24 @@
       "message": "The bug doesn\u0027t explain the need for enabling this configuration flag.",
       "revId": "e717dd67c2309b59271bc1d695f602c0f032962f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b06468c_5bcb2c7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-04-01T16:33:58Z",
+      "side": 1,
+      "message": "pointed to the correct bug on this and related patches.",
+      "parentUuid": "a2a20f0c_d46214e5",
+      "revId": "e717dd67c2309b59271bc1d695f602c0f032962f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6546f330_fd15c70b",
+        "filename": "include/linux/dma-heap.h",
+        "patchSetId": 84
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-01T04:50:11Z",
+      "side": 1,
+      "message": "Should we add \"#include \u003clinux/device.h\u003e\" to this file?",
+      "range": {
+        "startLine": 73,
+        "startChar": 21,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "4030dc253a76f56a46b269bc6461b44f3b86f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

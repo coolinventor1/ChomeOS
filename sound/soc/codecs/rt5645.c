@@ -442,6 +442,7 @@ struct rt5645_priv {
 	struct regmap *regmap;
 	struct i2c_client *i2c;
 	struct gpio_desc *gpiod_hp_det;
+	struct gpio_desc *gpiod_hp_mic_enable;
 	struct snd_soc_jack *hp_jack;
 	struct snd_soc_jack *mic_jack;
 	struct snd_soc_jack *btn_jack;
@@ -3206,6 +3207,9 @@ static int rt5645_jack_detect(struct snd_soc_component *component, int jack_inse
 				RT5645_JD_1_1_MASK, RT5645_JD_1_1_NOR);
 
 		regmap_write(rt5645->regmap, RT5645_CHARGE_PUMP, 0x0e06);
+
+		if(rt5645->gpiod_hp_mic_enable)
+			gpiod_set_value(rt5645->gpiod_hp_mic_enable, 1);
 	} else { /* jack out */
 		rt5645->jack_type = 0;
 
@@ -3227,6 +3231,9 @@ static int rt5645_jack_detect(struct snd_soc_component *component, int jack_inse
 		if (rt5645->pdata.level_trigger_irq)
 			regmap_update_bits(rt5645->regmap, RT5645_IRQ_CTRL2,
 				RT5645_JD_1_1_MASK, RT5645_JD_1_1_INV);
+
+		if(rt5645->gpiod_hp_mic_enable)
+			gpiod_set_value(rt5645->gpiod_hp_mic_enable, 0);
 	}
 
 	return rt5645->jack_type;
@@ -3967,6 +3974,14 @@ static int rt5645_i2c_probe(struct i2c_client *i2c)
 		return ret;
 	}
 
+	rt5645->gpiod_hp_mic_enable = devm_gpiod_get_optional(&i2c->dev, "mic",
+						       GPIOD_OUT_LOW);
+
+	if (IS_ERR(rt5645->gpiod_hp_mic_enable)) {
+		dev_info(&i2c->dev, "failed to initialize gpiod\n");
+		ret = PTR_ERR(rt5645->gpiod_hp_mic_enable);
+	}
+
 	regmap = devm_regmap_init_i2c(i2c, &temp_regmap);
 	if (IS_ERR(regmap)) {
 		ret = PTR_ERR(regmap);
@@ -4198,6 +4213,9 @@ static int rt5645_i2c_remove(struct i2c_client *i2c)
 
 	regulator_bulk_disable(ARRAY_SIZE(rt5645->supplies), rt5645->supplies);
 
+	if(rt5645->gpiod_hp_mic_enable)
+		gpiod_set_value(rt5645->gpiod_hp_mic_enable, 0);
+
 	return 0;
 }
 
@@ -4213,6 +4231,9 @@ static void rt5645_i2c_shutdown(struct i2c_client *i2c)
 		0);
 	msleep(20);
 	regmap_write(rt5645->regmap, RT5645_RESET, 0);
+
+	if(rt5645->gpiod_hp_mic_enable)
+		gpiod_set_value(rt5645->gpiod_hp_mic_enable, 0);
 }
 
 static int __maybe_unused rt5645_sys_suspend(struct device *dev)

@@ -16,6 +16,24 @@
       "message": "this needs an  upstream task, also needs a cherry pick to the uprev target kernel",
       "revId": "800b87e96b5eb319a0a03cb087fd923b7576c1f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf90f25c_2764f49a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2024-04-01T03:41:51Z",
+      "side": 1,
+      "message": "replaced with from-git tag",
+      "parentUuid": "c77bb71a_7a2b8592",
+      "revId": "800b87e96b5eb319a0a03cb087fd923b7576c1f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

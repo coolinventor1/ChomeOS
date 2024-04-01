@@ -57,10 +57,10 @@ static struct firmware_alloc_info icp_fw;
 
 struct cam_smmu_work_payload {
 	int idx;
+	int flags;
 	struct iommu_domain *domain;
 	struct device *dev;
 	unsigned long iova;
-	int flags;
 	void *token;
 };
 

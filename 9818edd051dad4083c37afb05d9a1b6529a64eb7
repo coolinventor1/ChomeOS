@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad83357c_803cc413",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3399,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2024-04-02T12:30:10Z",
+      "side": 1,
+      "message": "The prefix may be based on the module or device. I changed to `mtk_cam_` for this function.",
+      "parentUuid": "2a49510f_ea5b9689",
+      "revId": "9818edd051dad4083c37afb05d9a1b6529a64eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7572f5a1_1d61d557",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
         "patchSetId": 7
@@ -48,6 +66,24 @@
       "writtenOn": "2024-03-28T04:43:30Z",
       "side": 1,
       "message": "Maybe return here? I feel this line is just abusing `dev_num`.",
+      "revId": "9818edd051dad4083c37afb05d9a1b6529a64eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c7483a9_36a5fceb",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3421,
+      "author": {
+        "id": 1594112
+      },
+      "writtenOn": "2024-04-02T12:30:10Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7572f5a1_1d61d557",
       "revId": "9818edd051dad4083c37afb05d9a1b6529a64eb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

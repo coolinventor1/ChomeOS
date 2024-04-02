@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "572e20a5_4cfc9521",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-04-02T01:25:49Z",
+      "side": 1,
+      "message": "We also have this handler called. They need to be audited as well.",
+      "range": {
+        "startLine": 218,
+        "startChar": 29,
+        "endLine": 218,
+        "endChar": 36
+      },
+      "revId": "7d6be407d66f78dfee4dc0579d5b462cb4b7aa5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7fa05bf_b6fcce0a",
         "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
         "patchSetId": 2

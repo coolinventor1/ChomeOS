@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb80997_e8ce21c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-04-02T09:11:23Z",
+      "side": 1,
+      "message": "FYI, I\u0027ll use these two patches to run power testing.",
+      "revId": "39d0167c45c78e57ca280e676ef89dd7c67a7296",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

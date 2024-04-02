@@ -366,7 +366,7 @@ static inline struct drm_printer drm_err_printer(struct drm_device *drm,
 
 static inline bool drm_debug_syslog_enabled(enum drm_debug_category category)
 {
-	return unlikely(__drm_debug_syslog & category);
+	return unlikely(__drm_debug_syslog & BIT(category));
 }
 
 static inline bool drm_debug_trace_enabled(enum drm_debug_category category)

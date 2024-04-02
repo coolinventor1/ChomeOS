@@ -16,6 +16,24 @@
       "message": "Uh I didn\u0027t notice the FROMGIT one shares the exact same change ID with this... please disregard the change here and I\u0027ll resend a new one",
       "revId": "848d70c312eee094c10bbba20fdf713065e244ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ccce2d_be27c7c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-04-02T13:43:31Z",
+      "side": 1,
+      "message": "Yes, that\u0027s a feature of using patman + fromupstream--it\u0027ll recover the Change-Id for you. I\u0027ve found it handy at various times, though I guess it does cause problems sometimes like this...",
+      "parentUuid": "0ffa16bf_b25abb54",
+      "revId": "848d70c312eee094c10bbba20fdf713065e244ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

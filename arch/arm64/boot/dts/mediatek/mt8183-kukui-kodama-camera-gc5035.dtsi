@@ -5,7 +5,13 @@
  * SKU bit 8: Camera: 1 (GC5035)
  */
 
+#include <dt-bindings/clock/mt8183-clk.h>
+#include <dt-bindings/gpio/gpio.h>
+
  &i2c2 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
 	sensor_main: sensor_main@37 {
 		compatible = "galaxycore,gc5035";
 		reg = <0x37>;
@@ -41,6 +47,9 @@
 	status = "okay";
 
 	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
 		port@0 {
 			reg = <0>;
 

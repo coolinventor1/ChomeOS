@@ -10,9 +10,9 @@
  */
 
 /dts-v1/;
-#include "mt8183-kukui-krane.dtsi"
+/plugin/;
 
-/ {
+&{/} {
 	model = "MediaTek krane sku0 board";
 	chassis-type = "tablet";
 	compatible = "google,krane-sku0", "google,krane", "mediatek,mt8183";

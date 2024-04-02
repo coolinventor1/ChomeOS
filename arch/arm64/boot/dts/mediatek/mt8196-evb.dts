@@ -16,6 +16,16 @@
 	model = "MediaTek MT8196 evaluation board";
 	compatible = "mediatek,mt8196-evb", "mediatek,mt8196";
 
+	backlight_lcd0: backlight-lcd0 {
+		compatible = "pwm-backlight";
+		brightness-levels = <0 1023>;
+		default-brightness-level = <576>;
+		enable-gpios = <&pio 32 GPIO_ACTIVE_HIGH>;
+		num-interpolated-steps = <1023>;
+		pwms = <&disp_pwm1 0 500000>;
+		//power-supply = <&ppvar_sys>;
+	};
+
 	/* chosen */
 	chosen: chosen {
 		stdout-path = "serial0:115200n8";
@@ -26,7 +36,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&panel_fixed_pins>;
 		//power-supply = <&pp3300_disp_x>;
-		//backlight = <&backlight_lcd0>;
+		backlight = <&backlight_lcd0>;
 		hpd-gpio = <&pio 13 GPIO_ACTIVE_HIGH>;
 
 		port {
@@ -449,6 +459,13 @@
 	};
 };
 
+&disp_pwm1 {
+	status = "okay";
+
+	pinctrl-names = "default";
+	pinctrl-0 = <&disp_pwm1_pin_default>;
+};
+
 &pio {
 	edp_gpio_def_cfg: edp-gpio-def-cfg{
 		pins1 {
@@ -457,11 +474,16 @@
 		};
 	};
 
+	disp_pwm1_pin_default: disp-pwm1-default-pins {
+		pins-disp-pwm {
+			pinmux = <PINMUX_GPIO32__FUNC_GPIO32>,
+			<PINMUX_GPIO4__FUNC_DISP_PWM1>;
+		};
+	};
+
 	panel_fixed_pins: panel-fixed-pins {
 		pins1 {
-			pinmux = <PINMUX_GPIO4__FUNC_GPIO4>,
-			<PINMUX_GPIO32__FUNC_GPIO32>,
-			<PINMUX_GPIO26__FUNC_GPIO26>,
+			pinmux = <PINMUX_GPIO26__FUNC_GPIO26>,
 			<PINMUX_GPIO33__FUNC_GPIO33>;
 			bias-pull-up;
 			output-high;

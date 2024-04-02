@@ -22,6 +22,30 @@
       },
       "revId": "1686c7331a78d6cf7cd4eb867f54d9951b95c8d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a040f1_2f41b966",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-kyogre.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2024-04-02T06:10:36Z",
+      "side": 1,
+      "message": "Hi Takao-san,\n\nAs Hsin-Yi comment,\nplease see if you could inherit mt8186-corsola-krabby.dtsi and rephrase the nodes.\n\nThank you.",
+      "parentUuid": "abfa1c1e_c19033bf",
+      "range": {
+        "startLine": 34,
+        "startChar": 68,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "1686c7331a78d6cf7cd4eb867f54d9951b95c8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

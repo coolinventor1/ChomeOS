@@ -34,6 +34,24 @@
       "parentUuid": "d7fa05bf_b6fcce0a",
       "revId": "7d6be407d66f78dfee4dc0579d5b462cb4b7aa5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f82e13_21e8d845",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-04-02T01:25:20Z",
+      "side": 1,
+      "message": "I suspect we want to find the mapping \"quickly\", because this is a fault handler running in atomic context. Forking off to a workqueue is probably a bad idea.",
+      "parentUuid": "35ea58e4_dd5e8d34",
+      "revId": "7d6be407d66f78dfee4dc0579d5b462cb4b7aa5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

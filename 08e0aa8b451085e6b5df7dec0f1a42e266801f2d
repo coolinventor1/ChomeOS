@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "957e5176_4e86674c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 289
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-02T07:04:56Z",
+      "side": 1,
+      "message": "ps289: Refetch to cover CL:4505854 and CL:4505853. New CL:5410236",
+      "revId": "08e0aa8b451085e6b5df7dec0f1a42e266801f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

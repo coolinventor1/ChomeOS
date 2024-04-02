@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db544fa_87aab79a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2024-04-02T02:40:50Z",
+      "side": 1,
+      "message": "SKU0 is the only SKU for current stage\nhttps://docs.google.com/spreadsheets/d/1z60UuHIJ7zRrELnjGYT9bqc9NemhehLe/edit?pli\u003d1#gid\u003d355856586",
+      "revId": "98a8bdaaed51b57fcfee3be33445ed2c57b7a632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

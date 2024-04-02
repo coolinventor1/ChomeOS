@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06b73eb2_faf71d46",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-04-02T01:41:07Z",
+      "side": 1,
+      "message": "`client-\u003elock` is strange, it\u0027s a `mutex` that protects open coded `refcount` implementation. We probably can just use a proper `refcounting` and drop that `mutex`, or just replace it with `spin_lock()` and keep things the way they are (which will be simpler to test I guess).",
+      "parentUuid": "eb18e369_c41a2aad",
+      "range": {
+        "startLine": 218,
+        "startChar": 29,
+        "endLine": 218,
+        "endChar": 36
+      },
+      "revId": "7d6be407d66f78dfee4dc0579d5b462cb4b7aa5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7fa05bf_b6fcce0a",
         "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
         "patchSetId": 2

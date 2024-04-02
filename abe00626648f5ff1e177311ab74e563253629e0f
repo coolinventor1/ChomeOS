@@ -16,6 +16,24 @@
       "message": "Just saying but https://lore.kernel.org/all/20230915124852.1696857-4-yung-chuan.liao@linux.intel.com/ is not included in this chain. Since there are no functional change I think that is fine.",
       "revId": "abe00626648f5ff1e177311ab74e563253629e0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbcb8d3_8f25fb84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2024-04-02T00:48:37Z",
+      "side": 1,
+      "message": "Should be this one: already merged\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5364538",
+      "parentUuid": "aa460ba2_cc59246b",
+      "revId": "abe00626648f5ff1e177311ab74e563253629e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

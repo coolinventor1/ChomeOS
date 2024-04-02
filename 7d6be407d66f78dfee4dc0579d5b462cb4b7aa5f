@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e50d396_8d3485a7",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-04-02T01:58:04Z",
+      "side": 1,
+      "message": "So `client-\u003elock` cannot be a spinlock, because camx calls sleepable functions under it. E.g. `cam_virtual_cdm_submit_bl()-\u003ecam_cdm_get_buffer()`\n\nI don\u0027t see how I can fix that...",
+      "parentUuid": "4ba3462d_f1c90469",
+      "range": {
+        "startLine": 218,
+        "startChar": 29,
+        "endLine": 218,
+        "endChar": 36
+      },
+      "revId": "7d6be407d66f78dfee4dc0579d5b462cb4b7aa5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7fa05bf_b6fcce0a",
         "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
         "patchSetId": 2

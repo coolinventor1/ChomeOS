@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab3f98f_c4a75686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-04-03T18:02:05Z",
+      "side": 1,
+      "message": "Upstream is reverting the workqueue patches in this merge. Apparently they are problematic and should not have been applied in the first place.",
+      "revId": "298d316c45aa2a6c0dbc27a37546437981db6c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

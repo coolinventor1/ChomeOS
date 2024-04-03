@@ -37,6 +37,7 @@
 #define MT7921_FW_CAP_CNM		BIT(7)
 
 #define MT7921_CHIP_CAP_CLC_EVT_EN BIT(0)
+#define MT7921_CHIP_CAP_RSSI_NOTIFY_EVT_EN BIT(1)
 
 #define MT7921_FIRMWARE_WM		"mediatek/WIFI_RAM_CODE_MT7961_1.bin"
 #define MT7921_ROM_PATCH		"mediatek/WIFI_MT7961_patch_mcu_1_2_hdr.bin"
@@ -631,4 +632,5 @@ int mt7921_mcu_abort_roc(struct mt7921_phy *phy, struct mt7921_vif *vif,
 void mt7921_roc_abort_sync(struct mt7921_dev *dev);
 u8 mt7921_check_offload_capability(struct device *dev, const char *fw_wm);
 void mt7921_config_mac_addr_list(struct mt7921_dev *dev);
+int mt7921_mcu_set_rssimonitor(struct mt7921_dev *dev, struct ieee80211_vif *vif);
 #endif

@@ -355,6 +355,8 @@ static int mt7921_add_interface(struct ieee80211_hw *hw,
 
 	INIT_WORK(&mvif->csa_work, mt7921_csa_work);
 	timer_setup(&mvif->csa_timer, mt7921_csa_timer, 0);
+	if (phy->chip_cap & MT7921_CHIP_CAP_RSSI_NOTIFY_EVT_EN)
+		vif->driver_flags |= IEEE80211_VIF_SUPPORTS_CQM_RSSI;
 out:
 	mt7921_mutex_release(dev);
 
@@ -756,6 +758,9 @@ static void mt7921_bss_info_changed(struct ieee80211_hw *hw,
 
 	if (changed & BSS_CHANGED_PS)
 		mt7921_mcu_uni_bss_ps(dev, vif);
+
+	if (changed & BSS_CHANGED_CQM)
+		mt7921_mcu_set_rssimonitor(dev, vif);
 
 	if (changed & BSS_CHANGED_ASSOC) {
 		mt7921_mcu_sta_update(dev, NULL, vif, true,

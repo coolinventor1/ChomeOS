@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83d85086_ef6e5b9c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-wugtrio.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-03T10:10:48Z",
+      "side": 1,
+      "message": "don\u0027t need \u0026dsi0, as the panel is still @0.\n```\n\u0026panel {\n\t/delete-property/ avdd-supply;\n\t/delete-property/ avee-supply;\n\t/delete-property/ pp1800-supply;\n\t...\n};\n```",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 2
+      },
+      "revId": "cd5fbcf7eeb1a3d30e332700274263c0122ead8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2045776_febbc717",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-wugtrio.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-03T10:10:48Z",
+      "side": 1,
+      "message": "ditto, the address is same, just modify properties.\n\n```\n\u0026 touchscreen {\n    ....\n};\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 2
+      },
+      "revId": "cd5fbcf7eeb1a3d30e332700274263c0122ead8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbbe359_4bbba486",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-wugtrio.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-03T10:10:48Z",
+      "side": 1,
+      "message": "please add a newline at the end of file.",
+      "revId": "cd5fbcf7eeb1a3d30e332700274263c0122ead8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

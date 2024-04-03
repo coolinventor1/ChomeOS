@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c66de0_31ab53c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 290
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3245515
+      },
+      "writtenOn": "2024-04-03T03:08:51Z",
+      "side": 1,
+      "message": "ps 290: just Add \"#include \u003clinux/device.h\u003e\" in\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5035248",
+      "revId": "06cc0f8060e83737b37005da804d1d9324f451b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

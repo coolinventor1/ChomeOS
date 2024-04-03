@@ -164,6 +164,7 @@ void cmdq_pkt_destroy(struct cmdq_client *client, struct cmdq_pkt *pkt)
 	dma_unmap_single(client->chan->mbox->dev, pkt->pa_base, pkt->buf_size,
 			 DMA_TO_DEVICE);
 	kfree(pkt->va_base);
+	cmdq_sec_pkt_free_sec_data(pkt);
 }
 EXPORT_SYMBOL(cmdq_pkt_destroy);
 

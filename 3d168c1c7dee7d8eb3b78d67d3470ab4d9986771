@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "943f5709_a584a152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 293
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547563
+      },
+      "writtenOn": "2024-04-03T11:27:50Z",
+      "side": 1,
+      "message": "FROMGIT:\n- 20240322091232.26387-1-shawn.sung@mediatek.com\nFROMLIST:\n- 20240403102602.32155-1-shawn.sung@mediatek.com\n- 20240403102701.369-1-shawn.sung@mediatek.com",
+      "revId": "3d168c1c7dee7d8eb3b78d67d3470ab4d9986771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

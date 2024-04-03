@@ -45,6 +45,30 @@
       },
       "revId": "7b7d52948ed945d403567ada5eb9c947a60e09d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa881f3_48026acb",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-04-03T23:43:28Z",
+      "side": 0,
+      "message": "Naaah, Ricardo, I don\u0027t want to pass 6 params to a function, I\u0027d rather use a struct.",
+      "parentUuid": "9f0eff8f_19585628",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "7b7d52948ed945d403567ada5eb9c947a60e09d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

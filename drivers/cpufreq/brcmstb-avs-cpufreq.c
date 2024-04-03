@@ -485,7 +485,10 @@ static unsigned int brcm_avs_cpufreq_get(unsigned int cpu)
 
 	if (!policy)
 		return 0;
+<<<<<<< HEAD   (5a0e61 UPSTREAM: net: wwan: t7xx: Split 64bit accesses to fix align)
 
+=======
+>>>>>>> BRANCH (a0855e Linux 5.15.154-rc1)
 	priv = policy->driver_data;
 	cpufreq_cpu_put(policy);
 

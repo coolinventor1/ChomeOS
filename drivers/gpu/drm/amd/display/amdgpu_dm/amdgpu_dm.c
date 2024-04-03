@@ -5847,7 +5847,13 @@ create_stream_for_sink(struct amdgpu_dm_connector *aconnector,
 		if (recalculate_timing) {
 			freesync_mode = get_highest_refresh_rate_mode(aconnector, false);
 			drm_mode_copy(&saved_mode, &mode);
+<<<<<<< HEAD   (5a0e61 UPSTREAM: net: wwan: t7xx: Split 64bit accesses to fix align)
 			drm_mode_copy(&mode, freesync_mode);
+=======
+			saved_mode.picture_aspect_ratio = mode.picture_aspect_ratio;
+			drm_mode_copy(&mode, freesync_mode);
+			mode.picture_aspect_ratio = saved_mode.picture_aspect_ratio;
+>>>>>>> BRANCH (a0855e Linux 5.15.154-rc1)
 		} else {
 			decide_crtc_timing_for_drm_display_mode(
 					&mode, preferred_mode, scale);

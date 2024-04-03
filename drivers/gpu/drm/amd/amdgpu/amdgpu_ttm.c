@@ -836,6 +836,17 @@ static void amdgpu_ttm_gart_bind(struct amdgpu_device *adev,
 		amdgpu_gart_bind(adev, gtt->offset, ttm->num_pages,
 				 gtt->ttm.dma_address, flags);
 	}
+<<<<<<< HEAD   (5a0e61 UPSTREAM: net: wwan: t7xx: Split 64bit accesses to fix align)
+=======
+	gtt->bound = true;
+
+gart_bind_fail:
+	if (r)
+		DRM_ERROR("failed to bind %u pages at 0x%08llX\n",
+			  ttm->num_pages, gtt->offset);
+
+	return r;
+>>>>>>> BRANCH (a0855e Linux 5.15.154-rc1)
 }
 
 /*

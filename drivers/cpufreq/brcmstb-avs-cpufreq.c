@@ -486,7 +486,10 @@ static unsigned int brcm_avs_cpufreq_get(unsigned int cpu)
 	if (!policy)
 		return 0;
 	priv = policy->driver_data;
+<<<<<<< HEAD   (32dd49 UPSTREAM: net: wwan: t7xx: Split 64bit accesses to fix align)
 
+=======
+>>>>>>> BRANCH (eddc17 Linux 5.10.215-rc1)
 	cpufreq_cpu_put(policy);
 
 	return brcm_avs_get_frequency(priv->base);

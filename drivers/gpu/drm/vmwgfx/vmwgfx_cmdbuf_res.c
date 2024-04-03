@@ -169,7 +169,12 @@ void vmw_cmdbuf_res_revert(struct list_head *list)
 		case VMW_CMDBUF_RES_DEL:
 			ret = drm_ht_insert_item(&entry->man->resources, &entry->hash);
 			BUG_ON(ret);
+<<<<<<< HEAD   (32dd49 UPSTREAM: net: wwan: t7xx: Split 64bit accesses to fix align)
 			list_move_tail(&entry->head, &entry->man->list);
+=======
+			list_del(&entry->head);
+			list_add_tail(&entry->head, &entry->man->list);
+>>>>>>> BRANCH (eddc17 Linux 5.10.215-rc1)
 			entry->state = VMW_CMDBUF_RES_COMMITTED;
 			break;
 		default:

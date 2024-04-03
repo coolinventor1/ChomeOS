@@ -33,14 +33,22 @@ static const struct ttm_place vram_placement_flags = {
 	.fpfn = 0,
 	.lpfn = 0,
 	.mem_type = TTM_PL_VRAM,
+<<<<<<< HEAD   (32dd49 UPSTREAM: net: wwan: t7xx: Split 64bit accesses to fix align)
 	.flags = 0
+=======
+	.flags = TTM_PL_FLAG_CACHED
+>>>>>>> BRANCH (eddc17 Linux 5.10.215-rc1)
 };
 
 static const struct ttm_place sys_placement_flags = {
 	.fpfn = 0,
 	.lpfn = 0,
 	.mem_type = TTM_PL_SYSTEM,
+<<<<<<< HEAD   (32dd49 UPSTREAM: net: wwan: t7xx: Split 64bit accesses to fix align)
 	.flags = 0
+=======
+	.flags = TTM_PL_FLAG_CACHED
+>>>>>>> BRANCH (eddc17 Linux 5.10.215-rc1)
 };
 
 static const struct ttm_place gmr_placement_flags = {
@@ -54,7 +62,11 @@ static const struct ttm_place mob_placement_flags = {
 	.fpfn = 0,
 	.lpfn = 0,
 	.mem_type = VMW_PL_MOB,
+<<<<<<< HEAD   (32dd49 UPSTREAM: net: wwan: t7xx: Split 64bit accesses to fix align)
 	.flags = 0
+=======
+	.flags = TTM_PL_FLAG_CACHED
+>>>>>>> BRANCH (eddc17 Linux 5.10.215-rc1)
 };
 
 struct ttm_placement vmw_vram_placement = {

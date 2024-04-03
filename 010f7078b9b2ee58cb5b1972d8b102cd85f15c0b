@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "464611cc_8350a77f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-04-03T20:40:15Z",
+      "side": 1,
+      "message": "/mnt/host/source/src/third_party/kernel/v6.1/include/linux/minmax.h:105:9: error: \n      \u0027umin\u0027 macro redefined [-Werror,-Wmacro-redefined]\n  105 | #define umin(x, y)      \\\n  \nMerge damage: The patch introducing umin/umax is now twice in the branch. One will need to be removed.",
+      "revId": "010f7078b9b2ee58cb5b1972d8b102cd85f15c0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

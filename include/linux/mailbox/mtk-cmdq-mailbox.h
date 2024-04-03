@@ -77,6 +77,7 @@ struct cmdq_pkt {
 	size_t			buf_size; /* real buffer size */
 	struct device		*dev;
 	void			*cl;
+	bool			loop;
 };
 
 u8 cmdq_get_shift_pa(struct device *dev);

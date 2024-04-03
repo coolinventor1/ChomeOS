@@ -52,6 +52,24 @@
       "parentUuid": "192fe008_63529923",
       "revId": "fe15bbc2fef36295616a5350f2f9fa05cc7d0976",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a68932e_9d3228d9",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_core_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-04-03T20:12:33Z",
+      "side": 1,
+      "message": "Wops, not nice :S. Thanks for the response",
+      "parentUuid": "cf89b4f1_6705b8bc",
+      "revId": "fe15bbc2fef36295616a5350f2f9fa05cc7d0976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

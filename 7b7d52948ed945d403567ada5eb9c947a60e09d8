@@ -141,6 +141,30 @@
       },
       "revId": "7b7d52948ed945d403567ada5eb9c947a60e09d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5d404d_550a6ab8",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-04-04T09:45:48Z",
+      "side": 0,
+      "message": "\u003e What about inlining the function? \n\nThere is function which has been there like always, why is it all of a sudden a problem to just keep it there? What issue exactly this is going to address?\n\nThis patch is fixing a very serious issue, you know, and that\u0027s my focus.",
+      "parentUuid": "c22114fd_07ae83bb",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "7b7d52948ed945d403567ada5eb9c947a60e09d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

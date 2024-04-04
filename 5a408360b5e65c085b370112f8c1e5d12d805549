@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad9e058_adbe7930",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2024-04-04T19:32:16Z",
+      "side": 1,
+      "message": "This patch has already [landed](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/log/mm/vmscan.c?h\u003dv6.6.24) in 6.6 stable upstream. So I\u0027m assuming that, just like crrev.com/c/5426292 it will get picked up automatically?",
+      "revId": "5a408360b5e65c085b370112f8c1e5d12d805549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

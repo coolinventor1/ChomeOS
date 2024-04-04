@@ -117,6 +117,30 @@
       },
       "revId": "7b7d52948ed945d403567ada5eb9c947a60e09d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22114fd_07ae83bb",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-04-04T09:42:27Z",
+      "side": 0,
+      "message": "\u003e Are you going to declare a struct for every function that needs 4+ arguments :P?\n\nWell, yeah? Lower registers pressure, besides on arch-s with \"not too many spare registers\" something like 6 params is where the difference between passing arguments on stack vs passing arguments in registers lays.\n\nSo, yes, jokes aside, I\u0027m all for structs where the number of function arguments is 6 and above.",
+      "parentUuid": "925bf001_964f5813",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "7b7d52948ed945d403567ada5eb9c947a60e09d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

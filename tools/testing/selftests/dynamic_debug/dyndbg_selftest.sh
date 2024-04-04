@@ -284,6 +284,9 @@ function test_mod_submod {
     check_match_ct =mf 1 -v
     check_match_ct =lt 1 -v
     check_match_ct =ml 1 -v
+
+    ifrmmod test_dynamic_debug_submod
+    ifrmmod test_dynamic_debug
 }
 
 # test verifies different combinations of flags and trace destination

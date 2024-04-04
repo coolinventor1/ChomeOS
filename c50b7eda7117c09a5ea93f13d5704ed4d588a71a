@@ -16,6 +16,24 @@
       "message": "If it\u0027s landed upstream like sven said then this patch is unnecessary, it\u0027ll be picked up automatically.",
       "revId": "c50b7eda7117c09a5ea93f13d5704ed4d588a71a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7bd18ef_4dd11ef2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2024-04-04T18:32:35Z",
+      "side": 1,
+      "message": "Yeah, I noted that it was uploaded to the linux 6.1 stable tree yesterday but did not realize that it was landed already.\n\nI guess the Linux Kernel Bot will downstream from the stable tree. Do you know the cadence?",
+      "parentUuid": "c3288dfd_f87b8430",
+      "revId": "c50b7eda7117c09a5ea93f13d5704ed4d588a71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

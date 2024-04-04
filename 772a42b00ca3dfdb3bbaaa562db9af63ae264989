@@ -70,6 +70,24 @@
       "parentUuid": "b1d074e5_7b32a3f0",
       "revId": "772a42b00ca3dfdb3bbaaa562db9af63ae264989",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d303288b_57241d76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-04-04T11:10:57Z",
+      "side": 1,
+      "message": "Discussed offline. It looks good. Sorry for the noise.",
+      "parentUuid": "55eae3f6_e104ab43",
+      "revId": "772a42b00ca3dfdb3bbaaa562db9af63ae264989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

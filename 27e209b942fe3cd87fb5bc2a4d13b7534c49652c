@@ -72,6 +72,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "718b53d0_8ad4926f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-04-04T19:01:02Z",
+      "side": 1,
+      "message": "Looks like this patch that was pulled in is part of a bigger series that would need to be pulled to correctly apply this patch: https://patchwork.freedesktop.org/series/123006/\n\nCould you pull this entire series and make sure the brya display comes up?\n\nManasi",
+      "revId": "27e209b942fe3cd87fb5bc2a4d13b7534c49652c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2535ab31_d7c1d8e2",

@@ -93,6 +93,30 @@
       },
       "revId": "7b7d52948ed945d403567ada5eb9c947a60e09d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "925bf001_964f5813",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-04-04T06:42:10Z",
+      "side": 0,
+      "message": "Are you going to declare a struct for every function that needs 4+ arguments :P?\n\nWhat about inlining the function? It is only called in one place and the only reason this struct was created was to support the wq.",
+      "parentUuid": "5fa881f3_48026acb",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "7b7d52948ed945d403567ada5eb9c947a60e09d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

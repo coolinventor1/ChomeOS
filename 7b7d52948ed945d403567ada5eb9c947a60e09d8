@@ -189,6 +189,30 @@
       },
       "revId": "7b7d52948ed945d403567ada5eb9c947a60e09d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac761c8_f4dc9e06",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-04-04T10:00:21Z",
+      "side": 0,
+      "message": "It is basically to remove dead code, after the refactor. It is not a big deal, and it is already cr+2...",
+      "parentUuid": "d6c6f410_dd09b41a",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "7b7d52948ed945d403567ada5eb9c947a60e09d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

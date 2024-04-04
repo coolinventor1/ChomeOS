@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3288dfd_f87b8430",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-04-04T18:23:17Z",
+      "side": 1,
+      "message": "If it\u0027s landed upstream like sven said then this patch is unnecessary, it\u0027ll be picked up automatically.",
+      "revId": "c50b7eda7117c09a5ea93f13d5704ed4d588a71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

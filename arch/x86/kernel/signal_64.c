@@ -266,6 +266,7 @@ SYSCALL_DEFINE0(rt_sigreturn)
 	if (restore_signal_shadow_stack())
 		goto badframe;
 
+        printk(KERN_DEBUG "restore_altstack, uc_stack=%px pid=%d", &frame->uc.uc_stack, task_pid_nr(current));
 	if (restore_altstack(&frame->uc.uc_stack))
 		goto badframe;
 

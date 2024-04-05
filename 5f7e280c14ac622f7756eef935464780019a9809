@@ -16,6 +16,24 @@
       "message": "@shun-yi.wang@mediatek.corp-partner.google.com please also fix the CoP failure here.",
       "revId": "5f7e280c14ac622f7756eef935464780019a9809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c95140d_384c287a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 258
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-05T05:59:39Z",
+      "side": 1,
+      "message": "Unresolve",
+      "parentUuid": "7d3f614d_66d8cfe1",
+      "revId": "5f7e280c14ac622f7756eef935464780019a9809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

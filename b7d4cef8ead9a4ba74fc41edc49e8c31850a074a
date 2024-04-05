@@ -34,6 +34,24 @@
       "parentUuid": "980e51be_d77c8630",
       "revId": "b7d4cef8ead9a4ba74fc41edc49e8c31850a074a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d1c388_b1c92aa3",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4687,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-04-05T18:30:20Z",
+      "side": 1,
+      "message": "Rename the flag and that\u0027s probably a good check.",
+      "parentUuid": "a64dccbf_689db46f",
+      "revId": "b7d4cef8ead9a4ba74fc41edc49e8c31850a074a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

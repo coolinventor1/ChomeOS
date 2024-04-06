@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aded440_694f4bb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-06T08:07:06Z",
+      "side": 1,
+      "message": "- Run `./chromeos/scripts/kernelconfig olddefconfig`\n- Put `CONFIG_V4L2_CCI*` in a separate CL",
+      "revId": "c81d166a1b09fdb1dcd33437f479be06ed1c4d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

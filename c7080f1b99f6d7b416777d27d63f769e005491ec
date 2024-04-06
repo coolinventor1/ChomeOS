@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f932738e_da3eee84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-06T08:14:04Z",
+      "side": 1,
+      "message": "I\u0027m figuring out if there are some CHROMIUMs that can be merged... do you have plan to upstream this?",
+      "revId": "c7080f1b99f6d7b416777d27d63f769e005491ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

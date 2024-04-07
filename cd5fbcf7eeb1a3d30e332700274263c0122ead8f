@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb940d4_b53af278",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-wugtrio.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-04-07T04:36:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83d85086_ef6e5b9c",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 2
+      },
+      "revId": "cd5fbcf7eeb1a3d30e332700274263c0122ead8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2045776_febbc717",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53cff481_09514d21",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-wugtrio.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-04-07T04:36:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2045776_febbc717",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 2
+      },
+      "revId": "cd5fbcf7eeb1a3d30e332700274263c0122ead8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbbbe359_4bbba486",
@@ -60,6 +108,24 @@
       "writtenOn": "2024-04-03T10:10:48Z",
       "side": 1,
       "message": "please add a newline at the end of file.",
+      "revId": "cd5fbcf7eeb1a3d30e332700274263c0122ead8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c01c90c_b5e732cd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-wugtrio.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-04-07T04:36:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbbbe359_4bbba486",
       "revId": "cd5fbcf7eeb1a3d30e332700274263c0122ead8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

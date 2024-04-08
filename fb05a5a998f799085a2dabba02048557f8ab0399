@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4733c79_34ea0e99",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-04-08T11:12:28Z",
+      "side": 1,
+      "message": "Most of these formats sound very generic. What\u0027s different from the generic counterparts that are already defined in V4L2?",
+      "revId": "fb05a5a998f799085a2dabba02048557f8ab0399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb309434_255a57b3",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-04-08T11:12:28Z",
+      "side": 1,
+      "message": "Should those be called MTISP7 instead? I suppose those can change depending on the hardware generation.",
+      "range": {
+        "startLine": 1527,
+        "startChar": 0,
+        "endLine": 1531,
+        "endChar": 69
+      },
+      "revId": "fb05a5a998f799085a2dabba02048557f8ab0399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

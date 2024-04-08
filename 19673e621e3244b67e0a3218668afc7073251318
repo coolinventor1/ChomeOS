@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd954044_053bcd91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 299
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-08T07:07:45Z",
+      "side": 1,
+      "message": "update commit msg for CL:5405202",
+      "revId": "19673e621e3244b67e0a3218668afc7073251318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

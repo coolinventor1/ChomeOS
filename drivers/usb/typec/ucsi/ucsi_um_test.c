@@ -147,6 +147,9 @@ static int ucsi_um_test_read(struct ucsi *ucsi, unsigned int offset, void *val,
 	memcpy(val, msg->message.data, len);
 	devm_kfree(udata->dev, msg);
 end:
+	mutex_lock(&udata->lock);
+	list_del(&comp->list);
+	mutex_unlock(&udata->lock);
 	devm_kfree(udata->dev, comp);
 	return ret;
 }
@@ -365,7 +368,6 @@ ssize_t ucsi_um_test_device_write(struct file *fd, const char __user *ubuf,
 			return -ENOENT;
 		}
 
-		list_del(&comp->list);
 		comp->msg = msg;
 		mutex_unlock(&udata->lock);
 

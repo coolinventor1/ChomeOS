@@ -68,6 +68,30 @@
       },
       "revId": "a93aed207cc8c141f333b488a974d8dc1311a56a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eada34bc_65a790de",
+        "filename": "include/linux/remoteproc/mtk_scp.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-04-08T03:47:27Z",
+      "side": 1,
+      "message": "Done.\nMT8188 Geralt ToT - Kernel 6.1 4259239/294:\nUpdate 5318940/66 , 5373999/21, 5374000/39\nIt should update SCP image(EC TOT: 3769711/54, update CL:4899976/33).",
+      "parentUuid": "3db15db6_5bb97c56",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "a93aed207cc8c141f333b488a974d8dc1311a56a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

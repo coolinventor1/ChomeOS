@@ -357,12 +357,13 @@ ssize_t ucsi_um_test_device_write(struct file *fd, const char __user *ubuf,
 		mutex_lock(&udata->lock);
 
 		list_for_each_entry(comp, &udata->comp_list, list)
-			if (msg->message.offset == comp->offset) {
+			if (comp && msg->message.offset == comp->offset) {
 				comp_found = true;
 				break;
 			}
 
 		if (!comp_found) {
+			mutex_unlock(&udata->lock);
 			pr_err("Didn't find the completion to signal the waiter.");
 			devm_kfree(udata->dev, msg);
 			return -ENOENT;

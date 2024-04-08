@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d32a1b_23240b52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 190
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-04-08T10:50:17Z",
+      "side": 1,
+      "message": "We already have https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4768548 . Please add the missing CMA heap config there and abandon this one. Also please don\u0027t modify the common arm64 config, just the mediatek flavor.",
+      "revId": "7ca694b842d2a8dda2a265476a42550f01d8b222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

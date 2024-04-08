@@ -16,6 +16,24 @@
       "message": "ps294: Update 5318940/66 , 5373999/21, 5374000/39\nIt should update SCP image(EC TOT: 3769711/54, update CL:4899976/33).",
       "revId": "08b8256bf6f1b7623d66daf5a969b0c97964064d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f47bf7_5e69eab9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 294
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-04-08T01:47:57Z",
+      "side": 1,
+      "message": "The prebuild SCP images for ps294 are in this link https://partnerissuetracker.corp.google.com/issues/291845154#comment24.\nPlease download and update SCP images.",
+      "parentUuid": "70847cd5_d99a734b",
+      "revId": "08b8256bf6f1b7623d66daf5a969b0c97964064d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3322858f_70d86e33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 298
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-08T06:47:52Z",
+      "side": 1,
+      "message": "move some chromium patches to the bottom",
+      "revId": "a6255edc999a764d19880ca40cfbe926b08461fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afba31a8_b328a6fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 301
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-08T08:26:40Z",
+      "side": 1,
+      "message": "update CL:4203288 to FROMGIT",
+      "revId": "064f3b1f52fba01b739ba9b4568c38b1758df92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

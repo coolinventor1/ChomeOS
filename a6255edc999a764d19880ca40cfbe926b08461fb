@@ -16,6 +16,23 @@
       "message": "move some chromium patches to the bottom",
       "revId": "a6255edc999a764d19880ca40cfbe926b08461fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f8df7f_74416131",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 298
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-08T06:48:36Z",
+      "side": 1,
+      "message": "squash CL:5195141 into CL:4768548",
+      "revId": "a6255edc999a764d19880ca40cfbe926b08461fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

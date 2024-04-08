@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf9873c9_b164d45b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 297
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-08T05:37:41Z",
+      "side": 1,
+      "message": "reorder CL:5410236 and CL:4505855",
+      "revId": "13e822af60f9ccbd5366782b7b71361db6f47cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18684ddd_58088a8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 297
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-08T05:37:41Z",
+      "side": 1,
+      "message": "reorder CL:5410236 and CL:",
+      "revId": "13e822af60f9ccbd5366782b7b71361db6f47cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

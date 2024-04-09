@@ -100,7 +100,6 @@ modules.order
 !.gitignore
 !.mailmap
 !.rustfmt.toml
-!.cop
 
 #
 # Generated include files

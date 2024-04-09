@@ -46,6 +46,30 @@
       },
       "revId": "1686c7331a78d6cf7cd4eb867f54d9951b95c8d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d7d1604_b74530c6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-kyogre.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1598362
+      },
+      "writtenOn": "2024-04-09T06:08:51Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi and Knox,\n\nThank you for your feedback!\n\nTo avoid any unmanaged chnage, I want to avoid to inherit krabby.dtsi because krabby\u0027s owner does not care kyogre project.\n\nIt is same situation as we discussed following case that kyogre refer steelix.\n----\nhttps://partnerissuetracker.corp.google.com/issues/318790647#comment5\nou may refer to ponyta DTS, it owns dtsi itself but include steelix since they\u0027re almost the same.\nBut if you\u0027ve include the steelix, any changes from steelix ODM will effect on your project as well.\n----\n\nPlease let us keep existing way.(no inherit krabby.dtsi)\n\nThank you,\nSachio Takao",
+      "parentUuid": "71a040f1_2f41b966",
+      "range": {
+        "startLine": 34,
+        "startChar": 68,
+        "endLine": 34,
+        "endChar": 74
+      },
+      "revId": "1686c7331a78d6cf7cd4eb867f54d9951b95c8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

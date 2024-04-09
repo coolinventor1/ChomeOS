@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaa1bc8d_32ef7905",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/mtk_camera-v4l2-controls.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-09T05:06:30Z",
+      "side": 1,
+      "message": "Is this still relavent?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 2
+      },
+      "revId": "28f820b93a68ffc72e3be89dc0012927ef4b0b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b97385df_84322cbb",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/mtk_camera-v4l2-controls.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-09T05:06:30Z",
+      "side": 1,
+      "message": "Should these be in mtkisp_camsys.h?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 2
+      },
+      "revId": "28f820b93a68ffc72e3be89dc0012927ef4b0b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75fa0d3b_21847a41",
+        "filename": "include/uapi/linux/mtkisp_camsys.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-09T05:06:30Z",
+      "side": 1,
+      "message": "This is not used anymore.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 77
+      },
+      "revId": "28f820b93a68ffc72e3be89dc0012927ef4b0b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

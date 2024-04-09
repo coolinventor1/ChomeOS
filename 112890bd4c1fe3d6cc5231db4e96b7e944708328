@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f974cba_63096826",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-04-09T02:01:05Z",
+      "side": 1,
+      "message": "Hey Abhishek,  \nthere are a couple changes we need to make to the UCSI driver for user space to know when a partner/cable are fully registered. This is change 2/2. Can you take a look before I send this out for review? Let me know if you have any questions.",
+      "revId": "112890bd4c1fe3d6cc5231db4e96b7e944708328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

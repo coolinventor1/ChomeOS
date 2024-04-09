@@ -16,6 +16,24 @@
       "message": "I suspect this may have broken the other driver...\n\nhttps://ci.chromium.org/ui/p/chromeos/builders/cq/amd64-generic-kernel-v6_1-buildtest-cq/b8751210857833695169/infra\n\n```\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/media/pci/cobalt/cobalt-v4l2.c:122:13: error: \n      stack frame size (2176) exceeds limit (2048) in \u0027cobalt_buf_queue\u0027\n      [-Werror,-Wframe-larger-than]\n  122 | static void cobalt_buf_queue(struct vb2_buffer *vb)\n      |             ^\n  CC [M]  drivers/net/ethernet/mellanox/mlx5/core/diag/crdump.o\n  CC [M]  drivers/net/wireless/realtek/rtlwifi/rtl8723be/led.o\n1 error generated.\n  CC [M]  drivers/mmc/host/mmc_spi.o\nmake[6]: *** [/mnt/host/source/src/third_party/kernel/v6.1/scripts/Makefile.build:250: drivers/media/pci/cobalt/cobalt-v4l2.o] Error 1\n```",
       "revId": "53e820b6963fa8444d80ec8d3140371993ec88ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed6c47bc_52c479f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-09T03:44:01Z",
+      "side": 1,
+      "message": "Fixed the build error.",
+      "parentUuid": "951b154f_f61b6cf5",
+      "revId": "53e820b6963fa8444d80ec8d3140371993ec88ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

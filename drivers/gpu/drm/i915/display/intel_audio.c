@@ -1119,12 +1119,12 @@ static void i915_audio_component_codec_wake_override(struct device *kdev,
 	 */
 	intel_de_rmw(i915, HSW_AUD_CHICKENBIT,
 		     SKL_AUD_CODEC_WAKE_SIGNAL, 0);
-	usleep_range(1000, 1500);
+	udelay(1000);
 
 	if (enable) {
 		intel_de_rmw(i915, HSW_AUD_CHICKENBIT,
 			     0, SKL_AUD_CODEC_WAKE_SIGNAL);
-		usleep_range(1000, 1500);
+		udelay(1000);
 	}
 
 	i915_audio_component_put_power(kdev, cookie);

@@ -830,6 +830,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "534b3f56_3b02b175",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-10T09:13:11Z",
+      "side": 1,
+      "message": "Ah sorry, I think it\u0027s better to keep it in the header in that case. Like originally you had.\n\nI was hoping that we could modify the structure of this driver so that we don\u0027t have to have this \"extern struct platform_driver\", but it might be too big a change at this stage. Let\u0027s put them back to the header and see what upstream maintainers would say.",
+      "parentUuid": "ec932605_4c60526e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b87c924_e974b42f",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-hw.h",
         "patchSetId": 1
@@ -1335,6 +1359,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09edfb8_8bf20b4a",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-10T09:13:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "92a18917_6659374e",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f6ceacb_93852672",
@@ -1366,6 +1408,24 @@
       "side": 1,
       "message": "related to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5368771/comment/9033c953_6b4db621/",
       "parentUuid": "7f6ceacb_93852672",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db95bf31_8f1e2b7c",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-10T09:13:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ed63cdc5_3ea36cc5",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

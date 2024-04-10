@@ -1,0 +1,198 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03878ea1_4f4aced6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-ciri.dts",
+        "patchSetId": 90
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T05:13:34Z",
+      "side": 1,
+      "message": "This should be in a separate commit",
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d858014e_8f421e46",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T05:13:34Z",
+      "side": 1,
+      "message": "Drop this line",
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb7f470_ab35aa21",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T05:13:34Z",
+      "side": 1,
+      "message": "make this the first node, and a blank line between the two nodes.",
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c7e3eb_7c1dde0e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T05:13:34Z",
+      "side": 1,
+      "message": "Do you need `hs_trail_parameter` for csi receiver 0?",
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03156bb8_4dfeefd1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T05:13:34Z",
+      "side": 1,
+      "message": "`camera_sub_sensor_pins: camera-sub-sensor-pins`",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 25
+      },
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c051f8b_b6136e39",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T05:13:34Z",
+      "side": 1,
+      "message": "First node.",
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a461f745_6a6a2d80",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T05:13:34Z",
+      "side": 1,
+      "message": "`camera_main_sensor_pins: camera-main-sensor-pins`",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 25
+      },
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e567169_c9010826",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T05:13:34Z",
+      "side": 1,
+      "message": "No leading `0`",
+      "range": {
+        "startLine": 93,
+        "startChar": 23,
+        "endLine": 93,
+        "endChar": 25
+      },
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "904ec29b_5dd0bb88",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T05:13:34Z",
+      "side": 1,
+      "message": "what\u0027s `vcm`? please use a better name for this..",
+      "range": {
+        "startLine": 93,
+        "startChar": 19,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e01b85_675a36ac",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T05:13:34Z",
+      "side": 1,
+      "message": "This should come before `i2c6`",
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa5a5765_a4cd6fba",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/mtk_camera-v4l2-controls.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-10T07:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23ef86bd_d803610f",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 2
+      },
+      "revId": "28f820b93a68ffc72e3be89dc0012927ef4b0b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b97385df_84322cbb",

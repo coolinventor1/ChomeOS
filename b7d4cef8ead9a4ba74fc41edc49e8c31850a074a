@@ -52,6 +52,24 @@
       "parentUuid": "a64dccbf_689db46f",
       "revId": "b7d4cef8ead9a4ba74fc41edc49e8c31850a074a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33605f4b_4f3fff22",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4687,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2024-04-10T07:37:04Z",
+      "side": 1,
+      "message": "Upon checking the commit that introduces the flag (crrev/c/2663135), it seems the flag is not really a misnomer. My impression is, this RTK chip actually has two quirks which is jammed into one quirk:\n(1) it needs to set the `needs_remote_wakeup`. Not sure what it is and why it\u0027s required only for RTK.\n(2) it resets on suspend if do_remote_wakeup is unset. \n\nI\u0027d like to change the name to BTUSB_RESET_IF_MAY_NOT_WAKEUP but I afraid that conflicts with (1). WDYT? Maybe just keep the name to minimize friction?",
+      "parentUuid": "28d1c388_b1c92aa3",
+      "revId": "b7d4cef8ead9a4ba74fc41edc49e8c31850a074a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

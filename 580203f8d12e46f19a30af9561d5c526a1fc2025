@@ -16,6 +16,23 @@
       "message": "For this series, the buildtest CQ failed:\n\n```\nERROR: modpost: \"cmdq_sec_mbox\" [drivers/mailbox/mtk-cmdq-mailbox.ko] undefined!\nmake[2]: *** [/mnt/host/source/src/third_party/kernel/v6.1/scripts/Makefile.modpost:127: Module.symvers] Error 1\nmake[2]: Target \u0027__modpost\u0027 not remade because of errors.\nmake[1]: *** [/mnt/host/source/src/third_party/kernel/v6.1/Makefile:1962: modpost] Error 2\nmake[1]: Target \u0027Image\u0027 not remade because of errors.\nmake[1]: Target \u0027modules\u0027 not remade because of errors.\nmake[1]: Leaving directory \u0027/build/arm64-generic/var/cache/portage/sys-kernel/chromeos-kernel-6_1\u0027\nmake: *** [Makefile:238: __sub-make] Error 2\nmake: Target \u0027Image\u0027 not remade because of errors.\nmake: Target \u0027dtbs\u0027 not remade because of errors.\nmake: Target \u0027modules\u0027 not remade because of errors.\n```\n\nI guess it hit some errors when building CMDQ as a module.",
       "revId": "580203f8d12e46f19a30af9561d5c526a1fc2025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff849cf5_7f86d2e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-10T08:57:06Z",
+      "side": 1,
+      "message": "This series doesn\u0027t work if we\u0027re building this with `CONFIG_MTK_CMDQ\u003dm`",
+      "revId": "580203f8d12e46f19a30af9561d5c526a1fc2025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

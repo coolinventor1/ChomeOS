@@ -140,6 +140,30 @@
       },
       "revId": "28f820b93a68ffc72e3be89dc0012927ef4b0b6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d5c7363_633cf2ba",
+        "filename": "include/uapi/linux/mtkisp_camsys.h",
+        "patchSetId": 57
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-10T07:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d614850_df6aa16e",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 77
+      },
+      "revId": "28f820b93a68ffc72e3be89dc0012927ef4b0b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

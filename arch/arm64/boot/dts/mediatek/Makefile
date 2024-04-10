@@ -62,7 +62,11 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8186-corsola-ponyta-sku1.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8186-corsola-rusty-rev0-sku196608.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8186-corsola-rusty-sku196608.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8186-corsola-rusty-sku196612.dtb
+<<<<<<< PATCH SET (0cd7c5 TEST-ONLY: arm64: dts: mt8186: Add corsola-squirtle board)
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8186-corsola-squirtle-sku0.dtb
+=======
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8186-corsola-skitty.dtb
+>>>>>>> BASE      (6a56c5 CHROMIUM: arm64: dts: mt8186: Add corsola-kyogre board)
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8186-corsola-starmie-sku0.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8186-corsola-starmie-sku1.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8186-corsola-steelix-rev0-sku131072.dtb

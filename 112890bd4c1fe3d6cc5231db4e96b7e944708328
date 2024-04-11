@@ -16,6 +16,40 @@
       "message": "Hey Abhishek,  \nthere are a couple changes we need to make to the UCSI driver for user space to know when a partner/cable are fully registered. This is change 2/2. Can you take a look before I send this out for review? Let me know if you have any questions.",
       "revId": "112890bd4c1fe3d6cc5231db4e96b7e944708328",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e2ba1c_61da095c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-04-11T17:43:51Z",
+      "side": 1,
+      "message": "Side note - Right now, we",
+      "revId": "112890bd4c1fe3d6cc5231db4e96b7e944708328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb12148_840ab96f",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-04-11T17:43:51Z",
+      "side": 1,
+      "message": "Note - this PD state can be established before `DiscoverSVID|DiscoverModes` is completed and we could end up registering altmodes before all the VDOs are fully available.\n\nJust an FYI for the future as we\u0027re trying to align under the `Supported CAM change` notification to signal that altmodes are ready to be read.",
+      "revId": "112890bd4c1fe3d6cc5231db4e96b7e944708328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

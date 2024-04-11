@@ -686,11 +686,25 @@ static int sof_ipc3_widget_kcontrol_setup(struct snd_sof_dev *sdev,
 			if (swidget->dynamic_pipeline_widget)
 				continue;
 
+#ifdef CONFIG_SND_SOC_SOF_MTK_TOPLEVEL
+			/*
+			 * The getter function for binary kcontrols of SOF widgets may
+			 * be a no-op, i.e. returning 0 without a touch of read buffer.
+			 * In such circumstances the host will receive the unwanted data
+			 * and taint the kcontrol cache which the host relies on for DSP
+			 * recovery across suspend/resume.
+			 * TODO(b/331302167): Skip readback given that is unnecessary to
+			 *     all kcontrols on DSP. Revert this when no no-op kcontrol
+			 *     is on DSP.
+			 */
+			dev_info(sdev->dev, "skip readback kcontrol data anyway\n");
+#else
 			ret = sof_ipc3_set_get_kcontrol_data(scontrol, false, false);
 			if (ret < 0)
 				dev_warn(sdev->dev,
 					 "kcontrol %d read failed for widget %s\n",
 					 scontrol->comp_id, swidget->widget->name);
+#endif
 		}
 
 	return 0;

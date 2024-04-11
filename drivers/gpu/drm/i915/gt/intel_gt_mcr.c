@@ -3,7 +3,10 @@
  * Copyright © 2022 Intel Corporation
  */
 
+<<<<<<< HEAD   (75d1b9 UPSTREAM: usb: typec: ucsi: Check capabilities before cable )
 #include "i915_drv.h"
+=======
+>>>>>>> BRANCH (0ccfb8 Linux 6.6.26)
 #include "intel_gt.h"
 #include "intel_gt_mcr.h"
 #include "intel_gt_print.h"

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb76ad3e_adde6753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1558197
+      },
+      "writtenOn": "2024-04-11T11:35:18Z",
+      "side": 1,
+      "message": "These changes are required for cont rebase to be cherry-picked to 6.9 line.",
+      "revId": "73ba6266ecb7649c7b233407bc0920e7e91bd25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

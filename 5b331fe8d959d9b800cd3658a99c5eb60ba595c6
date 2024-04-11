@@ -16,6 +16,24 @@
       "message": "Add `dev_err()` to say it fails to update power status.",
       "revId": "5b331fe8d959d9b800cd3658a99c5eb60ba595c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f0a89d_402c5e50",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-04-11T07:14:10Z",
+      "side": 1,
+      "message": "Okay, fix in next update.",
+      "parentUuid": "66e5c6d0_06a96e1d",
+      "revId": "5b331fe8d959d9b800cd3658a99c5eb60ba595c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

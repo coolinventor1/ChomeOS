@@ -34,6 +34,24 @@
       "parentUuid": "66ba008a_367ddc03",
       "revId": "d41326f15b3bf7bba0f723c2d5121dee64d647ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ce0110_0c389b9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-04-11T08:29:17Z",
+      "side": 1,
+      "message": "Regarding (2), it\u0027s because\na. you already know it\u0027s a himax i2c-hid device in the driver, and\nb. you already provide 1003 in `himax,pid`, and\nc. the value in `firmware-name` can be derived from (a) and (b)\n\nit kind of makes the `firmware-name` property redundant.\n\nThat assume\u0027s the value of `himax,pid` is somehow related to the panel.\n\nFeel free to land it now. I\u0027m just raising points for future cleanup. And I think it could be questioned by upstream during DT binding review.",
+      "parentUuid": "7ca0565b_a2efa284",
+      "revId": "d41326f15b3bf7bba0f723c2d5121dee64d647ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

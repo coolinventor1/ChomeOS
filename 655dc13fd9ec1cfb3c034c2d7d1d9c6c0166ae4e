@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59992f4_b52ff894",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-04-11T11:45:29Z",
+      "side": 1,
+      "message": "/mnt/host/source/src/third_party/kernel/v6.1/init/init_task.c:71:17: error: use\n      of undeclared identifier \u0027ia32_sys_call_table\u0027; did you mean\n      \u0027sys_call_table\u0027?\n   71 |         .thread_info    \u003d INIT_THREAD_INFO(init_task),\n      |                           ^\n      \nUpstream changes conflict with alt_syscall code",
+      "revId": "655dc13fd9ec1cfb3c034c2d7d1d9c6c0166ae4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

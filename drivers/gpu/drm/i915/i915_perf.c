@@ -3251,7 +3251,11 @@ u32 i915_perf_oa_timestamp_frequency(struct drm_i915_private *i915)
 	struct intel_gt *gt = to_gt(i915);
 
 	/* Wa_18013179988 */
+<<<<<<< HEAD   (75d1b9 UPSTREAM: usb: typec: ucsi: Check capabilities before cable )
 	if (IS_DG2(i915) || IS_GFX_GT_IP_RANGE(gt, IP_VER(12, 70), IP_VER(12, 71))) {
+=======
+	if (IS_DG2(i915) || IS_GFX_GT_IP_RANGE(gt, IP_VER(12, 70), IP_VER(12, 74))) {
+>>>>>>> BRANCH (0ccfb8 Linux 6.6.26)
 		intel_wakeref_t wakeref;
 		u32 reg, shift;
 

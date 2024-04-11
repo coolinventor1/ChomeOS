@@ -3210,6 +3210,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61629727_1815839a",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4699,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-11T01:54:46Z",
+      "side": 1,
+      "message": "We need to find a way to allow imgsys driver to allocate buffers (through v4l2 MMAP) for SCP, too. If we don\u0027t move it into SCP, what alternatives do we have?",
+      "parentUuid": "479225a8_8cafe005",
+      "range": {
+        "startLine": 4689,
+        "startChar": 0,
+        "endLine": 4699,
+        "endChar": 2
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "619d1d83_8a6ec732",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
         "patchSetId": 1

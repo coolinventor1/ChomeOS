@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "313d97ec_e09101c5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 3245515
+      },
+      "writtenOn": "2024-04-11T03:10:52Z",
+      "side": 1,
+      "message": "The address should be align with 0x400000.\n\n[    0.000000] cma: Not align with min 400000\n[    0.000000] rheap_mtk: mtk_restricted_cma_init: secure_cma_region set up CMA fail. ret -22.",
+      "range": {
+        "startLine": 221,
+        "startChar": 12,
+        "endLine": 221,
+        "endChar": 23
+      },
+      "revId": "49c758ad0cdcfcea9221e308af9bca2113e30d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

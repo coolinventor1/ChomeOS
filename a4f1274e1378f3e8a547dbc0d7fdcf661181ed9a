@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14e8ed2_5fdab3c7",
+        "filename": "drivers/dma-buf/heaps/restricted_heap.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3245515
+      },
+      "writtenOn": "2024-04-11T12:57:15Z",
+      "side": 1,
+      "message": "This is copy from: https://elixir.bootlin.com/linux/latest/source/drivers/dma-buf/heaps/system_heap.c#L57\n\nWhere could we put? then reuse this function.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "a4f1274e1378f3e8a547dbc0d7fdcf661181ed9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb26e51e_01de3ec6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-04-11T08:37:05Z",
+      "side": 1,
+      "message": "Hi,\n\nAbout this part please refer to this thread:\nhttps://lore.kernel.org/linux-input/TY0PR06MB561132CACFD67235EFC76C219E3D2@TY0PR06MB5611.apcprd06.prod.outlook.com/T/#t\n  \nThanks,  \nTylor",
+      "revId": "fd65314c7e9d803e957dae5d0f85fc2cc1f481c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

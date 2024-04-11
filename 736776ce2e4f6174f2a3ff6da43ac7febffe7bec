@@ -3186,6 +3186,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "479225a8_8cafe005",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4699,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-11T01:42:19Z",
+      "side": 1,
+      "message": "Since the SCP code is shared, other chips will not use this chunk of cma, therefore the scp driver owner thinks it is not suitable to be placed in the SCP code. This area is reserved for ISP use, and this chunk of cma should not be added when there is no ISP. What are your thoughts on this?\n@jason-ch.chen@mediatek.corp-partner.google.com, If I have omitted anything, please provide additional explanation.",
+      "parentUuid": "e4a0284e_0e0635f3",
+      "range": {
+        "startLine": 4689,
+        "startChar": 0,
+        "endLine": 4699,
+        "endChar": 2
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "619d1d83_8a6ec732",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.h",
         "patchSetId": 1

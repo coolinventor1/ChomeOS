@@ -486,7 +486,10 @@ static unsigned int brcm_avs_cpufreq_get(unsigned int cpu)
 	if (!policy)
 		return 0;
 	priv = policy->driver_data;
+<<<<<<< HEAD   (da2176 UPSTREAM: PM: sleep: Restore asynchronous device resume opti)
 
+=======
+>>>>>>> BRANCH (244ca1 Linux 5.10.215-rc1)
 	cpufreq_cpu_put(policy);
 
 	return brcm_avs_get_frequency(priv->base);

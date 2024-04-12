@@ -606,6 +606,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0f8b8ee_b5fdf682",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5043,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-12T08:09:19Z",
+      "side": 1,
+      "message": "I think v4l2_ctrl_new_std is for pre-defined general V4L2 controls, and driver-specific controls use v4l2_ctrl_new_custom. Am I right?",
+      "parentUuid": "5c7a340e_6e816184",
+      "range": {
+        "startLine": 5042,
+        "startChar": 0,
+        "endLine": 5043,
+        "endChar": 29
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63c02b38_63e5cb08",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.h",
         "patchSetId": 1
@@ -1957,6 +1981,24 @@
       "writtenOn": "2024-03-13T06:46:31Z",
       "side": 1,
       "message": "Why not use kref?",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b53730_a07a524f",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-12T08:09:19Z",
+      "side": 1,
+      "message": "In my opinion, kref is more suitable for managing the lifecycle of a variable. Currently the req-\u003eref_cnt only records how many users are using the request and does not continuously perform allocate/free actions. It is more like recording the state of this request, which is why kref is not used. Is my understanding correct?",
+      "parentUuid": "c5f771b7_05d9d7e9",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

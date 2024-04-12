@@ -33,6 +33,29 @@
       "message": "Ah, please ignore my previous comment given this is a follower of Krabby.\nPending on Hsinyi\u0027s feedback",
       "revId": "e66d6220635a0ec7cc7fbd64235b5b630c17944d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e7459fc_9b5ba66b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-12T05:22:07Z",
+      "side": 1,
+      "message": "skitty should be put before corsola.",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 11,
+        "endChar": 47
+      },
+      "revId": "e66d6220635a0ec7cc7fbd64235b5b630c17944d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

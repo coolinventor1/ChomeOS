@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d783a1c_aad17165",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3091242
+      },
+      "writtenOn": "2024-04-12T07:21:58Z",
+      "side": 1,
+      "message": "Thanks, Hsin-Yi, it\u0027s done",
+      "parentUuid": "87f988e9_62f1f105",
+      "range": {
+        "startLine": 79,
+        "startChar": 46,
+        "endLine": 79,
+        "endChar": 52
+      },
+      "revId": "e66d6220635a0ec7cc7fbd64235b5b630c17944d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e7459fc_9b5ba66b",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dts",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2024-04-12T05:22:07Z",
       "side": 1,
       "message": "skitty should be put before corsola.",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 11,
+        "endChar": 47
+      },
+      "revId": "e66d6220635a0ec7cc7fbd64235b5b630c17944d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed344e21_03288428",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3091242
+      },
+      "writtenOn": "2024-04-12T07:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e7459fc_9b5ba66b",
       "range": {
         "startLine": 11,
         "startChar": 32,

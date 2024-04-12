@@ -35,7 +35,7 @@ static int multi_sensor_get_temp(struct thermal_zone_device *tz, int *temp)
 	struct multi_sensor_thermal_zone *multi_tz = tz->devdata;
 	struct sensor_interface *sensor;
 	int accumulated_temp = 0;
-	u32 accumulated_coeff;
+	u32 accumulated_coeff = 0;
 	int ret;
 
 	mutex_lock(&multi_tz->sensors_lock);

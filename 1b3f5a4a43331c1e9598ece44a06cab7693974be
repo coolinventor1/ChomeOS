@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf37f639_479cc825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-04-12T21:51:42Z",
+      "side": 1,
+      "message": "JFYI, I\u0027m working on porting down the multi-sensor support for thermal zone. Currently I\u0027m getting occasional crashes at kernel startup though.",
+      "revId": "1b3f5a4a43331c1e9598ece44a06cab7693974be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

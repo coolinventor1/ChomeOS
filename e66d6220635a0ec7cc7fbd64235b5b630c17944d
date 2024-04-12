@@ -16,6 +16,23 @@
       "message": "Can you please refer to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5404319 ?\n\n1. Put all the common part in skitty-dtsi,\n2. add sku diff in skitty-dts",
       "revId": "e66d6220635a0ec7cc7fbd64235b5b630c17944d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf506433_4fbc0c45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2024-04-12T00:43:28Z",
+      "side": 1,
+      "message": "Ah, please ignore my previous comment given this is a follower of Krabby.\nPending on Hsinyi\u0027s feedback",
+      "revId": "e66d6220635a0ec7cc7fbd64235b5b630c17944d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

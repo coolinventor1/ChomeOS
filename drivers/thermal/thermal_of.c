@@ -306,6 +306,8 @@ static struct device_node *of_thermal_zone_find(struct device_node *sensor, int 
 			goto out;
 		}
 
+		if (count > 1) continue;
+
 		for (i = 0; i < count; i++) {
 
 			int ret;
@@ -616,13 +618,15 @@ static int thermal_of_has_sensor_id(struct device_node *tz_np,
 	if (count <= 0)
 		return -ENODEV;
 
+
 	for (i = 0; i < count; i++) {
 		int ret;
 		u32 id;
 
+
 		ret = thermal_of_get_sensor_id(tz_np, sensor_np, i, &id);
 		if (ret)
-			return ret;
+			continue;
 
 		if (id == sensor_id)
 			return i;
@@ -660,6 +664,7 @@ static int thermal_of_register_mutli_sensor(struct device_node *sensor, int id,
 		if (index < 0)
 			continue;
 
+
 		/*
 		 * Get the coefficients and offset and assign them to the
 		 * multi sensor thermal zone.
@@ -690,7 +695,7 @@ static int thermal_of_register_mutli_sensor(struct device_node *sensor, int id,
 			goto err_free_coeff;
 
 		ret = thermal_multi_sensor_register(child->name, tz,
-							 coeff[index]);
+						    coeff[index]);
 		if (ret)
 			goto err_free_coeff;
 		kfree(coeff);

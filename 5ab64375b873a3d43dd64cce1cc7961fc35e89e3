@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22deb641_b9a0fa3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-04-12T06:57:07Z",
+      "side": 1,
+      "message": "Depends on \"gpio: cdev: check for NULL labels when sanitizing them for irqs\" which is in https://crrev.com/c/5447816.\n\nThe fix should be soon in subsequent stable release.",
+      "revId": "5ab64375b873a3d43dd64cce1cc7961fc35e89e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

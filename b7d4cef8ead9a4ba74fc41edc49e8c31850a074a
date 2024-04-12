@@ -88,6 +88,24 @@
       "parentUuid": "33605f4b_4f3fff22",
       "revId": "b7d4cef8ead9a4ba74fc41edc49e8c31850a074a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ead481_bcd331e1",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4687,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-04-12T22:25:45Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s just keep the name as-is then. IMO, the `needs_remote_wakeup\u003d1` in `btusb_close` seems unnecessary. It seems to keep the firmware in place (no global suspend) when the driver is dropped (I.e. btusb_close) which I don\u0027t think is actually the right behavior.\n\nHowever, let\u0027s avoid friction and get what\u0027s ready here upstreamed ASAP. We can follow up on this question w/ Realtek directly to see why they mark `needs_remote_wakeup` on btusb_close.",
+      "parentUuid": "e8e236e7_b060ea85",
+      "revId": "b7d4cef8ead9a4ba74fc41edc49e8c31850a074a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

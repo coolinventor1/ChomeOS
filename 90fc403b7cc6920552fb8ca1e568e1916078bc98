@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0881a73_cb16c3b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 102
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-12T06:52:42Z",
+      "side": 1,
+      "message": "`UPSTREAM-TASK\u003db:326879761`",
+      "revId": "90fc403b7cc6920552fb8ca1e568e1916078bc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba8eb3d6_cac6a34f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 102
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-12T06:52:42Z",
+      "side": 1,
+      "message": "And also need to set this to active so we can send it to CQ",
+      "revId": "90fc403b7cc6920552fb8ca1e568e1916078bc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

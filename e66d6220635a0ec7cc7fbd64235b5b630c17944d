@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32f6833f_bfd4767f",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-12T07:23:04Z",
+      "side": 1,
+      "message": "sorry, please put it before starmie.",
+      "parentUuid": "8d783a1c_aad17165",
+      "range": {
+        "startLine": 79,
+        "startChar": 46,
+        "endLine": 79,
+        "endChar": 52
+      },
+      "revId": "e66d6220635a0ec7cc7fbd64235b5b630c17944d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e7459fc_9b5ba66b",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dts",
         "patchSetId": 2

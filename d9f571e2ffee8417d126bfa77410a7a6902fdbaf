@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7dc490d_9e70c492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3245515
+      },
+      "writtenOn": "2024-04-12T02:21:59Z",
+      "side": 1,
+      "message": "Test pa list ok with\nhttps://chrome-internal-review.googlesource.com/c/chromeos/vendor/mtk-optee-os/+/7122261.",
+      "revId": "d9f571e2ffee8417d126bfa77410a7a6902fdbaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -183,9 +183,12 @@ extern void add_timer(struct timer_list *timer);
 
 extern int try_to_del_timer_sync(struct timer_list *timer);
 extern int timer_delete_sync(struct timer_list *timer);
+<<<<<<< HEAD   (094079 CHROMIUM: arm64: dts: mt8186: Add mt8186-skitty)
 extern int timer_delete(struct timer_list *timer);
 extern int timer_shutdown_sync(struct timer_list *timer);
 extern int timer_shutdown(struct timer_list *timer);
+=======
+>>>>>>> BRANCH (cd5e18 Revert "usb: cdc-wdm: close race between read and workqueue")
 
 /**
  * del_timer_sync - Delete a pending timer and wait for a running callback

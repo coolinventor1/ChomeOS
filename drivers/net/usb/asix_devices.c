@@ -689,7 +689,7 @@ static int ax88772_init_phy(struct usbnet *dev)
 	}
 
 	phy_suspend(priv->phydev);
-	priv->phydev->mac_managed_pm = 1;
+	priv->phydev->mac_managed_pm = true;
 
 	phy_attached_info(priv->phydev);
 
@@ -706,7 +706,11 @@ static int ax88772_init_phy(struct usbnet *dev)
 		return -ENODEV;
 	}
 
+<<<<<<< HEAD   (094079 CHROMIUM: arm64: dts: mt8186: Add mt8186-skitty)
 	priv->phydev_int->mac_managed_pm = 1;
+=======
+	priv->phydev_int->mac_managed_pm = true;
+>>>>>>> BRANCH (cd5e18 Revert "usb: cdc-wdm: close race between read and workqueue")
 	phy_suspend(priv->phydev_int);
 
 	return 0;

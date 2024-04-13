@@ -3,7 +3,10 @@
  * Copyright © 2022 Intel Corporation
  */
 
+<<<<<<< HEAD   (962053 CHROMIUM: Revert "usb: cdc-wdm: close race between read and )
 #include "i915_drv.h"
+=======
+>>>>>>> BRANCH (be305c Revert "x86/syscall: Don't force use of indirect calls for s)
 #include "intel_gt.h"
 #include "intel_gt_mcr.h"
 #include "intel_gt_print.h"

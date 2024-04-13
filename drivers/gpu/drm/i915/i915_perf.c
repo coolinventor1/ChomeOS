@@ -3251,7 +3251,11 @@ u32 i915_perf_oa_timestamp_frequency(struct drm_i915_private *i915)
 	struct intel_gt *gt = to_gt(i915);
 
 	/* Wa_18013179988 */
+<<<<<<< HEAD   (962053 CHROMIUM: Revert "usb: cdc-wdm: close race between read and )
 	if (IS_DG2(i915) || IS_GFX_GT_IP_RANGE(gt, IP_VER(12, 70), IP_VER(12, 71))) {
+=======
+	if (IS_DG2(i915) || IS_GFX_GT_IP_RANGE(gt, IP_VER(12, 70), IP_VER(12, 74))) {
+>>>>>>> BRANCH (be305c Revert "x86/syscall: Don't force use of indirect calls for s)
 		intel_wakeref_t wakeref;
 		u32 reg, shift;
 

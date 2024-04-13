@@ -485,7 +485,10 @@ static unsigned int brcm_avs_cpufreq_get(unsigned int cpu)
 
 	if (!policy)
 		return 0;
+<<<<<<< HEAD   (094079 CHROMIUM: arm64: dts: mt8186: Add mt8186-skitty)
 
+=======
+>>>>>>> BRANCH (cd5e18 Revert "usb: cdc-wdm: close race between read and workqueue")
 	priv = policy->driver_data;
 	cpufreq_cpu_put(policy);
 

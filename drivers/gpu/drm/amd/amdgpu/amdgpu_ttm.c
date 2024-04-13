@@ -836,6 +836,17 @@ static void amdgpu_ttm_gart_bind(struct amdgpu_device *adev,
 		amdgpu_gart_bind(adev, gtt->offset, ttm->num_pages,
 				 gtt->ttm.dma_address, flags);
 	}
+<<<<<<< HEAD   (094079 CHROMIUM: arm64: dts: mt8186: Add mt8186-skitty)
+=======
+	gtt->bound = true;
+
+gart_bind_fail:
+	if (r)
+		DRM_ERROR("failed to bind %u pages at 0x%08llX\n",
+			  ttm->num_pages, gtt->offset);
+
+	return r;
+>>>>>>> BRANCH (cd5e18 Revert "usb: cdc-wdm: close race between read and workqueue")
 }
 
 /*

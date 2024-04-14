@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "731e43da_2f732b88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 105
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-14T15:09:46Z",
+      "side": 1,
+      "message": "I geuss Gerrit refuse to send this because the owner is unset (bug?)\n\nI\u0027ll reupload a new one anyway...",
+      "revId": "fd8a843a9104638b27f911d2b3c7a98212e97b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -486,7 +486,10 @@ static unsigned int brcm_avs_cpufreq_get(unsigned int cpu)
 	if (!policy)
 		return 0;
 	priv = policy->driver_data;
+<<<<<<< HEAD   (7dddb9 UPSTREAM: Bluetooth: hci_core: Fix missing instances using H)
 
+=======
+>>>>>>> BRANCH (e51627 Revert "usb: cdc-wdm: close race between read and workqueue")
 	cpufreq_cpu_put(policy);
 
 	return brcm_avs_get_frequency(priv->base);

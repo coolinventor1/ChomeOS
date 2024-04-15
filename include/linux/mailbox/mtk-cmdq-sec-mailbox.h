@@ -11,10 +11,11 @@
 #include <linux/mailbox/mtk-cmdq-mailbox.h>
 #include <linux/mailbox/mtk-cmdq-sec-iwc-common.h>
 #include <linux/mailbox/mtk-cmdq-sec-tee.h>
-#include <linux/soc/mediatek/mtk-cmdq.h>
 
 #define CMDQ_INVALID_THREAD		(-1)
 #define CMDQ_MAX_TASK_IN_SECURE_THREAD	(16)
+
+#define ADDR_METADATA_MAX_COUNT_ORIGIN	(8)
 
 /**
  * CMDQ_MAX_COOKIE_VALUE - max value of CMDQ_THR_EXEC_CNT_PA (value starts from 0)
@@ -75,6 +76,7 @@ struct gce_sec_plat {
 	u8 secure_thread_nr;
 	u8 secure_thread_min;
 	u32 cmdq_event;
+	u8 shift;
 };
 
 struct cmdq_sec_mailbox {
@@ -106,54 +108,8 @@ struct cmdq_sec_data {
 	struct iwc_cmdq_sec_status_t sec_status;
 };
 
-/**
- * cmdq_sec_pkt_free_sec_data() - free sec_data for CMDQ packet.
- * @pkt:	the CMDQ packet.
- */
-void cmdq_sec_pkt_free_sec_data(struct cmdq_pkt *pkt);
-
-/**
- * cmdq_sec_pkt_alloc_sec_data() - allocate sec_data for CMDQ packet.
- * @pkt:	the CMDQ packet.
- *
- * Return: 0 for success; else the error code is returned
- */
-int cmdq_sec_pkt_alloc_sec_data(struct cmdq_pkt *pkt);
-
-/**
- * cmdq_sec_insert_backup_cookie() - append backup cookie related instructions.
- * @pkt:	the CMDQ packet.
- *
- * Return: 0 for success; else the error code is returned
- */
-int cmdq_sec_insert_backup_cookie(struct cmdq_pkt *pkt);
-
-/**
- * cmdq_sec_pkt_set_data() - set secure configuration to sec_data in CDMQ packet.
- * @pkt:	the CMDQ packet.
- * @dapc_engine:	the engine flag for dapc protection.
- * @port_sec_engine:	the engine flag for secure larb prot protection.
- * @scenario:		the scenario to CMDQ TA.
- *
- * Return: 0 for success; else the error code is returned
- */
-int cmdq_sec_pkt_set_data(struct cmdq_pkt *pkt, const u64 dapc_engine,
-			  const u64 port_sec_engine, const enum cmdq_sec_scenario scenario);
-
-/**
- * cmdq_sec_pkt_write() - append write secure buffer related instructions.
- * @pkt:	  the CMDQ packet.
- * @addr:	the register to be configured.
- * @base:	the secure handle of secure buffer.
- * @type:	the address metadata conversion type.
- * @offset:	the address offset of secure buffer.
- * @size:	the secure buffer size.
- * @port:	the HW port id to M4U TA.
- *
- * Return: 0 for success; else the error code is returned
- */
-int cmdq_sec_pkt_write(struct cmdq_pkt *pkt, u32 addr, u64 base,
-		       const enum cmdq_iwc_addr_metadata_type type,
-		       const u32 offset, const u32 size, const u32 port);
+u16 cmdq_sec_get_eof_event_id(void *client);
+dma_addr_t cmdq_sec_get_cookie_addr(void *client);
+dma_addr_t cmdq_sec_get_exec_cnt_addr(void *client);
 
 #endif /* __MTK_CMDQ_SEC_MAILBOX_H__ */

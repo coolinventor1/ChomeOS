@@ -11,12 +11,14 @@
 #include <linux/sched/clock.h>
 #include <linux/timer.h>
 
-#include <linux/mailbox/mtk-cmdq-sec-mailbox.h>
+#include <linux/soc/mediatek/mtk-cmdq.h>
 
 #define CMDQ_THR_EXEC_CNT_PA		(0x28)
 
-#define ADDR_METADATA_MAX_COUNT_ORIGIN	(8)
 #define CMDQ_TIMEOUT_DEFAULT		(1000)
+
+#define CMDQ_WFE_CMD(event)		(0x2000000080008001ULL | ((u64)event << 32))
+#define CMDQ_JUMP_CMD(addr, shift)	(0x1000000100000000ULL | (addr >> shift))
 
 struct cmdq_sec_task {
 	struct cmdq_task		task;
@@ -105,189 +107,58 @@ static atomic_t cmdq_path_res = ATOMIC_INIT(0);
 static int cmdq_sec_task_submit(struct cmdq_sec *cmdq, struct cmdq_sec_task *sec_task,
 				const u32 iwc_cmd, const u32 thrd_idx, void *data);
 
-int cmdq_sec_insert_backup_cookie(struct cmdq_pkt *pkt)
+u16 cmdq_sec_get_eof_event_id(void *client)
 {
-	struct cmdq_client *cl = (struct cmdq_client *)pkt->cl;
+	struct cmdq_client *cl = client;
 	struct cmdq_thread *thread = ((struct mbox_chan *)(cl->chan))->con_priv;
 	struct cmdq_sec_thread *sec_thread = container_of(thread, struct cmdq_sec_thread, thread);
 	struct cmdq_sec *cmdq = container_of(sec_thread->dev, struct cmdq_sec, dev);
-	struct cmdq_operand left, right;
-	dma_addr_t addr;
 
-	if (!cmdq->shared_mem)
-		return -EFAULT;
-
-	dev_dbg(&cmdq->dev, "%s %d: pkt:%p thread:%u gce:%#lx",
-		__func__, __LINE__, pkt, sec_thread->idx,
-		(unsigned long)cmdq->base_pa);
-
-	addr = (u32)(cmdq->base_pa + CMDQ_THR_BASE +
-		CMDQ_THR_SIZE * sec_thread->idx + CMDQ_THR_EXEC_CNT_PA);
-
-	cmdq_pkt_assign(pkt, CMDQ_THR_SPR_IDX1, CMDQ_ADDR_HIGH(addr));
-	cmdq_pkt_read_s(pkt, CMDQ_THR_SPR_IDX1, CMDQ_ADDR_LOW(addr), CMDQ_THR_SPR_IDX1);
-
-	left.reg = true;
-	left.idx = CMDQ_THR_SPR_IDX1;
-	right.reg = false;
-	right.value = 1;
-	cmdq_pkt_logic_command(pkt, CMDQ_THR_SPR_IDX1, &left, CMDQ_LOGIC_ADD, &right);
-
-	addr = cmdq->shared_mem->pa + CMDQ_SEC_SHARED_THR_CNT_OFFSET +
-		sec_thread->idx * sizeof(u32);
-
-	cmdq_pkt_assign(pkt, CMDQ_THR_SPR_IDX2, CMDQ_ADDR_HIGH(addr));
-	cmdq_pkt_write_s(pkt, CMDQ_THR_SPR_IDX2, CMDQ_ADDR_LOW(addr), CMDQ_THR_SPR_IDX1);
-	cmdq_pkt_set_event(pkt, cmdq->pdata->cmdq_event);
-
-	return 0;
+	return (u16)cmdq->pdata->cmdq_event;
 }
-EXPORT_SYMBOL_GPL(cmdq_sec_insert_backup_cookie);
+EXPORT_SYMBOL_GPL(cmdq_sec_get_eof_event_id);
 
-static int cmdq_sec_realloc_addr_list(struct cmdq_pkt *pkt, const u32 count)
+dma_addr_t cmdq_sec_get_exec_cnt_addr(void *client)
 {
-	struct cmdq_sec_data *sec_data = (struct cmdq_sec_data *)pkt->sec_data;
-	void *prev = (void *)(unsigned long)sec_data->addr_metadatas, *curr;
+	struct cmdq_client *cl = client;
+	struct cmdq_thread *thread = ((struct mbox_chan *)(cl->chan))->con_priv;
+	struct cmdq_sec_thread *sec_thread = container_of(thread, struct cmdq_sec_thread, thread);
+	struct cmdq_sec *cmdq = container_of(sec_thread->dev, struct cmdq_sec, dev);
 
-	if (count <= sec_data->addr_metadata_max_cnt)
-		return 0;
-
-	curr = kcalloc(count, sizeof(*sec_data), GFP_KERNEL);
-	if (!curr)
-		return -ENOMEM;
-
-	if (count && sec_data->addr_metadatas)
-		memcpy(curr, prev, sizeof(*sec_data) * sec_data->addr_metadata_max_cnt);
-
-	kfree(prev);
-
-	sec_data->addr_metadatas = (uintptr_t)curr;
-	sec_data->addr_metadata_max_cnt = count;
-	return 0;
-}
-
-void cmdq_sec_pkt_free_sec_data(struct cmdq_pkt *pkt)
-{
-	kfree(pkt->sec_data);
-}
-EXPORT_SYMBOL_GPL(cmdq_sec_pkt_free_sec_data);
-
-int cmdq_sec_pkt_alloc_sec_data(struct cmdq_pkt *pkt)
-{
-	struct cmdq_sec_data *sec_data;
-
-	if (pkt->sec_data)
-		return 0;
-
-	sec_data = kzalloc(sizeof(*sec_data), GFP_KERNEL);
-	if (!sec_data)
-		return -ENOMEM;
-
-	pkt->sec_data = (void *)sec_data;
-
-	return 0;
-}
-EXPORT_SYMBOL_GPL(cmdq_sec_pkt_alloc_sec_data);
-
-static int cmdq_sec_append_metadata(struct cmdq_pkt *pkt,
-				    const enum cmdq_iwc_addr_metadata_type type,
-				    const u64 base, const u32 offset, const u32 size,
-				    const u32 port)
-{
-	struct cmdq_sec_data *sec_data;
-	struct iwc_cmdq_addr_metadata_t *meta;
-	int idx, max, ret;
-
-	pr_debug("[%s %d] pkt:%p type:%u base:%#llx offset:%#x size:%#x port:%#x",
-		 __func__, __LINE__, pkt, type, base, offset, size, port);
-
-	ret = cmdq_sec_pkt_alloc_sec_data(pkt);
-	if (ret < 0)
-		return ret;
-
-	sec_data = (struct cmdq_sec_data *)pkt->sec_data;
-	idx = sec_data->addr_metadata_cnt;
-	if (idx >= CMDQ_IWC_MAX_ADDR_LIST_LENGTH) {
-		pr_err("idx:%u reach over:%u", idx, CMDQ_IWC_MAX_ADDR_LIST_LENGTH);
-		return -EFAULT;
+	if (!cmdq->shared_mem) {
+		dev_err(&cmdq->dev, "%s share memory not ready!", __func__);
+		return NULL;
 	}
 
-	if (!sec_data->addr_metadata_max_cnt)
-		max = ADDR_METADATA_MAX_COUNT_ORIGIN;
-	else if (idx >= sec_data->addr_metadata_max_cnt)
-		max = sec_data->addr_metadata_max_cnt * 2;
-	else
-		max = sec_data->addr_metadata_max_cnt;
+	dev_dbg(&cmdq->dev, "%s %d: thread:%u gce:%#lx",
+			__func__, __LINE__, sec_thread->idx,
+			(unsigned long)cmdq->base_pa);
 
-	ret = cmdq_sec_realloc_addr_list(pkt, max);
-	if (ret)
-		return ret;
-
-	if (!sec_data->addr_metadatas) {
-		pr_info("addr_metadatas is missing");
-
-		meta = kzalloc(sizeof(*meta), GFP_KERNEL);
-		if (!meta)
-			return -ENOMEM;
-
-		sec_data->addr_metadatas = (uintptr_t)(void *)meta;
-	}
-	meta = (struct iwc_cmdq_addr_metadata_t *)(uintptr_t)sec_data->addr_metadatas;
-
-	meta[idx].instr_idx = pkt->cmd_buf_size / CMDQ_INST_SIZE - 1;
-	meta[idx].type = type;
-	meta[idx].base_handle = base;
-	meta[idx].offset = offset;
-	meta[idx].size = size;
-	meta[idx].port = port;
-	sec_data->addr_metadata_cnt += 1;
-	return 0;
+	return cmdq->base_pa + CMDQ_THR_BASE +
+		CMDQ_THR_SIZE * sec_thread->idx + CMDQ_THR_EXEC_CNT_PA;
 }
+EXPORT_SYMBOL_GPL(cmdq_sec_get_exec_cnt_addr);
 
-int cmdq_sec_pkt_set_data(struct cmdq_pkt *pkt, const u64 dapc_engine,
-			  const u64 port_sec_engine, const enum cmdq_sec_scenario scenario)
+dma_addr_t cmdq_sec_get_cookie_addr(void *client)
 {
-	struct cmdq_sec_data *sec_data;
-	int ret;
+	struct cmdq_client *cl = client;
+	struct cmdq_thread *thread = ((struct mbox_chan *)(cl->chan))->con_priv;
+	struct cmdq_sec_thread *sec_thread = container_of(thread, struct cmdq_sec_thread, thread);
+	struct cmdq_sec *cmdq = container_of(sec_thread->dev, struct cmdq_sec, dev);
 
-	if (!pkt) {
-		pr_err("invalid pkt:%p", pkt);
-		return -EINVAL;
+	if (!cmdq->shared_mem) {
+		dev_err(&cmdq->dev, "%s share memory not ready!", __func__);
+		return NULL;
 	}
 
-	ret = cmdq_sec_pkt_alloc_sec_data(pkt);
-	if (ret < 0)
-		return ret;
+	dev_dbg(&cmdq->dev, "%s %d: thread:%u gce:%#lx",
+			__func__, __LINE__, sec_thread->idx,
+			(unsigned long)cmdq->base_pa);
 
-	pr_debug("[%s %d] pkt:%p sec_data:%p dapc:%llu port_sec:%llu scen:%u",
-		 __func__, __LINE__, pkt, pkt->sec_data, dapc_engine, port_sec_engine, scenario);
-
-	sec_data = (struct cmdq_sec_data *)pkt->sec_data;
-	sec_data->engs_need_dapc |= dapc_engine;
-	sec_data->engs_need_sec_port |= port_sec_engine;
-	sec_data->scenario = scenario;
-
-	return 0;
+	return cmdq->shared_mem->pa +
+		CMDQ_SEC_SHARED_THR_CNT_OFFSET + sec_thread->idx * sizeof(u32);
 }
-EXPORT_SYMBOL_GPL(cmdq_sec_pkt_set_data);
-
-int cmdq_sec_pkt_write(struct cmdq_pkt *pkt, u32 addr, u64 base,
-		       const enum cmdq_iwc_addr_metadata_type type,
-		       const u32 offset, const u32 size, const u32 port)
-{
-	int ret;
-
-	ret = cmdq_pkt_assign(pkt, CMDQ_THR_SPR_IDX0, addr);
-	if (ret)
-		return ret;
-
-	ret = cmdq_pkt_write_s_reg_value(pkt, CMDQ_THR_SPR_IDX0, (u32)base);
-	if (ret)
-		return ret;
-
-	return cmdq_sec_append_metadata(pkt, type, base, offset, size, port);
-}
-EXPORT_SYMBOL_GPL(cmdq_sec_pkt_write);
+EXPORT_SYMBOL_GPL(cmdq_sec_get_cookie_addr);
 
 static u32 cmdq_sec_get_cookie(struct cmdq_sec *cmdq, u32 idx)
 {
@@ -437,16 +308,31 @@ static int cmdq_sec_irq_notify_start(struct cmdq_sec *cmdq)
 	int err;
 	dma_addr_t dma_addr;
 	struct cmdq_thread *thread;
+	u64 *inst = NULL;
 
 	if (cmdq->notify_run)
 		return 0;
 
-	cmdq->clt = cmdq_mbox_create(cmdq->pdata->mbox->dev, 0);
-	if (!cmdq->clt || IS_ERR(cmdq->clt)) {
+	cmdq->clt = kzalloc(sizeof(struct cmdq_client), GFP_KERNEL);
+	if (!cmdq->clt) {
 		dev_err(&cmdq->dev, "clt mbox_create failed clt:%p", cmdq->clt);
-		return -EINVAL;
+		return -ENOMEM;
 	}
+
+	cmdq->clt->client.dev = cmdq->pdata->mbox->dev;
 	cmdq->clt->client.rx_callback = cmdq_sec_irq_notify_callback;
+	cmdq->clt->client.tx_block = false;
+	cmdq->clt->client.knows_txdone = true;
+	cmdq->clt->chan = mbox_request_channel(&cmdq->clt->client, 0);
+	if (IS_ERR(cmdq->clt->chan)) {
+		long err;
+
+		dev_err(&cmdq->dev, "failed to request channel\n");
+		err = PTR_ERR(cmdq->clt->chan);
+		kfree(cmdq->clt);
+
+		return ERR_PTR(err);
+	}
 
 	cmdq->clt_pkt.va_base = kzalloc(PAGE_SIZE, GFP_KERNEL);
 	if (!cmdq->clt_pkt.va_base) {
@@ -468,8 +354,15 @@ static int cmdq_sec_irq_notify_start(struct cmdq_sec *cmdq)
 
 	INIT_WORK(&cmdq->irq_notify_work, cmdq_sec_irq_notify_work);
 
-	cmdq_pkt_wfe(&cmdq->clt_pkt, cmdq->pdata->cmdq_event, true);
-	cmdq_pkt_finalize_loop(&cmdq->clt_pkt);
+	inst = (u64 *)cmdq->clt_pkt.va_base;
+	*inst = CMDQ_WFE_CMD(cmdq->pdata->cmdq_event);
+	inst++;
+	*inst = CMDQ_EOC_CMD;
+	inst++;
+	*inst = CMDQ_JUMP_CMD(cmdq->clt_pkt.pa_base, cmdq->pdata->shift);
+	inst++;
+	cmdq->clt_pkt.cmd_buf_size += CMDQ_INST_SIZE * 3;
+	cmdq->clt_pkt.loop = true;
 	dma_sync_single_for_device(cmdq->pdata->mbox->dev,
 				   cmdq->clt_pkt.pa_base,
 				   cmdq->clt_pkt.cmd_buf_size,
@@ -481,7 +374,8 @@ static int cmdq_sec_irq_notify_start(struct cmdq_sec *cmdq)
 		dma_unmap_single(cmdq->pdata->mbox->dev, cmdq->clt_pkt.pa_base,
 				 cmdq->clt_pkt.buf_size, DMA_TO_DEVICE);
 		kfree(cmdq->clt_pkt.va_base);
-		cmdq_mbox_destroy(cmdq->clt);
+		mbox_free_channel(cmdq->clt->chan);
+		kfree(cmdq->clt);
 
 		return err;
 	}
@@ -502,14 +396,14 @@ static int cmdq_sec_session_init(struct cmdq_sec_context *context)
 		return 0;
 	}
 
-	switch (context->state) {
-	case IWC_INIT:
+	if (context->state == IWC_INIT) {
 		err = cmdq_sec_init_context(&context->tee_ctx);
 		if (err)
 			return err;
 		context->state = IWC_CONTEXT_INITED;
-	fallthrough;
-	case IWC_CONTEXT_INITED:
+	}
+
+	if (context->state == IWC_CONTEXT_INITED) {
 		if (context->iwc_msg) {
 			pr_err("iwcMessage not NULL:%p", context->iwc_msg);
 			return -EINVAL;
@@ -521,16 +415,14 @@ static int cmdq_sec_session_init(struct cmdq_sec_context *context)
 			return err;
 
 		context->state = IWC_WSM_ALLOCATED;
-	fallthrough;
-	case IWC_WSM_ALLOCATED:
+	}
+
+	if (context->state == IWC_WSM_ALLOCATED) {
 		err = cmdq_sec_open_session(&context->tee_ctx, context->iwc_msg);
 		if (err)
 			return err;
 
 		context->state = IWC_SES_OPENED;
-	fallthrough;
-	default:
-		break;
 	}
 
 	return 0;
@@ -945,6 +837,7 @@ static const struct mbox_chan_ops cmdq_sec_mbox_chan_ops = {
 struct cmdq_sec_mailbox cmdq_sec_mbox = {
 	.ops = &cmdq_sec_mbox_chan_ops,
 };
+EXPORT_SYMBOL_GPL(cmdq_sec_mbox);
 
 static int cmdq_sec_probe(struct platform_device *pdev)
 {

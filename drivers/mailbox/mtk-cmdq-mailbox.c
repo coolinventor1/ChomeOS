@@ -711,6 +711,7 @@ static int cmdq_probe(struct platform_device *pdev)
 			sec_plat.hwid = hwid;
 			sec_plat.secure_thread_nr = cmdq->pdata->secure_thread_nr;
 			sec_plat.secure_thread_min = cmdq->pdata->secure_thread_min;
+			sec_plat.shift = cmdq->pdata->shift;
 
 			cmdq_sec = platform_device_register_data(dev, "mtk-cmdq-sec",
 								 PLATFORM_DEVID_AUTO,

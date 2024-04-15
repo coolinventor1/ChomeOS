@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06dbf0fe_cdb2880d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529893
+      },
+      "writtenOn": "2024-04-15T23:47:42Z",
+      "side": 1,
+      "message": "The path on v5.10 is chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config, while on v6.6 is chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+      "revId": "94a6dd3b1abd726d0dc5cb93e57d9472583982d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

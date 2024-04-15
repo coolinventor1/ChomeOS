@@ -119,6 +119,7 @@ MODULE_DEVICE_TABLE(sdio, btmtksdio_table);
 #define BTMTKSDIO_PATCH_ENABLED		4
 #define BTMTKSDIO_HW_RESET_ACTIVE	5
 #define BTMTKSDIO_BT_WAKE_ENABLED	6
+#define BTMTKSDIO_BT_INBAND_WAKE	7
 
 struct mtkbtsdio_hdr {
 	__le16	len;
@@ -622,7 +623,7 @@ static void btmtksdio_interrupt(struct sdio_func *func)
 	struct btmtksdio_dev *bdev = sdio_get_drvdata(func);
 
 	if (test_bit(BTMTKSDIO_BT_WAKE_ENABLED, &bdev->tx_state)) {
-		if (bdev->hdev->suspended)
+		if (test_bit(BTMTKSDIO_BT_INBAND_WAKE, &bdev->tx_state) && bdev->hdev->suspended)
 			pm_wakeup_event(bdev->dev, 0);
 		clear_bit(BTMTKSDIO_BT_WAKE_ENABLED, &bdev->tx_state);
 	}
@@ -1293,6 +1294,7 @@ static bool btmtksdio_sdio_inband_wakeup(struct hci_dev *hdev)
 {
 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
 
+        set_bit(BTMTKSDIO_BT_INBAND_WAKE, &bdev->tx_state);
 	return device_may_wakeup(bdev->dev);
 }
 

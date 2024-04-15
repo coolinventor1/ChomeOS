@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e272c38_aa5e5ebf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3245515
+      },
+      "writtenOn": "2024-04-15T11:49:45Z",
+      "side": 1,
+      "message": "Please use gen-pd callback do this.",
+      "revId": "65d4bd7e1066bde823b68f436a735f3535135db1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -117,6 +117,19 @@ intel_vrr_compute_config(struct intel_crtc_state *crtc_state,
 	const struct drm_display_info *info = &connector->base.display_info;
 	int vmin, vmax;
 
+<<<<<<< HEAD   (b6407d UPSTREAM: media: media videobuf2: Be more flexible on the nu)
+=======
+	if (!intel_vrr_is_capable(connector))
+		return;
+
+	/*
+	 * FIXME all joined pipes share the same transcoder.
+	 * Need to account for that during VRR toggle/push/etc.
+	 */
+	if (crtc_state->bigjoiner_pipes)
+		return;
+
+>>>>>>> BRANCH (6745a5 Linux 6.1.87-rc1)
 	if (adjusted_mode->flags & DRM_MODE_FLAG_INTERLACE)
 		return;
 

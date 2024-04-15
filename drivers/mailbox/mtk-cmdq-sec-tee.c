@@ -21,6 +21,7 @@ void cmdq_sec_setup_tee_context(struct cmdq_sec_tee_context *tee)
 }
 EXPORT_SYMBOL_GPL(cmdq_sec_setup_tee_context);
 
+#if IS_ENABLED(CONFIG_TEE)
 static int tee_dev_match(struct tee_ioctl_version_data *t, const void *v)
 {
 	if (t->impl_id == TEE_IMPL_ID_OPTEE)
@@ -28,9 +29,11 @@ static int tee_dev_match(struct tee_ioctl_version_data *t, const void *v)
 
 	return 0;
 }
+#endif
 
 int cmdq_sec_init_context(struct cmdq_sec_tee_context *tee)
 {
+#if IS_ENABLED(CONFIG_TEE)
 	tee->tee_context = tee_client_open_context(NULL, tee_dev_match, NULL, NULL);
 	if (!tee->tee_context) {
 		pr_err("[%s][%d] tee_client_open_context failed!", __func__, __LINE__);
@@ -38,20 +41,29 @@ int cmdq_sec_init_context(struct cmdq_sec_tee_context *tee)
 	}
 
 	return 0;
+#else
+	return -EFAULT;
+#endif
+
 }
 EXPORT_SYMBOL_GPL(cmdq_sec_init_context);
 
 int cmdq_sec_deinit_context(struct cmdq_sec_tee_context *tee)
 {
+#if IS_ENABLED(CONFIG_TEE)
 	if (tee && tee->tee_context)
 		tee_client_close_context(tee->tee_context);
 
 	return 0;
+#else
+	return -EFAULT;
+#endif
 }
 EXPORT_SYMBOL_GPL(cmdq_sec_deinit_context);
 
 int cmdq_sec_allocate_wsm(struct cmdq_sec_tee_context *tee, void **wsm_buffer, u32 size)
 {
+#if IS_ENABLED(CONFIG_TEE)
 	void *buffer;
 
 	if (!wsm_buffer)
@@ -73,11 +85,15 @@ int cmdq_sec_allocate_wsm(struct cmdq_sec_tee_context *tee, void **wsm_buffer, u
 	*wsm_buffer = buffer;
 
 	return 0;
+#else
+	return -EFAULT;
+#endif
 }
 EXPORT_SYMBOL_GPL(cmdq_sec_allocate_wsm);
 
 int cmdq_sec_free_wsm(struct cmdq_sec_tee_context *tee, void **wsm_buffer)
 {
+#if IS_ENABLED(CONFIG_TEE)
 	if (!wsm_buffer)
 		return -EINVAL;
 
@@ -87,11 +103,15 @@ int cmdq_sec_free_wsm(struct cmdq_sec_tee_context *tee, void **wsm_buffer)
 	*wsm_buffer = NULL;
 
 	return 0;
+#else
+	return -EFAULT;
+#endif
 }
 EXPORT_SYMBOL_GPL(cmdq_sec_free_wsm);
 
 int cmdq_sec_open_session(struct cmdq_sec_tee_context *tee, void *wsm_buffer)
 {
+#if IS_ENABLED(CONFIG_TEE)
 	struct tee_ioctl_open_session_arg osarg = {0};
 	struct tee_param params = {0};
 	int ret = 0;
@@ -102,7 +122,6 @@ int cmdq_sec_open_session(struct cmdq_sec_tee_context *tee, void *wsm_buffer)
 	osarg.num_params = 1;
 	memcpy(osarg.uuid, tee->uuid, sizeof(osarg.uuid));
 	osarg.clnt_login = 0;
-
 	ret = tee_client_open_session(tee->tee_context, &osarg, &params);
 	if (ret)
 		return -EFAULT;
@@ -111,18 +130,27 @@ int cmdq_sec_open_session(struct cmdq_sec_tee_context *tee, void *wsm_buffer)
 		tee->session = osarg.session;
 
 	return 0;
+#else
+	return -EFAULT;
+#endif
 }
 EXPORT_SYMBOL_GPL(cmdq_sec_open_session);
 
 int cmdq_sec_close_session(struct cmdq_sec_tee_context *tee)
 {
+#if IS_ENABLED(CONFIG_TEE)
 	tee_client_close_session(tee->tee_context, tee->session);
 	return 0;
+#else
+	return -EFAULT;
+#endif
 }
 EXPORT_SYMBOL_GPL(cmdq_sec_close_session);
 
 int cmdq_sec_execute_session(struct cmdq_sec_tee_context *tee, u32 cmd, s32 timeout_ms)
 {
+
+#if IS_ENABLED(CONFIG_TEE)
 	struct tee_ioctl_invoke_arg invoke_arg = {0};
 	struct tee_param params = {0};
 	u64 ts = sched_clock();
@@ -138,7 +166,6 @@ int cmdq_sec_execute_session(struct cmdq_sec_tee_context *tee, u32 cmd, s32 time
 	invoke_arg.num_params = 1;
 	invoke_arg.session = tee->session;
 	invoke_arg.func = cmd;
-
 	ret = tee_client_invoke_func(tee->tee_context, &invoke_arg, &params);
 	if (ret) {
 		pr_err("tee_client_invoke_func failed, ret=%d\n", ret);
@@ -159,6 +186,9 @@ int cmdq_sec_execute_session(struct cmdq_sec_tee_context *tee, u32 cmd, s32 time
 		pr_debug("[SEC]execute: TEEC_InvokeCommand:%u ret:%d cost:%lluus", cmd, ret, ts);
 
 	return ret;
+#else
+	return -EFAULT;
+#endif
 }
 EXPORT_SYMBOL_GPL(cmdq_sec_execute_session);
 

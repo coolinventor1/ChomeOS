@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f21851_af4520a4",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-16T03:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feee24d2_7a0baa22",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18b74aab_df79b628",
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "18b74aab_df79b628",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac2f3d65_dbb0b885",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-16T03:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ef6c919_f7c0e4ad",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +243,24 @@
       "side": 1,
       "message": "I removed some structures of features that have been deprecated.\nAdditionally, I removed this file and merged it into another header(i.e., kd_imgsensor_define_v4l2.h).",
       "parentUuid": "6632984a_68e7871b",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6742102_f6f9102a",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/imgsensor-user.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-16T03:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d044de0_fdb0087c",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -986,6 +1040,30 @@
       "side": 1,
       "message": "Restore to the original state",
       "parentUuid": "534b3f56_3b02b175",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73ab7b8_12cda6d0",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-16T03:27:22Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "96f454a0_5369bdbc",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -3786,6 +3864,24 @@
       "side": 1,
       "message": "moved structs to mtkisp_camsys",
       "parentUuid": "2bf30497_39203b4b",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be39a5ad_6402e830",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/mtk_camera-v4l2-controls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-16T03:27:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a620d328_9e5c80d0",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

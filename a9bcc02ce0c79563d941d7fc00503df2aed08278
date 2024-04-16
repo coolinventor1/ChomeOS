@@ -16,6 +16,24 @@
       "message": "syscon_node_to_regmap() still uses smi_node, so you can only put smi_node after that.",
       "revId": "a9bcc02ce0c79563d941d7fc00503df2aed08278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "393dc83f_4a14ad80",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 102
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-16T06:44:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70b58c7b_90ec76a5",
+      "revId": "a9bcc02ce0c79563d941d7fc00503df2aed08278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

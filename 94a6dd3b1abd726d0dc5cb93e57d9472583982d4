@@ -16,6 +16,23 @@
       "message": "The path on v5.10 is chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config, while on v6.6 is chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
       "revId": "94a6dd3b1abd726d0dc5cb93e57d9472583982d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d36e2d_ed48f2b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2024-04-16T01:58:58Z",
+      "side": 1,
+      "message": "Please fix the build error:\n\nERROR - checkconfig failed for config chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config\nERROR - Consider running `./chromeos/scripts/kernelconfig olddefconfig` to normalize.",
+      "revId": "94a6dd3b1abd726d0dc5cb93e57d9472583982d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

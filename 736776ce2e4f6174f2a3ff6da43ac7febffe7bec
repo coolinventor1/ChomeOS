@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "feee24d2_7a0baa22",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-16T03:23:22Z",
+      "side": 1,
+      "message": "remove",
+      "parentUuid": "a9db9341_92ce0d4b",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18b74aab_df79b628",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/Makefile",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "writtenOn": "2024-03-13T04:13:01Z",
       "side": 1,
       "message": "Please don\u0027t make this file executable.",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef6c919_f7c0e4ad",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-16T03:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18b74aab_df79b628",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -124,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc936719_6ec9e781",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-16T03:23:22Z",
+      "side": 1,
+      "message": "It\u0027s for some common used header, mtk_cam-fmt.h and mtk_camera-v4l2-controls.h.\nI removed these include path and use relative path.",
+      "parentUuid": "b76c8606_35bdc47f",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6632984a_68e7871b",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/imgsensor-user.h",
         "patchSetId": 1
@@ -135,6 +189,24 @@
       "writtenOn": "2024-03-13T04:22:40Z",
       "side": 1,
       "message": "Are all the definitions in this header really necessary?\n\nFor example, I don\u0027t see any use of mtk_hdr_ae under mediatek/isp. If there\u0027s anything that\u0027s not necessary any more, please remove them from all the headers.\n\nHaving said that, the name of this header makes me wonder if this is for the user space though.",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d044de0_fdb0087c",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/imgsensor-user.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-16T03:23:22Z",
+      "side": 1,
+      "message": "I removed some structures of features that have been deprecated.\nAdditionally, I removed this file and merged it into another header(i.e., kd_imgsensor_define_v4l2.h).",
+      "parentUuid": "6632984a_68e7871b",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -890,6 +962,30 @@
       "side": 1,
       "message": "Ah sorry, I think it\u0027s better to keep it in the header in that case. Like originally you had.\n\nI was hoping that we could modify the structure of this driver so that we don\u0027t have to have this \"extern struct platform_driver\", but it might be too big a change at this stage. Let\u0027s put them back to the header and see what upstream maintainers would say.",
       "parentUuid": "ec932605_4c60526e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f454a0_5369bdbc",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-seninf-drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-16T03:23:22Z",
+      "side": 1,
+      "message": "Restore to the original state",
+      "parentUuid": "534b3f56_3b02b175",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -3672,6 +3768,24 @@
       "writtenOn": "2024-03-13T04:13:01Z",
       "side": 1,
       "message": "Is this header for needed for user space programs?\n\nI\u0027m wondering because of the __u32 types, for example.",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a620d328_9e5c80d0",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/mtk_camera-v4l2-controls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-16T03:23:22Z",
+      "side": 1,
+      "message": "moved structs to mtkisp_camsys",
+      "parentUuid": "2bf30497_39203b4b",
       "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

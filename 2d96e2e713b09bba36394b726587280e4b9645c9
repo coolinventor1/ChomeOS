@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b818952_4691acff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-04-16T03:19:52Z",
+      "side": 1,
+      "message": "- WIP to CHROMIUM\n- Follow upstream direction, change driver name from hid-himax-83102j to hid-himax\n-- Change name in Kconfig from HID_HIMAX_HX83102J to HID_HIMAX\n-- Change Makefile according to Kconfig",
+      "revId": "2d96e2e713b09bba36394b726587280e4b9645c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

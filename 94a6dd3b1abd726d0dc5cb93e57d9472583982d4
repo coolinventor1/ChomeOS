@@ -50,6 +50,24 @@
       "message": "This is already enabled in `src/third_party/kernel/v6.6/chromeos/config/chromeos/base.config`:\n\nhttps://source.corp.google.com/h/chromium/chromiumos/codesearch/+/main:src/third_party/kernel/v6.6/chromeos/config/chromeos/base.config;drc\u003d79cfd05301c5a70336962180dee12780be47601e;l\u003d6\n\nCherrypicking this change locally and running `./chromeos/scripts/kernelconfig olddefconfig` will also show that this CL is a no-op.",
       "revId": "94a6dd3b1abd726d0dc5cb93e57d9472583982d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ed4c7f_7e7ed38e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529893
+      },
+      "writtenOn": "2024-04-16T15:29:25Z",
+      "side": 1,
+      "message": "I see, thanks!",
+      "parentUuid": "b25148b3_228e69e3",
+      "revId": "94a6dd3b1abd726d0dc5cb93e57d9472583982d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

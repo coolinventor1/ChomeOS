@@ -209,6 +209,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d3802ba_d975bd8b",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-16T11:21:04Z",
+      "side": 1,
+      "message": "Do you mean that V4L2_CTRL_TYPE_U32 does not belong to COMPOUND_TYPE?\nI saw that V4L2_CTRL_TYPE_U32 belongs to COMPOUND_TYPE. Or did I misunderstand what you meant?",
+      "parentUuid": "736f5c27_8cca67a3",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccb28b47_861c0673",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 181
@@ -273,6 +291,24 @@
       "side": 1,
       "message": "Hmm, I think the referred comment essentially wanted to say: \"don\u0027t call v4l2_ctrl_find() for the same control many times\".\n\nIn contrast, I wanted to ask if you could make the source and the destination of memcpy() to be of the same type. What made me worry was that one was `__packed` and the other was not. Also, it might become hard to maintain the code and keep them in sync.\n\nWould it semantically be wrong to replace those topentries of `struct aie_enq_info` (from `sel_mode` to `fld_input`) with `struct user_param`?",
       "parentUuid": "96fbe516_f8916810",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8614542d_383810df",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-16T11:21:04Z",
+      "side": 1,
+      "message": "I checked that their alignment is the same now, __packed will not be a problem.\n\nDo you mean to change the struct aie_enq_info like this?\nstruct aie_enq_info {\n    struct user_param user_param;\n    u32 src_img_addr;\n    ...\n}\nIt\u0027s difficult to change it like this, many codes in aie use this structure.",
+      "parentUuid": "6a348d25_689df40f",
       "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

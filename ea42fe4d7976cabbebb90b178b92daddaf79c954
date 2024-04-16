@@ -157,6 +157,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9a83877_54382e9e",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-16T11:21:04Z",
+      "side": 1,
+      "message": "The use of these structures is as you said，but what I see is that user space will get a lot of information in FdDrv_output_struct, not just FD_V_RESULT.",
+      "parentUuid": "d7bc8c23_7a5c2dfb",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6095332d_2070997e",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 171

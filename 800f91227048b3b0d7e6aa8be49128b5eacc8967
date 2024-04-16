@@ -270,6 +270,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99131ced_a7116204",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 165
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-16T13:41:14Z",
+      "side": 1,
+      "message": "num_composing++ before aie exec and num_composing-- after aie work done or timeout.\nI think waiting for the aie hardware work to be completed is normal processing flow，and if work timeout, aie need to do some handle and reset first.",
+      "parentUuid": "d3a03db6_bde9f2f5",
+      "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf7a5c7c_b0fb75b5",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
         "patchSetId": 165

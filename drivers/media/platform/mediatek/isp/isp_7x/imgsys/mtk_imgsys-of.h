@@ -14,7 +14,6 @@
 #include "mtk_imgsys-dev.h"
 #include "mtk_imgsys-module.h"
 
-
 struct mtk_imgsys_mod_pipe_desc {
 	const struct mtk_imgsys_video_device_desc *vnode_desc;
 	unsigned int node_num;

@@ -204,7 +204,7 @@ struct mtk_imgsys_dev {
 	/* increase after enqueue */
 	atomic_t imgsys_enqueue_cnt;
 	/* increase after stream on, decrease when stream off */
-	int imgsys_stream_cnt;
+	int stream_cnt;
 	/* To serialize request opertion to DIP co-procrosser and hadrware */
 	struct mutex hw_op_lock;
 	/* To restrict the max number of request be send to SCP */

@@ -9,8 +9,8 @@
 #ifndef _MTK_TRAW_V4L2_VNODE_H_
 #define _MTK_TRAW_V4L2_VNODE_H_
 
-#include "modules/mtk_imgsys_formats.h"
 #include "mtk_imgsys-dev.h"
+#include "mtk_imgsys_formats.h"
 #include "mtk_imgsys-vnode_id.h"
 
 #define MTK_TRAW_OUTPUT_MIN_WIDTH		2U

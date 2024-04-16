@@ -9,27 +9,27 @@
 #ifndef _MTK_WPE_V4L2_VNODE_H_
 #define _MTK_WPE_V4L2_VNODE_H_
 
-#include "modules/mtk_imgsys_formats.h"
 #include "mtk_imgsys-dev.h"
+#include "mtk_imgsys_formats.h"
 #include "mtk_imgsys-vnode_id.h"
 
-#define MTK_WPE_OUTPUT_MIN_WIDTH		2U
-#define MTK_WPE_OUTPUT_MIN_HEIGHT		2U
-#define MTK_WPE_OUTPUT_MAX_WIDTH		18472U
-#define MTK_WPE_OUTPUT_MAX_HEIGHT		13856U
+#define MTK_WPE_OUTPUT_MIN_WIDTH	2U
+#define MTK_WPE_OUTPUT_MIN_HEIGHT	2U
+#define MTK_WPE_OUTPUT_MAX_WIDTH	18472U
+#define MTK_WPE_OUTPUT_MAX_HEIGHT	13856U
 
 #define MTK_WPE_MAP_OUTPUT_MIN_WIDTH	2U
 #define MTK_WPE_MAP_OUTPUT_MIN_HEIGHT	2U
 #define MTK_WPE_MAP_OUTPUT_MAX_WIDTH	640U
 #define MTK_WPE_MAP_OUTPUT_MAX_HEIGHT	480U
 
-#define MTK_WPE_PSP_OUTPUT_WIDTH	    8U
-#define MTK_WPE_PSP_OUTPUT_HEIGHT	    33U
+#define MTK_WPE_PSP_OUTPUT_WIDTH	8U
+#define MTK_WPE_PSP_OUTPUT_HEIGHT	33U
 
-#define MTK_WPE_CAPTURE_MIN_WIDTH		2U
-#define MTK_WPE_CAPTURE_MIN_HEIGHT		2U
-#define MTK_WPE_CAPTURE_MAX_WIDTH		18472U
-#define MTK_WPE_CAPTURE_MAX_HEIGHT		13856U
+#define MTK_WPE_CAPTURE_MIN_WIDTH	2U
+#define MTK_WPE_CAPTURE_MIN_HEIGHT	2U
+#define MTK_WPE_CAPTURE_MAX_WIDTH	18472U
+#define MTK_WPE_CAPTURE_MAX_HEIGHT	13856U
 
 static const struct mtk_imgsys_dev_format wpe_wpei_fmts[] = {
 	{

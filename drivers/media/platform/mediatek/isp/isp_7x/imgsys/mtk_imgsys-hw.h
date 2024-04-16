@@ -33,12 +33,13 @@ struct mtk_imgsys_hw_working_buf {
 
 struct mtk_imgsys_hw_working_buf_list {
 	struct list_head list;
-	spinlock_t lock; /* protect the list and cnt */
+	spinlock_t lock; /* protect the list */
 };
 
 struct mtk_imgsys_init_array {
 	unsigned int    ofset;
 	unsigned int    val;
 };
+
 #endif /* _MTK_DIP_HW_H_ */
 

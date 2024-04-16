@@ -6,7 +6,6 @@
  *
  */
 
-#include <dma-iommu.h>
 #include <linux/dma-buf.h>
 #include <linux/dma-direction.h>
 #include <linux/dma-mapping.h>
@@ -15,8 +14,8 @@
 #include <media/videobuf2-dma-contig.h>
 #include <media/v4l2-event.h>
 #include "mtk_imgsys-dev.h"
+#include "mtk_imgsys_formats.h"
 #include "mtk_imgsys-vnode_id.h"
-#include "modules/mtk_imgsys_formats.h"
 
 unsigned int nodes_num;
 
@@ -122,13 +121,11 @@ mtk_imgsys_pipe_get_running_job(struct mtk_imgsys_pipe *pipe, int id)
 void mtk_imgsys_pipe_remove_job(struct mtk_imgsys_request *req)
 {
 	unsigned long flag;
-	struct list_head *entry;
 #ifdef JOB_RUN
+	struct list_head *entry;
 	struct list_head *prev, *next;
-#endif
 
 	entry = &req->list;
-#ifdef JOB_RUN
 	prev = entry->prev;
 	next = entry->next;
 #endif
@@ -158,7 +155,7 @@ void mtk_imgsys_pipe_remove_job(struct mtk_imgsys_request *req)
 	dev_dbg(req->imgsys_pipe->imgsys_dev->dev,
 		"%s:%s:req->id(%d),num of running jobs(%d) entry(%p)\n", __func__,
 		req->imgsys_pipe->desc->name, req->id,
-		req->imgsys_pipe->num_jobs, entry);
+		req->imgsys_pipe->num_jobs, &req->list);
 }
 
 void mtk_imgsys_pipe_debug_job(struct mtk_imgsys_pipe *pipe,
@@ -182,8 +179,6 @@ void mtk_imgsys_pipe_job_finish(struct mtk_imgsys_request *req,
 {
 	struct mtk_imgsys_pipe *pipe = req->imgsys_pipe;
 	struct mtk_imgsys_dev_buffer *ctrl_meta_buf;
-	int req_id = req->id;
-	unsigned int vb2_buffer_index;
 	int i;
 
 	if (req->req.state != MEDIA_REQUEST_STATE_QUEUED) {
@@ -207,25 +202,16 @@ void mtk_imgsys_pipe_job_finish(struct mtk_imgsys_request *req,
 			dev_buf->vbb.vb2_buf.timestamp =
 				ctrl_meta_buf->vbb.vb2_buf.timestamp;
 
-		vb2_buffer_index = dev_buf->vbb.vb2_buf.index;
 		node = mtk_imgsys_vbq_to_node(dev_buf->vbb.vb2_buf.vb2_queue);
-
 		spin_lock(&node->buf_list_lock);
 		list_del(&dev_buf->list);
 		spin_unlock(&node->buf_list_lock);
-
-		/*  vb2_buf is changed after below function  */
 		vb2_buffer_done(&dev_buf->vbb.vb2_buf, vbf_state);
-
-		dev_dbg(pipe->imgsys_dev->dev,
-			"%s:%s:%s: return buf, idx(%d), state(%d)\n",
-			__func__, pipe->desc->name, node->desc->name,
-			vb2_buffer_index, vbf_state);
 	}
 done:
 	dev_dbg(pipe->imgsys_dev->dev,
 		"%s:%s: finished job id(%d), vbf_state(%d)\n",
-		__func__, pipe->desc->name, req_id, vbf_state);
+		__func__, pipe->desc->name, req->id, vbf_state);
 }
 
 static unsigned int

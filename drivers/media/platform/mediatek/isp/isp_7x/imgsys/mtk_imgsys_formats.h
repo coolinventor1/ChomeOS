@@ -1,9 +1,8 @@
 #ifndef _MTK_IMGSYS_FORMATS_H_
 #define _MTK_IMGSYS_FORMATS_H_
 
-#include "linux/videodev2.h"
+#include "linux/mtkisp_imgsys.h"
 #include "mtk_header_desc.h"
-#include <linux/types.h>
 
 struct mtk_imgsys_format {
 	u32 format;

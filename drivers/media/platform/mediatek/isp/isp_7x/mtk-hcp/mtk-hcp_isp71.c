@@ -356,10 +356,8 @@ int isp71_release_working_buffer(struct mtk_hcp *hcp_dev)
 {
 	enum isp71_rsv_mem_id_t id;
 	struct mtk_hcp_reserve_mblock *mblock;
-	unsigned int block_num;
 
 	mblock = mb;
-	block_num = hcp_dev->data->block_num;
 
 	/* release reserved memory */
 	for (id = 0; id < NUMS_MEM_ID; id++) {

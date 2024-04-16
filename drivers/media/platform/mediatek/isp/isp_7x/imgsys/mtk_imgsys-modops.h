@@ -72,8 +72,6 @@ const struct module_ops imgsys_isp7_modules[] = {
 		.uninit = imgsys_main_uninit,
 	},
 };
-#define MTK_IMGSYS_MODULE_NUM	ARRAY_SIZE(imgsys_isp7_modules)
-
 
 #endif /* _MTK_IMGSYS_MODOPS_H_ */
 

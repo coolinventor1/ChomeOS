@@ -11,25 +11,7 @@
 # GNU General Public License for more details.
 #
 
-subdir-ccflags-y += -Werror
-#ccflags-y += -I$(srctree)/drivers/misc/mediatek/scp/$(CONFIG_MTK_PLATFORM)
-#ccflags-y += -I$(srctree)/drivers/misc/mediatek/m4u/2.4
-#ccflags-y += -I$(srctree)/drivers/misc/mediatek/m4u/$(MTK_PLATFORM)
-ccflags-y += -I$(srctree)/drivers/media/platform/mediatek/isp/isp_7x/imgsys/
-ccflags-y += -I$(srctree)/drivers/media/platform/mediatek/isp/isp_7x/mtk-hcp/
+ccflags-y += -I$(srctree)/drivers/media/platform/mediatek/isp/isp_7x/imgsys
 
-#ifeq ($(CONFIG_MTK_ION),y)
-#    ccflags-y += -I$(srctree)/drivers/staging/android/mtk_ion/
-#    ccflags-y  += -I$(srctree)/drivers/staging/android/mtk_ion/mtk/
-#else
-#    ccflags-$(CONFIG_ION) += -I$(srctree)/drivers/staging/android/aosp_ion/
-#endif
-
-#ccflags-y += -I$(srctree)/drivers/misc/mediatek/include/mt-plat/$(MTK_PLATFORM)/include/ \
-             -I$(srctree)/drivers/misc/mediatek/include/mt-plat/ \
-             -I$(srctree)/drivers/misc/mediatek/include/
-ccflags-y += -I$(srctree)/drivers/dma-buf/heaps/ \
-             -I$(srctree)/drivers/iommu
-subdir-ccflags-y += -DIMGSYS_VER_ISP71
 obj-y += mtk-hcp_isp71.o
 obj-y += mtk-hcp.o

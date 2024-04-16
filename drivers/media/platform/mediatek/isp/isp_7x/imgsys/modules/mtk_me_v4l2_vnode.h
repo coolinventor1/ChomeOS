@@ -9,8 +9,8 @@
 #ifndef _MTK_ME_V4L2_VNODE_H_
 #define _MTK_ME_V4L2_VNODE_H_
 
-#include "modules/mtk_imgsys_formats.h"
 #include "mtk_imgsys-dev.h"
+#include "mtk_imgsys_formats.h"
 #include "mtk_imgsys-vnode_id.h"
 
 static const struct mtk_imgsys_dev_format me_fmts[] = {

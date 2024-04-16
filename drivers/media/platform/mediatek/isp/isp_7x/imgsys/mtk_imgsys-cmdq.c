@@ -145,15 +145,13 @@ static void imgsys_cmdq_cmd_dump(struct swfrm_info_t *frm_info, u32 frm_idx)
 	struct command *cmd = NULL;
 	u32 cmd_num = 0;
 	u32 cmd_idx = 0;
-	u32 cmd_ofst = 0;
 
 	cmd_buf = (struct gce_recorder *)frm_info->user_info[frm_idx].g_swbuf;
 	cmd_num = cmd_buf->curr_length / sizeof(struct command);
-	cmd_ofst = sizeof(struct gce_recorder);
 
-	if (cmd_ofst != cmd_buf->cmd_offset) {
-		pr_info("%s: [ERROR]cmd offset is not match (0x%x/0x%x)!\n",
-			__func__, cmd_buf->cmd_offset, cmd_ofst);
+	if (sizeof(struct gce_recorder) != (u64)cmd_buf->cmd_offset) {
+		pr_info("%s: [ERROR]cmd offset is not match (0x%x/0x%lx)!\n",
+			__func__, cmd_buf->cmd_offset, sizeof(struct gce_recorder));
 		return;
 	}
 
@@ -206,10 +204,8 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 {
 	struct mtk_imgsys_cb_param *cb_param = NULL;
 	struct mtk_imgsys_dev *imgsys_dev = NULL;
-	u32 hw_comb = 0;
-	u32 cb_frm_cnt = 0;
-	int req_fd = 0, req_no = 0, frm_no = 0;
-	bool last_task_in_req = 0;
+	u32 cb_frm_cnt;
+	bool last_task_in_req;
 
 	cb_param = container_of(work, struct mtk_imgsys_cb_param, cmdq_cb_work);
 	imgsys_dev = cb_param->imgsys_dev;
@@ -225,15 +221,16 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 		cb_param->pkt_ofst[3], cb_param->pkt_ofst[4]);
 
 	if (cb_param->err != 0)
-		pr_info("%s: [ERROR] cb(%p) error(%d) gid(%d) for frm(%d/%d) blk(%d/%d) lst(%d/%d) earlycb(%d) task(%d/%d/%d) ofst(%lx/%lx/%lx/%lx/%lx)",
-			__func__, cb_param, cb_param->err, cb_param->group_id,
-			cb_param->frm_idx, cb_param->frm_num,
-			cb_param->blk_idx, cb_param->blk_num,
-			cb_param->is_blk_last, cb_param->is_frm_last,
-			cb_param->is_earlycb,
-			cb_param->task_id, cb_param->task_num, cb_param->task_cnt,
-			cb_param->pkt_ofst[0], cb_param->pkt_ofst[1], cb_param->pkt_ofst[2],
-			cb_param->pkt_ofst[3], cb_param->pkt_ofst[4]);
+		dev_info(imgsys_dev->dev,
+			 "%s: [ERROR] cb(%p) error(%d) gid(%d) for frm(%d/%d) blk(%d/%d) lst(%d/%d) earlycb(%d) task(%d/%d/%d) ofst(%lx/%lx/%lx/%lx/%lx)",
+			 __func__, cb_param, cb_param->err, cb_param->group_id,
+			 cb_param->frm_idx, cb_param->frm_num,
+			 cb_param->blk_idx, cb_param->blk_num,
+			 cb_param->is_blk_last, cb_param->is_frm_last,
+			 cb_param->is_earlycb,
+			 cb_param->task_id, cb_param->task_num, cb_param->task_cnt,
+			 cb_param->pkt_ofst[0], cb_param->pkt_ofst[1], cb_param->pkt_ofst[2],
+			 cb_param->pkt_ofst[3], cb_param->pkt_ofst[4]);
 	if (is_stream_off == 1)
 		pr_info("%s: [ERROR] cb(%p) pipe already streamoff(%d)!\n",
 			__func__, cb_param, is_stream_off);
@@ -247,11 +244,6 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 		cb_param->frm_info->user_info[cb_param->frm_idx].is_lastingroup,
 		cb_param->frm_info->user_info[cb_param->frm_idx].is_earlycb,
 		cb_param->frm_idx, cb_param->frm_num);
-
-	hw_comb = cb_param->frm_info->user_info[cb_param->frm_idx].hw_comb;
-	req_fd = cb_param->frm_info->request_fd;
-	req_no = cb_param->frm_info->request_no;
-	frm_no = cb_param->frm_info->frame_no;
 
 	cb_param->frm_info->cb_frmcnt++;
 	cb_frm_cnt = cb_param->frm_info->cb_frmcnt;
@@ -273,6 +265,7 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 			last_task_in_req = 0;
 
 		user_cb_data.cmdq_data.sta = cb_param->err;
+		user_cb_data.cmdq_data.pkt = NULL;
 		user_cb_data.data = (void *)cb_param->frm_info;
 		cb_param->user_cmdq_cb(user_cb_data, cb_param->frm_idx, last_task_in_req);
 	}
@@ -347,6 +340,7 @@ static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg)
 		if (cb_param->user_cmdq_err_cb) {
 			struct imgsys_cb_data user_cb_data;
 
+			user_cb_data.cmdq_data.pkt = NULL;
 			user_cb_data.cmdq_data.sta = cb_param->err;
 			user_cb_data.data = (void *)cb_param->frm_info;
 			cb_param->user_cmdq_err_cb(user_cb_data, real_frm_idx, 1);
@@ -510,7 +504,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 	u32 hw_comb = 0;
 	int ret = 0, ret_flush = 0;
 	u32 frm_num = 0, frm_idx = 0;
-	u32 cmd_ofst = 0;
 	bool is_pack = 0;
 	u32 task_idx = 0;
 	u32 task_id = 0;
@@ -522,7 +515,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 	frm_num = frm_info->total_frmnum;
 	frm_info->cb_frmcnt = 0;
 	frm_info->total_taskcnt = 0;
-	cmd_ofst = sizeof(struct gce_recorder);
 
 	for (frm_idx = 0; frm_idx < frm_num; frm_idx++) {
 		cmd_buf = (struct gce_recorder *)frm_info->user_info[frm_idx].g_swbuf;

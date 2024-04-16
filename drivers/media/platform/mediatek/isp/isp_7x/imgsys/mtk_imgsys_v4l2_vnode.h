@@ -8,8 +8,7 @@
 #ifndef _MTK_IMGSYS_V4L2_VNODE_H_
 #define _MTK_IMGSYS_V4L2_VNODE_H_
 
-#include "linux/videodev2.h"
-#include "modules/mtk_imgsys_formats.h"
+#include "mtk_imgsys_formats.h"
 #include "mtk_imgsys-of.h"
 #include "mtk_imgsys-dev.h"
 #include "mtk_imgsys-vnode_id.h"
@@ -63,8 +62,6 @@ static const struct mtk_imgsys_mod_pipe_desc module_pipe_isp7[] = {
 		.node_num = 0,
 	}
 };
-
-#define MTK_IMGSYS_MODULE_VNUM ARRAY_SIZE(module_pipe_isp7)
 
 static const struct mtk_imgsys_dev_format sd_fmts[] = {
 	{

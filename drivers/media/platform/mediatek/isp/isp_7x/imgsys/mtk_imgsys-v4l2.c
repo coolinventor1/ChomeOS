@@ -6,11 +6,11 @@
  *
  */
 
-#include <dma-iommu.h>
 #include <linux/dma-mapping.h>
 #include <linux/platform_device.h>
 #include <linux/module.h>
 #include <linux/of_device.h>
+#include "linux/mtkisp_imgsys.h"
 #include <linux/pm_runtime.h>
 #include <linux/remoteproc.h>
 #include <linux/suspend.h>
@@ -431,7 +431,6 @@ static void mtk_imgsys_vb2_buf_queue(struct vb2_buffer *vb)
 	struct mtk_imgsys_request *req = NULL;
 	struct mtk_imgsys_video_device *node =
 					mtk_imgsys_vbq_to_node(vb->vb2_queue);
-	struct mtk_imgsys_pipe *pipe = vb2_get_drv_priv(vb->vb2_queue);
 	int buf_count;
 
 	if (!vb->request)
@@ -446,7 +445,7 @@ static void mtk_imgsys_vb2_buf_queue(struct vb2_buffer *vb)
 
 	buf_count = atomic_dec_return(&req->buf_count);
 	if (!buf_count) {
-		dev_dbg(pipe->imgsys_dev->dev,
+		dev_dbg(&node->vdev.dev,
 			"framo_no: (%d), reqfd-%d\n",
 			req->img_fparam.frameparam.frame_no, b->request_fd);
 		req->request_fd = b->request_fd;
@@ -577,10 +576,6 @@ static void mtk_imgsys_vb2_stop_streaming(struct vb2_queue *vq)
 
 	mutex_lock(&pipe->lock);
 
-	/*
-	 * We can check with pipe->nodes_streaming and pipe->nodes_enabled
-	 * if the legacy user lib removed all dynamic link operations
-	 */
 	if (pipe->streaming) {
 		ret = v4l2_subdev_call(&pipe->subdev, video, s_stream, 0);
 		if (ret)
@@ -650,7 +645,7 @@ static int mtk_imgsys_video_device_s_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_HFLIP:
 		node->hflip = ctrl->val;
 		break;
-	case V4L2_CID_MTK_RESIZE_RATIO:
+	case V4L2_CID_MTK_IMG_RESIZE_RATIO:
 		node->resize_ratio = ctrl->val;
 		break;
 	default:
@@ -676,14 +671,6 @@ static int mtk_imgsys_vidioc_qbuf(struct file *file, void *priv,
 	struct vb2_buffer *vb = node->dev_q.vbq.bufs[buf->index];
 	struct mtk_imgsys_dev_buffer *dev_buf =
 					mtk_imgsys_vb2_buf_to_dev_buf(vb);
-
-	if (buf->index >= IMGSYS_MAX_BUFFERS || buf->index < 0) {
-		dev_info(pipe->imgsys_dev->dev, "[%s] error vb2 index %d\n", __func__, buf->index);
-		return -EINVAL;
-	}
-
-	vb = node->dev_q.vbq.bufs[buf->index];
-	dev_buf = mtk_imgsys_vb2_buf_to_dev_buf(vb);
 
 	if (!dev_buf)
 		return -EFAULT;
@@ -1098,7 +1085,6 @@ static int mtk_imgsys_vb2_request_validate(struct media_request *req)
 
 static void mtk_imgsys_vb2_request_queue(struct media_request *req)
 {
-	struct mtk_imgsys_dev *imgsys_dev = mtk_imgsys_mdev_to_dev(req->mdev);
 	struct mtk_imgsys_request *imgsys_req =
 					mtk_imgsys_media_req_to_imgsys_req(req);
 	struct mtk_imgsys_pipe *pipe = imgsys_req->imgsys_pipe;
@@ -1107,7 +1093,7 @@ static void mtk_imgsys_vb2_request_queue(struct media_request *req)
 	spin_lock_irqsave(&pipe->pending_job_lock, flag);
 	list_add_tail(&imgsys_req->list, &pipe->pipe_job_pending_list);
 	pipe->num_pending_jobs++;
-	dev_dbg(imgsys_dev->dev,
+	dev_dbg(req->mdev->dev,
 		"%s:%s: current num of pending jobs(%d)\n",
 		__func__, pipe->desc->name, pipe->num_pending_jobs);
 	spin_unlock_irqrestore(&pipe->pending_job_lock, flag);
@@ -1315,7 +1301,7 @@ err_mutex_destroy:
 
 static const struct v4l2_ctrl_config cfg_mtk_resize_ratio = {
 	.ops = &mtk_imgsys_video_device_ctrl_ops,
-	.id = V4L2_CID_MTK_RESIZE_RATIO,
+	.id = V4L2_CID_MTK_IMG_RESIZE_RATIO,
 	.name = "MTK resize ratio",
 	.type = V4L2_CTRL_TYPE_INTEGER,
 	.max = 3,
@@ -1768,7 +1754,7 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 	imgsys_dev->dev = &pdev->dev;
 	imgsys_dev->imgsys_resource = &pdev->resource[0];
 	dev_set_drvdata(&pdev->dev, imgsys_dev);
-	imgsys_dev->imgsys_stream_cnt = 0;
+	imgsys_dev->stream_cnt = 0;
 	imgsys_dev->clks = data->clks;
 	imgsys_dev->num_clks = data->clk_num;
 	imgsys_dev->num_mods = data->mod_num;
@@ -1950,7 +1936,7 @@ static struct platform_driver mtk_imgsys_driver = {
 	.probe   = mtk_imgsys_probe,
 	.remove  = mtk_imgsys_remove,
 	.driver  = {
-		.name = "camera-dip",
+		.name = "mtk-imgsys",
 		.owner	= THIS_MODULE,
 		.pm = &mtk_imgsys_pm_ops,
 		.of_match_table = of_match_ptr(mtk_imgsys_of_match),

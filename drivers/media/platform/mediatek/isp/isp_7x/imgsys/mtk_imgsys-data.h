@@ -2,14 +2,18 @@
 /*
  * Copyright (c) 2018 MediaTek Inc.
  *
- * Author: Christopher Chen <christopher.chen@mediatek.com>
+ * Author: Frederic Chen <frederic.chen@mediatek.com>
+ *         Holmes Chiou <holmes.chiou@mediatek.com>
  *
  */
 
-#ifndef _MTK_IMGSYS_PLAT_H_
-#define _MTK_IMGSYS_PLAT_H_
+#ifndef _MTK_IMGSYS_DATA_H_
+#define _MTK_IMGSYS_DATA_H_
 
-#include <linux/clk.h>
+#include "mtk_imgsys-of.h"
+#include "mtk_imgsys-modops.h"
+#include "mtk_imgsys_v4l2_vnode.h"
+#include "mtk_imgsys-debug.h"
 
 struct clk_bulk_data imgsys_isp7_clks[] = {
 	{
@@ -65,6 +69,18 @@ struct clk_bulk_data imgsys_isp7_clks[] = {
 	}
 };
 
-#define MTK_IMGSYS_CLK_NUM	ARRAY_SIZE(imgsys_isp7_clks)
+/* imgsys_data is a keyword, please don't rename */
+const struct cust_data imgsys_data[] = {
+	[0] = {
+		.clks = imgsys_isp7_clks,
+		.clk_num = ARRAY_SIZE(imgsys_isp7_clks),
+		.module_pipes = module_pipe_isp7,
+		.mod_num = ARRAY_SIZE(module_pipe_isp7),
+		.pipe_settings = pipe_settings_isp7,
+		.pipe_num = ARRAY_SIZE(pipe_settings_isp7),
+		.imgsys_modules = imgsys_isp7_modules,
+		.dump = imgsys_debug_dump_routine,
+	},
+};
+#endif /* _MTK_IMGSYS_DATA_H_ */
 
-#endif /* _MTK_IMGSYS_PLAT_H_ */

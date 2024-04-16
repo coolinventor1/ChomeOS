@@ -23,7 +23,6 @@
 #include <linux/freezer.h>
 #include <linux/pm_runtime.h>
 #include <linux/slab.h>
-#include <dma-iommu.h>
 #include <linux/dma-mapping.h>
 #include <linux/videodev2.h>
 

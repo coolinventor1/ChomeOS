@@ -214,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c182f20a_6e5b6081",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-16T04:07:25Z",
+      "side": 1,
+      "message": "Hmm, I regret to say, but if you have to use a relative path then I think it\u0027s better to keep this ccflags.\n\nCould you provide more information regarding these two headers?\n- Are the definitions in these headers solely used in the kernel space? Or, is it also something needed for a user program?\n- Is there a user of these headers in another CL?",
+      "parentUuid": "dc936719_6ec9e781",
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6632984a_68e7871b",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/imgsensor-user.h",
         "patchSetId": 1

@@ -628,6 +628,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "467a3073_1635582d",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_cam-raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5043,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-16T01:38:39Z",
+      "side": 1,
+      "message": "Acknowledged. Yes, you are right.",
+      "parentUuid": "c0f8b8ee_b5fdf682",
+      "range": {
+        "startLine": 5042,
+        "startChar": 0,
+        "endLine": 5043,
+        "endChar": 29
+      },
+      "revId": "736776ce2e4f6174f2a3ff6da43ac7febffe7bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63c02b38_63e5cb08",

@@ -162,7 +162,7 @@ static int cam_smmu_create_iommu_handle(int idx);
 static int cam_smmu_create_add_handle_in_table(char *name,
 	int *hdl);
 
-static struct cam_dma_buff_info *cam_smmu_find_mapping_by_ion_index(int idx,
+static struct cam_dma_buff_info *cam_smmu_find_mapping_by_ino_index(int idx,
 	struct dma_buf *dma_buf);
 
 static struct cam_dma_buff_info *cam_smmu_find_mapping_by_dma_buf(int idx,
@@ -616,7 +616,7 @@ static int cam_smmu_create_add_handle_in_table(char *name,
 	return -EINVAL;
 }
 
-static struct cam_dma_buff_info *cam_smmu_find_mapping_by_ion_index(int idx,
+static struct cam_dma_buff_info *cam_smmu_find_mapping_by_ino_index(int idx,
 	struct dma_buf *dmabuf)
 {
 	struct cam_dma_buff_info *mapping;
@@ -1861,7 +1861,7 @@ int cam_smmu_unmap_user_iova(int handle,
 	}
 
 	/* Based on inode & index, we can find mapping info of buffer */
-	mapping_info = cam_smmu_find_mapping_by_ion_index(idx, dma_buf);
+	mapping_info = cam_smmu_find_mapping_by_ino_index(idx, dma_buf);
 	if (!mapping_info) {
 		CAM_ERR(CAM_SMMU,
 			"Error: Invalid params idx = %d, fd = %d",

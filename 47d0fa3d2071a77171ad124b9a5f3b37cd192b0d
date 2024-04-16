@@ -39,6 +39,24 @@
       "message": "https://elixir.bootlin.com/linux/latest/source/include/linux/of.h#L939\n\n```\n * Return: The device_node pointer with refcount incremented.  Use\n * of_node_put() on it when done.\n```\n\nYou didn\u0027t put the node to decrease the refcount",
       "revId": "47d0fa3d2071a77171ad124b9a5f3b37cd192b0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "409571da_781ca11b",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 99
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-16T06:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "641066b2_144f525a",
+      "revId": "47d0fa3d2071a77171ad124b9a5f3b37cd192b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

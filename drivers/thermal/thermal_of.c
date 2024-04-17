@@ -644,6 +644,7 @@ static int thermal_of_register_mutli_sensor(struct device_node *sensor, int id,
 	u32 *coeff;
 	int ret;
 	int i;
+	struct thermal_trip *trips;
 
 	/*
 	 * Go through all the thermal zone and check if the sensor is
@@ -654,6 +655,9 @@ static int thermal_of_register_mutli_sensor(struct device_node *sensor, int id,
 		int count;
 		int index;
 		int offset;
+		int sustainable_power;
+		int delay, pdelay;
+		int ntrips, mask;
 
 		/* Skip the tz that is currently registering */
 		if (child == tz_np)
@@ -689,20 +693,45 @@ static int thermal_of_register_mutli_sensor(struct device_node *sensor, int id,
 		if (ret)
 			offset = 0;
 
+		ret = of_property_read_u32(child, "sustainable-power", &sustainable_power);
+		if (ret)
+			sustainable_power = 0;
+
+		trips = thermal_of_trips_init(child, &ntrips);
+		if (IS_ERR(trips)) {
+			pr_err("Failed to find trip points for %pOFn id=%d\n", sensor, id);
+			ret = PTR_ERR(trips);
+			goto err_free_coeff;
+		}
+
+		ret = thermal_of_monitor_init(child, &delay, &pdelay);
+		if (ret) {
+			pr_err("Failed to initialize monitoring delays from %pOFn\n", child);
+			goto err_free_trips;
+		}
+
 		/* Make sure the coeff and offset won't cause an overflow */
 		ret = thermal_multi_sensor_validate_coeff(coeff, count, offset);
 		if (ret)
-			goto err_free_coeff;
+			goto err_free_trips;
+
+		mask = GENMASK_ULL((ntrips) - 1, 0);
 
 		ret = thermal_multi_sensor_register(child->name, tz,
-						    coeff[index]);
+						    coeff[index],
+						    sustainable_power,
+						    trips, ntrips, mask,
+						    pdelay, delay);
 		if (ret)
-			goto err_free_coeff;
+			goto err_free_trips;
 		kfree(coeff);
+		kfree(trips);
 	}
 
 	return 0;
 
+err_free_trips:
+	kfree(trips);
 err_free_coeff:
 	kfree(coeff);
 err:
@@ -805,7 +834,7 @@ struct thermal_zone_device *thermal_of_zone_register(struct device_node *sensor,
 	/* Register the sensor to all other thermal zone referencing it */
 	ret = thermal_of_register_mutli_sensor(sensor, id, tz, np);
 	if (ret)
-		pr_warn("Failed to register a sensor to a multi sensor tz\n");
+		pr_warn("Failed to register a sensor to a multi sensor tz: %d\n", ret);
 
 	return tz;
 

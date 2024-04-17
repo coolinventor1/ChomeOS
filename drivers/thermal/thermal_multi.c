@@ -52,13 +52,16 @@ static int multi_sensor_get_temp(struct thermal_zone_device *tz, int *temp)
 			return ret;
 		}
 
-		accumulated_temp += *temp * sensor->coeff;
+		//accumulated_temp += *temp * sensor->coeff;
+		if (*temp > accumulated_temp)
+			accumulated_temp = *temp;
 		accumulated_coeff += sensor->coeff;
 	}
 
 	mutex_unlock(&multi_tz->sensors_lock);
 
-	*temp = accumulated_temp / accumulated_coeff;
+	//*temp = accumulated_temp / accumulated_coeff;
+	*temp = accumulated_temp;
 	return ret;
 }
 
@@ -81,7 +84,8 @@ int thermal_multi_sensor_validate_coeff(int *coeff, int count, int offset)
 	return max_accumulated_temp < 0 ? -EOVERFLOW : 0;
 }
 
-static struct thermal_zone_device *multi_sensor_tz_alloc(const char *name)
+static struct thermal_zone_device *multi_sensor_tz_alloc(const char *name, int sustainable_power,
+	struct thermal_trip *trips, int ntrips, int mask, int pdelay, int delay)
 {
 	struct thermal_zone_device *tz;
 	struct thermal_zone_params tzp = {};
@@ -103,9 +107,13 @@ static struct thermal_zone_device *multi_sensor_tz_alloc(const char *name)
 	tzp.slope = 1;
 	tzp.offset = 0;
 
-	tz = thermal_tripless_zone_device_register(name, multi_tz,
-						   &multi_sensor_ops, &tzp);
+	tzp.sustainable_power = sustainable_power;
+
+	tz = thermal_zone_device_register_with_trips(name, trips, ntrips,
+						     mask, multi_tz, &multi_sensor_ops,
+						     &tzp, pdelay, delay);
 	if (IS_ERR(tz)) {
+		pr_err("Failed to register multi thermal zone device: %ld\n", PTR_ERR(tz));
 		kfree(multi_tz);
 	} else {
 		multi_tz->tz = tz;
@@ -116,7 +124,8 @@ static struct thermal_zone_device *multi_sensor_tz_alloc(const char *name)
 }
 
 int thermal_multi_sensor_register(const char *name,
-	struct thermal_zone_device *sensor_tz, int coeff)
+	struct thermal_zone_device *sensor_tz, int coeff, int sustainable_power,
+	struct thermal_trip *trips, int ntrips, int mask, int pdelay, int delay)
 {
 	struct thermal_zone_device *tz;
 	struct multi_sensor_thermal_zone *multi_tz;
@@ -124,7 +133,8 @@ int thermal_multi_sensor_register(const char *name,
 
 	mutex_lock(&multi_tz_mutex);
 
-	tz = multi_sensor_tz_alloc(name);
+	tz = multi_sensor_tz_alloc(name, sustainable_power, trips, ntrips, mask,
+			pdelay, delay);
 	if (IS_ERR(tz)) {
 		mutex_unlock(&multi_tz_mutex);
 		return PTR_ERR(tz);

@@ -129,7 +129,8 @@ ssize_t weight_store(struct device *, struct device_attribute *, const char *,
 /* Multi sensors */
 int thermal_multi_sensor_validate_coeff(int *coeff, int count, int offset);
 int thermal_multi_sensor_register(const char *name,
-	struct thermal_zone_device *sensor_tz, int coeff);
+	struct thermal_zone_device *sensor_tz, int coeff, int sustainable_power,
+	struct thermal_trip *trips, int ntrips, int mask, int pdelay, int delay);
 void thermal_multi_sensor_unregister(struct thermal_zone_device *sensor_tz);
 
 

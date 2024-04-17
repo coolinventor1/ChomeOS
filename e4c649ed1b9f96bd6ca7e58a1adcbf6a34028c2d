@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ad49f0_0e0e0205",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-04-17T16:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a58ca109_c2361892",
+      "revId": "e4c649ed1b9f96bd6ca7e58a1adcbf6a34028c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75b85ed8_68035a4d",
@@ -49,6 +67,24 @@
       "writtenOn": "2024-03-16T00:02:41Z",
       "side": 1,
       "message": "nit: `cci \u0026 ~(UCSI_CCI_RESET_COMPLETE|UCSI_CCI_BUSY)`",
+      "revId": "e4c649ed1b9f96bd6ca7e58a1adcbf6a34028c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f086f986_7a48ecbc",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-04-17T16:30:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75b85ed8_68035a4d",
       "revId": "e4c649ed1b9f96bd6ca7e58a1adcbf6a34028c2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

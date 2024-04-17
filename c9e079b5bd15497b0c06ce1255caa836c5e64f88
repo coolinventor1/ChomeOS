@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1bfc2e8_9e4c76c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-04-17T16:20:39Z",
+      "side": 1,
+      "message": "LGTM but move to its own CL series so we can merge it.",
+      "revId": "c9e079b5bd15497b0c06ce1255caa836c5e64f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

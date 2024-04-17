@@ -104,6 +104,24 @@
       "parentUuid": "7323098c_c38501c1",
       "revId": "e4c649ed1b9f96bd6ca7e58a1adcbf6a34028c2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8521495c_9bba87e7",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-04-17T16:20:39Z",
+      "side": 1,
+      "message": "Closing this out since this was merged upstream.",
+      "parentUuid": "a3dfd798_b044d85f",
+      "revId": "e4c649ed1b9f96bd6ca7e58a1adcbf6a34028c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "242fad0c_67de928b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 181
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-17T13:21:43Z",
+      "side": 1,
+      "message": "Does it mean share these data structures in uapi header? kernel and user space use the same structures in uapi header together?\n\nI don\u0027t think this can be done easily, and there should be some problems.\nBecause their members are not just basic data types, they are nested structures that the structures also contain some structures. These structures are aslo defined in user space and kernel dirver respectively, and their members have different names. If they are shared, not only the kernel dirver, but also the user space should have a lot of code that needs to be modified.\n\nAlso, like structure user_param and aie_enq_info, structures and the members in structure are directly used everywhere in the aie kernel driver. This also means a lot of modifications if they are shared.",
+      "parentUuid": "c523d5d4_7d30c6a3",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63ea4d44_5aae1394",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 181

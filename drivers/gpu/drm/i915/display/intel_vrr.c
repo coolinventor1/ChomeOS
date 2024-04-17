@@ -117,6 +117,19 @@ intel_vrr_compute_config(struct intel_crtc_state *crtc_state,
 	const struct drm_display_info *info = &connector->base.display_info;
 	int vmin, vmax;
 
+<<<<<<< HEAD   (0af711 CHROMIUM: arm64: dts: mt8192: Add compatible string for mali)
+=======
+	if (!intel_vrr_is_capable(connector))
+		return;
+
+	/*
+	 * FIXME all joined pipes share the same transcoder.
+	 * Need to account for that during VRR toggle/push/etc.
+	 */
+	if (crtc_state->bigjoiner_pipes)
+		return;
+
+>>>>>>> BRANCH (6741e0 Linux 6.1.87)
 	if (adjusted_mode->flags & DRM_MODE_FLAG_INTERLACE)
 		return;
 

@@ -286,6 +286,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d852f0b7_0dd6afb8",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 165
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-17T02:25:36Z",
+      "side": 1,
+      "message": "I\u0027m not entirely against the current design. The question was more out of curiosity. Thanks!",
+      "parentUuid": "99131ced_a7116204",
+      "revId": "800f91227048b3b0d7e6aa8be49128b5eacc8967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf7a5c7c_b0fb75b5",

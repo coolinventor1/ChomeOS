@@ -227,6 +227,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5037e320_00f31766",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-17T02:25:36Z",
+      "side": 1,
+      "message": "Sorry for the confusion.\n\nI meant the actual data passed is not an array of u32, isn\u0027t it? What I\u0027m wondering is that with the current code, does it accept invalid control values which could lead to error later when the driver actually try to do real work?",
+      "parentUuid": "8d3802ba_d975bd8b",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccb28b47_861c0673",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 181
@@ -309,6 +327,24 @@
       "side": 1,
       "message": "I checked that their alignment is the same now, __packed will not be a problem.\n\nDo you mean to change the struct aie_enq_info like this?\nstruct aie_enq_info {\n    struct user_param user_param;\n    u32 src_img_addr;\n    ...\n}\nIt\u0027s difficult to change it like this, many codes in aie use this structure.",
       "parentUuid": "6a348d25_689df40f",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d30b7c_d3c175f0",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-17T02:25:36Z",
+      "side": 1,
+      "message": "Yes, the layout happened to be the same now but does that hold in the future? Is there anything that prevents any of the data structure involved here from being modified?\n\nAlso why is it so difficult? I thought it\u0027s just a matter of adding a struct to wrap some members internally.\n\nTo be clear, I\u0027m not sticking to the idea of making the struct nested. I just want to make sure that source and the destination always are and will be in the same layout. If there is a language guarantee, I\u0027m fine with it.",
+      "parentUuid": "8614542d_383810df",
       "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

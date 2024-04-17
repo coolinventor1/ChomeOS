@@ -175,6 +175,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf38b794_6c9b7549",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-17T02:25:36Z",
+      "side": 1,
+      "message": "Hmm, could you be more specific which one in the struct can only be obtained in the user space through this struct? I thought some of the members just hold the data given from the user space.",
+      "parentUuid": "d9a83877_54382e9e",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6095332d_2070997e",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 171

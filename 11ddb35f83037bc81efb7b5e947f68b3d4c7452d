@@ -16,6 +16,24 @@
       "message": "Is this condition correct? For the dma-contig it checks for sg_page() being false.\n\nHow was this code tested?",
       "revId": "11ddb35f83037bc81efb7b5e947f68b3d4c7452d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91caa214_a7463dfc",
+        "filename": "drivers/media/common/videobuf2/videobuf2-dma-sg.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2024-04-17T17:50:28Z",
+      "side": 1,
+      "message": "This patch isn\u0027t right...the correct one is: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5396276/7",
+      "parentUuid": "be7efbd0_6d58c230",
+      "revId": "11ddb35f83037bc81efb7b5e947f68b3d4c7452d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6cd7be_a786a078",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-04-17T01:29:01Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8750460371229760721) is being automatically retried for the following reasons:\n- Some tests are now retryable:volteer-cq.hw.crostini-slow-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "f8ce13b652a2ba5db4806dc5854584cd88199662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

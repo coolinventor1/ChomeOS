@@ -2280,4 +2280,32 @@ static struct hid_driver mt_driver = {
 	.resume = mt_resume,
 #endif
 };
+<<<<<<< HEAD   (de58c0 UPSTREAM: tcp: increase the default TCP scaling ratio)
 module_hid_driver(mt_driver);
+=======
+
+static int __init hid_mt_init(void)
+{
+	int ret;
+
+	ret = hid_register_driver(&mt_driver);
+	if (ret)
+		return ret;
+
+	ret = mt_create_lid_handler();
+	if (ret)
+		hid_unregister_driver(&mt_driver);
+
+	return ret;
+}
+module_init(hid_mt_init);
+
+static void __exit hid_mt_exit(void)
+{
+	if (mt_mode_wq)
+		mt_destroy_lid_handler();
+
+	hid_unregister_driver(&mt_driver);
+}
+module_exit(hid_mt_exit);
+>>>>>>> CHANGE (60e992 FIXUP: CHROMIUM: HID: multitouch: Add lid handler for touchp)

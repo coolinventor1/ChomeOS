@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0
+# Core
+obj-$(CONFIG_MTK_SMPU)		+= smpu.o
+obj-$(CONFIG_MTK_SMPU)		+= smpu-hook-v1.o
+obj-$(CONFIG_MTK_SMPU)		+= emi-mpu-test-v2.o

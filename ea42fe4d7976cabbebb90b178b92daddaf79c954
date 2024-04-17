@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41ce143d_5c559f17",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-17T09:57:20Z",
+      "side": 1,
+      "message": "dev_lock have been added in the latest version.",
+      "parentUuid": "03566538_ae06a273",
+      "range": {
+        "startLine": 1182,
+        "startChar": 1,
+        "endLine": 1193,
+        "endChar": 0
+      },
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab854140_1812c376",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 171
@@ -187,6 +211,24 @@
       "side": 1,
       "message": "Hmm, could you be more specific which one in the struct can only be obtained in the user space through this struct? I thought some of the members just hold the data given from the user space.",
       "parentUuid": "d9a83877_54382e9e",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a462f0_de54236f",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-17T09:57:20Z",
+      "side": 1,
+      "message": "Oh， I\u0027m sorry, I misunderstood what you said.\nYes, user space actually only needs to use FD_V_RESULT, other members hold the data given from the user space.",
+      "parentUuid": "cf38b794_6c9b7549",
       "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

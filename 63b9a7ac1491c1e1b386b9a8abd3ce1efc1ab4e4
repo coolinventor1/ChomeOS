@@ -285,6 +285,24 @@
       "parentUuid": "ca76df82_ea0e4491",
       "revId": "63b9a7ac1491c1e1b386b9a8abd3ce1efc1ab4e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e60747_1d211558",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 166
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-17T09:57:20Z",
+      "side": 1,
+      "message": "dev_lock have been added in the latest version.",
+      "parentUuid": "29797d3c_9115139c",
+      "revId": "63b9a7ac1491c1e1b386b9a8abd3ce1efc1ab4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

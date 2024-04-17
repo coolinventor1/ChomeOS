@@ -192,6 +192,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab69df5a_1339429e",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-17T09:57:20Z",
+      "side": 1,
+      "message": "Changed done in latest version.",
+      "parentUuid": "a9e10dc1_6f3887ba",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "736f5c27_8cca67a3",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 181
@@ -239,6 +257,24 @@
       "side": 1,
       "message": "Sorry for the confusion.\n\nI meant the actual data passed is not an array of u32, isn\u0027t it? What I\u0027m wondering is that with the current code, does it accept invalid control values which could lead to error later when the driver actually try to do real work?",
       "parentUuid": "8d3802ba_d975bd8b",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263de966_8da5950e",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-17T09:57:20Z",
+      "side": 1,
+      "message": "You meant the transmitted data is not all u32, but also contains other data structures? The data of other structure are all u32 type, so it won\u0027t lead to error.",
+      "parentUuid": "5037e320_00f31766",
       "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -351,6 +387,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62a0cc17_fcfedd49",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-17T09:57:20Z",
+      "side": 1,
+      "message": "Because there are too much code in aie using members of aie_enq_info, it involves too much code that need to be changed if you change the structure like that, so it\u0027s difficult.\nI think these structures are rarely modified, and we will check them to make sure they are in the same layout.",
+      "parentUuid": "f7d30b7c_d3c175f0",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22a3c4c5_0e7e2173",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
         "patchSetId": 181
@@ -416,6 +470,24 @@
       "side": 1,
       "message": "Sure. aie_update_buf_params sounds good to me. If you want to keep the \"size\" in the function, it\u0027s also okay.",
       "parentUuid": "47ca1446_ddf71a21",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82bde5a7_1956baaa",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-17T09:57:20Z",
+      "side": 1,
+      "message": "Changed done in latest version.",
+      "parentUuid": "b468fe16_5453ec45",
       "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

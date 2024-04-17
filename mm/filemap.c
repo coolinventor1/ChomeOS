@@ -1793,6 +1793,8 @@ struct page *pagecache_get_page(struct address_space *mapping, pgoff_t index,
 {
 	struct page *page;
 
+	trace_mm_filemap_get_pages(mapping, index, index + 1);
+
 repeat:
 	page = find_get_entry(mapping, index);
 	if (xa_is_value(page))

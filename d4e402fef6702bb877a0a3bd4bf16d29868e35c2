@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4ed8d6_831de836",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2024-04-17T09:43:16Z",
+      "side": 1,
+      "message": "What does this line mean? In CrOS, shill always configures the CQM thresholds in wpa_supplicant.",
+      "revId": "d4e402fef6702bb877a0a3bd4bf16d29868e35c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2ae02364_b70eb955",

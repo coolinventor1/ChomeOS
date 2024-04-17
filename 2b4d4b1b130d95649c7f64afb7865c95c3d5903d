@@ -34,6 +34,24 @@
       "parentUuid": "7e84a628_bfacef33",
       "revId": "2b4d4b1b130d95649c7f64afb7865c95c3d5903d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90770c99_abfd50fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-17T06:15:36Z",
+      "side": 1,
+      "message": "Tomasz, does the new version look okay to you?",
+      "parentUuid": "1dbe1a19_1b4e5928",
+      "revId": "2b4d4b1b130d95649c7f64afb7865c95c3d5903d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

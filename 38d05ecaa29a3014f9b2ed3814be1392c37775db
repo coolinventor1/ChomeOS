@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4d1635_b2228446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2024-04-18T13:25:50Z",
+      "side": 1,
+      "message": "I have run `/mnt/host/source/src/third_party/kernel/v6.6 $ ./chromeos/scripts/kernelconfig olddefconfig` to confirm the configs are ok\n+ ensured the modules are there:\n```\nnocturne ~ # lsmod | grep -e \"ak\\|imx\"\nimx319                 24576  0\nak7375                 12288  1\nimx355                 20480  1\n```",
+      "revId": "38d05ecaa29a3014f9b2ed3814be1392c37775db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

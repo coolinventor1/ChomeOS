@@ -366,6 +366,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fc407c0_f10c7ef3",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-18T13:28:58Z",
+      "side": 1,
+      "message": "Do you mean that there are some configuration values that will be changed, but the changed value does not from the user space?\nNo, these configuration values are from user space, but may change per frame, just update what these configuration values correspond to.\nOr do you mean, if some invalid configuration values are passed from user space?\nAs mentioned above, some aie configurations may need to be updated, so some configuration values also need to be checked, if these are invalid, it will return.\n\nIs this something you want to know?",
+      "parentUuid": "45a4c6cc_7b6145b4",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4e14a08_1f05612d",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
         "patchSetId": 171

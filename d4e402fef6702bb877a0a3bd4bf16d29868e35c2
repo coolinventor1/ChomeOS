@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "66c4d2fe_7c071f3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2024-04-18T09:39:55Z",
+      "side": 1,
+      "message": "Ahh okay I had a look and what\u0027s happening is that we disable wpa_supplicant\u0027s bgscan to avoid unintended roaming, and that prevents wpa_supplicant from setting CQM thresholds. This is fine with me then.",
+      "parentUuid": "5c6fd796_cba88f20",
+      "revId": "d4e402fef6702bb877a0a3bd4bf16d29868e35c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2ae02364_b70eb955",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

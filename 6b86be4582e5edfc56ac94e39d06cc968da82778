@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa9ae2a_5bc8238d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 181
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-18T03:35:08Z",
+      "side": 1,
+      "message": "I\u0027ll leave this to the upstream maintainers. My opinion is that it should be the kernel driver, instead of a user program, that defines the data structures for the user space.",
+      "parentUuid": "242fad0c_67de928b",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63ea4d44_5aae1394",
@@ -315,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f68ab4_d59a839e",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 1009,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-18T03:35:08Z",
+      "side": 1,
+      "message": "Maybe I should close this and continue on the aie_prepare() disussion.",
+      "parentUuid": "263de966_8da5950e",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccb28b47_861c0673",
@@ -435,6 +471,24 @@
       "side": 1,
       "message": "Because there are too much code in aie using members of aie_enq_info, it involves too much code that need to be changed if you change the structure like that, so it\u0027s difficult.\nI think these structures are rarely modified, and we will check them to make sure they are in the same layout.",
       "parentUuid": "f7d30b7c_d3c175f0",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb72e1ef_72ed512e",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-18T03:35:08Z",
+      "side": 1,
+      "message": "Okay, let\u0027s leave this as is for now. This should be considered together with uapi vs kapi design.",
+      "parentUuid": "62a0cc17_fcfedd49",
       "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

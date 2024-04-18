@@ -257,6 +257,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f670200c_bef33dfe",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-18T03:35:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e2a462f0_de54236f",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6095332d_2070997e",
@@ -324,6 +342,24 @@
       "side": 1,
       "message": "Current design flow is difficult to do that.\nComplete data flow:\nMW is starting to enque per frame -\u003e FD Hal -\u003e AIE user layer library -\u003e AIE kernel driver\nbeside image data , some of config value will change per frame ( picture )",
       "parentUuid": "78c48524_673455b0",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a4c6cc_7b6145b4",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-18T03:35:08Z",
+      "side": 1,
+      "message": "Getting back to this, does the above mean that there is path where some configuration values are passed/changed without an explicit control ioctl from the user space?\n\nThat may be something I wanted to know.",
+      "parentUuid": "bbc3d43c_30df5164",
       "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

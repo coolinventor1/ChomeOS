@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca8049d_7e8aee1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560492
+      },
+      "writtenOn": "2024-04-18T07:56:58Z",
+      "side": 1,
+      "message": "This CL serves as exploration documentation, and is not intended for merging.",
+      "revId": "87cb0522cf8a04718d64a6072d5a97001eccf9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

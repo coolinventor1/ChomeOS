@@ -22,6 +22,30 @@
       },
       "revId": "5c30919a390bd3277ad3ed892e5b7a380a04de07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "311c63ae_801b327f",
+        "filename": "arch/arm/boot/dts/rockchip/rk322x.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2024-04-18T22:34:47Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "77564028_070b9340",
+      "range": {
+        "startLine": 734,
+        "startChar": 9,
+        "endLine": 739,
+        "endChar": 15
+      },
+      "revId": "5c30919a390bd3277ad3ed892e5b7a380a04de07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

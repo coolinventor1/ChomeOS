@@ -226,6 +226,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b0c3c6_b3596a14",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-18T02:17:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab69df5a_1339429e",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "736f5c27_8cca67a3",
@@ -506,6 +524,24 @@
       "side": 1,
       "message": "Changed done in latest version.",
       "parentUuid": "b468fe16_5453ec45",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f54c4fe_7dbf5903",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-18T02:17:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82bde5a7_1956baaa",
       "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

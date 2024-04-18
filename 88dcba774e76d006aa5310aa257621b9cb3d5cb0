@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c057de1_443f7d42",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_core_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-04-18T19:43:05Z",
+      "side": 1,
+      "message": "nit: maybe -ENOMEM?",
+      "range": {
+        "startLine": 64,
+        "startChar": 12,
+        "endLine": 64,
+        "endChar": 18
+      },
+      "revId": "88dcba774e76d006aa5310aa257621b9cb3d5cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

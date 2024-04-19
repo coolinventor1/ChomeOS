@@ -70,6 +70,30 @@
       },
       "revId": "73a1a835b8b1b26fbaba11b98418dea62f4b3408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "594cedc9_e91a7907",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-04-19T04:57:34Z",
+      "side": 1,
+      "message": "So sparse works with pre-processed C files (it does pre-processing itself)\n\nhttps://git.kernel.org/pub/scm/devel/sparse/sparse.git/tree/pre-process.c",
+      "parentUuid": "9d5cde3f_9fdb9ff3",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 0
+      },
+      "revId": "73a1a835b8b1b26fbaba11b98418dea62f4b3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

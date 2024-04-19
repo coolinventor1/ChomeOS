@@ -46,6 +46,30 @@
       },
       "revId": "5c30919a390bd3277ad3ed892e5b7a380a04de07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d703ebe7_ff8deb02",
+        "filename": "arch/arm/boot/dts/rockchip/rk322x.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2024-04-19T22:13:52Z",
+      "side": 0,
+      "message": "@billyzhao how did the selected text indicate that a repo sync was needed (just to give me a better idea of what to look for when I am reviewing these CLs) or is this based on some offline discussion?",
+      "parentUuid": "311c63ae_801b327f",
+      "range": {
+        "startLine": 734,
+        "startChar": 9,
+        "endLine": 739,
+        "endChar": 15
+      },
+      "revId": "5c30919a390bd3277ad3ed892e5b7a380a04de07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

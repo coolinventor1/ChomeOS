@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef8d958_dd4be837",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-04-19T04:02:42Z",
+      "side": 1,
+      "message": "nit: after dealing with lots of smatch/sparse/cocci changes I am not sure if I like these wrappers for the lock or not.\n\nThey are great for review, but they cannot be analysed by some of the tools.\n\nSo a final patch to replace them could be awesome...\n\nOTOH I think none is looking actively at the sparse output.\n\nLet\u0027s chat this with a beer :)",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 0
+      },
+      "revId": "73a1a835b8b1b26fbaba11b98418dea62f4b3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

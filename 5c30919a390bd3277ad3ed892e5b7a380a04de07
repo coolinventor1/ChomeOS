@@ -70,6 +70,30 @@
       },
       "revId": "5c30919a390bd3277ad3ed892e5b7a380a04de07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53ace00_b86d6256",
+        "filename": "arch/arm/boot/dts/rockchip/rk322x.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2024-04-19T22:39:03Z",
+      "side": 0,
+      "message": "Generally the patch diff from what intel provides should only affect things in `drivers/net/wireless/iwl7000`. In this case, we saw changes coming from `arch`\n\nIntel\u0027s process of pulling in the core drop involves syncing to our ToT, and then updating their branch.\n\nIf our development head is stale, then intel\u0027s sync to tot will also include the patches that our head did not pull. By repo syncing, those patches would have been seen by both the ChromeOS HEAD and Intel repo HEAD and will not be visible within Gerrit.\n\nYou are able to view what the diff against our branch is by visiting `Parent 1 | dc16f19` against `Patchset 3` under Files in Gerrit.",
+      "parentUuid": "d703ebe7_ff8deb02",
+      "range": {
+        "startLine": 734,
+        "startChar": 9,
+        "endLine": 739,
+        "endChar": 15
+      },
+      "revId": "5c30919a390bd3277ad3ed892e5b7a380a04de07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

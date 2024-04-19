@@ -46,6 +46,30 @@
       },
       "revId": "73a1a835b8b1b26fbaba11b98418dea62f4b3408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5cde3f_9fdb9ff3",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-04-19T04:52:31Z",
+      "side": 1,
+      "message": "Do sparse and all other tools work with pre-processed C files? If so then they should not see those defines but direct rwlock API calls instead, I guess.",
+      "parentUuid": "46f5038e_8e50e311",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 0
+      },
+      "revId": "73a1a835b8b1b26fbaba11b98418dea62f4b3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

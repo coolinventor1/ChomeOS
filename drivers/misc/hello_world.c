@@ -4,6 +4,7 @@
 #include <linux/miscdevice.h>
 #include <linux/slab.h>
 #include <linux/types.h>
+#include <linux/cdev.h>  // Include for cdev
 
 #define KERNEL_MODULE_DEVICE_NAME "hello_misc"
 #define MAX_KERNEL_BUFFER_SIZE 128
@@ -13,6 +14,7 @@ struct kernel_module_data {
     char data_buffer[MAX_KERNEL_BUFFER_SIZE];
     size_t bytes_stored;
     struct mutex buffer_access_lock;
+    struct cdev cdev;
 };
 
 // Read data from the kernel module buffer
@@ -60,35 +62,54 @@ static ssize_t kernel_module_write(struct file *file, const char __user *user_bu
     return bytes_to_write;
 }
 
-// Function pointer for the open function (declare it first)
-static int (*kernel_module_open_ptr)(struct inode *, struct file *) = NULL;
+// Declaration (file scope)
+static struct file_operations kernel_module_fops;
 
-// File operations for the kernel module device (new structure)
-static const struct file_operations kernel_module_fops = {
-    .owner = THIS_MODULE,
-    .read = kernel_module_read,
-    .write = kernel_module_write,
-    .open = kernel_module_open_ptr, // Assign the function pointer
-};
 
-// Misc device structure for the kernel module
+static int kernel_module_open(struct inode *inode, struct file *file) {
+    struct kernel_module_data *data;
+
+    // Obtain the module's data from the device structure
+    data = container_of(inode->i_cdev, struct kernel_module_data, cdev);
+
+    // Store the data pointer in the file's private_data
+    file->private_data = data;
+
+    return 0; // Success
+}
+
+// Initialization function
+static void init_kernel_module_fops(void) {
+    kernel_module_fops = (struct file_operations) {
+        .owner = THIS_MODULE,
+        .read = kernel_module_read,
+        .write = kernel_module_write,
+        .open = kernel_module_open, // Now safe to use
+    };
+}
+
+// Misc device structure
 static struct miscdevice kernel_module_device = {
     .minor = MISC_DYNAMIC_MINOR,
     .name = KERNEL_MODULE_DEVICE_NAME,
-    .fops = &kernel_module_fops,
+    .fops = &kernel_module_fops, // Use the declared variable
 };
 
-// Open function to set private_data
-static int kernel_module_open(struct inode *inode, struct file *file) {
-    file->private_data = kernel_module_device.this_device->driver_data;
-    return 0;
-}
+
+// File operations for the kernel module device (new structure)
+static struct file_operations kernel_module_fops = {
+    .owner = THIS_MODULE,
+    .read = kernel_module_read,
+    .write = kernel_module_write,
+    .open = kernel_module_open, // Assign the function pointer
+};
 
 // Initialization function for the kernel module
 static int __init kernel_module_init(void) {
     int ret;
     struct kernel_module_data *data;
 
+    init_kernel_module_fops();
     ret = misc_register(&kernel_module_device);
     if (ret) {
         pr_err("Failed to register %s device\n", KERNEL_MODULE_DEVICE_NAME);
@@ -103,6 +124,7 @@ static int __init kernel_module_init(void) {
 
     mutex_init(&data->buffer_access_lock);
 
+    cdev_init(&data->cdev, &kernel_module_fops);
     memset(data->data_buffer, 0, MAX_KERNEL_BUFFER_SIZE);
     // Initialize buffer with "oh hai"
     strlcpy(data->data_buffer, "oh hai", sizeof(data->data_buffer));
@@ -110,9 +132,6 @@ static int __init kernel_module_init(void) {
 
     // Store data in the device structure (using correct member)
     kernel_module_device.this_device->driver_data = data;
-
-    // Assign the open function pointer after kernel_module_device is defined
-    kernel_module_open_ptr = kernel_module_open;
 
     pr_info("%s device registered\n", KERNEL_MODULE_DEVICE_NAME);
     return 0;

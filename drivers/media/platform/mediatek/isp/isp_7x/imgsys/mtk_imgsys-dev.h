@@ -252,8 +252,6 @@ struct req_frame {
 struct mtk_imgsys_request {
 	struct media_request req;
 	struct mtk_imgsys_pipe *imgsys_pipe;
-	struct completion done;
-	bool used;
 	int id;
 	struct mtk_imgsys_dev_buffer
 				**buf_map;

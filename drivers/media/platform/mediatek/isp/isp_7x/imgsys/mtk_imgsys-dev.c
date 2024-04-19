@@ -256,14 +256,13 @@ void mtk_imgsys_pipe_try_fmt(struct mtk_imgsys_pipe *pipe,
 		clamp_val(ufmt->fmt.pix_mp.height,
 			  node->desc->frmsizeenum->stepwise.min_height,
 			  node->desc->frmsizeenum->stepwise.max_height);
-	fmt->fmt.pix_mp.quantization = ufmt->fmt.pix_mp.quantization;
-	fmt->fmt.pix_mp.colorspace = ufmt->fmt.pix_mp.colorspace;
+	fmt->fmt.pix_mp.quantization = V4L2_QUANTIZATION_DEFAULT;
+	fmt->fmt.pix_mp.ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
+	fmt->fmt.pix_mp.colorspace = V4L2_COLORSPACE_SRGB;
 	fmt->fmt.pix_mp.field = V4L2_FIELD_NONE;
 
 	fmt->fmt.pix_mp.pixelformat = dfmt->fmt->format;
 	fmt->fmt.pix_mp.num_planes = dfmt->fmt->num_planes;
-	fmt->fmt.pix_mp.ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
-	fmt->fmt.pix_mp.field = V4L2_FIELD_NONE;
 
 	for (i = 0; i < fmt->fmt.pix_mp.num_planes; ++i) {
 		struct v4l2_plane_pix_format *plane =

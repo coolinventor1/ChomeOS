@@ -6,6 +6,7 @@
  *
  */
 
+#include "linux/videodev2.h"
 #include <linux/dma-mapping.h>
 #include <linux/platform_device.h>
 #include <linux/module.h>
@@ -133,145 +134,9 @@ static const struct v4l2_subdev_video_ops mtk_imgsys_subdev_video_ops = {
 	.s_stream = mtk_imgsys_subdev_s_stream,
 };
 
-static int mtk_imgsys_subdev_get_fmt(struct v4l2_subdev *sd,
-				     struct v4l2_subdev_state *sd_state,
-				     struct v4l2_subdev_format *fmt)
-{
-	struct mtk_imgsys_pipe *imgsys_pipe = mtk_imgsys_subdev_to_pipe(sd);
-	struct v4l2_mbus_framefmt *mf;
-
-	u32 pad = fmt->pad;
-
-	if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE) {
-		fmt->format = imgsys_pipe->nodes[pad].pad_fmt;
-	} else {
-		mf = v4l2_subdev_get_try_format(sd, sd_state, pad);
-		fmt->format = *mf;
-	}
-
-	dev_dbg(imgsys_pipe->imgsys_dev->dev,
-		"get(try:%d) node:%s(pad:%d)fmt: %dx%d",
-		fmt->which, imgsys_pipe->nodes[pad].desc->name, pad,
-		fmt->format.width, fmt->format.height);
-
-	return 0;
-}
-
-static int mtk_imgsys_subdev_set_fmt(struct v4l2_subdev *sd,
-				     struct v4l2_subdev_state *sd_state,
-				     struct v4l2_subdev_format *fmt)
-{
-	struct mtk_imgsys_pipe *imgsys_pipe = mtk_imgsys_subdev_to_pipe(sd);
-	struct v4l2_mbus_framefmt *mf;
-	u32 pad = fmt->pad;
-
-	dev_dbg(imgsys_pipe->imgsys_dev->dev, "set(try:%d) node:%s(pad:%d)fmt: %dx%d",
-		fmt->which, imgsys_pipe->nodes[pad].desc->name, pad,
-		fmt->format.width, fmt->format.height);
-
-	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
-		mf = v4l2_subdev_get_try_format(sd, sd_state, pad);
-	else
-		mf = &imgsys_pipe->nodes[pad].pad_fmt;
-
-	fmt->format.code = mf->code;
-
-	/* Clamp the w and h based on the hardware capabilities */
-	if (imgsys_pipe->subdev_pads[pad].flags & MEDIA_PAD_FL_SOURCE) {
-		fmt->format.width = clamp(fmt->format.width,
-					  MTK_DIP_CAPTURE_MIN_WIDTH,
-					  MTK_DIP_CAPTURE_MAX_WIDTH);
-		fmt->format.height = clamp(fmt->format.height,
-					   MTK_DIP_CAPTURE_MIN_HEIGHT,
-					   MTK_DIP_CAPTURE_MAX_HEIGHT);
-	} else {
-		fmt->format.width = clamp(fmt->format.width,
-					  MTK_DIP_OUTPUT_MIN_WIDTH,
-					  MTK_DIP_OUTPUT_MAX_WIDTH);
-		fmt->format.height = clamp(fmt->format.height,
-					   MTK_DIP_OUTPUT_MIN_WIDTH,
-					   MTK_DIP_OUTPUT_MAX_WIDTH);
-	}
-
-	*mf = fmt->format;
-
-	return 0;
-}
-
-static int mtk_imgsys_subdev_get_selection(struct v4l2_subdev *sd,
-					   struct v4l2_subdev_state *sd_state,
-					   struct v4l2_subdev_selection *sel)
-{
-	struct v4l2_rect *try_sel, *r;
-	struct mtk_imgsys_pipe *imgsys_pipe = mtk_imgsys_subdev_to_pipe(sd);
-
-	dev_dbg(imgsys_pipe->imgsys_dev->dev,
-		"get subdev %s sel which %d target 0x%4x rect [%dx%d]",
-		imgsys_pipe->desc->name, sel->which, sel->target,
-		sel->r.width, sel->r.height);
-
-	switch (sel->target) {
-	case V4L2_SEL_TGT_CROP:
-		try_sel = v4l2_subdev_get_try_crop(sd, sd_state, sel->pad);
-		/* effective resolution */
-		r = &imgsys_pipe->nodes[sel->pad].crop;
-		break;
-	default:
-		dev_err(imgsys_pipe->imgsys_dev->dev,
-			"s_select failed(%s:%d):target(%d) not support\n",
-			imgsys_pipe->nodes[sel->pad].desc->name, sel->pad,
-			sel->target);
-		return -EINVAL;
-	}
-
-	if (sel->which == V4L2_SUBDEV_FORMAT_TRY)
-		sel->r = *try_sel;
-	else
-		sel->r = *r;
-
-	return 0;
-}
-
-static int mtk_imgsys_subdev_set_selection(struct v4l2_subdev *sd,
-					   struct v4l2_subdev_state *sd_state,
-					   struct v4l2_subdev_selection *sel)
-{
-	struct v4l2_rect *rect, *try_sel;
-	struct mtk_imgsys_pipe *imgsys_pipe = mtk_imgsys_subdev_to_pipe(sd);
-
-	switch (sel->target) {
-	case V4L2_SEL_TGT_CROP:
-		try_sel = v4l2_subdev_get_try_crop(sd, sd_state, sel->pad);
-		rect = &imgsys_pipe->nodes[sel->pad].crop;
-		break;
-	default:
-		dev_err(imgsys_pipe->imgsys_dev->dev,
-			"s_select failed(%s:%d):target(%d) not support\n",
-			imgsys_pipe->nodes[sel->pad].desc->name, sel->pad,
-			sel->target);
-		return -EINVAL;
-	}
-
-	if (sel->which == V4L2_SUBDEV_FORMAT_TRY)
-		*try_sel = sel->r;
-	else
-		*rect = sel->r;
-
-	return 0;
-}
-
-static const struct v4l2_subdev_pad_ops mtk_imgsys_subdev_pad_ops = {
-	.link_validate = v4l2_subdev_link_validate_default,
-	.get_fmt = mtk_imgsys_subdev_get_fmt,
-	.set_fmt = mtk_imgsys_subdev_set_fmt,
-	.get_selection = mtk_imgsys_subdev_get_selection,
-	.set_selection = mtk_imgsys_subdev_set_selection,
-};
-
 static const struct v4l2_subdev_ops mtk_imgsys_subdev_ops = {
 	.core = &mtk_imgsys_subdev_core_ops,
 	.video = &mtk_imgsys_subdev_video_ops,
-	.pad = &mtk_imgsys_subdev_pad_ops,
 };
 
 static int mtk_imgsys_link_setup(struct media_entity *entity,
@@ -464,8 +329,11 @@ static int mtk_imgsys_vb2_meta_queue_setup(struct vb2_queue *vq,
 	struct mtk_imgsys_video_device *node = mtk_imgsys_vbq_to_node(vq);
 	const struct v4l2_format *fmt = &node->vdev_fmt;
 
-	if (*num_planes)
-		return 0;
+	if (*num_planes) {
+		if (*num_planes == 1 && sizes[0] == fmt->fmt.meta.buffersize)
+			return 0;
+		return -EINVAL;
+	}
 
 	*num_planes = 1;
 	sizes[0] = fmt->fmt.meta.buffersize;
@@ -483,8 +351,16 @@ static int mtk_imgsys_vb2_video_queue_setup(struct vb2_queue *vq,
 	const struct v4l2_format *fmt = &node->vdev_fmt;
 	int i;
 
-	if (*num_planes)
+	if (*num_planes) {
+		if (*num_planes != fmt->fmt.pix_mp.num_planes)
+			return -EINVAL;
+
+		for (i = 0; i < *num_planes; i++) {
+			if (sizes[i] < fmt->fmt.pix_mp.plane_fmt[i].sizeimage)
+				return -EINVAL;
+		}
 		return 0;
+	}
 
 	*num_planes = fmt->fmt.pix_mp.num_planes;
 
@@ -760,8 +636,8 @@ static int mtk_imgsys_videoc_s_fmt(struct file *file, void *fh,
 	node->dev_q.dev_fmt = dev_fmt;
 	node->crop.left = 0; /* reset crop setting of nodes */
 	node->crop.top = 0;
-	node->crop.width = 0;
-	node->crop.height = 0;
+	node->crop.width = f->fmt.pix_mp.width;
+	node->crop.height = f->fmt.pix_mp.height;
 	node->compose.left = 0;
 	node->compose.top = 0;
 	node->compose.width = f->fmt.pix_mp.width;
@@ -877,11 +753,29 @@ static int mtk_imgsys_g_selection(struct file *file, void *priv,
 {
 	struct mtk_imgsys_video_device *node = mtk_imgsys_file_to_node(file);
 
-	if (!node || s->target != V4L2_SEL_TGT_CROP)
+	if (!node)
 		return -EINVAL;
 
-	s->r = node->crop;
+	if ((node->desc->buf_type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE &&
+	     s->type != V4L2_BUF_TYPE_VIDEO_OUTPUT) ||
+	    (node->desc->buf_type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE &&
+	     s->type != V4L2_BUF_TYPE_VIDEO_CAPTURE))
+		return -EINVAL;
 
+	switch (s->target) {
+	case V4L2_SEL_TGT_CROP:
+		s->r = node->crop;
+		break;
+	case V4L2_SEL_TGT_CROP_BOUNDS:
+	case V4L2_SEL_TGT_CROP_DEFAULT:
+		s->r.width = node->desc->default_width;
+		s->r.height = node->desc->default_width;
+		s->r.left = 0;
+		s->r.top = 0;
+		break;
+	default:
+		return -EINVAL;
+	}
 	return 0;
 }
 
@@ -890,10 +784,22 @@ static int mtk_imgsys_s_selection(struct file *file, void *priv,
 {
 	struct mtk_imgsys_video_device *node = mtk_imgsys_file_to_node(file);
 
-	if (!node || s->target != V4L2_SEL_TGT_CROP)
+	if (!node)
 		return -EINVAL;
 
-	node->crop = s->r;
+	if ((node->desc->buf_type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE &&
+	     s->type != V4L2_BUF_TYPE_VIDEO_OUTPUT) ||
+	    (node->desc->buf_type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE &&
+	     s->type != V4L2_BUF_TYPE_VIDEO_CAPTURE))
+		return -EINVAL;
+
+	switch (s->target) {
+	case V4L2_SEL_TGT_CROP:
+		node->crop = s->r;
+		break;
+	default:
+		return -EINVAL;
+	}
 
 	return 0;
 }
@@ -1014,8 +920,7 @@ static void mtk_imgsys_request_free(struct media_request *req)
 {
 	struct mtk_imgsys_request *imgsys_req =
 					mtk_imgsys_media_req_to_imgsys_req(req);
-	if (imgsys_req->used)
-		wait_for_completion_timeout(&imgsys_req->done, HZ);
+
 	vfree(imgsys_req->buf_map);
 	vfree(imgsys_req);
 }
@@ -1070,14 +975,12 @@ static int mtk_imgsys_vb2_request_validate(struct media_request *req)
 			"%s: no buffer in the request(%p)\n",
 			req->debug_str, req);
 
-		return -EINVAL;
+		return -ENOENT;
 	}
 
 	atomic_set(&imgsys_req->buf_count, buf_count);
 	imgsys_req->id = mtk_imgsys_pipe_next_job_id(pipe);
 	imgsys_req->imgsys_pipe = pipe;
-	init_completion(&imgsys_req->done);
-	imgsys_req->used = true;
 	mtk_imgsys_pipe_debug_job(pipe, imgsys_req);
 
 	return vb2_request_validate(req);
@@ -1936,7 +1839,7 @@ static struct platform_driver mtk_imgsys_driver = {
 	.probe   = mtk_imgsys_probe,
 	.remove  = mtk_imgsys_remove,
 	.driver  = {
-		.name = "mtk-imgsys",
+		.name = "camera-dip",
 		.owner	= THIS_MODULE,
 		.pm = &mtk_imgsys_pm_ops,
 		.of_match_table = of_match_ptr(mtk_imgsys_of_match),

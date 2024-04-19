@@ -384,6 +384,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a05e9a3_ee158ea5",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-19T00:27:26Z",
+      "side": 1,
+      "message": "Thanks! More like the latter. Let me step back to where I started.\n\nWhen I first saw that there seem to be cases where device_run fails due to invalid configuration detected in aie_prepare, I wondered what was the reason for invalid values being there. If they only come from v4l2 controls, couldn\u0027t they be checked at that time?\n\nAnd then Copy told me that it is difficult to check the validity of the configurations as they were passed because there can be a configuration change per frame. My thought there was, if that change is still being made via v4l2 controls, can it be checked when those control values are set? If not, how do those values get passed to this driver?",
+      "parentUuid": "6fc407c0_f10c7ef3",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4e14a08_1f05612d",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
         "patchSetId": 171

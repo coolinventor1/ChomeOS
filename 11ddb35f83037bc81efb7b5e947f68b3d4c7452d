@@ -34,6 +34,24 @@
       "parentUuid": "be7efbd0_6d58c230",
       "revId": "11ddb35f83037bc81efb7b5e947f68b3d4c7452d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2424b6ee_f5f9ba9f",
+        "filename": "drivers/media/common/videobuf2/videobuf2-dma-sg.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-04-19T05:50:23Z",
+      "side": 1,
+      "message": "Is this condition correct? For the dma-contig it checks for sg_page() being false.\n\u003d\u003e Whether you mean that need to change !sg_page to sg_page?",
+      "parentUuid": "91caa214_a7463dfc",
+      "revId": "11ddb35f83037bc81efb7b5e947f68b3d4c7452d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

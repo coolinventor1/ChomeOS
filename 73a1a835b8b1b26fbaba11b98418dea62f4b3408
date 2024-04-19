@@ -94,6 +94,30 @@
       },
       "revId": "73a1a835b8b1b26fbaba11b98418dea62f4b3408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06643868_80528c7d",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-04-19T08:59:12Z",
+      "side": 1,
+      "message": "I might be wrong, but cocci does not work with pre-proccessed C\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/scripts/coccinelle/locks\n\nI am not sure what is best here :S",
+      "parentUuid": "594cedc9_e91a7907",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 0
+      },
+      "revId": "73a1a835b8b1b26fbaba11b98418dea62f4b3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -427,6 +427,11 @@ static int amdgpu_vram_mgr_new(struct ttm_resource_manager *man,
 	u64 vis_usage = 0, max_bytes, cur_size, min_block_size;
 	struct amdgpu_vram_mgr *mgr = to_vram_mgr(man);
 	struct amdgpu_device *adev = to_amdgpu_device(mgr);
+<<<<<<< HEAD
+=======
+	struct amdgpu_bo *bo = ttm_to_amdgpu_bo(tbo);
+
+>>>>>>> a68c7eaa7a8ff (drm/amdgpu: Enable clear page functionality)
 	struct amdgpu_vram_mgr_resource *vres;
 	u64 size, remaining_size, lpfn, fpfn;
 	struct drm_buddy *mm = &mgr->mm;
@@ -474,6 +479,15 @@ static int amdgpu_vram_mgr_new(struct ttm_resource_manager *man,
 	if (place->flags & TTM_PL_FLAG_TOPDOWN)
 		vres->flags |= DRM_BUDDY_TOPDOWN_ALLOCATION;
 
+<<<<<<< HEAD
+=======
+
+
+
+	if (bo->flags & AMDGPU_GEM_CREATE_VRAM_CLEARED)
+		vres->flags |= DRM_BUDDY_CLEAR_ALLOCATION;
+
+>>>>>>> a68c7eaa7a8ff (drm/amdgpu: Enable clear page functionality)
 	if (fpfn || lpfn != mgr->mm.size)
 		/* Allocate blocks in desired range */
 		vres->flags |= DRM_BUDDY_RANGE_ALLOCATION;
@@ -628,7 +642,11 @@ static void amdgpu_vram_mgr_del(struct ttm_resource_manager *man,
 
 	amdgpu_vram_mgr_do_reserve(man);
 
-	drm_buddy_free_list(mm, &vres->blocks);
+<<<<<<< HEAD
+
+=======
+	drm_buddy_free_list(mm, &vres->blocks, vres->flags);
+>>>>>>> a68c7eaa7a8ff (drm/amdgpu: Enable clear page functionality)
 	mutex_unlock(&mgr->lock);
 
 	atomic64_sub(vis_usage, &mgr->vis_usage);

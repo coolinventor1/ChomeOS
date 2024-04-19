@@ -175,6 +175,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "943a2da6_f3701f34",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-19T07:16:37Z",
+      "side": 1,
+      "message": "I have tried using p_cur to check it, the result here is that both p_cur and p_new get the same and valid configuration values. But it is different in another comment about p_cur/p_new, let\u0027s continue the discussion in that comment?",
+      "parentUuid": "c62ef18d_a4b14bb8",
+      "range": {
+        "startLine": 359,
+        "startChar": 26,
+        "endLine": 359,
+        "endChar": 32
+      },
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14bf3f22_e8b5b237",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
         "patchSetId": 181
@@ -364,6 +388,24 @@
       "writtenOn": "2024-03-14T07:42:34Z",
       "side": 1,
       "message": "Can this also be p_cur?",
+      "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ec7c14_1bea9652",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 181
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-19T07:16:37Z",
+      "side": 1,
+      "message": "The result of using p_cur here is to get invalid configuration values, but using p_new is valid. \nTo be honest, I don\u0027t know much about the V4L2 interface and its ctrl flow right now. At least judging from the results, using p_new is correct.",
+      "parentUuid": "ccb28b47_861c0673",
       "revId": "6b86be4582e5edfc56ac94e39d06cc968da82778",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

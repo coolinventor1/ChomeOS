@@ -402,6 +402,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c0a54f5_09925113",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-04-19T07:16:37Z",
+      "side": 1,
+      "message": "Some configuration values need to be compared and checked with the configuration values set during aie init(mtk_aie_fill_init_param()), and then some aie settings will be updated through these configuration values.So it is difficult.",
+      "parentUuid": "0a05e9a3_ee158ea5",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4e14a08_1f05612d",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
         "patchSetId": 171

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3b13fd8_058593f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-04-20T04:13:40Z",
+      "side": 1,
+      "message": "Many thanks for your help!",
+      "parentUuid": "2b8aebf6_69a1cd8e",
+      "revId": "73a1a835b8b1b26fbaba11b98418dea62f4b3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ef8d958_dd4be837",
@@ -151,6 +169,30 @@
       "side": 1,
       "message": "You can use static inline functions.",
       "parentUuid": "06643868_80528c7d",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 0
+      },
+      "revId": "73a1a835b8b1b26fbaba11b98418dea62f4b3408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f240ca_411f8b6f",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-04-20T04:13:40Z",
+      "side": 1,
+      "message": "crrev/c/5465008 as a preview",
+      "parentUuid": "454dd825_09fa179b",
       "range": {
         "startLine": 189,
         "startChar": 0,

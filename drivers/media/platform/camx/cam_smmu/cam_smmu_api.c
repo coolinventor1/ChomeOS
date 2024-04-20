@@ -186,17 +186,26 @@ static int cam_smmu_probe(struct platform_device *pdev);
 
 static uint32_t cam_smmu_find_closest_mapping(int idx, void *vaddr);
 
-#define cb_info_read_lock(i, f)		\
-	read_lock_irqsave(&iommu_cb_set.cb_info[(i)].cb_info_lock, (f))
+static inline void cb_info_read_lock(int idx, unsigned long *flags)
+{
+	read_lock_irqsave(&iommu_cb_set.cb_info[idx].cb_info_lock, *flags);
+}
 
-#define cb_info_read_unlock(i, f)	\
-	read_unlock_irqrestore(&iommu_cb_set.cb_info[(i)].cb_info_lock, (f))
+static inline void cb_info_read_unlock(int idx, unsigned long *flags)
+{
+	read_unlock_irqrestore(&iommu_cb_set.cb_info[idx].cb_info_lock, *flags);
+}
 
-#define cb_info_write_lock(i, f)	\
-	write_lock_irqsave(&iommu_cb_set.cb_info[(i)].cb_info_lock, (f))
+static inline void cb_info_write_lock(int idx, unsigned long *flags)
+{
+	write_lock_irqsave(&iommu_cb_set.cb_info[idx].cb_info_lock, *flags);
+}
 
-#define cb_info_write_unlock(i, f)	\
-	write_unlock_irqrestore(&iommu_cb_set.cb_info[(i)].cb_info_lock, (f))
+static inline void cb_info_write_unlock(int idx, unsigned long *flags)
+{
+	write_unlock_irqrestore(&iommu_cb_set.cb_info[idx].cb_info_lock,
+				*flags);
+}
 
 static void cb_info_assert_held_write(int idx)
 {
@@ -222,7 +231,7 @@ static void cam_smmu_print_user_list(int idx)
 	struct cam_dma_buff_info *mapping;
 	unsigned long flags;
 
-	cb_info_read_lock(idx, flags);
+	cb_info_read_lock(idx, &flags);
 	if (!list_empty(&iommu_cb_set.cb_info[idx].smmu_buf_list))
 		CAM_ERR(CAM_SMMU, "UMD %s buffer list is not clean",
 			iommu_cb_set.cb_info[idx].name);
@@ -235,7 +244,7 @@ static void cam_smmu_print_user_list(int idx)
 			(void *)mapping->paddr, (unsigned int)mapping->len,
 			mapping->region_id);
 	}
-	cb_info_read_unlock(idx, flags);
+	cb_info_read_unlock(idx, &flags);
 }
 
 static void cam_smmu_print_kernel_list(int idx)
@@ -243,7 +252,7 @@ static void cam_smmu_print_kernel_list(int idx)
 	struct cam_dma_buff_info *mapping;
 	unsigned long flags;
 
-	cb_info_read_lock(idx, flags);
+	cb_info_read_lock(idx, &flags);
 	if (!list_empty(&iommu_cb_set.cb_info[idx].smmu_buf_kernel_list))
 		CAM_ERR(CAM_SMMU, "KMD %s buffer list is not clean",
 			iommu_cb_set.cb_info[idx].name);
@@ -257,7 +266,7 @@ static void cam_smmu_print_kernel_list(int idx)
 			mapping->region_id);
 	}
 
-	cb_info_read_unlock(idx, flags);
+	cb_info_read_unlock(idx, &flags);
 }
 
 static void cam_smmu_print_table(void)
@@ -369,7 +378,7 @@ void cam_smmu_set_client_page_fault_handler(int handle,
 
 		iommu_cb_set.cb_info[idx].cb_count++;
 
-		cb_info_write_lock(idx, flags);
+		cb_info_write_lock(idx, &flags);
 		for (i = 0; i < iommu_cb_set.cb_info[idx].cb_count; i++) {
 			if (iommu_cb_set.cb_info[idx].token[i] == NULL) {
 				iommu_cb_set.cb_info[idx].token[i] = token;
@@ -378,9 +387,9 @@ void cam_smmu_set_client_page_fault_handler(int handle,
 				break;
 			}
 		}
-		cb_info_write_unlock(idx, flags);
+		cb_info_write_unlock(idx, &flags);
 	} else {
-		cb_info_write_lock(idx, flags);
+		cb_info_write_lock(idx, &flags);
 		for (i = 0; i < CAM_SMMU_CB_MAX; i++) {
 			if (iommu_cb_set.cb_info[idx].token[i] == token) {
 				iommu_cb_set.cb_info[idx].token[i] = NULL;
@@ -390,7 +399,7 @@ void cam_smmu_set_client_page_fault_handler(int handle,
 				break;
 			}
 		}
-		cb_info_write_unlock(idx, flags);
+		cb_info_write_unlock(idx, &flags);
 		if (i == CAM_SMMU_CB_MAX)
 			CAM_ERR(CAM_SMMU,
 				"Error: hdl %x no matching tokens: %s",
@@ -426,7 +435,7 @@ void cam_smmu_unset_client_page_fault_handler(int handle, void *token)
 		return;
 	}
 
-	cb_info_write_lock(idx, flags);
+	cb_info_write_lock(idx, &flags);
 	for (i = 0; i < CAM_SMMU_CB_MAX; i++) {
 		if (iommu_cb_set.cb_info[idx].token[i] == token) {
 			iommu_cb_set.cb_info[idx].token[i] = NULL;
@@ -436,7 +445,7 @@ void cam_smmu_unset_client_page_fault_handler(int handle, void *token)
 			break;
 		}
 	}
-	cb_info_write_unlock(idx, flags);
+	cb_info_write_unlock(idx, &flags);
 	if (i == CAM_SMMU_CB_MAX)
 		CAM_ERR(CAM_SMMU, "Error: hdl %x no matching tokens: %s",
 			handle, iommu_cb_set.cb_info[idx].name);
@@ -481,7 +490,7 @@ static int cam_smmu_iommu_fault_handler(struct iommu_domain *domain,
 		return -EINVAL;
 	}
 
-	cb_info_read_lock(idx, irq_flags);
+	cb_info_read_lock(idx, &irq_flags);
 	buf_info = cam_smmu_find_closest_mapping(idx, (void *)iova);
 	if (buf_info != 0)
 		CAM_INFO(CAM_SMMU, "closest buf 0x%x idx %d", buf_info, idx);
@@ -497,7 +506,7 @@ static int cam_smmu_iommu_fault_handler(struct iommu_domain *domain,
 				buf_info);
 		}
 	}
-	cb_info_read_unlock(idx, irq_flags);
+	cb_info_read_unlock(idx, &irq_flags);
 
 	return 0;
 }
@@ -673,13 +682,13 @@ static void cam_clean_ssmu_buf_list(int idx, struct list_head *smmu_buf_list)
 	unsigned long flags;
 
 	while (1) {
-		cb_info_write_lock(idx, flags);
+		cb_info_write_lock(idx, &flags);
 		mapping_info = list_first_entry_or_null(smmu_buf_list,
 							struct cam_dma_buff_info,
 							list);
 		if (mapping_info)
 			list_del_init(&mapping_info->list);
-		cb_info_write_unlock(idx, flags);
+		cb_info_write_unlock(idx, &flags);
 
 		if (!mapping_info)
 			break;
@@ -1449,10 +1458,10 @@ static int cam_smmu_map_buffer_and_add_to_list(int idx, int dma_fd,
 	mapping_info->dma_fd = dma_fd;
 	mapping_info->i_ino = file_inode(buf->file)->i_ino;
 	/* add to the list */
-	cb_info_write_lock(idx, flags);
+	cb_info_write_lock(idx, &flags);
 	list_add(&mapping_info->list,
 		&iommu_cb_set.cb_info[idx].smmu_buf_list);
-	cb_info_write_unlock(idx, flags);
+	cb_info_write_unlock(idx, &flags);
 
 	CAM_DBG(CAM_SMMU, "fd %d i_ino %lu dmabuf %pK", dma_fd, mapping_info->i_ino, buf);
 
@@ -1479,10 +1488,10 @@ static int cam_smmu_map_kernel_buffer_and_add_to_list(int idx,
 	mapping_info->dma_fd = -1;
 
 	/* add to the list */
-	cb_info_write_lock(idx, flags);
+	cb_info_write_lock(idx, &flags);
 	list_add(&mapping_info->list,
 		 &iommu_cb_set.cb_info[idx].smmu_buf_kernel_list);
-	cb_info_write_unlock(idx, flags);
+	cb_info_write_unlock(idx, &flags);
 	return 0;
 }
 
@@ -1519,17 +1528,17 @@ static enum cam_smmu_buf_state cam_smmu_check_fd_in_list(int idx,
 
 	i_ino = file_inode(dmabuf->file)->i_ino;
 
-	cb_info_read_lock(idx, flags);
+	cb_info_read_lock(idx, &flags);
 	list_for_each_entry(mapping,
 		&iommu_cb_set.cb_info[idx].smmu_buf_list, list) {
 		if (mapping->i_ino == i_ino) {
 			*paddr_ptr = mapping->paddr;
 			*len_ptr = mapping->len;
-			cb_info_read_unlock(idx, flags);
+			cb_info_read_unlock(idx, &flags);
 			return CAM_SMMU_BUFF_EXIST;
 		}
 	}
-	cb_info_read_unlock(idx, flags);
+	cb_info_read_unlock(idx, &flags);
 
 	return CAM_SMMU_BUFF_NOT_EXIST;
 }
@@ -1540,17 +1549,17 @@ static enum cam_smmu_buf_state cam_smmu_check_dma_buf_in_list(int idx,
 	struct cam_dma_buff_info *mapping;
 	unsigned long flags;
 
-	cb_info_read_lock(idx, flags);
+	cb_info_read_lock(idx, &flags);
 	list_for_each_entry(mapping,
 		&iommu_cb_set.cb_info[idx].smmu_buf_kernel_list, list) {
 		if (mapping->buf == buf) {
 			*paddr_ptr = mapping->paddr;
 			*len_ptr = mapping->len;
-			cb_info_read_unlock(idx, flags);
+			cb_info_read_unlock(idx, &flags);
 			return CAM_SMMU_BUFF_EXIST;
 		}
 	}
-	cb_info_read_unlock(idx, flags);
+	cb_info_read_unlock(idx, &flags);
 
 	return CAM_SMMU_BUFF_NOT_EXIST;
 }
@@ -1860,11 +1869,11 @@ int cam_smmu_unmap_user_iova(int handle,
 		goto unmap_end;
 	}
 
-	cb_info_write_lock(idx, flags);
+	cb_info_write_lock(idx, &flags);
 	/* Based on inode & index, we can find mapping info of buffer */
 	mapping_info = __cam_smmu_find_mapping_by_ino_index(idx, dma_buf);
 	if (!mapping_info) {
-		cb_info_write_unlock(idx, flags);
+		cb_info_write_unlock(idx, &flags);
 		CAM_ERR(CAM_SMMU,
 			"Error: Invalid params idx = %d, fd = %d",
 			idx, dma_fd);
@@ -1873,7 +1882,7 @@ int cam_smmu_unmap_user_iova(int handle,
 	}
 
 	list_del_init(&mapping_info->list);
-	cb_info_write_unlock(idx, flags);
+	cb_info_write_unlock(idx, &flags);
 
 	/* Unmapping one buffer from device */
 	CAM_DBG(CAM_SMMU, "SMMU: removing buffer idx = %d", idx);
@@ -1908,11 +1917,11 @@ int cam_smmu_unmap_kernel_iova(int handle,
 		goto unmap_end;
 	}
 
-	cb_info_write_lock(idx, flags);
+	cb_info_write_lock(idx, &flags);
 	/* Based on dma_buf & index, we can find mapping info of buffer */
 	mapping_info = __cam_smmu_find_mapping_by_dma_buf(idx, buf);
 	if (!mapping_info) {
-		cb_info_write_unlock(idx, flags);
+		cb_info_write_unlock(idx, &flags);
 		CAM_ERR(CAM_SMMU,
 			"Error: Invalid params idx = %d, dma_buf = %pK",
 			idx, buf);
@@ -1921,7 +1930,7 @@ int cam_smmu_unmap_kernel_iova(int handle,
 	}
 
 	list_del_init(&mapping_info->list);
-	cb_info_write_unlock(idx, flags);
+	cb_info_write_unlock(idx, &flags);
 
 	/* Unmapping one buffer from device */
 	CAM_DBG(CAM_SMMU, "SMMU: removing buffer idx = %d", idx);

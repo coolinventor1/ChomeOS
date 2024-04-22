@@ -3,6 +3,91 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2340fea1_170bbd2a",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-04-22T06:28:58Z",
+      "side": 1,
+      "message": "align",
+      "revId": "4fe8bbf0ac5c5e398b65fc944fd1670d7691020a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4757203e_2d6b9996",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-04-22T06:28:58Z",
+      "side": 1,
+      "message": "you can write:\nif (instance-\u003ectx-\u003eis_secure_playback)\n    return;",
+      "revId": "4fe8bbf0ac5c5e398b65fc944fd1670d7691020a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2210f8a4_7e5023f8",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-04-22T06:28:58Z",
+      "side": 1,
+      "message": "/*\n * according to \"6.2 Uncompressed header syntax\" in\n * \"VP9 Bitstream \u0026 Decoding Process Specification\",\n * reset @frame_context_idx when (FrameIsIntra || error_resilient_mode)\n */",
+      "revId": "4fe8bbf0ac5c5e398b65fc944fd1670d7691020a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fce2f8f_22f11747",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-04-22T06:28:58Z",
+      "side": 1,
+      "message": "oneline",
+      "revId": "4fe8bbf0ac5c5e398b65fc944fd1670d7691020a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "774bdcf7_d8475d37",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-04-22T06:28:58Z",
+      "side": 1,
+      "message": "You can write:\nif (instance-\u003ectx-\u003eis_secure_playback) {\n        vsi-\u003elast_width \u003d instance-\u003ewidth;\n\tvsi-\u003elast_height \u003d instance-\u003eheight;\n\treturn;\n}",
+      "revId": "4fe8bbf0ac5c5e398b65fc944fd1670d7691020a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "308af7d2_e316ced7",
         "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c",
         "patchSetId": 6
@@ -162,6 +247,74 @@
         "endLine": 1739,
         "endChar": 33
       },
+      "revId": "4fe8bbf0ac5c5e398b65fc944fd1670d7691020a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7495aa5_f337286d",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2111,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-04-22T06:28:58Z",
+      "side": 1,
+      "message": "you can set instance-\u003eirq \u003d 0 when secure mode in init function.\n\nNo need to add instance-\u003ectx-\u003eis_secure_playback again",
+      "revId": "4fe8bbf0ac5c5e398b65fc944fd1670d7691020a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d07675cb_d4be2c13",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-04-22T06:28:58Z",
+      "side": 1,
+      "message": "Whether you need to add debug information as before.\n\npfc-\u003evsi.trans.dma_addr_end +\u003d ctx-\u003emsg_queue.wdma_addr.dma_addr;\n\tmtk_vdec_debug(ctx, \"core dma_addr_end 0x%lx\\n\",\n\t\t       (unsigned long)pfc-\u003evsi.trans.dma_addr_end);",
+      "revId": "4fe8bbf0ac5c5e398b65fc944fd1670d7691020a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b13f7a2a_f6b76f87",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-04-22T06:28:58Z",
+      "side": 1,
+      "message": "one line",
+      "revId": "4fe8bbf0ac5c5e398b65fc944fd1670d7691020a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d144febc_8bd364c8",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2201,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-04-22T06:28:58Z",
+      "side": 1,
+      "message": "you can set instance-\u003eirq \u003d 0 when secure mode in init function.\n\nNo need to add instance-\u003ectx-\u003eis_secure_playback again",
       "revId": "4fe8bbf0ac5c5e398b65fc944fd1670d7691020a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

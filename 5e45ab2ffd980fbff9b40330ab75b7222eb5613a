@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3838446_a36a2835",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-04-22T21:16:13Z",
+      "side": 1,
+      "message": "Please add a blurb about what isn\u0027t cherry-picked that\u0027s causing the conflicts. It\u0027s helpful to know why a backport was necessary vs. picking more patches back to avoid conflicts.",
+      "revId": "5e45ab2ffd980fbff9b40330ab75b7222eb5613a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e019922_dae2f2ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-04-22T21:16:13Z",
+      "side": 1,
+      "message": "How does this interact with steal time? I thought the problem on ARM was that the sched_clock() implementation wasn\u0027t having time stolen properly. But the POSIX clocks shouldn\u0027t be affected by that because they have time stolen whenever the VM isn\u0027t running, including when the VM is suspended.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "5e45ab2ffd980fbff9b40330ab75b7222eb5613a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

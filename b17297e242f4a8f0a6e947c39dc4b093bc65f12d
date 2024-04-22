@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f72abd_2f4233b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-04-22T21:06:21Z",
+      "side": 1,
+      "message": "This goes with the first CL in this stack. Can you move this before CL:5433721 so that it follows the same order as in the history? That makes it easier to match with how it landed upstream and avoids bisection problems if any.",
+      "revId": "b17297e242f4a8f0a6e947c39dc4b093bc65f12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

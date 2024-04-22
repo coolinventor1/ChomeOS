@@ -52,6 +52,24 @@
       "parentUuid": "91caa214_a7463dfc",
       "revId": "11ddb35f83037bc81efb7b5e947f68b3d4c7452d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd82812_47a2ea8f",
+        "filename": "drivers/media/common/videobuf2/videobuf2-dma-sg.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-04-22T03:29:23Z",
+      "side": 1,
+      "message": "A new question about: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5396276/7.\n\nIf we send upstream for sg_dma_is_restricted, this new interface should be sent with v4l2 patchset since they use it. @Jeffrey.\n\nthis new interace is added in: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5266437/6.\n\nThis creates difficulties when upstream dma-heap and v4l2.",
+      "parentUuid": "2424b6ee_f5f9ba9f",
+      "revId": "11ddb35f83037bc81efb7b5e947f68b3d4c7452d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

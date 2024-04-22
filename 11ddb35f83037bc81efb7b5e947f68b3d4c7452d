@@ -70,6 +70,24 @@
       "parentUuid": "2424b6ee_f5f9ba9f",
       "revId": "11ddb35f83037bc81efb7b5e947f68b3d4c7452d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33bfe7e0_3bbe64d9",
+        "filename": "drivers/media/common/videobuf2/videobuf2-dma-sg.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2024-04-22T18:14:23Z",
+      "side": 1,
+      "message": "What is the problem?",
+      "parentUuid": "6dd82812_47a2ea8f",
+      "revId": "11ddb35f83037bc81efb7b5e947f68b3d4c7452d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1477,6 +1477,45 @@ static void elantech_disconnect(struct psmouse *psmouse)
 }
 
 /*
+ * Initiate a resync to re-validate the elantech protocol.
+ */
+static int elantech_resync(struct psmouse *psmouse)
+{
+	int err;
+
+	err = ps2_sendbyte(&psmouse->ps2dev, PSMOUSE_CMD_DISABLE, 20);
+
+	if (err) {
+		psmouse_warn(psmouse, "Failed to deactivate mouse on %s: %d\n",
+			     psmouse->ps2dev.serio->phys, err);
+		return -1;
+	} else
+		psmouse->acks_disable_command = true;
+
+	if (!ps2_command(&psmouse->ps2dev, NULL, PSMOUSE_CMD_ENABLE))
+		return -1;
+
+	return 0;
+}
+
+/*
+ * Some hw_version 4 models continually send bad packets on resume and
+ * need to resync to go back to a working state.
+ */
+static const struct dmi_system_id resync_on_resume[] = {
+#if defined(CONFIG_DMI) && defined(CONFIG_X86)
+	{
+		/* Lenovo N24 */
+		.matches = {
+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
+			DMI_MATCH(DMI_PRODUCT_NAME, "81AF"),
+		},
+	},
+#endif
+	{ }
+};
+
+/*
  * Put the touchpad back into absolute mode when reconnecting
  */
 static int elantech_reconnect(struct psmouse *psmouse)
@@ -1484,6 +1523,9 @@ static int elantech_reconnect(struct psmouse *psmouse)
 	psmouse_reset(psmouse);
 
 	if (elantech_detect(psmouse, 0))
+		return -1;
+
+	if (dmi_check_system(resync_on_resume) && elantech_resync(psmouse))
 		return -1;
 
 	if (elantech_set_absolute_mode(psmouse)) {

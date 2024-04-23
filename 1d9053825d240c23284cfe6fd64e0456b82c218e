@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71b8635_7bb2b90f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-23T08:19:51Z",
+      "side": 1,
+      "message": "I just noticed that IDs in UPSTREAM-TASK\u003d and BUG\u003d are reversed.\n\nPlease update to the followings for the whole series:\n\n```\nBUG\u003db:294148715\nTEST\u003dverify HX83102J touchscreen [xxx feature/function] on Ciri\nUPSTREAM-TASK\u003db:321173762\n```\n\nThe content in `TEST\u003d` tag varies based on the what individual patch supports i.e. [] can be empty, power check or heatmap etc...\n\nAfter that I think we\u0027re ready to merge the series. Thanks!",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "1d9053825d240c23284cfe6fd64e0456b82c218e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d0581c4f_c3acea38",

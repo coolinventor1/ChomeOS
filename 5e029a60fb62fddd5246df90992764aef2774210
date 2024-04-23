@@ -22,6 +22,30 @@
       },
       "revId": "5e029a60fb62fddd5246df90992764aef2774210",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5771335_c6dc9161",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-04-23T16:07:58Z",
+      "side": 1,
+      "message": "I think that would be backwards. We want the underlying transport (serdev) to be fully initialized before we let any \"stacked-on-top\" protocols (any cros-ec subdevices) to start running (e.g., utilizing our pkt_xfer() implementation, which leverages the underlying serdev).\n\nThat mirrors how all the other transport drivers (cros_ec_spi, cros_ec_i2c, cros_ec_lpc, ...) are structured too -- cros_ec_register() is essentially the last thing they do in probe().",
+      "parentUuid": "7ead74ca_6762d441",
+      "range": {
+        "startLine": 350,
+        "startChar": 7,
+        "endLine": 350,
+        "endChar": 30
+      },
+      "revId": "5e029a60fb62fddd5246df90992764aef2774210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

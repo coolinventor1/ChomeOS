@@ -16,6 +16,24 @@
       "message": "Looks like config needs to be updated with:\n`./chromeos/scripts/kernelconfig olddefconfig` to resolve the presubmit failure.",
       "revId": "8d464584039b5643081b1708607f345a73d28672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c5ef82_3312b6b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3329707
+      },
+      "writtenOn": "2024-04-23T23:33:07Z",
+      "side": 1,
+      "message": "Unresolving for visibility.",
+      "parentUuid": "f06ef51a_1b3ef362",
+      "revId": "8d464584039b5643081b1708607f345a73d28672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

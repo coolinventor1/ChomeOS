@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78bad583_b1d06784",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-04-23T09:33:06Z",
+      "side": 1,
+      "message": "I\u0027ll write something explaining why the CNTPOFF_EL2 changes haven\u0027t been backported (I did originally backport them but I figured that since we aren\u0027t using the physical timer, it\u0027d be easier to not have them).",
+      "parentUuid": "b3838446_a36a2835",
+      "revId": "5e45ab2ffd980fbff9b40330ab75b7222eb5613a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e019922_dae2f2ce",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-04-22T21:16:13Z",
       "side": 1,
       "message": "How does this interact with steal time? I thought the problem on ARM was that the sched_clock() implementation wasn\u0027t having time stolen properly. But the POSIX clocks shouldn\u0027t be affected by that because they have time stolen whenever the VM isn\u0027t running, including when the VM is suspended.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "5e45ab2ffd980fbff9b40330ab75b7222eb5613a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e5211a_f37bed33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-04-23T09:33:06Z",
+      "side": 1,
+      "message": "I could be wrong but my understanding is that steal time does not account time when the host is suspended. I also don\u0027t think the POSIX clocks take steal time into account (sched_clock() is supposed to though).",
+      "parentUuid": "2e019922_dae2f2ce",
       "range": {
         "startLine": 35,
         "startChar": 0,

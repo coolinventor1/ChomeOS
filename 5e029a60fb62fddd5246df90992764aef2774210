@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ead74ca_6762d441",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2024-04-23T15:58:37Z",
+      "side": 1,
+      "message": "I don\u0027t know the specifics, but I wonder we don\u0027t call `devm_serdev_device_open`  after the `cros_ec_register()` below.",
+      "range": {
+        "startLine": 350,
+        "startChar": 7,
+        "endLine": 350,
+        "endChar": 30
+      },
+      "revId": "5e029a60fb62fddd5246df90992764aef2774210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

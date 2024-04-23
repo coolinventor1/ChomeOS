@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df608eca_4d822e6d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-wugtrio.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-04-23T02:07:48Z",
+      "side": 1,
+      "message": "in starmie.dtsi, vccio should be vccio-supply. can you file another CL to fix that first, then base this one on top of that? then you don\u0027t need to delete vccio-supply",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "2b82e55d612c41917a0f99dccfc57a1a7a519ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

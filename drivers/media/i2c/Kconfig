@@ -56,7 +56,6 @@ config VIDEO_AR0521
 
 config VIDEO_GC05A2
 	tristate "GalaxyCore gc05a2 sensor support"
-	depends on GPIOLIB
 	select V4L2_CCI_I2C
 	help
 	  This is a Video4Linux2 sensor driver for the GalaxyCore gc05a2

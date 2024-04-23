@@ -88,6 +88,24 @@
       "parentUuid": "6dd82812_47a2ea8f",
       "revId": "11ddb35f83037bc81efb7b5e947f68b3d4c7452d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0014dd_1349d9f1",
+        "filename": "drivers/media/common/videobuf2/videobuf2-dma-sg.c",
+        "patchSetId": 65
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 3245515
+      },
+      "writtenOn": "2024-04-23T01:52:54Z",
+      "side": 1,
+      "message": "Commented in the gerrit: 5266437.",
+      "parentUuid": "33bfe7e0_3bbe64d9",
+      "revId": "11ddb35f83037bc81efb7b5e947f68b3d4c7452d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

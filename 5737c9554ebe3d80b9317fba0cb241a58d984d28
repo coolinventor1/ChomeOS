@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f742842_7a0b2472",
+        "filename": "include/linux/scatterlist.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 3245515
+      },
+      "writtenOn": "2024-04-23T01:52:18Z",
+      "side": 1,
+      "message": "sg_dma_mark_restrited will be used in dma-heap patchset when upstream.\nsg_dma_is_restricted  will be used in v4l2 patchset when upstream.\n\nThen how to send upstream? I think put these two interface together in one patch may be better.",
+      "revId": "5737c9554ebe3d80b9317fba0cb241a58d984d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

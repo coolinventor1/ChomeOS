@@ -34,6 +34,24 @@
       "parentUuid": "f06ef51a_1b3ef362",
       "revId": "8d464584039b5643081b1708607f345a73d28672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a06413f_b828d9ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3329707
+      },
+      "writtenOn": "2024-04-23T23:33:50Z",
+      "side": 1,
+      "message": "From error log:\n\n```\nINFO - Generating splitconfigs\nERROR - checkconfig failed for config chromeos/config/chromeos/arm64/chromiumos-arm64-vm.flavour.config\nERROR - Consider running `./chromeos/scripts/kernelconfig olddefconfig` to normalize.\n\nNOTE: chromeos/config changes should always be in a CL by themselves and never\nsquashed into the same patch as code changes. If code and config changes need\nto land together, consider using Cq-Depend to make a circular dependency.\n*** a/chromeos/config/chromeos/arm64/chromiumos-arm64-vm.flavour.config\n--- b/chromeos/config/chromeos/arm64/chromiumos-arm64-vm.flavour.config\n***************\n*** 42,47 ****\n--- 42,48 ----\n  CONFIG_SERIAL_DEV_BUS\u003dy\n  CONFIG_SERIAL_OF_PLATFORM\u003dy\n  CONFIG_SND_DYNAMIC_MINORS\u003dy\n+ CONFIG_SND_VIRTIO\u003dy\n  CONFIG_STAGING_MEDIA\u003dy\n  CONFIG_TMPFS\u003dy\n  CONFIG_TYPEC\u003dm\n***************\n*** 57,60 ****\n  CONFIG_VIRTIO_MMIO\u003dy\n  CONFIG_VIRTIO_NET\u003dy\n  CONFIG_VIRTIO_PCI\u003dy\n- CONFIG_SND_VIRTIO\u003dy\n--- 58,60 ----\n```",
+      "parentUuid": "f5c5ef82_3312b6b4",
+      "revId": "8d464584039b5643081b1708607f345a73d28672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576b02fb_8da7c1d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-04-24T18:45:26Z",
+      "side": 1,
+      "message": "Pressing the Power button is a wake event though, which is why the AP woke to begin with (and then shut down due to not being told the key up event occurred, I think).\n\nDo we know why the EC is not informing the AP of the key up event, even though Power button key down is a wake event?\n\nDoes this happen for any other keyboard presses? Or is the Power button handling special somehow?",
+      "range": {
+        "startLine": 12,
+        "startChar": 24,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "13a942a8d2bd0682f55e667e01e0f37fb9765232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

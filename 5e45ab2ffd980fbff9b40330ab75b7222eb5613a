@@ -81,6 +81,30 @@
       },
       "revId": "5e45ab2ffd980fbff9b40330ab75b7222eb5613a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "253a4df2_1890a379",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-04-24T23:18:42Z",
+      "side": 1,
+      "message": "Alright. I re-read everything and I am on the same page.",
+      "parentUuid": "67e5211a_f37bed33",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "5e45ab2ffd980fbff9b40330ab75b7222eb5613a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

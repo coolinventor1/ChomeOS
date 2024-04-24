@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4bb1d78_d6783d21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-04-24T23:18:42Z",
+      "side": 1,
+      "message": "Do we want to pick up `KVM: arm64: timers: Fast-track CNTPCT_EL0 trap handling` as well? Presumably crosvm is going to be accessing that quite often now?",
+      "revId": "e566a175e09448e4771e0d9e6f77d10cb215c4b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

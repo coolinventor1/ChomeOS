@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b75c24_63a56085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2024-04-24T06:27:39Z",
+      "side": 1,
+      "message": "LGTM, but make sure this is needed, and reverting will fix the issue.",
+      "revId": "ecac3965d17334420464f781423278fd8c55192a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

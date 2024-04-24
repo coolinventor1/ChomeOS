@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e20357b5_5c58be57",
+        "filename": "include/linux/scatterlist.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-24T07:52:35Z",
+      "side": 1,
+      "message": "RESTRICTED",
+      "range": {
+        "startLine": 262,
+        "startChar": 15,
+        "endLine": 262,
+        "endChar": 24
+      },
+      "revId": "5737c9554ebe3d80b9317fba0cb241a58d984d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72fc074e_bbfe205e",
+        "filename": "include/linux/scatterlist.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-24T07:52:35Z",
+      "side": 1,
+      "message": "restricted",
+      "range": {
+        "startLine": 297,
+        "startChar": 31,
+        "endLine": 297,
+        "endChar": 40
+      },
+      "revId": "5737c9554ebe3d80b9317fba0cb241a58d984d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f742842_7a0b2472",
         "filename": "include/linux/scatterlist.h",
         "patchSetId": 6
@@ -14,6 +60,24 @@
       "writtenOn": "2024-04-23T01:52:18Z",
       "side": 1,
       "message": "sg_dma_mark_restrited will be used in dma-heap patchset when upstream.\nsg_dma_is_restricted  will be used in v4l2 patchset when upstream.\n\nThen how to send upstream? I think put these two interface together in one patch may be better.",
+      "revId": "5737c9554ebe3d80b9317fba0cb241a58d984d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4116c032_25738712",
+        "filename": "include/linux/scatterlist.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-24T07:52:35Z",
+      "side": 1,
+      "message": "My 2 cents: If you put these together in one series (say, dma-heap), and in the other series (v4l2) you explicitly mention that \"patch xxx in this series depends on this dma-heap series because yyy APIs are needed\" in the cover letter, then the community should be fine with that I guess.\n\n`SG_DMA_RESTRICTED` can only be added in either of the series, so adding sg_dma_is_restricted() and sg_dma_mark_restricted() in two series individually doesn\u0027t sound feasible anyway.",
+      "parentUuid": "2f742842_7a0b2472",
       "revId": "5737c9554ebe3d80b9317fba0cb241a58d984d28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

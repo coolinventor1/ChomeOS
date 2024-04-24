@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b16ab3c_691d32a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-04-24T21:29:38Z",
+      "side": 1,
+      "message": "I see. Thanks for the explanation.\n\nSo the issue was this race condition:\n\n1. AP: Enable IRQ, drain any pending events from EC.\n2. EC: Send Power button release event. Do not generate IRQ, because AP is still \"sleeping\" (AP hasn\u0027t sent \u0027resume complete\u0027 host command yet).\n3. AP: Send \u0027resume complete\u0027 host command.\n    * Power button release event is present in the queue, but AP doesn\u0027t look because there was no IRQ generated for it and all known events were already processed.\n\nTo completely solve the issue, we need to know that the AP has not only sent the host command, but also that the EC has received and processed it before the AP calls `cros_ec_report_events_during_suspend()`. Otherwise, there is still a window of time where the EC can send host events that the AP is not notified of and fails to drain. This change shrinks the window, but without a synchronous handshake, I don\u0027t think we can say it\u0027s been eliminated entirely.\n\nTo handle that, I wonder if we can add an IRQ generation on the EC side as part of handling the resume host command, to trigger the AP to come back and check the queue one last time. Ideally, it would end up causing the AP to check an empty queue since everything was already drained, but it would guarantee that everything is processed if something does slip in during that window.",
+      "parentUuid": "d57360d6_776cfc79",
+      "range": {
+        "startLine": 12,
+        "startChar": 24,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "13a942a8d2bd0682f55e667e01e0f37fb9765232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8a5567c_d3adb4e6",
         "filename": "drivers/platform/chrome/cros_ec.c",
         "patchSetId": 1

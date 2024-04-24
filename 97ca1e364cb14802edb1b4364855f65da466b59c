@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f59769e0_81b9a035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-04-24T05:35:11Z",
+      "side": 1,
+      "message": "Correct Bug ID and upstream-task ID",
+      "revId": "97ca1e364cb14802edb1b4364855f65da466b59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

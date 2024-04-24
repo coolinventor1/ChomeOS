@@ -16,6 +16,24 @@
       "message": "Again the owner is unset... I resent CL:5473344 to replace this",
       "revId": "f975b6d7a086bd4ffdbe92f911e7b9a94f680b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6b96f1_0a430b10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 85
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2024-04-24T06:07:53Z",
+      "side": 1,
+      "message": "Please help to abandond this CL, thanks.",
+      "parentUuid": "39e85a07_aed36e89",
+      "revId": "f975b6d7a086bd4ffdbe92f911e7b9a94f680b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

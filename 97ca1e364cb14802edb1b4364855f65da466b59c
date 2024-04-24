@@ -50,6 +50,24 @@
       "message": "Ah one last thing, please use the following scheme in the title:\n\n`CHROMIUM: HID: hid-himax: ....`\n\nThis applies to patches from `CHROMIUM: HID: Add Himax HX83102J touchscreen driver`  all the way to this commit.\n\nThese are not generic HID patches so `hid-himax` tag is needed. This also applies to patches sending to upstream.\n\nAfter that I\u0027ll start landing these changes.",
       "revId": "97ca1e364cb14802edb1b4364855f65da466b59c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0204212_c97a7871",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-04-24T06:13:49Z",
+      "side": 1,
+      "message": "Ok, I\u0027ll update new series for it.",
+      "parentUuid": "b8e8f21a_9f2111b7",
+      "revId": "97ca1e364cb14802edb1b4364855f65da466b59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

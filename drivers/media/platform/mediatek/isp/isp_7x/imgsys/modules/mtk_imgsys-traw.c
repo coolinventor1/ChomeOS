@@ -37,7 +37,7 @@
 /********************************************************************
  * Global Variable
  ********************************************************************/
-const struct mtk_imgsys_init_array
+static const struct mtk_imgsys_init_array
 			mtk_imgsys_traw_init_ary[TRAW_INIT_ARRAY_COUNT] = {
 	{0x00A0, 0x80000000}, /* TRAWCTL_INT1_EN */
 };
@@ -512,7 +512,7 @@ void imgsys_traw_set_initial_value(struct mtk_imgsys_dev *imgsys_dev)
 
 void imgsys_traw_set_initial_value_hw(struct mtk_imgsys_dev *imgsys_dev)
 {
-	void __iomem *traw_reg_ba = 0L;
+	void __iomem *traw_reg_ba = NULL;
 	void __iomem *ofset = NULL;
 	unsigned int i = 0, idx;
 
@@ -538,7 +538,7 @@ void imgsys_traw_set_initial_value_hw(struct mtk_imgsys_dev *imgsys_dev)
 
 void imgsys_traw_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int engine)
 {
-	void __iomem *traw_reg_ba = 0L;
+	void __iomem *traw_reg_ba = NULL;
 	unsigned int i;
 	unsigned int reg_map = REG_MAP_E_TRAW;
 
@@ -570,28 +570,28 @@ void imgsys_traw_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int engi
 	for (i = 0x0; i <= TRAW_CTL_ADDR_OFST; i += 16) {
 		pr_info("[0x%08X] 0x%08X 0x%08X 0x%08X 0x%08X",
 			(unsigned int)(g_reg_base_addr + i),
-			(unsigned int)ioread32((void *)(traw_reg_ba + i)),
-			(unsigned int)ioread32((void *)(traw_reg_ba + i + 4)),
-			(unsigned int)ioread32((void *)(traw_reg_ba + i + 8)),
-			(unsigned int)ioread32((void *)(traw_reg_ba + i + 12)));
+			(unsigned int)ioread32(traw_reg_ba + i),
+			(unsigned int)ioread32(traw_reg_ba + i + 4),
+			(unsigned int)ioread32(traw_reg_ba + i + 8),
+			(unsigned int)ioread32(traw_reg_ba + i + 12));
 	}
 	/* Dma registers */
 	for (i = TRAW_DMA_ADDR_OFST; i <= TRAW_DMA_ADDR_END; i += 16) {
 		pr_info("[0x%08X] 0x%08X 0x%08X 0x%08X 0x%08X",
 			(unsigned int)(g_reg_base_addr + i),
-			(unsigned int)ioread32((void *)(traw_reg_ba + i)),
-			(unsigned int)ioread32((void *)(traw_reg_ba + i + 4)),
-			(unsigned int)ioread32((void *)(traw_reg_ba + i + 8)),
-			(unsigned int)ioread32((void *)(traw_reg_ba + i + 12)));
+			(unsigned int)ioread32(traw_reg_ba + i),
+			(unsigned int)ioread32(traw_reg_ba + i + 4),
+			(unsigned int)ioread32(traw_reg_ba + i + 8),
+			(unsigned int)ioread32(traw_reg_ba + i + 12));
 	}
 	/* Data registers */
 	for (i = TRAW_DATA_ADDR_OFST; i <= TRAW_MAX_ADDR_OFST; i += 16) {
 		pr_info("[0x%08X] 0x%08X 0x%08X 0x%08X 0x%08X",
 			(unsigned int)(g_reg_base_addr + i),
-			(unsigned int)ioread32((void *)(traw_reg_ba + i)),
-			(unsigned int)ioread32((void *)(traw_reg_ba + i + 4)),
-			(unsigned int)ioread32((void *)(traw_reg_ba + i + 8)),
-			(unsigned int)ioread32((void *)(traw_reg_ba + i + 12)));
+			(unsigned int)ioread32(traw_reg_ba + i),
+			(unsigned int)ioread32(traw_reg_ba + i + 4),
+			(unsigned int)ioread32(traw_reg_ba + i + 8),
+			(unsigned int)ioread32(traw_reg_ba + i + 12));
 	}
 
 	/* DMA debug data */
@@ -608,14 +608,14 @@ void imgsys_traw_uninit(struct mtk_imgsys_dev *imgsys_dev)
 {
 	if (g_traw_reg_ba) {
 		iounmap(g_traw_reg_ba);
-		g_traw_reg_ba = 0L;
+		g_traw_reg_ba = NULL;
 	}
 	if (g_ltraw_reg_ba) {
 		iounmap(g_ltraw_reg_ba);
-		g_ltraw_reg_ba = 0L;
+		g_ltraw_reg_ba = NULL;
 	}
 	if (g_xtraw_reg_ba) {
 		iounmap(g_xtraw_reg_ba);
-		g_xtraw_reg_ba = 0L;
+		g_xtraw_reg_ba = NULL;
 	}
 }

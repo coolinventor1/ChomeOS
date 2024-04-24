@@ -202,7 +202,7 @@ static void dump_dma_debug_data(struct mtk_imgsys_dev *imgsys_dev,
 static void dump_cq_debug_data(struct mtk_imgsys_dev *imgsys_dev,
 			       u32 reg_base_pa, void __iomem *reg_base_va)
 {
-	void __iomem *cq_ctrl = (void *)(reg_base_va + IMGADLCQ_CQ_EN);
+	void __iomem *cq_ctrl = reg_base_va + IMGADLCQ_CQ_EN;
 	u32 debug_cmd;
 
 	/* Set ADLCQ_CQ_EN[28] to 1 */
@@ -327,12 +327,12 @@ void imgsys_adl_uninit(struct mtk_imgsys_dev *imgsys_dev)
 	if (have_adl) {
 		if (g_adl_a_va) {
 			iounmap(g_adl_a_va);
-			g_adl_a_va = 0L;
+			g_adl_a_va = NULL;
 		}
 
 		if (g_adl_b_va) {
 			iounmap(g_adl_b_va);
-			g_adl_b_va = 0L;
+			g_adl_b_va = NULL;
 		}
 	}
 }

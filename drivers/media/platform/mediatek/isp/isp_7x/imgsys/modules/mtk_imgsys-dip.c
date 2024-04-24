@@ -16,7 +16,7 @@
 #include "../mtk_imgsys-hw.h"
 #include "mtk_imgsys-dip.h"
 
-const struct mtk_imgsys_init_array mtk_imgsys_dip_init_ary[] = {
+static const struct mtk_imgsys_init_array mtk_imgsys_dip_init_ary[] = {
 	{0x094, 0x80000000},	/* DIPCTL_D1A_DIPCTL_INT1_EN */
 	{0x0A0, 0x0},	/* DIPCTL_D1A_DIPCTL_INT2_EN */
 	{0x0AC, 0x0},	/* DIPCTL_D1A_DIPCTL_INT3_EN */
@@ -46,7 +46,7 @@ const struct mtk_imgsys_init_array mtk_imgsys_dip_init_ary[] = {
 
 #define DIP_HW_SET 2
 
-void __iomem *gdip_reg_base[DIP_HW_SET] = {0L};
+static void __iomem *gdip_reg_base[DIP_HW_SET];
 
 void imgsys_dip_set_initial_value(struct mtk_imgsys_dev *imgsys_dev)
 {
@@ -81,7 +81,7 @@ EXPORT_SYMBOL(imgsys_dip_set_hw_initial_value);
 void imgsys_dip_debug_dump(struct mtk_imgsys_dev *imgsys_dev,
 			   unsigned int engine)
 {
-	void __iomem *dip_reg_base = 0L;
+	void __iomem *dip_reg_base;
 	unsigned int i;
 
 	dip_reg_base = gdip_reg_base[0];
@@ -219,55 +219,55 @@ void imgsys_dip_debug_dump(struct mtk_imgsys_dev *imgsys_dev,
 	/* Set DIPCTL_DBG_SEL[15:8] to 0x18 */
 	/* Set DIPCTL_DBG_SEL[19:6] to 0x1*/
 	dev_info(imgsys_dev->dev, "%s: dipctl_dbg_sel_tnc\n", __func__);
-	iowrite32(0x1801, (void *)(dip_reg_base + DIPCTL_DBG_SEL));
+	iowrite32(0x1801, dip_reg_base + DIPCTL_DBG_SEL);
 	dev_info(imgsys_dev->dev, "%s: tnc_debug: %08X", __func__,
-		 ioread32((dip_reg_base + DIPCTL_DBG_OUT)));
+		 ioread32(dip_reg_base + DIPCTL_DBG_OUT));
 
 	/* Set DIPCTL_DBG_SEL[3:0] to 0x1 */
 	/* Set DIPCTL_DBG_SEL[15:8] to 0x0 */
 	/* Set DIPCTL_DBG_SEL[19:6] to 0x0~0xD */
 	dev_info(imgsys_dev->dev, "%s: dipctl_dbg_sel_nr3d\n", __func__);
-	iowrite32(0x13, (void *)(dip_reg_base + NR3D_DBG_SEL));
-	iowrite32(0x00001, (void *)(dip_reg_base + DIPCTL_DBG_SEL));
+	iowrite32(0x13, dip_reg_base + NR3D_DBG_SEL);
+	iowrite32(0x00001, dip_reg_base + DIPCTL_DBG_SEL);
 	dev_info(imgsys_dev->dev, "%s: nr3d_sot_latch_32~1: %08X", __func__,
 		 ioread32((dip_reg_base + DIPCTL_DBG_OUT)));
-	iowrite32(0x20001, (void *)(dip_reg_base + DIPCTL_DBG_SEL));
+	iowrite32(0x20001, dip_reg_base + DIPCTL_DBG_SEL);
 	dev_info(imgsys_dev->dev, "%s: nr3d_eot_latch_32~1: %08X", __func__,
 		 ioread32((dip_reg_base + DIPCTL_DBG_OUT)));
-	iowrite32(0x10001, (void *)(dip_reg_base + DIPCTL_DBG_SEL));
+	iowrite32(0x10001, dip_reg_base + DIPCTL_DBG_SEL);
 	dev_info(imgsys_dev->dev, "%s: nr3d_sot_latch_33~39: %08X", __func__,
 		 ioread32((dip_reg_base + DIPCTL_DBG_OUT)));
-	iowrite32(0x30001, (void *)(dip_reg_base + DIPCTL_DBG_SEL));
+	iowrite32(0x30001, dip_reg_base + DIPCTL_DBG_SEL);
 	dev_info(imgsys_dev->dev, "%s: nr3d_eot_latch_33~39: %08X", __func__,
 		 ioread32((dip_reg_base + DIPCTL_DBG_OUT)));
-	iowrite32(0x40001, (void *)(dip_reg_base + DIPCTL_DBG_SEL));
+	iowrite32(0x40001, dip_reg_base + DIPCTL_DBG_SEL);
 	dev_info(imgsys_dev->dev, "%s: nr3d_tif4~1: %08X", __func__,
 		 ioread32((dip_reg_base + DIPCTL_DBG_OUT)));
-	iowrite32(0x50001, (void *)(dip_reg_base + DIPCTL_DBG_SEL));
+	iowrite32(0x50001, dip_reg_base + DIPCTL_DBG_SEL);
 	dev_info(imgsys_dev->dev, "%s: nr3d_tif8~5: %08X", __func__,
 		 ioread32((dip_reg_base + DIPCTL_DBG_OUT)));
-	iowrite32(0x60001, (void *)(dip_reg_base + DIPCTL_DBG_SEL));
+	iowrite32(0x60001, dip_reg_base + DIPCTL_DBG_SEL);
 	dev_info(imgsys_dev->dev, "%s: nr3d_tif12~9: %08X", __func__,
 		 ioread32((dip_reg_base + DIPCTL_DBG_OUT)));
-	iowrite32(0x70001, (void *)(dip_reg_base + DIPCTL_DBG_SEL));
+	iowrite32(0x70001, dip_reg_base + DIPCTL_DBG_SEL);
 	dev_info(imgsys_dev->dev, "%s: nr3d_tif16~13: %08X", __func__,
 		 ioread32((dip_reg_base + DIPCTL_DBG_OUT)));
-	iowrite32(0x80001, (void *)(dip_reg_base + DIPCTL_DBG_SEL));
+	iowrite32(0x80001, dip_reg_base + DIPCTL_DBG_SEL);
 	dev_info(imgsys_dev->dev, "%s: nr3d_tif20~17: %08X", __func__,
 		 ioread32((dip_reg_base + DIPCTL_DBG_OUT)));
-	iowrite32(0x90001, (void *)(dip_reg_base + DIPCTL_DBG_SEL));
+	iowrite32(0x90001, dip_reg_base + DIPCTL_DBG_SEL);
 	dev_info(imgsys_dev->dev, "%s: nr3d_tif24~21: %08X", __func__,
 		 ioread32((dip_reg_base + DIPCTL_DBG_OUT)));
-	iowrite32(0xA0001, (void *)(dip_reg_base + DIPCTL_DBG_SEL));
+	iowrite32(0xA0001, dip_reg_base + DIPCTL_DBG_SEL);
 	dev_info(imgsys_dev->dev, "%s: nr3d_tif28~25: %08X", __func__,
 		 ioread32((dip_reg_base + DIPCTL_DBG_OUT)));
-	iowrite32(0xB0001, (void *)(dip_reg_base + DIPCTL_DBG_SEL));
+	iowrite32(0xB0001, dip_reg_base + DIPCTL_DBG_SEL);
 	dev_info(imgsys_dev->dev, "%s: nr3d_tif32~29: %08X", __func__,
 		 ioread32((dip_reg_base + DIPCTL_DBG_OUT)));
-	iowrite32(0xC0001, (void *)(dip_reg_base + DIPCTL_DBG_SEL));
+	iowrite32(0xC0001, dip_reg_base + DIPCTL_DBG_SEL);
 	dev_info(imgsys_dev->dev, "%s: nr3d_tif36~33: %08X", __func__,
 		 ioread32((dip_reg_base + DIPCTL_DBG_OUT)));
-	iowrite32(0xD0001, (void *)(dip_reg_base + DIPCTL_DBG_SEL));
+	iowrite32(0xD0001, dip_reg_base + DIPCTL_DBG_SEL);
 	dev_info(imgsys_dev->dev, "%s: nr3d_tif39~37: %08X", __func__,
 		 ioread32((dip_reg_base + DIPCTL_DBG_OUT)));
 }
@@ -279,7 +279,7 @@ void imgsys_dip_uninit(struct mtk_imgsys_dev *imgsys_dev)
 
 	for (i = 0; i < DIP_HW_SET; i++) {
 		iounmap(gdip_reg_base[i]);
-		gdip_reg_base[i] = 0L;
+		gdip_reg_base[i] = NULL;
 	}
 }
 EXPORT_SYMBOL(imgsys_dip_uninit);

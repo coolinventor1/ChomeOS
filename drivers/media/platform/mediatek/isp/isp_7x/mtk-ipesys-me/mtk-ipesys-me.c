@@ -20,7 +20,7 @@
 #include <linux/clk.h>
 #include "mtk-ipesys-me.h"
 
-struct clk_bulk_data imgsys_isp7_me_clks[] = {
+static struct clk_bulk_data imgsys_isp7_me_clks[] = {
 	{ .id = "ME_CG_IPE" },
 	{ .id = "ME_CG_IPE_TOP" },
 	{ .id = "ME_CG" },
@@ -49,7 +49,7 @@ EXPORT_SYMBOL(ipesys_me_uninit);
 
 void ipesys_me_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int engine)
 {
-	void __iomem *me_reg_base = 0L;
+	void __iomem *me_reg_base;
 	unsigned int i;
 
 	me_reg_base = me_dev->regs;

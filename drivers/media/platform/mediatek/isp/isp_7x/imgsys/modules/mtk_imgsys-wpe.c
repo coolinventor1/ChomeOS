@@ -19,7 +19,7 @@
 #include "mtk_imgsys-wpe.h"
 
 #define WPE_A_BASE        (0x15200000)
-const unsigned int mtk_imgsys_wpe_base_ofst[] = {0x0, 0x300000, 0x400000};
+static const unsigned int mtk_imgsys_wpe_base_ofst[] = {0x0, 0x300000, 0x400000};
 #define WPE_HW_NUM        ARRAY_SIZE(mtk_imgsys_wpe_base_ofst)
 
 #define PQDIP_DL  0x40000
@@ -35,7 +35,7 @@ const unsigned int mtk_imgsys_wpe_base_ofst[] = {0x0, 0x300000, 0x400000};
 #define WPE_REG_CQ_THR0_CTL (0xB08)
 #define WPE_REG_CQ_THR1_CTL (0xB18)
 
-const struct mtk_imgsys_init_array mtk_imgsys_wpe_init_ary[] = {
+static const struct mtk_imgsys_init_array mtk_imgsys_wpe_init_ary[] = {
 	{0x0018, 0x80000000}, /* WPE_TOP_CTL_INT_EN, en w-clr */
 	{0x0024, 0xFFFFFFFF}, /* WPE_TOP_CTL_INT_STATUSX, w-clr */
 	{0x00D4, 0x80000000}, /* WPE_TOP_CQ_IRQ_EN, en w-clr */
@@ -68,7 +68,7 @@ struct imgsys_reg_range {
 	u32 end;
 };
 
-const struct imgsys_reg_range wpe_regs[] = {
+static const struct imgsys_reg_range wpe_regs[] = {
 	{0x0000, 0x0164}, /* TOP,VECI,VEC2I */
 	{0x0200, 0x027C}, /* CACHE */
 	{0x0300, 0x032C}, /* WPEO */
@@ -87,7 +87,7 @@ const struct imgsys_reg_range wpe_regs[] = {
 	{0x0B00, 0x0C34}, /* DIPCQ_W1 */
 };
 
-void __iomem *gwpe_reg_base[WPE_HW_NUM] = {0L};
+static void __iomem *gwpe_reg_base[WPE_HW_NUM];
 
 void imgsys_wpe_set_initial_value(struct mtk_imgsys_dev *imgsys_dev)
 {
@@ -222,7 +222,7 @@ static void imgsys_wpe_debug_cq_dump(struct mtk_imgsys_dev *imgsys_dev,
 void imgsys_wpe_debug_dump(struct mtk_imgsys_dev *imgsys_dev,
 			   unsigned int engine)
 {
-	void __iomem *wpe_reg_base = 0L;
+	void __iomem *wpe_reg_base;
 	unsigned int i, j, ctl_en;
 	unsigned int hw_idx = 0, ofst_idx;
 	unsigned int wpe_base = 0;
@@ -288,7 +288,7 @@ void imgsys_wpe_uninit(struct mtk_imgsys_dev *imgsys_dev)
 
 	for (i = 0; i < WPE_HW_NUM; i++) {
 		iounmap(gwpe_reg_base[i]);
-		gwpe_reg_base[i] = 0L;
+		gwpe_reg_base[i] = NULL;
 	}
 }
 EXPORT_SYMBOL(imgsys_wpe_uninit);

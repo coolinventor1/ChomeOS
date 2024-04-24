@@ -18,7 +18,7 @@
 #define ADL_HW_SET    2
 #define SW_RST   (0x000C)
 
-struct imgsys_dbg_engine_t dbg_engine_name_list[DL_CHECK_ENG_NUM] = {
+static struct imgsys_dbg_engine_t dbg_engine_name_list[DL_CHECK_ENG_NUM] = {
 	{IMGSYS_ENG_WPE_EIS, "WPE_EIS"},
 	{IMGSYS_ENG_WPE_TNR, "WPE_TNR"},
 	{IMGSYS_ENG_WPE_LITE, "WPE_LITE"},
@@ -127,15 +127,15 @@ void imgsys_main_init(struct mtk_imgsys_dev *imgsys_dev)
 
 void imgsys_main_set_init(struct mtk_imgsys_dev *imgsys_dev)
 {
-	void __iomem *wpe_reg_base = 0L;
-	void __iomem *adl_reg_base = 0L;
-	void __iomem *wpe_ctrl = 0L;
+	void __iomem *wpe_reg_base = NULL;
+	void __iomem *adl_reg_base = NULL;
+	void __iomem *wpe_ctrl = NULL;
 	unsigned int hw_idx = 0;
 	u32 count;
 	u32 value;
 
-	iowrite32(0xFFFFFFFF, (void *)(dip_reg_base + SW_RST));
-	iowrite32(0xFFFFFFFF, (void *)(dip1_reg_base + SW_RST));
+	iowrite32(0xFFFFFFFF, dip_reg_base + SW_RST);
+	iowrite32(0xFFFFFFFF, dip1_reg_base + SW_RST);
 
 	for (hw_idx = 0; hw_idx < WPE_HW_SET; hw_idx++) {
 		if (hw_idx == 0)
@@ -146,7 +146,7 @@ void imgsys_main_set_init(struct mtk_imgsys_dev *imgsys_dev)
 			wpe_reg_base = wpe_dip3_reg_base;
 
 		/* Wpe Macro HW Reset */
-		wpe_ctrl = (void *)(wpe_reg_base + SW_RST);
+		wpe_ctrl = wpe_reg_base + SW_RST;
 		iowrite32(0xFFFFFFFF, wpe_ctrl);
 		/* Clear HW Reset */
 		iowrite32(0x0, wpe_ctrl);
@@ -181,11 +181,11 @@ void imgsys_main_set_init(struct mtk_imgsys_dev *imgsys_dev)
 		}
 	}
 
-	iowrite32(0x00CF00FF, (void *)(imgsys_main_reg_base + SW_RST));
-	iowrite32(0x0, (void *)(imgsys_main_reg_base + SW_RST));
+	iowrite32(0x00CF00FF, imgsys_main_reg_base + SW_RST);
+	iowrite32(0x0, imgsys_main_reg_base + SW_RST);
 
-	iowrite32(0x0, (void *)(dip_reg_base + SW_RST));
-	iowrite32(0x0, (void *)(dip1_reg_base + SW_RST));
+	iowrite32(0x0, dip_reg_base + SW_RST);
+	iowrite32(0x0, dip1_reg_base + SW_RST);
 
 	for (hw_idx = 0; hw_idx < WPE_HW_SET; hw_idx++) {
 		if (hw_idx == 0)
@@ -196,56 +196,56 @@ void imgsys_main_set_init(struct mtk_imgsys_dev *imgsys_dev)
 			wpe_reg_base = wpe_dip3_reg_base;
 
 		/* Wpe Macro HW Reset */
-		wpe_ctrl = (void *)(wpe_reg_base + SW_RST);
+		wpe_ctrl = wpe_reg_base + SW_RST;
 		iowrite32(0xFFFFFFFF, wpe_ctrl);
 		/* Clear HW Reset */
 		iowrite32(0x0, wpe_ctrl);
 	}
 
-	iowrite32(0x00CF00FF, (void *)(imgsys_main_reg_base + SW_RST));
-	iowrite32(0x0, (void *)(imgsys_main_reg_base + SW_RST));
+	iowrite32(0x00CF00FF, imgsys_main_reg_base + SW_RST);
+	iowrite32(0x0, imgsys_main_reg_base + SW_RST);
 }
 
 void imgsys_main_uninit(struct mtk_imgsys_dev *imgsys_dev)
 {
 	if (imgsys_main_reg_base) {
 		iounmap(imgsys_main_reg_base);
-		imgsys_main_reg_base = 0L;
+		imgsys_main_reg_base = NULL;
 	}
 
 	if (wpe_dip1_reg_base) {
 		iounmap(wpe_dip1_reg_base);
-		wpe_dip1_reg_base = 0L;
+		wpe_dip1_reg_base = NULL;
 	}
 
 	if (wpe_dip2_reg_base) {
 		iounmap(wpe_dip2_reg_base);
-		wpe_dip2_reg_base = 0L;
+		wpe_dip2_reg_base = NULL;
 	}
 
 	if (wpe_dip3_reg_base) {
 		iounmap(wpe_dip3_reg_base);
-		wpe_dip3_reg_base = 0L;
+		wpe_dip3_reg_base = NULL;
 	}
 
 	if (dip_reg_base) {
 		iounmap(dip_reg_base);
-		dip_reg_base = 0L;
+		dip_reg_base = NULL;
 	}
 
 	if (dip1_reg_base) {
 		iounmap(dip1_reg_base);
-		dip1_reg_base = 0L;
+		dip1_reg_base = NULL;
 	}
 
 	if (adla_reg_base) {
 		iounmap(adla_reg_base);
-		adla_reg_base = 0L;
+		adla_reg_base = NULL;
 	}
 
 	if (adlb_reg_base) {
 		iounmap(adlb_reg_base);
-		adlb_reg_base = 0L;
+		adlb_reg_base = NULL;
 	}
 }
 

@@ -17,16 +17,29 @@
 #include <linux/suspend.h>
 #include <linux/rtc.h>
 #include <linux/videodev2.h>
+
 #include <media/videobuf2-dma-contig.h>
 #include <media/v4l2-ioctl.h>
 #include <media/v4l2-subdev.h>
 #include <media/v4l2-event.h>
+
+#include "modules/mtk_imgsys-dip.h"
+#include "modules/mtk_imgsys-traw.h"
+#include "modules/mtk_imgsys-pqdip.h"
+#include "modules/mtk_imgsys-wpe.h"
+#include "modules/mtk_imgsys-adl.h"
+
 #include "mtk-hcp.h"
 #include "mtk_imgsys-cmdq.h"
-#include "mtk_imgsys-data.h"
 #include "mtk_imgsys-dev.h"
 #include "mtk_imgsys-hw.h"
 #include "mtk_imgsys-vnode_id.h"
+#include "mtk_imgsys-of.h"
+#include "mtk_imgsys-module.h"
+#include "mtk-ipesys-me.h"
+#include "mtk_imgsys-debug.h"
+#include "mtk_imgsys_v4l2_vnode.h"
+#include "mtk_imgsys-debug.h"
 
 #define IMGSYS_MAX_BUFFERS	256
 
@@ -1665,7 +1678,7 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 			devm_kzalloc(imgsys_dev->dev, sizeof(*pdev->dev.dma_parms), GFP_KERNEL);
 	}
 	if (pdev->dev.dma_parms) {
-		ret = dma_set_max_seg_size(imgsys_dev->dev, (unsigned int)DMA_BIT_MASK(34));
+		ret = dma_set_max_seg_size(imgsys_dev->dev, UINT_MAX);
 		if (ret)
 			dev_info(imgsys_dev->dev, "Failed to set DMA segment size\n");
 	}
@@ -1816,6 +1829,126 @@ static int __maybe_unused mtk_imgsys_runtime_resume(struct device *dev)
 static const struct dev_pm_ops mtk_imgsys_pm_ops = {
 	SET_RUNTIME_PM_OPS(mtk_imgsys_runtime_suspend,
 			   mtk_imgsys_runtime_resume, NULL)
+};
+
+static struct clk_bulk_data imgsys_isp7_clks[] = {
+	{
+		.id = "IMGSYS_CG_IMG_TRAW0",
+	},
+	{
+		.id = "IMGSYS_CG_IMG_TRAW1",
+	},
+	{
+		.id = "IMGSYS_CG_IMG_VCORE_GALS",
+	},
+	{
+		.id = "IMGSYS_CG_IMG_DIP0",
+	},
+	{
+		.id = "IMGSYS_CG_IMG_WPE0",
+	},
+	{
+		.id = "IMGSYS_CG_IMG_WPE1",
+	},
+	{
+		.id = "IMGSYS_CG_IMG_WPE2",
+	},
+	{
+		.id = "IMGSYS_CG_IMG_ADL_LARB",
+	},
+	{
+		.id = "IMGSYS_CG_IMG_ADL_TOP0",
+	},
+	{
+		.id = "IMGSYS_CG_IMG_ADL_TOP1",
+	},
+	{
+		.id = "IMGSYS_CG_IMG_GALS",
+	},
+	{
+		.id = "DIP_TOP_DIP_TOP",
+	},
+	{
+		.id = "DIP_NR_DIP_NR",
+	},
+	{
+		.id = "WPE1_CG_DIP1_WPE",
+	},
+	{
+		.id = "WPE2_CG_DIP1_WPE",
+	},
+	{
+		.id = "WPE3_CG_DIP1_WPE",
+	},
+	{
+		.id = "ME_CG_IPE"
+	}
+};
+
+static const struct module_ops imgsys_isp7_modules[] = {
+	[IMGSYS_MOD_TRAW] = {
+		.module_id = IMGSYS_MOD_TRAW,
+		.init = imgsys_traw_set_initial_value,
+		.set = imgsys_traw_set_initial_value_hw,
+		.dump = imgsys_traw_debug_dump,
+		.uninit = imgsys_traw_uninit,
+	},
+	[IMGSYS_MOD_DIP] = {
+		.module_id = IMGSYS_MOD_DIP,
+		.init = imgsys_dip_set_initial_value,
+		.set = imgsys_dip_set_hw_initial_value,
+		.dump = imgsys_dip_debug_dump,
+		.uninit = imgsys_dip_uninit,
+	},
+	[IMGSYS_MOD_PQDIP] = {
+		.module_id = IMGSYS_MOD_PQDIP,
+		.init = imgsys_pqdip_set_initial_value,
+		.set = imgsys_pqdip_set_hw_initial_value,
+		.dump = imgsys_pqdip_debug_dump,
+		.uninit = imgsys_pqdip_uninit,
+	},
+	[IMGSYS_MOD_ME] = {
+		.module_id = IMGSYS_MOD_ME,
+		.init = ipesys_me_set_initial_value,
+		.set = NULL,
+		.dump = ipesys_me_debug_dump,
+		.uninit = ipesys_me_uninit,
+	},
+	[IMGSYS_MOD_WPE] = {
+		.module_id = IMGSYS_MOD_WPE,
+		.init = imgsys_wpe_set_initial_value,
+		.set = imgsys_wpe_set_hw_initial_value,
+		.dump = imgsys_wpe_debug_dump,
+		.uninit = imgsys_wpe_uninit,
+	},
+	[IMGSYS_MOD_ADL] = {
+		.module_id = IMGSYS_MOD_ADL,
+		.init = imgsys_adl_init,
+		.set = imgsys_adl_set,
+		.dump = imgsys_adl_debug_dump,
+		.uninit = imgsys_adl_uninit,
+	},
+	/*pure sw usage for timeout debug dump*/
+	[IMGSYS_MOD_IMGMAIN] = {
+		.module_id = IMGSYS_MOD_IMGMAIN,
+		.init = imgsys_main_init,
+		.set = imgsys_main_set_init,
+		.dump = NULL,
+		.uninit = imgsys_main_uninit,
+	},
+};
+
+static const struct cust_data imgsys_data[] = {
+	[0] = {
+		.clks = imgsys_isp7_clks,
+		.clk_num = ARRAY_SIZE(imgsys_isp7_clks),
+		.module_pipes = module_pipe_isp7,
+		.mod_num = ARRAY_SIZE(module_pipe_isp7),
+		.pipe_settings = pipe_settings_isp7,
+		.pipe_num = ARRAY_SIZE(pipe_settings_isp7),
+		.imgsys_modules = imgsys_isp7_modules,
+		.dump = imgsys_debug_dump_routine,
+	},
 };
 
 static const struct of_device_id mtk_imgsys_of_match[] = {

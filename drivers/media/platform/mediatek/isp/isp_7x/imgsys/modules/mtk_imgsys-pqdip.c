@@ -98,7 +98,7 @@ static const struct mtk_imgsys_init_array mtk_imgsys_pqdip_init_ary[] = {
 
 #define PQDIP_INIT_ARRAY_COUNT	ARRAY_SIZE(mtk_imgsys_pqdip_init_ary)
 
-static void __iomem *gpqdip_reg_base[PQDIP_HW_SET] = {0L};
+static void __iomem *gpqdip_reg_base[PQDIP_HW_SET];
 
 void imgsys_pqdip_set_initial_value(struct mtk_imgsys_dev *imgsys_dev)
 {
@@ -129,7 +129,7 @@ EXPORT_SYMBOL(imgsys_pqdip_set_hw_initial_value);
 
 void imgsys_pqdip_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int engine)
 {
-	void __iomem *pqdip_reg_base = 0L;
+	void __iomem *pqdip_reg_base;
 	unsigned int hw_idx = 0;
 	unsigned int i = 0;
 
@@ -336,175 +336,175 @@ void imgsys_pqdip_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int eng
 #endif
 
 		dev_info(imgsys_dev->dev, "%s: tdr debug\n", __func__);
-		iowrite32(0x80004, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x80004, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: tdr   sel(0x80004): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
 
 		dev_info(imgsys_dev->dev, "%s: module debug\n", __func__);
-		iowrite32(0x00001, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x00001, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: urz6t sel(0x00001): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x00101, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x00101, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: tdshp sel(0x00101): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x10201, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x10201, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: tcc   sel(0x10201): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x20201, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x20201, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: tcc   sel(0x20201): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x30201, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x30201, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: tcc   sel(0x30201): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x40201, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x40201, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: tcc   sel(0x40201): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x00301, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x00301, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: wrot  sel(0x00301): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x10401, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x10401, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp1  sel(0x10401): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x20401, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x20401, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp1  sel(0x20401): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x30401, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x30401, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp1  sel(0x30401): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x40401, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x40401, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp1  sel(0x40401): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x50401, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x50401, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp1  sel(0x50401): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x60401, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x60401, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp1  sel(0x60401): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x10501, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x10501, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp2  sel(0x10501): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x20501, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x20501, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp2  sel(0x20501): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x30501, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x30501, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp2  sel(0x30501): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x40501, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x40501, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp2  sel(0x40501): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x50501, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x50501, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp2  sel(0x50501): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x60501, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x60501, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp2  sel(0x60501): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x10601, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x10601, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp3  sel(0x10601): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x20601, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x20601, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp3  sel(0x20601): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x30601, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x30601, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp3  sel(0x30601): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x40601, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x40601, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp3  sel(0x40601): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x50601, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x50601, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp3  sel(0x50601): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x60601, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x60601, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: unp3  sel(0x60601): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x00701, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x00701, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: plnr  sel(0x00701): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x00801, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x00801, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: c02   sel(0x00801): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x10801, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x10801, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: c02   sel(0x10801): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x20801, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x20801, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: c02   sel(0x20801): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x30801, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x30801, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: c02   sel(0x30801): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x10901, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x10901, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: c24   sel(0x10901): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x10a01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x10a01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: mcrp  sel(0x10a01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x20a01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x20a01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: mcrp  sel(0x20a01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x30a01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x30a01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: mcrp  sel(0x30a01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x40a01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x40a01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: mcrp  sel(0x40a01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x50a01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x50a01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: mcrp  sel(0x50a01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x00b01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x00b01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: r2b   sel(0x00b01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x10b01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x10b01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: r2b   sel(0x10b01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x20b01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x20b01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: r2b   sel(0x20b01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x30b01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x30b01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: r2b   sel(0x30b01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x40b01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x40b01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: r2b   sel(0x40b01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x50b01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x50b01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: r2b   sel(0x50b01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x60b01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x60b01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: r2b   sel(0x60b01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x70b01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x70b01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: r2b   sel(0x70b01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x80b01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x80b01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: r2b   sel(0x80b01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x90b01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x90b01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: r2b   sel(0x90b01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0xa0b01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0xa0b01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: r2b   sel(0xa0b01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0xb0b01, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0xb0b01, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: r2b   sel(0xb0b01): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x00106, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x00106, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: wif   sel(0x00106): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x00107, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x00107, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: wif   sel(0x00107): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
-		iowrite32(0x00108, (void *)(pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST));
+		iowrite32(0x00108, pqdip_reg_base + PQDIPCTL_DBG_SEL_OFST);
 		dev_info(imgsys_dev->dev, "%s: wif   sel(0x00108): %08X", __func__,
 			 ioread32(pqdip_reg_base + PQDIPCTL_DBG_OUT_OFST));
 
 		dev_info(imgsys_dev->dev, "%s: wrot debug\n", __func__);
 		for (i = 1; i <= 32; i += 1) {
-			iowrite32(i << 8, (void *)(pqdip_reg_base + PQ_WROT_DBG_SEL_OFST));
+			iowrite32(i << 8, pqdip_reg_base + PQ_WROT_DBG_SEL_OFST);
 			dev_info(imgsys_dev->dev, "%s: sel(0x%04x): %08X", __func__, i << 8,
 				 ioread32(pqdip_reg_base + PQ_WROT_DBG_OUT_OFST));
 		}
 
 		dev_info(imgsys_dev->dev, "%s: urz6t debug\n", __func__);
 		for (i = 0; i < 16; i += 1) {
-			iowrite32(i, (void *)(pqdip_reg_base + PQ_URZ6T_DBG_SEL_OFST));
+			iowrite32(i, pqdip_reg_base + PQ_URZ6T_DBG_SEL_OFST);
 			dev_info(imgsys_dev->dev, "%s: sel(0x%02x): %08X", __func__, i,
 				 ioread32(pqdip_reg_base + PQ_URZ6T_DBG_OUT_OFST));
 		}
@@ -518,7 +518,7 @@ void imgsys_pqdip_uninit(struct mtk_imgsys_dev *imgsys_dev)
 
 	for (i = 0; i < PQDIP_HW_SET; i++) {
 		iounmap(gpqdip_reg_base[i]);
-		gpqdip_reg_base[i] = 0L;
+		gpqdip_reg_base[i] = NULL;
 	}
 }
 EXPORT_SYMBOL(imgsys_pqdip_uninit);

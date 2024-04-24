@@ -28,7 +28,7 @@
 #include "mtk_imgsys-cmdq.h"
 #include "mtk_imgsys-module.h"
 
-int imgsys_quick_onoff_en;
+static int imgsys_quick_onoff_en;
 module_param(imgsys_quick_onoff_en, int, 0644);
 
 static struct gce_timeout_work imgsys_timeout_winfo[VIDEO_MAX_FRAME];

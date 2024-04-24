@@ -16,7 +16,7 @@
 #include "mtk_imgsys-cmdq.h"
 #include "mtk_imgsys-cmdq-plat.h"
 
-struct workqueue_struct *imgsys_cmdq_wq;
+static struct workqueue_struct *imgsys_cmdq_wq;
 static u32 is_stream_off;
 
 static struct imgsys_event_history event_hist[IMGSYS_CMDQ_SYNC_POOL_NUM];

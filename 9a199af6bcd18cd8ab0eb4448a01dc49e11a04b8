@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d7e08d_5c1bd391",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_csi_phy_2_0/mtk_cam-seninf-hw_phy_2_0.c",
+        "patchSetId": 106
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-24T01:24:17Z",
+      "side": 1,
+      "message": "Should this be __iomem too?\n\ndrivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_csi_phy_2_0/mtk_cam-seninf-hw_phy_2_0.c:38:9: warning: incorrect type in initializer (different address spaces)\ndrivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_csi_phy_2_0/mtk_cam-seninf-hw_phy_2_0.c:38:9:    expected unsigned int [noderef] [usertype] __iomem *__p\ndrivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_csi_phy_2_0/mtk_cam-seninf-hw_phy_2_0.c:38:9:    got void *",
+      "range": {
+        "startLine": 31,
+        "startChar": 49,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "9a199af6bcd18cd8ab0eb4448a01dc49e11a04b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "986b68af_3a30329b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_csi_phy_2_0/mtk_cam-seninf-hw_phy_2_0.c",
+        "patchSetId": 106
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-24T01:24:17Z",
+      "side": 1,
+      "message": "Should this be __iomem too?",
+      "range": {
+        "startLine": 232,
+        "startChar": 1,
+        "endLine": 232,
+        "endChar": 7
+      },
+      "revId": "9a199af6bcd18cd8ab0eb4448a01dc49e11a04b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be2dbc3_6387c185",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_csi_phy_2_0/mtk_cam-seninf-hw_phy_2_0.c",
+        "patchSetId": 106
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-24T01:24:17Z",
+      "side": 1,
+      "message": "Should this be __iomem too?",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 7
+      },
+      "revId": "9a199af6bcd18cd8ab0eb4448a01dc49e11a04b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "807b19a1_2263d1d6",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_csi_phy_2_0/mtk_cam-seninf-hw_phy_2_0.c",
+        "patchSetId": 106
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-24T01:24:17Z",
+      "side": 1,
+      "message": "Should this be __iomem too?",
+      "range": {
+        "startLine": 288,
+        "startChar": 1,
+        "endLine": 288,
+        "endChar": 7
+      },
+      "revId": "9a199af6bcd18cd8ab0eb4448a01dc49e11a04b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f478a562_3a39584d",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_csi_phy_2_0/mtk_cam-seninf-hw_phy_2_0.c",
+        "patchSetId": 106
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-24T01:24:17Z",
+      "side": 1,
+      "message": "Should this be __iomem too?",
+      "range": {
+        "startLine": 966,
+        "startChar": 1,
+        "endLine": 966,
+        "endChar": 7
+      },
+      "revId": "9a199af6bcd18cd8ab0eb4448a01dc49e11a04b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

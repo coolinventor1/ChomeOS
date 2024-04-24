@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d57360d6_776cfc79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2024-04-24T20:58:29Z",
+      "side": 1,
+      "message": "There is generic reason and then there is board specific reason.\n\nGeneric Reason - Power button signal is routed from EC to AP through EC_AP_PWR_BTN_ODL. This pin/IO is in Deep Sleep Well and hence can wake up AP. This signal to my knowledge is not handled by Cros EC driver. Probably handled by Intel pinctrl driver or some sort. Hence to make the Cros EC driver aware of what caused the wake, EC posts the relevant Host event (eg. Power button press, AC Disconnect, AC connect, Key Press etc.) and then toggle either the appropriate signal(EC_PWR_BTN_ODL, EC_AP_WAKE_ODL, AC_PRESENT_L etc.) or trigger an IRQ through EC_AP_INT_L.\n\nBoard Specific Reason - On Dedede, there are 2 signals between AP and EC to signal any event - EC_AP_WAKE_ODL and EC_AP_INT_L. The wake signal is used to signal any wake events. The INT signal is used to signal all events when AP is awake or any non-wake events (eg. sensor data). On Brya, it seems there is one signal only - EC_AP_INT_ODL. This supports both wake and non-wake events. Again EC_AP_WAKE_ODL is in Deep Sleep Well and is not handled by Cros EC driver. EC_AP_INT_ODL is a GPIO and is handled by this driver. On boards where EC_AP_INT_ODL is also a wake source (eg. Brya), wake capability is disabled in early resume (cros_ec_resume_early() -\u003e cros_ec_enable_irq() -\u003e disable_irq_wake()).\n\nBecause of these reasons on Dedede, AP did not handle the power button release host event since EC did not raise the interrupt. The host event was there in the queue and got handled by AP when one more power button press is triggered.\n\nOn Brya, I am not sure how it is getting handled. It might be that EC is toggling the same signal for both wake and regular IRQ which ends up in Cros EC driver.",
+      "parentUuid": "576b02fb_8da7c1d0",
+      "range": {
+        "startLine": 12,
+        "startChar": 24,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "13a942a8d2bd0682f55e667e01e0f37fb9765232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8a5567c_d3adb4e6",
         "filename": "drivers/platform/chrome/cros_ec.c",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2024-04-24T18:57:06Z",
       "side": 1,
       "message": "Probably should change this to cros_ec_resume_early to be consistent.",
+      "revId": "13a942a8d2bd0682f55e667e01e0f37fb9765232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a783bf_b3511f0b",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2024-04-24T20:58:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8a5567c_d3adb4e6",
       "revId": "13a942a8d2bd0682f55e667e01e0f37fb9765232",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

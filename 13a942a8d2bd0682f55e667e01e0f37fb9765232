@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "741429a7_b7f76c9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-04-24T22:21:15Z",
+      "side": 1,
+      "message": "Ah, great. Even better. For some reason I thought it just ACK\u0027ed reception, not status, but I guess that would break things like `ectool` where we may need the response.\n\nThanks for the detailed explanations.",
+      "parentUuid": "915ae999_13eae6f6",
+      "range": {
+        "startLine": 12,
+        "startChar": 24,
+        "endLine": 13,
+        "endChar": 46
+      },
+      "revId": "13a942a8d2bd0682f55e667e01e0f37fb9765232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8a5567c_d3adb4e6",

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e367d83_4f1dc537",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-ciri.dts",
+        "patchSetId": 90
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-04-24T01:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03878ea1_4f4aced6",
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30cad20f_c44badda",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-10T06:17:09Z",
       "side": 1,
       "message": "Use dash `-` in the file name: `mt8188-ciri-camera-v4l2.dtsi`",
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc80a35a_25c55714",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-04-24T01:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30cad20f_c44badda",
       "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95566b71_00850b3f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-04-24T01:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d858014e_8f421e46",
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "feb7f470_ab35aa21",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-04-10T05:13:34Z",
       "side": 1,
       "message": "make this the first node, and a blank line between the two nodes.",
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e2c7222_4bd8c3ae",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-04-24T01:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feb7f470_ab35aa21",
       "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bdcdf91_bf583f71",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-04-24T01:52:12Z",
+      "side": 1,
+      "message": "no need, I removed this information in dts",
+      "parentUuid": "63c7e3eb_7c1dde0e",
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03156bb8_4dfeefd1",
@@ -99,6 +189,30 @@
       "writtenOn": "2024-04-10T05:13:34Z",
       "side": 1,
       "message": "`camera_sub_sensor_pins: camera-sub-sensor-pins`",
+      "range": {
+        "startLine": 55,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 25
+      },
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81320939_697f8b03",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-04-24T01:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03156bb8_4dfeefd1",
       "range": {
         "startLine": 55,
         "startChar": 1,
@@ -149,6 +263,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4631538b_8417e36f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-04-24T01:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a461f745_6a6a2d80",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 25
+      },
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47610d7a_19928a8b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-04-24T01:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c051f8b_b6136e39",
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e567169_c9010826",
@@ -195,6 +351,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53251fdd_bb126e2a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-04-24T01:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "904ec29b_5dd0bb88",
+      "range": {
+        "startLine": 93,
+        "startChar": 19,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c783a6_5315d330",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-04-24T01:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e567169_c9010826",
+      "range": {
+        "startLine": 93,
+        "startChar": 23,
+        "endLine": 93,
+        "endChar": 25
+      },
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4e01b85_675a36ac",
@@ -208,6 +412,24 @@
       "writtenOn": "2024-04-10T05:13:34Z",
       "side": 1,
       "message": "This should come before `i2c6`",
+      "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0144009_9e4571d0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188_ciri_camera_v4l2.dtsi",
+        "patchSetId": 90
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-04-24T01:52:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4e01b85_675a36ac",
       "revId": "3177b4c4402a0961db91a3d2dac85672ff0cfce2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

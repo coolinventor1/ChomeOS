@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f06459_7daf0d94",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 60
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-24T06:10:36Z",
+      "side": 1,
+      "message": "This has to be updated to `CONFIG_HID_HIMAX\u003dy` once CL:5223730 lands",
+      "revId": "fa188a73e72b8e2f2016f46ce11c68daaae91ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

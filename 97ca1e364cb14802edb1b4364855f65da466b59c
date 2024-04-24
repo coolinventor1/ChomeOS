@@ -33,6 +33,23 @@
       "message": "+Jason for viz. This series will eventually replace the Himax driver squash CL:5369607",
       "revId": "97ca1e364cb14802edb1b4364855f65da466b59c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e8f21a_9f2111b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-24T06:07:18Z",
+      "side": 1,
+      "message": "Ah one last thing, please use the following scheme in the title:\n\n`CHROMIUM: HID: hid-himax: ....`\n\nThis applies to patches from `CHROMIUM: HID: Add Himax HX83102J touchscreen driver`  all the way to this commit.\n\nThese are not generic HID patches so `hid-himax` tag is needed. This also applies to patches sending to upstream.\n\nAfter that I\u0027ll start landing these changes.",
+      "revId": "97ca1e364cb14802edb1b4364855f65da466b59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

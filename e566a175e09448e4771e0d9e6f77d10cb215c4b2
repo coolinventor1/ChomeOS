@@ -51,6 +51,24 @@
       "message": "Do we want to pick up `KVM: arm64: timers: Fast-track CNTPCT_EL0 trap handling` as well? Presumably crosvm is going to be accessing that quite often now?",
       "revId": "e566a175e09448e4771e0d9e6f77d10cb215c4b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e26725f_94c87b26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-04-25T00:16:40Z",
+      "side": 1,
+      "message": "I guess I\u0027m not clear on how you intend to use this. What\u0027s the overall plan to change the offset? Is crosvm going to be notified of system suspend and stash away the physical count and then read it again on resume to adjust the offset of the guest with the ioctl `KVM_ARM_SET_COUNTER_OFFSET`?",
+      "parentUuid": "f4bb1d78_d6783d21",
+      "revId": "e566a175e09448e4771e0d9e6f77d10cb215c4b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

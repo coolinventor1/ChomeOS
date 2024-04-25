@@ -267,6 +267,7 @@ static void __input_mt_drop_unused(struct input_dev *dev, struct input_mt *mt)
 
 	for (i = 0; i < mt->num_slots; i++) {
 		if (!input_mt_is_used(mt, &mt->slots[i])) {
+			dev_err(&dev->dev, "Drop unused slot %d", i);
 			input_mt_slot(dev, i);
 			input_event(dev, EV_ABS, ABS_MT_TRACKING_ID, -1);
 		}

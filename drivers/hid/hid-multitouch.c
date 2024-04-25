@@ -1529,8 +1529,10 @@ static int mt_touch_input_configured(struct hid_device *hdev,
 	if (td->is_haptic_touchpad)
 		app->mt_flags |= INPUT_MT_TOTAL_FORCE;
 
-	if (app->quirks & MT_QUIRK_NOT_SEEN_MEANS_UP)
+	if (app->quirks & MT_QUIRK_NOT_SEEN_MEANS_UP) {
+		hid_err(hdev, "NSMU quirk applied\n");
 		app->mt_flags |= INPUT_MT_DROP_UNUSED;
+	}
 
 	/* check for clickpads */
 	if ((app->mt_flags & INPUT_MT_POINTER) &&

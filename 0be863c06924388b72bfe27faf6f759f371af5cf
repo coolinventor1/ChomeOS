@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb755547_9fef768c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559497
+      },
+      "writtenOn": "2024-04-25T07:03:40Z",
+      "side": 1,
+      "message": "Waitting for R124 merge approved.",
+      "revId": "0be863c06924388b72bfe27faf6f759f371af5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

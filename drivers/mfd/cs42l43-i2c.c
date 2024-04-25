@@ -86,7 +86,7 @@ static struct i2c_driver cs42l43_i2c_driver = {
 		.acpi_match_table	= ACPI_PTR(cs42l43_acpi_match),
 	},
 
-	.probe		= cs42l43_i2c_probe,
+	.probe_new	= cs42l43_i2c_probe,
 	.remove		= cs42l43_i2c_remove,
 };
 module_i2c_driver(cs42l43_i2c_driver);

@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f4c7d33_cb10274f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2024-04-25T05:28:19Z",
+      "side": 1,
+      "message": "When the memory is already mapped, no vmexit occurs. Even when the memory is not mapped yet, the mapping completes in the host kernel, skipping the scheduling cost of the crosvm virtio device process.",
+      "parentUuid": "2f306b0f_a9038f4d",
+      "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3aaa5bcf_92bd2162",
         "filename": "drivers/nvdimm/nd_virtio.c",
         "patchSetId": 3

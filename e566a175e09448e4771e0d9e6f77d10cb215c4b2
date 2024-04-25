@@ -105,6 +105,24 @@
       "parentUuid": "f4bb1d78_d6783d21",
       "revId": "e566a175e09448e4771e0d9e6f77d10cb215c4b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6f5bbe_7939738a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-04-25T00:20:24Z",
+      "side": 1,
+      "message": "Yes, crosvm uses KVM_ARM_SET_COUNTER_OFFSET when the system resumes to the guest counter from advancing and then the virtio-pvclock driver notifies the guest of the sleep duration to advance guest time. \nhttps://b.corp.google.com/issues/295256641#comment79 has all the CLs, which shows how it works.",
+      "parentUuid": "4c340a3c_00572c37",
+      "revId": "e566a175e09448e4771e0d9e6f77d10cb215c4b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

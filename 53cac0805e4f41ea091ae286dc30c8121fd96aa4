@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c204c4c8_0de6a82f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-25T04:03:21Z",
+      "side": 1,
+      "message": "Insert a section here for conflicts and what has changed in downstream if you are using `BACKPORT:` tag, for example:\n\n```\nConflicts:\n  drivers/media/i2c/gc08a3.c\n  * drop linux/array_size.h header because it was introduced after v6.1\n  * convert v4l2_subdev_state_get_* APIs to v4l2_subdev_get_pad_* for backward \n    compatibility\n  * ...\n```",
+      "revId": "53cac0805e4f41ea091ae286dc30c8121fd96aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d425898_5e8bafae",
         "filename": "drivers/media/i2c/gc08a3.c",
         "patchSetId": 13

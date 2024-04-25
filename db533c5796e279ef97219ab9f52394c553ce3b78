@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6df5b11_85658ab8",
+        "filename": "drivers/media/i2c/gc08a3.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-25T04:03:21Z",
+      "side": 1,
+      "message": "Dumb question: Why can\u0027t you use `v4l2_subdev_get_fmt`?",
+      "range": {
+        "startLine": 1008,
+        "startChar": 12,
+        "endLine": 1008,
+        "endChar": 29
+      },
+      "revId": "db533c5796e279ef97219ab9f52394c553ce3b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

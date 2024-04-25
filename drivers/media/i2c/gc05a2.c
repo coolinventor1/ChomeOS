@@ -99,6 +99,7 @@ struct gc05a2 {
 	struct v4l2_ctrl *vflip;
 
 	struct regmap *regmap;
+	unsigned long link_freq_bitmap;
 
 	/* True if the device has been identified */
 	bool identified;
@@ -702,15 +703,6 @@ static int gc05a2_enum_frame_size(struct v4l2_subdev *subdev,
 	return 0;
 }
 
-static int gc05a2_get_format(struct v4l2_subdev *sd,
-			     struct v4l2_subdev_state *sd_state,
-			     struct v4l2_subdev_format *fmt)
-{
-	fmt->format = *v4l2_subdev_get_pad_format(sd, sd_state, fmt->pad);
-
-	return 0;
-}
-
 static int gc05a2_update_cur_mode_controls(struct gc05a2 *gc05a2,
 					   const struct gc05a2_mode *mode)
 {
@@ -1082,7 +1074,7 @@ static const struct v4l2_subdev_video_ops gc05a2_video_ops = {
 static const struct v4l2_subdev_pad_ops gc05a2_subdev_pad_ops = {
 	.enum_mbus_code = gc05a2_enum_mbus_code,
 	.enum_frame_size = gc05a2_enum_frame_size,
-	.get_fmt = gc05a2_get_format,
+	.get_fmt = v4l2_subdev_get_fmt,
 	.set_fmt = gc05a2_set_format,
 	.get_selection = gc05a2_get_selection,
 	.init_cfg = gc05a2_init_state,
@@ -1116,7 +1108,6 @@ static int gc05a2_parse_fwnode(struct gc05a2 *gc05a2)
 	struct v4l2_fwnode_endpoint bus_cfg = {
 		.bus_type = V4L2_MBUS_CSI2_DPHY,
 	};
-	unsigned int i, j;
 	int ret;
 	struct device *dev = gc05a2->dev;
 
@@ -1134,27 +1125,13 @@ static int gc05a2_parse_fwnode(struct gc05a2 *gc05a2)
 		goto done;
 	}
 
-	if (!bus_cfg.nr_of_link_frequencies) {
-		dev_err(dev, "no link frequencies defined");
-		ret = -EINVAL;
+	ret = v4l2_link_freq_to_bitmap(dev, bus_cfg.link_frequencies,
+				       bus_cfg.nr_of_link_frequencies,
+				       gc05a2_link_freq_menu_items,
+				       ARRAY_SIZE(gc05a2_link_freq_menu_items),
+				       &gc05a2->link_freq_bitmap);
+	if (ret)
 		goto done;
-	}
-
-	for (i = 0; i < ARRAY_SIZE(gc05a2_link_freq_menu_items); i++) {
-		for (j = 0; j < bus_cfg.nr_of_link_frequencies; j++) {
-			if (gc05a2_link_freq_menu_items[i] ==
-			    bus_cfg.link_frequencies[j])
-				break;
-		}
-
-		if (j == bus_cfg.nr_of_link_frequencies) {
-			dev_err(dev,
-				"no link frequency %lld supported, please check DT",
-				gc05a2_link_freq_menu_items[i]);
-			ret = -EINVAL;
-			goto done;
-		}
-	}
 
 done:
 	v4l2_fwnode_endpoint_free(&bus_cfg);

@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "773bec13_b19ccb00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2024-04-25T05:35:44Z",
+      "side": 1,
+      "message": "Hung is more familiar than me for that part, but virtio-blk also has the problem of parallelization and extra memory copy. In the experiment we observed that virtio-pmem was faster even with the host zram. In addition, the latest PoC is not based on the host zram, but based on VMA with periodic madvies to remove, which make sense more",
+      "parentUuid": "601bf085_89d35b07",
+      "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3aaa5bcf_92bd2162",
         "filename": "drivers/nvdimm/nd_virtio.c",
         "patchSetId": 3

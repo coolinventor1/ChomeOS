@@ -420,6 +420,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "629d6d12_a636faf9",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie_53.c",
+        "patchSetId": 171
+      },
+      "lineNbr": 1248,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-04-25T05:25:55Z",
+      "side": 1,
+      "message": "When you say that \"some aie settings will be updated\", do you mean the user space updates the values through v4l2 control ioctl()? I\u0027m struggling to understand why it is not possible to implement the validate callback for v4l2_ctrl_type_ops and get rid of the checks in the device_run path.\n\nSo what I got from our internal discussion is that\n- This driver should not use V4L2_CTRL_TYPE_U32, since the values passed from the user space are not all u32 and they are actually not an array either. There are two structs (user_init and user_param) defined. So the type should be defined for these two cases.\n- v4l2_ctrl_find() is not usually done. Just save the pointer to the control in ctx.",
+      "parentUuid": "6c0a54f5_09925113",
+      "revId": "ea42fe4d7976cabbebb90b178b92daddaf79c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4e14a08_1f05612d",
         "filename": "drivers/media/platform/mediatek/aie/mtk_aie_drv.c",
         "patchSetId": 171

@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63640f94_0e8c67ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-04-25T05:23:33Z",
+      "side": 1,
+      "message": "Add \"virtio-pmem:\".",
+      "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6792dff1_2b55ebea",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -20,6 +37,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f306b0f_a9038f4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-04-25T05:23:33Z",
+      "side": 1,
+      "message": "Why is virtio-pmem so much faster than virtio-blk?",
+      "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aaa5bcf_92bd2162",
+        "filename": "drivers/nvdimm/nd_virtio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-04-25T05:23:33Z",
+      "side": 1,
+      "message": "Can this function still be static?",
+      "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ddc2aeb_6f287656",
+        "filename": "drivers/nvdimm/nd_virtio.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-04-25T05:23:33Z",
+      "side": 1,
+      "message": "Maybe we don\u0027t need this might_sleep() anymore given that all the callers already do it.",
+      "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5a47e71_6640d2cd",
         "filename": "drivers/nvdimm/pmem.c",
         "patchSetId": 3
@@ -31,6 +99,23 @@
       "writtenOn": "2024-04-25T05:04:15Z",
       "side": 1,
       "message": "Does this block every run? We don\u0027t have a function like `nvdimm_has_flush` (436th line) for discard int this actual nvdimm driver",
+      "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b8c784a_c8100e3a",
+        "filename": "include/uapi/linux/virtio_pmem.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-04-25T05:23:33Z",
+      "side": 1,
+      "message": "Doesn\u0027t this make start and size unaligned? Would it make sense to move type after them?",
       "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

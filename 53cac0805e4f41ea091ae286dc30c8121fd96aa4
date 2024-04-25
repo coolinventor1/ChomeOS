@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44dfa198_fddc13e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-04-25T11:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c204c4c8_0de6a82f",
+      "revId": "53cac0805e4f41ea091ae286dc30c8121fd96aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d425898_5e8bafae",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-04-25T02:12:52Z",
       "side": 1,
       "message": "Let\u0027s stick to v4l2_link_freq_to_bitmap() . I backported it in the previous CL:5480170 .",
+      "range": {
+        "startLine": 1060,
+        "startChar": 0,
+        "endLine": 1060,
+        "endChar": 1
+      },
+      "revId": "53cac0805e4f41ea091ae286dc30c8121fd96aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c29a24_ea2e9699",
+        "filename": "drivers/media/i2c/gc08a3.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-04-25T11:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d425898_5e8bafae",
       "range": {
         "startLine": 1060,
         "startChar": 0,

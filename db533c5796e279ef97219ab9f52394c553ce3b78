@@ -22,6 +22,30 @@
       },
       "revId": "db533c5796e279ef97219ab9f52394c553ce3b78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6243245d_9cb3bdad",
+        "filename": "drivers/media/i2c/gc08a3.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1519305
+      },
+      "writtenOn": "2024-04-25T11:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6df5b11_85658ab8",
+      "range": {
+        "startLine": 1008,
+        "startChar": 12,
+        "endLine": 1008,
+        "endChar": 29
+      },
+      "revId": "db533c5796e279ef97219ab9f52394c553ce3b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

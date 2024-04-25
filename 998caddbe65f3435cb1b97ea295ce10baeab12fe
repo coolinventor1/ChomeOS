@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6792dff1_2b55ebea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2024-04-25T05:04:15Z",
+      "side": 1,
+      "message": "Let\u0027s add the context that virtio-pmem is a non-standard feature right now and how about adding a link to the draft spec or the design doc for reference?",
+      "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a47e71_6640d2cd",
+        "filename": "drivers/nvdimm/pmem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2024-04-25T05:04:15Z",
+      "side": 1,
+      "message": "Does this block every run? We don\u0027t have a function like `nvdimm_has_flush` (436th line) for discard int this actual nvdimm driver",
+      "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

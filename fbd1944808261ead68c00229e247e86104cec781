@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c0ee020_2c8be262",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 122
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-04-26T03:25:01Z",
+      "side": 1,
+      "message": "Now that we are planning to land this CL as CHROMIUM, can you write a proper commit message?\n\nIt would be nice to have some description about the capability hardware and the driver.",
+      "range": {
+        "startLine": 7,
+        "startChar": 63,
+        "endLine": 7,
+        "endChar": 72
+      },
+      "revId": "fbd1944808261ead68c00229e247e86104cec781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8b3d7e7_070bc9fa",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.c",
         "patchSetId": 122

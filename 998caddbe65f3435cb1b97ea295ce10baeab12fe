@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f39fba6_8707edd7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2024-04-26T06:42:46Z",
+      "side": 1,
+      "message": "I meant any link to some rough spec to the virtio-pmem discard since it does not exist in the upstream virito-pmem device.",
+      "parentUuid": "6792dff1_2b55ebea",
+      "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f306b0f_a9038f4d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -243,6 +261,24 @@
       "side": 1,
       "message": "Not sure I understand what you meant. This is just checking whether or not the discard function is defined so it should not block anything.\n\nAre we suggesting we should have something like nvdimm_has_discard?",
       "parentUuid": "e5a47e71_6640d2cd",
+      "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f47cdd_65063c99",
+        "filename": "drivers/nvdimm/pmem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2024-04-26T06:42:46Z",
+      "side": 1,
+      "message": "Sorry for my typo. I meant `Does this block \"ever\" run?`, so I wanted to ask if there is any case where this `if` block is evaluated to true and runs.\nSince we didn\u0027t implement any physical pmem `dev` which implements `discard`, `nd_region-\u003ediscards` seems to be always NULL to me. But I might be missing something. IIUC, the virtio-pmem device is not handled by this `pmem_attach_disk` function, so this if block seems untestable.",
+      "parentUuid": "c265fac9_d0e4f11d",
       "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

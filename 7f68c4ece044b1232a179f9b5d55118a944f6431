@@ -16,6 +16,24 @@
       "message": "Perhaps is it better to use a larger number for this `VIRTIO_PMEM_F_DISCARD` and `VIRTIO_PMEM_REQ_TYPE_DISCARD` to avoid possible conflict with upstream\u0027s future new features until the upstream merges our discard feature? wdyt as the kernel maintainer @suleiman@google.com? I once saw that our non-standard FUSE feature flag conflicted with a new upstream feature flag which prevented the kernel uprev.",
       "revId": "7f68c4ece044b1232a179f9b5d55118a944f6431",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15054c9_1937def6",
+        "filename": "include/uapi/linux/virtio_pmem.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-04-26T06:55:04Z",
+      "side": 1,
+      "message": "Yes, if we are going to merge this before it gets upstreamed we need to use numbers that aren\u0027t going to conflict.",
+      "parentUuid": "4998de86_4cac6450",
+      "revId": "7f68c4ece044b1232a179f9b5d55118a944f6431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

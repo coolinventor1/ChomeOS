@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c874a7a_5653822d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-04-26T17:55:51Z",
+      "side": 1,
+      "message": "We are carrying several non-upstream patches in xhci code.\n62cc20f24d16 FIXUP: FROMGIT: xhci: check for a pending command completion during command timeout\n8f1c02bfff76 FROMGIT: xhci: check for a pending command completion during command timeout\n22fc096fac60 BACKPORT: FROMLIST: xhci: fix unmatched num_trbs_free\n\nOf those, 8f1c02bfff76 results in a compile failure. It may be time to re-evaluate if those non-upstream patches are really needed.",
+      "revId": "f8a804c7226566115bac224a1ffdad17ea0b049d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

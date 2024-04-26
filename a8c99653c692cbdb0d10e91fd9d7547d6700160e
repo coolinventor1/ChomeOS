@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb45bd5d_ebe7561d",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.h",
+        "patchSetId": 108
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-26T02:31:35Z",
+      "side": 1,
+      "message": "done, also remove some dummy function",
+      "parentUuid": "82040a1b_0d7b23de",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 78
+      },
+      "revId": "a8c99653c692cbdb0d10e91fd9d7547d6700160e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5dd4434_f80c3b91",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.h",
         "patchSetId": 108
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd9f093d_d2ba6b7c",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.h",
+        "patchSetId": 108
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-26T02:31:35Z",
+      "side": 1,
+      "message": "done, also remove some dummy function",
+      "parentUuid": "a5dd4434_f80c3b91",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 37
+      },
+      "revId": "a8c99653c692cbdb0d10e91fd9d7547d6700160e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b73d65f1_060b18aa",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.h",
         "patchSetId": 108
@@ -60,6 +108,30 @@
       "writtenOn": "2024-04-24T02:31:41Z",
       "side": 1,
       "message": "remove",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 457,
+        "endChar": 1
+      },
+      "revId": "a8c99653c692cbdb0d10e91fd9d7547d6700160e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "002ff16f_ab37b9a4",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.h",
+        "patchSetId": 108
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-04-26T02:31:35Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "b73d65f1_060b18aa",
       "range": {
         "startLine": 446,
         "startChar": 0,

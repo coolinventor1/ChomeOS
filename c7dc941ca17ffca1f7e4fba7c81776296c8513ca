@@ -52,6 +52,24 @@
       "parentUuid": "5123e70e_f44f5685",
       "revId": "c7dc941ca17ffca1f7e4fba7c81776296c8513ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd39cba_4a69c716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-04-26T02:02:57Z",
+      "side": 1,
+      "message": "Dropped.",
+      "parentUuid": "0cb32717_cc3fdb39",
+      "revId": "c7dc941ca17ffca1f7e4fba7c81776296c8513ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

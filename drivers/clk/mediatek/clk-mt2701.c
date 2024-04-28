@@ -682,10 +682,19 @@ static int mtk_topckgen_init(struct platform_device *pdev)
 	mtk_clk_register_composites(&pdev->dev, top_muxes,
 				    ARRAY_SIZE(top_muxes), base,
 				    &mt2701_clk_lock, clk_data);
+<<<<<<< HEAD   (6040bd UPSTREAM: drm/amdgpu: remove invalid resource->start check v)
 
 	mtk_clk_register_dividers(&pdev->dev, top_adj_divs, ARRAY_SIZE(top_adj_divs),
 				base, &mt2701_clk_lock, clk_data);
+=======
+>>>>>>> BRANCH (f2295f Linux 6.1.88)
 
+<<<<<<< HEAD   (6040bd UPSTREAM: drm/amdgpu: remove invalid resource->start check v)
+=======
+	mtk_clk_register_dividers(top_adj_divs, ARRAY_SIZE(top_adj_divs),
+				base, &mt2701_clk_lock, clk_data);
+
+>>>>>>> BRANCH (f2295f Linux 6.1.88)
 	mtk_clk_register_gates(&pdev->dev, node, top_clks,
 			       ARRAY_SIZE(top_clks), clk_data);
 

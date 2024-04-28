@@ -161,8 +161,12 @@
 
 #define PCI_VENDOR_ID_LOONGSON		0x0014
 
+<<<<<<< HEAD   (6040bd UPSTREAM: drm/amdgpu: remove invalid resource->start check v)
 #define PCI_DEVICE_ID_LOONGSON_HDA      0x7a07
 #define PCI_DEVICE_ID_LOONGSON_HDMI     0x7a37
+=======
+#define PCI_VENDOR_ID_SOLIDIGM		0x025e
+>>>>>>> BRANCH (f2295f Linux 6.1.88)
 
 #define PCI_VENDOR_ID_TTTECH		0x0357
 #define PCI_DEVICE_ID_TTTECH_MC322	0x000a

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911870e3_a227b377",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2024-04-28T05:54:38Z",
+      "side": 1,
+      "message": "I assume we\u0027re ready to land this in factory branch directly, right ?",
+      "revId": "979474007da15d9bf6f6f3c77c061ae875dec2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

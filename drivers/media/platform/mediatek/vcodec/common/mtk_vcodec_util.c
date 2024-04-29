@@ -4,7 +4,7 @@
 * Author: PC Chen <pc.chen@mediatek.com>
 *	Tiffany Lin <tiffany.lin@mediatek.com>
 */
-
+#define DEBUG
 #include <linux/device.h>
 #include <linux/dma-heap.h>
 #include <linux/module.h>
@@ -74,6 +74,7 @@ static int mtk_vcodec_mem_alloc_nor(void *priv, struct mtk_vcodec_mem *mem)
 		return -ENOMEM;
 	}
 
+	if (mem->size >= 0x100000)
 	mtk_v4l2_debug(plat_dev, 3, "[%d] - va = %p dma = 0x%lx size = 0x%zx", id, mem->va,
 		       (unsigned long)mem->dma_addr, mem->size);
 
@@ -168,6 +169,7 @@ static void mtk_vcodec_mem_free_nor(void *priv, struct mtk_vcodec_mem *mem)
 		return;
 	}
 
+	if (mem->size >= 0x100000)
 	mtk_v4l2_debug(plat_dev, 3, "[%d] - va = %p dma = 0x%lx size = 0x%zx", id, mem->va,
 		       (unsigned long)mem->dma_addr, mem->size);
 

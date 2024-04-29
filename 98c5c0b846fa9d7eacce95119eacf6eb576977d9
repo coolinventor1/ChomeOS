@@ -16,6 +16,24 @@
       "message": "I haven\u0027t personally done any testing. Are you setup to test, or you want me to?",
       "revId": "98c5c0b846fa9d7eacce95119eacf6eb576977d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15aeeb91_eccadba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-04-29T19:05:26Z",
+      "side": 1,
+      "message": "I don\u0027t have a setup that fails link training. Do you have one that hits the current limit and fails?",
+      "parentUuid": "3df6a91f_714aca71",
+      "revId": "98c5c0b846fa9d7eacce95119eacf6eb576977d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

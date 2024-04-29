@@ -5,6 +5,7 @@
 *	Tiffany Lin <tiffany.lin@mediatek.com>
 */
 
+#define DEBUG
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/regmap.h>
@@ -103,6 +104,7 @@ void mtk_vcodec_mem_free(void *priv, struct mtk_vcodec_mem *mem)
 		return;
 	}
 
+	if (mem->size >= 0x100000)
 	mtk_v4l2_debug(plat_dev, 3, "[%d] - va = %p dma = 0x%lx size = 0x%zx", id, mem->va,
 		       (unsigned long)mem->dma_addr, mem->size);
 

@@ -16,6 +16,24 @@
       "message": "I assume we\u0027re ready to land this in factory branch directly, right ?",
       "revId": "979474007da15d9bf6f6f3c77c061ae875dec2e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2a0d02b_b9ee22b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-29T05:05:53Z",
+      "side": 1,
+      "message": "Correct, I also need CR+2 to all of its dependency chain",
+      "parentUuid": "911870e3_a227b377",
+      "revId": "979474007da15d9bf6f6f3c77c061ae875dec2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

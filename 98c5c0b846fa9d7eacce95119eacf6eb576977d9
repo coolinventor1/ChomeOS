@@ -52,6 +52,24 @@
       "parentUuid": "15aeeb91_eccadba2",
       "revId": "98c5c0b846fa9d7eacce95119eacf6eb576977d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb7a053a_5bb5ae01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-04-29T20:50:08Z",
+      "side": 1,
+      "message": "At one point I asked chameleon folks to add a link training test that fails deterministically. No idea if that\u0027s happened.\n\nI can certainly test that DP \"still works\" if that\u0027s sufficient.",
+      "parentUuid": "8f2777d1_6912572d",
+      "revId": "98c5c0b846fa9d7eacce95119eacf6eb576977d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

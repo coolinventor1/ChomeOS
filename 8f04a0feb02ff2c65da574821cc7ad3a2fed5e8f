@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51920279_ad838bcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 275
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-29T15:55:31Z",
+      "side": 1,
+      "message": "Heads-up: We\u0027ll land the camera related driver as CHROMIUM this week.\n\nThe CrOS camera team in Tokyo is mostly on vacation though.",
+      "revId": "8f04a0feb02ff2c65da574821cc7ad3a2fed5e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

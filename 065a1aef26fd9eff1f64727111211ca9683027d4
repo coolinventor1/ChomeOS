@@ -46,6 +46,30 @@
       },
       "revId": "065a1aef26fd9eff1f64727111211ca9683027d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9d45f7_25dd2f41",
+        "filename": "arch/arm64/kvm/arch_timer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-04-29T22:44:02Z",
+      "side": 1,
+      "message": "No I don\u0027t care about physical timer. I missed that this takes the address of the voffset. I thought it was a one time thing to set the offset but that\u0027s wrong.",
+      "parentUuid": "b8a3147d_683f20d6",
+      "range": {
+        "startLine": 750,
+        "startChar": 1,
+        "endLine": 750,
+        "endChar": 63
+      },
+      "revId": "065a1aef26fd9eff1f64727111211ca9683027d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

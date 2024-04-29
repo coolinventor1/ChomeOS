@@ -12,12 +12,12 @@
 	keyboard_controller: keyboard-controller {
 		compatible = "google,cros-ec-keyb";
 		keypad,num-rows = <8>;
-		keypad,num-columns = <13>;
+		keypad,num-columns = <18>;
 		google,needs-ghost-filter;
 
 		linux,keymap = <
-			CROS_STD_TOP_ROW_KEYMAP
-			CROS_STD_MAIN_KEYMAP
+			CROS_STD_TOP_ROW_KEYMAP_V30
+			CROS_STD_MAIN_KEYMAP_V30
 		>;
 	};
 };

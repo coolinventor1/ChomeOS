@@ -53,6 +53,7 @@ static const struct of_device_id of_match_clk_mt8516_aud[] = {
 };
 MODULE_DEVICE_TABLE(of, of_match_clk_mt8516_aud);
 
+<<<<<<< HEAD   (f46afe UPSTREAM: KVM: x86/pmu: Do not mask LVTPC when handling a PM)
 static struct platform_driver clk_mt8516_aud_drv = {
 	.probe = mtk_clk_simple_probe,
 	.remove = mtk_clk_simple_remove,
@@ -62,6 +63,9 @@ static struct platform_driver clk_mt8516_aud_drv = {
 	},
 };
 module_platform_driver(clk_mt8516_aud_drv);
+=======
+	mtk_clk_register_gates(NULL, node, aud_clks, ARRAY_SIZE(aud_clks), clk_data);
+>>>>>>> BRANCH (f2295f Linux 6.1.88)
 
 MODULE_DESCRIPTION("MediaTek MT8516 audiosys clocks driver");
 MODULE_LICENSE("GPL");

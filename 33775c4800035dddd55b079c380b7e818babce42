@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6138e917_e0ad9821",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-04-29T22:47:32Z",
+      "side": 1,
+      "message": "The patch causing the build failure has been reverted in the (unannounced) v6.1.89 release.",
+      "revId": "33775c4800035dddd55b079c380b7e818babce42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

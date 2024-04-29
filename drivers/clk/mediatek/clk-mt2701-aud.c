@@ -130,7 +130,16 @@ static int clk_mt2701_aud_probe(struct platform_device *pdev)
 {
 	int r;
 
+<<<<<<< HEAD   (f46afe UPSTREAM: KVM: x86/pmu: Do not mask LVTPC when handling a PM)
 	r = mtk_clk_simple_probe(pdev);
+=======
+	clk_data = mtk_alloc_clk_data(CLK_AUD_NR);
+
+	mtk_clk_register_gates(&pdev->dev, node, audio_clks,
+			       ARRAY_SIZE(audio_clks), clk_data);
+
+	r = of_clk_add_hw_provider(node, of_clk_hw_onecell_get, clk_data);
+>>>>>>> BRANCH (f2295f Linux 6.1.88)
 	if (r) {
 		dev_err(&pdev->dev,
 			"could not register clock provider: %s: %d\n",

@@ -1645,7 +1645,11 @@ static void gfx_v11_0_setup_rb(struct amdgpu_device *adev)
 			active_rb_bitmap |= (0x3 << (i * rb_bitmap_width_per_sa));
 	}
 
+<<<<<<< HEAD   (f46afe UPSTREAM: KVM: x86/pmu: Do not mask LVTPC when handling a PM)
 	active_rb_bitmap |= global_active_rb_bitmap;
+=======
+	active_rb_bitmap &= global_active_rb_bitmap;
+>>>>>>> BRANCH (f2295f Linux 6.1.88)
 	adev->gfx.config.backend_enable_mask = active_rb_bitmap;
 	adev->gfx.config.num_rbs = hweight32(active_rb_bitmap);
 }

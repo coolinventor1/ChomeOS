@@ -159,6 +159,24 @@
       "parentUuid": "ceb0ddb7_3dcd324b",
       "revId": "e566a175e09448e4771e0d9e6f77d10cb215c4b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4004bfa5_ad5a079f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-04-29T23:44:15Z",
+      "side": 1,
+      "message": "Looks like CL:4297398 and CL:5433718 are the virtio-pvclock driver.\n\nOk, I think I get the general idea. The virtual counter offset is changed so that the guest\u0027s virtual count doesn\u0027t advance over suspend/resume while the sleeptime is injected via the virtio-pvclock driver. This makes the guest\u0027s boottime clock jump while the monotonic clock doesn\u0027t change. CL:5433718 shows that you don\u0027t need any of the clocksource code in the virtio-pvclock driver. Instead all that\u0027s needed is to inject the time in suspend (sleeptime). Is it even necessary to save/restore the virtual offset? Isn\u0027t the counter value effectively saved/restored when the vcpu exits and enters via `timer_save_state()` and `timer_restore_state()`?\n\nIt\u0027s pretty incredible that calling `timekeeping_inject_sleeptime64()` doesn\u0027t cause any problems while guest userspace is running, and guest kernel timekeeping is running. Are you sure that it\u0027s safe to inject sleeptime from a workqueue context like that? That approach looks fragile. What if it takes too long to ping the virtqueue with the sleeptime injection because other irqs are running first? How do alarmtimers work? Are they similarly virtualized so that they actually run when they\u0027re supposed to? Also, the virtio-pvclock driver isn\u0027t upstream so we\u0027re taking on debt until that is upstreamed. Is that going to happen?\n\nWouldn\u0027t a better approach be to implement suspend in the guest? Then the guest kernel would go through the usual system suspend paths and timekeeping would inject sleeptime. I\u0027m mostly concerned that timekeeping code is running in a context that it never expected to run in.",
+      "parentUuid": "e5177f2a_8977f235",
+      "revId": "e566a175e09448e4771e0d9e6f77d10cb215c4b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

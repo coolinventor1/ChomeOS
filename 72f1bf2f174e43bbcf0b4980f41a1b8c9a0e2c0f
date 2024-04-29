@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b0723f_5c0f03a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 138
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-29T15:34:19Z",
+      "side": 1,
+      "message": "UPSTREAM-TASK\u003db:337842793",
+      "revId": "72f1bf2f174e43bbcf0b4980f41a1b8c9a0e2c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcbb96e5_fa7a2c73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 138
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-04-29T15:34:19Z",
+      "side": 1,
+      "message": "I plan to land this in 6.1 as CHROMIUM to meet project FSI... Ting please continue the upstream work when you have cycle.",
+      "revId": "72f1bf2f174e43bbcf0b4980f41a1b8c9a0e2c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

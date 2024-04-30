@@ -150,6 +150,19 @@ static vm_fault_t fb_deferred_io_track_page(struct fb_info *info, unsigned long 
 	struct fb_deferred_io_pageref *pageref;
 	vm_fault_t ret;
 
+<<<<<<< HEAD   (b31829 UPSTREAM: netfilter: flowtable: fix incorrect Kconfig depend)
+=======
+	offset = vmf->pgoff << PAGE_SHIFT;
+
+	/* this is a callback we get when userspace first tries to
+	write to the page. we schedule a workqueue. that workqueue
+	will eventually mkclean the touched pages and execute the
+	deferred framebuffer IO. then if userspace touches a page
+	again, we repeat the same scheme */
+
+	file_update_time(vmf->vma->vm_file);
+
+>>>>>>> BRANCH (d6b90d Linux 5.15.158-rc1)
 	/* protect against the workqueue changing the page list */
 	mutex_lock(&fbdefio->lock);
 

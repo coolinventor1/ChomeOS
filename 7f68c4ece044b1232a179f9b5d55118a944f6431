@@ -34,6 +34,24 @@
       "parentUuid": "4998de86_4cac6450",
       "revId": "7f68c4ece044b1232a179f9b5d55118a944f6431",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df8a2da6_44b3098e",
+        "filename": "include/uapi/linux/virtio_pmem.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1537589
+      },
+      "writtenOn": "2024-04-30T04:35:23Z",
+      "side": 1,
+      "message": "Used 10 for both of them. I think it should be large enough for avoid conflicts for future feature or request type bits, but let me know if I should go larger.",
+      "parentUuid": "b15054c9_1937def6",
+      "revId": "7f68c4ece044b1232a179f9b5d55118a944f6431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "333668bd_b177b590",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1537589
+      },
+      "writtenOn": "2024-04-30T04:35:23Z",
+      "side": 1,
+      "message": "Attached the design doc.",
+      "parentUuid": "2f39fba6_8707edd7",
+      "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f306b0f_a9038f4d",
@@ -283,6 +301,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "814dfde8_38b1a436",
+        "filename": "drivers/nvdimm/pmem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1537589
+      },
+      "writtenOn": "2024-04-30T04:35:23Z",
+      "side": 1,
+      "message": "Sorry if I still misunderstood your comment, but yes, this block should run for virtio-pmem device that has the discard feature. The settings in this block are checked by swapon command to see whether the swap backing device supports discard.\n\nThe `nd_region-\u003ediscard` is set in region_devs.c (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5416875/3/drivers/nvdimm/region_devs.c) before the device is registered.\n\nI took quick a look and my understanding is that: the virtio-pmem driver is going to register the device with the nvdimm bus, and then `pmem_attach_disk` is called when the new virtio-pmem device is attached, so this code should be executed for virtio-pmem devices.",
+      "parentUuid": "a9f47cdd_65063c99",
+      "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b8c784a_c8100e3a",
@@ -332,6 +368,24 @@
       "side": 1,
       "message": "Not all architectures can do unaligned accesses. It probably doesn\u0027t matter for us in practice, but it\u0027s still good to avoid them. Adding padding would also be fine.",
       "parentUuid": "09fe8a0b_7357044b",
+      "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c81f665d_335ca927",
+        "filename": "include/uapi/linux/virtio_pmem.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1537589
+      },
+      "writtenOn": "2024-04-30T04:35:23Z",
+      "side": 1,
+      "message": "Added a unused field for padding.",
+      "parentUuid": "1d335e3b_bae127a1",
       "revId": "998caddbe65f3435cb1b97ea295ce10baeab12fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

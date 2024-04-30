@@ -22,6 +22,30 @@
       },
       "revId": "75de329bfecc475a34a36e429dfd60eda9003498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8097688f_d241f4ef",
+        "filename": "include/uapi/linux/virtio_pmem.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-04-30T14:46:16Z",
+      "side": 1,
+      "message": "This struct needs attribute((packed)), since it\u0027s uapi. The previous version of this CL had it.",
+      "parentUuid": "0d2bfc19_9a610d50",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "75de329bfecc475a34a36e429dfd60eda9003498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

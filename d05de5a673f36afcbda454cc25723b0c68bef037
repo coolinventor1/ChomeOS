@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd3f9997_0cd37eb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-04-30T07:57:30Z",
+      "side": 1,
+      "message": "need optee_OS_mtk?\nneed patches?",
+      "revId": "d05de5a673f36afcbda454cc25723b0c68bef037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24438a92_aaa84397",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-04-30T07:57:30Z",
+      "side": 1,
+      "message": "remove 1.",
+      "revId": "d05de5a673f36afcbda454cc25723b0c68bef037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b1f4d2_c5914b02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-04-30T07:57:30Z",
+      "side": 1,
+      "message": "bug?",
+      "revId": "d05de5a673f36afcbda454cc25723b0c68bef037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

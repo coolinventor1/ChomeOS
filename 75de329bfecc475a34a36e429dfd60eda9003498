@@ -46,6 +46,30 @@
       },
       "revId": "75de329bfecc475a34a36e429dfd60eda9003498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f08face_18ad18d8",
+        "filename": "include/uapi/linux/virtio_pmem.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-04-30T18:26:43Z",
+      "side": 1,
+      "message": "Ah I see. So wouldn\u0027t it make more sense then to leave it attribute((packed)) but add __align(8)?",
+      "parentUuid": "8097688f_d241f4ef",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "75de329bfecc475a34a36e429dfd60eda9003498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

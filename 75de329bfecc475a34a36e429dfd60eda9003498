@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2bfc19_9a610d50",
+        "filename": "include/uapi/linux/virtio_pmem.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-04-30T11:37:45Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary, if the kernel is being compiled for an architecture that cannot do unaligned reads the compiler will generate the appropriate instructions, it will also insert the appropriate padding.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 15
+      },
+      "revId": "75de329bfecc475a34a36e429dfd60eda9003498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

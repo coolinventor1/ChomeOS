@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95af3b22_dfebb3e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-05-02T05:33:52Z",
+      "side": 1,
+      "message": "Would it make sense to get https://lore.kernel.org/all/20230915075611.1619548-1-yung-chuan.liao@linux.intel.com/ as well and change the backports for `sof_sdw.c` to upstream patches? Would it create more dependency?",
+      "revId": "9a9e405a47b26e301f77e574330b28b79c6c037a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

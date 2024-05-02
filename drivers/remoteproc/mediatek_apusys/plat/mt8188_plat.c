@@ -55,7 +55,7 @@ static void mtk_apu_setup_boot(struct mtk_apu *apu)
 		dev_err(dev, "Not support non-secure boot\n");
 }
 
-static void mtk_apu_start_mp(struct mtk_apu *apu)
+static void mt8188_apu_start_mp(struct mtk_apu *apu)
 {
 	struct device *dev = apu->dev;
 
@@ -79,7 +79,7 @@ static int mt8188_rproc_start(struct mtk_apu *apu)
 
 	mtk_apu_setup_boot(apu);
 
-	mtk_apu_start_mp(apu);
+	mt8188_apu_start_mp(apu);
 
 	return 0;
 }
@@ -163,6 +163,8 @@ const struct mtk_apu_platdata mt8188_platdata = {
 		.stop	= mt8188_rproc_stop,
 		.power_on = mt8188_apu_power_on,
 		.power_off = mt8188_apu_power_off,
+		.start_mp = mt8188_apu_start_mp,
+		.stop_mp = mt8188_rproc_stop
 	},
 	.fw_name = "mediatek/mt8188/apusys.img",
 };

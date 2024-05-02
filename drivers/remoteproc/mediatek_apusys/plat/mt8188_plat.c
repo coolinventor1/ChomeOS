@@ -160,9 +160,10 @@ const struct mtk_apu_platdata mt8188_platdata = {
 	},
 	.ops	= {
 		.start	= mt8188_rproc_start,
-		.stop	= mt8188_rproc_stop,
+		.stop_mp = mt8188_rproc_stop,
 		.power_on = mt8188_apu_power_on,
 		.power_off = mt8188_apu_power_off,
+		.start_mp = mtk_apu_start_mp
 	},
 	.fw_name = "mediatek/mt8188/apusys.img",
 };

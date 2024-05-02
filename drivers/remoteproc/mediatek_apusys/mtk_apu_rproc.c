@@ -219,11 +219,11 @@ static int __mtk_apu_run(struct rproc *rproc)
 	return 0;
 
 stop:
-	if (!hw_ops->stop) {
+	if (!hw_ops->stop_mp) {
 		WARN_ON(1);
 		return -EINVAL;
 	}
-	hw_ops->stop(apu);
+	hw_ops->stop_mp(apu);
 
 	return ret;
 }
@@ -280,11 +280,11 @@ static int mtk_apu_stop(struct rproc *rproc)
 	struct mtk_apu *apu = (struct mtk_apu *)rproc->priv;
 	const struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
 
-	if (!hw_ops->stop) {
+	if (!hw_ops->stop_mp) {
 		WARN_ON(1);
 		return -EINVAL;
 	}
-	hw_ops->stop(apu);
+	hw_ops->stop_mp(apu);
 
 	mtk_apu_dram_boot_remove(apu);
 	mtk_apu_config_remove(apu);

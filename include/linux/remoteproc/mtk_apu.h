@@ -16,7 +16,8 @@ struct mtk_apu;
 
 struct mtk_apu_hw_ops {
 	int (*start)(struct mtk_apu *apu);
-	int (*stop)(struct mtk_apu *apu);
+	int (*stop_mp)(struct mtk_apu *apu);
+	void (*start_mp)(struct mtk_apu *apu);
 	int (*mtk_apu_memmap_init)(struct mtk_apu *apu);
 
 	/* power related ops */

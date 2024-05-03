@@ -16,6 +16,24 @@
       "message": "`/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */`\n\nThis header is exported to the user space so it needs `WITH Linux-syscall-note`, otherwise it triggers build failure.",
       "revId": "4d3339d592aa00f8401cf3fbf7af6e3a5f33b87e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7224d78a_1b5ed65f",
+        "filename": "include/uapi/linux/mtkisp_camsys.h",
+        "patchSetId": 136
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-05-03T08:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48eb16fa_d3e703d9",
+      "revId": "4d3339d592aa00f8401cf3fbf7af6e3a5f33b87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

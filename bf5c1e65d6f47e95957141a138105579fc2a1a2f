@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "792c8080_d3aa61bc",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_deepidle.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-05-03T01:47:18Z",
+      "side": 1,
+      "message": "Done.\nYes, if `start()` fails, APU need to be powered down. I\u0027ve move this flow to another CL:5509140.",
+      "parentUuid": "8cdbaaed_724a898c",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 2
+      },
+      "revId": "bf5c1e65d6f47e95957141a138105579fc2a1a2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c025e02b_a6ba8caa",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-02T08:42:06Z",
       "side": 1,
       "message": "Kernel code style requires this be on the same line.\n\n```suggestion\n\t} else {\n```\n\nHowever, I would simply rewrite these as:\n```\nif (!apu-\u003eplatdata-\u003eflags.secure_boot) {\n\tdev_err(dev, \"Not support non-secure boot\\n\");\n\treturn -EINVAL;\n}\n\nreturn mtk_apu_rv_smc_call(...);\n```\n\nThis simplifies the code.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 7
+      },
+      "revId": "bf5c1e65d6f47e95957141a138105579fc2a1a2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88829d1_206b9f3c",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-05-03T01:47:18Z",
+      "side": 1,
+      "message": "Done, I\u0027ve have this changing to CL:5509140.",
+      "parentUuid": "c025e02b_a6ba8caa",
       "range": {
         "startLine": 27,
         "startChar": 0,

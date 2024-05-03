@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be852d0_b1b8eeb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-05-03T11:08:53Z",
+      "side": 1,
+      "message": "That patch that this is trying to fix has not landed to chromeos6.6, yet.",
+      "revId": "a3dd8f09551aff478d60c5409efc6c9a2550ff7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

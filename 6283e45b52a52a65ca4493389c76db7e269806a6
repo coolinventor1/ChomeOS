@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22381e5d_b73d8a68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2024-05-03T22:59:48Z",
+      "side": 1,
+      "message": "Verified with Casa Touch and entire stack of patches on Drallion360, ToT with 4.19 installed. Bug repro before fix, cannot repro after fix, and quirk is present.",
+      "revId": "6283e45b52a52a65ca4493389c76db7e269806a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

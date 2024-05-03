@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48eb16fa_d3e703d9",
+        "filename": "include/uapi/linux/mtkisp_camsys.h",
+        "patchSetId": 136
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-03T06:01:16Z",
+      "side": 1,
+      "message": "`/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */`\n\nThis header is exported to the user space so it needs `WITH Linux-syscall-note`, otherwise it triggers build failure.",
+      "revId": "4d3339d592aa00f8401cf3fbf7af6e3a5f33b87e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

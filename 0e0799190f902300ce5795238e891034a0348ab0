@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc91010_8217533b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 137
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-04T13:29:44Z",
+      "side": 1,
+      "message": "Build failure\n\n```\n  HDRTEST usr/include/linux/mtkisp_camsys.h\n  CC      security/selinux/avc.o\n  CC [M]  drivers/phy/broadcom/phy-bcm-ns2-usbdrd.o\n  CC      arch/arm64/kernel/alternative.o\nIn file included from \u003cbuilt-in\u003e:1:\nIn file included from ./usr/include/linux/mtkisp_camsys.h:11:\nusr/include/linux/videodev2.h:2467:20: error: field has incomplete type\n      \u0027struct timespec\u0027\n 2467 |         struct timespec                 timestamp;\n      |                                         ^\nusr/include/linux/videodev2.h:2467:9: note: forward declaration of\n      \u0027struct timespec\u0027\n 2467 |         struct timespec                 timestamp;\n      |                ^\n1 error generated.\nmake[4]: *** [/mnt/host/source/src/third_party/kernel/v6.1/usr/include/Makefile:91: usr/include/linux/mtkisp_camsys.hdrtest] Error 1\n```",
+      "revId": "0e0799190f902300ce5795238e891034a0348ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

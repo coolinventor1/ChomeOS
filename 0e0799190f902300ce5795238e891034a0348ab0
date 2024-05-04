@@ -16,6 +16,24 @@
       "message": "Build failure\n\n```\n  HDRTEST usr/include/linux/mtkisp_camsys.h\n  CC      security/selinux/avc.o\n  CC [M]  drivers/phy/broadcom/phy-bcm-ns2-usbdrd.o\n  CC      arch/arm64/kernel/alternative.o\nIn file included from \u003cbuilt-in\u003e:1:\nIn file included from ./usr/include/linux/mtkisp_camsys.h:11:\nusr/include/linux/videodev2.h:2467:20: error: field has incomplete type\n      \u0027struct timespec\u0027\n 2467 |         struct timespec                 timestamp;\n      |                                         ^\nusr/include/linux/videodev2.h:2467:9: note: forward declaration of\n      \u0027struct timespec\u0027\n 2467 |         struct timespec                 timestamp;\n      |                ^\n1 error generated.\nmake[4]: *** [/mnt/host/source/src/third_party/kernel/v6.1/usr/include/Makefile:91: usr/include/linux/mtkisp_camsys.hdrtest] Error 1\n```",
       "revId": "0e0799190f902300ce5795238e891034a0348ab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "264e52a8_9b49431d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 137
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-04T14:33:45Z",
+      "side": 1,
+      "message": "Actually there are more...\n\nUse `USE\u003dbuildtest emerge-geralt chromeos-kernel-6_1` to reproduce:\n\n```\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-video.c:305:7: error: \n      use of undeclared identifier \u0027V4L2_PIX_FMT_YUYV10\u0027  CC [M]  drivers/rtc/rtc-stmp3xxx.o\n\n  305 |         case V4L2_PIX_FMT_YUYV10:\n      |              ^\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-video.c:306:7: error: \n      use of undeclared identifier \u0027V4L2_PIX_FMT_YVYU10\u0027\n  CC [M]  drivers/media/rc/gpio-ir-tx.o\n  306 |         case V4L2_PIX_FMT_YVYU10:\n      |              ^\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-video.c:307:7: error: \n      use of undeclared identifier \u0027V4L2_PIX_FMT_UYVY10\u0027\n  307 |         case V4L2_PIX_FMT_UYVY10:\n      |              ^\n      ...\n```\n\n```\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.c:3680:19: error: \n      use of undeclared identifier \u0027V4L2_PIX_FMT_NV12_10\u0027\n 3680 |                         .pixelformat \u003d V4L2_PIX_FMT_NV12_10,\n      |                                        ^\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.c:3687:19: error: \n      use of undeclared identifier \u0027V4L2_PIX_FMT_NV21_10\u0027\n 3687 |                         .pixelformat \u003d V4L2_PIX_FMT_NV21_10,\n      |                                        ^\n/mnt/host/source/src/third_party/kernel/v6.1/drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-raw.c:3708:19: error: \n      use of undeclared identifier \u0027V4L2_PIX_FMT_NV12_12\u0027\n 3708 |                         .pixelformat \u003d V4L2_PIX_FMT_NV12_12,\n      |                                        ^\n```",
+      "parentUuid": "9dc91010_8217533b",
+      "revId": "0e0799190f902300ce5795238e891034a0348ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

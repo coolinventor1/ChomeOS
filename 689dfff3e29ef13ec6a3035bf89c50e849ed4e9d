@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c1786a_ff9c1804",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2024-05-05T21:01:29Z",
+      "side": 1,
+      "message": "Verified with Casa Touch and entire stack of patches on Drallion360, ToT with 5.10 installed. Bug repro before fix, cannot repro after fix, and quirk is present.",
+      "revId": "689dfff3e29ef13ec6a3035bf89c50e849ed4e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

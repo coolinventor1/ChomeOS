@@ -16,6 +16,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8748706799048388737) is being automatically retried for the following reasons:\n- Some child builders are now retryable:amd64-generic-kernel-v6_1-cq, arm64-generic-kernel-v6_1-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "485150ca6ed07e2366aabd55ec38ca9dd519969e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca6b84b_fc393898",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-06T09:41:50Z",
+      "side": 1,
+      "message": "After syncing with MTK today, we\u0027ll revert the thermal driver on 6.1 back to the old CHROMIUM version",
+      "revId": "485150ca6ed07e2366aabd55ec38ca9dd519969e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

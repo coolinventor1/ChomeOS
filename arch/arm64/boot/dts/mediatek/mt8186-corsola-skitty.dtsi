@@ -6,11 +6,6 @@
 /dts-v1/;
 #include "mt8186-corsola-krabby.dtsi"
 
-/ {
-	model = "Google Skitty board";
-	compatible = "google,skitty", "google,corsola", "mediatek,mt8186";
-};
-
 &keyboard_controller {
 	function-row-physmap = <
 		MATRIX_KEY(0x00, 0x02, 0)	/* T1 */
@@ -38,4 +33,8 @@
 		MATRIX_KEY(0x00, 0x04, KEY_VOLUMEUP)
 		CROS_STD_MAIN_KEYMAP
 	>;
+};
+
+&usb_c1 {
+	status = "disabled";
 };

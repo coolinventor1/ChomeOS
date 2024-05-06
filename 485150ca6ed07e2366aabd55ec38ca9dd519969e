@@ -33,6 +33,24 @@
       "message": "After syncing with MTK today, we\u0027ll revert the thermal driver on 6.1 back to the old CHROMIUM version",
       "revId": "485150ca6ed07e2366aabd55ec38ca9dd519969e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b27b34_f5f45df0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2024-05-06T12:57:37Z",
+      "side": 1,
+      "message": "Hello,\nare you seeing any particular issue with the upstream version?\n\nThanks,\nAngelo",
+      "parentUuid": "fca6b84b_fc393898",
+      "revId": "485150ca6ed07e2366aabd55ec38ca9dd519969e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

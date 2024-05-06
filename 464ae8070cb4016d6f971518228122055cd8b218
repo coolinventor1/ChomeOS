@@ -51,6 +51,23 @@
       "parentUuid": "3fde5f57_fbdea3ec",
       "revId": "464ae8070cb4016d6f971518228122055cd8b218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e78f3ba_5d95719a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-05-06T22:19:36Z",
+      "side": 1,
+      "message": "Those CLs, if indeed still needed, should get an associated upstream task.",
+      "revId": "464ae8070cb4016d6f971518228122055cd8b218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

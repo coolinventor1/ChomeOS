@@ -51,6 +51,24 @@
       "parentUuid": "fca6b84b_fc393898",
       "revId": "485150ca6ed07e2366aabd55ec38ca9dd519969e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddd530b0_de635c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-06T14:43:24Z",
+      "side": 1,
+      "message": "Hi!\n\nThis patch itself is totally fine, and it\u0027s not exactly an issue with the upstream version...\n\nAs you may have noticed that Baylibre is working on upstreaming MTK\u0027s thermal driver, but I just learned that we are unlikely to get the code that works for MT8188 in time due to some integration issues (which I don\u0027t know very well about the details - I don\u0027t have direct contact with them), so MTK and I decided to take the legacy downstream solution into our chromeos-6.1 instead for the moment.\n\nOnce Baylibre verifies and sends both LVTS and thermal aggregation drivers (for virtual_temp / soc_max) that work on MT8188, we\u0027ll consider migrating to the upstream version again.\n\nBTW I didn\u0027t know you get notifications for these patches - we don\u0027t have control on that and I hope it\u0027s not too spammy...",
+      "parentUuid": "18b27b34_f5f45df0",
+      "revId": "485150ca6ed07e2366aabd55ec38ca9dd519969e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

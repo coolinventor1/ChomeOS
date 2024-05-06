@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3a8f9a_75825200",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-05-06T20:35:56Z",
+      "side": 1,
+      "message": "Not much reason to retry until \u003chttps://crrev.com/c/5516602\u003e lands I guess.",
+      "revId": "f3c0c1e89a4e48b57d3d966e91c333d250b6b184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

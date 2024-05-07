@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf9c73c0_06d7cf0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-05-07T07:51:56Z",
+      "side": 1,
+      "message": "We usually use \"Reland\" instead of \"Reapply\". This will also make the Tricium bot happier.",
+      "revId": "e7a68f0a7cee1e34006924ec342b4511335f1ad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

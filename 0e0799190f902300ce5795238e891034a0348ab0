@@ -70,6 +70,24 @@
       "parentUuid": "b3550b32_4147961e",
       "revId": "0e0799190f902300ce5795238e891034a0348ab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad3fc2b_47999e46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 137
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-05-07T02:49:57Z",
+      "side": 1,
+      "message": "I have adjusted the order of the patches.\nTo the videodev2 issue, it could be resolved if I add these lines into `mtkisp_camsys.h`:\n`#ifndef __KERNEL__`\n`#include \u003cbits/types/struct_timespec.h\u003e`\n`#endif`\nBut I think this might not be a good solution, because imgsys will encounter the same problem. And there\u0027s no error with videodev2.h itself, so I\u0027m still a bit confused.",
+      "parentUuid": "b1555141_652df63f",
+      "revId": "0e0799190f902300ce5795238e891034a0348ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

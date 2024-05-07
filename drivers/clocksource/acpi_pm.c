@@ -24,6 +24,13 @@
 #include <linux/delay.h>
 #include <asm/io.h>
 
+#define PCH_PWRM_BASE_ADDRESS	0xfe000000
+#define PCH_PWRM_ACPI_TMR_CTL	0x18fc
+#define ACPI_TIM_DIS			(1 << 1)
+#define ACPI_TIM_EN				0
+
+static u32 *pmcbase = NULL;
+
 /*
  * The I/O port the PMTMR resides at.
  * The location is detected during setup_arch(),
@@ -62,12 +69,26 @@ static u64 acpi_pm_read(struct clocksource *cs)
 	return (u64)read_pmtmr();
 }
 
+static void acpi_pm_suspend(struct clocksource *cs)
+{
+	if (pmcbase)
+		*pmcbase = ACPI_TIM_DIS;
+}
+
+static void acpi_pm_resume(struct clocksource *cs)
+{
+	if (pmcbase)
+		*pmcbase = ACPI_TIM_EN;
+}
+
 static struct clocksource clocksource_acpi_pm = {
 	.name		= "acpi_pm",
 	.rating		= 200,
 	.read		= acpi_pm_read,
 	.mask		= (u64)ACPI_PM_MASK,
 	.flags		= CLOCK_SOURCE_IS_CONTINUOUS,
+	.suspend	= acpi_pm_suspend,
+	.resume		= acpi_pm_resume,
 };
 
 
@@ -209,6 +230,8 @@ static int __init init_acpi_pm_clocksource(void)
 		pmtmr_ioport = 0;
 		return -ENODEV;
 	}
+
+	pmcbase = ioremap(PCH_PWRM_BASE_ADDRESS + PCH_PWRM_ACPI_TMR_CTL, 4);
 
 	return clocksource_register_hz(&clocksource_acpi_pm,
 						PMTMR_TICKS_PER_SEC);

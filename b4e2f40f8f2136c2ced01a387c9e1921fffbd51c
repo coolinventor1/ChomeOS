@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "797c7325_4f77dcf7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2024-05-07T08:20:11Z",
+      "side": 1,
+      "message": "very minor nit: a go link would be handy",
+      "revId": "b4e2f40f8f2136c2ced01a387c9e1921fffbd51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e3466f_98640731",
+        "filename": "include/uapi/linux/virtio_pmem.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2024-05-07T08:20:11Z",
+      "side": 1,
+      "message": "could you comment that this is a chromium feature?",
+      "revId": "b4e2f40f8f2136c2ced01a387c9e1921fffbd51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9ee64d6_f597e07a",
+        "filename": "include/uapi/linux/virtio_pmem.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2024-05-07T08:20:11Z",
+      "side": 1,
+      "message": "nit: I guess a max number like 31 would be less likely to conflict, though I don\u0027t think it matters",
+      "revId": "b4e2f40f8f2136c2ced01a387c9e1921fffbd51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4007c61_32ca0068",
+        "filename": "include/uapi/linux/virtio_pmem.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2024-05-07T08:20:11Z",
+      "side": 1,
+      "message": "could you comment that this is a chromium feature?",
+      "revId": "b4e2f40f8f2136c2ced01a387c9e1921fffbd51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

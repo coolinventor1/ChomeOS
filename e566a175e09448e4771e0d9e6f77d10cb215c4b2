@@ -177,6 +177,24 @@
       "parentUuid": "e5177f2a_8977f235",
       "revId": "e566a175e09448e4771e0d9e6f77d10cb215c4b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d69cae4_f2133e94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-05-07T09:47:00Z",
+      "side": 1,
+      "message": "Sorry for the late reply, I was OoO.\n\nYou need to set a new guest virtual offset on resume, to make sure time doesn\u0027t advance in the guest until the time injection has been done.\n\nAs far as I\u0027m aware, the only negative of a late timekeeping_inject_sleeptime64() is that time will not have advanced for the whole duration of the suspension until the inject is done, which doesn\u0027t seem like a problem to me.\n\nAs of today, we don\u0027t have a way to do suspend in the guest. Maybe in the future that would be the way to go, but we\u0027re not there yet.",
+      "parentUuid": "4004bfa5_ad5a079f",
+      "revId": "e566a175e09448e4771e0d9e6f77d10cb215c4b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

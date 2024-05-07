@@ -69,6 +69,24 @@
       "parentUuid": "18b27b34_f5f45df0",
       "revId": "485150ca6ed07e2366aabd55ec38ca9dd519969e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b498d0e_2bebb128",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1608941
+      },
+      "writtenOn": "2024-05-07T13:21:23Z",
+      "side": 1,
+      "message": "Don\u0027t worry about that getting too spammy - it\u0027s helpful, as I can keep an eye on what\u0027s happening on this side as well with a relatively low effort.\n\nThanks for clarifying that, I wanted to make sure that nothing went wrong with the upstream driver (and/or eventually provide a solution in that case).",
+      "parentUuid": "ddd530b0_de635c00",
+      "revId": "485150ca6ed07e2366aabd55ec38ca9dd519969e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

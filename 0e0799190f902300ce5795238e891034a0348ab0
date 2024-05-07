@@ -88,6 +88,24 @@
       "parentUuid": "b1555141_652df63f",
       "revId": "0e0799190f902300ce5795238e891034a0348ab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb5243ed_d1155971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 137
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-07T07:05:03Z",
+      "side": 1,
+      "message": "I agree it\u0027s not a good solution, but IMO we can take it for now unless Camera team have better way to resolve it.\n\nFor now I think landing the code to 6.1 is the top priority.",
+      "parentUuid": "0ad3fc2b_47999e46",
+      "revId": "0e0799190f902300ce5795238e891034a0348ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

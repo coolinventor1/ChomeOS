@@ -16,6 +16,24 @@
       "message": "Is this still needed?",
       "revId": "9d04ce14431bb1d4cda0df5259269c20798e2e83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c51e15e9_cf1be90d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 158
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-07T03:43:43Z",
+      "side": 1,
+      "message": "Currently yes, but I don\u0027t want to merge this. We are trying to land a libcamera series this week (running CTS right now). After that, this patch will not be needed.",
+      "parentUuid": "0d869a17_b66ac2d4",
+      "revId": "9d04ce14431bb1d4cda0df5259269c20798e2e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

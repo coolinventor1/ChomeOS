@@ -3,7 +3,7 @@ VERSION = 5
 PATCHLEVEL = 10
 SUBLEVEL = 199
 EXTRAVERSION =
-NAME = Dare mighty things
+NAME = Dare mighty things (lts)
 
 # *DOCUMENTATION*
 # To see a list of typical targets execute "make help"

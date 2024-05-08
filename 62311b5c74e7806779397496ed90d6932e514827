@@ -34,6 +34,24 @@
       "parentUuid": "cc30919b_68535483",
       "revId": "62311b5c74e7806779397496ed90d6932e514827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a94a352_df39d3c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 282
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-08T07:59:49Z",
+      "side": 1,
+      "message": "We need to pass the CQ buildtest to land the code.\nI think the CQ buildtest is complaining about 32bit system. You need:\nUSE\u003dbuildtest emerge-arm-generic chromeos-kernel-6_1",
+      "parentUuid": "2394e509_a939c4c2",
+      "revId": "62311b5c74e7806779397496ed90d6932e514827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -86,6 +86,23 @@
       "parentUuid": "c451f2ac_05255f13",
       "revId": "464ae8070cb4016d6f971518228122055cd8b218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77735e31_be6f6129",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2024-05-08T02:53:59Z",
+      "side": 1,
+      "message": "Hi Norman, could you help to check with AMD to see whether we still need this change? Thanks.",
+      "revId": "464ae8070cb4016d6f971518228122055cd8b218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

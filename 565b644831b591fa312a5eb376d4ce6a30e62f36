@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ecfd043_456d2bff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 144
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-08T17:17:36Z",
+      "side": 1,
+      "message": "Note that imgsys needs to apply the similar changes.\n\nAnd fact, there are still more after fixing these...\n```\nERROR: modpost: \"mtk_hcp_allocate_working_buffer\" [drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys_util.ko] undefined!\nERROR: modpost: \"mtk_hcp_get_init_info\" [drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys_util.ko] undefined!\nERROR: modpost: \"mtk_hcp_send\" [drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys_util.ko] undefined!\nERROR: modpost: \"mtk_hcp_register\" [drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys_util.ko] undefined!\nERROR: modpost: \"mtk_hcp_unregister\" [drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys_util.ko] undefined!\nERROR: modpost: \"mtk_hcp_release_working_buffer\" [drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys_util.ko] undefined!\nERROR: modpost: \"mtk_hcp_send_async\" [drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys_util.ko] undefined!\nERROR: modpost: \"mtk_hcp_get_gce_mem_virt\" [drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys_util.ko] undefined!\nERROR: modpost: \"mtk_hcp_get_gce_mem_size\" [drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys_util.ko] undefined!\nERROR: modpost: \"mtk_hcp_get_plat_device\" [drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys_util.ko] undefined!\n```\n\nI\u0027ll leave this to MTK to check. Need to call it a day.",
+      "parentUuid": "3accae9a_f898de7e",
+      "revId": "565b644831b591fa312a5eb376d4ce6a30e62f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4ca6776_1d61250d",
         "filename": "drivers/media/platform/mediatek/isp/Kconfig",
         "patchSetId": 144

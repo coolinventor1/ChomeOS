@@ -70,6 +70,24 @@
       "parentUuid": "5a94a352_df39d3c5",
       "revId": "62311b5c74e7806779397496ed90d6932e514827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b8a6b5f_514d0129",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 282
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3337634
+      },
+      "writtenOn": "2024-05-08T09:32:37Z",
+      "side": 1,
+      "message": "I think it can be like this \"dev_dbg(\"...0x%lx\", ..., (unsigned long)current_pa);\" ?\nI think unsigned long is generally compatible with 32 and 64bit system?",
+      "parentUuid": "21383350_4dfbf516",
+      "revId": "62311b5c74e7806779397496ed90d6932e514827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

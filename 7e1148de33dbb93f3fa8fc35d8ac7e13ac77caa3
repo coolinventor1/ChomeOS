@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a22cca_fe6f741a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002736
+      },
+      "writtenOn": "2024-05-08T04:48:21Z",
+      "side": 1,
+      "message": "Confirmed that RT issue isn\u0027t reproducible on my side with this fix. Thanks!",
+      "revId": "7e1148de33dbb93f3fa8fc35d8ac7e13ac77caa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

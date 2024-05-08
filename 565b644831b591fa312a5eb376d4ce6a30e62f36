@@ -16,6 +16,110 @@
       "message": "Hmm, there are still some CQ failures.\n\n```\nld.lld: error: undefined symbol: media_pad_remote_pad_first\n\u003e\u003e\u003e referenced by mtk_cam-feature.c\n\u003e\u003e\u003e               drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-feature.o:(mtk_cam_is_pure_m2m) in archive vmlinux.a\n\u003e\u003e\u003e referenced by mtk_cam-feature.c\n\u003e\u003e\u003e               drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-feature.o:(mtk_cam_is_m2m) in archive vmlinux.a\n\u003e\u003e\u003e referenced by mtk_cam-seninf-route.c\n\u003e\u003e\u003e               drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-seninf-route.o:(mtk_cam_seninf_is_di_enabled) in archive vmlinux.a\n...\n```\n\nShun-Yi, can you prioritize this?",
       "revId": "565b644831b591fa312a5eb376d4ce6a30e62f36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3accae9a_f898de7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 144
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-08T17:15:16Z",
+      "side": 1,
+      "message": "`USE\u003dbuildtest` use `allmodconfig` so those used symbols are in the modules (look at the associated `.o` files in the build log - they are linked as `LD [M]`)\n\nwhile the makefiles in imgsys and camsys force building the code into built-in objects (`obj-y`).\n\n\nLet me reply inline...",
+      "parentUuid": "10c48205_1b328fc7",
+      "revId": "565b644831b591fa312a5eb376d4ce6a30e62f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ca6776_1d61250d",
+        "filename": "drivers/media/platform/mediatek/isp/Kconfig",
+        "patchSetId": 144
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-08T17:15:16Z",
+      "side": 1,
+      "message": "tristate",
+      "range": {
+        "startLine": 4,
+        "startChar": 1,
+        "endLine": 4,
+        "endChar": 5
+      },
+      "revId": "565b644831b591fa312a5eb376d4ce6a30e62f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a734f8_6a1711c8",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/Makefile",
+        "patchSetId": 144
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-08T17:15:16Z",
+      "side": 1,
+      "message": "$(CONFIG_VIDEO_MTK_ISP_71_CAMSYS)",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 5
+      },
+      "revId": "565b644831b591fa312a5eb376d4ce6a30e62f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "732fdd87_819fbfd7",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/Makefile",
+        "patchSetId": 144
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-08T17:15:16Z",
+      "side": 1,
+      "message": "$(CONFIG_VIDEO_MTK_ISP_71_CAMSYS)",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 5
+      },
+      "revId": "565b644831b591fa312a5eb376d4ce6a30e62f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289f4bb8_27aacca0",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-plat-util.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-08T17:15:16Z",
+      "side": 1,
+      "message": "missing `MODULE_LICENSE(\"GPL\");`",
+      "revId": "565b644831b591fa312a5eb376d4ce6a30e62f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

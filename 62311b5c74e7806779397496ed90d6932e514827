@@ -52,6 +52,24 @@
       "parentUuid": "2394e509_a939c4c2",
       "revId": "62311b5c74e7806779397496ed90d6932e514827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21383350_4dfbf516",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 282
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-08T08:23:45Z",
+      "side": 1,
+      "message": "The fix seems straight forward to me so I just uploaded a new version (see 283..284).\nLet\u0027s try CQ dryrun agian.",
+      "parentUuid": "5a94a352_df39d3c5",
+      "revId": "62311b5c74e7806779397496ed90d6932e514827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

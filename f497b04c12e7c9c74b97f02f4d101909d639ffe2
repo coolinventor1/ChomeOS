@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe396e4_3e145d16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-05-08T22:26:16Z",
+      "side": 1,
+      "message": "This is a straight cherry-pick from v5.10, so we have the same history in v6.6 as to why this change was made.\n\nCan you point out the differences (I\u0027m not seeing anything added/missing)?\n\nNote that the CONFIG values are already different between the kernel revisions, so some of them already match what\u0027s in the original patch. This is just making the remaining changes to match it entirely.",
+      "parentUuid": "a55c5d20_e38dd8d8",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "f497b04c12e7c9c74b97f02f4d101909d639ffe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3b5e0071_e29243d1",

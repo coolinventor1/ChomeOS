@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "666fe302_89ead026",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-05-08T00:15:16Z",
+      "side": 1,
+      "message": "Yes, I noticed. Sorry for that. This is from the patch in the upstream kernel. We don\u0027t normally change commit messages from upstream patches, so I didn\u0027t fix it. Anyway, no, I don\u0027t see any evidence that we use qxl. I thought maybe you use it; in that case it might have made sense to apply the patches. Never mind though, I\u0027ll drop them. Thanks!",
+      "parentUuid": "ddd91c84_8fd81113",
+      "revId": "1c0da0ab6f54cd089f4470da0a4c375d1094163f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c1e26bb0_73dac91c",

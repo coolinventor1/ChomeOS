@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcde62e4_1650554c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-05-08T22:48:30Z",
+      "side": 1,
+      "message": "I\u0027ve updated the commit message to contain the following:\n\n```\nNOTE: This is a cherry-pick from kernel v5.10 and some of the\nCONFIG values already match the original v5.10 patch. The only\nremaining change is to disable CONFIG_AMD_IOMMU_V2 so the entire\nchange is pulled into v6.6. The original commit message is kept\nfor posterity.\n```\n\nLet me know what you think.",
+      "parentUuid": "69c2c67a_016ee5e5",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "f497b04c12e7c9c74b97f02f4d101909d639ffe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3b5e0071_e29243d1",

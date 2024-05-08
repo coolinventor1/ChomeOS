@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c2c67a_016ee5e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2024-05-08T22:33:32Z",
+      "side": 1,
+      "message": "Oh, I see what I was missing.  The original cherry pick added CONFIG_HSA_AMD which is already enabled in 6.6, so that addition doesn\u0027t show up in the diff.  Of the 2 deletions and 1 addition, only 1 deletion was actually necessary to pick over.\n\nIn a case like this is the right thing to do to update the comment so it matches what the patch actually does, or leave the comment intact since it\u0027s a clean pick with no conflicts?",
+      "parentUuid": "cbe396e4_3e145d16",
+      "range": {
+        "startLine": 10,
+        "startChar": 7,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "f497b04c12e7c9c74b97f02f4d101909d639ffe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3b5e0071_e29243d1",

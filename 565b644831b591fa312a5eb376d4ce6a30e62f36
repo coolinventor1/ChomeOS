@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c48205_1b328fc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 144
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-08T11:39:32Z",
+      "side": 1,
+      "message": "Hmm, there are still some CQ failures.\n\n```\nld.lld: error: undefined symbol: media_pad_remote_pad_first\n\u003e\u003e\u003e referenced by mtk_cam-feature.c\n\u003e\u003e\u003e               drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-feature.o:(mtk_cam_is_pure_m2m) in archive vmlinux.a\n\u003e\u003e\u003e referenced by mtk_cam-feature.c\n\u003e\u003e\u003e               drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-feature.o:(mtk_cam_is_m2m) in archive vmlinux.a\n\u003e\u003e\u003e referenced by mtk_cam-seninf-route.c\n\u003e\u003e\u003e               drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-seninf-route.o:(mtk_cam_seninf_is_di_enabled) in archive vmlinux.a\n...\n```\n\nShun-Yi, can you prioritize this?",
+      "revId": "565b644831b591fa312a5eb376d4ce6a30e62f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

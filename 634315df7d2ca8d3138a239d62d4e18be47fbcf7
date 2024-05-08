@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8ab03a_f0a34f5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-05-08T09:22:30Z",
+      "side": 1,
+      "message": "cherry-pick thermal change to geralt factory branch",
+      "revId": "634315df7d2ca8d3138a239d62d4e18be47fbcf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

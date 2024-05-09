@@ -16,6 +16,24 @@
       "message": "You are going to need to get release manager approval if you want to merge these changes into M125. go/cros-release-branch-merge-guidelines",
       "revId": "12ba21d9bf15a1b041823a1587ebe676d64b5b19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "987af1f3_8971dc38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-05-09T18:46:38Z",
+      "side": 1,
+      "message": "Yeah true. The fix for b/335766876 needs this CL as well. And b/335766876 is kind of a blocker I guess(from the bug). Will need to start a discussion with the release manager",
+      "parentUuid": "116d0010_b9c228d4",
+      "revId": "12ba21d9bf15a1b041823a1587ebe676d64b5b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

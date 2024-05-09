@@ -52,6 +52,24 @@
       "parentUuid": "6e5cffb2_1c685ae4",
       "revId": "1f4c270f5848f665bb9166c0edb1cad4d552ac28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a05fe648_0af1f0c8",
+        "filename": "kernel/sched/deadline.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-05-09T18:53:22Z",
+      "side": 1,
+      "message": "Ahh ok, I thought so. Even with inline in there, compiler would ignore if it feels so. This file has the precedence of using `inline` for simple functions like this and I would like to keep it if its okay with you.",
+      "parentUuid": "25c3d037_4a8769d8",
+      "revId": "1f4c270f5848f665bb9166c0edb1cad4d552ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

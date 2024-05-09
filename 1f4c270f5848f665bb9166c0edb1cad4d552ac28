@@ -70,6 +70,24 @@
       "parentUuid": "25c3d037_4a8769d8",
       "revId": "1f4c270f5848f665bb9166c0edb1cad4d552ac28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c679c19_71dcec70",
+        "filename": "kernel/sched/deadline.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-05-09T18:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a05fe648_0af1f0c8",
+      "revId": "1f4c270f5848f665bb9166c0edb1cad4d552ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

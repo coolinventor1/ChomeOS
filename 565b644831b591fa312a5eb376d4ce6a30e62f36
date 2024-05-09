@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6615d419_8dc16dda",
+        "filename": "drivers/media/platform/mediatek/isp/Kconfig",
+        "patchSetId": 144
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-05-09T04:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4ca6776_1d61250d",
+      "range": {
+        "startLine": 4,
+        "startChar": 1,
+        "endLine": 4,
+        "endChar": 5
+      },
+      "revId": "565b644831b591fa312a5eb376d4ce6a30e62f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0a734f8_6a1711c8",
@@ -126,6 +150,30 @@
       "writtenOn": "2024-05-08T17:15:16Z",
       "side": 1,
       "message": "$(CONFIG_VIDEO_MTK_ISP_71_CAMSYS)",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 5
+      },
+      "revId": "565b644831b591fa312a5eb376d4ce6a30e62f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab0491ba_fa5163c2",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/Makefile",
+        "patchSetId": 144
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-05-09T04:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0a734f8_6a1711c8",
       "range": {
         "startLine": 15,
         "startChar": 4,
@@ -172,6 +220,24 @@
       "writtenOn": "2024-05-08T17:15:16Z",
       "side": 1,
       "message": "missing `MODULE_LICENSE(\"GPL\");`",
+      "revId": "565b644831b591fa312a5eb376d4ce6a30e62f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b680f32_56e1dd4b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-plat-util.c",
+        "patchSetId": 144
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-05-09T04:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "289f4bb8_27aacca0",
       "revId": "565b644831b591fa312a5eb376d4ce6a30e62f36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

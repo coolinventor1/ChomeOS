@@ -22,6 +22,30 @@
       },
       "revId": "ba7101f72dd4f7ecfae7894a8aba538755b2b1d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461a0aea_ad4411ac",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-05-09T23:30:10Z",
+      "side": 0,
+      "message": "That\u0027s a good question which I don\u0027t know the answer to.\n\nFrom the description:\n\n\u003e This option enables support for the AMD IOMMUv2 features of the IOMMU hardware. Select this option if you want to use devices that support the PCI PRI and PASID interface.\n\nWith some more googling:\n\n\u003e PRI is the PCI Page Request Interface. It allows PCI devices that are\nbehind an IOMMU to recover from page faults.\n\n\u003e PASID is an optional feature that enables sharing of a single Endpoint device across multiple processes while providing each process a complete 64-bit virtual address space. In practice, this feature adds support for a TLP prefix that contains a 20-bit address space that can be added to memory transaction TLPs.\n\nLooking through the kernels, we have:\n\n```\nv4.19/chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config\n8:CONFIG_AMD_IOMMU_V2\u003dy\n\nv5.4/chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config\n8:CONFIG_AMD_IOMMU_V2\u003dy\n\nv6.6/chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config\n7:CONFIG_AMD_IOMMU_V2\u003dy\n```\n\nSo, it was enabled for a bit, then disabled in kernels v5.10 (guybrush) and v5.15 (skyrim). Disabling it in kernel v6.6 would keep things as-is for those boards, but would be a change for zork (which is uprev\u0027ing to v6.6 also). \n\nAs a related aside, grunt is uprev\u0027ing to kernel v5.15, so it will also have the feature disabled as part of that uprev (at least until guybrush moves to kernel v6.6 and it can be re-enabled).\n\nAll that being said, let\u0027s hold off on this one a bit longer. I\u0027ve rebased the other CLs that were in the relation chain, so they can land without being blocked by this one.",
+      "parentUuid": "351ac292_774814d9",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "ba7101f72dd4f7ecfae7894a8aba538755b2b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

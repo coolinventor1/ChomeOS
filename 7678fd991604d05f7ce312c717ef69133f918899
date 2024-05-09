@@ -16,6 +16,24 @@
       "message": "Ah... this needs to be splitted into 3 patches. DT / dt-binding / driver",
       "revId": "7678fd991604d05f7ce312c717ef69133f918899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70db61b_6720cdde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 141
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-09T02:52:12Z",
+      "side": 1,
+      "message": "This is done in series of CL:5524616. This patch will be abandoned by EOW",
+      "parentUuid": "ba0b4415_67aea33c",
+      "revId": "7678fd991604d05f7ce312c717ef69133f918899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

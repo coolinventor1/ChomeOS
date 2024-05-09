@@ -88,6 +88,24 @@
       "parentUuid": "21383350_4dfbf516",
       "revId": "62311b5c74e7806779397496ed90d6932e514827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d27741d_0637dfb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 282
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-09T03:55:11Z",
+      "side": 1,
+      "message": "We should use \"%pad\" for dma_addr_t, see https://www.kernel.org/doc/Documentation/printk-formats.txt.\n\nI already fixed it in the latest version.",
+      "parentUuid": "0b8a6b5f_514d0129",
+      "revId": "62311b5c74e7806779397496ed90d6932e514827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

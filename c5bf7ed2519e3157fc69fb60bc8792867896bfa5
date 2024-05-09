@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a2f8573_52eb4599",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 146
+      },
+      "lineNbr": 3732,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-09T03:49:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we get rid of this?",
+      "range": {
+        "startLine": 3722,
+        "startChar": 0,
+        "endLine": 3732,
+        "endChar": 2
+      },
+      "revId": "c5bf7ed2519e3157fc69fb60bc8792867896bfa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

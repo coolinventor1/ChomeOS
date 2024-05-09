@@ -556,7 +556,7 @@
 				};
 			};
 		};
-		gpu1 {
+		gpu-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvts 11>;
@@ -568,7 +568,7 @@
 				};
 			};
 		};
-		gpu2 {
+		gpu1-thermal {
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvts 12>;
@@ -1023,7 +1023,7 @@
 			status = "disabled";
 		};
 
-		lvts: lvts@1100b000 {
+		lvts: thermal-sensor@1100b000 {
 			compatible = "mediatek,mt6873-lvts";
 			#thermal-sensor-cells = <1>;
 			reg = <0 0x1100b000 0 0x1000>, <0 0x11278000 0 0x1000>;
@@ -1035,6 +1035,18 @@
 				 <&infracfg MT8192_INFRA_RST4_THERM_CTRL_MCU_SWRST>;
 			nvmem-cells = <&lvts_e_data1>;
 			nvmem-cell-names = "e_data1";
+		};
+
+		svs: svs@1100bc00 {
+			compatible = "mediatek,mt8192-svs";
+			reg = <0 0x1100bc00 0 0x400>;
+			interrupts = <GIC_SPI 167 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&infracfg CLK_INFRA_THERM>;
+			clock-names = "main";
+			nvmem-cells = <&svs_calibration>, <&lvts_e_data1>;
+			nvmem-cell-names = "svs-calibration-data", "t-calibration-data";
+			resets = <&infracfg MT8192_INFRA_RST3_THERM_CTRL_PTP_SWRST>;
+			reset-names = "svs_rst";
 		};
 
 		pwm0: pwm@1100e000 {

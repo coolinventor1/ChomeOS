@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc8d302_c7e99d51",
+        "filename": "drivers/gpu/drm/panel/panel-starry-er88577.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-05-10T11:39:01Z",
+      "side": 1,
+      "message": "nit: In the future send upsteam,remove include of linux/of_device.h since you don\u0027t use any of the functions declared there.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "d3d1d2637f47a847f871576051cd55d85072fbaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe895d9_7e70a74f",
+        "filename": "drivers/gpu/drm/panel/panel-starry-er88577.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-05-10T11:39:01Z",
+      "side": 1,
+      "message": "In the future send upsteam, you don\u0027t need the above line. When you got the GPIO you already set \"GPIOD_OUT_LOW\".",
+      "range": {
+        "startLine": 337,
+        "startChar": 1,
+        "endLine": 337,
+        "endChar": 41
+      },
+      "revId": "d3d1d2637f47a847f871576051cd55d85072fbaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a30be0d_a9adb656",
+        "filename": "drivers/gpu/drm/panel/panel-starry-er88577.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-05-10T11:39:01Z",
+      "side": 1,
+      "message": "In the future send upsteam, please remove the \"shutdown()\" function. The above two calls to drm_panel_disable() and drm_panel_unprepare() require that the panel\ndriver is tracking the \"prepared\" / \"enabled\" state and will trigger\nwarnings if you try shutting down while the panel was off.",
+      "range": {
+        "startLine": 426,
+        "startChar": 2,
+        "endLine": 426,
+        "endChar": 10
+      },
+      "revId": "d3d1d2637f47a847f871576051cd55d85072fbaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "Reminder: please submit to 6.6 too",
       "revId": "273907d89b0b1bf2b8b45abc413b33e21670a923",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "003cdfb1_b55266e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-05-10T09:20:54Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8748348111475166657) is being automatically retried for the following reasons:\n- Some tests are now retryable:betty-arc-r-cq.hw.bvt-tast-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "273907d89b0b1bf2b8b45abc413b33e21670a923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

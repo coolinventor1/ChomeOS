@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc27377_6ac7c0e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2024-05-10T16:18:52Z",
+      "side": 1,
+      "message": "Hi Baochen,\n\nCould you please add add the `singed-off-by` in the commit message:\n\nSigned-off-by: Baochen Qiang \u003cbqiang@qti-qualcomm.corp-partner.google.com\u003e\n\nThanks!",
+      "revId": "e67bfa667815c48628889bec1b020b83e53cd12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

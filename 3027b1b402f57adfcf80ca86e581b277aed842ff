@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b577d6e_6f645038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-05-10T07:44:20Z",
+      "side": 1,
+      "message": "This patch LGTM, but some notes about the thermal configuration:\n- The mtk-lvts-thermal driver on upstream and `chromeos-6.6` does not support soc_max virtual sensor. You need to either wait until the multi-sensor thermal zone support is ready or fall back to the downstream approach. The latter is what we did on `chromeos-6.1` for geralt and asurada.\n- The thermal core on chromeos-6.1 refuse to register thermal zones without trip points, and we fix that by adding a `critical` trip in the DT nodes (see CL:5480349).",
+      "revId": "3027b1b402f57adfcf80ca86e581b277aed842ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

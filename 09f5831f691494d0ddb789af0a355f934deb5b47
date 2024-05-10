@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d38db35_f432f7bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-05-10T08:01:27Z",
+      "side": 1,
+      "message": "This patch could use the `FIXUP` tag to avoid the burden of CHROMIUM patches. For example fixup for `UPSTREAM: ASoC: Intel: Add rpl_max98373_8825 driver`. \n\nI think I reordered it in a wrong way in one of my reverts.",
+      "revId": "09f5831f691494d0ddb789af0a355f934deb5b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62f6d6cb_a024303b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-05-10T18:44:10Z",
+      "side": 1,
+      "message": "Why does Chrome compiler not like min ? Is it missing some includes?",
+      "revId": "177f3dca2bf4a24efce9b0d5c4037c1d4b83448f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

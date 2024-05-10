@@ -16,6 +16,24 @@
       "message": "Why does Chrome compiler not like min ? Is it missing some includes?",
       "revId": "177f3dca2bf4a24efce9b0d5c4037c1d4b83448f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd92ac75_321735a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453052
+      },
+      "writtenOn": "2024-05-10T21:16:33Z",
+      "side": 1,
+      "message": "Chrome compiler did not allow min() to compare signed and unsigned types. It threw the following error:\n/mnt/host/source/src/third_party/private/kernel-bleeding-edge/mtl/drivers/gpu/drm/i915/display/intel_dp.c:1752:29: error: static assertion failed due to requirement \u0027__builtin_choose_expr((sizeof(int) \u003d\u003d sizeof (*(8 ? ((void *)((long)((((int)(-1)) \u003c (int)1)) * 0L)) : (int *)8))), (((int)(-1)) \u003c (int)1), 0) \u003d\u003d __builtin_choose_expr((sizeof(int) \u003d\u003d sizeof (*(8 ? ((void *)((long)((((unsigned char)(-1)) \u003c (unsigned char)1)) * 0L)) : (int *)8))), (((unsigned char)(-1)) \u003c (unsigned char)1), 0)\u0027: min(13, drm_dp_dsc_sink_line_buf_depth(connector-\u003edp.dsc_dpcd)) signedness error, fix types or consider umin() before min_t()\n        vdsc_cfg-\u003eline_buf_depth \u003d min(INTEL_DP_DSC_MAX_LINE_BUF_DEPTH,\n\nNote:\nINTEL_DP_DSC_MAX_LINE_BUF_DEPTH was #define as \"13\" and compiler is treating that as signed.\ndrm_dp_dsc_sink_line_buf_depth() returns u8.\n\nmin() compiles fine in other parts of the code where arguments are the same signedness.",
+      "parentUuid": "62f6d6cb_a024303b",
+      "revId": "177f3dca2bf4a24efce9b0d5c4037c1d4b83448f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

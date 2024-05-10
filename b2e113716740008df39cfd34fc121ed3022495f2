@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5aab0a_515e71b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1160139
+      },
+      "writtenOn": "2024-05-10T23:15:32Z",
+      "side": 1,
+      "message": "Fast forward the 6.6 kernel to be in sync with ToT.",
+      "revId": "b2e113716740008df39cfd34fc121ed3022495f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

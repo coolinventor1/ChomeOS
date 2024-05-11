@@ -46,6 +46,30 @@
       },
       "revId": "a4f1274e1378f3e8a547dbc0d7fdcf661181ed9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83dc826f_95eefa47",
+        "filename": "drivers/dma-buf/heaps/restricted_heap.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3245515
+      },
+      "writtenOn": "2024-05-11T10:35:46Z",
+      "side": 1,
+      "message": "the function is not small(not a inline function).. may be we should put it in lib/scatterlist.c.\n\nTo keep the function name consistent with the functions in that file, may be need rename to sg_dup_table instead of dup_sg_table.",
+      "parentUuid": "6e9a6a7e_e1f2cdd2",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "a4f1274e1378f3e8a547dbc0d7fdcf661181ed9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

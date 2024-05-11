@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b51b23_2ed8282c",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 3245515
+      },
+      "writtenOn": "2024-05-11T10:35:46Z",
+      "side": 1,
+      "message": "sg_dma_address ...",
+      "revId": "af51b7ddd1eee563f2a8b237f238e2a03abd7068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

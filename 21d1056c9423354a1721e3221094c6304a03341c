@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22006402_be620199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541912
+      },
+      "writtenOn": "2024-05-13T15:22:29Z",
+      "side": 1,
+      "message": "To be on the same page: These are the ioctl commands to be implemented:\n\n```\n// Fill the buffer with 0;s\n#define DUMMY_CHAR_ERASE _IO(\u0027d\u0027, 1)\n\n// Get the size of the buffer\n// arg - one pointer to size_t var\n#define DUMMY_CHAR_SIZE _IOR(\u0027d\u0027, 2, size_t)\n```\n\n\nExample calls:\n```\nint rc;\nsize_t dummy_size;\nrc \u003d ioctl(dummy_fd,DUMMY_CHAR_SIZE,\u0026dummy_size);\nif (rc \u003c 0) {\nperror(\"ioctl\");\nexit(EXIT_FAILURE);\n}\n\nint rc;\nrc \u003d ioctl(dummy_fd,DUMMY_CHAR_ERASE);\nif (rc \u003c 0) {\nperror(\"ioctl\");\nexit(EXIT_FAILURE);\n}\n\n```",
+      "parentUuid": "ef666d45_12b65e7d",
+      "revId": "21d1056c9423354a1721e3221094c6304a03341c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90d1f92e_a855a0db",

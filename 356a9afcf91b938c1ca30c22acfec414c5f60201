@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79cd501f_4af8bdb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413497
+      },
+      "writtenOn": "2024-05-13T13:20:35Z",
+      "side": 1,
+      "message": "Please split the patch to several relevant commits, and resubmit as a CL chain instead of a single squashed patch.",
+      "revId": "356a9afcf91b938c1ca30c22acfec414c5f60201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef666d45_12b65e7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541912
+      },
+      "writtenOn": "2024-05-13T14:27:47Z",
+      "side": 1,
+      "message": "The code has few bugs and one more issue: it has different functionality than requested. I would be great if (apart from fixing bugs) the requested IOCTL calls were implemented and the spurious one removed.",
+      "revId": "21d1056c9423354a1721e3221094c6304a03341c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90d1f92e_a855a0db",
+        "filename": "drivers/misc/hello_world.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1541912
+      },
+      "writtenOn": "2024-05-13T14:27:47Z",
+      "side": 1,
+      "message": "bytes_store may have incorrect value of MAX_KERNEL_BUFFER_SIZE+1",
+      "revId": "21d1056c9423354a1721e3221094c6304a03341c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64bee2d4_5bae3d10",
+        "filename": "drivers/misc/hello_world.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1541912
+      },
+      "writtenOn": "2024-05-13T14:27:47Z",
+      "side": 1,
+      "message": "There is no assumption about data being zero-terminated string. Moreover, this is potential buffer overflow due to the issue on line 84.",
+      "revId": "21d1056c9423354a1721e3221094c6304a03341c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

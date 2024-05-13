@@ -16,6 +16,137 @@
       "message": "Please split the patch to several relevant commits, and resubmit as a CL chain instead of a single squashed patch.",
       "revId": "356a9afcf91b938c1ca30c22acfec414c5f60201",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74183c3e_478437e7",
+        "filename": "drivers/misc/hello_world.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1541912
+      },
+      "writtenOn": "2024-05-13T14:27:47Z",
+      "side": 1,
+      "message": "This should be dynamically allocated in the init() function - by some variant of kmalloc(). The example was in the training script on page 49.",
+      "range": {
+        "startLine": 19,
+        "startChar": 36,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "356a9afcf91b938c1ca30c22acfec414c5f60201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a2d932d_d1b7a852",
+        "filename": "drivers/misc/hello_world.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1541912
+      },
+      "writtenOn": "2024-05-13T14:27:47Z",
+      "side": 1,
+      "message": "In production code we never leave debug messages as pr_info. pr_debug would be most appropriate. If you need a \"debug mode\" there are 2 ways at least. 1. kernel dynamic debug feature. 2. compiling the module with debug flag: https://stackoverflow.com/questions/28936199/why-is-pr-debug-of-the-linux-kernel-not-giving-any-output",
+      "revId": "356a9afcf91b938c1ca30c22acfec414c5f60201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d467391b_e63cb894",
+        "filename": "drivers/misc/hello_world.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1541912
+      },
+      "writtenOn": "2024-05-13T14:27:47Z",
+      "side": 1,
+      "message": "This feature was not requested.",
+      "revId": "356a9afcf91b938c1ca30c22acfec414c5f60201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0afe52ea_8564e71c",
+        "filename": "drivers/misc/hello_world.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1541912
+      },
+      "writtenOn": "2024-05-13T14:27:47Z",
+      "side": 1,
+      "message": "`(int) * file_position` would not compile. I think the intention was `(int)file_position`. But.. the original type is `loff_t`  - so it should not be casted to `int` (which may be smaller)",
+      "range": {
+        "startLine": 74,
+        "startChar": 33,
+        "endLine": 74,
+        "endChar": 53
+      },
+      "revId": "356a9afcf91b938c1ca30c22acfec414c5f60201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "258b6dcc_9a65f8f0",
+        "filename": "drivers/misc/hello_world.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1541912
+      },
+      "writtenOn": "2024-05-13T14:27:47Z",
+      "side": 1,
+      "message": "The data expected to be a zero-terminated string.",
+      "revId": "356a9afcf91b938c1ca30c22acfec414c5f60201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b449780_57551057",
+        "filename": "drivers/misc/hello_world.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1541912
+      },
+      "writtenOn": "2024-05-13T14:27:47Z",
+      "side": 1,
+      "message": "This is potential buffer overflow as 0 \u003c bytes_to_write \u003c\u003d MAX so bytes_stored can be MAX +1 \u003c- incorrect.",
+      "revId": "356a9afcf91b938c1ca30c22acfec414c5f60201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ad5481_3b135882",
+        "filename": "drivers/misc/hello_world.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1541912
+      },
+      "writtenOn": "2024-05-13T14:27:47Z",
+      "side": 1,
+      "message": "The request was for DUMMY_CHAR_ERASE and DUMMY_CHAR_SIZE. See the script on page 53. Please implement as requested and remove the spurious feature.",
+      "revId": "356a9afcf91b938c1ca30c22acfec414c5f60201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

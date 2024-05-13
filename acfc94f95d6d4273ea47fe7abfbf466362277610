@@ -16,6 +16,253 @@
       "message": "Split the CL into a DT CL and a driver CL.\nI think we can also just base it on chromeos-6.1 .(since the driver is merged, camera changes don\u0027t need this TOT anymore)",
       "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b3c512_7969f4e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-13T01:24:32Z",
+      "side": 1,
+      "message": "I guess config VIDEO_MTK_ISP_71_IMGSYS need to depend on MTK_SCP?",
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce89ccbf_9c62c7b1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 2316,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-13T01:24:32Z",
+      "side": 1,
+      "message": "Do we still need the \"hcp\" keyword? How is this different from the other larbs?",
+      "range": {
+        "startLine": 2316,
+        "startChar": 2,
+        "endLine": 2316,
+        "endChar": 12
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5060ffb0_eb7cc5ec",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-13T01:24:32Z",
+      "side": 1,
+      "message": "Fix.",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46309320_914ebbf3",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-13T01:24:32Z",
+      "side": 1,
+      "message": "do we need a name for it?",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31982434_489b4ec1",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-13T01:24:32Z",
+      "side": 1,
+      "message": "When can this be false?",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 15
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5cd97c9_9feacbec",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-13T01:24:32Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70afa5e_335cb4e5",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-13T01:24:32Z",
+      "side": 1,
+      "message": "Please clean up the unused fields.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45ab7e41_244fd5a7",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-13T01:24:32Z",
+      "side": 1,
+      "message": "How are the sizes decided? Is it based on the size of the structs?",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19dec14_61357b75",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-13T01:24:32Z",
+      "side": 1,
+      "message": "Why does IMG_MEM_G_ID need to set these fields in kref_put(), but not the other blocks?",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 41
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "389eb4be_f3fbf72d",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-13T01:24:32Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 45
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "915fdb07_98b0dd52",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-13T01:24:32Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 514,
+        "startChar": 1,
+        "endLine": 514,
+        "endChar": 62
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

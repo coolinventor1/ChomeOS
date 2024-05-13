@@ -16,7 +16,9 @@
 #include <linux/slab.h>
 #include <linux/wait.h>
 
+#define CREATE_TRACE_POINTS
 #include "ucsi.h"
+#include "cros_ec_ucsi_trace.h"
 
 /* MAX_EC_DATA_SIZE is the number of bytes that can be read from or written to
  * in the UCSI data structure using a single host command to the EC.
@@ -61,6 +63,8 @@ static int cros_ucsi_read(struct ucsi *ucsi, unsigned int offset, void *val,
 		dev_warn(udata->dev, "Failed to send EC message UCSI_PPM_GET: error=%d", ret);
 		return ret;
 	}
+
+	trace_cros_ec_opm_to_ppm_rd(offset, val, val_len);
 	return 0;
 }
 
@@ -91,6 +95,8 @@ static int cros_ucsi_async_write(struct ucsi *ucsi, unsigned int offset,
 		dev_warn(udata->dev, "Failed to send EC message UCSI_PPM_SET: error=%d", ret);
 		return ret;
 	}
+
+	trace_cros_ec_opm_to_ppm_wr(offset, val, val_len);
 	return 0;
 }
 
@@ -115,7 +121,7 @@ static int cros_ucsi_sync_write(struct ucsi *ucsi, unsigned int offset,
 		goto err;
 	}
 
-		return 0;
+	return 0;
 err:
 	if (ack)
 		clear_bit(ACK_PENDING, &udata->flags);
@@ -134,6 +140,8 @@ static void cros_ucsi_work(struct work_struct *work)
 {
 	struct cros_ucsi_data *udata = container_of(work, struct cros_ucsi_data, work);
 	u32 cci;
+
+	trace_cros_ec_ppm_to_opm(0);
 
 	if (cros_ucsi_read(udata->ucsi, UCSI_CCI, &cci, sizeof(cci)))
 		return;

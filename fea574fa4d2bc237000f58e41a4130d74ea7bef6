@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3735a5_1d479ab4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2024-05-14T17:23:10Z",
+      "side": 1,
+      "message": "just a nit: this does nothing. Parents have this rule implicitly since the children can\u0027t be submitted till the parents are.",
+      "revId": "fea574fa4d2bc237000f58e41a4130d74ea7bef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

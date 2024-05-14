@@ -16,6 +16,24 @@
       "message": "cq-depend to fix",
       "revId": "a82ebb15042758cc7d490307dafb3a81fa4bcb62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44bc87a_73fc644c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112716
+      },
+      "writtenOn": "2024-05-14T10:21:42Z",
+      "side": 1,
+      "message": "I just added `Cq-Depend: chromium:5528386, chromium:5528387` to `chromium:5528388` in this relation chain.\nDo you mean the same here?",
+      "parentUuid": "89728cc8_67b53111",
+      "revId": "a82ebb15042758cc7d490307dafb3a81fa4bcb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

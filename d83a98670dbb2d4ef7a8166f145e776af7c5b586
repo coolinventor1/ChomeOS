@@ -16,6 +16,23 @@
       "message": "pass:suspend_stress_test -c 2500 --suspend_min\u003d15 --suspend_max\u003d20",
       "revId": "d83a98670dbb2d4ef7a8166f145e776af7c5b586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac152c8e_817b4c3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-05-14T18:24:30Z",
+      "side": 1,
+      "message": "Please wait for merge approval before sending through CQ.",
+      "revId": "d83a98670dbb2d4ef7a8166f145e776af7c5b586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

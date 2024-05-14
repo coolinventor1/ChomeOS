@@ -170,9 +170,15 @@ static void prism2sta_disconnect_usb(struct usb_interface *interface)
 		 */
 		prism2sta_ifstate(wlandev, P80211ENUM_ifstate_disable);
 
+<<<<<<< HEAD   (42fee6 CHROMIUM: HID: hid-himax: Fix shutdown sequence)
 		timer_shutdown_sync(&hw->throttle);
 		timer_shutdown_sync(&hw->reqtimer);
 		timer_shutdown_sync(&hw->resptimer);
+=======
+		del_timer_sync(&hw->throttle);
+		del_timer_sync(&hw->reqtimer);
+		del_timer_sync(&hw->resptimer);
+>>>>>>> BRANCH (21f633 Linux 6.1.91-rc1)
 
 		/* Unlink all the URBs. This "removes the wheels"
 		 * from the entire CTLX handling mechanism.

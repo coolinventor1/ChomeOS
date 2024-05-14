@@ -184,8 +184,11 @@ extern void add_timer(struct timer_list *timer);
 extern int try_to_del_timer_sync(struct timer_list *timer);
 extern int timer_delete_sync(struct timer_list *timer);
 extern int timer_delete(struct timer_list *timer);
+<<<<<<< HEAD   (42fee6 CHROMIUM: HID: hid-himax: Fix shutdown sequence)
 extern int timer_shutdown_sync(struct timer_list *timer);
 extern int timer_shutdown(struct timer_list *timer);
+=======
+>>>>>>> BRANCH (21f633 Linux 6.1.91-rc1)
 
 /**
  * del_timer_sync - Delete a pending timer and wait for a running callback

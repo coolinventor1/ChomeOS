@@ -810,11 +810,16 @@ static int at24_probe(struct i2c_client *client)
 	at24->nvmem = devm_nvmem_register(dev, &nvmem_config);
 	if (IS_ERR(at24->nvmem)) {
 		pm_runtime_disable(dev);
+<<<<<<< HEAD   (42fee6 CHROMIUM: HID: hid-himax: Fix shutdown sequence)
 		if (!pm_runtime_status_suspended(dev)) {
 			regulator_disable(at24->vcc_reg);
 			if (at24->dovdd_reg != NULL)
 				regulator_disable(at24->dovdd_reg);
 		}
+=======
+		if (!pm_runtime_status_suspended(dev))
+			regulator_disable(at24->vcc_reg);
+>>>>>>> BRANCH (21f633 Linux 6.1.91-rc1)
 		return dev_err_probe(dev, PTR_ERR(at24->nvmem),
 				     "failed to register nvmem\n");
 	}

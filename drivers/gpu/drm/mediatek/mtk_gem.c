@@ -304,6 +304,7 @@ struct drm_gem_object *mtk_gem_prime_import_sg_table(struct drm_device *dev,
 		return ERR_CAST(mtk_gem);
 
 	mtk_gem->secure = !sg_page(sg->sgl);
+	pr_err("%s %d: mtk_gem->secure=%d\n", __func__, __LINE__, mtk_gem->secure);
 	mtk_gem->dma_addr = sg_dma_address(sg->sgl);
 	mtk_gem->size = attach->dmabuf->size;
 	mtk_gem->sg = sg;
@@ -380,10 +381,13 @@ int mtk_gem_create_ioctl(struct drm_device *dev, void *data,
 	struct drm_mtk_gem_create *args = data;
 	int ret;
 
-	if (args->flags & DRM_MTK_GEM_CREATE_ENCRYPTED)
+	if (args->flags & DRM_MTK_GEM_CREATE_ENCRYPTED) {
+		pr_err("%s %d: DRM_MTK_GEM_CREATE_ENCRYPTED!\n\n", __func__, __LINE__);
 		mtk_gem = mtk_gem_create_from_heap(dev, "restricted_mtk_cma", args->size);
-	else
+	} else {
+		pr_err("%s %d: DRM_MTK_GEM_CREATE_NORMAL!\n\n", __func__, __LINE__);
 		mtk_gem = mtk_gem_create(dev, args->size, false);
+	}
 
 	if (IS_ERR(mtk_gem))
 		return PTR_ERR(mtk_gem);

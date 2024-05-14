@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "475acffb_d997afdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-14T06:50:55Z",
+      "side": 1,
+      "message": "Hi Ricardo, I noticed that brya and nissa are moving to 6.6.\nI think we need to cherry-pick the XU support here.",
+      "revId": "789c9c1e49006323fe3aa8a81c45b55b52865750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

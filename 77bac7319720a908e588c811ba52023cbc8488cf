@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14bffc5_8e27ef0a",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-05-14T16:15:50Z",
+      "side": 1,
+      "message": "Mismerge: Code is duplicate",
+      "revId": "77bac7319720a908e588c811ba52023cbc8488cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

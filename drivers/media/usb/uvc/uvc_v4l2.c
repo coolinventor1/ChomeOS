@@ -26,6 +26,10 @@
 
 #include "uvcvideo.h"
 
+extern bool uvc_force_yuyv_param;
+extern bool uvc_force_mjpeg_param;
+extern bool uvc_force_nv12_param;
+
 /* ------------------------------------------------------------------------
  * UVC power management
  */
@@ -703,12 +707,90 @@ static int uvc_ioctl_querycap(struct file *file, void *fh,
 	return 0;
 }
 
+static bool _stream_supports_format(struct uvc_streaming *stream, u32 fourcc)
+{
+	u32 index;
+
+	for (index = 0; index < stream->nformats; index++) {
+		struct uvc_format *format = &stream->format[index];
+
+		if (format->fcc == fourcc)
+			return true;
+	}
+
+	return false;
+}
+
+static int uvc_ioctl_enum_fmt_yuyv(struct uvc_streaming *stream,
+				   struct v4l2_fmtdesc *fmt)
+{
+	if (fmt->type != stream->type || fmt->index > 0)
+		return -EINVAL;
+
+	memset(fmt, 0, sizeof(*fmt));
+	fmt->index = 0;
+	fmt->type = stream->type;
+
+	fmt->flags = 0; /* uncompressed */
+	strscpy(fmt->description, "YUV 4:2:2 (YUYV)", sizeof(fmt->description));
+	fmt->description[sizeof(fmt->description) - 1] = 0;
+	fmt->pixelformat = V4L2_PIX_FMT_YUYV;
+
+	return 0;
+}
+
+static int uvc_ioctl_enum_fmt_mjpeg(struct uvc_streaming *stream,
+				    struct v4l2_fmtdesc *fmt)
+{
+	if (fmt->type != stream->type || fmt->index > 0)
+		return -EINVAL;
+
+	memset(fmt, 0, sizeof(*fmt));
+	fmt->index = 0;
+	fmt->type = stream->type;
+
+	fmt->flags = V4L2_FMT_FLAG_COMPRESSED;
+	strscpy(fmt->description, "MJPEG", sizeof(fmt->description));
+	fmt->description[sizeof(fmt->description) - 1] = 0;
+	fmt->pixelformat = V4L2_PIX_FMT_MJPEG;
+
+	return 0;
+}
+
+static int uvc_ioctl_enum_fmt_nv12(struct uvc_streaming *stream,
+				   struct v4l2_fmtdesc *fmt)
+{
+	if (fmt->type != stream->type || fmt->index > 0)
+		return -EINVAL;
+
+	memset(fmt, 0, sizeof(*fmt));
+	fmt->index = 0;
+	fmt->type = stream->type;
+
+	fmt->flags = 0; /* uncompressed */
+	strscpy(fmt->description, "YUV 4:2:0 (NV12)", sizeof(fmt->description));
+	fmt->description[sizeof(fmt->description) - 1] = 0;
+	fmt->pixelformat = V4L2_PIX_FMT_NV12;
+
+	return 0;
+}
+
 static int uvc_ioctl_enum_fmt(struct uvc_streaming *stream,
 			      struct v4l2_fmtdesc *fmt)
 {
 	struct uvc_format *format;
 	enum v4l2_buf_type type = fmt->type;
 	u32 index = fmt->index;
+
+	if (uvc_force_yuyv_param &&
+	    _stream_supports_format(stream, V4L2_PIX_FMT_YUYV))
+		return uvc_ioctl_enum_fmt_yuyv(stream, fmt);
+	if (uvc_force_mjpeg_param &&
+	    _stream_supports_format(stream, V4L2_PIX_FMT_MJPEG))
+		return uvc_ioctl_enum_fmt_mjpeg(stream, fmt);
+	if (uvc_force_nv12_param &&
+	    _stream_supports_format(stream, V4L2_PIX_FMT_NV12))
+		return uvc_ioctl_enum_fmt_nv12(stream, fmt);
 
 	if (fmt->type != stream->type || fmt->index >= stream->nformats)
 		return -EINVAL;
@@ -724,6 +806,10 @@ static int uvc_ioctl_enum_fmt(struct uvc_streaming *stream,
 	strscpy(fmt->description, format->name, sizeof(fmt->description));
 	fmt->description[sizeof(fmt->description) - 1] = 0;
 	fmt->pixelformat = format->fcc;
+
+	printk("UVC format %d: FourCC 0x%08x -- flags 0x%x -- '%s'\n",
+	       index, format->fcc, format->flags, format->name);
+
 	return 0;
 }
 

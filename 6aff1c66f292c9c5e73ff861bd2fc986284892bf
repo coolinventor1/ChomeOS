@@ -52,6 +52,24 @@
       "parentUuid": "fa70f448_bc6b9400",
       "revId": "6aff1c66f292c9c5e73ff861bd2fc986284892bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4210f2a5_10d1bbfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112716
+      },
+      "writtenOn": "2024-05-15T06:54:25Z",
+      "side": 1,
+      "message": "Oh now I get your point. That cq-depend is not about merge conflict, but instead it ensures crrev/c/5529368 lands together with this one. Otherwise it\u0027s a risk to encounter the same IPC3 issue as mentioned in crrev/c/5529368 commit message.",
+      "parentUuid": "d20b9e8c_1ea4c6e7",
+      "revId": "6aff1c66f292c9c5e73ff861bd2fc986284892bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc00e55_428f3958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580053
+      },
+      "writtenOn": "2024-05-15T02:25:58Z",
+      "side": 1,
+      "message": "Hi this one remove the suspend workaround.\nSubmit for b:340428185 for your option.",
+      "revId": "30f9c99c4f76b65ecb84a5847430eacdc87c2f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

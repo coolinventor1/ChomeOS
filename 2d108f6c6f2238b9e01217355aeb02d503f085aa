@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "452afae6_d2e2f17d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1492097
+      },
+      "writtenOn": "2024-05-15T20:15:50Z",
+      "side": 1,
+      "message": "I\u0027ve now added that line manually. Should I update https://chromium.googlesource.com/chromiumos/platform/dev-util/+/refs/heads/main/contrib/fromupstream.py to include a bottom signed-off-by line, or is it working as intended?",
+      "parentUuid": "1e6de7a2_1fdbe0d8",
+      "revId": "2d108f6c6f2238b9e01217355aeb02d503f085aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "257a40d5_7a30c60d",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-05-15T19:51:18Z",
       "side": 1,
       "message": "TEST\u003dTEST\u003d",
+      "revId": "2d108f6c6f2238b9e01217355aeb02d503f085aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d57e017_09adfaab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1492097
+      },
+      "writtenOn": "2024-05-15T20:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "257a40d5_7a30c60d",
       "revId": "2d108f6c6f2238b9e01217355aeb02d503f085aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

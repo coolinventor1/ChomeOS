@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06874c3e_3b8d86bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2024-05-15T20:28:51Z",
+      "side": 1,
+      "message": "I don\u0027t use that script normally, I usually add the line with `git commit -s --amend` I just have a memory of bots getting mad if it wasn\u0027t in the last paragraph.",
+      "parentUuid": "452afae6_d2e2f17d",
+      "revId": "2d108f6c6f2238b9e01217355aeb02d503f085aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "257a40d5_7a30c60d",

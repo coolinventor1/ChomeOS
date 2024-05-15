@@ -16,6 +16,23 @@
       "message": "Sorry for my mistake, rebase again.",
       "revId": "6c0ad4552b3a8af833d1c35ba85ac411ca24ca60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9e2950_ba182282",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1479892
+      },
+      "writtenOn": "2024-05-15T09:53:11Z",
+      "side": 1,
+      "message": "Passed below test with applied this CL and the relation chian CL (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5528724/3):\nsuspend_stress_test -c 2500 --suspend_min\u003d15 --suspend_max\u003d20",
+      "revId": "6c0ad4552b3a8af833d1c35ba85ac411ca24ca60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

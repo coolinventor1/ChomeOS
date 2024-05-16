@@ -770,6 +770,9 @@ static int cros_ec_spi_probe(struct spi_device *spi)
 
 	ec_spi->last_transfer_ns = ktime_get_ns();
 
+	if (of_device_is_compatible(dev->of_node, "google,cros-ec-fp"))
+		msleep(500);
+
 	err = cros_ec_spi_devm_high_pri_alloc(dev, ec_spi);
 	if (err)
 		return err;

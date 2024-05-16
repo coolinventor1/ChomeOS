@@ -34,6 +34,24 @@
       "parentUuid": "116d0010_b9c228d4",
       "revId": "12ba21d9bf15a1b041823a1587ebe676d64b5b19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95d0c0d_b36b3076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-05-16T19:14:06Z",
+      "side": 1,
+      "message": "We got merge approval for M125",
+      "parentUuid": "987af1f3_8971dc38",
+      "revId": "12ba21d9bf15a1b041823a1587ebe676d64b5b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

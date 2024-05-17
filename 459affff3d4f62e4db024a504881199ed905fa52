@@ -16,6 +16,24 @@
       "message": "As noted in our 1-1, I think it would be better to emit the raw values via netlink than use the kernel trace framework.\n\nWe should actually encapsulate the messages in this top level format:\n* Read Request (offset, size)\n* Read Response (result, offset, size, data[])\n* Write Request (offset, size, data[])\n* Write Response (result)\n* Alert\n\nThese should all be timestamped.\n\nFor the EC trace, you would have a different format since it doesn\u0027t use the shared memory design:\n* Command Request (ucsi_command, size, data[])\n* Command Response (result, ucsi_command, size, data[])\n* Alert (connector_id)\n\nA user space tool could then construct these into a UCSI data stream (of commands + responses) or allow you to view the raw transactions. The distinction is necessary as OPM-PPM and PPM-LPM interactions are different.",
       "revId": "459affff3d4f62e4db024a504881199ed905fa52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf487b78_737a9f57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2024-05-17T10:16:43Z",
+      "side": 1,
+      "message": "Adding trace events was just the beginning.\n\nIn the two following CLs I added netlink to forward AP UCSI messages to userspace and a simple test app to receive and view the messages in userspace.\n\nNow taking into account what is being developed on the EC side by Caveh (PDC message logging + Wireshark dissector) what we could do is:\n- add controls to enable/disable forwarding of UCSI messages from AP and EC to userspace in cros_ec_ucsi,\n- reuse wireshark dissector and update it to handle both UCSI messages from AP and EC.\n- add simple userspace app (test app with slight modifications would do) to forward received UCSI messages to wireshark/tshark instance in Crostini.\n\nIMHO this would enable us with really good capabilities of debugging new PDC architecture if it comes to UCSI and PDC messages flow.",
+      "parentUuid": "edf7ca1e_0202348f",
+      "revId": "459affff3d4f62e4db024a504881199ed905fa52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

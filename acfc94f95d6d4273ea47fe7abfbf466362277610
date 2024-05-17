@@ -262,6 +262,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52fb2fcc_9f9c62f9",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-17T05:54:59Z",
+      "side": 1,
+      "message": "should we call dma_unmap_resource() ?",
+      "range": {
+        "startLine": 372,
+        "startChar": 4,
+        "endLine": 372,
+        "endChar": 24
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "915fdb07_98b0dd52",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
         "patchSetId": 2

@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91124f2_5f0abb94",
+        "filename": "drivers/iio/proximity/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2024-05-17T08:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ade082_20ebbef0",
+      "revId": "f33e39f5d3a3a77197bcea326162c3a4a2bd19a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aa23a29_27ed73e6",
@@ -82,6 +100,24 @@
       "writtenOn": "2024-05-17T04:25:43Z",
       "side": 1,
       "message": "```suggestion\n\t  Say Y here to build a driver for TYHX HX9031AS/HX9023S capacitive SAR sensor.\n```",
+      "revId": "f33e39f5d3a3a77197bcea326162c3a4a2bd19a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f94182_cb529dd9",
+        "filename": "drivers/iio/proximity/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2024-05-17T08:56:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aa23a29_27ed73e6",
       "revId": "f33e39f5d3a3a77197bcea326162c3a4a2bd19a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

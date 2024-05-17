@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "823b7ecf_c53ed80a",
+        "filename": "Documentation/ABI/testing/sysfs-bus-iio-hx9031as",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-05-17T05:18:55Z",
+      "side": 1,
+      "message": "Not needed, the attribute is already defined. See `/sys/.../iio:deviceX/in_proximityY_raw`.\nhttps://www.kernel.org/doc/Documentation/ABI/testing/sysfs-bus-iio",
+      "revId": "f33e39f5d3a3a77197bcea326162c3a4a2bd19a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19ade082_20ebbef0",
         "filename": "drivers/iio/proximity/Kconfig",
         "patchSetId": 6
@@ -65,6 +82,159 @@
       "writtenOn": "2024-05-17T04:25:43Z",
       "side": 1,
       "message": "```suggestion\n\t  Say Y here to build a driver for TYHX HX9031AS/HX9023S capacitive SAR sensor.\n```",
+      "revId": "f33e39f5d3a3a77197bcea326162c3a4a2bd19a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112cfa24_7a5db96f",
+        "filename": "drivers/iio/proximity/hx9031as.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-05-17T05:18:55Z",
+      "side": 1,
+      "message": "Use already defined macros: \n```suggestion\n#define SET_BIT(data, idx)\t((data) |\u003d BIT(idx))\n```",
+      "revId": "f33e39f5d3a3a77197bcea326162c3a4a2bd19a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c018257e_ddce037b",
+        "filename": "drivers/iio/proximity/hx9031as.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-05-17T05:18:55Z",
+      "side": 1,
+      "message": "Use GENMASK( (see bits.h)\n```suggestion\n#define HX9031AS_CH_USED GENMASK(HX9031AS_CH_NUM - 1, 0)\n```",
+      "revId": "f33e39f5d3a3a77197bcea326162c3a4a2bd19a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98976135_42ab0bcb",
+        "filename": "drivers/iio/proximity/hx9031as.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-05-17T05:18:55Z",
+      "side": 1,
+      "message": "This is confusing: it will be always true.",
+      "revId": "f33e39f5d3a3a77197bcea326162c3a4a2bd19a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "821b4eb3_06a9394b",
+        "filename": "drivers/iio/proximity/hx9031as.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-05-17T05:18:55Z",
+      "side": 1,
+      "message": "not all #define are used.",
+      "revId": "f33e39f5d3a3a77197bcea326162c3a4a2bd19a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d866b1bb_f983679c",
+        "filename": "drivers/iio/proximity/hx9031as.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-05-17T05:18:55Z",
+      "side": 1,
+      "message": "All these definitions are constants. Would that change depending on the board layout? If so, these properties should be defined in the device tree.",
+      "revId": "f33e39f5d3a3a77197bcea326162c3a4a2bd19a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d8bda1_cf5e1267",
+        "filename": "drivers/iio/proximity/hx9031as.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-05-17T05:18:55Z",
+      "side": 1,
+      "message": "concatenate `dev_err_probe(` and `return ret`.\n```suggestion\n\t\treturn dev_err_probe(\u0026client-\u003edev, ret, \"device alloc failed\\n\");\n```",
+      "revId": "f33e39f5d3a3a77197bcea326162c3a4a2bd19a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0dd5e49_b8755609",
+        "filename": "drivers/iio/proximity/hx9031as.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-05-17T05:18:55Z",
+      "side": 1,
+      "message": "These thresholds can not be configured from hard-coded value in the probe routine. Since they are exposed through iio sysfs threshold attributes, we can configure them from user space via mems_setup.",
+      "revId": "f33e39f5d3a3a77197bcea326162c3a4a2bd19a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a73b0aec_b468c15c",
+        "filename": "drivers/iio/proximity/hx9031as.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-05-17T05:18:55Z",
+      "side": 1,
+      "message": "not needed, done by iio_trigger_set_drvdata()",
+      "revId": "f33e39f5d3a3a77197bcea326162c3a4a2bd19a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e444ca25_bd07a7a1",
+        "filename": "drivers/iio/proximity/hx9031as.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-05-17T05:18:55Z",
+      "side": 1,
+      "message": "Postpone until the code is tested on Intel infrastructure.",
       "revId": "f33e39f5d3a3a77197bcea326162c3a4a2bd19a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

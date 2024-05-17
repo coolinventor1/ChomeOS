@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5ee8af0_d749bd52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-05-17T12:12:37Z",
+      "side": 1,
+      "message": "Fixed mismerges in drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c",
+      "revId": "668b30e8d8f3b7b9bf64b3e37bd8cdf0afc8e620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

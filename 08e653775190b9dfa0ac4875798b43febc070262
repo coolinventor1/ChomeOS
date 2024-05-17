@@ -16,6 +16,24 @@
       "message": "I wonder if you could add this to lkdtm by sending IPIs",
       "revId": "08e653775190b9dfa0ac4875798b43febc070262",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac2f908e_be65e572",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-05-17T20:32:36Z",
+      "side": 1,
+      "message": "Hmmm. You mean have one CPU spam the other with constant IPIs? That\u0027s an interesting idea...",
+      "parentUuid": "ab1d3874_4e5d0f7c",
+      "revId": "08e653775190b9dfa0ac4875798b43febc070262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

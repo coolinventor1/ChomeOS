@@ -1539,7 +1539,7 @@ static int __maybe_unused mtk_imgsys_pm_suspend(struct device *dev)
 
 		return -EBUSY;
 	}
-#ifdef NEED_PM
+
 	if (pm_runtime_suspended(dev)) {
 		dev_info(dev, "%s: pm_runtime_suspended is true, no action\n",
 			 __func__);
@@ -1552,13 +1552,12 @@ static int __maybe_unused mtk_imgsys_pm_suspend(struct device *dev)
 			 __func__, ret);
 		return ret;
 	}
-#endif
+
 	return 0;
 }
 
 static int __maybe_unused mtk_imgsys_pm_resume(struct device *dev)
 {
-#ifdef NEED_PM
 	int ret;
 
 	if (pm_runtime_suspended(dev)) {
@@ -1573,7 +1572,7 @@ static int __maybe_unused mtk_imgsys_pm_resume(struct device *dev)
 			 __func__, ret);
 		return ret;
 	}
-#endif
+
 	return 0;
 }
 

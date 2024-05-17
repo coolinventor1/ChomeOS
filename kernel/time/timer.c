@@ -1298,7 +1298,11 @@ out_unlock:
 EXPORT_SYMBOL_GPL(add_timer_on);
 
 /**
+<<<<<<< HEAD   (803777 UPSTREAM: Revert "drm/i915: Wait for active retire before i9)
  * __timer_delete - Internal function: Deactivate a timer
+=======
+ * timer_delete - Deactivate a timer
+>>>>>>> BRANCH (68f58d Linux 6.1.91-rc3)
  * @timer:	The timer to be deactivated
  * @shutdown:	If true, this indicates that the timer is about to be
  *		shutdown permanently.
@@ -1312,7 +1316,11 @@ EXPORT_SYMBOL_GPL(add_timer_on);
  * * %0 - The timer was not pending
  * * %1 - The timer was pending and deactivated
  */
+<<<<<<< HEAD   (803777 UPSTREAM: Revert "drm/i915: Wait for active retire before i9)
 static int __timer_delete(struct timer_list *timer, bool shutdown)
+=======
+int timer_delete(struct timer_list *timer)
+>>>>>>> BRANCH (68f58d Linux 6.1.91-rc3)
 {
 	struct timer_base *base;
 	unsigned long flags;
@@ -1341,6 +1349,7 @@ static int __timer_delete(struct timer_list *timer, bool shutdown)
 
 	return ret;
 }
+<<<<<<< HEAD   (803777 UPSTREAM: Revert "drm/i915: Wait for active retire before i9)
 
 /**
  * timer_delete - Deactivate a timer
@@ -1422,6 +1431,9 @@ static int __try_to_del_timer_sync(struct timer_list *timer, bool shutdown)
 
 	return ret;
 }
+=======
+EXPORT_SYMBOL(timer_delete);
+>>>>>>> BRANCH (68f58d Linux 6.1.91-rc3)
 
 /**
  * try_to_del_timer_sync - Try to deactivate a timer

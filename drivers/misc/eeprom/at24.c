@@ -810,11 +810,16 @@ static int at24_probe(struct i2c_client *client)
 	at24->nvmem = devm_nvmem_register(dev, &nvmem_config);
 	if (IS_ERR(at24->nvmem)) {
 		pm_runtime_disable(dev);
+<<<<<<< HEAD   (803777 UPSTREAM: Revert "drm/i915: Wait for active retire before i9)
 		if (!pm_runtime_status_suspended(dev)) {
 			regulator_disable(at24->vcc_reg);
 			if (at24->dovdd_reg != NULL)
 				regulator_disable(at24->dovdd_reg);
 		}
+=======
+		if (!pm_runtime_status_suspended(dev))
+			regulator_disable(at24->vcc_reg);
+>>>>>>> BRANCH (68f58d Linux 6.1.91-rc3)
 		return dev_err_probe(dev, PTR_ERR(at24->nvmem),
 				     "failed to register nvmem\n");
 	}

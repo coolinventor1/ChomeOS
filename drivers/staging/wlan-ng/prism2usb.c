@@ -170,9 +170,15 @@ static void prism2sta_disconnect_usb(struct usb_interface *interface)
 		 */
 		prism2sta_ifstate(wlandev, P80211ENUM_ifstate_disable);
 
+<<<<<<< HEAD   (803777 UPSTREAM: Revert "drm/i915: Wait for active retire before i9)
 		timer_shutdown_sync(&hw->throttle);
 		timer_shutdown_sync(&hw->reqtimer);
 		timer_shutdown_sync(&hw->resptimer);
+=======
+		del_timer_sync(&hw->throttle);
+		del_timer_sync(&hw->reqtimer);
+		del_timer_sync(&hw->resptimer);
+>>>>>>> BRANCH (68f58d Linux 6.1.91-rc3)
 
 		/* Unlink all the URBs. This "removes the wheels"
 		 * from the entire CTLX handling mechanism.

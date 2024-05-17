@@ -99,6 +99,10 @@ config SND_MESON_AXG_PDM
 
 config SND_MESON_CARD_UTILS
 	tristate
+<<<<<<< HEAD   (46ae01 UPSTREAM: Revert "drm/bridge: ti-sn65dsi83: Fix enable error)
+=======
+	select SND_DYNAMIC_MINORS
+>>>>>>> BRANCH (ce3838 Linux 5.10.217)
 
 config SND_MESON_CODEC_GLUE
 	tristate

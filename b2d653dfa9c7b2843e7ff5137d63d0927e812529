@@ -16,6 +16,24 @@
       "message": "```suggestion\nCONFIG_HX9031AS\u003dm\n```",
       "revId": "b2d653dfa9c7b2843e7ff5137d63d0927e812529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e8ddc5_07aa6465",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2024-05-17T08:57:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ae5e231_e4d7628f",
+      "revId": "b2d653dfa9c7b2843e7ff5137d63d0927e812529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

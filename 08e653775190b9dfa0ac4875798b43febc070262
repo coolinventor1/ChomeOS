@@ -52,6 +52,24 @@
       "parentUuid": "ac2f908e_be65e572",
       "revId": "08e653775190b9dfa0ac4875798b43febc070262",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dae4a18_b39e62a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-05-17T20:37:16Z",
+      "side": 1,
+      "message": "Specifically `irq_work_queue_on()` and then have the cpu do the lkdtm softlockup routine otherwise.",
+      "parentUuid": "5de1dcc9_ff1e218d",
+      "revId": "08e653775190b9dfa0ac4875798b43febc070262",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

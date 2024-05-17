@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dffb933_f5da6efb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-05-17T15:20:29Z",
+      "side": 1,
+      "message": "At least confirmed that this didn\u0027t mess up wormdingler\u0027s ability to bring up its display.",
+      "revId": "afb221ca1e6b8b94a5a9e1ca9f4f103c495252e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "```suggestion\ntitle: Tyhx HX9031AS capacitive proximity SAR sensor\n```",
       "revId": "1992a517eceb141a288f98f68d47c064c71bb596",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ab8a42_acc2416d",
+        "filename": "Documentation/devicetree/bindings/iio/proximity/tyhx,hx9031as.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2024-05-17T08:57:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3675e389_de84dc7b",
+      "revId": "1992a517eceb141a288f98f68d47c064c71bb596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

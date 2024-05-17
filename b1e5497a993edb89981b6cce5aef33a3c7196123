@@ -33,6 +33,23 @@
       "message": "Hi Shawn \u0026\u0026 Hsin,\n\nIf you have any suggestions for revision, you can comment here. We will make unified revisions in the third upstream.\n\nWe need your help to Review+2",
       "revId": "b1e5497a993edb89981b6cce5aef33a3c7196123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef079cd_c8345e0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-05-17T23:30:40Z",
+      "side": 1,
+      "message": "For EVT only.",
+      "revId": "b1e5497a993edb89981b6cce5aef33a3c7196123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55993dea_a757436c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2024-05-18T22:16:02Z",
+      "side": 1,
+      "message": "Can someone help me see what the detail error log is that I don\u0027t seem to have access to",
+      "revId": "dfebed0029caef5fa57b0c5239fcf1cc365fcd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

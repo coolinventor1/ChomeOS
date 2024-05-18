@@ -50,6 +50,23 @@
       "message": "For EVT only.",
       "revId": "b1e5497a993edb89981b6cce5aef33a3c7196123",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f8cacb_5ec8381a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2024-05-18T06:25:45Z",
+      "side": 1,
+      "message": "1. synchronize the code to the latest and cherry-pick this one to local build pass.\n2. git checkout this one and local build pass",
+      "revId": "b1e5497a993edb89981b6cce5aef33a3c7196123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

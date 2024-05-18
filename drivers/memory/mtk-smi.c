@@ -16,6 +16,7 @@
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/pm_domain.h>
 #include <linux/regmap.h>
 #include <linux/soc/mediatek/mtk_sip_svc.h>
 #include <soc/mediatek/smi.h>
@@ -174,7 +175,9 @@ struct mtk_smi {
 	const struct mtk_smi_common_plat *plat;
 };
 
+struct mtk_smi_genpd;
 struct mtk_smi_larb { /* larb: local arbiter */
+	struct device 			*dev;
 	struct mtk_smi			smi;
 	void __iomem			*base;
 	struct device			*smi_common_dev; /* common or sub-common dev */
@@ -185,7 +188,27 @@ struct mtk_smi_larb { /* larb: local arbiter */
 	struct regmap			*sub_comm_syscon[LARB_MAX_SUB_COMMON];
 	int				sub_comm_inport[LARB_MAX_SUB_COMMON];
 	enum mtk_smi_protect_status	prot_status;	/* -> smi_prot_lock */
+	struct mtk_smi_genpd		*smi_pd;
 };
+
+struct mtk_smi_genpd {
+	u32				power_reset_pa;
+	void __iomem			*power_reset_reg;
+	u32				power_reset_value;
+	struct notifier_block		nb;
+	struct mtk_smi_larb		*parent;
+};
+
+static void mtk_larb_power_reset(struct mtk_smi_larb *larb)
+{
+	if (!larb || !larb->smi_pd || !larb->smi_pd->power_reset_reg) {
+		pr_warn("%s fail to get power_reset_reg for larb\n", __func__);
+		return;
+	}
+
+	writel(larb->smi_pd->power_reset_value, larb->smi_pd->power_reset_reg);
+	writel(0, larb->smi_pd->power_reset_reg);
+}
 
 static int
 mtk_smi_larb_bind(struct device *dev, struct device *master, void *data)
@@ -530,6 +553,51 @@ static void mtk_smi_larb_clamp_protect(struct device *dev, bool set_clamp)
 	}
 }
 
+static int mtk_smi_genpd_callback(struct notifier_block *nb,
+			unsigned long flags, void *data)
+{
+	struct mtk_smi_genpd *smi_pd = container_of(nb, struct mtk_smi_genpd, nb);
+	struct mtk_smi_larb *larb = smi_pd->parent;
+	struct device *dev = larb->dev;
+	u32 tmp = ~0;
+	int i;
+
+	if (flags == GENPD_NOTIFY_PRE_ON) {
+		/* disable related SMI sub-common port */
+		 mtk_smi_larb_clamp_protect(dev, true);
+		 for (i = 0; i < LARB_MAX_SUB_COMMON; i++) {
+			if (!larb->sub_comm_syscon[i])
+				break;
+		 	regmap_read(larb->sub_comm_syscon[i], SMI_COMMON_CLAMP_EN, &tmp);
+			pr_debug("%s clamp status:0x%x for port:%d larb:%d\n",
+				__func__, tmp, larb->sub_comm_inport[i], larb->larbid);
+		}
+	}else if (flags == GENPD_NOTIFY_ON) {
+		/* enable related SMI sub-common port */
+		mtk_larb_power_reset(larb);
+		mtk_smi_larb_clamp_protect(dev, false);
+		for (i = 0; i < LARB_MAX_SUB_COMMON; i++) {
+			if (!larb->sub_comm_syscon[i])
+				break;
+			regmap_read(larb->sub_comm_syscon[i], SMI_COMMON_CLAMP_EN, &tmp);
+			pr_debug("%s clamp status:0x%x for port:%d larb:%d\n",
+				__func__, tmp, larb->sub_comm_inport[i], larb->larbid);
+		}
+	} else if (flags == GENPD_NOTIFY_PRE_OFF) {
+		/* disable related SMI sub-common port */
+		mtk_smi_larb_clamp_protect(dev, true);
+		for (i = 0; i < LARB_MAX_SUB_COMMON; i++) {
+			if (!larb->sub_comm_syscon[i])
+				break;
+			regmap_read(larb->sub_comm_syscon[i], SMI_COMMON_CLAMP_EN, &tmp);
+			pr_debug("%s clamp status:0x%x for port:%d larb:%d\n",
+				__func__, tmp, larb->sub_comm_inport[i], larb->larbid);
+		}
+	}
+
+	return NOTIFY_OK;
+}
+
 static int mtk_smi_device_link_common(struct device *dev, struct device **com_dev)
 {
 	struct platform_device *smi_com_pdev;
@@ -591,12 +659,21 @@ static int mtk_smi_larb_probe(struct platform_device *pdev)
 	struct mtk_smi_larb *larb;
 	struct device *dev = &pdev->dev;
 	struct device_node *smi_node;
+	struct mtk_smi_genpd *smi_pd;
 	int ret, i;
+	u32 reset_tmp;
 
 	larb = devm_kzalloc(dev, sizeof(*larb), GFP_KERNEL);
 	if (!larb)
 		return -ENOMEM;
 
+	smi_pd = devm_kzalloc(dev, sizeof(*smi_pd), GFP_KERNEL);
+	if (!smi_pd)
+		return -ENOMEM;
+
+	larb->smi_pd = smi_pd;
+	smi_pd->parent = larb;
+	larb->dev = dev;
 	larb->larb_gen = of_device_get_match_data(dev);
 	larb->base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(larb->base))
@@ -633,15 +710,33 @@ static int mtk_smi_larb_probe(struct platform_device *pdev)
 
 	larb->prot_status = SMI_PROT_STA_REFUSE_TO_CHANGE;
 
-	pm_runtime_enable(dev);
 	platform_set_drvdata(pdev, larb);
 	ret = component_add(dev, &mtk_smi_larb_component_ops);
 	if (ret)
 		goto err_pm_disable;
+
+	if (of_get_property(dev->of_node, "power-reset", &reset_tmp)) {
+		if (of_property_read_u32_index(dev->of_node, "power-reset", 0, &reset_tmp))
+			return -EINVAL;
+		larb->smi_pd->power_reset_pa = reset_tmp;
+		larb->smi_pd->power_reset_reg = ioremap(reset_tmp, 4);
+
+		if (of_property_read_u32_index(dev->of_node, "power-reset", 1, &reset_tmp))
+			return -EINVAL;
+		larb->smi_pd->power_reset_value = 1 << reset_tmp;
+
+		larb->smi_pd->nb.notifier_call = mtk_smi_genpd_callback;
+		ret = dev_pm_genpd_add_notifier(dev, &larb->smi_pd->nb);
+		if (ret) {
+			pr_warn("%s fail to add genpd callback %d\n", __func__, ret);
+			return -EINVAL;
+		}
+	}
+	pm_runtime_enable(dev);
+
 	return 0;
 
 err_pm_disable:
-	pm_runtime_disable(dev);
 	device_link_remove(dev, larb->smi_common_dev);
 	return ret;
 }

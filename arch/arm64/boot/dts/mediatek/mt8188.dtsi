@@ -2201,13 +2201,25 @@
 		};
 
 		smi_img0: syscon@15002000 {
-			compatible = "mediatek,mt8188-smi-img0", "syscon";
+			compatible = "mediatek,mt8188-smi-img0", "syscon",
+					"mediatek,mt8188-smi-common";
+			mediatek,common-id = <3>;
 			reg = <0 0x15002000 0 0x1000>;
+			clocks = <&vdosys0 CLK_VDO0_SMI_COMMON>,
+				 <&vdosys0 CLK_VDO0_SMI_GALS>;
+			clock-names = "apb", "smi";
+			power-domains = <&spm MT8188_POWER_DOMAIN_IMG_MAIN>;
 		};
 
 		smi_img1: syscon@15003000 {
-			compatible = "mediatek,mt8188-smi-img1", "syscon";
+			compatible = "mediatek,mt8188-smi-img1", "syscon",
+					"mediatek,mt8188-smi-common";
+			mediatek,common-id = <4>;
 			reg = <0 0x15003000 0 0x1000>;
+			clocks = <&vppsys0 CLK_VPP0_SMI_COMMON_LARB4>,
+				 <&vppsys0 CLK_VPP0_SMI_COMMON_LARB4>;
+			clock-names = "apb", "smi";
+			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
 		};
 
 		imgsys1_dip_top: clock-controller@15110000 {
@@ -2227,6 +2239,7 @@
 				 <&imgsys1_dip_top CLK_IMGSYS1_DIP_TOP_LARB10>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
+			power-reset = <0x1511000C 0>;
 		};
 
 		imgsys1_dip_nr: clock-controller@15130000 {
@@ -2246,6 +2259,7 @@
 				 <&imgsys1_dip_nr CLK_IMGSYS1_DIP_NR_LARB15>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
+			power-reset = <0x1513000C 0>;
 		};
 
 		imgsys_wpe1: clock-controller@15220000 {
@@ -2265,6 +2279,7 @@
 				 <&imgsys_wpe1 CLK_IMGSYS_WPE1_LARB11>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
+			power-reset = <0x1522000C 0>;
 		};
 
 		vmm_proxy_label: vmm-proxy {
@@ -3466,6 +3481,7 @@
 				 <&ipesys CLK_IPE_SMI_LARB12>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_IPE>;
+			power-reset = <0x1533000C 8>;
 		};
 
 		imgsys_wpe2: clock-controller@15520000 {
@@ -3485,6 +3501,7 @@
 				 <&imgsys_wpe2 CLK_IMGSYS_WPE2_LARB11>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
+			power-reset = <0x1552000C 0>;
 		};
 
 		imgsys_wpe3: clock-controller@15620000 {
@@ -3504,6 +3521,7 @@
 				 <&imgsys_wpe3 CLK_IMGSYS_WPE3_LARB11>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
+			power-reset = <0x1562000C 0>;
 		};
 
 		camsys: clock-controller@16000000 {
@@ -3547,13 +3565,25 @@
 		};
 
 		smi_cam0: syscon@16005000 {
-			compatible = "mediatek,mt8188-smi-cam0", "syscon";
+			compatible = "mediatek,mt8188-smi-cam0", "syscon",
+					"mediatek,mt8188-smi-common";
+			mediatek,common-id = <5>;
 			reg = <0 0x16005000 0 0x1000>;
+			clocks = <&camsys CLK_CAM_MAIN_CAM_SUBB>,
+				 <&camsys_rawb CLK_CAM_RAWB_LARBX>;
+			clock-names = "apb", "smi";
+			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBB>;
 		};
 
 		smi_cam1: syscon@16006000 {
-			compatible = "mediatek,mt8188-smi-cam1", "syscon";
+			compatible = "mediatek,mt8188-smi-cam1", "syscon",
+					"mediatek,mt8188-smi-common";
+			mediatek,common-id = <6>;
 			reg = <0 0x16006000 0 0x1000>;
+			clocks = <&camsys CLK_CAM_MAIN_CAM_SUBA>,
+				 <&camsys_rawa CLK_CAM_RAWA_LARBX>;
+			clock-names = "apb", "smi";
+			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBA>;
 		};
 
 		larb16a: larb@16008000 {
@@ -3567,6 +3597,7 @@
 				 <&camsys_rawa CLK_CAM_RAWA_LARBX>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBA>;
+			power-reset = <0x1604f0a0 4>;
 		};
 
 		larb17a: larb@16009000 {
@@ -3580,6 +3611,7 @@
 				 <&camsys_yuva CLK_CAM_YUVA_LARBX>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBA>;
+			power-reset = <0x1606f0a0 4>;
 		};
 
 		larb16b: larb@1600a000 {
@@ -3593,6 +3625,7 @@
 				 <&camsys_rawb CLK_CAM_RAWB_LARBX>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBB>;
+			power-reset = <0x1608f0a0 4>;
 		};
 
 		larb17b: larb@1600b000 {
@@ -3606,6 +3639,7 @@
 				 <&camsys_yuvb CLK_CAM_YUVB_LARBX>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBB>;
+			power-reset = <0x160af0a0 4>;
 		};
 
 		seninf_top: seninf-top@16010000 {

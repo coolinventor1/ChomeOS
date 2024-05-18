@@ -16,6 +16,23 @@
       "message": "Zero idea how to test this but seems like it can\u0027t be worse than what we have now.",
       "revId": "01d540104df6520f4688c69d999b6c2074bfb744",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d6875fe_c920d0bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-05-18T02:16:26Z",
+      "side": 1,
+      "message": "-EOPNOTSUPP is reported because coredump is not enabled for the device (I think). This is all non-upstream code, so I would not be surprised if something got lost in the rebase. Either case, the patch makes sense to me.",
+      "revId": "01d540104df6520f4688c69d999b6c2074bfb744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1572,6 +1572,148 @@ static void set_pcie_thunderbolt(struct pci_dev *dev)
 	}
 }
 
+static bool pcie_switch_directly_under(struct pci_dev *bridge,
+                                      struct pci_dev *parent,
+                                      struct pci_dev *pdev)
+{
+       u64 serial, upstream_serial;
+       pr_info("pcie_switch_directly_under ESTHER");
+       pr_info("PROBEESTHER device: [%04x:%04x] type %02x class %#08x\n",
+	        pdev->vendor, pdev->device, pdev->hdr_type, pdev->class);
+	pr_info("PROBEESTHER deviceExternal: %d  deviceRemovable: %d \n",
+                        pdev->external_facing,
+                        dev_is_removable(&pdev->dev));
+	pr_info("PROBEESTHER device thunderbolt? %d",
+                        pdev->is_thunderbolt);
+
+       /*
+        * Check the type of the device to make sure it is part of a PCIe
+        * switch and if it is try to match the serial numbers too with
+        * the assumption that they all share the same serial number.
+        */
+       switch (pci_pcie_type(pdev)) {
+       case PCI_EXP_TYPE_UPSTREAM:
+               pr_info("probe directly under upstream case");
+               if (parent == bridge)
+                       return pci_get_dsn(pdev) != 0;
+               break;
+
+       case PCI_EXP_TYPE_DOWNSTREAM:
+               pr_info("probe directly under downstream case");
+               if (pci_pcie_type(parent) == PCI_EXP_TYPE_UPSTREAM) {
+                       pr_info("probe downstream check 1");
+                       upstream_serial = pci_get_dsn(parent);
+                       if (!upstream_serial)
+                               return false;
+                       pr_info("probe downstream check 2");
+                       serial = pci_get_dsn(pdev);
+                       if (!serial)
+                               return false;
+                       pr_info("probe downstream check 3");
+                       if (serial != upstream_serial)
+                               return false;
+                       pr_info("probe downstream check 4");
+                       parent = pci_upstream_bridge(parent);
+                       if (parent == bridge)
+                               return true;
+               }
+               break;
+
+       case PCI_EXP_TYPE_ENDPOINT:
+               pr_info("probe directly under endpoint case");
+               if (pci_pcie_type(parent) == PCI_EXP_TYPE_DOWNSTREAM) {
+                       serial = pci_get_dsn(parent);
+                       if (!serial)
+                               return false;
+                       pr_info("probe endpoint check 1");
+                       parent = pci_upstream_bridge(parent);
+                       if (parent && pci_pcie_type(parent) == PCI_EXP_TYPE_UPSTREAM) {
+                               pr_info("probe endpoint check 2");
+                               upstream_serial = pci_get_dsn(parent);
+                               if (!upstream_serial)
+                                       return false;
+                               pr_info("probe endpoint check 3");
+                               if (serial != upstream_serial)
+                                       return false;
+                               pr_info("probe endpoint check 4");
+                               parent = pci_upstream_bridge(parent);
+                               if (parent == bridge)
+                                       return true;
+                       }
+               }
+               break;
+       }
+
+       return false;
+}
+
+static bool pcie_has_usb4_host_interface(struct pci_dev *pdev)
+{
+       struct fwnode_handle *fwnode;
+
+       /*
+        * For USB4 the tunneled PCIe root or downstream ports are marked with
+        * the "usb4-host-interface" property so we look for that first. This
+        * should cover the most cases.
+        */
+       fwnode = fwnode_find_reference(dev_fwnode(&pdev->dev),
+                                      "usb4-host-interface", 0);
+       if (!IS_ERR(fwnode)) {
+               fwnode_handle_put(fwnode);
+               return true;
+       }
+
+       /*
+        * Any integrated Thunderbolt 3/4 PCIe root ports from Intel
+        * before Alder Lake do not have the above device property so we
+        * use their PCI IDs instead. All these are tunneled. This list
+        * is not expected to grow.
+        */
+       if (pdev->vendor == PCI_VENDOR_ID_INTEL) {
+               switch (pdev->device) {
+               /* Ice Lake Thunderbolt 3 PCIe Root Ports */
+               case 0x8a1d:
+               case 0x8a1f:
+               case 0x8a21:
+               case 0x8a23:
+               /* Tiger Lake-LP Thunderbolt 4 PCIe Root Ports */
+               case 0x9a23:
+               case 0x9a25:
+               case 0x9a27:
+               case 0x9a29:
+               /* Tiger Lake-H Thunderbolt 4 PCIe Root Ports */
+               case 0x9a2b:
+               case 0x9a2d:
+               case 0x9a2f:
+               case 0x9a31:
+                       return true;
+               }
+       }
+
+       return false;
+}
+
+/* root->external_facing is true, parent != NULL */
+static bool pcie_is_tunneled(struct pci_dev *root, struct pci_dev *parent,
+                            struct pci_dev *pdev)
+{
+       /* Anything directly behind a "usb4-host-interface" is tunneled */
+       if (pcie_has_usb4_host_interface(parent))
+               return true;
+
+       /*
+        * Check if this is a discrete Thunderbolt/USB4 controller that is
+        * directly behind a PCIe Root Port marked as "ExternalFacingPort".
+        * These are not behind a PCIe tunnel.
+        */
+       if (pcie_switch_directly_under(root, parent, pdev)) {
+               pr_info("directly under is TRUE ESTHER PROBE");
+               return false;
+       }
+
+       return true;
+}
+
 static void set_pcie_untrusted(struct pci_dev *dev)
 {
 	struct pci_dev *parent;
@@ -1581,8 +1723,32 @@ static void set_pcie_untrusted(struct pci_dev *dev)
 	 * untrusted as well.
 	 */
 	parent = pci_upstream_bridge(dev);
-	if (parent && (parent->untrusted || parent->external_facing))
-		dev->untrusted = true;
+        if (parent) {
+                struct pci_dev *root;
+ 
+                /* If parent is untrusted so are we */
+                if (parent->untrusted) {
+                        pci_dbg(dev, "marking as untrusted\n");
+                        dev->untrusted = true;
+                        return;
+                }
+ 
+                root = pcie_find_root_port(dev);
+                if (root && root->external_facing) {
+                        /*
+                         * Only PCIe root ports can be marked as
+                         * "ExternalFacingPort", However, in case of a
+                         * discrete Thunderbolt/USB4 controller only its
+                         * downstream facing ports are actually
+                         * something that are exposed to the wild so we
+                         * only mark devices behind those as untrusted.
+                         */
+                        if (pcie_is_tunneled(root, parent, dev)) {
+                                pci_dbg(dev, "marking as untrusted\n");
+                                dev->untrusted = true;
+                        }
+                }
+        }
 }
 
 static void pci_set_removable(struct pci_dev *dev)
@@ -1599,10 +1765,23 @@ static void pci_set_removable(struct pci_dev *dev)
 	 * the port is marked with external_facing, such devices are less
 	 * accessible to user / may not be removed by end user, and thus not
 	 * exposed as "removable" to userspace.
+         *
+         * These are the same devices marked as untrusted by the above
+         * function. The ports and endpoints part of the discrete
+         * Thunderbolt/USB4 controller are not marked as removable.
 	 */
-	if (parent &&
-	    (parent->external_facing || dev_is_removable(&parent->dev)))
+        if (dev->untrusted || (parent && dev_is_removable(&parent->dev))) {
+                pci_dbg(dev, "marking as removable\n");
+                pr_info("ESTHER PROBE marking as removable");
 		dev_set_removable(&dev->dev, DEVICE_REMOVABLE);
+	        pr_info("PROBEESTHER device: [%04x:%04x] type %02x class %#08x\n",
+     			        dev->vendor, dev->device, dev->hdr_type, dev->class);
+        	pr_info("PROBEESTHER deviceExternal: %d  deviceRemovable: %d \n",
+                                dev->external_facing,
+                                dev_is_removable(&dev->dev));
+        	pr_info("PROBEESTHER device thunderbolt? %d",
+                                dev->is_thunderbolt);
+        }
 }
 
 /**

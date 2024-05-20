@@ -1,0 +1,186 @@
+
+	pr_info("QUIRKESTHER upstream_portsparent: [%04x:%04x] type %02x class %#08x\n",
+     			        upstream_ports_parent->vendor, upstream_ports_parent->device, upstream_ports_parent->hdr_type, upstream_ports_parent->class);
+	pr_info("QUIRKESTHER upstream_portsparentExternal: %d  parentRemovable: %d \n",
+                                upstream_ports_parent->external_facing,
+                                dev_is_removable(&upstream_ports_parent->dev));
+	pr_info("QUIRKESTHER upstream_portsparent thunderbolt? %d",
+                                upstream_ports_parent->is_thunderbolt);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              OK. so I'm gonna have to do some things differently.
+
+              1) A device that is directly behind a PCIe root or downstream port that
+              has ->external_facing == 1.
+
+              2) It is a PCIE endpoint
+
+              3) It is a sibling to or has any of the below PCI IDs (see
+              drivers/thunderbolt/nhi.h for the definitions):
+
+              Yes, you are missing the 1. that it needs to be directly behind the PCIe
+              root or downstream port that is marked as ->external_facing, and the
+              fact that there can't be NHI's (that's the host controller with the IDs
+              I listed in 3.) anywhere else except starting the topology according the
+              USB4 spec (and the same applies to Thunderbolt 1-3).
+
+              sooo maybe if a device is first on the chain?
+              maybe it can check if it has more than one "is thunderbolt" and if there is multiple than its not internal?
+
+              or maybe it checks if it has the thing behind a PCIE root port within x parent?
+              orrr it checks if a head of a chip exists before it? but just one?
+
+              checking the devfn would work honestly
+
+              e. A PCI Express endpoint is device zero on a PCI Express Link of
+An Introduction to PCI Express
+14
+a given bus number, since only one device (device zero) exists per PCI Express Link. 
+
+hm. lol i guess its the up down? and 0 doesnt map to FN i guess. not sure what it means in this context.
+
+so first we label the device endpoint appropriately as the root endpoint.
+
+then we label other removable endpoints as "endpoints"
+
+and we check on the lower levels if their closest endpoint is right under a root.
+
+
+
+ok so check for nearest endpoint. maybe go up hierarchy until devfn is 0. and then check if its under a root
+my question is---does devfn always go to 0
+
+OH WAIT theres multiple places where it's 0. god.
+maybe we could add a label to the usb-c port that is similar to external-facing. maybe to_usb has to be true?
+
+so you use pci_pcie_type to identify the device type.
+so you find the endpoint. and then you do a check. you find the nearest upstream port, and then check if its right below a root port. if it is, that means this is fixed!
+seems like he just wants this on the nhi and on the bridge controller. i can double check that this keeps things happy security wise. or that nothing doesn't "not work" as a result.
+
+so a test case would be both plugging in a usb but also an external thunderbolt device.
+i guess he doesnt care for me to relable the above bridges as removable.
+
+'
+
+
+> -static inline bool pci_is_thunderbolt_attached(struct pci_dev *pdev)
+> -{
+> -	struct pci_dev *parent = pdev;
+> -
+> -	if (pdev->is_thunderbolt)
+> -		return true;
+> -
+> -	while ((parent = pci_upstream_bridge(parent)))
+> -		if (parent->is_thunderbolt)
+> -			return true;
+> -
+> -	return false;
+> -}
+> -
+	/* The IVRS table describes the AMD IOMMU */
+	status = acpi_get_table("IVRS", 0, &header);
+	if (ACPI_FAILURE(status))
+		return -ENODEV;
+
+
+I should also get lspci -vvv output from multiple devices to show the different shapes of the different JHLs
+
+
+
+ok I tried labeling just endpoints as fixed but when I did that, lspci -vvv had much less info for the lower, nonupstream bridges and usb controller on the external thunderbolt. It lost some functionality
+so i dont think ill have endpoints only as "fixed" unless that is picked upon
+also less logs when I plugged it in happened.
+
+
+there is the option to label only stuff that is 08 and 20 as external facing--- that would be technically more accurate
+i just feel like its safer to just label all downstream bridges as such? I guess that is the dual options that are imperfect that we are faced with.
+
+I could make a generalized diagram which says that 20 doesnt always exist or that its optional rather
+
+and the 08 20 specific fix works great! yayyyy
+
+
+	pr_info("QUIRKESTHER relabel_alpine_ridge: RELABELING TO FIXED");
+
+// JHL7540 4C DD temp TODO remove
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	PCI_DEVICE_ID_INTEL_TITAN_RIDGE_DD_BRIDGE,
+	relabel_internal_thunderbolt_chip);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	0x15f0, carbon_X1_fixup_relabel_alpine_ridge);
+
+
+
+OMG ok so thought. maybe i should check iff the root port has thunderbolt functionality?
+to ensure that its the root port no thunderbolt scenario as opposed to actual plugged in device, just with those pci ids.
+
+
+
+
+
+
+> On Sat, Apr 27, 2024 at 3:17AM Lukas Wunner <lukas@wunner.de> wrote:
+> That is correct, when the user-visible issue occurs, no driver is
+> bound to the NHI and XHCI. The discrete JHL chip is not permitted to
+> attach to the external-facing root port because of the security
+> policy, so the NHI and XHCI are not seen by the computer.
+
+Could you rework your patch to only rectify the NHI's and XHCI's
+device properties and leave the bridges untouched?
+
+The thunderbolt driver will then rectify the bridge's properties
+using the patches on this branch (particularly the one named
+"thunderbolt: Mark PCIe Adapters on Root Switch as non-removable"):
+
+https://github.com/l1k/linux/commits/thunderbolt_associate_v1
+
+This approach keeps most of the code in the thunderbolt driver
+(which has a very clear picture which PCI bridges belong to the
+Host Router and which to Device Routers).  The footprint in the
+PCI core is thus kept minimal, which increases upstream
+acceptability of your patch.
+
+You can match the NHI using DECLARE_PCI_FIXUP_CLASS_FINAL():
+// note - this is different than the ones ive been using!
+
+* Search for PCI_CLASS_SERIAL_USB_USB4 with class shift 0
+  to match a USB4 Host Interface from any vendor.
+* Seach for PCI_CLASS_SYSTEM_OTHER with class shift 8
+  to match a Thunderbolt 1 to 3 Host Interface.
+  I recommend checking the is_thunderbolt bit on those devices
+  to avoid matching a non-NHI.
+
+Then fixup the device properties of the NHI so that it can bind.
+
+To also rectify the properties of the XHCI, you'd have to use
+pci_upstream_bridge() to find the Downstream Port above, check
+whether that's non-NULL.  The bus on which the Downstream Port
+resides is pdev->bus.  On all Host Routers I know, the XHCI is
+below slot 02.0 on that bus, so you could use pci_get_slot()
+to find that Downstream Port, then use pci_get_slot() again
+to find slot 00.0 on that bridge's subordinate bus.  If that
+device has class PCI_CLASS_SERIAL_USB_XHCI, you've found the
+XHCI and can rectify its properties.  Device references acquired
+with pci_get_*() need to be returned with pci_dev_put().
+
+The quirk should be #ifdef'ed to CONFIG_ACPI.  Alternatively,
+it could be declared in pci-acpi.c near pci_acpi_set_external_facing().
+
+
+Thanks,
+
+Lukas
+

@@ -3811,7 +3811,6 @@ DECLARE_PCI_FIXUP_SUSPEND_LATE(PCI_VENDOR_ID_INTEL,
  *
  *                         Root Port
  *                             |
- *                        JHL6540 Chip
  *     ___________________________________________________
  *    |     PCI_EXP_TYPE -> Upstream                      |
  *    |                      Bridge                       |
@@ -3862,8 +3861,20 @@ static bool get_pci_exp_upstream_port(struct pci_dev *dev,
 
 static void relabel_internal_thunderbolt_chip(struct pci_dev *dev)
 {
+#ifdef CONFIG_ACPI
 	struct pci_dev *upstream_port;
+	struct pci_dev *parent;
 	struct pci_dev *upstream_ports_parent;
+        // The dev passed in is the NHI
+	pr_info("SYSTEM OTHER WON QUIRKESTHER device: [%04x:%04x] type %02x class %#08x\n",
+     			        dev->vendor, dev->device, dev->hdr_type, dev->class);
+	pr_info("QUIRKESTHER deviceExternal: %d  deviceRemovable: %d \n",
+                                dev->external_facing,
+                                dev_is_removable(&dev->dev));
+	pr_info("QUIRKESTHER device thunderbolt? %d",
+                                dev->is_thunderbolt);
+        if (!(dev->is_thunderbolt))
+            return;
 
 	// Get the upstream port closest to the dev
 	if (!(get_pci_exp_upstream_port(dev, &upstream_port)))
@@ -3871,27 +3882,59 @@ static void relabel_internal_thunderbolt_chip(struct pci_dev *dev)
 
 	// Next, we confirm if the upstream port is directly behind a PCIe root
 	// port.
-	if (!(upstream_ports_parent == pci_upstream_bridge(upstream_port)))
+        upstream_ports_parent = pci_upstream_bridge(upstream_port);
+	if (!upstream_ports_parent)
 		return;
 	if (!(pci_pcie_type(upstream_ports_parent) == PCI_EXP_TYPE_ROOT_PORT))
 		return; // quirk does not apply
 
 	// If a device's root port already has thunderbolt capabilities, then
 	// it shouldn't have a discrete thunderbolt chip.
-	if (!(upstream_ports_parent->is_thunderbolt))
-		return; // thunderbolt functionality is built into root port
+	//if (pci_is_thunderbolt_attached(upstream_ports_parent))
+	//	return; // thunderbolt functionality is built into root port
 
 	// Apply quirk
 	dev_set_removable(&dev->dev, DEVICE_FIXED);
+	pr_info("labeled FIXED");
+
+
 
 	// External facing bridges must be marked as such so that devices
 	// below them can correctly be labeled as REMOVABLE
 	if ((pci_pcie_type(dev) == PCI_EXP_TYPE_DOWNSTREAM)
 	     && (dev->devfn == 0x08 | dev->devfn == 0x20))
 		dev->external_facing = true;
+
+        parent = pci_upstream_bridge(dev);
+        if (!parent)
+            return;
+        struct pci_dev downstream_port = pci_get_slot(parent->bus, 2);
+        struct pci_dev xhci_dev = pci_get_slot(downstream_port->bus, 0);
+	if (!xhci_dev->class == PCI_CLASS_SERIAL_USB_XHCI)
+		return;
+	dev_set_removable(&xhci_dev->dev, DEVICE_FIXED);
+	xhci_dev->external_facing = true;
+#endif
 }
 
+// does he want me to put any_id for vendor as well?
+// this does not work
+/*DECLARE_PCI_FIXUP_CLASS_FINAL(PCI_VENDOR_ID_INTEL, PCI_ANY_ID,
+        PCI_CLASS_SERIAL_USB_USB4, 0,
+	relabel_internal_thunderbolt_chip);
+        */
+//this actually works on the NHI
+DECLARE_PCI_FIXUP_CLASS_FINAL(PCI_VENDOR_ID_INTEL, PCI_ANY_ID,
+        PCI_CLASS_SYSTEM_OTHER, 8,
+	relabel_internal_thunderbolt_chip);
+
+// oh wait, i think we finx the xhci using the traversal method
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	0x15d4, relabel_internal_thunderbolt_chip);
+// TODO remove bridges
+// and add note that bridges will be updated by the thunderbolt driver
 // JHL6240
+/*
 DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
 	PCI_DEVICE_ID_INTEL_ALPINE_RIDGE_LP_BRIDGE,
 	relabel_internal_thunderbolt_chip);
@@ -3936,6 +3979,13 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
 	relabel_internal_thunderbolt_chip);
 DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
 	0x15ec, relabel_internal_thunderbolt_chip);
+// JHL7540 4C DD temp TODO remove
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	PCI_DEVICE_ID_INTEL_TITAN_RIDGE_DD_BRIDGE,
+	relabel_internal_thunderbolt_chip);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	0x15f0, relabel_internal_thunderbolt_chip);
+        */
 
 /*
  * Following are device-specific reset methods which can be used to
@@ -6119,10 +6169,6 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56c0, aspm_l1_acceptable_latency
 DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x56c1, aspm_l1_acceptable_latency);
 
 
-/*
- * Puff chromeboxes specifically have an issue with the RTL811h chip
- * enabling ASPM 1.1.  Disable it on those models.
- */
 static const struct dmi_system_id chromebox_puff_match_table[] = {
 	{
 		.matches = {
@@ -6171,64 +6217,19 @@ static const struct dmi_system_id chromebox_puff_match_table[] = {
 
 static void puff_rtl8168_aspm_settings(struct pci_dev *dev)
 {
+	const u8 CFG_9346         = 0x50;
+	const u8 CFG_9346_LOCK    = 0x00;
+	const u8 CFG_9346_UNLOCK  = 0xc0;
+	const u8 CMD_REG_ASPM     = 0xb0;
+	const u32 ASPM_L1_2_MASK  = 0xe059000f;
+
 	if (dmi_check_system(chromebox_puff_match_table)) {
-		pci_info(dev, "Disabling ASPM L1\n");
-		pci_disable_link_state(dev, PCIE_LINK_STATE_L1);
+		pci_write_config_byte(dev,  CFG_9346,     CFG_9346_LOCK);
+		pci_write_config_dword(dev, CMD_REG_ASPM, ASPM_L1_2_MASK);
+		pci_write_config_byte(dev,  CFG_9346,     CFG_9346_UNLOCK);
 	}
+
 }
-DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_REALTEK, 0x8168,
+DECLARE_PCI_FIXUP_ENABLE(PCI_VENDOR_ID_REALTEK, 0x8168,
 			puff_rtl8168_aspm_settings);
-#endif
-
-static void rom_bar_overlap_defect(struct pci_dev *dev)
-{
-	pci_info(dev, "working around ROM BAR overlap defect\n");
-	dev->rom_bar_overlap = 1;
-}
-DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_INTEL, 0x1533, rom_bar_overlap_defect);
-DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_INTEL, 0x1536, rom_bar_overlap_defect);
-DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_INTEL, 0x1537, rom_bar_overlap_defect);
-DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_INTEL, 0x1538, rom_bar_overlap_defect);
-
-#ifdef CONFIG_PCIE_DPC
-/*
- * Intel Ice Lake, Tiger Lake and Alder Lake BIOS has a bug that clears
- * the DPC RP PIO Log Size of the integrated Thunderbolt PCIe Root
- * Ports.
- */
-static void dpc_log_size(struct pci_dev *dev)
-{
-	u16 dpc, val;
-
-	dpc = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC);
-	if (!dpc)
-		return;
-
-	pci_read_config_word(dev, dpc + PCI_EXP_DPC_CAP, &val);
-	if (!(val & PCI_EXP_DPC_CAP_RP_EXT))
-		return;
-
-	if (!((val & PCI_EXP_DPC_RP_PIO_LOG_SIZE) >> 8)) {
-		pci_info(dev, "Overriding RP PIO Log Size to 4\n");
-		dev->dpc_rp_log_size = 4;
-	}
-}
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x461f, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x462f, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x463f, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x466e, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x8a1d, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x8a1f, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x8a21, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x8a23, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x9a23, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x9a25, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x9a27, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x9a29, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x9a2b, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x9a2d, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x9a2f, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x9a31, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0xa73f, dpc_log_size);
-DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0xa76e, dpc_log_size);
 #endif

@@ -25,15 +25,24 @@ static void tb_pci_fixup(struct tb_port *port)
 	 * "ExternalFacingPort" in ACPI are incorrectly deemed removable.
 	 * Avoid by marking PCIe Adapters on a Root Switch as fixed.
 	 */
+	pr_info("ESTHER running tb_pci_fixup");
+	pr_info("THUNDERBOLT ESTHER device: [%04x:%04x] type %02x class %#08x\n",
+     			        &port->pdev->dev->vendor,
+                                &port->pdev->dev->device,
+                                &port->pdev->dev->hdr_type,
+                                &port->pdev->dev->class);
 	if (port->sw == port->sw->tb->root_switch) {
 		dev_set_removable(&port->pdev->dev, DEVICE_FIXED);
 		port->pdev->external_facing = true;
 		port->pdev->untrusted = false;
 
 		upstream = pci_upstream_bridge(port->pdev);
+	        pr_info("ESTHER running tb_pci_fixup, got in first loop");
+
 		if (upstream) {
 			dev_set_removable(&port->pdev->dev, DEVICE_FIXED);
 			port->pdev->untrusted = false;
+	                pr_info("ESTHER running tb_pci_fixup, got in second loop");
 		}
 	}
 }

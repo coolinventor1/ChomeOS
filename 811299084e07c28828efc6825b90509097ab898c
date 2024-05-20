@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "360da5a0_2641e9be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-05-20T05:10:44Z",
+      "side": 1,
+      "message": "Confirmed with Intel (via chat) that they have no concern. Let\u0027s land it.",
+      "revId": "811299084e07c28828efc6825b90509097ab898c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

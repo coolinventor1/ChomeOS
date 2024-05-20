@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0197473d_37b9e84d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-05-20T18:13:07Z",
+      "side": 1,
+      "message": "This affects the following Intel chipsets:\n\nhttps://source.corp.google.com/search?q\u003dfile:make.defaults%20kernel-5_4%20-arm\u0026sq\u003dr:chromium%2Fchromiumos%2Fcodesearch%20b:main\n\n* tgl (Tiger Lake)\n* jsl (Jasper Lake)\n* kbl (Kaby Lake: Fizz)\n\n1. Do any boards using those chipsets have the watchdog USE flag enabled, which would cause a change in behavior (by disabling the watchdog they\u0027re using)?\n2. Similar to Guenter\u0027s comment in https://crrev.com/c/5192863, is there something we can point to stating which of those chipsets are affected by the iTCO issue and/or have iTCO disabled in FW?\n\nYou should be able to use `cros query` to answer (1):\nhttps://chromium.googlesource.com/chromiumos/chromite/+/HEAD/docs/cros-query.md\n\nYou should be able to answer (2) with some `grep`ing around in coreboot. For example, checking which have `USE_PM_ACPI_TIMER` disabled leading to disabling iTCO:\n\n```\nsrc/soc/intel/tigerlake/pmc.c\n162:\tif (!CONFIG(USE_PM_ACPI_TIMER))\n```\n\n----\n\nAll of the above information should be listed here in the commit message, so anyone can see it in one place and know that this change is safe.",
+      "revId": "b48e63a88c6a7bb5d8d11b3e2021d8c88ea7b773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

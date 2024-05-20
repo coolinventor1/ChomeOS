@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143fcea4_2a403300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2024-05-20T23:33:36Z",
+      "side": 1,
+      "message": "Verified ToT main applies quirk to Logi Casa on Spherion w/ 5.4.",
+      "revId": "3ce89f1ecc50a60118418b95adbfb30029bf5b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

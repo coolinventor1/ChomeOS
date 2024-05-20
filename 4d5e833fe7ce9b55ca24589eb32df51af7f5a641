@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed01a0a4_aa97a3e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-05-20T22:22:25Z",
+      "side": 1,
+      "message": "please make sure this is translated to the latest kernel (chromeos-6.6 I suppose) so we don\u0027t lose this on kernel uprev",
+      "revId": "4d5e833fe7ce9b55ca24589eb32df51af7f5a641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -127,6 +127,24 @@
       "message": "Yunfei, we decided in a video team meeting today how to better prevent regressions going forward. We decided to require basic testing before \"Verified +1\" and landing driver/SCP CLs. We discussed to use \"-2\" Code-Review to indicate/communicate this more clear. So I will be also using \"-2\" more actively for the purpose too. Nothing wrong with the change here, but just indicating it needs basic testing to be completed. \n\nWe also plan to make this process easier by adding CQ testing to make things easier for you.",
       "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c14d0b_c0068d07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-05-21T23:18:59Z",
+      "side": 1,
+      "message": "Providing the list here. I expect this list to evolve over time.\n\nhttps://docs.google.com/spreadsheets/d/1y8rvMiH1CPkEeeqnawuHh3mRAtecal6H7I1sT8M9At0\n\nH.264\nChromeStackDecoderVerification.h264_main\n\nVP9\nChromeStackDecoderVerification.vp9_0_group1*\nChromeStackDecoderVerification.vp9_2_group1*\n\nAV1\nChromeStackDecoderVerification.av1_common\nChromeStackDecoderVerification.av1_10bit_common\n\nHEVC\nChromeStackDecoderVerification.hevc_main_part_1\nPlatformDecoding.v4l2_stateless_hevc_main_10",
+      "parentUuid": "fb792b75_c5bb8277",
+      "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

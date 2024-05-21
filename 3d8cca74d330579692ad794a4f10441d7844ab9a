@@ -22,6 +22,30 @@
       },
       "revId": "3d8cca74d330579692ad794a4f10441d7844ab9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da5abbb_7b6b1850",
+        "filename": "drivers/media/common/videobuf2/videobuf2-dma-contig.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2024-05-21T17:25:54Z",
+      "side": 1,
+      "message": "This still needs to be solved for the DRM driver, so why remove it from here when it also needs to be solved there?",
+      "parentUuid": "bde24839_3c0c1e1b",
+      "range": {
+        "startLine": 715,
+        "startChar": 44,
+        "endLine": 715,
+        "endChar": 64
+      },
+      "revId": "3d8cca74d330579692ad794a4f10441d7844ab9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde24839_3c0c1e1b",
+        "filename": "drivers/media/common/videobuf2/videobuf2-dma-contig.c",
+        "patchSetId": 105
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 3245515
+      },
+      "writtenOn": "2024-05-21T07:20:38Z",
+      "side": 1,
+      "message": "Since the interface is still discussing in upstream.\n\nhttps://lore.kernel.org/linux-mediatek/779ce30a657754ff945ebd32b66e1c644635e84d.camel@mediatek.com/\n\nAnd it looks vcodec just use the interface for double check.\n\nWe plan to remove this patch in vcodec for the project schedule currently.\n\nIs this ok? @jkardatzke@google.com\n\nand, Is this necessary when vcodec send next version in upstream?",
+      "range": {
+        "startLine": 715,
+        "startChar": 44,
+        "endLine": 715,
+        "endChar": 64
+      },
+      "revId": "3d8cca74d330579692ad794a4f10441d7844ab9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

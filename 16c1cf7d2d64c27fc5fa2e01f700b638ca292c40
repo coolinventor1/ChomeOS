@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68bc8718_1bacf170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-21T01:11:20Z",
+      "side": 1,
+      "message": "Since this is not causing any actual bug in production, I don\u0027t think we can land it in the R127 release branch.",
+      "revId": "16c1cf7d2d64c27fc5fa2e01f700b638ca292c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

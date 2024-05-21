@@ -110,6 +110,23 @@
       "parentUuid": "746757ad_4a16be4c",
       "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb792b75_c5bb8277",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-05-21T21:37:58Z",
+      "side": 1,
+      "message": "Yunfei, we decided in a video team meeting today how to better prevent regressions going forward. We decided to require basic testing before \"Verified +1\" and landing driver/SCP CLs. We discussed to use \"-2\" Code-Review to indicate/communicate this more clear. So I will be also using \"-2\" more actively for the purpose too. Nothing wrong with the change here, but just indicating it needs basic testing to be completed. \n\nWe also plan to make this process easier by adding CQ testing to make things easier for you.",
+      "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

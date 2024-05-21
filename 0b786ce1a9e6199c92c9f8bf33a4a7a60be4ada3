@@ -16,6 +16,23 @@
       "message": "waiting approve",
       "revId": "0b786ce1a9e6199c92c9f8bf33a4a7a60be4ada3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aadb155_981fcd12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-05-21T06:47:39Z",
+      "side": 1,
+      "message": "@fshao@chromium.org https://partnerissuetracker.corp.google.com/issues/340128964#comment9 merge approve",
+      "revId": "0b786ce1a9e6199c92c9f8bf33a4a7a60be4ada3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

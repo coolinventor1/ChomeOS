@@ -16,6 +16,41 @@
       "message": "BTW I don\u0027t really understand if b/311261558#comment47 is in favor of this CHROMIUM or not, though..",
       "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "746757ad_4a16be4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2024-05-21T14:45:01Z",
+      "side": 1,
+      "message": "If this takes too long to land upstream we may have to revert. But I think it is worth landing now to clean up the warning so that we can see if there is anything underlying causing issues.",
+      "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83cc5e81_680c5499",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2024-05-21T14:45:01Z",
+      "side": 1,
+      "message": "comment#47 was against landing this.\nThat comment is in reference to kernel CI testing with both upstream kernel and chromeos kernel. With the `CHROMIUM` patch the kernel CI with the chromeos kernel will fail.",
+      "parentUuid": "26a43f4e_05fdcc76",
+      "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

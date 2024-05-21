@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a43f4e_05fdcc76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-21T12:09:17Z",
+      "side": 1,
+      "message": "BTW I don\u0027t really understand if b/311261558#comment47 is in favor of this CHROMIUM or not, though..",
+      "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

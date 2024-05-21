@@ -22,6 +22,30 @@
       },
       "revId": "43f8a2609de9b3a511b1176c1d0fc723ea8628d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5958be_008cac48",
+        "filename": "sound/soc/intel/boards/sof_sdw.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2024-05-21T19:51:24Z",
+      "side": 1,
+      "message": "Given the conflicts are primarily in SDW and SKL, I am not that concerned. Those are eithher unused in this kernel or have already been migrated off of i believe.",
+      "parentUuid": "6b948ec5_76b55c60",
+      "range": {
+        "startLine": 1384,
+        "startChar": 25,
+        "endLine": 1384,
+        "endChar": 39
+      },
+      "revId": "43f8a2609de9b3a511b1176c1d0fc723ea8628d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

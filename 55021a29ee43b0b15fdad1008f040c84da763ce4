@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "66398a60_ae253284",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-05-21T21:30:13Z",
+      "side": 1,
+      "message": "Yunfei, were you able to run tests locally, which we found regression last time? Also, we want to make sure basic functionality is not broken with this patch. Let me come up with a small list for testing.\n\nRequesting this to be done for this CL for `Verified +1`.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "26a43f4e_05fdcc76",
@@ -49,6 +72,42 @@
       "side": 1,
       "message": "comment#47 was against landing this.\nThat comment is in reference to kernel CI testing with both upstream kernel and chromeos kernel. With the `CHROMIUM` patch the kernel CI with the chromeos kernel will fail.",
       "parentUuid": "26a43f4e_05fdcc76",
+      "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44cd194a_d72a467e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-05-21T21:30:13Z",
+      "side": 1,
+      "message": "I checked with Nicolas in a meeting this morning too.\n\nNicolas is not against the CHROMIUM patch. It\u0027s up to us to decide what\u0027s best for 6.1 kernel for 8188.",
+      "parentUuid": "83cc5e81_680c5499",
+      "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50137ac3_7b6fe912",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-05-21T21:30:13Z",
+      "side": 1,
+      "message": "Yes, I agree.",
+      "parentUuid": "746757ad_4a16be4c",
       "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

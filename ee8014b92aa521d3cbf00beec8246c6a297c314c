@@ -70,6 +70,24 @@
       "parentUuid": "531c0b40_26b42ebd",
       "revId": "ee8014b92aa521d3cbf00beec8246c6a297c314c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a094280_d7bb922d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-22T14:30:57Z",
+      "side": 1,
+      "message": "I see your points. I made a follow-up issue as reminder for the board support.\n\nFor the dts part - I also agree with it, but I\u0027m afraid that\u0027s out of my capacity at this moment... I\u0027ll get back to it once available.",
+      "parentUuid": "4fc6ee07_82b3e577",
+      "revId": "ee8014b92aa521d3cbf00beec8246c6a297c314c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

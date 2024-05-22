@@ -22,6 +22,30 @@
       },
       "revId": "28b4953fe08dd97901da243d2b5b45602a8913c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f924e0_9e48522f",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-05-22T05:50:40Z",
+      "side": 1,
+      "message": "I believe `vm_insert_pages()` is preffered over `vm_insert_page()` e.g. becuase of spin-lock that `insert_page()` acquires.",
+      "parentUuid": "eca56700_3e8e750f",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 2
+      },
+      "revId": "28b4953fe08dd97901da243d2b5b45602a8913c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

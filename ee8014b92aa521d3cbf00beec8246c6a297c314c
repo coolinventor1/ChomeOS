@@ -52,6 +52,24 @@
       "parentUuid": "10fbbbf6_3aabbcb3",
       "revId": "ee8014b92aa521d3cbf00beec8246c6a297c314c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc6ee07_82b3e577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-05-22T14:08:01Z",
+      "side": 1,
+      "message": "FWIW, I\u0027d also advocate that board support should be landing in both 6.1 and 6.6 where possible. We don\u0027t necessarily have to land hacks in 6.6, but for other stuff it would be ideal. I guess part of that is getting dts files posted upstream during development instead of after, which is also something I\u0027d advocate for. All of this makes bisecting regressions much easier for a future uprev.",
+      "parentUuid": "531c0b40_26b42ebd",
+      "revId": "ee8014b92aa521d3cbf00beec8246c6a297c314c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

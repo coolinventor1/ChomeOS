@@ -16,6 +16,24 @@
       "message": "I think we can skip this one in 6.6",
       "revId": "ee8014b92aa521d3cbf00beec8246c6a297c314c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10fbbbf6_3aabbcb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-05-22T13:36:40Z",
+      "side": 1,
+      "message": "Why? That\u0027ll just cause us confusion during the next rebase, won\u0027t it?",
+      "parentUuid": "0e0be8ec_38af8f82",
+      "revId": "ee8014b92aa521d3cbf00beec8246c6a297c314c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -145,6 +145,24 @@
       "parentUuid": "fb792b75_c5bb8277",
       "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb67310_7121b86a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-05-22T08:59:28Z",
+      "side": 1,
+      "message": "H.264\nChromeStackDecoderVerification.h264_main pass\n\nVP9\nChromeStackDecoderVerification.vp9_0_group1* pass\nChromeStackDecoderVerification.vp9_2_group1* pass \n\nAV1\nChromeStackDecoderVerification.av1_common pass\nChromeStackDecoderVerification.av1_10bit_common pass\n\nHEVC (hevc is first time to test tast, the timeout issue is checking)\nChromeStackDecoderVerification.hevc_main_part_1 （AMP_A_Samsung_7.hevc \u0026 AMP_B_Samsung_7.hevc fail）\nPlatformDecoding.v4l2_stateless_hevc_main_10 （some mismatch）",
+      "parentUuid": "49c14d0b_c0068d07",
+      "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

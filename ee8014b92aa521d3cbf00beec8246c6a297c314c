@@ -34,6 +34,24 @@
       "parentUuid": "0e0be8ec_38af8f82",
       "revId": "ee8014b92aa521d3cbf00beec8246c6a297c314c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "531c0b40_26b42ebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-22T14:02:53Z",
+      "side": 1,
+      "message": "I was just thinking because we don\u0027t have board using this panel in 6.6, so it\u0027s fine to skip it and keep the config sticks to what we are really using.\n\nBut I\u0027m not strongly against it, and your point also makes sense... someday we might still need it for new boards or continuous rebase.\n\nSo sure, we can merge it.",
+      "parentUuid": "10fbbbf6_3aabbcb3",
+      "revId": "ee8014b92aa521d3cbf00beec8246c6a297c314c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

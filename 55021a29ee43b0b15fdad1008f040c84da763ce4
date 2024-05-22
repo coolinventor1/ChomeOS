@@ -163,6 +163,24 @@
       "parentUuid": "49c14d0b_c0068d07",
       "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23788bb_81488920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-22T10:34:22Z",
+      "side": 1,
+      "message": "H264 / VP9 and AV1 are passing. (AV1 requires counterpart SCP firmware update)\n\nHEVC fails but at least this recovers some of the tests.\n\nI\u0027ll leave the decision to you guys.",
+      "parentUuid": "dbb67310_7121b86a",
+      "revId": "55021a29ee43b0b15fdad1008f040c84da763ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

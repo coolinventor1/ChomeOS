@@ -608,6 +608,8 @@ static void imgsys_fill_img_buf(struct mtk_imgsys_dev_buffer *dev_buf,
 {
 	struct buf_info *buf_info = &desc_norm->fparams[0][0].bufs[0];
 	int i;
+	struct mtk_imgsys_pipe *pipe = req->imgsys_pipe;
+	struct mtk_imgsys_dev *imgsys_dev = pipe->imgsys_dev;
 
 	desc_norm->fparams_tnum = 1;
 
@@ -620,7 +622,11 @@ static void imgsys_fill_img_buf(struct mtk_imgsys_dev_buffer *dev_buf,
 	buf_info->hflip = dev_buf->hflip;
 	buf_info->vflip = dev_buf->vflip;
 	buf_info->resizeratio = dev_buf->resize_ratio;
-
+	dev_dbg(imgsys_dev->dev,
+			"%s: width = %d, height = %d, format = %d\n",
+			__func__, buf_info->fmt.fmt.pix_mp.width ,
+			buf_info->fmt.fmt.pix_mp.height ,
+			buf_info->fmt.fmt.pix_mp.pixelformat );
 	for (i = 0; i < buf_info->buf.num_planes; i++) {
 		buf_info->buf.planes[i].m.dma_buf.fd = dev_buf->vbb.planes[i].m.fd;
 		buf_info->buf.planes[i].m.dma_buf.offset = dev_buf->vbb.planes[i].data_offset;
@@ -632,6 +638,37 @@ static void imgsys_fill_img_buf(struct mtk_imgsys_dev_buffer *dev_buf,
 		buf_info->fmt.fmt.pix_mp.plane_fmt[i].bytesperline =
 			dev_buf->fmt.fmt.pix_mp.plane_fmt[i].bytesperline;
 	}
+	dev_dbg(imgsys_dev->dev,
+            "[OOO] (%d/%d) num_planes:%d, width:%d, "
+            "height:%d, "
+            "fmt:0x%x,rot:%d, "
+            "hf:%d, vf:%d, ratio:%d, crop(%d_%d_%d_%d), "
+            "fcrop(%d_%d_%d_%d) Plane[0]-fd:%d, ofset:%d, stride:%d, "
+            "bufsize:%d Plane[1]-fd:%d, ofset:%d, stride:%d, "
+            "bufsize:%d Plane[2]-fd:%d, ofset:%d, stride:%d, "
+            "bufsize:%d",
+            req->request_fd,req->id,
+            buf_info->buf.num_planes,
+            buf_info->fmt.fmt.pix_mp.width, buf_info->fmt.fmt.pix_mp.height,
+            buf_info->fmt.fmt.pix_mp.pixelformat, buf_info->rotation,
+            buf_info->hflip, buf_info->vflip, buf_info->resizeratio,
+            buf_info->crop.c.left, buf_info->crop.c.top, buf_info->crop.c.width,
+            buf_info->crop.c.height, buf_info->crop.left_subpix.numerator,
+            buf_info->crop.top_subpix.numerator,
+            buf_info->crop.width_subpix.numerator,
+            buf_info->crop.height_subpix.numerator,
+            buf_info->buf.planes[0].m.dma_buf.fd,
+            buf_info->buf.planes[0].m.dma_buf.offset,
+            buf_info->fmt.fmt.pix_mp.plane_fmt[0].bytesperline,
+            buf_info->fmt.fmt.pix_mp.plane_fmt[0].sizeimage,
+            buf_info->buf.planes[1].m.dma_buf.fd,
+            buf_info->buf.planes[1].m.dma_buf.offset,
+            buf_info->fmt.fmt.pix_mp.plane_fmt[1].bytesperline,
+            buf_info->fmt.fmt.pix_mp.plane_fmt[1].sizeimage,
+            buf_info->buf.planes[2].m.dma_buf.fd,
+            buf_info->buf.planes[2].m.dma_buf.offset,
+            buf_info->fmt.fmt.pix_mp.plane_fmt[2].bytesperline,
+            buf_info->fmt.fmt.pix_mp.plane_fmt[2].sizeimage);
 }
 
 static void imgsys_fill_meta_buf(struct mtk_imgsys_dev_buffer *dev_buf,

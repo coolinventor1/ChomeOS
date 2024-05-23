@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd428e21_8db1b9a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546142
+      },
+      "writtenOn": "2024-05-23T07:31:06Z",
+      "side": 1,
+      "message": "Verified on build R126-15886.11.0 + \nKernel v6.1 cros/release-R126-15886.B-chromeos-6.1 ToT based on manifest R126-15886.11.0 + cherry pick of this CL",
+      "revId": "31c6768231699f349c773773ae5df8bc78277d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7103f0ba_26b56543",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 97
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-05-23T06:21:25Z",
+      "side": 1,
+      "message": "Already do the basic test with these patches: https://partnerissuetracker.corp.google.com/issues/311261558#comment49",
+      "parentUuid": "14116db9_d7cdeb76",
+      "revId": "256ef617042188280c70dec20938ef84194a315a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9477265e_6de6b4e8",
         "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
         "patchSetId": 97

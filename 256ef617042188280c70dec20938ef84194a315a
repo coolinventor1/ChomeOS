@@ -16,6 +16,29 @@
       "message": "+Steve for viz",
       "revId": "256ef617042188280c70dec20938ef84194a315a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9477265e_6de6b4e8",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 97
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-05-23T00:54:44Z",
+      "side": 1,
+      "message": "Are we expecting MS2110R format for H.264 10bit in the future?\n\nShouldn\u0027t this be `Tile mode` not `Raster mode`?\n\nIt conflicts with here. \n\n#define V4L2_PIX_FMT_MS2110T  v4l2_fourcc(\u0027M\u0027, \u0027S\u0027, \u00272\u0027, \u0027T\u0027) /* Mediatek 10-bit block tile mode with one plane */",
+      "range": {
+        "startLine": 1530,
+        "startChar": 20,
+        "endLine": 1530,
+        "endChar": 27
+      },
+      "revId": "256ef617042188280c70dec20938ef84194a315a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

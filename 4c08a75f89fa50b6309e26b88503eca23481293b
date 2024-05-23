@@ -34,6 +34,24 @@
       "parentUuid": "8247601b_98e4fb22",
       "revId": "4c08a75f89fa50b6309e26b88503eca23481293b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65051635_717eff73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-05-23T04:38:30Z",
+      "side": 1,
+      "message": "If I understand the API correctly, it is ok to lose the result after streamoff is called. We can simply do vb2_buffer_done(buf, VB2_BUF_STATE_ERROR) etc.\n\nWe will not block this CL from merging. Feel free to ignore this and move the discussion to the upstream review.",
+      "parentUuid": "594c1021_a095516c",
+      "revId": "4c08a75f89fa50b6309e26b88503eca23481293b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

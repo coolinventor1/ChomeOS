@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0312904_053a6de3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 97
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-05-23T00:58:26Z",
+      "side": 1,
+      "message": "add description that this is for VP9, AV1, HEVC.",
+      "revId": "256ef617042188280c70dec20938ef84194a315a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3e486fc3_d736a6b9",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-05-22T10:23:25Z",
       "side": 1,
       "message": "+Steve for viz",
+      "revId": "256ef617042188280c70dec20938ef84194a315a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14116db9_d7cdeb76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 97
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-05-23T00:58:26Z",
+      "side": 1,
+      "message": "Well, this shouldn\u0027t affect any existing tests in theory as it\u0027s just adding 10bit format for SVP.\n\nI am suggesting to run minimum VP9 8bit \u0026 10bit Tast tests.",
       "revId": "256ef617042188280c70dec20938ef84194a315a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

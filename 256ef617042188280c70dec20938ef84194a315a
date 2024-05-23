@@ -73,6 +73,30 @@
       },
       "revId": "256ef617042188280c70dec20938ef84194a315a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f105065_9cf0090b",
+        "filename": "drivers/media/v4l2-core/v4l2-ioctl.c",
+        "patchSetId": 97
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-05-23T06:06:56Z",
+      "side": 1,
+      "message": "According to jeffrey\u0027s information, no H264 10bit for svp. So needn\u0027t to add H264 secure format.",
+      "parentUuid": "9477265e_6de6b4e8",
+      "range": {
+        "startLine": 1530,
+        "startChar": 20,
+        "endLine": 1530,
+        "endChar": 27
+      },
+      "revId": "256ef617042188280c70dec20938ef84194a315a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

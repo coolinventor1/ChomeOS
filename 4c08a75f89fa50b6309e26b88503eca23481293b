@@ -106,6 +106,24 @@
       "parentUuid": "d31cad26_68efe666",
       "revId": "4c08a75f89fa50b6309e26b88503eca23481293b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba77f14_780ff0e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-23T09:08:30Z",
+      "side": 1,
+      "message": "Not sure if it\u0027s because at some points `mtk_aie_job_wait_finish()` gets called after `mtk_aie_hw_job_finish()`, which is the only place for `complete_all()`\n\nYou might want to trace those functions with ftrace?",
+      "parentUuid": "e92e5c71_d59f4fc3",
+      "revId": "4c08a75f89fa50b6309e26b88503eca23481293b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

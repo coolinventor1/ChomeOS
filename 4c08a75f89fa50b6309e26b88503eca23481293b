@@ -52,6 +52,24 @@
       "parentUuid": "594c1021_a095516c",
       "revId": "4c08a75f89fa50b6309e26b88503eca23481293b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed386146_b4d9d3c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-23T05:03:34Z",
+      "side": 1,
+      "message": "I also think this is a little weird (init_completion() and then immediately complete_all())... but it fixes the issue\n\nMaybe call complete_all() before calling reinit_completion() in job exec? also I guess we can WARN_ON with swait_active() to tell when there\u0027s a thread waiting for the completion in the queue.",
+      "parentUuid": "8247601b_98e4fb22",
+      "revId": "4c08a75f89fa50b6309e26b88503eca23481293b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

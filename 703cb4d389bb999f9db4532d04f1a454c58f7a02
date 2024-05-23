@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02737baf_232e5183",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-05-23T13:39:49Z",
+      "side": 1,
+      "message": "It\u0027s on 5.4 so I assume we should abandon, but FYI since I think you were looking at trace stuff recently...",
+      "revId": "703cb4d389bb999f9db4532d04f1a454c58f7a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5485153_e4be432e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2024-05-23T23:05:04Z",
+      "side": 1,
+      "message": "I\u0027ve verified this commit works with the preceding revert.\n\nI\u0027m not sure why gerrit states it\u0027s a merge conflict, the parent commit in the relation chain crrev.com/c/5565424 is what is required to avoid the the merge conflict.",
+      "revId": "ad12603b1ff5b19582917e5d694e5170c589add7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

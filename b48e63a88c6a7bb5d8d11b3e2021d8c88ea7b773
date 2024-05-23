@@ -34,6 +34,24 @@
       "parentUuid": "0197473d_37b9e84d",
       "revId": "b48e63a88c6a7bb5d8d11b3e2021d8c88ea7b773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2e19a5_bdc68322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-05-23T16:21:26Z",
+      "side": 1,
+      "message": "Great, thanks for this.\n\nI think we should be safe here then, and you should be able to use this as justification for disabling it in v6.6 as well. At least until someone points out another way the HW watchdog could be in use without something like daisydog.",
+      "parentUuid": "4339f7ce_dd4eb061",
+      "revId": "b48e63a88c6a7bb5d8d11b3e2021d8c88ea7b773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

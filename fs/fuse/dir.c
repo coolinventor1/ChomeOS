@@ -937,7 +937,8 @@ static int fuse_chromeos_tmpfile(struct mnt_idmap *idmap, struct inode *dir,
 	args.in_args[0].size = sizeof(inarg);
 	args.in_args[0].value = &inarg;
 
-	return create_new_entry(fm, &args, dir, file->f_path.dentry, S_IFREG);
+	return create_new_entry(idmap, fm, &args, dir, file->f_path.dentry,
+				S_IFREG);
 }
 
 static int fuse_symlink(struct mnt_idmap *idmap, struct inode *dir,

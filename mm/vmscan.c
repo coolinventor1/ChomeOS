@@ -4716,6 +4716,8 @@ static int get_type_to_scan(struct lruvec *lruvec, int swappiness, int *tier_idx
 	read_ctrl_pos(lruvec, LRU_GEN_FILE, 0, gain[LRU_GEN_FILE], &pv);
 	type = positive_ctrl_err(&sp, &pv);
 
+	printk("MGLRU_DEBUG: get_type_to_scan: type: %d, limited refault: %d, pv->refaulted: %d, pv->total: %d, pv->gain: %d, sp->refaulted: %d, sp->total: %d, sp->gain: %d", type, pv.refaulted < MIN_LRU_BATCH, pv.refaulted, pv.total, pv.gain, sp.refaulted, sp.total, sp.gain);
+
 	read_ctrl_pos(lruvec, !type, 0, gain[!type], &sp);
 	for (tier = 1; tier < MAX_NR_TIERS; tier++) {
 		read_ctrl_pos(lruvec, type, tier, gain[type], &pv);
@@ -4753,6 +4755,7 @@ static int isolate_pages(struct lruvec *lruvec, struct scan_control *sc, int swa
 	else
 		type = get_type_to_scan(lruvec, swappiness, &tier);
 
+	printk("MGLRU_DEBUG: start scan_pages: type: %d", type);
 	for (i = !swappiness; i < ANON_AND_FILE; i++) {
 		if (tier < 0)
 			tier = get_tier_idx(lruvec, type);
@@ -4761,9 +4764,12 @@ static int isolate_pages(struct lruvec *lruvec, struct scan_control *sc, int swa
 		if (scanned)
 			break;
 
+		printk("MGLRU_DEBUG: scan_pages flip: type: %d", type);
 		type = !type;
 		tier = -1;
 	}
+
+	printk("MGLRU_DEBUG: end scan_pages");
 
 	*type_scanned = type;
 

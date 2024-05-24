@@ -367,6 +367,7 @@ struct media_entity {
 
 	const struct media_entity_operations *ops;
 
+	int stream_count;
 	int use_count;
 
 	union {

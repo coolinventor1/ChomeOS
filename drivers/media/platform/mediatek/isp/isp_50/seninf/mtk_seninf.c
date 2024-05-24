@@ -495,13 +495,13 @@ static void init_fmt(struct mtk_seninf *priv)
 }
 
 static int seninf_init_cfg(struct v4l2_subdev *sd,
-			   struct v4l2_subdev_pad_config *cfg)
+			   struct v4l2_subdev_state *sd_state)
 {
 	struct v4l2_mbus_framefmt *mf;
 	unsigned int i;
 
 	for (i = 0; i < sd->entity.num_pads; i++) {
-		mf = v4l2_subdev_get_try_format(sd, cfg, i);
+		mf = v4l2_subdev_get_try_format(sd, sd_state, i);
 		*mf = mtk_seninf_default_fmt;
 	}
 
@@ -509,7 +509,7 @@ static int seninf_init_cfg(struct v4l2_subdev *sd,
 }
 
 static int seninf_set_fmt(struct v4l2_subdev *sd,
-			  struct v4l2_subdev_pad_config *cfg,
+			  struct v4l2_subdev_state *sd_state,
 			  struct v4l2_subdev_format *fmt)
 {
 	struct mtk_seninf *priv = container_of(sd, struct mtk_seninf, subdev);
@@ -518,7 +518,7 @@ static int seninf_set_fmt(struct v4l2_subdev *sd,
 		fmt->format.code = MEDIA_BUS_FMT_SBGGR10_1X10;
 
 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
-		*v4l2_subdev_get_try_format(sd, cfg, fmt->pad) = fmt->format;
+		*v4l2_subdev_get_try_format(sd, sd_state, fmt->pad) = fmt->format;
 	} else {
 		priv->fmt[fmt->pad].pad = fmt->pad;
 		priv->fmt[fmt->pad].format.code = fmt->format.code;
@@ -530,13 +530,13 @@ static int seninf_set_fmt(struct v4l2_subdev *sd,
 }
 
 static int seninf_get_fmt(struct v4l2_subdev *sd,
-			  struct v4l2_subdev_pad_config *cfg,
+			  struct v4l2_subdev_state *sd_state,
 			  struct v4l2_subdev_format *fmt)
 {
 	struct mtk_seninf *priv = container_of(sd, struct mtk_seninf, subdev);
 
 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
-		fmt->format = *v4l2_subdev_get_try_format(sd, cfg, fmt->pad);
+		fmt->format = *v4l2_subdev_get_try_format(sd, sd_state, fmt->pad);
 	} else {
 		fmt->format.code = priv->fmt[fmt->pad].format.code;
 		fmt->format.width = priv->fmt[fmt->pad].format.width;
@@ -553,7 +553,7 @@ static int seninf_get_fmt(struct v4l2_subdev *sd,
 }
 
 static int seninf_enum_mbus_code(struct v4l2_subdev *sd,
-				 struct v4l2_subdev_pad_config *cfg,
+				 struct v4l2_subdev_state *sd_state,
 				 struct v4l2_subdev_mbus_code_enum *code)
 {
 	struct mtk_seninf *priv = container_of(sd, struct mtk_seninf, subdev);
@@ -642,7 +642,7 @@ static const struct media_entity_operations seninf_media_ops = {
 };
 
 struct sensor_async_subdev {
-	struct v4l2_async_subdev asd;
+	struct v4l2_async_connection asd;
 	u32 port;
 	u32 lanes;
 };
@@ -650,7 +650,7 @@ struct sensor_async_subdev {
 static int mtk_seninf_notifier_bound
 			(struct v4l2_async_notifier *notifier,
 			 struct v4l2_subdev *sd,
-			 struct v4l2_async_subdev *asd)
+			 struct v4l2_async_connection *asd)
 {
 	struct mtk_seninf *priv =
 		container_of(notifier, struct mtk_seninf, notifier);
@@ -679,20 +679,52 @@ static const struct v4l2_async_notifier_operations mtk_seninf_async_ops = {
 };
 
 static int mtk_seninf_fwnode_parse(struct device *dev,
-				   struct v4l2_fwnode_endpoint *vep,
-				   struct v4l2_async_subdev *asd)
+				   int port,
+				   struct v4l2_async_notifier *notifier)
 {
-	struct sensor_async_subdev *s_asd =
-			container_of(asd, struct sensor_async_subdev, asd);
+	struct sensor_async_subdev *s_asd = NULL;
+	struct fwnode_handle *ep, *fwnode;
+	struct v4l2_fwnode_endpoint vep = {
+		.bus_type = V4L2_MBUS_UNKNOWN,
+	};
+	int ret;
 
-	if (vep->bus_type != V4L2_MBUS_CSI2_DPHY) {
+	ep = fwnode_graph_get_endpoint_by_id(dev_fwnode(dev->parent),
+					     port, 0, 0);
+	if (!ep)
+		return 0;
+
+	fwnode_handle_put(ep);
+
+	s_asd = kzalloc(sizeof(struct sensor_async_subdev), GFP_KERNEL);
+	if (!s_asd)
+		return -ENOMEM;
+
+	fwnode = fwnode_graph_get_remote_endpoint(ep);
+	if (!fwnode) {
+		dev_err(dev, "no remote endpoint found\n");
+		ret = -ENOTCONN;
+		goto out;
+	}
+
+	ret = v4l2_fwnode_endpoint_alloc_parse(ep, &vep);
+	if (ret) {
+		ret = -EINVAL;
+		goto out;
+	}
+
+	if (vep.bus_type != V4L2_MBUS_CSI2_DPHY) {
 		dev_err(dev, "Only CSI2 bus type is currently supported\n");
 		return -EINVAL;
 	}
 
-	s_asd->port = vep->base.port;
-	s_asd->lanes = vep->bus.mipi_csi2.num_data_lanes;
+	s_asd->port = vep.base.port;
+	s_asd->lanes = vep.bus.mipi_csi2.num_data_lanes;
 
+	__v4l2_async_nf_add_subdev(notifier, &s_asd->asd);
+out:
+	fwnode_handle_put(fwnode);
+	kfree(s_asd);
 	return 0;
 }
 
@@ -842,23 +874,19 @@ static int mtk_seninf_media_register(struct mtk_seninf *priv)
 	if (ret < 0)
 		goto err_free_handler;
 
-	v4l2_async_notifier_init(&priv->notifier);
+	v4l2_async_nf_init(&priv->notifier, sd->v4l2_dev);
 	for (i = 0; i < NUM_SENSORS; ++i) {
-		ret = v4l2_async_notifier_parse_fwnode_endpoints_by_port
-			(dev, &priv->notifier, sizeof(struct sensor_async_subdev)
-			, i, mtk_seninf_fwnode_parse);
+		//ret = v4l2_async_nf_parse_fwnode_endpoints_by_port
+		//	(dev, &priv->notifier, sizeof(struct sensor_async_subdev)
+		//	, i, mtk_seninf_fwnode_parse);
+		ret = mtk_seninf_fwnode_parse(dev, i, &priv->notifier);
 		if (ret < 0)
 			goto err_clean_entity;
 	}
 
 	priv->subdev.subdev_notifier = &priv->notifier;
 	priv->notifier.ops = &mtk_seninf_async_ops;
-	ret = v4l2_async_subdev_notifier_register(sd, &priv->notifier);
-	if (ret < 0) {
-		dev_err(dev, "v4l2 async notifier register failed\n");
-		goto err_clean_notififer;
-	}
-
+	v4l2_async_subdev_nf_init(&priv->notifier, sd);
 	ret = v4l2_async_register_subdev(sd);
 	if (ret < 0) {
 		dev_err(dev, "v4l2 async register subdev failed\n");
@@ -867,7 +895,7 @@ static int mtk_seninf_media_register(struct mtk_seninf *priv)
 	return 0;
 
 err_clean_notififer:
-	v4l2_async_notifier_cleanup(&priv->notifier);
+	v4l2_async_nf_cleanup(&priv->notifier);
 err_clean_entity:
 	media_entity_cleanup(&sd->entity);
 err_free_handler:

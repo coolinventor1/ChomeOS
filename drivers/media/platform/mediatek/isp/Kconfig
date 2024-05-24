@@ -1,6 +1,6 @@
 config VIDEO_MEDIATEK_ISP_PASS1
 	tristate "Mediatek ISP Pass 1 driver"
-	depends on VIDEO_V4L2
+	depends on VIDEO_DEV
 	depends on ARCH_MEDIATEK
 	depends on REMOTEPROC
 	select V4L2_FWNODE
@@ -41,7 +41,7 @@ config VIDEO_MEDIATEK_ISP_DIP
 
 config MTK_SENINF
 	tristate "Mediatek mipi csi2 driver"
-	depends on VIDEO_V4L2 && VIDEO_V4L2_SUBDEV_API
+	depends on VIDEO_DEV && VIDEO_V4L2_SUBDEV_API
 	depends on MEDIA_CAMERA_SUPPORT
 	select V4L2_FWNODE
 
@@ -55,4 +55,24 @@ config MTK_SENINF
 	    Choose y if you want to use Mediatek SoCs to create image
 	    capture application such as video recording and still image
 	    capture.
+
+config VIDEO_MEDIATEK_FD
+        tristate "Mediatek face detection processing function"
+        depends on VIDEO_DEV
+        depends on ARCH_MEDIATEK
+        select VIDEOBUF2_DMA_CONTIG
+        select VIDEOBUF2_CORE
+        select VIDEOBUF2_V4L2
+        select VIDEOBUF2_MEMOPS
+        select MEDIA_CONTROLLER
+        select MTK_SCP
+
+        default n
+        help
+                Support the Face Detection (FD) feature in the Mediatek
+                mt8183 Soc.
+
+                FD driver is a V4L2 memory-to-memory device driver which
+                provides hardware accelerated face detection function,
+                it can detect different sizes of faces in a raw image.
 

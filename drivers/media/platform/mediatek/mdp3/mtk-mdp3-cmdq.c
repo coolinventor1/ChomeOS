@@ -14,6 +14,8 @@
 
 #define MDP_PATH_MAX_COMPS	IMG_MAX_COMPONENTS
 
+static void *dip_userdata_dbg;
+
 struct mdp_path {
 	struct mdp_dev		*mdp_dev;
 	struct mdp_comp_ctx	comps[MDP_PATH_MAX_COMPS];
@@ -521,3 +523,26 @@ err_cancel_job:
 	return ret;
 }
 EXPORT_SYMBOL_GPL(mdp_cmdq_send);
+
+int mdp_cmdq_sendtask(struct platform_device *pdev, struct img_config *config,
+		      struct img_ipi_frameparam *param,
+		      struct v4l2_rect *compose,
+		      void (*cmdq_cb)(struct cmdq_cb_data data), void *cb_data)
+{
+	struct mdp_dev *mdp = platform_get_drvdata(pdev);
+	struct mdp_cmdq_param task = {
+		.config = config,
+		.param = param,
+		.composes[0] = compose,
+		.cmdq_cb = cmdq_cb,
+		.cb_data = cb_data,
+		.cmdq_user = MDP_CMDQ_DL,
+	};
+
+	dip_userdata_dbg = cb_data;
+
+	mdp->stage_flag[MDP_CMDQ_DL] = 0;
+
+	return mdp_cmdq_send(mdp, &task);
+}
+EXPORT_SYMBOL_GPL(mdp_cmdq_sendtask);

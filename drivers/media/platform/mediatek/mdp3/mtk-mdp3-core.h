@@ -12,11 +12,14 @@
 #include <linux/soc/mediatek/mtk-mmsys.h>
 #include <linux/soc/mediatek/mtk-mutex.h>
 #include "mtk-mdp3-comp.h"
+#include "mtk-mdp3-regs.h"
 #include "mtk-mdp3-vpu.h"
 
 #define MDP_MODULE_NAME		"mtk-mdp3"
 #define MDP_DEVICE_NAME		"MediaTek MDP3"
 #define MDP_PHANDLE_NAME	"mediatek,mdp3"
+
+#define MDP_STAGE_ERROR(x) (((x) != (0)) || ((x) != (0x3FFF)))
 
 enum mdp_infra_id {
 	MDP_INFRA_MMSYS,
@@ -31,6 +34,12 @@ enum mdp_buffer_usage {
 	MDP_BUFFER_USAGE_MDP2,
 	MDP_BUFFER_USAGE_ISP,
 	MDP_BUFFER_USAGE_WPE,
+};
+
+enum mdp_cmdq_usage {
+	MDP_CMDQ_V4L2,
+	MDP_CMDQ_DL,
+	MDP_CMDQ_NUM
 };
 
 struct mdp_platform_config {
@@ -92,6 +101,9 @@ struct mdp_dev {
 	struct mutex				m2m_lock;
 	atomic_t				suspended;
 	atomic_t				job_count;
+	atomic_t				cmdq_count[MDP_CMDQ_NUM];
+	struct mdp_framechange_param		prev_image;
+	u32	stage_flag[MDP_CMDQ_NUM];
 };
 
 struct mdp_pipe_info {

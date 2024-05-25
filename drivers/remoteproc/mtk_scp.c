@@ -135,8 +135,11 @@ static int scp_ipi_init(struct mtk_scp *scp, const struct firmware *fw)
 {
 	int ret;
 	size_t buf_sz, offset;
+<<<<<<< HEAD   (6c91fe CHROMIUM: media: intel/ipu6: Fix some redundant resources fr)
 	size_t share_buf_offset;
 	const struct mtk_scp_sizes_data *scp_sizes;
+=======
+>>>>>>> BRANCH (886908 Linux 6.1.92)
 
 	/* read the ipi buf addr from FW itself first */
 	ret = scp_elf_read_ipi_buf_addr(scp, fw, &offset);
@@ -156,7 +159,10 @@ static int scp_ipi_init(struct mtk_scp *scp, const struct firmware *fw)
 		return -EOVERFLOW;
 	}
 
+<<<<<<< HEAD   (6c91fe CHROMIUM: media: intel/ipu6: Fix some redundant resources fr)
 	scp_sizes = scp->data->scp_sizes;
+=======
+>>>>>>> BRANCH (886908 Linux 6.1.92)
 	scp->recv_buf = (struct mtk_share_obj __iomem *)
 			(scp->sram_base + offset);
 	share_buf_offset = sizeof(scp->recv_buf->id)

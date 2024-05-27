@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69bde243_ee92e637",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1598362
+      },
+      "writtenOn": "2024-05-27T04:29:04Z",
+      "side": 1,
+      "message": "Could you please confirm Line #156 and #200 in cros-ec-keyboard.h?",
+      "revId": "34d37cff39ac4f8b294567527809017cf73eb5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df5a60f6_7dd85205",
+        "filename": "include/dt-bindings/input/cros-ec-keyboard.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1598362
+      },
+      "writtenOn": "2024-05-27T04:29:04Z",
+      "side": 1,
+      "message": "According to \"scan matrix v 3.0 without numpad.pdf\", KEY_RIGHTCTRL should be \"0x03, 0x0e\"?",
+      "revId": "34d37cff39ac4f8b294567527809017cf73eb5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b87593_37c2f60b",
+        "filename": "include/dt-bindings/input/cros-ec-keyboard.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1598362
+      },
+      "writtenOn": "2024-05-27T04:29:04Z",
+      "side": 1,
+      "message": "According to \"scan matrix v 3.0 without numpad.pdf\", 57 should be KEY_RIGHTSHIFT?",
+      "revId": "34d37cff39ac4f8b294567527809017cf73eb5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

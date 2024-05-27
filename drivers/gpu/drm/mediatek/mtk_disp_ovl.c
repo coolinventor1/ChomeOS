@@ -870,7 +870,7 @@ static const struct mtk_disp_ovl_data mt8195_ovl_driver_data = {
 	.num_formats = ARRAY_SIZE(mt8195_formats),
 	.supports_clrfmt_ext = true,
 	.crc_ofs = mt8195_ovl_crc_ofs,
-	.crc_cnt = ARRAY_SIZE(mt8195_ovl_crc_ofs),
+	//.crc_cnt = ARRAY_SIZE(mt8195_ovl_crc_ofs),
 };
 
 static const struct of_device_id mtk_disp_ovl_driver_dt_match[] = {

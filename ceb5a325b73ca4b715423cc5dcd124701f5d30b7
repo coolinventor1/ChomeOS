@@ -16,6 +16,29 @@
       "message": "Defer to HsinYi for check",
       "revId": "ceb5a325b73ca4b715423cc5dcd124701f5d30b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0abe9a83_b6fb6cd2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-veluza-sku131075.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-05-27T02:58:25Z",
+      "side": 1,
+      "message": "if all veluza is two wire, you can move to dtsi. But if some uses one wire, use the current code.",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "ceb5a325b73ca4b715423cc5dcd124701f5d30b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

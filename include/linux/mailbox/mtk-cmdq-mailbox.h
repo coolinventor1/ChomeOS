@@ -85,6 +85,7 @@ struct cmdq_pkt {
 	struct device		*dev;
 	void			*cl;
 	bool			loop;
+	void			*sec_data;
 };
 
 struct cmdq_thread {

@@ -39,6 +39,30 @@
       },
       "revId": "ceb5a325b73ca4b715423cc5dcd124701f5d30b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83cdae01_d110a411",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-veluza-sku131075.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1222044
+      },
+      "writtenOn": "2024-05-27T07:44:43Z",
+      "side": 1,
+      "message": "The 180 sku uses one-wire setting in mt8186-corsola-veluza-sku65536.dts, so we keep the current configuration.\n\nRef:\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/arch/arm64/boot/dts/mediatek/mt8186-corsola-veluza-sku65536.dts",
+      "parentUuid": "0abe9a83_b6fb6cd2",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "ceb5a325b73ca4b715423cc5dcd124701f5d30b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

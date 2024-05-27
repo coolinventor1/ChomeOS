@@ -93,6 +93,42 @@ struct gce_plat {
 	u32 gce_num;
 };
 
+static void cmdq_dump_pkt_buffer(struct cmdq *cmdq, struct cmdq_task *task)
+{
+	int i;
+	u32 cur_pc = 0, end_pc = 0;
+
+	if (!task) {
+		pr_err("%s: task is NULL\n", __func__);
+		return;
+	}
+
+	cur_pc = readl(task->thread->base + CMDQ_THR_CURR_ADDR) << cmdq->pdata->shift;
+	end_pc = readl(task->thread->base + CMDQ_THR_END_ADDR) << cmdq->pdata->shift;
+
+	pr_info("!!! %s: current inst (pc:0x%08x end:0x%08x, inst_num:%zu) in thread:%ld !!!\n",
+		__func__, cur_pc, end_pc, task->pkt->cmd_buf_size / CMDQ_INST_SIZE,
+		(task->thread->base - cmdq->base - CMDQ_THR_BASE) / CMDQ_THR_SIZE);
+	pr_info("===============DUMP CMD BUFFER START===============\n");
+
+	for (i = 0; i < task->pkt->cmd_buf_size; i += CMDQ_INST_SIZE) {
+		u32 pc = 0;
+
+		if (!task->pkt->va_base) {
+			pr_err("cmd buffer is NULL!\n");
+			return;
+		}
+
+		pc = task->pkt->va_base + i;
+		pr_info("%scmd_buf[%03d](pc:0x%08x)=0x%08x %08x",
+			(cur_pc == pc) ? ">> " : "", i / CMDQ_INST_SIZE, pc,
+			readl(task->pkt->va_base + i + CMDQ_INST_SIZE / 2),
+			readl(task->pkt->va_base + i));
+	}
+
+	pr_info("===============DUMP CMD BUFFER END===============\n");
+}
+
 static void cmdq_sw_ddr_enable(struct cmdq *cmdq, bool enable)
 {
 	WARN_ON(clk_bulk_enable(cmdq->pdata->gce_num, cmdq->clocks));
@@ -116,6 +152,7 @@ EXPORT_SYMBOL(cmdq_get_shift_pa);
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
 	u32 status;
+	void *ovl_reg = ioremap(0x1c000000, 0x10000);
 
 	writel(CMDQ_THR_SUSPEND, thread->base + CMDQ_THR_SUSPEND_TASK);
 
@@ -123,10 +160,20 @@ static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 	if (!(readl(thread->base + CMDQ_THR_ENABLE_TASK) & CMDQ_THR_ENABLED))
 		return 0;
 
+	pr_err("OVL_INTEN=0x%x, OVL_EN=0x%x\n", readl(ovl_reg + 0x4), readl(ovl_reg + 0xc));
+
 	if (readl_poll_timeout_atomic(thread->base + CMDQ_THR_CURR_STATUS,
 			status, status & CMDQ_THR_STATUS_SUSPENDED, 0, 10)) {
-		dev_err(cmdq->mbox.dev, "suspend GCE thread 0x%x failed\n",
-			(u32)(thread->base - cmdq->base));
+		struct cmdq_task *task, *tmp;
+
+		dev_err(cmdq->mbox.dev, "suspend GCE thread %ld failed\n",
+			((thread->base - cmdq->base - CMDQ_THR_BASE) / CMDQ_THR_SIZE));
+
+		list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
+						 list_entry) {
+			cmdq_dump_pkt_buffer(cmdq, task);
+		}
+
 		return -EFAULT;
 	}
 
@@ -546,8 +593,15 @@ wait:
 	spin_unlock_irqrestore(&thread->chan->lock, flags);
 	if (readl_poll_timeout_atomic(thread->base + CMDQ_THR_ENABLE_TASK,
 				      enable, enable == 0, 1, timeout)) {
-		dev_err(cmdq->mbox.dev, "Fail to wait GCE thread 0x%x done\n",
-			(u32)(thread->base - cmdq->base));
+		dev_err(cmdq->mbox.dev, "Fail to wait GCE thread idx:%ld done, en:0x%x, status:0x%x\n",
+			(thread->base - cmdq->base - CMDQ_THR_BASE) / CMDQ_THR_SIZE,
+			readl(thread->base + CMDQ_THR_ENABLE_TASK),
+			readl(thread->base + CMDQ_THR_CURR_STATUS));
+
+		list_for_each_entry_safe(task, tmp, &thread->task_busy_list,
+						 list_entry) {
+			cmdq_dump_pkt_buffer(cmdq, task);
+		}
 
 		return -EFAULT;
 	}

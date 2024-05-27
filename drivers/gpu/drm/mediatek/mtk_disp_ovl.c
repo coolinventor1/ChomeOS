@@ -315,9 +315,13 @@ void mtk_ovl_start(struct device *dev)
 	if (ovl->data->crc_cnt) {
 		/* enable crc  and its related clocks */
 		writel_relaxed(OVL_CRC_EN, ovl->regs + DISP_REG_OVL_TRIG);
-		reg |= OVL_OP_8BIT_MODE | OVL_HG_FOVL_CK_ON | OVL_HF_FOVL_CK_ON;
+		reg |= OVL_OP_8BIT_MODE | OVL_HG_FOVL_CK_ON | OVL_HF_FOVL_CK_ON | BIT(9);
 	}
 	writel_relaxed(reg, ovl->regs + DISP_REG_OVL_EN);
+
+	// Set DCM0 / DCM1
+	writel_relaxed(0xffffffff, ovl->regs + 0x2a0);
+	writel_relaxed(0xffffffff, ovl->regs + 0x2a4);
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	mtk_crtc_start_crc_cmdq(&ovl->crc);

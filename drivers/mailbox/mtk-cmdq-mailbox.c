@@ -75,6 +75,35 @@ struct gce_plat {
 	u32 gce_num;
 };
 
+static void cmdq_dump_pkt_buffer(struct cmdq *cmdq, struct cmdq_task *task)
+{
+	int i;
+	u32 cur_pc = 0, end_pc = 0;
+
+	if (!task) {
+		pr_err("%s: task is NULL\n", __func__);
+		return;
+	}
+
+	cur_pc = readl(task->thread->base + CMDQ_THR_CURR_ADDR) << cmdq->pdata->shift;
+	end_pc = readl(task->thread->base + CMDQ_THR_END_ADDR) << cmdq->pdata->shift;
+
+	pr_info("!!! %s: current inst (pc:0x%x08x end:0x%08x, inst_num:%zu) in thread:%ld !!!\n",
+		__func__, cur_pc, end_pc, task->pkt->cmd_buf_size / CMDQ_INST_SIZE,
+		(task->thread->base - cmdq->base - CMDQ_THR_BASE) / CMDQ_THR_SIZE);
+	pr_info("===============DUMP CMD BUFFER START===============\n");
+
+	for (i = 0; i < task->pkt->cmd_buf_size; i += CMDQ_INST_SIZE) {
+		u32 pc = task->pkt->va_base + i;
+
+		pr_info("%scmd_buf[%03d](pc:0x%08x)=0x%08x %08x",
+			(cur_pc == pc) ? ">> " : "", i / CMDQ_INST_SIZE, pc,
+			readl(pc + CMDQ_INST_SIZE / 2), readl(pc));
+	}
+
+	pr_info("===============DUMP CMD BUFFER END===============\n");
+}
+
 static void cmdq_sw_ddr_enable(struct cmdq *cmdq, bool enable)
 {
 	WARN_ON(clk_bulk_enable(cmdq->pdata->gce_num, cmdq->clocks));
@@ -521,7 +550,7 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 	struct cmdq_thread *thread = (struct cmdq_thread *)chan->con_priv;
 	struct cmdq_cb_data data;
 	struct cmdq *cmdq = dev_get_drvdata(chan->mbox->dev);
-	struct cmdq_task *task, *tmp;
+	struct cmdq_task *task = NULL, *tmp;
 	unsigned long flags;
 	u32 enable;
 	u32 idx = CMDQ_THR_IDX(thread, cmdq);
@@ -570,8 +599,12 @@ wait:
 	spin_unlock_irqrestore(&thread->chan->lock, flags);
 	if (readl_poll_timeout_atomic(thread->base + CMDQ_THR_ENABLE_TASK,
 				      enable, enable == 0, 1, timeout)) {
-		dev_err(cmdq->mbox.dev, "Fail to wait GCE thread 0x%x done\n",
-			(u32)(thread->base - cmdq->base));
+		dev_err(cmdq->mbox.dev, "Fail to wait GCE thread idx:%ld done, en:0x%x, status:0x%x\n",
+			(thread->base - cmdq->base - CMDQ_THR_BASE) / CMDQ_THR_SIZE,
+			readl(thread->base + CMDQ_THR_ENABLE_TASK),
+			readl(thread->base + CMDQ_THR_CURR_STATUS));
+
+		cmdq_dump_pkt_buffer(cmdq, task);
 
 		return -EFAULT;
 	}

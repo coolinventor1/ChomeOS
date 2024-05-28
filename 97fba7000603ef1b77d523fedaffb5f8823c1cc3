@@ -16,6 +16,24 @@
       "message": "It will be updated after OS define the keymap value of Accessibility.",
       "revId": "97fba7000603ef1b77d523fedaffb5f8823c1cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5afdaf8_dd3ce235",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-kyogre.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1598362
+      },
+      "writtenOn": "2024-05-28T07:14:30Z",
+      "side": 1,
+      "message": "For EVT Unit, this assignment is applied.",
+      "parentUuid": "20243b4c_154746f0",
+      "revId": "97fba7000603ef1b77d523fedaffb5f8823c1cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

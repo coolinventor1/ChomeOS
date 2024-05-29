@@ -12,6 +12,7 @@
 #include <linux/usb/typec_altmode.h>
 #include <linux/usb/typec_mux.h>
 #include <linux/usb/typec_retimer.h>
+#include <linux/timer.h>
 #include <linux/workqueue.h>
 
 /* Supported alt modes. */
@@ -59,6 +60,12 @@ struct cros_typec_port {
 	struct typec_mux *mux;
 	struct typec_retimer *retimer;
 	struct usb_role_switch *role_sw;
+	/* Counters of devices attached. */
+	uint8_t usb2_count;
+	uint8_t usb3_count;
+
+	/* Timer for sending notification about usb-2 only connection. */
+	struct timer_list usb2_notification;
 
 	/* Variables keeping track of switch state. */
 	struct typec_mux_state state;

@@ -1013,7 +1013,7 @@ ap_i2c_eusb: &i2c6 {
 			pinmux = <PINMUX_GPIO191__FUNC_SDA4>,
 				 <PINMUX_GPIO190__FUNC_SCL4>;
 			bias-pull-up;
-			drive-strength = <MTK_DRIVE_4mA>;
+			drive-strength = <MTK_DRIVE_2mA>;
 		};
 	};
 
@@ -1022,7 +1022,7 @@ ap_i2c_eusb: &i2c6 {
 			pinmux = <PINMUX_GPIO177__FUNC_SDA5>,
 				 <PINMUX_GPIO176__FUNC_SCL5>;
 			bias-pull-up;
-			drive-strength = <MTK_DRIVE_4mA>;
+			drive-strength = <MTK_DRIVE_2mA>;
 		};
 	};
 
@@ -1031,7 +1031,7 @@ ap_i2c_eusb: &i2c6 {
 			pinmux = <PINMUX_GPIO105__FUNC_SDA6>,
 				 <PINMUX_GPIO104__FUNC_SCL6>;
 			bias-pull-up;
-			drive-strength = <MTK_DRIVE_4mA>;
+			drive-strength = <MTK_DRIVE_2mA>;
 		};
 	};
 

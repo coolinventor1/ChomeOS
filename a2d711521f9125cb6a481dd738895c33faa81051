@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4279838c_4450f0e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-05-29T01:22:41Z",
+      "side": 1,
+      "message": "kingdisplay-kd101ne3: Support for starry er88577 panel",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "a2d711521f9125cb6a481dd738895c33faa81051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35cc0b4b_3111bfa6",
+        "filename": "drivers/gpu/drm/panel/panel-kingdisplay-kd101ne3.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-05-29T01:22:41Z",
+      "side": 1,
+      "message": "return 0;",
+      "range": {
+        "startLine": 324,
+        "startChar": 1,
+        "endLine": 324,
+        "endChar": 26
+      },
+      "revId": "a2d711521f9125cb6a481dd738895c33faa81051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

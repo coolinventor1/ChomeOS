@@ -94,6 +94,30 @@
       },
       "revId": "43f8a2609de9b3a511b1176c1d0fc723ea8628d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5278fe82_58ce6e3e",
+        "filename": "sound/soc/intel/boards/sof_sdw.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2024-05-29T11:19:46Z",
+      "side": 1,
+      "message": "One question, does these commits still useful for v5.15? My intention of creating this upstream backport is to reduce the backport effort of new codec enabling. If there will be no enabling on v5.15, then it\u0027s ok to drop these backport commits.",
+      "parentUuid": "09dad350_674c61fa",
+      "range": {
+        "startLine": 1384,
+        "startChar": 25,
+        "endLine": 1384,
+        "endChar": 39
+      },
+      "revId": "43f8a2609de9b3a511b1176c1d0fc723ea8628d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

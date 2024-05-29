@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef1048e_fd338f04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564607
+      },
+      "writtenOn": "2024-05-29T11:06:57Z",
+      "side": 1,
+      "message": "There are open items in the bug at the process level that prevent us from taking this. Clarifications in the bug.",
+      "revId": "43755fab919fe7d39c0d4f4c96e3d251f8a8dee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

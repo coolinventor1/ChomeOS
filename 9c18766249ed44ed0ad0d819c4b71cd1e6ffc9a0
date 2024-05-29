@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e7ba94_de4d8006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-29T03:22:10Z",
+      "side": 1,
+      "message": "Landing SCP changes first. private SVP changes gets stuck at code owner approval (issues with OWNERS file?)",
+      "revId": "9c18766249ed44ed0ad0d819c4b71cd1e6ffc9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -5,7 +5,6 @@
  * Copyright (c) 2022 MediaTek Inc.
  * Author: Trevor Wu <trevor.wu@mediatek.com>
  */
-
 #include <linux/bitfield.h>
 #include <linux/input.h>
 #include <linux/module.h>

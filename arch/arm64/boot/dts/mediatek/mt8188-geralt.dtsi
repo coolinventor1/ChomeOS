@@ -1165,6 +1165,13 @@
 			};
 	};
 
+	tas2563_pins_default: tas2563_irq {
+		pins-irq {
+			pinmux = <PINMUX_GPIO109__FUNC_B_GPIO109>;
+			input-enable;
+			};
+	};
+
 	mmc1_pins_default: mmc1-pins-default {
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO163__FUNC_B1_MSDC1_CMD>,

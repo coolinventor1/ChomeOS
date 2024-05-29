@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76feaac6_a47bba56",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-05-29T01:54:00Z",
+      "side": 0,
+      "message": "Should we apply the change of 7e6d6f27522bc to after line 976?",
+      "revId": "612a54604cdcc26776f553f723289f65a710147a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

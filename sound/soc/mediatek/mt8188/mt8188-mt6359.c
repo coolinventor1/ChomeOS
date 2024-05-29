@@ -45,6 +45,8 @@
 #define MAX98390_DEV2_NAME     "max98390.0-003a" /* front right */
 #define MAX98390_DEV3_NAME     "max98390.0-003b" /* front left */
 
+
+#define TAS2563_CODEC_DAI     "tas2781_codec"
 /*
  * Nau88l25
  */
@@ -1385,7 +1387,7 @@ static int mt8188_mt6359_dev_probe(struct platform_device *pdev)
 			   strcmp(dai_link->name, "ETDM2_OUT_BE") == 0 ||
 			   strcmp(dai_link->name, "ETDM1_IN_BE") == 0 ||
 			   strcmp(dai_link->name, "ETDM2_IN_BE") == 0) {
-			if (!strcmp(dai_link->codecs->dai_name, MAX98390_CODEC_DAI)) {
+			if (!strcmp(dai_link->codecs->dai_name, MAX98390_CODEC_DAI) || !strcmp(dai_link->codecs->dai_name, TAS2563_CODEC_DAI)) {
 				/*
 				 * The TDM protocol settings with fixed 4 slots are defined in
 				 * mt8188_max98390_ops. Two amps is I2S mode,

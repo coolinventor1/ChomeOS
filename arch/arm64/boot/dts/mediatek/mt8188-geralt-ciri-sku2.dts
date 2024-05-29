@@ -62,5 +62,4 @@
 		codec {
 			sound-dai = <&es8326>;
 		};
-	};
 };

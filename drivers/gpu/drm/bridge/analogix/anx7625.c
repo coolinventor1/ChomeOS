@@ -861,9 +861,9 @@ static int anx7625_hdcp_disable(struct anx7625_data *ctx)
 				 TX_HDCP_CTRL0, ~HARD_AUTH_EN & 0xFF);
 }
 
-static int anx7625_hdcp_enable(struct anx7625_data *ctx)
+static int anx7625_hdcp_enable(struct anx7625_data *ctx, int hct)
 {
-	u8 bcap;
+	u8 bcap, bcap_2_2;
 	int ret;
 	struct device *dev = ctx->dev;
 
@@ -873,17 +873,34 @@ static int anx7625_hdcp_enable(struct anx7625_data *ctx)
 		return ret;
 	}
 
-	/* Read downstream capability */
-	ret = anx7625_aux_trans(ctx, DP_AUX_NATIVE_READ, DP_AUX_HDCP_BCAPS, 1, &bcap);
+	/* Read downstream HDCP 2.2 capability */
+	ret = anx7625_aux_trans(ctx, DP_AUX_NATIVE_READ,
+				DP_HDCP_2_2_REG_RX_CAPS_OFFSET, 1, &bcap_2_2);
 	if (ret < 0)
 		return ret;
 
-	if (!(bcap & DP_BCAPS_HDCP_CAPABLE)) {
-		pr_warn("downstream not support HDCP 1.4, cap(%x).\n", bcap);
-		return 0;
-	}
+	if (!(bcap_2_2 & BIT(1))) {
+		dev_dbg(dev, "downstream not support HDCP 2.2, cap(%x)\n", bcap_2_2);
 
-	dev_dbg(dev, "enable HDCP 1.4\n");
+		if (hct == DRM_MODE_HDCP_CONTENT_TYPE1) {
+			dev_dbg(dev, "Video source is HDCP 2.2, SINK device not support HDCP 2.2\n");
+			return 0;
+		}
+		dev_dbg(dev, "continue to detect HDCP 1.4\n");
+
+		/* Read downstream 1.4 capability */
+		ret = anx7625_aux_trans(ctx, DP_AUX_NATIVE_READ, DP_AUX_HDCP_BCAPS, 1, &bcap);
+		if (ret < 0)
+			return ret;
+
+		if (!(bcap & DP_BCAPS_HDCP_CAPABLE)) {
+			pr_warn("downstream not support HDCP 1.4, cap(%x).\n", bcap);
+			return 0;
+		}
+		dev_dbg(dev, "enable HDCP 1.4\n");
+	} else {
+		dev_dbg(dev, "enable HDCP 2.2\n");
+	}
 
 	/* First clear HDCP state */
 	ret = anx7625_reg_write(ctx, ctx->i2c.tx_p0_client,
@@ -907,7 +924,10 @@ static int anx7625_hdcp_enable(struct anx7625_data *ctx)
 		return ret;
 	}
 
-	ret = anx7625_write_or(ctx, ctx->i2c.rx_p1_client, 0xee, 0x20);
+	if (bcap_2_2 & BIT(1))
+		ret = anx7625_write_or(ctx, ctx->i2c.rx_p1_client, 0xee, 0x40);
+	else
+		ret = anx7625_write_or(ctx, ctx->i2c.rx_p1_client, 0xee, 0x20);
 
 	/* Try auth flag */
 	ret |= anx7625_write_or(ctx, ctx->i2c.rx_p1_client, 0xec, 0x10);
@@ -2151,6 +2171,49 @@ static void hdcp_check_work_func(struct work_struct *work)
 	drm_modeset_unlock(&drm_dev->mode_config.connection_mutex);
 }
 
+static int anx7625_connector_atomic_check(struct anx7625_data *ctx,
+					  struct drm_connector_state *state)
+{
+	struct device *dev = ctx->dev;
+	int cp;
+
+	dev_dbg(dev, "hdcp state check\n");
+	cp = state->content_protection;
+
+	if (cp == ctx->hdcp_cp)
+		return 0;
+
+	if (cp == DRM_MODE_CONTENT_PROTECTION_DESIRED) {
+		if (ctx->dp_en) {
+			dev_dbg(dev, "enable HDCP\n");
+			anx7625_hdcp_enable(ctx, state->hdcp_content_type);
+
+			queue_delayed_work(ctx->hdcp_workqueue,
+					   &ctx->hdcp_work,
+					   msecs_to_jiffies(2000));
+		}
+	}
+
+	if (cp == DRM_MODE_CONTENT_PROTECTION_UNDESIRED) {
+		if (ctx->hdcp_cp != DRM_MODE_CONTENT_PROTECTION_ENABLED) {
+			dev_err(dev, "current CP is not ENABLED\n");
+			return -EINVAL;
+		}
+		anx7625_hdcp_disable(ctx);
+		ctx->hdcp_cp = DRM_MODE_CONTENT_PROTECTION_UNDESIRED;
+		drm_hdcp_update_content_protection(ctx->connector,
+						   ctx->hdcp_cp);
+		dev_dbg(dev, "update CP to UNDESIRE\n");
+	}
+
+	if (cp == DRM_MODE_CONTENT_PROTECTION_ENABLED) {
+		dev_err(dev, "Userspace illegal set to PROTECTION ENABLE\n");
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
 static int anx7625_bridge_attach(struct drm_bridge *bridge,
 				 enum drm_bridge_attach_flags flags)
 {
@@ -2392,7 +2455,7 @@ static int anx7625_bridge_atomic_check(struct drm_bridge *bridge,
 	anx7625_bridge_mode_fixup(bridge, &crtc_state->mode,
 				  &crtc_state->adjusted_mode);
 
-	return 0;
+	return anx7625_connector_atomic_check(ctx, conn_state);
 }
 
 static void anx7625_bridge_atomic_enable(struct drm_bridge *bridge,
@@ -2430,7 +2493,7 @@ static void anx7625_bridge_atomic_enable(struct drm_bridge *bridge,
 	if (conn_state->content_protection == DRM_MODE_CONTENT_PROTECTION_DESIRED) {
 		if (ctx->dp_en) {
 			dev_dbg(dev, "enable HDCP\n");
-			anx7625_hdcp_enable(ctx);
+			anx7625_hdcp_enable(ctx, conn_state->hdcp_content_type);
 
 			queue_delayed_work(ctx->hdcp_workqueue,
 					   &ctx->hdcp_work,

@@ -112,6 +112,7 @@ struct mtk_dvo {
 	struct pinctrl_state *pins_dvo;
 	u32 output_fmt;
 	int refcount;
+	int pixel_clk_enable;
 	enum mtk_dvo_golden_setting_level gs_level;
 };
 
@@ -236,7 +237,7 @@ static void mtk_dvo_buffer_ctrl(struct mtk_dvo *dvo)
 
 static void mtk_dvo_trailing_blank_setting(struct mtk_dvo *dvo)
 {
-	//shuijing hard code, why 20
+	//hard code, why 20
 	mtk_dvo_mask(dvo, DVO_TGEN_V_LAST_TRAILING_BLANK, 0x20, V_LAST_TRAILING_BLANK_MASK);
 	mtk_dvo_mask(dvo, DVO_TGEN_OUTPUT_DELAY_LINE, 0x20, EXT_TG_DLY_LINE_MASK);
 }
@@ -285,6 +286,20 @@ static void mtk_dvo_golden_setting(struct mtk_dvo *dvo)
  *     mtk_dvo_mask(dvo, DVO_PATTERN_COLOR, PAT_G, PAT_G);
  * }
  */
+
+static void mtk_dvo_pm_ctl(struct mtk_dvo *dvo, bool enable)
+{
+	/* DISP_EDPTX_PWR_CON */
+	void *address = ioremap(0x31B50074, 0x1);
+
+	if (enable)
+		writel(0xC2FC224D, address);
+	else
+		writel(0xC2FC2372, address);
+
+	if (address)
+		iounmap(address);
+}
 
 static void mtk_dvo_shadow_ctrl(struct mtk_dvo *dvo)
 {
@@ -436,9 +451,10 @@ static void mtk_dvo_power_off(struct mtk_dvo *dvo)
 		return;
 
 	mtk_dvo_disable(dvo);
+
+	clk_disable_unprepare(dvo->engine_clk);
 	clk_disable_unprepare(dvo->tvd_clk);
 	clk_disable_unprepare(dvo->pixel_clk);
-	clk_disable_unprepare(dvo->engine_clk);
 }
 
 static int mtk_dvo_power_on(struct mtk_dvo *dvo)
@@ -447,6 +463,17 @@ static int mtk_dvo_power_on(struct mtk_dvo *dvo)
 
 	if (++dvo->refcount != 1)
 		return 0;
+
+	if(!dvo->pixel_clk_enable) {
+		ret = clk_prepare_enable(dvo->pixel_clk);
+		if (ret) {
+			dev_err(dvo->dev, "Failed to enable pixel clock: %d\n", ret);
+			goto err_pixel;
+		}
+	} else
+		dvo->pixel_clk_enable= false;
+
+	clk_set_parent(dvo->pixel_clk, dvo->dvo_clk);
 
 	ret = clk_prepare_enable(dvo->tvd_clk);
 	if (ret) {
@@ -458,12 +485,6 @@ static int mtk_dvo_power_on(struct mtk_dvo *dvo)
 	if (ret) {
 		dev_err(dvo->dev, "Failed to enable engine clock: %d\n", ret);
 		goto err_refcount;
-	}
-
-	ret = clk_prepare_enable(dvo->pixel_clk);
-	if (ret) {
-		dev_err(dvo->dev, "Failed to enable pixel clock: %d\n", ret);
-		goto err_pixel;
 	}
 
 	return 0;
@@ -487,7 +508,7 @@ static int mtk_dvo_set_display_mode(struct mtk_dvo *dvo,
 	struct videomode vm = { 0 };
 	unsigned long pll_rate;
 	unsigned int factor;
-	void *TOPCK_BASE = ioremap(0x1000c000, 0x4);
+	//void *TOPCK_BASE = ioremap(0x1000c000, 0x4);
 	void *TOPCK_BASE1 = ioremap(0x32400000, 0x4);
 
 	writel(0xFFFFFFFF, TOPCK_BASE1 + 0x108);
@@ -599,9 +620,6 @@ static int mtk_dvo_set_display_mode(struct mtk_dvo *dvo,
  *     vsync_rodd = vsync_lodd;
  * }
  */
-
-	writel(0x80000000, TOPCK_BASE + 0x48);
-	writel(0x8000, TOPCK_BASE + 0x4);
 
 	mtk_dvo_sw_reset(dvo, true);
 	pr_info("[eDPTX] %s-\n", __func__);
@@ -757,11 +775,14 @@ static int mtk_dvo_bridge_attach(struct drm_bridge *bridge,
 	struct mtk_dvo *dvo = bridge_to_dvo(bridge);
 	int ret = 0;
 	// DISP_EDPTX_PWR_CON
-	void *TOPCK_BASE = ioremap(0x31B50000, 0x4);
 
-	writel(0xC2FC224D, TOPCK_BASE + 0x74);
-
-	mtk_dvo_power_on(dvo);
+	ret = clk_prepare_enable(dvo->pixel_clk);
+	if (ret)
+		dev_info(dvo->dev, "[eDPTX]Failed to enable pixel clock: %d\n", ret);
+	/* set DVO switch 26Mhz crystal */
+	clk_set_parent(dvo->pixel_clk, dvo->dvo_clk);
+	dvo->pixel_clk_enable = true;
+	//mtk_dvo_power_on(dvo);
 
 	dev_info(dvo->dev, "[eDPTX] %s+\n", __func__);
 	ret = drm_bridge_attach(bridge->encoder, dvo->next_bridge,
@@ -792,18 +813,15 @@ static void mtk_dvo_bridge_disable(struct drm_bridge *bridge)
 
 	if (dvo->pinctrl && dvo->pins_gpio)
 		pinctrl_select_state(dvo->pinctrl, dvo->pins_gpio);
+	mtk_dvo_pm_ctl(dvo, false);
 }
 
 static void mtk_dvo_bridge_enable(struct drm_bridge *bridge)
 {
 	struct mtk_dvo *dvo = bridge_to_dvo(bridge);
-	void *TOPCK_BASE1 = ioremap(0x1000c000, 0x4);
-
-	writel(0xC2FC224D, TOPCK_BASE1 + 0x74);
-	writel(0xff000000, TOPCK_BASE1 + 0x48);
-	writel(0x00008000, TOPCK_BASE1 + 0x4);
 
 	dev_info(dvo->dev, "[eDPTX] %s+\n", __func__);
+	mtk_dvo_pm_ctl(dvo, true);
 	if (dvo->pinctrl && dvo->pins_dvo)
 		pinctrl_select_state(dvo->pinctrl, dvo->pins_dvo);
 
@@ -1143,9 +1161,6 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 		return dev_err_probe(dev, ret, "Failed to add component.\n");
 
 	dev_info(dev, "[eDPTX] %s-\n", __func__);
-	//mtk_dvo_bridge_attach(&dvo->bridge, 1);
-
-	//mtk_dvo_bridge_enable(&dvo->bridge);
 
 	return 0;
 }

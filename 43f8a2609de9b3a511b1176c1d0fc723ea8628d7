@@ -118,6 +118,30 @@
       },
       "revId": "43f8a2609de9b3a511b1176c1d0fc723ea8628d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc446eaf_0b205e91",
+        "filename": "sound/soc/intel/boards/sof_sdw.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2024-05-30T21:27:32Z",
+      "side": 1,
+      "message": "waiting for a response from uprev team",
+      "parentUuid": "5278fe82_58ce6e3e",
+      "range": {
+        "startLine": 1384,
+        "startChar": 25,
+        "endLine": 1384,
+        "endChar": 39
+      },
+      "revId": "43f8a2609de9b3a511b1176c1d0fc723ea8628d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

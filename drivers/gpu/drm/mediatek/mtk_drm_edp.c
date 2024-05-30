@@ -1033,18 +1033,6 @@ static u32 mtk_edp_hwirq_get_clear(struct mtk_edp *mtk_edp)
 
 static void mtk_edp_hwirq_enable(struct mtk_edp *mtk_edp, bool enable)
 {
-/*
- *      mtk_edp_update_bits(mtk_edp, MTK_DP_TRANS_P0_3418,
- *               enable ? 0 :
- *               IRQ_MASK_DP_TRANS_P0_DISC_IRQ |
- *               IRQ_MASK_DP_TRANS_P0_CONN_IRQ |
- *               IRQ_MASK_DP_TRANS_P0_INT_IRQ,
- *               IRQ_MASK_DP_TRANS_P0_MASK);
- */
-	mtk_edp_update_bits(mtk_edp, MTK_DP_TOP_IRQ_MASK,
-			    ENCODER_IRQ_MSK | TRANS_IRQ_MSK,
-			ENCODER_IRQ_MSK | TRANS_IRQ_MSK);
-
 	if (enable)
 		mtk_edp_update_bits(mtk_edp, REG_3660_AUX_TX_P0,
 				    0x0, HPD_CONNECT_EVENT | HPD_INTERRUPT_EVENT | HPD_DISCONNECT_EVENT);
@@ -2318,6 +2306,7 @@ static irqreturn_t mtk_edp_hpd_event(int hpd, void *dev)
 
 static int mtk_edp_wait_hpd_asserted(struct drm_dp_aux *mtk_aux, unsigned long wait_us)
 {
+/*
 	struct mtk_edp *mtk_edp = container_of(mtk_aux, struct mtk_edp, aux);
 	u32 val;
 	int ret;
@@ -2340,8 +2329,8 @@ static int mtk_edp_wait_hpd_asserted(struct drm_dp_aux *mtk_aux, unsigned long w
 		return ret;
 	}
 
-	pr_info("[eDPTX] %s+\n", __func__);
-
+	pr_info("[eDPTX] %s-\n", __func__);
+*/
 	return 0;
 }
 
@@ -3359,8 +3348,10 @@ static int mtk_edp_suspend(struct device *dev)
 {
 	struct mtk_edp *mtk_edp = dev_get_drvdata(dev);
 
+	dev_info(mtk_edp->dev, "[eDPTX] %s+\n", __func__);
+
 	mtk_edp_power_disable(mtk_edp);
-	if (mtk_edp->bridge.type != DRM_MODE_CONNECTOR_eDP)
+	if (mtk_edp->use_hpd)
 		mtk_edp_hwirq_enable(mtk_edp, false);
 	pm_runtime_put_sync(dev);
 
@@ -3373,7 +3364,7 @@ static int mtk_edp_resume(struct device *dev)
 
 	pm_runtime_get_sync(dev);
 	mtk_edp_init_port(mtk_edp);
-	if (mtk_edp->bridge.type != DRM_MODE_CONNECTOR_eDP)
+	if (mtk_edp->use_hpd)
 		mtk_edp_hwirq_enable(mtk_edp, true);
 	mtk_edp_power_enable(mtk_edp);
 

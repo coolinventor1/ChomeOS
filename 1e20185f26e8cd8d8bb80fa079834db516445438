@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f8bb89_22223654",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-05-30T08:26:03Z",
+      "side": 1,
+      "message": "I think it would be better to pick the exact CL from the ddk repo (including the kernel version check) to make them more consistent and the code will remain the same during next sync, although it won\u0027t make any difference theoretically.",
+      "revId": "1e20185f26e8cd8d8bb80fa079834db516445438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

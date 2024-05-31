@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e4d93b_84725bd8",
+        "filename": "fs/proc/base.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2024-05-31T16:56:35Z",
+      "side": 1,
+      "message": "What does MAYBE_RO imply here ?\n\nCan this be changed through sysctl during runtime ?",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 26
+      },
+      "revId": "1ec8411ae63467274521a4dba2d16ebcb5a1c0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

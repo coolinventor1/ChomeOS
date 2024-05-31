@@ -2993,6 +2993,25 @@ long fuse_do_ioctl(struct file *file, unsigned int cmd, unsigned long arg,
 		ap.num_pages++;
 	}
 
+	/* 
+	 * DROPCACHES triggers evict_inodes in the kernel, but doesn't need to
+	 * send a request to the client.
+	 */
+	if (cmd == FS_IOC_DROPCACHES) {
+		struct shrink_control sc = {
+			.gfp_mask = GFP_KERNEL,
+			.nr_to_scan = 10000, /* TODO(keiichiw): Set the proper value. (count?) */
+		};
+
+		/* Prune dcache first, as icaches are pinned to them */
+		prune_dcache_sb(ff->fm->sb, &sc);
+		sc.nr_to_scan = 10000;
+		prune_icache_sb(ff->fm->sb, &sc);
+		outarg.result = 0;
+		err = 0;
+		goto out;
+	}
+
 
 	/* okay, let's send it to the client */
 	ap.args.opcode = FUSE_IOCTL;

@@ -1222,6 +1222,7 @@ long prune_dcache_sb(struct super_block *sb, struct shrink_control *sc)
 	shrink_dentry_list(&dispose);
 	return freed;
 }
+EXPORT_SYMBOL_GPL(prune_dcache_sb);
 
 static enum lru_status dentry_lru_isolate_shrink(struct list_head *item,
 		struct list_lru_one *lru, spinlock_t *lru_lock, void *arg)

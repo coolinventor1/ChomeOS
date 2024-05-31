@@ -3048,6 +3048,9 @@ extern void unlock_new_inode(struct inode *);
 extern void discard_new_inode(struct inode *);
 extern unsigned int get_next_ino(void);
 extern void evict_inodes(struct super_block *sb);
+extern long prune_dcache_sb(struct super_block *sb, struct shrink_control *sc);
+extern long prune_icache_sb(struct super_block *sb, struct shrink_control *sc);
+
 
 /*
  * Userspace may rely on the the inode number being non-zero. For example, glibc

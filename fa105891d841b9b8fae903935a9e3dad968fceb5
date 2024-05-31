@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7eea75f_f2af6096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001886
+      },
+      "writtenOn": "2024-05-31T08:13:44Z",
+      "side": 1,
+      "message": "Verified this series with Rex on R127-15904.0.0 and NPU works well.",
+      "revId": "fa105891d841b9b8fae903935a9e3dad968fceb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

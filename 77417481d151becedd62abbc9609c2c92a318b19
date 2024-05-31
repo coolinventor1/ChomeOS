@@ -33,6 +33,24 @@
       "message": "this is not shown in the sent patch.",
       "revId": "77417481d151becedd62abbc9609c2c92a318b19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47188e6a_06962620",
+        "filename": "include/linux/mailbox/mtk-cmdq-mailbox.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-05-31T07:17:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b8df1c2_2588bb5c",
+      "revId": "77417481d151becedd62abbc9609c2c92a318b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

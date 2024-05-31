@@ -16,6 +16,24 @@
       "message": "causing build error, assigning value to const variable",
       "revId": "5e5e3be48dfb4a6a7d57a048ee653c6d03c98b97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1848ba10_aa4cd899",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1546109
+      },
+      "writtenOn": "2024-05-31T23:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e07ffc1_cc43399d",
+      "revId": "5e5e3be48dfb4a6a7d57a048ee653c6d03c98b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

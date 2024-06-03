@@ -16,6 +16,24 @@
       "message": "Also append `b:338910158`",
       "revId": "c2d08dd3fda514000c7afa083a6b36ff469723f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bccdf0f_7e56739b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-06-03T01:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95504e45_b9ccf396",
+      "revId": "c2d08dd3fda514000c7afa083a6b36ff469723f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

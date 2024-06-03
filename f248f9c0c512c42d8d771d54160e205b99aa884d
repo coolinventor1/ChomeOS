@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad81621b_f3664d51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343053
+      },
+      "writtenOn": "2024-06-03T10:37:20Z",
+      "side": 1,
+      "message": "Hi Drew, PTAL!\n\nI\u0027ve verified this on a volteer device together with the 2 other follow-up CLs in this series using https://chromium-review.googlesource.com/c/chromium/src/+/5587916 . And size hints can be read successfully.\n\nI will try on other kernel versions (5.4 and 6.6) later.",
+      "revId": "f248f9c0c512c42d8d771d54160e205b99aa884d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

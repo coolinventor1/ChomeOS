@@ -16,6 +16,24 @@
       "message": "Could you describe more about the conflict? I can\u0027t tell what was the diff from here and the sent patch",
       "revId": "135d8e477bedecc09f7586f4bc1a6900c513bc00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0480b127_a66a61f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 103
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-03T07:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4eecb1f_745714a2",
+      "revId": "135d8e477bedecc09f7586f4bc1a6900c513bc00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

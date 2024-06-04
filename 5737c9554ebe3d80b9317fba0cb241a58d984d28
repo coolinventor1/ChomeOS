@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d242ac7_8fa37742",
+        "filename": "include/linux/scatterlist.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-06-04T06:12:11Z",
+      "side": 1,
+      "message": "1) This should be replaced by:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5545527\n\n2) From https://lore.kernel.org/linux-mediatek/cef8f87d-edab-41d8-8b95-f3fc39ad7f74@amd.com/\n\nThis flags is not allowed. the vcodec and drm should not use it.\nVcodec just use this for check, it can not removed at vcodec.\nDRM use a internal solution temp:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5173266/119/drivers/gpu/drm/mediatek/mtk_gem.c#311",
+      "parentUuid": "08a83454_bf3013d4",
+      "range": {
+        "startLine": 297,
+        "startChar": 31,
+        "endLine": 297,
+        "endChar": 40
+      },
+      "revId": "5737c9554ebe3d80b9317fba0cb241a58d984d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f742842_7a0b2472",
         "filename": "include/linux/scatterlist.h",
         "patchSetId": 6

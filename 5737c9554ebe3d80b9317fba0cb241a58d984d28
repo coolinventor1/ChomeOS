@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e97d16c8_dd72cc8f",
+        "filename": "include/linux/scatterlist.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-06-04T09:07:42Z",
+      "side": 1,
+      "message": "typo fixed",
+      "parentUuid": "e20357b5_5c58be57",
+      "range": {
+        "startLine": 262,
+        "startChar": 15,
+        "endLine": 262,
+        "endChar": 24
+      },
+      "revId": "5737c9554ebe3d80b9317fba0cb241a58d984d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72fc074e_bbfe205e",
         "filename": "include/linux/scatterlist.h",
         "patchSetId": 6
@@ -145,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12d97707_069ade4c",
+        "filename": "include/linux/scatterlist.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-06-04T09:07:42Z",
+      "side": 1,
+      "message": "typo fixed",
+      "parentUuid": "29b1b663_3deb0e8d",
+      "range": {
+        "startLine": 297,
+        "startChar": 31,
+        "endLine": 297,
+        "endChar": 40
+      },
+      "revId": "5737c9554ebe3d80b9317fba0cb241a58d984d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f742842_7a0b2472",
         "filename": "include/linux/scatterlist.h",
         "patchSetId": 6
@@ -192,6 +240,24 @@
       "side": 1,
       "message": "Thanks for the reply. I will talk with yunfei.\nIf I send upstream, the codec\u0027s cover letter will comment \"it depends on the dma-heap patchset\".",
       "parentUuid": "4116c032_25738712",
+      "revId": "5737c9554ebe3d80b9317fba0cb241a58d984d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d9d9181_ae216528",
+        "filename": "include/linux/scatterlist.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2024-06-04T09:07:42Z",
+      "side": 1,
+      "message": "typo fixed",
+      "parentUuid": "a627fd9c_fe518395",
       "revId": "5737c9554ebe3d80b9317fba0cb241a58d984d28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

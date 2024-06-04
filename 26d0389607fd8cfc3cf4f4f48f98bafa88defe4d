@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ff7137_456edab9",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-06-04T21:29:52Z",
+      "side": 1,
+      "message": "I believe this belongs to:\n`if (stream-\u003elast_fid !\u003d fid) {`\n\nCheck https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4909186",
+      "range": {
+        "startLine": 1172,
+        "startChar": 0,
+        "endLine": 1172,
+        "endChar": 41
+      },
+      "revId": "26d0389607fd8cfc3cf4f4f48f98bafa88defe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4130aafc_33308cbf",
+        "filename": "include/trace/events/uvc_video.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-06-04T21:29:52Z",
+      "side": 1,
+      "message": "Do we care about the validity of these fields?\n\n- The timeframe will be almost all the time not used.\n- The timestamp will be invalid\n\nI believe we can only trust sequence.",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "26d0389607fd8cfc3cf4f4f48f98bafa88defe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

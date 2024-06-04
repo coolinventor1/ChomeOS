@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e1e916_76d6e44f",
+        "filename": "include/linux/scatterlist.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-04T10:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e97d16c8_dd72cc8f",
+      "range": {
+        "startLine": 262,
+        "startChar": 15,
+        "endLine": 262,
+        "endChar": 24
+      },
+      "revId": "5737c9554ebe3d80b9317fba0cb241a58d984d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72fc074e_bbfe205e",
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "typo fixed",
       "parentUuid": "29b1b663_3deb0e8d",
+      "range": {
+        "startLine": 297,
+        "startChar": 31,
+        "endLine": 297,
+        "endChar": 40
+      },
+      "revId": "5737c9554ebe3d80b9317fba0cb241a58d984d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "752b59e3_84edf333",
+        "filename": "include/linux/scatterlist.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-04T10:08:45Z",
+      "side": 1,
+      "message": "To make sure, which patch do you want to apply? This or the https://crrev.com/c/5545527 series?",
+      "parentUuid": "12d97707_069ade4c",
       "range": {
         "startLine": 297,
         "startChar": 31,

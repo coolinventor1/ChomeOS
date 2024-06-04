@@ -1686,7 +1686,7 @@
 				static-coefficient = <2427750>;
 				dynamic-coefficient = <4687>;
 				ts = <20000 2000 (-20) 2>;
-				thermal-zone = "cpu_thermal";
+				thermal-zone = "cpu-thermal";
 			};
 			power_model@1 {
 				compatible = "arm,mali-g72-power-model";
@@ -2258,8 +2258,14 @@
 			polling-delay = <0>;
 			thermal-sensors = <&thermal 1>;
 			sustainable-power = <5000>;
-			trips {};
-			cooling-maps {};
+
+			trips {
+				tzts1_crit: tzts1-crit {
+					temperature = <115000>;
+					hysteresis = <2000>;
+					type = "critical";
+				};
+			};
 		};
 
 		tzts2: tzts2 {
@@ -2267,8 +2273,13 @@
 			polling-delay = <0>;
 			thermal-sensors = <&thermal 2>;
 			sustainable-power = <5000>;
-			trips {};
-			cooling-maps {};
+			trips {
+				tzts2_crit: tzts2-crit {
+					temperature = <115000>;
+					hysteresis = <2000>;
+					type = "critical";
+				};
+			};
 		};
 
 		tzts3: tzts3 {
@@ -2276,8 +2287,13 @@
 			polling-delay = <0>;
 			thermal-sensors = <&thermal 3>;
 			sustainable-power = <5000>;
-			trips {};
-			cooling-maps {};
+			trips {
+				tzts3_crit: tzts3-crit {
+					temperature = <115000>;
+					hysteresis = <2000>;
+					type = "critical";
+				};
+			};
 		};
 
 		tzts4: tzts4 {
@@ -2285,8 +2301,13 @@
 			polling-delay = <0>;
 			thermal-sensors = <&thermal 4>;
 			sustainable-power = <5000>;
-			trips {};
-			cooling-maps {};
+			trips {
+				tzts4_crit: tzts4-crit {
+					temperature = <115000>;
+					hysteresis = <2000>;
+					type = "critical";
+				};
+			};
 		};
 
 		tzts5: tzts5 {
@@ -2294,8 +2315,13 @@
 			polling-delay = <0>;
 			thermal-sensors = <&thermal 5>;
 			sustainable-power = <5000>;
-			trips {};
-			cooling-maps {};
+			trips {
+				tzts5_crit: tzts5-crit {
+					temperature = <115000>;
+					hysteresis = <2000>;
+					type = "critical";
+				};
+			};
 		};
 
 		tztsABB: tztsABB {
@@ -2303,8 +2329,13 @@
 			polling-delay = <0>;
 			thermal-sensors = <&thermal 6>;
 			sustainable-power = <5000>;
-			trips {};
-			cooling-maps {};
+			trips {
+				tztsABB_crit: tztsABB-crit {
+					temperature = <115000>;
+					hysteresis = <2000>;
+					type = "critical";
+				};
+			};
 		};
 	};
 };

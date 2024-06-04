@@ -22,6 +22,30 @@
       },
       "revId": "1ec8411ae63467274521a4dba2d16ebcb5a1c0cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b959cd8c_c7fef867",
+        "filename": "fs/proc/base.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2024-06-04T08:37:08Z",
+      "side": 1,
+      "message": "\u003e What does MAYBE_RO imply here ?\n\n\nThis defines a read only static key which can only be initialized once at very early boot time (when parsing kernel parameters which can enable/disable it) then it is read-only.\n\nThe MAYBE means that it can also be enabled/disabled via the respective CONFIG_* options, which means we can disable/enable at build time.\n\n\u003e Can this be changed through sysctl during runtime ?\n\nNo, that is not possible.",
+      "parentUuid": "a8e4d93b_84725bd8",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 26
+      },
+      "revId": "1ec8411ae63467274521a4dba2d16ebcb5a1c0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

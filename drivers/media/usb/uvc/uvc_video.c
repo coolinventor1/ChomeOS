@@ -22,6 +22,9 @@
 
 #include <media/v4l2-common.h>
 
+#define CREATE_TRACE_POINTS
+#include <trace/events/uvc_video.h>
+
 #include "uvcvideo.h"
 
 /* ------------------------------------------------------------------------
@@ -1094,6 +1097,7 @@ static int uvc_video_decode_start(struct uvc_streaming *stream,
 		stream->sequence++;
 		if (stream->sequence)
 			uvc_video_stats_update(stream);
+		trace_uvc_video_decode_start(stream->sequence);
 	}
 
 	uvc_video_clock_decode(stream, buf, data, len);
@@ -1264,6 +1268,8 @@ static void uvc_video_decode_end(struct uvc_streaming *stream,
 		buf->state = UVC_BUF_STATE_READY;
 		if (stream->dev->quirks & UVC_QUIRK_STREAM_NO_FID)
 			stream->last_fid ^= UVC_STREAM_FID;
+
+		trace_uvc_video_decode_end(stream->sequence);
 	}
 }
 

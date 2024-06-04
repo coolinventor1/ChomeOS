@@ -16,6 +16,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8746281792185175985) is being automatically retried for the following reasons:\n- Some tests are now retryable:eve-cq.hw.cq-minimal, fizz-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "b66b278f9af0fc9938b2bb7a577e7d1f72ff90d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee07c679_6819083f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-06-04T14:40:13Z",
+      "side": 1,
+      "message": "Hold to verify if the context condition (BPF programs attached to tracepoints are now rejected ...) is met.",
+      "revId": "b66b278f9af0fc9938b2bb7a577e7d1f72ff90d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

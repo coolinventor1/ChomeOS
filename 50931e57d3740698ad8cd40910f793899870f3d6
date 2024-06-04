@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "902758e3_d783d33a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-06-04T02:26:35Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8746110367883702209) is being automatically retried for the following reasons:\n- Some child builders are now retryable:brya-bazel-lite-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "50931e57d3740698ad8cd40910f793899870f3d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

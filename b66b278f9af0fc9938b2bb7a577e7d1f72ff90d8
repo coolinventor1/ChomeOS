@@ -33,6 +33,23 @@
       "message": "Hold to verify if the context condition (BPF programs attached to tracepoints are now rejected ...) is met.",
       "revId": "b66b278f9af0fc9938b2bb7a577e7d1f72ff90d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "174d3f2d_b232e708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-06-04T14:43:24Z",
+      "side": 1,
+      "message": "Confirmed. Commit \"bpf: Allow delete from sockmap/sockhash only if update is allowed\" is in chromeos-6.6. We can apply this patch.",
+      "revId": "b66b278f9af0fc9938b2bb7a577e7d1f72ff90d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

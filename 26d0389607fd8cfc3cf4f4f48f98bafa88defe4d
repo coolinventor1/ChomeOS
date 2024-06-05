@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de9ad597_1f9c6703",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-06-05T01:57:57Z",
+      "side": 1,
+      "message": "Not sure. The buffer seqno and timestamp are assigned later\n\n```\nbuf-\u003ebuf.sequence \u003d stream-\u003esequence;\nbuf-\u003ebuf.vb2_buf.timestamp \u003d ktime_to_ns(uvc_video_get_time());\n```\n\nIf we want to use `buf` data in the trace event.",
+      "parentUuid": "22ff7137_456edab9",
+      "range": {
+        "startLine": 1172,
+        "startChar": 0,
+        "endLine": 1172,
+        "endChar": 41
+      },
+      "revId": "26d0389607fd8cfc3cf4f4f48f98bafa88defe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4130aafc_33308cbf",
         "filename": "include/trace/events/uvc_video.h",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-04T21:29:52Z",
       "side": 1,
       "message": "Do we care about the validity of these fields?\n\n- The timeframe will be almost all the time not used.\n- The timestamp will be invalid\n\nI believe we can only trust sequence.",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "26d0389607fd8cfc3cf4f4f48f98bafa88defe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73cf5e85_a58690c6",
+        "filename": "include/trace/events/uvc_video.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-06-05T01:57:57Z",
+      "side": 1,
+      "message": "I don\u0027t understand this.\n\nYou are saying that we only snould carry `seqno` in the event and drop the reset of the fields?",
+      "parentUuid": "4130aafc_33308cbf",
       "range": {
         "startLine": 16,
         "startChar": 1,

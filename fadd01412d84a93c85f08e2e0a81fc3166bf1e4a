@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdba4e95_3a01f624",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-05T01:00:02Z",
+      "side": 1,
+      "message": "got M126 merge approval b/342719074#comment20",
+      "revId": "fadd01412d84a93c85f08e2e0a81fc3166bf1e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,29 @@
       "message": "Already present",
       "revId": "696ca1b4dadfc3d4fea07b8ece66d9d4d5923624",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d64197c4_d89f96d6",
+        "filename": "drivers/gpu/drm/panfrost/panfrost_gpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-06-05T02:52:43Z",
+      "side": 1,
+      "message": "Please revert these whitespace changes.",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 25
+      },
+      "revId": "696ca1b4dadfc3d4fea07b8ece66d9d4d5923624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

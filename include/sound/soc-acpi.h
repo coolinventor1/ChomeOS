@@ -72,6 +72,7 @@ static inline struct snd_soc_acpi_mach *snd_soc_acpi_codec_list(void *arg)
  * @subsystem_device: optional PCI SSID device value
  * @subsystem_id_set: true if a value has been written to
  *		      subsystem_vendor and subsystem_device.
+ * @bt_link_mask: BT offload link enabled on the board
  */
 struct snd_soc_acpi_mach_params {
 	u32 acpi_ipc_irq_index;
@@ -87,6 +88,7 @@ struct snd_soc_acpi_mach_params {
 	unsigned short subsystem_vendor;
 	unsigned short subsystem_device;
 	bool subsystem_id_set;
+	u32 bt_link_mask;
 };
 
 /**
@@ -162,6 +164,12 @@ struct snd_soc_acpi_link_adr {
  * topology file name
  */
 #define SND_SOC_ACPI_TPLG_INTEL_CODEC_NAME BIT(4)
+
+/*
+ * when set the BT offload name suffix '-bt' will be appended to topology file
+ * name if the feature is implemented in ACPI NHLT table
+ */
+#define SND_SOC_ACPI_TPLG_INTEL_BT_OFFLOAD BIT(5)
 
 /**
  * snd_soc_acpi_mach: ACPI-based machine descriptor. Most of the fields are

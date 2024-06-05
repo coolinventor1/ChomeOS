@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86baf911_1fb18b5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-06-05T04:23:31Z",
+      "side": 1,
+      "message": "You might need to include \"drm/i915: Drop -Wstringop-overflow\" to ensure this builds without warnings.",
+      "revId": "666e1d8dee9594f8d18258e7d7d8f99433132e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

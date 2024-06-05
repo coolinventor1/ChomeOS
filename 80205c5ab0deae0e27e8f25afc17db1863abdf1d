@@ -33,6 +33,24 @@
       "message": "This was reverted upstream, so let\u0027s just drop the patch from the forklift.",
       "revId": "80205c5ab0deae0e27e8f25afc17db1863abdf1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ebe9d9_e6826c95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-06-05T18:34:20Z",
+      "side": 1,
+      "message": "Done in the next rev",
+      "parentUuid": "2195aaca_1b04c881",
+      "revId": "80205c5ab0deae0e27e8f25afc17db1863abdf1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

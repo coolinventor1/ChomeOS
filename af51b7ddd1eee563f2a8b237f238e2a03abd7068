@@ -16,6 +16,24 @@
       "message": "sg_dma_address ...",
       "revId": "af51b7ddd1eee563f2a8b237f238e2a03abd7068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9c2af7_8186d5ff",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-05T04:55:28Z",
+      "side": 1,
+      "message": "closed",
+      "parentUuid": "f8b51b23_2ed8282c",
+      "revId": "af51b7ddd1eee563f2a8b237f238e2a03abd7068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

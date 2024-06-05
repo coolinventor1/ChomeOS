@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e307f23_f7f630c3",
+        "filename": "drivers/dma-buf/heaps/restricted_heap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-05T04:55:28Z",
+      "side": 1,
+      "message": "closed",
+      "parentUuid": "12ad9c84_a2bafdec",
+      "revId": "7c7483e104b7508a57111c15942407fb867dffc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1db99ad4_f099daf6",

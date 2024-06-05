@@ -324,4 +324,6 @@ struct virtio_scsi_inhdr {
 #define VIRTIO_BLK_S_ZONE_OPEN_RESOURCE   5
 #define VIRTIO_BLK_S_ZONE_ACTIVE_RESOURCE 6
 
+#define VIRTIO_BLK_S_NOSPC 7
+
 #endif /* _LINUX_VIRTIO_BLK_H */

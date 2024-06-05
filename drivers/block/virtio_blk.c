@@ -122,6 +122,8 @@ static inline blk_status_t virtblk_result(u8 status)
 		return BLK_STS_ZONE_OPEN_RESOURCE;
 	case VIRTIO_BLK_S_ZONE_ACTIVE_RESOURCE:
 		return BLK_STS_ZONE_ACTIVE_RESOURCE;
+	case VIRTIO_BLK_S_NOSPC:
+		return BLK_STS_NOSPC;
 	case VIRTIO_BLK_S_IOERR:
 	case VIRTIO_BLK_S_ZONE_UNALIGNED_WP:
 	default:

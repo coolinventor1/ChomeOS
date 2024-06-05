@@ -382,6 +382,10 @@ static int mtk_pcie_startup_port(struct mtk_gen3_pcie *pcie)
 	err = readl_poll_timeout(pcie->base + PCIE_LINK_STATUS_REG, val,
 				 !!(val & PCIE_PORT_LINKUP), 20,
 				 PCI_PM_D3COLD_WAIT * USEC_PER_MSEC);
+	pr_info("----->sunshine [%s, %d]\n", __func__, __LINE__);
+	return 0;
+	pr_info("----->sunshine [%s, %d]\n", __func__, __LINE__);
+
 	if (err) {
 		const char *ltssm_state;
 		int ltssm_index;
@@ -910,6 +914,10 @@ static int mtk_pcie_setup(struct mtk_gen3_pcie *pcie)
 
 	/* Try link up */
 	err = mtk_pcie_startup_port(pcie);
+	pr_info("----->sunshine [%s, %d]\n", __func__, __LINE__);
+	return 0;
+	pr_info("----->sunshine [%s, %d]\n", __func__, __LINE__);
+
 	if (err)
 		goto err_setup;
 
@@ -941,7 +949,12 @@ static int mtk_pcie_probe(struct platform_device *pdev)
 	pcie->dev = dev;
 	platform_set_drvdata(pdev, pcie);
 
+	pr_info("----->sunshine [%s, %d]\n", __func__, __LINE__);
 	err = mtk_pcie_setup(pcie);
+	pr_info("----->sunshine [%s, %d]\n", __func__, __LINE__);
+	return 0;
+	pr_info("----->sunshine [%s, %d]\n", __func__, __LINE__);
+
 	if (err)
 		return err;
 

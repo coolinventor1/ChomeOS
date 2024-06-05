@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3a2ba7_38fa14f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-06-05T03:04:54Z",
+      "side": 1,
+      "message": "Consider pulling in the \"Fixes\" commit",
+      "revId": "527ad0ff13942cdffde6c6d90ddb02fb1a80bac9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

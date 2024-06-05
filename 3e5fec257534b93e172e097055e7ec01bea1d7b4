@@ -22,6 +22,30 @@
       },
       "revId": "3e5fec257534b93e172e097055e7ec01bea1d7b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d4e013d_0a2e5d06",
+        "filename": "drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2771,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-06-05T07:47:57Z",
+      "side": 1,
+      "message": "Acknowledged, fixed that in the next rev",
+      "parentUuid": "382bf54b_e73d982a",
+      "range": {
+        "startLine": 2770,
+        "startChar": 1,
+        "endLine": 2771,
+        "endChar": 64
+      },
+      "revId": "3e5fec257534b93e172e097055e7ec01bea1d7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

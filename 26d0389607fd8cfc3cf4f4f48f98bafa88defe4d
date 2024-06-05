@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4a1f79f_6a818378",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-06-05T09:13:12Z",
+      "side": 1,
+      "message": "That timestamp will be recalculated at a much later stage. At that moment it will not differ from the event timestamp.",
+      "parentUuid": "de9ad597_1f9c6703",
+      "range": {
+        "startLine": 1172,
+        "startChar": 0,
+        "endLine": 1172,
+        "endChar": 41
+      },
+      "revId": "26d0389607fd8cfc3cf4f4f48f98bafa88defe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4130aafc_33308cbf",
         "filename": "include/trace/events/uvc_video.h",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I don\u0027t understand this.\n\nYou are saying that we only snould carry `seqno` in the event and drop the reset of the fields?",
       "parentUuid": "4130aafc_33308cbf",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "26d0389607fd8cfc3cf4f4f48f98bafa88defe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ea3bd5_bc0e8a96",
+        "filename": "include/trace/events/uvc_video.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-06-05T09:13:12Z",
+      "side": 1,
+      "message": "Yes, pretty much it. \n\nIf this is a \"uvc trace\", at this moment we only care about seqno.\n\n- timecode is not used\n- timestamp is recalculated using the hwtimestamp algorithm\n\nI think that the only argument should be sequence.",
+      "parentUuid": "73cf5e85_a58690c6",
       "range": {
         "startLine": 16,
         "startChar": 1,

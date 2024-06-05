@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e82a91_ef2c92da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-06-05T04:36:51Z",
+      "side": 1,
+      "message": "Please cherry-pick \"drm/amdgpu/pm: Fix the power1_min_cap value\"",
+      "revId": "0af566af49a3810ab087cea431c716db47467536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

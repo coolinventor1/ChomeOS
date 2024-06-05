@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1afab77_95133095",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2024-06-05T15:15:57Z",
+      "side": 1,
+      "message": "factory branch image? does this mean we don\u0027t have issue in ToT?",
+      "revId": "f78d3d2b0d91157d1e28cae526c8fdfa3fcff882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e64f076_948974fb",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dtsi",
         "patchSetId": 1

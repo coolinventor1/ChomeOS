@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b23f06f_a76cc85f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577153
+      },
+      "writtenOn": "2024-06-06T09:06:21Z",
+      "side": 1,
+      "message": "in fact, the dts power-limits configurations not change the regulatory domain framework, it just provides a set of power limit configurations for the FCC region; the wifi driver will read and replace the original FCC power data embedded in the driver.\n\nThe document you mentioned has already explained the meanings of these configurations, and it shows the correspondence between the numerical values and the tx power:”half-dBm per-rate power limit values”,\nfor example, \"10\" represents 5 dBm.",
+      "parentUuid": "71b73dbe_48d446b9",
+      "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ce019b4_2e59b59a",
@@ -121,6 +139,30 @@
       "writtenOn": "2024-06-06T07:54:21Z",
       "side": 1,
       "message": "In any case, this should be\n\n```\n\u0026wifi {\n    power-limits {\n        ....\n    };\n};\n```",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 18
+      },
+      "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c5a4ca_9a91338f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1577153
+      },
+      "writtenOn": "2024-06-06T09:06:21Z",
+      "side": 1,
+      "message": "Hi Cong,\nCould you please fix patch as Fei\u0027s comment,\nI thinks after the modification, it could be able to avoid overwriting other wifi dts configurations.",
+      "parentUuid": "3ce019b4_2e59b59a",
       "range": {
         "startLine": 417,
         "startChar": 0,

@@ -46,6 +46,30 @@
       },
       "revId": "9b0059075eebe12498852668aeebb02bdffeb245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df6abe7a_9a01d670",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2024-06-06T20:08:57Z",
+      "side": 1,
+      "message": "I would rather we set the Kconfig that sets the default value. Adding a param is going to require we add it to the signer allowlist.",
+      "parentUuid": "39798900_f8bd1e87",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 51
+      },
+      "revId": "9b0059075eebe12498852668aeebb02bdffeb245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

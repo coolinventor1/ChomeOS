@@ -16,6 +16,24 @@
       "message": "Sean-bot sometimes gets confused. There definitely was a conflict when I cherry-picked it, so I\u0027d just ignore Sean-bot here.",
       "revId": "2cf4e509df3c5f1a97156a1026df1675c610fff2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11bead5d_f9548b95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-06-06T15:29:06Z",
+      "side": 1,
+      "message": "I guess it was a context conflict and not a \"real\" conflict.",
+      "parentUuid": "c7dace9b_f515f4f1",
+      "revId": "2cf4e509df3c5f1a97156a1026df1675c610fff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -52,6 +52,24 @@
       "parentUuid": "9719d80c_bc809cae",
       "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4fe84f8_813a4076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577153
+      },
+      "writtenOn": "2024-06-06T07:44:52Z",
+      "side": 1,
+      "message": "The wifi driver itself has a set of power controls, but it is based on the module for power control.\nFor COB project, Customer has some customized power requirements, and MTK provides this type of DTS customization method.\nWe believe that placing it here is appropriate, and it will only be effective in this case.",
+      "parentUuid": "9719d80c_bc809cae",
+      "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

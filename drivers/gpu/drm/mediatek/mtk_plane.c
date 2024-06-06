@@ -228,8 +228,6 @@ static void mtk_plane_atomic_async_update(struct drm_plane *plane,
 	plane->state->src_y = new_state->src_y;
 	plane->state->src_h = new_state->src_h;
 	plane->state->src_w = new_state->src_w;
-	plane->state->dst.x1 = new_state->dst.x1;
-	plane->state->dst.y1 = new_state->dst.y1;
 
 	mtk_plane_update_new_state(new_state, new_plane_state);
 	swap(plane->state->fb, new_state->fb);
@@ -346,24 +344,13 @@ int mtk_plane_init(struct drm_device *dev, struct drm_plane *plane,
 		return err;
 	}
 
-	if (supported_rotations) {
+	if (supported_rotations & ~DRM_MODE_ROTATE_0) {
 		err = drm_plane_create_rotation_property(plane,
 							 DRM_MODE_ROTATE_0,
 							 supported_rotations);
 		if (err)
 			DRM_INFO("Create rotation property failed\n");
 	}
-
-	err = drm_plane_create_alpha_property(plane);
-	if (err)
-		DRM_ERROR("failed to create property: alpha\n");
-
-	err = drm_plane_create_blend_mode_property(plane,
-						   BIT(DRM_MODE_BLEND_PREMULTI) |
-						   BIT(DRM_MODE_BLEND_COVERAGE) |
-						   BIT(DRM_MODE_BLEND_PIXEL_NONE));
-	if (err)
-		DRM_ERROR("failed to create property: blend_mode\n");
 
 	drm_plane_helper_add(plane, &mtk_plane_helper_funcs);
 

@@ -89,11 +89,6 @@ struct mtk_ddp_comp_funcs {
 	void (*remove)(struct device *dev, struct mtk_mutex *mutex);
 	unsigned int (*encoder_index)(struct device *dev);
 	enum drm_mode_status (*mode_valid)(struct device *dev, const struct drm_display_mode *mode);
-	size_t (*crc_cnt)(struct device *dev);
-	u32 *(*crc_entry)(struct device *dev);
-	void (*crc_read)(struct device *dev);
-	void (*crc_start)(struct device *dev);
-	void (*crc_stop)(struct device *dev);
 };
 
 struct mtk_ddp_comp {
@@ -198,11 +193,7 @@ unsigned int mtk_ddp_comp_supported_rotations(struct mtk_ddp_comp *comp)
 	if (comp->funcs && comp->funcs->supported_rotations)
 		return comp->funcs->supported_rotations(comp->dev);
 
-	/*
-	 * In order to pass IGT tests, DRM_MODE_ROTATE_0 is required when
-	 * rotation is not supported.
-	 */
-	return DRM_MODE_ROTATE_0;
+	return 0;
 }
 
 static inline unsigned int mtk_ddp_comp_layer_nr(struct mtk_ddp_comp *comp)

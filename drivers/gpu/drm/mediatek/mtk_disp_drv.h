@@ -105,11 +105,6 @@ void mtk_ovl_enable_vblank(struct device *dev);
 void mtk_ovl_disable_vblank(struct device *dev);
 const u32 *mtk_ovl_get_formats(struct device *dev);
 size_t mtk_ovl_get_num_formats(struct device *dev);
-size_t mtk_ovl_crc_cnt(struct device *dev);
-u32 *mtk_ovl_crc_entry(struct device *dev);
-void mtk_ovl_crc_read(struct device *dev);
-void mtk_ovl_crc_start(struct device *dev);
-void mtk_ovl_crc_stop(struct device *dev);
 
 void mtk_ovl_adaptor_add_comp(struct device *dev, struct mtk_mutex *mutex);
 void mtk_ovl_adaptor_remove_comp(struct device *dev, struct mtk_mutex *mutex);
@@ -140,11 +135,6 @@ const u32 *mtk_ovl_adaptor_get_formats(struct device *dev);
 size_t mtk_ovl_adaptor_get_num_formats(struct device *dev);
 enum drm_mode_status mtk_ovl_adaptor_mode_valid(struct device *dev,
 						const struct drm_display_mode *mode);
-size_t mtk_ovl_adaptor_crc_cnt(struct device *dev);
-u32 *mtk_ovl_adaptor_crc_entry(struct device *dev);
-void mtk_ovl_adaptor_crc_read(struct device *dev);
-void mtk_ovl_adaptor_crc_start(struct device *dev);
-void mtk_ovl_adaptor_crc_stop(struct device *dev);
 
 void mtk_rdma_bypass_shadow(struct device *dev);
 int mtk_rdma_clk_enable(struct device *dev);

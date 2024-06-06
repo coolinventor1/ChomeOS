@@ -22,6 +22,30 @@
       },
       "revId": "d610252987e8f37db4314a65b3a669b4930046ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28ce4900_2ba5ae33",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3057273
+      },
+      "writtenOn": "2024-06-06T03:22:07Z",
+      "side": 1,
+      "message": "Hi, Hsin-Yi:\n1. We\u0027ve explain to Shawn the purpose why we submit this CL in the 4 way meeting this morning.\n2. We found out TOT Krabby.dtsi isn\u0027t aligned with factory Krabby.dtsi (TOT Krabby.dtsi \"compatible \u003d \"edp-panel\"\", Factory Krabby.dtsi \"compatible \u003d \"auo,b116xw03\"\")\n3. Hence we specifically add the code change (compatible \u003d \"edp-panel\") in Skitty.dtsi in order not to impact other projects.",
+      "parentUuid": "3906d365_a7349c1d",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "d610252987e8f37db4314a65b3a669b4930046ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

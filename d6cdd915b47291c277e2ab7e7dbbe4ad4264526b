@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e65c13_3d37b49f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-06-06T01:47:15Z",
+      "side": 1,
+      "message": "Olivia, can you take a look at this cleanup series and +1 if it\u0027s okay with you?",
+      "revId": "d6cdd915b47291c277e2ab7e7dbbe4ad4264526b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

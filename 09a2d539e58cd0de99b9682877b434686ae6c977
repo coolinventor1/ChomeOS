@@ -16,6 +16,24 @@
       "message": "I don\u0027t understand, is this the right place to limited WiFi tx power ?",
       "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9719d80c_bc809cae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-06-06T06:40:08Z",
+      "side": 1,
+      "message": "The solution provided by Quan Zhou and we verified passed in my local. I don\u0027t know much about this either.",
+      "parentUuid": "7275a4ea_664b5332",
+      "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71b73dbe_48d446b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-06-06T08:23:58Z",
+      "side": 1,
+      "message": "Surprisingly this is actually documented: https://elixir.bootlin.com/linux/latest/source/Documentation/devicetree/bindings/net/wireless/mediatek,mt76.yaml#L134\n\nHowever, I would\u0027ve expected that the driver use the regulatory domain framework provided in cfg80211 by the kernel.\n\nIn any case, please document the power limits in `mW` or `dBm` for each channel in the DT. The raw numbers are incomprehensible to everyone else.",
+      "parentUuid": "f4fe84f8_813a4076",
+      "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ce019b4_2e59b59a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri.dtsi",
         "patchSetId": 1

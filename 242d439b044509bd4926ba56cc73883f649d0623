@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c4c707_f28d830f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-06-06T00:50:11Z",
+      "side": 1,
+      "message": "Looks like this was fixed as a part of https://crrev.com/c/5566855/2",
+      "revId": "242d439b044509bd4926ba56cc73883f649d0623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

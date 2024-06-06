@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d7276c4_41be0a5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3057273
+      },
+      "writtenOn": "2024-06-06T02:14:01Z",
+      "side": 1,
+      "message": "Hi, Shawn:\n\nAs talked in the 4 way meeting. it\u0027s because TOT Krabby.dtsi and factory Krabby.dtsi isn\u0027t aligned. So we added the code change in Skitty.dtsi.",
+      "parentUuid": "d1afab77_95133095",
+      "revId": "f78d3d2b0d91157d1e28cae526c8fdfa3fcff882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e64f076_948974fb",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dtsi",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-05T15:14:00Z",
       "side": 1,
       "message": "indent",
+      "revId": "f78d3d2b0d91157d1e28cae526c8fdfa3fcff882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6efb9e_6a96afb5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3057273
+      },
+      "writtenOn": "2024-06-06T02:14:01Z",
+      "side": 1,
+      "message": "Hi, Shawn:\nWe have indented \"compatible \u003d \"edp-panel\";",
+      "parentUuid": "0e64f076_948974fb",
       "revId": "f78d3d2b0d91157d1e28cae526c8fdfa3fcff882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -70,6 +70,29 @@
       "parentUuid": "9719d80c_bc809cae",
       "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce019b4_2e59b59a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-06T07:54:21Z",
+      "side": 1,
+      "message": "In any case, this should be\n\n```\n\u0026wifi {\n    power-limits {\n        ....\n    };\n};\n```",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 18
+      },
+      "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

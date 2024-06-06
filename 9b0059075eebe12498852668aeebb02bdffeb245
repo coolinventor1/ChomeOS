@@ -22,6 +22,30 @@
       },
       "revId": "9b0059075eebe12498852668aeebb02bdffeb245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39798900_f8bd1e87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2024-06-06T20:05:30Z",
+      "side": 1,
+      "message": "Awesome catch!\n\nYes, we need to continue restricting the base image, so we need to pass a param to the base image as well.\n\nWill fix. Thank you so much for spotting this.\n\nI will update CL 5605722 to actually pass the restrict writes param to the base image.",
+      "parentUuid": "dbccd3f1_627212fb",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 51
+      },
+      "revId": "9b0059075eebe12498852668aeebb02bdffeb245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

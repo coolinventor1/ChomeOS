@@ -180,6 +180,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f152fe5e_81e2c82d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577153
+      },
+      "writtenOn": "2024-06-06T11:19:08Z",
+      "side": 1,
+      "message": "This is caused by the product form of MT7921 COB, where its RF section design and module form differ, as well as TX power characteristics differing from the module.\nThe ODM Partner obtain data that can pass certification based on their laboratory test results, currently, these experimental data can only be activated through DTS configuration.",
+      "parentUuid": "77cb8d9b_4a59de7e",
+      "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ce019b4_2e59b59a",

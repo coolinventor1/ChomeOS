@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "930c0c84_a61eed46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577153
+      },
+      "writtenOn": "2024-06-06T09:27:32Z",
+      "side": 1,
+      "message": "This power limit is a unique configuration for the Ciri case, while the wifi firmware is shared among all projects, making it difficult to achieve exclusivity for Ciri; therefore, it cannot be placed in the firmware.",
+      "parentUuid": "653e67f2_01cac850",
+      "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ce019b4_2e59b59a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri.dtsi",
         "patchSetId": 1

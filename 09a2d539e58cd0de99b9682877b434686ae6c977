@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "653e67f2_01cac850",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2024-06-06T09:15:31Z",
+      "side": 1,
+      "message": "+druth@ for vis as well.\nIs it able to achieve by firmware (read some data from fw)?\nI\u0027m just afraid dts size will increase once there\u0027s more further region need to be setup.",
+      "parentUuid": "71b73dbe_48d446b9",
+      "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ce019b4_2e59b59a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri.dtsi",
         "patchSetId": 1

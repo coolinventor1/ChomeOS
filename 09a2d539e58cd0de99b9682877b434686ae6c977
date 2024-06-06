@@ -164,6 +164,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77cb8d9b_4a59de7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2024-06-06T09:56:51Z",
+      "side": 1,
+      "message": "Thanks, a silly question : \nWhy it\u0027s unique for Ciri if it\u0027s for fcc verification ?\nI thought it will be kind of general setup.",
+      "parentUuid": "930c0c84_a61eed46",
+      "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ce019b4_2e59b59a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri.dtsi",
         "patchSetId": 1

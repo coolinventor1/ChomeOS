@@ -580,6 +580,14 @@ static int dp_hpd_plug_handle(struct dp_display_private *dp, u32 data)
 	u32 state;
 	int ret;
 
+<<<<<<< HEAD   (bb8407 CHROMIUM: media: mediatek: imgsys: fix comment in mtk_imgsys)
+=======
+	if (!hpd)
+		return 0;
+
+	dp_aux_enable_xfers(dp->aux, true);
+
+>>>>>>> BRANCH (d2106b Linux 6.1.93-rc1)
 	mutex_lock(&dp->event_mutex);
 
 	state =  dp->hpd_state;
@@ -636,6 +644,14 @@ static int dp_hpd_unplug_handle(struct dp_display_private *dp, u32 data)
 {
 	u32 state;
 
+<<<<<<< HEAD   (bb8407 CHROMIUM: media: mediatek: imgsys: fix comment in mtk_imgsys)
+=======
+	if (!hpd)
+		return 0;
+
+	dp_aux_enable_xfers(dp->aux, false);
+
+>>>>>>> BRANCH (d2106b Linux 6.1.93-rc1)
 	mutex_lock(&dp->event_mutex);
 
 	state = dp->hpd_state;

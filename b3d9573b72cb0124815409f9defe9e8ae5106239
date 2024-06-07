@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "908fe2af_3f37460e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-06-07T11:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f7dcd98_56d50b88",
+      "range": {
+        "startLine": 423,
+        "startChar": 5,
+        "endLine": 423,
+        "endChar": 7
+      },
+      "revId": "b3d9573b72cb0124815409f9defe9e8ae5106239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "925ff449_37f020ba",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-06-07T10:03:50Z",
       "side": 1,
       "message": "`-`, not underscore",
+      "range": {
+        "startLine": 425,
+        "startChar": 9,
+        "endLine": 425,
+        "endChar": 10
+      },
+      "revId": "b3d9573b72cb0124815409f9defe9e8ae5106239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08ad7a0_ccec89b3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-06-07T11:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "925ff449_37f020ba",
       "range": {
         "startLine": 425,
         "startChar": 9,

@@ -46,6 +46,30 @@
       },
       "revId": "d610252987e8f37db4314a65b3a669b4930046ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17fdde2_d605aeac",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3057273
+      },
+      "writtenOn": "2024-06-07T07:50:48Z",
+      "side": 1,
+      "message": "Hi, Hsin-Yi:\n\nWould you kindly let us know if this CL will be merged? We explained to Shawn in the 4-way meeting yesterday morning and Shawn understands the purpose of this CL. Kindly let us know if you\u0027re not clear or you can consult Shawn internally, thanks.",
+      "parentUuid": "28ce4900_2ba5ae33",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "d610252987e8f37db4314a65b3a669b4930046ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

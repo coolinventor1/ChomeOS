@@ -266,6 +266,30 @@
       },
       "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e94fb00_f798b2ab",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1577153
+      },
+      "writtenOn": "2024-06-07T02:50:51Z",
+      "side": 1,
+      "message": "The data bits isn\u0027t 8 bits, but 32 bits, it meets DTS default data width.\nSo it seems there is no need for modification.",
+      "parentUuid": "bce90fa1_3e932465",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 9
+      },
+      "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

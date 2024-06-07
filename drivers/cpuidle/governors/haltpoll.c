@@ -102,7 +102,13 @@ static void adjust_poll_limit(struct cpuidle_device *dev, u64 block_ns)
 			val = 0;
 		else
 			val /= shrink;
-		trace_guest_halt_poll_ns_shrink(val, dev->poll_limit_ns);
+
+		/* Reset value to 10k if going below poll_grow_start */
+		if (val < guest_halt_poll_grow_start) {
+			val = 10000;
+		} else {
+			trace_guest_halt_poll_ns_shrink(val, dev->poll_limit_ns);
+		}
 		dev->poll_limit_ns = val;
 	}
 }

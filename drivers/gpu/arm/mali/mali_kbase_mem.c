@@ -3226,9 +3226,9 @@ void kbase_set_phy_alloc_page_status(struct kbase_mem_phy_alloc *alloc,
 		if (!page_md)
 			continue;
 
-		spin_lock(&page_md->migrate_lock);
+		mutex_lock(&page_md->migrate_lock);
 		page_md->status = PAGE_STATUS_SET(page_md->status, (u8)status);
-		spin_unlock(&page_md->migrate_lock);
+		mutex_unlock(&page_md->migrate_lock);
 	}
 }
 

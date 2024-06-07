@@ -621,7 +621,7 @@ struct kbase_mem_pool {
 	size_t max_size;
 	u8 order;
 	u8 group_id;
-	spinlock_t pool_lock;
+	struct mutex pool_lock;
 	struct list_head page_list;
 	struct shrinker reclaim;
 	atomic_t isolation_in_progress_cnt;

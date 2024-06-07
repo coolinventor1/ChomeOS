@@ -764,7 +764,7 @@ unsigned long kbase_mem_evictable_reclaim_scan_objects(struct shrinker *s,
 
 	mutex_unlock(&kctx->jit_evict_lock);
 
-	return freed;
+	return freed ? : SHRINK_STOP;
 }
 
 int kbase_mem_evictable_init(struct kbase_context *kctx)
@@ -3076,7 +3076,7 @@ static void kbase_vmap_phy_pages_migrate_count_increment(struct tagged_addr *pag
 		if (is_huge(pages[i]) || is_partial(pages[i]))
 			continue;
 
-		spin_lock(&page_md->migrate_lock);
+		mutex_lock(&page_md->migrate_lock);
 		/* Mark permanent kernel mappings as NOT_MOVABLE because they're likely
 		 * to stay mapped for a long time. However, keep on counting the number
 		 * of mappings even for them: they don't represent an exception for the
@@ -3092,7 +3092,7 @@ static void kbase_vmap_phy_pages_migrate_count_increment(struct tagged_addr *pag
 			page_md->vmap_count++;
 		else
 			page_md->status = PAGE_STATUS_SET(page_md->status, (u8)NOT_MOVABLE);
-		spin_unlock(&page_md->migrate_lock);
+		mutex_unlock(&page_md->migrate_lock);
 	}
 }
 
@@ -3128,7 +3128,7 @@ static void kbase_vunmap_phy_pages_migrate_count_decrement(struct tagged_addr *p
 		if (is_huge(pages[i]) || is_partial(pages[i]))
 			continue;
 
-		spin_lock(&page_md->migrate_lock);
+		mutex_lock(&page_md->migrate_lock);
 		/* Decrement the number of mappings for all kinds of pages, including
 		 * pages which are NOT_MOVABLE (e.g. permanent kernel mappings).
 		 * However, errors still need to be handled if a client tries to remove
@@ -3138,7 +3138,7 @@ static void kbase_vunmap_phy_pages_migrate_count_decrement(struct tagged_addr *p
 			page_md->status = PAGE_STATUS_SET(page_md->status, (u8)NOT_MOVABLE);
 		else
 			page_md->vmap_count--;
-		spin_unlock(&page_md->migrate_lock);
+		mutex_unlock(&page_md->migrate_lock);
 	}
 }
 

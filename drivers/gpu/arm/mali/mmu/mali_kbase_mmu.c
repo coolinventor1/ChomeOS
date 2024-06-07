@@ -401,7 +401,7 @@ static bool kbase_mmu_handle_isolated_pgd_page(struct kbase_device *kbdev,
 	if (!kbase_is_page_migration_enabled())
 		return false;
 
-	spin_lock(&page_md->migrate_lock);
+	mutex_lock(&page_md->migrate_lock);
 	if (PAGE_STATUS_GET(page_md->status) == PT_MAPPED) {
 		WARN_ON_ONCE(!mmut->kctx);
 		if (IS_PAGE_ISOLATED(page_md->status)) {
@@ -419,7 +419,7 @@ static bool kbase_mmu_handle_isolated_pgd_page(struct kbase_device *kbdev,
 	} else {
 		WARN_ON_ONCE(PAGE_STATUS_GET(page_md->status) != NOT_MOVABLE);
 	}
-	spin_unlock(&page_md->migrate_lock);
+	mutex_unlock(&page_md->migrate_lock);
 
 	if (unlikely(page_is_isolated)) {
 		/* Do the CPU cache flush and accounting here for the isolated
@@ -1786,9 +1786,9 @@ next:
 			struct kbase_page_metadata *page_md = kbase_page_private(phys_page);
 
 			if (page_md) {
-				spin_lock(&page_md->migrate_lock);
+				mutex_lock(&page_md->migrate_lock);
 				page_md->status = PAGE_STATUS_SET(page_md->status, (u8)NOT_MOVABLE);
-				spin_unlock(&page_md->migrate_lock);
+				mutex_unlock(&page_md->migrate_lock);
 			}
 		}
 	}
@@ -1922,7 +1922,7 @@ static int update_parent_pgds(struct kbase_device *kbdev, struct kbase_mmu_table
 			struct kbase_page_metadata *page_md =
 				kbase_page_private(phys_to_page(target_pgd));
 
-			spin_lock(&page_md->migrate_lock);
+			mutex_lock(&page_md->migrate_lock);
 
 			WARN_ON_ONCE(PAGE_STATUS_GET(page_md->status) != ALLOCATE_IN_PROGRESS ||
 				     IS_PAGE_ISOLATED(page_md->status));
@@ -1936,7 +1936,7 @@ static int update_parent_pgds(struct kbase_device *kbdev, struct kbase_mmu_table
 				page_md->status = PAGE_STATUS_SET(page_md->status, NOT_MOVABLE);
 			}
 
-			spin_unlock(&page_md->migrate_lock);
+			mutex_unlock(&page_md->migrate_lock);
 		}
 	}
 
@@ -2053,9 +2053,9 @@ static int kbase_mmu_insert_single_page(struct kbase_context *kctx, u64 start_vp
 		struct kbase_page_metadata *page_md = kbase_page_private(phys_page);
 
 		if (page_md) {
-			spin_lock(&page_md->migrate_lock);
+			mutex_lock(&page_md->migrate_lock);
 			page_md->status = PAGE_STATUS_SET(page_md->status, (u8)NOT_MOVABLE);
-			spin_unlock(&page_md->migrate_lock);
+			mutex_unlock(&page_md->migrate_lock);
 		}
 	}
 
@@ -2229,7 +2229,7 @@ static void kbase_mmu_progress_migration_on_insert(struct tagged_addr phys,
 	if (!IS_ENABLED(CONFIG_PAGE_MIGRATION_SUPPORT))
 		return;
 
-	spin_lock(&page_md->migrate_lock);
+	mutex_lock(&page_md->migrate_lock);
 
 	/* If no GPU va region is given: the metadata provided are
 	 * invalid.
@@ -2255,7 +2255,7 @@ static void kbase_mmu_progress_migration_on_insert(struct tagged_addr phys,
 		page_md->data.mapped.vpfn = vpfn;
 	}
 
-	spin_unlock(&page_md->migrate_lock);
+	mutex_unlock(&page_md->migrate_lock);
 }
 
 static void kbase_mmu_progress_migration_on_teardown(struct kbase_device *kbdev,
@@ -2279,7 +2279,7 @@ static void kbase_mmu_progress_migration_on_teardown(struct kbase_device *kbdev,
 		if (page_md) {
 			u8 status;
 
-			spin_lock(&page_md->migrate_lock);
+			mutex_lock(&page_md->migrate_lock);
 			status = PAGE_STATUS_GET(page_md->status);
 
 			if (status == ALLOCATED_MAPPED) {
@@ -2299,7 +2299,7 @@ static void kbase_mmu_progress_migration_on_teardown(struct kbase_device *kbdev,
 									  (u8)FREE_IN_PROGRESS);
 			}
 
-			spin_unlock(&page_md->migrate_lock);
+			mutex_unlock(&page_md->migrate_lock);
 		}
 	}
 }
@@ -3411,11 +3411,11 @@ int kbase_mmu_migrate_page(struct tagged_addr old_phys, struct tagged_addr new_p
 	 * After taking the mmu_lock the state can no longer change: read it again
 	 * and make sure that it hasn't changed before continuing.
 	 */
-	spin_lock(&page_md->migrate_lock);
+	mutex_lock(&page_md->migrate_lock);
 	check_state = PAGE_STATUS_GET(page_md->status);
 	if (level == MIDGARD_MMU_BOTTOMLEVEL)
 		vmap_count = page_md->vmap_count;
-	spin_unlock(&page_md->migrate_lock);
+	mutex_unlock(&page_md->migrate_lock);
 
 	if (level == MIDGARD_MMU_BOTTOMLEVEL) {
 		if (check_state != ALLOCATED_MAPPED) {
@@ -3590,7 +3590,7 @@ int kbase_mmu_migrate_page(struct tagged_addr old_phys, struct tagged_addr new_p
 	}
 
 	/* Undertaking metadata transfer, while we are holding the mmu_lock */
-	spin_lock(&page_md->migrate_lock);
+	mutex_lock(&page_md->migrate_lock);
 	if (level == MIDGARD_MMU_BOTTOMLEVEL) {
 		size_t page_array_index =
 			page_md->data.mapped.vpfn - page_md->data.mapped.reg->start_pfn;
@@ -3603,7 +3603,7 @@ int kbase_mmu_migrate_page(struct tagged_addr old_phys, struct tagged_addr new_p
 	/* Update the new page dma_addr with the transferred metadata from the old_page */
 	page_md->dma_addr = new_dma_addr;
 	page_md->status = PAGE_ISOLATE_SET(page_md->status, 0);
-	spin_unlock(&page_md->migrate_lock);
+	mutex_unlock(&page_md->migrate_lock);
 	set_page_private(as_page(new_phys), (unsigned long)page_md);
 	/* Old page metatdata pointer cleared as it now owned by the new page */
 	set_page_private(as_page(old_phys), 0);
@@ -3691,13 +3691,13 @@ static void kbase_mmu_mark_non_movable(struct page *page)
 
 	page_md = kbase_page_private(page);
 
-	spin_lock(&page_md->migrate_lock);
+	mutex_lock(&page_md->migrate_lock);
 	page_md->status = PAGE_STATUS_SET(page_md->status, NOT_MOVABLE);
 
 	if (IS_PAGE_MOVABLE(page_md->status))
 		page_md->status = PAGE_MOVABLE_CLEAR(page_md->status);
 
-	spin_unlock(&page_md->migrate_lock);
+	mutex_unlock(&page_md->migrate_lock);
 }
 
 int kbase_mmu_init(struct kbase_device *const kbdev,

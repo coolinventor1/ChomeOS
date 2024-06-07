@@ -84,7 +84,7 @@ bool kbase_alloc_page_metadata(struct kbase_device *kbdev, struct page *p, dma_a
 	page_md->status = PAGE_STATUS_SET(page_md->status, (u8)ALLOCATE_IN_PROGRESS);
 	page_md->vmap_count = 0;
 	page_md->group_id = group_id;
-	spin_lock_init(&page_md->migrate_lock);
+	mutex_init(&page_md->migrate_lock);
 
 	lock_page(p);
 #if (KERNEL_VERSION(6, 0, 0) <= LINUX_VERSION_CODE)
@@ -356,11 +356,11 @@ static bool kbase_page_isolate(struct page *p, isolate_mode_t mode)
 	if (!page_md || !IS_PAGE_MOVABLE(page_md->status))
 		return false;
 
-	if (!spin_trylock(&page_md->migrate_lock))
+	if (!mutex_trylock(&page_md->migrate_lock))
 		return false;
 
 	if (WARN_ON(IS_PAGE_ISOLATED(page_md->status))) {
-		spin_unlock(&page_md->migrate_lock);
+		mutex_unlock(&page_md->migrate_lock);
 		return false;
 	}
 
@@ -404,27 +404,27 @@ static bool kbase_page_isolate(struct page *p, isolate_mode_t mode)
 		break;
 	}
 
-	spin_unlock(&page_md->migrate_lock);
+	mutex_unlock(&page_md->migrate_lock);
 
 	/* If the page is still in the memory pool: try to remove it. This will fail
 	 * if pool lock is taken which could mean page no longer exists in pool.
 	 */
 	if (status_mem_pool) {
-		if (!spin_trylock(&mem_pool->pool_lock)) {
+		if (!mutex_trylock(&mem_pool->pool_lock)) {
 			atomic_dec(&mem_pool->isolation_in_progress_cnt);
 			preempt_enable();
 			return false;
 		}
 
-		spin_lock(&page_md->migrate_lock);
+		mutex_lock(&page_md->migrate_lock);
 		/* Check status again to ensure page has not been removed from memory pool. */
 		if (PAGE_STATUS_GET(page_md->status) == MEM_POOL) {
 			page_md->status = PAGE_ISOLATE_SET(page_md->status, 1);
 			list_del_init(&p->lru);
 			mem_pool->cur_size--;
 		}
-		spin_unlock(&page_md->migrate_lock);
-		spin_unlock(&mem_pool->pool_lock);
+		mutex_unlock(&page_md->migrate_lock);
+		mutex_unlock(&mem_pool->pool_lock);
 		atomic_dec(&mem_pool->isolation_in_progress_cnt);
 		preempt_enable();
 	}
@@ -471,11 +471,11 @@ static int kbase_page_migrate(struct page *new_page, struct page *old_page, enum
 	if (!kbase_is_page_migration_enabled() || !page_md || !IS_PAGE_MOVABLE(page_md->status))
 		return -EINVAL;
 
-	if (!spin_trylock(&page_md->migrate_lock))
+	if (!mutex_trylock(&page_md->migrate_lock))
 		return -EAGAIN;
 
 	if (WARN_ON(!IS_PAGE_ISOLATED(page_md->status))) {
-		spin_unlock(&page_md->migrate_lock);
+		mutex_unlock(&page_md->migrate_lock);
 		return -EINVAL;
 	}
 
@@ -507,7 +507,7 @@ static int kbase_page_migrate(struct page *new_page, struct page *old_page, enum
 		break;
 	}
 
-	spin_unlock(&page_md->migrate_lock);
+	mutex_unlock(&page_md->migrate_lock);
 
 	if (status_mem_pool || status_free_isolated_in_progress ||
 	    status_free_pt_isolated_in_progress) {
@@ -571,10 +571,10 @@ static void kbase_page_putback(struct page *p)
 	if (!page_md)
 		return;
 
-	spin_lock(&page_md->migrate_lock);
+	mutex_lock(&page_md->migrate_lock);
 
 	if (WARN_ON(!IS_PAGE_ISOLATED(page_md->status))) {
-		spin_unlock(&page_md->migrate_lock);
+		mutex_unlock(&page_md->migrate_lock);
 		return;
 	}
 
@@ -606,7 +606,7 @@ static void kbase_page_putback(struct page *p)
 		break;
 	}
 
-	spin_unlock(&page_md->migrate_lock);
+	mutex_unlock(&page_md->migrate_lock);
 
 	/* If page was in a memory pool then just free it to avoid lock contention. The
 	 * same is also true to status_free_pt_isolated_in_progress.

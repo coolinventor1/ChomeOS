@@ -432,7 +432,7 @@ enum kbase_page_status {
  */
 struct kbase_page_metadata {
 	dma_addr_t dma_addr;
-	spinlock_t migrate_lock;
+	struct mutex migrate_lock;
 
 	union {
 		struct {
@@ -2296,7 +2296,7 @@ void kbase_sticky_resource_term(struct kbase_context *kctx);
  */
 static inline void kbase_mem_pool_lock(struct kbase_mem_pool *pool)
 {
-	spin_lock(&pool->pool_lock);
+	mutex_lock(&pool->pool_lock);
 }
 
 /**
@@ -2305,7 +2305,7 @@ static inline void kbase_mem_pool_lock(struct kbase_mem_pool *pool)
  */
 static inline void kbase_mem_pool_unlock(struct kbase_mem_pool *pool)
 {
-	spin_unlock(&pool->pool_lock);
+	mutex_unlock(&pool->pool_lock);
 }
 
 /**

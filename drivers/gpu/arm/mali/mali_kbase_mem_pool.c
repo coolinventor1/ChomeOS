@@ -118,7 +118,7 @@ static bool set_pool_new_page_metadata(struct kbase_mem_pool *pool, struct page 
 	if (!IS_ENABLED(CONFIG_PAGE_MIGRATION_SUPPORT))
 		not_movable = true;
 	else {
-		spin_lock(&page_md->migrate_lock);
+		mutex_lock(&page_md->migrate_lock);
 		if (PAGE_STATUS_GET(page_md->status) == (u8)NOT_MOVABLE) {
 			not_movable = true;
 		} else if (!WARN_ON_ONCE(IS_PAGE_ISOLATED(page_md->status))) {
@@ -128,7 +128,7 @@ static bool set_pool_new_page_metadata(struct kbase_mem_pool *pool, struct page 
 			list_add(&p->lru, page_list);
 			(*list_size)++;
 		}
-		spin_unlock(&page_md->migrate_lock);
+		mutex_unlock(&page_md->migrate_lock);
 	}
 
 	if (not_movable) {
@@ -222,10 +222,10 @@ static struct page *kbase_mem_pool_remove_locked(struct kbase_mem_pool *pool,
 	if (!pool->order && kbase_is_page_migration_enabled()) {
 		struct kbase_page_metadata *page_md = kbase_page_private(p);
 
-		spin_lock(&page_md->migrate_lock);
+		mutex_lock(&page_md->migrate_lock);
 		WARN_ON(PAGE_STATUS_GET(page_md->status) != (u8)MEM_POOL);
 		page_md->status = PAGE_STATUS_SET(page_md->status, (u8)status);
-		spin_unlock(&page_md->migrate_lock);
+		mutex_unlock(&page_md->migrate_lock);
 	}
 
 	list_del_init(&p->lru);
@@ -485,18 +485,15 @@ static unsigned long kbase_mem_pool_reclaim_count_objects(struct shrinker *s,
 
 	pool = container_of(s, struct kbase_mem_pool, reclaim);
 
-	kbase_mem_pool_lock(pool);
 	if (pool->dont_reclaim && !pool->dying) {
-		kbase_mem_pool_unlock(pool);
 		/* Tell shrinker to skip reclaim
 		 * even though freeable pages are available
 		 */
 		return 0;
 	}
 	pool_size = kbase_mem_pool_size(pool);
-	kbase_mem_pool_unlock(pool);
 
-	return pool_size;
+	return pool_size ? : SHRINK_EMPTY;
 }
 
 static unsigned long kbase_mem_pool_reclaim_scan_objects(struct shrinker *s,
@@ -524,7 +521,7 @@ static unsigned long kbase_mem_pool_reclaim_scan_objects(struct shrinker *s,
 
 	pool_dbg(pool, "reclaim freed %ld pages\n", freed);
 
-	return freed;
+	return freed ? : SHRINK_STOP;
 }
 
 int kbase_mem_pool_init(struct kbase_mem_pool *pool, const struct kbase_mem_pool_config *config,
@@ -545,7 +542,7 @@ int kbase_mem_pool_init(struct kbase_mem_pool *pool, const struct kbase_mem_pool
 	pool->dying = false;
 	atomic_set(&pool->isolation_in_progress_cnt, 0);
 
-	spin_lock_init(&pool->pool_lock);
+	mutex_init(&pool->pool_lock);
 	INIT_LIST_HEAD(&pool->page_list);
 
 	pool->reclaim.count_objects = kbase_mem_pool_reclaim_count_objects;

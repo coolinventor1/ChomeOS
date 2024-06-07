@@ -33,6 +33,23 @@
       "message": "CQ is currently down.",
       "revId": "f248f9c0c512c42d8d771d54160e205b99aa884d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "406fac39_fdfe3665",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343053
+      },
+      "writtenOn": "2024-06-07T03:21:05Z",
+      "side": 1,
+      "message": "Ping Drew. Thanks!",
+      "revId": "f248f9c0c512c42d8d771d54160e205b99aa884d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

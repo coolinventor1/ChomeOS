@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d94088e_72632798",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001886
+      },
+      "writtenOn": "2024-06-07T10:46:23Z",
+      "side": 1,
+      "message": "Verified on Rex that with this CL chain, vpu-umd-test and VC effects with NPU are both working well.",
+      "revId": "35c51d1061b21a248a8aa0e2882f9ce646919b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

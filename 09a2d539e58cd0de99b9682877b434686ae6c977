@@ -290,6 +290,30 @@
       },
       "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a2c1400_78046dd6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-06-07T02:57:09Z",
+      "side": 1,
+      "message": "The bindings say `rates-*` are uint8 arrays. So either the binding is wrong, or the driver is wrong. Either way something needs to be fixed.",
+      "parentUuid": "1e94fb00_f798b2ab",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 9
+      },
+      "revId": "09a2d539e58cd0de99b9682877b434686ae6c977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -468,8 +468,11 @@ static int panel_edp_prepare_once(struct panel_edp *p)
 
 	gpiod_set_value_cansleep(p->enable_gpio, 1);
 	drm_dp_dpcd_set_powered(p->aux, true);
+<<<<<<< HEAD   (c188e4 BACKPORT: mseal: wire up mseal syscall)
 
 	p->powered_on_time = ktime_get_boottime();
+=======
+>>>>>>> BRANCH (39dd7d Linux 6.6.33-rc1)
 
 	delay = p->desc->delay.hpd_reliable;
 	if (p->no_hpd)

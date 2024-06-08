@@ -58,6 +58,7 @@ int mtk_vcodec_init_enc_clk(struct mtk_vcodec_enc_dev *mtkdev)
 	return 0;
 }
 
+<<<<<<< HEAD   (c188e4 BACKPORT: mseal: wire up mseal syscall)
 void mtk_vcodec_enc_pw_on(struct mtk_vcodec_pm *pm)
 {
 	int ret;
@@ -65,6 +66,17 @@ void mtk_vcodec_enc_pw_on(struct mtk_vcodec_pm *pm)
 	ret = pm_runtime_resume_and_get(pm->dev);
 	if (ret)
 		dev_err(pm->dev, "pm_runtime_resume_and_get fail: %d", ret);
+=======
+int mtk_vcodec_enc_pw_on(struct mtk_vcodec_pm *pm)
+{
+	int ret;
+
+	ret = pm_runtime_resume_and_get(pm->dev);
+	if (ret)
+		dev_err(pm->dev, "pm_runtime_resume_and_get fail: %d", ret);
+
+	return ret;
+>>>>>>> BRANCH (39dd7d Linux 6.6.33-rc1)
 }
 
 void mtk_vcodec_enc_pw_off(struct mtk_vcodec_pm *pm)

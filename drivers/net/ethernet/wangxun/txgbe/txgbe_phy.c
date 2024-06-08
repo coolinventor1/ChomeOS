@@ -551,7 +551,11 @@ static int txgbe_clock_register(struct txgbe *txgbe)
 	char clk_name[32];
 	struct clk *clk;
 
+<<<<<<< HEAD   (c188e4 BACKPORT: mseal: wire up mseal syscall)
 	snprintf(clk_name, sizeof(clk_name), "i2c_dw.%d",
+=======
+	snprintf(clk_name, sizeof(clk_name), "i2c_designware.%d",
+>>>>>>> BRANCH (39dd7d Linux 6.6.33-rc1)
 		 pci_dev_id(pdev));
 
 	clk = clk_register_fixed_rate(NULL, clk_name, NULL, 0, 156250000);

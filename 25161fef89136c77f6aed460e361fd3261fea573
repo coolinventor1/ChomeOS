@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7567db_e30c371e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3480020
+      },
+      "writtenOn": "2024-06-08T06:47:59Z",
+      "side": 1,
+      "message": "Thanks for the info I will try to figure it out for more.",
+      "revId": "25161fef89136c77f6aed460e361fd3261fea573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893e62d5_f5f9bbca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3480020
+      },
+      "writtenOn": "2024-06-08T06:47:59Z",
+      "side": 1,
+      "message": "Thanks for the info I will try to figure it out for more.",
+      "revId": "25161fef89136c77f6aed460e361fd3261fea573",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

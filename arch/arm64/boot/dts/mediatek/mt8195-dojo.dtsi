@@ -125,3 +125,7 @@
 	realtek,amic-delay-ms = <250>;
 	status = "okay";
 };
+
+&panel {
+	compatible = "auo,b133han06";
+};

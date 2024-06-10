@@ -1284,6 +1284,35 @@ static const struct panel_desc boe_nv133fhm_n61 = {
 	},
 };
 
+static const struct drm_display_mode boe_ne135fbmn41_mode = {
+	.clock = 235690,
+	.hdisplay = 2256,
+	.hsync_start = 2256 + 48,
+	.hsync_end = 2256 + 48 + 32,
+	.htotal = 2256 + 48 + 32 + 200,
+	.vdisplay = 1504,
+	.vsync_start = 1504 + 3,
+	.vsync_end = 1504 + 3 + 6,
+	.vtotal = 1504 + 3 + 6 + 36,
+	.flags = DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_NVSYNC,
+};
+
+static const struct panel_desc boe_ne135fbmn41 = {
+	.modes = &boe_ne135fbmn41_mode,
+	.num_modes = 1,
+	.bpc = 8,
+	.size = {
+		.width = 285,
+		.height = 190,
+	},
+	.delay = {
+		.hpd_absent = 200,
+		.prepare_to_enable = 80,
+		.enable = 50,
+		.unprepare = 500,
+	},
+};
+
 static const struct drm_display_mode boe_nv140fhmn49_modes[] = {
 	{
 		.clock = 148500,
@@ -1803,6 +1832,9 @@ static const struct of_device_id platform_of_match[] = {
 	}, {
 		.compatible = "boe,nv133fhm-n62",
 		.data = &boe_nv133fhm_n61,
+	}, {
+		.compatible = "boe,ne135fbm-n41",
+		.data = &boe_ne135fbmn41,
 	}, {
 		.compatible = "boe,nv140fhmn49",
 		.data = &boe_nv140fhmn49,

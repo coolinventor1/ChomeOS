@@ -22,6 +22,30 @@
       },
       "revId": "cb3d29584743db20ec4ecafbc38dde55d3bc5101",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04581015_bc98bffa",
+        "filename": "drivers/gpu/drm/panfrost/panfrost_gpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-06-10T20:40:52Z",
+      "side": 1,
+      "message": "Fixed in the next rev",
+      "parentUuid": "f544dec7_58d27692",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 35
+      },
+      "revId": "cb3d29584743db20ec4ecafbc38dde55d3bc5101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

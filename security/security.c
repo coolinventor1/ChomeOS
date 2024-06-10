@@ -1462,6 +1462,23 @@ int security_sb_mount(const char *dev_name, const struct path *path,
 }
 
 /**
+ * security_sb_bindmount() - Check permission for loop and bind mounts
+ * @old_path: source of mount
+ * @path: mount point
+ *
+ * Run an additional permission check only for loopback/bind mounts (MS_BIND).
+ * This check is only performed if security_sb_mount passes, and it happens
+ * later in the mount process when the source of the mount has been converted to
+ * a path struct.
+ *
+ * Return: Returns 0 if permission is granted.
+ */
+int security_sb_bindmount(const struct path *old_path, const struct path *path)
+{
+	return call_int_hook(sb_bindmount, old_path, path);
+}
+
+/**
  * security_sb_umount() - Check permission for unmounting a filesystem
  * @mnt: mounted filesystem
  * @flags: unmount flags

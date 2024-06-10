@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79b0d6b_ca3dafa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557302
+      },
+      "writtenOn": "2024-06-10T04:31:25Z",
+      "side": 1,
+      "message": "From sean paul bot comment:\n875bc9cd1b33e accel/ivpu: Put NPU back to D3hot after failed resume\n3534eacbf101f accel/ivpu: Fix PCI D0 state entry in resume\n\nabove patches are already part of this backport series.",
+      "revId": "2da63ab90b72853757c5d5e523d1c676469aa98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

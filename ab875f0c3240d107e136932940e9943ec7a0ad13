@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d150b5_b3099ed8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-06-10T23:44:39Z",
+      "side": 1,
+      "message": "Fixes are already added: 37591846172c UPSTREAM: drm/amd/display: Fix potential null pointer dereference in dc_dmub_srv",
+      "revId": "ab875f0c3240d107e136932940e9943ec7a0ad13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

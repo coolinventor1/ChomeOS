@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "391b9027_07690c19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-06-10T13:49:44Z",
+      "side": 1,
+      "message": "Dropping CQ+2 until you can tell me you\u0027re sure.",
+      "revId": "295f763a57cae6527cd4fd2cc7b10e7b35c8fce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05d93e29_53e8324c",

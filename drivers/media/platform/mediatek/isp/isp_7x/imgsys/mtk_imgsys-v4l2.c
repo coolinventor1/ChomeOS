@@ -561,11 +561,14 @@ static int mtk_imgsys_videoc_querycap(struct file *file, void *fh,
 				      struct v4l2_capability *cap)
 {
 	struct mtk_imgsys_pipe *pipe = video_drvdata(file);
+	int ret;
 
 	strscpy(cap->driver, pipe->desc->name, sizeof(cap->driver));
 	strscpy(cap->card, pipe->desc->name, sizeof(cap->card));
-	snprintf(cap->bus_info, sizeof(cap->bus_info),
+	ret = snprintf(cap->bus_info, sizeof(cap->bus_info),
 		 "platform:%s", dev_name(pipe->imgsys_dev->mdev.dev));
+	if (ret >= sizeof(cap->bus_info))
+		dev_dbg(pipe->imgsys_dev->dev, "%s: string truncated\n", __func__);
 
 	return 0;
 }
@@ -1023,8 +1026,11 @@ static int mtk_imgsys_dev_media_register(struct device *dev,
 
 	media_dev->dev = dev;
 	strscpy(media_dev->model, MTK_DIP_DEV_DIP_MEDIA_MODEL_NAME, sizeof(media_dev->model));
-	snprintf(media_dev->bus_info, sizeof(media_dev->bus_info),
+	ret = snprintf(media_dev->bus_info, sizeof(media_dev->bus_info),
 		 "platform:%s", dev_name(dev));
+	if (ret >= sizeof(media_dev->bus_info))
+		dev_dbg(dev, "%s: string truncated\n", __func__);
+
 	media_dev->hw_revision = 0;
 	media_dev->ops = &mtk_imgsys_media_req_ops;
 	media_device_init(media_dev);
@@ -1105,8 +1111,11 @@ static int mtk_imgsys_video_device_v4l2_register(struct mtk_imgsys_pipe *pipe,
 
 	strscpy(vbq->name, node->desc->name, sizeof(vbq->name));
 
-	snprintf(vdev->name, sizeof(vdev->name), "%s %s", pipe->desc->name,
+	ret = snprintf(vdev->name, sizeof(vdev->name), "%s %s", pipe->desc->name,
 		 node->desc->name);
+	if (ret >= sizeof(vdev->name))
+		dev_dbg(pipe->imgsys_dev->dev, "%s: string truncated\n", __func__);
+
 	vdev->entity.name = vdev->name;
 	vdev->entity.function = MEDIA_ENT_F_IO_V4L;
 	vdev->entity.ops = NULL;
@@ -1316,8 +1325,11 @@ int mtk_imgsys_pipe_v4l2_register(struct mtk_imgsys_pipe *pipe,
 			V4L2_TYPE_IS_OUTPUT(pipe->nodes[i].desc->buf_type) ?
 			MEDIA_PAD_FL_SINK : MEDIA_PAD_FL_SOURCE;
 
-	snprintf(pipe->subdev.name, sizeof(pipe->subdev.name),
+	ret = snprintf(pipe->subdev.name, sizeof(pipe->subdev.name),
 		 "%s", pipe->desc->name);
+	if (ret >= sizeof(pipe->subdev.name))
+		dev_dbg(pipe->imgsys_dev->dev, "%s: string truncated\n", __func__);
+
 	v4l2_set_subdevdata(&pipe->subdev, pipe);
 
 	ret = v4l2_device_register_subdev(&pipe->imgsys_dev->v4l2_dev,

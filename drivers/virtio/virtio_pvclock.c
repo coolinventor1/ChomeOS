@@ -163,6 +163,7 @@ static void create_clocksource(struct work_struct *work)
 		pvclock_set_pvti_cpu0_va(virtio_pvclock_page);
 		virtio_pvclock_clocksource.vdso_clock_mode =
 			VDSO_CLOCKMODE_PVCLOCK;
+		pvclock_set_flags(PVCLOCK_TSC_STABLE_BIT);
 	}
 
 	clocksource_register_hz(&virtio_pvclock_clocksource, NSEC_PER_SEC);

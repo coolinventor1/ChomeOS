@@ -166,6 +166,30 @@
       },
       "revId": "d610252987e8f37db4314a65b3a669b4930046ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48da140f_9183c2fe",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2024-06-11T13:17:34Z",
+      "side": 1,
+      "message": "let\u0027s adandon this CL, and use crrev.com/c/5621130 for review",
+      "parentUuid": "d26a584c_d84f3937",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "d610252987e8f37db4314a65b3a669b4930046ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -136,6 +136,7 @@ struct mtk_edp {
 	/* For eDP attribute */
 	bool use_hpd;
 	bool use_edid;
+	bool use_aux_bus;
 	bool external_monitor;
 	bool edp_ui_enable;
 	bool color_depth_10bit;
@@ -1622,10 +1623,7 @@ static void mtk_edp_initialize_priv_data(struct mtk_edp *mtk_edp)
 	pr_info("[eDPTX] %s+\n", __func__);
 	mtk_edp->train_info.link_rate = mtk_edp->max_linkrate;
 	mtk_edp->train_info.lane_count = mtk_edp->max_lanes;
-	if (mtk_edp_plug_state(mtk_edp))
-		mtk_edp->train_info.cable_plugged_in = true;
-	else
-		mtk_edp->train_info.cable_plugged_in = false;
+	mtk_edp->train_info.cable_plugged_in = true;
 
 	mtk_edp->info.format = DP_PIXELFORMAT_RGB;
 	mtk_edp->has_fec = false;
@@ -2403,14 +2401,16 @@ static int mtk_edp_dt_parse(struct mtk_edp *mtk_edp,
 							  "external_monitor");
 	mtk_edp->use_edid = of_property_read_bool(dev->of_node,
 						  "use-edid");
+	mtk_edp->use_aux_bus = of_property_read_bool(dev->of_node,
+						  "use-aux-bus");
 	mtk_edp->color_depth_10bit = of_property_read_bool(dev->of_node,
 							   "color_depth_10bit");
 	mtk_edp->use_hpd = of_property_read_bool(dev->of_node,
 					     "use_hpd");
-	dev_info(dev, "[eDPTX] use external monitor:%d, use edid:%d use hpd:%d\n",
+	dev_info(dev, "[eDPTX] use external monitor:%d, use edid:%d use hpd:%d use aux bus:%d\n",
 		 mtk_edp->external_monitor,
 			mtk_edp->use_edid,
-			mtk_edp->use_hpd);
+			mtk_edp->use_hpd, mtk_edp->use_aux_bus);
 
 	return 0;
 }
@@ -2430,32 +2430,7 @@ static void mtk_edp_update_plugged_status(struct mtk_edp *mtk_edp)
 
 static enum drm_connector_status mtk_edp_bdg_detect(struct drm_bridge *bridge)
 {
-	struct mtk_edp *mtk_edp = mtk_edp_from_bridge(bridge);
-	enum drm_connector_status ret = connector_status_disconnected;
-	bool enabled = mtk_edp->enabled;
-	u8 sink_count = 0;
-
-	pr_info("[eDPTX] %s\n", __func__);
-
-	if (!mtk_edp->train_info.cable_plugged_in)
-		return ret;
-
-	if (!enabled)
-		mtk_edp_aux_panel_poweron(mtk_edp, true);
-
-	/*
-	 * Some dongles still source HPD when they do not connect to any
-	 * sink device. To avoid this, we need to read the sink count
-	 * to make sure we do connect to sink devices. After this detect
-	 * function, we just need to check the HPD connection to check
-	 * whether we connect to a sink device.
-	 */
-	drm_dp_dpcd_readb(&mtk_edp->aux, DP_SINK_COUNT, &sink_count);
-	if (DP_GET_SINK_COUNT(sink_count))
-		ret = connector_status_connected;
-
-	if (!enabled)
-		mtk_edp_aux_panel_poweron(mtk_edp, false);
+	enum drm_connector_status ret = connector_status_connected;
 
 	return ret;
 }
@@ -3161,6 +3136,34 @@ bool mtk_edp_get_lk_display(void)
 #endif
 }
 
+static int mtk_dp_edp_link_panel(struct drm_dp_aux *mtk_aux)
+{
+	struct mtk_edp *mtk_edp = container_of(mtk_aux, struct mtk_edp, aux);
+	struct device *dev = mtk_aux->dev;
+	int ret;
+
+	mtk_edp->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 1, 0);
+
+	/* Power off the DP and AUX: either detection is done, or no panel present */
+	mtk_edp_update_bits(mtk_edp, MTK_DP_TOP_PWR_STATE,
+			   DP_PWR_STATE_BANDGAP_TPLL,
+			   DP_PWR_STATE_MASK);
+	mtk_edp_power_disable(mtk_edp);
+
+	if (IS_ERR(mtk_edp->next_bridge)) {
+		ret = PTR_ERR(mtk_edp->next_bridge);
+		mtk_edp->next_bridge = NULL;
+		return ret;
+	}
+
+	/* For eDP, we add the bridge only if the panel was found */
+	ret = devm_drm_bridge_add(dev, &mtk_edp->bridge);
+	if (ret)
+		return ret;
+
+	return 0;
+}
+
 static int mtk_edp_probe(struct platform_device *pdev)
 {
 	struct mtk_edp *mtk_edp;
@@ -3212,7 +3215,7 @@ static int mtk_edp_probe(struct platform_device *pdev)
 		mtk_edp->aux.wait_hpd_asserted = mtk_edp_wait_hpd_asserted;
 	}
 
-	if (!mtk_edp->external_monitor) {
+	if (!mtk_edp->external_monitor && !mtk_edp->use_aux_bus) {
 		ret = drm_of_find_panel_or_bridge(dev->of_node, 1, 0,
 						  &panel, &mtk_edp->next_bridge);
 		if (ret == -ENODEV) {
@@ -3235,6 +3238,7 @@ static int mtk_edp_probe(struct platform_device *pdev)
 			}
 		}
 	}
+
 	mtk_edp->aux.name = "aux_mtk_edp";
 	mtk_edp->aux.dev = dev;
 	mtk_edp->aux.transfer = mtk_edp_aux_transfer;
@@ -3250,16 +3254,52 @@ static int mtk_edp_probe(struct platform_device *pdev)
 	mtk_edp->bridge.of_node = dev->of_node;
 	mtk_edp->bridge.type = mtk_edp->data->bridge_type;
 
-	if (mtk_edp->use_edid)
-		mtk_edp->bridge.ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_HPD |
-						DRM_BRIDGE_OP_EDID;
-	else
-		mtk_edp->bridge.ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_HPD;
+	/*
+	 * Set the data lanes to idle in case the bootloader didn't
+	 * properly close the eDP port to avoid stalls and then
+	 * reinitialize, reset and power on the AUX block.
+	 */
+	if (mtk_edp->use_aux_bus) {
+		mtk_edp_set_idle_pattern(mtk_edp, true);
+		mtk_edp_initialize_aux_settings(mtk_edp);
+		mtk_edp_power_enable(mtk_edp);
+		/* Disable HW interrupts: we don't need any for eDP */
+		mtk_edp_hwirq_enable(mtk_edp, false);
+		/*
+		 * Power on the AUX to allow reading the EDID from aux-bus:
+		 * please note that it is necessary to call power off in the
+		 * .done_probing() callback (mtk_dp_edp_link_panel), as only
+		 * there we can safely assume that we finished reading EDID.
+		 */
+		mtk_edp_update_bits(mtk_edp, MTK_DP_TOP_PWR_STATE,
+				   DP_PWR_STATE_BANDGAP_TPLL_LANE,
+				   DP_PWR_STATE_MASK);
+		ret = devm_of_dp_aux_populate_bus(&mtk_edp->aux, mtk_dp_edp_link_panel);
+		if (ret) {
+			/* -ENODEV this means that the panel is not on the aux-bus */
+			if (ret == -ENODEV) {
+				ret = mtk_dp_edp_link_panel(&mtk_edp->aux);
+				if (ret)
+					return ret;
+			} else {
+				mtk_edp_update_bits(mtk_edp, MTK_DP_TOP_PWR_STATE,
+						   DP_PWR_STATE_BANDGAP_TPLL,
+						   DP_PWR_STATE_MASK);
+				mtk_edp_power_disable(mtk_edp);
+				return ret;
+			}
+		}
+	} else {
+		if (mtk_edp->use_edid)
+			mtk_edp->bridge.ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_HPD |
+							DRM_BRIDGE_OP_EDID;
+		else
+			mtk_edp->bridge.ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_HPD;
 
-	ret = devm_drm_bridge_add(dev, &mtk_edp->bridge);
-	if (ret)
-		return dev_err_probe(dev, ret, "[eDPTX] Failed to add bridge\n");
-
+		ret = devm_drm_bridge_add(dev, &mtk_edp->bridge);
+		if (ret)
+			return dev_err_probe(dev, ret, "[eDPTX] Failed to add bridge\n");
+	}
 	pm_runtime_enable(dev);
 	pm_runtime_get_sync(dev);
 

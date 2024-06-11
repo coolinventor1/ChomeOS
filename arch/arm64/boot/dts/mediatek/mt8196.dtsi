@@ -524,6 +524,19 @@
 		};
 	};
 
+	firmware: firmware {
+		mtk-svp-heap {
+			compatible = "mediatek,secure-heap";
+			memory-region = <&secure_cma_reserved>;
+		};
+
+		optee {
+			compatible = "linaro,optee-tz";
+			method = "smc";
+			interrupts-extended = <&gic GIC_SPI 955 IRQ_TYPE_LEVEL_HIGH 0>;
+		};
+	};
+
 	memory: memory@80000000 {
 		device_type = "memory";
 		reg = <0 0x80000000 0 0x40000000>;
@@ -591,6 +604,12 @@
 			compatible = "mali-reserved";
 			reg = <0x0 0xa2000000 0x0 0x01000000>;
 			no-map;
+		};
+
+		secure_cma_reserved: secure-cma-region@a3000000 {
+			compatible = "mediatek,dynamic-restricted-region";
+			reg = <0 0xa3000000 0 0x1bc00000>;
+			reusable;
 		};
 	};
 

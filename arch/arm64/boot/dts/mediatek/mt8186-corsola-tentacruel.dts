@@ -40,6 +40,8 @@
 	>;
 };
 
+/* marked because dtb build error
 &target {
 	temperature = <75000>;
 };
+*/

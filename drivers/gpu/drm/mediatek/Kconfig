@@ -42,6 +42,10 @@ config MTK_DRM_EDPTX_SUPPORT
 	tristate "DRM EDP Support for Mediatek SoCs"
 	depends on DRM_MEDIATEK
 	select PHY_MTK_EDP
+	select DRM_DISPLAY_HELPER
+	select DRM_DISPLAY_DP_HELPER
+	select DRM_DP_AUX_BUS
+
 	help
 	  DRM/KMS EDPTX driver for Mediatek SoCs
 	  Choose this option if you want to enable

@@ -395,7 +395,7 @@ static int imgsys_cmdq_parser(struct swfrm_info_t *frm_info, struct cmdq_pkt *pk
 			cmdq_pkt_poll_addr(pkt, cmd->u.address, cmd->u.value, cmd->u.mask);
 			break;
 		case IMGSYS_CMD_WAIT:
-			if (cmd->u.event < 0 || cmd->u.event >= IMGSYS_CMDQ_EVENT_MAX) {
+			if (cmd->u.event >= IMGSYS_CMDQ_EVENT_MAX) {
 				pr_info("%s: [ERROR] WAIT event(%d) index is over maximum(%d) with action(%d)!\n",
 					__func__, cmd->u.event, IMGSYS_CMDQ_EVENT_MAX,
 					cmd->u.action);
@@ -423,7 +423,7 @@ static int imgsys_cmdq_parser(struct swfrm_info_t *frm_info, struct cmdq_pkt *pk
 			}
 			break;
 		case IMGSYS_CMD_UPDATE:
-			if (cmd->u.event < 0 || cmd->u.event >= IMGSYS_CMDQ_EVENT_MAX) {
+			if (cmd->u.event >= IMGSYS_CMDQ_EVENT_MAX) {
 				pr_info("%s: [ERROR] UPDATE event(%d) index is over maximum(%d) with action(%d)!\n",
 					__func__, cmd->u.event, IMGSYS_CMDQ_EVENT_MAX,
 					cmd->u.action);
@@ -602,6 +602,10 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 
 				/* Reset pkt timestamp num */
 				pkt_ts_num = 0;
+			}else {
+				if (!cb_param)
+					pr_info("%s: [ERROR]cb_param should not be NULL\n", __func__);
+					return -1;
 			}
 
 			ret = imgsys_cmdq_parser(frm_info, &cb_param->pkt, &cmd[cmd_idx],
@@ -614,8 +618,7 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 					blk_idx, frm_idx, frm_num);
 				imgsys_destroy_pkt(&cb_param->pkt);
 
-				if (!cb_param)
-					vfree(cb_param);
+				vfree(cb_param);
 
 				goto sendtask_done;
 			}

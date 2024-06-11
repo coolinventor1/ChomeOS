@@ -815,6 +815,8 @@ int vb2ops_vdec_queue_setup(struct vb2_queue *vq, unsigned int *nbuffers,
 		}
 	}
 
+	mtk_v4l2_vdec_err(ctx, "[debug] type:%d vq->restricted_mem:%d", vq->type, vq->restricted_mem);
+
 	if (*nplanes) {
 		if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
 			if (*nplanes != q_data->fmt->num_planes)

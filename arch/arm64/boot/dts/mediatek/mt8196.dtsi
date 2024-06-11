@@ -529,6 +529,18 @@
 	};
 
 	firmware: firmware {
+		mtk_svp_heap {
+			compatible = "mediatek,secure_heap";
+			memory-region = <&secure_cma_reserved>;
+		};
+
+		optee {
+			compatible = "linaro,optee-tz";
+			method = "smc";
+			interrupt-parent = <&gic>;
+			interrupts = <GIC_SPI 955 IRQ_TYPE_LEVEL_HIGH 0>;
+		};
+
 		scmi: scmi {
 			compatible = "arm,scmi";
 			mboxes = <&tinysys_mbox 0>, <&tinysys_mbox 1>;
@@ -623,6 +635,12 @@
 			compatible = "mali-reserved";
 			reg = <0x0 0xa2000000 0x0 0x01000000>;
 			no-map;
+		};
+
+		secure_cma_reserved: secure_cma_region@a3000000 {
+			compatible = "mediatek,dynamic-restricted-region";
+			reg = <0 0xa3000000 0 0x1bc00000>;
+			reusable;
 		};
 	};
 

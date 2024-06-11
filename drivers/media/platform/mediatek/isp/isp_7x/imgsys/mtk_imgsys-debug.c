@@ -249,7 +249,11 @@ void imgsys_main_init(struct mtk_imgsys_dev *imgsys_dev)
 		return;
 	}
 
-	of_address_to_resource(imgsys_dev->dev->of_node, REG_MAP_E_ADL_A, &adl);
+	if(of_address_to_resource(imgsys_dev->dev->of_node, REG_MAP_E_ADL_A, &adl)) {
+		dev_info(imgsys_dev->dev, "%s: of_address_to_resource fail\n", __func__);
+		return;
+	}
+
 	if (adl.start) {
 		adla_reg_base = of_iomap(imgsys_dev->dev->of_node, REG_MAP_E_ADL_A);
 		if (!adla_reg_base) {
@@ -759,13 +763,17 @@ static void imgsys_dl_checksum_dump(struct mtk_imgsys_dev *imgsys_dev,
 	if (dl_path == IMGSYS_DL_WPET_TRAW) {
 	} else {
 		if (debug0_req[0] == 1) {
-			snprintf(logbuf_temp, log_length,
+			ret = snprintf(logbuf_temp, log_length,
 				 "%s req to send data to %s/",
 				 logbuf_inport, logbuf_outport);
+			if (ret >= log_length)
+				dev_dbg(imgsys_dev->dev, "%s: string truncated\n", __func__);
 		} else {
-			snprintf(logbuf_temp, log_length,
+			ret = snprintf(logbuf_temp, log_length,
 				 "%s not send data to %s/",
 				 logbuf_inport, logbuf_outport);
+			if (ret >= log_length)
+				dev_dbg(imgsys_dev->dev, "%s: string truncated\n", __func__);
 		}
 		strncat(logbuf_final, logbuf_temp, strlen(logbuf_temp));
 		memset((char *)logbuf_temp, 0x0, log_length);
@@ -893,6 +901,7 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 	char logbuf_outport[log_length];
 	char logbuf_eng[log_length];
 	int i = 0, get = false;
+	int ret;
 
 	memset((char *)logbuf_path, 0x0, log_length);
 	logbuf_path[strlen(logbuf_path)] = '\0';
@@ -906,19 +915,21 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		logbuf_eng[strlen(logbuf_eng)] = '\0';
 		if (hw_comb & dbg_engine_name_list[i].eng_e) {
 			if (get) {
-				snprintf(logbuf_eng, log_length, "-%s",
+				ret = snprintf(logbuf_eng, log_length, "-%s",
 					 dbg_engine_name_list[i].eng_name);
 			} else {
-				snprintf(logbuf_eng, log_length, "%s",
+				ret = snprintf(logbuf_eng, log_length, "%s",
 					 dbg_engine_name_list[i].eng_name);
 			}
+			if (ret >= log_length)
+				dev_dbg(imgsys_dev->dev, "%s: string truncated\n", __func__);
 			get = true;
 		}
 		strncat(logbuf_path, logbuf_eng, strlen(logbuf_eng));
 	}
 	memset((char *)logbuf_eng, 0x0, log_length);
 	logbuf_eng[strlen(logbuf_eng)] = '\0';
-	snprintf(logbuf_eng, log_length, "%s", " FAIL");
+    strscpy(logbuf_eng, " FAIL", log_length);
 	strncat(logbuf_path, logbuf_eng, strlen(logbuf_eng));
 
 	dev_info(imgsys_dev->dev, "%s: %s\n",
@@ -927,52 +938,50 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 	/*DL checksum case*/
 	case (IMGSYS_ENG_WPE_EIS | IMGSYS_ENG_TRAW):
 		dl_path = IMGSYS_DL_WPEE_TRAW;
-		snprintf(logbuf_inport, log_length, "%s", "WPE_EIS");
-		snprintf(logbuf_outport, log_length, "%s", "TRAW");
+		strscpy(logbuf_inport, "WPE_EIS", log_length);
+		strscpy(logbuf_outport, "TRAW", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
 	case (IMGSYS_ENG_WPE_EIS | IMGSYS_ENG_LTR):
 		dl_path = IMGSYS_DL_WPEE_TRAW;
-		snprintf(logbuf_inport, log_length, "%s", "WPE_EIS");
-		snprintf(logbuf_outport, log_length, "%s", "LTRAW");
+		strscpy(logbuf_inport, "WPE_EIS", log_length);
+		strscpy(logbuf_outport, "LTRAW", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
 	case (IMGSYS_ENG_WPE_EIS | IMGSYS_ENG_XTR):
 		dl_path = IMGSYS_DL_WPEE_XTRAW;
-		snprintf(logbuf_inport, log_length, "%s", "WPE_EIS");
-		snprintf(logbuf_outport, log_length, "%s", "XTRAW");
+		strscpy(logbuf_inport, "WPE_EIS", log_length);
+		strscpy(logbuf_outport, "XTRAW", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
 	case (IMGSYS_ENG_WPE_TNR | IMGSYS_ENG_TRAW):
 		dl_path = IMGSYS_DL_WPET_TRAW;
-		snprintf(logbuf_inport, log_length, "%s", "WPE_TNR");
-		snprintf(logbuf_outport, log_length, "%s", "TRAW");
+		strscpy(logbuf_inport, "WPE_TNR", log_length);
+		strscpy(logbuf_outport, "TRAW", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
 	case (IMGSYS_ENG_WPE_TNR | IMGSYS_ENG_LTR):
 		dl_path = IMGSYS_DL_WPET_TRAW;
-		snprintf(logbuf_inport, log_length, "%s", "WPE_TNR");
-		snprintf(logbuf_outport, log_length, "%s", "LTRAW");
+		strscpy(logbuf_inport, "WPE_TNR", log_length);
+		strscpy(logbuf_outport, "LTRAW", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
 	case (IMGSYS_ENG_WPE_TNR | IMGSYS_ENG_XTR):
 		dl_path = IMGSYS_DL_WPET_XTRAW;
-		snprintf(logbuf_inport, log_length, "%s", "WPE_TNR");
-		snprintf(logbuf_outport, log_length, "%s", "XTRAW");
+		strscpy(logbuf_inport, "WPE_TNR", log_length);
+		strscpy(logbuf_outport, "XTRAW", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
 	case (IMGSYS_ENG_WPE_LITE | IMGSYS_ENG_TRAW):
 		dl_path = IMGSYS_DL_WPET_TRAW;
-		snprintf(logbuf_inport, log_length, "%s",
-			 "WPE_LITE");
-		snprintf(logbuf_outport, log_length, "%s",
-			 "TRAW");
+		strscpy(logbuf_inport, "WPE_LITE", log_length);
+		strscpy(logbuf_outport, "TRAW", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		dev_info(imgsys_dev->dev,
@@ -981,10 +990,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		break;
 	case (IMGSYS_ENG_WPE_LITE | IMGSYS_ENG_LTR):
 		dl_path = IMGSYS_DL_WPET_TRAW;
-		snprintf(logbuf_inport, log_length, "%s",
-			 "WPE_LITE");
-		snprintf(logbuf_outport, log_length, "%s",
-			 "LTRAW");
+		strscpy(logbuf_inport, "WPE_LITE", log_length);
+		strscpy(logbuf_outport, "LTRAW", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		dev_info(imgsys_dev->dev,
@@ -993,10 +1000,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		break;
 	case (IMGSYS_ENG_WPE_LITE | IMGSYS_ENG_XTR):
 		dl_path = IMGSYS_DL_WPET_TRAW;
-		snprintf(logbuf_inport, log_length, "%s",
-			 "WPE_LITE");
-		snprintf(logbuf_outport, log_length, "%s",
-			 "XTRAW");
+		strscpy(logbuf_inport, "WPE_LITE", log_length);
+		strscpy(logbuf_outport, "XTRAW", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		dev_info(imgsys_dev->dev,
@@ -1009,8 +1014,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 	case (IMGSYS_ENG_WPE_EIS | IMGSYS_ENG_DIP | IMGSYS_ENG_PQDIP_A |
 		IMGSYS_ENG_PQDIP_B):
 		dl_path = IMGSYS_DL_WPEE_DIP;
-		snprintf(logbuf_inport, log_length, "%s", "WPE_EIS");
-		snprintf(logbuf_outport, log_length, "%s", "DIP");
+		strscpy(logbuf_inport, "WPE_EIS", log_length);
+		strscpy(logbuf_outport, "DIP", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1019,8 +1024,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_DIP_PQDIPA;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPA");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPA", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1029,8 +1034,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_DIP_PQDIPB;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPB");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPB", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
@@ -1039,8 +1044,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 	case (IMGSYS_ENG_WPE_TNR | IMGSYS_ENG_DIP | IMGSYS_ENG_PQDIP_B):
 	case (IMGSYS_ENG_WPE_TNR | IMGSYS_ENG_DIP | IMGSYS_ENG_PQDIP_A | IMGSYS_ENG_PQDIP_B):
 		dl_path = IMGSYS_DL_WPET_DIP;
-		snprintf(logbuf_inport, log_length, "%s", "WPE_TNR");
-		snprintf(logbuf_outport, log_length, "%s", "DIP");
+		strscpy(logbuf_inport, "WPE_TNR", log_length);
+		strscpy(logbuf_outport, "DIP", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1049,8 +1054,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_DIP_PQDIPA;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPA");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPA", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1059,8 +1064,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_DIP_PQDIPB;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPB");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPB", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
@@ -1069,8 +1074,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 	case (IMGSYS_ENG_WPE_EIS | IMGSYS_ENG_PQDIP_A |
 		IMGSYS_ENG_PQDIP_B):
 		dl_path = IMGSYS_DL_WPE_PQDIP;
-		snprintf(logbuf_inport, log_length, "%s", "WPE_EIS");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIP");
+		strscpy(logbuf_inport, "WPE_EIS", log_length);
+		strscpy(logbuf_outport, "PQDIP", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
@@ -1078,8 +1083,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 	case (IMGSYS_ENG_WPE_TNR | IMGSYS_ENG_PQDIP_B):
 	case (IMGSYS_ENG_WPE_TNR | IMGSYS_ENG_PQDIP_A | IMGSYS_ENG_PQDIP_B):
 		dl_path = IMGSYS_DL_WPE_PQDIP;
-		snprintf(logbuf_inport, log_length, "%s", "WPE_TNR");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIP");
+		strscpy(logbuf_inport, "WPE_TNR", log_length);
+		strscpy(logbuf_outport, "PQDIP", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
@@ -1089,8 +1094,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 	case (IMGSYS_ENG_WPE_EIS | IMGSYS_ENG_TRAW | IMGSYS_ENG_DIP |
 	      IMGSYS_ENG_PQDIP_A | IMGSYS_ENG_PQDIP_B):
 		dl_path = IMGSYS_DL_WPEE_TRAW;
-		snprintf(logbuf_inport, log_length, "%s", "WPE_EIS");
-		snprintf(logbuf_outport, log_length, "%s", "TRAW");
+		strscpy(logbuf_inport, "WPE_EIS", log_length);
+		strscpy(logbuf_outport, "TRAW", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1099,8 +1104,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_TRAW_DIP;
-		snprintf(logbuf_inport, log_length, "%s", "TRAW");
-		snprintf(logbuf_outport, log_length, "%s", "DIP");
+		strscpy(logbuf_inport, "TRAW", log_length);
+		strscpy(logbuf_outport, "DIP", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1109,8 +1114,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_DIP_PQDIPA;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPA");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPA", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1119,8 +1124,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_DIP_PQDIPB;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPB");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPB", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
@@ -1132,8 +1137,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 	case (IMGSYS_ENG_WPE_TNR | IMGSYS_ENG_TRAW | IMGSYS_ENG_DIP |
 		IMGSYS_ENG_PQDIP_A | IMGSYS_ENG_PQDIP_B):
 		dl_path = IMGSYS_DL_TRAW_DIP;
-		snprintf(logbuf_inport, log_length, "%s", "TRAW");
-		snprintf(logbuf_outport, log_length, "%s", "DIP");
+		strscpy(logbuf_inport, "TRAW", log_length);
+		strscpy(logbuf_outport, "DIP", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1142,8 +1147,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_WPET_DIP;
-		snprintf(logbuf_inport, log_length, "%s", "WPE_TNR");
-		snprintf(logbuf_outport, log_length, "%s", "DIP");
+		strscpy(logbuf_inport, "WPE_TNR", log_length);
+		strscpy(logbuf_outport, "DIP", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1152,8 +1157,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_DIP_PQDIPA;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPA");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPA", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		/**/
@@ -1162,8 +1167,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_DIP_PQDIPB;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPB");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPB", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
@@ -1173,8 +1178,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 	case (IMGSYS_ENG_WPE_LITE | IMGSYS_ENG_TRAW | IMGSYS_ENG_DIP |
 		IMGSYS_ENG_PQDIP_A | IMGSYS_ENG_PQDIP_B):
 		dl_path = IMGSYS_DL_WPEL_TRAW;
-		snprintf(logbuf_inport, log_length, "%s", "WPE_LITE");
-		snprintf(logbuf_outport, log_length, "%s", "TRAW");
+		strscpy(logbuf_inport, "WPE_LITE", log_length);
+		strscpy(logbuf_outport, "TRAW", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		dev_info(imgsys_dev->dev,
@@ -1186,8 +1191,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_TRAW_DIP;
-		snprintf(logbuf_inport, log_length, "%s", "TRAW");
-		snprintf(logbuf_outport, log_length, "%s", "DIP");
+		strscpy(logbuf_inport, "TRAW", log_length);
+		strscpy(logbuf_outport, "DIP", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1196,8 +1201,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_DIP_PQDIPA;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPA");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPA", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1206,8 +1211,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_DIP_PQDIPB;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPB");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPB", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
@@ -1219,8 +1224,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 	case (IMGSYS_ENG_WPE_EIS | IMGSYS_ENG_WPE_TNR | IMGSYS_ENG_DIP |
 		IMGSYS_ENG_PQDIP_A | IMGSYS_ENG_PQDIP_B):
 		dl_path = IMGSYS_DL_WPEE_DIP;
-		snprintf(logbuf_inport, log_length, "%s", "WPE_EIS");
-		snprintf(logbuf_outport, log_length, "%s", "DIP");
+		strscpy(logbuf_inport, "WPE_EIS", log_length);
+		strscpy(logbuf_outport, "DIP", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1229,8 +1234,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_WPET_DIP;
-		snprintf(logbuf_inport, log_length, "%s", "WPE_TNR");
-		snprintf(logbuf_outport, log_length, "%s", "DIP");
+		strscpy(logbuf_inport, "WPE_TNR", log_length);
+		strscpy(logbuf_outport, "DIP", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1239,8 +1244,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_DIP_PQDIPA;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPA");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPA", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1249,8 +1254,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_DIP_PQDIPB;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPB");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPB", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
@@ -1272,8 +1277,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 	case (IMGSYS_ENG_TRAW | IMGSYS_ENG_DIP | IMGSYS_ENG_PQDIP_A |
 		IMGSYS_ENG_PQDIP_B):
 		dl_path = IMGSYS_DL_TRAW_DIP;
-		snprintf(logbuf_inport, log_length, "%s", "TRAW");
-		snprintf(logbuf_outport, log_length, "%s", "DIP");
+		strscpy(logbuf_inport, "TRAW", log_length);
+		strscpy(logbuf_outport, "DIP", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1282,8 +1287,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_DIP_PQDIPA;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPA");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPA", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1292,8 +1297,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_DIP_PQDIPB;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPB");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPB", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
@@ -1301,8 +1306,8 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 	case (IMGSYS_ENG_DIP | IMGSYS_ENG_PQDIP_B):
 	case (IMGSYS_ENG_DIP | IMGSYS_ENG_PQDIP_A | IMGSYS_ENG_PQDIP_B):
 		dl_path = IMGSYS_DL_DIP_PQDIPA;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPA");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPA", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 
@@ -1311,20 +1316,13 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		memset((char *)logbuf_outport, 0x0, log_length);
 		logbuf_outport[strlen(logbuf_outport)] = '\0';
 		dl_path = IMGSYS_DL_DIP_PQDIPB;
-		snprintf(logbuf_inport, log_length, "%s", "DIP");
-		snprintf(logbuf_outport, log_length, "%s", "PQDIPB");
+		strscpy(logbuf_inport, "DIP", log_length);
+		strscpy(logbuf_outport, "PQDIPB", log_length);
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
 		break;
 	case (IMGSYS_ENG_ADL_A | IMGSYS_ENG_XTR):
 	case (IMGSYS_ENG_ADL_A | IMGSYS_ENG_ADL_B | IMGSYS_ENG_XTR):
-		/**
-		 * dl_path = IMGSYS_DL_ADLA_XTRAW;
-		 * snprintf(logbuf_inport, log_length, "%s", "ADL");
-		 * snprintf(logbuf_outport, log_length, "%s", "XTRAW");
-		 * imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
-		 *  logbuf_path, logbuf_inport, logbuf_outport, dl_path);
-		 */
 		dev_info(imgsys_dev->dev,
 			 "%s: we dont have checksum for ADL DL XTRAW\n",
 			 __func__);

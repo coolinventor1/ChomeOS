@@ -118,6 +118,30 @@
       },
       "revId": "d610252987e8f37db4314a65b3a669b4930046ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9edcfb0a_88306bfa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-skitty.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2024-06-11T08:19:52Z",
+      "side": 1,
+      "message": "Yes, please cherry pick crrev.com/c/4892136 to factory branch. and build/verify it to see if we can get it passed.",
+      "parentUuid": "9c8a3db6_a698e5fc",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "d610252987e8f37db4314a65b3a669b4930046ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

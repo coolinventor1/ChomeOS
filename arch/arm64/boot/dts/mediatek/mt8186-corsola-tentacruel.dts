@@ -40,6 +40,8 @@
 	>;
 };
 
+#if 0
 &target {
 	temperature = <75000>;
 };
+#endif

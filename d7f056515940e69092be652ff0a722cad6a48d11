@@ -22,6 +22,30 @@
       },
       "revId": "d7f056515940e69092be652ff0a722cad6a48d11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ebf5b6_4a2210a0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-12T17:42:20Z",
+      "side": 1,
+      "message": "My intention is to add minimal change and preserve the blocks so MTK can quickly restore with little changes for continuous SVP development and testing.\n\nAnd I haven\u0027t verified if there are side effects if this + `mtk_svp_heap` are all removed (shouldn\u0027t cause problem, but just in case)",
+      "parentUuid": "9df1688d_09973877",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 4
+      },
+      "revId": "d7f056515940e69092be652ff0a722cad6a48d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -46,6 +46,30 @@
       },
       "revId": "d7f056515940e69092be652ff0a722cad6a48d11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09b98b3_f33407ea",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2024-06-12T17:50:00Z",
+      "side": 1,
+      "message": "Given HWDRM is disabled by default in Chrome, so this should be fine this way as long as somebody doesn\u0027t enable it...",
+      "parentUuid": "c9ebf5b6_4a2210a0",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 4
+      },
+      "revId": "d7f056515940e69092be652ff0a722cad6a48d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

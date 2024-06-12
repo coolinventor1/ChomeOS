@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df37c4e_4b46b321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2024-06-12T10:14:12Z",
+      "side": 1,
+      "message": "I\u0027m going to submit this patch to LKML. I\u0027d appreciate it if you could review the patch internally first",
+      "revId": "1b33e3a4a3a2645349a9948e44c394f1c3df9bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

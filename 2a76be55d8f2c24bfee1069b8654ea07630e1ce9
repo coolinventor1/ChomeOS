@@ -34,6 +34,24 @@
       "parentUuid": "e857787a_51cce1e2",
       "revId": "2a76be55d8f2c24bfee1069b8654ea07630e1ce9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa54d2d_502bfac1",
+        "filename": "chromeos/config/chromeos/x86_64/common.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-06-12T18:07:34Z",
+      "side": 1,
+      "message": "Restricted to `intel-pineview`. Turns out we do need this because the UCSI portion doesn\u0027t expose configuration read from VDOs (like Pin C/D/E).",
+      "parentUuid": "926fad09_a8833db7",
+      "revId": "2a76be55d8f2c24bfee1069b8654ea07630e1ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

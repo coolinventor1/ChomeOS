@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32147e1_9a444b25",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-debug.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-06-12T07:50:10Z",
+      "side": 1,
+      "message": "Indentation mismatch. Did checkpatch --strict not catch it?",
+      "range": {
+        "startLine": 763,
+        "startChar": 3,
+        "endLine": 763,
+        "endChar": 5
+      },
+      "revId": "0ca0833ab4f5c67e452cd6bbb83443b3bbac7088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6475d003_c20a0d0d",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-debug.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-06-12T07:50:10Z",
+      "side": 1,
+      "message": "Hmm, why is this necessary? I don\u0027t see it causing any issue.",
+      "range": {
+        "startLine": 765,
+        "startChar": 3,
+        "endLine": 765,
+        "endChar": 25
+      },
+      "revId": "0ca0833ab4f5c67e452cd6bbb83443b3bbac7088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

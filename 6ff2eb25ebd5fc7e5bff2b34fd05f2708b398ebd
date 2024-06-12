@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce97357_c31936c0",
+        "filename": "net/ipv4/af_inet.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-06-12T17:17:01Z",
+      "side": 1,
+      "message": "I am quite sure the idea here is to always get a trace, not just in the error case.\nThis should be something like\n    if (!sk2)\n        goto do_err;\n    ...\n    err \u003d 0;\ndo_err:\n    trace...(...);\n    return err;",
+      "revId": "6ff2eb25ebd5fc7e5bff2b34fd05f2708b398ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

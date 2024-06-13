@@ -16,6 +16,24 @@
       "message": "Keeping the stable version. where `.quirk \u003d UVC_QUIRK_NO_RESET_RESUME`.",
       "revId": "341661282a7fa07941d4a32ee9f8d6febd0a698a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e863339b_7d153ed3",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2650,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-06-13T22:26:57Z",
+      "side": 1,
+      "message": "For the Cros version, see crrev/c/5281941",
+      "parentUuid": "556fd63f_b60758c2",
+      "revId": "341661282a7fa07941d4a32ee9f8d6febd0a698a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

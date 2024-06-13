@@ -94,6 +94,30 @@
       },
       "revId": "9b0059075eebe12498852668aeebb02bdffeb245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1810a736_3fdd49ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2024-06-13T15:00:46Z",
+      "side": 1,
+      "message": "I updated to the v6 patch from the ML to address some of Kees\u0027 upstream feedback and also validated the approach which you suggested (to keep the base image always resricted via Kconfig), it worked!\n\nI added an additional commit which restricts the kernel by default, so the base images are equivalent to what we did before.",
+      "parentUuid": "6b09c113_eced8fa3",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 51
+      },
+      "revId": "9b0059075eebe12498852668aeebb02bdffeb245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

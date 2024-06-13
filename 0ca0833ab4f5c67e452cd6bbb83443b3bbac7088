@@ -93,6 +93,30 @@
       },
       "revId": "0ca0833ab4f5c67e452cd6bbb83443b3bbac7088",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a91b4c8_e11678eb",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-debug.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-06-13T02:25:33Z",
+      "side": 1,
+      "message": "Let\u0027s drop it.",
+      "parentUuid": "1d739632_66f39273",
+      "range": {
+        "startLine": 765,
+        "startChar": 3,
+        "endLine": 765,
+        "endChar": 25
+      },
+      "revId": "0ca0833ab4f5c67e452cd6bbb83443b3bbac7088",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

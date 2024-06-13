@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "68bfad8d_8ce70809",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2024-06-13T09:11:49Z",
+      "side": 1,
+      "message": "right. This commit message was written for ChromeOS and not for upstreaming. Let me update with a message for the upstream for better discussion",
+      "parentUuid": "490ffa99_3c3aab37",
+      "revId": "1b33e3a4a3a2645349a9948e44c394f1c3df9bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8df37c4e_4b46b321",

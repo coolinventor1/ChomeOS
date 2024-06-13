@@ -223,9 +223,15 @@ static int skl_hda_audio_probe(struct platform_device *pdev)
 {
 	struct snd_soc_acpi_mach *mach;
 	struct skl_hda_private *ctx;
+	unsigned long board_quirk = 0;
 	int ret;
 
 	dev_dbg(&pdev->dev, "entry\n");
+
+	if (pdev->id_entry && pdev->id_entry->driver_data)
+		board_quirk = (unsigned long)pdev->id_entry->driver_data;
+
+	dev_dbg(&pdev->dev, "board_quirk = %lx\n", board_quirk);
 
 	ctx = devm_kzalloc(&pdev->dev, sizeof(*ctx), GFP_KERNEL);
 	if (!ctx)
@@ -273,12 +279,26 @@ static int skl_hda_audio_probe(struct platform_device *pdev)
 	return ret;
 }
 
+static const struct platform_device_id board_ids[] = {
+	{
+		.name = "skl_hda_dsp_generic",
+		.driver_data = (kernel_ulong_t)(0x0),
+	},
+	{
+		.name = "sof_hda_dsp_generic",
+		.driver_data = (kernel_ulong_t)(SKL_BT_OFFLOAD_PRESENT),
+	},
+	{}
+};
+MODULE_DEVICE_TABLE(platform, board_ids);
+
 static struct platform_driver skl_hda_audio = {
 	.probe = skl_hda_audio_probe,
 	.driver = {
 		.name = "skl_hda_dsp_generic",
 		.pm = &snd_soc_pm_ops,
 	},
+	.id_table = board_ids,
 };
 
 module_platform_driver(skl_hda_audio)

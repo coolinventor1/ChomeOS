@@ -284,7 +284,6 @@ static void fsm_routine_stopping(struct t7xx_fsm_ctl *ctl, struct t7xx_fsm_comma
 {
 	struct t7xx_pci_dev *t7xx_dev;
 	struct cldma_ctrl *md_ctrl;
-	int err;
 
 	if (ctl->curr_state == FSM_STATE_STOPPED ||
 	    ctl->curr_state == FSM_STATE_STOPPING ||
@@ -312,10 +311,6 @@ static void fsm_routine_stopping(struct t7xx_fsm_ctl *ctl, struct t7xx_fsm_comma
 		 * MHCCIF bit 13 in fastboot download flow.
 		 */
 		t7xx_mhccif_h2d_swint_trigger(t7xx_dev, H2D_CH_DEVICE_RESET);
-	} else {
-		err = t7xx_acpi_fldr_func(t7xx_dev);
-		if (err)
-			t7xx_mhccif_h2d_swint_trigger(t7xx_dev, H2D_CH_DEVICE_RESET);
 	}
 
 	fsm_finish_command(ctl, cmd, fsm_stopped_handler(ctl));

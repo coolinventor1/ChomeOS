@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff0c016_28f24ffd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-06-14T18:21:20Z",
+      "side": 1,
+      "message": "`actually accesses them`",
+      "revId": "bdc5bac821331d4d043ee6d5fbad2acecf118c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41cca2a3_bb13787c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-06-14T18:21:20Z",
+      "side": 1,
+      "message": "Note, a lot of people are not familiar with the ureadahead program, and that will distract them from knowing what we want to do here. I would rewrite the above as:\n```\nThe ureadahead program used by ChromeOS traces the disk access of\nprograms as they start up at boot up. It uses mincore(2) or the\n\u0027mm_filemap_add_to_page_cache\u0027 trace event to accomplish this. It\nstores this information in a \"pack\" file and on subsequent boots,\nit will read the pack file and call readahead(2) on the information\nso that disk storage can be loaded into RAM before the applications\nactually need it.\n\nA problem we see is that due to the kernel\u0027s readahead algorithm\nthat can aggressively pull in more data than needed (to try and\naccomplish the same goal) is also recorded. The end result is that\nthe pack file contains a lot of pages on disk that are never\nactually used. By calling readahead(2) on these unused pages can\nslow down the system boot up times.\n\nTo solve this, add 3 new trace events for get_pages, map_pages, and\nfault. These will be used to trace the pages than are not only\npulled in from disk, but are actually used by the application. Only\nthose pages will be stored in the pack file, and this helps out the\nperformance of boot up.\n```\n\nIf you have any performance numbers that you can show, that would also be very useful.",
+      "revId": "bdc5bac821331d4d043ee6d5fbad2acecf118c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "91c059b9_4e2c3e5b",

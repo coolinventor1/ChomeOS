@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b80d0c51_29edb3ed",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_gem.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-06-14T12:13:12Z",
+      "side": 1,
+      "message": "There is an incoming change  [13562c2d48c9e drm/mediatek: Add 0 size check to mtk_drm_gem_obj] which changes this file. Should we apply the same change to drivers/gpu/drm/mediatek/mtk_gem.c which was renamed from this file ?",
+      "revId": "efc6d3aa848a60fa7d76253f9c30c2d1fd6984de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

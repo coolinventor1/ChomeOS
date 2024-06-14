@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "207fc5c7_e9252093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-06-14T13:10:03Z",
+      "side": 1,
+      "message": "Hi Guenter.\n\nI am planning to test the new race-condition fix in 6.6. WDYT?",
+      "revId": "553dcc948bf0c9110c582df10e8deb76925ab119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d61a3ba_44c97fe3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-06-14T01:23:41Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8745208598680947473) is being automatically retried for the following reasons:\n- Some tests are now retryable:reven-vmtest-cq.hw.bvt-tast-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "341661282a7fa07941d4a32ee9f8d6febd0a698a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "556fd63f_b60758c2",

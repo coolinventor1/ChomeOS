@@ -2405,6 +2405,20 @@ static void mtk_dp_bridge_detach(struct drm_bridge *bridge)
 	drm_dp_aux_unregister(&mtk_dp->aux);
 }
 
+static void mtk_dptx_hal_audio_pg_enable(struct mtk_dp *mtk_dp)
+{
+	mtk_dp_update_bits(mtk_dp, 0x3004,
+				(0x1 << 13),
+				0x2000);
+
+	//udelay(5);
+
+	mtk_dp_update_bits(mtk_dp, 0x3004,
+				(0x0 << 13),
+				0x2000);
+
+}
+
 static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 					struct drm_bridge_state *old_state)
 {
@@ -2435,6 +2449,7 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 						     &mtk_dp->info.audio_cur_cfg);
 	if (mtk_dp->audio_enable) {
 		mtk_dp_audio_setup(mtk_dp, &mtk_dp->info.audio_cur_cfg);
+		mtk_dptx_hal_audio_pg_enable(mtk_dp);
 		mtk_dp_audio_mute(mtk_dp, false);
 	} else {
 		memset(&mtk_dp->info.audio_cur_cfg, 0,

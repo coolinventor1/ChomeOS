@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8587db01_37a0e047",
+        "filename": "include/trace/events/uvc_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-06-15T07:10:31Z",
+      "side": 1,
+      "message": "I just realised that we also need the device minor. Otherwise, if we have multiple cameras we do not know what camera produced the event if we have multiple of them.\n\n\nI think we need `stream-\u003evdev.minor`.",
+      "revId": "fb42f4c9cf4f4d2346b98b54d72f7f284d1b93e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

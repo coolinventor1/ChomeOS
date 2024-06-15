@@ -2405,6 +2405,17 @@ static void mtk_dp_bridge_detach(struct drm_bridge *bridge)
 	drm_dp_aux_unregister(&mtk_dp->aux);
 }
 
+static void mtk_dptx_hal_audio_pg_enable(struct mtk_dp *mtk_dp)
+{
+	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_3004,
+				SDP_RESET_SW_DP_ENC0_P0,
+				SDP_RESET_SW_DP_ENC0_P0);
+	/* Wait for sw reset to complete */
+	usleep_range(1000, 5000);
+	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_3004,
+				0, SDP_RESET_SW_DP_ENC0_P0);
+}
+
 static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 					struct drm_bridge_state *old_state)
 {
@@ -2470,6 +2481,9 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 	mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,
 			   DP_PWR_STATE_BANDGAP_TPLL,
 			   DP_PWR_STATE_MASK);
+
+	/* SDP path reset sw*/
+	mtk_dptx_hal_audio_pg_enable(mtk_dp);
 
 	/* Ensure the sink is muted */
 	msleep(20);
@@ -2590,6 +2604,12 @@ static int mtk_dp_bridge_atomic_check(struct drm_bridge *bridge,
 	drm_display_mode_to_videomode(&crtc_state->adjusted_mode, &mtk_dp->info.vm);
 
 	return 0;
+}
+
+static int drm_atomic_helper_bridge_reset()
+{
+
+
 }
 
 static const struct drm_bridge_funcs mtk_dp_bridge_funcs = {

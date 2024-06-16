@@ -12,7 +12,7 @@
 / {
 	model = "Google wugtrio sku3/unprovisioned board";
 	compatible = "google,wugtrio-sku3", "google,wugtrio-sku2147483639",
-		     "google,wugtrio", "mediatek,mt8186";
+		     "google,wugtrio-sku5", "google,wugtrio", "mediatek,mt8186";
 };
 
 &panel {
@@ -37,5 +37,20 @@
 		panel = <&panel>;
 		reset-gpios = <&pio 60 GPIO_ACTIVE_LOW>;
 		vccio-supply = <&pp3300_s3>;
+	};
+};
+
+&i2c4 {
+	/delete-node/ hx9031as@28;
+	proximity@2c {
+		compatible = "semtech,sx9324";
+		reg = <0x2c>;
+		#io-channel-cells = <1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&sar_sensor_pins>;
+		interrupt-parent = <&pio>;
+		interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
+		vdd-supply = <&mt6366_vio18_reg>;
+		svdd-supply = <&mt6366_vio18_reg>;
 	};
 };

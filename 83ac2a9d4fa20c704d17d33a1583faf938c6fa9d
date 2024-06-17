@@ -22,6 +22,30 @@
       },
       "revId": "83ac2a9d4fa20c704d17d33a1583faf938c6fa9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2961e132_0b4ba67a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2024-06-17T18:07:45Z",
+      "side": 1,
+      "message": "One of the patches already made it into the maintainer tree today:\n\nhttps://lore.kernel.org/linux-kernel/20240617-emanzipation-ansiedeln-6fd2ae7659c8@brauner/T/\n\nLet me know what you think, we can still wait a few more days, not sure how quick upstream moves on this, I would really like to unblock the GDB upgrades...",
+      "parentUuid": "b83da34f_572b5621",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "83ac2a9d4fa20c704d17d33a1583faf938c6fa9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

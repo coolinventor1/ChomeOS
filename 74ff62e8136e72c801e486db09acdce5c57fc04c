@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "175c6c05_6fe1cf0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1160139
+      },
+      "writtenOn": "2024-06-17T19:47:41Z",
+      "side": 1,
+      "message": "This seems to an empty CL as no change other the commit message.",
+      "revId": "74ff62e8136e72c801e486db09acdce5c57fc04c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

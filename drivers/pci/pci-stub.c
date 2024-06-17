@@ -18,6 +18,7 @@
 
 #include <linux/module.h>
 #include <linux/pci.h>
+#include <linux/pm_runtime.h>
 
 static char ids[1024] __initdata;
 
@@ -26,17 +27,43 @@ MODULE_PARM_DESC(ids, "Initial PCI IDs to add to the stub driver, format is "
 		 "\"vendor:device[:subvendor[:subdevice[:class[:class_mask]]]]\""
 		 " and multiple comma separated entries can be specified");
 
+static int pci_stub_pm_runtime_suspend(struct device *dev)
+{
+	dev_info(dev, "runtime suspend!\n");
+
+	return 0;
+}
+
+static int pci_stub_pm_runtime_resume(struct device *dev)
+{
+	dev_info(dev, "runtime resume!\n");
+
+	return 0;
+}
+
+static const struct dev_pm_ops pci_stub_pm_ops = {
+        .runtime_suspend = pci_stub_pm_runtime_suspend,
+        .runtime_resume = pci_stub_pm_runtime_resume
+};
+
 static int pci_stub_probe(struct pci_dev *dev, const struct pci_device_id *id)
 {
 	pci_info(dev, "claimed by stub\n");
 	return 0;
 }
 
+static void pci_stub_remove(struct pci_dev *dev)
+{
+	pm_runtime_get_sync(&dev->dev);
+}
+
 static struct pci_driver stub_driver = {
 	.name		= "pci-stub",
 	.id_table	= NULL,	/* only dynamic id's */
 	.probe		= pci_stub_probe,
+	.remove		= pci_stub_remove,
 	.driver_managed_dma = true,
+	.driver.pm	= &pci_stub_pm_ops,
 };
 
 static int __init pci_stub_init(void)

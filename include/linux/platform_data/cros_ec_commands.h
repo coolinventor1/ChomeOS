@@ -3436,7 +3436,7 @@ enum ec_mkbp_event {
 BUILD_ASSERT(EC_MKBP_EVENT_COUNT <= EC_MKBP_EVENT_TYPE_MASK);
 
 union __ec_align_offset1 ec_response_get_next_data {
-	uint8_t key_matrix[13];
+	uint8_t key_matrix[18];
 
 	/* Unaligned */
 	uint32_t host_event;
@@ -3458,6 +3458,8 @@ union __ec_align_offset1 ec_response_get_next_data {
 
 	/* CEC events from enum mkbp_cec_event */
 	uint32_t cec_events;
+
+	uint8_t cec_message[16];
 };
 
 union __ec_align_offset1 ec_response_get_next_data_v1 {

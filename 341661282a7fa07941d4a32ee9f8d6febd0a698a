@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eb4f54e_a9a7734e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-06-17T00:50:32Z",
+      "side": 1,
+      "message": "The CQ failures seem to be specific to this CL - https://cros-test-analytics.appspot.com/p/chromeos/search?filters\u003dboard%7Ereven-vmtest+test%3Atast.secagentd.NetworkEvents.relaxed_udp+status%3A%28PASS%7CFAIL%7CCRASH%7CABORT%29\u0026exclude_acts\u003dfalse\u0026exclude_au\u003dfalse\u0026exclude_cts\u003dfalse\u0026exclude_retried\u003dfalse\u0026exclude_non_configured_devices\u003dfalse\u0026exclude_non_critical\u003dfalse\u0026exclude_non_production\u003dfalse\u0026exclude_non_prod_builders\u003dfalse\u0026exclude_non_release\u003dfalse\u0026exclude_not_run\u003dfalse\u0026exclude_tauto_sub_test\u003dfalse\u0026startDate\u003d2024-06-04\u0026endDate\u003d2024-06-17\u0026union\u003dAND\u0026viewMode\u003dList\u0026accountId\u003d1",
+      "revId": "341661282a7fa07941d4a32ee9f8d6febd0a698a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "556fd63f_b60758c2",

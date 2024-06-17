@@ -16,6 +16,24 @@
       "message": "We need to keep this, right?",
       "revId": "1df443fa0068d778c2e177058db1ecbf445e3dea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79c02b39_811602b8",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder_mt8188/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-06-17T06:15:40Z",
+      "side": 0,
+      "message": "No need to keep return error again. If getting the pic info fail, will the the default value.",
+      "parentUuid": "e640f5a1_e8bc1451",
+      "revId": "1df443fa0068d778c2e177058db1ecbf445e3dea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

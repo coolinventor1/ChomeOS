@@ -22,6 +22,30 @@
       },
       "revId": "b105740b3a5301e33e3bf446b38993d6d4a84131",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0435d133_82ecaca5",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder_mt8188/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2024-06-17T06:15:40Z",
+      "side": 1,
+      "message": "I don\u0027t understand your meaning clearly, this function is called when try to set 10bit CID control.",
+      "parentUuid": "28de9408_69dd73fa",
+      "range": {
+        "startLine": 421,
+        "startChar": 12,
+        "endLine": 421,
+        "endChar": 35
+      },
+      "revId": "b105740b3a5301e33e3bf446b38993d6d4a84131",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

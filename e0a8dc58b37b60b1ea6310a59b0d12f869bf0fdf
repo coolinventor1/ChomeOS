@@ -22,6 +22,30 @@
       },
       "revId": "e0a8dc58b37b60b1ea6310a59b0d12f869bf0fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f4773cb_92e576b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1343053
+      },
+      "writtenOn": "2024-06-17T10:00:40Z",
+      "side": 1,
+      "message": "Done\nCurrently this should only affect Intel GPUs. And on Chromium side, I\u0027ll upload a formal CL that can handle the failure of reading SIZE_HINTS (e.g. other platforms) by using the current max size.",
+      "parentUuid": "6d12e478_6462d7f3",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "e0a8dc58b37b60b1ea6310a59b0d12f869bf0fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

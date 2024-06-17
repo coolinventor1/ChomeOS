@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d12e478_6462d7f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-06-17T06:49:32Z",
+      "side": 1,
+      "message": "Can you please describe the testing you\u0027ve done on these to verify that these work as expected and avoid regressions to any devices currently on 5.4?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "e0a8dc58b37b60b1ea6310a59b0d12f869bf0fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

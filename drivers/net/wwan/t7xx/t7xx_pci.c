@@ -774,6 +774,8 @@ static int t7xx_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	t7xx_pcie_mac_set_int(t7xx_dev, MHCCIF_INT);
 	t7xx_pcie_mac_interrupts_en(t7xx_dev);
 
+	pci_d3cold_disable(pdev);
+
 	return 0;
 
 err_devlink_unregister:
@@ -801,6 +803,8 @@ static void t7xx_pci_remove(struct pci_dev *pdev)
 	}
 
 	pci_free_irq_vectors(t7xx_dev->pdev);
+
+	pci_d3cold_enable(pdev);
 }
 
 static const struct pci_device_id t7xx_pci_table[] = {

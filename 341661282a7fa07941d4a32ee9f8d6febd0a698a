@@ -85,6 +85,23 @@
       "parentUuid": "556fd63f_b60758c2",
       "revId": "341661282a7fa07941d4a32ee9f8d6febd0a698a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40fea6a_f0c7dff1",
+        "filename": "drivers/net/ethernet/wangxun/txgbe/txgbe_phy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-06-17T17:38:59Z",
+      "side": 1,
+      "message": "I don\u0027t know if it matters, but this patch depends on upstream commit 9f4570cfba1 (\"clkdev: Update clkdev id usage to allow for longer names\") which was not backported.",
+      "revId": "341661282a7fa07941d4a32ee9f8d6febd0a698a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

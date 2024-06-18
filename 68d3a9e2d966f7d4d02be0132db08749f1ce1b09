@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b3475c_35cd4432",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551167
+      },
+      "writtenOn": "2024-06-18T23:54:56Z",
+      "side": 1,
+      "message": "Requesting approval for cherry-pick (TpM approved http://b/345278018#comment22)",
+      "revId": "68d3a9e2d966f7d4d02be0132db08749f1ce1b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

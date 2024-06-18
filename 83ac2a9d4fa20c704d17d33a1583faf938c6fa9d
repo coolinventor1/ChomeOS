@@ -46,6 +46,30 @@
       },
       "revId": "83ac2a9d4fa20c704d17d33a1583faf938c6fa9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4ab5b3_c38487dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2024-06-18T23:23:22Z",
+      "side": 1,
+      "message": "Could you update the patch that landed with the `FROMGIT:` tag?\n\n\u003e we can still wait a few more days, not sure how quick upstream moves on this\n\nI\u0027m honestly not really familiar with this part of the code base, so I would rather the maintainer review it. Though if one of the CrOS reviewers feels comfortable they can +2 the FROMLIST patch.",
+      "parentUuid": "2961e132_0b4ba67a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "83ac2a9d4fa20c704d17d33a1583faf938c6fa9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

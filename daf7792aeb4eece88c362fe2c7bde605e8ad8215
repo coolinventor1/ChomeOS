@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ff4afe_4aeaf597",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-18T08:50:09Z",
+      "side": 1,
+      "message": "calibration callbacks",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f532b5_ea3bc432",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-18T08:50:09Z",
+      "side": 1,
+      "message": "```\nBackport following upstream changes to `sound/soc/codecs/tas2781*`.\nWe don\u0027t backport full upstream patches because changes to `sound/pci/hda/*`\nare unneeded and entangled with more upstream patches.\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 42,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d503f6a_48c718bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-18T08:50:09Z",
+      "side": 1,
+      "message": "`1. 6dad45f4d289`\n\nAdd a space between `1. ` and `6dad45f4d289` so people can double-click to select the SHA1.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "608ce51d_7a0a0992",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-18T08:50:09Z",
+      "side": 1,
+      "message": "`2. e7aa105657f7`",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b40675_71fb10a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-18T08:50:09Z",
+      "side": 1,
+      "message": "`3. 76f5f55c45b9`",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51bb3cdf_38ee6c68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-18T08:50:09Z",
+      "side": 1,
+      "message": "missing upstream SHA1",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 2
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "703f2470_6ee081c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-18T08:50:09Z",
+      "side": 1,
+      "message": "missing upstream SHA1",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3997ce62_483ed60f",
+        "filename": "include/sound/tas2781.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-18T08:50:09Z",
+      "side": 1,
+      "message": "I don\u0027t see this used elsewhere in this CL?",
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

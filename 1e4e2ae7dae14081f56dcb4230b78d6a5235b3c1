@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61b0344_1d14db26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2024-06-18T02:04:16Z",
+      "side": 1,
+      "message": "chromium:5631824",
+      "revId": "1e4e2ae7dae14081f56dcb4230b78d6a5235b3c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

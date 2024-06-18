@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d9b6ac_ee06d2c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2024-06-18T12:52:14Z",
+      "side": 1,
+      "message": "Please mention why we want this change. (No point in resetting modem when we\u0027re about to power it off.)",
+      "revId": "46039017f30e45d74fef23cb4f3f3f7aa9376a4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

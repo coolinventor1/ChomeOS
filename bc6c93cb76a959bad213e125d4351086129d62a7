@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b3ec72_5cd2501a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546847
+      },
+      "writtenOn": "2024-06-18T07:51:43Z",
+      "side": 1,
+      "message": "I\u0027m sending this patch to the mailing lists.",
+      "revId": "bc6c93cb76a959bad213e125d4351086129d62a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -164,6 +164,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93f1eb51_7c528b1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-18T08:53:21Z",
+      "side": 1,
+      "message": "Since this involves multiple changes, can you add another `TEST\u003d` to confirm that the driver remains functional with this CL?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 5
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3997ce62_483ed60f",
         "filename": "include/sound/tas2781.h",
         "patchSetId": 4

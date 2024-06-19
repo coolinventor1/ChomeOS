@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c643ebaf_c934768b",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/mdw_mem_pool.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-06-19T01:31:06Z",
+      "side": 1,
+      "message": "The return value of snprintf is the number of characters that have been written to the buffer.\nSince we always write more than 1 character, I think the case that the return value is 0 can also be categorized as error case.",
+      "parentUuid": "70acba8d_3e5ed2e4",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "revId": "663e3bc264104d17c0b1c0688bee2d7376f7cce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b4442af_a9199c79",
         "filename": "drivers/soc/mediatek/apusys/midware/2.0/mdw_mem_pool.c",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-18T10:04:45Z",
       "side": 1,
       "message": "goto err_map?",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 10
+      },
+      "revId": "663e3bc264104d17c0b1c0688bee2d7376f7cce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c6d8d1_bb712199",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/mdw_mem_pool.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-06-19T01:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b4442af_a9199c79",
       "range": {
         "startLine": 46,
         "startChar": 2,

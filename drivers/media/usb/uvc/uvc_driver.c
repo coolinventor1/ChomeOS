@@ -2312,9 +2312,12 @@ static int uvc_probe(struct usb_interface *intf,
 	if (dev->quirks & UVC_QUIRK_NO_RESET_RESUME)
 		udev->quirks &= ~USB_QUIRK_RESET_RESUME;
 
+<<<<<<< HEAD   (03697a CHROMIUM: usb: typec: cros_ec_ucsi: Use complete instead of )
 	if (!(dev->quirks & UVC_QUIRK_DISABLE_AUTOSUSPEND))
 		usb_enable_autosuspend(udev);
 
+=======
+>>>>>>> BRANCH (4db345 Revert "bpf: Fix verifier assumptions about socket->sk")
 	uvc_dbg(dev, PROBE, "UVC device initialized\n");
 
 	return 0;

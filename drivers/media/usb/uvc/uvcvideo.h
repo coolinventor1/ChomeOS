@@ -74,9 +74,12 @@
 #define UVC_QUIRK_FORCE_BPP		0x00001000
 #define UVC_QUIRK_WAKE_AUTOSUSPEND	0x00002000
 #define UVC_QUIRK_NO_RESET_RESUME	0x00004000
+<<<<<<< HEAD   (03697a CHROMIUM: usb: typec: cros_ec_ucsi: Use complete instead of )
 #define UVC_QUIRK_DISABLE_AUTOSUSPEND	0x00008000
 
 #define UVC_QUIRK_PRIVACY_DURING_STREAM	0x80000000
+=======
+>>>>>>> BRANCH (4db345 Revert "bpf: Fix verifier assumptions about socket->sk")
 
 /* Format flags */
 #define UVC_FMT_FLAG_COMPRESSED		0x00000001

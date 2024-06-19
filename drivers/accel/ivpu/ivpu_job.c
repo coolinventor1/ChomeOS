@@ -571,6 +571,7 @@ ivpu_job_done_callback(struct ivpu_device *vdev, struct ivpu_ipc_hdr *ipc_hdr,
 
 void ivpu_job_done_consumer_init(struct ivpu_device *vdev)
 {
+<<<<<<< HEAD   (03697a CHROMIUM: usb: typec: cros_ec_ucsi: Use complete instead of )
 	ivpu_ipc_consumer_add(vdev, &vdev->job_done_consumer,
 			      VPU_IPC_CHAN_JOB_RET, ivpu_job_done_callback);
 }
@@ -578,4 +579,7 @@ void ivpu_job_done_consumer_init(struct ivpu_device *vdev)
 void ivpu_job_done_consumer_fini(struct ivpu_device *vdev)
 {
 	ivpu_ipc_consumer_del(vdev, &vdev->job_done_consumer);
+=======
+	kthread_stop_put(vdev->job_done_thread);
+>>>>>>> BRANCH (4db345 Revert "bpf: Fix verifier assumptions about socket->sk")
 }

@@ -551,7 +551,11 @@ static int txgbe_clock_register(struct txgbe *txgbe)
 	char clk_name[32];
 	struct clk *clk;
 
+<<<<<<< HEAD   (03697a CHROMIUM: usb: typec: cros_ec_ucsi: Use complete instead of )
 	snprintf(clk_name, sizeof(clk_name), "i2c_dw.%d",
+=======
+	snprintf(clk_name, sizeof(clk_name), "i2c_designware.%d",
+>>>>>>> BRANCH (4db345 Revert "bpf: Fix verifier assumptions about socket->sk")
 		 pci_dev_id(pdev));
 
 	clk = clk_register_fixed_rate(NULL, clk_name, NULL, 0, 156250000);

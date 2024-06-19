@@ -954,6 +954,20 @@ void typec_unregister_partner(struct typec_partner *partner)
 }
 EXPORT_SYMBOL_GPL(typec_unregister_partner);
 
+/**
+ * typec_get_port - Get a Port of a USB Type-C Partner
+ * @partner: The partner of a USB Type-C Port
+ *
+ * Get a USB Type-C Port of a USB Type-C Partner
+ *
+ * Returns handle to the Type-C Port
+ */
+struct typec_port *typec_get_port(struct typec_partner *partner)
+{
+	return to_typec_port(partner->dev.parent);
+}
+EXPORT_SYMBOL_GPL(typec_get_port);
+
 /* ------------------------------------------------------------------------- */
 /* Type-C Cable Plugs */
 

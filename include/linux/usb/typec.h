@@ -295,6 +295,7 @@ void typec_unregister_port(struct typec_port *port);
 struct typec_partner *typec_register_partner(struct typec_port *port,
 					     struct typec_partner_desc *desc);
 void typec_unregister_partner(struct typec_partner *partner);
+struct typec_port *typec_get_port(struct typec_partner *partner);
 
 struct typec_cable *typec_register_cable(struct typec_port *port,
 					 struct typec_cable_desc *desc);

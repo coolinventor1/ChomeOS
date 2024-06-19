@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "862eca84_b68e5d76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-06-19T09:07:10Z",
+      "side": 1,
+      "message": "It would be great if you can add more background of why we need this (i.e., we\u0027re waiting for MTK to uprev the camera driver, but currently suspend/resume leads to system crash and we want to unblock uprev).",
+      "revId": "bc272d7c5cba17a79d3c8bf8e86293b547ebc52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68ac358_9b160126",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-06-19T09:07:10Z",
+      "side": 1,
+      "message": "If you tried suspend/resume on katsu, then you can add it in the `TEST` field.",
+      "revId": "bc272d7c5cba17a79d3c8bf8e86293b547ebc52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

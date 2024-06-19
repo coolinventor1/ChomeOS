@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc2d4ccd_aae413cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-06-19T09:00:16Z",
+      "side": 1,
+      "message": "And it they\u0027re not covered in upstream, we can upstream them as this is not related to `soc_max`.",
+      "parentUuid": "1a42a488_b2104d91",
+      "revId": "79d31209ec95e7b6ee2f699dc8c7c4f2b1773b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99995170_553ff1db",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
         "patchSetId": 2

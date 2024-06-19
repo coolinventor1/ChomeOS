@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab8d7de_1b3cfc51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-19T08:32:14Z",
+      "side": 1,
+      "message": "Looks like there\u0027s merge conflict. Please rebase onto ToT",
+      "revId": "d5a0717cde9d9c884589467284754763d4578eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

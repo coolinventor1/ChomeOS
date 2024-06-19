@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb991f0c_97188c06",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/mdw_mem_pool.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-06-19T03:34:20Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tret \u003d -EINVAL;\n```",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 16
+      },
+      "revId": "842e532f939548fbd882d7e0fcdfa98f46dc203b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34bf1f95_a8077850",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/mdw_mem_pool.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-06-19T03:34:20Z",
+      "side": 1,
+      "message": "Actually, `gen_pool_create`\u0027s return value is like malloc; it is either a valid pointer or `NULL`.\n\n\n```suggestion\n\n\tif (!pool-\u003egp) {\n\t\tret \u003d -ENOMEM;\n```",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 26
+      },
+      "revId": "842e532f939548fbd882d7e0fcdfa98f46dc203b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

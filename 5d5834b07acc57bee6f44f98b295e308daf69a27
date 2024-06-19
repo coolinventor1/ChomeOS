@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4160749_04bb6d04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560492
+      },
+      "writtenOn": "2024-06-19T13:42:35Z",
+      "side": 1,
+      "message": "Hidenori, Ricardo, Tomasz,\n\nI\u0027m not sure who to ask for a first review for this patch - do you have experience with IPU3 IMGU, or know someone who does?\n\nPlease feel free to remove yourself from the reviewer set if you don\u0027t want to review this CL :)",
+      "revId": "5d5834b07acc57bee6f44f98b295e308daf69a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

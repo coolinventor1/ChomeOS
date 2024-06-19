@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "000ca713_29a2a19e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-19T08:41:15Z",
+      "side": 1,
+      "message": "I read again and I don\u0027t get the point to backport (4) and (5):\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dc021ca729fe8\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dc3ca4458cc2f\n\nBoth are meaningless without changes in `sound/pci/hda/tas2781_hda_i2c.c`. I\u0027d prefer dropping those unless there\u0027s explicit reason",
+      "revId": "d5a0717cde9d9c884589467284754763d4578eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cab8d7de_1b3cfc51",

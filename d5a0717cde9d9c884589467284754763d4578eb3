@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae4191c2_210fcc3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-06-19T11:20:45Z",
+      "side": 1,
+      "message": "This part of the content is indeed not used. I am just worried that if I don\u0027t merge this part of the content, it will affect the subsequent merging of other patches, so I want to keep the integrity of the file.If it doesn\u0027t affect, I will delete it",
+      "parentUuid": "000ca713_29a2a19e",
+      "revId": "d5a0717cde9d9c884589467284754763d4578eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cab8d7de_1b3cfc51",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-19T08:32:14Z",
       "side": 1,
       "message": "Looks like there\u0027s merge conflict. Please rebase onto ToT",
+      "revId": "d5a0717cde9d9c884589467284754763d4578eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056db812_efe4545e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-06-19T11:20:45Z",
+      "side": 1,
+      "message": "Hi Fei, My local compilation is successful, could you please help me find where the conflict is? Thanks!",
+      "parentUuid": "cab8d7de_1b3cfc51",
       "revId": "d5a0717cde9d9c884589467284754763d4578eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bbd1be2_b7be066e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-06-19T09:15:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "862eca84_b68e5d76",
+      "revId": "bc272d7c5cba17a79d3c8bf8e86293b547ebc52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f68ac358_9b160126",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-19T09:07:10Z",
       "side": 1,
       "message": "If you tried suspend/resume on katsu, then you can add it in the `TEST` field.",
+      "revId": "bc272d7c5cba17a79d3c8bf8e86293b547ebc52d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e2c146_9a4746e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-06-19T09:15:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f68ac358_9b160126",
       "revId": "bc272d7c5cba17a79d3c8bf8e86293b547ebc52d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

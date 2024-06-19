@@ -16,6 +16,92 @@
       "message": "Hidenori, Ricardo, Tomasz,\n\nI\u0027m not sure who to ask for a first review for this patch - do you have experience with IPU3 IMGU, or know someone who does?\n\nPlease feel free to remove yourself from the reviewer set if you don\u0027t want to review this CL :)",
       "revId": "5d5834b07acc57bee6f44f98b295e308daf69a27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34471a8d_05d6647e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-06-19T14:41:14Z",
+      "side": 1,
+      "message": "You can ask the vendor to review the code as well (bingbu.cao@intel.com) . Or just send it upstream. \n\nbtw: We are not supposed to send patches to this branch, the uprev branch is rebased constantly and the changes are lost. We land the changes in the normal branch and the uprev team will take them from there.",
+      "revId": "5d5834b07acc57bee6f44f98b295e308daf69a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd751557_0e2f7be9",
+        "filename": "drivers/staging/media/ipu3/ipu3-v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-06-19T14:41:14Z",
+      "side": 1,
+      "message": "You can move this variable and its definition to `if (stop_streaming)`",
+      "range": {
+        "startLine": 545,
+        "startChar": 1,
+        "endLine": 545,
+        "endChar": 36
+      },
+      "revId": "5d5834b07acc57bee6f44f98b295e308daf69a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f9d7f4_2e877a83",
+        "filename": "drivers/staging/media/ipu3/ipu3-v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-06-19T14:41:14Z",
+      "side": 1,
+      "message": "Will this work?\n\nif (!imgu-\u003estreaming) {\n  mutex_unlock(\u0026imgu-\u003estreaming_lock)\n  return;\n}",
+      "range": {
+        "startLine": 555,
+        "startChar": 1,
+        "endLine": 555,
+        "endChar": 23
+      },
+      "revId": "5d5834b07acc57bee6f44f98b295e308daf69a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a654256c_51e8b1f4",
+        "filename": "drivers/staging/media/ipu3/ipu3-v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-06-19T14:41:14Z",
+      "side": 1,
+      "message": "nit: No need to declare the variable. See imgu_vb2_start_streaming.",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 574,
+        "endChar": 27
+      },
+      "revId": "5d5834b07acc57bee6f44f98b295e308daf69a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

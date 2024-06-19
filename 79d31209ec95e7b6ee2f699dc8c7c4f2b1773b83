@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a42a488_b2104d91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-06-19T08:58:53Z",
+      "side": 1,
+      "message": "Some of the modification is covered in https://lore.kernel.org/all/20240410083002.1357857-4-angelogioacchino.delregno@collabora.com/",
+      "revId": "79d31209ec95e7b6ee2f699dc8c7c4f2b1773b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99995170_553ff1db",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1689,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-06-19T08:58:53Z",
+      "side": 1,
+      "message": "This part should be a separate patch. We can\u0027t upstream this because it\u0027s only used by downstream mali driver, so we need a different UPSTREAM-TASK and commit message for this change.",
+      "revId": "79d31209ec95e7b6ee2f699dc8c7c4f2b1773b83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

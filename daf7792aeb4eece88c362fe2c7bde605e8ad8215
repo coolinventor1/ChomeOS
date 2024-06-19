@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1ada16_40fcdf38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-06-19T02:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4ff4afe_4aeaf597",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40f532b5_ea3bc432",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-18T08:50:09Z",
       "side": 1,
       "message": "```\nBackport following upstream changes to `sound/soc/codecs/tas2781*`.\nWe don\u0027t backport full upstream patches because changes to `sound/pci/hda/*`\nare unneeded and entangled with more upstream patches.\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 42,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08b501d_f52f0d7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-06-19T02:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40f532b5_ea3bc432",
       "range": {
         "startLine": 9,
         "startChar": 42,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e923ff4_31c632ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-06-19T02:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d503f6a_48c718bc",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "608ce51d_7a0a0992",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-06-18T08:50:09Z",
       "side": 1,
       "message": "`2. e7aa105657f7`",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aaa81e0_248c74fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-06-19T02:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "608ce51d_7a0a0992",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "969f56cc_cd24a29f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-06-19T02:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6b40675_71fb10a4",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 14
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51bb3cdf_38ee6c68",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-06-18T08:50:09Z",
       "side": 1,
       "message": "missing upstream SHA1",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 2
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a35e13f_e21b25d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-06-19T02:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51bb3cdf_38ee6c68",
       "range": {
         "startLine": 58,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a887aeb4_861b6088",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-06-19T02:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "703f2470_6ee081c5",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 2
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93f1eb51_7c528b1d",
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9a4fd8_f06e3e3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-06-19T02:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93f1eb51_7c528b1d",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 5
+      },
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3997ce62_483ed60f",
@@ -198,6 +390,24 @@
       "writtenOn": "2024-06-18T08:50:09Z",
       "side": 1,
       "message": "I don\u0027t see this used elsewhere in this CL?",
+      "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8dbd34_80d3007c",
+        "filename": "include/sound/tas2781.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-06-19T02:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3997ce62_483ed60f",
       "revId": "daf7792aeb4eece88c362fe2c7bde605e8ad8215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

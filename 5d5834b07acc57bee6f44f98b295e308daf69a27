@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a92282c0_6f28f3eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-06-20T05:49:41Z",
+      "side": 1,
+      "message": "This is an upstream driver, so we should just post a patch upstream and have the review done there.",
+      "parentUuid": "34471a8d_05d6647e",
+      "revId": "5d5834b07acc57bee6f44f98b295e308daf69a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd751557_0e2f7be9",
         "filename": "drivers/staging/media/ipu3/ipu3-v4l2.c",
         "patchSetId": 1

@@ -528,51 +528,34 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 			(unsigned long)cmd_buf->cmd_offset);
 		hw_comb = frm_info->user_info[frm_idx].hw_comb;
 
-		if (is_pack == 0) {
-			if (frm_info->group_id == -1) {
-				/* Choose cmdq_client base on hw scenario */
-				for (thd_idx = 0; thd_idx < IMGSYS_ENG_MAX; thd_idx++) {
-					if (hw_comb & 0x1) {
-						clt = imgsys_clt[thd_idx];
-						pr_debug("%s: chosen mbox thread (%d, %p) for frm(%d/%d)\n",
-							 __func__, thd_idx, clt, frm_idx, frm_num);
-						break;
-					}
-					hw_comb = hw_comb >> 1;
-				}
-				/* This segment can be removed since user had set dependency */
-				if (frm_info->user_info[frm_idx].hw_comb & IMGSYS_ENG_DIP) {
-					thd_idx = 4;
-					clt = imgsys_clt[thd_idx];
-				}
-			} else {
-				if (frm_info->group_id >= 0 &&
-				    frm_info->group_id < IMGSYS_NOR_THD) {
-					thd_idx = frm_info->group_id;
-					clt = imgsys_clt[thd_idx];
-				} else {
-					pr_info("%s: [ERROR] group_id(%d) is not in range(%d) for hw_comb(0x%x) frm(%d/%d)!\n",
-						__func__, frm_info->group_id, IMGSYS_NOR_THD,
-						frm_info->user_info[frm_idx].hw_comb,
-						frm_idx, frm_num);
-					return -1;
-				}
-			}
-
-			/* This is work around for low latency flow.		*/
-			/* If we change to request base,			*/
-			/* we don't have to take this condition into account.	*/
-			if (frm_info->sync_id != -1) {
-				thd_idx = 0;
-				clt = imgsys_clt[thd_idx];
-			}
-
-			if (!clt) {
-				pr_info("%s: [ERROR] No HW Found (0x%x) for frm(%d/%d)!\n",
-					__func__, frm_info->user_info[frm_idx].hw_comb,
-					frm_idx, frm_num);
-				return -1;
-			}
+		switch (hw_comb) {
+		case 0x2:
+			clt = imgsys_clt[0];
+			break;
+		case 0x4:
+			clt = imgsys_clt[1];
+			break;
+		case 0x20:
+			clt = imgsys_clt[2];
+			break;
+		case 0x40:
+			clt = imgsys_clt[3];
+			break;
+		case 0x44:
+			clt = imgsys_clt[4];
+			break;
+		case 0x100:
+			clt = imgsys_clt[5];
+			break;
+		case 0x800:
+			clt = imgsys_clt[6];
+			break;
+		case 0x302:
+			clt = imgsys_clt[7];
+			break;
+		default:
+			clt = imgsys_clt[8];
+			break;
 		}
 
 		cmd_idx = 0;

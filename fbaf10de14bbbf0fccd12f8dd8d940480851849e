@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd63245_e1842410",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-06-20T03:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ad8e134_55d32ffe",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "fbaf10de14bbbf0fccd12f8dd8d940480851849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02a40b3a_dacae338",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-20T03:00:59Z",
       "side": 1,
       "message": "This should be from `sound/soc/codecs/tas2781-i2c.c`, not `sound/pci/hda/tas2781_hda_i2c.c`",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "fbaf10de14bbbf0fccd12f8dd8d940480851849e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a783df8_f0106462",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-06-20T03:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02a40b3a_dacae338",
       "range": {
         "startLine": 18,
         "startChar": 0,

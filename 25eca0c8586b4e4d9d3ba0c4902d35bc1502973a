@@ -93,6 +93,30 @@
       },
       "revId": "25eca0c8586b4e4d9d3ba0c4902d35bc1502973a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18037cee_04d01d35",
+        "filename": "drivers/staging/media/ipu3/ipu3-v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-06-20T09:14:29Z",
+      "side": 0,
+      "message": "Still, there is probably a reason why the author used a different locking pattern for start and stop. If we make it into a different patch the author can confirm that the pattern is correct.",
+      "parentUuid": "f40f4bae_bc823435",
+      "range": {
+        "startLine": 559,
+        "startChar": 1,
+        "endLine": 559,
+        "endChar": 58
+      },
+      "revId": "25eca0c8586b4e4d9d3ba0c4902d35bc1502973a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

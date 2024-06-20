@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c45651_c68f3c1d",
+        "filename": "drivers/staging/media/ipu3/ipu3-v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1560492
+      },
+      "writtenOn": "2024-06-20T06:31:02Z",
+      "side": 0,
+      "message": "Hm, I sort of see your point. Thanks, I\u0027ll think about it.",
+      "parentUuid": "dd398fdf_4299c541",
+      "range": {
+        "startLine": 551,
+        "startChar": 23,
+        "endLine": 551,
+        "endChar": 60
+      },
+      "revId": "25eca0c8586b4e4d9d3ba0c4902d35bc1502973a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9b9d0b9_5880555a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-19T14:41:14Z",
       "side": 0,
       "message": "You are now calling this function without the streaming_lock. If you change the lock pattern, it should be done in a separate patch to ease the review.",
+      "range": {
+        "startLine": 559,
+        "startChar": 1,
+        "endLine": 559,
+        "endChar": 58
+      },
+      "revId": "25eca0c8586b4e4d9d3ba0c4902d35bc1502973a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f40f4bae_bc823435",
+        "filename": "drivers/staging/media/ipu3/ipu3-v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1560492
+      },
+      "writtenOn": "2024-06-20T06:31:02Z",
+      "side": 0,
+      "message": "Good point. I\u0027ll think about it. Please also note the commit message - I\u0027m changing the lock pattern to be the same as in the stream start function, just above this one.",
+      "parentUuid": "e9b9d0b9_5880555a",
       "range": {
         "startLine": 559,
         "startChar": 1,

@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ad3635_7433835c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560492
+      },
+      "writtenOn": "2024-06-20T06:31:02Z",
+      "side": 1,
+      "message": "Thanks for your input! I\u0027ll take it into consideration when sending the patch upstream.\n\nThe reason I sent it here first is to get a *first review* before I go to the wider public. Hence the WIP tag in the commit.\n\nI should have mentioned that I\u0027m mainly looking for a functional review, I guess. I\u0027ll send this upstream (with some changes based on your feedback) and see what happens!",
+      "parentUuid": "34471a8d_05d6647e",
+      "revId": "5d5834b07acc57bee6f44f98b295e308daf69a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd751557_0e2f7be9",
@@ -66,6 +84,30 @@
       "writtenOn": "2024-06-19T14:41:14Z",
       "side": 1,
       "message": "You can move this variable and its definition to `if (stop_streaming)`",
+      "range": {
+        "startLine": 545,
+        "startChar": 1,
+        "endLine": 545,
+        "endChar": 36
+      },
+      "revId": "5d5834b07acc57bee6f44f98b295e308daf69a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7728cb6f_d805f766",
+        "filename": "drivers/staging/media/ipu3/ipu3-v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1560492
+      },
+      "writtenOn": "2024-06-20T06:31:02Z",
+      "side": 1,
+      "message": "True. Thanks!",
+      "parentUuid": "dd751557_0e2f7be9",
       "range": {
         "startLine": 545,
         "startChar": 1,
@@ -99,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a99137_f78c0581",
+        "filename": "drivers/staging/media/ipu3/ipu3-v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1560492
+      },
+      "writtenOn": "2024-06-20T06:31:02Z",
+      "side": 1,
+      "message": "No, because we still have to clean up th single node:\n\n```\n\tvideo_device_pipeline_stop(\u0026node-\u003evdev);\n\timgu_return_all_buffers(imgu, node, VB2_BUF_STATE_ERROR);\n```\n\nIt seems like IPU3 does a hack whereby all nodes of a pipeline are enabled (stream-on) one by one, and only when the final one is enabled, does the entire pipeline start. Hence we tear down the pipeline as such when the first of its nodes is disabled, but the other nodes are still stopped one by one, and that mechanism needs to stay.",
+      "parentUuid": "53f9d7f4_2e877a83",
+      "range": {
+        "startLine": 555,
+        "startChar": 1,
+        "endLine": 555,
+        "endChar": 23
+      },
+      "revId": "5d5834b07acc57bee6f44f98b295e308daf69a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a654256c_51e8b1f4",
@@ -112,6 +178,30 @@
       "writtenOn": "2024-06-19T14:41:14Z",
       "side": 1,
       "message": "nit: No need to declare the variable. See imgu_vb2_start_streaming.",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 574,
+        "endChar": 27
+      },
+      "revId": "5d5834b07acc57bee6f44f98b295e308daf69a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b8a336_116cf148",
+        "filename": "drivers/staging/media/ipu3/ipu3-v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1560492
+      },
+      "writtenOn": "2024-06-20T06:31:02Z",
+      "side": 1,
+      "message": "True, but I specifically insist on a local variable here because the driver\u0027s pattern of using function-global variables grew out of control, IMHO.\n\nIn other words: It helps readability.",
+      "parentUuid": "a654256c_51e8b1f4",
       "range": {
         "startLine": 573,
         "startChar": 0,

@@ -527,6 +527,33 @@
 		};
 	};
 
+	firmware: firmware {
+		scmi: scmi {
+			compatible = "arm,scmi";
+			mboxes = <&tinysys_mbox 0>, <&tinysys_mbox 1>;
+			shmem = <&scmi_tx_shmem>, <&scmi_rx_shmem>;
+			mbox-names = "tx", "rx";
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			scmi_tinysys: protocol@80 {
+				reg = <0x80>;
+				scmi-qos = <1>;
+				scmi-dispplatdbg = <2>;
+				scmi-met = <3>;
+				scmi-apmcupm = <4>;
+				scmi-mminfra = <5>;
+				scmi-gpupm = <6>;
+				scmi-plt = <7>;
+				scmi-smi = <8>;
+				scmi-cm = <9>;
+				scmi-slbc = <10>;
+				scmi-ssc = <11>;
+				scmi-ise = <12>;
+			};
+		};
+	};
+
 	memory: memory@80000000 {
 		device_type = "memory";
 		reg = <0 0x80000000 0 0x40000000>;
@@ -672,6 +699,56 @@
 			compatible = "mediatek,mt8196-ptppll_pll_ctrl", "syscon";
 			reg = <0 0xc1e4000 0 0x1000>;
 			#clock-cells = <1>;
+		};
+
+		mcupm: mcupm@c240000 {
+			compatible = "mediatek,mcupm";
+			mbox-extend = <16>;
+			mcdi-fg-node-support = <1>;
+			reg = <0 0x0c240000 0 0x50000>,
+				<0 0x0c2cf600 0 0xa0>,
+				<0 0x0c242004 0 0x4>,
+				<0 0x0c242018 0 0x4>,
+				<0 0x0c242000 0 0x4>,
+				<0 0x0c242010 0 0x4>;
+			reg-names = "mcupm_base",
+				"mbox0_base",
+				"mbox0_set",
+				"mbox0_clr",
+				"mbox0_send",
+				"mbox0_recv";
+			interrupts = <GIC_SPI 48 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 49 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 50 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 51 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 52 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 53 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 54 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 55 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 56 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 57 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 58 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 59 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 60 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 61 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 62 IRQ_TYPE_LEVEL_HIGH 0>,
+				<GIC_SPI 63 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupt-names = "mbox0",
+					"mbox1",
+					"mbox2",
+					"mbox3",
+					"mbox4",
+					"mbox5",
+					"mbox6",
+					"mbox7",
+					"mbox8",
+					"mbox9",
+					"mbox10",
+					"mbox11",
+					"mbox12",
+					"mbox13",
+					"mbox14",
+					"mbox15";
 		};
 
 		wl_info: wl-info@c2bf090 {
@@ -2426,6 +2503,47 @@
 			reg = <0 0x1c032000 0 0x1000>;
 			vio-idx-num = <101>;
 			interrupts = <GIC_SPI 694 IRQ_TYPE_LEVEL_HIGH 0>;
+		};
+
+		ssram1@1c350000 {
+			compatible = "mmio-sram_1";
+			reg = <0x0 0x1c350000 0x0 0x80>;
+
+			#address-cells = <1>;
+			#size-cells = <1>;
+			ranges = <0 0x0 0x1c350000 0x80>;
+
+			scmi_tx_shmem: tiny-mbox@0 {
+				compatible = "arm,scmi-shmem";
+				reg = <0x0 0x80>;
+			};
+		};
+
+		tinysys_mbox: tinysys-mbox@1c351000 {
+			compatible = "mediatek,tinysys_mbox";
+			reg = <0 0x1c351000 0 0x1000>,
+				<0 0x1c361000 0 0x1000>;
+			/* for profiling */
+			shmem = <&scmi_tx_shmem>, <&scmi_rx_shmem>;
+			interrupts = <GIC_SPI 417 IRQ_TYPE_LEVEL_HIGH 0>,
+					<GIC_SPI 418 IRQ_TYPE_LEVEL_HIGH 0>;
+			#mbox-cells = <1>;
+			/* notify spm clr */
+			secure-sspm-md2spm-clr = <1>;
+		};
+
+		ssram2@1c360000 {
+			compatible = "mmio-sram_2";
+			reg = <0x0 0x1c360000 0x0 0x80>;
+
+			#address-cells = <1>;
+			#size-cells = <1>;
+			ranges = <0 0x0 0x1c360000 0x80>;
+
+			scmi_rx_shmem: tiny-mbox@1 {
+				compatible = "arm,scmi-shmem";
+				reg = <0x0 0x80>;
+			};
 		};
 
 		systimer: systimer@1c400000 {

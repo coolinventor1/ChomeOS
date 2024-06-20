@@ -2,6 +2,7 @@
 menu "Remoteproc drivers"
 
 source "drivers/remoteproc/vcp/Kconfig"
+source "drivers/remoteproc/mcupm/Kconfig"
 
 config REMOTEPROC
 	bool "Support for Remote Processor subsystem"

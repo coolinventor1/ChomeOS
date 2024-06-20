@@ -105,6 +105,24 @@
       "parentUuid": "cab8d7de_1b3cfc51",
       "revId": "d5a0717cde9d9c884589467284754763d4578eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d74e0f65_d16aa92c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-20T02:21:19Z",
+      "side": 1,
+      "message": "Sorry never mind, I think the patchset 7 resolved the conflicts. The conflict was in patchset 6.",
+      "parentUuid": "056db812_efe4545e",
+      "revId": "d5a0717cde9d9c884589467284754763d4578eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -823,6 +823,7 @@ int replace_page_cache_page(struct page *old, struct page *new, gfp_t gfp_mask)
 		freepage(old);
 	put_page(old);
 
+	trace_mm_filemap_get_pages(mapping, new->index, new->index + 1);
 	return 0;
 }
 EXPORT_SYMBOL_GPL(replace_page_cache_page);
@@ -2730,6 +2731,8 @@ vm_fault_t filemap_fault(struct vm_fault *vmf)
 	if (unlikely(offset >= max_off))
 		return VM_FAULT_SIGBUS;
 
+	trace_mm_filemap_fault(mapping, offset);
+
 	/*
 	 * Do we have something in the page cache already?
 	 */
@@ -2906,6 +2909,7 @@ next:
 	}
 	rcu_read_unlock();
 	WRITE_ONCE(file->f_ra.mmap_miss, mmap_miss);
+	trace_mm_filemap_map_pages(mapping, start_pgoff, end_pgoff);
 }
 EXPORT_SYMBOL(filemap_map_pages);
 

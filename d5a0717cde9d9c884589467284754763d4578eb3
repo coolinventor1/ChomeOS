@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c085078d_1d89be2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-06-20T01:31:56Z",
+      "side": 1,
+      "message": "After testing, this part does not affect the remaining merges, so I will remove this part of the changes.",
+      "parentUuid": "ae4191c2_210fcc3f",
+      "revId": "d5a0717cde9d9c884589467284754763d4578eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cab8d7de_1b3cfc51",

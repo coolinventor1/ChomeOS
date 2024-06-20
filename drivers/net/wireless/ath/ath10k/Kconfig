@@ -44,7 +44,11 @@ config ATH10K_SNOC
 	tristate "Qualcomm ath10k SNOC support"
 	depends on ATH10K
 	depends on ARCH_QCOM || COMPILE_TEST
+<<<<<<< HEAD   (8c6904 CHROMIUM: iwl7000: mvm: avoid link lookup in statistics)
 	depends on QCOM_SMEM
+=======
+	depends on QCOM_RPROC_COMMON || QCOM_RPROC_COMMON=n
+>>>>>>> BRANCH (0891d9 Linux 6.1.95-rc1)
 	select QCOM_SCM
 	select QCOM_QMI_HELPERS
 	help

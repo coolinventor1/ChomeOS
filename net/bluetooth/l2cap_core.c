@@ -4645,6 +4645,7 @@ static inline int l2cap_conn_param_update_req(struct l2cap_conn *conn,
 
 	memset(&rsp, 0, sizeof(rsp));
 
+<<<<<<< HEAD   (0f8024 Revert "CHROMIUM: create alt-syscall infrastructure")
 	if (max > hcon->le_conn_max_interval) {
 		BT_DBG("requested connection interval exceeds current bounds.");
 		err = -EINVAL;
@@ -4663,6 +4664,9 @@ static inline int l2cap_conn_param_update_req(struct l2cap_conn *conn,
 		}
 	}
 
+=======
+	err = hci_check_conn_params(min, max, latency, to_multiplier);
+>>>>>>> BRANCH (5f2d07 Linux 6.6.35)
 	if (err)
 		rsp.result = cpu_to_le16(L2CAP_CONN_PARAM_REJECTED);
 	else

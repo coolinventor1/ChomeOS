@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b49c48e_ce6b1cb9",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-21T10:27:03Z",
+      "side": 1,
+      "message": "You have `larb-\u003eparent-\u003edev` so use `dev_err()`.",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 9
+      },
+      "revId": "69b59f9e96d2107dcd00ffbdb242a9aac415c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4115444a_d0ef95fa",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-21T10:27:03Z",
+      "side": 1,
+      "message": "Check if `mediatek,smi-reset` property exists before allocating `smi_pd`.\nIf it\u0027s not presented you can just return 0 and don\u0027t even need to allocate that right? Otherwise the memory will only get freed on driver/device removal.",
+      "revId": "69b59f9e96d2107dcd00ffbdb242a9aac415c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08178347_3ac66794",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-21T10:27:03Z",
+      "side": 1,
+      "message": "These are errors so dev_err()",
+      "range": {
+        "startLine": 672,
+        "startChar": 3,
+        "endLine": 672,
+        "endChar": 11
+      },
+      "revId": "69b59f9e96d2107dcd00ffbdb242a9aac415c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d2aab46_eefefcdc",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-21T10:27:03Z",
+      "side": 1,
+      "message": "of_property_read_u32_array() instead so you only need to read once.",
+      "range": {
+        "startLine": 683,
+        "startChar": 6,
+        "endLine": 683,
+        "endChar": 32
+      },
+      "revId": "69b59f9e96d2107dcd00ffbdb242a9aac415c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1131b6d8_7f98de95",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-21T10:27:03Z",
+      "side": 1,
+      "message": "Same, dev_err()",
+      "range": {
+        "startLine": 761,
+        "startChar": 2,
+        "endLine": 761,
+        "endChar": 9
+      },
+      "revId": "69b59f9e96d2107dcd00ffbdb242a9aac415c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5678c2aa_5c6997fe",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-21T10:27:03Z",
+      "side": 1,
+      "message": "To double check: Are you sure this is not `MTK_SMI_GEN2_SUB_COMM`? (see mtk_smi_sub_common_mt8195)",
+      "range": {
+        "startLine": 972,
+        "startChar": 13,
+        "endLine": 972,
+        "endChar": 25
+      },
+      "revId": "69b59f9e96d2107dcd00ffbdb242a9aac415c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

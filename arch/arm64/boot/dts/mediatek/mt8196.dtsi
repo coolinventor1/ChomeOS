@@ -701,6 +701,13 @@
 			#clock-cells = <1>;
 		};
 
+		fdvfs: fdvfs@c220400 {
+			compatible = "mediatek,fdvfs";
+			reg = <0 0x0c220400 0 0x20>,
+				<0 0x0c220420 0 0x4>,
+				<0 0x0c2c2034 0 0x4>;
+		};
+
 		mcupm: mcupm@c240000 {
 			compatible = "mediatek,mcupm";
 			mbox-extend = <16>;
@@ -761,7 +768,7 @@
 		};
 
 		performance: performance-controller@c2c0f20 {
-			compatible = "mediatek,cpufreq-hw";
+			compatible = "mediatek,cpufreq-hw-v1";
 			reg = <0 0xc2c0f20 0 0x120>,
 			      <0 0xc2c1040 0 0x120>,
 			      <0 0xc2c1160 0 0x120>;
@@ -769,6 +776,33 @@
 				    "performance-domain1",
 				    "performance-domain2";
 			#performance-domain-cells = <1>;
+		};
+
+		cpuhvfs: cpuhvfs@c2c2310 {
+			compatible = "mediatek,cpufreq-hybrid";
+			reg = <0 0x0c2c2310 0 0xc00>,
+			      <0 0x0c2c0f10 0 0x1400>,
+			      <0 0x0c2c4850 0 0x800>,
+			      <0 0x0c2c2e50 0 0xc0>;
+			reg-names = "USRAM", "CSRAM", "ESRAM";
+			cslog-range = <0x03d0>, <0x0fa0>;
+			tbl-off = <4>, <76>, <148>, <220>;
+
+			/* pll mcucfg */
+			mcucfg-ver = <0>;
+			apmixedsys = <&cpu_pll>;
+			clk-div-base = <&cpu_mcucfg>;
+			pll-con = <0x40c>, <0x80c>, <0xc0c>, <0x00c>;
+			clk-div = <0x10c>, <0x118>, <0x124>, <0x100>;
+
+			/* regulator */
+			proc1-supply = <&mt6316_8_vbuck3>; //L
+			proc2-supply = <&mt6316_6_vbuck1>; //M
+			proc3-supply = <&mt6316_15_vbuck1>; //B
+			proc4-supply = <&mt6316_15_vbuck1>; //DSU
+
+			/* csram sysram base */
+			csram-sys-base = <&csram_sys>;
 		};
 
 		gic: interrupt-controller@c400000 {

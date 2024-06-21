@@ -5226,6 +5226,7 @@
 			iommus = <&mm_smmu 164>;
 			#address-cells = <2>;
 			#size-cells = <2>;
+			mediatek,34bits = <1>;
 			ranges;
 
 			jpgdec0: jpgdec0@38040000 {
@@ -5253,6 +5254,7 @@
 			iommus = <&mm_smmu 165>;
 			#address-cells = <2>;
 			#size-cells = <2>;
+			mediatek,34bits = <1>;
 			ranges;
 
 			jpgenc0: jpgenc@38030000 {

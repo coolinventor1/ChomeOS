@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "985e3d92_b2035ddf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3419322
+      },
+      "writtenOn": "2024-06-24T18:00:41Z",
+      "side": 1,
+      "message": "Hi, \n\nI added some logging to the atlantic driver to indicate a clear reason of probe failure when hw version is not the one that was fuzztested. \n\nPlease review my changes when you have the time.",
+      "revId": "bf1d99468f49f0c41a70f6048d5bf088a7b40437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

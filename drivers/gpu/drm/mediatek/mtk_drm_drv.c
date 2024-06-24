@@ -238,8 +238,16 @@ static const unsigned int mt8196_mtk_ddp_ovl0_main[] = {
 	DDP_COMPONENT_OVL0_DLO_ASYNC5,
 };
 
+
 static const unsigned int mt8196_mtk_ddp_disp0_main[] = {
 	DDP_COMPONENT_DLI_ASYNC0,
+	DDP_COMPONENT_MDP_RSZ0,
+	DDP_COMPONENT_TDSHP0,
+	DDP_COMPONENT_CCORR0,
+	DDP_COMPONENT_CCORR1,
+	DDP_COMPONENT_GAMMA0,
+	DDP_COMPONENT_POSTMASK0,
+	DDP_COMPONENT_DITHER0,
 	DDP_COMPONENT_DLO_ASYNC1,
 };
 
@@ -957,6 +965,10 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DSI },
 	{ .compatible = "mediatek,mt8196-vdisp-ao",
 	  .data = (void *)MTK_VDISP_AO },
+	{ .compatible = "mediatek,mt8196-disp-mdp-rsz",
+	  .data = (void *)MTK_DISP_MDP_RSZ },
+	{ .compatible = "mediatek,mt8196-disp-postmask",
+	  .data = (void *)MTK_DISP_POSTMASK },
 	{ }
 };
 
@@ -1075,6 +1087,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		}
 
 		comp_id = mtk_ddp_comp_get_id(node, comp_type);
+
 		if (comp_id < 0) {
 			dev_warn(dev, "Skipping unknown component %pOF\n",
 				 node);
@@ -1092,18 +1105,18 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		 * DDP component structure. The others are initialized here.
 		 */
 		if (comp_type == MTK_DISP_AAL ||
-		    comp_type == MTK_DISP_CCORR ||
-		    comp_type == MTK_DISP_COLOR ||
-		    comp_type == MTK_DISP_GAMMA ||
-		    comp_type == MTK_DISP_MERGE ||
-		    comp_type == MTK_DISP_OVL ||
-		    comp_type == MTK_DISP_OVL_2L ||
-		    comp_type == MTK_DISP_OVL_ADAPTOR ||
-		    comp_type == MTK_DISP_RDMA ||
-		    comp_type == MTK_DP_INTF ||
-		    comp_type == MTK_DPI ||
-		    comp_type == MTK_DSI ||
-		    comp_type == MTK_DVO) {
+			comp_type == MTK_DISP_CCORR ||
+			comp_type == MTK_DISP_COLOR ||
+			comp_type == MTK_DISP_GAMMA ||
+			comp_type == MTK_DISP_MERGE ||
+			comp_type == MTK_DISP_OVL ||
+			comp_type == MTK_DISP_OVL_2L ||
+			comp_type == MTK_DISP_OVL_ADAPTOR ||
+			comp_type == MTK_DISP_RDMA ||
+			comp_type == MTK_DP_INTF ||
+			comp_type == MTK_DPI ||
+			comp_type == MTK_DSI ||
+			comp_type == MTK_DVO) {
 			dev_info(dev, "Adding component match for %pOF\n",
 				 node);
 			drm_of_component_match_add(dev, &match, component_compare_of,

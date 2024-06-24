@@ -16,6 +16,23 @@
       "message": "Please review. \n\nThis MR is atomic cursor implementation for chromeos-kernel-upstream\nIt can be easily ported to v5.15 kernel, where it was also tested. My plan is to upstream that to Linux kernel, and then backport that to \n5.15 or to chromeos-upstream after upstreaming to vanila kernel if you prefer it that way.",
       "revId": "5c3a3ee49243dfcd4022339741a285d3496dcc5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f9419a_ac6182ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2024-06-24T08:49:26Z",
+      "side": 1,
+      "message": "Patch is rejected on dri-devel:\nhttps://lists.freedesktop.org/archives/dri-devel/2024-June/459405.html",
+      "revId": "5c3a3ee49243dfcd4022339741a285d3496dcc5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

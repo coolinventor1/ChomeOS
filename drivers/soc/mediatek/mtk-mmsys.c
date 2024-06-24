@@ -157,6 +157,7 @@ static const struct mtk_mmsys_driver_data mt8196_dispsys0_driver_data = {
 	.num_async_info = ARRAY_SIZE(mmsys_mt8196_disp0_async_comp_table),
 	.def_config = mmsys_mt8196_disp0_default_table,
 	.num_def_config = ARRAY_SIZE(mmsys_mt8196_disp0_default_table),
+	.num_top_clk = 1,
 };
 
 static const struct mtk_mmsys_driver_data mt8196_dispsys1_driver_data = {

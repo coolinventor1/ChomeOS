@@ -16,6 +16,24 @@
       "message": "Jason: do these two FROMLISTs depend on CL:5623879? If not, please rebase this on top of chromeos-6.1 so we can merge this without CL:5623879.",
       "revId": "be92008ebd88c8fba12a4993729874b70abd98bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e94d90a_6532c6cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-06-25T09:07:12Z",
+      "side": 1,
+      "message": "These 2 patches are not related to CL:5623879.\nBut it looks like the maintainer still doesn\u0027t want this solution:\nhttps://patchwork.kernel.org/project/linux-mediatek/patch/20240614040133.24967-3-jason-jh.lin@mediatek.com/#25909843\n\nI\u0027ll keep discussing with them until I find an acceptable solution.",
+      "parentUuid": "1a14e9eb_a7fc391a",
+      "revId": "be92008ebd88c8fba12a4993729874b70abd98bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

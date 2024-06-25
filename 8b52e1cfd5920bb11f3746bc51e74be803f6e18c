@@ -16,6 +16,23 @@
       "message": "Hi, \n\nI converted the ASPM workaround for brask into some quirks, like suggested in this comment: https://chromium-review.googlesource.com/c/chromiumos/overlays/board-overlays/+/5625211/comment/816e5d3d_031104ae/. Could you please give me some feedback when you have the time ? \n\nThank you, \nMatei George-Daniel",
       "revId": "8b52e1cfd5920bb11f3746bc51e74be803f6e18c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7caf15b_3b30d803",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3419322
+      },
+      "writtenOn": "2024-06-25T09:06:37Z",
+      "side": 1,
+      "message": "Ping",
+      "revId": "8b52e1cfd5920bb11f3746bc51e74be803f6e18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

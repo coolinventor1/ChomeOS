@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97dab3cf_16e6b589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-06-25T16:18:38Z",
+      "side": 1,
+      "message": "As I\u0027ve noted in https://b.corp.google.com/issues/349185986#comment2, there are two options to fix b/345397137.\n\nI\u0027m taking this approach since it seems to have the least amount of side-effects (shouldn\u0027t affect IGT) and brings us back to the status-quo by restoring  `dc_commit_state()` which we\u0027d been using all along.\n\nLet me know if you think the other CL is a better choice though.",
+      "revId": "f862ed5950394dbf376c61a511ce9f6a09c22669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

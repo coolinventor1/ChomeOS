@@ -33,6 +33,24 @@
       "message": "Hi, I don\u0027t have enough context. Let me move me it CC",
       "revId": "bf1d99468f49f0c41a70f6048d5bf088a7b40437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aea799d_361c6c5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3419322
+      },
+      "writtenOn": "2024-06-25T10:37:55Z",
+      "side": 1,
+      "message": "Hi, \n\nAtlantic is an PCI ehternet driver. At the moment, just s subset of pci ethernet drivers are allowed to bind with external devices, this is done due to some security considerations. In order to allow list such a driver to bind, we have to fuzz test it. For atlantic, this was done in b/190008710. The fuzztesting was performed on a specific HW version, so\n```\n\tif (*ops !\u003d \u0026hw_atl_ops_b1)\n\t\treturn -EINVAL;\n```\nwas added. Recently, I stumbled across an atlantic device not working due to this check. So I thought it would be a good idea to add a log such that there is a clear failure indication in the logs if we are to come across this problem in the future. `aq_pci_probe_get_hw_by_id` is called just on probe, so there should be no concerns about doing some flooding with this log. \n\nWhat do you think, do you think it is a good idea ? \n\nThank you, \nMatei George-Daniel",
+      "parentUuid": "decebd21_86920f97",
+      "revId": "bf1d99468f49f0c41a70f6048d5bf088a7b40437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

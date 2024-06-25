@@ -2384,7 +2384,11 @@ static const struct hid_device_id mt_devices[] = {
 			   USB_DEVICE_ID_LENOVO_X12_TAB) },
 
 	/* Logitech devices */
+<<<<<<< HEAD   (737010 CHROMIUM: arm64: dts: mediatek: mt8183: Fix mali's thermal z)
 	{ .driver_data = MT_CLS_WIN_8_FORCE_MULTI_INPUT_NSMU,
+=======
+	{ .driver_data = MT_CLS_NSMU,
+>>>>>>> BRANCH (580e50 Linux 6.6.36-rc1)
 		HID_DEVICE(BUS_BLUETOOTH, HID_GROUP_MULTITOUCH_WIN_8,
 			USB_VENDOR_ID_LOGITECH,
 			USB_DEVICE_ID_LOGITECH_CASA_TOUCHPAD) },

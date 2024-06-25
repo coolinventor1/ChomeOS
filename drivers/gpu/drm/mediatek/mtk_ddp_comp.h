@@ -51,6 +51,7 @@ enum mtk_ddp_comp_type {
 	MTK_OVL_EXDMA,
 	MTK_OVL_OUTPROC,
 	MTK_VDISP_AO,
+	MTK_DISP_TDSHP,
 	MTK_DDP_COMP_TYPE_MAX,
 };
 

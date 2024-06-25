@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1c09e6_b0edbb7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2024-06-25T02:20:21Z",
+      "side": 1,
+      "message": "Please run all codec tests.",
+      "revId": "2a7eca2924e3af1f0eaf8baf4d213c382d4c37f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

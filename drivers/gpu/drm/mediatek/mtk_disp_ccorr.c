@@ -121,6 +121,11 @@ void mtk_ccorr_ctm_set(struct device *dev, struct drm_crtc_state *state)
 	for (i = 0; i < ARRAY_SIZE(coeffs); i++)
 		coeffs[i] = mtk_ctm_s31_32_to_s1_n(input[i], matrix_bits);
 
+	for (i = 0; i < ARRAY_SIZE(coeffs); i++) {
+		if (coeffs[i] & BIT(matrix_bits + 1))
+			coeffs[i] = (~(coeffs[i] & GENMASK(matrix_bits, 0)) + 1) & GENMASK(matrix_bits + 1, 0);
+	}
+
 	mtk_ddp_write(cmdq_pkt, coeffs[0] << 16 | coeffs[1],
 		      &ccorr->cmdq_reg, ccorr->regs, DISP_CCORR_COEF_0);
 	mtk_ddp_write(cmdq_pkt, coeffs[2] << 16 | coeffs[3],
@@ -202,11 +207,17 @@ static const struct mtk_disp_ccorr_data mt8192_ccorr_driver_data = {
 	.matrix_bits = 11,
 };
 
+static const struct mtk_disp_ccorr_data mt8196_ccorr_driver_data = {
+	.matrix_bits = 11,
+};
+
 static const struct of_device_id mtk_disp_ccorr_driver_dt_match[] = {
 	{ .compatible = "mediatek,mt8183-disp-ccorr",
 	  .data = &mt8183_ccorr_driver_data},
 	{ .compatible = "mediatek,mt8192-disp-ccorr",
 	  .data = &mt8192_ccorr_driver_data},
+	{ .compatible = "mediatek,mt8196-disp-ccorr",
+	  .data = &mt8196_ccorr_driver_data},
 	{},
 };
 MODULE_DEVICE_TABLE(of, mtk_disp_ccorr_driver_dt_match);

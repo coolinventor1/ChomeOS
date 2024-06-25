@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0498b50b_5568da28",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2613,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-06-25T01:45:05Z",
+      "side": 1,
+      "message": "Is req.lock still being used?",
+      "range": {
+        "startLine": 2612,
+        "startChar": 0,
+        "endLine": 2613,
+        "endChar": 61
+      },
+      "revId": "3a86b2d85b7ab634a79fdb4fc34472e7514eead4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

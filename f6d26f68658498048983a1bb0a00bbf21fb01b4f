@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75364bf2_a3f9512d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-06-25T04:23:15Z",
+      "side": 1,
+      "message": "reminder: please describe \"why\" moving v4l2_ctrl_request_complete fixes the issue when upstreaming, or reviewers will likely challenge it.\n\nIt\u0027s not a serious problem in the downstream so I can still give +2.",
+      "revId": "f6d26f68658498048983a1bb0a00bbf21fb01b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

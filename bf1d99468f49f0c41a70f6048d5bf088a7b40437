@@ -51,6 +51,41 @@
       "parentUuid": "decebd21_86920f97",
       "revId": "bf1d99468f49f0c41a70f6048d5bf088a7b40437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bab871f2_b7e74b0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2024-06-25T11:08:53Z",
+      "side": 1,
+      "message": "Hi, unfortunately, I\u0027m not familiar with this area at all.\n\nIt looks like Aashay has reviewed https://crrev.com/c/3482724, which added this code. Let me add him as a reviewer instead of me",
+      "parentUuid": "9aea799d_361c6c5b",
+      "revId": "bf1d99468f49f0c41a70f6048d5bf088a7b40437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee8a0333_68c4f698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2024-06-25T11:08:53Z",
+      "side": 1,
+      "message": "Although Gerrit\u0027s auto-suggest feature added me (keiichiw@) as a code reviewer, I don\u0027t have enough contexts in this area.\n\nAashay should know better, as he reviewed https://crrev.com/c/3482724.\nLet me add him as a reviewer.",
+      "revId": "bf1d99468f49f0c41a70f6048d5bf088a7b40437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

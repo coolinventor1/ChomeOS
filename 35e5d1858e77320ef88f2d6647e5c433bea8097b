@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48d44e9_3cc200ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343053
+      },
+      "writtenOn": "2024-06-26T02:23:37Z",
+      "side": 1,
+      "message": "Gentle ping Drew. Is there any further comments on this series? Thanks!",
+      "revId": "35e5d1858e77320ef88f2d6647e5c433bea8097b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

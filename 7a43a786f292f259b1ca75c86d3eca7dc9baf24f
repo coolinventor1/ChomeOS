@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36abba15_fef61790",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546109
+      },
+      "writtenOn": "2024-06-26T03:50:46Z",
+      "side": 1,
+      "message": "Can we also add Accessibility now?\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/coreboot/+/5651186",
+      "revId": "7a43a786f292f259b1ca75c86d3eca7dc9baf24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

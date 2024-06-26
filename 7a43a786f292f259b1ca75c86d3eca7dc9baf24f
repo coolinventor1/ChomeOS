@@ -34,6 +34,24 @@
       "parentUuid": "36abba15_fef61790",
       "revId": "7a43a786f292f259b1ca75c86d3eca7dc9baf24f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e06a6b6e_5f6e6206",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546109
+      },
+      "writtenOn": "2024-06-26T21:57:48Z",
+      "side": 1,
+      "message": "ok. then we\u0027ll target that one for next CL after the upstream patch. Can you review this CL. it matches with Kyogre EVT except accessibility",
+      "parentUuid": "f58542cb_81233a7f",
+      "revId": "7a43a786f292f259b1ca75c86d3eca7dc9baf24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

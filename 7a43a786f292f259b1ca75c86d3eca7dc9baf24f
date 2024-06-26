@@ -16,6 +16,24 @@
       "message": "Can we also add Accessibility now?\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/coreboot/+/5651186",
       "revId": "7a43a786f292f259b1ca75c86d3eca7dc9baf24f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58542cb_81233a7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125984
+      },
+      "writtenOn": "2024-06-26T15:48:48Z",
+      "side": 1,
+      "message": "Yes, you can, but you\u0027ll need to cherry-pick the upstream patch to the 5.15 kernel. See https://www.chromium.org/chromium-os/developer-library/guides/kernel/kernel-development/#picking-patches-from-mailing-lists-upstream.\n\nThe upstream patch is here: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d0c7dd00de018ff70b3452c424901816e26366a8a",
+      "parentUuid": "36abba15_fef61790",
+      "revId": "7a43a786f292f259b1ca75c86d3eca7dc9baf24f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

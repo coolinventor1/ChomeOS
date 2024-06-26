@@ -2340,13 +2340,6 @@ static int mtk_edp_wait_hpd_asserted(struct drm_dp_aux *mtk_aux, unsigned long w
 		return ret;
 	}
 
-	/* Training */
-	ret = mtk_edp_training(mtk_edp);
-	if (ret) {
-		dev_err(mtk_edp->dev, "[eDPTX] Training failed, %d\n", ret);
-		return ret;
-	}
-
 	pr_info("[eDPTX] %s+\n", __func__);
 
 	return 0;

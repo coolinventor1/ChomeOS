@@ -24,7 +24,8 @@ mediatek-drm-y := mtk_crtc.o \
 		  mtk_plane.o \
 		  mtk_drm_edp.o \
 		  mtk_drm_edp_phy.o \
-		  mtk_dvo.o
+		  mtk_dvo.o \
+		  mtk_dp_debug.o
 
 obj-$(CONFIG_DRM_MEDIATEK) += mediatek-drm.o
 
@@ -34,4 +35,8 @@ mediatek-drm-hdmi-objs := mtk_cec.o \
 
 obj-$(CONFIG_DRM_MEDIATEK_HDMI) += mediatek-drm-hdmi.o
 
-obj-$(CONFIG_DRM_MEDIATEK_DP) += mtk_dp.o
+mtk-dp-objs := 	mtk_dp.o \
+		  mtk_dp_mst_drv.o \
+		  mtk_dp_mst.o
+
+obj-$(CONFIG_DRM_MEDIATEK_DP) += mtk-dp.o

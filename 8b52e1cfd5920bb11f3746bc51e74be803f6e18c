@@ -33,6 +33,23 @@
       "message": "Ping",
       "revId": "8b52e1cfd5920bb11f3746bc51e74be803f6e18c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0558f9e_e953e8c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1558197
+      },
+      "writtenOn": "2024-06-27T09:11:57Z",
+      "side": 1,
+      "message": "LGTM. Please run checkpatch before submitting.\nHave you considered notifying Realtek mailing list to upstream the quirk?",
+      "revId": "8b52e1cfd5920bb11f3746bc51e74be803f6e18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

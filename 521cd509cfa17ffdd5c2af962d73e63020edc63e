@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f691179_bb236f32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2024-06-28T09:21:00Z",
+      "side": 1,
+      "message": "FYI: I had to remove the non-existing cfg line from the mantee base config to get checkconfig to pass:\n\n# CONFIG_SECURITY_CHROMIUMOS_READONLY_PROC_SELF_MEM is not set\n\nCan you please re-review? Thank you!",
+      "revId": "521cd509cfa17ffdd5c2af962d73e63020edc63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

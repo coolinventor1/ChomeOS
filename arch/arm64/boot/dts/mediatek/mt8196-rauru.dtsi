@@ -1162,9 +1162,31 @@ ap_i2c_eusb: &i2c6 {
 &dp_intf0 {
 	status = "okay";
 
-	port {
-		dp_intf0_out: endpoint {
-			remote-endpoint = <&dptx_in>;
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp1_dp_intf0_out: endpoint {
+				remote-endpoint = <&dptx_in0>;
+			};
+		};
+	};
+};
+
+&dp_intf1 {
+	status = "okay";
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp1_dp_intf1_out: endpoint {
+				remote-endpoint = <&dptx_in1>;
+			};
 		};
 	};
 };
@@ -1182,13 +1204,20 @@ ap_i2c_eusb: &i2c6 {
 
 		port@0 {
 			reg = <0>;
-			dptx_in: endpoint {
-				remote-endpoint = <&dp_intf0_out>;
+			dptx_in0: endpoint {
+				remote-endpoint = <&disp1_dp_intf0_out>;
 			};
 		};
 
 		port@1 {
 			reg = <1>;
+			dptx_in1: endpoint {
+				remote-endpoint = <&disp1_dp_intf1_out>;
+			};
+		};
+
+		port@2 {
+			reg = <2>;
 			dptx_out: endpoint {
 				data-lanes = <0 1 2 3>;
 			};

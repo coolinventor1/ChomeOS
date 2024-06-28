@@ -4431,7 +4431,7 @@ bool mtk_dp_hpd_get_pin_level(struct mtk_dp *mtk_dp)
 		HPD_STATUS_AUX_TX_P0_FLDMASK) >>
 		HPD_STATUS_AUX_TX_P0_FLDMASK_POS);
 
-	return ret | mtk_dp->power_on;
+	return ret;
 }
 
 bool mtk_dp_check_sink_cap(struct mtk_dp *mtk_dp)
@@ -4577,9 +4577,6 @@ void mtk_dp_hpd_interrupt_enable(struct mtk_dp *mtk_dp, bool enable)
 	WRITE_4BYTE_MASK(mtk_dp, DP_TX_TOP_IRQ_MASK,
 			 TRANS_IRQ_MSK | ENCODER_IRQ_MSK,
 			TRANS_IRQ_MSK | ENCODER_IRQ_MSK);
-
-	WRITE_BYTE_MASK(mtk_dp, REG_3414_DP_TRANS_P0, 0x0,
-		 HPD_OVR_EN_DP_TRANS_P0_FLDMASK | HPD_SET_DP_TRANS_P0_FLDMASK);
 
 	/* [7]:int[6]:Con[5]DisCon[4]No-Use:UnMASK HPD Port */
 	if (enable)
@@ -6634,6 +6631,27 @@ static int mtk_drm_dp_remove(struct platform_device *pdev)
 	drm_connector_cleanup(mtk_dp->conn);
 
 	return 0;
+}
+
+/* test for debug */
+void mtk_dp_aux_read_test(u32 count)
+{
+	u8 tmp[0x10];
+	int i;
+
+	if (!mtk_dp_hpd_get_pin_level(g_mtk_dp))
+		return;
+
+	memset(tmp, 0x0, sizeof(tmp));
+
+	tmp[0x0] = 0x1;
+	drm_dp_dpcd_write(&g_mtk_dp->aux, DPCD_00600, tmp, 0x1);
+	mdelay(2);
+
+	for (i = 0; i < count; i++) {
+		drm_dp_dpcd_read(&g_mtk_dp->aux, DPCD_00000, tmp, 0x10);
+		mdelay(20);
+	}
 }
 
 #ifdef CONFIG_PM_SLEEP

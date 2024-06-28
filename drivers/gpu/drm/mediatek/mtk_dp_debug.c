@@ -22,6 +22,7 @@
 #endif
 #include "mtk_dp_debug.h"
 #include "mtk_dp_reg.h"
+#include "mtk_dp.h"
 
 #define	MTK_DP_DEBUG_PROC_PATH		"/proc/mtk_dpdbg"
 #define MTK_DP_DEBUG_SYS_PATH		"/sys/kernel/debug/mtk_dpdbg"
@@ -424,6 +425,13 @@ static void mtk_dp_process_dbg_opt(const char *opt)
 
 		data = mtk_dp_debug_reg_read(reg_addr);
 		pr_info("[DP_DEBUG] reg_add:%lx value:%x\n", reg_addr, data);
+	} else if (!strncasecmp(token, "aux_read", 8)) {
+		u32 count;
+		if (sscanf(rest, "%x", &count) != 1) {
+			DPTXERR("Invalid aux_read count\n");
+			goto err;
+		}
+		mtk_dp_aux_read_test(count);
 	} else {
 		key = strsep(&token, ":");
 		if (key) {

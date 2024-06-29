@@ -1,0 +1,1899 @@
+root
+Password: 
+
+Login incorrect
+localhost login: root
+Password: 
+ciri-rev3 ~ # reboot
+ciri-rev3 ~ # [ 1567.362270] init: ui_stop_waiter main process (7947) killed by TERM signal
+[ 1567.372374] init: shill_stop_waiter main process (7954) killed by TERM signal
+[ 1569.147679] EXT4-fs (mmcblk0p3): re-mounted. Quota mode: none.
+[ 1569.168969] init: daisydog main process (807) terminated with status 1
+[ 1569.175994] init: node_exporter main process (872) killed by TERM signal
+[ 1569.184267] init: powerd main process (1135) killed by TERM signal
+[ 1569.184813] seninf 16010000.seninf-top:csi_receiver@1: seninf_close open_refcnt 0
+[ 1569.190637] init: btmanagerd main process (1158) terminated with status 143
+[ 1569.199040] seninf 16010000.seninf-top:csi_receiver@0: seninf_close open_refcnt 0
+[ 1569.206594] init: secanomalyd main process (1717) terminated with status 143
+[ 1569.228769] init: resourced main process (4015) killed by TERM signal
+[ 1569.236742] device-mapper: table: 254:10: verity: Device must be readonly (-EINVAL)
+[ 1569.238610] init: traced_probes main process (4366) killed by TERM signal
+[ 1569.244397] device-mapper: ioctl: error adding target to table
+[ 1569.259166] init: cras main process (1773) terminated with status 143
+[ 1569.270091] audit: type=1300 audit(1719825686.861:862): arch=c00000b7 syscall=279 success=yes exit=3 a0=5eefe36f00 a1=0 a2=5f191c1728 a3=5f191c1728 items=0 ppid=1 pid=1855 auid=4294967295 uid=284 gid=284 euid=284 suid=284 fsuid=284 egid=284 sgid=284 fsgid=284 tty=(none) ses=4294967295 comm="patchpaneld" exe="/usr/bin/patchpaneld" subj=u:r:minijail:s0 key=(null)
+[ 1569.273096] init: traced main process (3904) killed by TERM signal
+[ 1569.302046] audit: type=1300 audit(1719825686.861:863): arch=c00000b7 syscall=279 success=yes exit=20 a0=5eefe354e8 a1=0 a2=5eefe354e8 a3=5f191ca430 items=0 ppid=1 pid=1855 auid=4294967295 uid=284 gid=284 euid=284 suid=284 fsuid=284 egid=284 sgid=284 fsgid=284 tty=(none) ses=4294967295 comm="patchpaneld" exe="/usr/bin/patchpaneld" subj=u:r:minijail:s0 key=(null)
+[ 1569.347533] init: cryptohomed-client main process (8052) terminated with status 1
+[ 1569.360879] init: cryptohomed main process (1482) killed by TERM signal
+[ 1569.370281] device-mapper: table: 254:14: verity: Device must be readonly (-EINVAL)
+[ 1569.377995] device-mapper: ioctl: error adding target to table
+[ 1569.395993] audit: type=1300 audit(1719825686.987:864): arch=c00000b7 syscall=279 success=yes exit=3 a0=5eefe354e8 a1=0 a2=5eefe354e8 a3=5f191c08f0 items=0 ppid=1 pid=1855 auid=4294967295 uid=284 gid=284 euid=284 suid=284 fsuid=284 egid=284 sgid=284 fsgid=284 tty=(none) ses=4294967295 comm="patchpaneld" exe="/usr/bin/patchpaneld" subj=u:r:minijail:s0 key=(null)
+[ 1569.429693] audit: type=1300 audit(1719825687.020:865): arch=c00000b7 syscall=279 success=yes exit=3 a0=5eefe36f00 a1=0 a2=5f191c1728 a3=5f191c1728 items=0 ppid=1 pid=1855 auid=4294967295 uid=284 gid=284 euid=284 suid=284 fsuid=284 egid=284 sgid=284 fsgid=284 tty=(none) ses=4294967295 comm="patchpaneld" exe="/usr/bin/patchpaneld" subj=u:r:minijail:s0 key=(null)
+[ 1569.461700] audit: type=1300 audit(1719825687.021:866): arch=c00000b7 syscall=279 success=yes exit=20 a0=5eefe354e8 a1=0 a2=5eefe354e8 a3=5f191de520 items=0 ppid=1 pid=1855 auid=4294967295 uid=284 gid=284 euid=284 suid=284 fsuid=284 egid=284 sgid=284 fsgid=284 tty=(none) ses=4294967295 comm="patchpaneld" exe="/usr/bin/patchpaneld" subj=u:r:minijail:s0 key=(null)
+[ 1569.478140] INFO process_killer: [process_killer.cc(136)] Sending SIGTERM
+[ 1569.479788] init: swap_stop main process (8051) killed by TERM signal
+[ 1569.493738] audit: type=1300 audit(1719825687.055:867): arch=c00000b7 syscall=279 success=yes exit=3 a0=5eefe36f00 a1=0 a2=5f191c1728 a3=5f191c1728 items=0 ppid=1 pid=1855 auid=4294967295 uid=284 gid=284 euid=284 suid=284 fsuid=284 egid=284 sgid=284 fsgid=284 tty=(none) ses=4294967295 comm="patchpaneld" exe="/usr/bin/patchpaneld" subj=u:r:minijail:s0 key=(null)
+[ 1569.493740] audit: type=1300 audit(1719825687.055:868): arch=c00000b7 syscall=279 success=yes exit=20 a0=5eefe354e8 a1=0 a2=5eefe354e8 a3=5f191a68e0 items=0 ppid=1 pid=1855 auid=4294967295 uid=284 gid=284 euid=284 suid=284 fsuid=284 egid=284 sgid=284 fsgid=284 tty=(none) ses=4294967295 comm="patchpaneld" exe="/usr/bin/patchpaneld" subj=u:r:minijail:s0 key=(null)
+[ 1569.500652] INFO process_killer: [process.cc(55)] Process: 8011; Comm: imageloader
+[ 1569.503485] init: imageloader-shutdown main process (8011) killed by TERM signal
+[ 1569.586139] INFO process_killer: [process.cc(62)] Matching process Mounts: (Source, Target, Device)
+[ 1569.595377] INFO process_killer: [process.cc(65)] >> / /mnt/stateful_partition/encrypted /dev/mapper/encstateful
+[ 1569.606075] INFO process_killer: [process.cc(65)] >> /chronos /home/chronos /dev/mapper/encstateful
+[ 1569.615154] INFO process_killer: [process.cc(65)] >> /var /var /dev/mapper/encstateful
+[ 1569.623093] INFO process_killer: [process.cc(55)] Process: 8051; Comm: swap_management
+[ 1569.631036] INFO process_killer: [process.cc(62)] Matching process Mounts: (Source, Target, Device)
+[ 1569.640108] INFO process_killer: [process.cc(65)] >> /var/lib/swap /var/lib/swap /dev/mapper/encstateful
+[ 1569.649616] INFO process_killer: [process.cc(65)] >> /var/lib/metrics /var/lib/metrics /dev/mapper/encstateful
+[ 1569.671613] audit: type=1300 audit(1719825687.262:869): arch=c00000b7 syscall=279 success=yes exit=3 a0=5eefe354e8 a1=0 a2=5eefe354e8 a3=5f191a3c00 items=0 ppid=1 pid=1855 auid=4294967295 uid=284 gid=284 euid=284 suid=284 fsuid=284 egid=284 sgid=284 fsgid=284 tty=(none) ses=4294967295 comm="patchpaneld" exe="/usr/bin/patchpaneld" subj=u:r:minijail:s0 key=(null)
+[ 1569.703578] audit: type=1400 audit(1719825687.274:870): avc:  granted  { execute } for  pid=8095 comm="chromeos_shutdo" name="crash_reporter" dev="mmcblk0p3" ino=33951 scontext=u:r:chromeos:s0 tcontext=u:object_r:cros_crash_reporter_exec:s0 tclass=file
+[ 1569.725892] audit: type=1400 audit(1719825687.274:870): avc:  granted  { execute } for  pid=8095 comm="crash_reporter" path="/sbin/crash_reporter" dev="mmcblk0p3" ino=33951 scontext=u:r:chromeos:s0 tcontext=u:object_r:cros_crash_reporter_exec:s0 tclass=file
+[ 1569.726331] INFO crash_reporter: [util.cc(149)] developer build - not testing - always dumping
+[ 1569.758205] INFO crash_reporter: [util.cc(149)] developer build - not testing - always dumping
+[ 1569.768836] INFO crash_reporter: [unclean_shutdown_collector.cc(167)] Clean shutdown signalled
+[ 1569.777649] INFO crash_reporter: [user_collector.cc(219)] Disabling user crash handling
+[ 1569.785695] Unsafe core_pattern used with fs.suid_dumpable=2.
+[ 1569.785695] Pipe handler or fully qualified core dump path required.
+[ 1569.785695] Set kernel.core_pattern before fs.suid_dumpable.
+[ 1570.220676] EXT4-fs (dm-6): unmounting filesystem.
+[ 1570.468378] kvm: exiting hardware virtualization
+[ 1570.617161] hx83102j spi1.0: himax_int_enable: Interrupt disabled
+[ 1570.874985] hx83102j spi1.0: himax_int_enable: Interrupt disabled
+[ 1570.987300] reboot: Restarting system
+PANIC in EL3.
+x30            = 0x000000005460c234
+x0             = 0x00000000ffffe000
+x1             = 0x00000000ffffe000
+x2             = ð[DL] 00000000 00000000 010701
+
+F0: 102B 0000
+F1: 0000 0000
+V0: 0000 0000 [0001]
+00: 1027 0002
+01: 0000 0000
+BP: 0C00 0251 [0000]
+G0: 1182 0000
+EC: 0000 0000 [1000]
+T0: 0000 00CA [1010]
+Jump to BL
+
+
+
+[NOTE ]  coreboot-coreboot-unknown.9999.d45900e Fri Jun 28 10:46:21 UTC 2024 aarch64 bootblock starting (log level: 8)...
+[DEBUG]  ARM64: Exception handlers installed.
+[DEBUG]  ARM64: Testing exception
+[DEBUG]  ARM64: Done test exception
+[INFO ]  WDT: Status = 0x0
+[INFO ]  WDT: Last reset was cold boot
+[DEBUG]  mtk_snfc_init: got pin drive: 0x3
+[DEBUG]  mtk_snfc_init: got pin drive: 0x3
+[DEBUG]  mtk_snfc_init: got pin drive: 0x3
+[DEBUG]  mtk_snfc_init: got pin drive: 0x3
+[DEBUG]  VBOOT: Loading verstage.
+[INFO ]  SF: Detected 00 0000 with sector size 0x1000, total 0x800000
+[INFO ]  VB2:vb2_digest_init() 1148 bytes, hash algo 2, HW acceleration forbidden
+[DEBUG]  FMAP: Found "FLASH" version 1.1 at 0x20000.
+[DEBUG]  FMAP: base = 0x0 size = 0x800000 #areas = 26
+[DEBUG]  FMAP: area COREBOOT found @ 21000 (4005888 bytes)
+[INFO ]  VB2:vb2_digest_init() 0 bytes, hash algo 2, HW acceleration forbidden
+[INFO ]  CBFS: mcache @0x00120000 built for 67 files, used 0x19e8 of 0x2000 bytes
+[INFO ]  CBFS: Found 'fallback/verstage' @0x70300 size 0xb8f0 in mcache @0x001205ac
+[DEBUG]  read SPI 0x91380 0xb8f0: 4644 us, 10194 KB/s, 81.552 Mbps
+[INFO ]  VB2:vb2_digest_init() 47344 bytes, hash algo 2, HW acceleration forbidden
+
+
+[NOTE ]  coreboot-coreboot-unknown.9999.d45900e Fri Jun 28 10:46:21 UTC 2024 aarch64 verstage starting (log level: 8)...
+[DEBUG]  ARM64: Exception handlers installed.
+[DEBUG]  ARM64: Testing exception
+[DEBUG]  ARM64: Done test exception
+[DEBUG]  SPI0(PAD0) initialized at 2971428 Hz
+[DEBUG]  FMAP: area RW_NVRAM found @ 57b000 (8192 bytes)
+[INFO ]  SF: Detected 00 0000 with sector size 0x1000, total 0x800000
+[INFO ]  Probing TPM I2C: done! DID_VID 0x504a6666
+[INFO ]  TPM ready after 0 ms
+[DEBUG]  GSC TPM 2.0 (i2c 1:0x50 id 0x504a)
+[INFO ]  Firmware version: Ti50/D3C1 RO_A:0.0.56/- RW_A:0.23.90/ti50_common_m0.1148-c04edba0
+[INFO ]  tlcl2_send_startup: Startup return code is 0x0
+[INFO ]  TPM: setup succeeded
+[INFO ]  src/security/tpm/tss/tcg-2.0/tss.c:236 index 0x1007 return code 0x0
+[INFO ]  src/security/tpm/tss/tcg-2.0/tss.c:236 index 0x1008 return code 0x0
+[DEBUG]  out: cmd=0xd: 03 f0 0d 00 00 00 00 00 
+[DEBUG]  in-header: 03 ac 00 00 08 00 00 00 
+[DEBUG]  in-data: c2 e4 47 07 53 02 00 00 
+[DEBUG]  Chrome EC: UHEPI supported
+[DEBUG]  out: cmd=0xa4: 03 4c a4 00 00 00 0c 00 00 01 00 00 00 00 00 00 00 00 00 00 
+[DEBUG]  in-header: 03 c5 00 00 08 00 00 00 
+[DEBUG]  in-data: 98 20 60 18 00 00 00 00 
+[DEBUG]  Reading GSC boot mode
+[INFO ]  GSC says boot_mode is VERIFIED_RW(0x00).
+[INFO ]  Phase 1
+[DEBUG]  FMAP: area GBB found @ 3f3000 (12032 bytes)
+[INFO ]  VB2:vb2_check_recovery() Recovery reason from previous boot: 0x0 / 0x0
+[INFO ]  Phase 2
+[INFO ]  Phase 3
+[DEBUG]  FMAP: area GBB found @ 3f3000 (12032 bytes)
+[DEBUG]  read SPI 0x3f3180 0x1000: 418 us, 9799 KB/s, 78.392 Mbps
+[DEBUG]  FMAP: area VBLOCK_A found @ 400000 (8192 bytes)
+[DEBUG]  FMAP: area VBLOCK_A found @ 400000 (8192 bytes)
+[INFO ]  VB2:vb2_verify_keyblock() Checking keyblock signature...
+[INFO ]  VB2:vb2_digest_init() 1144 bytes, hash algo 3, HW acceleration unsupported
+[INFO ]  VB2:vb2_verify_digest() HW RSA for sig_alg 5 not supported, using SW
+[INFO ]  VB2:vb2_rsa_verify_digest() Using HW modexp engine for sig_alg 5
+[DEBUG]  FMAP: area VBLOCK_A found @ 400000 (8192 bytes)
+[DEBUG]  FMAP: area VBLOCK_A found @ 400000 (8192 bytes)
+[INFO ]  VB2:vb2_verify_fw_preamble() Verifying preamble.
+[INFO ]  VB2:vb2_digest_init() 1176 bytes, hash algo 2, HW acceleration enabled
+[INFO ]  VB2:vb2_verify_digest() HW RSA for sig_alg 4 not supported, using SW
+[INFO ]  VB2:vb2_rsa_verify_digest() Using HW modexp engine for sig_alg 4
+[INFO ]  Phase 4
+[INFO ]  Saving nvdata
+[DEBUG]  TPM: Extending digest for `VBOOT: boot mode` into PCR 0
+[INFO ]  tlcl2_extend: response is 0x0
+[DEBUG]  TPM: Digest of `VBOOT: boot mode` to PCR 0 measured
+[DEBUG]  TPM: Extending digest for `VBOOT: GBB HWID` into PCR 1
+[INFO ]  tlcl2_extend: response is 0x0
+[DEBUG]  TPM: Digest of `VBOOT: GBB HWID` to PCR 1 measured
+[DEBUG]  TPM: Extending digest for `VBOOT: firmware ver` into PCR 10
+[INFO ]  tlcl2_extend: response is 0x0
+[DEBUG]  TPM: Digest of `VBOOT: firmware ver` to PCR 10 measured
+[INFO ]  tlcl2_lock_nv_write: response is 0x0
+[INFO ]  Slot A is selected
+[DEBUG]  VBOOT: Returning from verstage.
+[DEBUG]  FMAP: area FW_MAIN_A found @ 402000 (1527552 bytes)
+[INFO ]  VB2:vb2_digest_init() 0 bytes, hash algo 2, HW acceleration enabled
+[INFO ]  CBFS: mcache @0x00122000 built for 19 files, used 0x73c of 0x2000 bytes
+[INFO ]  CBFS: Found 'fallback/romstage' @0x0 size 0xf6e3 in mcache @0x00122000
+[DEBUG]  read SPI 0x402080 0xf6e3: 6203 us, 10189 KB/s, 81.512 Mbps
+[INFO ]  VB2:vb2_digest_init() 63203 bytes, hash algo 2, HW acceleration enabled
+[DEBUG]  BS: bootblock times (exec / console): total (unknown) / 164 ms
+
+
+[NOTE ]  coreboot-coreboot-unknown.9999.d45900e Fri Jun 28 10:46:21 UTC 2024 aarch64 romstage starting (log level: 8)...
+[DEBUG]  ARM64: Exception handlers installed.
+[DEBUG]  ARM64: Testing exception
+[DEBUG]  ARM64: Done test exception
+[DEBUG]  [pmif_ulposc_check] calibration done: cur=259M, CAL_RATE=40, target=260M
+[DEBUG]  pmic_efuse_setting: Set efuses in 11 msecs
+[INFO ]  Check CPU freq: 1999968 KHz, cci: 1600012 KHz
+[INFO ]  [CLKBUF]dump_clkbuf_log,59: DCXO_CW00/09/12/13/15/19=0x624d 0x53f0 0x8180 0x4c 0xf0f 0x9248
+[INFO ]  [CLKBUF]dump_clkbuf_log,70: spi_con1/ldo_rf_op/ldo_bb_op/ldo_rf_en/ldo_bb_en=0x1 0x1 0x1 0x1 0x1
+[INFO ]  [CLKBUF]dump_clkbuf_log,75: clk buf vrfck_hv_en=0x0
+[INFO ]  [CLKBUF]dump_clkbuf_log,59: DCXO_CW00/09/12/13/15/19=0x4005 0x1f0 0x8180 0x4c 0xf0f 0x9248
+[INFO ]  [CLKBUF]dump_clkbuf_log,70: spi_con1/ldo_rf_op/ldo_bb_op/ldo_rf_en/ldo_bb_en=0x0 0x1 0x1 0x0 0x0
+[INFO ]  [CLKBUF]dump_clkbuf_log,75: clk buf vrfck_hv_en=0x0
+[INFO ]  [RTC]rtc_boot,322: PMIC_RG_SCK_TOP_CON0,0x50c:0x1
+[INFO ]  [RTC]rtc_boot,325: PMIC_RG_SCK_TOP_CON0,0x50c:0x1
+[INFO ]  [RTC]rtc_enable_dcxo,66: con=0x486, osc32con=0xde6e, sec=0x0
+[INFO ]  [RTC]rtc_check_state,173: con=486, pwrkey1=a357, pwrkey2=67d2
+[INFO ]  [RTC]rtc_osc_init,62: osc32con val = 0xde6e
+[INFO ]  [RTC]rtc_eosc_cali,20: PMIC_RG_FQMTR_CKSEL=0x4a
+[INFO ]  [RTC]rtc_get_frequency_meter,152: input=15, output=814
+[INFO ]  [RTC]rtc_get_frequency_meter,152: input=7, output=691
+[INFO ]  [RTC]rtc_get_frequency_meter,152: input=11, output=753
+[INFO ]  [RTC]rtc_get_frequency_meter,152: input=13, output=784
+[INFO ]  [RTC]rtc_get_frequency_meter,152: input=14, output=799
+[INFO ]  [RTC]rtc_get_frequency_meter,152: input=13, output=783
+[INFO ]  [RTC]rtc_get_frequency_meter,152: input=14, output=799
+[INFO ]  [RTC]rtc_eosc_cali,47: left: 13, middle: 13, right: 14
+[INFO ]  [RTC]rtc_osc_init,66: EOSC32 cali val = 0xde6e
+[INFO ]  [RTC]rtc_boot_common,202: RTC_STATE_REBOOT
+[INFO ]  [RTC]rtc_boot_common,220: irqsta=0, bbpu=1, con=486
+[INFO ]  [RTC]rtc_bbpu_power_on,296: rtc_write_trigger=1
+[INFO ]  [RTC]rtc_bbpu_power_on,298: done BBPU=0x1
+[DEBUG]  FMAP: area RW_MRC_CACHE found @ 57d000 (8192 bytes)
+[INFO ]  SF: Detected 00 0000 with sector size 0x1000, total 0x800000
+[DEBUG]  read SPI 0x57d024 0x1dc0: 731 us, 10418 KB/s, 83.344 Mbps
+[INFO ]  Probing TPM I2C: done! DID_VID 0x504a6666
+[INFO ]  Locality already claimed
+[DEBUG]  GSC TPM 2.0 (i2c 1:0x50 id 0x504a)
+[INFO ]  src/security/tpm/tss/tcg-2.0/tss.c:236 index 0x100d return code 0x0
+[INFO ]  VB2:vb2_digest_init() 7616 bytes, hash algo 2, HW acceleration enabled
+[INFO ]  MRC: Hash idx 0x100d comparison successful.
+[INFO ]  DRAM-K: Running fast calibration
+[INFO ]  DRAM-K: DRAM calibration data valid pass
+[INFO ]  DRAM-K: Run fast calibration run in blob mode
+[INFO ]  header.status = 0x0
+[INFO ]  header.version = 0x1 (expected: 0x1)
+[INFO ]  header.size = 0x1dc0 (expected: 0x1dc0)
+[INFO ]  header.flags = 0x1
+[DEBUG]  FMAP: area FW_MAIN_A found @ 402000 (1527552 bytes)
+[INFO ]  CBFS: Found 'fallback/dram' @0x42180 size 0x23e4e in mcache @0x001223dc
+[DEBUG]  read SPI 0x4441fc 0x23e4e: 13550 us, 10850 KB/s, 86.800 Mbps
+[INFO ]  VB2:vb2_digest_init() 147022 bytes, hash algo 2, HW acceleration enabled
+dram_init: MediaTek DRAM firmware version: 0.1.2, accepting param version 1
+mt_get_ddr_gpio_trap_value : 17408 0
+dram_type = 9, channel: 4
+EMI_MPU_CTRL=0 1st
+EMI_MPU_CTRL=0 2nd
+dram_type = 9, channel: 4
+Vio18 = 1800000
+[mt6359p] get Vcore 725000
+Vcore = 725000
+Vddq = 0
+vmddr = 0
+vdd12 = 0
+vdd2 = 0
+Read voltage for 800, 4
+Vio18 = 1800000
+[mt6359p] get Vcore 637500
+Vcore = 637500
+Vmddr = 0
+Vdd12 = 0
+Vdd2 = 0
+Vddq = 0
+read_offline_dram_calibration_data read calibration params(size: 936) to shu:4(size: 936)
+[EMI] CEN_CONA(0xf053f154),CEN_CONF(0x421000),CEN_CONH(0x44440003),CEN_CONK(0x0),CHN_CONA(0x444f051)
+Read voltage for 800, 4
+Vio18 = 1800000
+[mt6359p] get Vcore 637500
+Vcore = 637500
+Vmddr = 0
+Vdd12 = 0
+Vdd2 = 0
+Vddq = 0
+read_offline_dram_calibration_data read calibration params(size: 936) to shu:4(size: 936)
+sync_frequency_calibration_params sync calibration params of frequency 800 to shu:4
+calibartion params size is 936, SAVE_TIME_FOR_CALIBRATION_T:936, sdram_params:936
+Read voltage for 1866, 0
+Vio18 = 1800000
+[mt6359p] get Vcore 725000
+Vcore = 725000
+Vmddr = 0
+Vdd12 = 0
+Vdd2 = 0
+Vddq = 0
+read_offline_dram_calibration_data read calibration params(size: 936) to shu:0(size: 936)
+sync_frequency_calibration_params sync calibration params of frequency 1866 to shu:0
+calibartion params size is 936, SAVE_TIME_FOR_CALIBRATION_T:936, sdram_params:936
+Read voltage for 1600, 1
+Vio18 = 1800000
+[mt6359p] get Vcore 687500
+Vcore = 687500
+Vmddr = 0
+Vdd12 = 0
+Vdd2 = 0
+Vddq = 0
+read_offline_dram_calibration_data read calibration params(size: 936) to shu:1(size: 936)
+sync_frequency_calibration_params sync calibration params of frequency 1600 to shu:1
+calibartion params size is 936, SAVE_TIME_FOR_CALIBRATION_T:936, sdram_params:936
+sync common calibartion params.
+sync cbt_mode0:0, 1:0
+DRAM rank0 size:0x100000000,
+DRAM rank1 size=0x100000000
+sync rank num:2, rank0_size:0x100000000, rank1_size:0x100000000
+DRAM rank0 size:0x100000000,
+DRAM rank1 size=0x100000000
+HW channel(0) Rank(0), TA2 pass, pass_cnt:1, err_cnt:0
+HW channel(0) Rank(1), TA2 pass, pass_cnt:2, err_cnt:0
+HW channel(1) Rank(0), TA2 pass, pass_cnt:3, err_cnt:0
+HW channel(1) Rank(1), TA2 pass, pass_cnt:4, err_cnt:0
+HW channel(2) Rank(0), TA2 pass, pass_cnt:5, err_cnt:0
+HW channel(2) Rank(1), TA2 pass, pass_cnt:6, err_cnt:0
+HW channel(3) Rank(0), TA2 pass, pass_cnt:7, err_cnt:0
+HW channel(3) Rank(1), TA2 pass, pass_cnt:8, err_cnt:0
+Read voltage for 1866, 0
+Vio18 = 1800000
+[mt6359p] get Vcore 725000
+Vcore = 725000
+Vmddr = 0
+Vdd12 = 0
+Vdd2 = 0
+Vddq = 0
+HW channel(0) Rank(0), TA2 pass, pass_cnt:9, err_cnt:0
+HW channel(0) Rank(1), TA2 pass, pass_cnt:10, err_cnt:0
+HW channel(1) Rank(0), TA2 pass, pass_cnt:11, err_cnt:0
+HW channel(1) Rank(1), TA2 pass, pass_cnt:12, err_cnt:0
+HW channel(2) Rank(0), TA2 pass, pass_cnt:13, err_cnt:0
+HW channel(2) Rank(1), TA2 pass, pass_cnt:14, err_cnt:0
+HW channel(3) Rank(0), TA2 pass, pass_cnt:15, err_cnt:0
+HW channel(3) Rank(1), TA2 pass, pass_cnt:16, err_cnt:0
+DRAM rank0 size:0x100000000,
+DRAM rank1 size=0x100000000
+DRAM rank0 size:0x100000000,
+DRAM rank1 size=0x100000000
+DRAM rank0 size:0x100000000,
+DRAM rank1 size=0x100000000
+DRAM rank0 size:0x100000000,
+DRAM rank1 size=0x100000000
+DRAM rank0 size:0x100000000,
+DRAM rank1 size=0x100000000
+DRAM rank0 size:0x100000000,
+DRAM rank1 size=0x100000000
+DRAM rank0 size:0x100000000,
+DRAM rank1 size=0x100000000
+DRAM rank0 size:0x100000000,
+DRAM rank1 size=0x100000000
+DRAM rank0 size:0x100000000,
+DRAM rank1 size=0x100000000
+HW channel(0) Rank(0), TA2 pass, pass_cnt:17, err_cnt:0
+HW channel(0) Rank(1), TA2 pass, pass_cnt:18, err_cnt:0
+HW channel(1) Rank(0), TA2 pass, pass_cnt:19, err_cnt:0
+HW channel(1) Rank(1), TA2 pass, pass_cnt:20, err_cnt:0
+HW channel(2) Rank(0), TA2 pass, pass_cnt:21, err_cnt:0
+HW channel(2) Rank(1), TA2 pass, pass_cnt:22, err_cnt:0
+HW channel(3) Rank(0), TA2 pass, pass_cnt:23, err_cnt:0
+HW channel(3) Rank(1), TA2 pass, pass_cnt:24, err_cnt:0
+DRAM rank0 size:0x100000000,
+DRAM rank1 size=0x100000000
+Vddq = 0
+[mt6359p] get Vcore 725000
+Vcore = 725000
+[MEM] 1st complex R/W mem test pass (start addr:0x40000000)
+[MEM] 2nd complex R/W mem test pass (start addr:0x80000000, 0x0 @Rank1)
+dram_init: dram init end (result: 0)
+[DEBUG]  [MEM] rank 0 complex R/W mem test passed
+[DEBUG]  [MEM] rank 1 complex R/W mem test passed
+[INFO ]  DRAM-K: Fast calibration passed in 757 msecs
+[INFO ]  dram size (romstage): 0x200000000
+[INFO ]  Mapping address range [0x40000000:0x240000000) as     cacheable | read-write | non-secure | normal
+[INFO ]  Mapping address range [0x40000000:0x40100000) as non-cacheable | read-write | non-secure | normal
+[DEBUG]  Backing address range [0x40000000:0x80000000) with new page table @0x00105000
+[DEBUG]  Backing address range [0x40000000:0x40200000) with new page table @0x00106000
+[INFO ]  dram size (romstage): 0x200000000
+[DEBUG]  CBMEM:
+[DEBUG]  IMD: root @ 0xfffff000 254 entries.
+[DEBUG]  IMD: root @ 0xffffec00 62 entries.
+[DEBUG]  FMAP: area RO_VPD found @ 3f8000 (32768 bytes)
+[DEBUG]  FMAP: area RW_VPD found @ 577000 (16384 bytes)
+[DEBUG]  FMAP: area COREBOOT found @ 21000 (4005888 bytes)
+[INFO ]  CBFS: Found 'fallback/ramstage' @0xf780 size 0x11b6c in mcache @0x00122080
+[DEBUG]  read SPI 0x411800 0x11b6c: 6690 us, 10845 KB/s, 86.760 Mbps
+[INFO ]  VB2:vb2_digest_init() 72556 bytes, hash algo 2, HW acceleration enabled
+[DEBUG]  BS: romstage times (exec / console): total (unknown) / 800 ms
+
+
+[NOTE ]  coreboot-coreboot-unknown.9999.d45900e Fri Jun 28 10:46:21 UTC 2024 aarch64 ramstage starting (log level: 8)...
+[DEBUG]  ARM64: Exception handlers installed.
+[DEBUG]  ARM64: Testing exception
+[DEBUG]  ARM64: Done test exception
+[INFO ]  Enumerating buses...
+[SPEW ]  Show all devs... Before device enumeration.
+[SPEW ]  Root Device: enabled 1
+[SPEW ]  CPU_CLUSTER: 0: enabled 1
+[SPEW ]  Compare with tree...
+[SPEW ]  Root Device: enabled 1
+[SPEW ]   CPU_CLUSTER: 0: enabled 1
+[DEBUG]  Root Device scanning...
+[SPEW ]  scan_static_bus for Root Device
+[DEBUG]  CPU_CLUSTER: 0 enabled
+[SPEW ]  scan_static_bus for Root Device done
+[DEBUG]  scan_bus: bus Root Device finished in 12 msecs
+[INFO ]  done
+[DEBUG]  BS: BS_DEV_ENUMERATE run times (exec / console): 0 / 51 ms
+[INFO ]  Allocating resources...
+[INFO ]  Reading resources...
+[SPEW ]  Root Device read_resources segment group 0 bus 0
+[INFO ]  dram size: 0x200000000
+[SPEW ]  dev: CPU_CLUSTER: 0, index: 0x0, base: 0x40000000, size: 0x200000000
+[SPEW ]  Root Device read_resources segment group 0 bus 0 done
+[INFO ]  Done reading resources.
+[SPEW ]  Show resources in subtree (Root Device)...After reading.
+[DEBUG]   Root Device child on link 0 CPU_CLUSTER: 0
+[DEBUG]    CPU_CLUSTER: 0
+[SPEW ]    CPU_CLUSTER: 0 resource base 40000000 size 200000000 align 0 gran 0 limit 0 flags e0004200 index 0
+[SPEW ]  Root Device assign_resources, segment group 0 bus 0
+[SPEW ]  Root Device assign_resources, segment group 0 bus 0 done
+[INFO ]  Done setting resources.
+[SPEW ]  Show resources in subtree (Root Device)...After assigning values.
+[DEBUG]   Root Device child on link 0 CPU_CLUSTER: 0
+[DEBUG]    CPU_CLUSTER: 0
+[SPEW ]    CPU_CLUSTER: 0 resource base 40000000 size 200000000 align 0 gran 0 limit 0 flags e0004200 index 0
+[INFO ]  Done allocating resources.
+[DEBUG]  BS: BS_DEV_RESOURCES run times (exec / console): 1 / 104 ms
+[INFO ]  Enabling resources...
+[INFO ]  done.
+[DEBUG]  BS: BS_DEV_ENABLE run times (exec / console): 0 / 6 ms
+[INFO ]  Initializing devices...
+[DEBUG]  Root Device init
+[DEBUG]  ADC[4]: Raw value=469116 ID=2
+[DEBUG]  ADC[5]: Raw value=467651 ID=2
+[INFO ]  mtk_display_init: Starting display initialization
+[INFO ]  SF: Detected 00 0000 with sector size 0x1000, total 0x800000
+[DEBUG]  FMAP: area FW_MAIN_A found @ 402000 (1527552 bytes)
+[INFO ]  CBFS: Found 'panel-IVO_T109NW41' @0x66340 size 0x1e5 in mcache @0xfffdd4c4
+[INFO ]  VB2:vb2_digest_init() 485 bytes, hash algo 2, HW acceleration enabled
+[INFO ]  DSI data_rate: 998400000 bps
+[INFO ]  mtk_display_init: 'IVO T109NW41' 1200x1920@60Hz
+[DEBUG]  mtk_ddp_mode_set: display resolution: 1200x1920@60 bpp 4
+[INFO ]  framebuffer_info: bytes_per_line: 4800, bits_per_pixel: 32
+[INFO ]                     x_res x y_res: 1200 x 1920, size: 9216000 at 0x0
+[DEBUG]  init hardware done!
+[DEBUG]  0x00000018: ctrlr->caps
+[DEBUG]  52.000 MHz: ctrlr->f_max
+[DEBUG]  0.400 MHz: ctrlr->f_min
+[DEBUG]  0x40ff8080: ctrlr->voltages
+[DEBUG]  sclk: 390625
+[DEBUG]  Bus Width = 1
+[DEBUG]  sclk: 390625
+[DEBUG]  Bus Width = 1
+[DEBUG]  out: cmd=0x11f: 03 cf 1f 01 00 00 08 00 06 00 00 00 00 00 00 00 
+[DEBUG]  in-header: 03 e9 00 00 04 00 00 00 
+[DEBUG]  in-data: 00 00 00 10 
+[INFO ]  FW_CONFIG value from CBI is 0x10000000
+[INFO ]  fw_config match found: AUDIO_AMP=AMP_TAS2563
+[DEBUG]  Configure TAS2563 audio
+[INFO ]  [SSUSB] Setting up USB HOST controller...
+[INFO ]  [SSUSB] u3phy_ports_enable u2p:1, u3p:1
+[INFO ]  [SSUSB] phy power-on done.
+[DEBUG]  Root Device init finished in 369 msecs
+[DEBUG]  CPU_CLUSTER: 0 init
+[INFO ]  Mapping address range [0x00200000:0x00300000) as     cacheable | read-write |     secure | device
+[INFO ]  CBFS: Found 'mcupm.bin' @0x25fc0 size 0xf192 in mcache @0xfffdd2b4
+[DEBUG]  read SPI 0x428020 0xf192: 5693 us, 10862 KB/s, 86.896 Mbps
+[INFO ]  VB2:vb2_digest_init() 61842 bytes, hash algo 2, HW acceleration enabled
+[DEBUG]  mtk_init_mcu: Loaded (and reset) mcupm.bin in 35 msecs (122184 bytes)
+[INFO ]  CBFS: Found 'sspm.bin' @0x37280 size 0xae90 in mcache @0xfffdd37c
+[DEBUG]  read SPI 0x4392e0 0xae90: 4136 us, 10804 KB/s, 86.432 Mbps
+[INFO ]  VB2:vb2_digest_init() 44688 bytes, hash algo 2, HW acceleration enabled
+[DEBUG]  mtk_init_mcu: Loaded (and reset) sspm.bin in 29 msecs (137348 bytes)
+[INFO ]  CBFS: Found 'dpm.dm' @0x22140 size 0xfc in mcache @0xfffdd1fc
+[INFO ]  VB2:vb2_digest_init() 252 bytes, hash algo 2, HW acceleration enabled
+[DEBUG]  mtk_init_mcu: Loaded (and reset) dpm.dm in 14 msecs (422 bytes)
+[INFO ]  CBFS: Found 'dpm.pm' @0x222c0 size 0x3c69 in mcache @0xfffdd258
+[DEBUG]  read SPI 0x42431c 0x3c69: 1439 us, 10747 KB/s, 85.976 Mbps
+[INFO ]  VB2:vb2_digest_init() 15465 bytes, hash algo 2, HW acceleration enabled
+[DEBUG]  mtk_init_mcu: Loaded (and reset) dpm.pm in 24 msecs (18938 bytes)
+[INFO ]  CBFS: Found 'dpm.dm' @0x22140 size 0xfc in mcache @0xfffdd1fc
+[INFO ]  VB2:vb2_digest_init() 252 bytes, hash algo 2, HW acceleration enabled
+[DEBUG]  mtk_init_mcu: Loaded (and reset) dpm.dm in 14 msecs (422 bytes)
+[INFO ]  CBFS: Found 'dpm.pm' @0x222c0 size 0x3c69 in mcache @0xfffdd258
+[DEBUG]  read SPI 0x42431c 0x3c69: 1438 us, 10754 KB/s, 86.032 Mbps
+[INFO ]  VB2:vb2_digest_init() 15465 bytes, hash algo 2, HW acceleration enabled
+[DEBUG]  mtk_init_mcu: Loaded (and reset) dpm.pm in 24 msecs (18938 bytes)
+[INFO ]  CBFS: Found 'spm_firmware.bin' @0x351c0 size 0x2021 in mcache @0xfffdd314
+[DEBUG]  read SPI 0x437228 0x2021: 793 us, 10372 KB/s, 82.976 Mbps
+[INFO ]  VB2:vb2_digest_init() 8225 bytes, hash algo 2, HW acceleration enabled
+[DEBUG]  SPM: binary array size = 0xa15
+[INFO ]  SPM: spmfw (version pcm_suspend_20220705_v2_MP  )
+[DEBUG]  spm_kick_im_to_fetch: ptr = 0x80000010, pmem/dmem words = 0xa00/0x15
+[DEBUG]  mtk_init_mcu: Loaded (and reset) spm_firmware.bin in 40 msecs (10384 bytes)
+[INFO ]  SPM: spm_init done in 48 msecs, spm pc = 0x400
+[DEBUG]  CPU_CLUSTER: 0 init finished in 255 msecs
+[INFO ]  Devices initialized
+[SPEW ]  Show all devs... After init.
+[SPEW ]  Root Device: enabled 1
+[SPEW ]  CPU_CLUSTER: 0: enabled 1
+[DEBUG]  BS: BS_DEV_INIT run times (exec / console): 260 / 399 ms
+[DEBUG]  FMAP: area RW_ELOG found @ 57f000 (4096 bytes)
+[INFO ]  ELOG: NV offset 0x57f000 size 0x1000
+[DEBUG]  read SPI 0x57f000 0x1000: 412 us, 9941 KB/s, 79.528 Mbps
+[INFO ]  ELOG: area is 4096 bytes, full threshold 3842, shrink size 1024
+[INFO ]  ELOG: Event(17) added with size 13 at 2024-07-01 09:21:31 UTC
+[DEBUG]  out: cmd=0x121: 03 db 21 01 00 00 00 00 
+[DEBUG]  in-header: 03 c3 00 00 2c 00 00 00 
+[DEBUG]  in-data: 54 98 93 00 08 00 00 00 20 04 10 00 08 00 00 00 5a f7 5f 00 08 00 00 00 fd e1 77 00 08 00 00 00 c2 5f 7b 00 08 00 00 00 73 8c 93 00 
+[INFO ]  VB2:vb2api_get_fw_boot_info() boot_mode=`Developer`
+[INFO ]  VB2:vb2api_get_fw_boot_info() fw_tried=`A` fw_try_count=0 fw_prev_tried=`A` fw_prev_result=`Success`.
+[INFO ]  ELOG: Event(B7) added with size 11 at 2024-07-01 09:21:31 UTC
+[DEBUG]  BS: BS_POST_DEVICE entry times (exec / console): 2 / 77 ms
+[INFO ]  Finalize devices...
+[INFO ]  Devices finalized
+[DEBUG]  BS: BS_POST_DEVICE run times (exec / console): 0 / 6 ms
+[DEBUG]  Writing coreboot table at 0xffec3000
+[DEBUG]   0. 0000000000100000-0000000000106fff: RAMSTAGE
+[DEBUG]   1. 0000000000108000-000000000010bfff: RAMSTAGE
+[DEBUG]   2. 0000000040000000-00000000400fffff: RAM
+[DEBUG]   3. 0000000040100000-0000000040431fff: RAMSTAGE
+[DEBUG]   4. 0000000040432000-0000000042ffffff: RAM
+[DEBUG]   5. 0000000043000000-00000000475fffff: RESERVED
+[DEBUG]   6. 0000000047600000-00000000545fffff: RAM
+[DEBUG]   7. 0000000054600000-000000005465ffff: BL31
+[DEBUG]   8. 0000000054660000-00000000ffec2fff: RAM
+[DEBUG]   9. 00000000ffec3000-00000000ffffffff: CONFIGURATION TABLES
+[DEBUG]  10. 0000000100000000-000000023fffffff: RAM
+[INFO ]  fw_config match found: AUDIO_AMP=AMP_TAS2563
+[INFO ]  Passing 6 GPIOs to payload:
+[INFO ]              NAME |       PORT | POLARITY |     VALUE
+[INFO ]      EC interrupt | 0x00000095 |      low | undefined
+[INFO ]     TPM interrupt | 0x00000000 |     high | undefined
+[INFO ]    XHCI init done | 0x00000096 |     high | undefined
+[INFO ]       PWM control | 0x0000001d |     high | undefined
+[INFO ]  backlight enable | 0x00000001 |     high | undefined
+[INFO ]    tas2563 enable | 0x00000076 |      low | undefined
+[DEBUG]  out: cmd=0x6: 03 f7 06 00 00 00 00 00 
+[DEBUG]  in-header: 03 f8 00 00 02 00 00 00 
+[DEBUG]  in-data: 03 00 
+[DEBUG]  ADC[3]: Raw value=72509 ID=0
+[DEBUG]  ADC[2]: Raw value=208374 ID=1
+[DEBUG]  RAM Code: 0x1
+[DEBUG]  out: cmd=0x11f: 03 d3 1f 01 00 00 08 00 02 00 00 00 00 00 00 00 
+[DEBUG]  in-header: 03 f4 00 00 04 00 00 00 
+[DEBUG]  in-data: 05 00 00 00 
+[DEBUG]  SKU Code: 0x5
+[INFO ]  Board ID: 3
+[INFO ]  RAM code: 1
+[INFO ]  SKU ID: 5
+[INFO ]  FW config: 0x10000000
+[DEBUG]  Wrote coreboot table at: 0xffec3000, 0x400 bytes, checksum ab83
+[DEBUG]  coreboot table: 1048 bytes.
+[DEBUG]  IMD ROOT    0. 0xfffff000 0x00001000
+[DEBUG]  IMD SMALL   1. 0xffffe000 0x00001000
+[DEBUG]  CONSOLE     2. 0xfffde000 0x00020000
+[DEBUG]  RW MCACHE   3. 0xfffdd000 0x0000073c
+[DEBUG]  RO MCACHE   4. 0xfffdb000 0x000019e8
+[DEBUG]  FMAP        5. 0xfffda000 0x0000047c
+[DEBUG]  TIME STAMP  6. 0xfffd9000 0x00000910
+[DEBUG]  VBOOT WORK  7. 0xfffc5000 0x00014000
+[DEBUG]  RAMOOPS     8. 0xffec5000 0x00100000
+[DEBUG]  COREBOOT    9. 0xffec3000 0x00002000
+[DEBUG]  IMD small region:
+[DEBUG]    IMD ROOT    0. 0xffffec00 0x00000400
+[DEBUG]    VPD         1. 0xffffeba0 0x0000004a
+[DEBUG]    MEM CHIP INFO 2. 0xffffeae0 0x000000a4
+[DEBUG]    MMC STATUS  3. 0xffffeac0 0x00000004
+[DEBUG]  BS: BS_WRITE_TABLES run times (exec / console): 2 / 251 ms
+[INFO ]  Probing TPM I2C: done! DID_VID 0x504a6666
+[INFO ]  Locality already claimed
+[DEBUG]  GSC TPM 2.0 (i2c 1:0x50 id 0x504a)
+[INFO ]  Checking GSC for pending updates
+[INFO ]  Reading GSC TPM mode
+[DEBUG]  BS: BS_PAYLOAD_LOAD entry times (exec / console): 15 / 21 ms
+[INFO ]  CBFS: Found 'fallback/payload' @0x70280 size 0x25639 in mcache @0xfffdd580
+[DEBUG]  read SPI 0x4722d8 0x25639: 14080 us, 10876 KB/s, 87.008 Mbps
+[INFO ]  VB2:vb2_digest_init() 153145 bytes, hash algo 2, HW acceleration enabled
+[DEBUG]  Checking segment from ROM address 0x40100000
+[DEBUG]  Checking segment from ROM address 0x4010001c
+[DEBUG]  Loading segment from ROM address 0x40100000
+[DEBUG]    code (compression=1)
+[DEBUG]    New segment dstaddr 0xf1000000 memsize 0x21b19d0 srcaddr 0x40100038 filesize 0x25601
+[DEBUG]  Loading Segment: addr: 0xf1000000 memsz: 0x00000000021b19d0 filesz: 0x0000000000025601
+[DEBUG]  using LZMA
+[SPEW ]  [ 0xf1000000, f1058658, 0xf31b19d0) <- 40100038
+[DEBUG]  Clearing Segment: addr: 0x00000000f1058658 memsz: 0x0000000002159378
+[DEBUG]  Loading segment from ROM address 0x4010001c
+[DEBUG]    Entry Point 0xf1000000
+[SPEW ]  Loaded segments
+[DEBUG]  BS: BS_PAYLOAD_LOAD run times (exec / console): 36 / 87 ms
+[DEBUG]  Jumping to boot code at 0xf1000000(0xffec3000)
+[SPEW ]  CPU0: stack: 0x00108000 - 0x0010bc00, lowest used address 0x0010b1a0, stack used: 2656 bytes
+[INFO ]  CBFS: Found 'fallback/bl31' @0x665c0 size 0x9c2d in mcache @0xfffdd52c
+[DEBUG]  read SPI 0x468614 0x9c2d: 3716 us, 10759 KB/s, 86.072 Mbps
+[INFO ]  VB2:vb2_digest_init() 39981 bytes, hash algo 2, HW acceleration enabled
+[DEBUG]  Checking segment from ROM address 0x40100000
+[DEBUG]  Checking segment from ROM address 0x4010001c
+[DEBUG]  Checking segment from ROM address 0x40100038
+[DEBUG]  Loading segment from ROM address 0x40100000
+[DEBUG]    code (compression=1)
+[DEBUG]    New segment dstaddr 0x54601000 memsize 0x13000 srcaddr 0x40100054 filesize 0x8549
+[DEBUG]  Loading Segment: addr: 0x54601000 memsz: 0x0000000000013000 filesz: 0x0000000000008549
+[DEBUG]  using LZMA
+[SPEW ]  [ 0x54601000, 54614000, 0x54614000) <- 40100054
+[DEBUG]  Loading segment from ROM address 0x4010001c
+[DEBUG]    data (compression=1)
+[DEBUG]    New segment dstaddr 0x54614000 memsize 0x21000 srcaddr 0x4010859d filesize 0x1690
+[DEBUG]  Loading Segment: addr: 0x54614000 memsz: 0x0000000000021000 filesz: 0x0000000000001690
+[DEBUG]  using LZMA
+[SPEW ]  [ 0x54614000, 54619ad4, 0x54635000) <- 4010859d
+[DEBUG]  Clearing Segment: addr: 0x0000000054619ad4 memsz: 0x000000000001b52c
+[DEBUG]  Loading segment from ROM address 0x40100038
+[DEBUG]    Entry Point 0x54601000
+[SPEW ]  Loaded segments
+INFO:    MTK BL31 start
+INFO:    init calling level:0
+INFO:    calling mtk_smc_handler_init
+INFO:    print smc descriptor pool
+INFO:    descriptor name:MTK_SIP_APUSYS_CONTROL
+INFO:    descriptor index:0
+INFO:    smc id 32:0x8200051e, smc id 64:0xc200051e
+INFO:    descriptor name:MTK_SIP_AUDIO_CONTROL
+INFO:    descriptor index:1
+INFO:    smc id 32:0x82000517, smc id 64:0xc2000517
+INFO:    descriptor name:MTK_SIP_KERNEL_DFD
+INFO:    descriptor index:2
+INFO:    smc id 32:0x82000205, smc id 64:0xc2000205
+INFO:    descriptor name:MTK_SIP_DP_CONTROL
+INFO:    descriptor index:3
+INFO:    smc id 32:0x82000523, smc id 64:0xc2000523
+INFO:    descriptor name:MTK_SIP_TEE_MPU_PERM_SET
+INFO:    descriptor index:4
+INFO:    smc id 32:0x82000031, smc id 64:0xc2000031
+INFO:    descriptor name:MTK_SIP_IOMMU_CONTROL
+INFO:    descriptor index:5
+INFO:    smc id 32:0x82000514, smc id 64:0xc2000514
+INFO:    mmap_name: plat_mmap
+INFO:    mmap_size: 0x4
+INFO:    mmap_name: cpu_pm_mmap
+INFO:    mmap_size: 0x2
+INFO:    mmap_name: mcusys_mmap
+INFO:    mmap_size: 0x2
+INFO:    init calling level:1
+INFO:    calling lib_reset_ctrl_init
+INFO:    Reset init
+INFO:    calling mt_plat_cpu_pm_init
+INFO:    [register_cpu_pm_ops:500] CPU pwr ops register success, support:0x724
+INFO:    [register_cpu_smp_ops:536] CPU smp ops register success, support:0x3808
+INFO:    [mt_plat_cpu_pm_init:453] - CPU PM INIT finished
+INFO:    calling spm_boot_init
+INFO:    mt_lp_resource_user_register register by SPM, uid = 0
+NOTICE:  BL31: v2.10.0(debug):
+NOTICE:  BL31: Built : Fri Jun 28 10:46:21 UTC 2024
+INFO:    init calling level:2
+INFO:    calling dcm_set_init
+INFO:    dcm_set_init, dcm pass
+INFO:    calling emi_mpu_init
+INFO:    [emi_mpu_init] emi mpu initialization
+INFO:    region 0:
+INFO:    	sa: 0x0, ea: 0x0
+INFO:    	apc0: 0x0
+INFO:    	apc1: 0x0
+INFO:    region 1:
+INFO:    	sa: 0x0, ea: 0x0
+INFO:    	apc0: 0x0
+INFO:    	apc1: 0x0
+INFO:    region 2:
+INFO:    	sa: 0x1000, ea: 0x128f
+INFO:    	apc0: 0xb6db68
+INFO:    	apc1: 0xb6db68
+INFO:    region 3:
+INFO:    	sa: 0x3000, ea: 0x329f
+INFO:    	apc0: 0xb6db68
+INFO:    	apc1: 0xb6db68
+INFO:    region 4:
+INFO:    	sa: 0x2000, ea: 0x210f
+INFO:    	apc0: 0xb68b68
+INFO:    	apc1: 0xb6db6d
+INFO:    region 5:
+INFO:    	sa: 0x0, ea: 0x0
+INFO:    	apc0: 0x0
+INFO:    	apc1: 0x0
+INFO:    region 6:
+INFO:    	sa: 0x0, ea: 0x0
+INFO:    	apc0: 0x0
+INFO:    	apc1: 0x0
+INFO:    region 7:
+INFO:    	sa: 0x0, ea: 0x0
+INFO:    	apc0: 0x0
+INFO:    	apc1: 0x0
+INFO:    calling mt_gic_one_init
+INFO:    [mt_gic_one_init] GIC initialization
+INFO:    GICv3 without legacy support detected.
+INFO:    ARM GICv3 driver initialized in EL3
+INFO:    Maximum SPI INTID supported: 895
+INFO:    calling mt_gpio_init
+INFO:    calling mt_systimer_init
+INFO:    [mt_systimer_init] systimer initialization
+INFO:    calling mt_usb_init
+INFO:    [mt_usb_init] mt_usb initialization
+INFO:    [spm_update_rc_dram:201] - Do nothing for type: 9
+INFO:    init calling level:3
+INFO:    calling apusys_init
+INFO:    [APUSYS]apusys_power_init initial done
+INFO:    BL31: Initializing runtime services
+INFO:    Delaying OP-TEE setup until we receive an SMC call to load it
+INFO:    BL31: cortex_a55: CPU workaround for erratum 1530923 was applied
+INFO:    [mt_smp_power_core_on:75] - core_0 haven been power on
+INFO:    [armv8_2_pm_smp_init:428] - Initialize finished
+INFO:    plat_setup_psci_ops, smp:(1), pwr_ctrl:(1), system_reset:(1)
+INFO:    BL31: Preparing for EL3 exit to normal world
+INFO:    Entry point address = 0xf1000000
+INFO:    SPSR = 0x8
+INFO:    init calling level:4
+
+
+Starting depthcharge on Ciri...
+board_setup: SD card detect GPIO not found
+sound_set_ops: sound_set_ops.
+Wipe memory regions:
+	[0x00000040000000, 0x00000043000000)
+	[0x00000047600000, 0x00000054600000)
+	[0x00000054660000, 0x000000f1000000)
+	[0x000000f31b19d0, 0x000000ffec3000)
+	[0x00000100000000, 0x00000240000000)
+Initializing XHCI USB controller at 0x11200000.
+Added USB disk 4.
+Adding net device
+ec_init: CrosEC protocol v3 supported (256, 248)
+ti50 TPM 2.0 (i2c 0x50 id 0x504a6666)
+tpm_get_response: command 0x14e, return code 0x0
+vb2api_kernel_phase1: This is developer-signed firmware.
+vb2api_kernel_phase2: GBB flags are 0x39
+Trying to locate 'ecrw.hash' in CBFS
+CBFS: Found 'ecrw.hash' @0xbce80 size 0x20 in mcache @0xfffdd634
+vb2_digest_init: 32 bytes, hash algo 2, HW acceleration enabled
+check_ec_hash: Hexp RW(active): 65f21696d698f528de4a2822c0e464e8e71d5ada3beb599db406d750efbdf719
+check_ec_hash:            Hmir: 65f21696d698f528de4a2822c0e464e8e71d5ada3beb599db406d750efbdf719
+check_ec_hash: Heff RW(active): 65f21696d698f528de4a2822c0e464e8e71d5ada3beb599db406d750efbdf719
+sync_ec: select_rw=RW(active)
+CBFS: Found 'locales' @0x35a540 size 0x92 in mcache @0xfffdc894
+vb2_digest_init: 146 bytes, hash algo 2, HW acceleration enabled
+get_locale_data: Supported locales: en bn ca da et es-419 fil hr id it lv lt hu ms nl nb pl pt-PT pt-BR ro sk sl fi sv vi tr cs el bg ru sr uk he(rtl) ar(rtl) fa(rtl) mr hi gu ta te kn ml th zh-TW ja ko (46 locales)
+ui_loop_impl: <Developer mode> menu item <Boot from internal disk>
+ui_display: screen=0x300, locale=0, focused_item=2, disabled_item_mask=0x0, hidden_item_mask=0x10, timer_disabled=0, current_page=0, error=0x0
+CBGFX: cbgfx initialized: screen:width=1920, height=1200, offset=0 canvas:width=1200, height=1200, offset=360
+load_archive: Loading vbgfx.bin
+CBFS: Found 'vbgfx.bin' @0x35a640 size 0x61d0 in mcache @0xfffdc8f0
+vb2_digest_init: 25040 bytes, hash algo 2, HW acceleration enabled
+load_archive: Loaded vbgfx.bin from RO
+load_archive: Loading locale_en.bin
+CBFS: Found 'locale_en.bin' @0xeeb00 size 0xcd6a in mcache @0xfffdb948
+vb2_digest_init: 52586 bytes, hash algo 2, HW acceleration enabled
+load_archive: Loaded locale_en.bin from RO
+load_archive: Loading rw_locale_en.bin
+CBFS: 'rw_locale_en.bin' not found.
+load_archive: Failed to load rw_locale_en.bin (dir: 0x0, size: 0)
+load_archive: Loading font.bin
+CBFS: Found 'font.bin' @0x7bc80 size 0x13d1 in mcache @0xfffdb62c
+vb2_digest_init: 5073 bytes, hash algo 2, HW acceleration enabled
+load_archive: Loaded font.bin from RO
+developer_mode_action: Booting default target after 2s
+phase: [map:ffffffc3] [maxlen:26] [final:19]
+Final pad delay: 13
+Switched to HS200
+Man 0000d6 Snr 3537581520 Product A3A562 Revision 1.5
+Trying disk: mtk_mmc
+GptNextKernelEntry: GptNextKernelEntry looking at new prio partition 2
+GptNextKernelEntry: GptNextKernelEntry s1 t0 p1
+GptNextKernelEntry: GptNextKernelEntry looking at new prio partition 4
+GptNextKernelEntry: GptNextKernelEntry s0 t15 p0
+GptNextKernelEntry: GptNextKernelEntry looking at new prio partition 6
+GptNextKernelEntry: GptNextKernelEntry s0 t15 p0
+GptNextKernelEntry: GptNextKernelEntry likes partition 2
+vb2api_load_kernel: Found kernel entry at 405504 size 65536
+vb2_verify_keyblock: Checking keyblock signature...
+vb2_digest_init: 632 bytes, hash algo 2, HW acceleration enabled
+vb2_verify_digest: HW RSA for sig_alg 4 not supported, using SW
+vb2_rsa_verify_digest: Using HW modexp engine for sig_alg 4
+vb2_verify_kernel_preamble: Verifying kernel preamble.
+vb2_digest_init: 372 bytes, hash algo 2, HW acceleration enabled
+vb2_verify_digest: HW RSA for sig_alg 3 not supported, using SW
+vb2_rsa_verify_digest: Using HW modexp engine for sig_alg 3
+vb2_verify_kernel_vblock: Kernel preamble is good.
+vb2_load_partition: read 12968 KB in 79 ms at 164151 KB/s.
+vb2_digest_init: 13213696 bytes, hash algo 2, HW acceleration enabled
+vb2_verify_digest: HW RSA for sig_alg 3 not supported, using SW
+vb2_rsa_verify_digest: Using HW modexp engine for sig_alg 3
+vb2_load_partition: Partition is good.
+vb2api_load_kernel: Keyblock valid: 4
+vb2api_load_kernel: Combined version: 65537
+GptNextKernelEntry: GptNextKernelEntry looking at same prio partition 4
+GptNextKernelEntry: GptNextKernelEntry s0 t15 p0
+GptNextKernelEntry: GptNextKernelEntry looking at same prio partition 6
+GptNextKernelEntry: GptNextKernelEntry s0 t15 p0
+GptNextKernelEntry: GptNextKernelEntry looking at new prio partition 2
+GptNextKernelEntry: GptNextKernelEntry s1 t0 p1
+GptNextKernelEntry: GptNextKernelEntry looking at new prio partition 4
+GptNextKernelEntry: GptNextKernelEntry s0 t15 p0
+GptNextKernelEntry: GptNextKernelEntry looking at new prio partition 6
+GptNextKernelEntry: GptNextKernelEntry s0 t15 p0
+GptNextKernelEntry: GptNextKernelEntry no more kernels
+vb2api_load_kernel: Good partition 2
+vb2api_load_kernel() = 0x0
+tpm_get_response: command 0x182, return code 0x0
+tpm_get_response: command 0x14e, return code 0x0
+vb2_digest_init: 0 bytes, hash algo 2, HW acceleration enabled
+vb2_digest_init: 0 bytes, hash algo 2, HW acceleration enabled
+vb2_digest_init: 0 bytes, hash algo 2, HW acceleration enabled
+vb2_digest_init: 0 bytes, hash algo 2, HW acceleration enabled
+tpm_get_response: command 0x173, return code 0x0
+Boot policy: Match for type 0 with cmdline 1
+Modified kernel command line: cros_secure earlycon console=tty1 console=ttyS0,115200n8 loglevel=7 init=/sbin/init cros_secure drm.trace=0x106 root=PARTUUID=79ffa525-9e81-5742-be2d-bb21b6955add/PARTNROFF=1 rootwait rw dm_verity.error_behavior=3 dm_verity.max_bios=-1 dm_verity.dev_wait=0 dm="1 vroot none ro 1,0 5324800 verity payload=ROOT_DEV hashtree=HASH_DEV hashstart=5324800 alg=sha256 root_hexdigest=fc2364ead3783d6486293bd920d91359a8ebbca1455378abd818fd08fbfefade salt=af011a79449e66a48ac648303d8e499a4d13093ecf8d436d11000f98b161fba7" noinitrd cros_debug vt.global_cursor_default=0 kern_guid=79ffa525-9e81-5742-be2d-bb21b6955add cros_lsb_release_hash=u/BakWaylk50UQ1ETdKMGlfU6DFab5KmihG9eVmSB0U= cpuidle.governor=teo chromiumos.allow_overlayfs
+Loading FIT.
+Image fdt-10 has 27417 bytes.
+Image fdt-9 has 27190 bytes.
+Image fdt-8 has 27218 bytes.
+Image fdt-7 has 27245 bytes.
+Image fdt-6 has 27225 bytes.
+Image fdt-5 has 27069 bytes.
+Image fdt-4 has 27097 bytes.
+Image fdt-3 has 27093 bytes.
+Image fdt-2 has 27073 bytes.
+Image fdt-1 has 21470 bytes.
+Image kernel-1 has 12934646 bytes.
+Compat preference: google,ciri-rev3-sku5 google,ciri-rev3 google,ciri-sku5 google,ciri
+Config conf-10, kernel kernel-1, fdt fdt-10, compat google,geralt mediatek,mt8188
+Config conf-9, kernel kernel-1, fdt fdt-9, compat google,ciri-sku3 google,ciri (match) mediatek,mt8188
+Config conf-8, kernel kernel-1, fdt fdt-8, compat google,ciri-sku2 google,ciri (match) mediatek,mt8188
+Config conf-7, kernel kernel-1, fdt fdt-7, compat google,ciri-sku1 google,ciri-sku2147483426 google,ciri (match) mediatek,mt8188
+Config conf-6, kernel kernel-1, fdt fdt-6, compat google,ciri-sku0 google,ciri-sku2147483409 google,ciri (match) mediatek,mt8188
+Config conf-5, kernel kernel-1, fdt fdt-5, compat google,ciri-sku7 google,ciri (match) mediatek,mt8188
+Config conf-4, kernel kernel-1, fdt fdt-4, compat google,ciri-sku6 google,ciri (match) mediatek,mt8188
+Config conf-3, kernel kernel-1, fdt fdt-3, compat google,ciri-sku5 (match) google,ciri mediatek,mt8188
+Config conf-2, kernel kernel-1, fdt fdt-2, compat google,ciri-sku4 google,ciri (match) mediatek,mt8188
+Config conf-1, kernel kernel-1, fdt fdt-1, compat mediatek,mt8188-evb mediatek,mt8188
+Choosing best match conf-3 for compat google,ciri-sku5.
+LZ4 decompressing fdt-3 to 0x54660000
+tpm_get_response: command 0x17b, return code 0x0
+LPDDR4 chan0(x16) rank0: density 8192mbits x16, MF ff rev 0700
+LPDDR4 chan0(x16) rank1: density 8192mbits x16, MF ff rev 0700
+LPDDR4 chan1(x16) rank0: density 8192mbits x16, MF ff rev 0700
+LPDDR4 chan1(x16) rank1: density 8192mbits x16, MF ff rev 0700
+LPDDR4 chan2(x16) rank0: density 8192mbits x16, MF ff rev 0700
+LPDDR4 chan2(x16) rank1: density 8192mbits x16, MF ff rev 0700
+LPDDR4 chan3(x16) rank0: density 8192mbits x16, MF ff rev 0700
+LPDDR4 chan3(x16) rank1: density 8192mbits x16, MF ff rev 0700
+TPM: secdata_kernel unchanged
+TPM: secdata_firmware unchanged
+nvdata unchanged
+tpm_get_response: command 0x121, return code 0x0
+TPM: secdata_kernel locked
+Shutting down all USB controllers.
+Removed USB disk 4.
+Exiting depthcharge with code 4 at timestamp: 11552167
+LZ4 decompressing kernel-1 to 0xf31b1758
+LZ4 decompressing kernel-1 to 0x40000000
+jumping to kernel
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    0.000000] Linux version 6.1.92-14392-gc3766de11d91-dirty (cros-kernel@chromium.org) (Chromium OS 18.0_pre516547 clang version 18.0.0 (/mnt/host/source/src/third_party/llvm-project 28a8f1b901389c1e478407440f7ccf2d41c71b64), LLD 18.0.0) #1 SMP PREEMPT Sat, 29 Jun 2024 17:21:03 +0800
+[    0.000000] random: crng init done
+[    0.000000] Machine model: Google Ciri sku5(rev4) board
+[    0.000000] earlycon: mtk8250 at MMIO32 0x0000000011001100 (options '115200n8')
+[    0.000000] printk: bootconsole [mtk8250] enabled
+[    0.000000] Reserved memory: created DMA memory pool at 0x0000000050000000, size 8 MiB
+[    0.000000] OF: reserved mem: initialized node scp_mem_region, compatible id shared-dma-pool
+[    0.000000] Reserved memory: created DMA memory pool at 0x0000000055000000, size 20 MiB
+[    0.000000] OF: reserved mem: initialized node apu-reserve-memory, compatible id shared-dma-pool
+[    0.000000] Reserved memory: created DMA memory pool at 0x0000000060f00000, size 1 MiB
+[    0.000000] OF: reserved mem: initialized node snd_dma_mem_region, compatible id shared-dma-pool
+[    0.000000] Reserved memory: created DMA memory pool at 0x0000000061000000, size 1 MiB
+[    0.000000] OF: reserved mem: initialized node adsp_dma_mem_region, compatible id shared-dma-pool
+[    0.000000] Reserved memory: created DMA memory pool at 0x0000000070000000, size 160 MiB
+[    0.000000] OF: reserved mem: initialized node scp-dual-mem-region, compatible id shared-dma-pool
+[    0.000000] Reserved memory: created CMA memory pool at 0x000000007a000000, size 80 MiB
+[    0.000000] OF: reserved mem: initialized node scp-isp-cma-region, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: initialized node secure_cma_region, compatible id mediatek,dynamic-restricted-region
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x000000023fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x0000000042ffffff]
+[    0.000000]   node   0: [mem 0x0000000047600000-0x000000004fffffff]
+[    0.000000]   node   0: [mem 0x0000000050000000-0x00000000507fffff]
+[    0.000000]   node   0: [mem 0x0000000050800000-0x00000000545fffff]
+[    0.000000]   node   0: [mem 0x0000000054700000-0x000000005fffffff]
+[    0.000000]   node   0: [mem 0x0000000060000000-0x00000000610fffff]
+[    0.000000]   node   0: [mem 0x0000000061100000-0x000000006fffffff]
+[    0.000000]   node   0: [mem 0x0000000070000000-0x0000000079ffffff]
+[    0.000000]   node   0: [mem 0x000000007a000000-0x00000000ffdfffff]
+[    0.000000]   node   0: [mem 0x0000000100000000-0x000000023fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000023fffffff]
+[    0.000000] On node 0, zone DMA: 17920 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA: 256 pages in unavailable ranges
+[    0.000000] On node 0, zone Normal: 512 pages in unavailable ranges
+[    0.000000] cma: Reserved 16 MiB at 0x00000000fec00000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.1 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.4
+[    0.000000] percpu: Embedded 30 pages/cpu s83880 r8192 d30808 u122880
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GIC system register CPU interface
+[    0.000000] CPU features: detected: Virtualization Host Extensions
+[    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[    0.000000] CPU features: detected: Qualcomm erratum 1009, or ARM erratum 1286807, 2441009
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 2045696
+[    0.000000] Kernel command line: cros_secure earlycon console=tty1 console=ttyS0,115200n8 loglevel=7 init=/sbin/init cros_secure drm.trace=0x106 root=PARTUUID=79ffa525-9e81-5742-be2d-bb21b6955add/PARTNROFF=1 rootwait rw dm_verity.error_behavior=3 dm_verity.max_bios=-1 dm_verity.dev_wait=0 dm="1 vroot none ro 1,0 5324800 verity payload=ROOT_DEV hashtree=HASH_DEV hashstart=5324800 alg=sha256 root_hexdigest=fc2364ead3783d6486293bd920d91359a8ebbca1455378abd818fd08fbfefade salt=af011a79449e66a48ac648303d8e499a4d13093ecf8d436d11000f98b161fba7" noinitrd cros_debug vt.global_cursor_default=0 kern_guid=79ffa525-9e81-5742-be2d-bb21b6955add cros_lsb_release_hash=u/BakWaylk50UQ1ETdKMGlfU6DFab5KmihG9eVmSB0U= cpuidle.governor=teo chromiumos.allow_overlayfs
+[    0.000000] Unknown kernel command line parameters "cros_secure cros_debug dm=1 vroot none ro 1,0 5324800 verity payload=ROOT_DEV hashtree=HASH_DEV hashstart=5324800 alg=sha256 root_hexdigest=fc2364ead3783d6486293bd920d91359a8ebbca1455378abd818fd08fbfefade salt=af011a79449e66a48ac648303d8e499a4d13093ecf8d436d11000f98b161fba7 cros_lsb_release_hash=u/BakWaylk50UQ1ETdKMGlfU6DFab5KmihG9eVmSB0U=", will be passed to user space.
+[    0.000000] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x00000000fac00000-0x00000000fec00000] (64MB)
+[    0.000000] Memory: 7292388K/8313856K available (13312K kernel code, 2718K rwdata, 10808K rodata, 1600K init, 898K bss, 468508K reserved, 552960K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] ftrace: allocating 48480 entries in 190 pages
+[    0.000000] ftrace: allocated 190 pages with 6 groups
+[    0.000000] trace event string verifier disabled
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 864 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x000000000c040000
+[    0.000000] GICv3: GIC: PPI partition interrupt-partition-0[0] { /cpus/cpu@0[0] /cpus/cpu@100[1] /cpus/cpu@200[2] /cpus/cpu@300[3] /cpus/cpu@400[4] /cpus/cpu@500[5] }
+[    0.000000] GICv3: GIC: PPI partition interrupt-partition-1[1] { /cpus/cpu@600[6] /cpus/cpu@700[7] }
+[    0.000000] rcu: 	Offload RCU callbacks from CPUs: 0-7.
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer(s) running at 13.00MHz (phys).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x2ff89eacb, max_idle_ns: 440795202429 ns
+[    0.000000] sched_clock: 56 bits at 13MHz, resolution 76ns, wraps every 4398046511101ns
+[    0.008503] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.018561] Calibrating delay loop (skipped), value calculated using timer frequency.. 26.00 BogoMIPS (lpj=13000)
+[    0.028772] pid_max: default: 32768 minimum: 301
+[    0.033421] LSM: Security Framework initializing
+[    0.038037] landlock: Up and running.
+[    0.041676] Yama: becoming mindful.
+[    0.045155] LoadPin: ready to pin (currently enforcing)
+[    0.050360] Chromium OS LSM: enabled
+[    0.050362] SELinux:  Initializing.
+[    0.057426] LSM support for eBPF active
+[    0.061306] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.068865] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.077963] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.085157] cblist_init_generic: Setting shift to 3 and lim to 1.
+[    0.091262] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.098457] cblist_init_generic: Setting shift to 3 and lim to 1.
+[    0.104562] cblist_init_generic: Setting adjustable number of callback queues.
+[    0.111755] cblist_init_generic: Setting shift to 3 and lim to 1.
+[    0.117925] rcu: Hierarchical SRCU implementation.
+[    0.122696] rcu: 	Max phase no-delay instances is 400.
+[    0.128447] smp: Bringing up secondary CPUs ...
+[    0.133371] Detected VIPT I-cache on CPU1
+[    0.133431] GICv3: CPU1: found redistributor 100 region 0:0x000000000c060000
+[    0.133456] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[    0.134151] Detected VIPT I-cache on CPU2
+[    0.134204] GICv3: CPU2: found redistributor 200 region 0:0x000000000c080000
+[    0.134221] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[    0.134848] Detected VIPT I-cache on CPU3
+[    0.134892] GICv3: CPU3: found redistributor 300 region 0:0x000000000c0a0000
+[    0.134906] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[    0.135606] Detected VIPT I-cache on CPU4
+[    0.135651] GICv3: CPU4: found redistributor 400 region 0:0x000000000c0c0000
+[    0.135664] CPU4: Booted secondary processor 0x0000000400 [0x412fd050]
+[    0.136276] Detected VIPT I-cache on CPU5
+[    0.136322] GICv3: CPU5: found redistributor 500 region 0:0x000000000c0e0000
+[    0.136336] CPU5: Booted secondary processor 0x0000000500 [0x412fd050]
+[    0.137070] CPU features: detected: Spectre-v4
+[    0.137078] CPU features: detected: Spectre-BHB
+[    0.137084] Detected PIPT I-cache on CPU6
+[    0.137163] GICv3: CPU6: found redistributor 600 region 0:0x000000000c100000
+[    0.137184] CPU6: Booted secondary processor 0x0000000600 [0x411fd410]
+[    0.137870] Detected PIPT I-cache on CPU7
+[    0.137954] GICv3: CPU7: found redistributor 700 region 0:0x000000000c120000
+[    0.137977] CPU7: Booted secondary processor 0x0000000700 [0x411fd410]
+[    0.138091] smp: Brought up 1 node, 8 CPUs
+[    0.273410] SMP: Total of 8 processors activated.
+[    0.278086] CPU features: detected: 32-bit EL0 Support
+[    0.283193] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.291758] CPU features: detected: Common not Private translations
+[    0.298010] CPU features: detected: CRC32 instructions
+[    0.303120] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.308831] CPU features: detected: LSE atomic instructions
+[    0.314370] CPU features: detected: Privileged Access Never
+[    0.319908] CPU features: detected: RAS Extension Support
+[    0.325275] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.332253] CPU: All CPU(s) started at EL2
+[    0.336324] alternatives: applying system-wide alternatives
+[    0.347607] devtmpfs: initialized
+[    0.359363] Registered cp15_barrier emulation handler
+[    0.364409] Registered setend emulation handler
+[    0.369050] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.378787] futex hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.395976] pinctrl core: initialized pinctrl subsystem
+[    0.401521] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.409351] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+[    0.417074] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.425482] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.433497] audit: initializing netlink subsys (disabled)
+[    0.438976] audit: type=2000 audit(0.156:1): state=initialized audit_enabled=0 res=1
+[    0.439473] thermal_sys: Registered thermal governor 'step_wise'
+[    0.446688] thermal_sys: Registered thermal governor 'user_space'
+[    0.452673] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.458760] cpuidle: using governor ladder
+[    0.469352] cpuidle: using governor menu
+[    0.473262] cpuidle: using governor teo
+[    0.477295] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.484189] ASID allocator initialised with 32768 entries
+[    0.491140] printk: console [ramoops-1] enabled
+[    0.495801] pstore: Registered ramoops as persistent store backend
+[    0.501956] ramoops: using 0x100000@0xffec5000, ecc: 0
+[    0.519453] platform 10320000.mailbox: Fixed dependency cycle(s) with /soc/mailbox@10320000
+[    0.539630] platform 1c008000.dsi: Fixed dependency cycle(s) with /soc/dsi@1c008000/panel1@0
+[    0.550992] platform 1c113000.dp-intf: Fixed dependency cycle(s) with /soc/dp-tx@1c600000
+[    0.560326] platform 1c113000.dp-intf: Fixed dependency cycle(s) with /soc/dp-tx@1c600000
+[    0.568531] platform 1c600000.dp-tx: Fixed dependency cycle(s) with /soc/dp-intf@1c113000
+[    0.578618] KASLR enabled
+[    0.585057] cryptd: max_cpu_qlen set to 1000
+[    0.590284] iommu: Default domain type: Translated 
+[    0.595149] iommu: DMA domain TLB invalidation policy: strict mode 
+[    0.601696] SCSI subsystem initialized
+[    0.605516] usbcore: registered new interface driver usbfs
+[    0.611007] usbcore: registered new interface driver hub
+[    0.616321] usbcore: registered new device driver usb
+[    0.621410] mc: Linux media interface: v0.10
+[    0.625684] videodev: Linux video capture interface: v2.00
+[    0.632538] Advanced Linux Sound Architecture Driver Initialized.
+[    0.639081] vgaarb: loaded
+[    0.642081] clocksource: Switched to clocksource arch_sys_counter
+[    0.648388] VFS: Disk quotas dquot_6.6.0
+[    0.652337] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.659956] NET: Registered PF_INET protocol family
+[    0.665125] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.677580] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.686164] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.693982] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.702485] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.711326] TCP: Hash tables configured (established 65536 bind 65536)
+[    0.717971] UDP hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.724814] UDP-Lite hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.732182] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.737848] PCI: CLS 0 bytes, default 64
+[    0.742518] hw perfevents: enabled with armv8_cortex_a55 PMU driver, 7 counters available
+[    0.750976] hw perfevents: enabled with armv8_cortex_a78 PMU driver, 7 counters available
+[    0.759800] kvm [1]: IPA Size Limit: 40 bits
+[    0.764082] kvm [1]: GICv3: no GICV resource entry
+[    0.768857] kvm [1]: disabling GICv2 emulation
+[    0.773299] kvm [1]: GIC system register CPU interface enabled
+[    0.779236] kvm [1]: vgic interrupt IRQ18
+[    0.783372] kvm [1]: VHE mode initialized successfully
+[    0.789670] Initialise system trusted keyrings
+[    0.794213] workingset: timestamp_bits=62 max_order=21 bucket_order=0
+[    0.804150] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.810610] alt_syscall: table 'read_write_test' available.
+[    0.816199] alt_syscall: table 'android' available.
+[    0.821084] alt_syscall: table 'android_permissive' available.
+[    0.826920] alt_syscall: table 'third_party' available.
+[    0.832140] alt_syscall: table 'third_party_permissive' available.
+[    0.838316] alt_syscall: table 'complete' available.
+[    0.843275] alt_syscall: table 'complete_permissive' available.
+[    0.883080] Key type asymmetric registered
+[    0.887166] Asymmetric key parser 'x509' registered
+[    0.892077] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 244)
+[    0.899531] io scheduler mq-deadline registered
+[    0.904055] io scheduler kyber registered
+[    0.908147] io scheduler bfq registered
+[    0.914505] mediatek-mipi-tx 11c80000.mipi_dphy0: can't get nvmem_cell_get, ignore it
+[    0.948034] mtk-mmsys 14000000.clock-controller: error -2 can't parse gce-client-reg property (0)
+[    0.958716] mtk-mmsys 14f00000.clock-controller: error -2 can't parse gce-client-reg property (0)
+[    0.971463] mtk-socinfo mtk-socinfo.0.auto: MediaTek Kompanio 838 (MT8188) SoC detected.
+[    0.980480] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.988161] printk: console [ttyS0] disabled
+[    1.012586] 11001100.serial: ttyS0 at MMIO 0x11001100 (irq = 255, base_baud = 1625000) is a ST16650V2
+[    1.021806] printk: console [ttyS0] enabled
+[    1.021806] printk: console [ttyS0] enabled
+[    1.030204] printk: bootconsole [mtk8250] disabled
+[    1.030204] printk: bootconsole [mtk8250] disabled
+[    1.046196] usbcore: registered new interface driver udl
+[    1.060057] loop: module loaded
+[    1.063383] lkdtm: No crash points registered, enable through debugfs
+[    1.071049] mtk-pmic-keys: Failed to locate of_node [id: -1]
+[    1.071639] vmodem: Bringing 750000uV into 775000-775000uV
+[    1.083875] spi-nor spi3.0: w25q64jwm (8192 Kbytes)
+[    1.084031] vgpu11_sshub: Bringing 400000uV into 550000-550000uV
+[    1.089071] mtk-spi-nor 1132c000.spi: spi frequency: 52000000 Hz
+[    1.101691] PPP generic driver version 2.4.2
+[    1.103827] vsram_md: Bringing 750000uV into 800000-800000uV
+[    1.106164] PPP MPPE Compression module registered
+[    1.118219] usbcore: registered new interface driver cdc_acm
+[    1.123880] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[    1.131960] usbcore: registered new interface driver uas
+[    1.137292] usbcore: registered new interface driver usb-storage
+[    1.144595] mt6397-rtc mt6359-rtc: registered as rtc0
+[    1.149819] mt6397-rtc mt6359-rtc: setting system clock to 2024-07-01T09:21:42 UTC (1719825702)
+[    1.158548] i2c_dev: i2c /dev entries driver
+[    1.165668] cr50_i2c 1-0050: ti50 TPM 2.0 (i2c 0x50 irq 27 id 0x504a)
+[    1.224424] i2c 5-0037: Fixed dependency cycle(s) with /soc/seninf-top@16010000/csi_receiver@1
+[    1.236584] at24 5-0050: 8192 byte 24c64 EEPROM, writable, 32 bytes/write
+[    1.244121] i2c 6-0031: Fixed dependency cycle(s) with /soc/seninf-top@16010000/csi_receiver@0
+[    1.255006] at24 6-0058: 8192 byte 24c64 EEPROM, writable, 32 bytes/write
+[    1.284346] mtk-soc-temp-lvts-mt8188 1100b000.lvts: lvts_tc_0: read all 1 sensors in 560 us, one in 444 us
+[    1.294028] mtk-soc-temp-lvts-mt8188 1100b000.lvts: lvts_tc_1: read all 3 sensors in 1680 us, one in 444 us
+[    1.303789] mtk-soc-temp-lvts-mt8188 1100b000.lvts: lvts_tc_2: read all 2 sensors in 1120 us, one in 444 us
+[    1.313547] mtk-soc-temp-lvts-mt8188 1100b000.lvts: lvts_tc_3: read all 2 sensors in 1120 us, one in 444 us
+[    1.323282] mtk-soc-temp-lvts-mt8188 1100b000.lvts: lvts_tc_0: dominator sensing point = 1
+[    1.331542] mtk-soc-temp-lvts-mt8188 1100b000.lvts: lvts_tc_1: dominator sensing point = 1
+[    1.339802] mtk-soc-temp-lvts-mt8188 1100b000.lvts: lvts_tc_2: dominator sensing point = 1
+[    1.348061] mtk-soc-temp-lvts-mt8188 1100b000.lvts: lvts_tc_3: dominator sensing point = 0
+[    1.356483] thermal thermal_zone0: power_allocator: sustainable_power will be estimated
+[    1.364567] thermal thermal_zone1: power_allocator: sustainable_power will be estimated
+[    1.372635] thermal thermal_zone2: power_allocator: sustainable_power will be estimated
+[    1.380697] thermal thermal_zone3: power_allocator: sustainable_power will be estimated
+[    1.388759] thermal thermal_zone4: power_allocator: sustainable_power will be estimated
+[    1.396821] thermal thermal_zone5: power_allocator: sustainable_power will be estimated
+[    1.404886] thermal thermal_zone6: power_allocator: sustainable_power will be estimated
+[    1.412953] thermal thermal_zone7: power_allocator: sustainable_power will be estimated
+[    1.421639] mtk-soc-temp-lvts-mt8188 11278000.thermal-sensor: lvts_tc_0: read all 4 sensors in 2240 us, one in 444 us
+[    1.432281] mtk-soc-temp-lvts-mt8188 11278000.thermal-sensor: lvts_tc_1: read all 2 sensors in 1120 us, one in 444 us
+[    1.442884] mtk-soc-temp-lvts-mt8188 11278000.thermal-sensor: lvts_tc_0: dominator sensing point = 1
+[    1.452016] mtk-soc-temp-lvts-mt8188 11278000.thermal-sensor: lvts_tc_1: dominator sensing point = 0
+[    1.461245] thermal thermal_zone8: power_allocator: sustainable_power will be estimated
+[    1.469311] thermal thermal_zone9: power_allocator: sustainable_power will be estimated
+[    1.477370] thermal thermal_zone10: power_allocator: sustainable_power will be estimated
+[    1.485516] thermal thermal_zone11: power_allocator: sustainable_power will be estimated
+[    1.493666] thermal thermal_zone12: power_allocator: sustainable_power will be estimated
+[    1.501811] thermal thermal_zone13: power_allocator: sustainable_power will be estimated
+[    1.510724] mtk-wdt 10007000.watchdog: Watchdog enabled (timeout=31 sec, nowayout=0)
+[    1.519201] device-mapper: ioctl: 4.47.0-ioctl (2022-07-28) initialised: dm-devel@redhat.com
+[    1.527736] device-mapper: verity-chromeos: dm-verity-chromeos registered
+[    1.534605] cpu cpu0: supply cpu not found, using dummy regulator
+[    1.540787] cpu cpu1: supply cpu not found, using dummy regulator
+[    1.546950] cpu cpu2: supply cpu not found, using dummy regulator
+[    1.553113] cpu cpu3: supply cpu not found, using dummy regulator
+[    1.559260] cpu cpu4: supply cpu not found, using dummy regulator
+[    1.565418] cpu cpu5: supply cpu not found, using dummy regulator
+[    1.571573] cpu cpu6: supply cpu not found, using dummy regulator
+[    1.577728] cpu cpu7: supply cpu not found, using dummy regulator
+[    1.586056] cpu cpu0: EM: created perf domain
+[    1.590701] cpu cpu6: EM: created perf domain
+[    1.595646] sdhci: Secure Digital Host Controller Interface driver
+[    1.601817] sdhci: Copyright(c) Pierre Ossman
+[    1.606333] sdhci-pltfm: SDHCI platform and OF driver helper
+[    1.612455] SMCCC: SOC_ID: ID = jep106:0426:8188 Revision = 0x00000000
+[    1.618984] hid: raw HID events driver (C) Jiri Kosina
+[    1.619249] mmc0: CQHCI version 5.10
+[    1.624198] usbcore: registered new interface driver usbhid
+[    1.633240] usbhid: USB HID core driver
+[    1.637315] spi_master spi0: will run message pump with realtime priority
+[    1.637697] mtk-scp 10720000.scp: invalid resource
+[    1.649443] platform 10500000.scp: assigned reserved memory node scp_mem_region
+[    1.659206] remoteproc remoteproc0: scp is available
+[    1.664229] remoteproc remoteproc0: Direct firmware load for mediatek/mt8188/scp.img failed with error -2
+[    1.665925] platform 105d0000.scp: assigned reserved memory node scp-dual-mem-region
+[    1.673795] remoteproc remoteproc0: powering up scp
+[    1.673807] remoteproc remoteproc0: Direct firmware load for mediatek/mt8188/scp.img failed with error -2
+[    1.681547] platform 105d0000.scp: assigned reserved memory node scp-isp-cma-region
+[    1.686393] remoteproc remoteproc0: request_firmware failed: -2
+[    1.712280] remoteproc remoteproc1: scp is available
+[    1.717273] remoteproc remoteproc1: Direct firmware load for mediatek/mt8188/scp-dual.img failed with error -2
+[    1.720450] optee: probing for conduit method.
+[    1.720472] optee firmware:optee: Direct firmware load for optee/tee.bin failed with error -2
+[    1.721179] es8326 0-0019: assuming static mclk
+[    1.721420] mt6359-sound mt6359-sound: mt6359_parse_dt() failed to read mic-type-1, use default (0)
+[    1.721819] tas2781-codec 0-004c: Looking up irq-gpio property failed -22
+[    1.725125] GACT probability NOT on
+[    1.727269] remoteproc remoteproc1: powering up scp
+[    1.727294] remoteproc remoteproc1: Direct firmware load for mediatek/mt8188/scp-dual.img failed with error -2
+[    1.740226] remoteproc remoteproc1: request_firmware failed: -2
+[    1.741922] xt_time: kernel timezone is -0000
+[    1.753896] Initializing XFRM netlink socket
+[    1.793594] NET: Registered PF_INET6 protocol family
+[    1.793804] mtk-msdc 11230000.mmc: Final PAD_DS_TUNE: 0x1481b
+[    1.798999] Segment Routing with IPv6
+[    1.807967] In-situ OAM (IOAM) with IPv6
+[    1.808054] mmc0: Command Queue Engine enabled
+[    1.811926] NET: Registered PF_PACKET protocol family
+[    1.816336] mmc0: new HS400 MMC card at address 0001
+[    1.821364] NET: Registered PF_KEY protocol family
+[    1.821493] NET: Registered PF_VSOCK protocol family
+[    1.826745] mmcblk0: mmc0:0001 A3A562 115 GiB 
+[    1.831467] registered taskstats version 1
+[    1.836315] thermal thermal_zone15: power_allocator: sustainable_power will be estimated
+[    1.839972]  mmcblk0: p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12
+[    1.840510] Loading compiled-in X.509 certificates
+[    1.841298] mmcblk0boot0: mmc0:0001 A3A562 4.00 MiB 
+[    1.841808] mmcblk0boot1: mmc0:0001 A3A562 4.00 MiB 
+[    1.842261] mmcblk0rpmb: mmc0:0001 A3A562 16.0 MiB, chardev (241:0)
+[    1.844716] sbs-battery 7-000f: sbs-battery: battery gas gauge device registered
+[    1.852718] Key type .fscrypt registered
+[    1.859320] input: cros_ec as /devices/platform/soc/1100a000.spi/spi_master/spi0/spi0.0/1100a000.spi:cros-ec@0:keyboard-controller/input/input0
+[    1.863096] Key type fscrypt-provisioning registered
+[    1.863277] pstore: Using crash dump compression: deflate
+[    1.870184] input: cros_ec_buttons as /devices/platform/soc/1100a000.spi/spi_master/spi0/spi0.0/1100a000.spi:cros-ec@0:keyboard-controller/input/input1
+[    1.873226] Key type encrypted registered
+[    1.884976] cros-ec-spi spi0.0: Chrome EC device registered
+[    1.901572] mtk-power-controller 10006000.syscon:power-controller: supply domain not found, using dummy regulator
+[    1.902831] mtk-mmsys 1c01d000.syscon: error -2 can't parse gce-client-reg property (0)
+[    1.908051] mediatek-drm mediatek-drm.13.auto: Adding component match for /soc/ovl@1c000000
+[    1.913924] mediatek-drm mediatek-drm.13.auto: Adding component match for /soc/rdma@1c002000
+[    1.915770] sbs-battery 7-000f: I2C adapter does not support I2C_FUNC_SMBUS_READ_BLOCK_DATA.
+[    1.915770] Fallback method does not support PEC.
+[    1.931442] mediatek-drm mediatek-drm.13.auto: Adding component match for /soc/color@1c003000
+[    1.947256] mediatek-drm mediatek-drm.13.auto: Adding component match for /soc/ccorr@1c004000
+[    2.002212] mediatek-drm mediatek-drm.13.auto: Adding component match for /soc/aal@1c005000
+[    2.010801] mediatek-drm mediatek-drm.13.auto: Adding component match for /soc/gamma@1c006000
+[    2.019363] mediatek-drm mediatek-drm.13.auto: Adding component match for /soc/dsi@1c008000
+[    2.030650] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: Failed to get id. type: 2, alias: 5
+[    2.040478] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: Skipping unknown component /soc/merge@1c110000
+[    2.052145] mediatek-drm mediatek-drm.15.auto: Adding component match for /soc/merge@1c110000
+[    2.060686] mediatek-drm mediatek-drm.15.auto: Adding component match for /soc/dp-intf@1c113000
+[    2.075577] xhci-mtk 11200000.usb: supply vusb33 not found, using dummy regulator
+[    2.083135] xhci-mtk 11200000.usb: uwk - reg:0x468, version:2
+[    2.089008] xhci-mtk 11200000.usb: xHCI Host Controller
+[    2.094327] xhci-mtk 11200000.usb: new USB bus registered, assigned bus number 1
+[    2.101898] xhci-mtk 11200000.usb: hcc params 0x01400f99 hci version 0x110 quirks 0x0000000000210010
+[    2.111045] xhci-mtk 11200000.usb: irq 283, io mem 0x11200000
+[    2.116818] xhci-mtk 11200000.usb: xHCI Host Controller
+[    2.122100] xhci-mtk 11200000.usb: new USB bus registered, assigned bus number 2
+[    2.129496] xhci-mtk 11200000.usb: Host supports USB 3.2 Enhanced SuperSpeed
+[    2.136575] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.01
+[    2.144826] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    2.152039] usb usb1: Product: xHCI Host Controller
+[    2.156910] usb usb1: Manufacturer: Linux 6.1.92-14392-gc3766de11d91-dirty xhci-hcd
+[    2.164556] usb usb1: SerialNumber: 11200000.usb
+[    2.169323] hub 1-0:1.0: USB hub found
+[    2.173070] hub 1-0:1.0: 1 port detected
+[    2.177053] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    2.185156] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.01
+[    2.193410] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    2.200645] usb usb2: Product: xHCI Host Controller
+[    2.205515] usb usb2: Manufacturer: Linux 6.1.92-14392-gc3766de11d91-dirty xhci-hcd
+[    2.213175] usb usb2: SerialNumber: 11200000.usb
+[    2.217899] hub 2-0:1.0: USB hub found
+[    2.221673] hub 2-0:1.0: 1 port detected
+[    2.225762] xhci-mtk 112a0000.usb: supply vbus not found, using dummy regulator
+[    2.233118] xhci-mtk 112a0000.usb: supply vusb33 not found, using dummy regulator
+[    2.240646] xhci-mtk 112a0000.usb: uwk - reg:0x470, version:2
+[    2.246485] xhci-mtk 112a0000.usb: xHCI Host Controller
+[    2.251772] xhci-mtk 112a0000.usb: new USB bus registered, assigned bus number 3
+[    2.259236] xhci-mtk 112a0000.usb: USB3 root hub has no ports
+[    2.264972] xhci-mtk 112a0000.usb: hcc params 0x01400f99 hci version 0x110 quirks 0x0000000020210010
+[    2.274122] xhci-mtk 112a0000.usb: irq 284, io mem 0x112a0000
+[    2.279894] xhci-mtk 112a0000.usb: xHCI Host Controller
+[    2.285168] xhci-mtk 112a0000.usb: new USB bus registered, assigned bus number 4
+[    2.292575] xhci-mtk 112a0000.usb: Host supports USB 3.0 SuperSpeed
+[    2.298852] usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.01
+[    2.307118] usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    2.314347] usb usb3: Product: xHCI Host Controller
+[    2.319219] usb usb3: Manufacturer: Linux 6.1.92-14392-gc3766de11d91-dirty xhci-hcd
+[    2.326880] usb usb3: SerialNumber: 112a0000.usb
+[    2.331620] hub 3-0:1.0: USB hub found
+[    2.335413] hub 3-0:1.0: 1 port detected
+[    2.339410] usb usb4: We don't know the algorithms for LPM for this host, disabling LPM.
+[    2.347736] usb usb4: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.01
+[    2.355997] usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    2.363224] usb usb4: Product: xHCI Host Controller
+[    2.368112] usb usb4: Manufacturer: Linux 6.1.92-14392-gc3766de11d91-dirty xhci-hcd
+[    2.375791] usb usb4: SerialNumber: 112a0000.usb
+[    2.380759] hub 4-0:1.0: USB hub found
+[    2.384504] hub 4-0:1.0: config failed, hub doesn't have any ports! (err -19)
+[    2.391772] xhci-mtk 112b0000.usb: supply vbus not found, using dummy regulator
+[    2.399120] xhci-mtk 112b0000.usb: supply vusb33 not found, using dummy regulator
+[    2.406626] xhci-mtk 112b0000.usb: uwk - reg:0x460, version:2
+[    2.412502] xhci-mtk 112b0000.usb: xHCI Host Controller
+[    2.417777] xhci-mtk 112b0000.usb: new USB bus registered, assigned bus number 5
+[    2.425218] xhci-mtk 112b0000.usb: USB3 root hub has no ports
+[    2.430953] xhci-mtk 112b0000.usb: hcc params 0x01400f99 hci version 0x110 quirks 0x0000000000210010
+[    2.440104] xhci-mtk 112b0000.usb: irq 285, io mem 0x112b0000
+[    2.445871] xhci-mtk 112b0000.usb: xHCI Host Controller
+[    2.451133] xhci-mtk 112b0000.usb: new USB bus registered, assigned bus number 6
+[    2.458534] xhci-mtk 112b0000.usb: Host supports USB 3.0 SuperSpeed
+[    2.464875] usb usb5: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.01
+[    2.473136] usb usb5: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    2.480346] usb usb5: Product: xHCI Host Controller
+[    2.485212] usb usb5: Manufacturer: Linux 6.1.92-14392-gc3766de11d91-dirty xhci-hcd
+[    2.492856] usb usb5: SerialNumber: 112b0000.usb
+[    2.497568] hub 5-0:1.0: USB hub found
+[    2.501312] hub 5-0:1.0: 1 port detected
+[    2.505284] usb usb6: We don't know the algorithms for LPM for this host, disabling LPM.
+[    2.513379] usb usb6: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.01
+[    2.521630] usb usb6: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    2.528860] usb usb6: Product: xHCI Host Controller
+[    2.533727] usb usb6: Manufacturer: Linux 6.1.92-14392-gc3766de11d91-dirty xhci-hcd
+[    2.541384] usb usb6: SerialNumber: 112b0000.usb
+[    2.546096] hub 6-0:1.0: USB hub found
+[    2.549860] hub 6-0:1.0: config failed, hub doesn't have any ports! (err -19)
+[    2.559236] optee: probing for conduit method.
+[    2.563722] optee firmware:optee: Direct firmware load for optee/tee.bin failed with error -2
+[    2.572904] mtk-power-controller 10006000.syscon:power-controller: supply domain not found, using dummy regulator
+[    2.583171] usb 1-1: new high-speed USB device number 2 using xhci-mtk
+[    2.586720] mtk-power-controller 10006000.syscon:power-controller: /soc/syscon@10006000/power-controller/vppsys0@15/vdosys0@16/vdosys1@17/edp_tx@19: A default off power domain has been ON
+[    2.606534] mtk-power-controller 10006000.syscon:power-controller: /soc/syscon@10006000/power-controller/pextp_mac_p0@5: A default off power domain has been ON
+[    2.620832] mtk-power-controller 10006000.syscon:power-controller: /soc/syscon@10006000/power-controller/pextp_phy_top@6: A default off power domain has been ON
+[    2.635232] mtk-power-controller 10006000.syscon:power-controller: /soc/syscon@10006000/power-controller/adsp_ao@10/adsp_infra@11/audio@13: A default off power domain has been ON
+[    2.651729] mediatek-mutex 1c016000.mutex: error -2 can't parse gce-client-reg property (0)
+[    2.660154] mediatek-mutex 1c101000.mutex: error -2 can't parse gce-client-reg property (0)
+[    2.670299] mtk-dsi 1c008000.dsi: Fixed dependency cycle(s) with /soc/dsi@1c008000/panel1@0
+[    2.678702] mipi-dsi 1c008000.dsi.0: Fixed dependency cycle(s) with /soc/dsi@1c008000
+[    2.688940] mali 13000000.gpu: Kernel DDK version r44p1-01eac0
+[    2.689252] seninf-core 16010000.seninf-top: get_seninf_cfg: mtk_csi_phy_ver = mtk_csi_phy_2_0
+[    2.694884] mali 13000000.gpu: GPU metrics tracepoint support enabled
+[    2.703400] seninf-core 16010000.seninf-top: get_seninf_cfg: seninf_num = 4, mux_num = 8, cam_mux_num = 11, pref_mux_num =11
+[    2.712383] mali 13000000.gpu: Detected G-57 variant with GPU ID 90930000. Changing the ID to 90910000.
+[    2.721126] seninf-core 16010000.seninf-top: failed to get clk_top_seninf2
+[    2.726598] usb 1-1: New USB device found, idVendor=0bda, idProduct=5411, bcdDevice= 1.26
+[    2.726601] usb 1-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    2.726603] usb 1-1: Product: USB2.1 Hub
+[    2.726604] usb 1-1: Manufacturer: Generic
+[    2.727349] hub 1-1:1.0: USB hub found
+[    2.728233] hub 1-1:1.0: 2 ports detected
+[    2.730497] mali 13000000.gpu: GPU identified as 0x1 arch 9.0.9 r0p0 status 0
+[    2.737304] seninf-core 16010000.seninf-top: failed to get clk_top_seninf3
+[    2.745893] mali 13000000.gpu: No priority control manager is configured
+[    2.752572] seninf-core 16010000.seninf-top: failed to get clk_top_seninf4
+[    2.756657] mali 13000000.gpu: No memory group manager is configured
+[    2.760573] seninf-core 16010000.seninf-top: failed to get clk_top_seninf5
+[    2.765698] mali 13000000.gpu: Using configured power model mali-tnax-power-model, and fallback mali-simple-power-model
+[    2.768590] seninf 16010000.seninf-top:csi_receiver@0: seninf d_settlte/d_settle_ck/d_trail/c_settle= 0x10/0x11/0x34/0x10
+[    2.775481] mali 13000000.gpu: OPP 0 : opp_freq=390000000 core_mask=10005
+[    2.782305] seninf 16010000.seninf-top:csi_receiver@0: ctx->port = 0
+[    2.788998] mali 13000000.gpu: OPP 1 : opp_freq=431000000 core_mask=10005
+[    2.795878] seninf 16010000.seninf-top:csi_receiver@0: read csi efuse returned with error cell -1
+[    2.802205] mali 13000000.gpu: OPP 2 : opp_freq=473000000 core_mask=10005
+[    2.809069] seninf 16010000.seninf-top:csi_receiver@0: Failed to read efuse data
+[    2.819815] mali 13000000.gpu: OPP 3 : opp_freq=515000000 core_mask=10005
+[    2.819817] mali 13000000.gpu: OPP 4 : opp_freq=556000000 core_mask=10005
+[    2.819819] mali 13000000.gpu: OPP 5 : opp_freq=598000000 core_mask=10005
+[    2.830828] seninf 16010000.seninf-top:csi_receiver@0: seninf_probe: port=0
+[    2.837529] mali 13000000.gpu: OPP 6 : opp_freq=640000000 core_mask=10005
+[    2.837531] mali 13000000.gpu: OPP 7 : opp_freq=670000000 core_mask=10005
+[    2.837533] mali 13000000.gpu: OPP 8 : opp_freq=700000000 core_mask=10005
+[    2.843892] seninf 16010000.seninf-top:csi_receiver@0: camsys | [seninf_probe] success
+[    2.850645] mali 13000000.gpu: OPP 9 : opp_freq=730000000 core_mask=10005
+[    2.850646] mali 13000000.gpu: OPP 10 : opp_freq=760000000 core_mask=10005
+[    2.859785] seninf 16010000.seninf-top:csi_receiver@1: seninf d_settlte/d_settle_ck/d_trail/c_settle= 0x10/0x11/0x34/0x10
+[    2.866277] mali 13000000.gpu: OPP 11 : opp_freq=790000000 core_mask=10005
+[    2.866279] mali 13000000.gpu: OPP 12 : opp_freq=835000000 core_mask=10005
+[    2.866280] mali 13000000.gpu: OPP 13 : opp_freq=880000000 core_mask=10005
+[    2.866282] mali 13000000.gpu: OPP 14 : opp_freq=915000000 core_mask=10005
+[    2.866285] mali 13000000.gpu: OPP 15 : opp_freq=950000000 core_mask=10005
+[    2.873670] usb 2-1: new SuperSpeed USB device number 2 using xhci-mtk
+[    2.880459] seninf 16010000.seninf-top:csi_receiver@1: ctx->port = 1
+[    2.880808] mali 13000000.gpu: * MALI kbase_mmap_min_addr compiled to CONFIG_DEFAULT_MMAP_MIN_ADDR, no runtime update possible! *
+[    2.880810] mali 13000000.gpu: Probed as mali0
+[    2.908635] usb 2-1: New USB device found, idVendor=0bda, idProduct=0411, bcdDevice= 1.26
+[    2.914515] seninf 16010000.seninf-top:csi_receiver@1: read csi efuse returned with error cell -1
+[    2.921292] usb 2-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    2.929183] seninf 16010000.seninf-top:csi_receiver@1: Failed to read efuse data
+[    2.935955] usb 2-1: Product: USB3.2 Hub
+[    2.942865] seninf 16010000.seninf-top:csi_receiver@1: seninf_probe: port=1
+[    2.953751] usb 2-1: Manufacturer: Generic
+[    2.954622] hub 2-1:1.0: USB hub found
+[    2.960612] seninf 16010000.seninf-top:csi_receiver@1: camsys | [seninf_probe] success
+[    2.961094] mtk-cam 16000000.camisp: camsys | start mtk_cam_master_register
+[    2.968691] hub 2-1:1.0: 2 ports detected
+[    2.974797] mtk-cam 16000000.camisp: mtk_cam_master_register success
+[    2.988242] devfreq 13000000.gpu: Couldn't update frequency transition information.
+[    2.994665] mtk-cam 16000000.camisp: camsys | mtk_cam_async_add_by_driver add 16030000.cam-raw-a
+[    3.077082] usb 1-1.2: new high-speed USB device number 3 using xhci-mtk
+[    3.082062] mtk-cam 16000000.camisp: camsys | mtk_cam_async_add_by_driver add 16070000.cam-raw-b
+[    3.124553] mtk-cam 16000000.camisp: camsys | mtk_cam_async_add_by_driver add 16050000.cam-yuv-a
+[    3.133385] mtk-cam 16000000.camisp: camsys | mtk_cam_async_add_by_driver add 16090000.cam-yuv-b
+[    3.142281] mtk-cam 16000000.camisp: camsys | mtk_cam_async_add_by_driver add 16010000.seninf-top:csi_receiver@0
+[    3.152442] mtk-cam 16000000.camisp: camsys | mtk_cam_async_add_by_driver add 16010000.seninf-top:csi_receiver@1
+[    3.162605] mtk-cam 16000000.camisp: dependent module #: raw 2, yuv 2, seninf 2
+[    3.169926] mtk-cam 16000000.camisp: cmasys | seninf-1 trigger mtk_cam_master_bound
+[    3.177579] seninf 16010000.seninf-top:csi_receiver@1: [seninf_notifier_bound] gc05a2 5-0037 bounded, bus_type:5, lanes:2
+[    3.188623] mtk-cam 16000000.camisp: cmasys | seninf-0 trigger mtk_cam_master_bound
+[    3.196283] seninf 16010000.seninf-top:csi_receiver@0: [seninf_notifier_bound] gc08a3 6-0031 bounded, bus_type:5, lanes:4
+[    3.207501] mtk-cam 16000000.camisp: camsys | [mtk_cam_probe] success
+[    3.214541] hx83102j spi1.0: himax_spi_drv_probe: Himax SPI driver probe
+[    3.221279] hx83102j spi1.0: himax_parse_dt: firmware-name = himax_i2chid_1003.bin
+[    3.229343] usb 1-1.2: New USB device found, idVendor=05e3, idProduct=0610, bcdDevice= 6.63
+[    3.237684] usb 1-1.2: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    3.244998] usb 1-1.2: Product: USB2.1 Hub
+[    3.246956] optee: probing for conduit method.
+[    3.249091] usb 1-1.2: Manufacturer: GenesysLogic
+[    3.253560] optee firmware:optee: Direct firmware load for optee/tee.bin failed with error -2
+[    3.258638] hub 1-1.2:1.0: USB hub found
+[    3.266970] mt8188-audio 10b10000.afe: assigned reserved memory node snd_dma_mem_region
+[    3.270907] hub 1-1.2:1.0: 4 ports detected
+[    3.281189] mt8188-audio 10b10000.afe: mtk_afe_combine_sub_dai(), num of dai 25
+[    3.290212] mt8188-audio 10b10000.afe: No cache defaults, reading back from HW
+[    3.301959] mtk-pcie-gen3 112f0000.pcie: host bridge /soc/pcie@112f0000 ranges:
+[    3.309267] mtk-pcie-gen3 112f0000.pcie:      MEM 0x0020000000..0x0023ffffff -> 0x0020000000
+[    3.317883] mtk-pcie-gen3 112f0000.pcie: supply pcie12v not found, using dummy regulator
+[    3.326026] mtk-pcie-gen3 112f0000.pcie: Failed to get delay time of DSC, set it to default 5ms
+[    3.335192] usb 2-1.2: new SuperSpeed USB device number 3 using xhci-mtk
+[    3.361108] usb 2-1.2: New USB device found, idVendor=05e3, idProduct=0626, bcdDevice= 6.63
+[    3.369447] usb 2-1.2: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    3.376754] usb 2-1.2: Product: USB3.1 Hub
+[    3.380843] usb 2-1.2: Manufacturer: GenesysLogic
+[    3.386680] hub 2-1.2:1.0: USB hub found
+[    3.391381] hub 2-1.2:1.0: 4 ports detected
+[    3.455276] mtk-pcie-gen3 112f0000.pcie: PCI host bridge to bus 0000:00
+[    3.461883] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    3.467358] pci_bus 0000:00: root bus resource [mem 0x20000000-0x23ffffff]
+[    3.474239] pci 0000:00:00.0: [14c3:8188] type 01 class 0x060400
+[    3.480245] pci 0000:00:00.0: reg 0x10: [mem 0x00000000-0x00007fff 64bit]
+[    3.487083] pci 0000:00:00.0: PME# supported from D0 D3hot D3cold
+[    3.495396] pci 0000:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+[    3.503459] pci 0000:01:00.0: [14c3:7961] type 00 class 0x028000
+[    3.509478] pci 0000:01:00.0: reg 0x10: [mem 0x00000000-0x000fffff 64bit pref]
+[    3.516702] pci 0000:01:00.0: reg 0x18: [mem 0x00000000-0x00003fff 64bit pref]
+[    3.523925] pci 0000:01:00.0: reg 0x20: [mem 0x00000000-0x00000fff 64bit pref]
+[    3.531251] pci 0000:01:00.0: supports D1 D2
+[    3.535509] pci 0000:01:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+[    3.545128] pci_bus 0000:01: busn_res: [bus 01-ff] end is updated to 01
+[    3.551744] pci 0000:00:00.0: BAR 9: assigned [mem 0x20000000-0x201fffff 64bit pref]
+[    3.559474] pci 0000:00:00.0: BAR 0: assigned [mem 0x20200000-0x20207fff 64bit]
+[    3.566776] pci 0000:01:00.0: BAR 0: assigned [mem 0x20000000-0x200fffff 64bit pref]
+[    3.574518] pci 0000:01:00.0: BAR 2: assigned [mem 0x20100000-0x20103fff 64bit pref]
+[    3.582258] pci 0000:01:00.0: BAR 4: assigned [mem 0x20104000-0x20104fff 64bit pref]
+[    3.589996] usb 1-1.2.1: new full-speed USB device number 4 using xhci-mtk
+[    3.594133] pci 0000:00:00.0: PCI bridge to [bus 01]
+[    3.601837] pci 0000:00:00.0:   bridge window [mem 0x20000000-0x201fffff 64bit pref]
+[    3.609602] pci 0000:00:00.0: attach allowed to drvr pcieport [internal device]
+[    3.616947] pcieport 0000:00:00.0: Adding to iommu group 0
+[    3.622573] pcieport 0000:00:00.0: enabling device (0000 -> 0002)
+[    3.628977] pcieport 0000:00:00.0: PME: Signaling with IRQ 300
+[    3.634989] pcieport 0000:00:00.0: AER: enabled with IRQ 300
+[    3.641193]  SVSB_GPU_HIGH: cannot get "gpu-thermal" thermal zone
+[    3.647276] mtk-svs 1100b000.svs: error -ENODEV: svs bank resource setup fail
+[    3.655064] mtk-iommu 14018000.iommu: bound 1c023000.larb (ops 0xffffffe0c4ac0c20)
+[    3.662630] mtk-iommu 14018000.iommu: bound 1c103000.larb (ops 0xffffffe0c4ac0c20)
+[    3.670187] mtk-iommu 14018000.iommu: bound 14013000.larb (ops 0xffffffe0c4ac0c20)
+[    3.677744] mtk-iommu 14018000.iommu: bound 14f03000.larb (ops 0xffffffe0c4ac0c20)
+[    3.685299] mtk-iommu 14018000.iommu: bound 14e04000.larb (ops 0xffffffe0c4ac0c20)
+[    3.692862] mtk-iommu 14018000.iommu: bound 15530000.larb (ops 0xffffffe0c4ac0c20)
+[    3.700426] mtk-iommu 14018000.iommu: bound 15340000.larb (ops 0xffffffe0c4ac0c20)
+[    3.707987] mtk-iommu 14018000.iommu: bound 16002000.larb (ops 0xffffffe0c4ac0c20)
+[    3.715544] mtk-iommu 14018000.iommu: bound 15140000.larb (ops 0xffffffe0c4ac0c20)
+[    3.723108] mtk-iommu 14018000.iommu: bound 16008000.larb (ops 0xffffffe0c4ac0c20)
+[    3.730674] mtk-iommu 14018000.iommu: bound 16009000.larb (ops 0xffffffe0c4ac0c20)
+[    3.738238] mtk-iommu 14018000.iommu: bound 1800d000.larb (ops 0xffffffe0c4ac0c20)
+[    3.745806] mtk-iommu 14018000.iommu: bound 17201000.larb (ops 0xffffffe0c4ac0c20)
+[    3.753873] mtk-iommu 1c028000.iommu: bound 1c022000.larb (ops 0xffffffe0c4ac0c20)
+[    3.761439] mtk-iommu 1c028000.iommu: bound 1c102000.larb (ops 0xffffffe0c4ac0c20)
+[    3.769011] mtk-iommu 1c028000.iommu: bound 14f02000.larb (ops 0xffffffe0c4ac0c20)
+[    3.776570] usb 1-1.2.1: New USB device found, idVendor=1d5c, idProduct=7102, bcdDevice= 1.00
+[    3.781134] mtk-iommu 1c028000.iommu: bound 15001000.larb (ops 0xffffffe0c4ac0c20)
+[    3.785081] usb 1-1.2.1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    3.785082] usb 1-1.2.1: Product: Generic Billboard Device
+[    3.785084] usb 1-1.2.1: Manufacturer: Fresco Logic, Inc
+[    3.810986] mtk-iommu 1c028000.iommu: bound 15120000.larb (ops 0xffffffe0c4ac0c20)
+[    3.810994] usb 3-1: new high-speed USB device number 2 using xhci-mtk
+[    3.818548] mtk-iommu 1c028000.iommu: bound 15230000.larb (ops 0xffffffe0c4ac0c20)
+[    3.818567] mtk-iommu 1c028000.iommu: bound 15630000.larb (ops 0xffffffe0c4ac0c20)
+[    3.840181] mtk-iommu 1c028000.iommu: bound 16001000.larb (ops 0xffffffe0c4ac0c20)
+[    3.847738] mtk-iommu 1c028000.iommu: bound 1600a000.larb (ops 0xffffffe0c4ac0c20)
+[    3.855295] mtk-iommu 1c028000.iommu: bound 1600b000.larb (ops 0xffffffe0c4ac0c20)
+[    3.862852] mtk-iommu 1c028000.iommu: bound 1a010000.larb (ops 0xffffffe0c4ac0c20)
+[    3.870408] mtk-iommu 1c028000.iommu: bound 1802e000.larb (ops 0xffffffe0c4ac0c20)
+[    3.876947] usb 2-1.2.2: new SuperSpeed USB device number 4 using xhci-mtk
+[    3.878142] mediatek-disp-ovl 1c000000.ovl: Adding to iommu group 1
+[    3.891699] mediatek-dpi 1c113000.dp-intf: Found bridge node: /soc/dp-tx@1c600000
+[    3.899413] mediatek-drm mediatek-drm.13.auto: bound 1c000000.ovl (ops 0xffffffe0c4a46e08)
+[    3.907667] mediatek-drm mediatek-drm.13.auto: bound 1c002000.rdma (ops 0xffffffe0c4a47e70)
+[    3.916005] mediatek-drm mediatek-drm.13.auto: bound 1c003000.color (ops 0xffffffe0c4a462c0)
+[    3.924432] mediatek-drm mediatek-drm.13.auto: bound 1c004000.ccorr (ops 0xffffffe0c4a45f88)
+[    3.932856] mediatek-drm mediatek-drm.13.auto: bound 1c005000.aal (ops 0xffffffe0c4a45d18)
+[    3.941109] mediatek-drm mediatek-drm.13.auto: bound 1c006000.gamma (ops 0xffffffe0c4a46600)
+[    3.950661] mediatek-drm mediatek-drm.13.auto: bound 1c008000.dsi (ops 0xffffffe0c4a4c868)
+[    3.952551] usb 3-1: New USB device found, idVendor=0e8d, idProduct=7961, bcdDevice= 1.00
+[    3.959105] mediatek-disp-ethdr 1c114000.ethdr: Adding to iommu group 1
+[    3.967215] usb 3-1: New USB device strings: Mfr=5, Product=6, SerialNumber=7
+[    3.973852] mediatek-mdp-rdma 1c104000.mdp-rdma: Adding to iommu group 1
+[    3.980845] usb 3-1: Product: Wireless_Device
+[    3.987606] mediatek-mdp-rdma 1c105000.mdp-rdma: Adding to iommu group 1
+[    3.991891] usb 3-1: Manufacturer: MediaTek Inc.
+[    3.998652] mediatek-mdp-rdma 1c106000.mdp-rdma: Adding to iommu group 1
+[    4.003201] usb 3-1: SerialNumber: 000000000
+[    4.009944] mediatek-mdp-rdma 1c107000.mdp-rdma: Adding to iommu group 1
+[    4.020904] mediatek-mdp-rdma 1c108000.mdp-rdma: Adding to iommu group 1
+[    4.027680] mediatek-mdp-rdma 1c109000.mdp-rdma: Adding to iommu group 1
+[    4.034452] mediatek-mdp-rdma 1c10a000.mdp-rdma: Adding to iommu group 1
+[    4.041224] mediatek-mdp-rdma 1c10b000.mdp-rdma: Adding to iommu group 1
+[    4.047928] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c104000.mdp-rdma (ops 0xffffffe0c4a4d638)
+[    4.058870] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c105000.mdp-rdma (ops 0xffffffe0c4a4d638)
+[    4.069810] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c106000.mdp-rdma (ops 0xffffffe0c4a4d638)
+[    4.080750] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c107000.mdp-rdma (ops 0xffffffe0c4a4d638)
+[    4.091690] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c108000.mdp-rdma (ops 0xffffffe0c4a4d638)
+[    4.102630] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c109000.mdp-rdma (ops 0xffffffe0c4a4d638)
+[    4.113569] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c10a000.mdp-rdma (ops 0xffffffe0c4a4d638)
+[    4.124509] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c10b000.mdp-rdma (ops 0xffffffe0c4a4d638)
+[    4.135454] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c10c000.merge (ops 0xffffffe0c4a467b8)
+[    4.146134] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c10d000.merge (ops 0xffffffe0c4a467b8)
+[    4.156813] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c10e000.merge (ops 0xffffffe0c4a467b8)
+[    4.162556] usb 2-1.2.2: New USB device found, idVendor=0b95, idProduct=1790, bcdDevice= 2.00
+[    4.167491] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c10f000.merge (ops 0xffffffe0c4a467b8)
+[    4.167493] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c114000.ethdr (ops 0xffffffe0c4a4d388)
+[    4.176001] usb 2-1.2.2: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[    4.186679] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c11d000.padding (ops 0xffffffe0c4a4d7d8)
+[    4.197355] usb 2-1.2.2: Product: AX88179A
+[    4.197357] usb 2-1.2.2: Manufacturer: ASIX
+[    4.197358] usb 2-1.2.2: SerialNumber: 00000000000CE7
+[    4.204825] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c11e000.padding (ops 0xffffffe0c4a4d7d8)
+[    4.239822] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c11f000.padding (ops 0xffffffe0c4a4d7d8)
+[    4.250677] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c120000.padding (ops 0xffffffe0c4a4d7d8)
+[    4.261531] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c121000.padding (ops 0xffffffe0c4a4d7d8)
+[    4.272383] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c122000.padding (ops 0xffffffe0c4a4d7d8)
+[    4.283237] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c123000.padding (ops 0xffffffe0c4a4d7d8)
+[    4.294090] mediatek-disp-ovl-adaptor mediatek-disp-ovl-adaptor.16.auto: bound 1c124000.padding (ops 0xffffffe0c4a4d7d8)
+[    4.305046] mtk-cam raw 16030000.cam-raw-a: Adding to iommu group 2
+[    4.311938] mtk-cam raw 16030000.cam-raw-a: clk_num:11
+[    4.317073] mtk-cam 16000000.camisp: Entity type for entity cam-raw-a@16030000 was not initialized!
+[    4.326105] mtk-cam 16000000.camisp: cmasys | cam-raw-a@16030000 trigger mtk_cam_master_bound
+[    4.334616] mtk-cam raw 16030000.cam-raw-a: camsys | [mtk_raw_probe] success
+[    4.341799] mtk-cam raw 16070000.cam-raw-b: Adding to iommu group 2
+[    4.348599] mtk-cam raw 16070000.cam-raw-b: clk_num:11
+[    4.353729] mtk-cam 16000000.camisp: Entity type for entity cam-raw-b@16070000 was not initialized!
+[    4.362762] mtk-cam 16000000.camisp: cmasys | cam-raw-b@16070000 trigger mtk_cam_master_bound
+[    4.371272] mtk-cam raw 16070000.cam-raw-b: camsys | [mtk_raw_probe] success
+[    4.378436] mtk-cam yuv 16050000.cam-yuv-a: Adding to iommu group 2
+[    4.385140] mtk-cam yuv 16050000.cam-yuv-a: clk_num:6
+[    4.390181] mtk-cam 16000000.camisp: Entity type for entity cam-yuv-a@16050000 was not initialized!
+[    4.399212] mtk-cam 16000000.camisp: cmasys | cam-yuv-a@16050000 trigger mtk_cam_master_bound
+[    4.407723] mtk-cam yuv 16050000.cam-yuv-a: camsys | [mtk_yuv_probe] success
+[    4.414888] mtk-cam yuv 16090000.cam-yuv-b: Adding to iommu group 2
+[    4.421589] mtk-cam yuv 16090000.cam-yuv-b: clk_num:6
+[    4.426632] mtk-cam 16000000.camisp: Entity type for entity cam-yuv-b@16090000 was not initialized!
+[    4.435663] mtk-cam 16000000.camisp: cmasys | cam-yuv-b@16090000 trigger mtk_cam_master_bound
+[    4.444173] mtk-cam 16000000.camisp: cmasys | trigger mtk_cam_master_complete
+[    4.451327] mtk-cam raw 16030000.cam-raw-a: mtk_raw_pipeline_register: mtk-cam raw-0
+[    4.459820] mtk-cam raw 16070000.cam-raw-b: mtk_raw_pipeline_register: mtk-cam raw-1
+[    4.468258] mtk-cam 16000000.camisp: create pad link seninf-1 mtk-cam raw-0
+[    4.475210] mtk-cam 16000000.camisp: create pad link seninf-1 mtk-cam raw-1
+[    4.482158] mtk-cam 16000000.camisp: create pad link seninf-0 mtk-cam raw-0
+[    4.489106] mtk-cam 16000000.camisp: create pad link seninf-0 mtk-cam raw-1
+[    4.496176] mtk-cam 16000000.camisp: mtk_cam_master_complete success
+[    4.502519] mtk-cam yuv 16090000.cam-yuv-b: camsys | [mtk_yuv_probe] success
+[    4.509713] camera-dip 15000000.imgsys_fw: Adding to iommu group 2
+[    4.520156] mtk-imgsys-larb soc:hcp_l15: Adding to iommu group 2
+[    4.526218] mtk-imgsys-larb soc:imgsys_l10: Adding to iommu group 2
+[    4.532549] mtk-imgsys-larb soc:imgsys_l11A: Adding to iommu group 2
+[    4.538965] mtk-imgsys-larb soc:imgsys_l11C: Adding to iommu group 2
+[    4.545505] mtk_hcp soc:hcp@0: Adding to iommu group 2
+[    4.550652] mtk_hcp soc:hcp@0: mtk_hcp_of_rproc hcp rproc_phandle: 0x0000000083dcf080
+[    4.558469] mtk_hcp soc:hcp@0: - X. hcp driver probe success.
+[    4.564264] camera-me 15320000.ipesys_me: Adding to iommu group 2
+[    4.570369] camera-me 15320000.ipesys_me: 1 larbs to be added
+[    4.576158] optee: probing for conduit method.
+[    4.580617] optee firmware:optee: Direct firmware load for optee/tee.bin failed with error -2
+[    4.589597] mediatek-dpi 1c113000.dp-intf: Found bridge node: /soc/dp-tx@1c600000
+[    4.597303] mediatek-drm mediatek-drm.13.auto: bound 1c000000.ovl (ops 0xffffffe0c4a46e08)
+[    4.605558] mediatek-drm mediatek-drm.13.auto: bound 1c002000.rdma (ops 0xffffffe0c4a47e70)
+[    4.613895] mediatek-drm mediatek-drm.13.auto: bound 1c003000.color (ops 0xffffffe0c4a462c0)
+[    4.622320] mediatek-drm mediatek-drm.13.auto: bound 1c004000.ccorr (ops 0xffffffe0c4a45f88)
+[    4.630744] mediatek-drm mediatek-drm.13.auto: bound 1c005000.aal (ops 0xffffffe0c4a45d18)
+[    4.638995] mediatek-drm mediatek-drm.13.auto: bound 1c006000.gamma (ops 0xffffffe0c4a46600)
+[    4.648556] mediatek-drm mediatek-drm.13.auto: bound 1c008000.dsi (ops 0xffffffe0c4a4c868)
+[    4.656811] mediatek-drm mediatek-drm.15.auto: bound mediatek-disp-ovl-adaptor.16.auto (ops 0xffffffe0c4a47670)
+[    4.666901] mediatek-drm mediatek-drm.15.auto: bound 1c110000.merge (ops 0xffffffe0c4a467b8)
+[    4.685724] mediatek-drm mediatek-drm.15.auto: bound 1c113000.dp-intf (ops 0xffffffe0c4a4cfb0)
+[    4.694106] usb 1-1.1: new high-speed USB device number 5 using xhci-mtk
+[    4.694711] [drm] Initialized mediatek 1.0.0 20150513 for mediatek-drm.15.auto on minor 0
+[    4.709261] optee: probing for conduit method.
+[    4.713716] optee firmware:optee: Direct firmware load for optee/tee.bin failed with error -2
+[    4.722584] optee: probing for conduit method.
+[    4.727032] optee firmware:optee: Direct firmware load for optee/tee.bin failed with error -2
+[    4.736202] device-mapper: init: waiting for all devices to be available before creating mapped devices
+[    4.745722] device-mapper: table: 254:0: verity: Data device lookup failed (-EPERM)
+[    4.753368] device-mapper: ioctl: error adding target to table
+[    4.759303] clk: Disabling unused clocks
+[    4.763696] ALSA device list:
+[    4.766657]   No soundcards found.
+[    4.775291] EXT4-fs (mmcblk0p3): mounting ext2 file system using the ext4 subsystem
+[    4.788323] EXT4-fs (mmcblk0p3): mounted filesystem without journal. Quota mode: none.
+[    4.789322] usb 1-1.1: New USB device found, idVendor=04b4, idProduct=6502, bcdDevice=50.10
+[    4.796250] VFS: Mounted root (ext2 filesystem) on device 179:3.
+[    4.804584] usb 1-1.1: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+[    4.818381] hub 1-1.1:1.0: USB hub found
+[    4.822366] devtmpfs: mounted
+[    4.822407] hub 1-1.1:1.0: 4 ports detected
+[    4.825881] Freeing unused kernel memory: 1600K
+[    4.830326] optee: probing for conduit method.
+[    4.834146] Run /sbin/init as init process
+[    4.840195] optee firmware:optee: Direct firmware load for optee/tee.bin failed with error -2
+[    4.851061] optee: image loading failed
+[    4.851063] optee: OP-TEE image loaded from kernel, this can be insecure
+[    4.854889] optee: probe of firmware:optee failed with error -2
+[    4.906409] audit: type=1404 audit(1719825706.256:2): enforcing=1 old_enforcing=0 auid=4294967295 ses=4294967295 enabled=1 old-enabled=1 lsm=selinux res=1
+[    4.919094] usb 1-1.2.3: new low-speed USB device number 6 using xhci-mtk
+[    4.943458] SELinux:  Permission bpf in class capability2 not defined in policy.
+[    4.950851] SELinux:  Permission checkpoint_restore in class capability2 not defined in policy.
+[    4.959551] SELinux:  Permission bpf in class cap2_userns not defined in policy.
+[    4.966936] SELinux:  Permission checkpoint_restore in class cap2_userns not defined in policy.
+[    4.975652] SELinux:  Class mctp_socket not defined in policy.
+[    4.981481] SELinux:  Class io_uring not defined in policy.
+[    4.987043] SELinux:  Class user_namespace not defined in policy.
+[    4.993123] SELinux: the above unknown classes and permissions will be denied
+[    5.001693] SELinux:  policy capability network_peer_controls=1
+[    5.007608] SELinux:  policy capability open_perms=1
+[    5.012561] SELinux:  policy capability extended_socket_class=1
+[    5.018467] SELinux:  policy capability always_check_network=0
+[    5.024286] SELinux:  policy capability cgroup_seclabel=0
+[    5.029672] SELinux:  policy capability nnp_nosuid_transition=1
+[    5.035578] SELinux:  policy capability genfs_seclabel_symlinks=0
+[    5.041669] SELinux:  policy capability ioctl_skip_cloexec=0
+[    5.064971] usb 1-1.2.3: New USB device found, idVendor=413c, idProduct=2113, bcdDevice= 1.08
+[    5.073498] usb 1-1.2.3: New USB device strings: Mfr=0, Product=2, SerialNumber=0
+[    5.080973] usb 1-1.2.3: Product: Dell KB216 Wired Keyboard
+[    5.086696] audit: type=1403 audit(1719825706.436:3): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[    5.099341] input: Dell KB216 Wired Keyboard as /devices/platform/soc/11200000.usb/usb1/1-1/1-1.2/1-1.2.3/1-1.2.3:1.0/0003:413C:2113.0001/input/input2
+[    5.148322] usb 2-1.2.4: new SuperSpeed USB device number 5 using xhci-mtk
+[    5.165280] hid-generic 0003:413C:2113.0001: input,hidraw0: USB HID v1.11 Keyboard [Dell KB216 Wired Keyboard] on usb-11200000.usb-1.2.3/input0
+[    5.180897] usb 2-1.2.4: New USB device found, idVendor=04e8, idProduct=61ed, bcdDevice= 0.06
+[    5.189415] usb 2-1.2.4: New USB device strings: Mfr=3, Product=4, SerialNumber=2
+[    5.197066] input: Dell KB216 Wired Keyboard System Control as /devices/platform/soc/11200000.usb/usb1/1-1/1-1.2/1-1.2.3/1-1.2.3:1.1/0003:413C:2113.0002/input/input3
+[    5.211841] usb 2-1.2.4: Product: uSD Card Reader
+[    5.216537] usb 2-1.2.4: Manufacturer: Samsung
+[    5.220970] usb 2-1.2.4: SerialNumber: MC133512002160
+[    5.226141] input: Dell KB216 Wired Keyboard Consumer Control as /devices/platform/soc/11200000.usb/usb1/1-1/1-1.2/1-1.2.3/1-1.2.3:1.1/0003:413C:2113.0002/input/input4
+[    5.241317] hid-generic 0003:413C:2113.0002: input,hidraw1: USB HID v1.11 Device [Dell KB216 Wired Keyboard] on usb-11200000.usb-1.2.3/input1
+[    5.243104] usb 1-1.1.1: new high-speed USB device number 7 using xhci-mtk
+[    5.260977] usb-storage 2-1.2.4:1.0: USB Mass Storage device detected
+[    5.267632] scsi host0: usb-storage 2-1.2.4:1.0
+[    5.318744] audit: type=1400 audit(1719825706.668:4): avc:  granted  { execute } for  pid=240 comm="sh" name="crash_reporter" dev="mmcblk0p3" ino=33951 scontext=u:r:cros_init_scripts:s0 tcontext=u:object_r:cros_crash_reporter_exec:s0 tclass=file
+[    5.337842] usb 1-1.1.1: New USB device found, idVendor=0bda, idProduct=8153, bcdDevice=31.00
+[    5.349001] usb 1-1.1.1: New USB device strings: Mfr=1, Product=2, SerialNumber=6
+[    5.356500] usb 1-1.1.1: Product: USB 10/100/1000 LAN
+[    5.361595] usb 1-1.1.1: Manufacturer: Realtek
+[    5.366053] usb 1-1.1.1: SerialNumber: 001000001
+[    5.556862] init: early-failure main process (241) terminated with status 124
+[    5.594258] loop0: detected capacity change from 0 to 88
+[    5.651168] udevd[257]: Starting version 249
+[    6.092242] frecon[460]: Frecon using drm driver mediatek, version 1.0, date(20150513), desc(Mediatek SoC DRM)
+[    6.266946] EXT4-fs (dm-4): 1 orphan inode deleted
+[    6.271766] EXT4-fs (dm-4): recovery complete
+[    6.279440] EXT4-fs (dm-4): mounted filesystem with ordered data mode. Quota mode: journalled.
+[    6.289759] EXT4-fs (mmcblk0p8): mounted filesystem without journal. Quota mode: none.
+[    6.332244] scsi 0:0:0:0: Direct-Access     Samsung  uSD Card Reader  0006 PQ: 0 ANSI: 6
+[    6.347472] EXT4-fs (dm-4): re-mounted. Quota mode: journalled.
+[    6.492080] hx83102j spi1.0: hx83102j_sense_off: check False
+[    6.499674] hx83102j spi1.0: hx83102j_sense_off: Safe mode entered
+[    6.509529] hx83102j spi1.0: hx83102j_chip_detect: Detect IC HX83102J successfully
+[    6.517211] hx83102j spi1.0: himax_ts_register_interrupt: irq enabled at: 170
+[    6.524336] hx83102j spi1.0: himax_int_enable: Interrupt disabled
+[    6.549683] ERROR chromeos_startup: [platform.cc(421)] lstat() of "/mnt/stateful_partition/mount_encrypted_failed" failed.: No such file or directory (2)
+[    6.697119] frecon[460]: Frecon using drm driver mediatek, version 1.0, date(20150513), desc(Mediatek SoC DRM)
+[    6.708744] frecon[460]: Frecon using drm driver mediatek, version 1.0, date(20150513), desc(Mediatek SoC DRM)
+[    6.857816] sd 0:0:0:0: [sda] 250347520 512-byte logical blocks: (128 GB/119 GiB)
+[    6.865946] sd 0:0:0:0: [sda] Write Protect is off
+[    6.871370] sd 0:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[    6.887096] GPT:partition_entry_array_crc32 values don't match: 0x153a7285 != 0xad87297f
+[    6.895188] GPT:Primary header thinks Alt. header is not at the end of the disk.
+[    6.902570] GPT:21799080 != 250347519
+[    6.906229] GPT:Alternate GPT header not at the end of the disk.
+[    6.912223] GPT:21799080 != 250347519
+[    6.915874] GPT: Use GNU Parted to correct GPT errors.
+[    6.921010]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12
+[    6.929110] sd 0:0:0:0: [sda] Attached SCSI removable disk
+[    6.991609] frecon[460]: Unable to send display ownership DBus message to Chrome DisplayService: DBus not initialized
+[    7.001714] EXT4-fs (dm-6): mounted filesystem with ordered data mode. Quota mode: none.
+[    7.084784] audit: type=1400 audit(1719825708.434:5): avc:  granted  { execute } for  pid=556 comm="chromeos_startu" name="crash_reporter" dev="mmcblk0p3" ino=33951 scontext=u:r:chromeos_startup:s0 tcontext=u:object_r:cros_crash_reporter_exec:s0 tclass=file
+[    7.125273] WARNING chromeos_startup: [chromeos_startup.cc(901)] Unable to collect early logs and crashes.
+[    7.221248] ERROR chromeos_startup: [platform.cc(1046)] open: /var/empty: No such file or directory (2)
+[    7.351711] WARNING chromeos_startup: [stateful_mount.cc(482)] Failed to read from /mnt/stateful_partition/.update_available: No such file or directory (2)
+[    7.365702] EXT4-fs (dm-4): re-mounted. Quota mode: journalled.
+[    7.423785] audit: type=1400 audit(1719825708.773:6): avc:  denied  { search } for  pid=609 comm="rsyslogd" name="hosts.d" dev="mmcblk0p3" ino=23821 scontext=u:r:cros_rsyslogd:s0 tcontext=u:object_r:cros_run_crosdns:s0 tclass=dir permissive=0
+[    7.445528] audit: type=1400 audit(1719825708.773:7): avc:  denied  { create } for  pid=609 comm="rsyslogd" scontext=u:r:cros_rsyslogd:s0 tcontext=u:r:cros_rsyslogd:s0 tclass=udp_socket permissive=0
+[    7.529166] frecon[460]: DBUS initialized.
+[    7.621013] init: bluetoothd pre-start process (730) terminated with status 1
+[    7.635734] LoadPin: mmcblk0p3 (179:3): writable
+[    7.646316] LoadPin: enforcement can be disabled.
+[    7.652715] LoadPin: kernel-module pinned obj="/lib/modules/6.1.92-14392-gc3766de11d91-dirty/kernel/drivers/hid/hid-vivaldi-common.ko.gz" pid=297 cmdline="udevd --daemon"
+[    7.686084] cros-ec-sensorhub cros-ec-sensorhub.5.auto: no info for EC sensor 0 : -22/3
+[    7.686761] usbcore: registered new device driver r8152-cfgselector
+[    7.705473] cros-ec-sensorhub cros-ec-sensorhub.5.auto: no info for EC sensor 1 : -22/3
+[    7.783439] r8152-cfgselector 1-1.1.1: reset high-speed USB device number 7 using xhci-mtk
+[    7.886864] r8152 1-1.1.1:1.0: load rtl8153b-2 v2 04/27/23 successfully
+[    7.923090] r8152 1-1.1.1:1.0 eth0: v1.12.13
+[    7.930291] usbcore: registered new interface driver r8152
+[    8.011807] udevd[289]: Using default interface naming scheme 'v249'.
+[    8.096556] pci 0000:01:00.0: attach allowed to drvr mt7921e [internal device]
+[    8.106017] mt7921e 0000:01:00.0: Adding to iommu group 0
+[    8.111617] mt7921e 0000:01:00.0: enabling device (0000 -> 0002)
+[    8.137207] mt7921e 0000:01:00.0: ASIC revision: 79610010
+[    8.214224] Bluetooth: bt_init() Core ver 2.22
+[    8.219435] NET: Registered PF_BLUETOOTH protocol family
+[    8.225350] Bluetooth: bt_init() HCI device and connection manager initialized
+[    8.232735] Bluetooth: hci_sock_init() HCI socket layer initialized
+[    8.239006] Bluetooth: l2cap_init_sockets() L2CAP socket layer initialized
+[    8.245930] mt7921e 0000:01:00.0: HW/SW Version: 0x8a108a10, Build Time: 20240219110958a
+[    8.245930] 
+[    8.246481] Bluetooth: sco_init() SCO socket layer initialized
+[    8.316736] loop1: detected capacity change from 0 to 194808
+
+Developer Console
+
+To return to the browser, press:
+
+  [ Ctrl ] and [ Alt ] and [ <- ]  (F1)
+
+To use this console, developer mode must be enabled.
+Doing so will destroy any saved data on the system.
+
+In developer mode, it is possible to
+- login and sudo as user 'chronos'
+- require a password for sudo and login(*)
+- disable power management behavior (screen dimming):
+  sudo initctl stop powerd
+- install your own operating system image!
+
+* To set a password for 'chronos', run the following [    8.508466] mt7921e 0000:01:00.0: WM Firmware Version: ____010000, Build Time: 20240219111038
+as root:
+
+chromeos-setdevpasswd
+
+If you are having trouble booting a self-signed kernel, you may need to
+enable USB booting.  To do so, run the following as root:
+
+enable_dev_usb_boot
+
+Have fun and send patches!
+
+localhost login: [    8.550886] mt7921e 0000:01:00.0: Invalid MAC address, using random address 3a:e3:23:29:75:33
+[    8.570081] hx83102j spi1.0: himax_initial_work: request file himax_i2chid_1003.bin
+[    8.583346] hx83102j spi1.0: himax_mcu_firmware_update_zf: Updating FW - total FW size = 261120
+[    8.593014] hx83102j spi1.0: hx83102j_sense_off: check False
+[    8.600852] hx83102j spi1.0: hx83102j_sense_off: Safe mode entered
+[    8.614766] hx83102j spi1.0: himax_zf_part_info: main code sz = 108544, config sz = 35408
+[    8.626647] hx83102j spi1.0: himax_sram_write_crc_check: Write FW to SRAM - total write size = 108544
+[    8.728116] hx83102j spi1.0: himax_sram_write_crc_check: HW CRC OK in 0 time
+[    8.735503] hx83102j spi1.0: himax_zf_part_info: Write cfg to SRAM - total write size = 35408
+[    8.782552] hx83102j spi1.0: himax_cable_detect_func: Cable status change: disconnected
+[    8.800503] hx83102j spi1.0: himax_update_fw: TP FW upgrade OK
+[    8.806346] hx83102j spi1.0: himax_initial_work: Update FW success
+[    8.823497] hx83102j spi1.0: hx83102j_sense_on: software reset false
+[    8.880682] hx83102j spi1.0: himax_mcu_power_on_init: waiting for FW reload data
+[    8.891272] hx83102j spi1.0: himax_mcu_power_on_init: wait FW reload 1 times
+[    8.899930] hx83102j spi1.0: himax_mcu_read_FW_status:    DBG_MSG(0x10007F40) = 0x71, 0x00, 0x00, 0x00
+[    8.910813] hx83102j spi1.0: himax_mcu_read_FW_status:  FW_STATUS(0x900000A8) = 0x05, 0x00, 0x00, 0x00
+[    8.922721] hx83102j spi1.0: himax_mcu_read_FW_status:  DD_STATUS(0x900000E8) = 0x04, 0x3D, 0x02, 0x08
+[    8.933698] hx83102j spi1.0: himax_mcu_read_FW_status: RESET_FLAG(0x900000E4) = 0x02, 0x00, 0x00, 0x00
+[    8.957991] hx83102j spi1.0: himax_mcu_power_on_init: FW reload done
+[    8.977318] hx83102j spi1.0: himax_mcu_tp_info_check: rx_num = 50, tx_num = 32
+[    8.984542] hx83102j spi1.0: himax_mcu_tp_info_check: max_point = 10
+[    8.990886] hx83102j spi1.0: himax_mcu_tp_info_check: interrupt_is_edge = false, stylus_function = true
+[    9.000267] hx83102j spi1.0: himax_mcu_tp_info_check: stylus_v2 = false, stylus_ratio = 1
+[    9.008516] hx83102j spi1.0: himax_mcu_tp_info_check: TOUCH INFO updated
+[    9.016819] hx83102j spi1.0: himax_mcu_read_FW_ver: PANEL_VER: 27
+[    9.022907] hx83102j spi1.0: himax_mcu_read_FW_ver: FW_VER: C403
+[    9.030495] hx83102j spi1.0: himax_mcu_read_FW_ver: TOUCH_VER: 8
+[    9.036494] hx83102j spi1.0: himax_mcu_read_FW_ver: DISPLAY_VER: 0
+[    9.044254] hx83102j spi1.0: himax_mcu_read_FW_ver: CID_VER: 2305
+[    9.051928] hx83102j spi1.0: himax_mcu_read_FW_ver: Cusomer ID : Lenovo
+[    9.060682] hx83102j spi1.0: himax_mcu_read_FW_ver: Project ID : Duet
+[    9.334711] udevd[1506]: Using default interface naming scheme 'v249'.
+[    9.594101] hx83102j spi1.0: Update ts->latest_power_status = 1
+[    9.603002] hx83102j spi1.0: himax_cable_detect_func: Cable status change: connected
+[   10.068211] input: hid-hxtp 4858:1003 as /devices/platform/soc/11010000.spi/spi_master/spi1/spi1.0/001C:4858:1003.0003/input/input5
+[   10.081588] input: hid-hxtp 4858:1003 Stylus as /devices/platform/soc/11010000.spi/spi_master/spi1/spi1.0/001C:4858:1003.0003/input/input6
+[   10.094249] input: hid-hxtp 4858:1003 UNKNOWN as /devices/platform/soc/11010000.spi/spi_master/spi1/spi1.0/001C:4858:1003.0003/input/input7
+[   10.107068] input: hid-hxtp 4858:1003 UNKNOWN as /devices/platform/soc/11010000.spi/spi_master/spi1/spi1.0/001C:4858:1003.0003/input/input8
+[   10.129964] hid-multitouch 001C:4858:1003.0003: input,hidraw2: <UNKNOWN> HID v3.00 Device [hid-hxtp 4858:1003] on 
+[   10.141906] hx83102j spi1.0: himax_int_enable: Interrupt enabled
+[   11.258113] hx83102j spi1.0: Update ts->latest_power_status = 1
+[   11.266858] hx83102j spi1.0: himax_cable_detect_func: Cable status change: connected
+[   12.093337] init: failsafe-delay main process (714) killed by TERM signal
+[   12.203333] fuse: init (API version 7.37)
+[   12.262031] init: secagentd post-start process (1745) terminated with status 2
+[   12.581470] fscrypt: AES-256-CTS-CBC using implementation "cts-cbc-aes-ce"
+[   12.943852] IPv6: ADDRCONF(NETDEV_CHANGE): arc_ns0: link becomes ready
+[   12.950977] IPv6: ADDRCONF(NETDEV_CHANGE): veth0: link becomes ready
+[   12.963706] sof-audio-of-mt8186 10b80000.adsp: DT DSP detected
+[   12.969725] sof-audio-of-mt8186 10b80000.adsp: assigned reserved memory node adsp_dma_mem_region
+[   12.987904] sof-audio-of-mt8186 10b80000.adsp: Firmware info: version 2:7:99-1dec0
+[   12.995526] sof-audio-of-mt8186 10b80000.adsp: Firmware: ABI 3:28:0 Kernel ABI 3:23:0
+[   13.003962] sof-audio-of-mt8186 10b80000.adsp: unknown sof_ext_man header type 3 size 0x30
+[   13.015533] sof-audio-of-mt8186 10b80000.adsp: Firmware info: version 2:7:99-1dec0
+[   13.023296] sof-audio-of-mt8186 10b80000.adsp: Firmware: ABI 3:28:0 Kernel ABI 3:23:0
+[   13.246549] IPv6: ADDRCONF(NETDEV_CHANGE): veth1: link becomes ready
+[   13.429331] udevd[1968]: Using default interface naming scheme 'v249'.
+[   13.791814] tas2781-codec 0-004c: Direct firmware load for tas2563_cal_0x4c.bin failed with error -2
+[   13.801486] tas2781-codec 0-004c: tas2781_load_calibration: Request firmware tas2563_cal_0x4c.bin failed
+[   13.811427] tas2781-codec 0-004c: tasdevice_fw_ready: load tas2563_cal_0x4c.bin error, default will effect
+[   13.821761] tas2781-codec 0-004c: Direct firmware load for tas2563_cal_0x4f.bin failed with error -2
+[   13.831950] sof-audio-of-mt8186 10b80000.adsp: Topology: ABI 3:28:0 Kernel ABI 3:23:0
+[   13.842021] tas2781-codec 0-004c: tas2781_load_calibration: Request firmware tas2563_cal_0x4f.bin failed
+[   13.843739] mt8188_mt6359 sound: ASoC: Parent card not yet available, widget card binding deferred
+[   13.851865] tas2781-codec 0-004c: tasdevice_fw_ready: load tas2563_cal_0x4f.bin error, default will effect
+[   13.871002] sof-audio-of-mt8186 10b80000.adsp: ipc tx error for 0x50040000 (msg/reply size: 136/136): -5
+[   13.880490] sof-audio-of-mt8186 10b80000.adsp: kcontrol 7 read failed for widget CODEC_ADAPTER2.0
+[   13.890698] sof-audio-of-mt8186 10b80000.adsp: ipc tx error for 0x50040000 (msg/reply size: 136/136): -5
+[   13.900309] sof-audio-of-mt8186 10b80000.adsp: kcontrol 1 read failed for widget CODEC_ADAPTER1.0
+[   13.910447] hdmi-audio-codec hdmi-audio-codec.17.auto: ASoC: sink widget Capture overwritten
+[   13.934311] mt8188_mt6359 sound: ASoC: driver name too long 'sof-mt8188_tas2563_8326' -> 'sof-mt8188_tas2'
+[   13.937275] mtk-apu-mailbox 190e1000.mailbox: registered mtk apu mailbox
+[   13.983963] mtk-aie-5.3 15310000.aie: Adding to iommu group 2
+[   14.008808] apu_hw_logger 19024000.apusys-hw-logger: Adding to iommu group 3
+[   14.026756] mtk-vcodec-dec 18000000.video-codec: Adding to iommu group 4
+[   14.037643] input: sof-mt8188_tas2563_8326 Headset Jack as /devices/platform/sound/sound/card0/input10
+[   14.050850] mtk-aie-5.3 15310000.aie: AIE : Success to mtk_aie_probe
+[   14.104986] mtk-apu 19001000.remoteproc: Adding to iommu group 5
+[   14.106747] input: sof-mt8188_tas2563_8326 DP Jack as /devices/platform/sound/sound/card0/input11
+[   14.129633] remoteproc remoteproc2: remoteproc is available
+[   14.143632] remoteproc remoteproc2: powering up remoteproc
+[   14.149172] remoteproc remoteproc2: Booting fw image mediatek/mt8188/apusys.img, size 1699648
+[   14.160679] mtk-apu 19001000.remoteproc: mtk_apu_dram_boot_init: iommu_map done
+[   14.168125] mtk-apu 19001000.remoteproc: mtk_apu_rv_smc_call: smc call 8
+[   14.174854] mtk-apu 19001000.remoteproc: mtk_apu_setup_sec_mem: 0
+[   14.181174] mtk-apu 19001000.remoteproc: mtk_apu_start: try to boot uP
+[   14.189331] mtk-apu 19001000.remoteproc: mtk_apu_rv_smc_call: smc call 7
+[   14.196754] mtk-apu 19001000.remoteproc: mtk_apu_rv_smc_call: smc call 2
+[   14.203455] mtk-apu 19001000.remoteproc: mtk_apu_rv_smc_call: smc call 3
+[   14.210165] mtk-apu 19001000.remoteproc: mtk_apu_rv_smc_call: smc call 4
+[   14.214032] seninf 16010000.seninf-top:csi_receiver@0: seninf_open open_refcnt 1
+[   14.218603] mtk-apu 19001000.remoteproc: mtk_apu_rv_smc_call: smc call 5
+[   14.224288] seninf 16010000.seninf-top:csi_receiver@0: seninf_close open_refcnt 0
+[   14.243052] mtk-apu 19001000.remoteproc: APU uP boot done. boot time: 0 s, 3690923 ns. fw_ver: FW_VER/mt8188/acc29520cf79da02512b31f7f449a782887f0c4d/I8476eebd94edecd115094ee0ddd45f5bfa465ee5
+[   14.243285] mtk-apu 19001000.remoteproc: creating channel mdla-tx-rpmsg addr 0x8
+[   14.250164] mtk-vcodec-enc 1a020000.venc: Adding to iommu group 4
+[   14.260092] remoteproc remoteproc2: remote processor remoteproc is now up
+[   14.281282] mtk-apu 19001000.remoteproc: creating channel mdla-rx-rpmsg addr 0x9
+[   14.289281] mtk-apu 19001000.remoteproc: creating channel apu-edma-rpmsg addr 0xb
+[   14.297271] mtk-apu 19001000.remoteproc: creating channel apu-mnoc-rpmsg addr 0xc
+[   14.305274] mtk-apu 19001000.remoteproc: creating channel mvpu-tx-rpmsg addr 0xd
+[   14.306364] usbcore: registered new interface driver btusb
+[   14.313278] mtk-apu 19001000.remoteproc: creating channel mvpu-rx-rpmsg addr 0xe
+[   14.326282] mtk-apu 19001000.remoteproc: creating channel apupwr-tx-rpmsg addr 0x6
+[   14.334279] mtk-apu 19001000.remoteproc: creating channel apupwr-rx-rpmsg addr 0x7
+[   14.342286] mtk-apu 19001000.remoteproc: creating channel apu-mdw-rpmsg addr 0x4
+[   14.350208] Bluetooth: btmtk_setup_firmware_79xx() hci0: HW/SW Version: 0x008a008a, Build Time: 20240219111427
+[   14.351299] mtk_apu_timesync_work_func 18
+[   14.399597] mtk-jpeg 1a030000.jpgenc: Adding to iommu group 4
+[   14.405565] mtk-jpeg 1a030000.jpgenc: use 34bits: 1
+[   14.449654] mtk-jpeg 1a030000.jpgenc: mtk-jpeg-enc device registered as /dev/video114 (81,122)
+[   14.458460] mtk-jpeg 1a040000.jpgdec: Adding to iommu group 4
+[   14.464305] mtk-jpeg 1a040000.jpgdec: use 34bits: 1
+[   14.469421] mtk-jpeg 1a040000.jpgdec: mtk-jpeg-dec device registered as /dev/video115 (81,123)
+[   14.477926] seninf 16010000.seninf-top:csi_receiver@1: seninf_open open_refcnt 1
+[   14.485448] seninf 16010000.seninf-top:csi_receiver@1: seninf_close open_refcnt 0
+[   14.642680] usbcore: registered new interface driver cdc_ether
+[   14.655452] mdw_init register mdw_mem...
+[   14.659385] mdw_mem_rsc_init +
+[   14.667632] apumem_driver soc:mtk-apu-mem-code: Adding to iommu group 3
+[   14.678061] apumem_probe start, dev:soc:mtk-apu-mem-code
+[   14.685039] apumem_probe mask 0x3ffffffff type 1
+[   14.692992] apumem_probe dma_set_mask_and_coherent 0x3ffffffff type 1
+[   14.695985] udevd[2026]: Using default interface naming scheme 'v249'.
+[   14.699508] apumem_probe dma_set_mask 0x3ffffffff type 1
+[   14.711457] Register type[1] Done
+[   14.715117] apumem_probe +
+[   14.742254] apumem_driver soc:mtk-apu-mem-data: Adding to iommu group 6
+[   14.754476] apumem_probe start, dev:soc:mtk-apu-mem-data
+[   14.759945] apumem_probe mask 0x3ffffffff type 2
+[   14.764585] apumem_probe dma_set_mask_and_coherent 0x3ffffffff type 2
+[   14.771035] apumem_probe dma_set_mask 0x3ffffffff type 2
+[   14.781600] Register type[2] Done
+[   14.787481] apumem_probe +
+[   14.800724] apumem_init:107
+[   14.803718] mdw_init register misc...
+[   14.832696] mdw_init register rpmsg...
+[   14.842052] mdw_rpmsg_probe +
+[   14.845033] apu-mdw-rpmsg 19001000.remoteproc.apu-mdw-rpmsg.4.-1: set mem done
+[   14.865772] cdc_ncm 2-1.2.2:2.0: MAC-Address: 08:26:ae:38:d1:87
+[   14.869553] apu-mdw-rpmsg 19001000.remoteproc.apu-mdw-rpmsg.4.-1: mdw dev init type(1-0)
+[   14.871714] cdc_ncm 2-1.2.2:2.0: setting rx_max = 16384
+[   14.880007] apu-mdw-rpmsg 19001000.remoteproc.apu-mdw-rpmsg.4.-1: 0x00000000ffeff000
+[   14.892789] mdw_rpmsg_probe -
+[   14.895763] apu-mdw-rpmsg 19001000.remoteproc.apu-mdw-rpmsg.4.-1: [warn] apusys: rv infos(3)(0x16/0x16)(0x36/0x36)
+[   14.896093] cdc_ncm 2-1.2.2:2.0: setting tx_max = 16384
+[   14.908350] mdw_rv_dev_init_func: late init done
+[   14.917683] mdw_init init done
+[   14.958497] cdc_ncm 2-1.2.2:2.0 eth1: register 'cdc_ncm' at usb-11200000.usb-1.2.2, CDC NCM (NO ZLP), 08:26:ae:38:d1:87
+[   14.977019] usbcore: registered new interface driver cdc_ncm
+[   14.995195] usbcore: registered new interface driver cdc_wdm
+[   15.042001] usbcore: registered new interface driver cdc_mbim
+[   15.236868] remoteproc remoteproc0: powering up scp
+[   15.245779] remoteproc remoteproc0: Booting fw image mediatek/mt8188/scp.img, size 367016
+[   15.249385] mtk-vdec-comp 18010000.vcodec-lat: Adding to iommu group 4
+[   15.253991] platform 10500000.scp: IPI buf addr 0x000cfb40
+[   15.284227] mtk-vdec-comp 18025000.vcodec-core: Adding to iommu group 4
+[   15.307096] platform 10500000.scp: SCP is ready. FW version geralt_scp_v2.0.24843-d1c1981db
+[   15.307096] platform 10500000.scp: creating channel cros-ec-rpmsg addr 0xd
+[   15.307109] remoteproc remoteproc0: remote processor scp is now up
+[   15.337186] udevd[1999]: Using default interface naming scheme 'v249'.
+[   15.628801] init: send-boot-elog-metrics main process (3838) terminated with status 1
+[   15.661336] loop2: detected capacity change from 0 to 12328
+[   15.734109] init: cros-camera-diagnostics main process (3902) terminated with status 127
+[   15.744731] init: cros-camera-diagnostics main process ended, respawning
+[   16.182829] zram: Added device: zram0
+[   16.320586] zram0: detected capacity change from 0 to 23540848
+[   16.373923] Adding 11770420k swap on /dev/zram0.  Priority:-2 extents:1 across:11770420k SS
+[   16.395879] loop3: detected capacity change from 0 to 2097152
+[   16.409105] loop4: detected capacity change from 0 to 14336
+[   16.470336] async_tx: api initialized (async)
+[   16.478826] xor: measuring software checksum speed
+[   16.485573]    8regs           :  5246 MB/sec
+[   16.491751]    32regs          :  5483 MB/sec
+[   16.498463]    arm64_neon      :  4207 MB/sec
+[   16.502821] xor: using function: 32regs (5483 MB/sec)
+[   16.726541] zram: setup backing device /dev/mapper/zram-writeback
+[   17.367852] Bluetooth: btusb_mtk_setup() hci0: Device setup in 2989802 usecs
+[   17.374944] Bluetooth: hci_dev_setup_sync() hci0: HCI Enhanced Setup Synchronous Connection command is advertised, but not supported.
+[   17.453749] Bluetooth: aosp_do_open() hci0: AOSP extensions version v1.00
+[   17.460564] Bluetooth: aosp_do_open() hci0: AOSP quality report is supported
+[   18.027508] seninf 16010000.seninf-top:csi_receiver@0: seninf_open open_refcnt 1
+[   18.036560] seninf 16010000.seninf-top:csi_receiver@1: seninf_open open_refcnt 1
+[   19.226416] camera-dip 15000000.imgsys_fw: mtk_imgsys_videoc_s_meta_fmt:MTK-ISP-DIP-V4L2:SIGDEVN: dev_fmt(0) not found, use default(1919308877)
+[   20.312906] IPv6: ADDRCONF(NETDEV_CHANGE): eth1: link becomes ready
+[   20.394987] 8021q: 802.1Q VLAN Support v1.8
+[   21.192746] loop5: detected capacity change from 0 to 16384
+[   21.213171] device-mapper: verity: sha256 using implementation "sha256-ce"
+[   35.067171] vaud18: disabling
+[   35.070412] va09: disabling
+[   35.073321] pp3300_s3: disabling
+[   44.275136] loop6: detected capacity change from 0 to 16384
+[   44.308156] device-mapper: verity: sha256 using implementation "sha256-ce"
+[  459.202189] hx83102j spi1.0: himax_int_enable: Interrupt disabled

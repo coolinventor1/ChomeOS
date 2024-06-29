@@ -622,15 +622,63 @@ static void mtk_dp_set_msa(struct mtk_dp *mtk_dp)
 			   PGEN_VFDE_ACTIVE_WIDTH_DP_ENC0_P0_MASK);
 }
 
+static int mtk_dp_set_misc_0(struct mtk_dp *mtk_dp)
+{
+	u8 ret;
+	u8 misc0;
+	u8 depth;
+	u8 color_format;
+
+	ret = drm_dp_dpcd_readb(&mtk_dp->aux, DP_TEST_MISC0,
+				&misc0);
+	if (ret < 1) {
+		drm_err(mtk_dp->drm_dev, "TEST MISC read failed\n");
+		return DP_TEST_NAK;
+	}
+
+	/* Only support 8 bits currently */
+	switch (misc0 & DP_TEST_BIT_DEPTH_MASK) {
+	case DP_TEST_BIT_DEPTH_6:
+	case DP_TEST_BIT_DEPTH_8:
+	case DP_TEST_BIT_DEPTH_10:
+	case DP_TEST_BIT_DEPTH_12:
+	case DP_TEST_BIT_DEPTH_16:
+	default:
+		depth = DP_TEST_BIT_DEPTH_8;
+		break;
+	}
+
+	switch (mtk_dp->info.format) {
+	case DP_PIXELFORMAT_RGB:
+		color_format = DP_COLOR_FORMAT_RGB;
+		break;
+	case DP_PIXELFORMAT_YUV444:
+		color_format = DP_COLOR_FORMAT_YCbCr444;
+		break;
+	case DP_PIXELFORMAT_YUV422:
+		color_format = DP_COLOR_FORMAT_YCbCr422;
+		break;
+	default:
+		color_format = DP_COLOR_FORMAT_RGB;
+		break;
+	}
+
+	/* Update MISC0 */
+	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_3034,
+			   depth, DP_TEST_BIT_DEPTH_MASK);
+
+	/* update MISC0 */
+	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_3034,
+						color_format << DP_TEST_COLOR_FORMAT_SHIFT,
+						DP_TEST_COLOR_FORMAT_MASK);
+
+	return 0;
+}
+
 static int mtk_dp_set_color_format(struct mtk_dp *mtk_dp,
 				   enum dp_pixelformat color_format)
 {
 	u32 val;
-
-	/* update MISC0 */
-	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_3034,
-			   color_format << DP_TEST_COLOR_FORMAT_SHIFT,
-			   DP_TEST_COLOR_FORMAT_MASK);
 
 	switch (color_format) {
 	case DP_PIXELFORMAT_YUV422:
@@ -653,10 +701,6 @@ static int mtk_dp_set_color_format(struct mtk_dp *mtk_dp,
 static void mtk_dp_set_color_depth(struct mtk_dp *mtk_dp)
 {
 	/* Only support 8 bits currently */
-	/* Update MISC0 */
-	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_3034,
-			   DP_MSA_MISC_8_BPC, DP_TEST_BIT_DEPTH_MASK);
-
 	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_303C,
 			   VIDEO_COLOR_DEPTH_DP_ENC0_P0_8BIT,
 			   VIDEO_COLOR_DEPTH_DP_ENC0_P0_MASK);
@@ -2012,8 +2056,16 @@ static void mtk_dp_audio_setup(struct mtk_dp *mtk_dp,
 
 static int mtk_dp_video_config(struct mtk_dp *mtk_dp)
 {
+	int ret;
+
 	mtk_dp_config_mn_mode(mtk_dp);
 	mtk_dp_set_msa(mtk_dp);
+	ret = mtk_dp_set_misc_0(mtk_dp);
+	if (ret) {
+		drm_err(mtk_dp->drm_dev, "Can't parse capabilities\n");
+		return ret;
+	}
+
 	mtk_dp_set_color_depth(mtk_dp);
 	return mtk_dp_set_color_format(mtk_dp, mtk_dp->info.format);
 }
@@ -2527,10 +2579,9 @@ static u32 *mtk_dp_bridge_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
 	struct drm_display_mode *mode = &crtc_state->adjusted_mode;
 	struct drm_display_info *display_info =
 		&conn_state->connector->display_info;
-	u32 rate = min_t(u32, drm_dp_max_link_rate(mtk_dp->rx_cap) *
-			      drm_dp_max_lane_count(mtk_dp->rx_cap),
-			 drm_dp_bw_code_to_link_rate(mtk_dp->max_linkrate) *
-			 mtk_dp->max_lanes);
+	u32 lane_count_min = mtk_dp->train_info.lane_count;
+	u32 rate = drm_dp_bw_code_to_link_rate(mtk_dp->train_info.link_rate) *
+			 lane_count_min;
 
 	*num_input_fmts = 0;
 

@@ -1183,20 +1183,30 @@ static int mtk_aie_job_ready(void *priv)
 
 	if (!ctx->fh.m2m_ctx) {
 		dev_info(fd->dev, "Memory-to-memory context is NULL\n");
-		ret = 0;
-		goto ctrl_ret;
+		return 0;
 	}
 
-	if (!(fd->fd_state & (STATE_INIT | STATE_OPEN))) {
+	if (!(fd->fd_state & STATE_OPEN)) {
 		dev_err(fd->dev, "%s fd state fail: %d\n", __func__, fd->fd_state);
-		ret = 0;
-		goto ctrl_ret;
+		return 0;
 	}
 
 	mutex_lock(&fd->fd_lock);
 
 	src_buf = v4l2_m2m_next_src_buf(ctx->fh.m2m_ctx);
 	dst_buf = v4l2_m2m_next_dst_buf(ctx->fh.m2m_ctx);
+
+	if (!src_buf || !dst_buf) {
+		dev_err(fd->dev, "src or dst buf is NULL\n");
+		ret = 0;
+		goto err_unlock;
+	}
+
+	if (!(fd->fd_state & STATE_INIT)) {
+		dev_err(fd->dev, "%s fd state fail: %d\n", __func__, fd->fd_state);
+		ret = 0;
+		goto err_unlock;
+	}
 
 	mtk_aie_fill_user_param(fd, &fd_param.user_param, &ctx->hdl);
 
@@ -1260,9 +1270,10 @@ static int mtk_aie_job_ready(void *priv)
 err_unlock:
 	mutex_unlock(&fd->fd_lock);
 
-ctrl_ret:
-	/* Complete request controls if any */
-	v4l2_ctrl_request_complete(src_buf->vb2_buf.req_obj.req, &ctx->hdl);
+	if (src_buf) {
+		/* Complete request controls if any */
+		v4l2_ctrl_request_complete(src_buf->vb2_buf.req_obj.req, &ctx->hdl);
+	}
 
 	return ret;
 }

@@ -2099,7 +2099,7 @@ static int aie_config_y2r(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg,
 		sr_crp_h = fd->base_para->crop_height;
 		yuv2rgb_cfg = (u32 *)fd->base_para->fd_yuv2rgb_cfg_va;
 		pym0_out_w = fd->base_para->pyramid_width;
-	} else if (mode == ATTRIBUTEMODE) {
+	} else {/* for ATTRIBUTEMODE mode */
 		sr_crp_w = fd->attr_para->crop_width[fd->attr_para->w_idx];
 		sr_crp_h = fd->attr_para->crop_height[fd->attr_para->w_idx];
 		yuv2rgb_cfg =
@@ -2316,13 +2316,8 @@ static int aie_config_rs(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 	u16 sr_crp_h = 0;
 	int i = 0;
 
-	if (aie_cfg->sel_mode == FDMODE) {
-		sr_crp_w = fd->base_para->crop_width;
-		sr_crp_h = fd->base_para->crop_height;
-	} else if (aie_cfg->sel_mode == ATTRIBUTEMODE) {
-		sr_crp_w = fd->attr_para->crop_width[fd->attr_para->w_idx];
-		sr_crp_h = fd->attr_para->crop_height[fd->attr_para->w_idx];
-	}
+	sr_crp_w = fd->base_para->crop_width;
+	sr_crp_h = fd->base_para->crop_height;
 
 	rs_cfg = (u32 *)fd->base_para->fd_rs_cfg_va;
 
@@ -2426,13 +2421,8 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 	u32 cal_x = 0;
 	u32 cal_y = 0;
 
-	if (aie_cfg->sel_mode == FDMODE) {
-		sr_crp_w = fd->base_para->crop_width;
-		sr_crp_h = fd->base_para->crop_height;
-	} else if (aie_cfg->sel_mode == ATTRIBUTEMODE) {
-		sr_crp_w = fd->attr_para->crop_width[fd->attr_para->w_idx];
-		sr_crp_h = fd->attr_para->crop_height[fd->attr_para->w_idx];
-	}
+	sr_crp_w = fd->base_para->crop_width;
+	sr_crp_h = fd->base_para->crop_height;
 
 	pyramid0_out_w = fd->base_para->pyramid_width;
 	pyramid0_out_h = pyramid0_out_w * sr_crp_h / sr_crp_w;

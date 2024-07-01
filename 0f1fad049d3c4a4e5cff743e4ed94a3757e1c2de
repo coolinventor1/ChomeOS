@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f5a3bc2_b29ede4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-07-01T01:24:36Z",
+      "side": 1,
+      "message": "kernel CL don\u0027t seem to Depend Browser\u0027s CL. At least I haven\u0027t seen it yet. Please correct me if I\u0027m wrong.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "0f1fad049d3c4a4e5cff743e4ed94a3757e1c2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "14aa7354_3c2abfab",

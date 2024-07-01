@@ -869,13 +869,13 @@ static int mtk_aie_s_fmt_out_mp(struct file *file, void *fh,
 {
 	struct mtk_aie_ctx *ctx = fh_to_ctx(fh);
 	struct vb2_queue *vq = v4l2_m2m_get_vq(ctx->fh.m2m_ctx, f->type);
-	struct mtk_aie_dev *fd = NULL;
+	struct mtk_aie_dev *fd = ctx->fd_dev;
 	const struct v4l2_pix_format_mplane *fmt = NULL;
 
-	if (!ctx)
+	if (!vq) {
+		dev_err(fd->dev, "%s vq is NULL!\n", __func__);
 		return -EINVAL;
-
-	fd = ctx->fd_dev;
+	}
 
 	/* Change not allowed if queue is streaming. */
 	if (vb2_is_streaming(vq))

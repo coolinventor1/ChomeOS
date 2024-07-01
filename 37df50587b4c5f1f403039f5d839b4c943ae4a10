@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ab5110_8c4480fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1555083
+      },
+      "writtenOn": "2024-07-01T17:45:30Z",
+      "side": 1,
+      "message": "Hi Kun, can you please verify the latest patch and add a +1 verified . We can merge once that is complete. Thanks.",
+      "revId": "37df50587b4c5f1f403039f5d839b4c943ae4a10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

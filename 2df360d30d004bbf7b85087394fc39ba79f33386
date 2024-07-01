@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf92cd6_5a577aa9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-07-01T10:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f8d663b_8fc91a38",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "2df360d30d004bbf7b85087394fc39ba79f33386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46888fb2_ed67a9da",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-07-01T04:00:55Z",
       "side": 1,
       "message": "Add a line and describe how you tested this with these SKUs e.g. speaker can output audio etc.",
+      "revId": "2df360d30d004bbf7b85087394fc39ba79f33386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "061fbfd8_578797ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-07-01T10:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46888fb2_ed67a9da",
       "revId": "2df360d30d004bbf7b85087394fc39ba79f33386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "711d134c_bc5c78ba",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-07-01T10:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "546a1c48_7fd2dfd6",
+      "range": {
+        "startLine": 80,
+        "startChar": 50,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "2df360d30d004bbf7b85087394fc39ba79f33386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "491d8df1_68b54e28",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0124dc42_f4023cf6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-rev4-sku4.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-07-01T10:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "491d8df1_68b54e28",
+      "revId": "2df360d30d004bbf7b85087394fc39ba79f33386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73f02951_6faeac3d",
@@ -94,6 +178,24 @@
       "writtenOn": "2024-07-01T04:00:55Z",
       "side": 1,
       "message": "Drop blank line",
+      "revId": "2df360d30d004bbf7b85087394fc39ba79f33386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d56ac160_f86e2378",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-rev4-sku6.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-07-01T10:48:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f02951_6faeac3d",
       "revId": "2df360d30d004bbf7b85087394fc39ba79f33386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

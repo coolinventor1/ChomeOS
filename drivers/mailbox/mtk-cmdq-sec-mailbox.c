@@ -416,7 +416,7 @@ static int cmdq_sec_fill_iwc_msg(struct cmdq_sec_context *context,
 {
 	struct iwc_cmdq_message_t *iwc_msg = NULL;
 	struct cmdq_sec_data *data = (struct cmdq_sec_data *)sec_task->task.pkt->sec_data;
-	u32 size = 0, *instr;
+	u32 *instr;
 
 	iwc_msg = (struct iwc_cmdq_message_t *)context->iwc_msg;
 
@@ -433,11 +433,8 @@ static int cmdq_sec_fill_iwc_msg(struct cmdq_sec_context *context,
 	}
 
 	iwc_msg->command.thread = thrd_idx;
-	iwc_msg->command.scenario = sec_task->scenario;
-	size = sec_task->task.pkt->cmd_buf_size;
-	memcpy(iwc_msg->command.va_base, sec_task->task.pkt->va_base, size);
-	iwc_msg->command.cmd_size += size;
-
+	iwc_msg->command.cmd_size = sec_task->task.pkt->cmd_buf_size;
+	memcpy(iwc_msg->command.va_base, sec_task->task.pkt->va_base, iwc_msg->command.cmd_size);
 	instr = &iwc_msg->command.va_base[iwc_msg->command.cmd_size / 4 - 4];
 	/* Remove IRQ_EN in EOC */
 	if (*(u64 *)instr == CMDQ_EOC_CMD)
@@ -449,7 +446,7 @@ static int cmdq_sec_fill_iwc_msg(struct cmdq_sec_context *context,
 	iwc_msg->command.wait_cookie = sec_task->wait_cookie;
 	iwc_msg->command.reset_exec = sec_task->reset_exec;
 
-	if (data->meta_cnt) {
+	if (data->meta_cnt > 0) {
 		iwc_msg->command.metadata.addr_list_length = data->meta_cnt;
 		memcpy(iwc_msg->command.metadata.addr_list, data->meta_list,
 		       data->meta_cnt * sizeof(struct iwc_cmdq_addr_metadata_t));
@@ -624,6 +621,19 @@ static void cmdq_sec_task_exec_work(struct work_struct *work_item)
 
 	if (!sec_task->task.pkt->sec_data) {
 		dev_err(&cmdq->dev, "pkt:%p without sec_data", sec_task->task.pkt);
+		return;
+	}
+
+	if (sec_thread->task_cnt > CMDQ_MAX_TASK_IN_SECURE_THREAD) {
+		struct cmdq_cb_data cb_data;
+
+		dev_dbg(&cmdq->dev, "task_cnt:%u cannot more than %u sec_task:%p thread:%u",
+			sec_thread->task_cnt, CMDQ_MAX_TASK_IN_SECURE_THREAD,
+			sec_task, sec_thread->idx);
+		cb_data.sta = -EMSGSIZE;
+		cb_data.pkt = sec_task->task.pkt;
+		mbox_chan_received_data(sec_thread->thread.chan, &cb_data);
+		kfree(sec_task);
 		return;
 	}
 

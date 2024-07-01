@@ -16,6 +16,75 @@
       "message": "Verified No votes",
       "revId": "0f1fad049d3c4a4e5cff743e4ed94a3757e1c2de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b0c4f8_0a15ccfc",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-07-01T01:08:27Z",
+      "side": 1,
+      "message": "Rename to mt8188-geralt-ciri-r4-sku4.dtb maybe it\u0027s better？",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 58
+      },
+      "revId": "0f1fad049d3c4a4e5cff743e4ed94a3757e1c2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c853ceee_bed032e7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku4.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-07-01T01:08:27Z",
+      "side": 1,
+      "message": "Google Ciri sku4 board (rev4+).",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "0f1fad049d3c4a4e5cff743e4ed94a3757e1c2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b735bc3_4949c5df",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-07-01T01:08:27Z",
+      "side": 1,
+      "message": "As a separate CL",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 26
+      },
+      "revId": "0f1fad049d3c4a4e5cff743e4ed94a3757e1c2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

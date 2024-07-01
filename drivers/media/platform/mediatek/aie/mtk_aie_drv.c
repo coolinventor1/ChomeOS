@@ -884,7 +884,7 @@ static void aie_alloc_normal(struct mtk_aie_dev *fd, int start, int end)
 	int pi = 0, pj = 0;
 	struct aie_static_info *pstv = &fd->st_info;
 
-	if (start <= 0 || end <= start) {
+	if (start <= 0 || end <= start || end >= FD_LOOP_NUM) {
 		dev_err(fd->dev, "%s: start = %d, end = %d\n", __func__, start, end);
 		return;
 	}

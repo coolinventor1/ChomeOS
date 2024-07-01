@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f8d663b_8fc91a38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-01T04:00:55Z",
+      "side": 1,
+      "message": "Can you link to a bug for PVT or TAS2563 instead?",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "2df360d30d004bbf7b85087394fc39ba79f33386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46888fb2_ed67a9da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-01T04:00:55Z",
+      "side": 1,
+      "message": "Add a line and describe how you tested this with these SKUs e.g. speaker can output audio etc.",
+      "revId": "2df360d30d004bbf7b85087394fc39ba79f33386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "546a1c48_7fd2dfd6",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-01T04:00:55Z",
+      "side": 1,
+      "message": "I think it\u0027s fine not to add `rev4-` in the file name. Keeping that in the `model` description should be enough.",
+      "range": {
+        "startLine": 80,
+        "startChar": 50,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "2df360d30d004bbf7b85087394fc39ba79f33386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491d8df1_68b54e28",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-rev4-sku4.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-01T04:00:55Z",
+      "side": 1,
+      "message": "Drop this line (and keep the blank line)",
+      "revId": "2df360d30d004bbf7b85087394fc39ba79f33386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f02951_6faeac3d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-rev4-sku6.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-01T04:00:55Z",
+      "side": 1,
+      "message": "Drop blank line",
+      "revId": "2df360d30d004bbf7b85087394fc39ba79f33386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

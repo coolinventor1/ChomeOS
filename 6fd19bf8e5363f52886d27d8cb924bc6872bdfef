@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af3da88_cdbb51bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1171324
+      },
+      "writtenOn": "2024-07-02T05:36:42Z",
+      "side": 1,
+      "message": "Thanks for the fix! I don\u0027t seem to have +2 rights",
+      "revId": "6fd19bf8e5363f52886d27d8cb924bc6872bdfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

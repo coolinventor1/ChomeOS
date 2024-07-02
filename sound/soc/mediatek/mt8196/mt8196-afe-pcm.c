@@ -174,6 +174,8 @@ int mt8196_fe_trigger(struct snd_pcm_substream *substream, int cmd,
 			mtk_memif_set_pbuf_size(afe, id, MT8196_MEMIF_PBUF_SIZE_32_BYTES);
 
 		if (is_afe_need_triggered(memif)) {
+			dev_info(afe->dev, "%s(), %s cmd %d, id %d\n", __func__,
+				memif->data->name, cmd, id);
 			ret = mtk_memif_set_enable(afe, id);
 
 			if (ret) {
@@ -1969,6 +1971,8 @@ static const struct snd_kcontrol_new memif_ul1_ch1_mix[] = {
 				    I_I2SIN0_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN1_CH1", AFE_CONN020_4,
 				    I_I2SIN1_CH1, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN3_CH1", AFE_CONN020_4,
+				    I_I2SIN3_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN4_CH1", AFE_CONN020_4,
 				    I_I2SIN4_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("HW_SRC_0_OUT_CH1", AFE_CONN020_6,
@@ -2012,6 +2016,8 @@ static const struct snd_kcontrol_new memif_ul1_ch2_mix[] = {
 				    I_I2SIN0_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN1_CH2", AFE_CONN021_4,
 				    I_I2SIN1_CH2, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN3_CH2", AFE_CONN021_4,
+				    I_I2SIN3_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN4_CH2", AFE_CONN021_4,
 				    I_I2SIN4_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("HW_SRC_0_OUT_CH2", AFE_CONN021_6,
@@ -2057,6 +2063,8 @@ static const struct snd_kcontrol_new memif_ul3_ch1_mix[] = {
 				    I_I2SIN0_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN1_CH1", AFE_CONN024_4,
 				    I_I2SIN1_CH1, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN3_CH1", AFE_CONN024_4,
+				    I_I2SIN3_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN4_CH1", AFE_CONN024_4,
 				    I_I2SIN4_CH1, 1, 0),
 };
@@ -2068,6 +2076,8 @@ static const struct snd_kcontrol_new memif_ul3_ch2_mix[] = {
 				    I_I2SIN0_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN1_CH2", AFE_CONN025_4,
 				    I_I2SIN1_CH2, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN3_CH2", AFE_CONN025_4,
+				    I_I2SIN3_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN4_CH2", AFE_CONN025_4,
 				    I_I2SIN4_CH2, 1, 0),
 };
@@ -2147,6 +2157,8 @@ static const struct snd_kcontrol_new memif_ul5_ch1_mix[] = {
 				    I_PCM_1_CAP_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("GAIN0_OUT_CH1", AFE_CONN028_0,
 				    I_GAIN0_OUT_CH1, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN3_CH1", AFE_CONN028_4,
+				    I_I2SIN3_CH1, 1, 0),
 };
 
 static const struct snd_kcontrol_new memif_ul5_ch2_mix[] = {
@@ -2174,6 +2186,8 @@ static const struct snd_kcontrol_new memif_ul5_ch2_mix[] = {
 				    I_PCM_1_CAP_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("GAIN0_OUT_CH2", AFE_CONN029_0,
 				    I_GAIN0_OUT_CH2, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN3_CH2", AFE_CONN029_4,
+				    I_I2SIN3_CH2, 1, 0),
 };
 
 static const struct snd_kcontrol_new memif_ul6_ch1_mix[] = {
@@ -3185,6 +3199,8 @@ static const struct snd_soc_dapm_route mt8196_memif_routes[] = {
 	{"UL1_CH2", "I2SIN0_CH2", "I2SIN0"},
 	{"UL1_CH1", "I2SIN1_CH1", "I2SIN1"},
 	{"UL1_CH2", "I2SIN1_CH2", "I2SIN1"},
+	{"UL1_CH1", "I2SIN3_CH1", "I2SIN3"},
+	{"UL1_CH2", "I2SIN3_CH2", "I2SIN3"},
 	{"UL1_CH1", "I2SIN4_CH1", "I2SIN4"},
 	{"UL1_CH2", "I2SIN4_CH2", "I2SIN4"},
 
@@ -3224,6 +3240,8 @@ static const struct snd_soc_dapm_route mt8196_memif_routes[] = {
 	{"UL3_CH2", "I2SIN0_CH2", "I2SIN0"},
 	{"UL3_CH1", "I2SIN1_CH1", "I2SIN1"},
 	{"UL3_CH2", "I2SIN1_CH2", "I2SIN1"},
+	{"UL3_CH1", "I2SIN3_CH1", "I2SIN3"},
+	{"UL3_CH2", "I2SIN3_CH2", "I2SIN3"},
 	{"UL3_CH1", "I2SIN4_CH1", "I2SIN4"},
 	{"UL3_CH2", "I2SIN4_CH2", "I2SIN4"},
 
@@ -3266,6 +3284,8 @@ static const struct snd_soc_dapm_route mt8196_memif_routes[] = {
 	{"UL5_CH2", "PCM_1_CAP_CH1", "PCM 1 Capture"},
 	{"UL5_CH1", "GAIN0_OUT_CH1", "HW Gain 0 Out"},
 	{"UL5_CH2", "GAIN0_OUT_CH2", "HW Gain 0 Out"},
+	{"UL5_CH1", "I2SIN3_CH1", "I2SIN3"},
+	{"UL5_CH2", "I2SIN3_CH2", "I2SIN3"},
 
 	{"UL6", NULL, "UL6_CH1"},
 	{"UL6", NULL, "UL6_CH2"},

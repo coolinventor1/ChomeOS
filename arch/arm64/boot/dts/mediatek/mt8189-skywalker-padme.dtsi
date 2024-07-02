@@ -198,6 +198,27 @@
 	};
 };
 
+&i2c5 {
+	status = "okay";
+	clock-frequency = <400000>;
+
+	ap_sar_sensor: proximity@28 {
+		compatible = "tyhx,hx9023s";
+		reg = <0x28>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ap_sar_sensor_int>;
+		interrupts-extended = <&pio 9 IRQ_TYPE_EDGE_FALLING>;
+
+		#address-cells = <1>;
+		#size-cells = <0>;
+		channel@1 {
+			reg = <1>;
+			single-channel = <1>;
+		};
+		status = "okay";
+	};
+};
+
 &i2c7 {
 	cs35l51_l: speaker-amp@40 {
 		compatible = "cirrus,cs35l41";

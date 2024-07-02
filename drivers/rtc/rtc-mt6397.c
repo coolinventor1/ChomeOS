@@ -15,6 +15,7 @@
 #include <linux/rtc.h>
 #include <linux/mfd/mt6397/rtc.h>
 #include <linux/mod_devicetable.h>
+#include <linux/sched.h>
 
 /*debug information*/
 static int rtc_show_time;
@@ -224,6 +225,8 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
 	tm->tm_year -= RTC_MIN_YEAR_OFFSET;
 	tm->tm_mon++;
 
+	dev_notice(rtc->rtc_dev->dev.parent, "%s,  <PID-%d:%s>\n", __func__, current->pid, current->comm);  //debug code
+	dump_stack(); //debug code
 	dev_notice(rtc->rtc_dev->dev.parent,
 		"set al time = %04d/%02d/%02d %02d:%02d:%02d (%d)\n",
 		  tm->tm_year + RTC_MIN_YEAR, tm->tm_mon, tm->tm_mday,

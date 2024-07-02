@@ -401,14 +401,12 @@ static inline u16 dif_y(const struct aie_enq_info *aie_cfg)
 
 static inline void set_cmb_cfg(u32 *tbl, u16 index, u16 stride)
 {
-	if (!tbl)
-		tbl[index] = aie_cmb_u16(tbl[index], stride);
+	tbl[index] = aie_cmb_u16(tbl[index], stride);
 }
 
 static inline void set_cmbst_cfg(u32 *tbl, u16 index, u16 stride)
 {
-	if (!tbl)
-		tbl[index] = aie_cmb_stride(tbl[index], stride);
+	tbl[index] = aie_cmb_stride(tbl[index], stride);
 }
 
 static int aie_imem_alloc(struct mtk_aie_dev *fd, u32 size,
@@ -2511,7 +2509,7 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 						    out_ysize_plus_1
 					);
 				set_cmbst_cfg(fd_cur_set,
-					      FD_OUT_STRIDE0_BUS_SIZE0 + 2 * j,
+					      FD_OUT_STRIDE0_BUS_SIZE0,
 					      pstv->inf_elm[i].out_stride
 				);
 			} else if (out_stride_size[i][j] == 2) {
@@ -2527,7 +2525,7 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 		}
 
 		if (i == RPN0_LOOP_NUM || i == RPN1_LOOP_NUM || i == RPN2_LOOP_NUM)
-			set_cmb_cfg(fd_cur_cfg, FD_RPN_SET + 2 * j, fd->base_para->rpn_anchor_thrd);
+			set_cmb_cfg(fd_cur_cfg, FD_RPN_SET, fd->base_para->rpn_anchor_thrd);
 
 		if (i == RPN0_LOOP_NUM) {
 			cal_x = ((sr_crp_w << 10) * 100 /

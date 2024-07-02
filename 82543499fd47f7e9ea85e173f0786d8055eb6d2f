@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1269c3a1_a49ef111",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-07-02T06:47:05Z",
+      "side": 1,
+      "message": "Please also create CLs for 6.6 as I believe nissa has already moved to 6.6.",
+      "revId": "82543499fd47f7e9ea85e173f0786d8055eb6d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

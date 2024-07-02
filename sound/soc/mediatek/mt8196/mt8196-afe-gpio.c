@@ -57,6 +57,10 @@ static struct audio_gpio_attr aud_gpios[MT8196_AFE_GPIO_GPIO_NUM] = {
 	[MT8196_AFE_GPIO_DAT_MOSI_CH34_ON] = {"aud-dat-mosi-ch34-on", false, NULL},
 	[MT8196_AFE_GPIO_DAT_MISO_ONLY_OFF] = {"aud-dat-miso-only-off", false, NULL},
 	[MT8196_AFE_GPIO_DAT_MISO_ONLY_ON] = {"aud-dat-miso-only-on", false, NULL},
+	[MT8196_AFE_GPIO_I2SOUT3_OFF] = {"aud-gpio-i2sout3-off", false, NULL},
+	[MT8196_AFE_GPIO_I2SOUT3_ON] = {"aud-gpio-i2sout3-on", false, NULL},
+	[MT8196_AFE_GPIO_I2SIN3_OFF] = {"aud-gpio-i2sin3-off", false, NULL},
+	[MT8196_AFE_GPIO_I2SIN3_ON] = {"aud-gpio-i2sin3-on", false, NULL},
 };
 
 static DEFINE_MUTEX(gpio_request_mutex);
@@ -275,6 +279,18 @@ int mt8196_afe_gpio_request(struct mtk_base_afe *afe, bool enable,
 		} else {
 			mt8196_afe_gpio_select(afe, MT8196_AFE_GPIO_I2SIN1_OFF);
 			mt8196_afe_gpio_select(afe, MT8196_AFE_GPIO_I2SOUT1_OFF);
+		}
+		break;
+	case MT8196_DAI_I2S_IN3:
+	case MT8196_DAI_I2S_OUT3:
+		dev_info(afe->dev, "%s(), set enable: %d, DAI_I2S_IN3,DAI_I2S_OUT3.\n",
+			 __func__, enable);
+		if (enable) {
+			mt8196_afe_gpio_select(afe, MT8196_AFE_GPIO_I2SIN3_ON);
+			mt8196_afe_gpio_select(afe, MT8196_AFE_GPIO_I2SOUT3_ON);
+		} else {
+			mt8196_afe_gpio_select(afe, MT8196_AFE_GPIO_I2SIN3_OFF);
+			mt8196_afe_gpio_select(afe, MT8196_AFE_GPIO_I2SOUT3_OFF);
 		}
 		break;
 	case MT8196_DAI_I2S_IN4:

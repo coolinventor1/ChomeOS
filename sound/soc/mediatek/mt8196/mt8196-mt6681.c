@@ -11,20 +11,99 @@
 #include <linux/pm_runtime.h>
 #include <sound/pcm_params.h>
 #include <sound/soc.h>
+#include <sound/jack.h>
+#include <linux/input.h>
+#include <linux/of_device.h>
 
 #include "mtk-afe-platform-driver.h"
 #include "mt8196-afe-common.h"
 #include "mt8196-afe-clk.h"
 #include "mt8196-afe-gpio.h"
-//#include "../../codecs/mt6681-private.h"
-//#include "mt6681-private.h"
+
+#include "../../codecs/nau8825.h"
+#include "../../codecs/rt5682s.h"
+//#include <sound/tas2781.h>
+
+#include "../common/mtk-afe-platform-driver.h"
+#include "../common/mtk-soundcard-driver.h"
+#include "../common/mtk-dsp-sof-common.h"
+#include "../common/mtk-soc-card.h"
+
+#if defined(SUPPORT_MT6681_FEATURE)
+#include "../../codecs/mt6681-private.h"
+#include "mt6681-private.h"
+#endif
 
 bool mt6681_probe_done;
 
+#define NAU8825_HS_PRESENT	BIT(0)
+#define RT5682S_HS_PRESENT	BIT(1)
+#define ES8326_HS_PRESENT	BIT(2)
+#define MAX98390_TWO_AMP	BIT(3)
+
+#define NAU8318_CODEC_DAI     "nau8315-hifi"
+#define TAS2563_CODEC_DAI     "tas2781_codec"
+#define MAX98390_CODEC_DAI     "max98390-aif1"
+
+/*
+ * Nau88l25
+ */
+#define NAU8825_CODEC_DAI  "nau8825-hifi"
+
+/*
+ * Rt5682s
+ */
+#define RT5682S_CODEC_DAI     "rt5682s-aif1"
+
+#define SOF_DMA_DL2 "SOF_DMA_DL2"
+#define SOF_DMA_DL3 "SOF_DMA_DL3"
+#define SOF_DMA_UL4 "SOF_DMA_UL4"
+#define SOF_DMA_UL5 "SOF_DMA_UL5"
 
 #if IS_ENABLED(CONFIG_SND_SOC_MT6681_ACCDET) && !defined(SKIP_ACCDET)
 #include "../../codecs/mt6681-accdet.h"
 #endif
+
+struct mt8196_mt6681_priv {
+	struct snd_soc_jack dp_jack;
+	struct snd_soc_jack hdmi_jack;
+	struct snd_soc_jack headset_jack;
+	void *private_data;
+};
+
+static struct snd_soc_jack_pin nau8825_jack_pins[] = {
+	{
+		.pin    = "Headphone Jack",
+		.mask   = SND_JACK_HEADPHONE,
+	},
+	{
+		.pin    = "Headset Mic",
+		.mask   = SND_JACK_MICROPHONE,
+	},
+};
+
+struct mt8196_card_data {
+	const char *name;
+	unsigned long quirk;
+};
+
+static const struct snd_kcontrol_new mt8196_dumb_spk_controls[] = {
+	SOC_DAPM_PIN_SWITCH("Ext Spk"),
+};
+
+static const struct snd_soc_dapm_widget mt8196_dumb_spk_widgets[] = {
+	SND_SOC_DAPM_SPK("Ext Spk", NULL),
+};
+
+static const struct snd_soc_dapm_widget mt8196_nau8825_widgets[] = {
+	SND_SOC_DAPM_HP("Headphone Jack", NULL),
+	SND_SOC_DAPM_MIC("Headset Mic", NULL),
+};
+
+static const struct snd_kcontrol_new mt8196_nau8825_controls[] = {
+	SOC_DAPM_PIN_SWITCH("Headphone Jack"),
+	SOC_DAPM_PIN_SWITCH("Headset Mic"),
+};
 
 /*
  * if need additional control for the ext spk amp that is connected
@@ -805,8 +884,7 @@ SND_SOC_DAILINK_DEFS(i2sin4,
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 SND_SOC_DAILINK_DEFS(i2sin6,
 	DAILINK_COMP_ARRAY(COMP_CPU("I2SIN6")),
-	DAILINK_COMP_ARRAY(COMP_CODEC("nau8825.3-001a",
-				      "nau8825-hifi")),
+	DAILINK_COMP_ARRAY(COMP_DUMMY()),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 SND_SOC_DAILINK_DEFS(i2sout0,
 	DAILINK_COMP_ARRAY(COMP_CPU("I2SOUT0")),
@@ -814,8 +892,7 @@ SND_SOC_DAILINK_DEFS(i2sout0,
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 SND_SOC_DAILINK_DEFS(i2sout1,
 	DAILINK_COMP_ARRAY(COMP_CPU("I2SOUT1")),
-	DAILINK_COMP_ARRAY(COMP_CODEC("nau8318",
-				      "nau8315-hifi")),
+	DAILINK_COMP_ARRAY(COMP_DUMMY()),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 SND_SOC_DAILINK_DEFS(i2sout2,
 	DAILINK_COMP_ARRAY(COMP_CPU("I2SOUT2")),
@@ -827,8 +904,7 @@ SND_SOC_DAILINK_DEFS(i2sout4,
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 SND_SOC_DAILINK_DEFS(i2sout6,
 	DAILINK_COMP_ARRAY(COMP_CPU("I2SOUT6")),
-	DAILINK_COMP_ARRAY(COMP_CODEC("nau8825.3-001a",
-				      "nau8825-hifi")),
+	DAILINK_COMP_ARRAY(COMP_DUMMY()),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 SND_SOC_DAILINK_DEFS(fmi2s_master,
 	DAILINK_COMP_ARRAY(COMP_CPU("FMI2S_MASTER")),
@@ -1036,8 +1112,8 @@ SND_SOC_DAILINK_DEFS(dspmdul,
 static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 	/* Front End DAI links */
 	{
-		.name = "Playback_1",
-		.stream_name = "Playback_1",
+		.name = "DL0_FE",
+		.stream_name = "DL0 Playback",
 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
 			    SND_SOC_DPCM_TRIGGER_PRE},
 		.dynamic = 1,
@@ -1045,8 +1121,8 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 		SND_SOC_DAILINK_REG(playback0),
 	},
 	{
-		.name = "Playback_12",
-		.stream_name = "Playback_12",
+		.name = "DL1_FE",
+		.stream_name = "DL1 Playback",
 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
 			    SND_SOC_DPCM_TRIGGER_PRE},
 		.dynamic = 1,
@@ -1162,8 +1238,8 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 		SND_SOC_DAILINK_REG(playback_4ch),
 	},
 	{
-		.name = "Playback_11",
-		.stream_name = "Playback_11",
+		.name = "DL_24CH_FE",
+		.stream_name = "DL_24CH Playback",
 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
 			    SND_SOC_DPCM_TRIGGER_PRE},
 		.dynamic = 1,
@@ -1189,8 +1265,8 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 		SND_SOC_DAILINK_REG(capture1),
 	},
 	{
-		.name = "Capture_3",
-		.stream_name = "Capture_3",
+		.name = "UL0_FE",
+		.stream_name = "UL0 Capture",
 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
 			    SND_SOC_DPCM_TRIGGER_PRE},
 		.dynamic = 1,
@@ -1225,8 +1301,8 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 		SND_SOC_DAILINK_REG(capture4),
 	},
 	{
-		.name = "Capture_7",
-		.stream_name = "Capture_7",
+		.name = "UL2_FE",
+		.stream_name = "UL2 Capture",
 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
 			    SND_SOC_DPCM_TRIGGER_PRE},
 		.dynamic = 1,
@@ -1297,8 +1373,8 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 		SND_SOC_DAILINK_REG(capture25),
 	},
 	{
-		.name = "Capture_14",
-		.stream_name = "Capture_14",
+		.name = "UL26_FE",
+		.stream_name = "UL26 Capture",
 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
 			    SND_SOC_DPCM_TRIGGER_PRE},
 		.dynamic = 1,
@@ -1589,14 +1665,14 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 	},
 #endif
 	{
-		.name = "AP_DMIC",
+		.name = "AP_DMIC_BE",
 		.no_pcm = 1,
 		.dpcm_capture = 1,
 		.ignore_suspend = 1,
 		SND_SOC_DAILINK_REG(ap_dmic),
 	},
 	{
-		.name = "AP_DMIC_CH34",
+		.name = "AP_DMIC_CH34_BE",
 		.no_pcm = 1,
 		.dpcm_capture = 1,
 		.ignore_suspend = 1,
@@ -1649,7 +1725,7 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 		SND_SOC_DAILINK_REG(i2sin4),
 	},
 	{
-		.name = "I2SIN6",
+		.name = "I2SIN6_BE",
 		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
 			| SND_SOC_DAIFMT_GATED,
 		.ops = &mt8196_mt6681_i2s_ops,
@@ -1694,7 +1770,7 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 		SND_SOC_DAILINK_REG(i2sout2),
 	},
 	{
-		.name = "I2SOUT4",
+		.name = "I2SOUT4_BE",
 		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
 			| SND_SOC_DAIFMT_GATED,
 		.ops = &mt8196_mt6681_i2s_ops,
@@ -1706,7 +1782,7 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 		SND_SOC_DAILINK_REG(i2sout4),
 	},
 	{
-		.name = "I2SOUT6",
+		.name = "I2SOUT6_BE",
 		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
 			| SND_SOC_DAIFMT_GATED,
 		.ops = &mt8196_mt6681_i2s_ops,
@@ -2079,63 +2155,297 @@ static int mt8196_mt6681_bypass_primary_codec(struct platform_device *pdev)
 	return 0;
 }
 
+static int mt8196_dumb_amp_init(struct snd_soc_pcm_runtime *rtd)
+{
+	struct snd_soc_card *card = rtd->card;
+	int ret = 0;
+
+	ret = snd_soc_dapm_new_controls(&card->dapm, mt8196_dumb_spk_widgets,
+					ARRAY_SIZE(mt8196_dumb_spk_widgets));
+	if (ret) {
+		dev_err(rtd->dev, "unable to add Dumb Speaker dapm, ret %d\n", ret);
+		return ret;
+	}
+
+	ret = snd_soc_add_card_controls(card, mt8196_dumb_spk_controls,
+					ARRAY_SIZE(mt8196_dumb_spk_controls));
+	if (ret) {
+		dev_err(rtd->dev, "unable to add Dumb card controls, ret %d\n", ret);
+		return ret;
+	}
+
+	return 0;
+}
+
+static int mt8196_headset_codec_init(struct snd_soc_pcm_runtime *rtd)
+{
+	struct snd_soc_card *card = rtd->card;
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(card);
+	struct mt8196_mt6681_priv *priv = soc_card_data->mach_priv;
+	struct snd_soc_component *component = snd_soc_rtd_to_codec(rtd, 0)->component;
+	struct snd_soc_jack *jack = &priv->headset_jack;
+	int ret;
+
+	ret = snd_soc_dapm_new_controls(&card->dapm, mt8196_nau8825_widgets,
+					ARRAY_SIZE(mt8196_nau8825_widgets));
+	if (ret) {
+		dev_err(rtd->dev, "unable to add nau8825 card widget, ret %d\n", ret);
+		return ret;
+	}
+
+	ret = snd_soc_add_card_controls(card, mt8196_nau8825_controls,
+					ARRAY_SIZE(mt8196_nau8825_controls));
+	if (ret) {
+		dev_err(rtd->dev, "unable to add nau8825 card controls, ret %d\n", ret);
+		return ret;
+	}
+
+	ret = snd_soc_card_jack_new_pins(rtd->card, "Headset Jack",
+					 SND_JACK_HEADSET | SND_JACK_BTN_0 |
+					 SND_JACK_BTN_1 | SND_JACK_BTN_2 |
+					 SND_JACK_BTN_3,
+					 jack,
+					 nau8825_jack_pins,
+					 ARRAY_SIZE(nau8825_jack_pins));
+	if (ret) {
+		dev_err(rtd->dev, "Headset Jack creation failed: %d\n", ret);
+		return ret;
+	}
+
+	snd_jack_set_key(jack->jack, SND_JACK_BTN_0, KEY_PLAYPAUSE);
+	snd_jack_set_key(jack->jack, SND_JACK_BTN_1, KEY_VOICECOMMAND);
+	snd_jack_set_key(jack->jack, SND_JACK_BTN_2, KEY_VOLUMEUP);
+	snd_jack_set_key(jack->jack, SND_JACK_BTN_3, KEY_VOLUMEDOWN);
+	ret = snd_soc_component_set_jack(component, jack, NULL);
+
+	if (ret) {
+		dev_err(rtd->dev, "Headset Jack call-back failed: %d\n", ret);
+		return ret;
+	}
+
+	return 0;
+};
+
+static void mt8196_headset_codec_exit(struct snd_soc_pcm_runtime *rtd)
+{
+	struct snd_soc_component *component = snd_soc_rtd_to_codec(rtd, 0)->component;
+
+	snd_soc_component_set_jack(component, NULL, NULL);
+}
+
+static int mt8196_nau8825_hw_params(struct snd_pcm_substream *substream,
+				    struct snd_pcm_hw_params *params)
+{
+	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
+	struct snd_soc_dai *codec_dai = snd_soc_rtd_to_codec(rtd, 0);
+	unsigned int rate = params_rate(params);
+	unsigned int bit_width = params_width(params);
+	int clk_freq, ret;
+
+	clk_freq = rate * 2 * bit_width;
+
+	/* Configure clock for codec */
+	ret = snd_soc_dai_set_sysclk(codec_dai, NAU8825_CLK_FLL_BLK, 0,
+				     SND_SOC_CLOCK_IN);
+	if (ret < 0) {
+		dev_err(codec_dai->dev, "can't set BCLK clock %d\n", ret);
+		return ret;
+	}
+
+	/* Configure pll for codec */
+	ret = snd_soc_dai_set_pll(codec_dai, 0, 0, clk_freq,
+				  params_rate(params) * 256);
+	if (ret < 0) {
+		dev_err(codec_dai->dev, "can't set BCLK: %d\n", ret);
+		return ret;
+	}
+
+	return 0;
+}
+
+static const struct snd_soc_ops mt8196_nau8825_ops = {
+	.hw_params = mt8196_nau8825_hw_params,
+};
+
+
+static int mt8196_rt5682s_i2s_hw_params(struct snd_pcm_substream *substream,
+					struct snd_pcm_hw_params *params)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_card *card = rtd->card;
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *codec_dai = snd_soc_rtd_to_codec(rtd, 0);
+	unsigned int rate = params_rate(params);
+	int bitwidth;
+	int ret;
+
+	bitwidth = snd_pcm_format_width(params_format(params));
+	if (bitwidth < 0) {
+		dev_err(card->dev, "invalid bit width: %d\n", bitwidth);
+		return bitwidth;
+	}
+
+	ret = snd_soc_dai_set_tdm_slot(codec_dai, 0x00, 0x0, 0x2, bitwidth);
+	if (ret) {
+		dev_err(card->dev, "failed to set tdm slot\n");
+		return ret;
+	}
+
+	ret = snd_soc_dai_set_pll(codec_dai, RT5682S_PLL1, RT5682S_PLL_S_BCLK1,
+				  rate * 32, rate * 512);
+	if (ret) {
+		dev_err(card->dev, "failed to set pll\n");
+		return ret;
+	}
+
+	ret = snd_soc_dai_set_sysclk(codec_dai, RT5682S_SCLK_S_PLL1,
+				     rate * 512, SND_SOC_CLOCK_IN);
+	if (ret) {
+		dev_err(card->dev, "failed to set sysclk\n");
+		return ret;
+	}
+
+	return snd_soc_dai_set_sysclk(cpu_dai, 0, rate * 128,
+				      SND_SOC_CLOCK_OUT);
+}
+
+static const struct snd_soc_ops mt8196_rt5682s_i2s_ops = {
+	.hw_params = mt8196_rt5682s_i2s_hw_params,
+};
+
 static int mt8196_mt6681_dev_probe(struct platform_device *pdev)
 {
 	struct snd_soc_card *card = &mt8196_mt6681_soc_card;
-	struct device_node *platform_node, *spk_node;
-	int ret, i;
+	struct device_node *platform_node;
+	struct device_node *adsp_node = NULL;
+
+	struct mtk_soc_card_data *soc_card_data;
+	struct mt8196_mt6681_priv *priv;
+	struct mt8196_card_data *card_data;
 	struct snd_soc_dai_link *dai_link;
+	bool init_nau8825 = false;
+	bool init_rt5682s = false;
+	bool init_dumb = false;
+	int ret, i;
 
 	mt6681_probe_done = 0;
 
 	dev_info(&pdev->dev, "%s() successfully start\n", __func__);
 
-#if defined(SUPPORT_MT6681_FEATURE)
-	/* update speaker type */
-	ret = mtk_spk_update_info(card, pdev);
-	if (ret) {
-		dev_info(&pdev->dev, "%s(), mtk_spk_update_info error\n",
-			__func__);
-		return -EINVAL;
+	card_data = (struct mt8196_card_data *)of_device_get_match_data(&pdev->dev);
+	card->dev = &pdev->dev;
+
+	ret = snd_soc_of_parse_card_name(card, "model");
+	if (ret)
+		return dev_err_probe(&pdev->dev, ret, "%s new card name parsing error\n",
+				     __func__);
+
+	if (!card->name)
+		card->name = card_data->name;
+
+	if (of_property_read_bool(pdev->dev.of_node, "audio-routing")) {
+		ret = snd_soc_of_parse_audio_routing(card, "audio-routing");
+		if (ret)
+			return ret;
+	}
+
+	priv = devm_kzalloc(&pdev->dev, sizeof(*priv), GFP_KERNEL);
+	if (!priv)
+		return -ENOMEM;
+
+	soc_card_data = devm_kzalloc(&pdev->dev, sizeof(*card_data), GFP_KERNEL);
+	if (!soc_card_data)
+		return -ENOMEM;
+
+	soc_card_data->mach_priv = priv;
+
+#if defined(MT8196_SUPPORT_ADSP)
+	adsp_node = of_parse_phandle(pdev->dev.of_node, "mediatek,adsp", 0);
+	if (adsp_node) {
+		struct mtk_sof_priv *sof_priv;
+
+		sof_priv = devm_kzalloc(&pdev->dev, sizeof(*sof_priv), GFP_KERNEL);
+		if (!sof_priv) {
+			ret = -ENOMEM;
+			goto err_adsp_node;
+		}
+		sof_priv->conn_streams = g_sof_conn_streams;
+		sof_priv->num_streams = ARRAY_SIZE(g_sof_conn_streams);
+		soc_card_data->sof_priv = sof_priv;
+		card->probe = mtk_sof_card_probe;
+		card->late_probe = mtk_sof_card_late_probe;
+		if (!card->topology_shortname_created) {
+			snprintf(card->topology_shortname, 32, "sof-%s", card->name);
+			card->topology_shortname_created = true;
+		}
+		card->name = card->topology_shortname;
 	}
 #endif
 
-	/* get platform node */
+	if (of_property_read_bool(pdev->dev.of_node, "mediatek,dai-link")) {
+		ret = mtk_sof_dailink_parse_of(card, pdev->dev.of_node,
+					       "mediatek,dai-link",
+					       mt8196_mt6681_dai_links,
+					       ARRAY_SIZE(mt8196_mt6681_dai_links));
+		if (ret) {
+			dev_err_probe(&pdev->dev, ret, "Parse dai-link fail\n");
+			goto err_adsp_node;
+		}
+	} else {
+#if defined(MT8196_SUPPORT_ADSP)
+		if (!adsp_node) {
+			// card->num_links = DAI_LINK_REGULAR_NUM;
+			card->num_links = ARRAY_SIZE(mt8196_mt6681_dai_links); // nedd ignore sof dai link
+		}
+#else
+		dev_info(&pdev->dev, "%s no found mediatek,dai-link.\n", __func__);
+#endif
+	}
+
 	platform_node = of_parse_phandle(pdev->dev.of_node,
 					 "mediatek,platform", 0);
 	if (!platform_node) {
-		dev_info(&pdev->dev, "Property 'platform' missing or invalid\n");
-		return -EINVAL;
+		ret = dev_err_probe(&pdev->dev, -EINVAL,
+				    "Property 'platform' missing or invalid\n");
+		goto err_adsp_node;
+
 	}
 
-	/* get speaker codec node */
-	spk_node = of_get_child_by_name(pdev->dev.of_node,
-					"mediatek,speaker-codec");
-	if (!spk_node) {
-		dev_info(&pdev->dev,
-			"spk_node of_get_child_by_name fail\n");
-		//return -EINVAL;
-	}
+	ret = parse_dai_link_info(card);
+	if (ret)
+		goto err;
 
 	for_each_card_prelinks(card, i, dai_link) {
-		if (!dai_link->platforms->name)
-			dai_link->platforms->of_node = platform_node;
+		if (!dai_link->platforms->name) {
+			if (!strncmp(dai_link->name, "AFE_SOF", strlen("AFE_SOF")) && adsp_node)
+				dai_link->platforms->of_node = adsp_node;
+			else
+				dai_link->platforms->of_node = platform_node;
+		}
 
-		if (!strcmp(dai_link->name, "Speaker Codec")) {
-			ret = snd_soc_of_get_dai_link_codecs(
-						&pdev->dev, spk_node, dai_link);
-			if (ret < 0) {
-				dev_info(&pdev->dev,
-					"Speaker Codec get_dai_link fail: %d\n", ret);
-				return -EINVAL;
-			}
-		} else if (!strcmp(dai_link->name, "Speaker Codec Ref")) {
-			ret = snd_soc_of_get_dai_link_codecs(
-						&pdev->dev, spk_node, dai_link);
-			if (ret < 0) {
-				dev_info(&pdev->dev,
-					"Speaker Codec Ref get_dai_link fail: %d\n", ret);
-				return -EINVAL;
+		if (strcmp(dai_link->name, "I2SOUT6_BE") == 0 ||
+			   strcmp(dai_link->name, "I2SIN6_BE") == 0) {
+			if (!strcmp(dai_link->codecs->dai_name, NAU8825_CODEC_DAI)) {
+				dai_link->ops = &mt8196_nau8825_ops;
+				if (!init_nau8825) {
+					dai_link->init = mt8196_headset_codec_init;
+					dai_link->exit = mt8196_headset_codec_exit;
+					init_nau8825 = true;
+				}
+			} else if (!strcmp(dai_link->codecs->dai_name, RT5682S_CODEC_DAI)) {
+				dai_link->ops = &mt8196_rt5682s_i2s_ops;
+				if (!init_rt5682s) {
+					dai_link->init = mt8196_headset_codec_init;
+					dai_link->exit = mt8196_headset_codec_exit;
+					init_rt5682s = true;
+				}
+			} else {
+				if (strcmp(dai_link->codecs->dai_name, "snd-soc-dummy-dai")) {
+					if (!init_dumb) {
+						dai_link->init = mt8196_dumb_amp_init;
+						init_dumb = true;
+					}
+				}
 			}
 		}
 	}
@@ -2146,7 +2456,8 @@ static int mt8196_mt6681_dev_probe(struct platform_device *pdev)
 		mt8196_mt6681_bypass_primary_codec(pdev);
 	}
 
-	card->dev = &pdev->dev;
+	priv->private_data = card_data;
+	snd_soc_card_set_drvdata(card, soc_card_data);
 
 	ret = devm_snd_soc_register_card(&pdev->dev, card);
 	if (ret)
@@ -2158,14 +2469,39 @@ static int mt8196_mt6681_dev_probe(struct platform_device *pdev)
 
 	dev_info(&pdev->dev, "%s success.\n", __func__);
 
+err:
+	of_node_put(platform_node);
+	clean_card_reference(card);
+
+err_adsp_node:
+	of_node_put(adsp_node);
+
 	return ret;
 }
 
+static struct mt8196_card_data mt8196_evb_card = {
+	.name = "mt8196_mt6681",
+};
+
+static struct mt8196_card_data mt8196_nau8825_card = {
+	.name = "mt8196_nau8825",
+	.quirk = NAU8825_HS_PRESENT,
+};
+
+static struct mt8196_card_data mt8196_rt5682s_card = {
+	.name = "mt8196_rt5682s",
+	.quirk = RT5682S_HS_PRESENT,
+};
+
 #if IS_ENABLED(CONFIG_OF)
 static const struct of_device_id mt8196_mt6681_dt_match[] = {
-	{.compatible = "mediatek,mt8196-mt6681-sound",},
+	{.compatible = "mediatek,mt8196-mt6681-sound", .data = &mt8196_evb_card,},
+	{.compatible = "mediatek,mt8196-nau8825-sound", .data = &mt8196_nau8825_card,},
+	{.compatible = "mediatek,mt8196-rt5682s-sound", .data = &mt8196_rt5682s_card,},
 	{}
 };
+
+MODULE_DEVICE_TABLE(of, mt8196_mt6681_dt_match);
 #endif
 
 static const struct dev_pm_ops mt8196_mt6681_pm_ops = {
@@ -2188,6 +2524,7 @@ module_platform_driver(mt8196_mt6681_driver);
 
 /* Module information */
 MODULE_DESCRIPTION("MT8196 mt6681 ALSA SoC machine driver");
+MODULE_AUTHOR("Darren Ye <darren.ye@mediatek.com>");
 MODULE_AUTHOR("Shane Chien <shane.chien@mediatek.com>");
 MODULE_LICENSE("GPL");
 MODULE_ALIAS("mt8196 mt6681 soc card");

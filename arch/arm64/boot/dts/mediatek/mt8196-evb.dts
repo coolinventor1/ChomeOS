@@ -5,6 +5,10 @@
  */
 /dts-v1/;
 #include "mt8196.dtsi"
+#include "mt6316.dtsi"
+#include "mt6363.dtsi"
+#include "mt6373.dtsi"
+#include "mt6685.dtsi"
 
 / {
 	model = "MediaTek MT8196 evaluation board";
@@ -24,6 +28,150 @@
 		enable-active-high;
 	};
 };
+
+&main_pmic {
+	pmic-lvsys-notify {
+		compatible = "mediatek,mt6363-lvsys-notify";
+		thd-volts-l = <2900>;
+		thd-volts-h = <3100>;
+		lv-deb-sel = <0>;
+		hv-deb-sel = <2>;
+		vio18-switch-reg = <0x53 0x58>;
+	};
+};
+
+&mt6363_vbuck1 {
+	regulator-always-on;
+};
+
+&mt6363_vbuck2 {
+	regulator-always-on;
+};
+
+&mt6363_vbuck4 {
+	regulator-always-on;
+};
+
+&mt6363_vbuck5 {
+	regulator-always-on;
+};
+
+&mt6363_vbuck6 {
+	regulator-always-on;
+};
+
+&mt6363_vsram_digrf {
+	regulator-always-on;
+};
+
+&mt6363_vsram_modem {
+	regulator-always-on;
+};
+
+&mt6363_vsram_cpub {
+	regulator-always-on;
+};
+
+&mt6363_vsram_cpul {
+	regulator-always-on;
+};
+
+&mt6363_vsram_apu {
+	regulator-always-on;
+};
+
+/* remove after bring-up */
+&mt6363_vsram_mdfe {
+	regulator-always-on;
+};
+
+&mt6363_vcn15 {
+	regulator-always-on;
+};
+
+&mt6363_vemc {
+	regulator-always-on;
+};
+
+&mt6363_vufs12 {
+	regulator-always-on;
+};
+
+&mt6363_vufs18 {
+	regulator-always-on;
+};
+
+&mt6363_vm18 {
+	regulator-always-on;
+};
+
+&mt6363_vrf12 {
+	regulator-always-on;
+};
+
+&mt6373_vbuck2 {
+	regulator-always-on;
+};
+
+&mt6373_vbuck4 {
+	regulator-always-on;
+};
+
+&mt6373_vbuck5 {
+	regulator-always-on;
+};
+
+&mt6373_vbuck6 {
+	regulator-always-on;
+};
+
+&mt6373_vbuck7 {
+	regulator-always-on;
+};
+
+&mt6373_vbuck0 {
+	/delete-property/ regulator-always-on;
+};
+
+&mt6373_vbuck8 {
+	/delete-property/ regulator-always-on;
+};
+
+&mt6373_vbuck4_ufs {
+	regulator-min-microvolt = <0>;
+};
+
+&mt6373_vmc {
+	regulator-max-microvolt = <3100000>;
+
+	status = "okay";
+};
+
+/*
+ * TODO: When upstreaming, probably there will be a single "mt6373_vmch"
+ * regulator and we'll just add a property saying that we use the force-disable
+ * pin and it's active high. Maybe a property
+ * like `mediatek,regulator-force-disable-pin-active-high`?
+ */
+&mt6373_vmch_eint_high {
+	regulator-max-microvolt = <3100000>;
+
+	status = "okay";
+};
+
+&mt6373_vrfio18_aif {
+	regulator-always-on;
+};
+
+&mt6685_rtc {
+	status = "okay";
+};
+
+/delete-node/ &mt6363_vbuck1_sshub;
+/delete-node/ &mt6363_vbuck2_sshub;
+/delete-node/ &mt6363_vbuck4_sshub;
+/delete-node/ &mt6373_vmch_eint_low;
+/delete-node/ &mt6373_vmch;
 
 &nor_flash {
 	pinctrl-names = "default";

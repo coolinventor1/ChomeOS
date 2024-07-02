@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00b99c9_d28e56db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473373
+      },
+      "writtenOn": "2024-07-02T20:00:46Z",
+      "side": 1,
+      "message": "This patch is needed for the next two (which are the important bits).",
+      "revId": "69b57e1621688342ca3cf98ac554660d359c2a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

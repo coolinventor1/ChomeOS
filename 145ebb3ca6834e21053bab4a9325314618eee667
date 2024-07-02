@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28904e1c_d2a98e39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-07-02T16:36:46Z",
+      "side": 1,
+      "message": "please also include an upstream Task here, you can probably just re-use the one Pavan opened: b/335338337",
+      "revId": "145ebb3ca6834e21053bab4a9325314618eee667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "317fe5dc_740d1a3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-07-02T16:36:46Z",
+      "side": 1,
+      "message": "nits, otherwise LGTM. I\u0027ll +2 after they are addressed",
+      "revId": "145ebb3ca6834e21053bab4a9325314618eee667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91bb9f09_f0800634",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-07-02T16:36:46Z",
+      "side": 1,
+      "message": "nit: This isn\u0027t really relevant to the tracing. Can you either remove this or make a note about it in the commit?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 10
+      },
+      "revId": "145ebb3ca6834e21053bab4a9325314618eee667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

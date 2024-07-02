@@ -112,6 +112,15 @@ enum {
 	ETDM_SLAVE_SEL_ETDMOUT7_SLAVE = 15,
 };
 
+enum {
+	MTK_DAI_ETDM_FORMAT_I2S = 0,
+	MTK_DAI_ETDM_FORMAT_LJ,
+	MTK_DAI_ETDM_FORMAT_RJ,
+	MTK_DAI_ETDM_FORMAT_EIAJ,
+	MTK_DAI_ETDM_FORMAT_DSPA,
+	MTK_DAI_ETDM_FORMAT_DSPB,
+};
+
 static unsigned int get_etdm_wlen(snd_pcm_format_t format)
 {
 	unsigned int wlen = 0;
@@ -231,6 +240,7 @@ struct mtk_afe_i2s_priv {
 	int sync;
 	int ip_mode;
 	int lpbk_mode;
+	unsigned int format;
 };
 
 /* this enum is merely for mtk_afe_i2s_priv & mtk_base_etdm_data declare */
@@ -758,6 +768,12 @@ const struct mtk_base_etdm_data mtk_etdm_data[DAI_I2S_NUM] = {
 		.enable_reg = ETDM_OUT0_CON0,
 		.enable_mask = OUT_REG_ETDM_OUT_EN_MASK,
 		.enable_shift = OUT_REG_ETDM_OUT_EN_SFT,
+		.sync_reg = ETDM_OUT0_CON0,
+		.sync_mask = REG_SYNC_MODE_MASK,
+		.sync_shift = REG_SYNC_MODE_SFT,
+		.ch_reg = ETDM_OUT0_CON0,
+		.ch_mask = REG_CH_NUM_MASK,
+		.ch_shift = REG_CH_NUM_SFT,
 		.init_count_reg = ETDM_OUT0_CON1,
 		.init_count_mask = OUT_REG_INITIAL_COUNT_MASK,
 		.init_count_shift = OUT_REG_INITIAL_COUNT_SFT,
@@ -802,6 +818,12 @@ const struct mtk_base_etdm_data mtk_etdm_data[DAI_I2S_NUM] = {
 		.enable_reg = ETDM_OUT1_CON0,
 		.enable_mask = OUT_REG_ETDM_OUT_EN_MASK,
 		.enable_shift = OUT_REG_ETDM_OUT_EN_SFT,
+		.sync_reg = ETDM_OUT1_CON0,
+		.sync_mask = REG_SYNC_MODE_MASK,
+		.sync_shift = REG_SYNC_MODE_SFT,
+		.ch_reg = ETDM_OUT1_CON0,
+		.ch_mask = REG_CH_NUM_MASK,
+		.ch_shift = REG_CH_NUM_SFT,
 		.init_count_reg = ETDM_OUT1_CON1,
 		.init_count_mask = OUT_REG_INITIAL_COUNT_MASK,
 		.init_count_shift = OUT_REG_INITIAL_COUNT_SFT,
@@ -846,6 +868,12 @@ const struct mtk_base_etdm_data mtk_etdm_data[DAI_I2S_NUM] = {
 		.enable_reg = ETDM_OUT2_CON0,
 		.enable_mask = OUT_REG_ETDM_OUT_EN_MASK,
 		.enable_shift = OUT_REG_ETDM_OUT_EN_SFT,
+		.sync_reg = ETDM_OUT2_CON0,
+		.sync_mask = REG_SYNC_MODE_MASK,
+		.sync_shift = REG_SYNC_MODE_SFT,
+		.ch_reg = ETDM_OUT2_CON0,
+		.ch_mask = REG_CH_NUM_MASK,
+		.ch_shift = REG_CH_NUM_SFT,
 		.init_count_reg = ETDM_OUT2_CON1,
 		.init_count_mask = OUT_REG_INITIAL_COUNT_MASK,
 		.init_count_shift = OUT_REG_INITIAL_COUNT_SFT,
@@ -890,6 +918,12 @@ const struct mtk_base_etdm_data mtk_etdm_data[DAI_I2S_NUM] = {
 		.enable_reg = ETDM_OUT3_CON0,
 		.enable_mask = OUT_REG_ETDM_OUT_EN_MASK,
 		.enable_shift = OUT_REG_ETDM_OUT_EN_SFT,
+		.sync_reg = ETDM_OUT3_CON0,
+		.sync_mask = REG_SYNC_MODE_MASK,
+		.sync_shift = REG_SYNC_MODE_SFT,
+		.ch_reg = ETDM_OUT3_CON0,
+		.ch_mask = REG_CH_NUM_MASK,
+		.ch_shift = REG_CH_NUM_SFT,
 		.init_count_reg = ETDM_OUT3_CON1,
 		.init_count_mask = OUT_REG_INITIAL_COUNT_MASK,
 		.init_count_shift = OUT_REG_INITIAL_COUNT_SFT,
@@ -920,10 +954,10 @@ const struct mtk_base_etdm_data mtk_etdm_data[DAI_I2S_NUM] = {
 		.word_length_reg = ETDM_OUT3_CON0,
 		.word_length_mask = OUT_REG_WORD_LENGTH_MASK,
 		.word_length_shift = OUT_REG_WORD_LENGTH_SFT,
-		.cowork_reg = ETDM_0_3_COWORK_CON3,
+		.cowork_reg = ETDM_0_3_COWORK_CON2,
 		.cowork_mask = ETDM_OUT3_SLAVE_SEL_MASK,
 		.cowork_shift = ETDM_OUT3_SLAVE_SEL_SFT,
-		.cowork_val = ETDM_SLAVE_SEL_ETDMIN2_MASTER,
+		.cowork_val = ETDM_SLAVE_SEL_ETDMIN3_MASTER,
 		.in2latch_time_reg = ETDM_OUT3_CON2,
 		.in2latch_time_mask = OUT_REG_IN2LATCH_TIME_MASK,
 		.in2latch_time_shift = OUT_REG_IN2LATCH_TIME_SFT,
@@ -934,6 +968,12 @@ const struct mtk_base_etdm_data mtk_etdm_data[DAI_I2S_NUM] = {
 		.enable_reg = ETDM_OUT4_CON0,
 		.enable_mask = OUT_REG_ETDM_OUT_EN_MASK,
 		.enable_shift = OUT_REG_ETDM_OUT_EN_SFT,
+		.sync_reg = ETDM_OUT4_CON0,
+		.sync_mask = REG_SYNC_MODE_MASK,
+		.sync_shift = REG_SYNC_MODE_SFT,
+		.ch_reg = ETDM_OUT4_CON0,
+		.ch_mask = REG_CH_NUM_MASK,
+		.ch_shift = REG_CH_NUM_SFT,
 		.init_count_reg = ETDM_OUT4_CON1,
 		.init_count_mask = OUT_REG_INITIAL_COUNT_MASK,
 		.init_count_shift = OUT_REG_INITIAL_COUNT_SFT,
@@ -982,6 +1022,12 @@ const struct mtk_base_etdm_data mtk_etdm_data[DAI_I2S_NUM] = {
 		.enable_reg = ETDM_OUT6_CON0,
 		.enable_mask = OUT_REG_ETDM_OUT_EN_MASK,
 		.enable_shift = OUT_REG_ETDM_OUT_EN_SFT,
+		.sync_reg = ETDM_OUT6_CON0,
+		.sync_mask = REG_SYNC_MODE_MASK,
+		.sync_shift = REG_SYNC_MODE_SFT,
+		.ch_reg = ETDM_OUT6_CON0,
+		.ch_mask = REG_CH_NUM_MASK,
+		.ch_shift = REG_CH_NUM_SFT,
 		.init_count_reg = ETDM_OUT6_CON1,
 		.init_count_mask = OUT_REG_INITIAL_COUNT_MASK,
 		.init_count_shift = OUT_REG_INITIAL_COUNT_SFT,
@@ -1855,6 +1901,7 @@ enum {
 	SUPPLY_SEQ_APLL,
 	SUPPLY_SEQ_I2S_MCLK_EN,
 	SUPPLY_SEQ_I2S_HD_EN,
+	SUPPLY_SEQ_I2S_GPIO,
 	SUPPLY_SEQ_I2S_EN,
 };
 
@@ -1898,14 +1945,12 @@ static int mtk_i2s_en_event(struct snd_soc_dapm_widget *w,
 	}
 	switch (id) {
 	case DAI_I2SIN4:
+		dev_info(cmpnt->dev, "%s(), Darren, id: %d. setting I2SIN4 ch num: 4ch.\n", __func__, id);
 		/* set etdm ch */
 		mtk_regmap_update_bits(afe->regmap, etdm_data.ch_reg,
 				       etdm_data.ch_mask,
 				       (i2s_priv->ch_num - 1),
 				       etdm_data.ch_shift);
-		/* set etdm ch */
-		regmap_update_bits(afe->regmap, ETDM_OUT4_CON0,
-				   REG_CH_NUM_MASK_SFT, (i2s_priv->ch_num - 1) << REG_CH_NUM_SFT);
 		/* set etdm ip mode */
 		mtk_regmap_update_bits(afe->regmap, etdm_data.ip_mode_reg,
 				       etdm_data.ip_mode_mask, i2s_priv->ip_mode,
@@ -1915,18 +1960,36 @@ static int mtk_i2s_en_event(struct snd_soc_dapm_widget *w,
 				       etdm_data.sync_mask,
 				       i2s_priv->sync,
 				       etdm_data.sync_shift);
+
 		break;
 	case DAI_I2SIN0:
 	case DAI_I2SIN1:
 	case DAI_I2SIN2:
 	case DAI_I2SIN3:
 	case DAI_I2SIN6:
+		dev_info(cmpnt->dev, "%s(), Darren, id: %d. setting I2SIN0,1,2,3,6 sync mode: 0x00.\n", __func__, id);
 		/* set etdm sync */
 		mtk_regmap_update_bits(afe->regmap, etdm_data.sync_reg,
 				       etdm_data.sync_mask,
 				       0x0,
 				       etdm_data.sync_shift);
 		break;
+
+	case DAI_I2SOUT4:
+		dev_info(cmpnt->dev, "%s(), Darren, id: %d. setting I2SOUT4 ch_num: %d, sync: %d\n", __func__,
+				id, i2s_priv->ch_num, i2s_priv->sync);
+		/* set etdm ch */
+		mtk_regmap_update_bits(afe->regmap, etdm_data.ch_reg,
+				       etdm_data.ch_mask,
+				       (i2s_priv->ch_num - 1),
+				       etdm_data.ch_shift);
+		/* set etdm sync */
+		mtk_regmap_update_bits(afe->regmap, etdm_data.sync_reg,
+				       etdm_data.sync_mask,
+				       i2s_priv->sync,
+				       etdm_data.sync_shift);
+		break;
+
 	default:
 		break;
 	}
@@ -2065,23 +2128,43 @@ static const struct snd_soc_dapm_widget mtk_dai_i2s_widgets[] = {
 			   mtk_i2sout6_ch2_mix,
 			   ARRAY_SIZE(mtk_i2sout6_ch2_mix)),
 	/* i2s gpio*/
-	SND_SOC_DAPM_SUPPLY_S("I2SIN0_GPIO", SUPPLY_SEQ_I2S_EN,
+	SND_SOC_DAPM_SUPPLY_S("I2SIN0_GPIO", SUPPLY_SEQ_I2S_GPIO,
 			      SND_SOC_NOPM, 0, 0,
 			      mtk_i2s_en_event,
 			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-	SND_SOC_DAPM_SUPPLY_S("I2SIN1_GPIO", SUPPLY_SEQ_I2S_EN,
+	SND_SOC_DAPM_SUPPLY_S("I2SIN1_GPIO", SUPPLY_SEQ_I2S_GPIO,
 			      SND_SOC_NOPM, 0, 0,
 			      mtk_i2s_en_event,
 			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-	SND_SOC_DAPM_SUPPLY_S("I2SIN2_GPIO", SUPPLY_SEQ_I2S_EN,
+	SND_SOC_DAPM_SUPPLY_S("I2SIN2_GPIO", SUPPLY_SEQ_I2S_GPIO,
 			      SND_SOC_NOPM, 0, 0,
 			      mtk_i2s_en_event,
 			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-	SND_SOC_DAPM_SUPPLY_S("I2SIN4_GPIO", SUPPLY_SEQ_I2S_EN,
+	SND_SOC_DAPM_SUPPLY_S("I2SIN4_GPIO", SUPPLY_SEQ_I2S_GPIO,
 			      SND_SOC_NOPM, 0, 0,
 			      mtk_i2s_en_event,
 			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-	SND_SOC_DAPM_SUPPLY_S("I2SIN6_GPIO", SUPPLY_SEQ_I2S_EN,
+	SND_SOC_DAPM_SUPPLY_S("I2SIN6_GPIO", SUPPLY_SEQ_I2S_GPIO,
+			      SND_SOC_NOPM, 0, 0,
+			      mtk_i2s_en_event,
+			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
+	SND_SOC_DAPM_SUPPLY_S("I2SOUT0_GPIO", SUPPLY_SEQ_I2S_GPIO,
+			      SND_SOC_NOPM, 0, 0,
+			      mtk_i2s_en_event,
+			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
+	SND_SOC_DAPM_SUPPLY_S("I2SOUT1_GPIO", SUPPLY_SEQ_I2S_GPIO,
+			      SND_SOC_NOPM, 0, 0,
+			      mtk_i2s_en_event,
+			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
+	SND_SOC_DAPM_SUPPLY_S("I2SOUT2_GPIO", SUPPLY_SEQ_I2S_GPIO,
+			      SND_SOC_NOPM, 0, 0,
+			      mtk_i2s_en_event,
+			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
+	SND_SOC_DAPM_SUPPLY_S("I2SOUT4_GPIO", SUPPLY_SEQ_I2S_GPIO,
+			      SND_SOC_NOPM, 0, 0,
+			      mtk_i2s_en_event,
+			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
+	SND_SOC_DAPM_SUPPLY_S("I2SOUT6_GPIO", SUPPLY_SEQ_I2S_GPIO,
 			      SND_SOC_NOPM, 0, 0,
 			      mtk_i2s_en_event,
 			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
@@ -2647,6 +2730,7 @@ static const struct snd_soc_dapm_route mtk_dai_i2s_routes[] = {
 	{"I2SOUT0", NULL, "I2SOUT0_CH2"},
 
 	{"I2SOUT0", NULL, "I2SIN0_GPIO"},
+	{"I2SOUT0", NULL, "I2SOUT0_GPIO"},
 	{"I2SOUT0", NULL, "I2SIN0_EN", mtk_afe_i2s_share_connect},
 	{"I2SOUT0", NULL, "I2SIN1_EN", mtk_afe_i2s_share_connect},
 	{"I2SOUT0", NULL, "I2SIN2_EN", mtk_afe_i2s_share_connect},
@@ -2713,6 +2797,7 @@ static const struct snd_soc_dapm_route mtk_dai_i2s_routes[] = {
 	{"I2SOUT1", NULL, "I2SOUT1_CH2"},
 
 	{"I2SOUT1", NULL, "I2SIN1_GPIO"},
+	{"I2SOUT1", NULL, "I2SOUT1_GPIO"},
 	{"I2SOUT1", NULL, "I2SIN0_EN", mtk_afe_i2s_share_connect},
 	{"I2SOUT1", NULL, "I2SIN1_EN", mtk_afe_i2s_share_connect},
 	{"I2SOUT1", NULL, "I2SIN2_EN", mtk_afe_i2s_share_connect},
@@ -2779,6 +2864,7 @@ static const struct snd_soc_dapm_route mtk_dai_i2s_routes[] = {
 	{"I2SOUT2", NULL, "I2SOUT2_CH2"},
 
 	{"I2SOUT2", NULL, "I2SIN2_GPIO"},
+	{"I2SOUT2", NULL, "I2SOUT2_GPIO"},
 	{"I2SOUT2", NULL, "I2SIN0_EN", mtk_afe_i2s_share_connect},
 	{"I2SOUT2", NULL, "I2SIN1_EN", mtk_afe_i2s_share_connect},
 	{"I2SOUT2", NULL, "I2SIN2_EN", mtk_afe_i2s_share_connect},
@@ -2860,6 +2946,7 @@ static const struct snd_soc_dapm_route mtk_dai_i2s_routes[] = {
 
 
 	{"I2SOUT4", NULL, "I2SIN4_GPIO"},
+	{"I2SOUT4", NULL, "I2SOUT4_GPIO"},
 	{"I2SOUT4", NULL, "I2SIN0_EN", mtk_afe_i2s_share_connect},
 	{"I2SOUT4", NULL, "I2SIN1_EN", mtk_afe_i2s_share_connect},
 	{"I2SOUT4", NULL, "I2SIN2_EN", mtk_afe_i2s_share_connect},
@@ -2928,6 +3015,7 @@ static const struct snd_soc_dapm_route mtk_dai_i2s_routes[] = {
 	{"I2SOUT6", NULL, "I2SOUT6_CH2"},
 
 	{"I2SOUT6", NULL, "I2SIN6_GPIO"},
+	{"I2SOUT6", NULL, "I2SOUT6_GPIO"},
 	{"I2SOUT6", NULL, "I2SIN0_EN", mtk_afe_i2s_share_connect},
 	{"I2SOUT6", NULL, "I2SIN1_EN", mtk_afe_i2s_share_connect},
 	{"I2SOUT6", NULL, "I2SIN2_EN", mtk_afe_i2s_share_connect},
@@ -3330,10 +3418,16 @@ static int mtk_dai_etdm_hw_params(struct snd_pcm_substream *substream,
 
 
 		/* 5:  TDM Mode */
-		mtk_regmap_update_bits(afe->regmap, etdm_data.tdm_mode_reg,
-				       etdm_data.tdm_mode_mask,
-				       0x0,
-				       etdm_data.tdm_mode_shift);
+		if (id == DAI_I2SIN4)
+			mtk_regmap_update_bits(afe->regmap, etdm_data.tdm_mode_reg,
+					       etdm_data.tdm_mode_mask,
+					       0x4,
+					       etdm_data.tdm_mode_shift);// DSP_A mode for multi-channel
+		else
+			mtk_regmap_update_bits(afe->regmap, etdm_data.tdm_mode_reg,
+					       etdm_data.tdm_mode_mask,
+					       0x0, // i2s
+					       etdm_data.tdm_mode_shift);
 
 		/* APLL */
 		mtk_regmap_update_bits(afe->regmap,
@@ -3363,8 +3457,10 @@ static int mtk_dai_etdm_hw_params(struct snd_pcm_substream *substream,
 					       etdm_data.pad_top_ck_en_shift);
 			mtk_regmap_update_bits(afe->regmap, etdm_data.master_latch_reg,
 					       etdm_data.master_latch_mask,
-					       0x1,
+					       0x0,
 					       etdm_data.master_latch_shift);
+
+			dev_info(afe->dev, "%s(), I2SIN4 master_latch_reg set 0\n", __func__);
 		}
 		break;
 	case DAI_I2SOUT0:
@@ -3413,10 +3509,16 @@ static int mtk_dai_etdm_hw_params(struct snd_pcm_substream *substream,
 				       etdm_data.relatch_en_sel_shift);
 
 		/* 5:  TDM Mode */
-		mtk_regmap_update_bits(afe->regmap, etdm_data.tdm_mode_reg,
-				       etdm_data.tdm_mode_mask,
-				       0x0,
-				       etdm_data.tdm_mode_shift);
+		if (id == DAI_I2SOUT4)
+			mtk_regmap_update_bits(afe->regmap, etdm_data.tdm_mode_reg,
+					       etdm_data.tdm_mode_mask,
+					       0x4,
+					       etdm_data.tdm_mode_shift);// DSP_A mode for multi-channel
+		else
+			mtk_regmap_update_bits(afe->regmap, etdm_data.tdm_mode_reg,
+					       etdm_data.tdm_mode_mask,
+					       0x0, // i2s
+					       etdm_data.tdm_mode_shift);
 
 		/* APLL */
 		mtk_regmap_update_bits(afe->regmap,
@@ -3446,8 +3548,10 @@ static int mtk_dai_etdm_hw_params(struct snd_pcm_substream *substream,
 				       etdm_data.pad_top_ck_en_shift);
 			mtk_regmap_update_bits(afe->regmap, etdm_data.master_latch_reg,
 				       etdm_data.master_latch_mask,
-				       0x1,
+				       0x0,
 				       etdm_data.master_latch_shift);
+
+			dev_info(afe->dev, "%s(), I2SOUT4 master_latch_reg set 0\n", __func__);
 		}
 		break;
 	default:
@@ -3559,6 +3663,7 @@ static int mtk_dai_i2s_config(struct mtk_base_afe *afe,
 {
 	struct mt8196_afe_private *afe_priv = afe->platform_priv;
 	struct mtk_afe_i2s_priv *i2s_priv = afe_priv->dai_priv[i2s_id];
+	struct mtk_afe_i2s_priv *i2sin_priv = NULL;
 	int id = i2s_id - MT8196_DAI_I2S_IN0; //47
 	struct mtk_base_etdm_data etdm_data;
 	unsigned int rate = params_rate(params);
@@ -3572,10 +3677,8 @@ static int mtk_dai_i2s_config(struct mtk_base_afe *afe,
 
 	dev_info(afe->dev, "%s(), Darren. enter, id: %d\n", __func__, id);
 
-	dev_info(afe->dev, "%s(), id %d, rate %d, format %d\n",
-		 __func__,
-		 i2s_id,
-		 rate, format);
+	dev_info(afe->dev, "%s(), id %d, rate %d, pcm_format %d, format %d\n",
+		 __func__, i2s_id, rate, format, i2s_priv->format);
 
 	if (id < 0 || id >= DAI_I2S_NUM) {
 		dev_warn(afe->dev, "%s(), i2s id is invalid", __func__);
@@ -3669,10 +3772,16 @@ static int mtk_dai_i2s_config(struct mtk_base_afe *afe,
 		}
 
 		/* 5:  TDM Mode */
-		mtk_regmap_update_bits(afe->regmap, etdm_data.tdm_mode_reg,
-				       etdm_data.tdm_mode_mask,
-				       0x0, // I2S
-				       etdm_data.tdm_mode_shift);
+		if (id == DAI_I2SIN4)
+			mtk_regmap_update_bits(afe->regmap, etdm_data.tdm_mode_reg,
+					       etdm_data.tdm_mode_mask,
+					       i2s_priv->format,	// 0x00 i2s, 0x04 adsp_a
+					       etdm_data.tdm_mode_shift);// DSP_A mode for multi-channel
+		else
+			mtk_regmap_update_bits(afe->regmap, etdm_data.tdm_mode_reg,
+					       etdm_data.tdm_mode_mask,
+					       0x0, // i2s
+					       etdm_data.tdm_mode_shift);
 
 		/* APLL */
 		mtk_regmap_update_bits(afe->regmap,
@@ -3703,8 +3812,10 @@ static int mtk_dai_i2s_config(struct mtk_base_afe *afe,
 				       etdm_data.pad_top_ck_en_shift);
 			mtk_regmap_update_bits(afe->regmap, etdm_data.master_latch_reg,
 				       etdm_data.master_latch_mask,
-				       0x1,
+				       0x0,
 				       etdm_data.master_latch_shift);
+
+			dev_info(afe->dev, "%s(), DAI_I2SIN4 set master_latch_reg: 0.\n", __func__);
 		}
 
 		break;
@@ -3756,10 +3867,16 @@ static int mtk_dai_i2s_config(struct mtk_base_afe *afe,
 				       etdm_data.relatch_en_sel_shift);
 
 		/* 5:  TDM Mode */
-		mtk_regmap_update_bits(afe->regmap, etdm_data.tdm_mode_reg,
-				       etdm_data.tdm_mode_mask,
-				       0x0,
-				       etdm_data.tdm_mode_shift);
+		if (id == DAI_I2SOUT4)
+			mtk_regmap_update_bits(afe->regmap, etdm_data.tdm_mode_reg,
+					       etdm_data.tdm_mode_mask,
+					       i2s_priv->format,	// 0x00 i2s, 0x04 adsp_a
+					       etdm_data.tdm_mode_shift);// DSP_A mode for multi-channel
+		else
+			mtk_regmap_update_bits(afe->regmap, etdm_data.tdm_mode_reg,
+					       etdm_data.tdm_mode_mask,
+					       0x0,
+					       etdm_data.tdm_mode_shift);
 
 		/* APLL */
 		mtk_regmap_update_bits(afe->regmap,
@@ -3790,8 +3907,10 @@ static int mtk_dai_i2s_config(struct mtk_base_afe *afe,
 				       etdm_data.pad_top_ck_en_shift);
 			mtk_regmap_update_bits(afe->regmap, etdm_data.master_latch_reg,
 				       etdm_data.master_latch_mask,
-				       0x1,
+				       0x0,
 				       etdm_data.master_latch_shift);
+
+			dev_info(afe->dev, "%s(), DAI_I2SOUT4 set master_latch_reg: 0.\n", __func__);
 		}
 		break;
 	default:
@@ -3803,12 +3922,14 @@ static int mtk_dai_i2s_config(struct mtk_base_afe *afe,
 	/* set share i2s */
 	if (i2s_priv && i2s_priv->share_i2s_id >= 0) {
 		dev_info(afe->dev, "%s(), Darren. share_i2s_id: %d.\n", __func__, i2s_priv->share_i2s_id);
+		i2sin_priv = afe_priv->dai_priv[i2s_priv->share_i2s_id];
+		i2sin_priv->format = i2s_priv->format;
+		dev_info(afe->dev, "%s(),i2sin_priv->id : %d, format: %d\n", __func__,
+			i2sin_priv->id, i2sin_priv->format);
 		ret = mtk_dai_i2s_config(afe, params, i2s_priv->share_i2s_id);
 	}
 
-
 	dev_info(afe->dev, "%s(), Darren. exit\n", __func__);
-
 
 	return ret;
 }
@@ -3881,9 +4002,44 @@ static int mtk_dai_i2s_set_sysclk(struct snd_soc_dai *dai,
 	return 0;
 }
 
+static int mtk_dai_i2s_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
+{
+	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
+	struct mt8196_afe_private *afe_priv = afe->platform_priv;
+	struct mtk_afe_i2s_priv *i2s_priv = afe_priv->dai_priv[dai->id];
+
+	dev_info(afe->dev, "%s(), dai->id: %d, fmt: 0x%x\n", __func__, dai->id, fmt);
+
+	switch (fmt & SND_SOC_DAIFMT_FORMAT_MASK) {
+	case SND_SOC_DAIFMT_I2S:
+		i2s_priv->format = MTK_DAI_ETDM_FORMAT_I2S;
+		break;
+	case SND_SOC_DAIFMT_LEFT_J:
+		i2s_priv->format = MTK_DAI_ETDM_FORMAT_LJ;
+		break;
+	case SND_SOC_DAIFMT_RIGHT_J:
+		i2s_priv->format = MTK_DAI_ETDM_FORMAT_RJ;
+		break;
+	case SND_SOC_DAIFMT_DSP_A:
+		i2s_priv->format = MTK_DAI_ETDM_FORMAT_DSPA;
+		break;
+	case SND_SOC_DAIFMT_DSP_B:
+		i2s_priv->format = MTK_DAI_ETDM_FORMAT_DSPB;
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	dev_info(afe->dev, "%s(), dai->id: %d, i2s_priv->format: 0x%x\n", __func__,
+		dai->id, i2s_priv->format);
+
+	return 0;
+}
+
 static const struct snd_soc_dai_ops mtk_dai_i2s_ops = {
 	.hw_params = mtk_dai_i2s_hw_params,
 	.set_sysclk = mtk_dai_i2s_set_sysclk,
+	.set_fmt = mtk_dai_i2s_set_fmt,
 };
 
 /* dai driver */

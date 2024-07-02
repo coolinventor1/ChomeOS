@@ -239,8 +239,11 @@ config SND_SOC_MT8196_MT6681
 	select SND_SOC_MT6681
 	select SND_SOC_NAU8315
 	select SND_SOC_NAU8825
+	select SND_SOC_RT5682_I2C
 	select SND_SOC_RT5682S
-	select SND_SOC_TAS2562
+	select SND_SOC_TAS2781_COMLIB
+	select SND_SOC_TAS2781_FMWLIB
+	select SND_SOC_TAS2781_I2C
 	help
 	  This adds support for ASoC machine driver for MediaTek MT8196
 	  boards with the MT6681 and other I2S audio codecs.

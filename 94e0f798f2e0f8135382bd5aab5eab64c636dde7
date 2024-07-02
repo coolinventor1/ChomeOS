@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54e86ff_cf65f75c",
+        "filename": "sound/pci/hda/cs35l41_hda.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-07-02T07:58:40Z",
+      "side": 1,
+      "message": "We cannot do this here.\n\nIn your later patch https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5382747/20 the part you removed is the cs35l41-\u003efirmware_running. I would rather you change that patch to a backport instead of using this patch as a oneliner that serves no purpose.",
+      "revId": "94e0f798f2e0f8135382bd5aab5eab64c636dde7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

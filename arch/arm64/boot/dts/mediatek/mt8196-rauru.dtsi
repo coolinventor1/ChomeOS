@@ -882,9 +882,19 @@ ap_i2c_eusb: &i2c6 {
 		"";				/* 270 */
 
 	ap_flash_wp_l: ap-flash-wp-l-pins {
+		bt-kill {
+			pinmux = <PINMUX_GPIO248__FUNC_GPIO248>;
+			output-high;
+		};
+
 		pins-bus {
 			pinmux = <PINMUX_GPIO3__FUNC_GPIO3>;
 			bias-disable;
+		};
+
+		wifi-kill {
+			pinmux = <PINMUX_GPIO249__FUNC_GPIO249>;
+			output-high;
 		};
 	};
 

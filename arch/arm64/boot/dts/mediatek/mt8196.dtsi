@@ -2162,6 +2162,7 @@
 			etdm-out-sync = <0>; /* 0: disable; 1: enable */
 			etdm-in-sync = <1>; /* 0: disable; 1: enable */
 			etdm-ip-mode = <0>; /* 0: One IP multi-channel 1: Multi-IP 2-channel */
+			status = "disabled";
 		};
 
 		audio-sram@1a119000 {
@@ -4543,6 +4544,7 @@
 			compatible = "mediatek,mt8196-mt6681-sound";
 			mediatek,platform = <&afe>;
 			mediatek,ipm = <1>; /* 0: old version; 1: IPM2.0 */
+			status = "disabled";
 		};
 
 		vcp_io2: vcp-iommu-vdec {

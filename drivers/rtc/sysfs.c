@@ -210,6 +210,7 @@ wakealarm_store(struct device *dev, struct device_attribute *attr,
 	rtc_time64_to_tm(alarm, &alm.time);
 
 	retval = rtc_set_alarm(rtc, &alm);
+	pr_err( "<debug>%s,  retval = %d, buf=%s\n", __func__, retval, buf);  //debug code
 	return (retval < 0) ? retval : n;
 }
 static DEVICE_ATTR_RW(wakealarm);

@@ -871,7 +871,12 @@ static void mtk_jpeg_dec_stop_streaming(struct vb2_queue *q)
 
 		vb = v4l2_m2m_next_src_buf(ctx->fh.m2m_ctx);
 		src_buf = mtk_jpeg_vb2_to_srcbuf(&vb->vb2_buf);
-		mtk_jpeg_set_queue_data(ctx, &src_buf->dec_param);
+		if (IS_ERR_OR_NULL(src_buf)) {
+			v4l2_err(&ctx->jpeg->v4l2_dev,
+				"Error!! src_buf is IS_ERR_OR_NULL: 0x%p\n", src_buf);
+		} else {
+			mtk_jpeg_set_queue_data(ctx, &src_buf->dec_param);
+		}
 		ctx->state = MTK_JPEG_RUNNING;
 	} else if (V4L2_TYPE_IS_OUTPUT(q->type)) {
 		ctx->state = MTK_JPEG_INIT;
@@ -925,8 +930,8 @@ static int mtk_jpeg_set_dec_dst(struct mtk_jpeg_ctx *ctx,
 	for (i = 0; i < dst_buf->num_planes; i++) {
 		if (vb2_plane_size(dst_buf, i) < param->comp_size[i]) {
 			dev_err(ctx->jpeg->dev,
-				"buffer size is underflow (%lu < %u)\n",
-				vb2_plane_size(dst_buf, 0),
+				"i: %d, buffer size is underflow (%lu < %u)\n",
+				i, vb2_plane_size(dst_buf, i),
 				param->comp_size[i]);
 			return -EINVAL;
 		}
@@ -1766,9 +1771,6 @@ retry_select:
 		goto clk_end;
 	}
 
-	v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
-	v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
-
 	mtk_jpeg_set_dec_src(ctx, &src_buf->vb2_buf, &bs);
 	if (mtk_jpeg_set_dec_dst(ctx,
 				 &jpeg_src_buf->dec_param,
@@ -1794,6 +1796,8 @@ retry_select:
 				&bs,
 				&fb);
 	mtk_jpeg_dec_start(comp_jpeg[hw_id]->reg_base);
+	v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
+	v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
 	v4l2_m2m_job_finish(jpeg->m2m_dev, ctx->fh.m2m_ctx);
 	spin_unlock_irqrestore(&comp_jpeg[hw_id]->hw_lock, flags);
 

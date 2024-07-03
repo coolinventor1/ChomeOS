@@ -172,6 +172,7 @@
 		/*BEEP_ON*/
 		beep-enable-gpios = <&pio 175 0>;
 		#sound-dai-cells = <0>;
+		status = "disabled";
 	};
 
 };
@@ -388,7 +389,33 @@ ap_i2c_aud: &i2c3 {
 		nuvoton,short-key-debounce = <2>;
 		nuvoton,jack-insert-debounce = <7>;
 		nuvoton,jack-eject-debounce = <7>;
-		status = "okay";
+		status = "disabled";
+	};
+
+	rt5682s: rt5682s@1a {
+		compatible = "realtek,rt5682s";
+		reg = <0x1a>;
+		interrupt-parent = <&pio>;
+		interrupts = <10 IRQ_TYPE_EDGE_BOTH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&nau8825_pins_default>;
+		realtek,jd-src = <1>;
+		#sound-dai-cells = <0>;
+		status = "disabled";
+	};
+
+	/* example with quad tas2781s, such as tablet or pad device */
+	quad_tas2563: tas2563@4c {
+		compatible = "ti,tas2563";
+		reg = <0x4c>, /* Audio slot 0 */
+			<0x4d>, /* Audio slot 1 */
+			<0x4e>, /* Audio slot 2 */
+			<0x4f>; /* Audio slot 3 */
+
+		#sound-dai-cells = <0>;
+		reset-gpios = <&pio 174 GPIO_ACTIVE_HIGH>;
+		interrupts-extended = <&pio 9 IRQ_TYPE_LEVEL_LOW>;
+		status = "disabled";
 	};
 };
 

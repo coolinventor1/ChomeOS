@@ -2068,6 +2068,7 @@
 			etdm-out-sync = <0>; /* 0: disable; 1: enable */
 			etdm-in-sync = <1>; /* 0: disable; 1: enable */
 			etdm-ip-mode = <0>; /* 0: One IP multi-channel 1: Multi-IP 2-channel */
+			status = "disabled";
 		};
 
 		scpsys: power-controller@1c004000 {

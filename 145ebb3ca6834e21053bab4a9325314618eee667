@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf5f4f1c_e8a9d8a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2024-07-03T15:48:29Z",
+      "side": 1,
+      "message": "I added `UPSTREAM-TASK\u003db:335338337` to the both tasks",
+      "parentUuid": "28904e1c_d2a98e39",
+      "revId": "145ebb3ca6834e21053bab4a9325314618eee667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "317fe5dc_740d1a3c",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-07-02T16:36:46Z",
       "side": 1,
       "message": "nit: This isn\u0027t really relevant to the tracing. Can you either remove this or make a note about it in the commit?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 10
+      },
+      "revId": "145ebb3ca6834e21053bab4a9325314618eee667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ebdaa7c_2a1fa1d7",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2024-07-03T15:48:29Z",
+      "side": 1,
+      "message": "I will remove this change and add it back when addressing feedback for the https://lore.kernel.org/linux-kernel/20240409-public-ucsi-h-v4-2-e770735222a2@chromium.org/T/",
+      "parentUuid": "91bb9f09_f0800634",
       "range": {
         "startLine": 124,
         "startChar": 0,

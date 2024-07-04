@@ -4739,10 +4739,22 @@ int amdgpu_device_mode1_reset(struct amdgpu_device *adev)
 
 	dev_info(adev->dev, "GPU mode1 reset\n");
 
+<<<<<<< HEAD   (161fa9 FROMGIT: ASoc: tas2781: Add name_prefix as the prefix name o)
 	/* disable BM */
 	pci_clear_master(adev->pdev);
-
+=======
+	/* Cache the state before bus master disable. The saved config space
+	 * values are used in other cases like restore after mode-2 reset.
+	 */
 	amdgpu_device_cache_pci_state(adev->pdev);
+>>>>>>> BRANCH (dfe346 Linux 6.1.97-rc1)
+
+<<<<<<< HEAD   (161fa9 FROMGIT: ASoc: tas2781: Add name_prefix as the prefix name o)
+	amdgpu_device_cache_pci_state(adev->pdev);
+=======
+	/* disable BM */
+	pci_clear_master(adev->pdev);
+>>>>>>> BRANCH (dfe346 Linux 6.1.97-rc1)
 
 	if (amdgpu_dpm_is_mode1_reset_supported(adev)) {
 		dev_info(adev->dev, "GPU smu mode1 reset\n");
@@ -4753,12 +4765,19 @@ int amdgpu_device_mode1_reset(struct amdgpu_device *adev)
 	}
 
 	if (ret)
+<<<<<<< HEAD   (161fa9 FROMGIT: ASoc: tas2781: Add name_prefix as the prefix name o)
 		goto mode1_reset_failed;
+=======
+		dev_err(adev->dev, "GPU mode1 reset failed\n");
+>>>>>>> BRANCH (dfe346 Linux 6.1.97-rc1)
 
 	amdgpu_device_load_pci_state(adev->pdev);
+<<<<<<< HEAD   (161fa9 FROMGIT: ASoc: tas2781: Add name_prefix as the prefix name o)
 	ret = amdgpu_psp_wait_for_bootloader(adev);
 	if (ret)
 		goto mode1_reset_failed;
+=======
+>>>>>>> BRANCH (dfe346 Linux 6.1.97-rc1)
 
 	/* wait for asic to come out of reset */
 	for (i = 0; i < adev->usec_timeout; i++) {
@@ -4769,6 +4788,7 @@ int amdgpu_device_mode1_reset(struct amdgpu_device *adev)
 		udelay(1);
 	}
 
+<<<<<<< HEAD   (161fa9 FROMGIT: ASoc: tas2781: Add name_prefix as the prefix name o)
 	if (i >= adev->usec_timeout) {
 		ret = -ETIMEDOUT;
 		goto mode1_reset_failed;
@@ -4780,6 +4800,9 @@ int amdgpu_device_mode1_reset(struct amdgpu_device *adev)
 
 mode1_reset_failed:
 	dev_err(adev->dev, "GPU mode1 reset failed\n");
+=======
+	amdgpu_atombios_scratch_regs_engine_hung(adev, false);
+>>>>>>> BRANCH (dfe346 Linux 6.1.97-rc1)
 	return ret;
 }
 

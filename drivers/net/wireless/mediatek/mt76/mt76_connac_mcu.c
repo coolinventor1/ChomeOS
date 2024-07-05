@@ -1046,9 +1046,14 @@ int mt76_connac_mcu_sta_cmd(struct mt76_phy *phy,
 	if (IS_ERR(skb))
 		return PTR_ERR(skb);
 
+<<<<<<< HEAD   (c281ee UPSTREAM: ASoC: rt5645: fix issue of random interrupt from p)
 	if (info->sta || !info->offload_fw)
 		mt76_connac_mcu_sta_basic_tlv(dev, skb, info->vif, info->sta,
 					      info->enable, info->newly);
+=======
+	mt76_connac_mcu_sta_basic_tlv(skb, info->vif, info->sta,
+				      info->enable, info->newly);
+>>>>>>> CHANGE (29d16a WIP: mt76: Update station record of BC wtbl while sta is dis)
 	if (info->sta && info->enable)
 		mt76_connac_mcu_sta_tlv(phy, skb, info->sta,
 					info->vif, info->rcpi,

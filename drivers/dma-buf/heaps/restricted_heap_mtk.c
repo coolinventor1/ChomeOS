@@ -13,6 +13,7 @@
 #include <linux/slab.h>
 #include <linux/tee_drv.h>
 #include <linux/uuid.h>
+#include <linux/of_fdt.h>
 
 #include "restricted_heap.h"
 
@@ -33,6 +34,10 @@ enum mtk_secure_mem_type {
 	 * protect it, then the detail memory management also is inside the TEE.
 	 */
 	MTK_SECURE_MEMORY_TYPE_CM_CMA	= 2,
+	/*
+	 * MediaTek dynamic chunk memory carved out from reserved mem
+	 */
+	MTK_SECURE_MEMORY_TYPE_CM_RESERVED	= 3,
 };
 
 /* This structure also is sync with tee, thus not use the phys_addr_t */
@@ -79,7 +84,7 @@ struct mtk_restricted_heap_data {
 	struct tee_context	*tee_ctx;
 	u32			tee_session;
 
-	const enum mtk_secure_mem_type mem_type;
+	enum mtk_secure_mem_type mem_type;
 
 	struct page		*cma_page;
 	unsigned long		cma_used_size;
@@ -158,6 +163,9 @@ static int mtk_tee_restrict_memory(struct restricted_heap *heap, struct restrict
 	u64 r_addr;
 	int ret;
 
+	//printk("[chris][%s][%d], mem type = %d \n", __func__, __LINE__, data->mem_type);
+	//dump_stack();
+
 	/* Alloc the secure buffer and get the sg-list number from TEE */
 	params[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT;
 	params[0].u.value.a = buf->size;
@@ -168,8 +176,15 @@ static int mtk_tee_restrict_memory(struct restricted_heap *heap, struct restrict
 	if (heap->cma && data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CMA) {
 		params[2].u.value.a = heap->cma_paddr;
 		params[2].u.value.b = heap->cma_size;
+	} else if (data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_RESERVED) {
+		params[1].u.value.a = MTK_SECURE_MEMORY_TYPE_CM_CMA;
+		params[2].u.value.a = heap->cma_paddr;
+		params[2].u.value.b = heap->cma_size;
 	}
 	params[3].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_OUTPUT;
+
+	printk("[chris][%s][%d], mem type = %d mtk_tee_service_call(MTK_TZCMD_SECMEM_ZALLOC) addr = 0x%lx, size = 0x%lx\n", __func__, __LINE__,
+		data->mem_type, heap->cma_paddr, heap->cma_size);
 	ret = mtk_tee_service_call(data->tee_ctx, data->tee_session,
 				   MTK_TZCMD_SECMEM_ZALLOC, params);
 	if (ret)
@@ -283,7 +298,8 @@ static int mtk_restricted_memory_cma_allocate(struct restricted_heap *heap,
 	 * allocating is within the TEE.
 	 */
 	mutex_lock(&data->lock);
-	if (!data->cma_used_size) {
+	printk("[chris][%s][%d] alloc, data->mem_type = %d buf->size = 0x%zx \n", __func__, __LINE__, data->mem_type, buf->size);
+	if (data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CMA && !data->cma_used_size) {
 		data->cma_page = cma_alloc(heap->cma, heap->cma_size >> PAGE_SHIFT,
 					   get_order(PAGE_SIZE), false);
 		if (!data->cma_page) {
@@ -308,7 +324,7 @@ static void mtk_restricted_memory_cma_free(struct restricted_heap *heap,
 
 	mutex_lock(&data->lock);
 	data->cma_used_size -= buf->size;
-	if (!data->cma_used_size)
+	if (data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CMA && !data->cma_used_size)
 		cma_release(heap->cma, data->cma_page,
 			    heap->cma_size >> PAGE_SHIFT);
 	mutex_unlock(&data->lock);
@@ -340,8 +356,12 @@ static int mtk_restricted_heap_init(struct restricted_heap *heap)
 {
 	struct mtk_restricted_heap_data *data = heap->priv_data;
 
-	if (!data->tee_ctx)
+	//printk("[chris][%s][%d] \n", __func__, __LINE__);
+	//dump_stack();
+	if (!data->tee_ctx) {
+		//printk("[chris][%s][%d] \n", __func__, __LINE__);
 		return mtk_tee_session_init(data);
+	}
 	return 0;
 }
 
@@ -390,19 +410,39 @@ static int __init mtk_restricted_cma_init(struct reserved_mem *rmem)
 {
 	struct restricted_heap *rstrd_heap = mtk_restricted_heaps, *rstrd_heap_cma = NULL;
 	struct mtk_restricted_heap_data *data;
-	struct cma *cma;
+	struct cma *cma = NULL;
 	int ret, i;
+	unsigned long node = rmem->fdt_node;
+
+	//printk("[chris][%s][%d]\n", __func__, __LINE__);
+
+	if (of_get_flat_dt_prop(node, "reusable", NULL)) {
+		ret = cma_init_reserved_mem(rmem->base, rmem->size, 0, rmem->name,
+					&cma);
+		if (ret) {
+			pr_err("%s: %s set up CMA fail. ret %d.\n", __func__, rmem->name, ret);
+			return ret;
+		}
+	}
 
 	for (i = 0; i < ARRAY_SIZE(mtk_restricted_heaps); i++, rstrd_heap++) {
 		data = rstrd_heap->priv_data;
 		if (data->mem_type == MTK_SECURE_MEMORY_TYPE_CM_CMA) {
 			rstrd_heap_cma = rstrd_heap;
+			rstrd_heap_cma->cma = cma;
+			if (cma == NULL) {
+				data->mem_type = MTK_SECURE_MEMORY_TYPE_CM_RESERVED;
+				//printk("[chris][%s][%d] cma is NULL\n", __func__, __LINE__);
+			}
+			else {
+				//printk("[chris][%s][%d] cma is not NULL\n", __func__, __LINE__);
+			}
 			break;
 		}
 	}
 	if (!rstrd_heap_cma)
 		return -EINVAL;
-
+#if 0
 	ret = cma_init_reserved_mem(rmem->base, rmem->size, 0, rmem->name,
 				    &cma);
 	if (ret) {
@@ -411,6 +451,7 @@ static int __init mtk_restricted_cma_init(struct reserved_mem *rmem)
 	}
 
 	rstrd_heap_cma->cma = cma;
+#endif
 	rstrd_heap_cma->cma_paddr = rmem->base;
 	rstrd_heap_cma->cma_size = rmem->size;
 	return 0;

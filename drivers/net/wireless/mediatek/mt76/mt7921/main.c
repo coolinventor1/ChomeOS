@@ -658,6 +658,8 @@ static void mt7921_bss_info_changed(struct ieee80211_hw *hw,
 {
 	struct mt792x_phy *phy = mt792x_hw_phy(hw);
 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+	struct mt7921_vif *mvif = (struct mt7921_vif *)vif->drv_priv;
+	struct mt7921_sta *msta = &mvif->sta;
 
 	mt792x_mutex_acquire(dev);
 
@@ -683,9 +685,16 @@ static void mt7921_bss_info_changed(struct ieee80211_hw *hw,
 		mt7921_mcu_uni_bss_ps(dev, vif);
 
 	if (changed & BSS_CHANGED_ASSOC) {
-		mt7921_mcu_sta_update(dev, NULL, vif, true,
-				      MT76_STA_INFO_STATE_ASSOC);
-		mt7921_mcu_set_beacon_filter(dev, vif, vif->cfg.assoc);
+		if (vif->cfg.assoc) {
+			mt7921_mcu_sta_update(dev, NULL, vif, true,
+					      MT76_STA_INFO_STATE_ASSOC);
+			mt7921_mcu_set_beacon_filter(dev, vif, vif->cfg.assoc);
+		} else {
+
+			mt76_connac_mcu_add_key(&dev->mt76, vif, &msta->bip,
+					NULL, MCU_UNI_CMD(STA_REC_UPDATE),
+				        &msta->wcid, DISABLE_KEY);
+		}
 	}
 
 	if (changed & BSS_CHANGED_ARP_FILTER) {

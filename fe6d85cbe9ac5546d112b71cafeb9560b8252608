@@ -16,6 +16,24 @@
       "message": "No. Upstream won\u0027t take this because the these reset bits needs to be sequential (0, 1, 2...), and the driver is responsible for setting up per-platforms mapping for the conversion (0-\u003e0xC, 1-\u003e0xC, 2-\u003e0xC...)",
       "revId": "fe6d85cbe9ac5546d112b71cafeb9560b8252608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e24744f_ddfc347f",
+        "filename": "include/dt-bindings/reset/mt8188-resets.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-08T01:56:48Z",
+      "side": 1,
+      "message": "This is a good choice. Add mtk_smi_larb_power_reset_offet_mt8188 and mtk_smi_larb_power_reset_value_mt8188 array for the conversion.",
+      "parentUuid": "681b6d1d_457225c9",
+      "revId": "fe6d85cbe9ac5546d112b71cafeb9560b8252608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

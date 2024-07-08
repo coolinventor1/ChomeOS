@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "504a8f33_2ab5e8ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-07-08T03:07:00Z",
+      "side": 1,
+      "message": "Conflicts:\n* drivers/hid/hid-ids.h\nThe incoming change is already in the CrOS branch, keep using the CrOS version.\n\n* drivers/hid/hid-multitouch.c\nThe changes are different in the incoming patch and in the CrOS branch. Follow the upstream version. \n\n* net/bluetooth/l2cap_core.c\nThe incoming patch [c28883c0cf643 Bluetooth: L2CAP: Fix rejecting L2CAP_CONN_PARAM_UPDATE_REQ]  removes the bogus check for max \u003e hcon-\u003ele_conn_max_interval \nPort back the change in [da7eb19a6a4d3 FROMLIST: Bluetooth: Tolerate valid pre 4.2 conn params] accordingly.\n\n* net/ipv4/af_inet.c\nThe incoming patch [faecf7527ab9b ipv6: Fix data races around sk-\u003esk_prot] conflicts with [6f4417e6fdbc3 CHROMIUM: add cros_net tp for inet send,rcv,accept]\nResolve the conflict to apply the change of faecf7527ab9b on top of 6f4417e6fdbc3.\n\nFiles resolved by the robot look good to me:\n* drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c\nThe incoming patch 2d8139599ecff is already in the CrOS branch as d0476bdf19f77.\nApply the incoming patch f055ddbc82fac.\nApply the incoming patch 2677eec526da1\n\n* drivers/gpu/drm/i915/gt/intel_breadcrumbs.c\nThe incoming patch 881ba5db3190b is already in the CrOS branch as e5ed8fd51b421.\nApply the incoming patch 4b9646f7fa02f.\n\n* drivers/net/wireless/ath/ath10k/Kconfig\nThe incoming patch 9c0914b8733da is already in the CrOS branch as 6291c6cb819e8.\n\n* fs/btrfs/block-group.c\nThe incoming patch 2311fd03027d2 is already in the CrOS branch as dee10572b7ae4.\n\nSide note for a non-conflict file:\n* include/trace/events/qdisc.h\nAlthough the previous patch bab4923132feb in chromeos-5.15 was cherry-picked from upstream and applied neatly on chromeos-5.15, it missed some relevant code change for v5.15. code base. This merge applied 69cdccf537254 from v5.15.162 stable release, which fixes the problem mentioned above.",
+      "revId": "1c2c76616424c58e5feea731afcdf76d33253d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

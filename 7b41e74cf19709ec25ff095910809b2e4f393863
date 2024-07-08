@@ -16,6 +16,24 @@
       "message": "Remove this line.",
       "revId": "7b41e74cf19709ec25ff095910809b2e4f393863",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8560f8cc_26d5d4e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-07-08T08:00:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e01f9c55_5f4ff6ff",
+      "revId": "7b41e74cf19709ec25ff095910809b2e4f393863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a04a9fb_2d5770c5",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-08T01:54:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b49c48e_ce6b1cb9",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 9
+      },
+      "revId": "69b59f9e96d2107dcd00ffbdb242a9aac415c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4115444a_d0ef95fa",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "495899c4_6422956a",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-08T01:54:32Z",
+      "side": 1,
+      "message": "Yes, allocate smi_pd only when \"mediatek,smi-reset\" exists.",
+      "parentUuid": "4115444a_d0ef95fa",
+      "revId": "69b59f9e96d2107dcd00ffbdb242a9aac415c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08178347_3ac66794",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-06-21T10:27:03Z",
       "side": 1,
       "message": "These are errors so dev_err()",
+      "range": {
+        "startLine": 672,
+        "startChar": 3,
+        "endLine": 672,
+        "endChar": 11
+      },
+      "revId": "69b59f9e96d2107dcd00ffbdb242a9aac415c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab260fe_f2d8f56c",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-08T01:54:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08178347_3ac66794",
       "range": {
         "startLine": 672,
         "startChar": 3,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1abf6920_8a155963",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-08T01:54:32Z",
+      "side": 1,
+      "message": "The first parameter is a ref of dts node instead of u32 data, so of_property_read_u32_index is fine.",
+      "parentUuid": "1d2aab46_eefefcdc",
+      "range": {
+        "startLine": 683,
+        "startChar": 6,
+        "endLine": 683,
+        "endChar": 32
+      },
+      "revId": "69b59f9e96d2107dcd00ffbdb242a9aac415c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1131b6d8_7f98de95",
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d337991_8776dc5b",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-08T01:54:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1131b6d8_7f98de95",
+      "range": {
+        "startLine": 761,
+        "startChar": 2,
+        "endLine": 761,
+        "endChar": 9
+      },
+      "revId": "69b59f9e96d2107dcd00ffbdb242a9aac415c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5678c2aa_5c6997fe",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-06-21T10:27:03Z",
       "side": 1,
       "message": "To double check: Are you sure this is not `MTK_SMI_GEN2_SUB_COMM`? (see mtk_smi_sub_common_mt8195)",
+      "range": {
+        "startLine": 972,
+        "startChar": 13,
+        "endLine": 972,
+        "endChar": 25
+      },
+      "revId": "69b59f9e96d2107dcd00ffbdb242a9aac415c23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544e0bc7_29ef8f30",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-08T01:54:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5678c2aa_5c6997fe",
       "range": {
         "startLine": 972,
         "startChar": 13,

@@ -1699,3 +1699,4 @@ void kbase_resume_suspended_soft_jobs(struct kbase_device *kbdev)
 		kbase_js_sched_all(kbdev);
 }
 #endif /* !MALI_USE_CSF */
+

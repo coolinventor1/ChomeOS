@@ -101,3 +101,4 @@ int kbase_timeline_acquire(struct kbase_device *kbdev, u32 flags);
 void kbase_timeline_release(struct kbase_timeline *timeline);
 
 #endif /* _KBASE_TIMELINE_PRIV_H */
+

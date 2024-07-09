@@ -64,3 +64,4 @@ struct protected_mode_device {
 };
 
 #endif /* _PROTECTED_MODE_SWITCH_H_ */
+

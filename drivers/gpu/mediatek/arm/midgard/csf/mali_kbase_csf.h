@@ -569,3 +569,4 @@ void kbase_csf_process_queue_kick(struct kbase_queue *queue);
 void kbase_csf_process_protm_event_request(struct kbase_queue_group *group);
 
 #endif /* _KBASE_CSF_H_ */
+

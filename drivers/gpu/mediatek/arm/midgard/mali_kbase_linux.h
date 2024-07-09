@@ -44,3 +44,4 @@
 #define KBASE_EXPORT_SYMBOL(func) EXPORT_SYMBOL(func)
 
 #endif /* _KBASE_LINUX_H_ */
+

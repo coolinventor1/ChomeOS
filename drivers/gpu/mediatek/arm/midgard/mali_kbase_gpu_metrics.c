@@ -222,3 +222,4 @@ unsigned long kbase_gpu_metrics_get_tp_emit_interval(void)
 }
 
 #endif
+

@@ -155,3 +155,4 @@ int kbase_hwcnt_watchdog_if_timer_create(struct kbase_hwcnt_watchdog_interface *
 	kfree(timer_info);
 	return -ENOMEM;
 }
+

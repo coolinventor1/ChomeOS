@@ -196,3 +196,4 @@ static inline bool is_valid_addr(struct tagged_addr t)
 }
 
 #endif /* _KBASE_LOWLEVEL_H */
+

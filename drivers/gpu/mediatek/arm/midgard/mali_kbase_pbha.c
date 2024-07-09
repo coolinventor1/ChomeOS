@@ -336,3 +336,4 @@ int kbase_pbha_read_dtb(struct kbase_device *kbdev)
 	return 0;
 #endif
 }
+

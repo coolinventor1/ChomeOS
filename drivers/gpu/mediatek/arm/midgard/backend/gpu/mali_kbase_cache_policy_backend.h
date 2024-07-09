@@ -43,3 +43,4 @@ void kbase_cache_set_coherency_mode(struct kbase_device *kbdev, u32 mode);
  */
 void kbase_amba_set_shareable_cache_support(struct kbase_device *kbdev);
 #endif /* _KBASE_CACHE_POLICY_BACKEND_H_ */
+

@@ -159,3 +159,4 @@ __attribute__((unused)) static const enum base_hw_feature base_hw_features_tKRx[
 
 
 #endif /* _BASE_HWCONFIG_FEATURES_H_ */
+

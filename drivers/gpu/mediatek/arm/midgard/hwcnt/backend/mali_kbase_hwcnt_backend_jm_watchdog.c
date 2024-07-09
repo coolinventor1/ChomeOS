@@ -832,3 +832,4 @@ void kbase_hwcnt_backend_jm_watchdog_destroy(struct kbase_hwcnt_backend_interfac
 	/*blanking the watchdog backend interface*/
 	memset(iface, 0, sizeof(*iface));
 }
+

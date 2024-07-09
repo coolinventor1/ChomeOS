@@ -153,3 +153,4 @@ void kbase_csf_protected_memory_free(struct kbase_device *const kbdev,
 
 	kfree(pma);
 }
+

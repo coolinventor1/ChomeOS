@@ -240,3 +240,4 @@ void kbase_pbha_debugfs_init(struct kbase_device *kbdev)
 #endif /* MALI_USE_CSF */
 	}
 }
+

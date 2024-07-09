@@ -577,3 +577,4 @@ void kbase_platform_unregister(void);
 #endif
 
 #endif /* _KBASE_CONFIG_H_ */
+

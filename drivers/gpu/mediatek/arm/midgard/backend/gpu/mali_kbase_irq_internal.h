@@ -107,3 +107,4 @@ int kbase_set_custom_irq_handler(struct kbase_device *kbdev, irq_handler_t custo
 				 u32 irq_tag);
 
 #endif /* _KBASE_IRQ_INTERNAL_H_ */
+

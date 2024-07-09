@@ -165,3 +165,4 @@ void kbase_tlstream_msgbuf_release(struct kbase_tlstream *stream, unsigned long 
 size_t kbase_tlstream_flush_stream(struct kbase_tlstream *stream);
 
 #endif /* _KBASE_TLSTREAM_H */
+

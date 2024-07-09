@@ -168,3 +168,4 @@ void kbase_csf_event_remove_error(struct kbase_context *kctx, struct kbase_csf_n
  */
 bool kbase_csf_event_error_pending(struct kbase_context *kctx);
 #endif /* _KBASE_CSF_EVENT_H_ */
+

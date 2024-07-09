@@ -427,3 +427,4 @@ int kbase_hw_set_issues_mask(struct kbase_device *kbdev)
 
 	return 0;
 }
+

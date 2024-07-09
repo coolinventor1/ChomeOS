@@ -119,3 +119,4 @@ void kbase_platform_unregister(void)
 EXPORT_SYMBOL(kbase_platform_unregister);
 
 #endif /* CONFIG_OF */
+

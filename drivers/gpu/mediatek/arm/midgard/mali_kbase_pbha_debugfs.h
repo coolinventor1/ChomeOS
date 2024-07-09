@@ -32,3 +32,4 @@ struct kbase_device;
 void kbase_pbha_debugfs_init(struct kbase_device *kbdev);
 
 #endif /* _KBASE_PBHA_DEBUGFS_H */
+

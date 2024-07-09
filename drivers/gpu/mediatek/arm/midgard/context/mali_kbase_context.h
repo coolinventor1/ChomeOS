@@ -70,7 +70,6 @@ struct kbase_context *kbase_create_context(struct kbase_device *kbdev, bool is_c
 					   base_context_create_flags const flags,
 					   unsigned long api_version, struct file *filp);
 
-
 /**
  * kbase_destroy_context - Destroy a kernel base context.
  * @kctx: Context to destroy
@@ -132,3 +131,4 @@ static inline void kbase_ctx_flag_set(struct kbase_context *kctx, enum kbase_con
 	atomic_or(flag, &kctx->flags);
 }
 #endif /* _KBASE_CONTEXT_H_ */
+

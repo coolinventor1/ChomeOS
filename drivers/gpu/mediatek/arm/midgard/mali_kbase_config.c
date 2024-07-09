@@ -102,3 +102,4 @@ void kbasep_platform_event_atom_complete(struct kbase_jd_atom *katom)
 		platform_funcs_p->platform_handler_atom_complete_func(katom);
 }
 #endif
+

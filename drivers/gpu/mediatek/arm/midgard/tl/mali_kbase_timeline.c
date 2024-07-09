@@ -392,3 +392,4 @@ void kbase_timeline_stats(struct kbase_timeline *timeline, u32 *bytes_collected,
 	*bytes_collected = (u32)atomic_read(&timeline->bytes_collected);
 }
 #endif /* MALI_UNIT_TEST */
+

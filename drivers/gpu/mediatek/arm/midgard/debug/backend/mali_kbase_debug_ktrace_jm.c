@@ -113,3 +113,4 @@ void kbasep_ktrace_add_jm(struct kbase_device *kbdev, enum kbase_ktrace_code cod
 }
 
 #endif /* KBASE_KTRACE_TARGET_RBUF */
+

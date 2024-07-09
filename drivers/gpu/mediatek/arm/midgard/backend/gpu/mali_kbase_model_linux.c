@@ -176,3 +176,4 @@ void kbase_gpu_device_destroy(struct kbase_device *kbdev)
 {
 	midgard_model_destroy(kbdev->model);
 }
+

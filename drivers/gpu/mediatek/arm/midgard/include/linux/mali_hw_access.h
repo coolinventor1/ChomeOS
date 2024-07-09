@@ -36,3 +36,4 @@
 
 
 #endif /* _MALI_HW_ACCESS_H_ */
+

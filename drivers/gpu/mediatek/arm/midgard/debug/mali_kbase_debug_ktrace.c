@@ -355,3 +355,4 @@ void kbase_ktrace_debugfs_init(struct kbase_device *kbdev)
 }
 #endif /* CONFIG_DEBUG_FS */
 #endif /* KBASE_KTRACE_TARGET_RBUF */
+

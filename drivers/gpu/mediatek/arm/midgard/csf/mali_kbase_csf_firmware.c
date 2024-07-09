@@ -40,6 +40,10 @@
 #include "backend/gpu/mali_kbase_clk_rate_trace_mgr.h"
 #include <csf/ipa_control/mali_kbase_csf_ipa_control.h>
 #include <csf/mali_kbase_csf_registers.h>
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+#include <platform/mtk_platform_common.h>
+#include "mali_kbase_csf_db_validation.h"
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 #include <linux/list.h>
 #include <linux/slab.h>
 #include <linux/firmware.h>
@@ -54,6 +58,24 @@
 #include <asm/arch_timer.h>
 #include <linux/delay.h>
 #include <linux/version_compat_defs.h>
+#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
+#include <mtk_heap.h>
+#include <slbc_ops.h>
+#include <linux/memory_group_manager.h>
+#endif
+
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+#include <platform/mtk_platform_common/mtk_platform_logbuffer.h>
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
+#include "platform/mtk_platform_common.h"
+#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
+#include <ged_mali_event.h>
+#include <platform/mtk_platform_common/mtk_platform_mali_event.h>
+#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
 
 #define MALI_MAX_DEFAULT_FIRMWARE_NAME_LEN ((size_t)20)
 
@@ -260,8 +282,17 @@ static void wait_for_firmware_boot(struct kbase_device *kbdev)
 	remaining = wait_event_timeout(kbdev->csf.event_wait, kbdev->csf.interrupt_received == true,
 				       wait_timeout);
 
-	if (!remaining)
+	if (!remaining) {
 		dev_err(kbdev->dev, "Timed out waiting for fw boot completion");
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+		mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
+			"Timed out waiting for fw boot completion\n");
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
+		mtk_common_debug(MTK_COMMON_DBG_DUMP_PM_STATUS, NULL, MTK_DBG_HOOK_FWBOOT_TIMEOUT);
+		mtk_common_debug(MTK_COMMON_DBG_DUMP_INFRA_STATUS, NULL, MTK_DBG_HOOK_FWBOOT_TIMEOUT);
+#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
+	}
 
 	kbdev->csf.interrupt_received = false;
 }
@@ -307,9 +338,28 @@ static int wait_ready(struct kbase_device *kbdev)
 
 	dev_err(kbdev->dev,
 		"AS_ACTIVE bit stuck for MCU AS. Might be caused by unstable GPU clk/pwr or faulty system");
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+	mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
+		"AS_ACTIVE bit stuck for MCU AS. Might be caused by unstable GPU clk/pwr or faulty system\n");
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
 
-	if (kbase_prepare_to_reset_gpu_locked(kbdev, RESET_FLAGS_HWC_UNRECOVERABLE_ERROR))
+#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
+	mtk_common_debug(MTK_COMMON_DBG_DUMP_PM_STATUS, NULL, MTK_DBG_HOOK_BITSTUCK_FAIL);
+	mtk_common_debug(MTK_COMMON_DBG_DUMP_INFRA_STATUS, NULL, MTK_DBG_HOOK_BITSTUCK_FAIL);
+	mtk_common_debug(MTK_COMMON_DBG_DUMP_DB_BY_SETTING, NULL, MTK_DBG_HOOK_BITSTUCK_FAIL);
+#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_TRIGGER_KE)
+	if (kbdev->exception_mask & (1u << EXCEPTION_BIT_STUCK))
+		BUG_ON(1);
+#endif /* CONFIG_MALI_MTK_TRIGGER_KE */
+
+	if (kbase_prepare_to_reset_gpu_locked(kbdev, RESET_FLAGS_HWC_UNRECOVERABLE_ERROR)) {
+#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
+		ged_mali_event_update_gpu_reset_nolock(GPU_RESET_CSF_WAIT_READY_TIMEOUT);
+#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
 		kbase_reset_gpu_locked(kbdev);
+	}
 
 	return -ETIMEDOUT;
 }
@@ -541,6 +591,9 @@ static inline bool entry_find_large_page_to_reuse(struct kbase_device *kbdev,
 	if (force_small_page)
 		goto out;
 
+	if (kbdev->pagesize_2mb != true)
+		goto out;
+
 	/* If the section starts at 2MB aligned boundary,
 	 * then use 2MB page(s) for it.
 	 */
@@ -672,6 +725,14 @@ static int parse_memory_setup_entry(struct kbase_device *kbdev,
 			"Protected memory allocator not found, Firmware protected mode entry will not be supported");
 		return 0;
 	}
+
+#if IS_ENABLED(CONFIG_MALI_MTK_PROTECTED_PATCH)
+	if (protected_mode) {
+		/* Use small prot/normal pages */
+		force_small_page = true;
+		dev_err(kbdev->dev, "Set force_small_page of prot mem when fw init (%x)", kbdev->pagesize_2mb);
+	}
+#endif /* CONFIG_MALI_MTK_PROTECTED_PATCH */
 
 	num_pages = (virtual_end - virtual_start) >> PAGE_SHIFT;
 
@@ -1178,6 +1239,9 @@ static int parse_capabilities(struct kbase_device *kbdev)
 	u32 *shared_info = interface->kernel_map;
 	struct kbase_csf_global_iface *iface = &kbdev->csf.global_iface;
 	unsigned int gid;
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM)
+	const void *kbase_dbg_force_csg_num;
+#endif /* CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM */
 
 	/* All offsets are in bytes, so divide by 4 for access via a u32 pointer
 	 */
@@ -1188,6 +1252,10 @@ static int parse_capabilities(struct kbase_device *kbdev)
 	iface->version = get_firmware_version(kbdev);
 	if (!iface->version) {
 		dev_err(kbdev->dev, "Version check failed. Firmware may have failed to boot.");
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+		mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
+			"Version check failed. Firmware may have failed to boot.\n");
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
 		return -EINVAL;
 	}
 
@@ -1200,6 +1268,13 @@ static int parse_capabilities(struct kbase_device *kbdev)
 		return -ENOMEM;
 
 	iface->group_num = shared_info[GLB_GROUP_NUM / 4];
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM)
+	kbase_dbg_force_csg_num = of_get_property(kbdev->dev->of_node, "force-csg-num-three", NULL);
+	if (kbase_dbg_force_csg_num && be32_to_cpup(kbase_dbg_force_csg_num) > 0) {
+		iface->group_num = 3;
+		dev_err(kbdev->dev, "Enable kbase debug (force-csg-num-three, group_num=%u)\n", iface->group_num);
+	}
+#endif /* CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM */
 
 	if (iface->group_num < MIN_SUPPORTED_CSGS || iface->group_num > MAX_SUPPORTED_CSGS) {
 		dev_err(kbdev->dev, "Interface containing %u CSGs outside of range %u-%u",
@@ -1524,8 +1599,12 @@ static void handle_internal_firmware_fatal(struct kbase_device *const kbdev)
 		kbase_ctx_sched_release_ctx_lock(kctx);
 	}
 
-	if (kbase_prepare_to_reset_gpu(kbdev, RESET_FLAGS_HWC_UNRECOVERABLE_ERROR))
+	if (kbase_prepare_to_reset_gpu(kbdev, RESET_FLAGS_HWC_UNRECOVERABLE_ERROR)) {
+#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
+		ged_mali_event_update_gpu_reset_nolock(GPU_RESET_FW_INTERNAL_ERROR);
+#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
 		kbase_reset_gpu(kbdev);
+	}
 }
 
 /**
@@ -1574,6 +1653,16 @@ static int wait_for_global_request_with_timeout(struct kbase_device *const kbdev
 		dev_warn(kbdev->dev,
 			 "[%llu] Timeout (%d ms) waiting for global request %x to complete",
 			 kbase_backend_get_cycle_cnt(kbdev), timeout_ms, req_mask);
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+		mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
+			 "Timeout (%d ms) waiting for global request %x to complete\n",
+			 timeout_ms, req_mask);
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
+		mtk_common_debug(MTK_COMMON_DBG_DUMP_DB_BY_SETTING, NULL, MTK_DBG_HOOK_GLOBALREQUEST_TIMEOUT);
+#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
+
 		err = -ETIMEDOUT;
 
 	}
@@ -1602,6 +1691,10 @@ static void set_global_request(const struct kbase_csf_global_iface *const global
 static void enable_endpoints_global(const struct kbase_csf_global_iface *const global_iface,
 				    u64 const shader_core_mask)
 {
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+	if (mtk_common_whitebox_missing_doorbell_enable())
+		kbase_csf_db_valid_push_event(DOORBELL_GLB_CFG_ALLOC_EN);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 	kbase_csf_firmware_global_input(global_iface, GLB_ALLOC_EN_LO, shader_core_mask & U32_MAX);
 	kbase_csf_firmware_global_input(global_iface, GLB_ALLOC_EN_HI, shader_core_mask >> 32);
 
@@ -1619,6 +1712,10 @@ static void set_shader_poweroff_timer(struct kbase_device *const kbdev,
 	else
 		pwroff_reg = kbdev->csf.mcu_core_pwroff_dur_count;
 
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+	if (mtk_common_whitebox_missing_doorbell_enable())
+		kbase_csf_db_valid_push_event(DOORBELL_GLB_CFG_PWROFF_TIMER);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 	kbase_csf_firmware_global_input(global_iface, GLB_PWROFF_TIMER, pwroff_reg);
 
 	kbase_csf_firmware_global_input_mask(global_iface, GLB_PWROFF_TIMER_CONFIG,
@@ -1636,6 +1733,10 @@ static void set_shader_poweroff_timer(struct kbase_device *const kbdev,
 static void set_timeout_global(const struct kbase_csf_global_iface *const global_iface,
 			       u64 const timeout)
 {
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+	if (mtk_common_whitebox_missing_doorbell_enable())
+		kbase_csf_db_valid_push_event(DOORBELL_GLB_CFG_PROGRESS_TIMER);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 	kbase_csf_firmware_global_input(global_iface, GLB_PROGRESS_TIMER,
 					timeout / GLB_PROGRESS_TIMER_TIMEOUT_SCALE);
 
@@ -1645,9 +1746,20 @@ static void set_timeout_global(const struct kbase_csf_global_iface *const global
 static void enable_gpu_idle_timer(struct kbase_device *const kbdev)
 {
 	struct kbase_csf_global_iface *global_iface = &kbdev->csf.global_iface;
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+	u32 glb_req;
 
 	kbase_csf_scheduler_spin_lock_assert_held(kbdev);
+	if (mtk_common_whitebox_missing_doorbell_enable()) {
+		glb_req = kbase_csf_firmware_global_input_read(global_iface, GLB_REQ);
 
+		if ((glb_req & GLB_REQ_IDLE_ENABLE_MASK) == 0) {
+			kbase_csf_db_valid_push_event(DOORBELL_GLB_IDLE_ENABLE);
+		}
+	}
+#else
+	kbase_csf_scheduler_spin_lock_assert_held(kbdev);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 	kbase_csf_firmware_global_input(global_iface, GLB_IDLE_TIMER,
 					kbdev->csf.gpu_idle_dur_count);
 
@@ -1696,6 +1808,10 @@ static void request_fw_core_dump(const struct kbase_csf_global_iface *const glob
 	uint32_t run_mode = GLB_DEBUG_REQ_RUN_MODE_SET(0, GLB_DEBUG_RUN_MODE_TYPE_CORE_DUMP);
 
 	set_global_debug_request(global_iface, GLB_DEBUG_REQ_DEBUG_RUN_MASK | run_mode);
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+	if (mtk_common_whitebox_missing_doorbell_enable())
+		kbase_csf_db_valid_push_event(DOORBELL_GLB_DEBUG_CSF_REQ);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 
 	set_global_request(global_iface, GLB_REQ_DEBUG_CSF_REQ_MASK);
 }
@@ -1749,7 +1865,8 @@ static void global_init(struct kbase_device *const kbdev, u64 core_mask)
 		GLB_ACK_IRQ_MASK_CFG_PROGRESS_TIMER_MASK | GLB_ACK_IRQ_MASK_PROTM_ENTER_MASK |
 		GLB_ACK_IRQ_MASK_PROTM_EXIT_MASK | GLB_ACK_IRQ_MASK_FIRMWARE_CONFIG_UPDATE_MASK |
 		GLB_ACK_IRQ_MASK_CFG_PWROFF_TIMER_MASK | GLB_ACK_IRQ_MASK_IDLE_EVENT_MASK |
-		GLB_REQ_DEBUG_CSF_REQ_MASK | GLB_ACK_IRQ_MASK_IDLE_ENABLE_MASK;
+		GLB_REQ_DEBUG_CSF_REQ_MASK | GLB_ACK_IRQ_MASK_IDLE_ENABLE_MASK |
+		GLB_REQ_ITER_TRACE_ENABLE_MASK;
 
 	const struct kbase_csf_global_iface *const global_iface = &kbdev->csf.global_iface;
 	unsigned long flags;
@@ -1897,8 +2014,17 @@ static void kbase_csf_firmware_reload_worker(struct work_struct *work)
 
 	/* Reload just the data sections from firmware binary image */
 	err = reload_fw_image(kbdev);
-	if (err)
+	if (err) {
+#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
+		dev_info(kbdev->dev, "Reload of FW had failed, MCU won't be re-enabled !!\n");
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+		mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
+			"Reload of FW had failed, MCU won't be re-enabled !!\n");
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+		mtk_common_debug(MTK_COMMON_DBG_DUMP_DB_BY_SETTING, NULL, MTK_DBG_HOOK_FWRELOAD_FAIL);
+#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
 		return;
+	}
 
 	kbase_csf_tl_reader_reset(&kbdev->timeline->csf_tl_reader);
 
@@ -1911,6 +2037,38 @@ static void kbase_csf_firmware_reload_worker(struct work_struct *work)
 	kbase_csf_firmware_enable_mcu(kbdev);
 	spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
 }
+
+#if IS_ENABLED(CONFIG_MALI_MTK_RESET_RELOAD_ON_FW)
+void kbase_csf_firmware_reload(struct kbase_device *kbdev)
+{
+	unsigned long flags;
+	int err;
+
+	dev_info(kbdev->dev, "reloading firmware");
+
+	KBASE_TLSTREAM_TL_KBASE_CSFFW_FW_RELOADING(kbdev, kbase_backend_get_cycle_cnt(kbdev));
+
+	/* Reload just the data sections from firmware binary image */
+	err = reload_fw_image(kbdev);
+	if (err) {
+#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
+		dev_info(kbdev->dev, "Reload of FW had failed, MCU won't be re-enabled !!\n");
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+		mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
+			"Reload of FW had failed, MCU won't be re-enabled !!\n");
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+		mtk_common_debug(MTK_COMMON_DBG_DUMP_DB_BY_SETTING, NULL, MTK_DBG_HOOK_FWRELOAD_FAIL);
+#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
+		return;
+	}
+
+	kbase_csf_tl_reader_reset(&kbdev->timeline->csf_tl_reader);
+
+	err = kbase_csf_firmware_cfg_fw_wa_enable(kbdev);
+	if (WARN_ON(err))
+		return;
+}
+#endif /* CONFIG_MALI_MTK_RESET_RELOAD_ON_FW */
 
 void kbase_csf_firmware_trigger_reload(struct kbase_device *kbdev)
 {
@@ -1941,8 +2099,13 @@ void kbase_csf_firmware_reload_completed(struct kbase_device *kbdev)
 	 */
 	version = get_firmware_version(kbdev);
 
-	if (version != kbdev->csf.global_iface.version)
+	if (version != kbdev->csf.global_iface.version) {
 		dev_err(kbdev->dev, "Version check failed in firmware reboot.");
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+		mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
+			"Version check failed in firmware reboot.\n");
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+	}
 
 	KBASE_KTRACE_ADD(kbdev, CSF_FIRMWARE_REBOOT, NULL, 0u);
 
@@ -2215,11 +2378,22 @@ static int kbase_device_csf_iterator_trace_init(struct kbase_device *kbdev)
 		bool dev_support_iter_trace = iface->features &
 					      GLB_FEATURES_ITER_TRACE_SUPPORTED_MASK;
 
+// #if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+// 		/* hardcode for doorbell test without updating DTS */
+// 		const u32 iter_trace_value = 1;
+// 		iter_trace_param = &iter_trace_value;
+// #endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
+
 		dev_dbg(kbdev->dev, "Device supporting iterator trace: %s\n",
 			dev_support_iter_trace ? "true" : "false");
 		if (dev_support_iter_trace && kbase_csf_get_iterator_trace_enable(kbdev)) {
 			long ack_timeout = kbase_csf_timeout_in_jiffies(
 				kbase_get_timeout_ms(kbdev, CSF_FIRMWARE_TIMEOUT));
+
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+			if (mtk_common_whitebox_missing_doorbell_enable())
+				kbase_csf_db_valid_push_event(DOORBELL_GLB_ITER_TRACE_ENABLE);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 
 			/* write enable request to global input */
 			kbase_csf_firmware_global_input_mask(iface, GLB_REQ,
@@ -2241,11 +2415,48 @@ static int kbase_device_csf_iterator_trace_init(struct kbase_device *kbdev)
 	return 0;
 }
 
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+int kbase_device_csf_iterator_trace_test(struct kbase_device *kbdev)
+{
+	return kbase_device_csf_iterator_trace_init(kbdev);
+}
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
+
 int kbase_csf_firmware_early_init(struct kbase_device *kbdev)
 {
+#if IS_ENABLED(CONFIG_MALI_MTK_GLB_PWROFF_TIMEOUT)
+	struct device_node *node;
+	int gpu_glb_time = DEFAULT_GLB_PWROFF_TIMEOUT_NS;
+	u32 no_modifier = 0;
+#endif
+
 	init_waitqueue_head(&kbdev->csf.event_wait);
 
+#if IS_ENABLED(CONFIG_MALI_MTK_TIMEOUT_REDUCE)
+	kbdev->csf.csg_term_timeout_ms =
+		kbase_get_timeout_ms(kbdev, CSF_FIRMWARE_TIMEOUT);
+	kbdev->csf.csg_suspend_timeout_ms =
+		kbase_get_timeout_ms(kbdev, CSF_CSG_SUSPEND_TIMEOUT);
+#endif /* CONFIG_MALI_MTK_TIMEOUT_REDUCE */
+
 	kbase_csf_firmware_reset_mcu_core_pwroff_time(kbdev);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_GLB_PWROFF_TIMEOUT)
+	node = of_find_compatible_node(NULL, NULL, "arm,mali-valhall");
+	if (node) {
+		if (!of_property_read_u32(node, "default-glb-pwroff-timeout-us",
+			&gpu_glb_time))
+			kbdev->csf.mcu_core_pwroff_dur_ns = gpu_glb_time * 1000;
+
+		kbdev->csf.mcu_core_pwroff_dur_count = convert_dur_to_core_pwroff_count(
+				kbdev, gpu_glb_time * 1000, &no_modifier);
+		kbdev->csf.mcu_core_pwroff_dur_count_no_modifier = no_modifier;
+	}
+	dev_info(
+			kbdev->dev,
+			"Core Off: %lluns\n", kbdev->csf.mcu_core_pwroff_dur_ns);
+#endif
+
 	INIT_LIST_HEAD(&kbdev->csf.firmware_interfaces);
 	INIT_LIST_HEAD(&kbdev->csf.firmware_config);
 	INIT_LIST_HEAD(&kbdev->csf.firmware_timeline_metadata);
@@ -2275,13 +2486,33 @@ int kbase_csf_firmware_late_init(struct kbase_device *kbdev)
 {
 	u32 no_modifier = 0;
 
+#if IS_ENABLED(CONFIG_MALI_MTK_IDLE_HYSTERESIS_TIME)
+	struct device_node *node;
+	int gpu_idle_time = FIRMWARE_IDLE_HYSTERESIS_TIME_NS;
+#endif /* CONFIG_MALI_MTK_IDLE_HYSTERESIS_TIME */
+
 	kbdev->csf.gpu_idle_hysteresis_ns = FIRMWARE_IDLE_HYSTERESIS_TIME_NS;
+
+#if IS_ENABLED(CONFIG_MALI_MTK_IDLE_HYSTERESIS_TIME)
+	node = of_find_compatible_node(NULL, NULL, "arm,mali-valhall");
+	if (node) {
+		if (!of_property_read_u32(node, "firmware-idle-hysteresis-time-ms",
+			&gpu_idle_time))
+			kbdev->csf.gpu_idle_hysteresis_ns = gpu_idle_time * 1000000;
+		else if (!of_property_read_u32(node, "firmware-idle-hysteresis-time-us",
+			&gpu_idle_time))
+			kbdev->csf.gpu_idle_hysteresis_ns = gpu_idle_time * 1000;
+	}
+#endif /* CONFIG_MALI_MTK_IDLE_HYSTERESIS_TIME */
 
 #ifdef KBASE_PM_RUNTIME
 	if (kbase_pm_gpu_sleep_allowed(kbdev))
 		kbdev->csf.gpu_idle_hysteresis_ns /= FIRMWARE_IDLE_HYSTERESIS_GPU_SLEEP_SCALER;
 #endif
+
+#if !IS_ENABLED(CONFIG_MALI_MTK_IDLE_HYSTERESIS_TIME)
 	WARN_ON(!kbdev->csf.gpu_idle_hysteresis_ns);
+#endif /* CONFIG_MALI_MTK_IDLE_HYSTERESIS_TIME */
 	kbdev->csf.gpu_idle_dur_count =
 		convert_dur_to_idle_count(kbdev, kbdev->csf.gpu_idle_hysteresis_ns, &no_modifier);
 	kbdev->csf.gpu_idle_dur_count_no_modifier = no_modifier;
@@ -2474,6 +2705,9 @@ int kbase_csf_firmware_load_init(struct kbase_device *kbdev)
 	ret = kbase_csf_setup_dummy_user_reg_page(kbdev);
 	if (ret != 0)
 		goto err_out;
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+	kbase_csf_db_valid_reset(kbdev);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 
 	ret = kbase_csf_timeout_init(kbdev);
 	if (ret != 0)
@@ -2541,6 +2775,10 @@ void kbase_csf_firmware_unload_term(struct kbase_device *kbdev)
 	kbase_pm_wait_for_desired_state(kbdev);
 
 	free_global_iface(kbdev);
+#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
+	slbc_invalidate(ID_GPU, slbc_gid_val(ID_GPU));
+	slbc_gid_release(ID_GPU, slbc_gid_val(ID_GPU));
+#endif
 
 	spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
 	kbdev->csf.firmware_inited = false;
@@ -2748,8 +2986,20 @@ void kbase_csf_firmware_enable_gpu_idle_timer(struct kbase_device *kbdev)
 void kbase_csf_firmware_disable_gpu_idle_timer(struct kbase_device *kbdev)
 {
 	struct kbase_csf_global_iface *global_iface = &kbdev->csf.global_iface;
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+	u32 glb_req;
 
 	kbase_csf_scheduler_spin_lock_assert_held(kbdev);
+	if (mtk_common_whitebox_missing_doorbell_enable()) {
+		glb_req = kbase_csf_firmware_global_input_read(global_iface, GLB_REQ);
+
+		if ((glb_req & GLB_REQ_IDLE_DISABLE_MASK) != 0) {
+			kbase_csf_db_valid_push_event(DOORBELL_GLB_IDLE_ENABLE);
+		}
+	}
+#else
+	kbase_csf_scheduler_spin_lock_assert_held(kbdev);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 
 	kbase_csf_firmware_global_input_mask(global_iface, GLB_REQ, GLB_REQ_REQ_IDLE_DISABLE,
 					     GLB_REQ_IDLE_DISABLE_MASK);
@@ -2764,6 +3014,10 @@ void kbase_csf_firmware_ping(struct kbase_device *const kbdev)
 	unsigned long flags;
 
 	kbase_csf_scheduler_spin_lock(kbdev, &flags);
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+	if (mtk_common_whitebox_missing_doorbell_enable())
+		kbase_csf_db_valid_push_event(DOORBELL_GLB_PING);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 	set_global_request(global_iface, GLB_REQ_PING_MASK);
 	kbase_csf_ring_doorbell(kbdev, CSF_KERNEL_DOORBELL_NR);
 	kbase_csf_scheduler_spin_unlock(kbdev, flags);
@@ -2805,6 +3059,10 @@ void kbase_csf_enter_protected_mode(struct kbase_device *kbdev)
 	KBASE_TLSTREAM_AUX_PROTECTED_ENTER_START(kbdev, kbdev);
 
 	kbase_csf_scheduler_spin_lock_assert_held(kbdev);
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+	if (mtk_common_whitebox_missing_doorbell_enable())
+		kbase_csf_db_valid_push_event(DOORBELL_GLB_PROTM_ENTER);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 	set_global_request(global_iface, GLB_REQ_PROTM_ENTER_MASK);
 	dev_dbg(kbdev->dev, "Sending request to enter protected mode");
 	kbase_csf_ring_doorbell(kbdev, CSF_KERNEL_DOORBELL_NR);
@@ -2848,8 +3106,12 @@ int kbase_csf_wait_protected_mode_enter(struct kbase_device *kbdev)
 	}
 
 	if (unlikely(err)) {
-		if (kbase_prepare_to_reset_gpu(kbdev, RESET_FLAGS_HWC_UNRECOVERABLE_ERROR))
+		if (kbase_prepare_to_reset_gpu(kbdev, RESET_FLAGS_HWC_UNRECOVERABLE_ERROR)) {
+#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
+			ged_mali_event_update_gpu_reset_nolock(GPU_RESET_PMODE_ENTER_TIMEOUT);
+#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
 			kbase_reset_gpu(kbdev);
+		}
 	}
 
 	KBASE_TLSTREAM_AUX_PROTECTED_ENTER_END(kbdev, kbdev);
@@ -2869,6 +3131,10 @@ void kbase_csf_firmware_trigger_mcu_halt(struct kbase_device *kbdev)
 	 * halt request to firmware.
 	 */
 	WARN_ON(kbase_csf_scheduler_get_nr_active_csgs_locked(kbdev));
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+	if (mtk_common_whitebox_missing_doorbell_enable())
+		kbase_csf_db_valid_push_event(DOORBELL_GLB_HALT);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 		set_global_request(global_iface, GLB_REQ_HALT_MASK);
 	dev_dbg(kbdev->dev, "Sending request to HALT MCU");
 	kbase_csf_ring_doorbell(kbdev, CSF_KERNEL_DOORBELL_NR);
@@ -2895,6 +3161,10 @@ void kbase_csf_firmware_trigger_mcu_sleep(struct kbase_device *kbdev)
 	KBASE_TLSTREAM_TL_KBASE_CSFFW_FW_REQUEST_SLEEP(kbdev, kbase_backend_get_cycle_cnt(kbdev));
 
 	kbase_csf_scheduler_spin_lock(kbdev, &flags);
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+	if (mtk_common_whitebox_missing_doorbell_enable())
+		kbase_csf_db_valid_push_event(DOORBELL_GLB_SLEEP);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 		set_global_request(global_iface, GLB_REQ_SLEEP_MASK);
 	dev_dbg(kbdev->dev, "Sending sleep request to MCU");
 	kbase_csf_ring_doorbell(kbdev, CSF_KERNEL_DOORBELL_NR);
@@ -2944,6 +3214,10 @@ int kbase_csf_trigger_firmware_config_update(struct kbase_device *kbdev)
 	mutex_lock(&kbdev->csf.reg_lock);
 	kbase_csf_scheduler_spin_lock(kbdev, &flags);
 
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+	if (mtk_common_whitebox_missing_doorbell_enable())
+		kbase_csf_db_valid_push_event(DOORBELL_GLB_FIRMWARE_CONFIG_UPDATE);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 	set_global_request(global_iface, GLB_REQ_FIRMWARE_CONFIG_UPDATE_MASK);
 	dev_dbg(kbdev->dev, "Sending request for FIRMWARE_CONFIG_UPDATE");
 	kbase_csf_ring_doorbell(kbdev, CSF_KERNEL_DOORBELL_NR);
@@ -3169,3 +3443,4 @@ void kbase_csf_firmware_mcu_shared_mapping_term(struct kbase_device *kbdev,
 	vunmap(csf_mapping->cpu_addr);
 	kfree(csf_mapping->phys);
 }
+

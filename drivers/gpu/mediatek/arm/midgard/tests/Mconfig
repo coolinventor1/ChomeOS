@@ -72,3 +72,4 @@ config UNIT_TEST_KERNEL_MODULES
 	bool
 	default y if UNIT_TEST_CODE && BACKEND_KERNEL
 	default n
+

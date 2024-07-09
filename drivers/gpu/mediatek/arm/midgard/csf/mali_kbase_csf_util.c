@@ -27,7 +27,12 @@
 #include <linux/version_compat_defs.h>
 #include <linux/vmalloc.h>
 
+#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
+/* Because the ARM dump is reduced to KCPU queue dump only */
+#define KBASEP_PRINTER_BUFFER_MAX_SIZE (1 * PAGE_SIZE)
+#else /* CONFIG_MALI_MTK_FENCE_DEBUG */
 #define KBASEP_PRINTER_BUFFER_MAX_SIZE (2 * PAGE_SIZE)
+#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 
 #define KBASEP_PRINT_FORMAT_BUFFER_MAX_SIZE 256
 
@@ -175,15 +180,34 @@ void kbasep_printer_buffer_flush(struct kbasep_printer *kbpr)
 			}
 		}
 
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+		mtk_logbuffer_type_print(kbpr->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION, "%s", buffer);
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+
 		switch (kbpr->type) {
 		case KBASEP_PRINT_TYPE_DEV_INFO:
+#if IS_ENABLED(CONFIG_MALI_MTK_COMMON)
+			// MTK have special macro
+			dev_info(kbpr->kbdev->dev, "%s", buffer);
+#else
 			dev_info(kbpr->kbdev->dev, buffer);
+#endif /* CONFIG_MALI_MTK_COMMON */
 			break;
 		case KBASEP_PRINT_TYPE_DEV_WARN:
+#if IS_ENABLED(CONFIG_MALI_MTK_COMMON)
+			// MTK have special macro
+			dev_warn(kbpr->kbdev->dev, "%s", buffer);
+#else
 			dev_warn(kbpr->kbdev->dev, buffer);
+#endif /* CONFIG_MALI_MTK_COMMON */
 			break;
 		case KBASEP_PRINT_TYPE_DEV_ERR:
+#if IS_ENABLED(CONFIG_MALI_MTK_COMMON)
+			// MTK have special macro
+			dev_err(kbpr->kbdev->dev, "%s", buffer);
+#else
 			dev_err(kbpr->kbdev->dev, buffer);
+#endif /* CONFIG_MALI_MTK_COMMON */
 			break;
 		default:
 			pr_err("printer not supported");
@@ -240,3 +264,4 @@ __attribute__((format(__printf__, 2, 3))) void kbasep_print(struct kbasep_printe
 exit:
 	va_end(arglist);
 }
+

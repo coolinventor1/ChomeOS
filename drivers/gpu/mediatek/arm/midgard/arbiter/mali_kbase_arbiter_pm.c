@@ -1079,3 +1079,4 @@ struct kbase_clk_rate_trace_op_conf arb_clk_rate_trace_ops = {
 	.gpu_clk_notifier_register = arb_gpu_clk_notifier_register,
 	.gpu_clk_notifier_unregister = arb_gpu_clk_notifier_unregister
 };
+

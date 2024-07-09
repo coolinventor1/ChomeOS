@@ -312,3 +312,4 @@ void kbase_ipa_debugfs_init(struct kbase_device *kbdev)
 
 	mutex_unlock(&kbdev->ipa.lock);
 }
+

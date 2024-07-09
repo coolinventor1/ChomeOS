@@ -44,7 +44,54 @@
 #include <linux/sched/mm.h>
 #include <linux/kref.h>
 
+#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
+#include <slbc_ops.h>
+#include <linux/memory_group_manager.h>
+#endif
+
 static inline void kbase_process_page_usage_inc(struct kbase_context *kctx, int pages);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+#define MTK_EMI_DRAM_OFFSET (ARCH_PFN_OFFSET << PAGE_SHIFT)
+
+/* struct alloc_pages_ctx - context for tracking
+ *                          page allocation state.
+ */
+struct alloc_pages_ctx {
+	size_t head;
+	size_t rear;
+	size_t nr_pages;
+	struct tagged_addr *pages;
+	struct kbase_mem_phy_alloc *alloc;
+	bool pt_clustering_enable;
+	struct kbase_device *kbdev;
+	struct kbase_context *kctx;
+	void *rsv;
+};
+
+#define INIT_ALLOC_PAGES_CTX(apc, req_nr_page, pp, req_alloc,		\
+			     ptc_enable, dev, ctx)			\
+	struct alloc_pages_ctx apc = {					\
+		.head = 0,						\
+		.rear = (req_nr_page) - 1,				\
+		.nr_pages = (req_nr_page),				\
+		.pages = (pp),						\
+		.alloc = (req_alloc),					\
+		.pt_clustering_enable = (ptc_enable),			\
+		.kbdev = (dev),					\
+		.kctx = (ctx),						\
+		.rsv = NULL,						\
+	}
+
+noinline void mtk_mem_alloc_insert_page(struct tagged_addr *p,
+					struct tagged_addr np,
+					struct alloc_pages_ctx *apc,
+					struct alloc_pages_ctx *curr);
+noinline void mtk_mem_prepare_dealloc_pages(struct alloc_pages_ctx *apc,
+					    struct alloc_pages_ctx *curr);
+void mtk_alloc_req_stats(struct tagged_addr *pages,
+				   size_t nr_pages, struct alloc_pages_ctx *apc);
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 
 /* Part of the workaround for uTLB invalid pages is to ensure we grow/shrink tmem by 4 pages at a time */
 #define KBASEP_TMEM_GROWABLE_BLOCKSIZE_PAGES_LOG2_HW_ISSUE_8316 (2) /* round to 4 pages */
@@ -293,6 +340,13 @@ struct kbase_aliased {
 #define KBASE_MEM_PHY_ALLOC_ACCESSED_CACHED (1u << 0)
 #define KBASE_MEM_PHY_ALLOC_LARGE (1u << 1)
 
+#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
+/*
+ * Default value for struct kbase_device::jit_reclaim_timeout_ms.
+ */
+#define JIT_RECLAIM_DEFAULT_TIMEOUT_MS (1000)    /* 1 sec */
+#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
+
 /* enum kbase_user_buf_state - State of a USER_BUF handle.
  * @KBASE_USER_BUF_STATE_EMPTY: Empty handle with no resources.
  * @KBASE_USER_BUF_STATE_PINNED: Physical pages have been pinned.
@@ -356,6 +410,9 @@ struct kbase_mem_phy_alloc {
 	size_t evicted;
 	struct kbase_va_region *reg;
 	enum kbase_memory_type type;
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+	enum kbase_memory_category category;
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 	struct kbase_vmap_struct *permanent_map;
 	u8 properties;
 	u8 group_id;
@@ -692,6 +749,10 @@ struct kbase_va_region {
 
 	kbase_refcount_t va_refcnt;
 	atomic64_t no_user_free_count;
+
+#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
+	u64 last_used_ts;
+#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
 };
 
 /* Special marker for failed JIT allocations that still must be marked as
@@ -915,6 +976,9 @@ static inline struct kbase_mem_phy_alloc *kbase_alloc_create(struct kbase_contex
 		alloc->pages[i] = as_tagged(KBASE_INVALID_PHYSICAL_ADDRESS);
 	INIT_LIST_HEAD(&alloc->mappings);
 	alloc->type = type;
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+	alloc->category = KBASE_MEM_UNKNOWN;
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 	alloc->group_id = group_id;
 
 	if (type == KBASE_MEM_TYPE_IMPORTED_USER_BUF)
@@ -1137,6 +1201,12 @@ void kbase_mem_pool_free_locked(struct kbase_mem_pool *pool, struct page *p, boo
 int kbase_mem_pool_alloc_pages(struct kbase_mem_pool *pool, size_t nr_small_pages,
 			       struct tagged_addr *pages, bool partial_allowed,
 			       struct task_struct *page_owner);
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+int __kbase_mem_pool_alloc_pages(struct kbase_mem_pool *pool, size_t nr_small_pages,
+				 struct tagged_addr *pages, bool partial_allowed,
+				 struct task_struct *page_owner,
+				 struct alloc_pages_ctx *apc);
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 
 /**
  * kbase_mem_pool_alloc_pages_locked - Allocate pages from memory pool
@@ -1177,6 +1247,11 @@ int kbase_mem_pool_alloc_pages(struct kbase_mem_pool *pool, size_t nr_small_page
  */
 int kbase_mem_pool_alloc_pages_locked(struct kbase_mem_pool *pool, size_t nr_small_pages,
 				      struct tagged_addr *pages);
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+int __kbase_mem_pool_alloc_pages_locked(struct kbase_mem_pool *pool,
+					size_t nr_small_pages, struct tagged_addr *pages,
+					struct alloc_pages_ctx *apc);
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 
 /**
  * kbase_mem_pool_free_pages - Free pages to memory pool
@@ -2613,4 +2688,35 @@ static inline base_mem_alloc_flags kbase_mem_group_id_set(int id)
 {
 	return BASE_MEM_GROUP_ID_SET(id);
 }
+
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+#define kbase_trace_alloc_pages(gpu_id, kctx, size, gpu_addr, category) \
+	if (unlikely(kctx == NULL)) { \
+		trace_mali_mem_alloc(gpu_id, 0, size << PAGE_SHIFT, gpu_addr, likely(category >= 0 && category < KBASE_MEM_COUNT) ? category_str_list[category] : "UNKNOWN"); \
+	} \
+	else { \
+		if (likely(category >= 0 && category < KBASE_MEM_LABEL_COUNT)) atomic_add(size, &kctx->used_pages_categories[category]); \
+		trace_mali_mem_alloc(gpu_id, kctx->kprcs->tgid, size << PAGE_SHIFT, gpu_addr, likely(category >= 0 && category < KBASE_MEM_COUNT) ? category_str_list[category] : "UNKNOWN"); \
+	}
+
+#define kbase_trace_free_pages(gpu_id, kctx, size, gpu_addr, category) \
+	if (unlikely(kctx == NULL)) { \
+		trace_mali_mem_free(gpu_id, 0, size << PAGE_SHIFT, gpu_addr, likely(category >= 0 && category < KBASE_MEM_COUNT) ? category_str_list[category] : "UNKNOWN"); \
+	} \
+	else { \
+		if (likely(category >= 0 && category < KBASE_MEM_LABEL_COUNT)) atomic_sub(size, &kctx->used_pages_categories[category]); \
+		trace_mali_mem_free(gpu_id, kctx->kprcs->tgid, size << PAGE_SHIFT, gpu_addr, likely(category >= 0 && category < KBASE_MEM_COUNT) ? category_str_list[category] : "UNKNOWN"); \
+	}
+
+#define kbase_trace_update_pages(gpu_id, kctx, size_a, size_b, gpu_addr, category) \
+	if (likely(kctx != NULL && category >= 0 && category < KBASE_MEM_LABEL_COUNT)) { \
+		if (size_a > size_b) \
+			atomic_add(size_a - size_b, &kctx->used_pages_categories[category]); \
+		else if (size_a < size_b) \
+			atomic_sub(size_b - size_a, &kctx->used_pages_categories[category]); \
+	} \
+	trace_mali_mem_update(gpu_id, likely(kctx != NULL) ? kctx->kprcs->tgid : 0, size_a << PAGE_SHIFT, size_b << PAGE_SHIFT, gpu_addr, likely(category >= 0 && category < KBASE_MEM_COUNT) ? category_str_list[category] : "UNKNOWN"); \
+
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 #endif /* _KBASE_MEM_H_ */
+

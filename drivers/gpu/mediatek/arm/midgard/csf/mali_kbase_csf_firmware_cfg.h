@@ -104,3 +104,4 @@ int kbase_csf_firmware_cfg_fw_wa_init(struct kbase_device *kbdev);
 void kbase_csf_firmware_cfg_fw_wa_term(struct kbase_device *kbdev);
 
 #endif /* _KBASE_CSF_FIRMWARE_CFG_H_ */
+

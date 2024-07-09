@@ -41,10 +41,16 @@ struct kbase_timeout_info {
 static struct kbase_timeout_info timeout_info[KBASE_TIMEOUT_SELECTOR_COUNT] = {
 	[CSF_FIRMWARE_TIMEOUT] = { "CSF_FIRMWARE_TIMEOUT", MIN(CSF_FIRMWARE_TIMEOUT_CYCLES,
 							       CSF_FIRMWARE_PING_TIMEOUT_CYCLES) },
+#if IS_ENABLED(CONFIG_MALI_MTK_TIMEOUT_REDUCE)
+	[CSF_FIRMWARE_TIMEOUT_AFTER_ABNORMAL_TIMEOUT] = { "CSF_FIRMWARE_TIMEOUT_AFTER_ABNORMAL_TIMEOUT", 50000000ull },
+#endif /* CONFIG_MALI_MTK_TIMEOUT_REDUCE */
 	[CSF_PM_TIMEOUT] = { "CSF_PM_TIMEOUT", CSF_PM_TIMEOUT_CYCLES },
 	[CSF_GPU_RESET_TIMEOUT] = { "CSF_GPU_RESET_TIMEOUT", CSF_GPU_RESET_TIMEOUT_CYCLES },
 	[CSF_CSG_SUSPEND_TIMEOUT] = { "CSF_CSG_SUSPEND_TIMEOUT", CSF_CSG_SUSPEND_TIMEOUT_CYCLES },
 	[CSF_CSG_TERM_TIMEOUT] = { "CSF_CSG_TERM_TIMEOUT", CSF_CSG_TERM_TIMEOUT_CYCLES },
+#if IS_ENABLED(CONFIG_MALI_MTK_TIMEOUT_REDUCE)
+	[CSF_CSG_SUSPEND_TIMEOUT_AFTER_ABNORMAL_TIMEOUT] = { "CSF_CSG_SUSPEND_TIMEOUT_AFTER_ABNORMAL_TIMEOUT", 100000000ull },
+#endif /* CONFIG_MALI_MTK_TIMEOUT_REDUCE */
 	[CSF_FIRMWARE_BOOT_TIMEOUT] = { "CSF_FIRMWARE_BOOT_TIMEOUT",
 					CSF_FIRMWARE_BOOT_TIMEOUT_CYCLES },
 	[CSF_FIRMWARE_PING_TIMEOUT] = { "CSF_FIRMWARE_PING_TIMEOUT",
@@ -179,6 +185,31 @@ void kbase_device_set_timeout(struct kbase_device *kbdev, enum kbase_timeout_sel
 	u64 final_cycles;
 	u64 timeout;
 	u64 freq_khz = kbase_device_get_scaling_frequency(kbdev);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
+	// For fence debug, we want to use a fixed frequency of 100MHZ to trigger 1s dump worker
+	// For CSG suspend timeout, we keep the original MP setting to avoid
+	// timeout issue on some hevay scenario
+	// For CSF GPU Reset timeout, it is related to CSG suspend timeout, so we keep the original MP setting
+	if (selector == CSF_CSG_SUSPEND_TIMEOUT || selector == KCPU_FENCE_SIGNAL_TIMEOUT ||
+		selector == CSF_GPU_RESET_TIMEOUT) {
+		freq_khz = DEFAULT_REF_TIMEOUT_FREQ_KHZ;
+	}
+#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
+
+	// For PM timeout, we need to keep the default value, since the timeout value is not only related to
+	// GPU frequency but also related to CPU worker execution time.
+	if (selector == CSF_PM_TIMEOUT)
+		freq_khz = DEFAULT_REF_TIMEOUT_FREQ_KHZ;
+
+
+#if IS_ENABLED(CONFIG_MALI_MTK_TIMEOUT_REDUCE)
+	// for mtk timeout reduce, we want to use a fixed suspend time under reset flow to
+	// make sure the timeout is align to the previous MP setting.
+	if (selector == CSF_CSG_SUSPEND_TIMEOUT_AFTER_ABNORMAL_TIMEOUT) {
+		freq_khz = DEFAULT_REF_TIMEOUT_FREQ_KHZ;
+	}
+#endif /* CONFIG_MALI_MTK_TIMEOUT_REDUCE */
 
 	if (unlikely(selector >= KBASE_TIMEOUT_SELECTOR_COUNT)) {
 		selector = KBASE_DEFAULT_TIMEOUT;
@@ -359,3 +390,16 @@ disable_registers:
 
 	return err;
 }
+
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+u64 kbase_backend_get_timestamp(struct kbase_device *kbdev)
+{
+	u32 hi1, hi2, lo;
+
+	if (!kbdev->pm.backend.gpu_powered)
+		return 0;
+
+	return kbase_reg_read64_coherent(kbdev, GPU_CONTROL_ENUM(TIMESTAMP));
+}
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+

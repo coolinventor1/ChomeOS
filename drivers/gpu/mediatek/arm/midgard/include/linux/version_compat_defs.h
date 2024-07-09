@@ -386,3 +386,4 @@ static inline long kbase_pin_user_pages_remote(struct task_struct *tsk, struct m
 #endif
 
 #endif /* _VERSION_COMPAT_DEFS_H_ */
+

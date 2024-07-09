@@ -72,3 +72,4 @@ int kbase_backend_gpuprops_get_l2_features(struct kbase_device *kbdev,
 					   struct kbasep_gpuprops_regdump *regdump);
 
 #endif /* _KBASE_HWACCESS_GPUPROPS_H_ */
+

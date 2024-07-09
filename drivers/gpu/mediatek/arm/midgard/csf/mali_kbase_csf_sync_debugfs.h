@@ -33,3 +33,4 @@ struct kbase_context;
 void kbase_csf_sync_debugfs_init(struct kbase_context *kctx);
 
 #endif /* _KBASE_CSF_SYNC_DEBUGFS_H_ */
+

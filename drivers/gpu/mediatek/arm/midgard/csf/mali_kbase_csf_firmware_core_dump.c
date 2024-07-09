@@ -808,3 +808,4 @@ int kbase_csf_firmware_core_dump_entry_parse(struct kbase_device *kbdev, const u
 
 	return 0;
 }
+

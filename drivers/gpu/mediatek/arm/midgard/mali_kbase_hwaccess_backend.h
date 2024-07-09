@@ -41,3 +41,4 @@ int kbase_backend_devfreq_init(struct kbase_device *kbdev);
 void kbase_backend_devfreq_term(struct kbase_device *kbdev);
 
 #endif /* _KBASE_HWACCESS_BACKEND_H_ */
+

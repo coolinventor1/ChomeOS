@@ -190,3 +190,4 @@ struct kbase_arbiter_freq {
 void kbase_arbiter_pm_update_gpu_freq(struct kbase_arbiter_freq *arb_freq, uint32_t freq);
 
 #endif /*_MALI_KBASE_ARBITER_PM_H_ */
+

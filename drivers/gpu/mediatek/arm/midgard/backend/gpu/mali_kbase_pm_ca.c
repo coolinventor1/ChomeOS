@@ -153,3 +153,4 @@ u64 kbase_pm_ca_get_instr_core_mask(struct kbase_device *kbdev)
 	return kbdev->pm.backend.pm_shaders_core_mask;
 #endif
 }
+

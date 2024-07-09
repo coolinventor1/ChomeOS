@@ -46,3 +46,4 @@ const char *kbase_gpu_exception_name(u32 exception_code);
 const char *kbase_gpu_access_type_name(u32 fault_status);
 
 #endif /* _KBASE_GPU_FAULT_H_ */
+

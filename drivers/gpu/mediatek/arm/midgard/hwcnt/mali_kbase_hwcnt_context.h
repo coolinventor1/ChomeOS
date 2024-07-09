@@ -146,3 +146,4 @@ void kbase_hwcnt_context_enable(struct kbase_hwcnt_context *hctx);
 bool kbase_hwcnt_context_queue_work(struct kbase_hwcnt_context *hctx, struct work_struct *work);
 
 #endif /* _KBASE_HWCNT_CONTEXT_H_ */
+

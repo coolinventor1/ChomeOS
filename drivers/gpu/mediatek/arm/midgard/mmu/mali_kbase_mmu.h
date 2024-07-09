@@ -330,3 +330,4 @@ static inline int kbase_context_mmu_group_id_get(base_context_create_flags const
 }
 
 #endif /* _KBASE_MMU_H_ */
+

@@ -211,3 +211,4 @@ void kbase_clean_caches_done(struct kbase_device *kbdev);
 void kbase_gpu_interrupt(struct kbase_device *kbdev, u32 val);
 
 #endif /* _MALI_KBASE_DEVICE_H_ */
+

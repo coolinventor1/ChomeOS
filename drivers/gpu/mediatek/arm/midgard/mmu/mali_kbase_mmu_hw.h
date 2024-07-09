@@ -192,3 +192,4 @@ void kbase_mmu_hw_enable_fault(struct kbase_device *kbdev, struct kbase_as *as,
 			       enum kbase_mmu_fault_type type);
 
 #endif /* _KBASE_MMU_HW_H_ */
+

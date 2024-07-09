@@ -797,3 +797,4 @@ u64 kbase_hwcnt_accumulator_timestamp_ns(struct kbase_hwcnt_accumulator *accum)
 	hctx = container_of(accum, struct kbase_hwcnt_context, accum);
 	return hctx->iface->timestamp_ns(accum->backend);
 }
+

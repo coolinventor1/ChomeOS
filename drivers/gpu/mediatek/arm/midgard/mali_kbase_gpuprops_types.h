@@ -269,3 +269,4 @@ struct kbase_gpu_props {
 };
 
 #endif /* _KBASE_GPUPROPS_TYPES_H_ */
+

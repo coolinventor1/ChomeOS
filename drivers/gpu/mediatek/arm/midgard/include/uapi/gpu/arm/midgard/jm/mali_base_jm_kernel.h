@@ -1045,3 +1045,4 @@ struct mali_base_gpu_core_props {
 };
 
 #endif /* _UAPI_BASE_JM_KERNEL_H_ */
+

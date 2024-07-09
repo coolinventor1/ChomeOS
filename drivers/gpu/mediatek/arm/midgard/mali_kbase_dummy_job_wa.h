@@ -70,3 +70,4 @@ static inline bool kbase_dummy_job_wa_enabled(struct kbase_device *kbdev)
 #endif /* MALI_USE_CSF */
 
 #endif /* _KBASE_DUMMY_JOB_WORKAROUND_ */
+

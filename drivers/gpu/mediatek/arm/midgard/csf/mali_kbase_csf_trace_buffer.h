@@ -170,6 +170,28 @@ bool kbase_csf_firmware_trace_buffer_is_empty(const struct firmware_trace_buffer
 unsigned int kbase_csf_firmware_trace_buffer_read_data(struct firmware_trace_buffer *trace_buffer,
 						       u8 *data, unsigned int num_bytes);
 
+#if IS_ENABLED(CONFIG_MALI_MTK_KE_DUMP_FWLOG)
+/**
+ * mtk_kbase_csf_firmware_ke_dump_fwlog - Dump csf firmware fwlog
+ *
+ * This function dump fwlog.
+ *
+ * @kbdev: Device pointer
+ */
+void mtk_kbase_csf_firmware_ke_dump_fwlog(struct kbase_device *kbdev);
+#endif /* CONFIG_MALI_MTK_KE_DUMP_FWLOG */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_CSG_ERROR_HANDLING)
+/**
+ * mtk_kbase_csf_firmware_dump_gpu_event - dump gpu event
+ *
+ * @kbdev: Device pointer
+ * @tb: Trace buffer handle
+ *
+ */
+void mtk_kbase_csf_firmware_dump_gpu_event(struct kbase_device *kbdev, struct firmware_trace_buffer *tb);
+#endif /* CONFIG_MALI_MTK_CSG_ERROR_HANDLING */
+
 /**
  * kbase_csf_firmware_trace_buffer_discard - Discard data from a trace buffer
  *
@@ -208,3 +230,4 @@ u64 kbase_csf_firmware_trace_buffer_get_active_mask64(struct firmware_trace_buff
 int kbase_csf_firmware_trace_buffer_set_active_mask64(struct firmware_trace_buffer *tb, u64 mask);
 
 #endif /* _KBASE_CSF_TRACE_BUFFER_H_ */
+

@@ -1362,3 +1362,4 @@ void kbase_hwcnt_dump_buffer_block_state_update(struct kbase_hwcnt_dump_buffer *
 						blk_stt_t blk_stt_val);
 
 #endif /* _KBASE_HWCNT_TYPES_H_ */
+

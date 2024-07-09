@@ -389,3 +389,4 @@ config MALI_TRACE_POWER_GPU_WORK_PERIOD
 source "$(MALI_KCONFIG_EXT_PREFIX)drivers/gpu/arm/midgard/tests/Kconfig"
 
 endif
+

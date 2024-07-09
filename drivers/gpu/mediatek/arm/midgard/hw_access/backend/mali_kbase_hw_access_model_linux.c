@@ -149,3 +149,4 @@ void kbase_reg_write64(struct kbase_device *kbdev, u32 reg_enum, u64 value)
 	spin_unlock_irqrestore(&kbdev->reg_op_lock, flags);
 }
 KBASE_EXPORT_TEST_API(kbase_reg_write64);
+

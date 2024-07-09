@@ -115,3 +115,4 @@ struct kbase_jd_atom *kbase_jm_complete(struct kbase_device *kbdev, struct kbase
 #endif /* !MALI_USE_CSF */
 
 #endif /* _KBASE_JM_H_ */
+

@@ -93,3 +93,4 @@ void kbase_ccswe_freq_change(struct kbase_ccswe *self, u64 timestamp_ns, u32 gpu
 void kbase_ccswe_reset(struct kbase_ccswe *self);
 
 #endif /* _KBASE_CCSWE_H_ */
+

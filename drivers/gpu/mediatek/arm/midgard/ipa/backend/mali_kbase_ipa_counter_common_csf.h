@@ -156,3 +156,4 @@ int kbase_ipa_counter_common_model_init(struct kbase_ipa_model *model,
 void kbase_ipa_counter_common_model_term(struct kbase_ipa_model *model);
 
 #endif /* _KBASE_IPA_COUNTER_COMMON_CSF_H_ */
+

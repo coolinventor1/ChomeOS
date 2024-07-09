@@ -1902,6 +1902,13 @@ static void mt7925_link_info_changed(struct ieee80211_hw *hw,
 	if (changed & (BSS_CHANGED_QOS | BSS_CHANGED_BEACON_ENABLED))
 		mt7925_mcu_set_tx(dev, info);
 
+	if (changed & BSS_CHANGED_BSSID) {
+		if (ieee80211_vif_is_mld(vif) &&
+		    hweight16(mvif->valid_links) == 2)
+			/* Indicate the secondary setup done */
+			mt7925_mcu_uni_bss_bcnft(dev, info, true);
+	}
+
 	mt792x_mutex_release(dev);
 }
 
@@ -2100,6 +2107,45 @@ static void mt7925_unassign_vif_chanctx(struct ieee80211_hw *hw,
 	mutex_unlock(&dev->mt76.mutex);
 }
 
+static int mt7925_sta_state(struct ieee80211_hw *hw,
+			    struct ieee80211_vif *vif,
+			    struct ieee80211_sta *sta,
+			    enum ieee80211_sta_state old_state,
+			    enum ieee80211_sta_state new_state)
+{
+#if 0
+	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
+	struct mt792x_sta *msta = sta ? (struct mt792x_sta *)sta->drv_priv :
+				  &mvif->sta;
+	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+
+	if (ieee80211_vif_is_mld(vif) &&
+	    hweight16(mvif->valid_links) == 2 &&
+	    new_state == IEEE80211_STA_AUTHORIZED) {
+		unsigned long valid = ieee80211_vif_is_mld(vif) ?
+					mvif->valid_links : BIT(0);
+		struct ieee80211_bss_conf *bss_conf;
+		int i;
+
+		for_each_set_bit(i, &valid, IEEE80211_MLD_MAX_NUM_LINKS) {
+			/* config secondary link only */
+			if (i == mvif->deflink_id)
+				continue;
+
+			bss_conf = mt792x_vif_to_bss_conf(vif, i);
+			mt7925_mcu_uni_bss_bcnft(dev, bss_conf, true);
+		}
+	}
+
+	if (dev->pm.ds_enable) {
+		mt792x_mutex_acquire(dev);
+		mt76_connac_sta_state_dp(&dev->mt76, old_state, new_state);
+		mt792x_mutex_release(dev);
+	}
+#endif
+	return mt76_sta_state(hw, vif, sta, old_state, new_state);
+}
+
 const struct ieee80211_ops mt7925_ops = {
 	.tx = mt792x_tx,
 	.start = mt7925_start,
@@ -2111,7 +2157,7 @@ const struct ieee80211_ops mt7925_ops = {
 	.configure_filter = mt7925_configure_filter,
 	.start_ap = mt7925_start_ap,
 	.stop_ap = mt7925_stop_ap,
-	.sta_state = mt76_sta_state,
+	.sta_state = mt7925_sta_state,
 	.sta_pre_rcu_remove = mt76_sta_pre_rcu_remove,
 	.set_key = mt7925_set_key,
 	.sta_set_decap_offload = mt7925_sta_set_decap_offload,

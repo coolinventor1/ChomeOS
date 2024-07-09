@@ -58,3 +58,4 @@ DEFINE_EVENT(gpu, gpu_frequency,
 
 /* This part must be outside protection */
 #include <trace/define_trace.h>
+

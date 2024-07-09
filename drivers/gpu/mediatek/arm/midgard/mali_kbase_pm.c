@@ -366,3 +366,4 @@ void kbase_pm_resume(struct kbase_device *kbdev)
 	kbase_pm_driver_resume(kbdev, false);
 #endif /* CONFIG_MALI_ARBITER_SUPPORT */
 }
+

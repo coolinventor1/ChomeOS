@@ -65,3 +65,4 @@ u64 kbase_invoke_smc(u32 oen, u16 function_number, bool smc64, u64 arg0, u64 arg
 #endif /* CONFIG_ARM64 */
 
 #endif /* _KBASE_SMC_H_ */
+

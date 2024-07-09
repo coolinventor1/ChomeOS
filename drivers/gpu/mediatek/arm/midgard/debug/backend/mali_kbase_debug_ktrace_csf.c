@@ -186,3 +186,4 @@ void kbasep_ktrace_add_csf_kcpu(struct kbase_device *kbdev, enum kbase_ktrace_co
 }
 
 #endif /* KBASE_KTRACE_TARGET_RBUF */
+

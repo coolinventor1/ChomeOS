@@ -168,3 +168,4 @@ void kbase_reg_write64(struct kbase_device *kbdev, u32 reg_enum, u64 value)
 		(u32)(kbdev->regmap.regs[reg_enum] - kbdev->reg), value);
 }
 KBASE_EXPORT_TEST_API(kbase_reg_write64);
+

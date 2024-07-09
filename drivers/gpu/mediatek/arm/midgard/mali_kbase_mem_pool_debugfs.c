@@ -166,3 +166,4 @@ void kbase_mem_pool_debugfs_init(struct dentry *parent, struct kbase_context *kc
 	debugfs_create_file("lp_mem_pool_max_size", mode, parent, &kctx->mem_pools.large,
 			    &kbase_mem_pool_debugfs_max_size_fops);
 }
+

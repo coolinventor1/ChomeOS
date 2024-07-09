@@ -1017,3 +1017,4 @@ bool kbase_js_atom_runs_before(struct kbase_device *kbdev, const struct kbase_jd
 			       const kbase_atom_ordering_flag_t order_flags);
 
 #endif /* _KBASE_JM_JS_H_ */
+

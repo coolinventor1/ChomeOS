@@ -34,3 +34,4 @@
 #include "jm/mali_kbase_js_defs.h"
 
 #endif /* _KBASE_JS_H_ */
+

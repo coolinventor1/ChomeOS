@@ -303,3 +303,4 @@ const char *kbase_ipa_counter_model_name_from_id(struct kbase_gpu_id_props *gpu_
 		return NULL;
 	}
 }
+

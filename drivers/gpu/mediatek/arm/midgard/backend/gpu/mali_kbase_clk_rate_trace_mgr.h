@@ -148,3 +148,4 @@ void kbase_clk_rate_trace_manager_notify_all(struct kbase_clk_rate_trace_manager
 					     u32 clock_index, unsigned long new_rate);
 
 #endif /* _KBASE_CLK_RATE_TRACE_MGR_ */
+

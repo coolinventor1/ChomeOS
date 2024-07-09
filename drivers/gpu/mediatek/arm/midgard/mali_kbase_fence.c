@@ -47,3 +47,4 @@ struct dma_fence *kbase_fence_out_new(struct kbase_jd_atom *katom)
 
 	return fence;
 }
+

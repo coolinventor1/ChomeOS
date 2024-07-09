@@ -29,3 +29,4 @@
 #endif /* !MALI_USE_CSF */
 
 #endif /* _UAPI_KBASE_GPU_REGMAP_H_ */
+

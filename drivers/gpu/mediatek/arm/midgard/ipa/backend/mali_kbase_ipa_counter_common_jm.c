@@ -337,3 +337,4 @@ void kbase_ipa_vinstr_common_model_term(struct kbase_ipa_model *model)
 	kbase_ipa_detach_vinstr(model_data);
 	kfree(model_data);
 }
+

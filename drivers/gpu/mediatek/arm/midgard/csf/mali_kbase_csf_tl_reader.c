@@ -419,3 +419,4 @@ void kbase_csf_tl_reader_reset(struct kbase_csf_tl_reader *self)
 {
 	kbase_csf_tl_reader_flush_buffer(self);
 }
+

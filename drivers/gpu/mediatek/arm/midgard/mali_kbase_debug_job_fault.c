@@ -542,3 +542,4 @@ void kbase_debug_job_fault_dev_term(struct kbase_device *kbdev)
 }
 
 #endif /* CONFIG_DEBUG_FS */
+

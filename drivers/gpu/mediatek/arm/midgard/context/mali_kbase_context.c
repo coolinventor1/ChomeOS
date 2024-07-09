@@ -42,6 +42,10 @@
 #include <mmu/mali_kbase_mmu.h>
 #include <context/mali_kbase_context_internal.h>
 
+#if IS_ENABLED(CONFIG_MALI_MTK_SLC_DYNAMIC_POLICY_V2)
+#include <gpu_pdma.h>
+#endif /* CONFIG_MALI_MTK_SLC_DYNAMIC_POLICY_V2 */
+
 /**
  * find_process_node - Used to traverse the process rb_tree to find if
  *                     process exists already in process rb_tree.
@@ -176,6 +180,7 @@ int kbase_context_common_init(struct kbase_context *kctx)
 		kctx->process_mm = current->mm;
 	}
 
+	atomic_set(&kctx->prioritized, 1);
 	mutex_init(&kctx->reg_lock);
 
 	spin_lock_init(&kctx->mem_partials_lock);
@@ -192,6 +197,15 @@ int kbase_context_common_init(struct kbase_context *kctx)
 
 	kctx->id = (u32)atomic_add_return(1, &(kctx->kbdev->ctx_num)) - 1;
 
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+	kctx->target_mem_profiling = false;
+	snprintf(kctx->process_name, sizeof(char) * MAX_PROCESS_NAME_LEN, "~%s", (NULL == kctx->task) ? "[null task]" : kctx->task->comm);
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MEMORY_FOOTPRINT)
+	if (kctx->kbdev->mem_whitebox_debug == true)
+		dev_err(kctx->kbdev->dev, "[pid:%d] kbase_create_context", kctx->tgid);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MEMORY_FOOTPRINT */
 	mutex_lock(&kctx->kbdev->kctx_list_lock);
 	err = kbase_insert_kctx_to_process(kctx);
 	mutex_unlock(&kctx->kbdev->kctx_list_lock);
@@ -282,6 +296,11 @@ void kbase_context_common_term(struct kbase_context *kctx)
 
 	WARN_ON(atomic_read(&kctx->nonmapped_pages) != 0);
 
+#if IS_ENABLED(CONFIG_MALI_MTK_SLC_DYNAMIC_POLICY_V2)
+	/* release PDMA HW Lock in case user doesn't */
+	pdma_lock_reclaim(kctx->id);
+#endif /* CONFIG_MALI_MTK_SLC_DYNAMIC_POLICY_V2 */
+
 	mutex_lock(&kctx->kbdev->kctx_list_lock);
 	kbase_remove_kctx_from_process(kctx);
 	mutex_unlock(&kctx->kbdev->kctx_list_lock);
@@ -370,3 +389,4 @@ bool kbase_ctx_compat_mode(struct kbase_context *kctx)
 	       (IS_ENABLED(CONFIG_64BIT) && kbase_ctx_flag(kctx, KCTX_COMPAT));
 }
 KBASE_EXPORT_TEST_API(kbase_ctx_compat_mode);
+

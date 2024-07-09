@@ -70,3 +70,4 @@ void *kutf_mempool_alloc(struct kutf_mempool *pool, size_t size);
  */
 void kutf_mempool_destroy(struct kutf_mempool *pool);
 #endif /* _KERNEL_UTF_MEM_H_ */
+

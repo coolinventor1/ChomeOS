@@ -580,3 +580,4 @@ void kutf_test_fatal(struct kutf_context *context, char const *message);
 void kutf_test_abort(struct kutf_context *context);
 
 #endif /* _KERNEL_UTF_SUITE_H_ */
+

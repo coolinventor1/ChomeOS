@@ -45,6 +45,16 @@
 #include <mali_kbase_config_defaults.h>
 #include <mali_kbase_trace_gpu_mem.h>
 #include <linux/version_compat_defs.h>
+#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
+#include <mtk_heap.h>
+#include <slbc_ops.h>
+#include <linux/memory_group_manager.h>
+#endif
+
+#if IS_ENABLED(CONFIG_MALI_MTK_MGMM) || \
+	IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+#include <soc/mediatek/emi.h>
+#endif /* CONFIG_MALI_MTK_MGMM || CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 
 #define VA_REGION_SLAB_NAME_PREFIX "va-region-slab-"
 #define VA_REGION_SLAB_NAME_SIZE (DEVNAME_SIZE + sizeof(VA_REGION_SLAB_NAME_PREFIX) + 1)
@@ -75,6 +85,68 @@
 
 #endif /* MALI_JIT_PRESSURE_LIMIT_BASE */
 
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+noinline int __is_rank_0(phys_addr_t p, struct alloc_pages_ctx *apc) {
+	return apc->kbdev ? (p < apc->kbdev->rank_boundary) : 1;
+}
+
+noinline void mtk_mem_alloc_insert_page(struct tagged_addr *p,
+					struct tagged_addr np,
+					struct alloc_pages_ctx *apc,
+					struct alloc_pages_ctx *curr)
+{
+	int is_rank_0, to_head;
+
+	is_rank_0 = __is_rank_0(as_phys_addr_t(np), apc);
+	to_head = (!apc->pt_clustering_enable || is_rank_0);
+	p[(to_head) ? apc->head++ : apc->rear--] = np;
+}
+
+noinline void mtk_mem_prepare_dealloc_pages(struct alloc_pages_ctx *apc,
+					    struct alloc_pages_ctx *curr)
+{
+	size_t dpos, spos, mv_len;
+
+	spos = apc->rear + 1;
+	dpos = apc->head;
+	mv_len = curr->rear - apc->rear;
+
+	if (mv_len == 0)
+		return;
+
+	memmove(apc->pages + dpos,
+		apc->pages + spos,
+		sizeof (*apc->pages) * (mv_len));
+
+	apc->head += mv_len;
+	apc->rear = curr->rear;
+}
+
+noinline void mtk_alloc_req_stats(struct tagged_addr *pages,
+				  size_t nr_pages,
+				  struct alloc_pages_ctx *apc)
+{
+	size_t rank_0_cnt = 0, rank_1_cnt = 0, flip_cnt = 0;
+	int ii, is_rank_0, prev_is_rank_0 = -1;
+
+	for ( ii = 0; ii < nr_pages; ii++ ) {
+		is_rank_0 = __is_rank_0(as_phys_addr_t(pages[ii]),
+					apc);
+		if (prev_is_rank_0 != -1 &&
+		    is_rank_0 != prev_is_rank_0)
+			flip_cnt++;
+		if (is_rank_0)
+			rank_0_cnt++;
+		else
+			rank_1_cnt++;
+		prev_is_rank_0 = is_rank_0;
+	}
+	trace_mali_alloc_req_stats(nr_pages, flip_cnt,
+				   rank_0_cnt, rank_1_cnt,
+				   apc->head, apc->rear);
+}
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
+
 /*
  * kbase_large_page_state - flag indicating kbase handling of large pages
  * @LARGE_PAGE_AUTO: large pages get selected if the GPU hardware supports them
@@ -84,7 +156,7 @@
 enum kbase_large_page_state { LARGE_PAGE_AUTO, LARGE_PAGE_ON, LARGE_PAGE_OFF, LARGE_PAGE_MAX };
 
 static enum kbase_large_page_state large_page_conf =
-	IS_ENABLED(CONFIG_LARGE_PAGE_SUPPORT) ? LARGE_PAGE_AUTO : LARGE_PAGE_OFF;
+	IS_ENABLED(CONFIG_LARGE_PAGE_SUPPORT) ? LARGE_PAGE_ON : LARGE_PAGE_OFF;
 
 static int set_large_page_conf(const char *val, const struct kernel_param *kp)
 {
@@ -176,6 +248,13 @@ static void kbasep_mem_page_size_init(struct kbase_device *kbdev)
 	}
 	}
 
+#if IS_ENABLED(CONFIG_LARGE_PAGE_SUPPORT)
+	if (PAGE_SIZE != SZ_4K) {
+		kbdev->pagesize_2mb = false;
+		dev_info(kbdev->dev, "PAGE_SIZE=%zu, not support large page now, force to disable\n", PAGE_SIZE);
+	}
+#endif /* CONFIG_LARGE_PAGE_SUPPORT */
+
 	/* We want the final state of the setup to be reflected in the module parameter,
 	 * so that userspace could read it to figure out the state of the configuration
 	 * if necessary.
@@ -261,11 +340,37 @@ int kbase_mem_init(struct kbase_device *kbdev)
 	if (likely(!err)) {
 		struct kbase_mem_pool_group_config mem_pool_defaults;
 
+#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+/*
+ * mGMM cotains kbdev-wide pool, disable kbdev-mem_pool if mGMM enabled
+ */
+		if (mtk_emicen_get_rk_cnt() == 2) {
+			kbase_mem_pool_group_config_set_max_size(&mem_pool_defaults,
+				0x0);
+		} else {
+#endif /* CONFIG_MALI_MTK_MGMM */
 		kbase_mem_pool_group_config_set_max_size(&mem_pool_defaults,
 							 KBASE_MEM_POOL_MAX_SIZE_KBDEV);
+#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+		}
+#endif /* CONFIG_MALI_MTK_MGMM */
 
 		err = kbase_mem_pool_group_init(&kbdev->mem_pools, kbdev, &mem_pool_defaults, NULL);
 	}
+
+#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
+	kbdev->jit_reclaim_timeout_ms = JIT_RECLAIM_DEFAULT_TIMEOUT_MS;
+#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+	if (mtk_emicen_get_rk_cnt() == 2) {
+		kbdev->rank_boundary = MTK_EMI_DRAM_OFFSET + mtk_emicen_get_rk_size(0);
+		kbdev->pt_clustering_enable = true;
+	} else {
+		kbdev->rank_boundary = MTK_EMI_DRAM_OFFSET;
+		kbdev->pt_clustering_enable = false;
+	}
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 
 	return err;
 }
@@ -1114,20 +1219,57 @@ static int mem_account_dec(struct kbase_context *kctx, int nr_pages_dec)
 	return new_page_count;
 }
 
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+int __kbase_alloc_phy_pages_helper(struct kbase_mem_phy_alloc *alloc,
+				   size_t nr_pages_requested,
+				   struct alloc_pages_ctx *apc);
+
+int kbase_alloc_phy_pages_helper(struct kbase_mem_phy_alloc *alloc,
+				 size_t nr_pages_requested) {
+	struct tagged_addr *pdest = alloc->pages + alloc->nents;
+	struct kbase_context *kctx = alloc->imported.native.kctx;
+	INIT_ALLOC_PAGES_CTX(apc, nr_pages_requested,
+			     pdest, alloc,
+			     kctx ? kctx->kbdev->pt_clustering_enable : 0,
+			     kctx ? kctx->kbdev : NULL,
+			     kctx);
+	int ret;
+
+	trace_mali_alloc_req_size(nr_pages_requested);
+	ret = __kbase_alloc_phy_pages_helper(alloc,
+					     nr_pages_requested, &apc);
+
+	if (trace_mali_alloc_req_stats_enabled())
+		mtk_alloc_req_stats(pdest, nr_pages_requested, &apc);
+
+	return ret;
+}
+
+int __kbase_alloc_phy_pages_helper(struct kbase_mem_phy_alloc *alloc,
+				   size_t nr_pages_requested,
+				   struct alloc_pages_ctx *apc)
+#else /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 int kbase_alloc_phy_pages_helper(struct kbase_mem_phy_alloc *alloc, size_t nr_pages_requested)
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 {
 	int new_page_count __maybe_unused;
 	size_t nr_left = nr_pages_requested;
 	int res;
 	struct kbase_context *kctx;
 	struct kbase_device *kbdev;
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+	struct tagged_addr tp;
+	INIT_ALLOC_PAGES_CTX(curr_apc, 0, NULL, NULL, 0, NULL, NULL);
+#else /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 	struct tagged_addr *tp;
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 	/* The number of pages to account represents the total amount of memory
 	 * actually allocated. If large pages are used, they are taken into account
 	 * in full, even if only a fraction of them is used for sub-allocation
 	 * to satisfy the memory allocation request.
 	 */
 	size_t nr_pages_to_account = 0;
+	size_t nr_pages_from_partials = 0;
 
 	if (WARN_ON(alloc->type != KBASE_MEM_TYPE_NATIVE) ||
 	    WARN_ON(alloc->imported.native.kctx == NULL) ||
@@ -1144,7 +1286,14 @@ int kbase_alloc_phy_pages_helper(struct kbase_mem_phy_alloc *alloc, size_t nr_pa
 	kbdev = kctx->kbdev;
 
 	if (nr_pages_requested == 0)
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+	{
+		kbase_trace_alloc_pages(kbdev->id, kctx, nr_pages_requested, (size_t)alloc->pages, alloc->category);
 		goto done; /*nothing to do*/
+	}
+#else
+		goto done; /*nothing to do*/
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 
 	/* Increase mm counters before we allocate pages so that this
 	 * allocation is visible to the OOM killer. The actual count
@@ -1153,7 +1302,16 @@ int kbase_alloc_phy_pages_helper(struct kbase_mem_phy_alloc *alloc, size_t nr_pa
 	 * requested.
 	 */
 	new_page_count = mem_account_inc(kctx, nr_pages_requested);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+	kbase_trace_alloc_pages(kbdev->id, kctx, nr_pages_requested, (size_t)alloc->pages, alloc->category);
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+	curr_apc = *apc;
+#else /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 	tp = alloc->pages + alloc->nents;
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 
 	/* Check if we have enough pages requested so we can allocate a large
 	 * page (512 * 4KB = 2MB )
@@ -1161,13 +1319,22 @@ int kbase_alloc_phy_pages_helper(struct kbase_mem_phy_alloc *alloc, size_t nr_pa
 	if (kbdev->pagesize_2mb && nr_left >= NUM_PAGES_IN_2MB_LARGE_PAGE) {
 		size_t nr_lp = nr_left / NUM_PAGES_IN_2MB_LARGE_PAGE;
 
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+		res = __kbase_mem_pool_alloc_pages(&kctx->mem_pools.large[alloc->group_id],
+						   nr_lp * NUM_PAGES_IN_2MB_LARGE_PAGE,
+						   alloc->pages + alloc->nents, true,
+						   kctx->task, apc);
+#else /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 		res = kbase_mem_pool_alloc_pages(&kctx->mem_pools.large[alloc->group_id],
 						 nr_lp * NUM_PAGES_IN_2MB_LARGE_PAGE, tp, true,
 						 kctx->task);
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 
 		if (res > 0) {
 			nr_left -= (size_t)res;
+#if !IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
 			tp += res;
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 			nr_pages_to_account += res;
 		}
 
@@ -1183,9 +1350,19 @@ int kbase_alloc_phy_pages_helper(struct kbase_mem_phy_alloc *alloc, size_t nr_pa
 					pidx = find_next_zero_bit(
 						sa->sub_pages, NUM_PAGES_IN_2MB_LARGE_PAGE, pidx);
 					bitmap_set(sa->sub_pages, pidx, 1);
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+					tp = as_tagged_tag(page_to_phys(sa->page +
+									pidx),
+							   FROM_PARTIAL);
+					mtk_mem_alloc_insert_page(alloc->pages +
+								  alloc->nents, tp,
+								  apc, &curr_apc);
+#else /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 					*tp++ = as_tagged_tag(page_to_phys(sa->page + pidx),
 							      FROM_PARTIAL);
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 					nr_left--;
+					nr_pages_from_partials++;
 
 					if (bitmap_full(sa->sub_pages,
 							NUM_PAGES_IN_2MB_LARGE_PAGE)) {
@@ -1238,8 +1415,17 @@ int kbase_alloc_phy_pages_helper(struct kbase_mem_phy_alloc *alloc, size_t nr_pa
 				bitmap_zero(sa->sub_pages, NUM_PAGES_IN_2MB_LARGE_PAGE);
 				sa->page = np;
 
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+				for (i = 0; i < nr_left; i++) {
+					tp = as_tagged_tag(page_to_phys(np + i), FROM_PARTIAL);
+					mtk_mem_alloc_insert_page(alloc->pages +
+								  alloc->nents,
+								  tp, apc, &curr_apc);
+				}
+#else /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 				for (i = 0; i < nr_left; i++)
 					*tp++ = as_tagged_tag(page_to_phys(np + i), FROM_PARTIAL);
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 
 				bitmap_set(sa->sub_pages, 0, nr_left);
 				nr_left = 0;
@@ -1260,8 +1446,14 @@ int kbase_alloc_phy_pages_helper(struct kbase_mem_phy_alloc *alloc, size_t nr_pa
 
 no_new_partial:
 	if (nr_left) {
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+		res = __kbase_mem_pool_alloc_pages(&kctx->mem_pools.small[alloc->group_id],
+						   nr_left, alloc->pages + alloc->nents,
+						   false, kctx->task, apc);
+#else /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 		res = kbase_mem_pool_alloc_pages(&kctx->mem_pools.small[alloc->group_id], nr_left,
 						 tp, false, kctx->task);
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 		if (res <= 0)
 			goto alloc_failed;
 
@@ -1276,6 +1468,17 @@ no_new_partial:
 	else if (nr_pages_to_account < nr_pages_requested)
 		new_page_count = mem_account_dec(kctx, nr_pages_requested - nr_pages_to_account);
 
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+	if (nr_pages_to_account != nr_pages_requested)
+		kbase_trace_update_pages(kbdev->id, kctx, nr_pages_requested, nr_pages_to_account, (size_t)alloc->pages, alloc->category);
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MEMORY_FOOTPRINT)
+	if (kctx->kbdev->mem_whitebox_debug == true) {
+		dev_err(kctx->kbdev->dev, "[pid:%d] nr_pages_requested: %lu, new_page_count: %d, nr_pages_to_account: %lu, kctx->used_pages: %10u\n",
+			kctx->tgid, nr_pages_requested, new_page_count, nr_pages_to_account, atomic_read(&(kctx->used_pages)));
+	}
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MEMORY_FOOTPRINT */
 	KBASE_TLSTREAM_AUX_PAGESALLOC(kbdev, kctx->id, (u64)new_page_count);
 
 done:
@@ -1292,7 +1495,21 @@ alloc_failed:
 		size_t nr_pages_to_free = nr_pages_requested - nr_left;
 
 		alloc->nents += nr_pages_to_free;
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+		mtk_mem_prepare_dealloc_pages(apc, &curr_apc);
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 		kbase_free_phy_pages_helper(alloc, nr_pages_to_free);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+		*apc = curr_apc;
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
+
+		/* Notice that the sub-pages from "partials" are not subtracted
+		 * from the counter by the free pages helper, because they just go
+		 * back to the "partials" they belong to, therefore they must be
+		 * subtracted from the counter here.
+		 */
+		nr_left += nr_pages_from_partials;
 	}
 
 	/* Undo the preliminary memory accounting that was done early on
@@ -1305,6 +1522,10 @@ alloc_failed:
 	 * because memory allocation was rolled back.
 	 */
 	mem_account_dec(kctx, nr_left);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+	kbase_trace_free_pages(kbdev->id, kctx, nr_left, (size_t)alloc->pages, alloc->category);
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 
 invalid_request:
 	return -ENOMEM;
@@ -1339,17 +1560,59 @@ static size_t free_partial_locked(struct kbase_context *kctx, struct kbase_mem_p
 	return nr_pages_to_account;
 }
 
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+struct tagged_addr *__kbase_alloc_phy_pages_helper_locked(
+		struct kbase_mem_phy_alloc *alloc, struct kbase_mem_pool *pool,
+		size_t nr_pages_requested,
+		struct kbase_sub_alloc **prealloc_sa, struct alloc_pages_ctx *apc);
+
+struct tagged_addr *kbase_alloc_phy_pages_helper_locked(
+		struct kbase_mem_phy_alloc *alloc, struct kbase_mem_pool *pool,
+		size_t nr_pages_requested,
+		struct kbase_sub_alloc **prealloc_sa)
+{
+	struct tagged_addr *pdest = alloc->pages + alloc->nents;
+	struct kbase_context *kctx = alloc->imported.native.kctx;
+	INIT_ALLOC_PAGES_CTX(apc, nr_pages_requested,
+			     pdest, alloc,
+			     kctx ? kctx->kbdev->pt_clustering_enable : 0,
+			     kctx ? kctx->kbdev : NULL,
+			     kctx);
+	struct tagged_addr *ret;
+
+	trace_mali_alloc_req_size(nr_pages_requested);
+	ret = __kbase_alloc_phy_pages_helper_locked(alloc, pool,
+						    nr_pages_requested,
+						    prealloc_sa, &apc);
+
+	if (trace_mali_alloc_req_stats_enabled())
+		mtk_alloc_req_stats(pdest, nr_pages_requested, &apc);
+
+	return ret;
+}
+
+struct tagged_addr *__kbase_alloc_phy_pages_helper_locked(
+		struct kbase_mem_phy_alloc *alloc, struct kbase_mem_pool *pool,
+		size_t nr_pages_requested,
+		struct kbase_sub_alloc **prealloc_sa, struct alloc_pages_ctx *apc)
+#else /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 struct tagged_addr *kbase_alloc_phy_pages_helper_locked(struct kbase_mem_phy_alloc *alloc,
 							struct kbase_mem_pool *pool,
 							size_t nr_pages_requested,
 							struct kbase_sub_alloc **prealloc_sa)
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 {
 	int new_page_count __maybe_unused;
 	size_t nr_left = nr_pages_requested;
 	int res;
 	struct kbase_context *kctx;
 	struct kbase_device *kbdev;
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+	struct tagged_addr tp;
+	INIT_ALLOC_PAGES_CTX(curr_apc, 0, NULL, NULL, 0, NULL, NULL);
+#else /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 	struct tagged_addr *tp;
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 	struct tagged_addr *new_pages = NULL;
 	/* The number of pages to account represents the total amount of memory
 	 * actually allocated. If large pages are used, they are taken into account
@@ -1377,7 +1640,14 @@ struct tagged_addr *kbase_alloc_phy_pages_helper_locked(struct kbase_mem_phy_all
 	lockdep_assert_held(&kctx->mem_partials_lock);
 
 	if (nr_pages_requested == 0)
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+	{
+		kbase_trace_alloc_pages(kbdev->id, kctx, nr_pages_requested, (size_t)alloc->pages, alloc->category);
 		goto done; /*nothing to do*/
+	}
+#else
+		goto done; /*nothing to do*/
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 
 	/* Increase mm counters before we allocate pages so that this
 	 * allocation is visible to the OOM killer. The actual count
@@ -1386,18 +1656,36 @@ struct tagged_addr *kbase_alloc_phy_pages_helper_locked(struct kbase_mem_phy_all
 	 * requested.
 	 */
 	new_page_count = mem_account_inc(kctx, nr_pages_requested);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+	kbase_trace_alloc_pages(kbdev->id, kctx, nr_pages_requested, (size_t)alloc->pages, alloc->category);
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+	curr_apc = *apc;
+	new_pages = alloc->pages + alloc->nents;
+#else /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 	tp = alloc->pages + alloc->nents;
 	new_pages = tp;
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 
 	if (kbdev->pagesize_2mb && pool->order) {
 		size_t nr_lp = nr_left / NUM_PAGES_IN_2MB_LARGE_PAGE;
 
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+		res = __kbase_mem_pool_alloc_pages_locked(pool,
+							  nr_lp * NUM_PAGES_IN_2MB_LARGE_PAGE,
+							  new_pages, apc);
+#else /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 		res = kbase_mem_pool_alloc_pages_locked(pool, nr_lp * NUM_PAGES_IN_2MB_LARGE_PAGE,
 							tp);
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 
 		if (res > 0) {
 			nr_left -= (size_t)res;
+#if !IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
 			tp += res;
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 			nr_pages_to_account += res;
 		}
 
@@ -1411,8 +1699,15 @@ struct tagged_addr *kbase_alloc_phy_pages_helper_locked(struct kbase_mem_phy_all
 					pidx = find_next_zero_bit(
 						sa->sub_pages, NUM_PAGES_IN_2MB_LARGE_PAGE, pidx);
 					bitmap_set(sa->sub_pages, pidx, 1);
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+					tp = as_tagged_tag(page_to_phys(sa->page + pidx),
+							   FROM_PARTIAL);
+					mtk_mem_alloc_insert_page(new_pages, tp,
+								  apc, &curr_apc);
+#else /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 					*tp++ = as_tagged_tag(page_to_phys(sa->page + pidx),
 							      FROM_PARTIAL);
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 					nr_left--;
 
 					if (bitmap_full(sa->sub_pages,
@@ -1451,8 +1746,17 @@ struct tagged_addr *kbase_alloc_phy_pages_helper_locked(struct kbase_mem_phy_all
 				bitmap_zero(sa->sub_pages, NUM_PAGES_IN_2MB_LARGE_PAGE);
 				sa->page = np;
 
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+				for (i = 0; i < nr_left; i++) {
+					tp = as_tagged_tag(page_to_phys(np + i),
+							   FROM_PARTIAL);
+					mtk_mem_alloc_insert_page(new_pages, tp,
+								  apc, &curr_apc);
+				}
+#else /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 				for (i = 0; i < nr_left; i++)
 					*tp++ = as_tagged_tag(page_to_phys(np + i), FROM_PARTIAL);
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 
 				bitmap_set(sa->sub_pages, 0, nr_left);
 				nr_left = 0;
@@ -1475,7 +1779,12 @@ struct tagged_addr *kbase_alloc_phy_pages_helper_locked(struct kbase_mem_phy_all
 		if (nr_left)
 			goto alloc_failed;
 	} else {
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+		res = __kbase_mem_pool_alloc_pages_locked(pool, nr_left,
+							  new_pages, apc);
+#else /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 		res = kbase_mem_pool_alloc_pages_locked(pool, nr_left, tp);
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 		if (res <= 0)
 			goto alloc_failed;
 		nr_pages_to_account += res;
@@ -1486,6 +1795,11 @@ struct tagged_addr *kbase_alloc_phy_pages_helper_locked(struct kbase_mem_phy_all
 		new_page_count = mem_account_inc(kctx, nr_pages_to_account - nr_pages_requested);
 	else if (nr_pages_to_account < nr_pages_requested)
 		new_page_count = mem_account_dec(kctx, nr_pages_requested - nr_pages_to_account);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+	if (nr_pages_to_account != nr_pages_requested)
+		kbase_trace_update_pages(kbdev->id, kctx, nr_pages_requested, nr_pages_to_account, (size_t)alloc->pages, alloc->category);
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 
 	KBASE_TLSTREAM_AUX_PAGESALLOC(kbdev, kctx->id, (u64)new_page_count);
 
@@ -1505,6 +1819,10 @@ alloc_failed:
 		size_t nr_pages_to_free = nr_pages_requested - nr_left;
 
 		struct tagged_addr *start_free = alloc->pages + alloc->nents;
+
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+		mtk_mem_prepare_dealloc_pages(apc, &curr_apc);
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 
 		if (kbdev->pagesize_2mb && pool->order) {
 			while (nr_pages_to_free) {
@@ -1526,6 +1844,9 @@ alloc_failed:
 							 false, /* not dirty */
 							 true); /* return to pool */
 		}
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+		*apc = curr_apc;
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
 	}
 
 	/* Undo the preliminary memory accounting that was done early on
@@ -1534,6 +1855,10 @@ alloc_failed:
 	 * of the pages accounted for at the top of the function.
 	 */
 	mem_account_dec(kctx, nr_pages_requested);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+	kbase_trace_free_pages(kbdev->id, kctx, nr_pages_requested, (size_t)alloc->pages, alloc->category);
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 
 invalid_request:
 	return NULL;
@@ -1644,6 +1969,11 @@ int kbase_free_phy_pages_helper(struct kbase_mem_phy_alloc *alloc, size_t nr_pag
 		 * need to be accounted.
 		 */
 		new_page_count = mem_account_dec(kctx, nr_pages_to_account);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+		kbase_trace_free_pages(kbdev->id, kctx, nr_pages_to_account, (size_t)alloc->pages, alloc->category);
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
+
 		KBASE_TLSTREAM_AUX_PAGESALLOC(kbdev, kctx->id, (u64)new_page_count);
 	} else if (freed != nr_pages_to_account) {
 		/* If the allocation was reclaimed then alloc->nents pages
@@ -1657,6 +1987,11 @@ int kbase_free_phy_pages_helper(struct kbase_mem_phy_alloc *alloc, size_t nr_pag
 			new_page_count = mem_account_inc(kctx, freed - nr_pages_to_account);
 		else
 			new_page_count = mem_account_dec(kctx, nr_pages_to_account - freed);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+		kbase_trace_update_pages(kbdev->id, kctx, freed, nr_pages_to_account, (size_t)alloc->pages, alloc->category);
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
+
 		KBASE_TLSTREAM_AUX_PAGESALLOC(kbdev, kctx->id, (u64)new_page_count);
 	}
 
@@ -1748,6 +2083,11 @@ void kbase_free_phy_pages_helper_locked(struct kbase_mem_phy_alloc *alloc,
 	alloc->nents -= freed;
 
 	new_page_count = mem_account_dec(kctx, nr_pages_to_account);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+	kbase_trace_free_pages(kbdev->id, kctx, nr_pages_to_account, (size_t)alloc->pages, alloc->category);
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
+
 	KBASE_TLSTREAM_AUX_PAGESALLOC(kbdev, kctx->id, (u64)new_page_count);
 }
 KBASE_EXPORT_TEST_API(kbase_free_phy_pages_helper_locked);
@@ -1755,6 +2095,9 @@ KBASE_EXPORT_TEST_API(kbase_free_phy_pages_helper_locked);
 void kbase_mem_kref_free(struct kref *kref)
 {
 	struct kbase_mem_phy_alloc *alloc;
+#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
+	int gid = 0;
+#endif
 
 	alloc = container_of(kref, struct kbase_mem_phy_alloc, kref);
 
@@ -1812,6 +2155,14 @@ void kbase_mem_kref_free(struct kref *kref)
 #endif
 			kbase_remove_dma_buf_usage(alloc->imported.umm.kctx, alloc);
 		}
+#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
+		/* GPU only GID is controlled along with power flow */
+		gid = dma_buf_get_gid(alloc->imported.umm.dma_buf);
+		if (gid == slbc_gid_val(ID_GPU_W)) {
+			slbc_invalidate(ID_GPU_W,gid);
+			slbc_gid_release(ID_GPU_W,gid);
+		}
+#endif
 		dma_buf_detach(alloc->imported.umm.dma_buf, alloc->imported.umm.dma_attachment);
 		dma_buf_put(alloc->imported.umm.dma_buf);
 		break;
@@ -3167,8 +3518,13 @@ struct kbase_va_region *kbase_jit_allocate(struct kbase_context *kctx,
 		mutex_unlock(&kctx->jit_evict_lock);
 		kbase_gpu_vm_unlock_with_pmode_sync(kctx);
 
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+		reg = kbase_mem_alloc(kctx, info->va_pages, info->commit_pages, info->extension,
+				      &flags, &gpu_addr, mmu_sync_info, KBASE_MEM_JIT);
+#else
 		reg = kbase_mem_alloc(kctx, info->va_pages, info->commit_pages, info->extension,
 				      &flags, &gpu_addr, mmu_sync_info);
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 		if (!reg) {
 			/* Most likely not enough GPU virtual space left for
 			 * the new JIT allocation.
@@ -3310,6 +3666,11 @@ void kbase_jit_free(struct kbase_context *kctx, struct kbase_va_region *reg)
 	 */
 	if (kbase_is_page_migration_enabled())
 		kbase_set_phy_alloc_page_status(reg->gpu_alloc, NOT_MOVABLE);
+
+#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
+	reg->last_used_ts = ktime_get_raw_ns();
+#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
+
 	mutex_unlock(&kctx->jit_evict_lock);
 }
 
@@ -4409,3 +4770,4 @@ void kbase_user_buf_from_gpu_mapped_to_empty(struct kbase_context *kctx,
 	reg->gpu_alloc->imported.user_buf.state = KBASE_USER_BUF_STATE_DMA_MAPPED;
 	kbase_user_buf_from_dma_mapped_to_empty(kctx, reg);
 }
+

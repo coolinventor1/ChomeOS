@@ -258,3 +258,4 @@ int kbase_gpu_gwt_dump(struct kbase_context *kctx, union kbase_ioctl_cinstr_gwt_
 	kbase_gpu_vm_unlock(kctx);
 	return 0;
 }
+

@@ -42,3 +42,4 @@ void kbase_simple_power_model_set_dummy_temp(int temp);
 #endif /* (defined(CONFIG_MALI_DEVFREQ) && defined(CONFIG_DEVFREQ_THERMAL)) */
 
 #endif /* _KBASE_IPA_SIMPLE_H_ */
+

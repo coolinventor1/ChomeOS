@@ -2163,3 +2163,4 @@ void kbase_hwcnt_backend_csf_destroy(struct kbase_hwcnt_backend_interface *iface
 		(const struct kbase_hwcnt_backend_csf_info *)iface->info);
 	memset(iface, 0, sizeof(*iface));
 }
+

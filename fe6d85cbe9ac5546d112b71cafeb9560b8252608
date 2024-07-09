@@ -34,6 +34,24 @@
       "parentUuid": "681b6d1d_457225c9",
       "revId": "fe6d85cbe9ac5546d112b71cafeb9560b8252608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2252df72_78068bb5",
+        "filename": "include/dt-bindings/reset/mt8188-resets.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-09T10:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e24744f_ddfc347f",
+      "revId": "fe6d85cbe9ac5546d112b71cafeb9560b8252608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -312,6 +312,59 @@ TRACE_EVENT(
 			      { KBASE_JIT_REPORT_ON_ALLOC_OR_FREE, "HAPPENED_ON_ALLOC_OR_FREE" })));
 #endif /* MALI_JIT_PRESSURE_LIMIT_BASE */
 
+#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
+/* trace_mali_mem_evictable_count
+ *
+ * Tracepoint about accounting number of JIT allocations to be freed when
+ * shrinker is called.
+ */
+TRACE_EVENT(mali_mem_evictable_count,
+	TP_PROTO(struct kbase_context *kctx, unsigned long evict_nents),
+	TP_ARGS(kctx, evict_nents),
+	TP_STRUCT__entry(
+		__field(pid_t, tgid)
+		__field(unsigned long, evict_nents)
+		__field(u32, jit_reclaim_timeout_ms)
+	),
+	TP_fast_assign(
+		__entry->tgid                   = kctx->tgid;
+		__entry->evict_nents            = evict_nents;
+		__entry->jit_reclaim_timeout_ms = kctx->kbdev->jit_reclaim_timeout_ms;
+	),
+	TP_printk("tgid=%d, total=%lu, jit_reclaim_timeout_ms=%u",
+		__entry->tgid, __entry->evict_nents, __entry->jit_reclaim_timeout_ms)
+);
+
+/* trace_mali_mem_evictable_reclaim
+ *
+ * Tracepoint about changes of JIT allocations when shrinker is called.
+ */
+TRACE_EVENT(mali_mem_evictable_reclaim,
+	TP_PROTO(struct kbase_context *kctx, u16 jit_usage_id, u64 now_ns, u64 last_used_ts, bool is_deferred),
+	TP_ARGS(kctx, jit_usage_id, now_ns, last_used_ts, is_deferred),
+	TP_STRUCT__entry(
+		__field(pid_t, tgid)
+		__field(u16, jit_usage_id)
+		__field(u64, now_ns)
+		__field(u64, last_used_ts)
+		__field(u32, jit_reclaim_timeout_ms)
+		__field(bool, is_deferred)
+	),
+	TP_fast_assign(
+		__entry->tgid                   = kctx->tgid;
+		__entry->jit_usage_id           = jit_usage_id;
+		__entry->now_ns                 = now_ns;
+		__entry->last_used_ts           = last_used_ts;
+		__entry->jit_reclaim_timeout_ms = kctx->kbdev->jit_reclaim_timeout_ms;
+		__entry->is_deferred            = is_deferred;
+	),
+	TP_printk("%s: tgid=%d, jit_usage_id=%u, now_ns=%llu, last_used_ts=%llu, jit_reclaim_timeout_ms=%u",
+		(__entry->is_deferred? "defered": "reclaimed"),
+		__entry->tgid, __entry->jit_usage_id, __entry->now_ns, __entry->last_used_ts,
+		__entry->jit_reclaim_timeout_ms)
+);
+#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
+
 #ifndef __TRACE_SYSGRAPH_ENUM
 #define __TRACE_SYSGRAPH_ENUM
 /* Enum of sysgraph message IDs */
@@ -411,6 +464,190 @@ TRACE_EVENT(mali_jit_trim, TP_PROTO(size_t freed_pages), TP_ARGS(freed_pages),
 	    TP_fast_assign(__entry->freed_pages = freed_pages;),
 	    TP_printk("freed_pages=%zu", __entry->freed_pages));
 
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+TRACE_EVENT(mali_mem_alloc,
+	TP_PROTO(uint32_t gpu_id, uint32_t pid, uint64_t size, uint64_t gpu_addr, const char *category),
+	TP_ARGS(gpu_id, pid, size, gpu_addr, category),
+	TP_STRUCT__entry(
+		__field(uint32_t, gpu_id)
+		__field(uint32_t, pid)
+		__field(uint64_t, size)
+		__field(uint64_t, gpu_addr)
+		__string(category, category)
+	),
+	TP_fast_assign(
+		__entry->gpu_id = gpu_id;
+		__entry->pid = pid;
+		__entry->size = size;
+		__entry->gpu_addr = gpu_addr;
+		__assign_str(category, category);
+	),
+	TP_printk("gpu_id=%u pid=%u size=%llu gpu_addr=%llu usage=%s",
+		__entry->gpu_id,
+		__entry->pid,
+		__entry->size,
+		__entry->gpu_addr,
+		__get_str(category))
+);
+
+TRACE_EVENT(mali_mem_free,
+	TP_PROTO(uint32_t gpu_id, uint32_t pid, uint64_t size, uint64_t gpu_addr, const char *category),
+	TP_ARGS(gpu_id, pid, size, gpu_addr, category),
+	TP_STRUCT__entry(
+		__field(uint32_t, gpu_id)
+		__field(uint32_t, pid)
+		__field(uint64_t, size)
+		__field(uint64_t, gpu_addr)
+		__string(category, category)
+	),
+	TP_fast_assign(
+		__entry->gpu_id = gpu_id;
+		__entry->pid = pid;
+		__entry->size = size;
+		__entry->gpu_addr = gpu_addr;
+		__assign_str(category, category);
+	),
+	TP_printk("gpu_id=%u pid=%u size=%llu gpu_addr=%llu usage=%s",
+		__entry->gpu_id,
+		__entry->pid,
+		__entry->size,
+		__entry->gpu_addr,
+		__get_str(category))
+);
+
+TRACE_EVENT(mali_mem_update,
+	TP_PROTO(uint32_t gpu_id, uint32_t pid, uint64_t size_a, uint64_t size_b, uint64_t gpu_addr, const char *category),
+	TP_ARGS(gpu_id, pid, size_a, size_b, gpu_addr, category),
+	TP_STRUCT__entry(
+		__field(uint32_t, gpu_id)
+		__field(uint32_t, pid)
+		__field(uint64_t, size_a)
+		__field(uint64_t, size_b)
+		__field(uint64_t, gpu_addr)
+		__string(category, category)
+	),
+	TP_fast_assign(
+		__entry->gpu_id = gpu_id;
+		__entry->pid = pid;
+		__entry->size_a = size_a;
+		__entry->size_b = size_b;
+		__entry->gpu_addr = gpu_addr;
+		__assign_str(category, category);
+	),
+	TP_printk("gpu_id=%u pid=%u size_a=%llu size_b=%llu gpu_addr=%llu usage=%s",
+		__entry->gpu_id,
+		__entry->pid,
+		__entry->size_a,
+		__entry->size_b,
+		__entry->gpu_addr,
+		__get_str(category))
+);
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
+
+
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+TRACE_EVENT(mali_alloc_req_size,
+	    TP_PROTO(size_t req_size),
+	    TP_ARGS(req_size),
+	    TP_STRUCT__entry(
+		    __field(size_t, req_size)
+		    ),
+	    TP_fast_assign(
+		    __entry->req_size = req_size;
+		    ),
+	    TP_printk("req_size=%zu",
+		      __entry->req_size
+		    )
+);
+
+TRACE_EVENT(mali_alloc_req_stats,
+	    TP_PROTO(size_t req_size, size_t flip_cnt,
+		     size_t rank_0_cnt, size_t rank_1_cnt,
+		     size_t hpos, size_t rpos),
+	    TP_ARGS(req_size, flip_cnt, rank_0_cnt, rank_1_cnt, hpos, rpos),
+	    TP_STRUCT__entry(
+		    __field(size_t, req_size)
+		    __field(size_t, flip_cnt)
+		    __field(size_t, rank_0_cnt)
+		    __field(size_t, rank_1_cnt)
+		    __field(size_t, hpos)
+		    __field(size_t, rpos)
+		    ),
+	    TP_fast_assign(
+		    __entry->req_size = req_size;
+		    __entry->flip_cnt = flip_cnt;
+		    __entry->rank_0_cnt = rank_0_cnt;
+		    __entry->rank_1_cnt = rank_1_cnt;
+		    __entry->hpos = hpos;
+		    __entry->rpos = rpos;
+		    ),
+	    TP_printk("req_size=%zu, fcnt=%zu, r0cnt=%zu, r1cnt=%zu, hpos=%zu, rpos=%zu",
+		      __entry->req_size, __entry->flip_cnt,
+		      __entry->rank_0_cnt, __entry->rank_1_cnt,
+		      __entry->hpos, __entry->rpos
+		    )
+);
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_TRACE_DEBUG)
+TRACE_EVENT(tracing_mark_write,
+	TP_PROTO(const char *fmt, va_list *va),
+	TP_ARGS(fmt, va),
+	TP_STRUCT__entry(
+		__vstring(vstr, fmt, va)
+	),
+	TP_fast_assign(
+		__assign_vstr(vstr, fmt, va);
+	),
+	TP_printk("%s", __get_str(vstr))
+);
+
+#ifndef __TRACE_MALI_GET_VSRTING__
+#define __TRACE_MALI_GET_VSRTING__
+static inline void __kbase_systrace(const char *fmt, ...)
+{
+	va_list args;
+	va_start(args, fmt);
+	trace_tracing_mark_write(fmt, &args);
+	va_end(args);
+}
+#endif /* __TRACE_MALI_GET_VSRTING__ */
+
+#define MALI_TRACE_BEGIN(name) __kbase_systrace("B|%d|%s", current->tgid, name);
+#define MALI_TRACE_END() __kbase_systrace("E|%d", current->tgid);
+#define MALI_TRACE_VALUE(name, value) __kbase_systrace("C|%d|%s|%d", current->tgid, name, value);
+#define MALI_TRACE_VALUE_TARGET(name, value, pid) __kbase_systrace("C|%d|%s|%d", pid, name, value);
+#else
+#define MALI_TRACE_BEGIN(...)
+#define MALI_TRACE_END()
+#define MALI_TRACE_VALUE(...)
+#define MALI_TRACE_VALUE_TARGET(...)
+#endif /* CONFIG_MALI_MTK_KBASE_TRACE_DEBUG */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_THREAD_DEBUG)
+#include <linux/ktime.h>
+
+TRACE_EVENT(mali_kthread_event,
+	TP_PROTO(const char *event, void *work, const char *function),
+	TP_ARGS(event, work, function),
+	TP_STRUCT__entry(
+		__string(event, event)
+		__field(void *, work)
+		__string(function, function)
+	),
+	TP_fast_assign(
+		__assign_str(event, event);
+		__entry->work = work;
+		__assign_str(function, function);
+	),
+	TP_printk("%s: work struct=%p function=%s timestamp=%llu", __get_str(event), __entry->work, __get_str(function), ktime_get_raw_ns())
+);
+
+#define mali_kthread_event(event, work, function) \
+	/* pr_err("%s: work struct=%p function=%s", event, work, function); */ \
+	trace_mali_kthread_event(event, work, function);
+#endif /* CONFIG_MALI_MTK_KBASE_THREAD_DEBUG */
+
 #include "debug/mali_kbase_debug_linux_ktrace.h"
 
 #endif /* _TRACE_MALI_H */
@@ -425,3 +662,4 @@ TRACE_EVENT(mali_jit_trim, TP_PROTO(size_t freed_pages), TP_ARGS(freed_pages),
 
 /* This part must be outside protection */
 #include <trace/define_trace.h>
+

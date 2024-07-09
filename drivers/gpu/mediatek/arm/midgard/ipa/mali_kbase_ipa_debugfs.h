@@ -67,3 +67,4 @@ static inline void kbase_ipa_model_param_set_s32(struct kbase_ipa_model *model, 
 #endif /* CONFIG_DEBUG_FS */
 
 #endif /* _KBASE_IPA_DEBUGFS_H_ */
+

@@ -84,3 +84,4 @@ void kbase_create_timeline_objects(struct kbase_device *kbdev)
 	 */
 	kbase_timeline_streams_flush(timeline);
 }
+

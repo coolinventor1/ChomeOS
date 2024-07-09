@@ -874,3 +874,4 @@ void kbasep_kinstr_jm_atom_hw_release(struct kbase_jd_atom *const katom)
 	if (queued && queued->gpu_rb_state == KBASE_ATOM_GPU_RB_SUBMITTED)
 		kbase_kinstr_jm_atom_state_start(queued);
 }
+

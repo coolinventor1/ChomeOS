@@ -156,3 +156,4 @@ modules_install:
 
 clean:
 	$(MAKE) -C $(KDIR) M=$(M) $(MAKE_ARGS) clean
+

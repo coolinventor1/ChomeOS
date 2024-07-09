@@ -29,6 +29,15 @@
 #include <mmu/mali_kbase_mmu.h>
 #include <mali_kbase_ctx_sched.h>
 
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+#include <platform/mtk_platform_common/mtk_platform_logbuffer.h>
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
+#include <ged_mali_event.h>
+#include <platform/mtk_platform_common/mtk_platform_mali_event.h>
+#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
+
 /**
  * kbase_report_gpu_fault - Report a GPU fault of the device.
  *
@@ -63,12 +72,25 @@ static void kbase_gpu_fault_interrupt(struct kbase_device *kbdev)
 			kbase_report_gpu_fault(kbdev, status, as_nr, as_valid);
 
 			dev_err(kbdev->dev, "GPU bus fault triggering gpu-reset ...\n");
-			if (kbase_prepare_to_reset_gpu(kbdev, RESET_FLAGS_HWC_UNRECOVERABLE_ERROR))
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+			mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
+				"GPU bus fault triggering gpu-reset ...\n");
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+			if (kbase_prepare_to_reset_gpu(kbdev, RESET_FLAGS_HWC_UNRECOVERABLE_ERROR)) {
+#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
+				ged_mali_event_update_gpu_reset_nolock(GPU_RESET_BUS_FAULT);
+#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
 				kbase_reset_gpu(kbdev);
+			}
 		} else {
 			/* Handle Bus fault */
-			if (kbase_mmu_bus_fault_interrupt(kbdev, status, as_nr))
+			if (kbase_mmu_bus_fault_interrupt(kbdev, status, as_nr)) {
 				dev_warn(kbdev->dev, "fail to handle GPU bus fault ...\n");
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+				mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
+					"fail to handle GPU bus fault ...\n");
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+			}
 		}
 	} else
 		kbase_report_gpu_fault(kbdev, status, as_nr, as_valid);
@@ -89,6 +111,13 @@ void kbase_gpu_interrupt(struct kbase_device *kbdev, u32 val)
 		unsigned long flags;
 
 		dev_err_ratelimited(kbdev->dev, "GPU fault in protected mode");
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+		mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
+			"GPU fault in protected mode\n");
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
+		queue_work(kbdev->mtk_enop_metadata_dump_workq, &kbdev->mtk_enop_metadata_dump_work);
+#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
 
 		/* Mask the protected fault interrupt to avoid the potential
 		 * deluge of such interrupts. It will be unmasked on GPU reset.
@@ -112,13 +141,20 @@ void kbase_gpu_interrupt(struct kbase_device *kbdev, u32 val)
 						     DF_GPU_PROTECTED_FAULT);
 
 			scheduler->active_protm_grp->faulted = true;
+#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
+			ged_mali_event_update_pmode_flag_nolock(DEVICE_LOST_PMODE_FAULT);
+#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
 			kbase_csf_add_group_fatal_error(scheduler->active_protm_grp, &err_payload);
 			kbase_event_wakeup(scheduler->active_protm_grp->kctx);
 		}
 		kbase_csf_scheduler_spin_unlock(kbdev, flags);
 
-		if (kbase_prepare_to_reset_gpu(kbdev, RESET_FLAGS_HWC_UNRECOVERABLE_ERROR))
+		if (kbase_prepare_to_reset_gpu(kbdev, RESET_FLAGS_HWC_UNRECOVERABLE_ERROR)) {
+#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
+			ged_mali_event_update_gpu_reset_nolock(GPU_RESET_PMODE_FAULT);
+#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
 			kbase_reset_gpu(kbdev);
+		}
 
 		/* Defer the clearing to the GPU reset sequence */
 		val &= ~GPU_PROTECTED_FAULT;

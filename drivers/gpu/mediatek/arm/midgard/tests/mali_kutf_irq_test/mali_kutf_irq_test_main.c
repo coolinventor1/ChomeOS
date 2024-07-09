@@ -278,3 +278,4 @@ module_exit(mali_kutf_irq_test_main_exit);
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("ARM Ltd.");
 MODULE_VERSION("1.0");
+

@@ -167,3 +167,4 @@ int kbase_gpuprops_get_curr_config_props(struct kbase_device *kbdev,
 int kbase_gpuprops_req_curr_config_update(struct kbase_device *kbdev);
 
 #endif /* _KBASE_GPUPROPS_H_ */
+

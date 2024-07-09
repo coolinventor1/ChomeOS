@@ -419,3 +419,4 @@ bool kbase_ctx_sched_inc_refcount_if_as_valid(struct kbase_context *kctx)
 	return added_ref;
 }
 #endif
+

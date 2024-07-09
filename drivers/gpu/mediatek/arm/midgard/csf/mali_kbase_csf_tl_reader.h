@@ -142,3 +142,4 @@ void kbase_csf_tl_reader_debugfs_init(struct kbase_device *kbdev);
 void kbase_csf_tl_reader_reset(struct kbase_csf_tl_reader *self);
 
 #endif /* _KBASE_CSFFW_TL_READER_H_ */
+

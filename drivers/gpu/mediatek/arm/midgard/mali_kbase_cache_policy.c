@@ -63,3 +63,4 @@ void kbase_sync_single_for_cpu(struct kbase_device *kbdev, dma_addr_t handle, si
 	dma_sync_single_for_cpu(kbdev->dev, handle, size, dir);
 }
 KBASE_EXPORT_TEST_API(kbase_sync_single_for_cpu);
+

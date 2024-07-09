@@ -25,6 +25,13 @@
 #include "mali_kbase_csf.h"
 #include "mali_kbase_csf_event.h"
 
+#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_THREAD_DEBUG)
+#include "mali_linux_trace.h"
+#endif /* CONFIG_MALI_MTK_KBASE_THREAD_DEBUG */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY)
+#include <ged_dvfs.h>
+#endif /* CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY */
 /**
  * kbase_csf_scheduler_queue_start() - Enable the running of GPU command queue
  *                                     on firmware.
@@ -512,6 +519,7 @@ void kbase_csf_scheduler_enqueue_sync_update_work(struct kbase_context *kctx);
  */
 void kbase_csf_scheduler_enqueue_protm_event_work(struct kbase_queue_group *group);
 
+#if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
 /**
  * kbase_csf_scheduler_enqueue_kcpuq_work() - Wake up kbase_csf_scheduler_kthread() to process
  *                                            pending commands for a KCPU queue.
@@ -519,6 +527,7 @@ void kbase_csf_scheduler_enqueue_protm_event_work(struct kbase_queue_group *grou
  * @queue: The queue to process pending commands for
  */
 void kbase_csf_scheduler_enqueue_kcpuq_work(struct kbase_kcpu_command_queue *queue);
+#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
 
 /**
  * kbase_csf_scheduler_wait_for_kthread_pending_work - Wait until a pending work has completed in
@@ -546,9 +555,23 @@ static inline void kbase_csf_scheduler_invoke_tick(struct kbase_device *kbdev)
 {
 	struct kbase_csf_scheduler *const scheduler = &kbdev->csf.scheduler;
 
+#if IS_ENABLED(CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY)
+	if (ged_gpu_apo_support()) {
+		hrtimer_cancel(&scheduler->apo_idle_timer);
+
+		ged_get_predict_active_time();
+	}
+#endif /* CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY */
 	KBASE_KTRACE_ADD(kbdev, SCHEDULER_TICK_INVOKE, NULL, 0u);
 	if (atomic_cmpxchg(&scheduler->pending_tick_work, false, true) == false)
+#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_THREAD_DEBUG)
+	{
+		mali_kthread_event("queue work", scheduler, "schedule_on_tick");
 		complete(&scheduler->kthread_signal);
+	}
+#else
+		complete(&scheduler->kthread_signal);
+#endif /* CONFIG_MALI_MTK_KBASE_THREAD_DEBUG */
 }
 
 /**
@@ -568,7 +591,14 @@ static inline void kbase_csf_scheduler_invoke_tock(struct kbase_device *kbdev)
 
 	KBASE_KTRACE_ADD(kbdev, SCHEDULER_TOCK_INVOKE, NULL, 0u);
 	if (atomic_cmpxchg(&scheduler->pending_tock_work, false, true) == false)
+#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_THREAD_DEBUG)
+	{
+		mali_kthread_event("queue work", scheduler, "schedule_on_tock");
 		complete(&scheduler->kthread_signal);
+	}
+#else
+		complete(&scheduler->kthread_signal);
+#endif /* CONFIG_MALI_MTK_KBASE_THREAD_DEBUG */
 }
 
 /**
@@ -697,3 +727,4 @@ void kbase_csf_scheduler_force_sleep(struct kbase_device *kbdev);
 #endif
 
 #endif /* _KBASE_CSF_SCHEDULER_H_ */
+

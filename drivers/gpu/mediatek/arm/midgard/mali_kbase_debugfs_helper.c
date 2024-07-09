@@ -241,3 +241,4 @@ int kbase_debugfs_helper_seq_read(struct seq_file *const sfile, size_t const nel
 	}
 	return 0;
 }
+

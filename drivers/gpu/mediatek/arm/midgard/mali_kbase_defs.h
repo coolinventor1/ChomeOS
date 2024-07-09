@@ -75,6 +75,15 @@
 #include <linux/clk.h>
 #include <linux/regulator/consumer.h>
 
+#if IS_ENABLED(CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH)
+#include "platform/mtk_platform_utils.h"
+#endif /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+#include <platform/mtk_platform_common/mtk_platform_logbuffer.h>
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+
+
 /** Number of milliseconds before we time out on a GPU soft/hard reset */
 #define RESET_TIMEOUT 500
 
@@ -729,6 +738,56 @@ struct kbase_mem_migrate {
 #endif
 };
 
+#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
+#define MMU_DEBUG_INFO_BUFFER_SIZE 4096
+
+enum kbase_mmu_dbg_op_type {
+	MMU_OP_MAP = 0,
+	MMU_OP_UNMAP = 1,
+};
+
+/**
+ * struct kbase_mmu_debug_info - Kernel mmu debug information
+ *
+ * @time:  Kernel time of the record (ns).
+ * @pgds:  Number of pyhsical pages.
+ * @va:    Shifted page frame number of the GPU virtual pages to unmap.
+ * @tgid:  Thread group ID of the process whose thread created the context.
+ * @id:    Unique identifier for the context, indicates the number of
+ *         contexts which have been created for the device so far.
+ * @as_nr: Address space number, for GPU cache maintenance operations
+ *         that happen outside a specific kbase context.
+ * @ipm:   Whether page migration metadata should be ignored.
+ *
+ */
+struct kbase_mmu_debug_info {
+	u64 time;
+	size_t pgds;
+	u64 va;
+	pid_t tgid;
+	u32 id;
+	int as_nr;
+	bool ipm;
+	enum kbase_mmu_dbg_op_type mmu_op_type;
+};
+#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_TRIGGER_KE)
+enum exception_type {
+	EXCEPTION_BIT_STUCK = 0,
+	EXCEPTION_PM_TIMED_OUT = 1,
+	EXCEPTION_RESET_FAILED = 2,
+};
+#endif /* CONFIG_MALI_MTK_TRIGGER_KE */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_MMU_DBG_LOG)
+enum mmu_dbg_log_config {
+	MMU_DBG_CFG_LOG_DIS = 0,
+	MMU_DBG_CFG_LOG_EN = 1,
+	MMU_DBG_CFG_LOG_BT_EN = 2,
+};
+#endif /* CONFIG_MALI_MTK_KBASE_MMU_DBG_LOG */
+
 /**
  * struct kbase_device   - Object representing an instance of GPU platform device,
  *                         allocated from the probe method of mali driver.
@@ -1082,6 +1141,11 @@ struct kbase_device {
 	u64 reg_start;
 	size_t reg_size;
 	void __iomem *reg;
+#if IS_ENABLED(CONFIG_MALI_MTK_GPUEB_IRQ)
+	int gpueb_irq;
+	u64 low_volt_count;
+	u64 brcast_timeout_count;
+#endif /* CONFIG_MALI_MTK_GPUEB_IRQ */
 	struct {
 		void __iomem **regs;
 		u32 *flags;
@@ -1318,6 +1382,9 @@ struct kbase_device {
 	u32 sysc_alloc[GPU_SYSC_ALLOC_COUNT];
 
 	struct mutex fw_load_lock;
+#if IS_ENABLED(CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE)
+	struct mutex ghpm_lock;
+#endif /* CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE */
 #if MALI_USE_CSF
 	/* CSF object for the GPU device. */
 	struct kbase_csf_device csf;
@@ -1359,8 +1426,20 @@ struct kbase_device {
 
 	struct notifier_block oom_notifier_block;
 
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+	struct mtk_logbuffer_info logbuf_regular;
+	struct mtk_logbuffer_info logbuf_critical;
+	struct mtk_logbuffer_info logbuf_exception;
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
 
 	struct kbase_mem_migrate mem_migrate;
+
+#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
+	struct mutex register_check_lock;
+	struct kbase_mmu_debug_info mmu_dbg[MMU_DEBUG_INFO_BUFFER_SIZE];
+	struct mutex mmu_debug_info_lock;
+	size_t mmu_debug_info_head;
+#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
 
 #if MALI_USE_CSF && IS_ENABLED(CONFIG_SYNC_FILE)
 	atomic_t live_fence_metadata;
@@ -1378,6 +1457,37 @@ struct kbase_device {
 #endif
 
 	struct notifier_block pcm_prioritized_process_nb;
+
+#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
+	u32 jit_reclaim_timeout_ms;
+#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+	phys_addr_t rank_boundary;
+	bool pt_clustering_enable;
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_TRIGGER_KE)
+	u32 exception_mask;
+#endif /* CONFIG_MALI_MTK_TRIGGER_KE */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
+	struct workqueue_struct *mtk_enop_metadata_dump_workq;
+	struct work_struct mtk_enop_metadata_dump_work;
+	bool reset_required_after_power_on;
+#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_MMU_DBG_LOG)
+	u32 mmu_dbg_config_value;
+#endif /* CONFIG_MALI_MTK_TRIGGER_KE */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MEMORY_FOOTPRINT)
+	bool mem_whitebox_debug;
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MEMORY_FOOTPRINT */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_GPU_RESET_DEBUG)
+	u32 reset_exception_mask;
+#endif /* CONFIG_MALI_MTK_GPU_RESET_DEBUG */
 };
 
 /**
@@ -1605,6 +1715,27 @@ struct kbase_sub_alloc {
 	struct page *page;
 	DECLARE_BITMAP(sub_pages, NUM_PAGES_IN_2MB_LARGE_PAGE);
 };
+
+
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+enum kbase_memory_category {
+	KBASE_MEM_API, // 0
+	KBASE_MEM_GROW, // 1
+	KBASE_MEM_JIT, // 2
+	KBASE_MEM_MMU, // 3
+	KBASE_MEM_TILER, // 4
+	KBASE_MEM_LABEL_COUNT, // 5
+	KBASE_MEM_CONTEXT = KBASE_MEM_LABEL_COUNT, // 5
+	KBASE_MEM_JM, // 6
+	KBASE_MEM_UNKNOWN, // 7
+	KBASE_MEM_COUNT // 8
+};
+
+static char category_str_list[KBASE_MEM_COUNT][10] = {"API", "GROW", "JIT", "MMU", "TILER", "CONTEXT", "JM", "UNKNOWN"};
+
+/** Max length of the process name */
+#define MAX_PROCESS_NAME_LEN        128
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 
 /**
  * struct kbase_context - Kernel base context
@@ -1936,6 +2067,11 @@ struct kbase_context {
 	atomic_t used_pages;
 	atomic_t nonmapped_pages;
 	atomic_t permanent_mapped_pages;
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+	bool target_mem_profiling;
+	char process_name[MAX_PROCESS_NAME_LEN];
+	atomic_t used_pages_categories[KBASE_MEM_LABEL_COUNT];
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 
 	struct kbase_mem_pool_group mem_pools;
 
@@ -2027,6 +2163,10 @@ struct kbase_context {
 #endif
 
 	char comm[TASK_COMM_LEN];
+
+#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
+	char group_leader_comm[TASK_COMM_LEN];
+#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
 };
 
 #ifdef CONFIG_MALI_CINSTR_GWT
@@ -2120,3 +2260,4 @@ static inline u64 kbase_get_lock_region_min_size_log2(struct kbase_gpu_props con
 #define HR_TIMER_DELAY_NSEC(x) (ns_to_ktime(x))
 
 #endif /* _KBASE_DEFS_H_ */
+

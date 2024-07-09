@@ -82,3 +82,4 @@ void kbasep_regs_history_debugfs_init(struct kbase_device *kbdev);
 #endif /* defined(CONFIG_DEBUG_FS) && !IS_ENABLED(CONFIG_MALI_NO_MALI) */
 
 #endif /*_KBASE_REGS_HISTORY_DEBUGFS_H*/
+

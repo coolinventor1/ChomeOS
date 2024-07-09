@@ -99,3 +99,4 @@ void kbase_mem_pool_group_term(struct kbase_mem_pool_group *const mem_pools)
 		kbase_mem_pool_term(&mem_pools->large[gid]);
 	}
 }
+

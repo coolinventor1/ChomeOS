@@ -217,3 +217,4 @@ void kbase_add_dma_buf_usage(struct kbase_context *kctx, struct kbase_mem_phy_al
 
 	mutex_unlock(&kbdev->dma_buf_lock);
 }
+

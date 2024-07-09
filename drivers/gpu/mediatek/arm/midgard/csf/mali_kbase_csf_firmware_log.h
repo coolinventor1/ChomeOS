@@ -75,3 +75,4 @@ void kbase_csf_firmware_log_parse_logging_call_list_entry(struct kbase_device *k
 int kbase_csf_firmware_log_toggle_logging_calls(struct kbase_device *kbdev, u32 val);
 
 #endif /* _KBASE_CSF_FIRMWARE_LOG_H_ */
+

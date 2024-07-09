@@ -72,3 +72,4 @@ fail_format:
 	return NULL;
 }
 EXPORT_SYMBOL(kutf_dsprintf);
+

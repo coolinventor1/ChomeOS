@@ -502,3 +502,4 @@ struct prfcnt_sample_access {
 	_IOW(KBASE_KINSTR_PRFCNT_READER, 0x10, struct prfcnt_sample_access)
 
 #endif /* _UAPI_KBASE_HWCNT_READER_H_ */
+

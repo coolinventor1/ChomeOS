@@ -231,3 +231,4 @@ void kbasep_ktrace_dump(struct kbase_device *kbdev);
 	} while (0)
 
 #endif /* _KBASE_DEBUG_KTRACE_H_ */
+

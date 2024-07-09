@@ -1097,7 +1097,7 @@ static void midgard_model_get_outputs(void *h)
 
 	if ((dummy->power_changed && dummy->power_changed_mask) ||
 	    (dummy->reset_completed & dummy->reset_completed_mask) ||
-	    hw_error_status.gpu_error_irq ||
+		(hw_error_status.gpu_error_irq) ||
 #if !MALI_USE_CSF
 	    dummy->prfcnt_sample_completed ||
 #else
@@ -1982,9 +1982,9 @@ static u32 set_user_sample_core_type(u64 *counters, u32 *usr_data_start, u32 usr
 		u32 loop_cnt = core_count * KBASE_DUMMY_MODEL_COUNTER_PER_CORE;
 		u32 i;
 
-		for (i = 0; i < loop_cnt; i++) {
+		for (i = 0; i < loop_cnt; i++)
 			counters[i] = usr_data[i];
-		}
+
 	}
 
 	return usr_data_offset + sample_size;
@@ -2130,3 +2130,4 @@ int gpu_model_control(void *model, struct kbase_model_control_params *params)
 
 	return 0;
 }
+

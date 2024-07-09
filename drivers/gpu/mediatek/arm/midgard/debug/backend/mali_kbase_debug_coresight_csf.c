@@ -862,3 +862,4 @@ void kbase_debug_coresight_csf_term(struct kbase_device *kbdev)
 
 	spin_unlock_irqrestore(&kbdev->csf.coresight.lock, flags);
 }
+

@@ -106,3 +106,4 @@
 #endif /* __fallthrough */
 
 #endif /* _MALISW_H_ */
+

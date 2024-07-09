@@ -860,3 +860,4 @@ struct kbase_as {
 };
 
 #endif /* _KBASE_JM_DEFS_H_ */
+

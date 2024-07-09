@@ -239,3 +239,4 @@ int kbase_debug_coresight_csf_config_enable(void *config_data);
 int kbase_debug_coresight_csf_config_disable(void *config_data);
 
 #endif /* _KBASE_DEBUG_CORESIGHT_CSF_ */
+

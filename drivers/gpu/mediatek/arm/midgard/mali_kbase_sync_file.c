@@ -358,3 +358,4 @@ void kbase_sync_fence_in_dump(struct kbase_jd_atom *katom)
 }
 #endif
 #endif /* !MALI_USE_CSF*/
+

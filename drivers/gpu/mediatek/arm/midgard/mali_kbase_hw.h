@@ -74,3 +74,4 @@ int kbase_hw_set_issues_mask(struct kbase_device *kbdev);
 void kbase_hw_set_features_mask(struct kbase_device *kbdev);
 
 #endif /* _KBASE_HW_H_ */
+

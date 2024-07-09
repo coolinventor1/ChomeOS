@@ -149,3 +149,4 @@ bool kbase_hwcnt_virtualizer_queue_work(struct kbase_hwcnt_virtualizer *hvirt,
 					struct work_struct *work);
 
 #endif /* _KBASE_HWCNT_VIRTUALIZER_H_ */
+

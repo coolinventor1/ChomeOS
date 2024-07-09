@@ -306,3 +306,4 @@ bool kbase_gpu_atoms_submitted_any(struct kbase_device *kbdev);
 void kbase_backend_slot_kctx_purge_locked(struct kbase_device *kbdev, struct kbase_context *kctx);
 
 #endif /* _KBASE_HWACCESS_JM_H_ */
+

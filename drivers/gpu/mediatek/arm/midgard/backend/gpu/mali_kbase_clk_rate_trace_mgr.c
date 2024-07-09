@@ -317,3 +317,4 @@ void kbase_clk_rate_trace_manager_notify_all(struct kbase_clk_rate_trace_manager
 	}
 }
 KBASE_EXPORT_TEST_API(kbase_clk_rate_trace_manager_notify_all);
+

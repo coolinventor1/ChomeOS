@@ -406,3 +406,4 @@ enum kbase_regmap_enum_v12_remap {
 
 
 #endif /* _MALI_KBASE_REGMAP_CSF_ENUMS_H_ */
+

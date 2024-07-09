@@ -1611,3 +1611,4 @@ void kbase_jd_exit(struct kbase_context *kctx)
 }
 
 KBASE_EXPORT_TEST_API(kbase_jd_exit);
+

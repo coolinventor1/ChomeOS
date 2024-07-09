@@ -288,10 +288,16 @@ enum kbase_queue_group_priority {
  */
 enum kbase_timeout_selector {
 	CSF_FIRMWARE_TIMEOUT,
+#if IS_ENABLED(CONFIG_MALI_MTK_TIMEOUT_REDUCE)
+	CSF_FIRMWARE_TIMEOUT_AFTER_ABNORMAL_TIMEOUT,
+#endif /* CONFIG_MALI_MTK_TIMEOUT_REDUCE */
 	CSF_PM_TIMEOUT,
 	CSF_GPU_RESET_TIMEOUT,
 	CSF_CSG_SUSPEND_TIMEOUT,
 	CSF_CSG_TERM_TIMEOUT,
+#if IS_ENABLED(CONFIG_MALI_MTK_TIMEOUT_REDUCE)
+	CSF_CSG_SUSPEND_TIMEOUT_AFTER_ABNORMAL_TIMEOUT,
+#endif /* CONFIG_MALI_MTK_TIMEOUT_REDUCE */
 	CSF_FIRMWARE_BOOT_TIMEOUT,
 	CSF_FIRMWARE_PING_TIMEOUT,
 	CSF_SCHED_PROTM_PROGRESS_TIMEOUT,
@@ -599,8 +605,12 @@ struct kbase_queue_group {
 	struct kbase_queue *bound_queues[MAX_SUPPORTED_STREAMS_PER_GROUP];
 
 	int doorbell_nr;
+#if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
 	struct list_head protm_event_work;
 	atomic_t pending_protm_event_work;
+#else
+	struct work_struct protm_event_work;
+#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
 	DECLARE_BITMAP(protm_pending_bitmap, MAX_SUPPORTED_STREAMS_PER_GROUP);
 
 	struct kbase_csf_notification error_fatal;
@@ -655,7 +665,9 @@ struct kbase_csf_kcpu_queue_context {
 	DECLARE_BITMAP(in_use, KBASEP_MAX_KCPU_QUEUES);
 	atomic64_t cmd_seq_num;
 
+#if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
 	struct workqueue_struct *kcpu_wq;
+#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
 
 	struct mutex jit_lock;
 	struct list_head jit_cmds_head;
@@ -676,6 +688,12 @@ struct kbase_csf_cpu_queue_context {
 	size_t buffer_size;
 	atomic_t dump_req_status;
 	struct completion dump_cmp;
+#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
+	u8 dump_cmd;
+#if IS_ENABLED(CONFIG_MALI_MTK_CPUQ_DUMP_ENHANCEMENT)
+	struct mutex lock;
+#endif /* CONFIG_MALI_MTK_CPUQ_DUMP_ENHANCEMENT */
+#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
 };
 
 /**
@@ -777,7 +795,12 @@ struct kbase_csf_scheduler_context {
 	u32 num_runnable_grps;
 	struct list_head idle_wait_groups;
 	u32 num_idle_wait_grps;
+#if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
 	struct list_head sync_update_work;
+#else
+	struct workqueue_struct *sync_update_wq;
+	struct work_struct sync_update_work;
+#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
 	u32 ngrp_to_schedule;
 	struct kbase_csf_ctx_heap_reclaim_info heap_info;
 };
@@ -898,7 +921,9 @@ struct kbase_csf_context {
 	struct kbase_csf_scheduler_context sched;
 	struct kbase_csf_cpu_queue_context cpu_queue;
 	struct kbase_csf_user_reg_context user_reg;
+#if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
 	atomic_t pending_sync_update;
+#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
 };
 
 /**
@@ -1156,6 +1181,7 @@ struct kbase_csf_scheduler {
 	unsigned long last_schedule;
 	atomic_t timer_enabled;
 	struct hrtimer tick_timer;
+#if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
 	atomic_t pending_sync_update_works;
 	spinlock_t sync_update_work_ctxs_lock;
 	struct list_head sync_update_work_ctxs;
@@ -1165,9 +1191,19 @@ struct kbase_csf_scheduler {
 	atomic_t pending_kcpuq_works;
 	spinlock_t kcpuq_work_queues_lock;
 	struct list_head kcpuq_work_queues;
+#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
+#if IS_ENABLED(CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY)
+	unsigned int apo_support;
+	struct hrtimer apo_idle_timer;
+#endif /* CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY */
 	atomic_t pending_tick_work;
 	atomic_t pending_tock_work;
+#if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
 	atomic_t pending_gpu_idle_work;
+#else
+	struct workqueue_struct *idle_wq;
+	struct work_struct gpu_idle_work;
+#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
 	struct delayed_work ping_work;
 	struct kbase_context *top_kctx;
 	struct kbase_queue_group *top_grp;
@@ -1239,6 +1275,17 @@ struct kbase_csf_scheduler {
 
 /* Index of the GPU_ACTIVE counter within the CSHW counter block */
 #define GPU_ACTIVE_CNT_IDX (4)
+#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && \
+	IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#define ITER_TILER_ACTIVE_IDX (16)
+#define ITER_COMP_ACTIVE_IDX  (24)
+#define ITER_FRAG_ACTIVE_IDX  (32)
+#define ITER_ITER_ACTIVE_IDX  (6)
+#define MCU_ACTIVE_IDX  (5)
+#define CSHWIF1_IRQ_ACTIVE_IDX (54)
+#define COMPUTE_ACTIVE_IDX (22)
+#define L2_EXT_READ_IDX (29)
+#endif /* CONFIG_MALI_MIDGARD_DVFS && CONFIG_MALI_MTK_DVFS_POLICY */
 
 /*
  * Maximum number of sessions that can be managed by the IPA Control component.
@@ -1300,6 +1347,10 @@ struct kbase_ipa_control_prfcnt {
 	u64 latest_raw_value;
 	u64 scaling_factor;
 	u64 accumulated_diff;
+#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && \
+    IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+    u64 accumulated_raw_diff;
+#endif /* CONFIG_MALI_MIDGARD_DVFS && CONFIG_MALI_MTK_DVFS_POLICY */
 	enum kbase_ipa_core_type type;
 	u8 select_idx;
 	bool gpu_norm;
@@ -1729,6 +1780,10 @@ struct kbase_csf_device {
 	u64 gpu_idle_hysteresis_ns;
 	u32 gpu_idle_dur_count;
 	u32 gpu_idle_dur_count_no_modifier;
+#if IS_ENABLED(CONFIG_MALI_MTK_TIMEOUT_REDUCE)
+	unsigned int csg_term_timeout_ms;
+	unsigned int csg_suspend_timeout_ms;
+#endif /* CONFIG_MALI_MTK_TIMEOUT_REDUCE */
 	struct kbase_csf_hwcnt hwcnt;
 	struct kbase_csf_mcu_fw fw;
 	struct kbase_csf_firmware_log fw_log;
@@ -1778,3 +1833,4 @@ struct kbase_as {
 };
 
 #endif /* _KBASE_CSF_DEFS_H_ */
+

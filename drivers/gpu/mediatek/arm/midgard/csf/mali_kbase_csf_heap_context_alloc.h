@@ -71,3 +71,4 @@ void kbase_csf_heap_context_allocator_free(struct kbase_csf_heap_context_allocat
 					   u64 const heap_gpu_va);
 
 #endif /* _KBASE_CSF_HEAP_CONTEXT_ALLOC_H_ */
+

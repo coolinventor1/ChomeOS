@@ -466,3 +466,4 @@ void kbase_hwcnt_gpu_enable_map_from_cm(struct kbase_hwcnt_enable_map *dst,
 					const struct kbase_hwcnt_enable_cm *src);
 
 #endif /* _KBASE_HWCNT_GPU_H_ */
+

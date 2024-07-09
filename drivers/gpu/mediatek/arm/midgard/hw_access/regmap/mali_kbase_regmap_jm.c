@@ -2976,3 +2976,4 @@ const char *kbase_reg_get_enum_string(u32 reg_enum)
 	return enum_strings[reg_enum];
 }
 #endif /* CONFIG_MALI_DEBUG */
+

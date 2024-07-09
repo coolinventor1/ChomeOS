@@ -167,3 +167,4 @@ struct arbiter_if_dev {
 };
 
 #endif /* _MALI_KBASE_ARBITER_INTERFACE_H_ */
+

@@ -207,3 +207,4 @@ struct kbase_mmu_mode const *kbase_mmu_mode_get_aarch64(void)
 {
 	return &aarch64_mode;
 }
+

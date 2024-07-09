@@ -95,3 +95,4 @@ void kbase_ccswe_reset(struct kbase_ccswe *self)
 
 	spin_unlock_irqrestore(&self->access, flags);
 }
+

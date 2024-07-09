@@ -546,3 +546,4 @@ unsigned long kbase_context_get_unmapped_area(struct kbase_context *const kctx,
 
 	return ret;
 }
+

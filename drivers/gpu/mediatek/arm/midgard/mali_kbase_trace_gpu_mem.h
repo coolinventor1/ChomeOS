@@ -97,3 +97,4 @@ void kbase_remove_dma_buf_usage(struct kbase_context *kctx, struct kbase_mem_phy
 void kbase_add_dma_buf_usage(struct kbase_context *kctx, struct kbase_mem_phy_alloc *alloc);
 
 #endif /* _KBASE_TRACE_GPU_MEM_H_ */
+

@@ -28,3 +28,4 @@
 #define COHERENCY_FEATURE_BIT(x) (1U << (x))
 
 #endif /* _UAPI_KBASE_GPU_COHERENCY_H_ */
+

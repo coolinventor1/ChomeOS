@@ -27,6 +27,23 @@
 #include <device/mali_kbase_device.h>
 #include <mali_kbase_hwaccess_gpuprops.h>
 #include <mali_kbase_gpuprops_private_types.h>
+#include <mtk_gpufreq.h>
+
+static uint kbase_gpucore_repair_getmask(void)
+{
+	uint valid_mask = ~0, repair_id;
+
+	if (gpufreq_get_core_repair(&valid_mask, &repair_id) != GPUFREQ_SUCCESS)
+		valid_mask = ~0;
+
+	pr_info("[COREREPAIR] repair_id(0x%08x), mask(0x%08x)\n", repair_id, valid_mask);
+	return valid_mask;
+}
+
+static uint kbase_coremask_get(const uint coremask_default)
+{
+	return coremask_default & kbase_gpucore_repair_getmask();
+}
 
 int kbase_backend_gpuprops_get(struct kbase_device *kbdev, struct kbasep_gpuprops_regdump *regdump)
 {
@@ -35,7 +52,12 @@ int kbase_backend_gpuprops_get(struct kbase_device *kbdev, struct kbasep_gpuprop
 	/* regdump is zero intiialized, individual entries do not need to be explicitly set */
 	regdump->gpu_id = KBASE_REG_READ(kbdev, GPU_CONTROL_ENUM(GPU_ID));
 
-	regdump->shader_present = kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(SHADER_PRESENT));
+	regdump->shader_present = kbase_coremask_get(kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(SHADER_PRESENT)));
+#if IS_ENABLED(CONFIG_MALI_MTK_NO_THERMAL)
+	/* FPGA 1 core */
+	regdump->shader_present &= 0x1;
+#endif /* CONFIG_MALI_MTK_NO_THERMAL */
+
 	regdump->tiler_present = kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(TILER_PRESENT));
 	regdump->l2_present = kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(L2_PRESENT));
 	if (kbase_reg_is_valid(kbdev, GPU_CONTROL_ENUM(AS_PRESENT)))
@@ -104,7 +126,12 @@ int kbase_backend_gpuprops_get_curr_config(struct kbase_device *kbdev,
 	curr_config_regdump->mem_features = KBASE_REG_READ(kbdev, GPU_CONTROL_ENUM(MEM_FEATURES));
 	curr_config_regdump->l2_features = KBASE_REG_READ(kbdev, GPU_CONTROL_ENUM(L2_FEATURES));
 	curr_config_regdump->shader_present =
-		kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(SHADER_PRESENT));
+		kbase_coremask_get(kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(SHADER_PRESENT)));
+#if IS_ENABLED(CONFIG_MALI_MTK_NO_THERMAL)
+	/* FPGA 1 core */
+	curr_config_regdump->shader_present &= 0x1;
+#endif /* CONFIG_MALI_MTK_NO_THERMAL */
+
 	curr_config_regdump->l2_present = kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(L2_PRESENT));
 
 	if (kbase_is_gpu_removed(kbdev))
@@ -135,3 +162,4 @@ int kbase_backend_gpuprops_get_l2_features(struct kbase_device *kbdev,
 
 	return 0;
 }
+

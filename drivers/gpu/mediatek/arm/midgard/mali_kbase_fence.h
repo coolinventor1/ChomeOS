@@ -251,3 +251,4 @@ static inline void kbase_fence_put(struct dma_fence *fence)
 #endif /* IS_ENABLED(CONFIG_SYNC_FILE) */
 
 #endif /* _KBASE_FENCE_H_ */
+

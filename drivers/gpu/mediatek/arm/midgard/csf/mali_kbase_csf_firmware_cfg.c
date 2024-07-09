@@ -227,7 +227,7 @@ static struct attribute *fw_cfg_attrs[] = {
 ATTRIBUTE_GROUPS(fw_cfg);
 #endif
 
-static struct kobj_type fw_cfg_kobj_type = {
+static const struct kobj_type fw_cfg_kobj_type = {
 	.release = &fw_cfg_kobj_release,
 	.sysfs_ops = &fw_cfg_ops,
 #if (KERNEL_VERSION(5, 2, 0) <= LINUX_VERSION_CODE)
@@ -252,6 +252,14 @@ int kbase_csf_firmware_cfg_init(struct kbase_device *kbdev)
 
 	list_for_each_entry(config, &kbdev->csf.firmware_config, node) {
 		int err;
+
+#if IS_ENABLED(CONFIG_MTK_GPU_FWLOG_DEBUG)
+		if (!strcmp(config->name, "Log verbosity")) {
+			dev_info(kbdev->dev, "Setting FW logging verbosity to low");
+			kbase_csf_update_firmware_memory(kbdev, config->address, 1);
+			kbase_csf_trigger_firmware_config_update(kbdev);
+		}
+#endif /* CONFIG_MTK_GPU_FWLOG_DEBUG */
 
 		kbase_csf_read_firmware_memory(kbdev, config->address, &config->cur_val);
 
@@ -434,3 +442,4 @@ int kbase_csf_firmware_cfg_fw_wa_init(struct kbase_device *kbdev)
 }
 
 #endif /* CONFIG_SYSFS */
+

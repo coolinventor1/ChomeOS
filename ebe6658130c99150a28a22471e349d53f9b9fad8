@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e93ab4aa_21999ad0",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-09T11:22:37Z",
+      "side": 1,
+      "message": "sort by alphabetical order",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e48ea08_4d1d06ab",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-09T11:22:37Z",
+      "side": 1,
+      "message": "See `drivers/soc/mediatek/mt8188-mmsys.h` for reference (I guess u8 should be enough?):\n\n\n```\nstatic const u8 mtk_smi_larb_power_reset_offet_mt8188[] \u003d {\n    [MT8188_SMI_RST_LARB10]   \u003d 0xC,\n    [MT8188_SMI_RST_LARB11A]  \u003d 0xC,\n    [MT8188_SMI_RST_LARB11C]  \u003d 0xC,\n    ...\n};\n\nstatic const u32 mtk_smi_larb_power_reset_value_mt8188[] \u003d {\n    [MT8188_SMI_RST_LARB10]   \u003d BIT(0),\n    [MT8188_SMI_RST_LARB11A]  \u003d BIT(0),\n    [MT8188_SMI_RST_LARB11C]  \u003d BIT(0),\n    ...\n};\n```",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a2f92e9_45a7f19c",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-09T11:22:37Z",
+      "side": 1,
+      "message": "I think you don\u0027t need to check with `of_get_property()`. `of_parse_phandle()` should do that for you\n\n```\nreset_node \u003d of_parse_phandle(dev-\u003eof_node, \"mediatek,smi-reset\", 0);\nif (!reset_node) {\n\tdev_err(dev, \"Failed to get power reset base\\n\");\n\treturn -EINVAL;\n}\n\nsmi_pd \u003d devm_kzalloc(...);\n...\nsmi_pd-\u003epower_reset_base \u003d syscon_node_to_regmap(reset_node);\n...\n\n```\n\nAlso I guess you can use `of_parse_phandle_with_args()` instead, so you don\u0027t need to use `of_property_read_u32_index` at all. Please check the usage from other examples. Then you can use the RST ID from args to retrieve both the offset and value.",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30eb938_0638ff0c",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-09T11:22:37Z",
+      "side": 1,
+      "message": "As I mentioned in CL:5599225, there\u0027s no point reading the same value twice. All 3 of your patches need to be changed accordingly.",
+      "range": {
+        "startLine": 700,
+        "startChar": 6,
+        "endLine": 700,
+        "endChar": 32
+      },
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34f911f_8ef03515",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-09T11:22:37Z",
+      "side": 1,
+      "message": "Maybe return with `dev_err_probe()`, there\u0027s chance that it mtk_smi_get_power_setting() returns -EPROBE_DEFER",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdc5ee5f_52a41e52",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-09T11:22:37Z",
+      "side": 1,
+      "message": "Could you explain why you moved pm_runtime_enable()? I don\u0027t get it",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d670f15f_e2da8420",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-09T11:22:37Z",
+      "side": 1,
+      "message": "BTW I didn\u0027t check what `has_gals` is for, but maybe you want to check if that should be true.",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

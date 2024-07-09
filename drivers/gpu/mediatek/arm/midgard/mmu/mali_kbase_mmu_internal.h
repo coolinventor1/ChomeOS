@@ -66,3 +66,4 @@ void kbase_mmu_page_fault_worker(struct work_struct *data);
 void kbase_mmu_bus_fault_worker(struct work_struct *data);
 
 #endif /* _KBASE_MMU_INTERNAL_H_ */
+

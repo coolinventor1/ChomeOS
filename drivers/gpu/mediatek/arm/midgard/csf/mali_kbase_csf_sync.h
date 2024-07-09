@@ -49,3 +49,4 @@ int kbasep_csf_sync_kcpu_dump_print(struct kbase_context *kctx, struct kbasep_pr
 int kbasep_csf_sync_gpu_dump_print(struct kbase_context *kctx, struct kbasep_printer *kbpr);
 
 #endif /* _KBASE_CSF_SYNC_H_ */
+

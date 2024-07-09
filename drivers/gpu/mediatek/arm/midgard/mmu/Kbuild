@@ -28,3 +28,4 @@ ifeq ($(CONFIG_MALI_CSF_SUPPORT),y)
 else
     mali_kbase-y += mmu/backend/mali_kbase_mmu_jm.o
 endif
+

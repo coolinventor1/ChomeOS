@@ -222,3 +222,4 @@ void kbase_regmap_term(struct kbase_device *kbdev);
 	read_poll_timeout_atomic(kbase_reg_read64, val, cond, delay_us, timeout_us, \
 				 delay_before_read, kbdev, reg_enum)
 #endif /* _MALI_KBASE_HW_ACCESS_H_ */
+

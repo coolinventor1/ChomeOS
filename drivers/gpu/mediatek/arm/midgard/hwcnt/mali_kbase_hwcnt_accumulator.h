@@ -137,3 +137,4 @@ int kbase_hwcnt_accumulator_dump(struct kbase_hwcnt_accumulator *accum, u64 *ts_
 u64 kbase_hwcnt_accumulator_timestamp_ns(struct kbase_hwcnt_accumulator *accum);
 
 #endif /* _KBASE_HWCNT_ACCUMULATOR_H_ */
+

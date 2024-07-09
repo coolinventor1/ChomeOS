@@ -477,3 +477,4 @@ void kbase_hwcnt_dump_buffer_block_state_update(struct kbase_hwcnt_dump_buffer *
 		}
 	}
 }
+

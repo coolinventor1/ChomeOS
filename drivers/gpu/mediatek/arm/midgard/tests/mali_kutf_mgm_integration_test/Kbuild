@@ -23,3 +23,4 @@ obj-m += mali_kutf_mgm_integration_test.o
 
 mali_kutf_mgm_integration_test-y := mali_kutf_mgm_integration_test_main.o
 endif
+

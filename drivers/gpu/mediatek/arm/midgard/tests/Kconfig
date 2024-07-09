@@ -68,3 +68,4 @@ config MALI_KUTF_MGM_INTEGRATION_TEST
 
 comment "Enable MALI_DEBUG for KUTF modules support"
 	depends on MALI_MIDGARD && !MALI_DEBUG && MALI_KUTF
+

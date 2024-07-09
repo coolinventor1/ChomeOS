@@ -19,3 +19,4 @@
 #
 
 mali_kbase-y += thirdparty/mali_kbase_mmap.o
+

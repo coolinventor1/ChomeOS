@@ -126,3 +126,4 @@ void kbase_regmap_term(struct kbase_device *kbdev)
 	kbdev->regmap.flags = NULL;
 	kbdev->regmap.size = 0;
 }
+

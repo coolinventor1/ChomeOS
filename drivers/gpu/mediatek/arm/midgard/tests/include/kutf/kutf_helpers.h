@@ -106,3 +106,4 @@ void kutf_helper_ignore_dmesg(struct device *dev);
 void kutf_helper_stop_ignoring_dmesg(struct device *dev);
 
 #endif /* _KERNEL_UTF_HELPERS_H_ */
+

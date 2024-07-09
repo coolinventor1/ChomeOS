@@ -760,3 +760,4 @@ enum kbase_regmap_enum_v9_2 {
 };
 
 #endif /* _MALI_KBASE_REGMAP_JM_ENUMS_H_ */
+

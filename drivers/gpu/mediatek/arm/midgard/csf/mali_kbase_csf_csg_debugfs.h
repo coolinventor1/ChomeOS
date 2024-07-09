@@ -42,3 +42,4 @@ void kbase_csf_queue_group_debugfs_init(struct kbase_context *kctx);
 void kbase_csf_debugfs_init(struct kbase_device *kbdev);
 
 #endif /* _KBASE_CSF_CSG_DEBUGFS_H_ */
+

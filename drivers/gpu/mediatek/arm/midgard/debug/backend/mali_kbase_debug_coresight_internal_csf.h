@@ -180,3 +180,4 @@ bool kbase_debug_coresight_csf_state_wait(struct kbase_device *kbdev,
 					  enum kbase_debug_coresight_csf_state state);
 
 #endif /* _KBASE_DEBUG_CORESIGHT_INTERNAL_CSF_H_ */
+

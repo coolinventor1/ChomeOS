@@ -90,3 +90,4 @@ static inline bool mali_kbase_supports_mem_kernel_sync(unsigned long api_version
 }
 
 #endif /* __KBASE_CAPS_H_ */
+

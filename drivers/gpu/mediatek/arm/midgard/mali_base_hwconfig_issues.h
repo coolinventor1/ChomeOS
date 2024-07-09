@@ -606,3 +606,4 @@ __attribute__((unused)) static const enum base_hw_issue base_hw_issues_model_tKR
 
 
 #endif /* _BASE_HWCONFIG_ISSUES_H_ */
+

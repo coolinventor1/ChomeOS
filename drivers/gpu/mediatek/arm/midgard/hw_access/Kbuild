@@ -31,3 +31,4 @@ mali_kbase-y += hw_access/backend/mali_kbase_hw_access_real_hw.o
 else
 mali_kbase-y += hw_access/backend/mali_kbase_hw_access_model_linux.o
 endif
+

@@ -39,3 +39,4 @@ const char *kbase_gpu_access_type_name(u32 fault_status)
 		return NULL;
 	}
 }
+

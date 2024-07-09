@@ -109,3 +109,4 @@ struct gpu_props_user_data {
 };
 
 #endif /* _UAPI_MALI_GPUPROPS_H_ */
+

@@ -247,3 +247,4 @@ bool kbase_ctx_sched_inc_refcount_if_as_valid(struct kbase_context *kctx);
 #endif
 
 #endif /* _KBASE_CTX_SCHED_H_ */
+

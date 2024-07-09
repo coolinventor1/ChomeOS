@@ -496,3 +496,4 @@ void kbase_synchronize_irqs(struct kbase_device *kbdev)
 KBASE_EXPORT_TEST_API(kbase_synchronize_irqs);
 
 #endif /* IS_ENABLED(CONFIG_MALI_REAL_HW) */
+

@@ -119,3 +119,4 @@ void kbase_arbif_gpu_active(struct kbase_device *kbdev);
 void kbase_arbif_gpu_idle(struct kbase_device *kbdev);
 
 #endif /* _MALI_KBASE_ARBIF_H_ */
+

@@ -16,6 +16,24 @@
       "message": "Can you elaborate what you tested after deploying the patch? It\u0027s okay to just leave something like \"make sure display works\", but we want something more specific.",
       "revId": "58a2aa0cfdbc90e14e736e65c83522bb79251a88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9edd4542_b1b22a4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-07-09T02:50:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "229b0534_a200dde5",
+      "revId": "58a2aa0cfdbc90e14e736e65c83522bb79251a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

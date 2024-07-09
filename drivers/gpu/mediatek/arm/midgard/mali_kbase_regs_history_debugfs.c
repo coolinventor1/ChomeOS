@@ -232,3 +232,4 @@ void kbasep_regs_history_debugfs_init(struct kbase_device *kbdev)
 			    &regs_history_fops);
 }
 #endif /* defined(CONFIG_DEBUG_FS) && !IS_ENABLED(CONFIG_MALI_NO_MALI) */
+

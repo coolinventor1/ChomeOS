@@ -85,3 +85,4 @@ struct kbasep_gpuprops_priv_data {
 };
 
 #endif /* _MALI_KBASE_GPUPROPS_PRIVATE_TYPES_H_ */
+

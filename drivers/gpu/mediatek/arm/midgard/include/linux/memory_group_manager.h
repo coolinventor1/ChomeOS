@@ -36,6 +36,12 @@ typedef int vm_fault_t;
 #define PTE_PBHA_MASK ((uint64_t)0xf << PTE_PBHA_SHIFT)
 #define PTE_RES_BIT_MULTI_AS_SHIFT (63)
 
+#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
+#define GPU_ONLY_PBHA 6
+#define GPU_TO_OVL_PBHA 7
+#define GPU_TLS_PBHA 9
+#endif
+
 struct memory_group_manager_device;
 struct memory_group_manager_import_data;
 
@@ -182,6 +188,9 @@ struct memory_group_manager_ops {
 					      unsigned int group_id, struct vm_area_struct *vma,
 					      unsigned long addr, unsigned long pfn,
 					      pgprot_t pgprot);
+#if IS_ENABLED(CONFIG_MALI_MTK_MGMM)
+	size_t (*mgm_mtk_cache_pool_size)(struct memory_group_manager_device *mgm_dev);
+#endif /* CONFIG_MALI_MTK_MGMM */
 };
 
 /**
@@ -223,4 +232,6 @@ struct memory_group_manager_import_data {
 	} u;
 };
 
+
 #endif /* _MEMORY_GROUP_MANAGER_H_ */
+

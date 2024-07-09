@@ -707,3 +707,4 @@ union kbase_ioctl_cs_event_memory_read {
 #endif /* MALI_UNIT_TEST */
 
 #endif /* _UAPI_KBASE_CSF_IOCTL_H_ */
+

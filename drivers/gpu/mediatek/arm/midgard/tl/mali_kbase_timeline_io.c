@@ -454,3 +454,4 @@ static int kbasep_timeline_io_fsync(struct file *filp, loff_t start, loff_t end,
 
 	return kbase_timeline_streams_flush(filp->private_data);
 }
+

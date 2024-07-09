@@ -57,3 +57,4 @@ int kbasep_csf_csg_dump_print(struct kbase_context *const kctx, struct kbasep_pr
 int kbasep_csf_csg_active_dump_print(struct kbase_device *kbdev, struct kbasep_printer *kbpr);
 
 #endif /* _KBASE_CSF_CSG_H_ */
+

@@ -233,3 +233,4 @@ struct kbase_hwcnt_backend_interface {
 };
 
 #endif /* _KBASE_HWCNT_BACKEND_H_ */
+

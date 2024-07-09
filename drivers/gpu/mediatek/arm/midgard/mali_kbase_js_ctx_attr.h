@@ -150,3 +150,4 @@ static inline bool kbasep_js_ctx_attr_is_attr_on_ctx(struct kbase_context *kctx,
 }
 
 #endif /* _KBASE_JS_DEFS_H_ */
+

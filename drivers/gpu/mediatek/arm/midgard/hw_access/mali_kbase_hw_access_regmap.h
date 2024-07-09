@@ -515,3 +515,4 @@
 #endif /* CONFIG_MALI_DEBUG */
 
 #endif /* _MALI_KBASE_HW_ACCESS_REGMAP_H_ */
+

@@ -125,3 +125,4 @@ void kbase_mem_migrate_init(struct kbase_device *kbdev);
 void kbase_mem_migrate_term(struct kbase_device *kbdev);
 
 #endif /* _KBASE_migrate_H */
+

@@ -238,3 +238,4 @@
 
 
 #endif /* _MALI_KBASE_REGMAP_LEGACY_H_ */
+

@@ -255,3 +255,4 @@ static inline void kbase_kinstr_jm_atom_hw_release(struct kbase_jd_atom *const a
 }
 
 #endif /* _KBASE_KINSTR_JM_H_ */
+

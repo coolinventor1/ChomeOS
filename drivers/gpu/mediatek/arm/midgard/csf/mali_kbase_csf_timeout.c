@@ -181,3 +181,4 @@ u64 kbase_csf_timeout_get(struct kbase_device *const kbdev)
 {
 	return (u64)atomic64_read(&kbdev->csf.progress_timeout);
 }
+

@@ -1425,3 +1425,4 @@ static u64 kbasep_apply_limited_core_mask(const struct kbase_device *kbdev, cons
 
 	return result;
 }
+

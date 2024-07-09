@@ -87,7 +87,7 @@ static struct miscdevice te_device;
 
 #if (KERNEL_VERSION(4, 19, 0) > LINUX_VERSION_CODE)
 static int dma_buf_te_attach(struct dma_buf *buf, struct device *dev,
-			     struct dma_buf_attachment *attachment)
+				 struct dma_buf_attachment *attachment)
 #else
 static int dma_buf_te_attach(struct dma_buf *buf, struct dma_buf_attachment *attachment)
 #endif
@@ -123,7 +123,7 @@ static void dma_buf_te_detach(struct dma_buf *buf, struct dma_buf_attachment *at
 	mutex_lock(&alloc->lock);
 
 	WARN(pa->attachment_mapped,
-	     "WARNING: dma-buf-test-exporter detected detach with open device mappings");
+		 "WARNING: dma-buf-test-exporter detected detach with open device mappings");
 
 	alloc->nr_attached_devices--;
 	mutex_unlock(&alloc->lock);
@@ -132,7 +132,7 @@ static void dma_buf_te_detach(struct dma_buf *buf, struct dma_buf_attachment *at
 }
 
 static struct sg_table *dma_buf_te_map(struct dma_buf_attachment *attachment,
-				       enum dma_data_direction direction)
+					enum dma_data_direction direction)
 {
 	struct sg_table *sg;
 	struct scatterlist *iter;
@@ -175,7 +175,7 @@ static struct sg_table *dma_buf_te_map(struct dma_buf_attachment *attachment,
 	if (alloc->contiguous) {
 		sg_dma_len(sg->sgl) = alloc->nr_pages * PAGE_SIZE;
 		sg_set_page(sg->sgl, pfn_to_page(PFN_DOWN(alloc->contig_dma_addr)),
-			    alloc->nr_pages * PAGE_SIZE, 0);
+				alloc->nr_pages * PAGE_SIZE, 0);
 		sg_dma_address(sg->sgl) = alloc->contig_dma_addr;
 	} else {
 		for_each_sg(sg->sgl, iter, alloc->nr_pages, i)
@@ -197,7 +197,7 @@ static struct sg_table *dma_buf_te_map(struct dma_buf_attachment *attachment,
 }
 
 static void dma_buf_te_unmap(struct dma_buf_attachment *attachment, struct sg_table *sg,
-			     enum dma_data_direction direction)
+				enum dma_data_direction direction)
 {
 	struct dma_buf_te_alloc *alloc;
 	struct dma_buf_te_attachment *pa = attachment->priv;
@@ -229,8 +229,8 @@ static void dma_buf_te_release(struct dma_buf *buf)
 
 	if (alloc->contiguous) {
 		dma_free_attrs(te_device.this_device, alloc->nr_pages * PAGE_SIZE,
-			       alloc->contig_cpu_addr, alloc->contig_dma_addr,
-			       DMA_ATTR_WRITE_COMBINE);
+				alloc->contig_cpu_addr, alloc->contig_dma_addr,
+				DMA_ATTR_WRITE_COMBINE);
 	} else {
 		for (i = 0; i < alloc->nr_pages; i++)
 			__free_page(alloc->pages[i]);
@@ -244,7 +244,7 @@ static void dma_buf_te_release(struct dma_buf *buf)
 }
 
 static int dma_buf_te_sync(struct dma_buf *dmabuf, enum dma_data_direction direction,
-			   bool start_cpu_access)
+			bool start_cpu_access)
 {
 	struct dma_buf_attachment *attachment;
 	struct dma_buf_te_alloc *alloc = dmabuf->priv;
@@ -363,8 +363,8 @@ static vm_fault_t dma_buf_te_mmap_fault(struct vm_fault *vmf)
 }
 
 static const struct vm_operations_struct dma_buf_te_vm_ops = { .open = dma_buf_te_mmap_open,
-							       .close = dma_buf_te_mmap_close,
-							       .fault = dma_buf_te_mmap_fault };
+								.close = dma_buf_te_mmap_close,
+								.fault = dma_buf_te_mmap_fault };
 
 static int dma_buf_te_mmap(struct dma_buf *dmabuf, struct vm_area_struct *vma)
 {
@@ -588,8 +588,8 @@ no_export:
 no_page:
 	if (contiguous) {
 		dma_free_attrs(te_device.this_device, alloc->nr_pages * PAGE_SIZE,
-			       alloc->contig_cpu_addr, alloc->contig_dma_addr,
-			       DMA_ATTR_WRITE_COMBINE);
+				alloc->contig_cpu_addr, alloc->contig_dma_addr,
+				DMA_ATTR_WRITE_COMBINE);
 	} else {
 		while (i-- > 0)
 			__free_page(alloc->pages[i]);
@@ -694,7 +694,6 @@ static int dma_te_buf_fill(struct dma_buf *dma_buf, int value)
 	attachment = dma_buf_attach(dma_buf, te_device.this_device);
 	if (IS_ERR_OR_NULL(attachment))
 		return -EBUSY;
-
 #if (KERNEL_VERSION(6, 1, 55) <= LINUX_VERSION_CODE)
 	sgt = dma_buf_map_attachment_unlocked(attachment, DMA_BIDIRECTIONAL);
 #else
@@ -771,7 +770,7 @@ static long dma_buf_te_ioctl(struct file *file, unsigned int cmd, unsigned long 
 		return do_dma_buf_te_ioctl_version((struct dma_buf_te_ioctl_version __user *)arg);
 	case DMA_BUF_TE_ALLOC:
 		return do_dma_buf_te_ioctl_alloc((struct dma_buf_te_ioctl_alloc __user *)arg,
-						 false);
+						false);
 	case DMA_BUF_TE_ALLOC_CONT:
 		return do_dma_buf_te_ioctl_alloc((struct dma_buf_te_ioctl_alloc __user *)arg, true);
 	case DMA_BUF_TE_QUERY:
@@ -820,3 +819,4 @@ module_init(dma_buf_te_init);
 module_exit(dma_buf_te_exit);
 MODULE_LICENSE("GPL");
 MODULE_INFO(import_ns, "DMA_BUF");
+

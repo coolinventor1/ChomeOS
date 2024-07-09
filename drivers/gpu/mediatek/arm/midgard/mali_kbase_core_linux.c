@@ -58,9 +58,15 @@
 #if MALI_USE_CSF
 #include "csf/mali_kbase_csf_firmware.h"
 #include "csf/mali_kbase_csf_tiler_heap.h"
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM)
+#include "csf/mali_kbase_csf_tiler_heap_reclaim.h"
+#endif /* CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM */
 #include "csf/mali_kbase_csf_csg_debugfs.h"
 #include "csf/mali_kbase_csf_cpu_queue.h"
 #include "csf/mali_kbase_csf_event.h"
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+#include "csf/mali_kbase_csf_db_validation.h"
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 #endif
 #ifdef CONFIG_MALI_ARBITER_SUPPORT
 #include "arbiter/mali_kbase_arbiter_pm.h"
@@ -121,6 +127,43 @@
 
 #include <mali_kbase_caps.h>
 
+#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_FS) || IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
+#include <platform/mtk_platform_common.h>
+#endif /* CONFIG_MALI_MTK_DEBUG_FS || CONFIG_MALI_MTK_DEBUG_DUMP */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+#include <platform/mtk_platform_common/mtk_platform_logbuffer.h>
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_GPU_IDLE_STRESS_TEST)
+#include <platform/mtk_platform_common/mtk_platform_gpu_idle_test.h>
+#endif /* CONFIG_MALI_MTK_GPU_IDLE_STRESS_TEST */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
+#include <mtk_heap.h>
+#include <slbc_ops.h>
+#include <linux/memory_group_manager.h>
+#endif
+
+#if defined(CONFIG_MALI_MTK_GPU_BM_CSF)
+#include <ged_gpu_bm.h>
+#endif /* CONFIG_MALI_MTK_GPU_BM_CSF */
+
+#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && \
+	IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY) && \
+	IS_ENABLED(CONFIG_MALI_MTK_GPU_DVFS_HINT_26M_LOADING)
+#include "platform/mtk_platform_common/mtk_platform_dvfs_hint_26m_perf_cnting_ex.h"
+#endif /* CONFIG_MALI_MIDGARD_DVFS && CONFIG_MALI_MTK_DVFS_POLICY */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_CROSS_QUEUE_SYNC_RECOVERY)
+#include <platform/mtk_platform_common/mtk_platform_qinspect_recovery.h>
+#endif /* CONFIG_MALI_MTK_CROSS_QUEUE_SYNC_RECOVERY */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
+#include <ged_mali_event.h>
+#include <platform/mtk_platform_common/mtk_platform_mali_event.h>
+#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
+
 #define KERNEL_SIDE_DDK_VERSION_STRING "K:" MALI_RELEASE_NAME "(GPL)"
 
 /**
@@ -172,7 +215,6 @@ static const struct mali_kbase_capability_def kbase_caps_table[MALI_KBASE_NUM_CA
 /* Mutex to synchronize the probe of multiple kbase instances */
 static struct mutex kbase_probe_mutex;
 #endif
-
 
 /**
  * mali_kbase_supports_cap - Query whether a kbase capability is supported
@@ -893,8 +935,13 @@ static int kbase_api_mem_alloc_ex(struct kbase_context *kctx,
 		flags |= (BASE_MEM_SAME_VA | BASE_MEM_CACHED_CPU | BASE_MEM_COHERENT_SYSTEM);
 	}
 
+#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
+	reg = kbase_mem_alloc(kctx, alloc_ex->in.va_pages, alloc_ex->in.commit_pages,
+			      alloc_ex->in.extension, &flags, &gpu_va, mmu_sync_info, KBASE_MEM_API);
+#else
 	reg = kbase_mem_alloc(kctx, alloc_ex->in.va_pages, alloc_ex->in.commit_pages,
 			      alloc_ex->in.extension, &flags, &gpu_va, mmu_sync_info);
+#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 
 	if (!reg)
 		return -ENOMEM;
@@ -1716,6 +1763,99 @@ static int kbasep_ioctl_set_limited_core_count(
 	return 0;
 }
 
+#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
+static int kbasep_ioctl_internal_fence_wait(struct kbase_context *kctx,
+			struct kbase_ioctl_internal_fence_wait *fence_wait)
+{
+#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
+	if (fence_wait->time_in_microseconds == 2000 || fence_wait->time_in_microseconds == 3000 ||
+		fence_wait->time_in_microseconds == 4000 || fence_wait->time_in_microseconds == 5000) {
+		ged_mali_event_notify_fence_timeout_event(kctx->tgid, FENCE_TYPE_INTERNAL, fence_wait->time_in_microseconds/1000);
+	}
+#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
+	if (fence_wait->time_in_microseconds == 2000 || fence_wait->time_in_microseconds == 3000) {
+		dev_info(kctx->kbdev->dev, "ctx:%d_%d cpu queue:%llx Internal fence wait timeouts(%llu ms)! flags=0x%x pid=%u",
+	         kctx->tgid, kctx->id, fence_wait->queue,
+	         fence_wait->time_in_microseconds,
+	         fence_wait->flags,
+	         fence_wait->pid);
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
+			 "ctx:%d_%d cpu queue:%llx Internal fence wait timeouts(%llu ms)! flags=0x%x pid=%u\n",
+	         kctx->tgid, kctx->id, fence_wait->queue,
+	         fence_wait->time_in_microseconds,
+	         fence_wait->flags,
+	         fence_wait->pid);
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+		if (fence_wait->flags & BASE_INTERNAL_FENCE_WAIT_DUMP_FLAG) {
+#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
+			struct kbase_context *kctx_pid;
+			mtk_common_debug(MTK_COMMON_DBG_DUMP_INFRA_STATUS, kctx, MTK_DBG_HOOK_FENCE_INTERNAL_TIMEOUT);
+			mtk_common_debug(MTK_COMMON_DBG_DUMP_PM_STATUS, kctx, MTK_DBG_HOOK_FENCE_INTERNAL_TIMEOUT);
+			mtk_common_debug(MTK_COMMON_DBG_DUMP_DB_BY_SETTING, kctx, MTK_DBG_HOOK_FENCE_INTERNAL_TIMEOUT);
+			if (kctx->tgid != (int)fence_wait->pid) {
+				list_for_each_entry(kctx_pid, &kctx->kbdev->kctx_list, kctx_list_link) {
+					if (kctx_pid->tgid == (int)fence_wait->pid) {
+						mtk_common_debug(MTK_COMMON_DBG_CSF_DUMP_GROUPS_QUEUES, kctx_pid, MTK_DBG_HOOK_FENCE_INTERNAL_TIMEOUT);
+						break;
+					}
+				}
+			} else
+				mtk_common_debug(MTK_COMMON_DBG_CSF_DUMP_GROUPS_QUEUES, kctx, MTK_DBG_HOOK_FENCE_INTERNAL_TIMEOUT);
+#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
+		}
+	}
+#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_TIMEOUT_RESET)
+	if (fence_wait->time_in_microseconds == 3000) {
+		if (kbase_prepare_to_reset_gpu(kctx->kbdev, RESET_FLAGS_NONE)) {
+			dev_info(kctx->kbdev->dev, "ctx:%d_%d cpu queue:%llx Internal fence timeouts(%llu ms)! Trigger GPU reset",
+					 kctx->tgid, kctx->id, fence_wait->queue,
+					 fence_wait->time_in_microseconds);
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+				mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
+					"ctx:%d_%d cpu queue:%llx Internal fence timeouts(%llu ms)! Trigger GPU reset\n",
+					kctx->tgid, kctx->id, fence_wait->queue,
+					fence_wait->time_in_microseconds);
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
+			ged_mali_event_update_gpu_reset_nolock(GPU_RESET_INTERNAL_FENCE_TIMEOUT);
+#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
+			kbase_reset_gpu(kctx->kbdev);
+		} else {
+			dev_info(kctx->kbdev->dev, "ctx:%d_%d cpu queue:%llx Internal fence timeouts(%llu ms)! Other threads are already resetting the GPU",
+					 kctx->tgid, kctx->id, fence_wait->queue,
+					 fence_wait->time_in_microseconds);
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+				mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
+					"ctx:%d_%d cpu queue:%llx Internal fence timeouts(%llu ms)! Other threads are already resetting the GPU\n",
+					kctx->tgid, kctx->id, fence_wait->queue,
+					fence_wait->time_in_microseconds);
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+		}
+	}
+#endif /* CONFIG_MALI_MTK_FENCE_TIMEOUT_RESET */
+#if IS_ENABLED(CONFIG_MALI_MTK_CROSS_QUEUE_SYNC_RECOVERY)
+	if ((fence_wait->time_in_microseconds == 4000 || fence_wait->time_in_microseconds == 5000 ||
+		fence_wait->time_in_microseconds == 6000 || fence_wait->time_in_microseconds == 7000 ||
+		fence_wait->time_in_microseconds == 8000 || fence_wait->time_in_microseconds == 9000) &&
+		(fence_wait->queue != 0)) {
+		mutex_lock(&recovery_lock);
+		dev_info(kctx->kbdev->dev,
+			"ctx:%d_%d cpu queue:%llx Internal fence timeouts(%llu ms)! Trigger cross queue sync recovery",
+			kctx->tgid, kctx->id, fence_wait->queue, fence_wait->time_in_microseconds);
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
+			"ctx:%d_%d cpu queue:%llx Internal fence timeouts(%llu ms)! Trigger cross queue sync recovery\n",
+			kctx->tgid, kctx->id, fence_wait->queue, fence_wait->time_in_microseconds);
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+		mtk_qinspect_recovery(kctx, QINSPECT_CPU_QUEUE, &fence_wait->queue);
+		mutex_unlock(&recovery_lock);
+	}
+#endif /* CONFIG_MALI_MTK_CROSS_QUEUE_SYNC_RECOVERY */
+	return 0;
+}
+#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
+
 static long kbase_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	struct kbase_file *const kfile = filp->private_data;
@@ -2015,6 +2155,13 @@ static long kbase_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 				      kbasep_ioctl_set_limited_core_count,
 				      struct kbase_ioctl_set_limited_core_count, kctx);
 		break;
+#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
+	case KBASE_IOCTL_INTERNAL_FENCE_WAIT:
+		KBASE_HANDLE_IOCTL_IN(KBASE_IOCTL_INTERNAL_FENCE_WAIT,
+					kbasep_ioctl_internal_fence_wait,
+					struct kbase_ioctl_internal_fence_wait, kctx);
+		break;
+#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 	}
 
 	dev_warn(kbdev->dev, "Unknown ioctl 0x%x nr:%d", cmd, _IOC_NR(cmd));
@@ -2212,7 +2359,6 @@ static unsigned long kbase_get_unmapped_area(struct file *const filp, const unsi
 static const struct file_operations kbase_fops = {
 	.owner = THIS_MODULE,
 	.open = kbase_open,
-	.flush = kbase_flush,
 	.release = kbase_release,
 	.read = kbase_read,
 	.poll = kbase_poll,
@@ -2222,6 +2368,83 @@ static const struct file_operations kbase_fops = {
 	.check_flags = kbase_check_flags,
 	.get_unmapped_area = kbase_get_unmapped_area,
 };
+
+#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && \
+	IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY) && \
+	IS_ENABLED(CONFIG_MALI_MTK_GPU_DVFS_HINT_26M_LOADING)
+static ssize_t dvfs_hint_26m_perf_cnting_show(struct device *dev, struct device_attribute *attr, char *const buf)
+{
+	struct kbase_device *kbdev;
+	ssize_t ret = 0;
+
+	kbdev = to_kbase_device(dev);
+	if (!kbdev)
+		return -ENODEV;
+
+	if (dvfs_hint_26m_perf_cnting_enable)
+		ret += scnprintf(buf + ret, PAGE_SIZE - ret, "dvfs_hint_26m_perf_cnting is enabled\n");
+	else
+		ret += scnprintf(buf + ret, PAGE_SIZE - ret, "dvfs_hint_26m_perf_cnting is disabled\n");
+
+	return ret;
+}
+static ssize_t dvfs_hint_26m_perf_cnting_store(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
+{
+	struct kbase_device *kbdev;
+	int ret;
+	int dvfs_hint_26m_perf_cnting;
+
+	kbdev = to_kbase_device(dev);
+	if (!kbdev)
+		return -ENODEV;
+
+	ret = kstrtoint(buf, 0, &dvfs_hint_26m_perf_cnting);
+	if (ret < 0)
+		pr_info("%s: strtoint failed\n", __func__);
+
+	dvfs_hint_26m_perf_cnting_enable = dvfs_hint_26m_perf_cnting;
+
+	return count;
+}
+static DEVICE_ATTR_RW(dvfs_hint_26m_perf_cnting);
+
+static ssize_t ipa_enable_show(struct device *dev, struct device_attribute *attr, char *const buf)
+{
+	struct kbase_device *kbdev;
+	ssize_t ret = 0;
+
+	kbdev = to_kbase_device(dev);
+	if (!kbdev)
+		return -ENODEV;
+
+	if (Enable_IPA)
+		ret += scnprintf(buf + ret, PAGE_SIZE - ret, "ipa is enabled\n");
+	else
+		ret += scnprintf(buf + ret, PAGE_SIZE - ret, "ipa is disabled\n");
+
+	return ret;
+}
+static ssize_t ipa_enable_store(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
+{
+	struct kbase_device *kbdev;
+	int ret;
+	int ipa_enable;
+
+	kbdev = to_kbase_device(dev);
+	if (!kbdev)
+		return -ENODEV;
+
+	ret = kstrtoint(buf, 0, &ipa_enable);
+	if (ret < 0)
+		pr_info("%s: strtoint failed\n", __func__);
+
+	Enable_IPA = ipa_enable;
+
+	return count;
+}
+static DEVICE_ATTR_RW(ipa_enable);
+
+#endif /* CONFIG_MALI_MIDGARD_DVFS && CONFIG_MALI_MTK_DVFS_POLICY && CONFIG_MALI_MTK_GPU_DVFS_HINT_26M_LOADING*/
 
 /**
  * power_policy_show - Show callback for the power_policy sysfs file.
@@ -2335,6 +2558,28 @@ static ssize_t power_policy_store(struct device *dev, struct device_attribute *a
  */
 static DEVICE_ATTR_RW(power_policy);
 
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM)
+static ssize_t force_reclaim_show(struct device *dev, struct device_attribute *attr, char * const buf)
+{
+	return 0;
+}
+
+static ssize_t force_reclaim_store(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
+{
+	struct kbase_device *kbdev;
+
+	kbdev = to_kbase_device(dev);
+	if (!kbdev) {
+		pr_info("[KBASE] Bad kbdev!\n");
+		return -ENODEV;
+	}
+	mtk_force_reclaim(kbdev);
+	return count;
+}
+
+static DEVICE_ATTR_RW(force_reclaim);
+#endif /* CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM */
+
 /*
  * core_mask_show - Show callback for the core_mask sysfs file.
  *
@@ -2402,9 +2647,13 @@ static int core_mask_parse(struct kbase_device *const kbdev, const char *const b
 {
 	int err = kstrtou64(buf, 0, &mask->new_core_mask);
 
-	if (err)
+	if (err) {
+#if IS_ENABLED(CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH)
+		dev_dbg(kbdev->dev, "Couldn't process core mask write operation.\n");
+#else /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
 		dev_err(kbdev->dev, "Couldn't process core mask write operation.\n");
-
+#endif /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
+        }
 	return err;
 }
 
@@ -2417,13 +2666,21 @@ static int core_mask_set(struct kbase_device *kbdev, struct kbase_core_mask *con
 	lockdep_assert_held(&kbdev->hwaccess_lock);
 
 	if ((new_core_mask & shader_present) != new_core_mask) {
+#if IS_ENABLED(CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH)
+		dev_dbg(kbdev->dev,
+#else /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
 		dev_err(kbdev->dev,
+#endif /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
 			"Invalid core mask 0x%llX: Includes non-existent cores (present = 0x%llX)",
 			new_core_mask, shader_present);
 		return -EINVAL;
 
 	} else if (!(new_core_mask & shader_present & kbdev->pm.backend.ca_cores_enabled)) {
+#if IS_ENABLED(CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH)
+		dev_dbg(kbdev->dev,
+#else /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
 		dev_err(kbdev->dev,
+#endif /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
 			"Invalid core mask 0x%llX: No intersection with currently available cores (present = 0x%llX, CA enabled = 0x%llX)",
 			new_core_mask, kbdev->gpu_props.shader_present,
 			kbdev->pm.backend.ca_cores_enabled);
@@ -2554,7 +2811,7 @@ static ssize_t core_mask_store(struct device *dev, struct device_attribute *attr
 	mutex_unlock(&kbdev->pm.lock);
 
 	if (err)
-		return err;
+	return err;
 
 	return count;
 }
@@ -4814,6 +5071,104 @@ static const struct file_operations kbase_device_debugfs_mem_pool_max_size_fops 
 	.release = single_release,
 };
 
+#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
+static int kbase_device_debugfs_jit_reclaim_timeout_ms_show(struct seq_file *sfile,
+	void *data)
+{
+	void *const jit_reclaim_timeout_ms = sfile->private;
+
+	CSTD_UNUSED(data);
+
+	seq_printf(sfile, "%u\n", *(u32 *) jit_reclaim_timeout_ms);
+
+	return 0;
+}
+
+static ssize_t kbase_device_debugfs_jit_reclaim_timeout_ms_write(struct file *file,
+		const char __user *ubuf, size_t count, loff_t *ppos)
+{
+	const struct seq_file *const sfile = (struct seq_file *) file->private_data;
+	void *const jit_reclaim_timeout_ms = sfile->private;
+	unsigned long val = 0;
+	int err = 0;
+
+	CSTD_UNUSED(ppos);
+	err = kstrtoul_from_user(ubuf, count, 0, &val);
+	if (err)
+		return err;
+
+	*((u32 *) jit_reclaim_timeout_ms) = val;
+
+	return count;
+}
+
+static int kbase_device_debugfs_jit_reclaim_timeout_ms_open(struct inode *in,
+	struct file *file)
+{
+	return single_open(file, kbase_device_debugfs_jit_reclaim_timeout_ms_show,
+		in->i_private);
+}
+
+static const struct file_operations
+	kbase_device_debugfs_jit_reclaim_timeout_ms_fops = {
+	.owner = THIS_MODULE,
+	.open = kbase_device_debugfs_jit_reclaim_timeout_ms_open,
+	.read = seq_read,
+	.write = kbase_device_debugfs_jit_reclaim_timeout_ms_write,
+	.llseek = seq_lseek,
+	.release = single_release,
+};
+#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+static int kbase_device_debugfs_pt_clustering_show(struct seq_file *sfile,
+						   void *data)
+{
+	void *const enable = sfile->private;
+	CSTD_UNUSED(data);
+
+	seq_printf(sfile, "%u\n", *(bool *) enable);
+
+	return 0;
+}
+
+static ssize_t kbase_device_debugfs_pt_clustering_write(struct file *file,
+							const char __user *ubuf,
+							size_t count, loff_t *ppos)
+{
+	const struct seq_file *const sfile = (struct seq_file *) file->private_data;
+	void *const enable = sfile->private;
+	unsigned long val = 0;
+	int err = 0;
+	CSTD_UNUSED(ppos);
+
+	err = kstrtoul_from_user(ubuf, count, 0, &val);
+	if (err)
+		return err;
+
+	*((bool *) enable) = val;
+
+	return count;
+}
+
+static int kbase_device_debugfs_pt_clustering_open(struct inode *in,
+						   struct file *file)
+{
+	return single_open(file, kbase_device_debugfs_pt_clustering_show,
+			   in->i_private);
+}
+
+static const struct file_operations
+	kbase_device_debugfs_pt_clustering_fops = {
+	.owner = THIS_MODULE,
+	.open = kbase_device_debugfs_pt_clustering_open,
+	.read = seq_read,
+	.write = kbase_device_debugfs_pt_clustering_write,
+	.llseek = seq_lseek,
+	.release = single_release,
+};
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
+
 /**
  * debugfs_ctx_defaults_init - Create the default configuration of new contexts in debugfs
  * @kbdev: An instance of the GPU platform device, allocated from the probe method of the driver.
@@ -4853,6 +5208,10 @@ static struct dentry *debugfs_ctx_defaults_init(struct kbase_device *const kbdev
 
 	return dentry;
 }
+
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+void kbase_csf_db_valid_test_debugfs_init(struct kbase_device *kbdev);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 
 /**
  * init_debugfs - Create device-wide debugfs directories and files for the Mali driver
@@ -4953,14 +5312,34 @@ static struct dentry *init_debugfs(struct kbase_device *kbdev)
 		return dentry;
 	}
 
+#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
+	debugfs_create_file("jit_reclaim_timeout_ms", 0644,
+			kbdev->mali_debugfs_directory,
+			&kbdev->jit_reclaim_timeout_ms,
+			&kbase_device_debugfs_jit_reclaim_timeout_ms_fops);
+#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
+	debugfs_create_file("pt_clustering", 0644,
+			    kbdev->mali_debugfs_directory,
+			    &kbdev->pt_clustering_enable,
+			    &kbase_device_debugfs_pt_clustering_fops);
+#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
+
 	kbase_ktrace_debugfs_init(kbdev);
 
 #ifdef CONFIG_MALI_DEVFREQ
 #if IS_ENABLED(CONFIG_DEVFREQ_THERMAL)
+#if !IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_THERMAL)
 	if (kbdev->devfreq)
 		kbase_ipa_debugfs_init(kbdev);
+#endif /* CONFIG_MALI_MTK_DEVFREQ_THERMAL */
 #endif /* CONFIG_DEVFREQ_THERMAL */
 #endif /* CONFIG_MALI_DEVFREQ */
+
+#if IS_ENABLED(CONFIG_MALI_MTK_GPU_IDLE_STRESS_TEST)
+	mtk_debug_gpu_idle_test_debugfs_init(kbdev);
+#endif /* CONFIG_MALI_MTK_GPU_IDLE_STRESS_TEST */
 
 #if !MALI_USE_CSF
 	dentry = debugfs_create_file("serialize_jobs", 0644, kbdev->mali_debugfs_directory, kbdev,
@@ -4973,6 +5352,16 @@ static struct dentry *init_debugfs(struct kbase_device *kbdev)
 #endif
 	kbase_dvfs_status_debugfs_init(kbdev);
 
+#if MALI_USE_CSF
+#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
+	kbase_csf_db_valid_debugfs_init(kbdev);
+	kbase_csf_db_valid_test_debugfs_init(kbdev);
+#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
+#endif
+
+#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_FS)
+	mtk_common_debugfs_init(kbdev);
+#endif /* CONFIG_MALI_MTK_DEBUG_FS */
 
 	return dentry;
 }
@@ -5633,6 +6022,67 @@ static DEVICE_ATTR_RW(mcu_shader_pwroff_timeout_ns);
 
 #endif /* MALI_USE_CSF */
 
+#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_MMU_DBG_LOG)
+/**
+ * mmu_dbg_config_show - Get the KBase MMU debug config value.
+ *
+ * @dev:  The device this sysfs file is for.
+ * @attr: The attributes of the sysfs file.
+ * @buf:  The output buffer for the sysfs file contents
+ *
+ * Get value for configuring MMU debug log
+ *
+ * Return: The number of bytes output to @buf if the
+ *         function succeeded. A Negative value on failure.
+ */
+static ssize_t mmu_dbg_config_show(struct device *dev, struct device_attribute *attr, char * const buf)
+{
+	struct kbase_device *kbdev = dev_get_drvdata(dev);
+	u32 mmu_dbg_config_value;
+
+	if (!kbdev) {
+		pr_info("[KBASE] Bad kbdev!\n");
+		return -ENODEV;
+	}
+
+	mmu_dbg_config_value = kbdev->mmu_dbg_config_value;
+	return scnprintf(buf, PAGE_SIZE, "%u\n", mmu_dbg_config_value);
+}
+
+/**
+ * mmu_dbg_config_store - Set the KBase MMU debug config value.
+ *
+ * @dev:   The device with sysfs file is for
+ * @attr:  The attributes of the sysfs file
+ * @buf:   The value written to the sysfs file
+ * @count: The number of bytes to write to the sysfs file
+ *
+ * The value for configuring MMU debug log
+ *
+ * Return: @count if the function succeeded. An error code on failure.
+ */
+static ssize_t mmu_dbg_config_store(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
+{
+	struct kbase_device *kbdev = dev_get_drvdata(dev);
+	u32 mmu_dbg_config_value;
+
+	if (!kbdev) {
+		pr_info("[KBASE] Bad kbdev!\n");
+		return -ENODEV;
+	}
+
+	if (kstrtouint(buf, 0, &mmu_dbg_config_value))
+		return -EINVAL;
+
+	kbdev->mmu_dbg_config_value = mmu_dbg_config_value;
+	pr_info("[KBASE] mmu_dbg_config_value=%d\n", mmu_dbg_config_value);
+
+	return count;
+}
+
+static DEVICE_ATTR_RW(mmu_dbg_config);
+#endif /* CONFIG_MALI_MTK_KBASE_MMU_DBG_LOG */
+
 static struct attribute *kbase_scheduling_attrs[] = {
 #if !MALI_USE_CSF
 	&dev_attr_serialize_jobs.attr,
@@ -5669,6 +6119,12 @@ static struct attribute *kbase_attrs[] = {
 #endif /* !MALI_USE_CSF */
 	&dev_attr_power_policy.attr,
 	&dev_attr_core_mask.attr,
+#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM)
+	&dev_attr_force_reclaim.attr,
+#endif /* CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM */
+#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_MMU_DBG_LOG)
+	&dev_attr_mmu_dbg_config.attr,
+#endif /* CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM */
 	&dev_attr_mem_pool_size.attr,
 	&dev_attr_mem_pool_max_size.attr,
 	&dev_attr_lp_mem_pool_size.attr,
@@ -5676,6 +6132,12 @@ static struct attribute *kbase_attrs[] = {
 #if !MALI_USE_CSF
 	&dev_attr_js_ctx_scheduling_mode.attr,
 #endif /* !MALI_USE_CSF */
+#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && \
+	IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY) && \
+	IS_ENABLED(CONFIG_MALI_MTK_GPU_DVFS_HINT_26M_LOADING)
+	&dev_attr_dvfs_hint_26m_perf_cnting.attr,
+	&dev_attr_ipa_enable.attr,
+#endif /* CONFIG_MALI_MIDGARD_DVFS && CONFIG_MALI_MTK_DVFS_POLICY && CONFIG_MALI_MTK_GPU_DVFS_HINT_26M_LOADING*/
 	NULL
 };
 
@@ -5727,11 +6189,19 @@ int kbase_sysfs_init(struct kbase_device *kbdev)
 		sysfs_remove_group(&kbdev->dev->kobj, &kbase_attr_group);
 	}
 
+#if IS_ENABLED(CONFIG_MALI_MTK_SYSFS)
+	mtk_common_sysfs_init(kbdev);
+#endif /* CONFIG_MALI_MTK_SYSFS */
+
 	return err;
 }
 
 void kbase_sysfs_term(struct kbase_device *kbdev)
 {
+#if IS_ENABLED(CONFIG_MALI_MTK_SYSFS)
+	mtk_common_sysfs_term(kbdev);
+#endif /* CONFIG_MALI_MTK_SYSFS */
+
 	sysfs_remove_group(&kbdev->dev->kobj, &kbase_mempool_attr_group);
 	sysfs_remove_group(&kbdev->dev->kobj, &kbase_scheduling_attr_group);
 	sysfs_remove_group(&kbdev->dev->kobj, &kbase_attr_group);
@@ -5809,6 +6279,12 @@ static int kbase_platform_device_probe(struct platform_device *pdev)
 		mutex_unlock(&kbase_probe_mutex);
 #endif
 	} else {
+
+#if defined(CONFIG_MALI_MTK_GPU_BM_CSF)
+		err = mtk_bandwidth_resource_init();
+		if (err)
+			pr_info("@%s: GPU BM init failed (CSF)\n", __func__);
+#endif /* CONFIG_MALI_MTK_GPU_BM_CSF */
 #if (KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE)
 		/* Since upstream is not exporting mmap_min_addr, kbase at the
 		 * moment is unable to track possible kernel changes via sysfs.
@@ -5818,6 +6294,10 @@ static int kbase_platform_device_probe(struct platform_device *pdev)
 #endif
 
 		dev_info(kbdev->dev, "Probed as %s\n", dev_name(kbdev->mdev.this_device));
+#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
+		mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_EXCEPTION,
+			"Probed as %s\n", dev_name(kbdev->mdev.this_device));
+#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
 		if (PAGE_SHIFT != 12)
 			dev_warn(kbdev->dev, "Experimental feature: %s with Page Size of %luKiB",
 				 dev_name(kbdev->mdev.this_device), PAGE_SIZE / 1024);
@@ -5870,6 +6350,11 @@ static int kbase_device_suspend(struct device *dev)
 		flush_workqueue(kbdev->devfreq_queue.workq);
 	}
 #endif
+#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
+	slbc_invalidate(ID_GPU, slbc_gid_val(ID_GPU));
+	slbc_gid_release(ID_GPU, slbc_gid_val(ID_GPU));
+#endif
+
 	return 0;
 }
 
@@ -5885,6 +6370,10 @@ static int kbase_device_suspend(struct device *dev)
 static int kbase_device_resume(struct device *dev)
 {
 	struct kbase_device *kbdev = to_kbase_device(dev);
+#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
+	int gid = slbc_gid_val(ID_GPU);
+	struct slbc_gid_data slbc_data = {0x51ca11ca,0,0,0,0,0,0,0,0};
+#endif
 
 	if (!kbdev)
 		return -ENODEV;
@@ -5900,6 +6389,10 @@ static int kbase_device_resume(struct device *dev)
 	if (kbdev->devfreq)
 		kbase_devfreq_enqueue_work(kbdev, DEVFREQ_WORK_RESUME);
 #endif
+#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
+	slbc_gid_request(ID_GPU, &gid, &slbc_data);
+	slbc_validate(ID_GPU, slbc_gid_val(ID_GPU));
+#endif /* CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE */
 	return 0;
 }
 
@@ -6032,10 +6525,14 @@ static const struct dev_pm_ops kbase_pm_ops = {
 };
 
 #if IS_ENABLED(CONFIG_OF)
+#if IS_ENABLED(CONFIG_MALI_MTK_COMMON)
+static const struct of_device_id kbase_dt_ids[] = { { .compatible = "arm,mali-valhall" },
+#else
 static const struct of_device_id kbase_dt_ids[] = { { .compatible = "arm,malit6xx" },
 						    { .compatible = "arm,mali-midgard" },
 						    { .compatible = "arm,mali-bifrost" },
 						    { .compatible = "arm,mali-valhall" },
+#endif /* CONFIG_MALI_MTK_COMMON */
 						    { /* sentinel */ } };
 MODULE_DEVICE_TABLE(of, kbase_dt_ids);
 #endif
@@ -6127,3 +6624,4 @@ void kbase_trace_mali_total_alloc_pages_change(u32 dev_id, long long event)
 	trace_mali_total_alloc_pages_change(dev_id, event);
 }
 #endif /* CONFIG_MALI_GATOR_SUPPORT */
+

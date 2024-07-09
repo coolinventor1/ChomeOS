@@ -36,3 +36,4 @@
 extern struct memory_group_manager_device kbase_native_mgm_dev;
 
 #endif /* _KBASE_NATIVE_MGM_H_ */
+

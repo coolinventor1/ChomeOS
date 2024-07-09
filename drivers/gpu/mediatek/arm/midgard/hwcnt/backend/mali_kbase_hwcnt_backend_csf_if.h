@@ -306,3 +306,4 @@ struct kbase_hwcnt_backend_csf_if {
 };
 
 #endif /* #define _KBASE_HWCNT_BACKEND_CSF_IF_H_ */
+

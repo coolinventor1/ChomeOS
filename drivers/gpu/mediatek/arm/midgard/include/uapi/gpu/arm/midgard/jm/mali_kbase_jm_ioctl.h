@@ -258,10 +258,11 @@ union kbase_kinstr_jm_fd {
 };
 
 #define KBASE_IOCTL_KINSTR_JM_FD \
-		_IOWR(KBASE_IOCTL_TYPE, 51, union kbase_kinstr_jm_fd)
+	_IOWR(KBASE_IOCTL_TYPE, 51, union kbase_kinstr_jm_fd)
 
 
 #define KBASE_IOCTL_VERSION_CHECK_RESERVED \
 	_IOWR(KBASE_IOCTL_TYPE, 52, struct kbase_ioctl_version_check)
 
 #endif /* _UAPI_KBASE_JM_IOCTL_H_ */
+

@@ -112,3 +112,4 @@ void kbase_mem_pool_group_mark_dying(struct kbase_mem_pool_group *mem_pools);
 void kbase_mem_pool_group_term(struct kbase_mem_pool_group *mem_pools);
 
 #endif /* _KBASE_MEM_POOL_GROUP_H_ */
+

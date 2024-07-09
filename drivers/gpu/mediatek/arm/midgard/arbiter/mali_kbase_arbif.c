@@ -351,3 +351,4 @@ void kbase_arbif_gpu_idle(struct kbase_device *kbdev)
 		arb_if->vm_ops.vm_arb_gpu_idle(arb_if);
 	}
 }
+

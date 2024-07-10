@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa2baa2_9d199d85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357282
+      },
+      "writtenOn": "2024-07-10T19:35:19Z",
+      "side": 1,
+      "message": "We never added this to kernel 5.10 (in M120 or M114).",
+      "revId": "20bb469c48f317014f961fcb79b938cf14f8200b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

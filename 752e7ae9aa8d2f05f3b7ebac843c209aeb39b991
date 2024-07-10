@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c44d0b75_64c990dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-10T09:07:48Z",
+      "side": 1,
+      "message": "You need to squash them together for it to be buildable and bisectable.",
+      "revId": "752e7ae9aa8d2f05f3b7ebac843c209aeb39b991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

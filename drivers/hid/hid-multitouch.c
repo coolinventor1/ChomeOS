@@ -2107,15 +2107,13 @@ static int mt_resume(struct hid_device *hdev)
 static int mt_reset(struct hid_device *hdev)
 {
 	struct mt_device *td = hid_get_drvdata(hdev);
-
-	if (!td)
-		return 0;
+	struct hid_haptic_device *haptic = td->haptic;
 
 	mt_release_contacts(hdev);
 	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
 
 	if (td->is_haptic_touchpad)
-		hid_haptic_reset(hdev, td->haptic);
+		hid_haptic_reset(hdev, haptic);
 
 	return 0;
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60190d71_16393a5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112716
+      },
+      "writtenOn": "2024-07-10T03:38:11Z",
+      "side": 1,
+      "message": "This fix looks good to me as long as it will be in upstream eventually.",
+      "revId": "b37044f8fd4df1e82f1d4fde56383c4ee2aa0b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

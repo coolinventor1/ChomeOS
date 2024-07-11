@@ -141,6 +141,24 @@
       "parentUuid": "a667364b_5c52e6db",
       "revId": "3a27c93d6ca6990ee06b2def3e0b282aba83da98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2430c81_cc4ba698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-07-11T16:03:00Z",
+      "side": 1,
+      "message": "What exactly are you asking? Are you asking, \"test boot perf on more boards\"? I\u0027m working on that, although somebody broke the test recently... b/352219415 (That\u0027s why this is still WIP -- I haven\u0027t gotten useful results yet.)\n\nWe explicitly do *not* want to push every kernel feature into a USE flag. It causes more problems than it solves. Let\u0027s just check functionality and performance, and move forward.",
+      "parentUuid": "5a53b5a2_23f6b23d",
+      "revId": "3a27c93d6ca6990ee06b2def3e0b282aba83da98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10abdd7_cd75c9cd",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/engine/disp/uoutp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-07-11T01:38:13Z",
+      "side": 1,
+      "message": "This case wasn\u0027t moved as part of the original patch. Is this intentional? If so, please comment why it\u0027s needed and mark as BACKPORT. Otherwise, put this back between _ACQUIRE and _BL_GET",
+      "range": {
+        "startLine": 426,
+        "startChar": 6,
+        "endLine": 426,
+        "endChar": 30
+      },
+      "revId": "a9b2d866a1e54f1fc4c13930b2d9b241780ee7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

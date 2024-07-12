@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c437bd4c_bf360112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-07-12T20:53:18Z",
+      "side": 1,
+      "message": "Please really be careful of the orders of the patch. This patch depends on crrev/c/5382847 and it **should** appear before this patch in the chain.\n\nAs we are merging this as a merge commit, I can give it a pass. No exception next time.",
+      "revId": "0d7297df0af0b04c89b63d0aefbf200a0c791a47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

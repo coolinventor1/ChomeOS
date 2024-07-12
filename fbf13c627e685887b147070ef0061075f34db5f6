@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c998d21b_01d31b84",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku7.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-07-12T08:51:37Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 80
+      },
+      "revId": "fbf13c627e685887b147070ef0061075f34db5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

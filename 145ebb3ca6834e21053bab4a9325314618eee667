@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "27887938_e69a952d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-07-12T16:09:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bf5f4f1c_e8a9d8a1",
+      "revId": "145ebb3ca6834e21053bab4a9325314618eee667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "317fe5dc_740d1a3c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "I will remove this change and add it back when addressing feedback for the https://lore.kernel.org/linux-kernel/20240409-public-ucsi-h-v4-2-e770735222a2@chromium.org/T/",
       "parentUuid": "91bb9f09_f0800634",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 10
+      },
+      "revId": "145ebb3ca6834e21053bab4a9325314618eee667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "850ed7cb_803b7b19",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-07-12T16:09:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7ebdaa7c_2a1fa1d7",
       "range": {
         "startLine": 124,
         "startChar": 0,

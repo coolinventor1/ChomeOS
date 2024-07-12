@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0405afa_9403c3f8",
+        "filename": "drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_0_ppt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2355,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-07-12T01:52:00Z",
+      "side": 1,
+      "message": "Adding this line isn\u0027t part of the upstream patch and should be removed.",
+      "range": {
+        "startLine": 2355,
+        "startChar": 1,
+        "endLine": 2355,
+        "endChar": 85
+      },
+      "revId": "ea2e3280e125dc6f46a733b2525185817662e27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a291c14_a05151bd",
+        "filename": "drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_7_ppt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2319,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-07-12T01:52:00Z",
+      "side": 1,
+      "message": "Adding this line isn\u0027t part of the upstream patch and should be removed.",
+      "range": {
+        "startLine": 2319,
+        "startChar": 1,
+        "endLine": 2319,
+        "endChar": 85
+      },
+      "revId": "ea2e3280e125dc6f46a733b2525185817662e27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

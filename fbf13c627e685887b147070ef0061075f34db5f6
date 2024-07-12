@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ec4cf78_209c5da5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku4.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-07-12T08:52:07Z",
+      "side": 1,
+      "message": "left",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "fbf13c627e685887b147070ef0061075f34db5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c998d21b_01d31b84",
         "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku7.dts",
         "patchSetId": 3

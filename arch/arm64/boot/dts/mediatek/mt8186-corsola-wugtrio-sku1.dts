@@ -18,3 +18,8 @@
 &panel {
 	compatible = "starry,er88577";
 };
+
+&mipi_tx0 {
+	status = "okay";
+	drive-strength-microamp = <5000>;
+};

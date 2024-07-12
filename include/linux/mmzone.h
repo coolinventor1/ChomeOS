@@ -407,11 +407,11 @@ enum {
  */
 struct lru_gen_page {
 	/* the aging increments the youngest generation number */
-	unsigned long max_seq;
+	unsigned long max_seq[ANON_AND_FILE];
 	/* the eviction increments the oldest generation numbers */
 	unsigned long min_seq[ANON_AND_FILE];
 	/* the birth time of each generation in jiffies */
-	unsigned long timestamps[MAX_NR_GENS];
+	unsigned long timestamps[ANON_AND_FILE][MAX_NR_GENS];
 	/* the multi-gen LRU lists, lazily sorted on eviction */
 	struct list_head pages[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
 	/* the multi-gen LRU sizes, eventually consistent */
@@ -423,8 +423,14 @@ struct lru_gen_page {
 	/* the first tier doesn't need protection, hence the minus one */
 	unsigned long protected[NR_HIST_GENS][ANON_AND_FILE][MAX_NR_TIERS - 1];
 	/* can be modified without holding the LRU lock */
+
+	unsigned long victim_seq[NR_HIST_GENS][ANON_AND_FILE];
+	unsigned long oldest_gen_size[NR_HIST_GENS][ANON_AND_FILE];
+
 	atomic_long_t evicted[NR_HIST_GENS][ANON_AND_FILE][MAX_NR_TIERS];
 	atomic_long_t refaulted[NR_HIST_GENS][ANON_AND_FILE][MAX_NR_TIERS];
+	atomic_long_t refaulted_victims[NR_HIST_GENS][ANON_AND_FILE];
+
 	/* whether the multi-gen LRU is enabled */
 	bool enabled;
 #ifdef CONFIG_MEMCG
@@ -451,8 +457,8 @@ enum {
 #define NR_BLOOM_FILTERS	2
 
 struct lru_gen_mm_state {
-	/* set to max_seq after each iteration */
-	unsigned long seq;
+	/* the current scan's seqno, incremented after each iteration */
+	unsigned long scan_seq;
 	/* where the current iteration continues (inclusive) */
 	struct list_head *head;
 	/* where the last iteration ended (exclusive) */
@@ -471,7 +477,9 @@ struct lru_gen_mm_walk {
 	/* the lruvec under reclaim */
 	struct lruvec *lruvec;
 	/* unstable max_seq from lru_gen_page */
-	unsigned long max_seq;
+	unsigned long max_seq[ANON_AND_FILE];
+	/* scan_seq of the scan this walk is part of */
+	unsigned long scan_seq;
 	/* the next address within an mm to scan */
 	unsigned long next_addr;
 	/* to batch promoted pages */

@@ -16,6 +16,24 @@
       "message": "Just a question: Is it possible we move this before https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5382762/20 ?",
       "revId": "113faebe9d563e3ee5a55af20fbb9f77ce1cb539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa39623_3c420c71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-07-12T21:53:20Z",
+      "side": 1,
+      "message": "This should be a comment left in the wrong CL. Ignore this.",
+      "parentUuid": "4f2d8627_facc8d40",
+      "revId": "113faebe9d563e3ee5a55af20fbb9f77ce1cb539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "We need this to reduce polling frequency for dbc. It is in Gregkh\u0027s usb-next branch. We could also wait a month for it to hit mainline.",
       "revId": "0ae8fa39e6cb6f9a5e312f51a1333692825007d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf8695c7_89f4e175",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2024-07-12T17:26:31Z",
+      "side": 1,
+      "message": "removing myself as I\u0027m unfamiliar",
+      "revId": "0ae8fa39e6cb6f9a5e312f51a1333692825007d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

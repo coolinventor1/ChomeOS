@@ -253,7 +253,7 @@ static int mtk_disp_blender_probe(struct platform_device *pdev)
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	ret = cmdq_dev_get_client_reg(dev, &priv->cmdq_reg, 0);
 	if (ret)
-		dev_dbg(dev, "get mediatek,gce-client-reg fail!\n");
+		dev_dbg(dev, "No mediatek,gce-client-reg\n");
 #endif
 	platform_set_drvdata(pdev, priv);
 
@@ -286,3 +286,7 @@ struct platform_driver mtk_disp_blender_driver = {
 		.of_match_table = mtk_disp_blender_driver_dt_match,
 	},
 };
+
+MODULE_AUTHOR("Nancy Lin <nancy.lin@mediatek.com>");
+MODULE_DESCRIPTION("MediaTek Blender Driver");
+MODULE_LICENSE("GPL");

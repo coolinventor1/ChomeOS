@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da1e6b6_34f6f092",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-07-15T17:31:17Z",
+      "side": 1,
+      "message": "Probably need the fix patch, but we can let patch robot do that.",
+      "revId": "8b79c4ad1e07d2a20c69a1b71d49abbe15136d75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -195,6 +195,11 @@ static const struct mtk_drm_route mt8188_mtk_ddp_main_routes[] = {
 	{0, DDP_COMPONENT_DSI0},
 };
 
+static const struct mtk_drm_route mt8196_mtk_ddp_routes[] = {
+	{2, DDP_COMPONENT_DSI0},
+//	{2, DDP_COMPONENT_DP_INTF1},
+};
+
 static const unsigned int mt8192_mtk_ddp_main[] = {
 	DDP_COMPONENT_OVL0,
 	DDP_COMPONENT_OVL_2L0,
@@ -269,6 +274,20 @@ static const unsigned int mt8196_mtk_ddp_disp0_ext[] = {
 static const unsigned int mt8196_mtk_ddp_disp1_ext[] = {
 	DDP_COMPONENT_DLI_ASYNC22,
 	DDP_COMPONENT_DP_INTF0,
+};
+
+static const unsigned int mt8196_mtk_ddp_ovl1_third[] = {
+	DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2,
+	DDP_COMPONENT_OVL1_DLO_ASYNC5,
+};
+
+static const unsigned int mt8196_mtk_ddp_disp0_third[] = {
+	DDP_COMPONENT_DLI_ASYNC8,
+	DDP_COMPONENT_DLO_ASYNC3,
+};
+
+static const unsigned int mt8196_mtk_ddp_disp1_third[] = {
+	DDP_COMPONENT_DLI_ASYNC23,
 };
 
 static const struct mtk_mmsys_driver_data mt2701_mmsys_driver_data = {
@@ -374,7 +393,14 @@ static const struct mtk_mmsys_driver_data mt8196_dispsys0_driver_data = {
 	.ext_path = mt8196_mtk_ddp_disp0_ext,
 	.ext_len = ARRAY_SIZE(mt8196_mtk_ddp_disp0_ext),
 	.ext_order = 1,
-	.mmsys_dev_num = 3,
+	.third_path = mt8196_mtk_ddp_disp0_third,
+	.third_len = ARRAY_SIZE(mt8196_mtk_ddp_disp0_third),
+	.third_order = 1,
+	.mmsys_id = DISPSYS0,
+	.mmsys_dev_num = 4,
+	.max_width = 8191,
+	.min_width = 2, /* 2-pixel align when ethdr is bypassed */
+	.min_height = 1,
 };
 
 static const struct mtk_mmsys_driver_data mt8196_dispsys1_driver_data = {
@@ -384,8 +410,16 @@ static const struct mtk_mmsys_driver_data mt8196_dispsys1_driver_data = {
 	.ext_path = mt8196_mtk_ddp_disp1_ext,
 	.ext_len = ARRAY_SIZE(mt8196_mtk_ddp_disp1_ext),
 	.ext_order = 2,
+	.third_path = mt8196_mtk_ddp_disp1_third,
+	.third_len = ARRAY_SIZE(mt8196_mtk_ddp_disp1_third),
+	.conn_routes = mt8196_mtk_ddp_routes,
+	.num_conn_routes = ARRAY_SIZE(mt8196_mtk_ddp_routes),
+	.third_order = 2,
 	.mmsys_id = DISPSYS1,
-	.mmsys_dev_num = 3,
+	.mmsys_dev_num = 4,
+	.max_width = 8191,
+	.min_width = 2, /* 2-pixel align when ethdr is bypassed */
+	.min_height = 1,
 };
 
 static const struct mtk_mmsys_driver_data mt8196_ovlsys0_driver_data = {
@@ -396,7 +430,21 @@ static const struct mtk_mmsys_driver_data mt8196_ovlsys0_driver_data = {
 	.ext_len = ARRAY_SIZE(mt8196_mtk_ddp_ovl0_ext),
 	.ext_order = 0,
 	.mmsys_id = OVLSYS0,
-	.mmsys_dev_num = 3,
+	.mmsys_dev_num = 4,
+	.max_width = 8191,
+	.min_width = 2, /* 2-pixel align when ethdr is bypassed */
+	.min_height = 1,
+};
+
+static const struct mtk_mmsys_driver_data mt8196_ovlsys1_driver_data = {
+	.third_path = mt8196_mtk_ddp_ovl1_third,
+	.third_len = ARRAY_SIZE(mt8196_mtk_ddp_ovl1_third),
+	.third_order = 0,
+	.mmsys_id = OVLSYS1,
+	.mmsys_dev_num = 4,
+	.max_width = 8191,
+	.min_width = 2, /* 2-pixel align when ethdr is bypassed */
+	.min_height = 1,
 };
 
 static const struct of_device_id mtk_drm_of_ids[] = {
@@ -432,6 +480,8 @@ static const struct of_device_id mtk_drm_of_ids[] = {
 	  .data = &mt8196_dispsys1_driver_data},
 	{ .compatible = "mediatek,mt8196-ovlsys0",
 	  .data = &mt8196_ovlsys0_driver_data},
+	{ .compatible = "mediatek,mt8196-ovlsys1",
+	  .data = &mt8196_ovlsys1_driver_data},
 	{ }
 };
 MODULE_DEVICE_TABLE(of, mtk_drm_of_ids);
@@ -1056,6 +1106,22 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		private->ddp_comp[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1].dev = &ovl_adaptor->dev;
 		mtk_ddp_comp_init(NULL, &private->ddp_comp[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1],
 				  DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1);
+		component_match_add(dev, &match, compare_dev, &ovl_adaptor->dev);
+	}
+
+	if (mtk_drm_find_mmsys_comp(private, DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2)) {
+		struct mtk_drm_ovlsys_private ovlsys_priv;
+
+		ovlsys_priv.mmsys_dev = private->mmsys_dev;
+		ovlsys_priv.use_path =
+			mtk_drm_mmsys_comp_in_path(private, DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2);
+		ovl_adaptor = platform_device_register_data(dev, "mediatek-disp-ovlsys-adaptor",
+							    PLATFORM_DEVID_AUTO,
+							    (void *)&ovlsys_priv,
+							    sizeof(struct mtk_drm_ovlsys_private));
+		private->ddp_comp[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2].dev = &ovl_adaptor->dev;
+		mtk_ddp_comp_init(NULL, &private->ddp_comp[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2],
+				  DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2);
 		component_match_add(dev, &match, compare_dev, &ovl_adaptor->dev);
 	}
 

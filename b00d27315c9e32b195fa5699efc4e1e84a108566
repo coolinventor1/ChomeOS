@@ -16,6 +16,24 @@
       "message": "should we add #defines for vendor id and product ids the way it is done below for Sierra? I see both the ways in this file so it is up to you.",
       "revId": "b00d27315c9e32b195fa5699efc4e1e84a108566",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e37b83_f4eb57e0",
+        "filename": "drivers/usb/serial/option.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2334,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2024-07-15T20:53:36Z",
+      "side": 1,
+      "message": "Thanks for the feedback Ujjwal! FYI, the \"UPSTREAM\" tag in kernel commits like these indicates that this patch is cherry-picked directly and without modification from a patch that landed in upstream linux. This ensures we stay aligned with upstream. The linux maintainers accepted the patch as-is, and we take it from upstream as-is.",
+      "parentUuid": "7131d1f8_04fa24b5",
+      "revId": "b00d27315c9e32b195fa5699efc4e1e84a108566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

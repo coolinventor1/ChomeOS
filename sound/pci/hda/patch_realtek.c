@@ -120,6 +120,7 @@ struct alc_spec {
 	unsigned int no_depop_delay:1;
 	unsigned int done_hp_init:1;
 	unsigned int no_shutup_pins:1;
+	unsigned int force_shutup_pins:1;
 	unsigned int ultra_low_power:1;
 	unsigned int has_hs_key:1;
 	unsigned int no_internal_mic_pin:1;
@@ -595,7 +596,10 @@ static void alc_shutup_pins(struct hda_codec *codec)
 	case 0x10ec0288:
 	case 0x10ec0295:
 	case 0x10ec0298:
-		alc_headset_mic_no_shutup(codec);
+		if (spec->force_shutup_pins)
+			snd_hda_shutup_pins(codec);
+		else
+			alc_headset_mic_no_shutup(codec);
 		break;
 	default:
 		if (!spec->no_shutup_pins)
@@ -6574,6 +6578,7 @@ static void alc256_fixup_chromebook(struct hda_codec *codec,
 		spec->gen.suppress_auto_mute = 1;
 		spec->gen.suppress_auto_mic = 1;
 		spec->en_3kpull_low = false;
+		spec->force_shutup_pins = 1;
 		break;
 	}
 }

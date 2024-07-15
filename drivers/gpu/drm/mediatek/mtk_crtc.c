@@ -472,9 +472,12 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 	}
 	mmsys = mtk_crtc->ddp_comp_sys[i];
 	if (!mtk_ddp_comp_add(mtk_crtc->ddp_comp[i], mtk_crtc->mutex[mmsys]))
-		for (j = 0; j < MAX_MMSYS; j++) // Add for mutex source set for every mmsys mutex
-			if (mtk_crtc->exist[j] && mtk_crtc->mutex[j])
-				mtk_mutex_add_comp(mtk_crtc->mutex[j], mtk_crtc->ddp_comp[i]->id);
+		mtk_mutex_add_comp(mtk_crtc->mutex[mmsys], mtk_crtc->ddp_comp[i]->id);
+
+	/* Need to set sof source for all mmsys mutexs in this crtc */
+	for (j = 0; j < MAX_MMSYS; j++)
+		if (mtk_crtc->exist[j] && mtk_crtc->mutex[j])
+			mtk_mutex_write_comp_sof(mtk_crtc->mutex[j], mtk_crtc->ddp_comp[i]->id);
 
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (mtk_crtc->exist[i] && mtk_crtc->mutex[i])
@@ -528,7 +531,7 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_crtc *mtk_crtc)
 	struct drm_device *drm = mtk_crtc->base.dev;
 	struct drm_crtc *crtc = &mtk_crtc->base;
 	unsigned long flags;
-	int i, j;
+	int i;
 	enum mtk_drm_mmsys mmsys;
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
@@ -561,11 +564,10 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_crtc *mtk_crtc)
 			mtk_mutex_remove_comp(mtk_crtc->mutex[mtk_crtc->ddp_comp_sys[i]],
 					      mtk_crtc->ddp_comp[i]->id);
 	}
-	if (!mtk_ddp_comp_remove(mtk_crtc->ddp_comp[i], mtk_crtc->mutex[mtk_crtc->ddp_comp_sys[i]]))
-		for (j = 0; j < MAX_MMSYS; j++)
-			if (mtk_crtc->exist[j] && mtk_crtc->mutex[j])
-				mtk_mutex_remove_comp(mtk_crtc->mutex[j],
-						      mtk_crtc->ddp_comp[i]->id);
+
+	mmsys = mtk_crtc->ddp_comp_sys[i];
+	if (!mtk_ddp_comp_remove(mtk_crtc->ddp_comp[i], mtk_crtc->mutex[mmsys]))
+		mtk_mutex_remove_comp(mtk_crtc->mutex[mmsys], mtk_crtc->ddp_comp[i]->id);
 
 	mtk_crtc_ddp_clk_disable(mtk_crtc);
 
@@ -1123,8 +1125,8 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 	struct mtk_drm_private *subsys_priv;
 	struct mtk_crtc_comp_info path[DDP_COMPONENT_ID_MAX];
 	unsigned int path_len = 0;
-	const struct mtk_drm_route *conn_routes;
-	unsigned int num_conn_routes;
+	const struct mtk_drm_route *conn_routes = NULL;
+	unsigned int num_conn_routes = 0;
 	enum mtk_drm_mmsys conn_mmsys;
 
 	drm_for_each_crtc(tmp, drm_dev)
@@ -1140,16 +1142,10 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 			if (!subsys_priv)
 				continue;
 
-			num_conn_routes = 0;
-			conn_routes = NULL;
 
 			if (path_sel == CRTC_MAIN) {
 				subsys_path = subsys_priv->data->main_path;
 				subsys_path_len = subsys_priv->data->main_len;
-				conn_routes = subsys_priv->data->conn_routes;
-				num_conn_routes = subsys_priv->data->num_conn_routes;
-				if (conn_routes)
-					conn_mmsys = priv->data->mmsys_id;
 				order = subsys_priv->data->main_order;
 			} else if (path_sel == CRTC_EXT) {
 				subsys_path = subsys_priv->data->ext_path;
@@ -1161,9 +1157,15 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 				order = subsys_priv->data->third_order;
 			}
 
+			if (subsys_priv->data->num_conn_routes) {
+				conn_routes = subsys_priv->data->conn_routes;
+				num_conn_routes = subsys_priv->data->num_conn_routes;
+				conn_mmsys = subsys_priv->data->mmsys_id;
+			}
+
 			if (j != order)
 				continue;
-			if (!subsys_path_len && !num_conn_routes)
+			if (!subsys_path_len)
 				continue;
 
 			for (i = 0; i < subsys_path_len; i++) {
@@ -1176,6 +1178,16 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 
 	if (!path_len)
 		return 0;
+
+	if (num_conn_routes) {
+		for (i = 0; i < num_conn_routes; i++)
+			if (conn_routes->crtc_id == crtc_i)
+				break;
+		if (i == num_conn_routes) {
+			num_conn_routes = 0;
+			conn_routes = NULL;
+		}
+	}
 
 	for (i = 0; i < path_len; i++) {
 		enum mtk_ddp_comp_id comp_id = path[i].comp_id;
@@ -1192,6 +1204,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 		if (!node && comp_id != DDP_COMPONENT_DRM_OVL_ADAPTOR &&
 		    comp_id != DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0 &&
 		    comp_id != DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1 &&
+		    comp_id != DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2 &&
 		    mtk_ddp_comp_get_type(comp_id) != MTK_DISP_VIRTUAL) {
 			dev_info(dev,
 				"Not creating crtc %d because component %d is disabled or missing\n",

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7131d1f8_04fa24b5",
+        "filename": "drivers/usb/serial/option.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2334,
+      "author": {
+        "id": 1532398
+      },
+      "writtenOn": "2024-07-15T20:41:06Z",
+      "side": 1,
+      "message": "should we add #defines for vendor id and product ids the way it is done below for Sierra? I see both the ways in this file so it is up to you.",
+      "revId": "b00d27315c9e32b195fa5699efc4e1e84a108566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

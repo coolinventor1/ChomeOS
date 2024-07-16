@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5f5cd9_0e753a9c",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-16T07:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e93ab4aa_21999ad0",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e48ea08_4d1d06ab",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-07-09T11:22:37Z",
       "side": 1,
       "message": "See `drivers/soc/mediatek/mt8188-mmsys.h` for reference (I guess u8 should be enough?):\n\n\n```\nstatic const u8 mtk_smi_larb_power_reset_offet_mt8188[] \u003d {\n    [MT8188_SMI_RST_LARB10]   \u003d 0xC,\n    [MT8188_SMI_RST_LARB11A]  \u003d 0xC,\n    [MT8188_SMI_RST_LARB11C]  \u003d 0xC,\n    ...\n};\n\nstatic const u32 mtk_smi_larb_power_reset_value_mt8188[] \u003d {\n    [MT8188_SMI_RST_LARB10]   \u003d BIT(0),\n    [MT8188_SMI_RST_LARB11A]  \u003d BIT(0),\n    [MT8188_SMI_RST_LARB11C]  \u003d BIT(0),\n    ...\n};\n```",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9afda102_0fcf3d1f",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-16T07:22:19Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right, no need to redefine RSTID for both offset and value in mt8188_reset.h.\nAnd u8 will bring implicit conversion from \u0027unsigned long\u0027 to \u0027u8\u0027 error, so better to use u32 here.",
+      "parentUuid": "7e48ea08_4d1d06ab",
       "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf38b7d_bb897a94",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-16T07:22:19Z",
+      "side": 1,
+      "message": "Change to use of_parse_phandle.",
+      "parentUuid": "9a2f92e9_45a7f19c",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a30eb938_0638ff0c",
@@ -65,6 +119,30 @@
       "writtenOn": "2024-07-09T11:22:37Z",
       "side": 1,
       "message": "As I mentioned in CL:5599225, there\u0027s no point reading the same value twice. All 3 of your patches need to be changed accordingly.",
+      "range": {
+        "startLine": 700,
+        "startChar": 6,
+        "endLine": 700,
+        "endChar": 32
+      },
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a69629d_4ec4aebe",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-16T07:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a30eb938_0638ff0c",
       "range": {
         "startLine": 700,
         "startChar": 6,
@@ -94,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f2d57a1_f4f0bf83",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-16T07:22:19Z",
+      "side": 1,
+      "message": "When do you think it\u0027s better to return -EPROBE_DEFER in mtk_smi_get_power_setting.",
+      "parentUuid": "d34f911f_8ef03515",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fdc5ee5f_52a41e52",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 14
@@ -105,6 +201,24 @@
       "writtenOn": "2024-07-09T11:22:37Z",
       "side": 1,
       "message": "Could you explain why you moved pm_runtime_enable()? I don\u0027t get it",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39dea2ba_229c7b65",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-16T07:22:19Z",
+      "side": 1,
+      "message": "I did not remove pm_runtime_enable, just move it after mtk_smi_get_power_setting. So no need to apply pm_runtime_disable in err_pm_disable.",
+      "parentUuid": "fdc5ee5f_52a41e52",
       "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +236,24 @@
       "writtenOn": "2024-07-09T11:22:37Z",
       "side": 1,
       "message": "BTW I didn\u0027t check what `has_gals` is for, but maybe you want to check if that should be true.",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f24aac3a_19f940f7",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-16T07:22:19Z",
+      "side": 1,
+      "message": "For 8188, it is false.",
+      "parentUuid": "d670f15f_e2da8420",
       "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

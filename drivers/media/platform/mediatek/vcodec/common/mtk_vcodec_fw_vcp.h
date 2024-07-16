@@ -17,16 +17,15 @@ enum mtk_vcp_ipi_max {
 	VCP_IPI_MAX,
 };
 
-struct mtk_vcodec_msgq {
-	struct list_head head;
+struct mtk_vcodec_msg_queue {
+	struct list_head msg_list;
 	wait_queue_head_t wq;
 	spinlock_t lock;
 	atomic_t cnt;
-	struct list_head nodes; // free msg q nodes
+	struct list_head node_list;
 };
 
 struct vcp_ipi_desc {
-	/* For protecting handler. */
 	struct mutex lock;
 	vcp_ipi_handler_t handler;
 	void *priv;
@@ -58,22 +57,21 @@ struct mtk_vcp {
 	bool is_init_done;
 
 	struct mutex ipi_mutex;
-	unsigned int msg_signaled;
-	wait_queue_head_t msg_wq;
+	unsigned int msg_signaled[VCP_IPI_MAX];
+	wait_queue_head_t msg_wq[VCP_IPI_MAX];
 
 	struct vcp_ipi_desc ipi_desc[VCP_IPI_MAX];
 	bool ipi_id_ack[VCP_IPI_MAX];
 
-	struct mtk_vcodec_msgq mq;
-
-	struct share_obj dec_ipi_data;
+	struct mtk_vcodec_msg_queue msg_queue;
+	struct share_obj share_data;
 
 	struct notifier_block vcp_notify;
 
 	void *vsi_addr;
 	void *vsi_core_addr;
-	int size;
 	dma_addr_t iova_addr;
+	int vsi_size;
 };
 
 #if IS_ENABLED(CONFIG_VIDEO_MEDIATEK_VCODEC_VCP)

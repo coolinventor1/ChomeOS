@@ -16,6 +16,24 @@
       "message": "Can you give some examples between mt8188 and mt8192 dt nodes and their `mediatek,gce-events` properties? Not sure if I get your intention here.",
       "revId": "5df23b01fdc6a92d3d35c4bdb98df1aa021deb3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e002403d_868d3c6b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-07-16T16:47:10Z",
+      "side": 1,
+      "message": "I think using `mediatek,gce-events` property is not straightforward, so I instead used the has_secure flag to clarify that the driver supports secure mbox.",
+      "parentUuid": "cd7ffd93_1a9e7729",
+      "revId": "5df23b01fdc6a92d3d35c4bdb98df1aa021deb3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

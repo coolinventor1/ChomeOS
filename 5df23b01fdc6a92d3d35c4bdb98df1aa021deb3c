@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7ffd93_1a9e7729",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-16T09:56:09Z",
+      "side": 1,
+      "message": "Can you give some examples between mt8188 and mt8192 dt nodes and their `mediatek,gce-events` properties? Not sure if I get your intention here.",
+      "revId": "5df23b01fdc6a92d3d35c4bdb98df1aa021deb3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

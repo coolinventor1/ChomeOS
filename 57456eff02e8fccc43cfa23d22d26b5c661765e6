@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c4218d_0fff4d55",
+        "filename": "include/dt-bindings/reset/mt8188-resets.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-16T07:22:07Z",
+      "side": 1,
+      "message": "define as following:\n#define MT8188_SMI_RST_LARB10 \t\t\t0",
+      "parentUuid": "e8563f14_b9c1fbef",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 39
+      },
+      "revId": "57456eff02e8fccc43cfa23d22d26b5c661765e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0027e6a_2d555ef2",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-09T10:59:35Z",
       "side": 1,
       "message": "Use RST to align with others, e.g. `MT8188_SMI_RST_LARB10` or `MT8188_SMI_LARB10_RST`\n\nI prefer the previous version",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 31
+      },
+      "revId": "57456eff02e8fccc43cfa23d22d26b5c661765e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3376c1a0_670b2224",
+        "filename": "include/dt-bindings/reset/mt8188-resets.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-16T07:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0027e6a_2d555ef2",
       "range": {
         "startLine": 127,
         "startChar": 8,

@@ -16,6 +16,23 @@
       "message": "I\u0027m giving this a shot now, since other boards are hitting similar issues. Since Tim already owns this, I can\u0027t mark it WIP. But I\u0027ll mark Verified if I have results to share.",
       "revId": "ebba49a858dab14ecdd21db9b8266c010732bbfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b1be4f_9aeed42a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-07-16T22:25:46Z",
+      "side": 1,
+      "message": "Based on b/184774635#comment15, this appears fairly low risk at worst. We also haven\u0027t heard any negative feedback after landing in kernel v6.6.",
+      "revId": "ebba49a858dab14ecdd21db9b8266c010732bbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

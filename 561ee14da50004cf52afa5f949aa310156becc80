@@ -16,6 +16,24 @@
       "message": "Which controllers this patch affects?",
       "revId": "561ee14da50004cf52afa5f949aa310156becc80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dae945e_8b77483a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2024-07-16T03:21:53Z",
+      "side": 1,
+      "message": "The feature is relevant for GaP, FmP and future products",
+      "parentUuid": "4929ee4d_1a5b8e2d",
+      "revId": "561ee14da50004cf52afa5f949aa310156becc80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

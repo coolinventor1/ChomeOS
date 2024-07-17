@@ -50,6 +50,23 @@
       "message": "Prashant, are you the right one to review this? Or do you know who is?",
       "revId": "0ae8fa39e6cb6f9a5e312f51a1333692825007d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e346f627_7974d648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532958
+      },
+      "writtenOn": "2024-07-17T18:26:22Z",
+      "side": 1,
+      "message": "Adding Benson take a look from USB side. From kernel side it looks good to me.",
+      "revId": "0ae8fa39e6cb6f9a5e312f51a1333692825007d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

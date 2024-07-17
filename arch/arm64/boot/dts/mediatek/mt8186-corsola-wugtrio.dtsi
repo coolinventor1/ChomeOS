@@ -14,14 +14,23 @@
 &i2c4 {
 	status = "okay";
 	clock-frequency = <400000>;
+	interrupt-parent = <&pio>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&sar_sensor_pins>;
 
-	ap_sar_sensor: hx9031as@28 {
+	hx9031as@28 {
 		compatible = "tyhx,hx9031as";
 		reg = <0x28>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&sar_sensor_pins>;
-		interrupt-parent = <&pio>;
 		interrupts = <5 IRQ_TYPE_EDGE_FALLING>;
+	};
+
+	sx9324@2c {
+		compatible = "semtech,sx9324";
+		reg = <0x2c>;
+		#io-channel-cells = <1>;
+		interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
+		vdd-supply = <&mt6366_vio18_reg>;
+		svdd-supply = <&mt6366_vio18_reg>;
 	};
 };
 

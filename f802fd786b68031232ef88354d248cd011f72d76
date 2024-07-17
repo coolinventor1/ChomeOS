@@ -16,6 +16,24 @@
       "message": "Can you add `UPSTREAM-TASK\u003db:346657354,b:326884508` after the `TEST\u003d` line?",
       "revId": "f802fd786b68031232ef88354d248cd011f72d76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe25e824_8bd4f0ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-07-17T05:47:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "762ce110_1344619a",
+      "revId": "f802fd786b68031232ef88354d248cd011f72d76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

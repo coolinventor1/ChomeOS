@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47afd9c2_edda1875",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-17T09:26:44Z",
+      "side": 1,
+      "message": "acked, thanks for the info.",
+      "parentUuid": "9afda102_0fcf3d1f",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a2f92e9_45a7f19c",
@@ -184,6 +202,24 @@
       "side": 1,
       "message": "When do you think it\u0027s better to return -EPROBE_DEFER in mtk_smi_get_power_setting.",
       "parentUuid": "d34f911f_8ef03515",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65226a2_f2e67175",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-17T09:26:44Z",
+      "side": 1,
+      "message": "I recall my intention was that `device_node_to_regmap()` can return -EPROBE_DEFER or something, but after checking again, you replaced that with -EINVAL instead, so yeah we don\u0027t actually need that here...\n\nHowever this still needs to be fixed - it should be `goto err_pm_disable;` but not return directly.\nI didn\u0027t catch that in the previous round, sorry for the noise.",
+      "parentUuid": "4f2d57a1_f4f0bf83",
       "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

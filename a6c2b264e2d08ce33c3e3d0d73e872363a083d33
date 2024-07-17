@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67658a3a_bcc6afc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-17T09:26:44Z",
+      "side": 1,
+      "message": "One more place to fix, and then I think the patch is ready to merge.",
+      "revId": "a6c2b264e2d08ce33c3e3d0d73e872363a083d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

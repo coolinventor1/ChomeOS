@@ -34,6 +34,24 @@
       "parentUuid": "cd7ffd93_1a9e7729",
       "revId": "5df23b01fdc6a92d3d35c4bdb98df1aa021deb3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "035b1ce3_7f14f444",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-17T07:38:41Z",
+      "side": 1,
+      "message": "acked, thanks\n\nThat\u0027s also what we were thinking in the group chat (not sure if you\u0027ve seen that)",
+      "parentUuid": "e002403d_868d3c6b",
+      "revId": "5df23b01fdc6a92d3d35c4bdb98df1aa021deb3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

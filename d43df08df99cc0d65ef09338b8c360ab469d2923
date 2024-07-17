@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1375fd35_1774e844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-07-17T11:09:02Z",
+      "side": 1,
+      "message": "Hmm, this makes me wonder about the state of this driver before this CL.",
+      "revId": "d43df08df99cc0d65ef09338b8c360ab469d2923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

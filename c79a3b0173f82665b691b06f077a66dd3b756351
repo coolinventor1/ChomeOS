@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a382204_9b880116",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1496163
+      },
+      "writtenOn": "2024-07-18T11:34:08Z",
+      "side": 1,
+      "message": "Failures can be checked in testhause, here\u0027s a proof of success with this patch on morphius:\n```\n2024-07-18T11:21:26.111324Z wifi.SetTXPower [ PASS ] \n2024-07-18T11:21:26.111324Z wifi.Driver     [ PASS ] \n```",
+      "range": {
+        "startLine": 16,
+        "startChar": 57,
+        "endLine": 16,
+        "endChar": 61
+      },
+      "revId": "c79a3b0173f82665b691b06f077a66dd3b756351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de602a44_9c3fe76b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1496163
+      },
+      "writtenOn": "2024-07-18T11:34:08Z",
+      "side": 1,
+      "message": "Could you take a look - thanks!",
+      "revId": "c79a3b0173f82665b691b06f077a66dd3b756351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

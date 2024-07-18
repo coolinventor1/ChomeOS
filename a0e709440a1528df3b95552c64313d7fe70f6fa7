@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b69baa_6a7fb863",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-18T03:08:35Z",
+      "side": 1,
+      "message": "MT8195 isn\u0027t on the v6.1 kernel. We can let this one just trickle in through the standard stable kernel flow.",
+      "revId": "a0e709440a1528df3b95552c64313d7fe70f6fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

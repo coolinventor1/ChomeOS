@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d58bc1_29881a08",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 6193,
+      "author": {
+        "id": 1544342
+      },
+      "writtenOn": "2024-07-18T10:09:45Z",
+      "side": 1,
+      "message": "Need to add `Deku` to the table.",
+      "revId": "10775dd75d0c11acff356710a2bd94e89484933a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

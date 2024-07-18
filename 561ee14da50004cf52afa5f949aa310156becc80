@@ -105,6 +105,24 @@
       "parentUuid": "8adce894_df171df8",
       "revId": "561ee14da50004cf52afa5f949aa310156becc80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02613e9e_d938b143",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1160139
+      },
+      "writtenOn": "2024-07-18T22:57:57Z",
+      "side": 1,
+      "message": "It\u0027s chicken-and-egg, to do so we need to qualify the FW (then pin it for R128), but without verifying partner will not spend the effort to do the FW qual.\nCan this be tested with dev-signed firmware? In that case it doesn\u0027t depend on release milestone.",
+      "parentUuid": "4712e295_13c43396",
+      "revId": "561ee14da50004cf52afa5f949aa310156becc80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

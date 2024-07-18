@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47f944a_6b6754e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-18T05:49:45Z",
+      "side": 1,
+      "message": "+Yunke for viz since this is originally for ISP SW reset.\n\nAny comment or needs for verification?",
+      "revId": "f0eae26e10f9b603f4a097e2f8703768c8861cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

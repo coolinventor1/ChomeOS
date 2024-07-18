@@ -224,6 +224,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a6132a_f514dbb5",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-18T05:49:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f65226a2_f2e67175",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdc5ee5f_52a41e52",
@@ -290,6 +308,24 @@
       "side": 1,
       "message": "For 8188, it is false.",
       "parentUuid": "d670f15f_e2da8420",
+      "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73686bb_e8afc2de",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-18T05:49:45Z",
+      "side": 1,
+      "message": "acked",
+      "parentUuid": "f24aac3a_19f940f7",
       "revId": "ebe6658130c99150a28a22471e349d53f9b9fad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

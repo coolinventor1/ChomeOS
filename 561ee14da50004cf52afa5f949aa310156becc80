@@ -87,6 +87,24 @@
       "parentUuid": "0573681e_60559f82",
       "revId": "561ee14da50004cf52afa5f949aa310156becc80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4712e295_13c43396",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2024-07-18T21:36:30Z",
+      "side": 1,
+      "message": "Will that be available for Karis at R128?",
+      "parentUuid": "8adce894_df171df8",
+      "revId": "561ee14da50004cf52afa5f949aa310156becc80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

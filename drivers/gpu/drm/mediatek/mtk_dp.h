@@ -36,5 +36,6 @@ void mtk_dp_hpd_check_sink_event(struct mtk_dp *mtk_dp);
 u8 mtk_dp_get_sink_count(struct mtk_dp *mtk_dp);
 struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr *mgr,
 					   struct drm_dp_mst_port *port, const char *path);
-void mtk_dp_aux_read_test(u32 count);
+void mtk_dp_hotplug_uevent(unsigned int event);
+struct mtk_dp_connector *mtk_dp_create_connector(struct mtk_dp *mtk_dp, enum dp_out_mode out_mode);
 #endif

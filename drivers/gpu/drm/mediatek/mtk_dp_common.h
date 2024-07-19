@@ -6,8 +6,6 @@
 #ifndef __MTK_DP_COMMON_H__
 #define __MTK_DP_COMMON_H__
 
-#define AUTO_ENABLE_DP 0
-
 #define ATTACH_BRIDGE 0
 
 #define DP_SUPPORT_MAX_LINKRATE	DP_LINK_RATE_HBR3
@@ -21,9 +19,11 @@
 #include <drm/display/drm_dp_helper.h>
 #include <drm/display/drm_dp_mst_helper.h>
 
-#define ENABLE_SERDES_MST 1
+#define ENABLE_SERDES_MST 0
+#define SERDES_MST_SINK_COUNT 2
 
 #define DP_ENCODER_NUM 2
+#define DP_CONNECTOR_NUM 16
 #define DP_PAYLOAD_MAX	8
 
 #define DP_PHY_LEVEL_COUNT            10
@@ -33,6 +33,18 @@
 #define HPD_DISCONNECT			BIT(10)
 #define HPD_INITIAL_STATE		0
 #define HPD_INT_EVNET			BIT(2)
+
+#define PATTERN_80B			0x4
+#define PATTERN_D10_2			0x1
+#define PATTERN_HBR2_COM_EYE		0x5
+#define PATTERN_NONE			0x0
+#define PATTERN_PRBS7			0x3
+#define PATTERN_SYMBOL_ERR		0x2
+
+#define CP2520_PATTERN2         0x6
+#define CP2520_PATTERN3         0x7
+
+#define DP_HPD_DEBOUNCE 100
 
 #define PHY_READ_2BYTE(mtk_dp, reg) mtk_dp_phy_read(mtk_dp, reg)
 #define PHY_READ_4BYTE(mtk_dp, reg) mtk_dp_phy_read(mtk_dp, reg)
@@ -68,7 +80,7 @@
 #define DP_ERR(fmt, arg...)	\
 		pr_info("[DP]"pr_fmt(fmt), ##arg)
 #define DP_FUNC(fmt, arg...)	\
-		pr_info("[DP][%s]"pr_fmt(fmt), __func__, ##arg)
+		pr_info("[DP][%s][%d]"pr_fmt(fmt), __func__, __LINE__, ##arg)
 #define DP_DBG(fmt, arg...)	\
 		//pr_info("[DP]"pr_fmt(fmt), ##arg)
 #define DP_MSG(fmt, arg...)	\
@@ -102,14 +114,6 @@ enum dp_color_depth {
 	DP_COLOR_DEPTH_UNKNOWN = 5,
 };
 
-enum dp_stream_id {
-	DP_STREAM_ID_0 = 0x0,
-#if (DP_ENCODER_NUM > 1)
-	DP_STREAM_ID_1 = 0x1,
-#endif
-	DP_STREAM_MAX,
-};
-
 enum dp_encoder_id {
 	DP_ENCODER_ID_0 = 0,
 #if (DP_ENCODER_NUM > 1)
@@ -124,12 +128,36 @@ enum dp_lane_count {
 	DP_4LANE = 0x04,
 };
 
+enum dp_lane_num {
+	DP_LANE0 = 0x0,
+	DP_LANE1 = 0x1,
+	DP_LANE2 = 0x2,
+	DP_LANE3 = 0x3,
+	DP_LANE_MAX,
+};
+
 enum dp_link_rate {
 	DP_LINK_RATE_RBR = 0x6,
 	DP_LINK_RATE_HBR = 0xA,
 	DP_LINK_RATE_HBR2 = 0x14,
 	DP_LINK_RATE_HBR25 = 0x19,
 	DP_LINK_RATE_HBR3 = 0x1E,
+};
+
+enum dp_lt_pattern {
+	DP_0 = 0,
+	DP_TPS1 = BIT(4),
+	DP_TPS2 = BIT(5),
+	DP_TPS3 = BIT(6),
+	DP_TPS4 = BIT(7),
+	DP_20_TPS1 = BIT(14),
+	DP_20_TPS2 = BIT(15),
+};
+
+enum dp_out_mode {
+	DP_OUT_NONE = 0,
+	DP_OUT_SST = 1,
+	DP_OUT_MST  = 2,
 };
 
 enum dp_pg_typesel {
@@ -145,9 +173,23 @@ enum dp_pg_typesel {
 	DP_PG_MAX,
 };
 
+enum dp_preemphasis_num {
+	DP_PREEMPHASIS0 = 0x00,
+	DP_PREEMPHASIS1 = 0x01,
+	DP_PREEMPHASIS2 = 0x02,
+	DP_PREEMPHASIS3 = 0x03,
+};
+
 enum dp_source_type {
 	DP_SRC_DPINTF = 0,
 	DP_SRC_PG = 1,
+};
+
+enum dp_swing_num {
+	DP_SWING0 = 0x00,
+	DP_SWING1 = 0x01,
+	DP_SWING2 = 0x02,
+	DP_SWING3 = 0x03,
 };
 
 enum dp_training_state {
@@ -324,24 +366,18 @@ struct dp_info {
 	u8 input_src;
 	u8 depth;
 	u8 format;
-	u8 resolution;
 	unsigned int audio_cap;
 	unsigned int audio_config;
 	struct dp_timing_parameter dp_output_timing;
-	unsigned int clk_debug;
-	unsigned int clk_src;
-	unsigned int con;
 
 	bool pattern_gen : 1;
-	bool sink_ssc_en : 1;
-	bool set_audio_mute : 1;
-	bool set_video_mute : 1;
 	bool audio_mute : 1;
 	bool video_mute : 1;
 
-#if IS_ENABLED(CONFIG_DRM_MEDIATEK_DP_MST_SUPPORT)
-	u8 pattern_id;
-#endif
+	u8 audio_freq;
+	u8 audio_ch;
+	bool is_dsc;
+	struct mtk_drm_dp_mst_port *port;
 };
 
 struct dp_training_info {
@@ -353,6 +389,7 @@ struct dp_training_info {
 	bool cable_plug_in : 1;
 	bool cable_state_change : 1;
 	bool dp_mst_cap : 1;
+	bool dp_mst_en : 1;
 	bool dp_mst_branch : 1;
 	bool dwn_strm_port_present : 1;
 	bool cr_done : 1;
@@ -370,20 +407,6 @@ struct dp_training_info {
 	u8 ssc_delta;
 };
 
-#if IS_ENABLED(CONFIG_DRM_MEDIATEK_DP_MST_SUPPORT)
-struct dp_stream_info {
-	u8 ideal_timing;
-	u8 final_timing;
-	u8 color_depth;
-	u8 color_format;
-	u8 pg_type;
-	u8 audio_freq;
-	u8 audio_ch;
-	bool is_dsc;
-	struct mtk_drm_dp_mst_port *port;
-};
-#endif
-
 struct dp_phy_parameter {
 	unsigned char c0;
 	unsigned char cp1;
@@ -397,6 +420,8 @@ struct mtk_dp_connector {
 
 	struct drm_display_mode mode;
 	struct edid *edid;
+	enum dp_out_mode out_mode;
+	bool assigned;
 };
 
 struct mtk_drm_dp_vcpi {
@@ -871,10 +896,7 @@ struct mtk_dp {
 	struct drm_bridge bridge;
 	struct drm_bridge *next_bridge;
 	const struct mtk_dp_data *data;
-	struct drm_connector *conn;
-	struct drm_encoder *enc;
 	int id;
-	struct edid *edid;
 	struct drm_dp_aux aux;
 	u8 rx_cap[16];
 	struct drm_display_mode mode[DP_ENCODER_NUM];
@@ -884,6 +906,8 @@ struct mtk_dp {
 	struct dp_training_info training_info;
 	int training_state;
 	int training_state_pre;
+	wait_queue_head_t control_wq;
+	struct task_struct *control_task;
 
 	struct workqueue_struct *dp_wq;
 	struct work_struct dp_work;
@@ -899,7 +923,7 @@ struct mtk_dp {
 
 	u32 uevent_to_hwc;
 	int disp_state;
-	bool power_on;
+	bool plug_in;
 	bool audio_enable;
 	bool video_enable;
 	bool dp_ready;
@@ -909,27 +933,19 @@ struct mtk_dp {
 	struct mtk_drm_private *priv;
 	struct dp_phy_parameter phy_params[DP_PHY_LEVEL_COUNT];
 
-	/* pmic vs voter */
-	struct regmap *vsv;
-	u32 vsv_reg;
-	u32 vsv_mask;
-	u32 vsv_vers;
 	bool swap_enable;
+	bool need_debounce;
 
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_DP_MST_SUPPORT)
 	bool mst_enable;
-	bool is_mst_start;
-	bool is_mst_fec_en;
+	bool mst_start;
+	bool mst_fec_en;
+	bool mst_dfp_change;
+	bool mst_cancel_work;
+	bool mst_abort_prepare;
 	struct drm_dp_mst_topology_mgr mgr;
 	struct mtk_drm_dp_mst_topology_mgr mtk_mgr;
-	struct dp_stream_info stream_info[DP_STREAM_MAX];
 	struct mtk_dp_connector *mtk_connector[DP_ENCODER_NUM];
-	struct drm_display_mode disp_mode;
-#endif
-
-#if AUTO_ENABLE_DP
-	struct delayed_work enable_trigger;
-	struct workqueue_struct *enable_trigger_workqueue;
 #endif
 };
 

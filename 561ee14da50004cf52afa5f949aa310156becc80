@@ -123,6 +123,29 @@
       "parentUuid": "4712e295_13c43396",
       "revId": "561ee14da50004cf52afa5f949aa310156becc80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91cfb803_1b672b67",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2817,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2024-07-19T01:26:12Z",
+      "side": 1,
+      "message": "I have no details, but line 2813 and 2817 are both 0x910. Is this intended? Why it is commented as FmP2.",
+      "range": {
+        "startLine": 2817,
+        "startChar": 32,
+        "endLine": 2817,
+        "endChar": 37
+      },
+      "revId": "561ee14da50004cf52afa5f949aa310156becc80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -4247,6 +4247,17 @@
 			smi-user-id = <MTK_SMI_VENC0 MTK_SMI_JPEGDEC0 MTK_SMI_JPEGENC0>;
 		};
 
+		venc: video-codec@38020000 {
+			compatible = "mediatek,mt8196-vcodec-enc";
+			reg = <0 0x38020000 0 0x6000>;
+			mediatek,vcp = <&vcp>;
+			iommus = <&mm_smmu 176>;
+			interrupts = <GIC_SPI 487 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&venc_gcon_clk CLK_VEN1_CKE1_VENC>;
+			clock-names = "MT_CG_VENC0";
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VEN0>;
+		};
+
 		smi_disp_venc_sub_comm0: smi-disp-venc-sub-comm0@38070000 {
 			compatible = "mediatek,mt8196-smi-common",
 				"mediatek,smi-common", "syscon", "mediatek,smi-sub-common";

@@ -31,8 +31,6 @@
 #include "mtk_dpi_regs.h"
 #include "mtk_drm_drv.h"
 
-#define AUTO_ENABLE_DP 0
-
 enum mtk_dpi_out_bit_num {
 	MTK_DPI_OUT_BIT_NUM_8BITS,
 	MTK_DPI_OUT_BIT_NUM_10BITS,
@@ -98,11 +96,6 @@ struct mtk_dpi {
 	struct pinctrl_state *pins_dpi;
 	u32 output_fmt;
 	int refcount;
-#if AUTO_ENABLE_DP
-	struct delayed_work enable_trigger;
-	struct workqueue_struct *enable_trigger_workqueue;
-#endif
-
 };
 
 static inline struct mtk_dpi *bridge_to_dpi(struct drm_bridge *b)
@@ -198,7 +191,7 @@ static void mtk_dpi_sw_reset(struct mtk_dpi *dpi, bool reset)
 
 static void mtk_dpi_enable(struct mtk_dpi *dpi)
 {
-	dev_info(dpi->dev, "enable dpi go");
+	dev_info(dpi->dev, "enable dpi");
 	mtk_dpi_mask(dpi, DPI_EN, EN, EN);
 	//mtk_dpi_mask(dpi, DP_PATTERN_CTRL0, DP_PATTERN_EN, DP_PATTERN_EN);
 	//mtk_dpi_mask(dpi, DP_PATTERN_CTRL0, DP_PATTERN_COLOR_BAR, DP_PATTERN_COLOR_BAR);
@@ -496,6 +489,8 @@ static void mtk_dpi_power_off(struct mtk_dpi *dpi)
 	if (--dpi->refcount != 0)
 		return;
 
+	dev_info(dpi->dev, "%s power off\n", __func__);
+
 	mtk_dpi_disable(dpi);
 
 	clk_disable_unprepare(dpi->pclk_src[TVDPLL_PLL]);
@@ -750,38 +745,10 @@ static u32 *mtk_dpi_bridge_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
 	return input_fmts;
 }
 
-#if AUTO_ENABLE_DP
-static struct drm_display_mode adjusted_mode =	{ DRM_MODE("1920x1080",
-DRM_MODE_TYPE_DRIVER, 148500, 1920, 2008,
-2052, 2200, 0, 1080, 1084, 1089, 1125, 0,
-DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC),
-.picture_aspect_ratio = HDMI_PICTURE_ASPECT_16_9, };
-
-static void enable_trigger_function(struct work_struct *work)
-{
-	struct mtk_dpi *dpi;
-	struct delayed_work *dework;
-
-	dework = to_delayed_work(work);
-	dpi = container_of(dework, struct mtk_dpi, enable_trigger);
-
-	drm_mode_copy(&dpi->mode, &adjusted_mode);
-
-	mtk_dpi_power_on(dpi);
-	mtk_dpi_set_display_mode(dpi, &dpi->mode);
-	mtk_dpi_enable(dpi);
-}
-#endif
-
 static int mtk_dpi_bridge_attach(struct drm_bridge *bridge,
 				 enum drm_bridge_attach_flags flags)
 {
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
-
-#if AUTO_ENABLE_DP
-	queue_delayed_work(dpi->enable_trigger_workqueue,
-			   &dpi->enable_trigger, msecs_to_jiffies(8000));
-#endif
 
 	if (dpi->conf->no_next_bridge)
 		return 0;
@@ -903,6 +870,7 @@ static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 	struct mtk_drm_private *priv = drm_dev->dev_private;
 	int ret;
 
+	dev_info(dev, "encoder init\n");
 	dpi->mmsys_dev = priv->mmsys_dev;
 	ret = drm_simple_encoder_init(drm_dev, &dpi->encoder,
 				      DRM_MODE_ENCODER_TMDS);
@@ -1261,14 +1229,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	ret = component_add(dev, &mtk_dpi_component_ops);
 	if (ret)
 		return dev_err_probe(dev, ret, "Failed to add component.\n");
-#if AUTO_ENABLE_DP
-	INIT_DELAYED_WORK(&dpi->enable_trigger, enable_trigger_function);
-	dpi->enable_trigger_workqueue = create_workqueue("enable_trigger_workqueue");
-	if (!dpi->enable_trigger_workqueue) {
-		dev_err(dpi->dev, "failed to create enable_trigger_workqueue");
-		return -ENOMEM;
-	}
-#endif
+
 	return 0;
 }
 

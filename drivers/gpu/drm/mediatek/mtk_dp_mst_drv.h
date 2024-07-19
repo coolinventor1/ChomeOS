@@ -10,8 +10,8 @@
 
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_DP_MST_SUPPORT)
 #if !DP_DRM_COMMON
-#define DP_LCT_MAX	(DP_STREAM_MAX * 2)
-#define DP_PORT_NUM_MAX	(DP_MST_LOGICAL_PORT_0 + DP_STREAM_MAX)
+#define DP_LCT_MAX	(DP_ENCODER_NUM * 2)
+#define DP_PORT_NUM_MAX	(DP_MST_LOGICAL_PORT_0 + DP_ENCODER_NUM)
 #define DPTX_DRM_UNUSED_FUNC 0
 #define DPTX_EDID_SIZE		0x200
 #define DPTX_PHY_HPD_INT_EVNET	HPD_INT_EVNET
@@ -178,8 +178,7 @@ int mtk_drm_dp_mst_detect_port(struct mtk_drm_dp_mst_topology_mgr *mgr,
 u8 *mtk_drm_dp_mst_get_edid(struct mtk_drm_dp_mst_topology_mgr *mgr,
 			    struct mtk_drm_dp_mst_port *port);
 
-int mtk_drm_dp_find_vcpi_slots(struct mtk_drm_dp_mst_topology_mgr *mgr,
-			       int pbn);
+int mtk_drm_dp_find_vcpi_slots(int pbn_div, int pbn);
 
 void mtk_drm_dp_mst_update_slots(struct mtk_drm_dp_mst_topology_state *mst_state,
 				 u8 link_encoding_cap);

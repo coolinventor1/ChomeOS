@@ -9,6 +9,8 @@
 #include "mtk_dp_mst.h"
 #include "mtk_dp_reg.h"
 
+#include <drm/drm_probe_helper.h>
+
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_DP_MST_SUPPORT)
 #if !DP_DRM_COMMON
 #define DPTX_DRM_UNUSED_FUNC 0
@@ -1253,9 +1255,9 @@ static int mtk_drm_dp_mst_wait_tx_reply(struct mtk_drm_dp_mst_branch *mstb,
 #ifndef DPTX_FPGA
 	mdelay(100);
 #endif
-	while (++counter < 10000) {
+	while (++counter < 200) {
 		mdelay(1);
-		DP_MSG("wait reply %d, phy_status:%d\n",
+		DP_DBG("wait reply %d, phy_status:%d\n",
 		       counter, mst_mtk_dp->training_info.phy_status);
 
 		if ((mst_mtk_dp->training_info.phy_status & DPTX_PHY_HPD_INT_EVNET)
@@ -1448,6 +1450,7 @@ static void mtk_drm_dp_destroy_port(struct kref *kref)
 	}
 
 	kfree(port->cached_edid);
+	port->cached_edid = NULL;
 
 	/*
 	 * we can't destroy the connector here, as we might be holding the
@@ -1660,7 +1663,7 @@ mtk_drm_dp_port_set_pdt(struct mtk_drm_dp_mst_port *port, u8 new_pdt, bool new_m
 			mstb->mgr = port->mgr;
 			mstb->port_parent = port;
 
-			if (lct > (DP_STREAM_MAX + 1))
+			if (lct > (DP_ENCODER_NUM + 1))
 				DP_ERR("Unexpected LCT %d\n", lct);
 			/*
 			 * Make sure this port's memory allocation stays
@@ -1741,28 +1744,41 @@ mtk_drm_dp_mst_port_add_connector(struct mtk_drm_dp_mst_branch *mstb,
 	//struct mtk_drm_dp_mst_topology_mgr *mgr = port->mgr;
 	char proppath[255];
 #if DPTX_MST_I2C_READ_ENABLE
+	struct mtk_dp_connector *mtk_connector;
+	unsigned char *p;
+	u8 *edid;
 	u16 i = 0;
-	u8 *edid_debug;
 #endif
+
+	DP_FUNC("add connector");
 
 	build_mst_prop_path(mstb, port->port_num, proppath, sizeof(proppath));
 
 #if DPTX_MST_I2C_READ_ENABLE
 	if (port->pdt != DP_PEER_DEVICE_NONE &&
-	    mtk_drm_dp_mst_is_end_device(port->pdt, port->mcs))
+	    mtk_drm_dp_mst_is_end_device(port->pdt, port->mcs)) {
 		port->cached_edid = mtk_dp_mst_drv_send_remote_i2c_read(mstb, port);
 
-	/*debug edid*/
-	edid_debug = mtk_drm_dp_mst_get_edid(mstb->mgr, port);
-
-	if (edid_debug) {
-		DP_MSG("EDID:");
-		for (i = 0; i < DPTX_EDID_SIZE; i++) {
-			if ((i % 0x10) == 0x0)
-				DP_MSG("\nidx %x: ", i);
-			DP_MSG("%x ", edid_debug[i]);
+		/*debug edid*/
+		edid = mtk_drm_dp_mst_get_edid(mstb->mgr, port);
+		if (edid) {
+			mtk_connector = mtk_dp_create_connector(mst_mtk_dp, DP_OUT_MST);
+			if (mtk_connector)
+				mtk_connector->edid = (struct edid *)edid;
 		}
-		DP_MSG("\n");
+
+		p = edid;
+		if (p) {
+			DP_MSG("EDID:");
+			for (i = 0; i < DPTX_EDID_SIZE; i += 16) {
+				DP_MSG("%02x  %02x  %02x  %02x  %02x  %02x  %02x  %02x",
+				       p[i + 0], p[i + 1], p[i + 2], p[i + 3],
+				       p[i + 4], p[i + 5], p[i + 6], p[i + 7]);
+				DP_MSG("%02x  %02x  %02x  %02x  %02x  %02x %02x  %02x",
+				       p[i + 8], p[i + 9], p[i + 10], p[i + 11],
+				       p[i + 12], p[i + 13], p[i + 14], p[i + 15]);
+			}
+		}
 	}
 #endif
 }
@@ -2009,7 +2025,7 @@ mtk_drm_dp_get_mst_branch_device(struct mtk_drm_dp_mst_topology_mgr *mgr,
 					DP_ERR("failed to lookup MSTB with lct %d, rad %02x\n",
 					       lct, rad[0]);
 
-					if (lct > DP_STREAM_MAX)
+					if (lct > DP_ENCODER_NUM)
 						DP_ERR("Unexpected LCT %d\n", lct);
 				#if (DPTX_MST_DEBUG == 0x1)
 					if (lct >= 1 && lct <= 15)
@@ -2144,8 +2160,10 @@ void mtk_drm_dp_mst_link_probe_work(void)
 	ret = mtk_drm_dp_check_and_send_link_address(mgr, mstb);
 	mtk_drm_dp_mst_topology_put_mstb(mstb);
 
-	//if (ret > 0)
-		//drm_kms_helper_hotplug_event(dev);
+	//if (ret > 0) {
+	//	DP_FUNC("hotplug\n");
+	//	drm_kms_helper_hotplug_event(mst_mtk_dp->drm_dev);
+	//}
 }
 
 bool mtk_drm_dp_validate_guid(struct mtk_drm_dp_mst_topology_mgr *mgr, u8 *guid)
@@ -2363,7 +2381,7 @@ int mtk_drm_dp_send_link_address(struct mtk_drm_dp_mst_topology_mgr *mgr,
 	struct mtk_drm_dp_sideband_msg_tx *txmsg;
 	struct mtk_drm_dp_link_address_ack_reply *reply;
 	//struct mtk_drm_dp_mst_port *port, *tmp;
-	int i, ret, port_mask = 0;
+	int i, ret;
 	bool changed = false;
 
 	txmsg = kmalloc(sizeof(*txmsg), GFP_KERNEL);
@@ -2413,7 +2431,6 @@ int mtk_drm_dp_send_link_address(struct mtk_drm_dp_mst_topology_mgr *mgr,
 	mtk_dp_mst_drv_sideband_msg_irq_clear(mst_mtk_dp);
 
 	for (i = reply->nports - 1; i >= 0; i--) {
-		port_mask |= (1 << reply->ports[i].port_number);
 		ret = mtk_drm_dp_mst_handle_link_address_port(mstb, &reply->ports[i]);
 		if (ret == 1)
 			changed = true;
@@ -3404,8 +3421,8 @@ static void mtk_drm_dp_mst_up_req_work(void)
 		kfree(up_req);
 	}
 
-	//if (send_hotplug)
-		//drm_kms_helper_hotplug_event(mgr->dev);
+	if (send_hotplug)
+		DP_FUNC("hotplug\n");
 }
 
 static int mtk_drm_dp_mst_handle_up_req(struct mtk_drm_dp_mst_topology_mgr *mgr)
@@ -3518,6 +3535,7 @@ u8 *mtk_drm_dp_mst_get_edid(struct mtk_drm_dp_mst_topology_mgr *mgr,
 		memcpy(edid, port->cached_edid, DPTX_EDID_SIZE);
 		DP_MSG("malloc for up_reqwith %d\n", DPTX_EDID_SIZE);
 	} else {
+		DP_MSG("to get edid\n");
 		edid = mtk_dptx_drv_get_edid();
 	}
 	port->has_audio = true; //drm_detect_monitor_audio(edid);
@@ -3525,12 +3543,11 @@ u8 *mtk_drm_dp_mst_get_edid(struct mtk_drm_dp_mst_topology_mgr *mgr,
 	return edid;
 }
 
-int mtk_drm_dp_find_vcpi_slots(struct mtk_drm_dp_mst_topology_mgr *mgr,
-			       int pbn)
+int mtk_drm_dp_find_vcpi_slots(int pbn_div, int pbn)
 {
 	int num_slots;
 
-	num_slots = (pbn / mgr->pbn_div) + 1; //DIV_ROUND_UP(pbn, mgr->pbn_div);
+	num_slots = (pbn / pbn_div) + 1; //DIV_ROUND_UP(pbn, mgr->pbn_div);
 
 	/* max. time slots - one slot for MTP header */
 	if (num_slots > 63)
@@ -3722,7 +3739,7 @@ int mtk_drm_dp_calc_pbn_mode(int clock, int bpp, bool dsc)
 	else
 		pbn = (clock / 8) * bpp;
 
-	if (mst_mtk_dp->is_mst_fec_en) {
+	if (mst_mtk_dp->mst_fec_en) {
 		pbn = (pbn * 1030);
 		DP_DBG("Add %u\n", pbn);
 	} else {
@@ -3790,7 +3807,7 @@ mtk_drm_dp_delayed_destroy_mstb(struct mtk_drm_dp_mst_branch *mstb)
 void mtk_drm_dp_delayed_destroy_work(void)
 {
 	struct mtk_drm_dp_mst_topology_mgr *mgr = &mst_mtk_dp->mtk_mgr;
-	bool go_again; //, send_hotplug = false;
+	bool send_hotplug = false, go_again;
 
 	do {
 		go_again = false;
@@ -3824,13 +3841,13 @@ void mtk_drm_dp_delayed_destroy_work(void)
 				break;
 
 			mtk_drm_dp_delayed_destroy_port(port);
-			//send_hotplug = true;
+			send_hotplug = true;
 			go_again = true;
 		}
 	} while (go_again);
 
-	//if (send_hotplug)
-		//1 TBD: drm_kms_helper_hotplug_event(mgr->dev);
+	if (send_hotplug)
+		DP_FUNC("hotplug\n");
 }
 
 bool
@@ -3922,20 +3939,13 @@ u8 *mtk_dptx_drv_get_edid(void)
 	u8 *edid = NULL;
 	struct drm_connector *connector;
 
-	if (mst_mtk_dp->conn)
-		connector = mst_mtk_dp->conn;
-	else if (mst_mtk_dp->mtk_connector[0])
+	if (mst_mtk_dp->mtk_connector[0])
 		connector = &mst_mtk_dp->mtk_connector[0]->connector;
 
 	while (retry--) {
-		if (mtk_dp_handle_edid(mst_mtk_dp, connector)) //to check
+		edid = (u8 *)mtk_dp_handle_edid(mst_mtk_dp, connector);
+		if (edid)
 			break;
-	}
-
-	if (mst_mtk_dp->edid) {
-		edid = kmalloc(DPTX_EDID_SIZE, GFP_KERNEL);
-		memcpy(edid, mst_mtk_dp->edid, DPTX_EDID_SIZE);
-		DP_MSG("malloc for get edid with %d\n", DPTX_EDID_SIZE);
 	}
 
 	return edid;

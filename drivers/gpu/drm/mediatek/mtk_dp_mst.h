@@ -19,5 +19,13 @@ void mtk_dp_mst_drv_sideband_msg_rdy_clear(struct mtk_dp *mtk_dp);
 u8 mtk_dp_mst_drv_handler(struct mtk_dp *mtk_dp);
 void mtk_dp_mst_drv_video_mute_all(struct mtk_dp *mtk_dp);
 void mtk_dp_mst_drv_audio_mute_all(struct mtk_dp *mtk_dp);
-
+void mtk_dp_mst_video_disable(struct mtk_dp *mtk_dp);
+int mtk_dp_mst_drv_calculate_pbn(struct mtk_dp *mtk_dp,
+				 enum dp_encoder_id encoder_id, struct drm_display_mode *mode,
+	u8 format, u8 depth, bool is_dsc);
+u8 mtk_dp_mst_drv_find_vcpi_slots(struct mtk_dp *mtk_dp,
+				  int pbn_div, const int pbn_allocating);
+void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp, struct mtk_drm_dp_mst_topology_mgr *mgr);
+void mtk_dp_mst_drv_reset(struct mtk_dp *mtk_dp,
+			  struct mtk_drm_dp_mst_topology_mgr *mgr, u8 is_plug);
 #endif

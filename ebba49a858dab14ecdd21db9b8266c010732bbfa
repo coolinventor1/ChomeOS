@@ -33,6 +33,23 @@
       "message": "Based on b/184774635#comment15, this appears fairly low risk at worst. We also haven\u0027t heard any negative feedback after landing in kernel v6.6.",
       "revId": "ebba49a858dab14ecdd21db9b8266c010732bbfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e927190_a7147606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-07-19T19:22:59Z",
+      "side": 1,
+      "message": "Guenter previously removed himself from reviewers, so I\u0027ll remove him again\n\nIs anybody willing to actually give a CR+2? (Again, latest data and notes are at b/184774635) Or do I need to shop for another?\n\nhttps://chromium-review.googlesource.com/q/I2a15bc18b2aa24507535891ff55c14655b8b60d5+-is:merged",
+      "revId": "ebba49a858dab14ecdd21db9b8266c010732bbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

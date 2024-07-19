@@ -255,7 +255,7 @@ void mtk_dp_mst_hal_set_timeslot(struct mtk_dp *mtk_dp, const enum dp_encoder_id
 	u32 hdcp_bitmap_lower = 0x0;
 #endif
 
-	if (vcpi > DP_STREAM_MAX)
+	if (vcpi > DP_ENCODER_NUM)
 		DP_ERR("Un-expected vcpi%d", vcpi);
 
 	/* update corresponding vcpi */
@@ -398,7 +398,7 @@ void mtk_dp_mst_hal_stream_enable(struct mtk_dp *mtk_dp,
 	mst_stream_en_shift = max_payloads < 8 ? max_payloads : 8;
 	mst_stream_en_mask = (1 << mst_stream_en_shift) - 1;
 
-	for (encoder_id = 0; encoder_id < DP_STREAM_MAX; encoder_id++) {
+	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
 		reg_offset_enc = DP_REG_OFFSET(encoder_id);
 		if ((vcpi_mask >> encoder_id) & 0x1) {
 			/*reg_dp_mst_en*/
@@ -457,34 +457,21 @@ void mtk_dp_mst_hal_trigger_act(struct mtk_dp *mtk_dp)
  */
 static void mtk_dp_mst_drv_init_variable(struct mtk_dp *mtk_dp)
 {
-	enum dp_stream_id stream_id;
+	enum dp_encoder_id encoder_id;
 
-	/* enc_id equals to stream_id */
-	for (stream_id = DP_STREAM_ID_0; stream_id < DP_STREAM_MAX; stream_id++) {
-		mtk_dp->stream_info[stream_id].ideal_timing = SINK_1920_1080;
-		mtk_dp->stream_info[stream_id].final_timing = SINK_MAX;
-		mtk_dp->stream_info[stream_id].color_depth = DP_COLOR_DEPTH_8BIT;
-		mtk_dp->stream_info[stream_id].pg_type = DP_PG_HORIZONTAL_RAMPING + stream_id;
-		mtk_dp->stream_info[stream_id].color_format = DP_PIXELFORMAT_RGB;
-		mtk_dp->stream_info[stream_id].is_dsc = false;
-		mtk_dp->stream_info[stream_id].audio_freq = FS_192K;
-		mtk_dp->stream_info[stream_id].audio_ch = 2;
-		mtk_dp->stream_info[stream_id].port = NULL;
-
-		mtk_dp->info[stream_id].input_src = DP_SRC_DPINTF;//to check
-		mtk_dp->info[stream_id].pattern_gen = false;//to check
-		mtk_dp->info[stream_id].pattern_id =
-			mtk_dp->stream_info[stream_id].ideal_timing;
-		mtk_dp->info[stream_id].format = DP_PIXELFORMAT_RGB;
-		mtk_dp->info[stream_id].depth =
-			mtk_dp->stream_info[stream_id].color_depth;
-		mtk_dp->info[stream_id].dp_output_timing.frame_rate = 60;
+	/* enc_id equals to encoder_id */
+	for (encoder_id = DP_ENCODER_ID_0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
+		mtk_dp->info[encoder_id].depth = DP_COLOR_DEPTH_8BIT;
+		mtk_dp->info[encoder_id].format = DP_PIXELFORMAT_RGB;
+		mtk_dp->info[encoder_id].is_dsc = false;
+		mtk_dp->info[encoder_id].audio_freq = FS_192K;
+		mtk_dp->info[encoder_id].audio_ch = 2;
+		mtk_dp->info[encoder_id].port = NULL;
+		mtk_dp->info[encoder_id].input_src = DP_SRC_DPINTF;//to check
+		mtk_dp->info[encoder_id].pattern_gen = false;//to check
+		mtk_dp->info[encoder_id].dp_output_timing.frame_rate = 60;
 	}
 
-	mtk_dp->stream_info[DP_STREAM_ID_0].pg_type = DP_PG_VERTICAL_COLOR_BAR;
-#if (DP_ENCODER_NUM >= 2)
-	mtk_dp->stream_info[DP_STREAM_ID_1].pg_type = DP_PG_HORIZONTAL_COLOR_BAR;
-#endif
 	mtk_drm_dp_mst_init();
 }
 
@@ -495,7 +482,7 @@ static void mtk_dp_mst_drv_fec_enable(struct mtk_dp *mtk_dp, const u8 enable)
 	mtk_dp_fec_enable(mtk_dp, enable);
 
 	if (!enable)
-		mtk_dp->is_mst_fec_en = false;
+		mtk_dp->mst_fec_en = false;
 }
 
 /**
@@ -504,58 +491,44 @@ static void mtk_dp_mst_drv_fec_enable(struct mtk_dp *mtk_dp, const u8 enable)
 static void mtk_dp_mst_drv_stream_enable(struct mtk_dp *mtk_dp,
 					 unsigned long vcpi_mask, int max_payloads)
 {
-	enum dp_stream_id stream_id;
 	enum dp_encoder_id encoder_id;
 	u8 channel;
 	enum audio_fs fs;
 	enum audio_len len = WL_24BIT;
 	u8 div = 0x4;
 
+	DP_MSG("vcpi_mask:0x%lx, max_payloads:0x%x\n", vcpi_mask, max_payloads);
+
 	mtk_dp_mst_hal_stream_enable(mtk_dp, vcpi_mask, max_payloads);
 
-	for (stream_id = DP_STREAM_ID_0; stream_id < DP_STREAM_MAX; stream_id++) {
-		encoder_id = (enum dp_encoder_id)stream_id;
-		channel = mtk_dp->stream_info[stream_id].audio_ch;
-		fs = mtk_dp->stream_info[stream_id].audio_freq;
+	for (encoder_id = DP_ENCODER_ID_0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
+		if (!(BIT(encoder_id) & vcpi_mask))
+			continue;
 
-		if (mtk_dp->stream_info[stream_id].final_timing < SINK_MAX) {
-			DP_MSG("Encoder %d, PG type %d, Color Depth %d, pattern_id %d\n",
-			       encoder_id,
-				 mtk_dp->stream_info[stream_id].pg_type,
-				 mtk_dp->stream_info[stream_id].color_depth,
-				 mtk_dp->stream_info[stream_id].final_timing);
+		channel = mtk_dp->info[encoder_id].audio_ch;
+		fs = mtk_dp->info[encoder_id].audio_freq;
 
-			mtk_dp->info[encoder_id].resolution =
-				mtk_dp->stream_info[stream_id].final_timing;
-			mtk_dp->info[encoder_id].depth =
-				mtk_dp->stream_info[stream_id].color_depth;
-			mtk_dp->info[encoder_id].format =
-				mtk_dp->stream_info[stream_id].color_format;
-			mtk_dp->info[encoder_id].pattern_id =
-				mtk_dp->stream_info[stream_id].final_timing;
+		mtk_dp_video_enable(mtk_dp, encoder_id, true);
 
-			mtk_dp_video_enable(mtk_dp, encoder_id, true);
-
-			if (mtk_dp->audio_enable) {
-				DP_MSG("audio %d ch %d, Fs %d, len %d, div %d\n",
-				       encoder_id, channel, fs, len, div);
-				if (mtk_dp->info[encoder_id].input_src == DP_SRC_PG) {
-					mtk_dp_audio_pg_enable(mtk_dp, encoder_id,
-							       channel, fs, true);
-					mtk_dp_audio_ch_status_set(mtk_dp, encoder_id,
-								   channel, fs, len);
-					mtk_dp_audio_mdiv_set(mtk_dp, encoder_id, div);
-					mtk_dp_audio_sdp_setting(mtk_dp, encoder_id, channel);
-				} else {
-					mtk_dp_audio_pg_enable(mtk_dp, encoder_id,
-							       channel, fs, false);
-					mtk_dp_i2s_audio_config(mtk_dp, encoder_id);
-				}
-				mtk_dp_audio_mute(mtk_dp, encoder_id, false);
+		if (mtk_dp->audio_enable) {
+			DP_MSG("audio %d ch %d, Fs %d, len %d, div %d\n",
+			       encoder_id, channel, fs, len, div);
+			if (mtk_dp->info[encoder_id].input_src == DP_SRC_PG) {
+				mtk_dp_audio_pg_enable(mtk_dp, encoder_id,
+						       channel, fs, true);
+				mtk_dp_audio_ch_status_set(mtk_dp, encoder_id,
+							   channel, fs, len);
+				mtk_dp_audio_mdiv_set(mtk_dp, encoder_id, div);
+				mtk_dp_audio_sdp_setting(mtk_dp, encoder_id, channel);
 			} else {
-				DP_MSG("Audio disable, due to audio_enable is False\n");
-				mtk_dp_audio_mute(mtk_dp, encoder_id, true);
+				mtk_dp_audio_pg_enable(mtk_dp, encoder_id,
+						       channel, fs, false);
+				mtk_dp_i2s_audio_config(mtk_dp, encoder_id);
 			}
+			mtk_dp_audio_mute(mtk_dp, encoder_id, false);
+		} else {
+			DP_MSG("Audio disable, due to audio_enable is False\n");
+			mtk_dp_audio_mute(mtk_dp, encoder_id, true);
 		}
 	}
 }
@@ -597,8 +570,8 @@ static void mtk_dp_mst_drv_update_vcp_table(struct mtk_dp *mtk_dp,
 		return;
 	}
 
-	//for (payload_idx = (DP_STREAM_MAX - 1); payload_idx >= 0; payload_idx--) {
-	for (payload_idx = 0; payload_idx < DP_STREAM_MAX; payload_idx++) {
+	//for (payload_idx = (DP_ENCODER_NUM - 1); payload_idx >= 0; payload_idx--) {
+	for (payload_idx = 0; payload_idx < DP_ENCODER_NUM; payload_idx++) {
 		if (((vcpi_mask_local >> payload_idx) & 0x1) == 0x0)
 			continue;
 #if DP_DRM_COMMON //to check
@@ -615,7 +588,7 @@ static void mtk_dp_mst_drv_update_vcp_table(struct mtk_dp *mtk_dp,
 		DP_MSG("Start allocate VCPI %d, start slot %d, end slot %d\n",
 		       payload->vcpi, start_slot, end_slot - 1);
 		/* reg_vc_payload_timeslot */
-		if (payload->vcpi < 1 || payload->vcpi > DP_STREAM_MAX) {
+		if (payload->vcpi < 1 || payload->vcpi > DP_ENCODER_NUM) {
 			DP_ERR("Invalid VCPI, vcpi %d\n", payload->vcpi);
 		} else if ((start_slot > 64) || (end_slot > 64)) {
 			DP_ERR("Invalid slot region, start_slot %d, end_slot %d\n",
@@ -638,7 +611,7 @@ static void mtk_dp_mst_drv_update_vcp_table(struct mtk_dp *mtk_dp,
 		DP_MSG("Start allocate VCPI %d, start slot %d, end slot %d\n",
 		       payload->vcpi, start_slot, end_slot - 1);
 		/* reg_vc_payload_timeslot */
-		if (payload->vcpi < 1 || payload->vcpi > DP_STREAM_MAX) {
+		if (payload->vcpi < 1 || payload->vcpi > DP_ENCODER_NUM) {
 			DP_ERR("Invalid VCPI, vcpi %d\n", payload->vcpi);
 		} else if ((start_slot > 64) || (end_slot > 64)) {
 			DP_ERR("Invalid slot region, start_slot %d, end_slot %d\n",
@@ -694,125 +667,55 @@ static void mtk_dp_mst_drv_update_payload(struct mtk_dp *mtk_dp,
 #endif
 }
 
-void mtk_dp_mst_drv_timing_getting(struct mtk_dp *mtk_dp, enum dp_stream_id stream_id,
-				   struct dp_timing_parameter *p_DPTX_TBL)
+void mtk_dp_mst_drv_timing_getting(struct drm_display_mode *mode,
+				   struct dp_timing_parameter *dp_timing)
 {
 	struct videomode vm = {0};
 
-	vm.hactive = mtk_dp->mode[stream_id].hdisplay;
-	vm.hfront_porch = mtk_dp->mode[stream_id].hsync_start - mtk_dp->mode[stream_id].hdisplay;
-	vm.hsync_len = mtk_dp->mode[stream_id].hsync_end - mtk_dp->mode[stream_id].hsync_start;
-	vm.hback_porch = mtk_dp->mode[stream_id].htotal - mtk_dp->mode[stream_id].hsync_end;
-	vm.vactive = mtk_dp->mode[stream_id].vdisplay;
-	vm.vfront_porch = mtk_dp->mode[stream_id].vsync_start - mtk_dp->mode[stream_id].vdisplay;
-	vm.vsync_len = mtk_dp->mode[stream_id].vsync_end - mtk_dp->mode[stream_id].vsync_start;
-	vm.vback_porch = mtk_dp->mode[stream_id].vtotal - mtk_dp->mode[stream_id].vsync_end;
-	vm.pixelclock = mtk_dp->mode[stream_id].clock * 1000;
+	vm.hactive = mode->hdisplay;
+	vm.hfront_porch = mode->hsync_start - mode->hdisplay;
+	vm.hsync_len = mode->hsync_end - mode->hsync_start;
+	vm.hback_porch = mode->htotal - mode->hsync_end;
+	vm.vactive = mode->vdisplay;
+	vm.vfront_porch = mode->vsync_start - mode->vdisplay;
+	vm.vsync_len = mode->vsync_end - mode->vsync_start;
+	vm.vback_porch = mode->vtotal - mode->vsync_end;
+	vm.pixelclock = mode->clock * 1000;
 
-	p_DPTX_TBL->frame_rate = mtk_dp->mode[stream_id].clock * 1000 /
-		mtk_dp->mode[stream_id].htotal / mtk_dp->mode[stream_id].vtotal;
-	p_DPTX_TBL->htt = mtk_dp->mode[stream_id].htotal;
-	p_DPTX_TBL->hbp = vm.hback_porch;
-	p_DPTX_TBL->hsw = vm.hsync_len;
-	p_DPTX_TBL->hsp = 1; /* todo */
-	p_DPTX_TBL->hfp = vm.hfront_porch;
-	p_DPTX_TBL->hde = vm.hactive;
-	p_DPTX_TBL->vtt = mtk_dp->mode[stream_id].vtotal;
-	p_DPTX_TBL->vbp = vm.vback_porch;
-	p_DPTX_TBL->vsw = vm.vsync_len;
-	p_DPTX_TBL->vsp = 1; /* todo */
-	p_DPTX_TBL->vfp = vm.vfront_porch;
-	p_DPTX_TBL->vde = vm.vactive;
+	dp_timing->frame_rate = mode->clock * 1000 /
+		mode->htotal / mode->vtotal;
+	dp_timing->htt = mode->htotal;
+	dp_timing->hbp = vm.hback_porch;
+	dp_timing->hsw = vm.hsync_len;
+	dp_timing->hsp = 1; /* todo */
+	dp_timing->hfp = vm.hfront_porch;
+	dp_timing->hde = vm.hactive;
+	dp_timing->vtt = mode->vtotal;
+	dp_timing->vbp = vm.vback_porch;
+	dp_timing->vsw = vm.vsync_len;
+	dp_timing->vsp = 1; /* todo */
+	dp_timing->vfp = vm.vfront_porch;
+	dp_timing->vde = vm.vactive;
 
 	/* interlace not support */
-	p_DPTX_TBL->video_ip_mode = DP_VIDEO_PROGRESSIVE;
+	dp_timing->video_ip_mode = DP_VIDEO_PROGRESSIVE;
 }
 
 union dp_pps pps_user[DP_ENCODER_ID_MAX]; //to check
 
-/**
- * mtk_dp_mst_drv_choose_timing() - select output video timing by mtk policy
- * @available_pbn: current available pbns of the link bandwidth
- * @resolution: config expected video resolution
- * @color_depth: config expected video color depth
- * @is_dsc: is this video need DSC function or not
- */
-static int mtk_dp_mst_drv_choose_timing(struct mtk_dp *mtk_dp,
-					enum dp_stream_id  stream_id, int avai_pbn,
-					  u8 res, u8 color_depth, u8 is_dsc)
-{
-	u32 pixel_clock;
-	u32 allocate_pbn;
-	int pattern_id;
-	u32 htt, vtt;
-	u8  bpp =  mtk_dp_color_get_bpp(mtk_dp->stream_info[stream_id].color_format, color_depth);
-
-	if (avai_pbn < 0) {
-		DP_ERR("Available PBN is invalid, available PBN %d\n", avai_pbn);
-		return -1;
-	}
-
-	/* search timing to meet current available PBN */
-	for (pattern_id = res; pattern_id >= 0; pattern_id--) {
-		//mtk_dp->info[stream_id].resolution = pattern_id;
-		//mtk_dp_timing_config();
-
-		mtk_dp_mst_drv_timing_getting(mtk_dp, stream_id,
-					      &mtk_dp->info[stream_id].dp_output_timing);
-		if (mtk_dp->dsc_enable) {
-			//Calculate pixel clock for Compressed timing
-			//According formula of eDP simulation
-			//Compressed HDE = CEIL(MSA_HDE * bpp/12/8)*4
-			u8 dsc_bpp = ((pps_user[stream_id].pps_raw[4] & 0x3) << 4) |
-						(pps_user[stream_id].pps_raw[5]  >> 4); //1/16;
-			u16 MSAHDE = mtk_dp->info[stream_id].dp_output_timing.hde;
-			u16 MSAHBP = mtk_dp->info[stream_id].dp_output_timing.hbp;
-			u16 MSAHFP = mtk_dp->info[stream_id].dp_output_timing.hfp;
-			u16 MSAHSW = mtk_dp->info[stream_id].dp_output_timing.hsw;
-			u16 DSCHDE = ((MSAHDE * dsc_bpp + (12 * 8 - 1)) / (12 * 8)) * 4;
-
-			htt = DSCHDE + MSAHBP + MSAHFP + MSAHSW;
-		} else {
-			htt = mtk_dp->info[stream_id].dp_output_timing.htt;
-		}
-
-		vtt = mtk_dp->info[stream_id].dp_output_timing.vtt;
-		pixel_clock = htt * vtt * mtk_dp->info[stream_id].dp_output_timing.frame_rate;
-
-		/* unit: kBps, 640_480x30 fps = 12.6MBps, 7680_4320x120 fps = 4,226.8 MBps */
-		pixel_clock = (pixel_clock + (1000 - 1)) / 1000;
-#if DP_DRM_COMMON //to check
-		allocate_pbn = drm_dp_calc_pbn_mode(pixel_clock, bpp);
-#else
-		allocate_pbn = mtk_drm_dp_calc_pbn_mode(pixel_clock, bpp, is_dsc);
-#endif
-		DP_MSG("res %d, htt %d, vtt %d, frame_rate %d, bpp %d, pixel_clock %d\n",
-		       pattern_id, htt, vtt, mtk_dp->info[stream_id].dp_output_timing.frame_rate,
-			bpp, pixel_clock);
-
-		if (allocate_pbn < (u32)avai_pbn) {
-			mtk_dp->stream_info[stream_id].final_timing = pattern_id;
-			DP_MSG("require PBN %d, available PBN %d\n",
-			       allocate_pbn, (avai_pbn - allocate_pbn));
-
-			return allocate_pbn;
-		}
-	}
-
-	mtk_dp->stream_info[stream_id].final_timing = SINK_MAX;
-
-	return -1;
-}
-
-static u8 mtk_dp_mst_drv_find_vcpi_slots(struct mtk_dp *mtk_dp,
-					 struct mtk_drm_dp_mst_topology_mgr *mgr,
-					   const int pbn_allocating)
+u8 mtk_dp_mst_drv_find_vcpi_slots(struct mtk_dp *mtk_dp,
+				  int pbn_div, const int pbn_allocating)
 {
 #if DP_DRM_COMMON
 	int slots = 60; //to check
 #else
-	int slots = mtk_drm_dp_find_vcpi_slots(mgr, pbn_allocating);
+	int slots = mtk_drm_dp_find_vcpi_slots(pbn_div, pbn_allocating);
 #endif
+
+	if (slots < 1 || slots > 63) {
+		DP_ERR("Un-expected slots %d\n", slots);
+		return 0;
+	}
 
 	DP_DBG("Slots before fine-tune %d\n", slots);
 
@@ -839,6 +742,53 @@ static u8 mtk_dp_mst_drv_find_vcpi_slots(struct mtk_dp *mtk_dp,
 	return (u8)slots;
 }
 
+int mtk_dp_mst_drv_calculate_pbn(struct mtk_dp *mtk_dp,
+				 enum dp_encoder_id encoder_id,
+				 struct drm_display_mode *mode,
+				 u8 format, u8 depth, bool is_dsc)
+{
+	u32 pixel_clock;
+	u32 need_pbn;
+	u32 htt, vtt;
+	struct dp_timing_parameter dp_timing;
+	u8  bpp =  mtk_dp_color_get_bpp(format, depth);
+
+	mtk_dp_mst_drv_timing_getting(mode, &dp_timing);
+	if (is_dsc) {
+		//Calculate pixel clock for Compressed timing
+		//According formula of eDP simulation
+		//Compressed HDE = CEIL(MSA_HDE * bpp/12/8)*4
+		u8 dsc_bpp = ((pps_user[encoder_id].pps_raw[4] & 0x3) << 4) |
+					(pps_user[encoder_id].pps_raw[5]  >> 4); //1/16;
+		u16 MSAHDE = dp_timing.hde;
+		u16 MSAHBP = dp_timing.hbp;
+		u16 MSAHFP = dp_timing.hfp;
+		u16 MSAHSW = dp_timing.hsw;
+		u16 DSCHDE = ((MSAHDE * dsc_bpp + (12 * 8 - 1)) / (12 * 8)) * 4;
+
+		htt = DSCHDE + MSAHBP + MSAHFP + MSAHSW;
+	} else {
+		htt = dp_timing.htt;
+	}
+
+	vtt = dp_timing.vtt;
+	pixel_clock = htt * vtt * dp_timing.frame_rate;
+
+	/* unit: kBps, 640_480x30 fps = 12.6MBps, 7680_4320x120 fps = 4,226.8 MBps */
+	pixel_clock = (pixel_clock + (1000 - 1)) / 1000;
+#if DP_DRM_COMMON //to check
+	need_pbn = drm_dp_calc_pbn_mode(pixel_clock, bpp);
+#else
+	need_pbn = mtk_drm_dp_calc_pbn_mode(pixel_clock, bpp, is_dsc);
+#endif
+
+	DP_DBG("htt %d, vtt %d, frame_rate %d, bpp %d, pixel_clock %d, need_pbn:%d\n",
+	       htt, vtt, dp_timing.frame_rate,
+		bpp, pixel_clock, need_pbn);
+
+	return need_pbn;
+}
+
 /**
  * mtk_dp_mst_drv_allocate_vcpi() - allocate vcp id to all devices in the topology
  *
@@ -847,16 +797,17 @@ static u8 mtk_dp_mst_drv_find_vcpi_slots(struct mtk_dp *mtk_dp,
 static int mtk_dp_mst_drv_allocate_vcpi(struct mtk_dp *mtk_dp,
 					struct mtk_drm_dp_mst_topology_mgr *mgr,
 	struct mtk_drm_dp_mst_branch *mstb,
-	enum dp_stream_id *p_stream_id,
+	enum dp_encoder_id *p_encoder_id,
 	const u8 is_enable,
 	int avail_pbn)
 {
 	struct mtk_drm_dp_mst_port *port;
+	int need_pbn;
 	int allocate_pbn;
 	u32 slots;
 	int ret = 1;
 	int ret_tmp = 0;
-	enum dp_stream_id  stream_id = *p_stream_id;
+	enum dp_encoder_id  encoder_id = *p_encoder_id;
 
 	list_for_each_entry(port, &mstb->ports, next) {
 		struct mtk_drm_dp_mst_branch *mstb_child = NULL;
@@ -872,41 +823,45 @@ static int mtk_dp_mst_drv_allocate_vcpi(struct mtk_dp *mtk_dp,
 				continue;
 				DP_MSG("skip port_num %d!\n", port->port_num);
 			}
-			if (stream_id >= DP_STREAM_MAX) {
+			if (encoder_id >= DP_ENCODER_NUM) {
 				DP_MSG("Return! All streams have been allocated !\n");
 				return 0;
 			}
 			DP_MSG("allocate vcpi on LCT %d with port_num %d\n",
 			       mstb->lct, port->port_num);
-			allocate_pbn = mtk_dp_mst_drv_choose_timing(mtk_dp, stream_id,
-								    avail_pbn,
-						mtk_dp->stream_info[stream_id].ideal_timing,
-						mtk_dp->stream_info[stream_id].color_depth,
-						mtk_dp->stream_info[stream_id].is_dsc);
+			need_pbn = mtk_dp_mst_drv_calculate_pbn(mtk_dp,
+								encoder_id,
+				&mtk_dp->mode[encoder_id],
+				mtk_dp->info[encoder_id].format,
+				mtk_dp->info[encoder_id].depth,
+				mtk_dp->dsc_enable);
 
-			if (allocate_pbn < 0)
+			slots = mtk_dp_mst_drv_find_vcpi_slots(mtk_dp, mgr->pbn_div, need_pbn);
+			if (!slots)
 				continue;
-
-			slots = mtk_dp_mst_drv_find_vcpi_slots(mtk_dp, mgr, allocate_pbn);
 
 #if DP_DRM_COMMON
 //to check
 #else
 			allocate_pbn = mgr->pbn_div * slots;
 #endif
+
+			if (allocate_pbn >= avail_pbn)
+				continue;
+
 			avail_pbn -= allocate_pbn;
 
-			DP_DBG("Slots %d, PBN %d, pbn_div %d\n",
-			       slots, allocate_pbn, mgr->pbn_div);
+			DP_MSG("Slots %d, PBN %d, pbn_div %d\n",
+			       slots, allocate_pbn, mgr->pbn_div * 63);
 #if DP_DRM_COMMON
 			//to check
 #else
 			ret_tmp = mtk_drm_dp_mst_allocate_vcpi(mgr, port, allocate_pbn, slots);
 #endif
-			mtk_dp->stream_info[stream_id].port = port;
+			mtk_dp->info[encoder_id].port = port;
 
-			(*p_stream_id)++;
-			stream_id = *p_stream_id;
+			(*p_encoder_id)++;
+			encoder_id = *p_encoder_id;
 
 			if (ret_tmp > 0)
 				ret = ret_tmp;
@@ -920,8 +875,8 @@ static int mtk_dp_mst_drv_allocate_vcpi(struct mtk_dp *mtk_dp,
 #endif
 		if (mstb_child) {
 			ret_tmp = mtk_dp_mst_drv_allocate_vcpi(mtk_dp, mgr, mstb_child,
-							       p_stream_id, is_enable, avail_pbn);
-			stream_id = *p_stream_id;
+							       p_encoder_id, is_enable, avail_pbn);
+			encoder_id = *p_encoder_id;
 			if (ret_tmp < 0)
 				ret = ret_tmp;
 #if DP_DRM_COMMON
@@ -942,10 +897,10 @@ static void mtk_dp_mst_drv_allocate_stream(struct mtk_dp *mtk_dp,
 					     bool is_enable)
 {
 	struct mtk_drm_dp_mst_branch *mstb = mgr->mst_primary;
-	enum dp_stream_id stream_id = 0;
+	enum dp_encoder_id encoder_id = 0;
 
 	DP_MSG("===allocate vcpi===\n\n");
-	mtk_dp_mst_drv_allocate_vcpi(mtk_dp, mgr, mstb, &stream_id, is_enable,
+	mtk_dp_mst_drv_allocate_vcpi(mtk_dp, mgr, mstb, &encoder_id, is_enable,
 				     (mgr->pbn_div * 63));
 
 	DP_MSG("===stream Enable===\n\n");
@@ -958,20 +913,19 @@ static void mtk_dp_mst_drv_allocate_stream(struct mtk_dp *mtk_dp,
 static void mtk_dp_mst_drv_clear_vcpi(struct mtk_dp *mtk_dp,
 				      struct mtk_drm_dp_mst_topology_mgr *mgr)
 {
-	enum dp_stream_id stream_id;
+	enum dp_encoder_id encoder_id;
 	u8 temp_value[0x3] = {0x0, 0x0, 0x3F};
 	u8 ret = 0;
 
-	for (stream_id = DP_STREAM_ID_0; stream_id < DP_STREAM_MAX; stream_id++) {
-		DP_DBG("Stream %d\n", (int)stream_id);
+	for (encoder_id = DP_ENCODER_ID_0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
+		DP_DBG("Stream %d\n", (int)encoder_id);
 #if DP_DRM_COMMON
 		//to check
 #else
-		if (mtk_dp->stream_info[stream_id].port  != 0)
-			mtk_drm_dp_mst_deallocate_vcpi(mgr, mtk_dp->stream_info[stream_id].port);
+		if (mtk_dp->info[encoder_id].port  != 0)
+			mtk_drm_dp_mst_deallocate_vcpi(mgr, mtk_dp->info[encoder_id].port);
 #endif
-		mtk_dp->stream_info[stream_id].port = NULL;
-		mtk_dp->stream_info[stream_id].final_timing = SINK_MAX;
+		mtk_dp->info[encoder_id].port = NULL;
 	}
 	mgr->payload_id_table_cleared = false;
 
@@ -981,7 +935,7 @@ static void mtk_dp_mst_drv_clear_vcpi(struct mtk_dp *mtk_dp,
 }
 
 #if ENABLE_SERDES_MST
-struct mtk_drm_dp_payload payload[DP_STREAM_MAX];
+struct mtk_drm_dp_payload payload[DP_ENCODER_NUM];
 static void mtk_dp_mst_update_vcp_table(struct mtk_dp *mtk_dp)
 {
 	enum dp_encoder_id encoder_id = 0;
@@ -990,7 +944,7 @@ static void mtk_dp_mst_update_vcp_table(struct mtk_dp *mtk_dp)
 
 	mtk_dp_mst_hal_reset_payload(mtk_dp);
 
-	for (payload_idx = 0; payload_idx < DP_STREAM_MAX; payload_idx++) {
+	for (payload_idx = 0; payload_idx < DP_ENCODER_NUM; payload_idx++) {
 		start_slot = payload[payload_idx].start_slot;
 		end_slot = start_slot + payload[payload_idx].num_slots;
 
@@ -999,7 +953,7 @@ static void mtk_dp_mst_update_vcp_table(struct mtk_dp *mtk_dp)
 		DP_MSG("Start allocate VCPI %d, start slot %d, end slot %d\n",
 		       payload[payload_idx].vcpi, start_slot, end_slot - 1);
 		/* reg_vc_payload_timeslot */
-		if (payload[payload_idx].vcpi < 1 || payload[payload_idx].vcpi > DP_STREAM_MAX) {
+		if (payload[payload_idx].vcpi < 1 || payload[payload_idx].vcpi > DP_ENCODER_NUM) {
 			DP_ERR("Invalid VCPI, vcpi %d\n", payload[payload_idx].vcpi);
 		} else if ((start_slot > 64) || (end_slot > 64)) {
 			DP_ERR("Invalid slot region, start_slot %d, end_slot %d\n",
@@ -1104,7 +1058,7 @@ static void mtk_dp_mst_update_payload(struct mtk_dp *mtk_dp)
 
 	DP_MSG("===DPCD_001C0===\n\n");
 
-	for (payload_idx = 0; payload_idx < DP_STREAM_MAX; payload_idx++)
+	for (payload_idx = 0; payload_idx < DP_ENCODER_NUM; payload_idx++)
 		mtk_dp_mst_dpcd_write_payload
 		(mtk_dp,
 		payload_idx + 1,
@@ -1134,7 +1088,7 @@ int mtk_dp_mst_calc_pbn_mode(struct mtk_dp *mtk_dp, int clock, int bpp, bool dsc
 	else
 		pbn = (clock / 8) * bpp;
 
-	if (mtk_dp->is_mst_fec_en) {
+	if (mtk_dp->mst_fec_en) {
 		pbn = (pbn * 1030);
 		DP_DBG("Add %u\n", pbn);
 	} else {
@@ -1148,48 +1102,44 @@ int mtk_dp_mst_calc_pbn_mode(struct mtk_dp *mtk_dp, int clock, int bpp, bool dsc
 }
 
 union dp_pps pps_user[DP_ENCODER_ID_MAX]; //to check
-static int mtk_dp_mst_choose_timing(struct mtk_dp *mtk_dp,
-				    enum dp_stream_id stream_id,
-					  u8 res, u8 color_depth, u8 is_dsc)
+static int mtk_dp_mst_calculate_pbn(struct mtk_dp *mtk_dp,
+				    enum dp_encoder_id encoder_id, u8 color_depth, u8 is_dsc)
 {
 	u32 pixel_clock;
 	u32 allocate_pbn;
 	u32 htt, vtt;
-	u8  bpp =  mtk_dp_color_get_bpp(mtk_dp->stream_info[stream_id].color_format, color_depth);
+	u8  bpp =  mtk_dp_color_get_bpp(mtk_dp->info[encoder_id].format, color_depth);
 
-	mtk_dp_mst_drv_timing_getting(mtk_dp, stream_id,
-				      &mtk_dp->info[stream_id].dp_output_timing);
+	mtk_dp_mst_drv_timing_getting(&mtk_dp->mode[encoder_id],
+				      &mtk_dp->info[encoder_id].dp_output_timing);
 	if (mtk_dp->dsc_enable) {
 		//Calculate pixel clock for Compressed timing
 		//According formula of eDP simulation
 		//Compressed HDE = CEIL(MSA_HDE * bpp/12/8)*4
-		u8 dsc_bpp = ((pps_user[stream_id].pps_raw[4] & 0x3) << 4) |
-					(pps_user[stream_id].pps_raw[5]  >> 4); //1/16;
-		u16 MSAHDE = mtk_dp->info[stream_id].dp_output_timing.hde;
-		u16 MSAHBP = mtk_dp->info[stream_id].dp_output_timing.hbp;
-		u16 MSAHFP = mtk_dp->info[stream_id].dp_output_timing.hfp;
-		u16 MSAHSW = mtk_dp->info[stream_id].dp_output_timing.hsw;
+		u8 dsc_bpp = ((pps_user[encoder_id].pps_raw[4] & 0x3) << 4) |
+					(pps_user[encoder_id].pps_raw[5]  >> 4); //1/16;
+		u16 MSAHDE = mtk_dp->info[encoder_id].dp_output_timing.hde;
+		u16 MSAHBP = mtk_dp->info[encoder_id].dp_output_timing.hbp;
+		u16 MSAHFP = mtk_dp->info[encoder_id].dp_output_timing.hfp;
+		u16 MSAHSW = mtk_dp->info[encoder_id].dp_output_timing.hsw;
 		u16 DSCHDE = ((MSAHDE * dsc_bpp + (12 * 8 - 1)) / (12 * 8)) * 4;
 
 		htt = DSCHDE + MSAHBP + MSAHFP + MSAHSW;
 	} else {
-		htt = mtk_dp->info[stream_id].dp_output_timing.htt;
+		htt = mtk_dp->info[encoder_id].dp_output_timing.htt;
 	}
 
-	vtt = mtk_dp->info[stream_id].dp_output_timing.vtt;
-	pixel_clock = htt * vtt * mtk_dp->info[stream_id].dp_output_timing.frame_rate;
+	vtt = mtk_dp->info[encoder_id].dp_output_timing.vtt;
+	pixel_clock = htt * vtt * mtk_dp->info[encoder_id].dp_output_timing.frame_rate;
 
 	/* unit: kBps, 640_480x30 fps = 12.6MBps, 7680_4320x120 fps = 4,226.8 MBps */
 	pixel_clock = (pixel_clock + (1000 - 1)) / 1000;
 
 	allocate_pbn = mtk_dp_mst_calc_pbn_mode(mtk_dp, pixel_clock, bpp, is_dsc);
 
-	DP_MSG("htt %d, vtt %d, frame_rate %d, bpp %d, pixel_clock %d\n",
-	       htt, vtt, mtk_dp->info[stream_id].dp_output_timing.frame_rate,
-		bpp, pixel_clock);
-
-	mtk_dp->stream_info[stream_id].final_timing = SINK_1920_1080;
-	DP_MSG("require PBN %d\n", allocate_pbn);
+	DP_MSG("htt %d, vtt %d, rate %d, bpp %d, clock %d, PBN %d\n",
+	       htt, vtt, mtk_dp->info[encoder_id].dp_output_timing.frame_rate,
+		bpp, pixel_clock, allocate_pbn);
 
 	return allocate_pbn;
 }
@@ -1255,19 +1205,18 @@ static int mtk_dp_mst_allocate_vcpi(struct mtk_dp *mtk_dp, const u8 is_enable)
 
 	pbn_div = mtk_dp_mst_get_vc_payload_bw(link_rate, lane_count);
 
-	for (payload_idx = 0; payload_idx < DP_STREAM_MAX; payload_idx++) {
+	for (payload_idx = 0; payload_idx < DP_ENCODER_NUM; payload_idx++) {
 		if (is_enable) {
-			if (payload_idx >= DP_STREAM_MAX) {
+			if (payload_idx >= DP_ENCODER_NUM) {
 				DP_MSG("Return! All streams have been allocated !\n");
 				return 0;
 			}
 
-			allocate_pbn = mtk_dp_mst_choose_timing
+			allocate_pbn = mtk_dp_mst_calculate_pbn
 				(mtk_dp,
 				payload_idx,
-				mtk_dp->stream_info[payload_idx].ideal_timing,
-				mtk_dp->stream_info[payload_idx].color_depth,
-				mtk_dp->stream_info[payload_idx].is_dsc);
+				mtk_dp->info[payload_idx].depth,
+				mtk_dp->info[payload_idx].is_dsc);
 
 			if (allocate_pbn < 0) {
 				DP_MSG("Return! allocate_pbn fail!\n");
@@ -1298,13 +1247,13 @@ static int mtk_dp_mst_allocate_vcpi(struct mtk_dp *mtk_dp, const u8 is_enable)
 static void mtk_dp_mst_allocate_stream(struct mtk_dp *mtk_dp, bool is_enable)
 {
 	DP_MSG("===allocate vcpi===\n\n");
-	if (mtk_dp->training_info.sink_count > DP_STREAM_MAX)
-		mtk_dp->training_info.sink_count = DP_STREAM_MAX;
+	if (mtk_dp->training_info.sink_count > DP_ENCODER_NUM)
+		mtk_dp->training_info.sink_count = DP_ENCODER_NUM;
 
 	mtk_dp_mst_allocate_vcpi(mtk_dp, is_enable);
 
 	DP_MSG("===stream Enable===\n\n");
-	mtk_dp_mst_drv_stream_enable(mtk_dp, 0x3, DP_STREAM_MAX);
+	mtk_dp_mst_drv_stream_enable(mtk_dp, 0x3, DP_ENCODER_NUM);
 }
 
 void mtk_dp_mst_payload_handler(struct mtk_dp *mtk_dp)
@@ -1314,7 +1263,7 @@ void mtk_dp_mst_payload_handler(struct mtk_dp *mtk_dp)
 		return;
 	}
 
-	if (!mtk_dp->is_mst_start) {
+	if (!mtk_dp->mst_start) {
 		DP_ERR("unexpected code flow\n");
 		return;
 	}
@@ -1485,7 +1434,7 @@ void mtk_dp_mst_drv_payload_handler(struct mtk_dp *mtk_dp,
 		return;
 	}
 
-	if (!mtk_dp->is_mst_start) {
+	if (!mtk_dp->mst_start) {
 		DP_ERR("unexpected code flow\n");
 		return;
 	}
@@ -1507,11 +1456,11 @@ static void mtk_dp_mst_drv_fec_handler(struct mtk_dp *mtk_dp)
 	mtk_dp_mst_drv_send_remote_dpcd_read_fec_en(mgr,
 						    mstb, &dpcd_fec_support);
 
-	mtk_dp->is_mst_fec_en = dpcd_fec_support && mtk_dp->has_fec;
-	DP_MSG("Support FEC %d\n", mtk_dp->is_mst_fec_en);
+	mtk_dp->mst_fec_en = dpcd_fec_support && mtk_dp->has_fec;
+	DP_MSG("Support FEC %d\n", mtk_dp->mst_fec_en);
 
 	// should call mhal_DPTx_FECInitialSetting() before this function
-	mtk_dp_mst_drv_fec_enable(mtk_dp, mtk_dp->is_mst_fec_en); //DPCD_00090 bit0
+	mtk_dp_mst_drv_fec_enable(mtk_dp, mtk_dp->mst_fec_en); //DPCD_00090 bit0
 #endif
 }
 
@@ -1526,7 +1475,7 @@ void mtk_dp_mst_drv_init(struct mtk_dp *mtk_dp)
 {
 	/* executed when we know the primary Branch supports MST */
 	int ret = 0;
-	int max_payloads = DP_STREAM_MAX;
+	int max_payloads = DP_ENCODER_NUM;
 	int conn_base_id = 0;
 
 	/* dptx global variable init */
@@ -1571,7 +1520,7 @@ void mtk_dp_mst_drv_start(struct mtk_dp *mtk_dp, struct mtk_drm_dp_mst_topology_
 		return;
 	}
 
-	mtk_dp->is_mst_start = true;
+	mtk_dp->mst_start = true;
 
 	/* Clear any leftover MST state we didn't set ourselves by first
 	 * disabling MST if it was already enabled
@@ -1595,14 +1544,14 @@ void mtk_dp_mst_drv_start(struct mtk_dp *mtk_dp, struct mtk_drm_dp_mst_topology_
  */
 void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp, struct mtk_drm_dp_mst_topology_mgr *mgr)
 {
-	mtk_dp->is_mst_start = false;
+	mtk_dp->mst_start = false;
 	DP_MSG("MST stop\n");
 
 	mtk_dp_mst_drv_fec_enable(mtk_dp, false);
 
 	/* de-allocate vcpi */
 	mtk_dp_mst_drv_clear_vcpi(mtk_dp, mgr);
-	mtk_dp_mst_drv_stream_enable(mtk_dp, mgr->vcpi_mask, mgr->max_payloads);
+	//mtk_dp_mst_drv_stream_enable(mtk_dp, mgr->vcpi_mask, mgr->max_payloads);
 
 	/* disable MST output (transmitter/MST TX) */
 	mtk_dp_mst_hal_tx_enable(mtk_dp, false);
@@ -1624,12 +1573,10 @@ void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp, struct mtk_drm_dp_mst_topology_m
 
 	/* DPTx global variable reset */
 	mtk_dp_mst_drv_init_variable(mtk_dp);
-
-	mtk_dp->mst_enable = false;
 }
 
 #if ENABLE_SERDES_MST
-void mtk_dp_mst_init(struct mtk_dp *mtk_dp)
+void mtk_dp_mst_serdes_init(struct mtk_dp *mtk_dp)
 {
 	/* dptx global variable init */
 	mtk_dp_mst_drv_init_variable(mtk_dp);
@@ -1637,20 +1584,20 @@ void mtk_dp_mst_init(struct mtk_dp *mtk_dp)
 	mtk_dp_mst_hal_tx_init(mtk_dp);
 }
 
-void mtk_dp_mst_start(struct mtk_dp *mtk_dp)
+void mtk_dp_mst_serdes_start(struct mtk_dp *mtk_dp)
 {
-	mtk_dp->is_mst_start = true;
+	mtk_dp->mst_start = true;
 
 	mtk_dp_mst_hal_tx_enable(mtk_dp, true);
 	mtk_dp_mst_hal_mst_config(mtk_dp);
 }
 
-void mtk_dp_mst_stop(struct mtk_dp *mtk_dp)
+void mtk_dp_mst_serdes_stop(struct mtk_dp *mtk_dp)
 {
 	u8 temp_value[0x3] = {0x0, 0x0, 0x3F};
 	u8 ret = 0;
 
-	mtk_dp->is_mst_start = false;
+	mtk_dp->mst_start = false;
 	DP_MSG("MST stop\n");
 
 	mtk_dp_mst_drv_fec_enable(mtk_dp, false);
@@ -1660,7 +1607,7 @@ void mtk_dp_mst_stop(struct mtk_dp *mtk_dp)
 	ret = drm_dp_dpcd_write(&mtk_dp->aux, DPCD_001C0, temp_value, 0x3);
 	DP_MSG("Clear DPCD_001C0 ~ DPCD_001C2, result %d\n", ret);
 
-	mtk_dp_mst_drv_stream_enable(mtk_dp, 0x3, DP_STREAM_MAX);
+	mtk_dp_mst_drv_stream_enable(mtk_dp, 0x3, DP_ENCODER_NUM);
 
 	/* disable MST output (transmitter/MST TX) */
 	mtk_dp_mst_hal_tx_enable(mtk_dp, false);
@@ -1669,8 +1616,6 @@ void mtk_dp_mst_stop(struct mtk_dp *mtk_dp)
 
 	/* DPTx global variable reset */
 	mtk_dp_mst_drv_init_variable(mtk_dp);
-
-	mtk_dp->mst_enable = false;
 }
 #endif
 
@@ -1690,6 +1635,28 @@ void mtk_dp_mst_drv_audio_mute_all(struct mtk_dp *mtk_dp)
 		mtk_dp_audio_mute(mtk_dp, encoder_id, true);
 }
 
+void mtk_dp_mst_video_disable(struct mtk_dp *mtk_dp)
+{
+	int i;
+
+	mtk_dp_mst_drv_video_mute_all(mtk_dp);
+	mtk_dp_mst_drv_audio_mute_all(mtk_dp);
+
+#if ENABLE_SERDES_MST
+	mtk_dp_mst_serdes_stop(mtk_dp);
+#else
+	mtk_dp_mst_drv_stop(mtk_dp, &mtk_dp->mtk_mgr);
+#endif
+
+	for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_connector); i++) {
+		if (mtk_dp->mtk_connector[i]) {
+			mtk_dp->mtk_connector[i]->assigned = false;
+			kfree(mtk_dp->mtk_connector[i]->edid);
+			mtk_dp->mtk_connector[i]->edid = NULL;
+		}
+	}
+}
+
 /**
  * mtk_dp_mst_drv_reset() - reset MST stream for devices in the topology
  * @is_plug: result in the current plug status
@@ -1698,6 +1665,11 @@ void mtk_dp_mst_drv_reset(struct mtk_dp *mtk_dp,
 			  struct mtk_drm_dp_mst_topology_mgr *mgr, u8 is_plug)
 {
 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
+
+	if (mtk_dp->mst_dfp_change) {
+		DP_MSG("dfp change, no need reset\n");
+		return;
+	}
 
 	DP_MSG("Reset MST, is_plug %d\r\n", is_plug);
 	mtk_dp_mst_drv_video_mute_all(mtk_dp);
@@ -1711,18 +1683,19 @@ void mtk_dp_mst_drv_reset(struct mtk_dp *mtk_dp,
 
 	//if (is_plug) {
 #if ENABLE_SERDES_MST
-		mtk_dp_mst_stop(mtk_dp);
+		mtk_dp_mst_serdes_stop(mtk_dp);
 #else
 		mtk_dp_mst_drv_stop(mtk_dp, &mtk_dp->mtk_mgr);
 #endif
 		mtk_dp_mst_drv_video_mute_all(mtk_dp);
 		mtk_dp_mst_drv_audio_mute_all(mtk_dp);
 		mtk_dp->state = DP_STATE_INITIAL;
-		mtk_dp->mst_enable = 1;
 	//} else {
 		//mtk_dp_mst_drv_update_payload(mgr);
 		//mtk_dp_mst_drv_stream_enable(mgr->vcpi_mask, mgr->max_payloads);
 	//}
+	mtk_dp->mst_enable = false;
+	mtk_dp->video_enable = false;
 }
 
 void mtk_dp_mst_drv_encoder_reset_all(struct mtk_dp *mtk_dp)
@@ -1765,10 +1738,9 @@ u8 mtk_dp_mst_drv_handler(struct mtk_dp *mtk_dp)
 
 	if (mtk_dp->state > DP_STATE_IDLE &&
 	    mtk_dp->training_state != DP_TRAINING_STATE_NORMAL) {
-		mtk_dp->mst_enable = true;
 		DP_ERR("lose lock!!!traininig state %x\n\n", mtk_dp->training_state);
 #if ENABLE_SERDES_MST
-		mtk_dp_mst_stop(mtk_dp);
+		mtk_dp_mst_serdes_stop(mtk_dp);
 #else
 		mtk_dp_mst_drv_stop(mtk_dp, &mtk_dp->mtk_mgr);
 #endif
@@ -1780,7 +1752,8 @@ u8 mtk_dp_mst_drv_handler(struct mtk_dp *mtk_dp)
 	switch (mtk_dp->state) {
 	case DP_STATE_INITIAL:  // wait primary branch support Mst
 		if (mtk_dp->mst_enable) {
-			DP_MSG("===MST Enable===\n\n");
+			DP_MSG("===MST enable===\n");
+
 			mtk_dp_mst_drv_video_mute_all(mtk_dp);
 			mtk_dp_mst_drv_audio_mute_all(mtk_dp);
 #if DPTX_MST_HDCP_ENABLE
@@ -1788,7 +1761,7 @@ u8 mtk_dp_mst_drv_handler(struct mtk_dp *mtk_dp)
 			mtk_dptx_hdcp23_enable_encrypt(false);
 #endif
 #if ENABLE_SERDES_MST
-			mtk_dp_mst_init(mtk_dp);
+			mtk_dp_mst_serdes_init(mtk_dp);
 #else
 			mtk_dp_mst_drv_init(mtk_dp);
 #endif
@@ -1798,18 +1771,36 @@ u8 mtk_dp_mst_drv_handler(struct mtk_dp *mtk_dp)
 
 	case DP_STATE_IDLE: //wait DP Tx training done
 		if (mtk_dp->training_state == DP_TRAINING_STATE_NORMAL) {
-			DP_MSG("===MST Start===\n\n");
+			DP_MSG("===MST start===\n");
+
 #if ENABLE_SERDES_MST
-			mtk_dp_mst_start(mtk_dp);
+			mtk_dp_mst_serdes_start(mtk_dp);
 #else
 			mtk_dp_mst_drv_start(mtk_dp, &mtk_dp->mtk_mgr);
 #endif
+			if (mtk_dp->mst_dfp_change)
+				mtk_dp->mst_dfp_change = false;
+
+			if (mtk_dp->mst_abort_prepare) {
+				mtk_dp->mst_abort_prepare = false;
+				mtk_dp->mst_cancel_work = true;
+				break;
+			}
+
 			mtk_dp->state = DP_STATE_PREPARE;
+
+			if (mtk_dp->uevent_to_hwc) {
+				mtk_dp_hotplug_uevent(1);
+				mtk_dp->uevent_to_hwc = false;
+			} else {
+				DP_MSG("Skip uevent(1)\n");
+			}
 		}
 		break;
 
 	case DP_STATE_PREPARE:
-		DP_DBG("===MST Prepare===\n\n");
+		DP_MSG("===MST prepare===\n");
+
 		if (mtk_dp->video_enable) {
 			mtk_dp_mst_drv_fec_handler(mtk_dp);
 #if ENABLE_SERDES_MST
@@ -1834,12 +1825,13 @@ u8 mtk_dp_mst_drv_handler(struct mtk_dp *mtk_dp)
 #else
 			mtk_dp->state = DP_STATE_NORMAL;
 #endif
+		} else {
+			ret = DP_RET_WAIT_TRIGGER;
 		}
 		break;
 
 #if DPTX_MST_HDCP_ENABLE
 	case DP_STATE_AUTH:
-
 		if (mtk_dp->hdcp13_info.enable) {
 			if (mtk_dp->auth_status == AUTH_PASS) {
 				DP_MSG("HDCP 13 auth passed!\n");
@@ -1869,31 +1861,26 @@ u8 mtk_dp_mst_drv_handler(struct mtk_dp *mtk_dp)
 #endif
 
 	case DP_STATE_NORMAL:
-		DP_DBG("===MST Normal===\n\n");
-		#if DPTX_MST_HDCP_ENABLE
+		DP_MSG("===MST normal===\n");
+
+#if DPTX_MST_HDCP_ENABLE
 		if (mtk_dp->hdcp13_info.enable)
 			mtk_dptx_hdcp13_fsm();
 		else if (mtk_dp->hdcp_handle.enable)
 			mtk_dptx_hdcp23_fsm();
-		#endif
+#endif
 
 		if (mtk_dp->training_state != DP_TRAINING_STATE_NORMAL) {
 			DP_MSG("[MST] DPTX Link Status Change!%d\r\n", mtk_dp->training_state);
-#if ENABLE_SERDES_MST
-			mtk_dp_mst_stop(mtk_dp);
-#else
-			mtk_dp_mst_drv_stop(mtk_dp, &mtk_dp->mtk_mgr);
-#endif
-			mtk_dp_mst_drv_video_mute_all(mtk_dp);
-			mtk_dp_mst_drv_audio_mute_all(mtk_dp);
+			mtk_dp_mst_video_disable(mtk_dp);
 			mtk_dp->state = DP_STATE_INITIAL;
-			mtk_dp->mst_enable = true;
-		#if DPTX_MST_HDCP_ENABLE
+#if DPTX_MST_HDCP_ENABLE
 			mtk_dptx_hdcp13_enable_encrypt(false);
 			mtk_dptx_hdcp23_enable_encrypt(false);
-		#endif
+#endif
 		}
 		break;
+
 	default:
 		DP_ERR("[MST] Current State invalid, please check !!!\n");
 		break;

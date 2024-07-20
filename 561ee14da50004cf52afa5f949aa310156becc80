@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3a40c6d_54fdb8d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2024-07-20T03:07:21Z",
+      "side": 1,
+      "message": "Will this be sent upstream by Intel? I can file the Upstream Task bug for you, but I need to know the reason why this is not upstream first. And what the plan is. @kiran.k@intel.com",
+      "parentUuid": "047e3c73_3963ce95",
+      "revId": "561ee14da50004cf52afa5f949aa310156becc80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4929ee4d_1a5b8e2d",

@@ -18,6 +18,7 @@ static const uuid_t mtk_vdec_core_uuid =
 	UUID_INIT(0xBC50D971, 0xD4C9, 0x42C4,
 		  0x82, 0xCB, 0x34, 0x3F, 0xB7, 0xF3, 0x78, 0x91);
 
+#if IS_REACHABLE(CONFIG_OPTEE)
 /*
  * Check whether this driver supports decoder TA in the TEE instance,
  * represented by the params (ver/data) of this function.
@@ -166,3 +167,4 @@ void mtk_vcodec_dec_optee_close(struct mtk_vcodec_dec_dev *vcodec_dev)
 	mutex_unlock(&optee_private->tee_mutex);
 }
 EXPORT_SYMBOL_GPL(mtk_vcodec_dec_optee_close);
+#endif /* IS_REACHABLE(CONFIG_OPTEE) */

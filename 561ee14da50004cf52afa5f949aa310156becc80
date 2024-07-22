@@ -121,6 +121,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6b3696d3_832c3209",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1135154
+      },
+      "writtenOn": "2024-07-22T09:29:07Z",
+      "side": 1,
+      "message": "Ack! This was an urgent request from the Karis OEM to enable them for regulatory certification and the patch will be replaced with the upstream version once the upstream version is available.",
+      "parentUuid": "b54ae6a8_eed4591e",
+      "revId": "561ee14da50004cf52afa5f949aa310156becc80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4929ee4d_1a5b8e2d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3

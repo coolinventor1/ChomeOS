@@ -489,7 +489,7 @@ static void mtk_dpi_power_off(struct mtk_dpi *dpi)
 	if (--dpi->refcount != 0)
 		return;
 
-	dev_info(dpi->dev, "%s power off\n", __func__);
+	dev_info(dpi->dev, "power off\n");
 
 	mtk_dpi_disable(dpi);
 
@@ -593,31 +593,31 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 
 	pll_rate = vm.pixelclock * (1 << clksrc);
 
-	dev_info(dpi->dev, "%s pixel %lu clksrc %d pll_rate %lu\n",
-		 __func__, vm.pixelclock, clksrc, pll_rate);
+	dev_info(dpi->dev, "pixel %lu clksrc %d pll_rate %lu\n",
+		 vm.pixelclock, clksrc, pll_rate);
 
 	ret = clk_set_rate(dpi->pclk_src[TVDPLL_PLL], pll_rate / 4);
 	if (ret) {
-		dev_info(dpi->dev, "%s cannot set pclk_src[TVDPLL_PLL]: err=%d\n",
-			 __func__, ret);
+		dev_info(dpi->dev, "cannot set pclk_src[TVDPLL_PLL]: err=%d\n",
+			 ret);
 	}
 
 	ret = clk_set_parent(dpi->pclk, dpi->pclk_src[clksrc]);
 	if (ret) {
-		dev_info(dpi->dev, "%s clk_set_parent dp_intf->pclk: err=%d\n",
-			 __func__, ret);
+		dev_info(dpi->dev, "clk_set_parent dp_intf->pclk: err=%d\n",
+			 ret);
 	}
 
-	dev_info(dpi->dev, "%s dpintf->pclk_src[TVDPLL_PLL] =  %ld\n",
-		 __func__, clk_get_rate(dpi->pclk_src[TVDPLL_PLL]));
-	dev_info(dpi->dev, "%s dpintf->pclk_src[clksrc] =  %ld\n",
-		 __func__, clk_get_rate(dpi->pclk_src[clksrc]));
-	dev_info(dpi->dev, "%s dpintf->pclk =  %ld\n",
-		 __func__, clk_get_rate(dpi->pclk));
-	dev_info(dpi->dev, "%s dpintf->hf_fmm_ck =	%ld\n",
-		 __func__, clk_get_rate(dpi->hf_fmm_ck));
-	dev_info(dpi->dev, "%s dpintf->hf_fdp_ck =	%ld\n",
-		 __func__, clk_get_rate(dpi->hf_fdp_ck));
+	dev_info(dpi->dev, "dpintf->pclk_src[TVDPLL_PLL] =  %ld\n",
+		 clk_get_rate(dpi->pclk_src[TVDPLL_PLL]));
+	dev_info(dpi->dev, "dpintf->pclk_src[clksrc] =  %ld\n",
+		 clk_get_rate(dpi->pclk_src[clksrc]));
+	dev_info(dpi->dev, "dpintf->pclk =  %ld\n",
+		 clk_get_rate(dpi->pclk));
+	dev_info(dpi->dev, "dpintf->hf_fmm_ck =	%ld\n",
+		 clk_get_rate(dpi->hf_fmm_ck));
+	dev_info(dpi->dev, "dpintf->hf_fdp_ck =	%ld\n",
+		 clk_get_rate(dpi->hf_fdp_ck));
 
 	dpi_pol.ck_pol = MTK_DPI_POLARITY_FALLING;
 	dpi_pol.de_pol = MTK_DPI_POLARITY_RISING;
@@ -1112,7 +1112,7 @@ static const struct mtk_dpi_conf mt8196_dpintf_conf1 = {
 
 static void mt8196_get_clk(struct mtk_dpi *dp_intf)
 {
-	dev_info(dp_intf->dev, "%s+\n", __func__);
+	dev_info(dp_intf->dev, "get clk\n");
 
 	dp_intf->pclk = devm_clk_get(dp_intf->dev, "MUX_DP");
 	dp_intf->pclk_src[TCK_26M] = devm_clk_get(dp_intf->dev, "DPI_26M");
@@ -1202,15 +1202,15 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 
 	ret = clk_prepare_enable(dpi->pclk);
 	if (ret < 0)
-		dev_info(dev, "%s Failed to enable pclk:%d\n",
-			 __func__, ret);
+		dev_info(dev, "Failed to enable pclk:%d\n",
+			 ret);
 
 	ret = clk_set_parent(dpi->pclk, dpi->pclk_src[TCK_26M]);
 	if (ret < 0)
-		dev_info(dev, "%s Failed to clk_set_parent:%d\n",
-			 __func__, ret);
-	dev_info(dev, "%s dpintf->pclk:%ld\n",
-		 __func__, clk_get_rate(dpi->pclk));
+		dev_info(dev, "Failed to clk_set_parent:%d\n",
+			 ret);
+	dev_info(dev, "dpintf->pclk:%ld\n",
+		 clk_get_rate(dpi->pclk));
 
 	dpi->irq = platform_get_irq(pdev, 0);
 	if (dpi->irq < 0)

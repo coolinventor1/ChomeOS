@@ -938,8 +938,11 @@ struct mtk_dp {
 
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_DP_MST_SUPPORT)
 	bool mst_enable;
-	bool is_mst_start;
-	bool is_mst_fec_en;
+	bool mst_start;
+	bool mst_fec_en;
+	bool mst_dfp_change;
+	bool mst_cancel_work;
+	bool mst_abort_prepare;
 	struct drm_dp_mst_topology_mgr mgr;
 	struct mtk_drm_dp_mst_topology_mgr mtk_mgr;
 	struct mtk_dp_connector *mtk_connector[DP_ENCODER_NUM];

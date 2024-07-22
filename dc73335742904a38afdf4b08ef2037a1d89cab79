@@ -16,6 +16,23 @@
       "message": "Hey Lukasz and Shyam, I have a series up for review on the linux mailing list to add missing functionality to the UCSI power supply driver. But, these limitations in the UCSI power supply driver is blocking Brox. Can you help review this series for the 6.6 kernel while the upstream review is in progress? Let me know if you have any questions.",
       "revId": "dc73335742904a38afdf4b08ef2037a1d89cab79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0ed5a1_ca9ae0d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2024-07-22T17:35:32Z",
+      "side": 1,
+      "message": "Isn\u0027t there a bit in the first Fixed PDO which would give you this too, so you don\u0027t have to rely on having two structures? (the sink caps need to be discovered using a separate set of messages (Get_Sink_Cap, Sink_Cap), by the way, so it may come later than the first Source caps)...\n\nSee table Table 6-9 Fixed Supply PDO - Source, B29. 6.4.1.2.2.1 Dual-Role Power",
+      "revId": "dc73335742904a38afdf4b08ef2037a1d89cab79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

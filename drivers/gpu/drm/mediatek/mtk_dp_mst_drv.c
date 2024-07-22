@@ -1257,7 +1257,7 @@ static int mtk_drm_dp_mst_wait_tx_reply(struct mtk_drm_dp_mst_branch *mstb,
 #endif
 	while (++counter < 200) {
 		mdelay(1);
-		DP_MSG("wait reply %d, phy_status:%d\n",
+		DP_DBG("wait reply %d, phy_status:%d\n",
 		       counter, mst_mtk_dp->training_info.phy_status);
 
 		if ((mst_mtk_dp->training_info.phy_status & DPTX_PHY_HPD_INT_EVNET)
@@ -3739,7 +3739,7 @@ int mtk_drm_dp_calc_pbn_mode(int clock, int bpp, bool dsc)
 	else
 		pbn = (clock / 8) * bpp;
 
-	if (mst_mtk_dp->is_mst_fec_en) {
+	if (mst_mtk_dp->mst_fec_en) {
 		pbn = (pbn * 1030);
 		DP_DBG("Add %u\n", pbn);
 	} else {

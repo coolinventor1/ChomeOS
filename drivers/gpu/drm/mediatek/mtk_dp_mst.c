@@ -482,7 +482,7 @@ static void mtk_dp_mst_drv_fec_enable(struct mtk_dp *mtk_dp, const u8 enable)
 	mtk_dp_fec_enable(mtk_dp, enable);
 
 	if (!enable)
-		mtk_dp->is_mst_fec_en = false;
+		mtk_dp->mst_fec_en = false;
 }
 
 /**
@@ -1088,7 +1088,7 @@ int mtk_dp_mst_calc_pbn_mode(struct mtk_dp *mtk_dp, int clock, int bpp, bool dsc
 	else
 		pbn = (clock / 8) * bpp;
 
-	if (mtk_dp->is_mst_fec_en) {
+	if (mtk_dp->mst_fec_en) {
 		pbn = (pbn * 1030);
 		DP_DBG("Add %u\n", pbn);
 	} else {
@@ -1263,7 +1263,7 @@ void mtk_dp_mst_payload_handler(struct mtk_dp *mtk_dp)
 		return;
 	}
 
-	if (!mtk_dp->is_mst_start) {
+	if (!mtk_dp->mst_start) {
 		DP_ERR("unexpected code flow\n");
 		return;
 	}
@@ -1434,7 +1434,7 @@ void mtk_dp_mst_drv_payload_handler(struct mtk_dp *mtk_dp,
 		return;
 	}
 
-	if (!mtk_dp->is_mst_start) {
+	if (!mtk_dp->mst_start) {
 		DP_ERR("unexpected code flow\n");
 		return;
 	}
@@ -1456,11 +1456,11 @@ static void mtk_dp_mst_drv_fec_handler(struct mtk_dp *mtk_dp)
 	mtk_dp_mst_drv_send_remote_dpcd_read_fec_en(mgr,
 						    mstb, &dpcd_fec_support);
 
-	mtk_dp->is_mst_fec_en = dpcd_fec_support && mtk_dp->has_fec;
-	DP_MSG("Support FEC %d\n", mtk_dp->is_mst_fec_en);
+	mtk_dp->mst_fec_en = dpcd_fec_support && mtk_dp->has_fec;
+	DP_MSG("Support FEC %d\n", mtk_dp->mst_fec_en);
 
 	// should call mhal_DPTx_FECInitialSetting() before this function
-	mtk_dp_mst_drv_fec_enable(mtk_dp, mtk_dp->is_mst_fec_en); //DPCD_00090 bit0
+	mtk_dp_mst_drv_fec_enable(mtk_dp, mtk_dp->mst_fec_en); //DPCD_00090 bit0
 #endif
 }
 
@@ -1520,7 +1520,7 @@ void mtk_dp_mst_drv_start(struct mtk_dp *mtk_dp, struct mtk_drm_dp_mst_topology_
 		return;
 	}
 
-	mtk_dp->is_mst_start = true;
+	mtk_dp->mst_start = true;
 
 	/* Clear any leftover MST state we didn't set ourselves by first
 	 * disabling MST if it was already enabled
@@ -1544,7 +1544,7 @@ void mtk_dp_mst_drv_start(struct mtk_dp *mtk_dp, struct mtk_drm_dp_mst_topology_
  */
 void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp, struct mtk_drm_dp_mst_topology_mgr *mgr)
 {
-	mtk_dp->is_mst_start = false;
+	mtk_dp->mst_start = false;
 	DP_MSG("MST stop\n");
 
 	mtk_dp_mst_drv_fec_enable(mtk_dp, false);
@@ -1586,7 +1586,7 @@ void mtk_dp_mst_serdes_init(struct mtk_dp *mtk_dp)
 
 void mtk_dp_mst_serdes_start(struct mtk_dp *mtk_dp)
 {
-	mtk_dp->is_mst_start = true;
+	mtk_dp->mst_start = true;
 
 	mtk_dp_mst_hal_tx_enable(mtk_dp, true);
 	mtk_dp_mst_hal_mst_config(mtk_dp);
@@ -1597,7 +1597,7 @@ void mtk_dp_mst_serdes_stop(struct mtk_dp *mtk_dp)
 	u8 temp_value[0x3] = {0x0, 0x0, 0x3F};
 	u8 ret = 0;
 
-	mtk_dp->is_mst_start = false;
+	mtk_dp->mst_start = false;
 	DP_MSG("MST stop\n");
 
 	mtk_dp_mst_drv_fec_enable(mtk_dp, false);
@@ -1665,6 +1665,11 @@ void mtk_dp_mst_drv_reset(struct mtk_dp *mtk_dp,
 			  struct mtk_drm_dp_mst_topology_mgr *mgr, u8 is_plug)
 {
 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
+
+	if (mtk_dp->mst_dfp_change) {
+		DP_MSG("dfp change, no need reset\n");
+		return;
+	}
 
 	DP_MSG("Reset MST, is_plug %d\r\n", is_plug);
 	mtk_dp_mst_drv_video_mute_all(mtk_dp);
@@ -1747,7 +1752,8 @@ u8 mtk_dp_mst_drv_handler(struct mtk_dp *mtk_dp)
 	switch (mtk_dp->state) {
 	case DP_STATE_INITIAL:  // wait primary branch support Mst
 		if (mtk_dp->mst_enable) {
-			DP_MSG("===MST Enable===\n\n");
+			DP_MSG("===MST enable===\n");
+
 			mtk_dp_mst_drv_video_mute_all(mtk_dp);
 			mtk_dp_mst_drv_audio_mute_all(mtk_dp);
 #if DPTX_MST_HDCP_ENABLE
@@ -1765,12 +1771,21 @@ u8 mtk_dp_mst_drv_handler(struct mtk_dp *mtk_dp)
 
 	case DP_STATE_IDLE: //wait DP Tx training done
 		if (mtk_dp->training_state == DP_TRAINING_STATE_NORMAL) {
-			DP_MSG("===MST Start===\n\n");
+			DP_MSG("===MST start===\n");
+
 #if ENABLE_SERDES_MST
 			mtk_dp_mst_serdes_start(mtk_dp);
 #else
 			mtk_dp_mst_drv_start(mtk_dp, &mtk_dp->mtk_mgr);
 #endif
+			if (mtk_dp->mst_dfp_change)
+				mtk_dp->mst_dfp_change = false;
+
+			if (mtk_dp->mst_abort_prepare) {
+				mtk_dp->mst_abort_prepare = false;
+				mtk_dp->mst_cancel_work = true;
+				break;
+			}
 
 			mtk_dp->state = DP_STATE_PREPARE;
 
@@ -1784,7 +1799,8 @@ u8 mtk_dp_mst_drv_handler(struct mtk_dp *mtk_dp)
 		break;
 
 	case DP_STATE_PREPARE:
-		DP_MSG("===MST Prepare===\n\n");
+		DP_MSG("===MST prepare===\n");
+
 		if (mtk_dp->video_enable) {
 			mtk_dp_mst_drv_fec_handler(mtk_dp);
 #if ENABLE_SERDES_MST
@@ -1816,7 +1832,6 @@ u8 mtk_dp_mst_drv_handler(struct mtk_dp *mtk_dp)
 
 #if DPTX_MST_HDCP_ENABLE
 	case DP_STATE_AUTH:
-
 		if (mtk_dp->hdcp13_info.enable) {
 			if (mtk_dp->auth_status == AUTH_PASS) {
 				DP_MSG("HDCP 13 auth passed!\n");
@@ -1846,24 +1861,26 @@ u8 mtk_dp_mst_drv_handler(struct mtk_dp *mtk_dp)
 #endif
 
 	case DP_STATE_NORMAL:
-		DP_DBG("===MST Normal===\n\n");
-		#if DPTX_MST_HDCP_ENABLE
+		DP_MSG("===MST normal===\n");
+
+#if DPTX_MST_HDCP_ENABLE
 		if (mtk_dp->hdcp13_info.enable)
 			mtk_dptx_hdcp13_fsm();
 		else if (mtk_dp->hdcp_handle.enable)
 			mtk_dptx_hdcp23_fsm();
-		#endif
+#endif
 
 		if (mtk_dp->training_state != DP_TRAINING_STATE_NORMAL) {
 			DP_MSG("[MST] DPTX Link Status Change!%d\r\n", mtk_dp->training_state);
 			mtk_dp_mst_video_disable(mtk_dp);
 			mtk_dp->state = DP_STATE_INITIAL;
-		#if DPTX_MST_HDCP_ENABLE
+#if DPTX_MST_HDCP_ENABLE
 			mtk_dptx_hdcp13_enable_encrypt(false);
 			mtk_dptx_hdcp23_enable_encrypt(false);
-		#endif
+#endif
 		}
 		break;
+
 	default:
 		DP_ERR("[MST] Current State invalid, please check !!!\n");
 		break;

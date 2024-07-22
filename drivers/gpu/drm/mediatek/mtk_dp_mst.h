@@ -26,4 +26,6 @@ int mtk_dp_mst_drv_calculate_pbn(struct mtk_dp *mtk_dp,
 u8 mtk_dp_mst_drv_find_vcpi_slots(struct mtk_dp *mtk_dp,
 				  int pbn_div, const int pbn_allocating);
 void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp, struct mtk_drm_dp_mst_topology_mgr *mgr);
+void mtk_dp_mst_drv_reset(struct mtk_dp *mtk_dp,
+			  struct mtk_drm_dp_mst_topology_mgr *mgr, u8 is_plug);
 #endif

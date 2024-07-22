@@ -33,6 +33,24 @@
       "message": "Isn\u0027t there a bit in the first Fixed PDO which would give you this too, so you don\u0027t have to rely on having two structures? (the sink caps need to be discovered using a separate set of messages (Get_Sink_Cap, Sink_Cap), by the way, so it may come later than the first Source caps)...\n\nSee table Table 6-9 Fixed Supply PDO - Source, B29. 6.4.1.2.2.1 Dual-Role Power",
       "revId": "dc73335742904a38afdf4b08ef2037a1d89cab79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2cc4566_a2c31511",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-07-22T22:14:02Z",
+      "side": 1,
+      "message": "Thanks, I didn\u0027t think UCSI had exposed the PDO type. Only fixed PDOs have that bit.\n\nOn a second look, I see PDO type is just bits 30 and 31. I\u0027ll switch to checking bit 29 to determine if a partner is DRP.",
+      "parentUuid": "df0ed5a1_ca9ae0d7",
+      "revId": "dc73335742904a38afdf4b08ef2037a1d89cab79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

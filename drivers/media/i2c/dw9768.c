@@ -299,10 +299,10 @@ static int dw9768_release(struct dw9768 *dw9768)
 			     dw9768->move_delay_us + 1000);
 	}
 
-	ret = i2c_smbus_write_byte_data(client, DW9768_RING_PD_CONTROL_REG,
+/* 	ret = i2c_smbus_write_byte_data(client, DW9768_RING_PD_CONTROL_REG,
 					DW9768_PD_MODE_EN);
 	if (ret < 0)
-		return ret;
+		return ret; */
 
 	/*
 	 * DW9769 requires waiting delay time of t_OPR

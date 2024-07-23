@@ -14,6 +14,16 @@
 	compatible = "google,ciri-sku4", "google,ciri", "mediatek,mt8188";
 };
 
+&aud_etdm_spk_on {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO11__FUNC_O_I2SO1_D0>,
+				 <PINMUX_GPIO113__FUNC_B0_TDMIN_BCK>,
+				 <PINMUX_GPIO119__FUNC_B0_TDMIN_LRCK>,
+				 <PINMUX_GPIO120__FUNC_I0_TDMIN_DI>;
+				 drive-strength = <MTK_DRIVE_8mA>;
+		};
+};
+
 &i2c0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c0_pin>;

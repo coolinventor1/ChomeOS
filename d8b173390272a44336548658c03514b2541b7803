@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7efde21c_8d172a41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-07-23T14:43:58Z",
+      "side": 1,
+      "message": "Dumb question: Can the same drive strength also apply to MAX98390?\n\nWondering if there\u0027s chance to make it a generic config in the dtsi... if that won\u0027t work then I\u0027m fine with this.",
+      "revId": "d8b173390272a44336548658c03514b2541b7803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "if there is a keyboard backlight support, we will need this CL, otherwise, this CL won\u0027t be needed.",
       "revId": "3ce5b563dbcf1437b3427de2d781a0d990c0a1a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53372f26_eb04dbf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2024-07-23T10:56:16Z",
+      "side": 1,
+      "message": "Thanks for your reply.",
+      "parentUuid": "607fe030_1561ec4b",
+      "revId": "3ce5b563dbcf1437b3427de2d781a0d990c0a1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

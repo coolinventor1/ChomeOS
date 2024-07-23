@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c331042_694a7dbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-07-23T01:29:00Z",
+      "side": 1,
+      "message": "Hi @yunkec@chromium.org! This change can pass https://crrev.com/c/5725316. Could you start reviewing this?",
+      "revId": "6e340365507c777ce0f8322c0400bb3b5a83b9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1bf4219_8e221a33",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-07-23T01:29:00Z",
+      "side": 1,
+      "message": "Probably outdated comments for both.\n\nPlus, dma_processing_lock seems to also protect dma_processing_count?",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b292bb39_64d209ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.h",
+              "range": {
+                "startLine": 396,
+                "startChar": 0,
+                "endLine": 397,
+                "endChar": 0
+              },
+              "replacement": "\tspinlock_t dma_pending_lock; /* protect dma_pending */\n"
+            },
+            {
+              "path": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.h",
+              "range": {
+                "startLine": 398,
+                "startChar": 0,
+                "endLine": 399,
+                "endChar": 0
+              },
+              "replacement": "\tspinlock_t dma_processing_lock; /* protect dma_processing and dma_processing_count */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6e340365507c777ce0f8322c0400bb3b5a83b9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

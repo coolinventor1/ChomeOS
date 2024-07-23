@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144921f2_0d0d7f9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-23T02:44:21Z",
+      "side": 1,
+      "message": "Please stop using the original corsola upstream task. Open a new one to track Wugtrio.",
+      "revId": "e47f1ddb21813c7d24d4fd0b5808b376bfea3c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

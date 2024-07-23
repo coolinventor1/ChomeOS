@@ -98,6 +98,10 @@
 #define MOGH_EN				BIT(29)
 #define MOGH_RW				BIT(28)
 
+/* SMMU translation fault TBUx */
+#define SMMUWP_TF_TBU_MSK		GENMASK(26, 24)
+#define SMMUWP_TF_TBU(tbu)		FIELD_PREP(SMMUWP_TF_TBU_MSK, tbu)
+
 #define SMMU_FAULT_RS_INTERVAL		DEFAULT_RATELIMIT_INTERVAL
 #define SMMU_FAULT_RS_BURST		(1)
 
@@ -116,6 +120,11 @@
 #define SMMU_NEED			(4)
 #define SMMU_NONEED			(5)
 
+/* plat flags: */
+#define SMMU_CLK_AO_EN			BIT(1)
+#define MTK_SMMU_HAS_FLAG(pdata, _x)	\
+			  ((((pdata)->flags) & (_x)) == (_x))
+
 enum mtk_smmu_type {
 	MTK_SMMU_MM,
 	MTK_SMMU_APU,
@@ -128,6 +137,7 @@ struct mtk_smmu_v3_plat {
 	u32			wp_offset;
 	unsigned int		tbu_cnt;
 	enum mtk_smmu_type	smmu_type;
+	u32				flags;
 };
 
 struct mtk_smmu_v3 {
@@ -146,6 +156,7 @@ static const struct mtk_smmu_v3_plat mt8196_data_soc = {
 	.wp_offset		= WP_OFFSET_MT8196,
 	.tbu_cnt		= 3,
 	.smmu_type		= MTK_SMMU_SOC,
+	.flags			= SMMU_CLK_AO_EN,
 };
 static const struct mtk_smmu_v3_plat mt8196_data_apu = {
 	.wp_offset		= 0x1e0000,
@@ -161,6 +172,7 @@ struct mtk_smmu_v3_of_device_data {
 static const struct mtk_smmu_v3_of_device_data mtk_smmu_v3_of_ids[] = {
 	{ .compatible = "mediatek,mt8196-mm-smmu", .data = &mt8196_data_mm},
 	{ .compatible = "mediatek,mt8196-soc-smmu", .data = &mt8196_data_soc},
+	/* { .compatible = "mediatek,mt8196-apu-smmu", .data = &mt8196_data_apu}, */
 };
 
 static inline struct mtk_smmu_v3 *to_mtk_smmu_v3(struct arm_smmu_device *smmu)
@@ -179,10 +191,6 @@ static const struct mtk_smmu_v3_plat *mtk_smmu_v3_get_plat_data(const struct dev
 	}
 	return NULL;
 }
-
-#define SMC_SMMU_SUCCESS			(0)
-#define SMC_SMMU_FAIL				(1)
-#define SMC_SMMU_NOSUPPORT			(-1)
 
 /*
  * SMMU TF-A SMC cmd format:
@@ -227,11 +235,11 @@ int mtk_smmu_sec_init(u32 smmu_type)
 	ret = mtk_smmu_atf_call_common(smmu_type, SMMU_SECURE_INIT);
 	if (ret) {
 		pr_info("%s, smc call fail:%d, type:%u\n", __func__, ret, smmu_type);
-		return SMC_SMMU_FAIL;
+		return -EINVAL;
 	}
 	pr_info("%s, smc call ret:%d, type:%u\n", __func__, ret, smmu_type);
 
-	return SMC_SMMU_SUCCESS;
+	return 0;
 }
 
 int mtk_smmu_pm_get(uint32_t smmu_type)
@@ -239,12 +247,11 @@ int mtk_smmu_pm_get(uint32_t smmu_type)
 	int ret;
 
 	ret = mtk_smmu_atf_call_common(smmu_type, SMMU_SECURE_PM_GET);
-	if (ret)
-		return SMC_SMMU_FAIL;
-
-	pr_info("%s, smc call ret:%d, type:%u\n", __func__, ret, smmu_type);
-
-	return SMC_SMMU_SUCCESS;
+	if (ret) {
+		pr_info("%s, smc call fail. ret:%d, type:%u\n", __func__, ret, smmu_type);
+		return -EINVAL;
+	}
+	return 0;
 }
 
 int mtk_smmu_pm_put(uint32_t smmu_type)
@@ -254,10 +261,9 @@ int mtk_smmu_pm_put(uint32_t smmu_type)
 	ret = mtk_smmu_atf_call_common(smmu_type, SMMU_SECURE_PM_PUT);
 	if (ret) {
 		pr_info("%s, smc call fail:%d, type:%u\n", __func__, ret, smmu_type);
-		return SMC_SMMU_FAIL;
+		return -EINVAL;
 	}
-
-	return SMC_SMMU_SUCCESS;
+	return 0;
 }
 
 static inline void smmu_write_field(void __iomem *base,
@@ -341,13 +347,20 @@ static void smmuwp_clear_tf(void __iomem *wp_base)
 	smmu_write_field(wp_base, SMMUWP_GLB_CTL0, CTL0_ABT_CNT_CLR, 0);
 }
 
+static u32 smmuwp_fault_id(u32 axi_id, u32 tbu_id)
+{
+	u32 fault_id = (axi_id & ~SMMUWP_TF_TBU_MSK) | (SMMUWP_TF_TBU(tbu_id));
+
+	return fault_id;
+}
+
 /* Process TBU translation fault Monitor */
 static bool smmuwp_process_tf(struct arm_smmu_device *smmu)
 {
 	struct mtk_smmu_v3 *mtk_smmu_v3 = to_mtk_smmu_v3(smmu);
 	void __iomem *wp_base = mtk_smmu_v3->wp_base;
 	unsigned int sid, ssid, secsidv, ssidv;
-	u32 i, regval, va35_32, axiid;
+	u32 i, regval, va35_32, axiid, fault_id;
 	u64 fault_iova;//, fault_pa;
 	bool tf_det = false;
 
@@ -358,7 +371,7 @@ static bool smmuwp_process_tf(struct arm_smmu_device *smmu)
 
 		tf_det = true;
 		axiid = FIELD_GET(RTFM0_FAULT_AXI_ID, regval);
-		/* fault_id = smmuwp_fault_id(axiid, i); */
+		fault_id = smmuwp_fault_id(axiid, i);
 
 		regval = readl_relaxed(wp_base + SMMUWP_TBUx_RTFM1(i));
 		va35_32 = FIELD_GET(RTFM1_FAULT_VA_35_32, regval);
@@ -370,9 +383,9 @@ static bool smmuwp_process_tf(struct arm_smmu_device *smmu)
 		ssid = FIELD_GET(RTFM2_FAULT_SSID, regval);
 		ssidv = FIELD_GET(RTFM2_FAULT_SSIDV, regval);
 		secsidv = FIELD_GET(RTFM2_FAULT_SECSID, regval);
-		dev_info(smmu->dev,
-			 "TBU_id-%d-axi_id:0x%x, TF read in %s world, iova:0x%llx,  sid:%d, ssid:%d, ssidv:%d, secsidv:%d\n",
-			 i, axiid, STRSEC(secsidv), fault_iova, sid, ssid, ssidv, secsidv);
+		dev_err_ratelimited(smmu->dev,
+			 "TBU_id-%d-fault_id:0x%x(0x%x), TF read in %s world, iova:0x%llx,  sid:%d, ssid:%d, ssidv:%d, secsidv:%d\n",
+			 i, fault_id, axiid, STRSEC(secsidv), fault_iova, sid, ssid, ssidv, secsidv);
 
 write:
 		regval = readl_relaxed(wp_base + SMMUWP_TBUx_WTFM0(i));
@@ -381,7 +394,7 @@ write:
 
 		tf_det = true;
 		axiid = FIELD_GET(WTFM0_FAULT_AXI_ID, regval);
-		/* fault_id = smmuwp_fault_id(axiid, i); */
+		fault_id = smmuwp_fault_id(axiid, i);
 
 		regval = readl_relaxed(wp_base + SMMUWP_TBUx_WTFM1(i));
 		va35_32 = FIELD_GET(WTFM1_FAULT_VA_35_32, regval);
@@ -393,9 +406,9 @@ write:
 		ssid = FIELD_GET(WTFM2_FAULT_SSID, regval);
 		ssidv = FIELD_GET(WTFM2_FAULT_SSIDV, regval);
 		secsidv = FIELD_GET(WTFM2_FAULT_SECSID, regval);
-		dev_info(smmu->dev,
-			 "TBU_id-%d-axi_id:0x%x, TF write in %s world, iova:0x%llx,  sid:%d, ssid:%d, ssidv:%d, secsidv:%d\n",
-			 i, axiid, STRSEC(secsidv), fault_iova, sid, ssid, ssidv, secsidv);
+		dev_err_ratelimited(smmu->dev,
+			 "TBU_id-%d-fault_id:0x%x(0x%x), TF write in %s world, iova:0x%llx,  sid:%d, ssid:%d, ssidv:%d, secsidv:%d\n",
+			 i, fault_id, axiid, STRSEC(secsidv), fault_iova, sid, ssid, ssidv, secsidv);
 	}
 
 	if (!tf_det)
@@ -431,34 +444,34 @@ static unsigned int smmuwp_process_intr(struct arm_smmu_device *smmu)
 
 	if (irq_sta & STA_TCU_GLB_INTR) {
 		pend_cnt = smmuwp_consume_intr(wp_base, STA_TCU_GLB_INTR);
-		dev_info(smmu->dev,
+		dev_dbg(smmu->dev,
 			 "IRQ_STA:0x%x, Non-secure TCU global interrupt detected pending_cnt: %d\n",
 			 irq_sta, pend_cnt);
 	}
 
 	if (irq_sta & STA_TCU_CMD_SYNC_INTR) {
 		pend_cnt = smmuwp_consume_intr(wp_base, STA_TCU_CMD_SYNC_INTR);
-		dev_info(smmu->dev,
+		dev_dbg(smmu->dev,
 			 "IRQ_STA:0x%x, Non-secure TCU CMD_SYNC interrupt detected pending_cnt: %d\n",
 			 irq_sta, pend_cnt);
 	}
 
 	if (irq_sta & STA_TCU_EVTQ_INTR) {
 		pend_cnt = smmuwp_consume_intr(wp_base, STA_TCU_EVTQ_INTR);
-		dev_info(smmu->dev,
+		dev_dbg(smmu->dev,
 			 "IRQ_STA:0x%x, Non-secure TCU EVTQ interrupt detected pending_cnt: %d\n",
 			 irq_sta, pend_cnt);
 	}
 
 	if (irq_sta & STA_TCU_PRI_INTR) {
 		pend_cnt = smmuwp_consume_intr(wp_base, STA_TCU_PRI_INTR);
-		dev_info(smmu->dev, "IRQ_STA:0x%x, TCU PRI interrupt detected pending_cnt: %d\n",
+		dev_dbg(smmu->dev, "IRQ_STA:0x%x, TCU PRI interrupt detected pending_cnt: %d\n",
 			 irq_sta, pend_cnt);
 	}
 
 	if (irq_sta & STA_TCU_PMU_INTR) {
 		pend_cnt = smmuwp_consume_intr(wp_base, STA_TCU_PMU_INTR);
-		dev_info(smmu->dev, "IRQ_STA:0x%x, TCU PMU interrupt detected pending_cnt: %d\n",
+		dev_dbg(smmu->dev, "IRQ_STA:0x%x, TCU PMU interrupt detected pending_cnt: %d\n",
 			 irq_sta, pend_cnt);
 	}
 
@@ -472,9 +485,33 @@ static int mtk_smmu_v3_irq_handler(int irq, struct arm_smmu_device *smmu)
 	return 0;//IRQ_HANDLED;
 }
 
+static int mtk_smmu_power_get(struct arm_smmu_device *smmu)
+{
+	struct mtk_smmu_v3 *mtk_smmuv3 = to_mtk_smmu_v3(smmu);
+	const struct mtk_smmu_v3_plat *plat_data = mtk_smmuv3->plat_data;
+
+	if (MTK_SMMU_HAS_FLAG(plat_data, SMMU_CLK_AO_EN))
+		return 0;
+
+	return mtk_smmu_pm_get(plat_data->smmu_type);
+}
+
+static int mtk_smmu_power_put(struct arm_smmu_device *smmu)
+{
+	struct mtk_smmu_v3 *mtk_smmuv3 = to_mtk_smmu_v3(smmu);
+	const struct mtk_smmu_v3_plat *plat_data = mtk_smmuv3->plat_data;
+
+	if (MTK_SMMU_HAS_FLAG(plat_data, SMMU_CLK_AO_EN))
+		return 0;
+
+	return mtk_smmu_pm_put(plat_data->smmu_type);
+}
+
 static const struct arm_smmu_v3_impl mtk_smmu_v3_impl = {
 	.combined_irq_handle = mtk_smmu_v3_irq_handler,
 	.smmu_evt_handler = mtk_smmu_evt_handler,
+	.smmu_power_get = mtk_smmu_power_get,
+	.smmu_power_put = mtk_smmu_power_put,
 };
 
 struct arm_smmu_device *arm_smmu_v3_impl_mtk_init(struct arm_smmu_device *smmu)
@@ -502,11 +539,12 @@ struct arm_smmu_device *arm_smmu_v3_impl_mtk_init(struct arm_smmu_device *smmu)
 	mtk_smmu_v3->wp_base = devm_ioremap_resource(dev, &wp_res);
 	if (IS_ERR(mtk_smmu_v3->wp_base))
 		return PTR_ERR(mtk_smmu_v3->wp_base);
-	dev_info(dev, "Get wrapper platform data yong. wp %p -io 0x%llx\n",
+	dev_info(dev, "Get wrapper platform data. wp %p -io 0x%llx\n",
 		 mtk_smmu_v3->wp_base,  wp_res.start);
 
 	mtk_smmu_sec_init(mtk_smmu_v3->plat_data->smmu_type);
 	mtk_smmu_pm_get(mtk_smmu_v3->plat_data->smmu_type);
 	smmu_init_wpcfg(smmu);
+	mtk_smmu_pm_put(mtk_smmu_v3->plat_data->smmu_type);
 	return &mtk_smmu_v3->smmu;
 }

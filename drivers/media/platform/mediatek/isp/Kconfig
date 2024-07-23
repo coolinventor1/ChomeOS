@@ -1,6 +1,5 @@
 config VIDEO_MEDIATEK_ISP_PASS1
 	tristate "Mediatek ISP Pass 1 driver"
-	depends on VIDEO_V4L2
 	depends on ARCH_MEDIATEK
 	depends on REMOTEPROC
 	select V4L2_FWNODE
@@ -20,7 +19,7 @@ config VIDEO_MEDIATEK_ISP_PASS1
 
 config VIDEO_MEDIATEK_ISP_DIP
 	tristate "Mediatek Digital Image Processing function"
-	select MTK_SCP
+	depends on MTK_SCP
 	depends on VIDEO_MEDIATEK_MDP3
 	depends on REMOTEPROC
 	select VIDEO_V4L2_SUBDEV_API
@@ -42,7 +41,7 @@ config VIDEO_MEDIATEK_ISP_DIP
 
 config MTK_SENINF
 	tristate "Mediatek mipi csi2 driver"
-	depends on VIDEO_V4L2 && VIDEO_V4L2_SUBDEV_API
+	depends on VIDEO_V4L2_SUBDEV_API
 	depends on MEDIA_CAMERA_SUPPORT
 	select V4L2_FWNODE
 

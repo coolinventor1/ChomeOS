@@ -16,6 +16,24 @@
       "message": "(the backport was necessary becuase `cdns3-ti.c` doesn\u0027t exist in 5.4)",
       "revId": "3b7f25721a729b452d602c87377e790a3ad57cb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ac40da_f70602ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-07-23T15:50:39Z",
+      "side": 1,
+      "message": "sometimes that\u0027s worth sticking in the \"Conflicts\" section in the description. but there aren\u0027t very strict rules there, so this is fine too.",
+      "parentUuid": "2a989c09_f1ffb64e",
+      "revId": "3b7f25721a729b452d602c87377e790a3ad57cb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3106c383_516bd94a",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-24T07:00:34Z",
+      "side": 1,
+      "message": "Maybe we could change the function name to avoid misunderstanding between CMA and carveout.",
+      "parentUuid": "25fe4e98_378e90db",
+      "range": {
+        "startLine": 376,
+        "startChar": 14,
+        "endLine": 376,
+        "endChar": 43
+      },
+      "revId": "ecea4cf74604b5629159f89dd432b375531e0378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2c8679d_4a16af55",
         "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
         "patchSetId": 2

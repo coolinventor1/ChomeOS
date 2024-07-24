@@ -183,30 +183,25 @@
 	pcie_3v3_en: pcie-3v3-en-regulator {
 		compatible = "regulator-fixed";
 		regulator-name = "pcie_3v3_en";
+		pinctrl-names = "default";
+		pinctrl-0 = <&en_pp3300_pcie>;
 		regulator-always-on;
 		gpio = <&pio 12 0>;
 		enable-active-high;
+		vin-supply = <&pp3300_z1>;
 	};
 
 	pp3300_dx_edp: pp3300-dx-edp-regulator {
 		compatible = "regulator-fixed";
 		regulator-name = "pp3300_dx_edp";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&en_pp3300_dxedp>;
 		enable-active-high;
 		regulator-boot-on;
 		gpio = <&pio 27 GPIO_ACTIVE_HIGH>;
 		vin-supply = <&dx_pp3300>;
-	};
-
-	pp3300_mipi: regulator-pp3300-mipi {
-		compatible = "regulator-fixed";
-		regulator-name = "pp3300_mipi";
-		regulator-min-microvolt = <3300000>;
-		regulator-max-microvolt = <3300000>;
-		regulator-always-on;
-		regulator-boot-on;
-		enable-active-high;
 	};
 
 	pp3300_mipi_tchscr: regulator-pp3300-mipi-tchscr {
@@ -217,7 +212,7 @@
 		enable-active-high;
 		regulator-boot-on;
 		gpio = <&pio 144 GPIO_ACTIVE_HIGH>;
-		vin-supply = <&pp3300_mipi>;
+		vin-supply = <&pp3300_z1>;
 	};
 
 	/*
@@ -1060,6 +1055,13 @@
 	edp_pins_default: edp-default-pins {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO17__FUNC_I0_EDP_TX_HPD>;
+		};
+	};
+
+	en_pp3300_pcie: en-pp3300-pcie-pins {
+		pins-en-pp3300-wlan-x {
+			pinmux = <PINMUX_GPIO12__FUNC_B_GPIO12>;
+			output-low;
 		};
 	};
 

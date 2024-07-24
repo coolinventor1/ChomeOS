@@ -16,6 +16,24 @@
       "message": "Dumb question: Can the same drive strength also apply to MAX98390?\n\nWondering if there\u0027s chance to make it a generic config in the dtsi... if that won\u0027t work then I\u0027m fine with this.",
       "revId": "d8b173390272a44336548658c03514b2541b7803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e434082_de3148f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2024-07-24T01:06:14Z",
+      "side": 1,
+      "message": "It seems that the MAX98390 spec does not require a rise time. We will confirm with the vendor. If possible, I will change to generic config. Thanks",
+      "parentUuid": "7efde21c_8d172a41",
+      "revId": "d8b173390272a44336548658c03514b2541b7803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

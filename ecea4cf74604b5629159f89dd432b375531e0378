@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53f829f4_c0ec7048",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-07-24T06:57:48Z",
+      "side": 1,
+      "message": "Since dynamic CMA and carveout memory share the same interface. \nTo aovid misunderstanding, change the funciton name: \nmtk_restricted_memory_cma_allocate \u003d\u003d\u003e mtk_restricted_memory_resv_allocate, mtk_restricted_memory_cma_free \u003d\u003d\u003e mtk_restricted_memory_resv_free,\nIf the heap name is changed, the heap user (such as the DRM module) needs to determine what type of memory is currently in use and switch the heap name accordingly. Switching from dynamic CMA to carveout memory should be invisible for restricted heap users.",
+      "parentUuid": "d2c8679d_4a16af55",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 3
+      },
+      "revId": "ecea4cf74604b5629159f89dd432b375531e0378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c4b36a6_e3c8aaa3",
         "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
         "patchSetId": 2

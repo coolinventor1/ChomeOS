@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f90dd538_19c3a287",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-07-24T01:45:37Z",
+      "side": 1,
+      "message": "comment a bit.\n/* If it is a CMA, the system may be reuse it. otherwise it is only for TEE. */\nBool isCMA;",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 22
+      },
+      "revId": "ecea4cf74604b5629159f89dd432b375531e0378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1dc1818_53e5e483",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-07-24T01:45:37Z",
+      "side": 1,
+      "message": "data-\u003eisCMA",
+      "range": {
+        "startLine": 288,
+        "startChar": 5,
+        "endLine": 288,
+        "endChar": 25
+      },
+      "revId": "ecea4cf74604b5629159f89dd432b375531e0378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25fe4e98_378e90db",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-07-24T01:45:37Z",
+      "side": 1,
+      "message": "It looks we should define a new MTK_SECURE_MEMORY_TYPE_CM_CARVEOUT",
+      "range": {
+        "startLine": 376,
+        "startChar": 14,
+        "endLine": 376,
+        "endChar": 43
+      },
+      "revId": "ecea4cf74604b5629159f89dd432b375531e0378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c8679d_4a16af55",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-07-24T01:45:37Z",
+      "side": 1,
+      "message": "/* Add a new */\n{\n\t.name\t\t\u003d \"restricted_mtk_carvout\",\n\t.ops\t\t\u003d \u0026mtk_restricted_heap_ops_cma,\n\t.priv_data\t\u003d \u0026mtk_restricted_heap_data_carvout,\n},",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 3
+      },
+      "revId": "ecea4cf74604b5629159f89dd432b375531e0378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c4b36a6_e3c8aaa3",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-07-24T01:45:37Z",
+      "side": 1,
+      "message": "bool is_cma \u003d of_get_flat_dt_prop(node, \"reusable\", NULL);",
+      "revId": "ecea4cf74604b5629159f89dd432b375531e0378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a50cd5e_246da577",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-07-24T01:45:37Z",
+      "side": 1,
+      "message": "if (is_cma)\n   cma_init_reserved_mem",
+      "revId": "ecea4cf74604b5629159f89dd432b375531e0378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

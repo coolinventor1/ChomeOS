@@ -16,6 +16,29 @@
       "message": "The most thing is update the binding description.",
       "revId": "bfeab49a34cd402371b34ac63888205e6714e1f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42554568_4e5bef23",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-07-24T03:33:32Z",
+      "side": 1,
+      "message": "restricted_region: secure_region",
+      "range": {
+        "startLine": 219,
+        "startChar": 30,
+        "endLine": 219,
+        "endChar": 34
+      },
+      "revId": "bfeab49a34cd402371b34ac63888205e6714e1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

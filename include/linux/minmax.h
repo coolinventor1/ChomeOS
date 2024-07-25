@@ -9,13 +9,24 @@
 /*
  * min()/max()/clamp() macros must accomplish three things:
  *
- * - avoid multiple evaluations of the arguments (so side-effects like
+ * - Avoid multiple evaluations of the arguments (so side-effects like
  *   "x++" happen only once) when non-constant.
+<<<<<<< HEAD   (ec65a1 UPSTREAM: input: Add event code for accessibility key)
  * - perform signed v unsigned type-checking (to generate compile
  *   errors instead of nasty runtime surprises).
  * - retain result as a constant expressions when called with only
+=======
+ * - Retain result as a constant expressions when called with only
+>>>>>>> BRANCH (1d0703 Linux 5.15.164-rc1)
  *   constant expressions (to avoid tripping VLA warnings in stack
  *   allocation usage).
+ * - Perform signed v unsigned type-checking (to generate compile
+ *   errors instead of nasty runtime surprises).
+ * - Unsigned char/short are always promoted to signed int and can be
+ *   compared against signed or unsigned arguments.
+ * - Unsigned arguments can be compared against non-negative signed constants.
+ * - Comparison of a signed argument against an unsigned constant fails
+ *   even if the constant is below __INT_MAX__ and could be cast to int.
  */
 #define __typecheck(x, y) \
 	(!!(sizeof((typeof(x) *)1 == (typeof(y) *)1)))
@@ -25,12 +36,31 @@
 	__builtin_choose_expr(__is_constexpr(is_signed_type(typeof(x))),	\
 		is_signed_type(typeof(x)), 0)
 
+<<<<<<< HEAD   (ec65a1 UPSTREAM: input: Add event code for accessibility key)
 #define __types_ok(x, y) \
 	(__is_signed(x) == __is_signed(y))
+=======
+/* True for a non-negative signed int constant */
+#define __is_noneg_int(x)	\
+	(__builtin_choose_expr(__is_constexpr(x) && __is_signed(x), x, -1) >= 0)
+>>>>>>> BRANCH (1d0703 Linux 5.15.164-rc1)
 
+<<<<<<< HEAD   (ec65a1 UPSTREAM: input: Add event code for accessibility key)
+#define __cmp_op_min <
+#define __cmp_op_max >
+=======
+#define __types_ok(x, y) 					\
+	(__is_signed(x) == __is_signed(y) ||			\
+		__is_signed((x) + 0) == __is_signed((y) + 0) ||	\
+		__is_noneg_int(x) || __is_noneg_int(y))
+>>>>>>> BRANCH (1d0703 Linux 5.15.164-rc1)
+
+<<<<<<< HEAD   (ec65a1 UPSTREAM: input: Add event code for accessibility key)
+=======
 #define __cmp_op_min <
 #define __cmp_op_max >
 
+>>>>>>> BRANCH (1d0703 Linux 5.15.164-rc1)
 #define __cmp(op, x, y)	((x) __cmp_op_##op (y) ? (x) : (y))
 
 #define __cmp_once(op, x, y, unique_x, unique_y) ({	\
@@ -86,7 +116,7 @@
  * @y: second value
  */
 #define umin(x, y)	\
-	__careful_cmp((x) + 0u + 0ul + 0ull, (y) + 0u + 0ul + 0ull, <)
+	__careful_cmp(min, (x) + 0u + 0ul + 0ull, (y) + 0u + 0ul + 0ull)
 
 /**
  * umax - return maximum of two non-negative values
@@ -94,7 +124,7 @@
  * @y: second value
  */
 #define umax(x, y)	\
-	__careful_cmp((x) + 0u + 0ul + 0ull, (y) + 0u + 0ul + 0ull, >)
+	__careful_cmp(max, (x) + 0u + 0ul + 0ull, (y) + 0u + 0ul + 0ull)
 
 /**
  * min3 - return minimum of three values
@@ -155,6 +185,7 @@
  * @y: second value
  */
 #define max_t(type, x, y)	__careful_cmp(max, (type)(x), (type)(y))
+<<<<<<< HEAD   (ec65a1 UPSTREAM: input: Add event code for accessibility key)
 
 /*
  * Do not check the array parameter using __must_be_array().
@@ -198,6 +229,8 @@
  * Note that @len must not be zero (empty array).
  */
 #define max_array(array, len) __minmax_array(max, array, len)
+=======
+>>>>>>> BRANCH (1d0703 Linux 5.15.164-rc1)
 
 /**
  * clamp_t - return a value clamped to a given range using a given type

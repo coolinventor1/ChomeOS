@@ -878,6 +878,10 @@ SND_SOC_DAILINK_DEFS(i2sin2,
 	DAILINK_COMP_ARRAY(COMP_CPU("I2SIN2")),
 	DAILINK_COMP_ARRAY(COMP_DUMMY()),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
+SND_SOC_DAILINK_DEFS(i2sin3,
+	DAILINK_COMP_ARRAY(COMP_CPU("I2SIN3")),
+	DAILINK_COMP_ARRAY(COMP_DUMMY()),
+	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 SND_SOC_DAILINK_DEFS(i2sin4,
 	DAILINK_COMP_ARRAY(COMP_CPU("I2SIN4")),
 	DAILINK_COMP_ARRAY(COMP_DUMMY()),
@@ -896,6 +900,10 @@ SND_SOC_DAILINK_DEFS(i2sout1,
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 SND_SOC_DAILINK_DEFS(i2sout2,
 	DAILINK_COMP_ARRAY(COMP_CPU("I2SOUT2")),
+	DAILINK_COMP_ARRAY(COMP_DUMMY()),
+	DAILINK_COMP_ARRAY(COMP_EMPTY()));
+SND_SOC_DAILINK_DEFS(i2sout3,
+	DAILINK_COMP_ARRAY(COMP_CPU("I2SOUT3")),
 	DAILINK_COMP_ARRAY(COMP_DUMMY()),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 SND_SOC_DAILINK_DEFS(i2sout4,
@@ -1130,8 +1138,8 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 		SND_SOC_DAILINK_REG(playback1),
 	},
 	{
-		.name = "Playback_2",
-		.stream_name = "Playback_2",
+		.name = "DL2_FE",
+		.stream_name = "DL2 Playback",
 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
 			    SND_SOC_DPCM_TRIGGER_PRE},
 		.dynamic = 1,
@@ -1256,8 +1264,8 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 		SND_SOC_DAILINK_REG(capture9),
 	},
 	{
-		.name = "Capture_2",
-		.stream_name = "Capture_2",
+		.name = "UL1_FE",
+		.stream_name = "UL1 Capture",
 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
 			    SND_SOC_DPCM_TRIGGER_PRE},
 		.dynamic = 1,
@@ -1713,6 +1721,17 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 		SND_SOC_DAILINK_REG(i2sin2),
 	},
 	{
+		.name = "I2SIN3_BE",
+		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
+			| SND_SOC_DAIFMT_GATED,
+		.ops = &mt8196_mt6681_i2s_ops,
+		.no_pcm = 1,
+		.dpcm_capture = 1,
+		.ignore_suspend = 1,
+		.be_hw_params_fixup = mt8196_i2s_hw_params_fixup,
+		SND_SOC_DAILINK_REG(i2sin3),
+	},
+	{
 		.name = "I2SIN4",
 		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
 			| SND_SOC_DAIFMT_GATED,
@@ -1768,6 +1787,17 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 		.ignore_suspend = 1,
 		.be_hw_params_fixup = mt8196_i2s_hw_params_fixup,
 		SND_SOC_DAILINK_REG(i2sout2),
+	},
+	{
+		.name = "I2SOUT3_BE",
+		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
+			| SND_SOC_DAIFMT_GATED,
+		.ops = &mt8196_mt6681_i2s_ops,
+		.no_pcm = 1,
+		.dpcm_playback = 1,
+		.ignore_suspend = 1,
+		.be_hw_params_fixup = mt8196_i2s_hw_params_fixup,
+		SND_SOC_DAILINK_REG(i2sout3),
 	},
 	{
 		.name = "I2SOUT4_BE",

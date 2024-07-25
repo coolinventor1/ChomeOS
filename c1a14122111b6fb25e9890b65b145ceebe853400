@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8df397_c9d29e57",
+        "filename": "drivers/pci/probe.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2024-07-25T15:39:46Z",
+      "side": 1,
+      "message": "I ended up moving Mika\u0027s pcie_set_pcie_untrusted changes to pci_set_removable for multiple reasons:\n\n- The chromeos policy we are concerned about just checks if a device is removable\n\n- Mika makes \"removable\" reliant on \"untrusted\" but there are quirks that set some fixed devices as untrusted, that are run in between both functions. So his change would break at least one quirk I found\n\nI also changed up the descriptions to acommodate my changes. Mika\u0027s descriptions were already very clear.\n\nI also changed this comment into code \n```\n/* root-\u003eexternal_facing is true, parent !\u003d NULL */\n```\n\nI also removed serial checks as he suggested",
+      "revId": "c1a14122111b6fb25e9890b65b145ceebe853400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

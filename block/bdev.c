@@ -473,6 +473,11 @@ static bool bd_may_claim(struct block_device *bdev, void *holder,
 				return false;
 			return true;
 		}
+
+		if (bdev->bd_holder != NULL) {
+			printk("qwt2-debug");
+			return true;
+		}
 		return false;
 	}
 

@@ -18,6 +18,74 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db291fc3_d1592521",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-07-25T03:38:57Z",
+      "side": 1,
+      "message": "Just some nits. I guess we can\u0027t avoid some hacks at this stage.\n\nVerified that KernelSmokeMIPI can be enabled with this change.\n\nDeferring +2 to @yunkec@chromium.org.",
+      "revId": "6e340365507c777ce0f8322c0400bb3b5a83b9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fed3952_a5f6cbdf",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-ctrl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-07-25T03:38:57Z",
+      "side": 1,
+      "message": "Could we avoid capitalizing the labels please? I think it\u0027s rather rare.",
+      "revId": "6e340365507c777ce0f8322c0400bb3b5a83b9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653d8d73_c57e9562",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-video.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-07-25T03:38:57Z",
+      "side": 1,
+      "message": "Could you double check that this comment still holds?",
+      "revId": "6e340365507c777ce0f8322c0400bb3b5a83b9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbfc2ddb_6430d248",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-07-25T03:38:57Z",
+      "side": 1,
+      "message": "This one too. Could you make the labels lowercase?",
+      "revId": "6e340365507c777ce0f8322c0400bb3b5a83b9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1bf4219_8e221a33",

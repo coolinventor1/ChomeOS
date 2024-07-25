@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b81b75f_c010dc5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2024-07-25T08:00:26Z",
+      "side": 1,
+      "message": "Patchset #1 is used to find the root cause of the problem. \nPatchset #2 can avoid the problem.",
+      "revId": "572c735e977538d81c1c883b11adb36132e87c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

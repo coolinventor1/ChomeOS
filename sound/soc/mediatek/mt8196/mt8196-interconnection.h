@@ -4,6 +4,7 @@
  *
  *  Copyright (c) 2023 MediaTek Inc.
  *  Author: Yujie Xiao <yujie.xiao@mediatek.com>
+ *  Darren Ye <darren.ye@mediatek.com>
  */
 
 #ifndef _MT8196_INTERCONNECTION_H_
@@ -91,6 +92,8 @@
 #define I_I2SIN1_CH2 (137 - I_128_OFFSET)
 #define I_I2SIN2_CH1 (138 - I_128_OFFSET)
 #define I_I2SIN2_CH2 (139 - I_128_OFFSET)
+#define I_I2SIN3_CH1 (140 - I_128_OFFSET)
+#define I_I2SIN3_CH2 (141 - I_128_OFFSET)
 #define I_I2SIN4_CH1 (142 - I_128_OFFSET)
 #define I_I2SIN4_CH2 (143 - I_128_OFFSET)
 #define I_I2SIN4_CH3 (144 - I_128_OFFSET)

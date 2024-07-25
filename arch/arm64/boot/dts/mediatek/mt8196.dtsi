@@ -2121,7 +2121,11 @@
 				"aud-gpio-ap-dmic-off",
 				"aud-gpio-ap-dmic-on",
 				"aud-gpio-ap-dmic1-off",
-				"aud-gpio-ap-dmic1-on";
+				"aud-gpio-ap-dmic1-on",
+				"aud-gpio-i2sin3-off",
+				"aud-gpio-i2sin3-on",
+				"aud-gpio-i2sout3-off",
+				"aud-gpio-i2sout3-on";
 
 			pinctrl-0 = <&aud_clk_mosi_off>;
 			pinctrl-1 = <&aud_clk_mosi_on>;
@@ -2155,6 +2159,10 @@
 			pinctrl-29 = <&aud_gpio_ap_dmic_on>;
 			pinctrl-30 = <&aud_gpio_ap_dmic1_off>;
 			pinctrl-31 = <&aud_gpio_ap_dmic1_on>;
+			pinctrl-32 = <&aud_gpio_i2sin3_off>;
+			pinctrl-33 = <&aud_gpio_i2sin3_on>;
+			pinctrl-34 = <&aud_gpio_i2sout3_off>;
+			pinctrl-35 = <&aud_gpio_i2sout3_on>;
 
 			/* Only for ETDM in/out 4 */
 			etdm-out-ch = <2>;
@@ -4970,6 +4978,46 @@
 
 		pins-cmd2-dat {
 			pinmux = <PINMUX_GPIO24__FUNC_DMIC1_DAT>;
+			input-schmitt-enable;
+			bias-disable;
+		};
+	};
+
+	// ap i2s3 gpio
+	aud_gpio_i2sin3_off: aud-gpio-i2sin3-off {
+		pins-cmd1-dat {
+			pinmux = <PINMUX_GPIO226__FUNC_GPIO226>;
+			input-enable;
+			bias-pull-down;
+		};
+		pins-cmd2-dat {
+			pinmux = <PINMUX_GPIO227__FUNC_GPIO227>;
+			input-enable;
+			bias-pull-down;
+		};
+	};
+	aud_gpio_i2sin3_on: aud-gpio-i2sin3-on {
+		pins-cmd1-dat {
+			pinmux = <PINMUX_GPIO226__FUNC_I2SIN3_BCK>;
+			input-schmitt-enable;
+			bias-disable;
+		};
+		pins-cmd2-dat {
+			pinmux = <PINMUX_GPIO227__FUNC_I2SIN3_LRCK>;
+			input-schmitt-enable;
+			bias-disable;
+		};
+	};
+	aud_gpio_i2sout3_off: aud-gpio-i2sout3-off {
+		pins-cmd1-dat {
+			pinmux = <PINMUX_GPIO229__FUNC_GPIO229>;
+			input-enable;
+			bias-pull-down;
+		};
+	};
+	aud_gpio_i2sout3_on: aud-gpio-i2sout3-on {
+		pins-cmd1-dat {
+			pinmux = <PINMUX_GPIO229__FUNC_I2SOUT3_DO>;
 			input-schmitt-enable;
 			bias-disable;
 		};

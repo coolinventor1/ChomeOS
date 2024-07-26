@@ -33,6 +33,24 @@
       "message": "NB: we won\u0027t accept WIP patches like this. You might take a look at if/how upstream solves this. I see this long-running issue, which might pop up many places:\n\nhttps://github.com/ClangBuiltLinux/linux/issues/1589\n\nAnd IIUC, this one might be what you\u0027re hitting:\n\nhttps://github.com/ClangBuiltLinux/linux/issues/1483\n\nPer the bug, you might backport this instead: https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/commit/?h\u003dobjtool/urgent\u0026id\u003dbfb1a7c91fb7758273b4a8d735313d9cc388b502",
       "revId": "bb428f4cea18f30ee3b788e69f9422236196f441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50968289_21ffdcee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3422433
+      },
+      "writtenOn": "2024-07-26T04:26:34Z",
+      "side": 1,
+      "message": "x86/bug: Merge annotate_reachable() into _BUG_FLAGS() asm\n\nAbove patch is already available in the ChromeOS-6.6 kernel. Please refer to the patch details.\n\ncommit: bfb1a7c91fb7758273b4a8d735313d9cc388b502\nAuthor: Nick Desaulniers \u003cndesaulniers@google.com\u003e Date:\nWed Feb 2 12:55:53 2022 -0800\nLink: https://gcc.gnu.org/onlinedocs/gcc/Extended-Asm.html#Volatile\nLink: https://github.com/ClangBuiltLinux/linux/issues/1483\nSigned-off-by: Nick Desaulniers \u003cndesaulniers@google.com\u003e\nSigned-off-by: Josh Poimboeuf \u003cjpoimboe@redhat.com\u003e\nLink: https://lore.kernel.org/r/20220202205557.2260694-1-ndesaulniers@google.com\n\nDespite this we still see same kernel compilation error. Please suggest if we are missing any other patch?",
+      "parentUuid": "18bd6991_4433b356",
+      "revId": "bb428f4cea18f30ee3b788e69f9422236196f441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

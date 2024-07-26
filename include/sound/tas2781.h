@@ -157,6 +157,7 @@ struct calidata {
 	unsigned long total_sz;
 	unsigned int *reg_array;
 	unsigned int reg_array_sz;
+	unsigned int cali_dat_sz;
 };
 
 struct tasdevice_priv {
@@ -193,6 +194,7 @@ struct tasdevice_priv {
 	bool playback_started;
 	bool isacpi;
 	bool is_user_space_calidata;
+
 	int (*fw_parse_variable_header)(struct tasdevice_priv *tas_priv,
 		const struct firmware *fmw, int offset);
 	int (*fw_parse_program_data)(struct tasdevice_priv *tas_priv,

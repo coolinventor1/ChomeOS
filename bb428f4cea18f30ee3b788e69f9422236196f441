@@ -51,6 +51,24 @@
       "parentUuid": "18bd6991_4433b356",
       "revId": "bb428f4cea18f30ee3b788e69f9422236196f441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3338a966_873a2193",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-07-26T18:10:43Z",
+      "side": 1,
+      "message": "Hmm, you\u0027re right. I think clang+linux is juggling several issues in this area. It looks like this one might still be unresolved:\n\nhttps://github.com/ClangBuiltLinux/linux/issues/1589\n\nFWIW, there was an upstream proposal to do something similar, as a workaround:\n\nhttps://lore.kernel.org/all/20211019171121.3510624-1-arnd@kernel.org/T/#u\n\nMaybe you can pick that up and address the comments there, so we can try to land a v2. Or at least ping the github issue to see if anyone has thoughts on next steps.",
+      "parentUuid": "50968289_21ffdcee",
+      "revId": "bb428f4cea18f30ee3b788e69f9422236196f441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

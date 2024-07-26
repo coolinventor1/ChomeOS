@@ -5,7 +5,7 @@
 // Copyright 2023 - 2024 Texas Instruments, Inc.
 //
 // Author: Shenghao Ding <shenghao-ding@ti.com>
-
+#define DEBUG
 #include <linux/crc8.h>
 #include <linux/firmware.h>
 #include <linux/i2c.h>
@@ -175,7 +175,6 @@ static struct tasdevice_config_info *tasdevice_add_config(
 			dev_err(tas_priv->dev, "add conf: Out of boundary\n");
 			goto out;
 		}
-		memcpy(cfg_info->conf_name, &config_data[config_offset], 64);
 		config_offset += 64;
 	}
 
@@ -2155,11 +2154,12 @@ static void tasdev_load_calibrated_data(struct tasdevice_priv *priv, int i)
 {
 	struct tasdevice_fw *cal_fmw = priv->tasdevice[i].cali_data_fmw;
 	struct calidata *cali_data = &priv->cali_data;
-	unsigned char *data = cali_data->data;
+	unsigned char *data = &cali_data->data[1];
 	struct tasdevice_calibration *cal;
-	int k = i * (CAL_DAT_SZ + 1);
+	int k = i * (cali_data->cali_dat_sz + 1);
 	int j, rc;
 
+	/* Load the calibrated data from cal bin file */
 	if (!priv->is_user_space_calidata && cal_fmw) {
 		cal = cal_fmw->calibrations;
 
@@ -2170,6 +2170,8 @@ static void tasdev_load_calibrated_data(struct tasdevice_priv *priv, int i)
 	if (!priv->is_user_space_calidata)
 		return;
 	/* load calibrated data from user space */
+
+	printk("%s: data[%d]=%d", __func__, k, data[k]);
 	if (data[k] != i) {
 		dev_err(priv->dev, "%s: no cal-data for dev %d from usr-spc\n",
 			__func__, i);
@@ -2238,6 +2240,7 @@ int tasdevice_select_tuningprm_cfg(void *context, int prm_no,
 			tas_priv->tasdevice[i].is_loading = false;
 		tas_priv->tasdevice[i].is_loaderr = false;
 	}
+	printk("%s,prog_status:%d\n",__func__, prog_status);
 
 	if (prog_status) {
 		program = &(tas_fmw->programs[prm_no]);
@@ -2328,6 +2331,7 @@ int tasdevice_prmg_load(void *context, int prm_no)
 			else if (tas_priv->tasdevice[i].is_loaderr == false
 				&& tas_priv->tasdevice[i].is_loading == true)
 				tas_priv->tasdevice[i].cur_prog = prm_no;
+			printk("%s, tasdevice_load_data", __func__);
 		}
 	}
 

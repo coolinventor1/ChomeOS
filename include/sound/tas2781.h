@@ -157,6 +157,7 @@ struct calidata {
 	unsigned long total_sz;
 	unsigned int *reg_array;
 	unsigned int reg_array_sz;
+	unsigned int cali_dat_sz;
 };
 
 struct tasdevice_priv {

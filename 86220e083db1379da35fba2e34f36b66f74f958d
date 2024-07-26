@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "537f7154_d725be6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:06:33Z",
+      "side": 1,
+      "message": "Note that the dtsi is missing all the main power rails.",
+      "revId": "86220e083db1379da35fba2e34f36b66f74f958d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f416889_bd88ccf5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:06:33Z",
+      "side": 1,
+      "message": "This is a load switch. It does not regulate voltage. As such, it should not have voltage constraints attached to it. It will inherit whatever voltage its supply gives.\n\nSpeaking of which, this lacks a supply. This is fed by `PP3300_Z1`.\n\nIt is also missing pinctrl properties. Not that I like them, but we should keep it consistent.",
+      "revId": "86220e083db1379da35fba2e34f36b66f74f958d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fcf06d6_03ae1d3a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:06:33Z",
+      "side": 1,
+      "message": "This is otherwise unused.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 3
+      },
+      "revId": "86220e083db1379da35fba2e34f36b66f74f958d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4327867_46904208",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:06:33Z",
+      "side": 1,
+      "message": "This should be `PP3300_MIPI_TCHSCR`, and it is fed by `PP3300_Z1`. It is a load switch and should not have voltage constraints.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 0
+      },
+      "revId": "86220e083db1379da35fba2e34f36b66f74f958d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

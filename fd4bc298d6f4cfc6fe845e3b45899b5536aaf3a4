@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fedc9f05_527689ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-07-26T16:35:13Z",
+      "side": 1,
+      "message": "Should have `dt-bindings: pci: ` prefix.",
+      "revId": "fd4bc298d6f4cfc6fe845e3b45899b5536aaf3a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

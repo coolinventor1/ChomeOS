@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f606d30_51aff97d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-07-26T20:30:16Z",
+      "side": 1,
+      "message": "I think you should reach out to the team responsible for the series of https://crrev.com/c/5600687 patches to help review the merge conflict resolutions under drivers/accel/ivpu/... and for guidance on how to verify that this merge doesn\u0027t regress the NPU driver referenced in that series.\n\nI\u0027ve also kicked off a dry run since that often uncovers edge cases that get missed when building at one\u0027s desk.",
+      "revId": "777735931dd781a3855c5b07cf6934a357ae6aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

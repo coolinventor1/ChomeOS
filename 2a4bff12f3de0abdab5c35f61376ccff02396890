@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3583be25_f90544af",
+        "filename": "drivers/accel/ivpu/ivpu_debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-07-26T20:30:16Z",
+      "side": 0,
+      "message": "The merge resolution drops a change from https://crrev.com/c/5600687, which is part of another series of backports. We should probably leave that change intact.",
+      "range": {
+        "startLine": 346,
+        "startChar": 1,
+        "endLine": 346,
+        "endChar": 20
+      },
+      "revId": "2a4bff12f3de0abdab5c35f61376ccff02396890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

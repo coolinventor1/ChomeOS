@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0e7029_a40637e1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:22:43Z",
+      "side": 0,
+      "message": "It seems that these names are required by the driver.",
+      "range": {
+        "startLine": 1362,
+        "startChar": 0,
+        "endLine": 1363,
+        "endChar": 20
+      },
+      "revId": "c08ebdbfbe96172a8bb3e3d893058a9f6e1f03ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01bd8256_0db15237",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 3902,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:22:43Z",
+      "side": 0,
+      "message": "This name is required by the binding.",
+      "revId": "c08ebdbfbe96172a8bb3e3d893058a9f6e1f03ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7914ceb_648bf144",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 3921,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:22:43Z",
+      "side": 0,
+      "message": "This name is required by the binding.",
+      "revId": "c08ebdbfbe96172a8bb3e3d893058a9f6e1f03ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

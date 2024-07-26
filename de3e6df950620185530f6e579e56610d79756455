@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0701b7_f3fac860",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:22:43Z",
+      "side": 1,
+      "message": "The MTK T-PHY binding actually requires this to be `t-phy`.",
+      "revId": "de3e6df950620185530f6e579e56610d79756455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7560b74d_871cafcf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:22:43Z",
+      "side": 1,
+      "message": "Same here. `t-phy`.",
+      "revId": "de3e6df950620185530f6e579e56610d79756455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd1a6ee_e87ab47b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1949,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:22:43Z",
+      "side": 1,
+      "message": "Binding requires the PHY subnodes under T-PHY be typed. So `usb-phy` here.",
+      "revId": "de3e6df950620185530f6e579e56610d79756455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2213d1f1_eeb88910",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1958,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:22:43Z",
+      "side": 1,
+      "message": "Same here. `t-phy`.",
+      "revId": "de3e6df950620185530f6e579e56610d79756455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "849cce80_d3720b2a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:22:43Z",
+      "side": 1,
+      "message": "`usb-phy` here.",
+      "revId": "de3e6df950620185530f6e579e56610d79756455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbeb0018_16d5d28a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:22:43Z",
+      "side": 1,
+      "message": "`usb-phy` here.",
+      "revId": "de3e6df950620185530f6e579e56610d79756455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12a26f4a_be23c9d6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1983,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:22:43Z",
+      "side": 1,
+      "message": "Same here. `t-phy`.",
+      "revId": "de3e6df950620185530f6e579e56610d79756455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72acfc21_66af9b59",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1990,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:22:43Z",
+      "side": 1,
+      "message": "`usb-phy` here.",
+      "revId": "de3e6df950620185530f6e579e56610d79756455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c72e8f_2435a379",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 2076,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-07-26T09:22:43Z",
+      "side": 1,
+      "message": "AFAIK there is no requirement on the node names of efuse cells. Whatever describes it works.",
+      "range": {
+        "startLine": 2040,
+        "startChar": 0,
+        "endLine": 2076,
+        "endChar": 34
+      },
+      "revId": "de3e6df950620185530f6e579e56610d79756455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

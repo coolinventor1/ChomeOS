@@ -14,6 +14,10 @@ ifneq ($(CONFIG_VIDEO_MEDIATEK_VCODEC_SCP),)
 mtk-vcodec-common-y += mtk_vcodec_fw_scp.o
 endif
 
+mtk-vcodec-common-y += mtk_vcodec_fw_vcp.o
+ccflags-y += -I$(srctree)/drivers/remoteproc/vcp/include
+ccflags-y += -I$(srctree)/drivers/remoteproc/vcp
+
 ifneq ($(CONFIG_DEBUG_FS),)
 obj-$(CONFIG_VIDEO_MEDIATEK_VCODEC) += mtk-vcodec-dbgfs.o
 

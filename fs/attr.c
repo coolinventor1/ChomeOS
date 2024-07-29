@@ -20,6 +20,8 @@
 
 #include "internal.h"
 
+#include <trace/events/cros_file.h>
+
 /**
  * setattr_should_drop_sgid - determine whether the setgid bit needs to be
  *                            removed
@@ -278,19 +280,23 @@ EXPORT_SYMBOL(setattr_copy);
  * the file open for write, as there can be no conflicting delegation in
  * that case.
  */
-int notify_change(struct dentry * dentry, struct iattr * attr, struct inode **delegated_inode)
+int notify_change(struct dentry *dentry, struct iattr *attr, struct inode **delegated_inode)
 {
 	struct inode *inode = dentry->d_inode;
 	umode_t mode = inode->i_mode;
 	int error;
 	struct timespec64 now;
 	unsigned int ia_valid = attr->ia_valid;
+	trace_cros_notify_change_enter(dentry, attr, delegated_inode);
 
 	WARN_ON_ONCE(!inode_is_locked(inode));
 
 	if (ia_valid & (ATTR_MODE | ATTR_UID | ATTR_GID | ATTR_TIMES_SET)) {
-		if (IS_IMMUTABLE(inode) || IS_APPEND(inode))
+		if (IS_IMMUTABLE(inode) || IS_APPEND(inode)) {
+			trace_cros_notify_change_exit(dentry, attr,
+						      delegated_inode, -EPERM);
 			return -EPERM;
+		}
 	}
 
 	/*
@@ -298,13 +304,19 @@ int notify_change(struct dentry * dentry, struct iattr * attr, struct inode **de
 	 * times are UTIME_NOW), then we need to check for write permission
 	 */
 	if (ia_valid & ATTR_TOUCH) {
-		if (IS_IMMUTABLE(inode))
+		if (IS_IMMUTABLE(inode)) {
+			trace_cros_notify_change_exit(dentry, attr,
+						      delegated_inode, -EPERM);
 			return -EPERM;
+		}
 
 		if (!inode_owner_or_capable(inode)) {
 			error = inode_permission(inode, MAY_WRITE);
-			if (error)
+			if (error) {
+				trace_cros_notify_change_exit(
+					dentry, attr, delegated_inode, error);
 				return error;
+			}
 		}
 	}
 
@@ -323,8 +335,11 @@ int notify_change(struct dentry * dentry, struct iattr * attr, struct inode **de
 		 * (3) To even do this in the first place one would have to use
 		 *     specific file descriptors and quite some effort.
 		 */
-		if (S_ISLNK(inode->i_mode))
+		if (S_ISLNK(inode->i_mode)) {
+			trace_cros_notify_change_exit(
+				dentry, attr, delegated_inode, -EOPNOTSUPP);
 			return -EOPNOTSUPP;
+		}
 
 		/* Flag setting protected by i_mutex */
 		if (is_sxid(attr->ia_mode))
@@ -345,8 +360,11 @@ int notify_change(struct dentry * dentry, struct iattr * attr, struct inode **de
 
 	if (ia_valid & ATTR_KILL_PRIV) {
 		error = security_inode_need_killpriv(dentry);
-		if (error < 0)
+		if (error < 0) {
+			trace_cros_notify_change_exit(dentry, attr,
+						      delegated_inode, error);
 			return error;
+		}
 		if (error == 0)
 			ia_valid = attr->ia_valid &= ~ATTR_KILL_PRIV;
 	}
@@ -377,34 +395,54 @@ int notify_change(struct dentry * dentry, struct iattr * attr, struct inode **de
 			attr->ia_mode &= ~S_ISGID;
 		}
 	}
-	if (!(attr->ia_valid & ~(ATTR_KILL_SUID | ATTR_KILL_SGID)))
+	if (!(attr->ia_valid & ~(ATTR_KILL_SUID | ATTR_KILL_SGID))) {
+		trace_cros_notify_change_exit(dentry, attr, delegated_inode, 0);
 		return 0;
+	}
 
 	/*
 	 * Verify that uid/gid changes are valid in the target
 	 * namespace of the superblock.
 	 */
 	if (ia_valid & ATTR_UID &&
-	    !kuid_has_mapping(inode->i_sb->s_user_ns, attr->ia_uid))
+	    !kuid_has_mapping(inode->i_sb->s_user_ns, attr->ia_uid)) {
+		trace_cros_notify_change_exit(dentry, attr, delegated_inode,
+					      -EOVERFLOW);
 		return -EOVERFLOW;
+	}
 	if (ia_valid & ATTR_GID &&
-	    !kgid_has_mapping(inode->i_sb->s_user_ns, attr->ia_gid))
+	    !kgid_has_mapping(inode->i_sb->s_user_ns, attr->ia_gid)) {
+		trace_cros_notify_change_exit(dentry, attr, delegated_inode,
+					      -EOVERFLOW);
 		return -EOVERFLOW;
+	}
 
 	/* Don't allow modifications of files with invalid uids or
 	 * gids unless those uids & gids are being made valid.
 	 */
-	if (!(ia_valid & ATTR_UID) && !uid_valid(inode->i_uid))
+	if (!(ia_valid & ATTR_UID) && !uid_valid(inode->i_uid)) {
+		trace_cros_notify_change_exit(dentry, attr, delegated_inode,
+					      -EOVERFLOW);
 		return -EOVERFLOW;
-	if (!(ia_valid & ATTR_GID) && !gid_valid(inode->i_gid))
+	}
+	if (!(ia_valid & ATTR_GID) && !gid_valid(inode->i_gid)) {
+		trace_cros_notify_change_exit(dentry, attr, delegated_inode,
+					      -EOVERFLOW);
 		return -EOVERFLOW;
+	}
 
 	error = security_inode_setattr(dentry, attr);
-	if (error)
+	if (error) {
+		trace_cros_notify_change_exit(dentry, attr, delegated_inode,
+					      error);
 		return error;
+	}
 	error = try_break_deleg(inode, delegated_inode);
-	if (error)
+	if (error) {
+		trace_cros_notify_change_exit(dentry, attr, delegated_inode,
+					      error);
 		return error;
+	}
 
 	if (inode->i_op->setattr)
 		error = inode->i_op->setattr(dentry, attr);
@@ -417,6 +455,7 @@ int notify_change(struct dentry * dentry, struct iattr * attr, struct inode **de
 		evm_inode_post_setattr(dentry, ia_valid);
 	}
 
+	trace_cros_notify_change_exit(dentry, attr, delegated_inode, error);
 	return error;
 }
 EXPORT_SYMBOL(notify_change);

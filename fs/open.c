@@ -35,6 +35,7 @@
 
 #include "internal.h"
 
+#include <trace/events/cros_file.h>
 #define CREATE_TRACE_POINTS
 #include <trace/events/fs.h>
 
@@ -1343,6 +1344,7 @@ int filp_close(struct file *filp, fl_owner_t id)
 		locks_remove_posix(filp, id);
 	}
 	fput(filp);
+	trace_cros_filp_close_exit(filp, id, retval);
 	return retval;
 }
 

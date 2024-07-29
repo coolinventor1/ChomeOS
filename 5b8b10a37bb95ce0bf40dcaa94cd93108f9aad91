@@ -16,6 +16,24 @@
       "message": "This CL chain forklifts the drivers/media/platform/qcom/venus directory from 6.6 to 6.10.\n\nHere\u0027s the upstream git log: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/drivers/media/platform/qcom/venus\n\nI skipped the following commits (earliest commit first):\n\n| Commit | Title | reason for skipping |\n|--------|-------|---------------------|\n| [80c2b40a51393add616a1fd186a1cc10bd676a3f](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/media/platform/qcom/venus?id\u003d80c2b40a51393add616a1fd186a1cc10bd676a3f) | media: videobuf2: core: Rename min_buffers_needed field in vb2_queue | Merge conflicts in many other drivers |\n| [ec9a652e514903df887791b669b70e86ab4e3ec5](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/media/platform/qcom/venus?id\u003dec9a652e514903df887791b669b70e86ab4e3ec5) | venus: pm_helpers: Use dev_pm_genpd_set_hwmode to switch GDSC mode on V6 | genpd is not present in our 6.6 kernel branch |\n| [693c301a3aab4f7001f26f1006437932fa19a53b](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/media/platform/qcom/venus?id\u003d693c301a3aab4f7001f26f1006437932fa19a53b) | media: venus: Convert to dev_pm_domain_attach|detach_list() for vcodec | genpd is not present in our 6.6 kernel branch |",
       "revId": "5b8b10a37bb95ce0bf40dcaa94cd93108f9aad91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e5b727_61887a1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2024-07-29T17:02:34Z",
+      "side": 1,
+      "message": "The last row of the table got mangled.\n \n| Commit | Title | reason for skipping |\n|--------|-------|---------------------|\n | [693c301a3aab4f7001f26f1006437932fa19a53b](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/media/platform/qcom/venus?id\u003d693c301a3aab4f7001f26f1006437932fa19a53b) | media: venus: Convert to dev_pm_domain_attach detach_list() for vcodec | genpd is not present in our 6.6 kernel branch |",
+      "parentUuid": "b4aa4fe7_a82572fc",
+      "revId": "5b8b10a37bb95ce0bf40dcaa94cd93108f9aad91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

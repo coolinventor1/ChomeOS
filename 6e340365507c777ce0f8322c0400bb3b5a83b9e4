@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23df3dd8_86b344ba",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-ctrl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-07-30T03:23:54Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "fceb686d_8751c17b",
+      "revId": "6e340365507c777ce0f8322c0400bb3b5a83b9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "653d8d73_c57e9562",
@@ -105,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "392557b7_73b4a064",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-video.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-07-30T03:23:54Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "19f9324e_61827e2d",
+      "revId": "6e340365507c777ce0f8322c0400bb3b5a83b9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbfc2ddb_6430d248",
@@ -136,6 +172,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "dbfc2ddb_6430d248",
+      "revId": "6e340365507c777ce0f8322c0400bb3b5a83b9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b212a865_5ed5960c",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-07-30T03:23:54Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "8520ca9e_7709cbce",
       "revId": "6e340365507c777ce0f8322c0400bb3b5a83b9e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

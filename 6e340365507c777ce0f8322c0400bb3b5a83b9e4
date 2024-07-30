@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fceb686d_8751c17b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-ctrl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-07-30T02:59:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fed3952_a5f6cbdf",
+      "revId": "6e340365507c777ce0f8322c0400bb3b5a83b9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "653d8d73_c57e9562",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-video.c",
         "patchSetId": 2
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19f9324e_61827e2d",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam-video.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-07-30T02:59:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "653d8d73_c57e9562",
+      "revId": "6e340365507c777ce0f8322c0400bb3b5a83b9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbfc2ddb_6430d248",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
         "patchSetId": 2
@@ -82,6 +118,24 @@
       "writtenOn": "2024-07-25T03:38:57Z",
       "side": 1,
       "message": "This one too. Could you make the labels lowercase?",
+      "revId": "6e340365507c777ce0f8322c0400bb3b5a83b9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8520ca9e_7709cbce",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/mtk_cam.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-07-30T02:59:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbfc2ddb_6430d248",
       "revId": "6e340365507c777ce0f8322c0400bb3b5a83b9e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

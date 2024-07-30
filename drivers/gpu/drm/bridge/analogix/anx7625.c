@@ -2643,9 +2643,6 @@ static int anx7625_typec_mux_set(struct typec_mux_dev *mux,
 	struct device *dev = ctx->dev;
 	bool new_dp_connected, old_dp_connected;
 
-	if (ctx->num_typec_switches == 1)
-		return 0;
-
 	old_dp_connected = ctx->typec_ports[0].dp_connected || ctx->typec_ports[1].dp_connected;
 
 	dev_dbg(dev, "mux_set dp_connected: c0=%d, c1=%d\n",

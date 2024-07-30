@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright (C) 2024 MediaTek Inc.
+ * Author: Xavier Chang <xavier.chang@mediatek.com>
+ */
+/dts-v1/;
+#include "mt8189.dtsi"
+
+/ {
+	model = "MediaTek MT8189 evaluation board";
+	compatible = "mediatek,mt8189-evb", "mediatek,mt8189";
+
+	/* chosen */
+	chosen: chosen {
+		bootargs = "console=tty0 \
+			nosoftlockup \
+			initcall_debug=1 \
+			loglevel=9 \
+			nr_cpus=1 \
+			rdinit=/linuxrc";
+	};
+};
+
+&uart0 {
+	status = "okay";
+};

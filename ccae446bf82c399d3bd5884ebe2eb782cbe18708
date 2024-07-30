@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d191f3_dffc9006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-07-30T19:52:43Z",
+      "side": 1,
+      "message": "this is a chromium patch because it\u0027s based on CL:3904828, a fromlist patch.",
+      "revId": "ccae446bf82c399d3bd5884ebe2eb782cbe18708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

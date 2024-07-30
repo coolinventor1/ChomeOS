@@ -16,6 +16,46 @@
       "message": "Only build-tested as I don\u0027t have navi board.",
       "revId": "d6adf190eb65d3848ba6b03390ae3a403029638a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e46e3b_b4415c09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-07-30T20:52:11Z",
+      "side": 1,
+      "message": "I didn\u0027t see this CL before I sent CL:5750329. Let\u0027s use this one.",
+      "revId": "d6adf190eb65d3848ba6b03390ae3a403029638a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee28558a_c44b4cba",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2664,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-07-30T20:52:11Z",
+      "side": 1,
+      "message": "for 1 switch case, we might still want the debug message to help us check if port 0 state is correct. \nI feel like we don\u0027t need to separate switch \u003d\u003d 1 case because if there\u0027s no port[1], it will just be false and original code can still be reused. WDYT?\n\nBut the below anx7625_typec_two_ports_update can indeed be skipped if there\u0027s only 1 switch.",
+      "range": {
+        "startLine": 2662,
+        "startChar": 2,
+        "endLine": 2664,
+        "endChar": 37
+      },
+      "revId": "d6adf190eb65d3848ba6b03390ae3a403029638a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -73,6 +73,30 @@
       },
       "revId": "d6adf190eb65d3848ba6b03390ae3a403029638a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c161b54_a0dac870",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2664,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-07-31T03:32:46Z",
+      "side": 1,
+      "message": "When switch\u003d\u003d1, we only allocate one `typec_port` so we can\u0027t access `typec_port[1]` directly.\n\nWe could use a for-loop to minimize code duplication, even though there\u0027s no use case for switches\u003e2. WDYT?",
+      "parentUuid": "ee28558a_c44b4cba",
+      "range": {
+        "startLine": 2662,
+        "startChar": 2,
+        "endLine": 2664,
+        "endChar": 37
+      },
+      "revId": "d6adf190eb65d3848ba6b03390ae3a403029638a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

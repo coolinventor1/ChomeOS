@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b595751_10798ccc",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-07-31T15:31:46Z",
+      "side": 1,
+      "message": "I\u0027m not convinced steal is always 0 for idle vcpus, even without this CL. Consider the case where a VCPU is idle but the wake up from the idle is delayed because the host CPU is overcommitted. Then, the steal time will be non-zero.",
+      "parentUuid": "775625f8_cc3c2bbf",
+      "revId": "b268b28bfc72d0e80ce84cf62c554e8bef0198df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4cc8d9a3_41ef93b2",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 1

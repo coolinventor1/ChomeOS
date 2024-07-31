@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "775625f8_cc3c2bbf",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-07-31T15:27:05Z",
+      "side": 1,
+      "message": "What I meant was - steal is the time a vcpu was not given physical cpu when it actually needed it. A vcpu task becomes runnable only when the VM has some task/ workload scheduled to be run on that vcpu. So steal on an idle vcpu will always be zero, because it is not a runnable task in the host(unless using idle poll). With this change, steal can be non-zero on an idle vcpu when the host comes back from suspend/hibernation. This time will be accounted for the next task that is scheduled to be run on the vcpu and hence it may get more time than intended. So what I was proposing is to not add the `suspended_time` to vcpus that are idle. We can discuss this offline on an HO if needed.\n\nThis is not a major concern for me for merging this CL, but for upstream we might want to think about it I guess.",
+      "parentUuid": "de47ca2a_3c8eba26",
+      "revId": "b268b28bfc72d0e80ce84cf62c554e8bef0198df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4cc8d9a3_41ef93b2",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 1

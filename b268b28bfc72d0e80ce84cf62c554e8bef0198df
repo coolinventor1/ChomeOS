@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c2e6b14_595c4419",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-07-31T14:02:58Z",
+      "side": 1,
+      "message": "A minor concern about this unconditional addition here. Steal is relevant only for runnable vcpus. adding suspend_duration may give extra time to next runnable task(update_rq_clock_task) on an idle cpu. Would it be better if we could add to steal only if vcpu was running/runnable during suspend. Or probably have suspend_time as a separate metric that could be passed to guest like steal(would be more involved though).",
+      "revId": "b268b28bfc72d0e80ce84cf62c554e8bef0198df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc8d9a3_41ef93b2",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6771,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-07-31T14:02:58Z",
+      "side": 1,
+      "message": "Would it be better to do this in the resume notifier? suspend could fail and cause issues if this is set. More over, this flag is not relevant until the next resume after a successful pause. We could set it after we set the `last_suspend_duration` so that the reader will safely read the correct value.",
+      "revId": "b268b28bfc72d0e80ce84cf62c554e8bef0198df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

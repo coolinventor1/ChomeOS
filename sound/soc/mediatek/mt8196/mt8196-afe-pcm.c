@@ -72,7 +72,7 @@ static int mt8196_fe_startup(struct snd_pcm_substream *substream,
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct snd_pcm_runtime *runtime = substream->runtime;
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
 	int memif_num = cpu_dai->id;
 	struct mtk_base_afe_memif *memif = &afe->memif[memif_num];
 	const struct snd_pcm_hardware *mtk_afe_hardware = afe->mtk_afe_hardware;
@@ -114,7 +114,7 @@ void mt8196_fe_shutdown(struct snd_pcm_substream *substream,
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8196_afe_private *afe_priv = afe->platform_priv;
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
 	int memif_num = cpu_dai->id;
 	struct mtk_base_afe_memif *memif = &afe->memif[memif_num];
 	int irq_id = memif->irq_usage;
@@ -145,7 +145,7 @@ int mt8196_fe_trigger(struct snd_pcm_substream *substream, int cmd,
 	struct snd_pcm_runtime *const runtime = substream->runtime;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8196_afe_private *afe_priv = afe->platform_priv;
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
 	int id = cpu_dai->id;
 	struct mtk_base_afe_memif *memif = &afe->memif[id];
 	int irq_id = memif->irq_usage;
@@ -298,7 +298,7 @@ static int mt8196_memif_fs(struct snd_pcm_substream *substream,
 	struct snd_soc_component *component =
 		snd_soc_rtdcom_lookup(rtd, AFE_PCM_NAME);
 	struct mtk_base_afe *afe = NULL;
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
 	int id = cpu_dai->id;
 	unsigned int rate_reg = 0;
 	int cm = 0;
@@ -1975,6 +1975,8 @@ static const struct snd_kcontrol_new memif_ul1_ch1_mix[] = {
 				    I_I2SIN3_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN4_CH1", AFE_CONN020_4,
 				    I_I2SIN4_CH1, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN6_CH1", AFE_CONN020_5,
+					I_I2SIN6_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("HW_SRC_0_OUT_CH1", AFE_CONN020_6,
 				    I_SRC_0_OUT_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("HW_SRC_2_OUT_CH1", AFE_CONN020_6,
@@ -2020,6 +2022,8 @@ static const struct snd_kcontrol_new memif_ul1_ch2_mix[] = {
 				    I_I2SIN3_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN4_CH2", AFE_CONN021_4,
 				    I_I2SIN4_CH2, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I2SIN6_CH2", AFE_CONN021_5,
+					I_I2SIN6_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("HW_SRC_0_OUT_CH2", AFE_CONN021_6,
 				    I_SRC_0_OUT_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("HW_SRC_2_OUT_CH2", AFE_CONN021_6,
@@ -3131,6 +3135,10 @@ static const struct snd_soc_dapm_widget mt8196_memif_widgets[] = {
 
 	SND_SOC_DAPM_OUTPUT("DL_TO_DSP"),
 	SND_SOC_DAPM_OUTPUT("DL6_VIRTUAL_OUTPUT"),
+
+	SND_SOC_DAPM_MIXER("SOF_DMA_UL0", SND_SOC_NOPM, 0, 0, NULL, 0),
+	SND_SOC_DAPM_MIXER("SOF_DMA_UL1", SND_SOC_NOPM, 0, 0, NULL, 0),
+	SND_SOC_DAPM_MIXER("SOF_DMA_UL2", SND_SOC_NOPM, 0, 0, NULL, 0),
 };
 
 static const struct snd_soc_dapm_route mt8196_memif_routes[] = {
@@ -3169,6 +3177,10 @@ static const struct snd_soc_dapm_route mt8196_memif_routes[] = {
 	{"UL0_CH1", "HW_SRC_2_OUT_CH1", "HW_SRC_2_Out"},
 	{"UL0_CH2", "HW_SRC_2_OUT_CH2", "HW_SRC_2_Out"},
 
+	/* SOF Uplink */
+	{"SOF_DMA_UL0", NULL, "UL0_CH1"},
+	{"SOF_DMA_UL0", NULL, "UL0_CH2"},
+
 	{"UL1", NULL, "UL1_CH1"},
 	{"UL1", NULL, "UL1_CH2"},
 	/* cannot connect FE to FE directly */
@@ -3203,6 +3215,8 @@ static const struct snd_soc_dapm_route mt8196_memif_routes[] = {
 	{"UL1_CH2", "I2SIN3_CH2", "I2SIN3"},
 	{"UL1_CH1", "I2SIN4_CH1", "I2SIN4"},
 	{"UL1_CH2", "I2SIN4_CH2", "I2SIN4"},
+	{"UL1_CH1", "I2SIN6_CH1", "I2SIN6"},
+	{"UL1_CH2", "I2SIN6_CH2", "I2SIN6"},
 
 	{"UL1_CH1", "PCM_0_CAP_CH1", "PCM 0 Capture"},
 	{"UL1_CH2", "PCM_0_CAP_CH1", "PCM 0 Capture"},
@@ -3217,6 +3231,10 @@ static const struct snd_soc_dapm_route mt8196_memif_routes[] = {
 	{"UL1_CH1", "HW_SRC_2_OUT_CH1", "HW_SRC_2_Out"},
 	{"UL1_CH2", "HW_SRC_2_OUT_CH2", "HW_SRC_2_Out"},
 
+	/* SOF Uplink */
+	{"SOF_DMA_UL1", NULL, "UL1_CH1"},
+	{"SOF_DMA_UL1", NULL, "UL1_CH2"},
+
 	{"UL2", NULL, "UL2_CH1"},
 	{"UL2", NULL, "UL2_CH2"},
 	{"UL2_CH1", "ADDA_UL_CH1", "ADDA_UL_Mux"},
@@ -3230,6 +3248,10 @@ static const struct snd_soc_dapm_route mt8196_memif_routes[] = {
 	{"UL2_CH2", "HW_GAIN1_OUT_CH2", "HW Gain 1 Out"},
 	{"UL2_CH1", "HW_SRC_1_OUT_CH1", "HW_SRC_1_Out"},
 	{"UL2_CH2", "HW_SRC_1_OUT_CH2", "HW_SRC_1_Out"},
+
+	/* SOF Uplink */
+	{"SOF_DMA_UL2", NULL, "UL2_CH1"},
+	{"SOF_DMA_UL2", NULL, "UL2_CH2"},
 
 	{"UL3", NULL, "UL3_CH1"},
 	{"UL3", NULL, "UL3_CH2"},

@@ -381,6 +381,7 @@ int mipi_dsi_dcs_get_display_brightness_large(struct mipi_dsi_device *dsi,
  * @cmd: Command
  * @seq: buffer containing data to be transmitted
  */
+<<<<<<< HEAD   (b708f7 Merge "CHROMIUM: iwl7000: Merge "core89-60" driver updates" )
 #define mipi_dsi_dcs_write_seq(dsi, cmd, seq...)                               \
 	do {                                                                   \
 		static const u8 d[] = { cmd, seq };                            \
@@ -404,6 +405,20 @@ int mipi_dsi_dcs_get_display_brightness_large(struct mipi_dsi_device *dsi,
 	do {                                                            \
 		static const u8 d[] = { cmd, seq };                     \
 		mipi_dsi_dcs_write_buffer_multi(ctx, d, ARRAY_SIZE(d)); \
+=======
+#define mipi_dsi_dcs_write_seq(dsi, cmd, seq...)                            \
+	do {                                                                \
+		static const u8 d[] = { cmd, seq };                         \
+		struct device *dev = &dsi->dev;                             \
+		ssize_t ret;                                                \
+		ret = mipi_dsi_dcs_write_buffer(dsi, d, ARRAY_SIZE(d));     \
+		if (ret < 0) {                                              \
+			dev_err_ratelimited(                                \
+				dev, "sending command %#02x failed: %zd\n", \
+				cmd, ret);                                  \
+			return ret;                                         \
+		}                                                           \
+>>>>>>> BRANCH (dbbffa Linux 6.1.103-rc3)
 	} while (0)
 
 /**

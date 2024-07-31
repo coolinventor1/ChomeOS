@@ -16,6 +16,23 @@
       "message": "Haven\u0027t finished testing yet due to lab network issues, but uploading for review; will Verified+1 after tests are done.",
       "revId": "47eedd171acca5e0e634757ce7a21a366a2f30e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd9e3e35_0b49be0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551167
+      },
+      "writtenOn": "2024-07-31T10:36:46Z",
+      "side": 1,
+      "message": "Got tests passing. (I had to modify the test to extend the SSH reconnect timeout, as lab network latency seems to have increased since the test were originally written. I\u0027ll open a different bug to track this.)",
+      "revId": "47eedd171acca5e0e634757ce7a21a366a2f30e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1383bb6_d07a5b12",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-07-31T15:35:00Z",
+      "side": 1,
+      "message": "You are right, a wakeup can cause the vcpu task to be queued and then you have a positive steal time based on when it actually gets to run. But that wakeup is because of something that needs to run on the vcpu(nmis/irqs/tasks) and then that steal time gets accounted for what it is going to run. In this specific case, I think `suspended_time` need not be accounted if the vcpu is idle. What do you think?",
+      "parentUuid": "8b595751_10798ccc",
+      "revId": "b268b28bfc72d0e80ce84cf62c554e8bef0198df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4cc8d9a3_41ef93b2",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 1

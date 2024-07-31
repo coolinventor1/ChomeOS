@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3068373_36f05f9f",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-07-31T17:08:11Z",
+      "side": 1,
+      "message": "This seems like it would ALWAYS create trace points. This should be behind #ifdef CONFIG_TRACING?",
+      "revId": "0765a2b593e9c41f84531745ba9040fc7ad60eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

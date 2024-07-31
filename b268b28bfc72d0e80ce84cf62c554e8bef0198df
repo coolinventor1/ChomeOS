@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f9d0f83_aa4fab87",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-07-31T15:40:25Z",
+      "side": 1,
+      "message": "For a hypothetical example, say a vcpu was idle when the host suspends and after it resumes, an RT task gets to run and subsequently followed by some cfs task being enqueued. Now the RT task starts to run, but its runtime is not correctly accounted as this suspend_time is considered steal time and it gets to run more than it bandwidth(RT throttling limits). So cfs tasks is starved than what it deserves. Does it makes sense?",
+      "parentUuid": "89c5c69c_9fa37883",
+      "revId": "b268b28bfc72d0e80ce84cf62c554e8bef0198df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4cc8d9a3_41ef93b2",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 1

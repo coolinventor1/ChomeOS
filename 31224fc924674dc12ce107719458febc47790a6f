@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67006a4_3e65eb48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-07-31T17:12:55Z",
+      "side": 1,
+      "message": "overall LGTM but upstream may want something generic to UCSI and not just cros_ec_ucsi. Let\u0027s let them make that request though.",
+      "revId": "31224fc924674dc12ce107719458febc47790a6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd08df0e_c1929411",

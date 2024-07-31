@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de47ca2a_3c8eba26",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3646,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-07-31T15:17:18Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t understand. Steal is used when the VCPU *didn\u0027t* actually run.\nThe steal time is subtracted from the guest task\u0027s run time.\nFor idle tasks, the steal time (with included suspend duration) is still useful for the guest to know how long the idle actually was.",
+      "parentUuid": "8c2e6b14_595c4419",
+      "revId": "b268b28bfc72d0e80ce84cf62c554e8bef0198df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4cc8d9a3_41ef93b2",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2024-07-31T14:02:58Z",
       "side": 1,
       "message": "Would it be better to do this in the resume notifier? suspend could fail and cause issues if this is set. More over, this flag is not relevant until the next resume after a successful pause. We could set it after we set the `last_suspend_duration` so that the reader will safely read the correct value.",
+      "revId": "b268b28bfc72d0e80ce84cf62c554e8bef0198df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e23ce9a_456afa41",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6771,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-07-31T15:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cc8d9a3_41ef93b2",
       "revId": "b268b28bfc72d0e80ce84cf62c554e8bef0198df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -537,7 +537,7 @@ static unsigned int get_mocs_settings(struct drm_i915_private *i915,
 		table->size  = ARRAY_SIZE(gen12_mocs_table);
 		table->table = gen12_mocs_table;
 		table->n_entries = GEN9_NUM_MOCS_ENTRIES;
-		table->uc_index = 3;
+		table->uc_index = 23;
 		table->unused_entries_index = 2;
 	} else if (GRAPHICS_VER(i915) == 11) {
 		table->size  = ARRAY_SIZE(icl_mocs_table);

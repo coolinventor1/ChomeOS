@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba82836_1d044797",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-01T05:35:43Z",
+      "side": 1,
+      "message": "I uploaded CL:5755642 for the major system wide regulators. Maybe we can sync offline later for further discussion",
+      "parentUuid": "23a94ef6_defb896b",
+      "revId": "86220e083db1379da35fba2e34f36b66f74f958d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f416889_bd88ccf5",

@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef16afd9_1489f9c1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-01T11:12:32Z",
+      "side": 1,
+      "message": "Thanks, I refactored this patch.",
+      "parentUuid": "6f416889_bd88ccf5",
+      "revId": "86220e083db1379da35fba2e34f36b66f74f958d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fcf06d6_03ae1d3a",
@@ -94,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d93fb17b_c86b310b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-01T11:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fcf06d6_03ae1d3a",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 3
+      },
+      "revId": "86220e083db1379da35fba2e34f36b66f74f958d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4327867_46904208",
@@ -107,6 +149,30 @@
       "writtenOn": "2024-07-26T09:06:33Z",
       "side": 1,
       "message": "This should be `PP3300_MIPI_TCHSCR`, and it is fed by `PP3300_Z1`. It is a load switch and should not have voltage constraints.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 0
+      },
+      "revId": "86220e083db1379da35fba2e34f36b66f74f958d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd457223_25f3253d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-01T11:12:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4327867_46904208",
       "range": {
         "startLine": 162,
         "startChar": 0,

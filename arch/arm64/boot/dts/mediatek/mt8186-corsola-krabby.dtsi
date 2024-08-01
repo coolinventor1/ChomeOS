@@ -7,12 +7,6 @@
 #include "mt8186-corsola.dtsi"
 #include <dt-bindings/gpio/gpio.h>
 
-/ {
-	aliases {
-		i2c4 = &i2c4;
-	};
-};
-
 &dsi_out {
 	remote-endpoint = <&ps8640_in>;
 };

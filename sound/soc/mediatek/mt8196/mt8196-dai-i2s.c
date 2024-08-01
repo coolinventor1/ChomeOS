@@ -1392,8 +1392,6 @@ static unsigned int get_i2s_wlen(snd_pcm_format_t format)
 static int get_i2s_id_by_name(struct mtk_base_afe *afe,
 			      const char *name)
 {
-    //dev_info(afe->dev, "%s(), Darren, name: %s.\n", __func__, name);
-
 	if (strncmp(name, "I2SIN0", 6) == 0)
 		return MT8196_DAI_I2S_IN0;
 	else if (strncmp(name, "I2SIN1", 6) == 0)
@@ -1991,10 +1989,8 @@ static int mtk_i2s_en_event(struct snd_soc_dapm_widget *w,
 	}
 	etdm_data = mtk_etdm_data[id];
 
-	dev_info(cmpnt->dev, "%s(), Darren, id: %d.\n", __func__, id);
-
-	dev_info(cmpnt->dev, "%s(), name %s, event 0x%x\n",
-		 __func__, w->name, event);
+	dev_info(cmpnt->dev, "%s(), id: %d, name %s, event 0x%x\n",
+		 __func__, id, w->name, event);
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
@@ -2008,7 +2004,7 @@ static int mtk_i2s_en_event(struct snd_soc_dapm_widget *w,
 	}
 	switch (id) {
 	case DAI_I2SIN4:
-		dev_info(cmpnt->dev, "%s(), Darren, id: %d. setting I2SIN4 ch num: 4ch.\n", __func__, id);
+		dev_info(cmpnt->dev, "%s(), id: %d. setting I2SIN4 ch num: 4ch.\n", __func__, id);
 		/* set etdm ch */
 		mtk_regmap_update_bits(afe->regmap, etdm_data.ch_reg,
 				       etdm_data.ch_mask,
@@ -2030,7 +2026,7 @@ static int mtk_i2s_en_event(struct snd_soc_dapm_widget *w,
 	case DAI_I2SIN2:
 	case DAI_I2SIN3:
 	case DAI_I2SIN6:
-		dev_info(cmpnt->dev, "%s(), Darren, id: %d. setting I2SIN0,1,2,3,6 sync mode: 0x00.\n", __func__, id);
+		dev_info(cmpnt->dev, "%s(), id: %d. setting I2SIN0,1,2,3,6 sync mode: 0x00.\n", __func__, id);
 		/* set etdm sync */
 		mtk_regmap_update_bits(afe->regmap, etdm_data.sync_reg,
 				       etdm_data.sync_mask,
@@ -2039,7 +2035,7 @@ static int mtk_i2s_en_event(struct snd_soc_dapm_widget *w,
 		break;
 
 	case DAI_I2SOUT4:
-		dev_info(cmpnt->dev, "%s(), Darren, id: %d. setting I2SOUT4 ch_num: %d, sync: %d\n", __func__,
+		dev_info(cmpnt->dev, "%s(), id: %d. setting I2SOUT4 ch_num: %d, sync: %d\n", __func__,
 				id, i2s_priv->ch_num, i2s_priv->sync);
 		/* set etdm ch */
 		mtk_regmap_update_bits(afe->regmap, etdm_data.ch_reg,
@@ -2433,6 +2429,9 @@ static const struct snd_soc_dapm_widget mtk_dai_i2s_widgets[] = {
 			 SND_SOC_NOPM, 0, 0, &i2s_in4_mux_control),
 	SND_SOC_DAPM_MUX("I2S_IN6_Mux",
 			 SND_SOC_NOPM, 0, 0, &i2s_in6_mux_control),
+
+	SND_SOC_DAPM_MIXER("SOF_DMA_DL_24CH", SND_SOC_NOPM, 0, 0, NULL, 0),
+	SND_SOC_DAPM_MIXER("SOF_DMA_DL1", SND_SOC_NOPM, 0, 0, NULL, 0),
 };
 
 static int mtk_afe_i2s_share_connect(struct snd_soc_dapm_widget *source,
@@ -2443,8 +2442,6 @@ static int mtk_afe_i2s_share_connect(struct snd_soc_dapm_widget *source,
 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
 	struct mtk_afe_i2s_priv *i2s_priv;
 	int ret = 0;
-
-    //dev_info(afe->dev, "%s(), Darren. enter\n", __func__);
 
 	i2s_priv = get_i2s_priv_by_name(afe, sink->name);
 
@@ -2458,8 +2455,6 @@ static int mtk_afe_i2s_share_connect(struct snd_soc_dapm_widget *source,
 
 	ret = (i2s_priv->share_i2s_id == get_i2s_id_by_name(afe, source->name)) ? 1 : 0;
 
-    //dev_info(afe->dev, "%s(), Darren. exit\n", __func__);
-
 	return ret;
 }
 
@@ -2471,9 +2466,6 @@ static int mtk_afe_i2s_hd_connect(struct snd_soc_dapm_widget *source,
 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
 	struct mtk_afe_i2s_priv *i2s_priv;
 	int i2s_num;
-
-	//dev_info(afe->dev, "%s(), Darren. enter\n", __func__);
-
 
 	i2s_priv = get_i2s_priv_by_name(afe, sink->name);
 
@@ -2495,8 +2487,6 @@ static int mtk_afe_i2s_hd_connect(struct snd_soc_dapm_widget *source,
 		return !mtk_is_i2s_low_power(i2s_num) ||
 		       i2s_priv->low_jitter_en;
 
-	//dev_info(afe->dev, "%s(), Darren. exit\n", __func__);
-
 	return 0;
 }
 
@@ -2509,8 +2499,6 @@ static int mtk_afe_i2s_apll_connect(struct snd_soc_dapm_widget *source,
 	struct mtk_afe_i2s_priv *i2s_priv;
 	int cur_apll;
 	int i2s_need_apll;
-
-	//dev_info(afe->dev, "%s(), Darren. enter\n", __func__);
 
 	i2s_priv = get_i2s_priv_by_name(afe, w->name);
 
@@ -2525,8 +2513,6 @@ static int mtk_afe_i2s_apll_connect(struct snd_soc_dapm_widget *source,
 	/* choose APLL from i2s rate */
 	i2s_need_apll = mt8196_get_apll_by_rate(afe, i2s_priv->rate);
 
-	//dev_info(afe->dev, "%s(), Darren. exit\n", __func__);
-
 	return (i2s_need_apll == cur_apll) ? 1 : 0;
 }
 
@@ -2537,8 +2523,6 @@ static int mtk_afe_i2s_mclk_connect(struct snd_soc_dapm_widget *source,
 	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
 	struct mtk_afe_i2s_priv *i2s_priv;
-
-    //dev_info(afe->dev, "%s(), Darren. enter\n", __func__);
 
 	i2s_priv = get_i2s_priv_by_name(afe, sink->name);
 
@@ -2558,8 +2542,6 @@ static int mtk_afe_i2s_mclk_connect(struct snd_soc_dapm_widget *source,
 	if (i2s_priv->share_i2s_id == get_i2s_id_by_name(afe, source->name))
 		return (i2s_priv->mclk_rate > 0) ? 1 : 0;
 
-	//dev_info(afe->dev, "%s(), Darren. exit\n", __func__);
-
 	return 0;
 }
 
@@ -2572,9 +2554,6 @@ static int mtk_afe_mclk_apll_connect(struct snd_soc_dapm_widget *source,
 	struct mtk_afe_i2s_priv *i2s_priv;
 	int cur_apll;
 
-	//dev_info(afe->dev, "%s(), Darren. enter\n", __func__);
-
-
 	i2s_priv = get_i2s_priv_by_name(afe, w->name);
 
 	if (!i2s_priv) {
@@ -2584,8 +2563,6 @@ static int mtk_afe_mclk_apll_connect(struct snd_soc_dapm_widget *source,
 
 	/* which apll */
 	cur_apll = mt8196_get_apll_by_name(afe, source->name);
-
-	//dev_info(afe->dev, "%s(), Darren. exit\n", __func__);
 
 	return (i2s_priv->mclk_apll == cur_apll) ? 1 : 0;
 }
@@ -3207,6 +3184,12 @@ static const struct snd_soc_dapm_route mtk_dai_i2s_routes[] = {
 	{"I2SOUT4_CH1", "DL24_CH1", "DL24"},
 	{"I2SOUT4_CH2", "DL24_CH2", "DL24"},
 
+	/* SOF Downlink */
+	{"I2SOUT4_CH1", "DL_24CH_CH1", "SOF_DMA_DL_24CH"},
+	{"I2SOUT4_CH2", "DL_24CH_CH2", "SOF_DMA_DL_24CH"},
+	{"I2SOUT4_CH3", "DL_24CH_CH3", "SOF_DMA_DL_24CH"},
+	{"I2SOUT4_CH4", "DL_24CH_CH4", "SOF_DMA_DL_24CH"},
+
 	{"I2SOUT4", NULL, "I2SOUT4_CH1"},
 	{"I2SOUT4", NULL, "I2SOUT4_CH2"},
 	{"I2SOUT4", NULL, "I2SOUT4_CH3"},
@@ -3288,6 +3271,10 @@ static const struct snd_soc_dapm_route mtk_dai_i2s_routes[] = {
 	{"I2SOUT6_CH2", "DL23_CH2", "DL23"},
 	{"I2SOUT6_CH1", "DL_24CH_CH1", "DL_24CH"},
 	{"I2SOUT6_CH2", "DL_24CH_CH2", "DL_24CH"},
+
+	/* SOF Downlink */
+	{"I2SOUT6_CH1", "DL1_CH1", "SOF_DMA_DL1"},
+	{"I2SOUT6_CH2", "DL1_CH2", "SOF_DMA_DL1"},
 
 	{"I2SOUT6", NULL, "I2SOUT6_CH1"},
 	{"I2SOUT6", NULL, "I2SOUT6_CH2"},
@@ -3436,8 +3423,6 @@ static int mtk_dai_connsys_i2s_hw_params(struct snd_pcm_substream *substream,
 				rate, dai->id);
 	unsigned int i2s_con = 0;
 
-	dev_info(afe->dev, "%s(), Darren. enter\n", __func__);
-
 	dev_info(afe->dev, "%s(), id %d, stream %d, rate %d\n",
 		 __func__,
 		 dai->id,
@@ -3521,9 +3506,6 @@ static int mtk_dai_connsys_i2s_hw_params(struct snd_pcm_substream *substream,
 			   0x0 << CHSET0_IS_MONO_SFT);
 #endif
 
-	dev_info(afe->dev, "%s(), Darren. exit\n", __func__);
-
-
 	return 0;
 }
 
@@ -3532,8 +3514,6 @@ static int mtk_dai_connsys_i2s_trigger(struct snd_pcm_substream *substream,
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8196_afe_private *afe_priv = afe->platform_priv;
-
-	dev_info(afe->dev, "%s(), Darren. enter\n", __func__);
 
 	dev_info(afe->dev, "%s(), cmd %d, stream %d\n",
 		 __func__,
@@ -3598,7 +3578,6 @@ static int mtk_dai_connsys_i2s_trigger(struct snd_pcm_substream *substream,
 		return -EINVAL;
 	}
 
-	dev_info(afe->dev, "%s(), Darren. exit\n", __func__);
 	return 0;
 }
 
@@ -3622,8 +3601,6 @@ static int mtk_dai_etdm_hw_params(struct snd_pcm_substream *substream,
 	snd_pcm_format_t format = params_format(params);
 	struct mtk_base_etdm_data etdm_data;
 	int pad_top = 0;
-
-	dev_info(afe->dev, "%s(), Darren. enter\n", __func__);
 
 	dev_info(afe->dev, "%s(), %s(%d), stream %d, rate %d channels %d format %d\n",
 		 __func__, dai->name, dai->id, substream->stream, rate, channels, format);
@@ -3853,8 +3830,6 @@ static int mtk_dai_etdm_hw_params(struct snd_pcm_substream *substream,
 		break;
 	}
 
-	dev_info(afe->dev, "%s(), Darren. exit\n", __func__);
-
 	return 0;
 }
 
@@ -3864,8 +3839,6 @@ static int mtk_dai_etdm_trigger(struct snd_pcm_substream *substream,
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mtk_base_etdm_data etdm_data;
 	int id = dai->id - MT8196_DAI_I2S_IN0;
-
-	dev_info(afe->dev, "%s(), Darren. enter\n", __func__);
 
 	dev_info(afe->dev, "%s(), %s(%d): cmd %d\n", __func__, dai->name, dai->id, cmd);
 	if (id < 0 || id >= DAI_I2S_NUM) {
@@ -3941,7 +3914,6 @@ static int mtk_dai_etdm_trigger(struct snd_pcm_substream *substream,
 		return -EINVAL;
 	}
 
-	dev_info(afe->dev, "%s(), Darren. exit\n", __func__);
 	return 0;
 }
 
@@ -3969,8 +3941,6 @@ static int mtk_dai_i2s_config(struct mtk_base_afe *afe,
 	unsigned int i2s_con = 0;
 	int ret = 0;
 	int pad_top = 0;
-
-	dev_info(afe->dev, "%s(), Darren. enter, id: %d\n", __func__, id);
 
 	dev_info(afe->dev, "%s(), id %d, rate %d, pcm_format %d, format %d\n",
 		 __func__, i2s_id, rate, format, i2s_priv->format);
@@ -4120,7 +4090,7 @@ static int mtk_dai_i2s_config(struct mtk_base_afe *afe,
 	case DAI_I2SOUT3:
 	case DAI_I2SOUT4:
 	case DAI_I2SOUT6:
-		dev_info(afe->dev, "%s(), Darren. DAI_I2SOUTn init.\n", __func__);
+		dev_info(afe->dev, "%s(), DAI_I2SOUTn init.\n", __func__);
 
 		/* ---etdm out --- */
 		mtk_regmap_update_bits(afe->regmap, etdm_data.init_count_reg,
@@ -4216,15 +4186,13 @@ static int mtk_dai_i2s_config(struct mtk_base_afe *afe,
 
 	/* set share i2s */
 	if (i2s_priv && i2s_priv->share_i2s_id >= 0) {
-		dev_info(afe->dev, "%s(), Darren. share_i2s_id: %d.\n", __func__, i2s_priv->share_i2s_id);
+		dev_info(afe->dev, "%s(), share_i2s_id: %d.\n", __func__, i2s_priv->share_i2s_id);
 		i2sin_priv = afe_priv->dai_priv[i2s_priv->share_i2s_id];
 		i2sin_priv->format = i2s_priv->format;
 		dev_info(afe->dev, "%s(),i2sin_priv->id : %d, format: %d\n", __func__,
 			i2sin_priv->id, i2sin_priv->format);
 		ret = mtk_dai_i2s_config(afe, params, i2s_priv->share_i2s_id);
 	}
-
-	dev_info(afe->dev, "%s(), Darren. exit\n", __func__);
 
 	return ret;
 }
@@ -4234,8 +4202,6 @@ static int mtk_dai_i2s_hw_params(struct snd_pcm_substream *substream,
 				 struct snd_soc_dai *dai)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-
-	dev_info(afe->dev, "%s(), Darren. enter\n", __func__);
 
 	dev_info(afe->dev, "%s(), dai->id: %d\n", __func__, dai->id);
 
@@ -4251,7 +4217,7 @@ static int mtk_dai_i2s_set_sysclk(struct snd_soc_dai *dai,
 	int apll;
 	int apll_rate;
 
-	dev_info(afe->dev, "%s(), Darren. enter\n", __func__);
+	dev_info(afe->dev, "%s(), enter\n", __func__);
 
 	if (!i2s_priv) {
 		AUDIO_AEE("i2s_priv == NULL");
@@ -4291,9 +4257,6 @@ static int mtk_dai_i2s_set_sysclk(struct snd_soc_dai *dai,
 		share_i2s_priv->mclk_rate = i2s_priv->mclk_rate;
 		share_i2s_priv->mclk_apll = i2s_priv->mclk_apll;
 	}
-
-	dev_info(afe->dev, "%s(), Darren. exit\n", __func__);
-
 	return 0;
 }
 

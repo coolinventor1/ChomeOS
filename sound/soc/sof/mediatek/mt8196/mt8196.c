@@ -507,7 +507,18 @@ static void mt8196_adsp_dump(struct snd_sof_dev *sdev, u32 flags)
 	mtk_adsp_dump(sdev, flags);
 }
 
+/*
+ * DL_24CH, DL1, UL0, UL1, UL2 are registered as SOF FE, so creating the corresponding
+ * SOF BE to complete the pipeline.
+ */
 static struct snd_soc_dai_driver mt8196_dai[] = {
+{
+	.name = "SOF_DL_24CH",
+	.playback = {
+		.channels_min = CHAN_MIN,
+		.channels_max = CHAN_MAX,
+	},
+},
 {
 	.name = "SOF_DL1",
 	.playback = {
@@ -516,10 +527,10 @@ static struct snd_soc_dai_driver mt8196_dai[] = {
 	},
 },
 {
-	.name = "SOF_DL2",
-	.playback = {
-		.channels_min = CHAN_MIN,
-		.channels_max = CHAN_MAX,
+	.name = "SOF_UL0",
+	.capture = {
+		.channels_min = 1,
+		.channels_max = 2,
 	},
 },
 {
@@ -628,7 +639,6 @@ static const struct sof_dev_desc sof_of_mt8196_desc = {
 	.nocodec_tplg_filename = "sof-mt8196-nocodec.tplg",
 	.ops = &sof_mt8196_ops,
 };
-
 
 static const struct of_device_id sof_of_mt8196_ids[] = {
 	{ .compatible = "mediatek,mt8196-dsp", .data = &sof_of_mt8196_desc},

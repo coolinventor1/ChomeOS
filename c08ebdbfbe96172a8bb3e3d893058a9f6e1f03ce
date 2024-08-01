@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "027ea7a9_1bde37e9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-01T11:10:50Z",
+      "side": 0,
+      "message": "reverted",
+      "parentUuid": "1d0e7029_a40637e1",
+      "range": {
+        "startLine": 1362,
+        "startChar": 0,
+        "endLine": 1363,
+        "endChar": 20
+      },
+      "revId": "c08ebdbfbe96172a8bb3e3d893058a9f6e1f03ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01bd8256_0db15237",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b831cd3_f406fc15",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 3902,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-01T11:10:50Z",
+      "side": 0,
+      "message": "reverted",
+      "parentUuid": "01bd8256_0db15237",
+      "revId": "c08ebdbfbe96172a8bb3e3d893058a9f6e1f03ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7914ceb_648bf144",
@@ -54,6 +96,24 @@
       "writtenOn": "2024-07-26T09:22:43Z",
       "side": 0,
       "message": "This name is required by the binding.",
+      "revId": "c08ebdbfbe96172a8bb3e3d893058a9f6e1f03ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8402bfd_97a2e3d5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 3921,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-01T11:10:50Z",
+      "side": 0,
+      "message": "reverted",
+      "parentUuid": "f7914ceb_648bf144",
       "revId": "c08ebdbfbe96172a8bb3e3d893058a9f6e1f03ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

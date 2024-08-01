@@ -69,6 +69,24 @@
       "parentUuid": "50968289_21ffdcee",
       "revId": "bb428f4cea18f30ee3b788e69f9422236196f441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66fbaac3_71a6561f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3422433
+      },
+      "writtenOn": "2024-08-01T14:02:50Z",
+      "side": 1,
+      "message": "GitHub issue raised, please help to CC if you have any contacts.\nhttps://github.com/ClangBuiltLinux/linux/issues/2046",
+      "parentUuid": "3338a966_873a2193",
+      "revId": "bb428f4cea18f30ee3b788e69f9422236196f441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

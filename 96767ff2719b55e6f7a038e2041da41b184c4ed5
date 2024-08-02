@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135d2fa3_b6f8e998",
+        "filename": "drivers/dma-buf/heaps/restricted_heap.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-08-02T06:56:06Z",
+      "side": 1,
+      "message": "This variable is used by carveout and CMA, so change the name from \u0027cma_paddr\u0027 to \u0027resv_paddr\u0027, \u0027cma_size\u0027 to \u0027resv_size\u0027.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "96767ff2719b55e6f7a038e2041da41b184c4ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

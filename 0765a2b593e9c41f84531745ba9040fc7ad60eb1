@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5742467_d0920704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2024-08-02T00:39:22Z",
+      "side": 1,
+      "message": "Thanks for the quick review",
+      "revId": "0765a2b593e9c41f84531745ba9040fc7ad60eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3068373_36f05f9f",
@@ -14,6 +31,24 @@
       "writtenOn": "2024-07-31T17:08:11Z",
       "side": 1,
       "message": "This seems like it would ALWAYS create trace points. This should be behind #ifdef CONFIG_TRACING?",
+      "revId": "0765a2b593e9c41f84531745ba9040fc7ad60eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab0e4a8_02039e34",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2024-08-02T00:39:22Z",
+      "side": 1,
+      "message": "CREATE_TRACE_POINTS does not have to be guarded with an #ifdef because in /include/linux/tracepoint.h header when kernel kconfig CONFIG_TRACING and CONFIG_TRACEPOINTS are not set all the trace events will be resolved to a noop.",
+      "parentUuid": "c3068373_36f05f9f",
       "revId": "0765a2b593e9c41f84531745ba9040fc7ad60eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

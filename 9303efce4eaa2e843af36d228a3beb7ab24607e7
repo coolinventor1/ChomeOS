@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37d399d2_a5e769ec",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-08-02T03:52:28Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tgpios \u003d \u003c\u0026pio 12 GPIO_ACTIVE_HIGH\u003e; /* EN_PP3300_WLAN_X */\n\t\tenable-active-high;\n\t\tregulator-always-on;\n```",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 22
+      },
+      "revId": "9303efce4eaa2e843af36d228a3beb7ab24607e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b3d4e41_1223afba",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-08-02T03:52:28Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tgpios \u003d \u003c\u0026pio 27 GPIO_ACTIVE_HIGH\u003e; /* EN_PP3300_EDP_DISP_X */\n```\n\n`gpios`, plural. Singular `gpio` was deprecated.",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 42
+      },
+      "revId": "9303efce4eaa2e843af36d228a3beb7ab24607e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67befb5f_baab422a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-08-02T03:52:28Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tgpios \u003d \u003c\u0026pio 144 GPIO_ACTIVE_HIGH\u003e;  /* EN_PP3300_MIPI_TCHSCR_X */\n```",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 45
+      },
+      "revId": "9303efce4eaa2e843af36d228a3beb7ab24607e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

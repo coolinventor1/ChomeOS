@@ -22,6 +22,30 @@
       },
       "revId": "96767ff2719b55e6f7a038e2041da41b184c4ed5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "365bae79_e6af4582",
+        "filename": "drivers/dma-buf/heaps/restricted_heap.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-08-02T06:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "135d2fa3_b6f8e998",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "96767ff2719b55e6f7a038e2041da41b184c4ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

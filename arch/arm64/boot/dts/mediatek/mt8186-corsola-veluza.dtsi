@@ -50,6 +50,28 @@
 	temperature = <98000>;
 };
 
+&cros_ec {
+	interrupt-parent = <&pio>;
+	interrupts = <13 IRQ_TYPE_LEVEL_LOW>;
+
+	throttler-opps = <&cl0_opp_500000000    /* little cores: 1.008 GHz */
+			  &cl1_opp_774000000    /* big cores: 1.416 GHz */
+			  &cci_opp_1050000000>;  /* GPU: 500 MHz */
+};
+
+/* add labels to OPPs used for throttling */
+&cluster0_opp {
+	cl0_opp_500000000: opp-500000000 {};
+};
+
+&cluster1_opp {
+	cl1_opp_774000000: opp-774000000 {};
+};
+
+&cci_opp {
+	cci_opp_1050000000: opp-1050000000 {};
+};
+
 &u2port0 {
 	mediatek,eye-term = <2>;
 };

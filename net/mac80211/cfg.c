@@ -1810,7 +1810,7 @@ static int sta_link_apply_parameters(struct ieee80211_local *local,
 					      sband->band);
 	}
 
-	ieee80211_sta_set_rx_nss(link_sta);
+	ieee80211_sta_init_nss(link_sta);
 
 	return ret;
 }
@@ -2618,6 +2618,7 @@ static int ieee80211_change_bss(struct wiphy *wiphy,
 		return -EINVAL;
 
 	if (params->basic_rates) {
+<<<<<<< HEAD   (714b76 CHROMIUM: arm64: dts: mt8188-geralt: Remove bogus backlight_)
 		if (!ieee80211_parse_bitrates(link->conf->chandef.width,
 					      wiphy->bands[sband->band],
 					      params->basic_rates,
@@ -2626,6 +2627,16 @@ static int ieee80211_change_bss(struct wiphy *wiphy,
 			return -EINVAL;
 		changed |= BSS_CHANGED_BASIC_RATES;
 		ieee80211_check_rate_mask(link);
+=======
+		if (!ieee80211_parse_bitrates(sdata->vif.bss_conf.chandef.width,
+					      wiphy->bands[sband->band],
+					      params->basic_rates,
+					      params->basic_rates_len,
+					      &sdata->vif.bss_conf.basic_rates))
+			return -EINVAL;
+		changed |= BSS_CHANGED_BASIC_RATES;
+		ieee80211_check_rate_mask(&sdata->deflink);
+>>>>>>> BRANCH (48d525 Linux 6.1.103)
 	}
 
 	if (params->use_cts_prot >= 0) {

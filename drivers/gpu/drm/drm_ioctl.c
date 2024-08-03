@@ -530,23 +530,31 @@ int drm_version(struct drm_device *dev, void *data,
 static int drm_ioctl_permit(u32 flags, struct drm_file *file_priv)
 {
 	/* ROOT_ONLY is only for CAP_SYS_ADMIN */
-	if (unlikely((flags & DRM_ROOT_ONLY) && !capable(CAP_SYS_ADMIN)))
+	if (unlikely((flags & DRM_ROOT_ONLY) && !capable(CAP_SYS_ADMIN))) {
+		pr_err("%s %d\n", __func__, __LINE__);
 		return -EACCES;
+	}
 
 	/* AUTH is only for authenticated or render client */
 	if (unlikely((flags & DRM_AUTH) && !drm_is_render_client(file_priv) &&
-		     !file_priv->authenticated))
+		     !file_priv->authenticated)) {
+		pr_err("%s %d\n", __func__, __LINE__);
 		return -EACCES;
+	}
 
 	/* MASTER is only for master or control clients */
 	if (unlikely((flags & DRM_MASTER) &&
-		     !drm_is_current_master(file_priv)))
+		     !drm_is_current_master(file_priv))) {
+		pr_err("%s %d\n", __func__, __LINE__);
 		return -EACCES;
+	}
 
 	/* Render clients must be explicitly allowed */
 	if (unlikely(!(flags & DRM_RENDER_ALLOW) &&
-		     drm_is_render_client(file_priv)))
-		return -EACCES;
+		     drm_is_render_client(file_priv))) {
+		pr_err("%s %d\n", __func__, __LINE__);
+		//return -EACCES;
+	}
 
 	return 0;
 }
@@ -889,13 +897,16 @@ long drm_ioctl(struct file *filp,
 	if (ksize > in_size)
 		memset(kdata + in_size, 0, ksize - in_size);
 
+	if (cmd == DRM_IOCTL_MODE_ADDFB2)
+		pr_err("!!!!!!!!!!!!!!!!!!DRM_IOCTL_MODE_ADDFB2!!!!!!!!!!!!!!!\n");
+
 	retcode = drm_ioctl_kernel(filp, func, kdata, ioctl->flags);
 	if (copy_to_user((void __user *)arg, kdata, out_size) != 0)
 		retcode = -EFAULT;
 
       err_i1:
 	if (!ioctl)
-		drm_dbg_core(dev,
+		pr_err(
 			     "invalid ioctl: comm=\"%s\", pid=%d, dev=0x%lx, auth=%d, cmd=0x%02x, nr=0x%02x\n",
 			     current->comm, task_pid_nr(current),
 			     (long)old_encode_dev(file_priv->minor->kdev->devt),

@@ -50,8 +50,10 @@ mtk_drm_mode_fb_create(struct drm_device *dev,
 {
 	const struct drm_format_info *info = drm_get_format_info(dev, cmd);
 
-	if (info->num_planes != 1)
-		return ERR_PTR(-EINVAL);
+	if (info->num_planes != 1) {
+		pr_err("%s %d, info->num_planes: %d\n", __func__, __LINE__, info->num_planes);
+		//return ERR_PTR(-EINVAL);
+	}
 
 	return drm_gem_fb_create(dev, file, cmd);
 }

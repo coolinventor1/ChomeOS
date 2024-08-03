@@ -665,6 +665,8 @@ struct drm_mode_fb_cmd {
 
 #define DRM_MODE_FB_INTERLACED	(1<<0) /* for interlaced framebuffers */
 #define DRM_MODE_FB_MODIFIERS	(1<<1) /* enables ->modifer[] */
+#define DRM_MODE_FB_PROTECTED	(1<<2) /* for protected framebuffers */
+
 
 /**
  * struct drm_mode_fb_cmd2 - Frame-buffer metadata.

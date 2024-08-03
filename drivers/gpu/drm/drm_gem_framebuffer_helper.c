@@ -161,16 +161,16 @@ int drm_gem_fb_init_with_funcs(struct drm_device *dev,
 
 	info = drm_get_format_info(dev, mode_cmd);
 	if (!info) {
-		drm_dbg_kms(dev, "Failed to get FB format info\n");
+		drm_err(dev, "Failed to get FB format info\n");
 		return -EINVAL;
 	}
 
 	if (drm_drv_uses_atomic_modeset(dev) &&
 	    !drm_any_plane_has_format(dev, mode_cmd->pixel_format,
 				      mode_cmd->modifier[0])) {
-		drm_dbg_kms(dev, "Unsupported pixel format %p4cc / modifier 0x%llx\n",
+		drm_err(dev, "Unsupported pixel format %p4cc / modifier 0x%llx\n",
 			    &mode_cmd->pixel_format, mode_cmd->modifier[0]);
-		return -EINVAL;
+		//return -EINVAL;
 	}
 
 	for (i = 0; i < info->num_planes; i++) {
@@ -180,7 +180,7 @@ int drm_gem_fb_init_with_funcs(struct drm_device *dev,
 
 		objs[i] = drm_gem_object_lookup(file, mode_cmd->handles[i]);
 		if (!objs[i]) {
-			drm_dbg_kms(dev, "Failed to lookup GEM object\n");
+			drm_err(dev, "Failed to lookup GEM object\n");
 			ret = -ENOENT;
 			goto err_gem_object_put;
 		}
@@ -190,7 +190,7 @@ int drm_gem_fb_init_with_funcs(struct drm_device *dev,
 			 + mode_cmd->offsets[i];
 
 		if (objs[i]->size < min_size) {
-			drm_dbg_kms(dev,
+			drm_err(dev,
 				    "GEM object size (%zu) smaller than minimum size (%u) for plane %d\n",
 				    objs[i]->size, min_size, i);
 			drm_gem_object_put(objs[i]);

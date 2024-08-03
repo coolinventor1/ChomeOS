@@ -20,6 +20,7 @@
  * OF THIS SOFTWARE.
  */
 
+#include <linux/dma-buf.h>
 #include <linux/export.h>
 #include <linux/uaccess.h>
 
@@ -177,18 +178,18 @@ static int framebuffer_check(struct drm_device *dev,
 
 	/* check if the format is supported at all */
 	if (!__drm_format_info(r->pixel_format)) {
-		drm_dbg_kms(dev, "bad framebuffer format %p4cc\n",
+		drm_err(dev, "bad framebuffer format %p4cc\n",
 			    &r->pixel_format);
 		return -EINVAL;
 	}
 
 	if (r->width == 0) {
-		drm_dbg_kms(dev, "bad framebuffer width %u\n", r->width);
+		drm_err(dev, "bad framebuffer width %u\n", r->width);
 		return -EINVAL;
 	}
 
 	if (r->height == 0) {
-		drm_dbg_kms(dev, "bad framebuffer height %u\n", r->height);
+		drm_err(dev, "bad framebuffer height %u\n", r->height);
 		return -EINVAL;
 	}
 
@@ -202,12 +203,12 @@ static int framebuffer_check(struct drm_device *dev,
 		u64 min_pitch = drm_format_info_min_pitch(info, i, width);
 
 		if (!block_size && (r->modifier[i] == DRM_FORMAT_MOD_LINEAR)) {
-			drm_dbg_kms(dev, "Format requires non-linear modifier for plane %d\n", i);
+			drm_err(dev, "Format requires non-linear modifier for plane %d\n", i);
 			return -EINVAL;
 		}
 
 		if (!r->handles[i]) {
-			drm_dbg_kms(dev, "no buffer object handle for plane %d\n", i);
+			drm_err(dev, "no buffer object handle for plane %d, info->num_planes =%d\n", i, info->num_planes);
 			return -EINVAL;
 		}
 
@@ -218,19 +219,20 @@ static int framebuffer_check(struct drm_device *dev,
 			return -ERANGE;
 
 		if (block_size && r->pitches[i] < min_pitch) {
-			drm_dbg_kms(dev, "bad pitch %u for plane %d\n", r->pitches[i], i);
+			drm_err(dev, "block_size:%u, bad pitch:%u, min_pitch:%llu for plane %d, info->num_planes =%d\n",
+				block_size, r->pitches[i], min_pitch, i, info->num_planes);
 			return -EINVAL;
 		}
 
 		if (r->modifier[i] && !(r->flags & DRM_MODE_FB_MODIFIERS)) {
-			drm_dbg_kms(dev, "bad fb modifier %llu for plane %d\n",
+			drm_err(dev, "bad fb modifier %llu for plane %d\n",
 				    r->modifier[i], i);
 			return -EINVAL;
 		}
 
 		if (r->flags & DRM_MODE_FB_MODIFIERS &&
 		    r->modifier[i] != r->modifier[0]) {
-			drm_dbg_kms(dev, "bad fb modifier %llu for plane %d\n",
+			drm_err(dev, "bad fb modifier %llu for plane %d\n",
 				    r->modifier[i], i);
 			return -EINVAL;
 		}
@@ -244,7 +246,7 @@ static int framebuffer_check(struct drm_device *dev,
 			if (r->pixel_format != DRM_FORMAT_NV12 ||
 					width % 128 || height % 32 ||
 					r->pitches[i] % 128) {
-				drm_dbg_kms(dev, "bad modifier data for plane %d\n", i);
+				drm_err(dev, "bad modifier data for plane %d\n", i);
 				return -EINVAL;
 			}
 			break;
@@ -256,7 +258,7 @@ static int framebuffer_check(struct drm_device *dev,
 
 	for (i = info->num_planes; i < 4; i++) {
 		if (r->modifier[i]) {
-			drm_dbg_kms(dev, "non-zero modifier for unused plane %d\n", i);
+			drm_err(dev, "non-zero modifier for unused plane %d\n", i);
 			return -EINVAL;
 		}
 
@@ -265,17 +267,17 @@ static int framebuffer_check(struct drm_device *dev,
 			continue;
 
 		if (r->handles[i]) {
-			drm_dbg_kms(dev, "buffer object handle for unused plane %d\n", i);
+			drm_err(dev, "buffer object handle for unused plane %d\n", i);
 			return -EINVAL;
 		}
 
 		if (r->pitches[i]) {
-			drm_dbg_kms(dev, "non-zero pitch for unused plane %d\n", i);
+			drm_err(dev, "non-zero pitch for unused plane %d\n", i);
 			return -EINVAL;
 		}
 
 		if (r->offsets[i]) {
-			drm_dbg_kms(dev, "non-zero offset for unused plane %d\n", i);
+			drm_err(dev, "non-zero offset for unused plane %d\n", i);
 			return -EINVAL;
 		}
 	}
@@ -292,25 +294,25 @@ drm_internal_framebuffer_create(struct drm_device *dev,
 	struct drm_framebuffer *fb;
 	int ret;
 
-	if (r->flags & ~(DRM_MODE_FB_INTERLACED | DRM_MODE_FB_MODIFIERS)) {
-		drm_dbg_kms(dev, "bad framebuffer flags 0x%08x\n", r->flags);
+	if (r->flags & ~(DRM_MODE_FB_INTERLACED | DRM_MODE_FB_MODIFIERS | DRM_MODE_FB_PROTECTED)) {
+		drm_err(dev, "bad framebuffer flags 0x%08x\n", r->flags);
 		return ERR_PTR(-EINVAL);
 	}
 
 	if ((config->min_width > r->width) || (r->width > config->max_width)) {
-		drm_dbg_kms(dev, "bad framebuffer width %d, should be >= %d && <= %d\n",
+		drm_err(dev, "bad framebuffer width %d, should be >= %d && <= %d\n",
 			    r->width, config->min_width, config->max_width);
 		return ERR_PTR(-EINVAL);
 	}
 	if ((config->min_height > r->height) || (r->height > config->max_height)) {
-		drm_dbg_kms(dev, "bad framebuffer height %d, should be >= %d && <= %d\n",
+		drm_err(dev, "bad framebuffer height %d, should be >= %d && <= %d\n",
 			    r->height, config->min_height, config->max_height);
 		return ERR_PTR(-EINVAL);
 	}
 
 	if (r->flags & DRM_MODE_FB_MODIFIERS &&
 	    dev->mode_config.fb_modifiers_not_supported) {
-		drm_dbg_kms(dev, "driver does not support fb modifiers\n");
+		drm_err(dev, "driver does not support fb modifiers\n");
 		return ERR_PTR(-EINVAL);
 	}
 
@@ -320,7 +322,7 @@ drm_internal_framebuffer_create(struct drm_device *dev,
 
 	fb = dev->mode_config.funcs->fb_create(dev, file_priv, r);
 	if (IS_ERR(fb)) {
-		drm_dbg_kms(dev, "could not create framebuffer\n");
+		drm_err(dev, "could not create framebuffer\n");
 		return fb;
 	}
 

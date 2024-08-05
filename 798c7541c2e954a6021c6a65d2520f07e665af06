@@ -16,6 +16,24 @@
       "message": "Do you think this chromiumos only feature of doing `mt_release_contacts` on resets fixes any flex (non-google) touchpads? \nCould it make sense to inverse this flag and only enable it on chromiumos required touchpads and leave it off on by default?",
       "revId": "798c7541c2e954a6021c6a65d2520f07e665af06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2920eeb_43206915",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2296,
+      "author": {
+        "id": 1573387
+      },
+      "writtenOn": "2024-08-05T22:06:18Z",
+      "side": 1,
+      "message": "That would be good to mention on b/352329398",
+      "parentUuid": "11353040_1004f194",
+      "revId": "798c7541c2e954a6021c6a65d2520f07e665af06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

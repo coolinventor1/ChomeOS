@@ -181,6 +181,12 @@
 
 };
 
+&adsp {
+	memory-region = <&adsp_dma_mem_reserved>,
+		<&adsp_mem_reserved>;
+	pinctrl-names = "default";
+	status = "okay";
+};
 
 &pcie0 {
 	pinctrl-names = "default";
@@ -1368,6 +1374,10 @@ spi_ap_fp: &spi5 {
 };
 
 &uart0 {
+	status = "okay";
+};
+
+&uart1 {
 	status = "okay";
 };
 

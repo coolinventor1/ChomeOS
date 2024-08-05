@@ -618,7 +618,6 @@ static int mtk_isp_probe(struct platform_device *pdev)
 
 	p1_dev->dev = dev;
 	dev_set_drvdata(dev, p1_dev);
-
 	/*
 	 * Now only support single CAM with CAM B.
 	 * Get CAM B register base with CAM B index.

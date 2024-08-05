@@ -685,9 +685,10 @@ mtk_cam_cio_get_active_sensor(struct mtk_cam_dev *cam)
 	sensor = NULL;
 	media_device_for_each_entity(entity, mdev) {
 		dev_dbg(dev, "media entity: %s:0x%x:%d\n",
-			entity->name, entity->function, entity->stream_count);
+			entity->name, entity->function,
+			media_entity_is_streaming(entity));
 		if (entity->function == MEDIA_ENT_F_CAM_SENSOR &&
-		    entity->stream_count) {
+		    media_entity_is_streaming(entity)) {
 			sensor = media_entity_to_v4l2_subdev(entity);
 			dev_dbg(dev, "sensor found: %s\n", entity->name);
 			break;
@@ -1026,8 +1027,8 @@ static int mtk_cam_vb2_start_streaming(struct vb2_queue *vq,
 
 	mutex_lock(&cam->op_lock);
 	/* Start streaming of the whole pipeline now*/
-	if (!cam->pipeline.streaming_count) {
-		ret = media_pipeline_start(&node->vdev.entity, &cam->pipeline);
+	if (!media_entity_is_streaming(&node->vdev.entity)) {
+		ret = media_pipeline_start(node->vdev.entity.pads, &cam->pipeline);
 		if (ret) {
 			dev_err(dev, "failed to start pipeline:%d\n", ret);
 			goto fail_unlock;
@@ -1071,7 +1072,7 @@ fail_no_stream:
 	cam->stream_count--;
 fail_stop_pipeline:
 	if (cam->stream_count == 0)
-		media_pipeline_stop(&node->vdev.entity);
+		media_pipeline_stop(node->vdev.entity.pads);
 fail_unlock:
 	mutex_unlock(&cam->op_lock);
 fail_ret_buf:
@@ -1104,7 +1105,7 @@ static void mtk_cam_vb2_stop_streaming(struct vb2_queue *vq)
 	mutex_unlock(&cam->op_lock);
 
 	mtk_cam_dev_req_cleanup(cam);
-	media_pipeline_stop(&node->vdev.entity);
+	media_pipeline_stop(node->vdev.entity.pads);
 }
 
 static int mtk_cam_vidioc_querycap(struct file *file, void *fh,
@@ -1570,7 +1571,7 @@ static int mtk_cam_v4l2_unregister(struct mtk_cam_dev *cam)
 
 static int mtk_cam_dev_notifier_bound(struct v4l2_async_notifier *notifier,
 				      struct v4l2_subdev *sd,
-				      struct v4l2_async_subdev *asd)
+				      struct v4l2_async_connection *asd)
 {
 	struct mtk_cam_dev *cam =
 		container_of(notifier, struct mtk_cam_dev, notifier);
@@ -1588,7 +1589,7 @@ static int mtk_cam_dev_notifier_bound(struct v4l2_async_notifier *notifier,
 
 static void mtk_cam_dev_notifier_unbind(struct v4l2_async_notifier *notifier,
 					struct v4l2_subdev *sd,
-					struct v4l2_async_subdev *asd)
+					struct v4l2_async_connection *asd)
 {
 	struct mtk_cam_dev *cam =
 		container_of(notifier, struct mtk_cam_dev, notifier);
@@ -1640,9 +1641,9 @@ static int mtk_cam_v4l2_async_register(struct mtk_cam_dev *cam)
 	struct device *dev = cam->dev;
 	int ret;
 
-	v4l2_async_notifier_init(&cam->notifier);
-	ret = v4l2_async_notifier_parse_fwnode_endpoints(dev,
-		&cam->notifier, sizeof(struct v4l2_async_subdev), NULL);
+	v4l2_async_nf_init(&cam->notifier, &cam->v4l2_dev);
+	ret = v4l2_async_nf_parse_fwnode_endpoints(dev,
+		&cam->notifier, sizeof(struct v4l2_async_connection), NULL);
 	if (ret) {
 		dev_err(dev, "failed to parse fwnode endpoints:%d\n", ret);
 		return ret;
@@ -1650,10 +1651,10 @@ static int mtk_cam_v4l2_async_register(struct mtk_cam_dev *cam)
 
 	cam->notifier.ops = &mtk_cam_v4l2_async_ops;
 	dev_dbg(dev, "mtk_cam v4l2_async_notifier_register\n");
-	ret = v4l2_async_notifier_register(&cam->v4l2_dev, &cam->notifier);
+	ret = v4l2_async_nf_register(&cam->notifier);
 	if (ret) {
 		dev_err(dev, "failed to register async notifier : %d\n", ret);
-		v4l2_async_notifier_cleanup(&cam->notifier);
+		v4l2_async_nf_cleanup(&cam->notifier);
 	}
 
 	return ret;
@@ -1661,8 +1662,8 @@ static int mtk_cam_v4l2_async_register(struct mtk_cam_dev *cam)
 
 static void mtk_cam_v4l2_async_unregister(struct mtk_cam_dev *cam)
 {
-	v4l2_async_notifier_unregister(&cam->notifier);
-	v4l2_async_notifier_cleanup(&cam->notifier);
+	v4l2_async_nf_unregister(&cam->notifier);
+	v4l2_async_nf_cleanup(&cam->notifier);
 }
 
 static const struct v4l2_ioctl_ops mtk_cam_v4l2_vcap_ioctl_ops = {

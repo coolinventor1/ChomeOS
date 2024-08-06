@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1aff7b_9d5afdfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-08-06T07:45:49Z",
+      "side": 1,
+      "message": "Hi, can you please confirm that you tested (TEST\u003d) and Verified+1 that it\u0027s addressing the lockdep splat in question.",
+      "revId": "224e2ab909429a40191694aec8408ee59962e56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

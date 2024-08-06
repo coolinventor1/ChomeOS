@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb4d6488_29031ff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-08-06T11:41:18Z",
+      "side": 1,
+      "message": "I wonder if we should still get the chain merged at this point as without this hotfix the chain surely breaks cherry. \nI am dubious on whether this issue get fixed in upstream as well.",
+      "revId": "2593018cdaecaa80246ffd14f6c4e03fdec746c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

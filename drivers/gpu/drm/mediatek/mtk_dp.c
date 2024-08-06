@@ -4367,6 +4367,7 @@ bool mtk_dp_hpd_get_pin_level(struct mtk_dp *mtk_dp)
 bool mtk_dp_check_sink_cap(struct mtk_dp *mtk_dp)
 {
 	u8 tmp[0x10];
+	int ret;
 
 	if (!mtk_dp_hpd_get_pin_level(mtk_dp))
 		return false;
@@ -4374,15 +4375,22 @@ bool mtk_dp_check_sink_cap(struct mtk_dp *mtk_dp)
 	memset(tmp, 0x0, sizeof(tmp));
 
 	tmp[0x0] = 0x1;
-	drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00600, tmp, 0x1);
+	ret = drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00600, tmp, 0x1);
+	if (ret < 0)
+		return false;
 	mdelay(2);
 
-	drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00000, tmp, 0x10);
+	ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00000, tmp, 0x10);
+	if (ret < 0)
+		return false;
 
 	mtk_dp->training_info.sink_ext_cap_en = (tmp[0x0E] & BIT(7)) ?
 		true : false;
-	if (mtk_dp->training_info.sink_ext_cap_en)
-		drm_dp_dpcd_read(&mtk_dp->aux, DPCD_02200, tmp, 0x10);
+	if (mtk_dp->training_info.sink_ext_cap_en) {
+		ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_02200, tmp, 0x10);
+		if (ret < 0)
+			return false;
+	}
 
 	mtk_dp->training_info.dpcd_rev = tmp[0x0];
 	DP_MSG("SINK DPCD version:0x%x\n", mtk_dp->training_info.dpcd_rev);
@@ -4420,7 +4428,10 @@ bool mtk_dp_check_sink_cap(struct mtk_dp *mtk_dp)
 	mtk_dp->training_info.sink_ssc_en = true;
 #endif
 
-	drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00021, tmp, 0x1);
+	ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00021, tmp, 0x1);
+	if (ret < 0)
+		return false;
+
 	mtk_dp->training_info.dp_mst_cap = (tmp[0x0] & BIT(0));
 	mtk_dp->training_info.dp_mst_branch = false;
 
@@ -4428,13 +4439,20 @@ bool mtk_dp_check_sink_cap(struct mtk_dp *mtk_dp)
 		if (mtk_dp->training_info.dwn_strm_port_present == 0x1)
 			mtk_dp->training_info.dp_mst_branch = true;
 
-		drm_dp_dpcd_read(&mtk_dp->aux, DPCD_02003, tmp, 0x1);
+		ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_02003, tmp, 0x1);
+		if (ret < 0)
+			return false;
 
-		if (tmp[0x0] != 0x0)
-			drm_dp_dpcd_write(&mtk_dp->aux, DPCD_02003,
-					  tmp, 0x1);
+		if (tmp[0x0] != 0x0) {
+			ret = drm_dp_dpcd_write(&mtk_dp->aux, DPCD_02003,
+						tmp, 0x1);
+			if (ret < 0)
+				return false;
+		}
 
-		drm_dp_dpcd_read(&mtk_dp->aux, DP_MSTM_CTRL, tmp, 0x1);
+		ret = drm_dp_dpcd_read(&mtk_dp->aux, DP_MSTM_CTRL, tmp, 0x1);
+		if (ret < 0)
+			return false;
 		mtk_dp->training_info.dp_mst_en = (tmp[0x0] & BIT(0));
 	}
 
@@ -4444,10 +4462,14 @@ bool mtk_dp_check_sink_cap(struct mtk_dp *mtk_dp)
 		mtk_dp->training_info.dp_mst_branch,
 		mtk_dp->training_info.dwn_strm_port_present);
 
-	drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00600, tmp, 0x1);
+	ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00600, tmp, 0x1);
+	if (ret < 0)
+		return false;
 	if (tmp[0x0] != 0x1) {
 		tmp[0x0] = 0x1;
-		drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00600, tmp, 0x1);
+		ret = drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00600, tmp, 0x1);
+		if (ret < 0)
+			return false;
 	}
 
 	mtk_dp->training_info.sink_count = mtk_dp_get_sink_count(mtk_dp);
@@ -4455,7 +4477,9 @@ bool mtk_dp_check_sink_cap(struct mtk_dp *mtk_dp)
 	if (!mtk_dp->training_info.dp_mst_branch) {
 		u8 dpcd_201 = 0;
 
-		drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00201, &dpcd_201, 1);
+		ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00201, &dpcd_201, 1);
+		if (ret < 0)
+			return false;
 		if (dpcd_201 & BIT(1)) {
 #if (DP_AUTO_TEST_ENABLE == 0x1)
 			mtk_dp_phy_auto_test(mtk_dp, DP_ENCODER_ID_0, dpcd_201);
@@ -4546,7 +4570,7 @@ void mtk_dp_hpd_check_sink_event(struct mtk_dp *mtk_dp)
 	u8 dpcd_2002[2];
 	u8 dpcd_200c[4];
 	u8 sink_cnt = 0;
-	bool ret;
+	int ret;
 	int i;
 
 	memset(dpcd_20x, 0x0, sizeof(dpcd_20x));
@@ -4556,90 +4580,91 @@ void mtk_dp_hpd_check_sink_event(struct mtk_dp *mtk_dp)
 	if (mtk_dp->training_info.sink_ext_cap_en) {
 		ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_02002,
 				       dpcd_2002, 0x2);
-		if (!ret) {
+		if (ret < 0) {
 			DP_MSG("Read DPCD_02002 Fail\n");
 			return;
 		}
 
 		ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_0200C,
 				       dpcd_200c, 0x4);
-		if (!ret) {
+		if (ret < 0) {
 			DP_MSG("Read DPCD_0200C Fail\n");
 			return;
 		}
 	}
 
 	ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00200, dpcd_20x, 0x6);
-	if (!ret) {
+	if (ret < 0) {
 		DP_MSG("Read DPCD200 Fail\n");
 		return;
 	}
 
-	sink_cnt = mtk_dp_get_sink_count(mtk_dp);
+	if (mtk_dp->mst_enable) {
+		sink_cnt = mtk_dp_get_sink_count(mtk_dp);
 
-	if (sink_cnt == 0) {
-		mtk_dp->training_state = DP_TRAINING_STATE_STARTUP;
-		mdelay(200);
-		return;
-	}
-
-	DP_MSG("sink_event, mst enable:%d, sink count(%d->%d), DFPs con status:%d, dfp change:%d\n",
-	       mtk_dp->mst_enable, mtk_dp->training_info.sink_count, sink_cnt,
-		(dpcd_200c[0x2] & BIT(6) || dpcd_20x[0x4] & BIT(6)),
-		mtk_dp->mst_dfp_change);
-
-	if (mtk_dp->mst_enable && mtk_dp->mst_dfp_change &&
-	    (sink_cnt != mtk_dp->training_info.sink_count ||
-		(dpcd_200c[0x2] & BIT(6) || dpcd_20x[0x4] & BIT(6))))
-		mtk_dp->mst_abort_prepare = true;
-
-	if (mtk_dp->mst_enable && !mtk_dp->mst_dfp_change &&
-	    (sink_cnt != mtk_dp->training_info.sink_count ||
-	    (dpcd_200c[0x2] & BIT(6) || dpcd_20x[0x4] & BIT(6)))) {
-		DP_MSG("New Branch Device Detection!!\n");
-
-		mtk_dp->training_info.sink_count = sink_cnt;
-
-		mtk_dp_mst_drv_reset(mtk_dp, &mtk_dp->mtk_mgr, true);
-
-		mtk_dp->mst_dfp_change = true;
-
-		for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_connector); i++) {
-			if (mtk_dp->mtk_connector[i]) {
-				mtk_dp->mtk_connector[i]->out_mode = DP_OUT_NONE;
-				mtk_dp->mtk_connector[i]->assigned = false;
-				kfree(mtk_dp->mtk_connector[i]->edid);
-				mtk_dp->mtk_connector[i]->edid = NULL;
-			}
+		if (sink_cnt == 0) {
+			mtk_dp->training_state = DP_TRAINING_STATE_STARTUP;
+			mdelay(200);
+			return;
 		}
 
-		if (!mtk_dp->uevent_to_hwc) {
-			mtk_dp->disp_state = DP_DISP_STATE_NONE;
-			mtk_dp_hotplug_uevent(0);
-			mtk_dp->uevent_to_hwc = true;
-		}
+		DP_MSG("sink_event, mst:%d, count(%d->%d), DFPs status:%d, dfp change:%d\n",
+		       mtk_dp->mst_enable, mtk_dp->training_info.sink_count, sink_cnt,
+			(dpcd_200c[0x2] & BIT(6) || dpcd_20x[0x4] & BIT(6)),
+			mtk_dp->mst_dfp_change);
 
-		mtk_dp->training_info.sink_count = sink_cnt;
-		mtk_dp->training_state = DP_TRAINING_STATE_STARTUP;
-		mdelay(20);
+		if (mtk_dp->mst_dfp_change &&
+		    (sink_cnt != mtk_dp->training_info.sink_count ||
+			(dpcd_200c[0x2] & BIT(6) || dpcd_20x[0x4] & BIT(6))))
+			mtk_dp->mst_abort_prepare = true;
 
-		for (i = 0; i < DP_CheckSinkCap_TimeOutCnt; i++) {
-			if (mtk_dp_check_sink_cap(mtk_dp)) {
-				if (mtk_dp->training_info.dp_mst_cap) {
-					DP_MSG("support MST\n");
-					mtk_dp->mst_enable = true;
-				} else {
-					DP_MSG("support SST\n");
-					mtk_dp_create_connector(mtk_dp, DP_OUT_SST);
+		if (!mtk_dp->mst_dfp_change &&
+		    (sink_cnt != mtk_dp->training_info.sink_count ||
+		    (dpcd_200c[0x2] & BIT(6) || dpcd_20x[0x4] & BIT(6)))) {
+			DP_MSG("New Branch Device Detection!!\n");
+
+			mtk_dp->training_info.sink_count = sink_cnt;
+
+			mtk_dp_mst_drv_reset(mtk_dp, &mtk_dp->mtk_mgr, true);
+
+			mtk_dp->mst_dfp_change = true;
+
+			for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_connector); i++) {
+				if (mtk_dp->mtk_connector[i]) {
+					mtk_dp->mtk_connector[i]->out_mode = DP_OUT_NONE;
+					mtk_dp->mtk_connector[i]->assigned = false;
+					kfree(mtk_dp->mtk_connector[i]->edid);
+					mtk_dp->mtk_connector[i]->edid = NULL;
 				}
-
-				break;
 			}
+
+			if (!mtk_dp->uevent_to_hwc) {
+				mtk_dp->disp_state = DP_DISP_STATE_NONE;
+				mtk_dp_hotplug_uevent(0);
+				mtk_dp->uevent_to_hwc = true;
+			}
+
+			mtk_dp->training_info.sink_count = sink_cnt;
+			mtk_dp->training_state = DP_TRAINING_STATE_STARTUP;
+			mdelay(20);
+
+			for (i = 0; i < DP_CheckSinkCap_TimeOutCnt; i++) {
+				if (mtk_dp_check_sink_cap(mtk_dp)) {
+					if (mtk_dp->training_info.dp_mst_cap) {
+						DP_MSG("support MST\n");
+						mtk_dp->mst_enable = true;
+					} else {
+						DP_MSG("support SST\n");
+						mtk_dp_create_connector(mtk_dp, DP_OUT_SST);
+					}
+
+					break;
+				}
+			}
+
+			return;
 		}
-
-		return;
 	}
-
 	mtk_dp_check_sink_lock(mtk_dp, dpcd_20x, dpcd_200c);
 	mtk_dp_check_sink_esi(mtk_dp, DP_ENCODER_ID_0, dpcd_20x, dpcd_2002); /* todo */
 }
@@ -5678,6 +5703,7 @@ int mtk_dp_hpd_handle_in_thread(struct mtk_dp *mtk_dp)
 
 					break;
 				}
+				msleep(100);
 			}
 
 #if ENABLE_SERDES_MST

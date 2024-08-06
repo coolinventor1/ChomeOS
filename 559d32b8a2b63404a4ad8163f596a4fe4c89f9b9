@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1af7f8f_00e0ee73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-08-06T07:23:22Z",
+      "side": 1,
+      "message": "cherry-pick to `chromeos-6.6`",
+      "revId": "559d32b8a2b63404a4ad8163f596a4fe4c89f9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

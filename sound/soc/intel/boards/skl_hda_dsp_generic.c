@@ -2,7 +2,7 @@
 // Copyright(c) 2015-18 Intel Corporation.
 
 /*
- * Machine Driver for SKL+ platforms with DSP and iDisp, HDA Codecs
+ * Machine Driver for SOF platforms with DSP and iDisp, HDA Codecs
  */
 
 #include <linux/module.h>
@@ -17,7 +17,7 @@
 #include "../../codecs/hdac_hda.h"
 #include "sof_board_helpers.h"
 
-static int skl_hda_card_late_probe(struct snd_soc_card *card)
+static int sof_hda_card_late_probe(struct snd_soc_card *card)
 {
 	return sof_intel_board_card_late_probe(card);
 }
@@ -26,7 +26,7 @@ static struct snd_soc_card hda_soc_card = {
 	.name = "hda-dsp",
 	.owner = THIS_MODULE,
 	.fully_routed = true,
-	.late_probe = skl_hda_card_late_probe,
+	.late_probe = sof_hda_card_late_probe,
 };
 
 static char hda_soc_components[30];
@@ -34,7 +34,7 @@ static char hda_soc_components[30];
 #define EXT_CODEC_MASK 0x1
 #define HDA_CODEC_AUTOSUSPEND_DELAY_MS 1000
 
-static void skl_set_hda_codec_autosuspend_delay(struct snd_soc_card *card)
+static void sof_set_hda_codec_autosuspend_delay(struct snd_soc_card *card)
 {
 	struct snd_soc_pcm_runtime *rtd;
 	struct hdac_hda_priv *hda_pvt;
@@ -79,7 +79,7 @@ static void skl_set_hda_codec_autosuspend_delay(struct snd_soc_card *card)
 					0,                \
 					0)
 
-static int skl_hda_audio_probe(struct platform_device *pdev)
+static int sof_hda_audio_probe(struct platform_device *pdev)
 {
 	struct snd_soc_acpi_mach *mach = pdev->dev.platform_data;
 	struct sof_card_private *ctx;
@@ -133,25 +133,25 @@ static int skl_hda_audio_probe(struct platform_device *pdev)
 
 	ret = devm_snd_soc_register_card(&pdev->dev, &hda_soc_card);
 	if (!ret)
-		skl_set_hda_codec_autosuspend_delay(&hda_soc_card);
+		sof_set_hda_codec_autosuspend_delay(&hda_soc_card);
 
 	return ret;
 }
 
-static struct platform_driver skl_hda_audio = {
-	.probe = skl_hda_audio_probe,
+static struct platform_driver sof_hda_audio = {
+	.probe = sof_hda_audio_probe,
 	.driver = {
-		.name = "skl_hda_dsp_generic",
+		.name = "sof_hda_dsp_generic",
 		.pm = &snd_soc_pm_ops,
 	},
 };
 
-module_platform_driver(skl_hda_audio)
+module_platform_driver(sof_hda_audio)
 
 /* Module information */
-MODULE_DESCRIPTION("SKL/KBL/BXT/APL HDA Generic Machine driver");
+MODULE_DESCRIPTION("SOF Machine driver for HDA codec");
 MODULE_AUTHOR("Rakesh Ughreja <rakesh.a.ughreja@intel.com>");
 MODULE_AUTHOR("Brent Lu <brent.lu@intel.com>");
 MODULE_LICENSE("GPL v2");
-MODULE_ALIAS("platform:skl_hda_dsp_generic");
+MODULE_ALIAS("platform:sof_hda_dsp_generic");
 MODULE_IMPORT_NS(SND_SOC_INTEL_SOF_BOARD_HELPERS);

@@ -157,6 +157,31 @@ static int ipa_runtime_suspend(struct device *dev)
 	return 0;
 }
 
+static void __iomem *mem_189000;
+static void __iomem *mem_105000;
+
+static void print_stuff_for_qualcomm(void)
+{
+	if (mem_189000 == NULL) {
+		mem_189000 = ioremap(0x189000, 0x1000);
+		mem_105000 = ioremap(0x105000, 0x1000);
+	}
+
+	if (mem_189000 == NULL || mem_105000 == NULL) {
+		pr_err("DOUG: iomap didn't work!\n");
+		return;
+	}
+
+	pr_info("IPA_GDSCR       (0x189004): %#010x\n", readl(mem_189000 + 0x04));
+	pr_info("IPA_CFG_GDSCR   (0x189008): %#010x\n", readl(mem_189000 + 0x08));
+	pr_info("IPA_2X_CBCR     (0x18900C): %#010x\n", readl(mem_189000 + 0x0C));
+	pr_info("IPA_CBCR        (0x189010): %#010x\n", readl(mem_189000 + 0x10));
+	pr_info("IPA_AHB_CBCR    (0x189014): %#010x\n", readl(mem_189000 + 0x14));
+	pr_info("IPA_2X_CMD_RCGR (0x189020): %#010x\n", readl(mem_189000 + 0x20));
+	pr_info("IPA_2X_CFG_RCGR (0x189024): %#010x\n", readl(mem_189000 + 0x24));
+	pr_info("GCC_CFG_NOC_AHB_CBCR (0x105010): %#010x\n", readl(mem_105000 + 0x10));
+}
+
 static int ipa_runtime_resume(struct device *dev)
 {
 	struct ipa *ipa = dev_get_drvdata(dev);
@@ -165,6 +190,8 @@ static int ipa_runtime_resume(struct device *dev)
 	ret = ipa_power_enable(ipa);
 	if (WARN_ON(ret < 0))
 		return ret;
+
+	print_stuff_for_qualcomm();
 
 	/* Endpoints aren't usable until setup is complete */
 	if (ipa->setup_complete) {

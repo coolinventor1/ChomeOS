@@ -546,7 +546,11 @@ list_set_cancel_gc(struct ip_set *set)
 	struct list_set *map = set->data;
 
 	if (SET_WITH_TIMEOUT(set))
+<<<<<<< HEAD   (f35e4a CHROMIUM: media: platform: mediatek: isp: camsys support sta)
 		timer_shutdown_sync(&map->gc);
+=======
+		del_timer_sync(&map->gc);
+>>>>>>> BRANCH (54b8e3 Linux 6.1.104-rc2)
 
 	/* Flush list to drop references to other ipsets */
 	list_set_flush(set);

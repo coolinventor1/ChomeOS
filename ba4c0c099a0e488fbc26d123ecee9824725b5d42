@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26cf6ab4_5fca9a99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-08-08T12:44:03Z",
+      "side": 1,
+      "message": "I don\u0027t really understand why you need to merge a CL to do a local experiment, but ok.",
+      "revId": "ba4c0c099a0e488fbc26d123ecee9824725b5d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

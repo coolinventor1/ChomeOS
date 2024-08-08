@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5c1801_2edf2c01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530347
+      },
+      "writtenOn": "2024-08-08T09:28:12Z",
+      "side": 1,
+      "message": "Ignore camera and micmute key CLs.",
+      "revId": "debfb2fcc5edf6c3b81dd5ea94f48eb60622bd69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

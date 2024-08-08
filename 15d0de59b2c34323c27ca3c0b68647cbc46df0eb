@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "258de132_ad52025f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1558197
+      },
+      "writtenOn": "2024-08-08T13:40:11Z",
+      "side": 1,
+      "message": "ACK. \nTODO: import Mediatek FROMLIST patch as the final solution",
+      "revId": "15d0de59b2c34323c27ca3c0b68647cbc46df0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -40,6 +40,12 @@ struct mtk_plane_state {
 	struct mtk_plane_pending_state	pending;
 };
 
+enum MTK_FMT_MODIFIER {
+	MTK_FMT_NONE = 0,
+	MTK_FMT_PREMULTIPLIED = 1,
+	MTK_FMT_SECURE = 2,
+};
+
 static inline struct mtk_plane_state *
 to_mtk_plane_state(struct drm_plane_state *state)
 {

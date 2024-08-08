@@ -60,7 +60,7 @@ int mtk_disp_exdma_clk_enable(struct device *dev);
 void mtk_disp_exdma_clk_disable(struct device *dev);
 void mtk_disp_exdma_start(struct device *dev, struct cmdq_pkt *cmdq_pkt);
 void mtk_disp_exdma_stop(struct device *dev, struct cmdq_pkt *cmdq_pkt);
-void mtk_disp_exdma_config(struct device *dev, struct mtk_disp_exdma_cfg *cfg,
+void mtk_disp_exdma_config(struct device *dev, struct mtk_plane_state *state,
 			   struct cmdq_pkt *cmdq_pkt);
 const u32 *mtk_disp_exdma_get_formats(struct device *dev);
 size_t mtk_disp_exdma_get_num_formats(struct device *dev);

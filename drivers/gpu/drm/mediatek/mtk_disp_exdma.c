@@ -4,6 +4,8 @@
  */
 
 #include <drm/drm_fourcc.h>
+#include <drm/drm_blend.h>
+#include <drm/drm_framebuffer.h>
 #include <linux/clk.h>
 #include <linux/component.h>
 #include <linux/of_address.h>
@@ -16,6 +18,10 @@
 #include "mtk_drm_drv.h"
 #include "mtk_disp_exdma.h"
 
+#define DISP_REG_OVL_EN_CON			0xc
+#define OVL_OP_8BIT_MODE				BIT(4)
+#define OVL_HG_FOVL_CK_ON				BIT(8)
+#define OVL_HF_FOVL_CK_ON				BIT(10)
 #define DISP_REG_OVL_DATAPATH_CON		0x014
 #define DATAPATH_CON_LAYER_SMI_ID_EN			BIT(0)
 #define DATAPATH_CON_GCLAST_EN				BIT(24)
@@ -31,16 +37,31 @@
 #define DISP_REG_OVL_SRC_SIZE			0x048
 #define DISP_REG_OVL_L0_CLRFMT			0x050
 #define OVL_CON_FLD_CLRFMT				GENMASK(3, 0)
-#define OVL_CON_CLRFMT_RGB				1
-#define OVL_CON_CLRFMT_RGBA8888				2
-#define OVL_CON_CLRFMT_ARGB8888				3
-#define OVL_CON_CLRFMT_UYVY				4
-#define OVL_CON_CLRFMT_YUYV				5
 #define OVL_CON_CLRFMT_MAN				BIT(4)
 #define OVL_CON_FLD_CLRFMT_NB				GENMASK(9, 8)
 #define OVL_CON_CLRFMT_NB_10_BIT			BIT(8)
 #define OVL_CON_BYTE_SWAP				BIT(16)
 #define OVL_CON_RGB_SWAP				BIT(17)
+#define OVL_CON_CLRFMT_RGB565				0x000
+#define OVL_CON_CLRFMT_BGR888				0x001
+#define OVL_CON_CLRFMT_BGRA8888				0x002
+#define OVL_CON_CLRFMT_ABGRB8888			0x003
+#define OVL_CON_CLRFMT_UYVY				0x004
+#define OVL_CON_CLRFMT_YUYV				0x005
+#define OVL_CON_CLRFMT_BGR565				(0x000 | OVL_CON_BYTE_SWAP)
+#define OVL_CON_CLRFMT_RGB888				(0x001 | OVL_CON_BYTE_SWAP)
+#define OVL_CON_CLRFMT_RGBA8888				(0x002 | OVL_CON_BYTE_SWAP)
+#define OVL_CON_CLRFMT_ARGB8888				(0x003 | OVL_CON_BYTE_SWAP)
+#define OVL_CON_CLRFMT_VYUY				(0x004 | OVL_CON_BYTE_SWAP)
+#define OVL_CON_CLRFMT_YVYU				(0x005 | OVL_CON_BYTE_SWAP)
+#define OVL_CON_CLRFMT_PBGRA8888			(0x003 | OVL_CON_CLRFMT_MAN)
+#define OVL_CON_CLRFMT_PARGB8888			(OVL_CON_CLRFMT_PBGRA8888 | \
+							 OVL_CON_BYTE_SWAP)
+#define OVL_CON_CLRFMT_PRGBA8888			(OVL_CON_CLRFMT_PBGRA8888 | \
+							 OVL_CON_RGB_SWAP)
+#define OVL_CON_CLRFMT_PABGR8888			(OVL_CON_CLRFMT_PBGRA8888 | \
+							 OVL_CON_RGB_SWAP | \
+							 OVL_CON_BYTE_SWAP)
 #define DISP_REG_OVL_RDMA0_CTRL			0x100
 #define DISP_RDMA0_EN					BIT(0)
 #define DISP_REG_OVL_RDMA_BURST_CON1		0x1f4
@@ -53,6 +74,8 @@
 #define DISP_REG_OVL_GDRDY_PRD			0x208
 #define DISP_REG_OVL_PITCH_MSB			0x2f0
 #define DISP_REG_OVL_PITCH			0x2f4
+#define OVL_L0_SRC_PITCH				GENMASK(15, 0)
+#define OVL_L0_CONST_BLD				BIT(28)
 #define DISP_REG_OVL_CON			0x300
 #define DISP_OVL_CON_FLD_INT_MTX_SEL			GENMASK(19, 16)
 #define DISP_OVL_CON_INT_MTX_BT601_TO_RGB		(6 << 16)
@@ -70,11 +93,16 @@ static const u32 formats[] = {
 	DRM_FORMAT_BGRA8888,
 	DRM_FORMAT_ABGR8888,
 	DRM_FORMAT_XBGR8888,
+	DRM_FORMAT_RGBX8888,
+	DRM_FORMAT_RGBA8888,
 	DRM_FORMAT_RGB888,
 	DRM_FORMAT_BGR888,
 	DRM_FORMAT_RGB565,
 	DRM_FORMAT_UYVY,
 	DRM_FORMAT_YUYV,
+	DRM_FORMAT_RGBA1010102,
+	DRM_FORMAT_BGRA1010102,
+	DRM_FORMAT_ARGB2101010,
 };
 
 struct mtk_disp_exdma {
@@ -84,32 +112,45 @@ struct mtk_disp_exdma {
 	struct device *larb;
 };
 
-static unsigned int exdma_fmt_convert(unsigned int fmt)
+static unsigned int exdma_fmt_convert(unsigned int fmt, unsigned int blend_mode)
 {
+	/* DRM_FORMAT: bit 32->0, OVL_FMT: bit 0->32,
+	 * so DRM_FORMAT_RGB888 = OVL_CON_CLRFMT_BGR888*/
 	switch (fmt) {
 	default:
-	case DRM_FORMAT_RGB565:
-		return 0;
 	case DRM_FORMAT_BGR565:
-		return 0 | OVL_CON_BYTE_SWAP;
+		return OVL_CON_CLRFMT_RGB565;
+	case DRM_FORMAT_RGB565:
+		return OVL_CON_CLRFMT_BGR565;
 	case DRM_FORMAT_RGB888:
-		return OVL_CON_CLRFMT_RGB;
+		return OVL_CON_CLRFMT_BGR888;
 	case DRM_FORMAT_BGR888:
-		return OVL_CON_CLRFMT_RGB | OVL_CON_BYTE_SWAP;
+		return OVL_CON_CLRFMT_RGB888;
 	case DRM_FORMAT_RGBX8888:
 	case DRM_FORMAT_RGBA8888:
-		return OVL_CON_CLRFMT_ARGB8888;
+	case DRM_FORMAT_RGBA1010102:
+		return ((blend_mode == MTK_FMT_PREMULTIPLIED) ?
+			OVL_CON_CLRFMT_PABGR8888 : OVL_CON_CLRFMT_ABGRB8888) |
+			((fmt == DRM_FORMAT_RGBA1010102) ?
+			OVL_CON_CLRFMT_NB_10_BIT : 0);
 	case DRM_FORMAT_BGRX8888:
 	case DRM_FORMAT_BGRA8888:
 	case DRM_FORMAT_BGRA1010102:
-		return OVL_CON_CLRFMT_ARGB8888 | OVL_CON_BYTE_SWAP;
+		return ((blend_mode == MTK_FMT_PREMULTIPLIED) ?
+			OVL_CON_CLRFMT_PARGB8888 : OVL_CON_CLRFMT_ARGB8888) |
+			((fmt == DRM_FORMAT_BGRA1010102) ?
+			OVL_CON_CLRFMT_NB_10_BIT : 0);
 	case DRM_FORMAT_XRGB8888:
 	case DRM_FORMAT_ARGB8888:
 	case DRM_FORMAT_ARGB2101010:
-		return OVL_CON_CLRFMT_RGBA8888;
+		return ((blend_mode == MTK_FMT_PREMULTIPLIED) ?
+			OVL_CON_CLRFMT_PBGRA8888 : OVL_CON_CLRFMT_BGRA8888) |
+			((fmt == DRM_FORMAT_ARGB2101010) ?
+			OVL_CON_CLRFMT_NB_10_BIT : 0);
 	case DRM_FORMAT_XBGR8888:
 	case DRM_FORMAT_ABGR8888:
-		return OVL_CON_CLRFMT_RGBA8888 | OVL_CON_BYTE_SWAP;
+		return ((blend_mode == MTK_FMT_PREMULTIPLIED) ?
+			OVL_CON_CLRFMT_PRGBA8888 : OVL_CON_CLRFMT_RGBA8888);
 	case DRM_FORMAT_UYVY:
 		return OVL_CON_CLRFMT_UYVY;
 	case DRM_FORMAT_YUYV:
@@ -180,47 +221,73 @@ void mtk_disp_exdma_stop(struct device *dev, struct cmdq_pkt *cmdq_pkt)
 			   DISP_REG_OVL_RST, DISP_OVL_RST);
 }
 
-void mtk_disp_exdma_config(struct device *dev, struct mtk_disp_exdma_cfg *cfg,
+void mtk_disp_exdma_config(struct device *dev, struct mtk_plane_state *state,
 			   struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_exdma *priv = dev_get_drvdata(dev);
-	const struct drm_format_info *fmt_info = drm_format_info(cfg->fmt);
+	struct mtk_plane_pending_state *pending = &state->pending;
+	const struct drm_format_info *fmt_info = drm_format_info(pending->format);
+	unsigned int align_width = 0;
 	bool csc_enable = fmt_info->is_yuv ? true : false;
+	unsigned int blend_mode = DRM_MODE_BLEND_PIXEL_NONE;
+	unsigned int modifier = 0;
 	unsigned int clrfmt = 0;
+	unsigned int clrfmt_mask = OVL_CON_RGB_SWAP |
+				OVL_CON_BYTE_SWAP |
+				OVL_CON_CLRFMT_MAN |
+				OVL_CON_FLD_CLRFMT |
+				OVL_CON_FLD_CLRFMT_NB;
 
-	mtk_ddp_write(cmdq_pkt, cfg->height << 16 | cfg->width, &priv->cmdq_reg,
+	 /* OVLSYS is in 1T2P domain, width needs to be 2 pixels align */
+	align_width = ALIGN_DOWN(pending->width, 2);
+
+	mtk_ddp_write(cmdq_pkt, pending->height << 16 | align_width, &priv->cmdq_reg,
 		      priv->regs, DISP_REG_OVL_ROI_SIZE);
 
 	//mtk_disp_exdma_fifo_config();
-	mtk_ddp_write(cmdq_pkt, cfg->height << 16 | cfg->width, &priv->cmdq_reg,
+	mtk_ddp_write(cmdq_pkt, pending->height << 16 | align_width, &priv->cmdq_reg,
 		      priv->regs, DISP_REG_OVL_SRC_SIZE);
-	mtk_ddp_write(cmdq_pkt, cfg->height << 16 | cfg->width, &priv->cmdq_reg,
+	mtk_ddp_write(cmdq_pkt, pending->height << 16 | align_width, &priv->cmdq_reg,
 		      priv->regs, DISP_REG_OVL_SRC_SIZE);
-	mtk_ddp_write(cmdq_pkt, cfg->addr0, &priv->cmdq_reg,
+	mtk_ddp_write(cmdq_pkt, pending->addr, &priv->cmdq_reg,
 		      priv->regs, DISP_REG_OVL_ADDR);
-	mtk_ddp_write_mask(cmdq_pkt, cfg->pitch, &priv->cmdq_reg, priv->regs, DISP_REG_OVL_PITCH,
-			   0xffff);
-	mtk_ddp_write_mask(cmdq_pkt, cfg->pitch >> 16, &priv->cmdq_reg, priv->regs,
+	mtk_ddp_write_mask(cmdq_pkt, pending->pitch, &priv->cmdq_reg,
+			   priv->regs, DISP_REG_OVL_PITCH, OVL_L0_SRC_PITCH);
+	mtk_ddp_write_mask(cmdq_pkt, pending->pitch >> 16, &priv->cmdq_reg, priv->regs,
 			   DISP_REG_OVL_PITCH_MSB, 0xf);
 
 	if (csc_enable)
-		mtk_ddp_write_mask(cmdq_pkt, exdma_color_convert(cfg->color_encoding) |
+		mtk_ddp_write_mask(cmdq_pkt, exdma_color_convert(pending->color_encoding) |
 				   DISP_OVL_CON_INT_MTX_EN, &priv->cmdq_reg, priv->regs,
 				   DISP_REG_OVL_CON, DISP_OVL_CON_FLD_INT_MTX_SEL |
 				   DISP_OVL_CON_INT_MTX_EN);
 	else
 		mtk_ddp_write_mask(cmdq_pkt, 0, &priv->cmdq_reg, priv->regs, DISP_REG_OVL_CON,
-				   DISP_OVL_CON_INT_MTX_EN);
+				DISP_OVL_CON_INT_MTX_EN);
 
-	clrfmt = exdma_fmt_convert(cfg->fmt);
-	if (cfg->fmt == DRM_FORMAT_RGBA1010102 ||
-	    cfg->fmt == DRM_FORMAT_BGRA1010102 ||
-	    cfg->fmt == DRM_FORMAT_ARGB2101010)
-		clrfmt |= OVL_CON_CLRFMT_NB_10_BIT;
+	/* alpha blend setting */
+	if (state->base.fb && state->base.fb->format->has_alpha)
+		blend_mode = state->base.pixel_blend_mode;
 
-	mtk_ddp_write_mask(cmdq_pkt, clrfmt, &priv->cmdq_reg, priv->regs, DISP_REG_OVL_L0_CLRFMT,
-			   OVL_CON_RGB_SWAP | OVL_CON_BYTE_SWAP | OVL_CON_FLD_CLRFMT |
-			   OVL_CON_FLD_CLRFMT_NB);
+	if (blend_mode == DRM_MODE_BLEND_PREMULTI)
+		modifier |= MTK_FMT_PREMULTIPLIED;
+
+	clrfmt = exdma_fmt_convert(pending->format, modifier);
+
+	mtk_ddp_write_mask(cmdq_pkt, clrfmt, &priv->cmdq_reg, priv->regs,
+			   DISP_REG_OVL_L0_CLRFMT, clrfmt_mask);
+
+	mtk_ddp_write_mask(cmdq_pkt, OVL_OP_8BIT_MODE | OVL_HG_FOVL_CK_ON | OVL_HF_FOVL_CK_ON,
+			   &priv->cmdq_reg, priv->regs, DISP_REG_OVL_EN_CON,
+			   OVL_OP_8BIT_MODE | OVL_HG_FOVL_CK_ON | OVL_HF_FOVL_CK_ON);
+
+	if (blend_mode == DRM_MODE_BLEND_PIXEL_NONE)
+		mtk_ddp_write_mask(cmdq_pkt, OVL_L0_CONST_BLD | pending->pitch,
+				   &priv->cmdq_reg, priv->regs,
+				   DISP_REG_OVL_PITCH, OVL_L0_CONST_BLD | OVL_L0_SRC_PITCH);
+	else
+		mtk_ddp_write_mask(cmdq_pkt, pending->pitch, &priv->cmdq_reg, priv->regs,
+				   DISP_REG_OVL_PITCH, OVL_L0_CONST_BLD | OVL_L0_SRC_PITCH);
 }
 
 const u32 *mtk_disp_exdma_get_formats(struct device *dev)

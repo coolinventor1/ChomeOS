@@ -232,11 +232,9 @@ void mtk_ovlsys_adaptor_layer_config(struct device *dev, unsigned int idx,
 				     struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_plane_pending_state *pending = &state->pending;
-	struct mtk_disp_exdma_cfg exdma_config = {0};
 	struct device *exdma;
 	struct device *blender;
 	const struct drm_format_info *fmt_info = drm_format_info(pending->format);
-	unsigned int align_width;
 
 	dev_dbg(dev, "%s+ idx:%d, enable:%d, fmt:0x%x\n", __func__, idx,
 		pending->enable, pending->format);
@@ -253,16 +251,7 @@ void mtk_ovlsys_adaptor_layer_config(struct device *dev, unsigned int idx,
 		return;
 	}
 
-	/* OVLSYS is in 1T2P domain, width needs to be 2 pixels align */
-	align_width = ALIGN_DOWN(pending->width, 2);
-
-	exdma_config.width = align_width;
-	exdma_config.height = pending->height;
-	exdma_config.addr0 = pending->addr;
-	exdma_config.pitch = pending->pitch;
-	exdma_config.fmt = pending->format;
-	exdma_config.color_encoding = pending->color_encoding;
-	mtk_disp_exdma_config(exdma, &exdma_config, cmdq_pkt);
+	mtk_disp_exdma_config(exdma, state, cmdq_pkt);
 
 	mtk_disp_blender_layer_config(blender, state, cmdq_pkt);
 

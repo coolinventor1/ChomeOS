@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0302be32_1a383a56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1160139
+      },
+      "writtenOn": "2024-08-08T17:25:45Z",
+      "side": 1,
+      "message": "Just to note on ToT Rex has switched to 6.6 kernel therefore similar changes need to be in 6.6 tree?",
+      "revId": "5fa44db817ded9fe838048d7cc2d6b3743415d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

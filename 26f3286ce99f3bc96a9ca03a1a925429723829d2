@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2bd9b77_29f895b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-08-08T11:26:28Z",
+      "side": 1,
+      "message": "The CL description needs more context about why you\u0027re enabling it.",
+      "revId": "26f3286ce99f3bc96a9ca03a1a925429723829d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

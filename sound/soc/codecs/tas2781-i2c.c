@@ -774,7 +774,6 @@ static void tasdevice_parse_dt(struct tasdevice_priv *tas_priv)
 
 		tas_priv->irq =
 			acpi_dev_gpio_irq_get(ACPI_COMPANION(&client->dev), 0);
-	} else {
 		struct device_node *np = tas_priv->dev->of_node;
 #ifdef CONFIG_OF
 		const __be32 *reg, *reg_end;

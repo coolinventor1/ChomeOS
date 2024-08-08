@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a108d22e_5b4c4168",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530347
+      },
+      "writtenOn": "2024-08-08T09:31:36Z",
+      "side": 1,
+      "message": "Need to rebase after crrev/c/5772199 been merged",
+      "revId": "a7d73d3b50182173b76f0fb3bd641e6dd9e3c205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

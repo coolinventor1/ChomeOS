@@ -1232,7 +1232,7 @@
 									clock-names = "cam_subb-0", "cam_subb-1", "cam_subb-2";
 									#power-domain-cells = <0>;
 									mediatek,larb = <&camsys_rawb &camsys_yuvb>;
-									mediatek,smi = <&smi_cam0>;
+									mediatek,smi = <&smi_sub_common_cam_5x1>;
 								};
 
 								power-domain@MT8188_POWER_DOMAIN_CAM_SUBA {
@@ -1243,7 +1243,7 @@
 									clock-names = "cam_suba-0", "cam_suba-1", "cam_suba-2";
 									#power-domain-cells = <0>;
 									mediatek,larb = <&camsys_rawa &camsys_yuva>;
-									mediatek,smi = <&smi_cam1>;
+									mediatek,smi = <&smi_sub_common_cam_8x1>;
 								};
 							};
 						};
@@ -1345,7 +1345,7 @@
 									mediatek,larb = <&imgsys1_dip_top &imgsys_wpe1
 											 &imgsys_wpe3 &imgsys_wpe2
 											 &imgsys1_dip_nr>;
-									mediatek,smi = <&smi_img0 &smi_img1>;
+									mediatek,smi = <&smi_sub_common_img0_4x1 &smi_sub_common_img1_4x1>;
 								};
 
 								power-domain@MT8188_POWER_DOMAIN_IPE {
@@ -1356,7 +1356,7 @@
 									clock-names= "ipe0", "ipe-0", "ipe-1";
 									#power-domain-cells = <0>;
 									mediatek,larb = <&ipesys>;
-									mediatek,smi = <&smi_img1>;
+									mediatek,smi = <&smi_sub_common_img1_4x1>;
 								};
 							};
 						};
@@ -2257,6 +2257,18 @@
 			#clock-cells = <1>;
 		};
 
+		smi_sub_common_vpp0_vpp1_2x1: smi@14010000 {
+			compatible = "mediatek,mt8188-smi-sub-common", "syscon",
+				     "mediatek,smi-sub-common";
+			reg = <0 0x14010000 0 0x1000>;
+			clocks = <&vppsys0 CLK_VPP0_GALS_VPP1_WPESYS>,
+			         <&vppsys0 CLK_VPP0_GALS_VPP1_WPESYS>,
+			         <&vppsys0 CLK_VPP0_GALS_VPP1_WPESYS>;
+			clock-names = "apb", "smi", "gals0";
+			mediatek,smi = <&vpp_smi_common>;
+			power-domains = <&spm MT8188_POWER_DOMAIN_VPPSYS0>;
+		};
+
 		vpp_smi_common: smi@14012000 {
 			compatible = "mediatek,mt8188-smi-common-vpp";
 			reg = <0 0x14012000 0 0x1000>;
@@ -2274,7 +2286,7 @@
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_VPPSYS0>;
 			mediatek,larb-id = <SMI_L4_ID>;
-			mediatek,smi = <&vpp_smi_common>;
+			mediatek,smi = <&smi_sub_common_vpp0_vpp1_2x1>;
 		};
 
 		vpp_iommu: iommu@14018000 {
@@ -2342,7 +2354,7 @@
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_VPPSYS1>;
 			mediatek,larb-id = <SMI_L6_ID>;
-			mediatek,smi = <&vpp_smi_common>;
+			mediatek,smi = <&smi_sub_common_vpp0_vpp1_2x1>;
 		};
 
 		imgsys: clock-controller@15000000 {
@@ -2359,30 +2371,30 @@
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_IMG_MAIN>;
 			mediatek,larb-id = <SMI_L9_ID>;
-			mediatek,smi = <&vdo_smi_common>;
-			mediatek,smi-sub-comm = <&smi_img0>;
-			mediatek,smi-sub-comm-inport = <0>;
+			mediatek,smi = <&smi_sub_common_img0_4x1>;
 		};
 
-		smi_img0: syscon@15002000 {
-			compatible = "mediatek,mt8188-smi-img0",
-				     "mediatek,mt8188-smi-sub-common", "syscon";
+		smi_sub_common_img0_4x1: syscon@15002000 {
+			compatible = "mediatek,mt8188-smi-sub-common", "syscon",
+				     "mediatek,smi-sub-common";
 			reg = <0 0x15002000 0 0x1000>;
 			clocks = <&vdosys0 CLK_VDO0_SMI_COMMON>,
+				 <&vdosys0 CLK_VDO0_SMI_GALS>,
 				 <&vdosys0 CLK_VDO0_SMI_GALS>;
-			clock-names = "apb", "smi";
+			clock-names = "apb", "smi", "gals0";
 			power-domains = <&spm MT8188_POWER_DOMAIN_IMG_MAIN>;
 			mediatek,common-id = <3>;
 			mediatek,smi = <&vdo_smi_common>;
 		};
 
-		smi_img1: syscon@15003000 {
-			compatible = "mediatek,mt8188-smi-img1",
-				     "mediatek,mt8188-smi-sub-common", "syscon";
+		smi_sub_common_img1_4x1: syscon@15003000 {
+			compatible = "mediatek,mt8188-smi-sub-common", "syscon",
+				     "mediatek,smi-sub-common";
 			reg = <0 0x15003000 0 0x1000>;
 			clocks = <&vppsys0 CLK_VPP0_SMI_COMMON_LARB4>,
+				 <&vppsys0 CLK_VPP0_SMI_COMMON_LARB4>,
 				 <&vppsys0 CLK_VPP0_SMI_COMMON_LARB4>;
-			clock-names = "apb", "smi";
+			clock-names = "apb", "smi", "gals0";
 			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
 			mediatek,common-id = <4>;
 			mediatek,smi = <&vpp_smi_common>;
@@ -2392,6 +2404,7 @@
 			compatible = "mediatek,mt8188-imgsys1-dip-top";
 			reg = <0 0x15110000 0 0x1000>;
 			#clock-cells = <1>;
+			#reset-cells = <1>;
 		};
 
 		larb10: smi@15120000 {
@@ -2401,17 +2414,17 @@
 				 <&imgsys1_dip_top CLK_IMGSYS1_DIP_TOP_LARB10>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
+			resets = <&imgsys1_dip_top 0>;
+			reset-names = "larb";
 			mediatek,larb-id = <SMI_L10_ID>;
-			mediatek,smi = <&vdo_smi_common>;
-			mediatek,smi-reset = <&imgsys1_dip_top MT8188_SMI_RST_LARB10>;
-			mediatek,smi-sub-comm = <&smi_img0>;
-			mediatek,smi-sub-comm-inport = <1>;
+			mediatek,smi = <&smi_sub_common_img0_4x1>;
 		};
 
 		imgsys1_dip_nr: clock-controller@15130000 {
 			compatible = "mediatek,mt8188-imgsys1-dip-nr";
 			reg = <0 0x15130000 0 0x1000>;
 			#clock-cells = <1>;
+			#reset-cells = <1>;
 		};
 
 		larb15: smi@15140000 {
@@ -2421,17 +2434,17 @@
 				 <&imgsys1_dip_nr CLK_IMGSYS1_DIP_NR_LARB15>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
+			resets = <&imgsys1_dip_nr 0>;
+			reset-names = "larb";
 			mediatek,larb-id = <SMI_L15_ID>;
-			mediatek,smi = <&vpp_smi_common>;
-			mediatek,smi-reset = <&imgsys1_dip_nr MT8188_SMI_RST_LARB15>;
-			mediatek,smi-sub-comm = <&smi_img1>;
-			mediatek,smi-sub-comm-inport = <1>;
+			mediatek,smi = <&smi_sub_common_img1_4x1>;
 		};
 
 		imgsys_wpe1: clock-controller@15220000 {
 			compatible = "mediatek,mt8188-imgsys-wpe1";
 			reg = <0 0x15220000 0 0x1000>;
 			#clock-cells = <1>;
+			#reset-cells = <1>;
 		};
 
 		larb11a: smi@15230000 {
@@ -2441,11 +2454,10 @@
 				 <&imgsys_wpe1 CLK_IMGSYS_WPE1_LARB11>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
+			resets = <&imgsys_wpe1 0>;
+			reset-names = "larb";
 			mediatek,larb-id = <SMI_L11A_ID>;
-			mediatek,smi = <&vdo_smi_common>;
-			mediatek,smi-reset = <&imgsys_wpe1 MT8188_SMI_RST_LARB11A>;
-			mediatek,smi-sub-comm = <&smi_img0>;
-			mediatek,smi-sub-comm-inport = <2>;
+			mediatek,smi = <&smi_sub_common_img0_4x1>;
 		};
 
 		regulator_dvfs_vmm: regulator-dvfs-vmm {
@@ -3575,6 +3587,7 @@
 			compatible = "mediatek,mt8188-ipesys";
 			reg = <0 0x15330000 0 0x1000>;
 			#clock-cells = <1>;
+			#reset-cells = <1>;
 		};
 
 		larb12: smi@15340000 {
@@ -3584,17 +3597,17 @@
 				 <&ipesys CLK_IPE_SMI_LARB12>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_IPE>;
+			resets = <&ipesys 8>;
+			reset-names = "larb";
 			mediatek,larb-id = <SMI_L12_ID>;
-			mediatek,smi = <&vpp_smi_common>;
-			mediatek,smi-reset = <&ipesys MT8188_SMI_RST_LARB12>;
-			mediatek,smi-sub-comm = <&smi_img1>;
-			mediatek,smi-sub-comm-inport = <0>;
+			mediatek,smi = <&smi_sub_common_img1_4x1>;
 		};
 
 		imgsys_wpe2: clock-controller@15520000 {
 			compatible = "mediatek,mt8188-imgsys-wpe2";
 			reg = <0 0x15520000 0 0x1000>;
 			#clock-cells = <1>;
+			#reset-cells = <1>;
 		};
 
 		larb11b: smi@15530000 {
@@ -3604,17 +3617,17 @@
 				 <&imgsys_wpe2 CLK_IMGSYS_WPE2_LARB11>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
+			resets = <&imgsys_wpe2 0>;
+			reset-names = "larb";
 			mediatek,larb-id = <SMI_L11B_ID>;
-			mediatek,smi = <&vpp_smi_common>;
-			mediatek,smi-reset = <&imgsys_wpe2 MT8188_SMI_RST_LARB11B>;
-			mediatek,smi-sub-comm = <&smi_img1>;
-			mediatek,smi-sub-comm-inport = <2>;
+			mediatek,smi = <&smi_sub_common_img1_4x1>;
 		};
 
 		imgsys_wpe3: clock-controller@15620000 {
 			compatible = "mediatek,mt8188-imgsys-wpe3";
 			reg = <0 0x15620000 0 0x1000>;
 			#clock-cells = <1>;
+			#reset-cells = <1>;
 		};
 
 		larb11c: smi@15630000 {
@@ -3624,11 +3637,10 @@
 				 <&imgsys_wpe3 CLK_IMGSYS_WPE3_LARB11>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
+			resets = <&imgsys_wpe3 0>;
+			reset-names = "larb";
 			mediatek,larb-id = <SMI_L11C_ID>;
-			mediatek,smi = <&vdo_smi_common>;
-			mediatek,smi-reset = <&imgsys_wpe3 MT8188_SMI_RST_LARB11C>;
-			mediatek,smi-sub-comm = <&smi_img0>;
-			mediatek,smi-sub-comm-inport = <3>;
+			mediatek,smi = <&smi_sub_common_img0_4x1>;
 		};
 
 		camsys: clock-controller@16000000 {
@@ -3654,9 +3666,7 @@
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_MAIN>;
 			mediatek,larb-id = <SMI_L13_ID>;
-			mediatek,smi = <&vdo_smi_common>;
-			mediatek,smi-sub-comm = <&smi_cam0>;
-			mediatek,smi-sub-comm-inport = <0>;
+			mediatek,smi = <&smi_sub_common_cam_5x1>;
 		};
 
 		larb14: smi@16002000 {
@@ -3667,32 +3677,30 @@
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_MAIN>;
 			mediatek,larb-id = <SMI_L14_ID>;
-			mediatek,smi = <&vpp_smi_common>;
-			mediatek,smi-sub-comm = <&smi_cam1>;
-			mediatek,smi-sub-comm-inport = <0>;
+			mediatek,smi = <&smi_sub_common_cam_8x1>;
 		};
 
-		smi_cam0: syscon@16005000 {
-			compatible = "mediatek,mt8188-smi-cam0",
-				     "mediatek,mt8188-smi-sub-common",
-				     "syscon";
+		smi_sub_common_cam_5x1: syscon@16005000 {
+			compatible = "mediatek,mt8188-smi-sub-common", "syscon",
+				     "mediatek,smi-sub-common";
 			reg = <0 0x16005000 0 0x1000>;
 			clocks = <&camsys CLK_CAM_MAIN_CAM_SUBB>,
+				 <&camsys_rawb CLK_CAM_RAWB_LARBX>,
 				 <&camsys_rawb CLK_CAM_RAWB_LARBX>;
-			clock-names = "apb", "smi";
+			clock-names = "apb", "smi", "gals0";
 			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBB>;
 			mediatek,common-id = <5>;
 			mediatek,smi = <&vdo_smi_common>;
 		};
 
-		smi_cam1: syscon@16006000 {
-			compatible = "mediatek,mt8188-smi-cam1",
-				     "mediatek,mt8188-smi-sub-common",
-				     "syscon";
+		smi_sub_common_cam_8x1: syscon@16006000 {
+			compatible = "mediatek,mt8188-smi-sub-common", "syscon",
+				     "mediatek,smi-sub-common";
 			reg = <0 0x16006000 0 0x1000>;
 			clocks = <&camsys CLK_CAM_MAIN_CAM_SUBA>,
+				 <&camsys_rawa CLK_CAM_RAWA_LARBX>,
 				 <&camsys_rawa CLK_CAM_RAWA_LARBX>;
-			clock-names = "apb", "smi";
+			clock-names = "apb", "smi", "gals0";
 			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBA>;
 			mediatek,common-id = <6>;
 			mediatek,smi = <&vpp_smi_common>;
@@ -3705,11 +3713,10 @@
 				 <&camsys_rawa CLK_CAM_RAWA_LARBX>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBA>;
+			resets = <&camsys_rawa 4>;
+			reset-names = "larb";
 			mediatek,larb-id = <SMI_L16A_ID>;
-			mediatek,smi = <&vpp_smi_common>;
-			mediatek,smi-reset = <&camsys_rawa MT8188_SMI_RST_LARB16A>;
-			mediatek,smi-sub-comm = <&smi_cam1>;
-			mediatek,smi-sub-comm-inport = <2>;
+			mediatek,smi = <&smi_sub_common_cam_8x1>;
 		};
 
 		larb17a: smi@16009000 {
@@ -3719,11 +3726,10 @@
 				 <&camsys_yuva CLK_CAM_YUVA_LARBX>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBA>;
+			resets = <&camsys_yuva 4>;
+			reset-names = "larb";
 			mediatek,larb-id = <SMI_L17A_ID>;
-			mediatek,smi = <&vpp_smi_common>;
-			mediatek,smi-reset = <&camsys_yuva MT8188_SMI_RST_LARB17A>;
-			mediatek,smi-sub-comm = <&smi_cam1>;
-			mediatek,smi-sub-comm-inport = <3>;
+			mediatek,smi = <&smi_sub_common_cam_8x1>;
 		};
 
 		larb16b: smi@1600a000 {
@@ -3733,11 +3739,10 @@
 				 <&camsys_rawb CLK_CAM_RAWB_LARBX>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBB>;
+			resets = <&camsys_rawb 4>;
+			reset-names = "larb";
 			mediatek,larb-id = <SMI_L16B_ID>;
-			mediatek,smi = <&vdo_smi_common>;
-			mediatek,smi-reset = <&camsys_rawb MT8188_SMI_RST_LARB16B>;
-			mediatek,smi-sub-comm = <&smi_cam0>;
-			mediatek,smi-sub-comm-inport = <2>;
+			mediatek,smi = <&smi_sub_common_cam_5x1>;
 		};
 
 		larb17b: smi@1600b000 {
@@ -3747,11 +3752,10 @@
 				 <&camsys_yuvb CLK_CAM_YUVB_LARBX>;
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBB>;
+			resets = <&camsys_yuvb 4>;
+			reset-names = "larb";
 			mediatek,larb-id = <SMI_L17B_ID>;
-			mediatek,smi = <&vdo_smi_common>;
-			mediatek,smi-reset = <&camsys_yuvb MT8188_SMI_RST_LARB17B>;
-			mediatek,smi-sub-comm = <&smi_cam0>;
-			mediatek,smi-sub-comm-inport = <3>;
+			mediatek,smi = <&smi_sub_common_cam_5x1>;
 		};
 
 		seninf_top: seninf-top@16010000 {
@@ -3833,6 +3837,7 @@
 			compatible = "mediatek,mt8188-camsys-rawa";
 			reg = <0 0x1604f000 0 0x1000>;
 			#clock-cells = <1>;
+			#reset-cells = <1>;
 		};
 
 		cam-yuv-a@16050000 {
@@ -3873,6 +3878,7 @@
 			compatible = "mediatek,mt8188-camsys-yuva";
 			reg = <0 0x1606f000 0 0x1000>;
 			#clock-cells = <1>;
+			#reset-cells = <1>;
 		};
 
 		cam-raw-b@16070000 {
@@ -3934,6 +3940,7 @@
 			compatible = "mediatek,mt8188-camsys-rawb";
 			reg = <0 0x1608f000 0 0x1000>;
 			#clock-cells = <1>;
+			#reset-cells = <1>;
 		};
 
 		cam-yuv-b@16090000 {
@@ -3974,6 +3981,7 @@
 			compatible = "mediatek,mt8188-camsys-yuvb";
 			reg = <0 0x160af000 0 0x1000>;
 			#clock-cells = <1>;
+			#reset-cells = <1>;
 		};
 
 		ccusys: clock-controller@17200000 {
@@ -3990,9 +3998,7 @@
 			clock-names = "apb", "smi";
 			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_MAIN>;
 			mediatek,larb-id = <SMI_L27_ID>;
-			mediatek,smi = <&vpp_smi_common>;
-			mediatek,smi-sub-comm = <&smi_cam1>;
-			mediatek,smi-sub-comm-inport = <5>;
+			mediatek,smi = <&smi_sub_common_cam_8x1>;
 		};
 
 		video_decoder: video-decoder@18000000 {

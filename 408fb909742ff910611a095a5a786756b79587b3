@@ -16,6 +16,24 @@
       "message": "SVS could impact power/performance on the platform, but it should give out similar performance with slightly less power consumption. Leaving +2 to Wojciech to make sure he is aware of this.",
       "revId": "408fb909742ff910611a095a5a786756b79587b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82d1917_6ea81170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-08-12T02:54:55Z",
+      "side": 1,
+      "message": "Fei just +2\u0027d right before I left this comment though. I guess it\u0027s also fine to land this first?",
+      "parentUuid": "68a51816_dfed217d",
+      "revId": "408fb909742ff910611a095a5a786756b79587b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

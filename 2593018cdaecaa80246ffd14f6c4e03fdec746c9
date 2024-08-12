@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07c3d8fc_2d59b06f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2024-08-12T17:57:17Z",
+      "side": 1,
+      "message": "Any reason to not do a full revert?",
+      "parentUuid": "9db022ad_a57ac322",
+      "revId": "2593018cdaecaa80246ffd14f6c4e03fdec746c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb4d6488_29031ff6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3

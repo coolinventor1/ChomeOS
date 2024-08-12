@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abfaef71_47aa57b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530347
+      },
+      "writtenOn": "2024-08-12T10:43:00Z",
+      "side": 1,
+      "message": "Might have chance to be reverted afterward, depending by the status from main branch. Before that, we still need CL:5782469 and CL:5782489 for Strauss keyboard enablement.",
+      "revId": "e4787404c0563994ec4745ccb535e76f935911df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

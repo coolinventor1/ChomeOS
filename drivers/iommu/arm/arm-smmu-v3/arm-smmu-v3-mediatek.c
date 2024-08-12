@@ -7,6 +7,9 @@
 #include <linux/delay.h>
 #include <linux/err.h>
 #include <linux/platform_device.h>
+#include <linux/of.h>
+#include <linux/of_address.h>
+#include <linux/of_platform.h>
 
 #include "arm-smmu-v3.h"
 
@@ -121,7 +124,13 @@
 #define SMMU_NONEED			(5)
 
 /* plat flags: */
+#define SMMU_SKIP_PM_CLK		BIT(0)
 #define SMMU_CLK_AO_EN			BIT(1)
+#define SMMU_AXSLC_EN			BIT(2)
+#define SMMU_DIS_CPU_PARTID			BIT(3)
+#define SMMU_DIS_CPU_TBU_PARTID		BIT(4)
+#define SMMU_REQUIRE_PARENT		BIT(5)
+
 #define MTK_SMMU_HAS_FLAG(pdata, _x)	\
 			  ((((pdata)->flags) & (_x)) == (_x))
 
@@ -146,22 +155,34 @@ struct mtk_smmu_v3 {
 	const struct mtk_smmu_v3_plat *plat_data;
 };
 
+static const struct mtk_smmu_v3_plat mt8196_data_gpu = {
+	.wp_offset		= WP_OFFSET_MT8196,
+	.tbu_cnt		= 3,
+	.smmu_type		= MTK_SMMU_GPU,
+	.flags			= SMMU_DIS_CPU_PARTID | SMMU_DIS_CPU_TBU_PARTID |
+					SMMU_REQUIRE_PARENT,
+					/* Todo: SMMU_SKIP_PM_CLK */
+};
+
 static const struct mtk_smmu_v3_plat mt8196_data_mm = {
 	.wp_offset		= WP_OFFSET_MT8196,
 	.tbu_cnt		= 3,
 	.smmu_type		= MTK_SMMU_MM,
+	.flags			= SMMU_AXSLC_EN,
 };
 
 static const struct mtk_smmu_v3_plat mt8196_data_soc = {
 	.wp_offset		= WP_OFFSET_MT8196,
 	.tbu_cnt		= 3,
 	.smmu_type		= MTK_SMMU_SOC,
-	.flags			= SMMU_CLK_AO_EN,
+	.flags			= SMMU_CLK_AO_EN | SMMU_AXSLC_EN,
 };
+
 static const struct mtk_smmu_v3_plat mt8196_data_apu = {
-	.wp_offset		= 0x1e0000,
+	.wp_offset		= WP_OFFSET_MT8196,
 	.tbu_cnt		= 3,
-	.smmu_type	= MTK_SMMU_APU,
+	.smmu_type		= MTK_SMMU_APU,
+	.flags			= SMMU_AXSLC_EN | SMMU_REQUIRE_PARENT,
 };
 
 struct mtk_smmu_v3_of_device_data {
@@ -170,9 +191,10 @@ struct mtk_smmu_v3_of_device_data {
 };
 
 static const struct mtk_smmu_v3_of_device_data mtk_smmu_v3_of_ids[] = {
+	{ .compatible = "mediatek,mt8196-apu-smmu", .data = &mt8196_data_apu},
+	{ .compatible = "mediatek,mt8196-gpu-smmu", .data = &mt8196_data_gpu},
 	{ .compatible = "mediatek,mt8196-mm-smmu", .data = &mt8196_data_mm},
 	{ .compatible = "mediatek,mt8196-soc-smmu", .data = &mt8196_data_soc},
-	/* { .compatible = "mediatek,mt8196-apu-smmu", .data = &mt8196_data_apu}, */
 };
 
 static inline struct mtk_smmu_v3 *to_mtk_smmu_v3(struct arm_smmu_device *smmu)
@@ -226,20 +248,6 @@ static int mtk_smmu_atf_call_common(u32 smmu_type, unsigned long cmd_id)
 	unsigned long cmd = SMMU_ATF_SET_CMD(smmu_type, 1, cmd_id);
 
 	return mtk_smmu_atf_call(smmu_type, cmd, 0, 0, 0, 0, 0, 0);
-}
-
-int mtk_smmu_sec_init(u32 smmu_type)
-{
-	int ret;
-
-	ret = mtk_smmu_atf_call_common(smmu_type, SMMU_SECURE_INIT);
-	if (ret) {
-		pr_info("%s, smc call fail:%d, type:%u\n", __func__, ret, smmu_type);
-		return -EINVAL;
-	}
-	pr_info("%s, smc call ret:%d, type:%u\n", __func__, ret, smmu_type);
-
-	return 0;
 }
 
 int mtk_smmu_pm_get(uint32_t smmu_type)
@@ -296,15 +304,13 @@ static void smmu_init_wpcfg(struct arm_smmu_device *smmu)
 				 CTL0_DVM_DCM_EN,
 				 CTL0_TCU2SLC_DCM_EN | CTL0_APB_DCM_EN |
 				 CTL0_DVM_DCM_EN);
-	/*
-	 * only for GPU.
-	 * smmu_write_field(wp_base, SMMUWP_GLB_CTL0, CTL0_CPU_PARTID_DIS,
-	 *		 CTL0_CPU_PARTID_DIS);
-	 * if (MTK_SMMU_HAS_FLAG(data->plat_data, SMMU_DIS_CPU_TBU_PARTID))
-	 *	smmu_write_field(wp_base, SMMUWP_GLB_CTL0,
-	 *			 CTL0_CPU_TBU_PARTID_DIS,
-	 *			 CTL0_CPU_TBU_PARTID_DIS);
-	 */
+
+	if (MTK_SMMU_HAS_FLAG(mtk_smmu_v3->plat_data, SMMU_DIS_CPU_PARTID))
+		smmu_write_field(wp_base, SMMUWP_GLB_CTL0, CTL0_CPU_PARTID_DIS,
+				CTL0_CPU_PARTID_DIS);
+	if (MTK_SMMU_HAS_FLAG(mtk_smmu_v3->plat_data, SMMU_DIS_CPU_TBU_PARTID))
+		smmu_write_field(wp_base, SMMUWP_GLB_CTL0,
+				CTL0_CPU_TBU_PARTID_DIS, CTL0_CPU_TBU_PARTID_DIS);
 
 	/* Used for MM_SMMMU read command overtaking */
 	if (mtk_smmu_v3->plat_data->smmu_type == MTK_SMMU_MM)
@@ -317,7 +323,7 @@ static void smmu_init_wpcfg(struct arm_smmu_device *smmu)
 				 MOGH_EN | MOGH_RW);
 
 	/* Set AXSLC */
-	{ //mtk_smmu_v3->axslc) { //mm/soc/gpu all need this.
+	if (MTK_SMMU_HAS_FLAG(mtk_smmu_v3->plat_data, SMMU_AXSLC_EN)) {
 		smmu_write_field(wp_base, SMMUWP_GLB_CTL0,
 				 CTL0_STD_AXI_MODE_DIS, CTL0_STD_AXI_MODE_DIS);
 		smmu_write_field(wp_base, SMMU_TCU_CTL1_AXSLC, AXSLC_BIT_FIELD,
@@ -490,7 +496,8 @@ static int mtk_smmu_power_get(struct arm_smmu_device *smmu)
 	struct mtk_smmu_v3 *mtk_smmuv3 = to_mtk_smmu_v3(smmu);
 	const struct mtk_smmu_v3_plat *plat_data = mtk_smmuv3->plat_data;
 
-	if (MTK_SMMU_HAS_FLAG(plat_data, SMMU_CLK_AO_EN))
+	if (MTK_SMMU_HAS_FLAG(plat_data, SMMU_CLK_AO_EN)
+		|| MTK_SMMU_HAS_FLAG(plat_data, SMMU_SKIP_PM_CLK))
 		return 0;
 
 	return mtk_smmu_pm_get(plat_data->smmu_type);
@@ -501,7 +508,8 @@ static int mtk_smmu_power_put(struct arm_smmu_device *smmu)
 	struct mtk_smmu_v3 *mtk_smmuv3 = to_mtk_smmu_v3(smmu);
 	const struct mtk_smmu_v3_plat *plat_data = mtk_smmuv3->plat_data;
 
-	if (MTK_SMMU_HAS_FLAG(plat_data, SMMU_CLK_AO_EN))
+	if (MTK_SMMU_HAS_FLAG(plat_data, SMMU_CLK_AO_EN)
+		|| MTK_SMMU_HAS_FLAG(plat_data, SMMU_SKIP_PM_CLK))
 		return 0;
 
 	return mtk_smmu_pm_put(plat_data->smmu_type);
@@ -518,8 +526,9 @@ struct arm_smmu_device *arm_smmu_v3_impl_mtk_init(struct arm_smmu_device *smmu)
 {
 	struct mtk_smmu_v3 *mtk_smmu_v3;
 	struct device *dev = smmu->dev;
-	struct platform_device *pdev = to_platform_device(dev);
+	struct platform_device *pdev = to_platform_device(dev), *parent_pdev;
 	struct resource *res, wp_res;
+	struct device_node *parent_node;
 
 	mtk_smmu_v3 = devm_krealloc(dev, smmu, sizeof(*mtk_smmu_v3), GFP_KERNEL);
 	if (!mtk_smmu_v3)
@@ -532,6 +541,30 @@ struct arm_smmu_device *arm_smmu_v3_impl_mtk_init(struct arm_smmu_device *smmu)
 		return ERR_PTR(-EINVAL);
 	}
 
+	if (MTK_SMMU_HAS_FLAG(mtk_smmu_v3->plat_data, SMMU_REQUIRE_PARENT)) {
+		parent_node = of_parse_phandle(dev->of_node, "smmu-mediatek-parents", 0);
+		if (!parent_node) {
+			dev_err(dev, "Lack its parent node.\n");
+			return ERR_PTR(-EINVAL);
+		}
+		if (!of_device_is_available(parent_node)) {
+			of_node_put(parent_node);
+			return ERR_PTR(-EINVAL);
+		}
+
+		parent_pdev = of_find_device_by_node(parent_node);
+		of_node_put(parent_node);
+		if (!parent_pdev) {
+			dev_err(dev, "Lack its parent devices.\n");
+			return ERR_PTR(-ENODEV);
+		}
+
+		if (!parent_pdev->dev.driver) {
+			dev_err(dev, "Delay since its parent driver is not ready.\n");
+			return ERR_PTR(-EPROBE_DEFER);
+		}
+	}
+
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	if (!res)
 		return -EINVAL;
@@ -542,7 +575,6 @@ struct arm_smmu_device *arm_smmu_v3_impl_mtk_init(struct arm_smmu_device *smmu)
 	dev_info(dev, "Get wrapper platform data. wp %p -io 0x%llx\n",
 		 mtk_smmu_v3->wp_base,  wp_res.start);
 
-	mtk_smmu_sec_init(mtk_smmu_v3->plat_data->smmu_type);
 	mtk_smmu_pm_get(mtk_smmu_v3->plat_data->smmu_type);
 	smmu_init_wpcfg(smmu);
 	mtk_smmu_pm_put(mtk_smmu_v3->plat_data->smmu_type);

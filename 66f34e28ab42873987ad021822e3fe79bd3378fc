@@ -16,6 +16,24 @@
       "message": "Per Veluza_Keldeo Models_SKUID table_FW_CONFIG, the sku id 0x20004 has touch screen. Do you want to configure it here as well ?",
       "revId": "66f34e28ab42873987ad021822e3fe79bd3378fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e80bf7_2545ef4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529538
+      },
+      "writtenOn": "2024-08-13T16:43:56Z",
+      "side": 1,
+      "message": "TS is configured in base device tree so no needs to configure individually.",
+      "parentUuid": "31dd9677_49f7a6b2",
+      "revId": "66f34e28ab42873987ad021822e3fe79bd3378fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

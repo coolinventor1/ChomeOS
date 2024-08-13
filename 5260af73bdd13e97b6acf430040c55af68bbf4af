@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f046e86_aaa60c1b",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3215,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2024-08-13T09:24:18Z",
+      "side": 1,
+      "message": "With the old method, there are three values to consider - `mm_state-\u003eseq`, `lrugen-\u003emax_seq`, and `walk-\u003emax_seq`. `mm_state-\u003eseq` is typically one less than `lrugen-\u003emax_seq` - they\u0027re initialized to `MIN_NR_GENS` and `MIN_NR_GENS+1` respectively, and when `iterate_mm_list` increments `mm_state-\u003eseq`, the `try_to_inc_max_seq` invocation which triggered that will shortly call `inc_max_seq` to increment `lrugen-\u003emax_seq`.\n\nHowever, that leaves a short window where the two values are equal. `walk-\u003emax_seq` is initialized based off of `lrugen-\u003emax_seq`. That means that the `walk-\u003emax_seq \u003c\u003d mm_state-\u003eseq` check for stale invocations of `iterate_mm_list` will end up rejecting any invocations between when `mm_state-\u003eseq` is incremented and when `lrugen-\u003emax_seq` is incremented.\n\nIf we rely on just incrementing a single `scan_seq`, then `iterate_mm_list` doesn\u0027t have any way to tell when we\u0027re in that window where the current scan is done but we\u0027re not yet ready to start the next scan. If you think it would be clearer, I can split it out into a separate boolean flag.",
+      "parentUuid": "7e4531ed_f02d944f",
+      "revId": "5260af73bdd13e97b6acf430040c55af68bbf4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0012cb4_5c57ce2f",
         "filename": "mm/vmscan.c",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2024-08-13T03:26:41Z",
       "side": 1,
       "message": "SCAN_ITER_FINISHING?",
+      "revId": "5260af73bdd13e97b6acf430040c55af68bbf4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79e89aa_6d6ba249",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4258,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2024-08-13T09:24:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0012cb4_5c57ce2f",
       "revId": "5260af73bdd13e97b6acf430040c55af68bbf4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

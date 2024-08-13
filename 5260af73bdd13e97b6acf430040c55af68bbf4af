@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4531ed_f02d944f",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3215,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-08-13T03:26:41Z",
+      "side": 1,
+      "message": "Why do you need to introduce a new value instead of doing it the old way of incrementing the count?",
+      "revId": "5260af73bdd13e97b6acf430040c55af68bbf4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0012cb4_5c57ce2f",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4258,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2024-08-13T03:26:41Z",
+      "side": 1,
+      "message": "SCAN_ITER_FINISHING?",
+      "revId": "5260af73bdd13e97b6acf430040c55af68bbf4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

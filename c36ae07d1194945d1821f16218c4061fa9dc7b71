@@ -16,6 +16,24 @@
       "message": "newline between nodes",
       "revId": "c36ae07d1194945d1821f16218c4061fa9dc7b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98fa9c95_432e76c7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-veluza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1222044
+      },
+      "writtenOn": "2024-08-13T06:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bd190c4_83f3b7e6",
+      "revId": "c36ae07d1194945d1821f16218c4061fa9dc7b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

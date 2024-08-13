@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c24b1f86_fe1c897e",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-08-13T07:19:21Z",
+      "side": 1,
+      "message": "Add is_carveout to distinguish CMA and carveout memory.",
+      "parentUuid": "589a0d40_a1cb4757",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 22
+      },
+      "revId": "ecea4cf74604b5629159f89dd432b375531e0378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1dc1818_53e5e483",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Add a new heap [restricted_mtk_carveout] and a new memory type [MTK_SECURE_MEMORY_TYPE_CM_CARVEOUT] . No need to add isCMA.",
       "parentUuid": "e1dc1818_53e5e483",
+      "range": {
+        "startLine": 288,
+        "startChar": 5,
+        "endLine": 288,
+        "endChar": 25
+      },
+      "revId": "ecea4cf74604b5629159f89dd432b375531e0378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5187d03_3bb1fe25",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-08-13T07:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4eec369_f9d08e75",
       "range": {
         "startLine": 288,
         "startChar": 5,
@@ -166,6 +214,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "909dfb1b_289b7fb8",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-08-13T07:19:21Z",
+      "side": 1,
+      "message": "change the heap name to \u0027restricted_mtk\u0027 for avoid misunderstanding between CMA and carveout.",
+      "parentUuid": "c17ba1fc_ee9bb3c7",
+      "range": {
+        "startLine": 376,
+        "startChar": 14,
+        "endLine": 376,
+        "endChar": 43
+      },
+      "revId": "ecea4cf74604b5629159f89dd432b375531e0378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2c8679d_4a16af55",
@@ -237,6 +309,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd8a6ea_05732312",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-08-13T07:19:21Z",
+      "side": 1,
+      "message": "Google has changed mind, use \u0027restricted_mtk\u0027 heap name for both CMA and carveout.",
+      "parentUuid": "69683b8e_7b08c25f",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 3
+      },
+      "revId": "ecea4cf74604b5629159f89dd432b375531e0378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c4b36a6_e3c8aaa3",
@@ -272,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eed4c68_9650181b",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-08-13T07:19:21Z",
+      "side": 1,
+      "message": "Add is_carveout flag.",
+      "parentUuid": "8a43dfd2_5533ceb9",
+      "revId": "ecea4cf74604b5629159f89dd432b375531e0378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a50cd5e_246da577",
@@ -303,6 +417,24 @@
       "side": 1,
       "message": "Just determine by memory type, no need to add isCMA.",
       "parentUuid": "7a50cd5e_246da577",
+      "revId": "ecea4cf74604b5629159f89dd432b375531e0378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c92e0c_808e1dad",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 3373176
+      },
+      "writtenOn": "2024-08-13T07:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e422e3b2_a4f43354",
       "revId": "ecea4cf74604b5629159f89dd432b375531e0378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

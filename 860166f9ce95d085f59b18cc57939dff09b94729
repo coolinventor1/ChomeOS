@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e077d1dc_3da5b64e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-08-13T08:45:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0af5f22e_bfa6b7a6",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "860166f9ce95d085f59b18cc57939dff09b94729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60358f70_c2acd610",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-08-13T05:27:56Z",
       "side": 1,
       "message": "Please see how other CLs uses the \"TEST, BUG, UPSTREAM-TASK\" fields and set them properly.",
+      "revId": "860166f9ce95d085f59b18cc57939dff09b94729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6301fe5_f870ea2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1592723
+      },
+      "writtenOn": "2024-08-13T08:45:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "60358f70_c2acd610",
       "revId": "860166f9ce95d085f59b18cc57939dff09b94729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

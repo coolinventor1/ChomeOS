@@ -1623,6 +1623,10 @@
 			      <0 0x16920000 0 0x10000>;
 			reg-names = "sif", "ckm";
 			num-lanes = <1>;
+			clocks = <&pextp0cfg_ao_clk CLK_PEXT_PEXTP_PHY_P0_MCU_BUS_PCIE>,
+				 <&pextp0cfg_ao_clk CLK_PEXT_PEXTP_PHY_P0_PEXTP_REF_PCIE>;
+			power-domains = <&scpsys MT8196_POWER_DOMAIN_PEXTP_PHY0>;
+
 			status = "disabled";
 		};
 
@@ -1640,8 +1644,20 @@
 			status = "disabled";
 			linux,pci-domain = <0>;
 
+			clocks = <&pextp0cfg_ao_clk CLK_PEXT_PEXTP_MAC_P0_REF_PCIE>,
+				 <&pextp0cfg_ao_clk CLK_PEXT_PEXTP_MAC_P0_PL_P_PCIE>,
+				 <&pextp0cfg_ao_clk CLK_PEXT_PEXTP_MAC_P0_TL_PCIE>,
+				 <&pextp0cfg_ao_clk CLK_PEXT_PEXTP_MAC_P0_AXI_250_PCIE>,
+				 <&pextp0cfg_ao_clk CLK_PEXT_PEXTP_MAC_P0_AHB_APB_PCIE>,
+				 <&pextp0cfg_ao_clk CLK_PEXT_PEXTP_VLP_AO_P0_LP_PCIE>;
+			clock-names = "pl_250m", "tl_26m", "tl_96m",
+				      "tl_32k", "peri_26m", "top_133m";
+			assigned-clocks = <&cksys_clk CLK_CK_TL_SEL>;
+			assigned-clock-parents = <&cksys_clk CLK_CK_MAINPLL_D4_D4>;
+
 			resets = <&pextp0ao_rst 0>, <&pextp0ao_rst 1>;
 			reset-names = "mac", "phy";
+			power-domains = <&scpsys MT8196_POWER_DOMAIN_PEXTP_MAC0>;
 
 			phys = <&pciephy0>;
 			phy-names = "pcie-phy";
@@ -1676,6 +1692,10 @@
 			      <0 0x16950000 0 0x10000>;
 			reg-names = "sif", "ckm";
 			num-lanes = <2>;
+			clocks = <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_PHY_P1_MCU_BUS_PCIE>,
+				 <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_PHY_P1_PEXTP_REF_PCIE>;
+			power-domains = <&scpsys MT8196_POWER_DOMAIN_PEXTP_PHY1>;
+
 			status = "disabled";
 		};
 
@@ -1693,8 +1713,21 @@
 			status = "disabled";
 			linux,pci-domain = <1>;
 
+			clocks = <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_MAC_P1_REF_PCIE>,
+				 <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_MAC_P1_PL_P_PCIE>,
+				 <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_MAC_P1_TL_PCIE>,
+				 <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_MAC_P1_AXI_250_PCIE>,
+				 <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_MAC_P1_AHB_APB_PCIE>,
+				 <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_VLP_AO_P1_LP_PCIE>;
+			clock-names = "pl_250m", "tl_26m", "tl_96m",
+				      "tl_32k", "peri_26m", "top_133m";
+			assigned-clocks = <&cksys_clk CLK_CK_TL_P1_SEL>;
+			assigned-clock-parents = <&cksys_clk CLK_CK_MAINPLL_D4_D4>;
+
 			resets = <&pextp1ao_rst 0>, <&pextp1ao_rst 1>;
 			reset-names = "mac", "phy";
+			power-domains = <&scpsys MT8196_POWER_DOMAIN_PEXTP_MAC1>;
+
 			phys = <&pciephy1>;
 			phy-names = "pcie-phy";
 
@@ -1728,6 +1761,10 @@
 			      <0 0x16980000 0 0x10000>;
 			reg-names = "sif", "ckm";
 			num-lanes = <1>;
+			clocks = <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_PHY_P2_MCU_BUS_PCIE>,
+				 <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_PHY_P2_PEXTP_REF_PCIE>;
+			power-domains = <&scpsys MT8196_POWER_DOMAIN_PEXTP_PHY2>;
+
 			status = "disabled";
 		};
 
@@ -1745,8 +1782,20 @@
 			status = "disabled";
 			linux,pci-domain = <2>;
 
+			clocks = <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_MAC_P2_REF_PCIE>,
+				 <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_MAC_P2_PL_P_PCIE>,
+				 <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_MAC_P2_TL_PCIE>,
+				 <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_MAC_P2_AXI_250_PCIE>,
+				 <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_MAC_P2_AHB_APB_PCIE>,
+				 <&pextp1cfg_ao_clk CLK_PEXT1_PEXTP_VLP_AO_P2_LP_PCIE>;
+			clock-names = "pl_250m", "tl_26m", "tl_96m",
+				      "tl_32k", "peri_26m", "top_133m";
+			assigned-clocks = <&cksys_clk CLK_CK_TL_P2_SEL>;
+			assigned-clock-parents = <&cksys_clk CLK_CK_MAINPLL_D4_D4>;
+
 			resets = <&pextp1ao_rst 2>, <&pextp1ao_rst 3>;
 			reset-names = "mac", "phy";
+			power-domains = <&scpsys MT8196_POWER_DOMAIN_PEXTP_MAC2>;
 
 			phys = <&pciephy2>;
 			phy-names = "pcie-phy";

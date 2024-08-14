@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eeb1da9_f83458f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314790
+      },
+      "writtenOn": "2024-08-14T08:44:48Z",
+      "side": 1,
+      "message": "taking only partial patch adding mdclk_source_is_cdclk_pll() function to simplify backport of mbus join series . Xe2LPD changes not required in 6.6 branch as there are no platforms planned .",
+      "revId": "2590d708eeb24ef88149bf09ab8cf2417d90d158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

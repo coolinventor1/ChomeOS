@@ -576,9 +576,12 @@ static struct snd_sof_of_mach sof_mt8195_machs[] = {
 	{
 		.compatible = "google,tomato",
 		.sof_tplg_filename = "sof-mt8195-mt6359-rt1019-rt5682.tplg"
+<<<<<<< HEAD   (0b9105 Revert "CHROMIUM: firmware/psci: Delay in psci_system_suspen)
 	}, {
 		.compatible = "google,dojo",
 		.sof_tplg_filename = "sof-mt8195-mt6359-max98390-rt5682.tplg"
+=======
+>>>>>>> BRANCH (99fd04 Linux 6.6.46)
 	}, {
 		.compatible = "mediatek,mt8195",
 		.sof_tplg_filename = "sof-mt8195.tplg"

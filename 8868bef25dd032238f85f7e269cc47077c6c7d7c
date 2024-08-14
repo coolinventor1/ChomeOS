@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "756f6f80_aa83a082",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2024-08-14T01:46:59Z",
+      "side": 1,
+      "message": "This patch mainly adjusts the fw name to make it consistent with upstream.",
+      "parentUuid": "ba488713_e71192c3",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 15
+      },
+      "revId": "8868bef25dd032238f85f7e269cc47077c6c7d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f3e0d52_5ca84337",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-08-13T10:44:37Z",
       "side": 1,
       "message": "Hi, this patch is to support RTL8852C but looks like the chip is not in the ic_id_table, is this expected?",
+      "revId": "8868bef25dd032238f85f7e269cc47077c6c7d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a494fb41_06e2640f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2024-08-14T01:46:59Z",
+      "side": 1,
+      "message": "This patch mainly adjusts the fw name to make it consistent with upstream. See that rtl8852cu retains the content of upstream, but this does not affect the function, so it is not removed during backport. If mind, we also can choose to remove the 52C part of this patch, or add a 52C patch to complete it.",
+      "parentUuid": "7f3e0d52_5ca84337",
       "revId": "8868bef25dd032238f85f7e269cc47077c6c7d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

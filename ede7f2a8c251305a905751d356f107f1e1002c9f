@@ -16,6 +16,24 @@
       "message": "Hilda, could you please fix the merge conflict?",
       "revId": "ede7f2a8c251305a905751d356f107f1e1002c9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc732e2_afb683cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2024-08-15T09:34:57Z",
+      "side": 1,
+      "message": "Hi Ying, I tried c/5694107 rebase on top of c/5694105, but it still shows conflict. However, if the c/5694105 merge firstly, the merge conflict will disappear.\nOr I can merge these 4 ID patches into one patch?",
+      "parentUuid": "2d1a0081_00667552",
+      "revId": "ede7f2a8c251305a905751d356f107f1e1002c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

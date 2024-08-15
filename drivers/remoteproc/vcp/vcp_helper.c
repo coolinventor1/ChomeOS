@@ -710,8 +710,10 @@ void trigger_vcp_dump(enum vcp_core_id core_id, char *user)
 	}
 
 	if (mmup_enable_count() && is_vcp_ready_by_coreid(core_id)) {
+#ifdef VCP_CLK_FMETER
 		pr_notice("[VCP] %s trigger vcp core %d dump vcp clk: %d\n", user, core_id,
 			mt_get_fmeter_freq(vcpreg.fmeter_ck, vcpreg.fmeter_type));
+#endif
 		pr_notice("[VCP] Module:%s\n", get_module_by_taskname(user));
 
 		vcp_dump_last_regs(mmup_enable_count());
@@ -750,9 +752,10 @@ void trigger_vcp_halt(enum vcp_core_id core_id, char *user)
 	if (mmup_enable_count() && is_vcp_ready_by_coreid(core_id)) {
 		if (halt_user == NULL) {
 			halt_user = user;
-
+#ifdef VCP_CLK_FMETER
 			pr_notice("[VCP] %s trigger vcp core %d halt vcp clk %d\n", user, core_id,
 				mt_get_fmeter_freq(vcpreg.fmeter_ck, vcpreg.fmeter_type));
+#endif
 			pr_notice("[VCP] Module:%s\n", get_module_by_taskname(user));
 		}
 
@@ -1057,9 +1060,9 @@ static struct notifier_block vcp_pm_notifier_block = {
 
 void vcp_set_clk(void)
 {
+#ifdef VCP_CLK_FMETER
 	int ret;
 
-#ifdef VCP_CLK_FMETER
 	ret = mt_get_fmeter_freq(vcpreg.fmeter_ck, vcpreg.fmeter_type);
 #endif
 

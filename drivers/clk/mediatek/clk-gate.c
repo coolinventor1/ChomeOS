@@ -231,6 +231,18 @@ static void mtk_cg_disable_hwv(struct clk_hw *hw)
 	}
 }
 
+static void mtk_cg_disable_unused_hwv(struct clk_hw *hw)
+{
+	mtk_cg_enable_hwv(hw);
+	mtk_cg_disable_hwv(hw);
+}
+
+static void mtk_cg_disable_unused_hwv_inv(struct clk_hw *hw)
+{
+	mtk_cg_enable_hwv_inv(hw);
+	mtk_cg_disable_hwv(hw);
+}
+
 static int mtk_cg_enable_no_setclr(struct clk_hw *hw)
 {
 	mtk_cg_clr_bit_no_setclr(hw);
@@ -262,6 +274,12 @@ const struct clk_ops mtk_clk_gate_ops_setclr = {
 };
 EXPORT_SYMBOL_GPL(mtk_clk_gate_ops_setclr);
 
+const struct clk_ops mtk_clk_gate_ops_setclr_enable = {
+	.is_enabled	= mtk_cg_bit_is_cleared,
+	.enable		= mtk_cg_enable,
+};
+EXPORT_SYMBOL_GPL(mtk_clk_gate_ops_setclr_enable);
+
 const struct clk_ops mtk_clk_gate_ops_setclr_inv = {
 	.is_enabled	= mtk_cg_bit_is_set,
 	.enable		= mtk_cg_enable_inv,
@@ -273,6 +291,7 @@ const struct clk_ops mtk_clk_gate_ops_hwv = {
 	.is_enabled	= mtk_cg_bit_is_cleared,
 	.enable		= mtk_cg_enable_hwv,
 	.disable	= mtk_cg_disable_hwv,
+	.disable_unused	= mtk_cg_disable_unused_hwv,
 };
 EXPORT_SYMBOL_GPL(mtk_clk_gate_ops_hwv);
 
@@ -280,6 +299,7 @@ const struct clk_ops mtk_clk_gate_ops_hwv_inv = {
 	.is_enabled	= mtk_cg_bit_is_set,
 	.enable		= mtk_cg_enable_hwv_inv,
 	.disable	= mtk_cg_disable_hwv,
+	.disable_unused	= mtk_cg_disable_unused_hwv_inv,
 };
 EXPORT_SYMBOL_GPL(mtk_clk_gate_ops_hwv_inv);
 const struct clk_ops mtk_clk_gate_ops_no_setclr = {

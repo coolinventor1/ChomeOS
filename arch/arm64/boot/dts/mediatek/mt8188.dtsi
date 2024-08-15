@@ -568,6 +568,20 @@
 	vtemp: vtemp {
 		compatible = "mediatek,virtual-temp";
 		#thermal-sensor-cells = <1>;
+		mediatek,tz-names = "cpu_little1",
+				    "cpu_little2",
+				    "cpu_little3",
+				    "cpu_little4",
+				    "cpu_big0",
+				    "cpu_big1",
+				    "apu",
+				    "gpu1",
+				    "gpu2",
+				    "soc1",
+				    "soc2",
+				    "soc3",
+				    "cam1",
+				    "cam2";
 	};
 
 	thermal_zones: thermal-zones {

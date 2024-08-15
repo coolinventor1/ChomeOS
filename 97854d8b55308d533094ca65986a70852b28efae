@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e0e389_4bd7dbd6",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2024-08-15T20:45:29Z",
+      "side": 1,
+      "message": "why building it as a module, not as a built-in with \u0027y\u0027?",
+      "range": {
+        "startLine": 317,
+        "startChar": 16,
+        "endLine": 317,
+        "endChar": 17
+      },
+      "revId": "97854d8b55308d533094ca65986a70852b28efae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

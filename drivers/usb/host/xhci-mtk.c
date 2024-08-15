@@ -715,7 +715,12 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
 	struct usb_hcd *hcd = mtk->hcd;
 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
 	int ret;
+	void __iomem *mac2_base;
 
+	mac2_base = ioremap(0x11203400, 0x1000);
+	temp = readl(mac2_base + 0x8);
+	temp |= (0x1 << 2);
+	writel(temp, mac2_base + 0x8);
 	xhci_dbg(xhci, "%s: stop port polling\n", __func__);
 	clear_bit(HCD_FLAG_POLL_RH, &hcd->flags);
 	del_timer_sync(&hcd->rh_timer);

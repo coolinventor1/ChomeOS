@@ -421,7 +421,7 @@
 			polling-delay = <1000>; /* milliseconds */
 			polling-delay-passive = <1000>; /* milliseconds */
 			sustainable-power = <1500>;
-			thermal-sensors = <&lvts 0>;
+			thermal-sensors = <&vtemp 0>;
 
 			trips {
 				threshold: trip-point@0 {
@@ -686,6 +686,27 @@
 		};
 	};
 
+	vtemp: vtemp {
+		compatible = "mediatek,virtual-temp";
+		#thermal-sensor-cells = <1>;
+		mediatek,tz-names = "cpu_big1",
+				    "cpu_big2",
+				    "cpu_big3",
+				    "cpu_big4",
+				    "cpu_little1",
+				    "cpu_little2",
+				    "gpu-thermal",
+				    "gpu1-thermal",
+				    "cci1",
+				    "cci2",
+				    "apu",
+				    "mlda",
+				    "infra",
+				    "camsys",
+				    "md1",
+				    "md2",
+				    "md3";
+	};
 	soc {
 		#address-cells = <2>;
 		#size-cells = <2>;

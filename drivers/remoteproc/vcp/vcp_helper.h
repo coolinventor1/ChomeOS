@@ -31,8 +31,6 @@
 #define VCP_A_TCM_SIZE		(vcpreg.vcp_tcmsize)
 #define VCP_TCM			(vcpreg.sram)
 
-#define VCP_CLK_FMETER
-
 #define mt_reg_sync_writel(v, a) \
 	do {    \
 		__raw_writel((v), (void __force __iomem *)((a)));   \

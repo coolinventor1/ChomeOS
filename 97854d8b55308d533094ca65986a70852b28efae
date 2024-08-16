@@ -46,6 +46,30 @@
       },
       "revId": "97854d8b55308d533094ca65986a70852b28efae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed7418c_c7dcee77",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1345446
+      },
+      "writtenOn": "2024-08-16T04:01:57Z",
+      "side": 1,
+      "message": "I guess it\u0027s OK to build the NTFS driver as a module.",
+      "parentUuid": "70fea56d_5c5e4be1",
+      "range": {
+        "startLine": 317,
+        "startChar": 16,
+        "endLine": 317,
+        "endChar": 17
+      },
+      "revId": "97854d8b55308d533094ca65986a70852b28efae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -213,7 +213,15 @@
 			bias-disable;
 		};
 	};
+	anx7625_pins: anx7625-pins {
+		pins2 {
+			pinmux = <PINMUX_GPIO9__FUNC_GPIO9>;
+			input-enable;
+			bias-disable;
+		};
+	};
 };
+
 
 &sound {
 	compatible = "mediatek,mt8186-mt6366-rt1019-rt5682s-sound";

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b8675a0_cfc99a58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-08-16T18:45:00Z",
+      "side": 1,
+      "message": "Commit `b1560408692cd tracing: Have format file honor EVENT_FILE_FL_FREED` is now part of this series.",
+      "revId": "c10f824f9b6870b2517d0843ebc871d224d2f6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

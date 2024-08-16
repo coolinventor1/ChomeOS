@@ -1124,6 +1124,7 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 
 	// set DVO switch 26Mhz crystal
 	clk_set_parent(dvo->pixel_clk, dvo->dvo_clk);
+	mtk_dvo_pm_ctl(dvo, true);
 
 	dvo->irq = platform_get_irq(pdev, 0);
 	if (dvo->irq < 0)

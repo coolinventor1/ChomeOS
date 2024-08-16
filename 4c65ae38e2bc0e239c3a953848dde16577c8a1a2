@@ -16,6 +16,24 @@
       "message": "I guess you were missing the patch where we added __GFP_ZERO. But otherwise all good!",
       "revId": "4c65ae38e2bc0e239c3a953848dde16577c8a1a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b05078_8d070421",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-08-16T19:46:34Z",
+      "side": 1,
+      "message": "Well, the goal of this is to get the persistent memory mapped buffer working, which this is a dependency of. Adding user space mapping could be a separate series on top of this one.",
+      "parentUuid": "ccbd936b_38498935",
+      "revId": "4c65ae38e2bc0e239c3a953848dde16577c8a1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

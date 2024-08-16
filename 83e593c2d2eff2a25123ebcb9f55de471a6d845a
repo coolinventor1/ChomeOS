@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eefef685_9b52cc9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-08-16T16:22:29Z",
+      "side": 1,
+      "message": "The commit 0df2ac59bebfa (\"tracefs: Fix inode allocation\") is not needed here, as the inode allocation has changed in 5.18 and the fix is only needed after that.",
+      "revId": "83e593c2d2eff2a25123ebcb9f55de471a6d845a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

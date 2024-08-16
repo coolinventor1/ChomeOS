@@ -2306,12 +2306,15 @@ static irqreturn_t mtk_edp_hpd_event(int hpd, void *dev)
 
 static int mtk_edp_wait_hpd_asserted(struct drm_dp_aux *mtk_aux, unsigned long wait_us)
 {
-/*
 	struct mtk_edp *mtk_edp = container_of(mtk_aux, struct mtk_edp, aux);
 	u32 val;
 	int ret;
+	void *TOP_CLK = ioremap(0x1000c000, 0x4);
 
 	pr_info("[eDPTX] %s+\n", __func__);
+
+	writel(0x8f000000, TOP_CLK + 0x48);
+	writel(0x8000, TOP_CLK + 0x4);
 
 	ret = regmap_read_poll_timeout(mtk_edp->regs, REG_364C_AUX_TX_P0,
 				       val, !!(val & HPD_STATUS_DP_AUX_TX_P0_MASK),
@@ -2330,7 +2333,7 @@ static int mtk_edp_wait_hpd_asserted(struct drm_dp_aux *mtk_aux, unsigned long w
 	}
 
 	pr_info("[eDPTX] %s-\n", __func__);
-*/
+
 	return 0;
 }
 
@@ -2755,7 +2758,8 @@ mtk_edp_bridge_mode_valid(struct drm_bridge *bridge,
 	if (rate < mode->clock * bpp / 8) {
 		pr_info("[eDPTX] mode invalid rate = %d mode->clock * bpp/8 = %d\n",
 			rate, mode->clock * bpp / 8);
-}
+		return MODE_CLOCK_HIGH;
+	}
 
 	pr_info("[eDPTX] mode valid rate = %d\n", rate);
 	return MODE_OK;
@@ -3152,8 +3156,12 @@ static int mtk_edp_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct drm_panel *panel = NULL;
 	int ret;
+	void *TOP_CLK = ioremap(0x1000c000, 0x4);
 
 	dev_info(dev, "[eDPTX] %s+\n", __func__);
+	writel(0x8f000000, TOP_CLK + 0x48);
+	writel(0x8000, TOP_CLK + 0x4);
+
 	mtk_edp = devm_kzalloc(dev, sizeof(*mtk_edp), GFP_KERNEL);
 	if (!mtk_edp)
 		return -ENOMEM;
@@ -3242,9 +3250,7 @@ static int mtk_edp_probe(struct platform_device *pdev)
 	 * reinitialize, reset and power on the AUX block.
 	 */
 	if (mtk_edp->use_aux_bus) {
-		mtk_edp_set_idle_pattern(mtk_edp, true);
-		mtk_edp_initialize_aux_settings(mtk_edp);
-		mtk_edp_power_enable(mtk_edp);
+		mtk_edp_poweron(mtk_edp);
 		/* Disable HW interrupts: we don't need any for eDP */
 		mtk_edp_hwirq_enable(mtk_edp, false);
 		/*

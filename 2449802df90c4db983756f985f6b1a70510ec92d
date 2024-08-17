@@ -22,6 +22,30 @@
       },
       "revId": "2449802df90c4db983756f985f6b1a70510ec92d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68bf93ef_9288ceac",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-08-17T02:11:52Z",
+      "side": 1,
+      "message": "Ah, okay, `__free(kfree)`... C++",
+      "parentUuid": "1118f4e0_00b0ae7a",
+      "range": {
+        "startLine": 775,
+        "startChar": 1,
+        "endLine": 776,
+        "endChar": 14
+      },
+      "revId": "2449802df90c4db983756f985f6b1a70510ec92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

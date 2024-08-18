@@ -15,7 +15,12 @@
 #include <linux/kvm_para.h>
 
 #define CREATE_TRACE_POINTS
+#include <trace/events/pvsched_guest.h>
 #include <trace/events/syscalls.h>
+
+EXPORT_TRACEPOINT_SYMBOL_GPL(pvsched_kerncs_entry);
+EXPORT_TRACEPOINT_SYMBOL_GPL(pvsched_kerncs_exit);
+EXPORT_TRACEPOINT_SYMBOL_GPL(pvsched_exit_to_user);
 
 /* See comment for enter_from_user_mode() in entry-common.h */
 static __always_inline void __enter_from_user_mode(struct pt_regs *regs)
@@ -209,6 +214,7 @@ static void exit_to_user_mode_prepare(struct pt_regs *regs)
 	 * an immediate unboost when preemption is enabled back. There is a chance
 	 * that we are boosted here. Unboost if needed.
 	 */
+	trace_pvsched_exit_to_user(current);
 	if (pv_sched_enabled()) {
 		pv_sched_vcpu_kerncs_unboost(PVSCHED_KERNCS_BOOST_ALL, true);
 		pv_sched_vcpu_update(current->policy, current->rt_priority,
@@ -337,6 +343,7 @@ noinstr irqentry_state_t irqentry_enter(struct pt_regs *regs)
 	};
 
 	instrumentation_begin();
+	trace_pvsched_kerncs_entry(PVSCHED_KERNCS_HARDIRQ);
 	if (pv_sched_enabled())
 		pv_sched_vcpu_kerncs_boost_lazy(PVSCHED_KERNCS_BOOST_IRQ);
 	instrumentation_end();
@@ -432,6 +439,7 @@ noinstr void irqentry_exit(struct pt_regs *regs, irqentry_state_t state)
 	lockdep_assert_irqs_disabled();
 
 	instrumentation_begin();
+	trace_pvsched_kerncs_exit(PVSCHED_KERNCS_HARDIRQ);
 	if (pv_sched_enabled())
 		pv_sched_vcpu_kerncs_unboost(PVSCHED_KERNCS_BOOST_IRQ, true);
 	instrumentation_end();
@@ -489,6 +497,7 @@ irqentry_state_t noinstr irqentry_nmi_enter(struct pt_regs *regs)
 	trace_hardirqs_off_finish();
 	ftrace_nmi_enter();
 
+	trace_pvsched_kerncs_entry(PVSCHED_KERNCS_NMI);
 	if (pv_sched_enabled())
 		pv_sched_vcpu_kerncs_boost_lazy(PVSCHED_KERNCS_BOOST_IRQ);
 
@@ -506,6 +515,7 @@ void noinstr irqentry_nmi_exit(struct pt_regs *regs, irqentry_state_t irq_state)
 		lockdep_hardirqs_on_prepare();
 	}
 
+	trace_pvsched_kerncs_exit(PVSCHED_KERNCS_NMI);
 	if (pv_sched_enabled())
 		pv_sched_vcpu_kerncs_unboost(PVSCHED_KERNCS_BOOST_IRQ, true);
 

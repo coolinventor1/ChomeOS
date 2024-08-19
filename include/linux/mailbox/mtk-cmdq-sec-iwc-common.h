@@ -7,11 +7,6 @@
 #define __CMDQ_SEC_IWC_COMMON_H__
 
 /**
- * CMDQ_SEC_SHARED_THR_CNT_OFFSET - shared memory offset to store thread count.
- */
-#define CMDQ_SEC_SHARED_THR_CNT_OFFSET		0x100
-
-/**
  * CMDQ_TZ_CMD_BLOCK_SIZE - total command buffer size copy from normal world to secure world.
  * Maximum 1 pages will be requested for each command buffer.
  * This size could be adjusted when command buffer size is not enough.
@@ -52,6 +47,7 @@
  * IWC Command IDs - ID for normal world(TLC or linux kernel) to secure world.
  */
 #define CMD_CMDQ_IWC_SUBMIT_TASK	(1) /* submit current task */
+#define CMD_CMDQ_IWC_TASK_COOKIE	(2) /* get or reset task cookie info */
 #define CMD_CMDQ_IWC_CANCEL_TASK	(3) /* cancel current task */
 #define CMD_CMDQ_IWC_PATH_RES_ALLOCATE	(4) /* create global resource for secure path */
 #define CMD_CMDQ_IWC_PATH_RES_RELEASE	(5) /* release global resource for secure path */
@@ -160,7 +156,7 @@ struct iwc_cmdq_command_t {
  * @reg_value: [OUT] value of error register.
  * @pc: [OUT] current pc.
  *
- * used to allocate share memory from secure world.
+ * used to store cancel task status from secure world.
  */
 struct iwc_cmdq_cancel_task_t {
 	s32 thread;
@@ -177,16 +173,18 @@ struct iwc_cmdq_cancel_task_t {
 
 /**
  * struct iwc_cmdq_path_resource_t - Inter-World Communication resource allocation structure.
- * @share_memoy_pa: use long long for 64 bit compatible support.
- * @size: size of share memory.
- * @use_normal_irq: use normal IRQ in secure world.
+ * @cookie_buf_base: use u64 for 64 bit compatible support cookie buffer address.
+ * @thread_id: thread id for secure world to use.
+ * @cookie: cookie from secure world to use.
+ * @reset_cookie: reset cookie flag to secure world.
  *
- * used to allocate share memory from secure world.
+ * used to allocate secure memory from secure world.
  */
 struct iwc_cmdq_path_resource_t {
-	long long share_memoy_pa;
-	u32 size;
-	bool use_normal_irq;
+	u64 cookie_buf_base;
+	u32 thread_id;
+	u32 cookie;
+	bool reset_cookie;
 };
 
 /**

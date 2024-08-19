@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "132578e2_8d152e2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-08-19T15:48:15Z",
+      "side": 1,
+      "message": "Marking V-1 because I\u0027m pretty sure this doesn\u0027t compile without another patch before it.",
+      "revId": "5689ff2e39d21a93fe6552ee5f018023fce09deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c33eb8ae_2de37b36",
+        "filename": "drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-08-19T15:48:15Z",
+      "side": 1,
+      "message": "This field doesn\u0027t exist because you\u0027re missing:\n```\n960be6e10d4f iommu/arm-smmu: Allow using a threaded handler for context interrupts\n```\n\n...which was part of the original series.",
+      "range": {
+        "startLine": 424,
+        "startChar": 2,
+        "endLine": 424,
+        "endChar": 34
+      },
+      "revId": "5689ff2e39d21a93fe6552ee5f018023fce09deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

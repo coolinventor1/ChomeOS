@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02d8e6b_18477f1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-08-19T15:48:18Z",
+      "side": 1,
+      "message": "Minor nit that I\u0027d like the bindings to be included in the series.",
+      "revId": "91deed9547665741a24266e8a4698fad6f9cae10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03a3216_c451d674",
+        "filename": "drivers/iommu/arm/arm-smmu/arm-smmu-qcom-debug.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-08-19T15:48:18Z",
+      "side": 1,
+      "message": "I find it nice to pick the bindings when they\u0027re part of the original series. Can you add before this patch:\n```\n54a75d8f14c5 dt-bindings: iommu: Add Qualcomm TBU\n```",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 2
+      },
+      "revId": "91deed9547665741a24266e8a4698fad6f9cae10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

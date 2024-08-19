@@ -16,6 +16,24 @@
       "message": "Hi Fei,please review and help to merge the gc05a2 patch thanks a lot",
       "revId": "2857a749f8a8ffc8bd7e4148d9f877c39b1fb2aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1727516_501c92d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-08-19T02:50:58Z",
+      "side": 1,
+      "message": "I think there is no functional change in this CL (between the version we have in CrOS vs the one landed upstream).\n\nFei, do you know if replacing the driver is still necessary in this case?",
+      "parentUuid": "1f46ba0b_2051281a",
+      "revId": "2857a749f8a8ffc8bd7e4148d9f877c39b1fb2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

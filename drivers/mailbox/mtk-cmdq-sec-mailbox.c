@@ -60,22 +60,8 @@ struct cmdq_sec_thread {
  */
 struct cmdq_sec_context {
 	u32				tgid;
-	enum cmdq_iwc_state_enum	state;
 	void				*iwc_msg;
 	struct cmdq_sec_tee_context	tee_ctx;
-};
-
-/**
- * struct cmdq_sec_shared_mem - shared memory between normal and secure world
- * @va: virtual address of share memory.
- * @pa: physical address of share memory.
- * @size: size of share memory.
- *
- */
-struct cmdq_sec_shared_mem {
-	void				*va;
-	dma_addr_t			pa;
-	u32				size;
 };
 
 struct cmdq_sec {
@@ -87,7 +73,7 @@ struct cmdq_sec {
 	struct cmdq_pkt			clt_pkt;
 
 	atomic_t			path_res;
-	struct cmdq_sec_shared_mem	*shared_mem;
+	u64				cookie_buf_base;
 	struct cmdq_sec_context		*context;
 
 	struct workqueue_struct		*timeout_wq;
@@ -101,11 +87,6 @@ struct cmdq_sec {
 	/* mutex for cmdq_sec_thread excuting cmdq_sec_task */
 	struct mutex			exec_lock;
 };
-
-static atomic_t cmdq_path_res = ATOMIC_INIT(0);
-
-static int cmdq_sec_task_submit(struct cmdq_sec *cmdq, struct cmdq_sec_task *sec_task,
-				const u32 iwc_cmd, const u32 thrd_idx);
 
 u16 cmdq_sec_get_eof_event_id(struct mbox_chan *chan)
 {
@@ -138,24 +119,201 @@ dma_addr_t cmdq_sec_get_cookie_addr(struct mbox_chan *chan)
 	struct cmdq_sec_thread *sec_thread = container_of(thread, struct cmdq_sec_thread, thread);
 	struct cmdq_sec *cmdq = container_of(sec_thread->dev, struct cmdq_sec, dev);
 
-	if (!cmdq->shared_mem) {
-		dev_err(&cmdq->dev, "%s share memory not ready!", __func__);
+	if (cmdq->cookie_buf_base == 0) {
+		dev_err(&cmdq->dev, "%s cookie buffer not ready!", __func__);
 		return 0;
 	}
 
-	dev_dbg(&cmdq->dev, "%s %d: thread:%u gce:%#lx",
-		__func__, __LINE__, sec_thread->idx,
-			(unsigned long)cmdq->base_pa);
-
-	return cmdq->shared_mem->pa +
-		CMDQ_SEC_SHARED_THR_CNT_OFFSET + sec_thread->idx * sizeof(u32);
+	return cmdq->cookie_buf_base + sec_thread->idx * sizeof(u32);
 }
 EXPORT_SYMBOL_GPL(cmdq_sec_get_cookie_addr);
 
-static u32 cmdq_sec_get_cookie(struct cmdq_sec *cmdq, u32 idx)
+static int cmdq_sec_fill_iwc_msg(struct cmdq_sec_context *context,
+				 struct cmdq_sec_task *sec_task, u32 thrd_idx)
 {
-	return *(u32 *)(cmdq->shared_mem->va +
-		CMDQ_SEC_SHARED_THR_CNT_OFFSET + idx * sizeof(u32));
+	struct iwc_cmdq_message_t *iwc_msg = NULL;
+	struct cmdq_sec_data *data = (struct cmdq_sec_data *)sec_task->task.pkt->sec_data;
+	u32 *instr;
+
+	iwc_msg = (struct iwc_cmdq_message_t *)context->iwc_msg;
+
+	if (sec_task->task.pkt->cmd_buf_size + 4 * CMDQ_INST_SIZE > CMDQ_TZ_CMD_BLOCK_SIZE) {
+		pr_err("sec_task:%p size:%zu > %u",
+		       sec_task, sec_task->task.pkt->cmd_buf_size, CMDQ_TZ_CMD_BLOCK_SIZE);
+		return -EFAULT;
+	}
+
+	if (thrd_idx == CMDQ_INVALID_THREAD) {
+		iwc_msg->command.cmd_size = 0;
+		iwc_msg->command.metadata.addr_list_length = 0;
+		return -EINVAL;
+	}
+
+	iwc_msg->command.thread = thrd_idx;
+	iwc_msg->command.cmd_size = sec_task->task.pkt->cmd_buf_size;
+	memcpy(iwc_msg->command.va_base, sec_task->task.pkt->va_base, iwc_msg->command.cmd_size);
+	instr = &iwc_msg->command.va_base[iwc_msg->command.cmd_size / 4 - 4];
+	/* Remove IRQ_EN in EOC */
+	if (*(u64 *)instr == CMDQ_EOC_CMD)
+		instr[0] = 0;
+	else
+		pr_err("%s %d: find EOC failed: %#x %#x",
+		       __func__, __LINE__, instr[1], instr[0]);
+
+	iwc_msg->command.wait_cookie = sec_task->wait_cookie;
+	iwc_msg->command.reset_exec = sec_task->reset_exec;
+
+	if (data->meta_cnt > 0) {
+		iwc_msg->command.metadata.addr_list_length = data->meta_cnt;
+		memcpy(iwc_msg->command.metadata.addr_list, data->meta_list,
+		       data->meta_cnt * sizeof(struct iwc_cmdq_addr_metadata_t));
+	}
+
+	iwc_msg->command.normal_task_handle = (unsigned long)sec_task->task.pkt;
+
+	return 0;
+}
+
+static int cmdq_sec_session_send(struct cmdq_sec *cmdq,
+				 struct cmdq_sec_thread *sec_thread,
+				 struct cmdq_sec_task *sec_task, const u32 iwc_cmd)
+{
+	int err = 0;
+	u64 cost;
+	s32 thrd_idx = (sec_thread) ? sec_thread->idx : CMDQ_INVALID_THREAD;
+	bool reset_cookie = (sec_thread) ? !sec_thread->task_cnt : false;
+	struct iwc_cmdq_message_t *iwc_msg = (struct iwc_cmdq_message_t *)cmdq->context->iwc_msg;
+	struct cmdq_sec_data *sec_data;
+
+	memset(iwc_msg, 0, sizeof(*iwc_msg));
+	iwc_msg->cmd = iwc_cmd;
+	iwc_msg->cmdq_id = cmdq->pdata->hwid;
+
+	switch (iwc_cmd) {
+	case CMD_CMDQ_IWC_SUBMIT_TASK:
+		iwc_msg->command.thread = thrd_idx;
+		err = cmdq_sec_fill_iwc_msg(cmdq->context, sec_task, thrd_idx);
+		if (err)
+			return err;
+		break;
+	case CMD_CMDQ_IWC_TASK_COOKIE:
+		iwc_msg->path_resource.reset_cookie = reset_cookie;
+		iwc_msg->path_resource.thread_id = thrd_idx;
+		break;
+	case CMD_CMDQ_IWC_FLUSH_THREAD:
+	case CMD_CMDQ_IWC_CANCEL_TASK:
+		iwc_msg->cancel_task.wait_cookie = sec_task->wait_cookie;
+		iwc_msg->cancel_task.thread = thrd_idx;
+		sec_data = (struct cmdq_sec_data *)sec_task->task.pkt->sec_data;
+		iwc_msg->cancel_task.needs_vblank = sec_data->needs_vblank;
+		break;
+	case CMD_CMDQ_IWC_PATH_RES_ALLOCATE:
+	case CMD_CMDQ_IWC_PATH_RES_RELEASE:
+	default:
+		break;
+	}
+
+	dev_dbg(&cmdq->dev, "%s execute cmdq:%p sec_task:%p command:%u thread:%u cookie:%d",
+		__func__, cmdq, sec_task, iwc_cmd, thrd_idx,
+		sec_task ? sec_task->wait_cookie : -1);
+
+	/* send message */
+	cmdq->sec_invoke = sched_clock();
+	err = cmdq_sec_execute_session(&cmdq->context->tee_ctx, iwc_msg->cmd, CMDQ_TIMEOUT_DEFAULT);
+	cmdq->sec_done = sched_clock();
+
+	cost = div_u64(cmdq->sec_done - cmdq->sec_invoke, 1000000);
+	if (cost >= CMDQ_TIMEOUT_DEFAULT)
+		dev_err(&cmdq->dev, "%s execute timeout cmdq:%p sec_task:%p cost:%lluus",
+			__func__, cmdq, sec_task, cost);
+	else
+		dev_dbg(&cmdq->dev, "%s execute done cmdq:%p sec_task:%p cost:%lluus",
+			__func__, cmdq, sec_task, cost);
+
+	if (err)
+		return err;
+
+	return 0;
+}
+
+static int cmdq_sec_session_reply(const u32 iwc_cmd, struct iwc_cmdq_message_t *iwc_msg,
+				  struct cmdq_sec_task *sec_task)
+{
+	if (iwc_msg->rsp == 0)
+		return iwc_msg->rsp;
+
+	if (iwc_cmd == CMD_CMDQ_IWC_SUBMIT_TASK) {
+		struct iwc_cmdq_sec_status_t *sec_status = &iwc_msg->sec_status;
+		int i;
+
+		/* print submit fail case status */
+		pr_err("last sec status: step:%u status:%d args:%#x %#x %#x %#x dispatch:%s\n",
+		       sec_status->step, sec_status->status, sec_status->args[0],
+			   sec_status->args[1], sec_status->args[2], sec_status->args[3],
+			   sec_status->dispatch);
+
+		for (i = 0; i < sec_status->inst_index; i += 2)
+			pr_err("instr %d: %08x %08x\n", i / 2,
+			       sec_status->sec_inst[i], sec_status->sec_inst[i + 1]);
+	} else if (iwc_cmd == CMD_CMDQ_IWC_CANCEL_TASK) {
+		struct iwc_cmdq_cancel_task_t *cancel = &iwc_msg->cancel_task;
+
+		/* print cancel task fail case status */
+		if ((cancel->err_instr[1] >> 24) == CMDQ_CODE_WFE)
+			pr_err("secure error inst event:%u value:%d\n",
+			       cancel->err_instr[1], cancel->reg_value);
+
+		pr_err("cancel_task inst:%08x %08x aee:%d reset:%d pc:0x%08x\n",
+		       cancel->err_instr[1], cancel->err_instr[0],
+			   cancel->throw_aee, cancel->has_reset, cancel->pc);
+	}
+
+	return iwc_msg->rsp;
+}
+
+static int cmdq_sec_task_submit(struct cmdq_sec *cmdq, struct cmdq_sec_thread *sec_thread,
+				struct cmdq_sec_task *sec_task,	const u32 iwc_cmd)
+{
+	int err;
+
+	err = cmdq_sec_session_send(cmdq, sec_thread, sec_task, iwc_cmd);
+	if (err) {
+		dev_err(&cmdq->dev, "%s %d: iwc_cmd:%d err:%d sec_task:%p thread:%u gce:%#lx",
+			__func__, __LINE__, iwc_cmd, err, sec_task,
+			(sec_thread) ? sec_thread->idx : CMDQ_INVALID_THREAD,
+			(unsigned long)cmdq->base_pa);
+		return err;
+	}
+
+	err = cmdq_sec_session_reply(iwc_cmd, cmdq->context->iwc_msg, sec_task);
+	if (err) {
+		dev_err(&cmdq->dev, "%s %d: cmdq_sec_session_reply() err: %d",
+			__func__, __LINE__, err);
+		return err;
+	}
+
+	return 0;
+}
+
+static u32 cmdq_sec_get_cookie(struct cmdq_sec *cmdq, struct cmdq_sec_thread *sec_thread)
+{
+	int err;
+	struct iwc_cmdq_message_t *iwc_msg;
+
+	if (cmdq->cookie_buf_base == 0) {
+		dev_err(&cmdq->dev, "%s cookie buffer not ready!", __func__);
+		return 0;
+	}
+
+	err = cmdq_sec_task_submit(cmdq, sec_thread, NULL, CMD_CMDQ_IWC_TASK_COOKIE);
+	if (err) {
+		dev_err(&cmdq->dev, "cmdq_sec_task_submit err:%d thread:%u", err, sec_thread->idx);
+		return 0;
+	}
+
+	iwc_msg = (struct iwc_cmdq_message_t *)cmdq->context->iwc_msg;
+
+	return iwc_msg->path_resource.cookie;
 }
 
 static void cmdq_sec_task_done(struct cmdq_sec_task *sec_task, int sta)
@@ -212,8 +370,7 @@ static bool cmdq_sec_irq_handler(struct cmdq_sec_thread *sec_thread,
 		sec_task = container_of(cur_task, struct cmdq_sec_task, task);
 
 		/* for error task, cancel, callback and done */
-		cmdq_sec_task_submit(cmdq, sec_task, CMD_CMDQ_IWC_CANCEL_TASK,
-				     sec_thread->idx);
+		cmdq_sec_task_submit(cmdq, sec_thread, sec_task, CMD_CMDQ_IWC_CANCEL_TASK);
 
 		cmdq_sec_task_done(sec_task, err);
 
@@ -245,10 +402,11 @@ static bool cmdq_sec_irq_handler(struct cmdq_sec_thread *sec_thread,
 		sec_thread->wait_cookie = 0;
 		sec_thread->next_cookie = 0;
 		sec_thread->task_cnt = 0;
-		__raw_writel(0, (void __iomem *)cmdq->shared_mem->va +
-			     CMDQ_SEC_SHARED_THR_CNT_OFFSET +
-			     sec_thread->idx * sizeof(u32));
 		spin_unlock_irqrestore(&sec_thread->thread.chan->lock, flags);
+
+		if (cmdq_sec_task_submit(cmdq, sec_thread, NULL, CMD_CMDQ_IWC_TASK_COOKIE) < 0)
+			dev_err(&cmdq->dev, "cmdq_sec_task_submit err, thread:%u",sec_thread->idx);
+
 		del_timer(&sec_thread->timeout);
 		return true;
 	}
@@ -270,7 +428,7 @@ static void cmdq_sec_irq_notify_work(struct work_struct *work_item)
 
 	for (i = 0; i < cmdq->pdata->secure_thread_nr; i++) {
 		struct cmdq_sec_thread *sec_thread = &cmdq->sec_thread[i];
-		u32 cookie = cmdq_sec_get_cookie(cmdq, sec_thread->idx);
+		u32 cookie = cmdq_sec_get_cookie(cmdq, sec_thread);
 
 		if (cookie < sec_thread->wait_cookie || !sec_thread->task_cnt)
 			continue;
@@ -299,7 +457,10 @@ static void cmdq_sec_irq_notify_stop(struct cmdq_sec *cmdq)
 	dma_unmap_single(cmdq->pdata->mbox->dev, cmdq->clt_pkt.pa_base,
 				cmdq->clt_pkt.buf_size, DMA_TO_DEVICE);
 	kfree(cmdq->clt_pkt.va_base);
+	memset(&cmdq->clt_pkt, 0, sizeof (cmdq->clt_pkt));
 	mbox_free_channel(cmdq->notify_chan);
+	cmdq->notify_chan = NULL;
+	memset(&cmdq->notify_clt, 0, sizeof (cmdq->notify_clt));
 }
 
 static int cmdq_sec_irq_notify_start(struct cmdq_sec *cmdq)
@@ -307,6 +468,11 @@ static int cmdq_sec_irq_notify_start(struct cmdq_sec *cmdq)
 	int err;
 	dma_addr_t dma_addr;
 	u64 *inst = NULL;
+
+	if (cmdq->notify_chan) {
+		pr_warn("%s: already started\n", __func__);
+		return 0;
+	}
 
 	cmdq->notify_clt.dev = cmdq->pdata->mbox->dev;
 	cmdq->notify_clt.rx_callback = cmdq_sec_irq_notify_callback;
@@ -355,248 +521,11 @@ static int cmdq_sec_irq_notify_start(struct cmdq_sec *cmdq)
 	mbox_client_txdone(cmdq->notify_chan, 0);
 	if (err < 0) {
 		dev_err(&cmdq->dev, "%s failed:%d", __func__, err);
-		dma_unmap_single(cmdq->pdata->mbox->dev, cmdq->clt_pkt.pa_base,
-				 cmdq->clt_pkt.buf_size, DMA_TO_DEVICE);
-		kfree(cmdq->clt_pkt.va_base);
-		mbox_free_channel(cmdq->notify_chan);
-
+		cmdq_sec_irq_notify_stop(cmdq);
 		return err;
 	}
 
 	dev_dbg(&cmdq->dev, "%s success!", __func__);
-
-	return 0;
-}
-
-static int cmdq_sec_session_init(struct cmdq_sec_context *context)
-{
-	int err = 0;
-
-	if (context->state >= IWC_SES_OPENED) {
-		pr_debug("session opened:%u", context->state);
-		return 0;
-	}
-
-	if (context->state == IWC_INIT) {
-		err = cmdq_sec_init_context(&context->tee_ctx);
-		if (err)
-			return err;
-		context->state = IWC_CONTEXT_INITED;
-	}
-
-	if (context->state == IWC_CONTEXT_INITED) {
-		if (context->iwc_msg) {
-			pr_err("iwcMessage not NULL:%p", context->iwc_msg);
-			return -EINVAL;
-		}
-
-		err = cmdq_sec_allocate_wsm(&context->tee_ctx, &context->iwc_msg,
-					    sizeof(struct iwc_cmdq_message_t));
-		if (err)
-			return err;
-
-		context->state = IWC_WSM_ALLOCATED;
-	}
-
-	if (context->state == IWC_WSM_ALLOCATED) {
-		err = cmdq_sec_open_session(&context->tee_ctx, context->iwc_msg);
-		if (err)
-			return err;
-
-		context->state = IWC_SES_OPENED;
-	}
-
-	return 0;
-}
-
-static int cmdq_sec_fill_iwc_msg(struct cmdq_sec_context *context,
-				 struct cmdq_sec_task *sec_task, u32 thrd_idx)
-{
-	struct iwc_cmdq_message_t *iwc_msg = NULL;
-	struct cmdq_sec_data *data = (struct cmdq_sec_data *)sec_task->task.pkt->sec_data;
-	u32 *instr;
-
-	iwc_msg = (struct iwc_cmdq_message_t *)context->iwc_msg;
-
-	if (sec_task->task.pkt->cmd_buf_size + 4 * CMDQ_INST_SIZE > CMDQ_TZ_CMD_BLOCK_SIZE) {
-		pr_err("sec_task:%p size:%zu > %u",
-		       sec_task, sec_task->task.pkt->cmd_buf_size, CMDQ_TZ_CMD_BLOCK_SIZE);
-		return -EFAULT;
-	}
-
-	if (thrd_idx == CMDQ_INVALID_THREAD) {
-		iwc_msg->command.cmd_size = 0;
-		iwc_msg->command.metadata.addr_list_length = 0;
-		return -EINVAL;
-	}
-
-	iwc_msg->command.thread = thrd_idx;
-	iwc_msg->command.cmd_size = sec_task->task.pkt->cmd_buf_size;
-	memcpy(iwc_msg->command.va_base, sec_task->task.pkt->va_base, iwc_msg->command.cmd_size);
-	instr = &iwc_msg->command.va_base[iwc_msg->command.cmd_size / 4 - 4];
-	/* Remove IRQ_EN in EOC */
-	if (*(u64 *)instr == CMDQ_EOC_CMD)
-		instr[0] = 0;
-	else
-		pr_err("%s %d: find EOC failed: %#x %#x",
-		       __func__, __LINE__, instr[1], instr[0]);
-
-	iwc_msg->command.wait_cookie = sec_task->wait_cookie;
-	iwc_msg->command.reset_exec = sec_task->reset_exec;
-
-	if (data->meta_cnt > 0) {
-		iwc_msg->command.metadata.addr_list_length = data->meta_cnt;
-		memcpy(iwc_msg->command.metadata.addr_list, data->meta_list,
-		       data->meta_cnt * sizeof(struct iwc_cmdq_addr_metadata_t));
-	}
-
-	iwc_msg->command.normal_task_handle = (unsigned long)sec_task->task.pkt;
-
-	return 0;
-}
-
-static int cmdq_sec_session_send(struct cmdq_sec_context *context,
-				 struct cmdq_sec_task *sec_task, const u32 iwc_cmd,
-				 const u32 thrd_idx, struct cmdq_sec *cmdq)
-{
-	int err = 0;
-	u64 cost;
-	struct iwc_cmdq_message_t *iwc_msg = NULL;
-	struct cmdq_sec_data *sec_data;
-
-	iwc_msg = (struct iwc_cmdq_message_t *)context->iwc_msg;
-
-	memset(iwc_msg, 0, sizeof(*iwc_msg));
-	iwc_msg->cmd = iwc_cmd;
-	iwc_msg->cmdq_id = cmdq->pdata->hwid;
-	iwc_msg->command.thread = thrd_idx;
-
-	switch (iwc_cmd) {
-	case CMD_CMDQ_IWC_SUBMIT_TASK:
-		err = cmdq_sec_fill_iwc_msg(context, sec_task, thrd_idx);
-		if (err)
-			return err;
-		break;
-	case CMD_CMDQ_IWC_FLUSH_THREAD:
-	case CMD_CMDQ_IWC_CANCEL_TASK:
-		iwc_msg->cancel_task.wait_cookie = sec_task->wait_cookie;
-		iwc_msg->cancel_task.thread = thrd_idx;
-		sec_data = (struct cmdq_sec_data *)sec_task->task.pkt->sec_data;
-		iwc_msg->cancel_task.needs_vblank = sec_data->needs_vblank;
-		break;
-	case CMD_CMDQ_IWC_PATH_RES_ALLOCATE:
-	case CMD_CMDQ_IWC_PATH_RES_RELEASE:
-		if (!cmdq->shared_mem || !cmdq->shared_mem->va) {
-			dev_err(&cmdq->dev, "%s %d: shared_mem is NULL", __func__, __LINE__);
-			return -EFAULT;
-		}
-		iwc_msg->path_resource.size = cmdq->shared_mem->size;
-		iwc_msg->path_resource.share_memoy_pa = cmdq->shared_mem->pa;
-		iwc_msg->path_resource.use_normal_irq = 1;
-		break;
-	default:
-		break;
-	}
-
-	cmdq->sec_invoke = sched_clock();
-	dev_dbg(&cmdq->dev, "%s execute cmdq:%p sec_task:%p command:%u thread:%u cookie:%d",
-		__func__, cmdq, sec_task, iwc_cmd, thrd_idx,
-		sec_task ? sec_task->wait_cookie : -1);
-
-	/* send message */
-	err = cmdq_sec_execute_session(&context->tee_ctx, iwc_cmd, CMDQ_TIMEOUT_DEFAULT);
-
-	cmdq->sec_done = sched_clock();
-	cost = div_u64(cmdq->sec_done - cmdq->sec_invoke, 1000000);
-	if (cost >= CMDQ_TIMEOUT_DEFAULT)
-		dev_err(&cmdq->dev, "%s execute timeout cmdq:%p sec_task:%p cost:%lluus",
-			__func__, cmdq, sec_task, cost);
-	else
-		dev_dbg(&cmdq->dev, "%s execute done cmdq:%p sec_task:%p cost:%lluus",
-			__func__, cmdq, sec_task, cost);
-
-	if (err)
-		return err;
-
-	context->state = IWC_SES_ON_TRANSACTED;
-	return 0;
-}
-
-static int cmdq_sec_session_reply(const u32 iwc_cmd, struct iwc_cmdq_message_t *iwc_msg,
-				  struct cmdq_sec_task *sec_task)
-{
-	if (iwc_msg->rsp >= 0)
-		return iwc_msg->rsp;
-
-	if (iwc_cmd == CMD_CMDQ_IWC_SUBMIT_TASK) {
-		struct iwc_cmdq_sec_status_t *sec_status = &iwc_msg->sec_status;
-		int i;
-
-		/* print submit fail case status */
-		pr_err("last sec status: step:%u status:%d args:%#x %#x %#x %#x dispatch:%s\n",
-		       sec_status->step, sec_status->status, sec_status->args[0],
-			   sec_status->args[1], sec_status->args[2], sec_status->args[3],
-			   sec_status->dispatch);
-
-		for (i = 0; i < sec_status->inst_index; i += 2)
-			pr_err("instr %d: %08x %08x\n", i / 2,
-			       sec_status->sec_inst[i], sec_status->sec_inst[i + 1]);
-	} else if (iwc_cmd == CMD_CMDQ_IWC_CANCEL_TASK) {
-		struct iwc_cmdq_cancel_task_t *cancel = &iwc_msg->cancel_task;
-
-		/* print cancel task fail case status */
-		if ((cancel->err_instr[1] >> 24) == CMDQ_CODE_WFE)
-			pr_err("secure error inst event:%u value:%d\n",
-			       cancel->err_instr[1], cancel->reg_value);
-
-		pr_err("cancel_task inst:%08x %08x aee:%d reset:%d pc:0x%08x\n",
-		       cancel->err_instr[1], cancel->err_instr[0],
-			   cancel->throw_aee, cancel->has_reset, cancel->pc);
-	}
-
-	return iwc_msg->rsp;
-}
-
-static int cmdq_sec_task_submit(struct cmdq_sec *cmdq, struct cmdq_sec_task *sec_task,
-				const u32 iwc_cmd, const u32 thrd_idx)
-{
-	struct cmdq_sec_context *context;
-	int err = 0;
-
-	if (!cmdq->context) {
-		context = kzalloc(sizeof(*cmdq->context), GFP_ATOMIC);
-		if (!context)
-			return -ENOMEM;
-
-		cmdq->context = context;
-		cmdq->context->state = IWC_INIT;
-		cmdq->context->tgid = current->tgid;
-	}
-
-	if (cmdq->context->state == IWC_INIT)
-		cmdq_sec_setup_tee_context(&cmdq->context->tee_ctx);
-
-	err = cmdq_sec_session_init(cmdq->context);
-	if (err) {
-		dev_err(&cmdq->dev, "%s %d: cmdq_sec_session_init fail: %d",
-			__func__, __LINE__, err);
-		return err;
-	}
-
-	err = cmdq_sec_session_send(cmdq->context, sec_task, iwc_cmd, thrd_idx, cmdq);
-	if (err) {
-		dev_err(&cmdq->dev, "%s %d: iwc_cmd:%d err:%d sec_task:%p thread:%u gce:%#lx",
-			__func__, __LINE__, iwc_cmd, err, sec_task, thrd_idx,
-			(unsigned long)cmdq->base_pa);
-		return err;
-	}
-
-	err = cmdq_sec_session_reply(iwc_cmd, cmdq->context->iwc_msg, sec_task);
-	if (err) {
-		dev_err(&cmdq->dev, "%s %d: cmdq_sec_session_reply fail: %d",
-			__func__, __LINE__, err);
-		return err;
-	}
 
 	return 0;
 }
@@ -628,7 +557,7 @@ static int cmdq_sec_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 	}
 
 	sec_task = container_of(cur_task, struct cmdq_sec_task, task);
-	err = cmdq_sec_task_submit(cmdq, sec_task, CMD_CMDQ_IWC_FLUSH_THREAD, sec_thread->idx);
+	err = cmdq_sec_task_submit(cmdq, sec_thread, sec_task, CMD_CMDQ_IWC_FLUSH_THREAD);
 	if (err) {
 		dev_err(&cmdq->dev, "cmdq_sec_task_submit err:%d thread:%u", err, sec_thread->idx);
 		mutex_unlock(&cmdq->exec_lock);
@@ -666,7 +595,7 @@ static void cmdq_sec_task_exec_work(struct work_struct *work_item)
 		return;
 	}
 
-	if (sec_thread->task_cnt > CMDQ_MAX_TASK_IN_SECURE_THREAD) {
+	if (sec_thread->task_cnt >= CMDQ_MAX_TASK_IN_SECURE_THREAD) {
 		struct cmdq_cb_data cb_data;
 
 		dev_dbg(&cmdq->dev, "task_cnt:%u cannot more than %u sec_task:%p thread:%u",
@@ -683,17 +612,20 @@ static void cmdq_sec_task_exec_work(struct work_struct *work_item)
 
 	mutex_lock(&cmdq->exec_lock);
 
+	if (!sec_thread->task_cnt) {
+		err = cmdq_sec_task_submit(cmdq, sec_thread, NULL, CMD_CMDQ_IWC_TASK_COOKIE);
+		if (err)
+			dev_err(&cmdq->dev, "cmdq_sec_task_submit err:%d thread:%u",
+				err, sec_thread->idx);
+	}
+
 	spin_lock_irqsave(&sec_thread->thread.chan->lock, flags);
 	if (!sec_thread->task_cnt) {
 		mod_timer(&sec_thread->timeout, jiffies +
 			  msecs_to_jiffies(sec_thread->timeout_ms));
 		sec_thread->wait_cookie = 1;
 		sec_thread->next_cookie = 1;
-		sec_thread->task_cnt = 0;
-		__raw_writel(0, (void __iomem *)cmdq->shared_mem->va +
-			     CMDQ_SEC_SHARED_THR_CNT_OFFSET + sec_thread->idx * sizeof(u32));
 	}
-
 	sec_task->reset_exec = sec_thread->task_cnt ? false : true;
 	sec_task->wait_cookie = sec_thread->next_cookie;
 	sec_thread->next_cookie = (sec_thread->next_cookie + 1) % CMDQ_MAX_COOKIE_VALUE;
@@ -702,22 +634,7 @@ static void cmdq_sec_task_exec_work(struct work_struct *work_item)
 	spin_unlock_irqrestore(&sec_thread->thread.chan->lock, flags);
 	sec_task->trigger = sched_clock();
 
-	if (!atomic_cmpxchg(&cmdq_path_res, 0, 1)) {
-		err = cmdq_sec_task_submit(cmdq, NULL, CMD_CMDQ_IWC_PATH_RES_ALLOCATE,
-					   CMDQ_INVALID_THREAD);
-		if (err) {
-			atomic_set(&cmdq_path_res, 0);
-			goto task_end;
-		}
-	}
-
-	err = cmdq_sec_task_submit(cmdq, sec_task, CMD_CMDQ_IWC_SUBMIT_TASK,
-				   sec_thread->idx);
-	if (err)
-		dev_err(&cmdq->dev, "cmdq_sec_task_submit err:%d sec_task:%p thread:%u",
-			err, sec_task, sec_thread->idx);
-
-task_end:
+	err = cmdq_sec_task_submit(cmdq, sec_thread, sec_task, CMD_CMDQ_IWC_SUBMIT_TASK);
 	if (err) {
 		struct cmdq_cb_data cb_data;
 
@@ -793,6 +710,7 @@ static void cmdq_sec_task_timeout_work(struct work_struct *work_item)
 	u32 cookie;
 
 	mutex_lock(&cmdq->exec_lock);
+	cookie = cmdq_sec_get_cookie(cmdq, sec_thread);
 
 	spin_lock_irqsave(&sec_thread->thread.chan->lock, flags);
 	if (list_empty(&sec_thread->thread.task_busy_list)) {
@@ -812,7 +730,6 @@ static void cmdq_sec_task_timeout_work(struct work_struct *work_item)
 		goto done;
 	}
 
-	cookie = cmdq_sec_get_cookie(cmdq, sec_thread->idx);
 	spin_unlock_irqrestore(&sec_thread->thread.chan->lock, flags);
 
 	dev_err(&cmdq->dev, "%s duration:%llu cookie:%u thread:%u",
@@ -858,11 +775,41 @@ static int cmdq_sec_probe(struct platform_device *pdev)
 	struct cmdq_sec *cmdq;
 	struct device *dev = &pdev->dev;
 	struct resource *res;
+	struct cmdq_sec_context	*context;
+	struct iwc_cmdq_message_t *iwc_msg;
+
+	/*
+	 * Check TEE context is ready at the begining,
+	 * to avoid cmdq_sec structure leaking if probe defer.
+	 */
+	context = devm_kzalloc(dev, sizeof(*context), GFP_ATOMIC);
+	if (!context)
+		return -ENOMEM;
+
+	context->tgid = current->tgid;
+	cmdq_sec_setup_tee_context(&context->tee_ctx);
+	ret = cmdq_sec_init_context(&context->tee_ctx);
+	if (ret) {
+		dev_warn(dev, "%s %d: cmdq_sec_init_context() fail: %d",
+			 __func__, __LINE__, ret);
+		devm_kfree(dev, context);
+		return -EPROBE_DEFER;
+	}
+
+	ret = cmdq_sec_allocate_wsm(&context->tee_ctx, &context->iwc_msg,
+				    sizeof(struct iwc_cmdq_message_t));
+	if (ret)
+		return ret;
+
+	ret = cmdq_sec_open_session(&context->tee_ctx, context->iwc_msg);
+	if (ret)
+		return ret;
 
 	cmdq = devm_kzalloc(dev, sizeof(*cmdq), GFP_KERNEL);
 	if (!cmdq)
 		return -ENOMEM;
 
+	cmdq->context = context;
 	cmdq->dev = pdev->dev;
 	cmdq->pdata = (struct gce_sec_plat *)pdev->dev.platform_data;
 	if (!cmdq->pdata) {
@@ -877,15 +824,25 @@ static int cmdq_sec_probe(struct platform_device *pdev)
 		dev_err(dev, "devm_platform_get_and_ioremap_resource failed!\n");
 		return PTR_ERR(cmdq->base);
 	}
-
 	cmdq->base_pa = res->start;
 
 	ret = cmdq_sec_irq_notify_start(cmdq);
 	if (ret) {
-		dev_err(&cmdq->dev, "%s %d: cmdq_sec_irq_notify_start() failed: %d\n",
+		dev_err(dev, "%s %d: cmdq_sec_irq_notify_start() failed: %d\n",
+			__func__, __LINE__, ret);
+		cmdq_sec_irq_notify_stop(cmdq);
+		return ret;
+	}
+
+	ret = cmdq_sec_task_submit(cmdq, NULL, NULL, CMD_CMDQ_IWC_PATH_RES_ALLOCATE);
+	if (ret) {
+		dev_err(dev, "%s %d: CMD_CMDQ_IWC_PATH_RES_ALLOCATE failed: %d\n",
 			__func__, __LINE__, ret);
 		return ret;
 	}
+
+	iwc_msg = (struct iwc_cmdq_message_t *)cmdq->context->iwc_msg;
+	cmdq->cookie_buf_base = iwc_msg->path_resource.cookie_buf_base;
 
 	cmdq->sec_thread = devm_kcalloc(dev, cmdq->pdata->secure_thread_nr,
 					sizeof(*cmdq->sec_thread), GFP_KERNEL);
@@ -894,6 +851,7 @@ static int cmdq_sec_probe(struct platform_device *pdev)
 
 	mutex_init(&cmdq->exec_lock);
 	for (i = 0; i < cmdq->pdata->secure_thread_nr; i++) {
+		char name[20];
 		u32  idx = i + cmdq->pdata->secure_thread_min;
 
 		cmdq->sec_thread[i].dev = &cmdq->dev;
@@ -902,22 +860,16 @@ static int cmdq_sec_probe(struct platform_device *pdev)
 		cmdq->sec_thread[i].timeout_ms = CMDQ_TIMEOUT_DEFAULT;
 		INIT_LIST_HEAD(&cmdq->sec_thread[i].thread.task_busy_list);
 		cmdq->pdata->mbox->chans[idx].con_priv = (void *)&cmdq->sec_thread[i].thread;
-		dev_dbg(dev, "re-assign chans[%d] as secure thread\n", idx);
+		cmdq->sec_thread[i].thread.chan = &cmdq->pdata->mbox->chans[idx];
+
+		snprintf(name, sizeof(name), "task_exec_wq_%u", idx);
+		cmdq->sec_thread[i].task_exec_wq = create_singlethread_workqueue(name);
 		timer_setup(&cmdq->sec_thread[i].timeout, cmdq_sec_thread_timeout, 0);
 		INIT_WORK(&cmdq->sec_thread[i].timeout_work, cmdq_sec_task_timeout_work);
+		dev_dbg(dev, "re-assign chans[%d] as secure thread\n", idx);
 	}
-
 	cmdq->notify_wq = create_singlethread_workqueue("mtk_cmdq_sec_notify_wq");
 	cmdq->timeout_wq = create_singlethread_workqueue("mtk_cmdq_sec_timeout_wq");
-
-	cmdq->shared_mem = devm_kzalloc(dev, sizeof(*cmdq->shared_mem), GFP_KERNEL);
-	if (!cmdq->shared_mem)
-		return -ENOMEM;
-
-	cmdq->shared_mem->size = PAGE_SIZE;
-	cmdq->shared_mem->va = dma_alloc_coherent(cmdq->pdata->mbox->dev, cmdq->shared_mem->size,
-						  &cmdq->shared_mem->pa, GFP_KERNEL);
-
 
 	platform_set_drvdata(pdev, cmdq);
 

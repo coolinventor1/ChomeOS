@@ -16,6 +16,24 @@
       "message": "cq-depend",
       "revId": "2e09b6638c0348a03461c0524190673740384ebc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f76213_f2746c4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1542263
+      },
+      "writtenOn": "2024-08-19T03:09:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3dbf9b2_ed8b02c4",
+      "revId": "2e09b6638c0348a03461c0524190673740384ebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

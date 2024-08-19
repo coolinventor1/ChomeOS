@@ -35,7 +35,7 @@ int cmdq_sec_init_context(struct cmdq_sec_tee_context *tee)
 {
 #if IS_ENABLED(CONFIG_TEE)
 	tee->tee_context = tee_client_open_context(NULL, tee_dev_match, NULL, NULL);
-	if (!tee->tee_context) {
+	if (IS_ERR(tee->tee_context)) {
 		pr_err("[%s][%d] tee_client_open_context failed!", __func__, __LINE__);
 		return -EFAULT;
 	}

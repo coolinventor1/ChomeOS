@@ -87,6 +87,30 @@
       },
       "revId": "5689ff2e39d21a93fe6552ee5f018023fce09deb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d85335_00ec9a97",
+        "filename": "drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2024-08-19T18:15:21Z",
+      "side": 1,
+      "message": "ok, functional change (switch to threaded irq) only happens if `CONFIG_ARM_SMMU_QCOM_DEBUG`, so maybe that is ok.  So I pulled in the rest of Georgi\u0027s series.",
+      "parentUuid": "0bb02ffe_0960b991",
+      "range": {
+        "startLine": 424,
+        "startChar": 2,
+        "endLine": 424,
+        "endChar": 34
+      },
+      "revId": "5689ff2e39d21a93fe6552ee5f018023fce09deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

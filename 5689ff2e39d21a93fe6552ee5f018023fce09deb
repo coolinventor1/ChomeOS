@@ -39,6 +39,30 @@
       },
       "revId": "5689ff2e39d21a93fe6552ee5f018023fce09deb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb14895f_89beae74",
+        "filename": "drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2024-08-19T16:57:06Z",
+      "side": 1,
+      "message": "It only matters if we enabled `CONFIG_ARM_SMMU_QCOM_DEBUG`, but that doesn\u0027t support sc7180.  I only included this part of the TBU series to resolve conflicts with the 2nd-to-last patch.  I could pull in more of the qcom smmu debug series, but it would be a functional change.",
+      "parentUuid": "c33eb8ae_2de37b36",
+      "range": {
+        "startLine": 424,
+        "startChar": 2,
+        "endLine": 424,
+        "endChar": 34
+      },
+      "revId": "5689ff2e39d21a93fe6552ee5f018023fce09deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

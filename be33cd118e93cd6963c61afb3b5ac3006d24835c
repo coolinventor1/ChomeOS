@@ -34,6 +34,24 @@
       "parentUuid": "9f978607_ef3eb8e6",
       "revId": "be33cd118e93cd6963c61afb3b5ac3006d24835c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b416a00_aa8dd81a",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-08-19T22:09:16Z",
+      "side": 1,
+      "message": "I already did that. Sorry, I had the wrong patchset when I commented.",
+      "parentUuid": "0944f450_06244954",
+      "revId": "be33cd118e93cd6963c61afb3b5ac3006d24835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

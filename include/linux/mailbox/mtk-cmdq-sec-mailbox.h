@@ -21,26 +21,6 @@
 #define CMDQ_MAX_COOKIE_VALUE           (0xffff)
 
 /**
- * enum cmdq_iwc_state_enum - state of Inter-world Communication(IWC) message
- * @IWC_INIT: state of initializing tee context, means tee context has not initialized.
- * @IWC_CONTEXT_INITED: tee context has initialized.
- * @IWC_WSM_ALLOCATED: world share memory has allocated.
- * @IWC_SES_OPENED: session to the tee context has opend.
- * @IWC_SES_ON_TRANSACTED: session to the tee context has transacted.
- * @IWC_STATE_MAX: the end of enum.
- *
- * These states are used to record the state of IWC message structure.
- */
-enum cmdq_iwc_state_enum {
-	IWC_INIT,
-	IWC_CONTEXT_INITED,
-	IWC_WSM_ALLOCATED,
-	IWC_SES_OPENED,
-	IWC_SES_ON_TRANSACTED,
-	IWC_STATE_MAX,
-};
-
-/**
  * struct gce_sec_plat - used to pass platform data from cmdq driver.
  * @mbox: pointer to mbox controller.
  * @base: GCE register base va.

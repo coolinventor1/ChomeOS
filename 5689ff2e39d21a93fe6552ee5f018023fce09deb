@@ -63,6 +63,30 @@
       },
       "revId": "5689ff2e39d21a93fe6552ee5f018023fce09deb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb02ffe_0960b991",
+        "filename": "drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-08-19T17:00:16Z",
+      "side": 1,
+      "message": "\u003e It only matters if we enabled CONFIG_ARM_SMMU_QCOM_DEBUG, but that doesn\u0027t support sc7180\n\nIn the past we\u0027ve had builders that tried \"randconfig\" and would yell if enabling a config caused a compile-time error. We should avoid that.\n\n\u003e  I could pull in more of the qcom smmu debug series, but it would be a functional change.\n\nHow big of a change? Given that we want to keep upstream working and we do lots of cherry-picking, my usual preference is to avoid conflicts by picking more patches upstream unless they are very disruptive. If those extra patches have bugs then we need to figure them out anyway.",
+      "parentUuid": "cb14895f_89beae74",
+      "range": {
+        "startLine": 424,
+        "startChar": 2,
+        "endLine": 424,
+        "endChar": 34
+      },
+      "revId": "5689ff2e39d21a93fe6552ee5f018023fce09deb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

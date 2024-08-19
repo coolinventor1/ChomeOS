@@ -16,6 +16,24 @@
       "message": "@dtor@chromium.org, can you please review this function?",
       "revId": "be33cd118e93cd6963c61afb3b5ac3006d24835c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0944f450_06244954",
+        "filename": "drivers/input/mouse/elan_i2c_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-08-19T22:04:52Z",
+      "side": 1,
+      "message": "Drop \"err\" label, keep\n\n  if (ret)\n    enable_irq(client-\u003eirq);\n    \nThanks!",
+      "parentUuid": "9f978607_ef3eb8e6",
+      "revId": "be33cd118e93cd6963c61afb3b5ac3006d24835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

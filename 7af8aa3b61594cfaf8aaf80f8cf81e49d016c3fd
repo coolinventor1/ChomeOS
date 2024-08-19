@@ -16,6 +16,24 @@
       "message": "Cq-Depend: chromium:5777857",
       "revId": "7af8aa3b61594cfaf8aaf80f8cf81e49d016c3fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37949e2_fd949391",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-08-19T18:32:48Z",
+      "side": 1,
+      "message": "Would have preferred that this be added, but I guess I won\u0027t insist...",
+      "parentUuid": "2a92a37a_2fa349df",
+      "revId": "7af8aa3b61594cfaf8aaf80f8cf81e49d016c3fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -34,6 +34,24 @@
       "parentUuid": "1f46ba0b_2051281a",
       "revId": "2857a749f8a8ffc8bd7e4148d9f877c39b1fb2aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6f05af_5c2394c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-08-19T04:29:14Z",
+      "side": 1,
+      "message": "There\u0027s still some changes to the reg sequence (`CCI_REG16` for width). I think it\u0027s still preferred to use the landed upstream version.\n\nThere\u0027s no need to stack another `BACKPORT: FROMLIST:` when you have a version that\u0027s landed upstream. Please revert CL:5465432 and apply https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d355f5097262b as UPSTREAM instead.\n\nIf needed, apply the same for GC08A3 driver as well: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d1ad0cd5ed61b",
+      "parentUuid": "c1727516_501c92d1",
+      "revId": "2857a749f8a8ffc8bd7e4148d9f877c39b1fb2aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

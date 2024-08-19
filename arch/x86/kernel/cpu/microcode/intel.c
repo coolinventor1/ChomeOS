@@ -111,8 +111,10 @@ int intel_find_matching_signature(void *mc, unsigned int csig, int cpf)
 		return 1;
 
 	/* Look for ext. headers: */
-	if (get_totalsize(mc_hdr) <= intel_microcode_get_datasize(mc_hdr) + MC_HEADER_SIZE)
+	if (get_totalsize(mc_hdr) <= intel_microcode_get_datasize(mc_hdr) + MC_HEADER_SIZE) {
+		pr_err("Extended Header Not found\n");
 		return 0;
+	}
 
 	ext_hdr = mc + intel_microcode_get_datasize(mc_hdr) + MC_HEADER_SIZE;
 	ext_sig = (void *)ext_hdr + EXT_HEADER_SIZE;
@@ -122,6 +124,7 @@ int intel_find_matching_signature(void *mc, unsigned int csig, int cpf)
 			return 1;
 		ext_sig++;
 	}
+	pr_err("No matching signature found\n");
 	return 0;
 }
 EXPORT_SYMBOL_GPL(intel_find_matching_signature);
@@ -151,6 +154,7 @@ int intel_microcode_sanity_check(void *mc, bool print_err, int hdr_type)
 	total_size = get_totalsize(mc_header);
 	data_size = intel_microcode_get_datasize(mc_header);
 
+	pr_err("Sanatizing microcde\n");
 	if (data_size + MC_HEADER_SIZE > total_size) {
 		if (print_err)
 			pr_err("Error: bad microcode data file size.\n");
@@ -197,7 +201,7 @@ int intel_microcode_sanity_check(void *mc, bool print_err, int hdr_type)
 
 		if (ext_table_sum) {
 			if (print_err)
-				pr_warn("Bad extended signature table checksum, aborting.\n");
+				pr_err("Bad extended signature table checksum, aborting.\n");
 			return -EINVAL;
 		}
 	}
@@ -218,8 +222,9 @@ int intel_microcode_sanity_check(void *mc, bool print_err, int hdr_type)
 		return -EINVAL;
 	}
 
-	if (!ext_table_size)
+	if (!ext_table_size) {
 		return 0;
+	}
 
 	/*
 	 * Check extended signature checksum: 0 => valid.
@@ -246,11 +251,18 @@ EXPORT_SYMBOL_GPL(intel_microcode_sanity_check);
 static int has_newer_microcode(void *mc, unsigned int csig, int cpf, int new_rev)
 {
 	struct microcode_header_intel *mc_hdr = mc;
-
+	int ret = 0;
+	pr_err("checking for newer microcode\n");
 	if (mc_hdr->rev <= new_rev)
 		return 0;
 
-	return intel_find_matching_signature(mc, csig, cpf);
+	pr_err("Nitin>>>>>>>>>> : current rev %d ,new rev %d\n", mc_hdr->rev , new_rev);
+
+	ret = intel_find_matching_signature(mc, csig, cpf);
+	
+	if(ret)
+		pr_err("newer microcde found");
+	return ret;
 }
 
 static struct ucode_patch *memdup_patch(void *data, unsigned int size)
@@ -341,6 +353,7 @@ scan_microcode(void *data, size_t size, struct ucode_cpu_info *uci, bool save)
 	struct microcode_intel *patch = NULL;
 	unsigned int mc_size;
 
+	pr_err("scan for the microcode\n");
 	while (size) {
 		if (size < sizeof(struct microcode_header_intel))
 			break;
@@ -354,7 +367,7 @@ scan_microcode(void *data, size_t size, struct ucode_cpu_info *uci, bool save)
 			break;
 
 		size -= mc_size;
-
+		
 		if (!intel_find_matching_signature(data, uci->cpu_sig.sig,
 						   uci->cpu_sig.pf)) {
 			data += mc_size;
@@ -368,6 +381,7 @@ scan_microcode(void *data, size_t size, struct ucode_cpu_info *uci, bool save)
 
 
 		if (!patch) {
+			pr_err("No new patch available");
 			if (!has_newer_microcode(data,
 						 uci->cpu_sig.sig,
 						 uci->cpu_sig.pf,
@@ -385,6 +399,10 @@ scan_microcode(void *data, size_t size, struct ucode_cpu_info *uci, bool save)
 		}
 
 		/* We have a newer patch, save it. */
+		if(patch)
+		{	
+			pr_err("new patchset found\n");
+		}
 		patch = data;
 
 next:
@@ -411,6 +429,8 @@ static bool load_builtin_intel_microcode(struct cpio_data *cp)
 	sprintf(name, "intel-ucode/%02x-%02x-%02x",
 		      x86_family(eax), x86_model(eax), x86_stepping(eax));
 
+	pr_err("Nitin>>>>>>>>>>> name %s ",name);
+
 	if (firmware_request_builtin(&fw, name)) {
 		cp->size = fw.size;
 		cp->data = (void *)fw.data;
@@ -422,7 +442,7 @@ static bool load_builtin_intel_microcode(struct cpio_data *cp)
 
 static void print_ucode_info(int old_rev, int new_rev, unsigned int date)
 {
-	pr_info_once("updated early: 0x%x -> 0x%x, date = %04x-%02x-%02x\n",
+	pr_err("updated early: 0x%x -> 0x%x, date = %04x-%02x-%02x\n",
 		     old_rev,
 		     new_rev,
 		     date & 0xffff,
@@ -485,6 +505,7 @@ static int apply_microcode_early(struct ucode_cpu_info *uci, bool early)
 	if (!mc)
 		return 0;
 
+	pr_err("Updating microcode early\n");
 	/*
 	 * Save us the MSR write below - which is a particular expensive
 	 * operation - when the other hyperthread has updated the microcode
@@ -498,6 +519,7 @@ static int apply_microcode_early(struct ucode_cpu_info *uci, bool early)
 
 	old_rev = rev;
 
+	pr_err("Old revision %d\n", old_rev);
 	/*
 	 * Writeback and invalidate caches before updating microcode to avoid
 	 * internal issues depending on what the microcode is updating.
@@ -510,6 +532,8 @@ static int apply_microcode_early(struct ucode_cpu_info *uci, bool early)
 	rev = intel_get_microcode_revision();
 	if (rev != mc->hdr.rev)
 		return -1;
+
+	pr_err("New Revision %d\n", rev);
 
 	uci->cpu_sig.rev = rev;
 
@@ -816,7 +840,7 @@ static enum ucode_state generic_load_microcode(int cpu, struct iov_iter *iter)
 	/* Save for CPU hotplug */
 	save_microcode_patch(uci, new_mc, new_mc_size);
 
-	pr_debug("CPU%d found a matching microcode update with version 0x%x (current=0x%x)\n",
+	pr_err("CPU%d found a matching microcode update with version 0x%x (current=0x%x)\n",
 		 cpu, new_rev, uci->cpu_sig.rev);
 
 	return ret;
@@ -860,8 +884,9 @@ static enum ucode_state request_microcode_fw(int cpu, struct device *device)
 	sprintf(name, "intel-ucode/%02x-%02x-%02x",
 		c->x86, c->x86_model, c->x86_stepping);
 
+	pr_err("Nitin >>>>>>> %s\n",name);
 	if (request_firmware_direct(&firmware, name, device)) {
-		pr_debug("data file %s load failed\n", name);
+		pr_err("data file %s load failed\n", name);
 		return UCODE_NFOUND;
 	}
 

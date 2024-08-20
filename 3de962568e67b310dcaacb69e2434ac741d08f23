@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "516fdff1_aabbdfa2",
+        "filename": "arch/arm64/include/asm/cpucaps.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-08-20T17:21:10Z",
+      "side": 0,
+      "message": "Fix define numbering.",
+      "revId": "3de962568e67b310dcaacb69e2434ac741d08f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd513ede_0584f0ed",
+        "filename": "net/netfilter/nft_set_rbtree.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-08-20T17:21:10Z",
+      "side": 0,
+      "message": "Unrelated changes, keep both.",
+      "revId": "3de962568e67b310dcaacb69e2434ac741d08f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -5172,8 +5172,8 @@ static enum drm_connector_status mtk_dp_connector_detect
 	if (mtk_dp->mst_enable) {
 		if (mtk_connector->out_mode != DP_OUT_MST)
 			goto end;
-
-		ret = connector_status_connected;
+		if (mtk_dp->state >= DP_STATE_PREPARE)
+			ret = connector_status_connected;
 	} else {
 		if (mtk_connector->out_mode != DP_OUT_SST)
 			goto end;

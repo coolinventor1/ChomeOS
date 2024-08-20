@@ -33,6 +33,24 @@
       "message": "Should we abandon this series since rex is now v6.6 and the corresponding 6.6 NPU CLs are already merged?",
       "revId": "fa105891d841b9b8fae903935a9e3dad968fceb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f285168c_68ffeabc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557302
+      },
+      "writtenOn": "2024-08-20T13:18:34Z",
+      "side": 1,
+      "message": "Yes We can abandon this series as NPU Cls already merged into v6.6.",
+      "parentUuid": "eb46311a_5c8c1f83",
+      "revId": "fa105891d841b9b8fae903935a9e3dad968fceb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

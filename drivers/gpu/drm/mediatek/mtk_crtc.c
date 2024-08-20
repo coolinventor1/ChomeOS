@@ -579,7 +579,7 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_crtc *mtk_crtc)
 		if (mtk_crtc->exist[i])
 			mtk_mmsys_top_clk_disable(mtk_crtc->mmsys_dev[i]);
 
-	pm_runtime_put(drm->dev);
+	pm_runtime_put_sync(drm->dev);
 
 	if (crtc->state->event && !crtc->state->active) {
 		spin_lock_irqsave(&crtc->dev->event_lock, flags);

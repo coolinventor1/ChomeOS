@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88f6186_4cfab8be",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4259,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2024-08-20T14:50:28Z",
+      "side": 1,
+      "message": "I think this is racy (and I don\u0027t think that\u0027s intentional).\n\nIf one thread finished at `scan_seq` and then a second thread finished at `scan_seq+1`, the first thread can overwrite the second one\u0027s update.",
+      "range": {
+        "startLine": 4259,
+        "startChar": 0,
+        "endLine": 4259,
+        "endChar": 60
+      },
+      "revId": "1feb0f684d7748b40305c514dda26dac13853d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

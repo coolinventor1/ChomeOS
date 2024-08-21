@@ -447,6 +447,9 @@ static const struct usb_audio_device_name usb_audio_names[] = {
 	PROFILE_NAME(0x26ce, 0x0a01,
 		     "Realtek", "ALC1220-VB-DT", "Realtek-ALC1220-VB-Desktop"),
 
+	/* Logi-Rally-Bar */
+	DEVICE_NAME(0x046d, 0x089a,"Logitech", "Logi-Rally-Bar-Audio"),
+
 	DEVICE_NAME(0x2040, 0x7200, "Hauppauge", "HVR-950Q"),
 	DEVICE_NAME(0x2040, 0x7201, "Hauppauge", "HVR-950Q-MXL"),
 	DEVICE_NAME(0x2040, 0x7210, "Hauppauge", "HVR-950Q"),

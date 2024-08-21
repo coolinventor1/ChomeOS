@@ -57,8 +57,8 @@ struct mtk_vcp {
 	bool is_init_done;
 
 	struct mutex ipi_mutex;
-	unsigned int msg_signaled;
-	wait_queue_head_t msg_wq;
+	unsigned int msg_signaled[VCP_IPI_MAX];
+	wait_queue_head_t msg_wq[VCP_IPI_MAX];
 
 	struct vcp_ipi_desc ipi_desc[VCP_IPI_MAX];
 	bool ipi_id_ack[VCP_IPI_MAX];

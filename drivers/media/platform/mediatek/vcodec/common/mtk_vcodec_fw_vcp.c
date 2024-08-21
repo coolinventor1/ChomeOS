@@ -126,8 +126,8 @@ static int vcp_msg_process_thread(void *arg)
 		handler(msg, obj->len, fw->vcp->ipi_desc[obj->id].priv);
 		vcp_ipi_unlock(fw->vcp, obj->id);
 
-		fw->vcp->msg_signaled= true;
-		wake_up(&fw->vcp->msg_wq);
+		fw->vcp->msg_signaled[obj->id] = true;
+		wake_up(&fw->vcp->msg_wq[obj->id]);
 
 		vcp_free_msg_node(fw, msg_node);
 	} while (!kthread_should_stop());
@@ -172,8 +172,8 @@ static int vcp_msg_ipi_send(struct mtk_vcodec_fw *fw, int id, void *buf,
 {
 	struct mtk_vcp *vcp = fw->vcp;
 	struct mutex *msg_mutex = &vcp->ipi_mutex;
-	unsigned int *msg_signaled = &vcp->msg_signaled;
-	wait_queue_head_t *msg_wq = &vcp->msg_wq;
+	unsigned int *msg_signaled = &vcp->msg_signaled[id];
+	wait_queue_head_t *msg_wq = &vcp->msg_wq[id];
 	int ipi_wait_type = IPI_SEND_WAIT;
 	int ret, ipi_size, feature_id, mailbox_id;
 	unsigned long timeout = 0;
@@ -278,7 +278,6 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
 	mutex_init(&fw->vcp->ipi_desc[ipi_id].lock);
 
 	mutex_init(&fw->vcp->ipi_mutex);
-	init_waitqueue_head(&fw->vcp->msg_wq);
 
 	if (fw->fw_use == ENCODER) {
 		kthread_run(vcp_msg_process_thread, fw, "enc_msq_queue_proc");
@@ -290,6 +289,8 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
 		dev_dbg(&fw->pdev->dev, "enc vcp init done => va: 0x%llx size:0x%x iova:0x%llx.\n",
 			(u64)fw->vcp->vsi_addr, fw->vcp->vsi_size, fw->vcp->iova_addr);
 
+		init_waitqueue_head(&fw->vcp->msg_wq[VCP_IPI_ENCODER]);
+
 		return 0;
 	}
 
@@ -300,6 +301,9 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
 	fw->vcp->vsi_size = vcp_get_reserve_mem_size(mem_id);
 	fw->vcp->iova_addr = (char *)vcp_get_reserve_mem_phys(mem_id);
 
+	init_waitqueue_head(&fw->vcp->msg_wq[VCP_IPI_LAT_DECODER]);
+	init_waitqueue_head(&fw->vcp->msg_wq[VCP_IPI_CORE_DECODER]);
+
 	dev_dbg(&fw->pdev->dev, "dec vcp init done => va: 0x%llx size:0x%x iova:0x%llx.\n",
 		(u64)fw->vcp->vsi_addr, fw->vcp->vsi_size, fw->vcp->iova_addr);
 
@@ -308,7 +312,7 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
 
 static unsigned int mtk_vcodec_vcp_get_vdec_capa(struct mtk_vcodec_fw *fw)
 {
-	return 0xC1F20;
+	return 0xC1D20;
 }
 
 static unsigned int mtk_vcodec_vcp_get_venc_capa(struct mtk_vcodec_fw *fw)

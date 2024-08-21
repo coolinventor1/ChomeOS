@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec48817_d42d7bc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-21T06:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdee49ca_53825a94",
+      "revId": "0120501bfce5fbaad1dfca42091c22d5266d94c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a5e70c0_0ddf95bc",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4445ed_d0985d7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-21T06:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a5e70c0_0ddf95bc",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "0120501bfce5fbaad1dfca42091c22d5266d94c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6733138_7eb43d55",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-08-20T09:05:07Z",
       "side": 1,
       "message": "This change has already landed upstream. Please create the change from the upstream git instead of the mailing list",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 112
+      },
+      "revId": "0120501bfce5fbaad1dfca42091c22d5266d94c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a580b0_14027ceb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3320692
+      },
+      "writtenOn": "2024-08-21T06:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6733138_7eb43d55",
       "range": {
         "startLine": 24,
         "startChar": 0,

@@ -136,14 +136,35 @@
 };
 
 &ap_i2c_tchpad {
+	pinctrl-0 = <&i2c0_pins &tchpad_int_odl>;
+	pinctrl-names = "default";
+	/delete-node/ trackpad@15;
+
 	/* synaptics touchpad */
 	trackpad@2c  {
 		compatible = "hid-over-i2c";
 		reg = <0x2c>;
 		interrupts-extended = <&pio 8 IRQ_TYPE_LEVEL_LOW>;
 		hid-descr-addr = <0x20>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&tchpad_int_odl>;
+		vcc-supply = <&pp3300_tchpad>;
+		wakeup-source;
+	};
+
+	/* elan touchpad */
+	trackpad@15  {
+		compatible = "elan,ekth3000";
+		reg = <0x15>;
+		interrupts-extended = <&pio 8 IRQ_TYPE_LEVEL_LOW>;
+		vcc-supply = <&pp3300_tchpad>;
+		wakeup-source;
+	};
+
+	/* focal touchpad */
+	trackpad@38  {
+		compatible = "hid-over-i2c";
+		reg = <0x38>;
+		interrupts-extended = <&pio 8 IRQ_TYPE_LEVEL_LOW>;
+		hid-descr-addr = <0x0020>;
 		vcc-supply = <&pp3300_tchpad>;
 		wakeup-source;
 	};

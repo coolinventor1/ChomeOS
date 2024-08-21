@@ -22,6 +22,30 @@
       },
       "revId": "1feb0f684d7748b40305c514dda26dac13853d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f021a9a_07480941",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4259,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2024-08-21T01:17:42Z",
+      "side": 1,
+      "message": "The `scan_seq \u003d\u003d SCAN_ITER_FINISHING` check at the start of `try_to_inc_max_seq` ensures that no threads will start `scan_seq+1` until the thread which finished scan `scan_seq` executes this line.",
+      "parentUuid": "c88f6186_4cfab8be",
+      "range": {
+        "startLine": 4259,
+        "startChar": 0,
+        "endLine": 4259,
+        "endChar": 60
+      },
+      "revId": "1feb0f684d7748b40305c514dda26dac13853d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

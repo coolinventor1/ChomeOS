@@ -65,6 +65,24 @@ properties:
     description: the hardware id of this larb. It's only required when this
       hardward id is not consecutive from its M4U point of view.
 
+  resets:
+    $ref: /schemas/types.yaml#/definitions/phandle
+    description: a phandle to the reset controller node and an index number
+      to a reset signal defined in SMI reset control driver.
+
+  reset-name:
+    const: larb_rst
+    description: the name of reset controller. SMI driver need to obtain the
+      reset controller based on this.
+
+  mediatek,smi-sub-comm:
+    $ref: /schemas/types.yaml#/definitions/phandle-array
+    description: |
+      a phandle of smi_sub_common that the larb is linked to.
+      a port id of smi_sub_common that the larb is linked to.
+      minimum: 0
+      maximum: 7
+
 required:
   - compatible
   - reg
@@ -121,6 +139,19 @@ allOf:
       required:
         - mediatek,larb-id
 
+  - if:
+      properties:
+        compatible:
+          contains:
+            enum:
+              - mediatek,mt8188-smi-larb
+
+    then:
+      required:
+        - resets
+        - reset-names
+        - mediatek,smi-sub-comm
+
 additionalProperties: false
 
 examples:
@@ -129,11 +160,14 @@ examples:
     #include <dt-bindings/power/mt8173-power.h>
 
     larb1: larb@16010000 {
-      compatible = "mediatek,mt8173-smi-larb";
-      reg = <0x16010000 0x1000>;
-      mediatek,smi = <&smi_common>;
-      power-domains = <&scpsys MT8173_POWER_DOMAIN_VDEC>;
-      clocks = <&vdecsys CLK_VDEC_CKEN>,
-               <&vdecsys CLK_VDEC_LARB_CKEN>;
-      clock-names = "apb", "smi";
+        compatible = "mediatek,mt8173-smi-larb";
+        reg = <0x16010000 0x1000>;
+        mediatek,smi = <&smi_common>;
+        power-domains = <&scpsys MT8173_POWER_DOMAIN_VDEC>;
+        resets = <&imgsys1_dip_nr_rst MT8188_SMI_RST_LARB15>;
+        reset-names = "larb_rst";
+        clocks = <&vdecsys CLK_VDEC_CKEN>,
+                 <&vdecsys CLK_VDEC_LARB_CKEN>;
+        clock-names = "apb", "smi";
+        mediatek,smi-sub-comm = <&smi_img1 1>;
     };

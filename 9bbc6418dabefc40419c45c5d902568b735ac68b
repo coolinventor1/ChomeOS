@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fa30f0_95708b40",
+        "filename": "kernel/trace/trace_events.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2534,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2024-08-22T02:10:14Z",
+      "side": 1,
+      "message": "This looks redundant because the above if block does the same thing. We can remove above strcmp() and consolidate as the original patch does.",
+      "revId": "9bbc6418dabefc40419c45c5d902568b735ac68b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620050fb_dcea0b06",
+        "filename": "kernel/trace/trace_events.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3764,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2024-08-22T02:10:14Z",
+      "side": 1,
+      "message": "This check also redundant. Maybe another hardening patch already applied?",
+      "revId": "9bbc6418dabefc40419c45c5d902568b735ac68b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "555fbad3_3a0ea799",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3140634
+      },
+      "writtenOn": "2024-08-22T06:46:34Z",
+      "side": 1,
+      "message": "1. When USB remote wakeup, the hub driving K signal will pull down DP/DM and generate SE0 after 10ms. If the host opens clk and sees SE0 on the bus, it will be judged as disconnected.\n2. If disable fs_dis_ne when suspend, host will not judge as disconnect when sees SE0.\n2. If re-enable it during resume, this issue will still occur. I suspect it\u0027s because the hub is still repeatedly pulling the K signal and SE0 at this time.",
+      "parentUuid": "c71c0aa3_719f7524",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "ba0fb14c6dfb036c42adc8179db38001a3c0b2d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a1fcc0a_fe74953b",
@@ -125,6 +149,30 @@
       "writtenOn": "2024-08-19T18:05:28Z",
       "side": 1,
       "message": "what is this address?",
+      "range": {
+        "startLine": 721,
+        "startChar": 21,
+        "endLine": 721,
+        "endChar": 31
+      },
+      "revId": "ba0fb14c6dfb036c42adc8179db38001a3c0b2d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a62f68cc_69acf78a",
+        "filename": "drivers/usb/host/xhci-mtk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 3140634
+      },
+      "writtenOn": "2024-08-22T06:46:34Z",
+      "side": 1,
+      "message": "0x11203408 is \"U2 Port Mac Timing Test Mode Register\"\nbit[2] is \"Set by the CPU to reset the FS disconnect Timer\"",
+      "parentUuid": "029ec65d_052987ca",
       "range": {
         "startLine": 721,
         "startChar": 21,

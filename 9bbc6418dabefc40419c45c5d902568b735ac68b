@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1aaa8b64_8d832f01",
+        "filename": "kernel/trace/trace_events.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2534,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2024-08-22T04:28:54Z",
+      "side": 1,
+      "message": "Is the TRACE_SYSTEM check removed in later patch anyway? Also, the other patch in this series touch this part?\nIf leaving this strange code in place leads other patches also need to be modified, I recommend to backport that TRACE_SYSTEM remove patch. That will help us to backport future bugfix too.",
+      "parentUuid": "69bc1a5d_31e896c0",
+      "revId": "9bbc6418dabefc40419c45c5d902568b735ac68b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "620050fb_dcea0b06",
         "filename": "kernel/trace/trace_events.c",
         "patchSetId": 4

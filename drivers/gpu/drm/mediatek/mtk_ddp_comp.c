@@ -502,6 +502,7 @@ static const struct mtk_ddp_comp_funcs ddp_ovlsys_adaptor = {
 	.crc_read = mtk_ovlsys_adaptor_crc_read,
 	.start = mtk_ovlsys_adaptor_start,
 	.stop = mtk_ovlsys_adaptor_stop,
+	.layer_check = mtk_ovlsys_adaptor_layer_check,
 	.layer_nr = mtk_ovlsys_adaptor_layer_nr,
 	.layer_config = mtk_ovlsys_adaptor_layer_config,
 	.register_vblank_cb = mtk_ovlsys_adaptor_register_vblank_cb,

@@ -234,6 +234,7 @@ void mtk_ovlsys_adaptor_layer_config(struct device *dev, unsigned int idx,
 	struct mtk_plane_pending_state *pending = &state->pending;
 	struct device *exdma;
 	struct device *blender;
+	unsigned int align_width = 0;
 	const struct drm_format_info *fmt_info = drm_format_info(pending->format);
 
 	dev_dbg(dev, "%s+ idx:%d, enable:%d, fmt:0x%x\n", __func__, idx,
@@ -245,7 +246,15 @@ void mtk_ovlsys_adaptor_layer_config(struct device *dev, unsigned int idx,
 	exdma = get_comp_by_type_idx(dev, OVLSYS_ADAPTOR_TYPE_EXDMA, idx);
 	blender = get_comp_by_type_idx(dev, OVLSYS_ADAPTOR_TYPE_BLENDER, idx);
 
-	if (!pending->enable) {
+	/* OVLSYS is in 1T2P domain, width needs to be 2 pixels align */
+	align_width = ALIGN_DOWN(pending->width, 2);
+
+	if (!pending->enable ||
+	    !pending->height ||
+	    !align_width ||
+	    pending->x > 8191 ||
+	    pending->y > 8191) {
+		pending->enable = false;
 		mtk_disp_exdma_stop(exdma, cmdq_pkt);
 		mtk_disp_blender_layer_config(blender, state, cmdq_pkt);
 		return;
@@ -257,6 +266,20 @@ void mtk_ovlsys_adaptor_layer_config(struct device *dev, unsigned int idx,
 
 	mtk_disp_exdma_start(exdma, cmdq_pkt);
 	mtk_disp_blender_start(blender, cmdq_pkt);
+}
+
+int mtk_ovlsys_adaptor_layer_check(struct device *dev,
+				   unsigned int idx,
+				   struct mtk_plane_state *mtk_state)
+{
+	struct drm_plane_state *state = &mtk_state->base;
+
+	/* Check if any unsupported rotation is set */
+	if (state->rotation & ~DRM_MODE_ROTATE_0)
+		return -EINVAL;
+
+	return 0;
+
 }
 
 size_t mtk_ovlsys_adaptor_crc_cnt(struct device *dev)

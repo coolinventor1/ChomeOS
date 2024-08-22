@@ -169,6 +169,9 @@ void mtk_ovlsys_adaptor_config(struct device *dev, unsigned int w,
 void mtk_ovlsys_adaptor_layer_config(struct device *dev, unsigned int idx,
 				     struct mtk_plane_state *state,
 				     struct cmdq_pkt *cmdq_pkt);
+int mtk_ovlsys_adaptor_layer_check(struct device *dev,
+				   unsigned int idx,
+				   struct mtk_plane_state *mtk_state);
 void mtk_ovlsys_adaptor_register_vblank_cb(struct device *dev, void (*vblank_cb)(void *),
 					   void *vblank_cb_data);
 void mtk_ovlsys_adaptor_unregister_vblank_cb(struct device *dev);

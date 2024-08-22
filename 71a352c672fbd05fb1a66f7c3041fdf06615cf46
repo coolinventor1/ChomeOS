@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "909e48fe_c491fef3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2024-08-22T15:42:56Z",
+      "side": 1,
+      "message": "confirmed this fixes 5.15 buildtest: https://ci.chromium.org/ui/p/chromeos/builders/cq/amd64-generic-kernel-v5_15-buildtest-cq/b8738892935595039921/infra",
+      "revId": "71a352c672fbd05fb1a66f7c3041fdf06615cf46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

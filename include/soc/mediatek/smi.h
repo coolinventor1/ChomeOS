@@ -26,11 +26,8 @@ struct mtk_smi_larb_iommu {
 	unsigned char  bank[32];
 };
 
-void mtk_smi_larb_clamp(struct device *larbdev, bool on);
-
-#else
-
-static inline void mtk_smi_larb_clamp(struct device *larbdev, bool on) {}
+void mtk_smi_larb_clamp_enable(struct device *larbdev);
+void mtk_smi_larb_clamp_disble(struct device *larbdev);
 
 #endif
 

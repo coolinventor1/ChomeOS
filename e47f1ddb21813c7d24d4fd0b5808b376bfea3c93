@@ -16,6 +16,23 @@
       "message": "Please stop using the original corsola upstream task. Open a new one to track Wugtrio.",
       "revId": "e47f1ddb21813c7d24d4fd0b5808b376bfea3c93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65ca846c_9bd99192",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-08-22T16:48:47Z",
+      "side": 1,
+      "message": "It would make sense to add the `label` attribute for the proximity sensor, if know. See for instance `qcom/sc7280-herobrine.dtsi`. This way we don\u0027t need the udev rule that uses the i2c path in the private overlay, but relies on the common rules see https://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/5472626.",
+      "revId": "e47f1ddb21813c7d24d4fd0b5808b376bfea3c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

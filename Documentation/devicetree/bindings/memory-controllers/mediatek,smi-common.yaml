@@ -39,10 +39,12 @@ properties:
           - mediatek,mt8186-smi-common
           - mediatek,mt8188-smi-common-vdo
           - mediatek,mt8188-smi-common-vpp
+          - mediatek,mt8188-smi-sub-common
           - mediatek,mt8192-smi-common
           - mediatek,mt8195-smi-common-vdo
           - mediatek,mt8195-smi-common-vpp
           - mediatek,mt8195-smi-sub-common
+          - mediatek,smi-sub-common
 
       - description: for mt7623
         items:
@@ -73,8 +75,16 @@ properties:
     maxItems: 4
 
   mediatek,smi:
-    $ref: /schemas/types.yaml#/definitions/phandle
-    description: a phandle to the smi-common node above. Only for sub-common.
+    $ref: /schemas/types.yaml#/definitions/phandle-array
+    items:
+      items:
+        - description: a phandle to the SMI COMMON node above.
+        - description: port id of SMI COMMON that the SMI SUB COMMON is linked to.
+            minimum: 0
+            maximum: 7
+    description: This is only for SMI SUB COMMON. SMI SUB COMMON could find the
+      SMI COMMON node and add device link with it. SMI SUB COMMON could clearly
+      know which port is connected to SMI COMMON through port id.
 
 required:
   - compatible
@@ -106,6 +116,7 @@ allOf:
         compatible:
           contains:
             enum:
+              - mediatek,mt8188-smi-sub-common
               - mediatek,mt8195-smi-sub-common
     then:
       required:

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "062e493a_a408f463",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125984
+      },
+      "writtenOn": "2024-08-23T16:39:58Z",
+      "side": 1,
+      "message": "Was this cherry-picked using the `from_upstream.py` script? I would have expected the commit message to look a little different. See https://www.chromium.org/chromium-os/developer-library/guides/kernel/kernel-development/#how-do-i-backport-an-upstream-patch.",
+      "revId": "0ea2b6409a31366d6af4ac1ea046eecfdcf1573a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

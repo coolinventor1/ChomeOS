@@ -51,6 +51,24 @@
       "parentUuid": "909e48fe_c491fef3",
       "revId": "71a352c672fbd05fb1a66f7c3041fdf06615cf46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7fef8a0_82c3e2d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2024-08-23T16:40:33Z",
+      "side": 1,
+      "message": "probably this: https://chrome-internal-review.googlesource.com/c/chromeos/infra/config/+/7594204\n\ni.e., this bug slipped in while buildtest was disabled for other reasons.\n\nBut buildtest has been turned back on now, it seems.",
+      "parentUuid": "c29c84cf_b1b2e79b",
+      "revId": "71a352c672fbd05fb1a66f7c3041fdf06615cf46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

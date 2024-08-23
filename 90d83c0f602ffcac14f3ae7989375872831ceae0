@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "289d51d5_3316768f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2024-08-23T15:39:19Z",
+      "side": 1,
+      "message": "This has a little difference(which does not cause any problem) but is fixed (as same as upstream) later CL. so This looks good to me.",
+      "revId": "90d83c0f602ffcac14f3ae7989375872831ceae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

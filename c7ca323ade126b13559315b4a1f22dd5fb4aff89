@@ -21,43 +21,6 @@
   "submitRequirementResults": [
     {
       "submitRequirement": {
-        "name": "Code-Owners",
-        "description": {
-          "value": "User with the code owner override approved the change"
-        },
-        "applicabilityExpression": {
-          "value": {
-            "expressionString": "has:enabled_code-owners"
-          }
-        },
-        "submittabilityExpression": {
-          "expressionString": "has:approval_code-owners"
-        },
-        "overrideExpression": {
-          "value": {
-            "expressionString": "label:Owners-Override\u003d+1"
-          }
-        },
-        "allowOverrideInChildProjects": true
-      },
-      "applicabilityExpressionResult": {
-        "value": {"expression":{"expressionString":"has:enabled_code-owners"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["has:enabled_code-owners"],"failingAtoms":[]}
-      },
-      "submittabilityExpressionResult": {
-        "value": {"expression":{"expressionString":"has:approval_code-owners"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["has:approval_code-owners"],"failingAtoms":[]}
-      },
-      "overrideExpressionResult": {
-        "value": {"expression":{"expressionString":"label:Owners-Override=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Owners-Override=+1"]}
-      },
-      "patchSetCommitId": "c7ca323ade126b13559315b4a1f22dd5fb4aff89",
-      "legacy": {
-        "value": false
-      },
-      "forced": {},
-      "hidden": {}
-    },
-    {
-      "submitRequirement": {
         "name": "Code-Review",
         "description": {
           "value": "Submit requirement for the \u0027Code-Review\u0027 label"
@@ -68,7 +31,7 @@
         },
         "overrideExpression": {
           "value": {
-            "expressionString": "label:Bot-Commit\u003d+1"
+            "expressionString": "label:Bot-Commit\u003d+1 AND -label:Code-Review\u003dMIN"
           }
         },
         "allowOverrideInChildProjects": true
@@ -78,7 +41,7 @@
         "value": {"expression":{"expressionString":"label:Code-Review=MAX,user=non_uploader -label:Code-Review=MIN"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["label:Code-Review=MAX,user=non_uploader"],"failingAtoms":["label:Code-Review=MIN"]}
       },
       "overrideExpressionResult": {
-        "value": {"expression":{"expressionString":"label:Bot-Commit=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1"]}
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1 AND -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1","label:Code-Review=MIN"]}
       },
       "patchSetCommitId": "c7ca323ade126b13559315b4a1f22dd5fb4aff89",
       "legacy": {
@@ -91,7 +54,7 @@
       "submitRequirement": {
         "name": "Review-Enforcement",
         "description": {
-          "value": "Two Google employees must approve the change. Uploading the change or voting positively on Code-Review count as approval."
+          "value": "Two Google employees must approve the change. Uploading the change or voting positively on Code-Review count as approval. Using a trusted device is required, see go/gerrit-onboarding#review-enforcement."
         },
         "applicabilityExpression": {
           "value": {
@@ -124,7 +87,11 @@
         "description": {
           "value": "CI or human verified the change"
         },
-        "applicabilityExpression": {},
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "-branch:refs/meta/config"
+          }
+        },
         "submittabilityExpression": {
           "expressionString": "label:Verified\u003dMAX AND -label:Verified\u003dMIN"
         },
@@ -135,7 +102,9 @@
         },
         "allowOverrideInChildProjects": true
       },
-      "applicabilityExpressionResult": {},
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"-branch:refs/meta/config"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["branch:refs/meta/config"]}
+      },
       "submittabilityExpressionResult": {
         "value": {"expression":{"expressionString":"label:Verified=MAX AND -label:Verified=MIN"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["label:Verified=MAX"],"failingAtoms":["label:Verified=MIN"]}
       },

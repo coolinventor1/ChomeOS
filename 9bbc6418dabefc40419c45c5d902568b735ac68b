@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b443c8_6e5387fb",
+        "filename": "kernel/trace/trace_events.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2534,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-08-23T15:11:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ef844ad8_ebe4f142",
+      "revId": "9bbc6418dabefc40419c45c5d902568b735ac68b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "620050fb_dcea0b06",
@@ -85,6 +103,24 @@
       "writtenOn": "2024-08-22T02:10:14Z",
       "side": 1,
       "message": "This check also redundant. Maybe another hardening patch already applied?",
+      "revId": "9bbc6418dabefc40419c45c5d902568b735ac68b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9acf0f4_b73c8418",
+        "filename": "kernel/trace/trace_events.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3764,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-08-23T15:11:02Z",
+      "side": 1,
+      "message": "Yeah, this is all removed in the rewrite patches that follow.",
+      "parentUuid": "620050fb_dcea0b06",
       "revId": "9bbc6418dabefc40419c45c5d902568b735ac68b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

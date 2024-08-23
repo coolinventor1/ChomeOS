@@ -327,3 +327,8 @@
 &usb_c1 {
 	status = "okay";
 };
+
+&xhci0 {
+	usb-port-address = <0x11203400>;
+	disable-fs-dis-ne;
+};

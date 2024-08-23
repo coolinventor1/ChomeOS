@@ -113,6 +113,7 @@ enum ssusb_uwk_vers {
 	SSUSB_UWK_V1_2,		/* specific revision 1.2 */
 };
 
+static u32 usb_port_address;
 /*
  * MT8195 has 4 controllers, the controller1~3's default SOF/ITP interval
  * is calculated from the frame counter clock 24M, but in fact, the clock
@@ -500,6 +501,7 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 	int ret = -ENODEV;
 	int wakeup_irq;
 	int irq;
+	bool disable_fs_dis_ne = false;
 
 	if (usb_disabled())
 		return -ENODEV;
@@ -617,6 +619,17 @@ static int xhci_mtk_probe(struct platform_device *pdev)
 	xhci->imod_interval = 5000;
 	device_property_read_u32(dev, "imod-interval-ns", &xhci->imod_interval);
 
+	disable_fs_dis_ne = of_property_read_bool(node, "disable-fs-dis-ne");
+	if (disable_fs_dis_ne) {
+		if (!of_property_read_u32(node, "usb-port-address", &usb_port_address)) {
+			xhci->quirks |= XHCI_DISABLE_FS_DIS_NE;
+		} else {
+			dev_err(dev, "Failed to read usb-port-address from device tree\n");
+			ret = -EINVAL;
+			goto disable_device_wakeup;
+		}
+	}
+
 	xhci->shared_hcd = usb_create_shared_hcd(driver, dev,
 			dev_name(dev), hcd);
 	if (!xhci->shared_hcd) {
@@ -715,6 +728,16 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
 	struct usb_hcd *hcd = mtk->hcd;
 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
 	int ret;
+
+	if (xhci->quirks & XHCI_DISABLE_FS_DIS_NE) {
+		void __iomem *mac2_base;
+		u32 value;
+
+		mac2_base = ioremap(usb_port_address, 0x1000);
+		value = readl(mac2_base + 0x8);
+		value |= (0x1 << 2);
+		writel(value, mac2_base + 0x8);
+	}
 
 	xhci_dbg(xhci, "%s: stop port polling\n", __func__);
 	clear_bit(HCD_FLAG_POLL_RH, &hcd->flags);

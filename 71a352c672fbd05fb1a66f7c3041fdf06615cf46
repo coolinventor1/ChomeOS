@@ -33,6 +33,24 @@
       "message": "IIUC, the patch we\u0027re reverting was only necessary if we also backported this:\nhttps://git.kernel.org/linus/939b656bc8ab203fdbde26ccac22bcb7f0985be5\n\nAnd as George notices, it\u0027s also not valid (as in, won\u0027t compile) without it.\n\nOn the bright side, this means it had no real effect, because clearly we weren\u0027t actually building (letting alone using) btrfs on real builds.",
       "revId": "71a352c672fbd05fb1a66f7c3041fdf06615cf46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29c84cf_b1b2e79b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-08-23T02:20:25Z",
+      "side": 1,
+      "message": "Weird, how come the original CL (https://crrev.com/c/5806101) passes CQ tests?",
+      "parentUuid": "909e48fe_c491fef3",
+      "revId": "71a352c672fbd05fb1a66f7c3041fdf06615cf46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

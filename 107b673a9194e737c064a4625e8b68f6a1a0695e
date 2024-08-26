@@ -16,6 +16,24 @@
       "message": "For previous US2 modification, will that impact generally, or not certain SKUs only?",
       "revId": "107b673a9194e737c064a4625e8b68f6a1a0695e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14271b52_b3e5748f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3057273
+      },
+      "writtenOn": "2024-08-26T03:47:07Z",
+      "side": 1,
+      "message": "Hi, Shawn:\nPrevious CL5799904 for US2 KB modification only impacted SKU3 \u0026 SKU4 which support US2 KB.\nHence, we will still keep CL5799904 and add Function keys \u0026 standard keys definitions to make sure each key is workable.",
+      "parentUuid": "2847ecf8_868dc719",
+      "revId": "107b673a9194e737c064a4625e8b68f6a1a0695e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

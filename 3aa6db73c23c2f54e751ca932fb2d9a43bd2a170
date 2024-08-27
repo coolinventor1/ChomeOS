@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d748b5_8c8c9932",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2024-08-27T02:46:20Z",
+      "side": 1,
+      "message": "alloc_inode_sb() is introduced in v5.18 by commit 8b9f3ac5b01db85c6cf74c2c3a71280cc3045c9c. Unless backport that commit, this is not applicable.",
+      "revId": "3aa6db73c23c2f54e751ca932fb2d9a43bd2a170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

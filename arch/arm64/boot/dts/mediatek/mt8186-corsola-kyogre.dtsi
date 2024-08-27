@@ -91,7 +91,7 @@
 };
 
 &i2c2 {
-	pinctrl-0 = <&i2c2_pins &trackpad_pins>;
+	pinctrl-0 = <&i2c2_pins &trackpad_pin>;
 	pinctrl-names = "default";
 
 	touchpad@15 {

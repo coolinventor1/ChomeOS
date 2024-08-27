@@ -94,7 +94,7 @@
 		reg = <0x2c>;
 		hid-descr-addr = <0x20>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&trackpad_pins>;
+		pinctrl-0 = <&trackpad_pin>;
 		interrupts-extended = <&pio 11 IRQ_TYPE_LEVEL_LOW>;
 		vcc-supply = <&pp3300_s3>;
 		wakeup-source;

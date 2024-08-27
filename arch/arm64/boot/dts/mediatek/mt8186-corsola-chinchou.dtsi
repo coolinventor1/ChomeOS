@@ -81,7 +81,7 @@
 		interrupt-parent = <&pio>;
 		interrupts = <11 IRQ_TYPE_LEVEL_LOW>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&trackpad_pins>;
+		pinctrl-0 = <&trackpad_pin>;
 		post-power-on-delay-ms = <10>;
 		hid-descr-addr = <0x0001>;
 		vdd-supply = <&pp3300_s3>;

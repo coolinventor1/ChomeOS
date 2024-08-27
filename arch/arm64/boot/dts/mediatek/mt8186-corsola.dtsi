@@ -75,6 +75,38 @@
 		};
 	};
 
+	pp1000_edpbrdg: regulator-pp1000-edpbrdg {
+		compatible = "regulator-fixed";
+		regulator-name = "pp1000_edpbrdg";
+		pinctrl-names = "default";
+		pinctrl-0 = <&en_pp1000_edpbrdg>;
+		enable-active-high;
+		regulator-boot-on;
+		gpios = <&pio 29 GPIO_ACTIVE_HIGH>;
+		vin-supply = <&mt6366_vs2_reg>;
+	};
+
+	/* dp bridge anx7625bh regulators config */
+	pp1100_dpbrdg: regulator-pp1100-dpbrdg {
+		compatible = "regulator-fixed";
+		regulator-name = "pp1100_dpbrdg";
+		pinctrl-names = "default";
+		pinctrl-0 = <&en_pp1100_dpbrdg>;
+		enable-active-high;
+		regulator-boot-on;
+		gpios = <&pio 36 GPIO_ACTIVE_HIGH>;
+		vin-supply = <&mt6366_vs2_reg>;
+	};
+
+	pp1800_alw: regulator-pp1800-alw {
+		compatible = "regulator-fixed";
+		regulator-name = "pp1800_alw";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+	};
+
 	pp1800_dpbrdg_dx: regulator-pp1800-dpbrdg-dx {
 		compatible = "regulator-fixed";
 		pinctrl-names = "default";
@@ -85,6 +117,26 @@
 		vin-supply = <&mt6366_vio18_reg>;
 	};
 
+	pp1800_edpbrdg_dx: regulator-pp1800-edpbrdg-dx {
+		compatible = "regulator-fixed";
+		regulator-name = "pp1800_edpbrdg_dx";
+		pinctrl-names = "default";
+		pinctrl-0 = <&en_pp1800_edpbrdg>;
+		enable-active-high;
+		regulator-boot-on;
+		gpios = <&pio 30 GPIO_ACTIVE_HIGH>;
+		vin-supply = <&mt6366_vio18_reg>;
+	};
+
+	pp3300_alw: regulator-pp300-alw {
+		compatible = "regulator-fixed";
+		regulator-name = "pp3300_alw";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+	};
+
 	pp3300_disp_x: regulator-pp3300-disp-x {
 		compatible = "regulator-fixed";
 		pinctrl-names = "default";
@@ -93,6 +145,28 @@
 		regulator-name = "pp3300_disp_x";
 		enable-active-high;
 		regulator-boot-on;
+		vin-supply = <&pp3300_z2>;
+	};
+
+	pp3300_dpbrdg_dx: regulator-pp3300-dpbrdg-dx {
+		compatible = "regulator-fixed";
+		regulator-name = "pp3300_dpbrdg_dx";
+		pinctrl-names = "default";
+		pinctrl-0 = <&en_pp3300_dpbrdg>;
+		enable-active-high;
+		regulator-boot-on;
+		gpios = <&pio 38 GPIO_ACTIVE_HIGH>;
+		vin-supply = <&pp3300_z2>;
+	};
+
+	pp3300_edp_dx: regulator-pp3300-edp-dx {
+		compatible = "regulator-fixed";
+		regulator-name = "pp3300_edp_dx";
+		pinctrl-names = "default";
+		pinctrl-0 = <&en_pp3300_edpbrdg>;
+		enable-active-high;
+		regulator-boot-on;
+		gpios = <&pio 31 GPIO_ACTIVE_HIGH>;
 		vin-supply = <&pp3300_z2>;
 	};
 
@@ -959,9 +1033,44 @@
 		};
 	};
 
+	en_pp1000_edpbrdg: en-pp1000-edpbrdg {
+		pins1 {
+			pinmux = <PINMUX_GPIO29__FUNC_GPIO29>;
+			output-low;
+		};
+	};
+
+	en_pp1100_dpbrdg: en-pp1100-dpbrdg {
+		pins1 {
+			pinmux = <PINMUX_GPIO36__FUNC_GPIO36>;
+			output-low;
+		};
+	};
+
 	en_pp1800_dpbrdg: en-pp1800-dpbrdg-pins {
 		pins-vreg-en {
 			pinmux = <PINMUX_GPIO39__FUNC_GPIO39>;
+			output-low;
+		};
+	};
+
+	en_pp1800_edpbrdg: en-pp1800-edpbrdg {
+		pins1 {
+			pinmux = <PINMUX_GPIO30__FUNC_GPIO30>;
+			output-low;
+		};
+	};
+
+	en_pp3300_dpbrdg: en-pp3300-dpbrdg {
+		pins1 {
+			pinmux = <PINMUX_GPIO38__FUNC_GPIO38>;
+			output-low;
+		};
+	};
+
+	en_pp3300_edpbrdg: en-pp3300-edpbrdg {
+		pins1 {
+			pinmux = <PINMUX_GPIO31__FUNC_GPIO31>;
 			output-low;
 		};
 	};

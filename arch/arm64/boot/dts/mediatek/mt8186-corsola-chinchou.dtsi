@@ -5,7 +5,6 @@
 
 /dts-v1/;
 #include "mt8186-corsola.dtsi"
-#include "mt8186-corsola-it6505.dtsi"
 
 / {
 	pp3300_micvdd_s3: regulator-pp3300_micvdd_s3 {

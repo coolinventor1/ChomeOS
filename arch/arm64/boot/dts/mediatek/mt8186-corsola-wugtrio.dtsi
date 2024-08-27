@@ -5,7 +5,6 @@
 
 /dts-v1/;
 #include "mt8186-corsola-starmie.dtsi"
-#include "mt8186-corsola-it6505.dtsi"
 
 /delete-node/ &en_pp6000_mipi_disp_150ma;
 /delete-node/ &pp6000_mipi_disp_150ma_fixed_pins;

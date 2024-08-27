@@ -64,7 +64,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&pen_eject>;
 
-		pen_insert: pen-insert-switch {
+		pen_insert: pen-insert {
 			label = "Pen Insert";
 			/* Insert = low, eject = high */
 			gpios = <&pio 18 GPIO_ACTIVE_LOW>;
@@ -332,7 +332,7 @@
 	wifi_pwrseq: wifi-pwrseq {
 		compatible = "mmc-pwrseq-simple";
 		pinctrl-names = "default";
-		pinctrl-0 = <&wifi_enable_pin>;
+		pinctrl-0 = <&wifi_pins_pwrseq>;
 		post-power-on-delay-ms = <50>;
 		reset-gpios = <&pio 54 GPIO_ACTIVE_LOW>;
 	};
@@ -340,7 +340,7 @@
 	wifi_wakeup: wifi-wakeup {
 		compatible = "gpio-keys";
 		pinctrl-names = "default";
-		pinctrl-0 = <&wifi_wakeup_pin>;
+		pinctrl-0 = <&wifi_pins_wakeup>;
 
 		wowlan-event {
 			label = "Wake on WiFi";
@@ -397,9 +397,9 @@
 };
 
 &dpi0 {
-	pinctrl-names = "default", "sleep";
-	pinctrl-0 = <&dpi_pins_default>;
-	pinctrl-1 = <&dpi_pins_sleep>;
+	pinctrl-names = "sleep", "default";
+	pinctrl-0 = <&dpi_pin_default>;
+	pinctrl-1 = <&dpi_pin_func>;
 	status = "okay";
 };
 
@@ -974,7 +974,15 @@
 		};
 	};
 
-	dpi_pins_sleep: dpi-sleep-pins {
+	da7219_pins: da7219-pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO17__FUNC_GPIO17>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+
+	dpi_pin_default: dpi-pin-default {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO103__FUNC_GPIO103>,
 				 <PINMUX_GPIO104__FUNC_GPIO104>,
@@ -997,7 +1005,7 @@
 		};
 	};
 
-	dpi_pins_default: dpi-default-pins {
+	dpi_pin_func: dpi-pin-func {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO103__FUNC_DPI_DATA0>,
 				 <PINMUX_GPIO104__FUNC_DPI_DATA1>,
@@ -1331,12 +1339,29 @@
 		};
 	};
 
+	panel_pins_default: panel-pins-default {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO98__FUNC_GPIO98>,
+				<PINMUX_GPIO96__FUNC_GPIO96>;
+			slew-rate = <1>;
+			output-high;
+		};
+	};
+
 	pen_eject: pen-eject-pins {
 		pins {
 			pinmux = <PINMUX_GPIO18__FUNC_GPIO18>;
 			input-enable;
 			/* External pull-up. */
 			bias-disable;
+		};
+	};
+
+	ps8640_pins: ps8640-default-pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO96__FUNC_GPIO96>,
+				 <PINMUX_GPIO98__FUNC_GPIO98>;
+			output-low;
 		};
 	};
 
@@ -1383,6 +1408,14 @@
 		};
 	};
 
+	sar_sensor_pins: sar-sensor-pins {
+		pin-irq {
+			pinmux = <PINMUX_GPIO5__FUNC_GPIO5>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+
 	spmi_pins: spmi-pins {
 		pins-bus {
 			pinmux = <PINMUX_GPIO183__FUNC_SPMI_SCL>,
@@ -1416,13 +1449,13 @@
 		};
 	};
 
-	wifi_enable_pin: wifi-enable-pins {
+	wifi_pins_pwrseq: wifipwrseq {
 		pins-wifi-enable {
 			pinmux = <PINMUX_GPIO54__FUNC_GPIO54>;
 		};
 	};
 
-	wifi_wakeup_pin: wifi-wakeup-pins {
+	wifi_pins_wakeup: wifi-pins-wakeup {
 		pins-wifi-wakeup {
 			pinmux = <PINMUX_GPIO7__FUNC_GPIO7>;
 			input-enable;

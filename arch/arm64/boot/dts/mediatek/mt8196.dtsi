@@ -1375,7 +1375,9 @@
 			reg = <0 0x16700000 0 0x1000>,
 				<0 0x16703e00 0 0x0100>;
 			reg-names = "mac", "ippc";
-			interrupts = <GIC_SPI 600 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupts-extended = <&gic GIC_SPI 600 IRQ_TYPE_LEVEL_HIGH 0>,
+					      <&pio 273 IRQ_TYPE_LEVEL_LOW>;
+			interrupt-names = "host","wakeup";
 			phy-cells = <1>;
 			phys = <&u2port0 PHY_TYPE_USB2>,
 				   <&u3port0 PHY_TYPE_USB3>;
@@ -1383,6 +1385,8 @@
 			#size-cells = <2>;
 			clocks = <&clk26m>;
 			clock-names = "sys_ck";
+			mediatek,syscon-wakeup = <&usbwkcfg_ao_clk 0x200 107>;
+			wakeup-source;
 			status = "disabled";
 		};
 
@@ -1391,10 +1395,14 @@
 			reg = <0 0x16710000 0 0x1000>,
 			      <0 0x16713e00 0 0x0100>;
 			reg-names = "mac", "ippc";
-			interrupts = <GIC_SPI 603 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupts-extended = <&gic GIC_SPI 603 IRQ_TYPE_LEVEL_HIGH 0>,
+					      <&pio 276 IRQ_TYPE_LEVEL_LOW>;
+			interrupt-names = "host","wakeup";
 			phys = <&u2port1 PHY_TYPE_USB2>;
 			clocks = <&clk26m>;
 			clock-names = "sys_ck";
+			mediatek,syscon-wakeup = <&usbwkcfg_ao_clk 0x200 108>;
+			wakeup-source;
 			status = "disabled";
 		};
 
@@ -1447,6 +1455,16 @@
 				#phy-cells = <1>;
 				mediatek,u3-sw-efuse;
 			};
+		};
+
+		usbcfg_ao_clk: syscon@16790000 {
+			compatible = "mediatek,mt8196-usbcfg-ao", "syscon";
+			reg = <0 0x16790000 0 0x100>;
+		};
+
+		usbwkcfg_ao_clk: syscon@167a0000 {
+			compatible = "mediatek,mt8196-usbwkcfg-ao", "syscon";
+			reg = <0 0x167a0000 0 0x1000>;
 		};
 
 		ufscfg_ao_sec_clk: syscon@16890000 {

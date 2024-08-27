@@ -16,6 +16,24 @@
       "message": "Note that firmware is still going to pass `/chosen/kaslr-seed` in the DT. I assume that\u0027s fine and will simply have no effect.",
       "revId": "a3189025d276baf4ba6b4d85664bcd54375aec7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5253eb7_857de54d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-08-27T23:40:09Z",
+      "side": 1,
+      "message": "I can\u0027t see how it would cause a problem, but good to note.",
+      "parentUuid": "cfc3ec1b_a6bb2a20",
+      "revId": "a3189025d276baf4ba6b4d85664bcd54375aec7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

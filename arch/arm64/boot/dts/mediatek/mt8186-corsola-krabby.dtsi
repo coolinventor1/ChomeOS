@@ -95,24 +95,6 @@
 };
 
 &pio {
-	i2c4_pins: i2c4-pins {
-		pins-bus {
-			pinmux = <PINMUX_GPIO136__FUNC_SDA4>,
-				 <PINMUX_GPIO135__FUNC_SCL4>;
-			bias-disable;
-			drive-strength = <4>;
-			input-enable;
-		};
-	};
-
-	ps8640_pins: ps8640-pins {
-		pins-pwrdn-rst {
-			pinmux = <PINMUX_GPIO96__FUNC_GPIO96>,
-				 <PINMUX_GPIO98__FUNC_GPIO98>;
-			output-low;
-		};
-	};
-
 	sar_sensor_pins: sar-sensor-pins {
 		pins-irq {
 			pinmux = <PINMUX_GPIO5__FUNC_GPIO5>;

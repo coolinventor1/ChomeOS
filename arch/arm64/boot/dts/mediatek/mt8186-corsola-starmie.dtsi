@@ -18,16 +18,6 @@
 		pinctrl-0 = <&pp6000_mipi_disp_150ma_fixed_pins>;
 	};
 
-	rt1019p: rt1019p {
-		status = "okay";
-
-		compatible = "realtek,rt1019p";
-		pinctrl-names = "default";
-		pinctrl-0 = <&rt1019p_pins_default>;
-		sdb-gpios = <&pio 150 GPIO_ACTIVE_HIGH>;
-		#sound-dai-cells = <0>;
-	};
-
 	tboard_thermistor1: thermal-sensor1 {
 		compatible = "generic-adc-thermal";
 		#thermal-sensor-cells = <0>;
@@ -160,21 +150,6 @@
 
 &i2c4 {
 	status = "disabled";
-};
-
-&i2c5 {
-	clock-frequency = <400000>;
-
-	rt5682s: rt5682s@1a {
-		compatible = "realtek,rt5682s";
-		reg = <0x1a>;
-		interrupt-parent = <&pio>;
-		interrupts = <17 IRQ_TYPE_EDGE_BOTH>;
-		realtek,jd-src = <1>;
-		AVDD-supply = <&mt6366_vio18_reg>;
-		MICVDD-supply = <&pp3300_z2>;
-		#sound-dai-cells = <0>;
-	};
 };
 
 &mmc1_pins_default {

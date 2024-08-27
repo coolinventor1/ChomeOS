@@ -25,15 +25,6 @@
 			wakeup-source;
 		};
 	};
-
-	rt1019p: rt1019p {
-		compatible = "realtek,rt1019p";
-		pinctrl-names = "default";
-		pinctrl-0 = <&rt1019p_pins_default>;
-		sdb-gpios = <&pio 150 GPIO_ACTIVE_HIGH>;
-		#sound-dai-cells = <0>;
-		status = "okay";
-	};
 };
 
 &dsi_out {
@@ -119,19 +110,6 @@
 		interrupts-extended = <&pio 11 IRQ_TYPE_LEVEL_LOW>;
 		vcc-supply = <&pp3300_s3>;
 		wakeup-source;
-	};
-};
-
-&i2c5 {
-	rt5682s: rt5682s@1a {
-		compatible = "realtek,rt5682s";
-		reg = <0x1a>;
-		interrupt-parent = <&pio>;
-		interrupts = <17 IRQ_TYPE_EDGE_BOTH>;
-		realtek,jd-src = <1>;
-		AVDD-supply = <&mt6366_vio18_reg>;
-		MICVDD-supply = <&pp3300_z2>;
-		#sound-dai-cells = <0>;
 	};
 };
 

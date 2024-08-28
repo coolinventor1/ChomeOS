@@ -316,7 +316,7 @@ struct mtk_vcodec_dec_dev {
 
 	enum mtk_vcodec_dec_chip_name chip_name;
 
-#ifdef CONFIG_VIDEO_MEDIATEK_VCODEC_TEE
+#if IS_ENABLED(CONFIG_VIDEO_MEDIATEK_VCODEC_TEE)
 	struct mtk_vdec_optee_private *optee_private;
 #endif
 };

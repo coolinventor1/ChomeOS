@@ -16,6 +16,24 @@
       "message": "nit: Would it be useful to paste the lockdep error that we are fixing?",
       "revId": "f82afa6e07f49d2f6e2b185b64f37f3c951afb18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ae0d70_f165daa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-08-28T01:45:23Z",
+      "side": 1,
+      "message": "So I thought about it and decided not to do it, because we have b/ link with the backtrace.",
+      "parentUuid": "e12beef5_2b012d6e",
+      "revId": "f82afa6e07f49d2f6e2b185b64f37f3c951afb18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -94,7 +94,7 @@ struct mtk_vdec_optee_private {
 	struct mutex tee_mutex;
 };
 
-#ifdef CONFIG_VIDEO_MEDIATEK_VCODEC_TEE
+#if IS_ENABLED(CONFIG_VIDEO_MEDIATEK_VCODEC_TEE)
 /**
  * mtk_vcodec_dec_optee_open - setup the communication channels with TA.
  * @vcodec_dev: pointer to the mtk_vcodec_dec_dev of the device

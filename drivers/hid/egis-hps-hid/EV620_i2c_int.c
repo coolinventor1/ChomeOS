@@ -873,7 +873,7 @@ static void hid_ll_int(struct work_struct *work)
 /****************************************************************************/
 /* IRQ handler - fired on interrupt                                         */
 /****************************************************************************/
-static irqreturn_t EV620_irq_handler(int irq, void *dev_id, struct pt_regs *regs) {
+static irqreturn_t EV620_irq_handler(int irq, void *dev_id) {
    	int value;
    	unsigned long flags;
  
@@ -933,11 +933,9 @@ static int i2c_hid_alloc_buffers(struct i2c_hid *ihid, size_t report_size)
 }
 #endif
 
-static int EV620_remove(struct i2c_client *client)
+static void EV620_remove(struct i2c_client *client)
 {
 	printk("%s Enter\n", __func__);
-	
-	return 0;
 }
 
 static const struct of_device_id ev620_of_match[] = {
@@ -1260,7 +1258,7 @@ static int hid_ll_raw_request(struct hid_device *hid, unsigned char reportnum, u
 	struct i2c_hid_desc *hdesc;	
 	struct ev620_hid_data *hid_data = hid->driver_data;
 
-	printk("%s enter rtype: %d, reqtype: %d, len: %d\n", __func__, rtype, reqtype, len);
+	printk("%s enter rtype: %d, reqtype: %d, len: %zu\n", __func__, rtype, reqtype, len);
 
 	switch (rtype) {
 		case HID_FEATURE_REPORT:
@@ -1351,7 +1349,7 @@ struct hid_ll_driver ev620_hid_ll_driver = {
         .raw_request  = hid_ll_raw_request,
 };
 
-static int EV620_probe(struct i2c_client *client, const struct i2c_device_id *id)
+static int EV620_probe(struct i2c_client *client)
 {
 //	int i = 0;
         int ret = 0;

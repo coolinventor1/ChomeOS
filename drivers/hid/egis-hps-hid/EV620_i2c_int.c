@@ -18,9 +18,6 @@
 #define HID_PHY_DEV	"EV620 HPD-ALS Sensor (I2C)"
 
 struct i2c_client *EV620_client = NULL;
-
-struct hid_device *hid = NULL;
-
 int ready = 0;
 
 /* BIOMETRIC PRESENCE*/
@@ -1302,7 +1299,7 @@ static int EV620_probe(struct i2c_client *client)
 //	int check = 0;
 //	char int_en = 0;
 //	struct i2c_timings *t = kzalloc(sizeof(struct i2c_timings), GFP_KERNEL);
-
+	struct hid_device *hid = NULL;
 	struct ev620_hid_data *hid_data;
 
 	EV620_client = client;

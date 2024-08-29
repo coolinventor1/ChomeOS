@@ -1372,4 +1372,6 @@ source "drivers/hid/amd-sfh-hid/Kconfig"
 
 source "drivers/hid/surface-hid/Kconfig"
 
+source "drivers/hid/egis-hps-hid/Kconfig"
+
 endif # HID_SUPPORT

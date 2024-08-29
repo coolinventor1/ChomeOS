@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config EGIS_HPS_HID
+	tristate "Egis HPS HID"
+	default n
+	depends on X86
+	depends on HID
+	help
+	  Driver obtained from the vendor.
+
+	  Say Y here if you want to support Egis HPS ISH. If unsure, say N.

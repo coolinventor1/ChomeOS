@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d67bf5b8_4ec174dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1550677
+      },
+      "writtenOn": "2024-08-29T20:55:06Z",
+      "side": 1,
+      "message": "Thanks for the clarification. Yes it looks like it should just be FROMLIST and I will also add the ALSA, usb-audio tags",
+      "parentUuid": "90b3acd3_69423bcc",
+      "revId": "ce28e598dfd4c18cc8ae3722fd79cf496f788e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2e7d12ce_d76e5ad5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -65,6 +83,24 @@
       "writtenOn": "2024-08-29T20:29:43Z",
       "side": 1,
       "message": "Line 356 states these should be in device id order.",
+      "revId": "ce28e598dfd4c18cc8ae3722fd79cf496f788e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "414a2c8b_fb0ec642",
+        "filename": "sound/usb/card.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1550677
+      },
+      "writtenOn": "2024-08-29T20:55:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1909921f_04aa936a",
       "revId": "ce28e598dfd4c18cc8ae3722fd79cf496f788e33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

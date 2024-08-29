@@ -1,0 +1,465 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "765e4ff1_23bb1c83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-29T19:20:34Z",
+      "side": 1,
+      "message": "please don\u0027t commit this patch to the existing review as is.\n\ncros format has made this patch difficult to review due to the excessive and incorrect formatting changes.\n\nRecommendation is to manually port over the new changes, resolve the formatting problems manually and then submit for review.",
+      "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850f3924_7aeb05a2",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-29T19:20:34Z",
+      "side": 1,
+      "message": "follow formatting precedent by placing each field declaration on a separate line.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a5bd7d8e_9195c28f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "\tTP_STRUCT__entry(\n\t\t__array(char, name, 128)\n\t\t__array(char, root, 128)\n\t\t__array(char, id, 32)\n\t\t__field(umode_t, mode)),\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "\tTP_STRUCT__entry(\n\t\t__array(char, name, 128)\n\t\t__array(char, root, 128)\n\t\t__array(char, id, 32)\n\t\t__field(umode_t, mode)),\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": "\tTP_STRUCT__entry(\n\t\t__array(char, name, 128)\n\t\t__array(char, root, 128)\n\t\t__array(char, id, 32)\n\t\t__field(uid_t, user)\n\t\t__field(gid_t, group)),\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 142,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "\tTP_STRUCT__entry(\n\t\t__array(char, name, 128)\n\t\t__array(char, root, 128)\n\t\t__array(char, id, 32)\n\t\t__field(uid_t, user)\n\t\t__field(gid_t, group)),\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 184,
+                "startChar": 0,
+                "endLine": 190,
+                "endChar": 0
+              },
+              "replacement": "\tTP_STRUCT__entry(\n\t\t__array(char, name, 128)\n\t\t__array(char, root, 128)\n\t\t__array(char, id, 32)\n\t\t__field(long, atime_sec)\n\t\t__field(long, atime_nsec)\n\t\t__field(long, mtime_sec)\n\t\t__field(long, mtime_nsec)),\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 233,
+                "startChar": 0,
+                "endLine": 239,
+                "endChar": 0
+              },
+              "replacement": "\tTP_STRUCT__entry(\n\t\t__array(char, name, 128)\n\t\t__array(char, root, 128)\n\t\t__array(char, id, 32)\n\t\t__field(long, atime_sec)\n\t\t__field(long, atime_nsec)\n\t\t__field(long, mtime_sec)\n\t\t__field(long, mtime_nsec)),\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 282,
+                "startChar": 0,
+                "endLine": 284,
+                "endChar": 0
+              },
+              "replacement": "\tTP_STRUCT__entry(\n\t\t__array(char, name, 128)\n\t\t__array(char, root, 128)\n\t\t__array(char, id, 32)),\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 318,
+                "startChar": 0,
+                "endLine": 320,
+                "endChar": 0
+              },
+              "replacement": "\tTP_STRUCT__entry(\n\t\t__array(char, name, 128)\n\t\t__array(char, root, 128)\n\t\t__array(char, id, 32)),\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 370,
+                "startChar": 0,
+                "endLine": 372,
+                "endChar": 0
+              },
+              "replacement": "\tTP_STRUCT__entry(\n\t\t__array(char, old_name, 128)\n\t\t__array(char, new_name, 128)),\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 399,
+                "startChar": 0,
+                "endLine": 401,
+                "endChar": 0
+              },
+              "replacement": "\tTP_STRUCT__entry(\n\t\t__array(char, old_name, 128)\n\t\t__array(char, new_name, 128)),\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 445,
+                "startChar": 0,
+                "endLine": 447,
+                "endChar": 0
+              },
+              "replacement": "\tTP_STRUCT__entry(\n\t\t__array(char, dev_name, 128)\n\t\t__array(char, target_name, 128)),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e09586_239d225b",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-29T19:20:34Z",
+      "side": 1,
+      "message": "small comment about how we\u0027re reserving space for the null character.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 66
+      },
+      "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "341795b4_bc6c33b2",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-29T19:20:34Z",
+      "side": 1,
+      "message": "place each assignment on a separate line.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b90274c9_e58213db",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-29T19:20:34Z",
+      "side": 1,
+      "message": "split into separate lines.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f39c3dc1_cee9a223",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 114,
+                "endChar": 0
+              },
+              "replacement": "\t\t__entry-\u003ename[0] \u003d \u0027\\0\u0027;\n\t\t__entry-\u003eroot[0] \u003d \u0027\\0\u0027;\n\t\t__entry-\u003eid[0] \u003d \u0027\\0\u0027;\n\t\t__entry-\u003euser \u003d user;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3afc12a8_f18e77ca",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-29T19:20:34Z",
+      "side": 1,
+      "message": "check for nulness of times",
+      "range": {
+        "startLine": 183,
+        "startChar": 27,
+        "endLine": 183,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2aa3f1a4_2657a533",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 184,
+                "endChar": 0
+              },
+              "replacement": "\tTP_CONDITION(path \u0026\u0026 path-\u003edentry \u0026\u0026 path-\u003edentry-\u003ed_inode \u0026\u0026 times),\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "\tTP_CONDITION(path \u0026\u0026 path-\u003edentry \u0026\u0026 path-\u003edentry-\u003ed_inode \u0026\u0026 times),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "774aab2a_418c7645",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-29T19:20:34Z",
+      "side": 1,
+      "message": "each field declaration on a separate line.",
+      "range": {
+        "startLine": 184,
+        "startChar": 10,
+        "endLine": 189,
+        "endChar": 22
+      },
+      "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2f1513_47ce9ca9",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-29T19:20:34Z",
+      "side": 1,
+      "message": "no need to check for `times` if we make it part of the tracepoint conditional",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 204,
+        "endChar": 53
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0a931354_927bc814",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 183,
+                "endChar": 0
+              },
+              "replacement": "\tTP_PROTO(const struct path *path, struct timespec64 *times,\n\t\t unsigned int flags),\n\tTP_ARGS(path, times, flags),\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "\t\t__entry-\u003eatime_sec \u003d times[0].tv_sec;\n\t\t__entry-\u003eatime_nsec \u003d times[0].tv_nsec;\n\t\t__entry-\u003emtime_sec \u003d times[1].tv_sec;\n\t\t__entry-\u003emtime_nsec \u003d times[1].tv_nsec;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 230,
+                "startChar": 0,
+                "endLine": 232,
+                "endChar": 0
+              },
+              "replacement": "\tTP_PROTO(const struct path *path, struct timespec64 *times,\n\t\t unsigned int flags, int ret),\n\tTP_ARGS(path, times, flags, ret),\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": "\t\t__entry-\u003eatime_sec \u003d times[0].tv_sec;\n\t\t__entry-\u003eatime_nsec \u003d times[0].tv_nsec;\n\t\t__entry-\u003emtime_sec \u003d times[1].tv_sec;\n\t\t__entry-\u003emtime_nsec \u003d times[1].tv_nsec;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3ea1c8_79603cb8",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2024-08-29T19:20:34Z",
+      "side": 1,
+      "message": "check for nullness of times in the condition and remove checks in the assign macro",
+      "range": {
+        "startLine": 232,
+        "startChar": 32,
+        "endLine": 232,
+        "endChar": 61
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7ba8fb79_095a6b59",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 183,
+                "startChar": 0,
+                "endLine": 184,
+                "endChar": 0
+              },
+              "replacement": "\tTP_CONDITION(path \u0026\u0026 path-\u003edentry \u0026\u0026 path-\u003edentry-\u003ed_inode \u0026\u0026 times),\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "\t\t__entry-\u003eatime_sec \u003d times[0].tv_sec;\n\t\t__entry-\u003eatime_nsec \u003d times[0].tv_nsec;\n\t\t__entry-\u003emtime_sec \u003d times[1].tv_sec;\n\t\t__entry-\u003emtime_nsec \u003d times[1].tv_nsec;\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 232,
+                "startChar": 0,
+                "endLine": 233,
+                "endChar": 0
+              },
+              "replacement": "\tTP_CONDITION(path \u0026\u0026 path-\u003edentry \u0026\u0026 path-\u003edentry-\u003ed_inode \u0026\u0026 times),\n"
+            },
+            {
+              "path": "include/trace/events/cros_file.h",
+              "range": {
+                "startLine": 250,
+                "startChar": 0,
+                "endLine": 254,
+                "endChar": 0
+              },
+              "replacement": "\t\t__entry-\u003eatime_sec \u003d times[0].tv_sec;\n\t\t__entry-\u003eatime_nsec \u003d times[0].tv_nsec;\n\t\t__entry-\u003emtime_sec \u003d times[1].tv_sec;\n\t\t__entry-\u003emtime_nsec \u003d times[1].tv_nsec;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

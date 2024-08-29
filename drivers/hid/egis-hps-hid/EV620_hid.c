@@ -137,7 +137,7 @@ static int ev610_hpd_probe(struct platform_device *pdev)
 	ev610_state->common_attributes.pdev = pdev;
 #if 1 
 	ret = hid_sensor_parse_common_attributes(hsdev, hsdev->usage,
-			&ev610_state->common_attributes);
+			&ev610_state->common_attributes, NULL, 0);
 #else
 	ret = hid_sensor_parse_common_attributes(hsdev, HID_USAGE_SENSOR_PROX,
 			&ev610_state->common_attributes);

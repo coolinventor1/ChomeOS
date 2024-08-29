@@ -18,7 +18,6 @@
 #define HID_PHY_DEV	"EV620 HPD-ALS Sensor (I2C)"
 
 struct i2c_client *EV620_client = NULL;
-struct i2c_adapter *EV620_i2c_adapter = NULL;
 
 struct hid_device *hid = NULL;
 
@@ -890,17 +889,6 @@ static int i2c_hid_alloc_buffers(struct i2c_hid *ihid, size_t report_size)
 }
 #endif
 
-static void EV620_remove(struct i2c_client *client)
-{
-	printk("%s Enter\n", __func__);
-}
-
-static const struct of_device_id ev620_of_match[] = {
-        { .compatible = "EgisVision,EV620" },
-        {},
-};
-//MODULE_DEVICE_TABLE(of, ev610_of_match);
-
 static const struct i2c_device_id EV620_idtable[] = {
       { "EV620", 0},
       { },
@@ -1317,6 +1305,8 @@ static int EV620_probe(struct i2c_client *client)
 
 //	struct ev610_hid_data *hid_data;
 
+	EV620_client = client;
+
 	hid_data = devm_kzalloc(&client->dev, sizeof(*hid_data), GFP_KERNEL);
 	
 	hid_data->hdesc = kzalloc(sizeof(struct i2c_hid_desc), GFP_KERNEL);
@@ -1432,46 +1422,11 @@ static int EV620_probe(struct i2c_client *client)
 	return ret;
 }
 
-static struct i2c_driver EV620_i2c_driver = {
-	.driver = {
-		.name = "EV620",
-		.owner = THIS_MODULE,
-		.of_match_table = of_match_ptr(ev620_of_match),
-	},
-
-	.probe = EV620_probe,
-	.remove = EV620_remove,
-	.id_table = EV620_idtable,
-};
-
-/****************************************************************************/
-/* This function configures interrupts.                                     */
-/****************************************************************************/
-int EV620_int_config(void) {
-	int ret = 0;
-#if 0
-	EV610_i2c_adapter = i2c_get_adapter(1);
-	client = i2c_new_client_device(EV610_i2c_adapter, &EV610_i2c_board_info);
-	ret = i2c_add_driver(&EV610_i2c_driver);
-#endif
-//	client = kzalloc(sizeof(struct i2c_client), GFP_KERNEL);
-#if 1
-
-	EV620_i2c_adapter = i2c_get_adapter(1);
-	
-	EV620_client = i2c_new_client_device(EV620_i2c_adapter, &EV620_i2c_board_info);
-
-	ret = i2c_add_driver(&EV620_i2c_driver);
-
-#endif
-   	return ret;
-}
-
 
 /****************************************************************************/
 /* This function releases interrupts.                                       */
 /****************************************************************************/
-void EV620_int_release(void)
+void EV620_remove(struct i2c_client *client)
 {
 	cancel_delayed_work_sync(&hid_data->int_work);
 
@@ -1479,13 +1434,9 @@ void EV620_int_release(void)
 	kfree(hid_data->als_input);
 	kfree(hid_data->feature);
 
-	devm_kfree(&EV620_client->dev, hid->driver_data);
+	hid_destroy_device(hid_data->hid);
 
-	hid_destroy_device(hid);
-
-	i2c_unregister_device(EV620_client);
-   	i2c_put_adapter(EV620_i2c_adapter);
-   	i2c_del_driver(&EV620_i2c_driver);
+	devm_kfree(&client->dev, hid_data);
 
 //	devm_kfree(&client->dev, hid->driver_data);
 
@@ -1494,32 +1445,27 @@ void EV620_int_release(void)
 	return;
 }
 
+#ifdef CONFIG_ACPI
+static const struct acpi_device_id ev620_acpi_match[] = {
+        { "EGIS0620", 0 },
+        { },
+};
+MODULE_DEVICE_TABLE(acpi, ev620_acpi_match);
+#endif
 
-/****************************************************************************/
-/* Module init / cleanup block.                                             */
-/****************************************************************************/
-int EV620_init(void) 
-{
-	int ret = 0;
+static struct i2c_driver EV620_i2c_driver = {
+	.driver = {
+		.name = "EV620",
+		.owner = THIS_MODULE,
+		.acpi_match_table = ACPI_PTR(ev620_acpi_match),
+	},
 
-	printk(KERN_NOTICE "Hello !\n");
-	
-	ret = EV620_int_config();
+	.probe = EV620_probe,
+	.remove = EV620_remove,
+	.id_table = EV620_idtable,
+};
 
-	return ret;
-}
-
-void EV620_cleanup(void)
-{
-   	printk(KERN_NOTICE "Goodbye\n");
-   
-   	EV620_int_release();
-
-   	return;
-}
-
-module_init(EV620_init);
-module_exit(EV620_cleanup);
+module_i2c_driver(EV620_i2c_driver);
 
 /****************************************************************************/
 /* Module licensing/description block.                                      */

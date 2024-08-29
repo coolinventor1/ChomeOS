@@ -48,6 +48,9 @@ static const struct iio_chan_spec ev610_channels[] = {
                 BIT(IIO_CHAN_INFO_SAMP_FREQ) |
                 BIT(IIO_CHAN_INFO_HYSTERESIS),
                 .scan_index = CHANNEL_SCAN_INDEX_PRESENCE,
+		.scan_type.sign = 's',
+		.scan_type.realbits = 8,
+		.scan_type.storagebits = 32,
         }
 };
 

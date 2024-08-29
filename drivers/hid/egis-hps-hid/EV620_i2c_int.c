@@ -17,7 +17,7 @@
 
 #define HID_PHY_DEV	"EV620 HPD-ALS Sensor (I2C)"
 
-struct i2c_client *client = NULL;
+struct i2c_client *EV620_client = NULL;
 struct i2c_adapter *EV620_i2c_adapter = NULL;
 
 struct hid_device *hid = NULL;
@@ -812,7 +812,7 @@ static void hid_ll_int(struct work_struct *work)
 			hid_hw_request(hid_data->hid, report, HID_REQ_GET_REPORT);
 		}
 #else
-		ret = EV620_i2c_read(client, 0x0, 11, input_buf);
+		ret = EV620_i2c_read(EV620_client, 0x0, 11, input_buf);
 		len = input_buf[0];
 		report_id = input_buf[2];
 
@@ -943,17 +943,17 @@ void get_hpd_descriptor(struct work_struct *work)
 		kfree(hid_data->hdesc);
 #if 1
 		/*** HPD ***/
-		ret = EV620_i2c_get_hpd_feature(client, 0, 6, NULL);
-		ret = EV620_i2c_read(client, 0x0, 17, hpd_feature_buf);
+		ret = EV620_i2c_get_hpd_feature(EV620_client, 0, 6, NULL);
+		ret = EV620_i2c_read(EV620_client, 0x0, 17, hpd_feature_buf);
 		len = hpd_feature_buf[0] + 2;
 		printk("%s len: %d\n", __func__, len);
 		for (i=0; i<len; i++) {
 			printk("%s hpd feature[%d]: %X\n", __func__, i, hpd_feature_buf[i]);
 		}
 
-		ret = EV620_i2c_set_hpd_feature1(client, 0, 0, hpd_feature_buf);
-		ret = EV620_i2c_get_hpd_feature(client, 0, 6, NULL);
-		ret = EV620_i2c_read(client, 0x0, 17, hpd_feature_buf);
+		ret = EV620_i2c_set_hpd_feature1(EV620_client, 0, 0, hpd_feature_buf);
+		ret = EV620_i2c_get_hpd_feature(EV620_client, 0, 6, NULL);
+		ret = EV620_i2c_read(EV620_client, 0x0, 17, hpd_feature_buf);
 #if 0
         	ret = EV620_i2c_set_hpd_feature2(client, 0, 0, NULL);
 		ret = EV620_i2c_get_hpd_feature(client, 0, 6, NULL);
@@ -962,22 +962,22 @@ void get_hpd_descriptor(struct work_struct *work)
 		msleep(5);
 
 		/*** ALS/ACS ***/
-		ret = EV620_i2c_get_acs_feature(client, 0, 6, NULL);
-		ret = EV620_i2c_read(client, 0x0, 23, als_feature_buf);
+		ret = EV620_i2c_get_acs_feature(EV620_client, 0, 6, NULL);
+		ret = EV620_i2c_read(EV620_client, 0x0, 23, als_feature_buf);
 		len = als_feature_buf[0] + 2;
 		printk("%s len: %d\n", __func__, len);
 		for (i=0; i<len; i++) {
 			printk("%s acs feature[%d]: %X\n", __func__, i, als_feature_buf[i]);
 		}
 
-		ret = EV620_i2c_set_acs_feature1(client, 0, 0, als_feature_buf);
-		ret = EV620_i2c_get_acs_feature(client, 0, 6, NULL);
-		ret = EV620_i2c_read(client, 0x0, 23, als_feature_buf);
+		ret = EV620_i2c_set_acs_feature1(EV620_client, 0, 0, als_feature_buf);
+		ret = EV620_i2c_get_acs_feature(EV620_client, 0, 6, NULL);
+		ret = EV620_i2c_read(EV620_client, 0x0, 23, als_feature_buf);
 
 	  	msleep(5);
 
-		ret = EV620_i2c_set_hpd_feature2(client, 0, 0, NULL);	
-		ret = EV620_i2c_set_acs_feature2(client, 0, 0, NULL);
+		ret = EV620_i2c_set_hpd_feature2(EV620_client, 0, 0, NULL);
+		ret = EV620_i2c_set_acs_feature2(EV620_client, 0, 0, NULL);
 #if 0
 		ret = EV620_i2c_get_acs_feature(client, 0, 6, NULL);
 		ret = EV620_i2c_read(client, 0x0, 23, feature_buf);
@@ -1246,7 +1246,7 @@ static int hid_ll_raw_request(struct hid_device *hid, unsigned char reportnum, u
 		break;
 		case HID_INPUT_REPORT:
 			printk("%s Input report enter, reportnum: %d\n", __func__, reportnum);
-			ret = EV620_i2c_read(client, 0, 0x1E, buf);
+			ret = EV620_i2c_read(EV620_client, 0, 0x1E, buf);
 			length = *(buf + 0);
 			printk("%s INPUT_REPORT i2c read length: %d (%X)\n", __func__, length, length);
 			if ((reportnum == 1) && (length == 0x1E)) {
@@ -1265,7 +1265,7 @@ static int hid_ll_raw_request(struct hid_device *hid, unsigned char reportnum, u
 				if (be16_to_cpu(hid_data->hdesc->wVendorID) == 0x36EF) {
 					msleep(100);
 					hid_data->hdesc->wReportDescLength = 722;
-					ret = EV620_i2c_read(client, be16_to_cpu(hid_data->hdesc->wReportDescRegister), hid_data->hdesc->wReportDescLength, report_desc);
+					ret = EV620_i2c_read(EV620_client, be16_to_cpu(hid_data->hdesc->wReportDescRegister), hid_data->hdesc->wReportDescLength, report_desc);
 					for (i=0; i<hid_data->hdesc->wReportDescLength; i++) {
 //						printk("[%02X]", report_desc[i]);
 					}
@@ -1282,7 +1282,7 @@ static int hid_ll_raw_request(struct hid_device *hid, unsigned char reportnum, u
 		break;
 		case HID_OUTPUT_REPORT:
 			printk("%s Output report rtype: %d, reportnum: %d\n", __func__, rtype, reportnum);
-			ret = EV620_i2c_read(client, 0, len, buf);
+			ret = EV620_i2c_read(EV620_client, 0, len, buf);
 			length = *(buf + 0);
 			printk("%s OUTPUT_REPORT i2c read length: %d\n", __func__, length);
 			for (i=0; i<length; i++) {
@@ -1459,7 +1459,7 @@ int EV620_int_config(void) {
 
 	EV620_i2c_adapter = i2c_get_adapter(1);
 	
-	client = i2c_new_client_device(EV620_i2c_adapter, &EV620_i2c_board_info);
+	EV620_client = i2c_new_client_device(EV620_i2c_adapter, &EV620_i2c_board_info);
 
 	ret = i2c_add_driver(&EV620_i2c_driver);
 
@@ -1479,11 +1479,11 @@ void EV620_int_release(void)
 	kfree(hid_data->als_input);
 	kfree(hid_data->feature);
 
-	devm_kfree(&client->dev, hid->driver_data);
+	devm_kfree(&EV620_client->dev, hid->driver_data);
 
 	hid_destroy_device(hid);
 
-   	i2c_unregister_device(client);
+	i2c_unregister_device(EV620_client);
    	i2c_put_adapter(EV620_i2c_adapter);
    	i2c_del_driver(&EV620_i2c_driver);
 

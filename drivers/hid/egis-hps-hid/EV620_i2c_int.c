@@ -1450,7 +1450,7 @@ static const struct acpi_device_id ev620_acpi_match[] = {
         { "EGIS0620", 0 },
         { },
 };
-MODULE_DEVICE_TABLE(acpi, ev620_acpi_match);
+//MODULE_DEVICE_TABLE(acpi, ev620_acpi_match);
 #endif
 
 static struct i2c_driver EV620_i2c_driver = {

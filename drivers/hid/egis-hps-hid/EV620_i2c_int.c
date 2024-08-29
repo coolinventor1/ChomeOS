@@ -943,7 +943,7 @@ void get_hpd_descriptor(struct work_struct *work)
 
 	if (be16_to_cpu(hid_data->hdesc->wVendorID) != 0x00) {
 		printk("%s test hdesc\n", __func__);
-		kfree(hid_data->hdesc);
+		//kfree(hid_data->hdesc);
 #if 1
 		/*** HPD ***/
 		ret = EV620_i2c_get_hpd_feature(EV620_client, 0, 6, NULL);

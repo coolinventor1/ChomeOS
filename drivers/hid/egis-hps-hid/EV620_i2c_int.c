@@ -5,7 +5,6 @@
 #include <linux/init.h>
 
 #include <linux/interrupt.h>
-#include <linux/gpio.h>
 
 #include <linux/i2c.h>
 
@@ -17,17 +16,6 @@
 #define DRIVER_DESC   	"EV620 I2C HPD-ALS Test"
 
 #define HID_PHY_DEV	"EV620 HPD-ALS Sensor (I2C)"
-
-// we want GPIO_17 (pin 11 on P5 pinout raspberry pi rev. 2 board)
-// to generate interrupt
-#define GPIO_ANY_GPIO               17 
-
-// text below will be seen in 'cat /proc/interrupt' command
-#define GPIO_ANY_GPIO_DESC           "HPD interrupt"
-
-// below is optional, used in more complex code, in our case, this could be
-// NULL
-#define GPIO_ANY_GPIO_DEVICE_DESC    "EV620-HPD"
 
 struct i2c_client *client = NULL;
 struct i2c_adapter *EV620_i2c_adapter = NULL;
@@ -480,8 +468,6 @@ static u8 report_descriptor[] = {
 /****************************************************************************/
 /* Interrupts variables block                                               */
 /****************************************************************************/
-short int irq_any_gpio = 0;
-
 unsigned int ev620_int_en = 0;
 module_param(ev620_int_en, uint, S_IRUGO | S_IWUSR);
 MODULE_PARM_DESC(ev620_int_en, "parameter to enable or disable GPIO pin interrupt output");
@@ -874,28 +860,6 @@ static void hid_ll_int(struct work_struct *work)
 /* IRQ handler - fired on interrupt                                         */
 /****************************************************************************/
 static irqreturn_t EV620_irq_handler(int irq, void *dev_id) {
-   	int value;
-   	unsigned long flags;
- 
-   	// disable hard interrupts (remember them in flag 'flags')
-   	local_irq_save(flags);
-
-   	// NOTE:
-   	// Anonymous Sep 17, 2013, 3:16:00 PM:
-   	// You are putting printk while interupt are disabled. printk can block.
-   	// It's not a good practice.
-   	// 
-   	// hardware.coder:
-   	// http://stackoverflow.com/questions/8738951/printk-inside-an-interrupt-handler-is-it-really-that-bad
-
-   	value = gpio_get_value(GPIO_ANY_GPIO);
-   	printk(KERN_NOTICE "Interrupt [%d] for device %s was triggered %d !.\n", irq, (char *) dev_id, value);
-
-//	gpio_set_value(GPIO_ANY_GPIO, ~value);
-
-   	// restore hard interrupts
-   	local_irq_restore(flags);
-
 	if (ready )
 		schedule_delayed_work(&hid_data->int_work, 200);
 
@@ -1385,8 +1349,6 @@ static int EV620_probe(struct i2c_client *client)
 	printk("%s bus_freq_hz: %u, scl_rise_ns: %u\n", __func__, t->bus_freq_hz, t->scl_rise_ns);
 #endif
 
-	client->irq = irq_any_gpio;
-
 	if (!client->irq) {
                 dev_err(&client->dev,
                         "HID over i2c has not been provided an Int IRQ\n");
@@ -1399,6 +1361,12 @@ static int EV620_probe(struct i2c_client *client)
                                 "HID over i2c doesn't have a valid IRQ\n");
                 return client->irq;
         }
+
+	ret = devm_request_irq(&client->dev, client->irq, EV620_irq_handler, IRQF_TRIGGER_RISING, "EV620-HPD", hid_data);
+	if (ret) {
+                dev_err(&client->dev, "Error requesting irq %d\n", ret);
+		return ret;
+	}
 #if 1
 	hid_data->ihid = devm_kzalloc(&client->dev, sizeof(struct i2c_hid *), GFP_KERNEL);
 	if (!hid_data->ihid)
@@ -1440,7 +1408,7 @@ static int EV620_probe(struct i2c_client *client)
 		hid->driver_data = hid_data;
 
 		recv = strscpy(hid->phys, HID_PHY_DEV, sizeof(hid->phys));
-		recv = strscpy(hid->name, GPIO_ANY_GPIO_DESC, sizeof(hid->name));
+		recv = strscpy(hid->name, "EV620-HPD", sizeof(hid->name));
 	}
 
 	recv = hid_add_device(hid);
@@ -1495,32 +1463,6 @@ int EV620_int_config(void) {
 #endif
 //	client = kzalloc(sizeof(struct i2c_client), GFP_KERNEL);
 #if 1
-   	if (gpio_request(GPIO_ANY_GPIO, GPIO_ANY_GPIO_DESC)) {
-      		printk("GPIO request faiure: %s\n", GPIO_ANY_GPIO_DESC);
-      		return -EIO;
-   	}
-
-   	if (gpio_direction_input(GPIO_ANY_GPIO) != 0) {
-      		printk("GPIO %s Set Input failed\n", GPIO_ANY_GPIO_DESC);
-      		gpio_free(GPIO_ANY_GPIO);
-      		return -EIO;
-   	}
-
-   	if ( (irq_any_gpio = gpio_to_irq(GPIO_ANY_GPIO)) < 0 ) {
-      		printk("GPIO to IRQ mapping faiure %s\n", GPIO_ANY_GPIO_DESC);
-      		return -EIO;
-   	}
-
-   	printk(KERN_NOTICE "Mapped int %d\n", irq_any_gpio);
-
-   	if (request_irq(irq_any_gpio,
-                   	(irq_handler_t ) EV620_irq_handler,
-                   	IRQF_TRIGGER_RISING /*| IRQF_TRIGGER_FALLING*/,
-                   	GPIO_ANY_GPIO_DESC,
-                   	GPIO_ANY_GPIO_DEVICE_DESC)) {
-      		printk("Irq Request failure\n");
-      		return -EIO;
-   	}
 
 	EV620_i2c_adapter = i2c_get_adapter(1);
 	
@@ -1539,9 +1481,6 @@ int EV620_int_config(void) {
 void EV620_int_release(void)
 {
 	cancel_delayed_work_sync(&hid_data->int_work);
-
-	free_irq(irq_any_gpio, GPIO_ANY_GPIO_DEVICE_DESC);
-   	gpio_free(GPIO_ANY_GPIO);
 
 	kfree(hid_data->hpd_input);
 	kfree(hid_data->als_input);

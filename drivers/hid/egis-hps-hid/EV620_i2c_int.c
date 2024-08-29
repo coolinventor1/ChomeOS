@@ -465,13 +465,6 @@ static u8 report_descriptor[] = {
 };
 #endif
 
-/****************************************************************************/
-/* Interrupts variables block                                               */
-/****************************************************************************/
-unsigned int ev620_int_en = 0;
-module_param(ev620_int_en, uint, S_IRUGO | S_IWUSR);
-MODULE_PARM_DESC(ev620_int_en, "parameter to enable or disable GPIO pin interrupt output");
-
 /******************************************************************************/
 /* EV610 I2C write                                                             */
 /******************************************************************************/

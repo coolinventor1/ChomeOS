@@ -21,8 +21,6 @@ struct i2c_client *EV620_client = NULL;
 
 struct hid_device *hid = NULL;
 
-struct ev620_hid_data *hid_data;
-
 int ready = 0;
 
 /* BIOMETRIC PRESENCE*/
@@ -851,7 +849,9 @@ static void hid_ll_int(struct work_struct *work)
 /****************************************************************************/
 /* IRQ handler - fired on interrupt                                         */
 /****************************************************************************/
-static irqreturn_t EV620_irq_handler(int irq, void *dev_id) {
+static irqreturn_t EV620_irq_handler(int irq, void *arg) {
+	struct ev620_hid_data *hid_data =  arg;
+
 	if (ready )
 		schedule_delayed_work(&hid_data->int_work, 200);
 
@@ -1303,7 +1303,7 @@ static int EV620_probe(struct i2c_client *client)
 //	char int_en = 0;
 //	struct i2c_timings *t = kzalloc(sizeof(struct i2c_timings), GFP_KERNEL);
 
-//	struct ev610_hid_data *hid_data;
+	struct ev620_hid_data *hid_data;
 
 	EV620_client = client;
 
@@ -1412,7 +1412,7 @@ static int EV620_probe(struct i2c_client *client)
 		
 		schedule_delayed_work(&hid_data->hdesc_work, 500);
 	
-		i2c_set_clientdata(client, hid_data->ihid);
+		i2c_set_clientdata(client, hid_data);
 	}
 #endif
 #if 0
@@ -1428,6 +1428,10 @@ static int EV620_probe(struct i2c_client *client)
 /****************************************************************************/
 void EV620_remove(struct i2c_client *client)
 {
+	struct ev620_hid_data *hid_data;
+
+	hid_data = i2c_get_clientdata(client);
+
 	cancel_delayed_work_sync(&hid_data->int_work);
 
 	kfree(hid_data->hpd_input);

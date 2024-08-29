@@ -20,6 +20,24 @@
 struct i2c_client *EV620_client = NULL;
 int ready = 0;
 
+int my_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg *msgs, int num) {
+	int ret;
+	int i;
+	printk(KERN_ERR "%d msgs\n", num);
+
+	for (i = 0;i < num;i++)
+		printk(KERN_ERR "msg[%d] addr %d len %d\n", i, msgs[i].addr, msgs[i].len);
+
+	ret = i2c_transfer(adap, msgs, num);
+	msleep(1000);
+
+	for (i = 0;i < num;i++)
+		printk(KERN_ERR "msg[%d] addr %d len %d\n", i, msgs[i].addr, msgs[i].len);
+
+	printk(KERN_ERR "ret %d\n", ret);
+	return ret;
+}
+
 /* BIOMETRIC PRESENCE*/
 #if 0
 static u8 report_descriptor[] = {
@@ -497,7 +515,7 @@ static int EV610_i2c_write(struct i2c_client *client, unsigned int addr, int len
 		msgs[0].flags = 0;
 		msgs[0].buf = buf;
 
-		ret = i2c_transfer(client->adapter, msgs, 1);
+		ret = my_i2c_transfer(client->adapter, msgs, 1);
 	}
 	else {
 	}
@@ -540,7 +558,7 @@ static int EV620_i2c_read(struct i2c_client *client, unsigned int addr, int len,
 		msgs[1].flags = I2C_M_RD;
 		msgs[1].buf = data;
 
-		ret = i2c_transfer(client->adapter, msgs, 2);
+		ret = my_i2c_transfer(client->adapter, msgs, 2);
 //		printk("%s ret: %d, data: %s\n", __func__, ret, data);
 	}
 	else {
@@ -549,7 +567,7 @@ static int EV620_i2c_read(struct i2c_client *client, unsigned int addr, int len,
 		msgs[0].flags = 1;
 		msgs[0].buf = data;
 
-		ret = i2c_transfer(client->adapter, msgs, 1);
+		ret = my_i2c_transfer(client->adapter, msgs, 1);
 	}
 	
 	return ret;
@@ -574,7 +592,7 @@ static int EV620_i2c_get_hpd_feature(struct i2c_client *client, unsigned int add
 	msgs[0].flags = 0;
 	msgs[0].buf = buf;
 	
-	ret = i2c_transfer(client->adapter, msgs, 1);
+	ret = my_i2c_transfer(client->adapter, msgs, 1);
 	msleep(5);
 
 	return ret;
@@ -617,7 +635,7 @@ static int EV620_i2c_set_hpd_feature1(struct i2c_client *client, unsigned int ad
         msgs[0].flags = 0;
         msgs[0].buf = buf;
 
-        ret = i2c_transfer(client->adapter, msgs, 1);
+        ret = my_i2c_transfer(client->adapter, msgs, 1);
 	msleep(5);
 
         return ret;
@@ -645,7 +663,7 @@ static int EV620_i2c_set_hpd_feature2(struct i2c_client *client, unsigned int ad
         msgs[0].flags = 0;
         msgs[0].buf = buf;
 
-        ret = i2c_transfer(client->adapter, msgs, 1);
+        ret = my_i2c_transfer(client->adapter, msgs, 1);
 	msleep(5);
 
         return ret;
@@ -670,7 +688,7 @@ static int EV620_i2c_get_acs_feature(struct i2c_client *client, unsigned int add
         msgs[0].flags = 0;
         msgs[0].buf = buf;
 
-        ret = i2c_transfer(client->adapter, msgs, 1);
+        ret = my_i2c_transfer(client->adapter, msgs, 1);
 	msleep(5);
 
         return ret;
@@ -705,7 +723,7 @@ static int EV620_i2c_set_acs_feature1(struct i2c_client *client, unsigned int ad
         msgs[0].flags = 0;
         msgs[0].buf = buf;
 
-        ret = i2c_transfer(client->adapter, msgs, 1);
+        ret = my_i2c_transfer(client->adapter, msgs, 1);
 	msleep(5);
 
         return ret;
@@ -733,7 +751,7 @@ static int EV620_i2c_set_acs_feature2(struct i2c_client *client, unsigned int ad
         msgs[0].flags = 0;
         msgs[0].buf = buf;
 
-        ret = i2c_transfer(client->adapter, msgs, 1);
+        ret = my_i2c_transfer(client->adapter, msgs, 1);
 	msleep(5);
 
         return ret;
@@ -753,7 +771,7 @@ static int EV620_i2c_get_desc(struct i2c_client *client)
 	msgs[0].flags = 0;
 	msgs[0].buf = buf;
 
-        ret = i2c_transfer(client->adapter, msgs, 1);
+        ret = my_i2c_transfer(client->adapter, msgs, 1);
 	
 	return ret;
 }
@@ -780,7 +798,7 @@ static int EV610_i2c_get_input_report(struct i2c_client *client)
         msgs[0].flags = 0;
         msgs[0].buf = buf;
 
-        ret = i2c_transfer(client->adapter, msgs, 1);
+        ret = my_i2c_transfer(client->adapter, msgs, 1);
 
 	return ret;
 }

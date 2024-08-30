@@ -535,6 +535,31 @@
 			method = "smc";
 			interrupts-extended = <&gic GIC_SPI 955 IRQ_TYPE_LEVEL_HIGH 0>;
 		};
+
+		scmi: scmi {
+			compatible = "arm,scmi";
+			mboxes = <&tinysys_mbox 0>, <&tinysys_mbox 1>;
+			shmem = <&scmi_tx_shmem>, <&scmi_rx_shmem>;
+			mbox-names = "tx", "rx";
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			scmi_tinysys: protocol@80 {
+				reg = <0x80>;
+				scmi-qos = <1>;
+				scmi-dispplatdbg = <2>;
+				scmi-met = <3>;
+				scmi-apmcupm = <4>;
+				scmi-mminfra = <5>;
+				scmi-gpupm = <6>;
+				scmi-plt = <7>;
+				scmi-smi = <8>;
+				scmi-cm = <9>;
+				scmi-slbc = <10>;
+				scmi-ssc = <11>;
+				scmi-ise = <12>;
+			};
+		};
 	};
 
 	memory: memory@80000000 {
@@ -609,6 +634,12 @@
 		restricted_region: secure-region@a3000000 {
 			compatible = "mediatek,dynamic-restricted-region";
 			reg = <0 0xa3000000 0 0x1bc00000>;
+			no-map;
+		};
+
+		sspm_resv_mem: sspm-reserved-memory@bec00000 {
+			compatible = "mediatek,reserve-memory-sspm_share";
+			reg = <0 0xbec00000 0 0x00110000>;
 			no-map;
 		};
 	};
@@ -2588,6 +2619,79 @@
 			reg = <0 0x1c032000 0 0x1000>;
 			vio-idx-num = <101>;
 			interrupts = <GIC_SPI 694 IRQ_TYPE_LEVEL_HIGH 0>;
+		};
+
+		sspm: sspm@1c300000 {
+			compatible = "mediatek,sspm";
+			reg = <0 0x1c300000 0 0x40000>,
+				<0 0x1c340000 0 0x10000>,
+				<0 0x1c380000 0 0x80>;
+
+			reg-names = "sspm_base",
+					"cfgreg",
+					"mbox_share";
+
+			interrupts = <GIC_SPI 812 IRQ_TYPE_LEVEL_HIGH 0>;
+
+			interrupt-names = "ipc";
+			sspm-res-ram-start = <0x0>;
+			sspm-res-ram-size = <0x110000>;
+
+			/*  reserved memory ID need to align sspm_resrvedmem_define.h */
+			/* <reserved memory ID, size> */
+			sspm-mem-tbl = <0 0x100100>, /* logger */
+					<1 0x0>, /* pwarp */
+					<2 0x0>, /* pmic */
+					<3 0x1800>, /* upd */
+					<4 0x1000>, /* qos */
+					<5 0x2000>, /* swpm */
+					<6 0x9000>, /* smi */
+					<7 0x1000>, /* gpu */
+					<8 0x1000>; /* slbc */
+
+			sspm-share-region-base = <0x38000>; /* 224K */
+			sspm-share-region-size = <0x8000>; /* 32K */
+		};
+
+		ssram1@1c350000 {
+			compatible = "mmio-sram_1";
+			reg = <0x0 0x1c350000 0x0 0x80>;
+
+			#address-cells = <1>;
+			#size-cells = <1>;
+			ranges = <0 0x0 0x1c350000 0x80>;
+
+			scmi_tx_shmem: tiny-mbox@0 {
+				compatible = "arm,scmi-shmem";
+				reg = <0x0 0x80>;
+			};
+		};
+
+		tinysys_mbox: tinysys-mbox@1c351000 {
+			compatible = "mediatek,tinysys_mbox";
+			reg = <0 0x1c351000 0 0x1000>,
+			      <0 0x1c361000 0 0x1000>;
+			/* for profiling */
+			shmem = <&scmi_tx_shmem>, <&scmi_rx_shmem>;
+			interrupts = <GIC_SPI 417 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 418 IRQ_TYPE_LEVEL_HIGH 0>;
+			#mbox-cells = <1>;
+			/* notify spm clr */
+			secure-sspm-md2spm-clr = <1>;
+		};
+
+		ssram2@1c360000 {
+			compatible = "mmio-sram_2";
+			reg = <0x0 0x1c360000 0x0 0x80>;
+
+			#address-cells = <1>;
+			#size-cells = <1>;
+			ranges = <0 0x0 0x1c360000 0x80>;
+
+			scmi_rx_shmem: tiny-mbox@1 {
+				compatible = "arm,scmi-shmem";
+				reg = <0x0 0x80>;
+			};
 		};
 
 		systimer: systimer@1c400000 {

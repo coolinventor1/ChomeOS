@@ -48,11 +48,14 @@
 #define R_CORE0_WDT_IRQ                 (vcpreg.cfgreg_ap + 0x0050)
 #define R_CORE1_WDT_IRQ                 (vcpreg.cfgreg_ap + 0x0054)
 	#define B_WDT_IRQ                   (1 << 0)
+#define AP_R_GPR0                       (vcpreg.cfgreg_ap + 0x0060)
 #define AP_R_GPR1                       (vcpreg.cfgreg_ap + 0x0064)
+#define AP_R_GPR2                       (vcpreg.cfgreg_ap + 0x0068)
 	#define B_CORE0_SUSPEND             (1 << 0)
-	#define B_CORE1_SUSPEND             (1 << 1)
-	#define B_CORE0_RESUME              (1 << 2)
-	#define B_CORE1_RESUME              (1 << 3)
+	#define B_CORE0_RESUME              (1 << 1)
+#define AP_R_GPR3                       (vcpreg.cfgreg_ap + 0x006C)
+	#define B_CORE1_SUSPEND             (1 << 0)
+	#define B_CORE1_RESUME              (1 << 1)
 
 #define VCP_SYS_CTRL                    (vcpreg.cfg)
 #define VCP_SLP_PROT_EN                 (vcpreg.cfg + 0x0008)
@@ -92,6 +95,7 @@
 	#define B_CORE_GATED                (1 << 0)
 	#define B_HART0_HALT                (1 << 1)
 	#define B_HART1_HALT                (1 << 2)
+	#define B_CORE_AXIS_BUSY            (1 << 4)
 #define R_CORE0_MON_PC                  (vcpreg.cfg_core0 + 0x0080)
 #define R_CORE0_MON_LR                  (vcpreg.cfg_core0 + 0x0084)
 #define R_CORE0_MON_SP                  (vcpreg.cfg_core0 + 0x0088)
@@ -212,6 +216,27 @@
 
 /* bus protect */
 #define VCP_BUS_PROT                    (vcpreg.bus_prot)
+
+/* sec GPR */
+#define R_GPR0_CFGREG_SEC               (vcpreg.cfg_sec_gpr)
+#define R_GPR1_CFGREG_SEC               (vcpreg.cfg_sec_gpr + 0x0004)
+#define R_GPR2_CFGREG_SEC               (vcpreg.cfg_sec_gpr + 0x0008)
+	#define MMUP_AP_SUSPEND             (1U << 0)
+	#define MMUP_WARM_BOOT              (1U << 1)
+#define R_GPR3_CFGREG_SEC               (vcpreg.cfg_sec_gpr + 0x000C)
+	#define VCP_AP_SUSPEND              (1U << 0)
+	#define VCP_WARM_BOOT               (1U << 1)
+
+/* vcp rdy */
+#define VLP_AO_RSVD7                    (vcpreg.vcp_vlp_ao_rsvd7)
+	#define READY_BIT                   (1U << 1)
+
+/* vcp pwr */
+#define VCP_PWR_ACK                     (vcpreg.vcp_pwr_ack)
+
+/* vcp fenc */
+#define VCP_PDN                         (vcpreg.vcp_clk_sys + 0x0060)
+#define VCP_FENC                        (vcpreg.vcp_clk_sys + 0x0174)
 
 #endif
 

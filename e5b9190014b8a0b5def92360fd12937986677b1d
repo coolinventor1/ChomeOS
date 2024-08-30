@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77b1618_a4e7cbdf",
+        "filename": "fs/fuse/inode.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-08-30T12:16:11Z",
+      "side": 1,
+      "message": "Should it be kfree(fc) here?",
+      "revId": "e5b9190014b8a0b5def92360fd12937986677b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

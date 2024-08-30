@@ -142,7 +142,7 @@ struct vcp_timer {
 };
 static struct vcp_timer vcp_ready_timer[VCP_CORE_TOTAL];
 #endif
-static struct vcp_work_struct vcp_A_notify_work;
+static struct vcp_work_struct vcp_A_notify_work[VCP_CORE_TOTAL];
 static BLOCKING_NOTIFIER_HEAD(mmup_notifier_list);
 static BLOCKING_NOTIFIER_HEAD(vcp_notifier_list);
 
@@ -613,8 +613,8 @@ static void vcp_A_set_ready(enum vcp_core_id core_id)
 #if VCP_BOOT_TIME_OUT_MONITOR
 		del_timer(&vcp_ready_timer[core_id].tl);
 #endif
-		vcp_A_notify_work.flags = core_id;
-		vcp_schedule_work(&vcp_A_notify_work);
+		vcp_A_notify_work[core_id].flags = core_id;
+		vcp_schedule_work(&vcp_A_notify_work[core_id]);
 	}
 }
 
@@ -629,6 +629,7 @@ static void vcp_wait_ready_timeout(struct timer_list *t)
 	struct vcp_timer *timeout_timer = container_of(t, struct vcp_timer, tl);
 	enum vcp_core_id core_id = timeout_timer->core_id;
 
+	vcp_dump_last_regs(1);
 #if VCP_RECOVERY_SUPPORT
 	if (vcp_timeout_times < 10 && core_id < VCP_CORE_TOTAL)
 		vcp_send_reset_wq(core_id, RESET_TYPE_TIMEOUT);
@@ -637,8 +638,6 @@ static void vcp_wait_ready_timeout(struct timer_list *t)
 #endif
 	vcp_timeout_times++;
 	pr_notice("[VCP] core id %u timeout times=%x\n", core_id, vcp_timeout_times);
-
-	vcp_dump_last_regs(1);
 }
 #endif
 
@@ -853,58 +852,17 @@ uint32_t vcp_wait_ready_sync(void)
 {
 	int i = 0;
 	int j = 0;
-	unsigned long C0_H0 = CORE_REBOOT_OK;
-	unsigned long C0_H1 = CORE_REBOOT_OK;
-	unsigned long C1_H0 = CORE_REBOOT_OK;
-	unsigned long C1_H1 = CORE_REBOOT_OK;
 
-	C0_H0 = readl(VCP_GPR_C0_H0_REBOOT);
-	if (vcpreg.twohart)
-		C0_H1 = readl(VCP_GPR_C0_H1_REBOOT);
-
-	if (vcpreg.core_nums == 2) {
-		C1_H0 = readl(VCP_GPR_C1_H0_REBOOT);
-		if (vcpreg.twohart_core1)
-			C1_H1 = readl(VCP_GPR_C1_H1_REBOOT);
-	}
-
-	if ((C0_H0 == CORE_REBOOT_OK) && (C0_H1 == CORE_REBOOT_OK)
-		&& (C1_H0 == CORE_REBOOT_OK) && (C1_H1 == CORE_REBOOT_OK)) {
-		if (vcpreg.core_nums == 2 && !is_vcp_ready_by_coreid(MMUP_ID)) {
-			vcp_A_set_ready(MMUP_ID);
-			while (!is_vcp_ready_by_coreid(MMUP_ID)) {
-				i += 5;
-				mdelay(5);
-				if (i > VCP_SYNC_TIMEOUT_MS) {
-					vcp_dump_last_regs(1);
-					break;
-				}
-			}
-		}
-		i = 0;
-		if (!is_vcp_ready_by_coreid(VCP_ID)) {
-			vcp_A_set_ready(VCP_ID);
-			while (!is_vcp_ready_by_coreid(VCP_ID)) {
-				i += 5;
-				mdelay(5);
-				if (i > VCP_SYNC_TIMEOUT_MS) {
-					vcp_dump_last_regs(1);
-					break;
-				}
-			}
-		}
-	} else {
-		while (!is_vcp_ready_by_coreid(VCP_CORE_TOTAL)) {
-			i += 5;
-			mdelay(5);
-			if (i > VCP_SYNC_TIMEOUT_MS) {
-				vcp_dump_last_regs(1);
-				for (j = 0; j < NUM_FEATURE_ID; j++)
-					if (feature_table[j].enable)
-						pr_info("[VCP] feat. id %d cnt %d\n",
-							j, feature_table[j].enable);
-				break;
-			}
+	while (!is_vcp_ready_by_coreid(VCP_CORE_TOTAL)) {
+		i += 5;
+		mdelay(5);
+		if (i > VCP_SYNC_TIMEOUT_MS) {
+			vcp_dump_last_regs(1);
+			for (j = 0; j < NUM_FEATURE_ID; j++)
+				if (feature_table[j].enable)
+					pr_info("[VCP] feat. id %d cnt %d\n",
+						feature_table[j].feature, feature_table[j].enable);
+			break;
 		}
 	}
 
@@ -1012,13 +970,16 @@ static int vcp_pm_event(struct notifier_block *notifier
 		mutex_unlock(&vcp_A_notify_mutex);
 
 		mutex_lock(&vcp_pw_clk_mutex);
-		pr_notice("[VCP] PM_SUSPEND_PREPARE entered %d %d\n", pwclkcnt, is_suspending);
+		if (!IS_ERR((void const *) vcpreg.vcp_vlp_ao_rsvd7))
+			pr_notice("[VCP] PM_SUSPEND_PREPARE entered %d %d rdy %x\n",
+				pwclkcnt, is_suspending, readl(VLP_AO_RSVD7));
+		else
+			pr_notice("[VCP] PM_SUSPEND_PREPARE entered %d %d\n",
+				pwclkcnt, is_suspending);
 		if ((!is_suspending) && pwclkcnt) {
 			is_suspending = true;
-			writel(B_CORE0_SUSPEND|B_CORE1_SUSPEND, AP_R_GPR1);
-			writel(B_GIPC4_SETCLR_3 ,R_GIPC_IN_SET);
 #if VCP_RECOVERY_SUPPORT
-				/* make sure all reset done */
+			/* make sure all reset done */
 			flush_workqueue(vcp_reset_workqueue);
 #endif
 			waitCnt = vcp_wait_ready_sync();
@@ -1029,6 +990,8 @@ static int vcp_pm_event(struct notifier_block *notifier
 				vcp_ready[i] = 0;
 			mutex_unlock(&vcp_ready_mutex);
 
+			vcp_wait_suspend_resume(1);
+
 #if VCP_LOGGER_ENABLE
 			flush_workqueue(vcp_logger_workqueue);
 #endif
@@ -1036,39 +999,39 @@ static int vcp_pm_event(struct notifier_block *notifier
 			for (i = 0; i < VCP_CORE_TOTAL ; i++)
 				del_timer(&vcp_ready_timer[i].tl);
 #endif
+			vcp_wait_core_stop_timeout(VCP_CORE_TOTAL);
 			vcp_wait_awake_count();
 
 			if (!vcp_ao) {
 				ret = pm_runtime_put_sync(vcp_power_devs);
 				if (ret)
 					pr_notice("[VCP] %s: pm_runtime_put_sync %d\n" , __func__, ret);
+				/* wait vcp clr rdy bit */
+				vcp_wait_rdy_bit(0);
 			}
 		}
 		is_suspending = true;
 		mutex_unlock(&vcp_pw_clk_mutex);
 
-		// SMC call to TFA / DEVAPC
-		// arm_smccc_smc(MTK_SIP_KERNEL_VCP_CONTROL, MTK_TINYSYS_VCP_KERNEL_OP_XXX,
-		// 0, 0, 0, 0, 0, 0, &res);
 		pr_debug("[VCP] PM_SUSPEND_PREPARE ok, waitCnt=%u\n", waitCnt);
 		return NOTIFY_OK;
 	case PM_POST_SUSPEND:
 		mutex_lock(&vcp_pw_clk_mutex);
-		pr_notice("[VCP] PM_POST_SUSPEND entered %d %d\n", pwclkcnt, is_suspending);
+		if (!IS_ERR((void const *) vcpreg.vcp_vlp_ao_rsvd7))
+			pr_notice("[VCP] PM_POST_SUSPEND entered %d %d rdy %x\n",
+				pwclkcnt, is_suspending, readl(VLP_AO_RSVD7));
+		else
+			pr_notice("[VCP] PM_POST_SUSPEND entered %d %d\n",
+				pwclkcnt, is_suspending);
 		if (is_suspending && pwclkcnt) {
-			writel(B_CORE0_RESUME|B_CORE1_RESUME, AP_R_GPR1);
-			writel(B_GIPC4_SETCLR_3 ,R_GIPC_IN_SET);
-			if(!vcp_ao) {
+			if (!vcp_ao) {
 				ret = pm_runtime_get_sync(vcp_power_devs);
 				if (ret)
 					pr_notice("[VCP] %s: pm_runtime_get_sync %d\n" , __func__, ret);
+				/* wait vcp set rdy bit */
+				vcp_wait_rdy_bit(1);
 			}
-#if VCP_RECOVERY_SUPPORT
-			cpuidle_pause_and_lock();
-			is_suspending = false;
-			waitCnt = vcp_wait_ready_sync();
-			cpuidle_resume_and_unlock();
-#endif
+			vcp_wait_suspend_resume(0);
 		}
 		is_suspending = false;
 		mutex_unlock(&vcp_pw_clk_mutex);
@@ -1077,13 +1040,11 @@ static int vcp_pm_event(struct notifier_block *notifier
 		vcp_extern_notify(MMUP_ID, VCP_EVENT_RESUME);
 		vcp_extern_notify(VCP_ID, VCP_EVENT_RESUME);
 		mutex_unlock(&vcp_A_notify_mutex);
-		// SMC call to TFA / DEVAPC
-		// arm_smccc_smc(MTK_SIP_KERNEL_VCP_CONTROL, MTK_TINYSYS_VCP_KERNEL_OP_XXX,
-		// 0, 0, 0, 0, 0, 0, &res);
+
 		pr_debug("[VCP] PM_POST_SUSPEND ok, waitCnt=%u\n", waitCnt);
 		return NOTIFY_OK;
 	case PM_POST_HIBERNATION:
-		pr_notice("[VCP] %s: PM_POST_HIBERNATION\n", __func__);
+		pr_debug("[VCP] %s: PM_POST_HIBERNATION\n", __func__);
 		return NOTIFY_DONE;
 	}
 	return NOTIFY_DONE;
@@ -1136,9 +1097,6 @@ int reset_vcp(void)
 {
 	struct arm_smccc_res res;
 	uint32_t timeout = VCP_READY_TIMEOUT_MS * 10;
-
-	/* make sure vcp is in idle state */
-	vcp_wait_core_stop_timeout(VCP_CORE_TOTAL);
 
 	vcp_set_clk();
 
@@ -2121,65 +2079,146 @@ void vcp_awake_init(void)
 	vcp_reset_awake_counts();
 }
 
+void vcp_wait_suspend_resume(bool suspend)
+{
+	int timeout = 50000; /* max wait 0.5s */
+
+	if (suspend) {
+		writel(B_CORE0_SUSPEND, AP_R_GPR2);
+		writel(B_CORE1_SUSPEND, AP_R_GPR3);
+		writel(0x87654321, R_CORE0_GENERAL_REG0);
+		writel(0x87654321, R_CORE1_GENERAL_REG0);
+		if (!readl(AP_R_GPR2) || !readl(AP_R_GPR3)) {
+			pr_notice("[VCP] [%s] AP_R_GPR2/3 is null %x %x %x %x flag %x %x\n",
+				suspend ? "suspend" : "resume",
+				readl(AP_R_GPR2), readl(AP_R_GPR3),
+				readl(R_CORE0_GENERAL_REG0), readl(R_CORE1_GENERAL_REG0),
+				readl(R_GPR2_CFGREG_SEC), readl(R_GPR3_CFGREG_SEC));
+			vcp_dump_last_regs(1);
+		}
+		writel(B_GIPC4_SETCLR_3, R_GIPC_IN_SET);
+	} else {
+		writel(B_CORE0_RESUME, AP_R_GPR2);
+		writel(B_CORE1_RESUME, AP_R_GPR3);
+		writel(0x12345678, R_CORE0_GENERAL_REG0);
+		writel(0x12345678, R_CORE1_GENERAL_REG0);
+		if (!readl(AP_R_GPR2) || !readl(AP_R_GPR3)) {
+			pr_notice("[VCP] [%s] AP_R_GPR2/3 is null %x %x %x %x flag %x %x\n",
+				suspend ? "suspend" : "resume",
+				readl(AP_R_GPR2), readl(AP_R_GPR3),
+				readl(R_CORE0_GENERAL_REG0), readl(R_CORE1_GENERAL_REG0),
+				readl(R_GPR2_CFGREG_SEC), readl(R_GPR3_CFGREG_SEC));
+			vcp_dump_last_regs(1);
+		}
+		writel(B_GIPC4_SETCLR_3, R_GIPC_IN_SET);
+	}
+
+	while (--timeout) {
+		if (suspend && (readl(R_GPR3_CFGREG_SEC) & (VCP_AP_SUSPEND))
+			&& (readl(R_GPR2_CFGREG_SEC) & (MMUP_AP_SUSPEND)))
+			break;
+		else if (!suspend && !(readl(R_GPR3_CFGREG_SEC) & (VCP_AP_SUSPEND))
+			&& !(readl(R_GPR2_CFGREG_SEC) & (MMUP_AP_SUSPEND)))
+			break;
+
+		udelay(10);
+	}
+	if (timeout <= 0) {
+		pr_notice("[VCP] vcp %s timeout GPIC 0x%x 0x%x 0x%x 0x%x flag 0x%x 0x%x\n",
+			suspend ? "suspend" : "resume",
+			readl(R_GIPC_IN_SET), readl(R_GIPC_IN_CLR),
+			readl(AP_R_GPR2), readl(AP_R_GPR3),
+			readl(R_GPR2_CFGREG_SEC), readl(R_GPR3_CFGREG_SEC));
+		vcp_dump_last_regs(1);
+	}
+}
+
+void vcp_wait_rdy_bit(bool rdy)
+{
+	int timeout = 50000; /* max wait 0.5s */
+
+	if (!IS_ERR((void const *) vcpreg.vcp_vlp_ao_rsvd7)) {
+		while (--timeout) {
+			if (rdy && (readl(VLP_AO_RSVD7) & (READY_BIT)))
+				break;
+			else if (!rdy && !(readl(VLP_AO_RSVD7) & (READY_BIT)))
+				break;
+
+			udelay(10);
+		}
+		if (timeout <= 0)
+			pr_notice("[VCP] wait vcp %s timeout 0x%x\n",
+				rdy ? "set rdy bit" : "clr rdy bit", readl(VLP_AO_RSVD7));
+	}
+}
+
 void vcp_wait_core_stop_timeout(enum vcp_core_id core_id)
 {
-	uint32_t core0_halt = 0;
-	uint32_t core1_halt = 0;
+	uint32_t core0_halt = 1, core1_halt = 1;
+	uint32_t core0_axi = 0, core1_axi = 0;
 	uint32_t core0_status = 0, core1_status = 0;
-	/* make sure vcp is in idle state */
-	int timeout = 500; /* max wait 0.5s */
+	uint32_t status = 0;
 
-	while (timeout--) {
+	/* make sure vcp is in idle state */
+	int timeout = 50000; /* max wait 0.5s */
+
+	while (--timeout) {
 		switch (core_id) {
 		case VCP_ID:
 			core0_status = readl(R_CORE0_STATUS);
-			core0_halt = (vcpreg.twohart ?
-				(core0_status == (B_CORE_GATED | B_HART0_HALT | B_HART1_HALT)) :
-				(core0_status == (B_CORE_GATED | B_HART0_HALT)));
-			core1_halt = 1;
+			status = (vcpreg.twohart ? (B_CORE_GATED | B_HART0_HALT | B_HART1_HALT):
+				(B_CORE_GATED | B_HART0_HALT));
+			core0_halt = ((core0_status & status) == status);
+			core0_axi = core0_status & (B_CORE_AXIS_BUSY);
 			break;
 		case MMUP_ID:
 			if (vcpreg.core_nums == 2) {
 				core1_status = readl(R_CORE1_STATUS);
-				core1_halt = (vcpreg.twohart_core1 ?
-					(core1_status == (B_CORE_GATED | B_HART0_HALT | B_HART1_HALT)) :
-					(core1_status == (B_CORE_GATED | B_HART0_HALT)));
-			} else
-				core1_halt = 1;
-			core0_halt = 1;
+				status = (vcpreg.twohart_core1 ?
+					(B_CORE_GATED | B_HART0_HALT | B_HART1_HALT):
+					(B_CORE_GATED | B_HART0_HALT));
+				core1_halt = ((core1_status & status) == status);
+				core1_axi = core1_status & (B_CORE_AXIS_BUSY);
+			}
 			break;
 		case VCP_CORE_TOTAL:
 		default:
 			core0_status = readl(R_CORE0_STATUS);
-			core0_halt = (vcpreg.twohart ?
-				(core0_status == (B_CORE_GATED | B_HART0_HALT | B_HART1_HALT)) :
-				(core0_status == (B_CORE_GATED | B_HART0_HALT)));
+			status = (vcpreg.twohart ? (B_CORE_GATED | B_HART0_HALT | B_HART1_HALT):
+				(B_CORE_GATED | B_HART0_HALT));
+			core0_halt = ((core0_status & status) == status);
+			core0_axi = core0_status & (B_CORE_AXIS_BUSY);
 
 			if (vcpreg.core_nums == 2) {
 				core1_status = readl(R_CORE1_STATUS);
-				core1_halt = (vcpreg.twohart_core1 ?
-					(core1_status == (B_CORE_GATED | B_HART0_HALT | B_HART1_HALT)) :
-					(core1_status == (B_CORE_GATED | B_HART0_HALT)));
-			} else
-				core1_halt = 1;
+				status = (vcpreg.twohart_core1 ?
+					(B_CORE_GATED | B_HART0_HALT | B_HART1_HALT):
+					(B_CORE_GATED | B_HART0_HALT));
+				core1_halt = ((core1_status & status) == status);
+				core1_axi = core1_status & (B_CORE_AXIS_BUSY);
+			}
 			break;
 		}
 
 		pr_debug("[VCP] debug CORE_STATUS vcp: 0x%x, 0x%x\n",
 			core0_status, core1_status);
 
-		if (core0_halt && core1_halt) {
+		if (core0_halt && core1_halt && (!core0_axi) && (!core1_axi)) {
+			pr_notice("[VCP] core idle 0x%x, 0x%x GPIC 0x%x flag 0x%x\n",
+				core0_status, core1_status, readl(R_GIPC_IN_SET), readl(R_GPR3_CFGREG_SEC));
 			/* VCP stops any activities
 			 * and parks at wfi
 			 */
 			break;
 		}
-		mdelay(1);
+		udelay(10);
 	}
 
-	if (timeout == 0)
+	if (timeout == 0) {
 		pr_notice("[VCP] reset timeout, still reset vcp: 0x%x, 0x%x\n",
 			core0_status, core1_status);
+		vcp_dump_last_regs(1);
+	}
 }
 
 #if VCP_RECOVERY_SUPPORT
@@ -2559,7 +2598,6 @@ static void mbox_setup_pin_table(unsigned int mbox)
 static int vcp_device_probe(struct platform_device *pdev)
 {
 	int ret = 0, i = 0;
-	unsigned int temp_value;
 	struct resource *res;
 	const char *vcp_hwvoter = NULL;
 	struct device *dev = &pdev->dev;
@@ -2679,6 +2717,12 @@ static int vcp_device_probe(struct platform_device *pdev)
 	}
 	pr_debug("[VCP] cfgreg_ap base = 0x%p\n", vcpreg.cfgreg_ap);
 
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "vcp_sec_gpr");
+	vcpreg.cfg_sec_gpr = devm_ioremap_resource(dev, res);
+	if (IS_ERR((void const *) vcpreg.cfg_sec_gpr))
+		pr_notice("[VCP] vcpreg.cfg_sec_gpr not support\n");
+	pr_debug("[VCP] cfg_sec_gpr base = 0x%p\n", vcpreg.cfg_sec_gpr);
+
 	of_property_read_u32(pdev->dev.of_node, "vcp-sram-size"
 						, &vcpreg.vcp_tcmsize);
 	if (!vcpreg.vcp_tcmsize) {
@@ -2738,13 +2782,12 @@ static int vcp_device_probe(struct platform_device *pdev)
 		pr_notice("[VCP] bus debug num ports not found\n");
 	pr_debug("[VCP] vcpreg.bus_debug_num_ports = %d\n", vcpreg.bus_debug_num_ports);
 
-	temp_value = 0;
-	of_property_read_u32(pdev->dev.of_node, "res-req-status", &temp_value);
-	if (!temp_value)
-		pr_notice("[VCP] resource request status register not found\n");
-	else
-		vcp_res_req_status_reg = ioremap(temp_value, 4);
-	pr_debug("[VCP] vcpreg.resource request status register = %x\n", temp_value);
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "vcp_vlp_ao_rsvd7");
+	vcpreg.vcp_vlp_ao_rsvd7 = devm_ioremap_resource(dev, res);
+	if (IS_ERR((void const *) vcpreg.vcp_vlp_ao_rsvd7))
+		pr_debug("[VCP] vcpreg.vcp_vlp_ao_rsvd7 error\n");
+
+	pr_notice("[VCP] VLP_AO_RSVD7 value = 0x%x\n", readl(VLP_AO_RSVD7));
 
 	vcpreg.irq0 = platform_get_irq_byname(pdev, "wdt");
 	if (vcpreg.irq0 < 0)
@@ -3103,7 +3146,7 @@ static int __init vcp_init(void)
 	int i = 0;
 
 	/* vcp platform initialise */
-	pr_err("[VCP] %s v2 begins\n", __func__);
+	pr_info("[VCP] %s v2 begins\n", __func__);
 
 #if VCP_BOOT_TIME_OUT_MONITOR
 	vcp_timeout_times = 0;
@@ -3183,7 +3226,8 @@ static int __init vcp_init(void)
 	if (!vcp_workqueue)
 		pr_notice("[VCP] vcp_workqueue create fail\n");
 
-	INIT_WORK(&vcp_A_notify_work.work, vcp_A_notify_ws);
+	for (i = 0; i < VCP_CORE_TOTAL; i++)
+		INIT_WORK(&vcp_A_notify_work[i].work, vcp_A_notify_ws);
 
 	mtk_ipi_register(&vcp_ipidev, IPI_OUT_C_SLEEP_0,
 		NULL, NULL, &slp_ipi_ack_data);

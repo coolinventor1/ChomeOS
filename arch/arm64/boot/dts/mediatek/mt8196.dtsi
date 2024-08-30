@@ -647,6 +647,12 @@
 			reg = <0 0xa3000000 0 0x1bc00000>;
 			no-map;
 		};
+
+		sspm_resv_mem: sspm-reserved-memory@bec00000 {
+			compatible = "mediatek,reserve-memory-sspm_share";
+			reg = <0 0xbec00000 0 0x00110000>;
+			no-map;
+		};
 	};
 
 	timer: timer {
@@ -2840,6 +2846,38 @@
 			reg = <0 0x1c032000 0 0x1000>;
 			vio-idx-num = <101>;
 			interrupts = <GIC_SPI 694 IRQ_TYPE_LEVEL_HIGH 0>;
+		};
+
+		sspm: sspm@1c300000 {
+			compatible = "mediatek,sspm";
+			reg = <0 0x1c300000 0 0x40000>,
+				<0 0x1c340000 0 0x10000>,
+				<0 0x1c380000 0 0x80>;
+
+			reg-names = "sspm_base",
+					"cfgreg",
+					"mbox_share";
+
+			interrupts = <GIC_SPI 812 IRQ_TYPE_LEVEL_HIGH 0>;
+
+			interrupt-names = "ipc";
+			sspm-res-ram-start = <0x0>;
+			sspm-res-ram-size = <0x110000>;
+
+			/*  reserved memory ID need to align sspm_resrvedmem_define.h */
+			/* <reserved memory ID, size> */
+			sspm-mem-tbl = <0 0x100100>, /* logger */
+					<1 0x0>, /* pwarp */
+					<2 0x0>, /* pmic */
+					<3 0x1800>, /* upd */
+					<4 0x1000>, /* qos */
+					<5 0x2000>, /* swpm */
+					<6 0x9000>, /* smi */
+					<7 0x1000>, /* gpu */
+					<8 0x1000>; /* slbc */
+
+			sspm-share-region-base = <0x38000>; /* 224K */
+			sspm-share-region-size = <0x8000>; /* 32K */
 		};
 
 		ssram1@1c350000 {

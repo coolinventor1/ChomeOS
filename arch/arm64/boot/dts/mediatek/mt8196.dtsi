@@ -1971,7 +1971,9 @@
 				<0 0x31ba0100 0 0x4>, /* mbox2 set */
 				<0 0x31ba010c 0 0x4>, /* mbox2 clr */
 				<0 0x31a70028 0 0x4>, /* mbox2 init */
-				<0 0x31bd0000 0 0x1000>; /* cfg ap*/
+				<0 0x31bd0000 0 0x1000>, /* cfg ap*/
+				<0 0x31a70040 0 0x10>, /* cfg sec gpr */
+				<0 0x1c00091c 0 0x4>; /* vcp rdy */
 
 			reg-names = "vcp_sram_base",
 				"vcp_bus_tracker",
@@ -1995,7 +1997,9 @@
 				"mbox2_set",
 				"mbox2_clr",
 				"mbox2_init",
-				"vcp_cfgreg_ap";
+				"vcp_cfgreg_ap",
+				"vcp_sec_gpr",
+				"vcp_vlp_ao_rsvd7";
 
 			interrupts = <GIC_SPI 787 IRQ_TYPE_LEVEL_HIGH 0>,
 				<GIC_SPI 788 IRQ_TYPE_LEVEL_HIGH 0>,
@@ -2022,23 +2026,23 @@
 			/* id, mbox, send_size*/
 			send-table =
 				< 0 0 18>,/* IPI_OUT_VDEC_1 */
-				<15 1  4>,/* IPI_OUT_C_VCP_HWVOTER_DEBUG */
+				<15 1  8>,/* IPI_OUT_C_VCP_HWVOTER_DEBUG */
 				<16 1 18>,/* IPI_OUT_VENC_0 */
-				<33 1  2>,/* IPI_OUT_MMDVFS_VCP */
+				< 9 1  2>,/* IPI_OUT_MMDVFS_VCP */
 				<11 2 18>,/* IPI_OUT_MMQOS */
 				< 2 2  2>,/* IPI_OUT_C_SLEEP_0 */
-				< 3 2  2>,/* IPI_OUT_TEST_0 */
+				< 3 2  3>,/* IPI_OUT_TEST_0 */
 				<32 2  2>;/* IPI_OUT_VCPCTL_0 */
 
 			/* id, mbox, recv_size, recv_opt */
 			recv-table =
 				< 1 0 18 0>,/* IPI_IN_VDEC_1 */
-				<15 1  4 1>,/* IPI_OUT_C_VCP_HWVOTER_DEBUG */
+				<15 1  8 1>,/* IPI_OUT_C_VCP_HWVOTER_DEBUG */
 				<17 1 18 0>,/* IPI_IN_VENC_0 */
-				<34 1  2 0>,/* IPI_IN_MMDVFS_VCP */
+				<10 1  2 0>,/* IPI_IN_MMDVFS_VCP */
 				<12 2 18 0>,/* IPI_IN_MMQOS */
-				< 2 2  1 1>,/* IPI_OUT_C_SLEEP_0 */
-				< 5 2  1 0>;/* IPI_IN_VCP_READY_0 */
+				< 5 2  1 0>,/* IPI_IN_VCP_READY_0 */
+				< 2 2  1 1>;/* IPI_OUT_C_SLEEP_0 */
 
 			vcp-secure-dump = <0>;   /* enable dump via secure world*/
 			vcp-reserved-mem-key = "mediatek,me-vcp-reserved";
@@ -2057,7 +2061,8 @@
 				<6 0x400>, /* VENC_VCP_LOG_INFO_ID 1KB */
 				<8 0x1000>, /* MMDVFS_MEM_ID 4KB */
 				<9 0x1000>, /* MMQOS_MEM_ID 4KB */
-				<10 0x0>; /* secure dump, its size is in secure_dump_size */
+				<10 0x0>, /* secure dump, its size is in secure_dump_size */
+				<11 0x1000>; /* MMDVFS_MMUP_MEM_ID 4KB */
 		};
 
 		mmup: mmup@31a00000 {
@@ -2086,18 +2091,19 @@
 			mbox-count = <2>;
 			/* id, mbox, send_size*/
 			send-table =
-				< 9 0  2>,/* IPI_OUT_MMDVFS_MMUP */
+				<33 0  2>,/* IPI_OUT_MMDVFS_MMUP */
 				<13 0  2>,/* IPI_OUT_MMDEBUG */
+				<35 0  2>,/* IPI_OUT_VDISP */
 				<20 1  2>,/* IPI_OUT_C_SLEEP_1 */
-				<21 1  2>,/* IPI_OUT_TEST_1 */
+				<21 1  3>,/* IPI_OUT_TEST_1 */
 				<23 1  2>;/* IPI_OUT_VCPCTL_1 */
 
 			/* id, mbox, recv_size, recv_opt */
 			recv-table =
-				<10 0  2 0>,/* IPI_IN_MMDVFS_MMUP */
+				<34 0  2 0>,/* IPI_IN_MMDVFS_MMUP */
 				<14 0  2 0>,/* IPI_IN_MMDEBUG */
-				<20 1  1 1>,/* IPI_OUT_C_SLEEP_1 */
-				<26 1  1 0>;/* IPI_IN_VCP_READY_1 */
+				<26 1  1 0>,/* IPI_IN_VCP_READY_1 */
+				<20 1  1 1>;/* IPI_OUT_C_SLEEP_1 */
 
 			interrupts = <GIC_SPI 792 IRQ_TYPE_LEVEL_HIGH 0>,
 				<GIC_SPI 793 IRQ_TYPE_LEVEL_HIGH 0>;

@@ -677,6 +677,13 @@
 			mediatek,init-ttj-npu = <95000>;
 		};
 
+		slbc: slbc@117800 {
+			compatible = "mediatek,mt8196-slbc";
+			reg = <0 0x00117800 0 0x400>;
+			slbc-enable = <1>;
+			slbc-all-cache-enable = <1>;
+		};
+
 		csram_sys: csram-sysram@11bc00 {
 			reg = <0 0x11bc00 0 0x1400>; /* 5KB */
 		};

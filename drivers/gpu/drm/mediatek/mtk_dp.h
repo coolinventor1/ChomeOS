@@ -22,11 +22,11 @@ void mtk_dp_audio_pg_enable(struct mtk_dp *mtk_dp, const enum dp_encoder_id enco
 			    u8 fs, u8 enable);
 void mtk_dp_audio_ch_status_set(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 				u8 channel, u8 fs, u8 word_length);
-void mtk_dp_audio_mdiv_set(struct mtk_dp *mtk_dp,
+void mtk_dp_audio_set_mdiv(struct mtk_dp *mtk_dp,
 			   const enum dp_encoder_id encoder_id, u8 div);
 void mtk_dp_audio_sdp_setting(struct mtk_dp *mtk_dp,
 			      const enum dp_encoder_id encoder_id, u8 channel);
-void mtk_dp_i2s_audio_config(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id);
+void mtk_dp_audio_config(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id);
 void mtk_dp_audio_mute(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable);
 void mtk_dp_video_mute(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable);
 u8 mtk_dp_color_get_bpp(u8 color_format, u8 color_depth);

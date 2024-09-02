@@ -2031,6 +2031,9 @@ mtk_drm_dp_get_mst_branch_device(struct mtk_drm_dp_mst_topology_mgr *mgr,
 					if (lct >= 1 && lct <= 15)
 						mstb = &mtk_drm_dp->branch_debug_real[lct - 1];
 				#endif
+
+					if (!mstb)
+						goto out;
 				}
 
 				break;
@@ -2141,9 +2144,10 @@ void mtk_drm_dp_mst_link_probe_work(void)
 		ret = mtk_drm_dp_mst_topology_try_get_mstb(mstb);
 		if (!ret)
 			mstb = NULL;
-	} else {
-		return;
 	}
+
+	if (!mstb)
+		return;
 
 	if (clear_payload_id_table) {
 		clearing_payload_id_table = true;
@@ -3076,6 +3080,8 @@ int mtk_drm_dp_mst_topology_mgr_set_mst(struct mtk_drm_dp_mst_topology_mgr *mgr,
 	if (!mgr) {
 		ret = drm_dp_dpcd_write(&mst_mtk_dp->aux, DP_MSTM_CTRL, &buf, 1);
 		DP_MSG("Clear DP_MSTM_CTRL, result %d\n", ret);
+
+		goto out_fail;
 	}
 
 	if (mst_state == mgr->mst_state)
@@ -3214,9 +3220,9 @@ static bool
 mtk_drm_dp_get_one_sb_msg(struct mtk_drm_dp_mst_topology_mgr *mgr, bool up,
 			  struct mtk_drm_dp_mst_branch **mstb)
 {
-	int len, ret;
+	u8 len, ret;
 	int replylen, curreply;
-	u8 replyblock[32];
+	u8 replyblock[32] = {0};
 	u8 hdrlen, i;
 	struct mtk_drm_dp_sideband_msg_hdr hdr;
 	struct mtk_drm_dp_sideband_msg_rx *msg;
@@ -3227,7 +3233,7 @@ mtk_drm_dp_get_one_sb_msg(struct mtk_drm_dp_mst_topology_mgr *mgr, bool up,
 	if (!up)
 		*mstb = NULL;
 
-	len = mgr->max_dpcd_transaction_bytes < 16 ? mgr->max_dpcd_transaction_bytes : 16;
+	len = min(mgr->max_dpcd_transaction_bytes, 16);
 	ret = drm_dp_dpcd_read(&mst_mtk_dp->aux, basereg, replyblock, len);
 	if (ret != len) {
 		DP_ERR("failed to read DPCD down rep %d %d\n", len, ret);
@@ -3235,6 +3241,10 @@ mtk_drm_dp_get_one_sb_msg(struct mtk_drm_dp_mst_topology_mgr *mgr, bool up,
 	}
 
 	ret = mtk_drm_dp_decode_sideband_msg_hdr(mgr, &hdr, replyblock, len, &hdrlen);
+	if (!ret) {
+		DP_ERR("ERROR: failed header\n");
+		return false;
+	}
 	if (hdr.eomt) {
 		mtk_drm_dp->end_of_msg_trans_flag = true;
 		DP_MSG("The sideband has finished!\n");
@@ -3274,11 +3284,7 @@ mtk_drm_dp_get_one_sb_msg(struct mtk_drm_dp_mst_topology_mgr *mgr, bool up,
 	replylen = msg->curchunk_len + msg->curchunk_hdrlen - len;
 	curreply = len;
 	while (replylen > 0) {
-		len = mgr->max_dpcd_transaction_bytes < 16 ?
-			(mgr->max_dpcd_transaction_bytes < replylen ?
-				mgr->max_dpcd_transaction_bytes : replylen) :
-			(replylen < 16 ? replylen : 16);
-
+		len = min3(replylen, mgr->max_dpcd_transaction_bytes, 16);
 		ret = drm_dp_dpcd_read(&mst_mtk_dp->aux, basereg + curreply, replyblock, len);
 		if (ret != len) {
 			DP_ERR("failed to read a chunk (len %d, ret %d)\n",
@@ -3389,6 +3395,11 @@ mtk_drm_dp_mst_process_up_req(struct mtk_drm_dp_mst_topology_mgr *mgr,
 		else if (hdr->lct >= 2)
 			mstb = &mtk_drm_dp->branch_debug_real[hdr->lct - 1];
 		DP_ERR("Workaround allocate mst branch\n");
+	}
+
+	if (!mstb) {
+		DP_ERR("Got MST reply from unknown device %d\n", hdr->lct);
+		return false;
 	}
 
 	/* TODO: Add missing handler for DP_RESOURCE_STATUS_NOTIFY events */
@@ -3695,7 +3706,7 @@ fail:
 static int do_get_act_status(void)
 {
 	int ret;
-	u8 status;
+	u8 status = 0;
 
 	ret = drm_dp_dpcd_read(&mst_mtk_dp->aux, DP_PAYLOAD_TABLE_UPDATE_STATUS, &status, 1);
 	if (ret == 0)
@@ -3941,6 +3952,8 @@ u8 *mtk_dptx_drv_get_edid(void)
 
 	if (mst_mtk_dp->mtk_connector[0])
 		connector = &mst_mtk_dp->mtk_connector[0]->connector;
+	else
+		return edid;
 
 	while (retry--) {
 		edid = (u8 *)mtk_dp_handle_edid(mst_mtk_dp, connector);

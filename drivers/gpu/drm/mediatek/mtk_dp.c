@@ -92,23 +92,12 @@
 #define DP_CAPABILITY_CHANNEL_SFT       0
 #define DP_CAPABILITY_SAMPLERATE_MASK   0x1F
 #define DP_CAPABILITY_SAMPLERATE_SFT    8
-#define DP_CHANNEL_2      BIT(0)
-#define DP_CHANNEL_3      BIT(1)
-#define DP_CHANNEL_4      BIT(2)
-#define DP_CHANNEL_5      BIT(3)
-#define DP_CHANNEL_6      BIT(4)
-#define DP_CHANNEL_7      BIT(5)
-#define DP_CHANNEL_8      BIT(6)
+
 #define DP_COLOR_DEPTH_MASK  0x0000ff00
 #define DP_COLOR_DEPTH_SFT   8
 #define DP_COLOR_FORMAT_MASK 0x00ff0000
 #define DP_COLOR_FORMAT_SFT  16
 
-#define DP_SAMPLERATE_192 BIT(4)
-#define DP_SAMPLERATE_32  BIT(0)
-#define DP_SAMPLERATE_44  BIT(1)
-#define DP_SAMPLERATE_48  BIT(2)
-#define DP_SAMPLERATE_96  BIT(3)
 #define DP_VIDEO_TIMING_MASK 0x000000ff
 #define DP_VIDEO_TIMING_SFT 0
 #define DP_AUTO_TEST_ENABLE		0x0
@@ -258,6 +247,17 @@ enum dp_power_status_type {
 enum dp_sdp_asp_hb3_auch {
 	DP_SDP_ASP_HB3_AU02CH = 0x01,
 	DP_SDP_ASP_HB3_AU08CH = 0x07,
+};
+
+enum dp_audio_m_div {
+	DP_AUDIO_M_DIV_M1	= 0x0,
+	DP_AUDIO_M_DIV_M2	= 0x1,
+	DP_AUDIO_M_DIV_M4	= 0x2,
+	DP_AUDIO_M_DIV_M8	= 0x3,
+	DP_AUDIO_M_DIV_D2	= 0x4,
+	DP_AUDIO_M_DIV_D4	= 0x5,
+	DP_AUDIO_M_DIV_NA	= 0x6,
+	DP_AUDIO_M_DIV_D8	= 0x7,
 };
 
 enum dp_sdp_hb1_pkg_type {
@@ -2278,6 +2278,529 @@ void mtk_dp_spkg_vsc_ext_vesa(struct mtk_dp *mtk_dp, const enum dp_encoder_id en
 	WRITE_BYTE_MASK(mtk_dp, REG_328C_DP_ENCODER1_P0 + reg_offset, BIT(7), BIT(7));
 }
 
+void mtk_dp_audio_mute(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable)
+{
+	u32 reg_offset = DP_REG_OFFSET(encoder_id);
+
+	DP_FUNC("[%d] enable:%d\n", encoder_id, enable);
+
+	mtk_dp->info[encoder_id].audio_mute = enable;
+
+	if (enable) {
+		WRITE_2BYTE_MASK(mtk_dp, REG_3030_DP_ENCODER0_P0 + reg_offset,
+				 VBID_AUDIO_MUTE_FLAG_SW_DP_ENCODER0_P0_FLDMASK,
+				 VBID_AUDIO_MUTE_FLAG_SW_DP_ENCODER0_P0_FLDMASK);
+
+		WRITE_2BYTE_MASK(mtk_dp, REG_3030_DP_ENCODER0_P0 + reg_offset,
+				 VBID_AUDIO_MUTE_FLAG_SEL_DP_ENCODER0_P0_FLDMASK,
+				 VBID_AUDIO_MUTE_FLAG_SEL_DP_ENCODER0_P0_FLDMASK);
+
+		WRITE_BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
+				0x0, AU_EN_DP_ENCODER0_P0_FLDMASK);
+		WRITE_BYTE(mtk_dp, REG_30A4_DP_ENCODER0_P0 + reg_offset, 0x00);
+
+		//a fifo reset
+		WRITE_2BYTE_MASK(mtk_dp, REG_33F4_DP_ENCODER1_P0 + reg_offset, BIT(9), BIT(9));
+		WRITE_2BYTE_MASK(mtk_dp, REG_33F4_DP_ENCODER1_P0 + reg_offset, 0x0, BIT(9));
+	} else {
+		WRITE_2BYTE_MASK(mtk_dp, REG_3030_DP_ENCODER0_P0 + reg_offset, (0x00),
+				 VBID_AUDIO_MUTE_FLAG_SEL_DP_ENCODER0_P0_FLDMASK);
+
+		WRITE_BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
+				AU_EN_DP_ENCODER0_P0_FLDMASK,
+				AU_EN_DP_ENCODER0_P0_FLDMASK);
+
+		//WRITE_BYTE(mtk_dp, REG_30A4_DP_ENCODER0_P0 + reg_offset, 0x0F);
+		WRITE_BYTE(mtk_dp, REG_30A4_DP_ENCODER0_P0 + reg_offset, 0x1);
+	}
+}
+
+void mtk_dp_audio_sample_arrange(struct mtk_dp *mtk_dp,
+				 const enum dp_encoder_id encoder_id, u8 enable)
+{
+	u32 reg_offset = DP_REG_OFFSET(encoder_id);
+	u32 value = 0;
+
+	//0x3374 [12] = enable,
+	//0x3374 [11:0] = hblank * link_rate(MHZ) / pix_clk(MHZ) / 4 * 0.8
+	value = (mtk_dp->info[encoder_id].dp_output_timing.htt
+			- mtk_dp->info[encoder_id].dp_output_timing.hde) *
+		mtk_dp->training_info.link_rate * 27 * 200 /
+		mtk_dp->info[encoder_id].dp_output_timing.pixcel_rate;
+	//value = 1;
+	if (enable) {
+		WRITE_4BYTE_MASK(mtk_dp, REG_3374_DP_ENCODER1_P0 + reg_offset,
+				 BIT(12), BIT(12));
+		WRITE_4BYTE_MASK(mtk_dp, REG_3374_DP_ENCODER1_P0 + reg_offset,
+				 (u16)value, GENMASK(11, 0));
+	} else {
+		WRITE_4BYTE_MASK(mtk_dp, REG_3374_DP_ENCODER1_P0 + reg_offset, 0, BIT(12));
+		WRITE_4BYTE_MASK(mtk_dp, REG_3374_DP_ENCODER1_P0 + reg_offset,
+				 0, GENMASK(11, 0));
+	}
+
+	DP_MSG("Encoder %d, Audio arrange patch enable = %d, value = 0x%x\n",
+	       encoder_id, enable, value);
+}
+
+void mtk_dp_audio_sdp_setting(struct mtk_dp *mtk_dp,
+			      const enum dp_encoder_id encoder_id, u8 channel)
+{
+	u32 reg_offset = DP_REG_OFFSET(encoder_id);
+
+	//[7 : 0] //HB2
+	WRITE_BYTE_MASK(mtk_dp, REG_312C_DP_ENCODER0_P0 + reg_offset, 0x00, 0xFF);
+
+	if (channel == 8)
+		//[15 : 8]channel-1
+		WRITE_2BYTE_MASK(mtk_dp, REG_312C_DP_ENCODER0_P0 + reg_offset, 0x0700, 0xFF00);
+	else
+		WRITE_2BYTE_MASK(mtk_dp, REG_312C_DP_ENCODER0_P0 + reg_offset, 0x0100, 0xFF00);
+}
+
+void mtk_dp_audio_set_mdiv(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, u8 div)
+{
+	u32 reg_offset = DP_REG_OFFSET(encoder_id);
+
+	WRITE_2BYTE_MASK(mtk_dp, REG_30BC_DP_ENCODER0_P0 + reg_offset,
+			 (div << AUDIO_M_CODE_MULT_DIV_SEL_DP_ENCODER0_P0_FLDMASK_POS),
+			 AUDIO_M_CODE_MULT_DIV_SEL_DP_ENCODER0_P0_FLDMASK);
+}
+
+void mtk_dp_audio_pg_enable(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+			    u8 channel,
+				  u8 fs,
+				  u8 enable)
+{
+	u32 reg_offset = DP_REG_OFFSET(encoder_id);
+
+	WRITE_2BYTE_MASK(mtk_dp, REG_3320_DP_ENCODER1_P0 + reg_offset,
+			 0x3F << AUDIO_PATTERN_GEN_DSTB_CNT_THRD_DP_ENCODER1_P0_FLDMASK_POS,
+	AUDIO_PATTERN_GEN_DSTB_CNT_THRD_DP_ENCODER1_P0_FLDMASK);
+
+	WRITE_2BYTE_MASK(mtk_dp, REG_307C_DP_ENCODER0_P0 + reg_offset, 0,
+			 HBLANK_SPACE_FOR_SDP_HW_EN_DP_ENCODER0_P0_FLDMASK);
+
+	WRITE_BYTE_MASK(mtk_dp, REG_33F4_DP_ENCODER1_P0 + reg_offset, BIT(4), BIT(4));
+
+	if (enable) {
+		//WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
+				 //AU_GEN_EN_DP_ENCODER0_P0_FLDMASK,
+				 //AU_GEN_EN_DP_ENCODER0_P0_FLDMASK);
+
+		//[10 : 8] audio_source_mux: set 0x3 : PG
+		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
+				 0x3 << AUDIO_SOURCE_MUX_DP_ENCODER1_P0_FLDMASK_POS,
+				 AUDIO_SOURCE_MUX_DP_ENCODER1_P0_FLDMASK);
+		WRITE_2BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
+				 0x0, TDM_AUDIO_DATA_EN_DP_ENCODER1_P0_FLDMASK);
+		WRITE_BYTE_MASK(mtk_dp, REG_33F4_DP_ENCODER1_P0 + reg_offset, 0, BIT(0));
+	} else {
+		//WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
+				 //0, AU_GEN_EN_DP_ENCODER0_P0_FLDMASK);
+		//[ 9 : 8] set 0x0 : dprx, for Source project, it means for front-end audio
+		//[10 : 8]  audio_source_mux:  set 0x4 : TDM after (include) Posnot
+		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
+				 0x4 << AUDIO_SOURCE_MUX_DP_ENCODER1_P0_FLDMASK_POS
+				, AUDIO_SOURCE_MUX_DP_ENCODER1_P0_FLDMASK);
+		//[0]: TDM to DP transfer enable
+		WRITE_2BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
+				 TDM_AUDIO_DATA_EN_DP_ENCODER1_P0_FLDMASK,
+				 TDM_AUDIO_DATA_EN_DP_ENCODER1_P0_FLDMASK);
+		//[12:8]: TDM audio data 32 bit
+		//32bit:0x1F
+		//24bit:0x17
+		//20bit:0x13
+		//16bit:0x0F
+		WRITE_2BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
+				 (0x1F << TDM_AUDIO_DATA_BIT_DP_ENCODER1_P0_FLDMASK_POS),
+				TDM_AUDIO_DATA_BIT_DP_ENCODER1_P0_FLDMASK);
+		WRITE_BYTE_MASK(mtk_dp, REG_33F4_DP_ENCODER1_P0 + reg_offset, BIT(0), BIT(0));
+	}
+
+	DP_MSG("encoder_id = %d, fs = %d, ch = %d\n", encoder_id, fs, channel);
+
+	//audio channel count change reset
+	WRITE_BYTE_MASK(mtk_dp, (REG_33F4_DP_ENCODER1_P0 + 1 + reg_offset), BIT(1), BIT(1));
+
+	WRITE_2BYTE_MASK(mtk_dp, REG_3304_DP_ENCODER1_P0 + reg_offset,
+			 AU_PRTY_REGEN_DP_ENCODER1_P0_FLDMASK,
+			 AU_PRTY_REGEN_DP_ENCODER1_P0_FLDMASK);
+	WRITE_2BYTE_MASK(mtk_dp, REG_3304_DP_ENCODER1_P0 + reg_offset,
+			 AU_CH_STS_REGEN_DP_ENCODER1_P0_FLDMASK,
+			 AU_CH_STS_REGEN_DP_ENCODER1_P0_FLDMASK);
+
+	WRITE_2BYTE_MASK(mtk_dp, REG_3304_DP_ENCODER1_P0 + reg_offset,
+			 0x1000, 0x1000);
+			 //,AUDIO_SAMPLE_PRSENT_REGEN_DP_ENCODER1_P0_FLDMASK);
+			 //,AUDIO_SAMPLE_PRESENT_REGEN_DP_ENCODER1_P0_FLDMASK);
+	WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
+			 AUDIO_2CH_SEL_DP_ENCODER0_P0_FLDMASK,
+			 AUDIO_2CH_SEL_DP_ENCODER0_P0_FLDMASK);
+	WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
+			 AUDIO_MN_GEN_EN_DP_ENCODER0_P0_FLDMASK,
+			 AUDIO_MN_GEN_EN_DP_ENCODER0_P0_FLDMASK);
+	WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
+			 AUDIO_8CH_SEL_DP_ENCODER0_P0_FLDMASK,
+			 AUDIO_8CH_SEL_DP_ENCODER0_P0_FLDMASK);
+	WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
+			 AU_EN_DP_ENCODER0_P0_FLDMASK,
+			 AU_EN_DP_ENCODER0_P0_FLDMASK);
+	WRITE_2BYTE_MASK(mtk_dp, REG_3040_DP_ENCODER0_P0 + reg_offset,
+			 AUDIO_16CH_SEL_DP_ENCODER0_P0_FLDMASK,
+			 AUDIO_16CH_SEL_DP_ENCODER0_P0_FLDMASK);
+	WRITE_2BYTE_MASK(mtk_dp, REG_3040_DP_ENCODER0_P0 + reg_offset,
+			 AUDIO_32CH_SEL_DP_ENCODER0_P0_FLDMASK,
+			 AUDIO_32CH_SEL_DP_ENCODER0_P0_FLDMASK);
+
+	switch (fs) {
+	case FS_44K:
+		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
+				 (0x0 << AUDIO_PATTERN_GEN_FS_SEL_DP_ENCODER1_P0_FLDMASK_POS),
+				 AUDIO_PATTERN_GEN_FS_SEL_DP_ENCODER1_P0_FLDMASK);
+		break;
+
+	case FS_48K:
+		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
+				 (0x1 << AUDIO_PATTERN_GEN_FS_SEL_DP_ENCODER1_P0_FLDMASK_POS),
+				 AUDIO_PATTERN_GEN_FS_SEL_DP_ENCODER1_P0_FLDMASK);
+		break;
+
+	case FS_192K:
+		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
+				 (0x2 << AUDIO_PATTERN_GEN_FS_SEL_DP_ENCODER1_P0_FLDMASK_POS),
+				 AUDIO_PATTERN_GEN_FS_SEL_DP_ENCODER1_P0_FLDMASK);
+		break;
+
+	default:
+		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
+				 (0x0 << AUDIO_PATTERN_GEN_FS_SEL_DP_ENCODER1_P0_FLDMASK_POS),
+				 AUDIO_PATTERN_GEN_FS_SEL_DP_ENCODER1_P0_FLDMASK);
+		break;
+	}
+
+	WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset, 0,
+			 AUDIO_2CH_EN_DP_ENCODER0_P0_FLDMASK);
+	WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset, 0,
+			 AUDIO_8CH_EN_DP_ENCODER0_P0_FLDMASK);
+	WRITE_2BYTE_MASK(mtk_dp, REG_3040_DP_ENCODER0_P0 + reg_offset, 0,
+			 AUDIO_16CH_EN_DP_ENCODER0_P0_FLDMASK);
+	WRITE_2BYTE_MASK(mtk_dp, REG_3040_DP_ENCODER0_P0 + reg_offset, 0,
+			 AUDIO_32CH_EN_DP_ENCODER0_P0_FLDMASK);
+
+	switch (channel) {
+	case 2:
+		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
+				 (0x0 << AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
+				 AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK);
+		WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
+				 (0x1 << AUDIO_2CH_EN_DP_ENCODER0_P0_FLDMASK_POS),
+				 AUDIO_2CH_EN_DP_ENCODER0_P0_FLDMASK);
+		//TDM audio interface, audio channel number, 1: 2ch
+		WRITE_2BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
+				 (0x1 << TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
+				 TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK);
+		mtk_dp_spkg_asp_hb32(mtk_dp, encoder_id, TRUE, DP_SDP_ASP_HB3_AU02CH, 0x0);
+		break;
+
+	case 8:
+		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
+				 (0x1 << AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
+				 AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK);
+		WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
+				 (0x1 << AUDIO_8CH_EN_DP_ENCODER0_P0_FLDMASK_POS),
+				 AUDIO_8CH_EN_DP_ENCODER0_P0_FLDMASK);
+		//TDM audio interface, audio channel number, 7: 8ch
+		WRITE_2BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
+				 (0x7 << TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
+				 TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK);
+		mtk_dp_spkg_asp_hb32(mtk_dp, encoder_id, TRUE, DP_SDP_ASP_HB3_AU08CH, 0x0);
+		break;
+
+	case 16:
+		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
+				 (0x2 << AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
+				 AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK);
+		WRITE_2BYTE_MASK(mtk_dp, REG_3040_DP_ENCODER0_P0 + reg_offset,
+				 (0x1 << AUDIO_16CH_EN_DP_ENCODER0_P0_FLDMASK_POS),
+				 AUDIO_16CH_EN_DP_ENCODER0_P0_FLDMASK);
+		break;
+
+	case 32:
+		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
+				 (0x3 << AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
+				 AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK);
+		WRITE_2BYTE_MASK(mtk_dp, REG_3040_DP_ENCODER0_P0 + reg_offset,
+				 (0x1 << AUDIO_32CH_EN_DP_ENCODER0_P0_FLDMASK_POS),
+				 AUDIO_32CH_EN_DP_ENCODER0_P0_FLDMASK);
+		break;
+
+	default:
+		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
+				 (0x0 << AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
+				 AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK);
+		WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
+				 (0x1 << AUDIO_2CH_EN_DP_ENCODER0_P0_FLDMASK_POS),
+				 AUDIO_2CH_EN_DP_ENCODER0_P0_FLDMASK);
+		//TDM audio interface, audio channel number, 1: 2ch
+		WRITE_2BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
+				 (0x1 << TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
+				 TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK);
+		mtk_dp_spkg_asp_hb32(mtk_dp, encoder_id, TRUE, DP_SDP_ASP_HB3_AU02CH, 0x0);
+		break;
+	}
+
+	//always 1 no matter how many channels
+	WRITE_2BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
+			 (0x1 << TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
+			 TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK);
+
+	//TDM to DP reset [1]
+	WRITE_BYTE_MASK(mtk_dp, (REG_331C_DP_ENCODER1_P0 + reg_offset),
+			TDM_AUDIO_RST_DP_ENCODER1_P0_FLDMASK,
+				TDM_AUDIO_RST_DP_ENCODER1_P0_FLDMASK);
+	WRITE_2BYTE_MASK(mtk_dp, (REG_3004_DP_ENCODER0_P0 + reg_offset),
+			 (0x1 << SDP_RESET_SW_DP_ENCODER0_P0_FLDMASK_POS),
+				SDP_RESET_SW_DP_ENCODER0_P0_FLDMASK);
+	udelay(5);
+	WRITE_BYTE_MASK(mtk_dp, (REG_331C_DP_ENCODER1_P0 + reg_offset),
+			0x0, TDM_AUDIO_RST_DP_ENCODER1_P0_FLDMASK);
+	WRITE_2BYTE_MASK(mtk_dp, (REG_3004_DP_ENCODER0_P0 + reg_offset),
+			 (0x0 << SDP_RESET_SW_DP_ENCODER0_P0_FLDMASK_POS),
+				SDP_RESET_SW_DP_ENCODER0_P0_FLDMASK);
+	//audio channel count change reset
+	WRITE_BYTE_MASK(mtk_dp, (REG_33F4_DP_ENCODER1_P0 + 1 + reg_offset), 0, BIT(1));
+}
+
+void mtk_dp_audio_ch_status_set(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+				u8 channel,
+				      u8 fs,
+				      u8 wordlength)
+{
+	u32 reg_offset = DP_REG_OFFSET(encoder_id);
+	union dp_rx_audio_chsts dp_audio;
+
+	memset(&dp_audio, 0, sizeof(dp_audio));
+
+	switch (channel) {
+	case 2:
+		dp_audio.audio_chsts.channel_number = 2;
+		break;
+
+	case 8:
+		dp_audio.audio_chsts.channel_number = 8;
+		break;
+
+	default:
+		dp_audio.audio_chsts.channel_number = 2;
+		break;
+	}
+
+	switch (fs) {
+	case FS_32K:
+		dp_audio.audio_chsts.sampling_freq = 3;
+		dp_audio.audio_chsts.original_sampling_freq = 0xC;
+		break;
+
+	case FS_44K:
+		dp_audio.audio_chsts.sampling_freq = 0;
+		dp_audio.audio_chsts.original_sampling_freq = 0xF;
+		break;
+
+	case FS_48K:
+		dp_audio.audio_chsts.sampling_freq = 2;
+		dp_audio.audio_chsts.original_sampling_freq = 0xD;
+		break;
+
+	case FS_88K:
+		dp_audio.audio_chsts.sampling_freq = 8;
+		dp_audio.audio_chsts.original_sampling_freq = 7;
+		break;
+
+	case FS_96K:
+		dp_audio.audio_chsts.sampling_freq = 0xA;
+		dp_audio.audio_chsts.original_sampling_freq = 5;
+		break;
+
+	case FS_192K:
+		dp_audio.audio_chsts.sampling_freq = 0xE;
+		dp_audio.audio_chsts.original_sampling_freq = 1;
+		break;
+
+	default:
+		dp_audio.audio_chsts.sampling_freq = 2;
+		dp_audio.audio_chsts.original_sampling_freq = 0xD;
+		break;
+	}
+
+	switch (wordlength) {
+	case WL_16BIT:
+		dp_audio.audio_chsts.word_len = 0b0010; //0x02;
+		break;
+
+	case WL_20BIT:
+		dp_audio.audio_chsts.word_len = 0b0011; //0x03;
+		break;
+
+	case WL_24BIT:
+		dp_audio.audio_chsts.word_len = 0b1011; //0x0B;
+		break;
+	}
+
+	WRITE_2BYTE(mtk_dp, REG_308C_DP_ENCODER0_P0 + reg_offset,
+		    ((dp_audio.audio_chsts_raw[1] << 8) | dp_audio.audio_chsts_raw[0]));
+	WRITE_2BYTE(mtk_dp, REG_3090_DP_ENCODER0_P0 + reg_offset,
+		    ((dp_audio.audio_chsts_raw[3] << 8) | dp_audio.audio_chsts_raw[2]));
+	WRITE_BYTE(mtk_dp, REG_3094_DP_ENCODER0_P0 + reg_offset, dp_audio.audio_chsts_raw[4]);
+
+	mdelay(1);
+}
+
+void mtk_dp_audio_sdp_config(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+			     u8 ch,
+					u8 fs,
+					u8 len)
+{
+	u8 SDP_DB[32] = {0};
+	u8 SDP_HB[4] = {0};
+
+	SDP_HB[1] = DP_SDP_HB1_PKG_AINFO;
+	SDP_HB[2] = 0x1B;
+	SDP_HB[3] = 0x48;
+
+	SDP_DB[0x0] = 0x10 | (ch - 1); //L-PCM[7:4], channel-1[2:0]
+	SDP_DB[0x1] = fs << 2 | (len + 1); // fs[4:2], len[1:0]
+	SDP_DB[0x2] = 0x0;
+
+	if (ch == 8)
+		SDP_DB[0x3] = 0x13;
+	else
+		SDP_DB[0x3] = 0x00;
+
+	mtk_dp_audio_sdp_setting(mtk_dp, encoder_id, ch);
+	DP_MSG("[%d] I2S Set Audio Channel = %d\n", encoder_id, ch);
+	mtk_dp_spkg_sdp(mtk_dp, encoder_id, true, DP_SDP_PKG_AUI, SDP_HB, SDP_DB);
+}
+
+void mtk_dp_audio_config(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
+{
+	int  ch, fs, len;
+	u8 table[8][5] = {"X1", "X2", "X4", "X8",
+		"/2", "/4", "X1", "/8"};
+
+	ch = mtk_dp->info[encoder_id].audio_cur_cfg.channels;
+	fs = mtk_dp->info[encoder_id].audio_cur_cfg.sample_rate;
+	len = mtk_dp->info[encoder_id].audio_cur_cfg.word_length_bits;
+
+	DP_MSG("[%d] ch:%d, fs:%d, len:%d\n", encoder_id, ch, fs, len);
+
+	switch (ch) {
+	case 2:
+		ch = 2;
+		break;
+
+	case 8:
+		ch = 8;
+		break;
+
+	default:
+		ch = 2;
+		break;
+	}
+
+	switch (fs) {
+	case 32000:
+		fs = FS_32K;
+		break;
+
+	case 44100:
+		fs = FS_44K;
+		break;
+
+	case 48000:
+		fs = FS_48K;
+		break;
+
+	case 88200:
+		fs = FS_88K;
+		break;
+
+	case 96000:
+		fs = FS_96K;
+		break;
+
+	case 192000:
+		fs = FS_192K;
+		break;
+
+	default:
+		fs = FS_48K;
+		break;
+	}
+
+	switch (len) {
+	case DP_BITWIDTH_16:
+		len = WL_16BIT;
+		break;
+
+	case DP_BITWIDTH_20:
+		len = WL_20BIT;
+		break;
+
+	case DP_BITWIDTH_24:
+		len = WL_24BIT;
+		break;
+
+	default:
+		len = WL_24BIT;
+		break;
+	}
+
+	DP_MSG("[%d] ch:%d, fs:%d, len:%d\n", encoder_id, ch, fs, len);
+
+	mtk_dp_audio_sdp_config(mtk_dp, encoder_id, ch, fs, len);
+
+	mtk_dp_audio_ch_status_set(mtk_dp, encoder_id, ch, fs, len);
+
+	mtk_dp_audio_pg_enable(mtk_dp, encoder_id, ch, fs, false);
+
+	DP_MSG("[%d] Set audio M div %s\n", encoder_id, table[DP_AUDIO_M_DIV_D2]);
+	mtk_dp_audio_set_mdiv(mtk_dp, encoder_id, DP_AUDIO_M_DIV_D2);
+}
+
+static bool mtk_dp_parse_audio_cap(struct mtk_dp *mtk_dp,
+				   struct mtk_dp_audio_cfg *cfg)
+{
+	if (!mtk_dp->data->audio_supported)
+		return false;
+
+	if (cfg->sad_count <= 0) {
+		DP_MSG("The SADs is NULL\n");
+		return false;
+	}
+
+	return true;
+}
+
+static void mtk_dp_update_plugged_status(struct mtk_dp *mtk_dp)
+{
+	DP_MSG("audio_supported:%d, audio_enable:%d, dp enable:%d, detect_monitor:%d\n",
+	       mtk_dp->data->audio_supported,
+		mtk_dp->audio_enable, mtk_dp->enabled,
+		mtk_dp->info[DP_ENCODER_ID_0].audio_cur_cfg.detect_monitor);
+
+	if (!mtk_dp->data->audio_supported || !mtk_dp->audio_enable)
+		return;
+
+	mutex_lock(&mtk_dp->update_plugged_status_lock);
+	if (mtk_dp->plugged_cb && mtk_dp->codec_dev) {
+		mtk_dp->plugged_cb(mtk_dp->codec_dev,
+				   mtk_dp->enabled &
+				   mtk_dp->info[DP_ENCODER_ID_0].audio_cur_cfg.detect_monitor);
+	}
+	mutex_unlock(&mtk_dp->update_plugged_status_lock);
+}
+
 void mtk_dp_spkg_vsc_ext_cea(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 			     bool enable,
 				   u8 hdr_num,
@@ -2335,482 +2858,6 @@ void mtk_dp_spkg_vsc_ext_cea(struct mtk_dp *mtk_dp, const enum dp_encoder_id enc
 
 	WRITE_BYTE_MASK(mtk_dp, (REG_30A0_DP_ENCODER0_P0 + 1  + reg_offset), BIT(4), BIT(4));
 	WRITE_BYTE_MASK(mtk_dp, REG_32A0_DP_ENCODER1_P0  + reg_offset, BIT(7), BIT(7));
-}
-
-unsigned int mtk_dp_audio_get_caps(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
-{
-	struct cea_sad *sads;
-	int sad_count, i, j;
-	unsigned int caps = 0;
-
-	if (!mtk_dp->mtk_connector[encoder_id]) {
-		DP_ERR("EDID not found\n");
-		return 0;
-	}
-
-	sad_count = drm_edid_to_sad(mtk_dp->mtk_connector[encoder_id]->edid, &sads);
-	if (sad_count <= 0) {
-		DP_MSG("The SADs is NULL\n");
-		return 0;
-	}
-
-	for (i = 0; i < sad_count; i++) {
-		if (sads[i].format == 0x01)	{
-			for (j = 0; j < sads[i].channels; j++)
-				caps |= ((1 << j) <<
-					DP_CAPABILITY_CHANNEL_SFT) &
-					(DP_CAPABILITY_CHANNEL_MASK <<
-					DP_CAPABILITY_CHANNEL_SFT);
-
-			caps |= (sads[i].freq << DP_CAPABILITY_SAMPLERATE_SFT) &
-				(DP_CAPABILITY_SAMPLERATE_MASK <<
-				DP_CAPABILITY_SAMPLERATE_SFT);
-			caps |= (sads[i].byte2 << DP_CAPABILITY_BITWIDTH_SFT) &
-				(DP_CAPABILITY_BITWIDTH_MASK <<
-				DP_CAPABILITY_BITWIDTH_SFT);
-		}
-	}
-
-	DP_MSG("audio caps:0x%x", caps);
-	return caps;
-}
-
-void mtk_dp_audio_sample_arrange(struct mtk_dp *mtk_dp,
-				 const enum dp_encoder_id encoder_id, u8 enable)
-{
-	u32 reg_offset = DP_REG_OFFSET(encoder_id);
-	u32 value = 0;
-
-	/* hblank * link_rate(MHZ) / pix_clk(MHZ) / 4 * 0.8 */
-	value = (mtk_dp->info[encoder_id].dp_output_timing.htt
-	- mtk_dp->info[encoder_id].dp_output_timing.hde) *
-		mtk_dp->training_info.link_rate * 27 * 200 /
-		mtk_dp->info[encoder_id].dp_output_timing.pixcel_rate;
-
-	if (enable) {
-		WRITE_4BYTE_MASK(mtk_dp,
-				 REG_3370_DP_ENCODER1_P0 + 4 + reg_offset, BIT(12), BIT(12));
-		WRITE_4BYTE_MASK(mtk_dp,
-				 REG_3370_DP_ENCODER1_P0 + 4 + reg_offset,
-				 (u16)value, GENMASK(11, 0));
-	} else {
-		WRITE_4BYTE_MASK(mtk_dp,
-				 REG_3370_DP_ENCODER1_P0 + 4 + reg_offset, 0, BIT(12));
-		WRITE_4BYTE_MASK(mtk_dp,
-				 REG_3370_DP_ENCODER1_P0 + 4 + reg_offset, 0, GENMASK(11, 0));
-	}
-	DP_MSG("audio sample arrange, Htt:%d, hde:%d, link_rate:%d, pixcel_rate:%llu\n",
-	       mtk_dp->info[encoder_id].dp_output_timing.htt,
-	      mtk_dp->info[encoder_id].dp_output_timing.hde,
-		mtk_dp->training_info.link_rate,
-		mtk_dp->info[encoder_id].dp_output_timing.pixcel_rate);
-
-	DP_MSG("Audio arrange patch, enable:%d, value:0x%x\n", enable, value);
-}
-
-void mtk_dp_audio_pg_enable(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, u8 channel,
-			    u8 fs, u8 enable)
-{
-	u32 reg_offset = DP_REG_OFFSET(encoder_id);
-
-	WRITE_2BYTE_MASK(mtk_dp, REG_307C_DP_ENCODER0_P0 + reg_offset, 0,
-			 HBLANK_SPACE_FOR_SDP_HW_EN_DP_ENCODER0_P0_FLDMASK);
-
-	if (enable) {
-		WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
-				 AU_GEN_EN_DP_ENCODER0_P0_FLDMASK,
-				 AU_GEN_EN_DP_ENCODER0_P0_FLDMASK);
-
-		/* [9 : 8] set 0x3 : PG	mtk_dp */
-		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
-				 0x3 << AUDIO_SOURCE_MUX_DP_ENCODER1_P0_FLDMASK_POS,
-				AUDIO_SOURCE_MUX_DP_ENCODER1_P0_FLDMASK);
-		WRITE_2BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
-				 0x0, TDM_AUDIO_DATA_EN_DP_ENCODER1_P0_FLDMASK);
-	} else {
-		WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
-				 0, AU_GEN_EN_DP_ENCODER0_P0_FLDMASK);
-		/* [ 9 : 8] set 0x0 : dprx, for Source project, it means for front-end audio */
-		/* [10 : 8] set 0x4 : TDM after (include) Posnot */
-		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
-				 0x4 << AUDIO_SOURCE_MUX_DP_ENCODER1_P0_FLDMASK_POS
-				, AUDIO_SOURCE_MUX_DP_ENCODER1_P0_FLDMASK);
-		/* [0]: TDM to DP transfer enable */
-		WRITE_2BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
-				 TDM_AUDIO_DATA_EN_DP_ENCODER1_P0_FLDMASK,
-				TDM_AUDIO_DATA_EN_DP_ENCODER1_P0_FLDMASK);
-		/* [12:8]: TDM audio data 32 bit */
-		/* 32bit:0x1F */
-		/* 24bit:0x17 */
-		/* 20bit:0x13 */
-		/* 16bit:0x0F */
-		WRITE_2BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
-				 (0x1F << TDM_AUDIO_DATA_BIT_DP_ENCODER1_P0_FLDMASK_POS),
-				TDM_AUDIO_DATA_BIT_DP_ENCODER1_P0_FLDMASK);
-		WRITE_BYTE_MASK(mtk_dp, REG_33F4_DP_ENCODER1_P0 + reg_offset, BIT(0), BIT(0));
-	}
-
-	DP_MSG("fs:%d, ch:%d\n", fs, channel);
-
-	/* audio channel count change reset */
-	WRITE_BYTE_MASK(mtk_dp, (REG_33F4_DP_ENCODER1_P0 + 1 + reg_offset), BIT(1), BIT(1));
-
-	WRITE_2BYTE_MASK(mtk_dp, REG_3304_DP_ENCODER1_P0 + reg_offset,
-			 AU_PRTY_REGEN_DP_ENCODER1_P0_FLDMASK,
-			 AU_PRTY_REGEN_DP_ENCODER1_P0_FLDMASK);
-	WRITE_2BYTE_MASK(mtk_dp, REG_3304_DP_ENCODER1_P0 + reg_offset,
-			 AU_CH_STS_REGEN_DP_ENCODER1_P0_FLDMASK,
-			 AU_CH_STS_REGEN_DP_ENCODER1_P0_FLDMASK);
-	WRITE_2BYTE_MASK(mtk_dp, REG_3304_DP_ENCODER1_P0 + reg_offset,
-			 0x1000, 0x1000);
-
-	WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
-			 AUDIO_2CH_SEL_DP_ENCODER0_P0_FLDMASK,
-			 AUDIO_2CH_SEL_DP_ENCODER0_P0_FLDMASK);
-	WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
-			 AUDIO_MN_GEN_EN_DP_ENCODER0_P0_FLDMASK,
-			 AUDIO_MN_GEN_EN_DP_ENCODER0_P0_FLDMASK);
-	WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
-			 AUDIO_8CH_SEL_DP_ENCODER0_P0_FLDMASK,
-			 AUDIO_8CH_SEL_DP_ENCODER0_P0_FLDMASK);
-	WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
-			 AU_EN_DP_ENCODER0_P0_FLDMASK,
-			 AU_EN_DP_ENCODER0_P0_FLDMASK);
-	WRITE_2BYTE_MASK(mtk_dp, REG_3040_DP_ENCODER0_P0 + reg_offset,
-			 AUDIO_16CH_SEL_DP_ENCODER0_P0_FLDMASK,
-		AUDIO_16CH_SEL_DP_ENCODER0_P0_FLDMASK);
-	WRITE_2BYTE_MASK(mtk_dp, REG_3040_DP_ENCODER0_P0 + reg_offset,
-			 AUDIO_32CH_SEL_DP_ENCODER0_P0_FLDMASK,
-		AUDIO_32CH_SEL_DP_ENCODER0_P0_FLDMASK);
-
-	switch (fs) {
-	case FS_44K:
-		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
-				 (0x0 << AUDIO_PATGEN_FS_SEL_DP_ENCODER1_P0_FLDMASK_POS),
-				 AUDIO_PATTERN_GEN_FS_SEL_DP_ENCODER1_P0_FLDMASK);
-		break;
-
-	case FS_48K:
-		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
-				 (0x1 << AUDIO_PATGEN_FS_SEL_DP_ENCODER1_P0_FLDMASK_POS),
-				 AUDIO_PATTERN_GEN_FS_SEL_DP_ENCODER1_P0_FLDMASK);
-		break;
-
-	case FS_192K:
-		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
-				 (0x2 << AUDIO_PATGEN_FS_SEL_DP_ENCODER1_P0_FLDMASK_POS),
-				 AUDIO_PATTERN_GEN_FS_SEL_DP_ENCODER1_P0_FLDMASK);
-		break;
-
-	default:
-		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
-				 (0x0 << AUDIO_PATGEN_FS_SEL_DP_ENCODER1_P0_FLDMASK_POS),
-				 AUDIO_PATTERN_GEN_FS_SEL_DP_ENCODER1_P0_FLDMASK);
-		break;
-	}
-
-	WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset, 0,
-			 AUDIO_2CH_EN_DP_ENCODER0_P0_FLDMASK);
-	WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset, 0,
-			 AUDIO_8CH_EN_DP_ENCODER0_P0_FLDMASK);
-	WRITE_2BYTE_MASK(mtk_dp, REG_3040_DP_ENCODER0_P0 + reg_offset, 0,
-			 AUDIO_16CH_EN_DP_ENCODER0_P0_FLDMASK);
-	WRITE_2BYTE_MASK(mtk_dp, REG_3040_DP_ENCODER0_P0 + reg_offset, 0,
-			 AUDIO_32CH_EN_DP_ENCODER0_P0_FLDMASK);
-
-	switch (channel) {
-	case 2:
-		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
-				 (0x0 << AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
-				 AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK);
-		WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
-				 (0x1 << AUDIO_2CH_EN_DP_ENCODER0_P0_FLDMASK_POS),
-				AUDIO_2CH_EN_DP_ENCODER0_P0_FLDMASK);
-		if (!enable)	/* TDM audio interface, audio channel number, 1: 2ch */
-			WRITE_2BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
-					 (0x1 << TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
-				TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK);
-		mtk_dp_spkg_asp_hb32(mtk_dp, encoder_id, true, DP_SDP_ASP_HB3_AU02CH, 0x0);
-		break;
-
-	case 8:
-		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
-				 (0x1 << AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
-				 AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK);
-		WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
-				 (0x1 << AUDIO_8CH_EN_DP_ENCODER0_P0_FLDMASK_POS),
-				 AUDIO_8CH_EN_DP_ENCODER0_P0_FLDMASK);
-		/* TDM audio interface, audio channel number, 7: 8ch */
-		/* Always 1 no matter how many channels */
-		WRITE_2BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
-				 (0x1 << TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
-				 TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK);
-		mtk_dp_spkg_asp_hb32(mtk_dp, encoder_id, true, DP_SDP_ASP_HB3_AU08CH, 0x0);
-		break;
-
-	case 16:
-		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
-				 (0x2 << AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
-				 AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK);
-		WRITE_2BYTE_MASK(mtk_dp, REG_3040_DP_ENCODER0_P0 + reg_offset,
-				 (0x1 << AUDIO_16CH_EN_DP_ENCODER0_P0_FLDMASK_POS),
-				AUDIO_16CH_EN_DP_ENCODER0_P0_FLDMASK);
-		break;
-
-	case 32:
-		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
-				 (0x3 << AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
-				 AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK);
-		WRITE_2BYTE_MASK(mtk_dp, REG_3040_DP_ENCODER0_P0 + reg_offset,
-				 (0x1 << AUDIO_32CH_EN_DP_ENCODER0_P0_FLDMASK_POS),
-				AUDIO_32CH_EN_DP_ENCODER0_P0_FLDMASK);
-		break;
-
-	default:
-		WRITE_2BYTE_MASK(mtk_dp, REG_3324_DP_ENCODER1_P0 + reg_offset,
-				 (0x0 << AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
-				 AUDIO_PATTERN_GEN_CH_NUM_DP_ENCODER1_P0_FLDMASK);
-		WRITE_2BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
-				 (0x1 << AUDIO_2CH_EN_DP_ENCODER0_P0_FLDMASK_POS),
-			AUDIO_2CH_EN_DP_ENCODER0_P0_FLDMASK);
-		/* TDM audio interface, audio channel number, 1: 2ch */
-		WRITE_2BYTE_MASK(mtk_dp, REG_331C_DP_ENCODER1_P0 + reg_offset,
-				 (0x1 << TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK_POS),
-			TDM_AUDIO_DATA_CH_NUM_DP_ENCODER1_P0_FLDMASK);
-		mtk_dp_spkg_asp_hb32(mtk_dp, encoder_id, true, DP_SDP_ASP_HB3_AU02CH, 0x0);
-		break;
-	}
-
-	/* TDM to DP reset [1] */
-	WRITE_BYTE_MASK(mtk_dp, (REG_331C_DP_ENCODER1_P0 + reg_offset),
-			TDM_AUDIO_RST_DP_ENCODER1_P0_FLDMASK,
-			TDM_AUDIO_RST_DP_ENCODER1_P0_FLDMASK);
-	WRITE_2BYTE_MASK(mtk_dp, (REG_3004_DP_ENCODER0_P0 + reg_offset),
-			 0x1 << SDP_RESET_SW_DP_ENCODER0_P0_FLDMASK_POS,
-			SDP_RESET_SW_DP_ENCODER0_P0_FLDMASK);
-	usleep_range(5, 6);
-	WRITE_BYTE_MASK(mtk_dp, (REG_331C_DP_ENCODER1_P0 + reg_offset),
-			0x0, TDM_AUDIO_RST_DP_ENCODER1_P0_FLDMASK);
-	WRITE_2BYTE_MASK(mtk_dp, (REG_3004_DP_ENCODER0_P0 + reg_offset),
-			 (0x0 << SDP_RESET_SW_DP_ENCODER0_P0_FLDMASK_POS),
-			SDP_RESET_SW_DP_ENCODER0_P0_FLDMASK);
-
-	/* audio channel count change reset */
-	WRITE_BYTE_MASK(mtk_dp, (REG_33F4_DP_ENCODER1_P0 + 1 + reg_offset), 0, BIT(1));
-}
-
-void mtk_dp_audio_ch_status_set(struct mtk_dp *mtk_dp,
-				const enum dp_encoder_id encoder_id,
-				u8 channel, u8 fs, u8 word_length)
-{
-	u32 reg_offset = DP_REG_OFFSET(encoder_id);
-	union dp_rx_audio_chsts aud_ch_sts;
-
-	memset(&aud_ch_sts, 0, sizeof(aud_ch_sts));
-
-	switch (channel) {
-	case 2:
-		aud_ch_sts.audio_chsts.channel_number = 2;
-		break;
-
-	case 8:
-		aud_ch_sts.audio_chsts.channel_number = 8;
-		break;
-
-	default:
-		aud_ch_sts.audio_chsts.channel_number = 2;
-		break;
-	}
-
-	switch (fs) {
-	case FS_32K:
-		aud_ch_sts.audio_chsts.sampling_freq = 3;
-		aud_ch_sts.audio_chsts.original_sampling_freq = 0xC;
-		break;
-	case FS_44K:
-		aud_ch_sts.audio_chsts.sampling_freq = 0;
-		aud_ch_sts.audio_chsts.original_sampling_freq = 0xF;
-		break;
-	case FS_48K:
-		aud_ch_sts.audio_chsts.sampling_freq = 2;
-		aud_ch_sts.audio_chsts.original_sampling_freq = 0xD;
-		break;
-	case FS_88K:
-		aud_ch_sts.audio_chsts.sampling_freq = 8;
-		aud_ch_sts.audio_chsts.original_sampling_freq = 7;
-		break;
-	case FS_96K:
-		aud_ch_sts.audio_chsts.sampling_freq = 0xA;
-		aud_ch_sts.audio_chsts.original_sampling_freq = 5;
-		break;
-	case FS_192K:
-		aud_ch_sts.audio_chsts.sampling_freq = 0xE;
-		aud_ch_sts.audio_chsts.original_sampling_freq = 1;
-		break;
-	default:
-		aud_ch_sts.audio_chsts.sampling_freq = 0x1;
-		aud_ch_sts.audio_chsts.original_sampling_freq = 0xD;
-		break;
-	}
-
-	switch (word_length) {
-	case WL_16BIT:
-		aud_ch_sts.audio_chsts.word_len = 0x02;
-		break;
-	case WL_20BIT:
-		aud_ch_sts.audio_chsts.word_len = 0x03;
-		break;
-	case WL_24BIT:
-		aud_ch_sts.audio_chsts.word_len = 0x0B;
-		break;
-	}
-
-	WRITE_2BYTE(mtk_dp, REG_308C_DP_ENCODER0_P0 + reg_offset,
-		    aud_ch_sts.audio_chsts_raw[1] << 8 | aud_ch_sts.audio_chsts_raw[0]);
-	WRITE_2BYTE(mtk_dp, REG_3090_DP_ENCODER0_P0 + reg_offset,
-		    aud_ch_sts.audio_chsts_raw[3] << 8 | aud_ch_sts.audio_chsts_raw[2]);
-	WRITE_BYTE(mtk_dp, REG_3094_DP_ENCODER0_P0 + reg_offset, aud_ch_sts.audio_chsts_raw[4]);
-
-	mdelay(1);
-}
-
-void mtk_dp_audio_sdp_setting(struct mtk_dp *mtk_dp,
-			      const enum dp_encoder_id encoder_id, u8 channel)
-{
-	u32 reg_offset = DP_REG_OFFSET(encoder_id);
-
-	/* [7 : 0] HB2 */
-	WRITE_BYTE_MASK(mtk_dp, REG_312C_DP_ENCODER0_P0 + reg_offset, 0x00, 0xFF);
-
-	if (channel == 8)
-		/* [15 : 8]channel-1 */
-		WRITE_2BYTE_MASK(mtk_dp, REG_312C_DP_ENCODER0_P0 + reg_offset, 0x0700, 0xFF00);
-	else
-		WRITE_2BYTE_MASK(mtk_dp, REG_312C_DP_ENCODER0_P0 + reg_offset, 0x0100, 0xFF00);
-}
-
-void mtk_dp_audio_mdiv_set(struct mtk_dp *mtk_dp,
-			   const enum dp_encoder_id encoder_id, u8 div)
-{
-	u32 reg_offset = DP_REG_OFFSET(encoder_id);
-
-	WRITE_2BYTE_MASK(mtk_dp, REG_30BC_DP_ENCODER0_P0 + reg_offset,
-			 div << AUDIO_M_CODE_MULT_DIV_SEL_DP_ENCODER0_P0_FLDMASK_POS,
-		AUDIO_M_CODE_MULT_DIV_SEL_DP_ENCODER0_P0_FLDMASK);
-}
-
-void mtk_dp_i2s_audio_set_m_div(struct mtk_dp *mtk_dp,
-				const enum dp_encoder_id encoder_id, u8 div)
-{
-	char table[7][5] = {"X2", "X4", "X8", "/2", "/4", "N/A", "/8"};
-
-	DP_MSG("I2S Set Audio, M divider:%s\n", table[div - 1]);
-	mtk_dp_audio_mdiv_set(mtk_dp, encoder_id, div);
-}
-
-void mtk_dp_i2s_audio_sdp_channel_setting(struct mtk_dp *mtk_dp,
-					  const enum dp_encoder_id encoder_id,
-					  u8 channel, u8 fs, u8 word_length)
-{
-	u8 sdp_db[32] = {0};
-	u8 sdp_hb[4] = {0};
-
-	sdp_hb[1] = DP_SDP_HB1_PKG_AINFO;
-	sdp_hb[2] = 0x1B;
-	sdp_hb[3] = 0x48;
-
-	sdp_db[0x0] = 0x10 | (channel - 1); /* L-PCM[7:4], channel-1[2:0] */
-	sdp_db[0x1] = fs << 2 | word_length; /* fs[4:2], len[1:0] */
-	sdp_db[0x2] = 0x0;
-
-	if (channel == 8)
-		sdp_db[0x3] = 0x13;
-	else
-		sdp_db[0x3] = 0x00;
-
-	mtk_dp_audio_sdp_setting(mtk_dp, encoder_id, channel);
-	DP_MSG("I2S Set Audio, channel:%d\n", channel);
-	mtk_dp_spkg_sdp(mtk_dp, encoder_id, true, DP_SDP_PKG_AUI, sdp_hb, sdp_db);
-}
-
-void mtk_dp_i2s_audio_ch_status_set(struct mtk_dp *mtk_dp,
-				    const enum dp_encoder_id encoder_id, u8 channel,
-				    u8 fs, u8 word_length)
-{
-	mtk_dp_audio_ch_status_set(mtk_dp, encoder_id, channel, fs, word_length);
-}
-
-void mtk_dp_i2s_audio_config(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
-{
-	u8 channel, fs, word_length;
-	unsigned int tmp = mtk_dp->info[encoder_id].audio_config;
-
-	if (!mtk_dp->dp_ready) {
-		DP_ERR("%s, DP is not ready\n", __func__);
-		return;
-	}
-
-	channel = (tmp >> DP_CAPABILITY_CHANNEL_SFT)
-		& DP_CAPABILITY_CHANNEL_MASK;
-	fs = (tmp >> DP_CAPABILITY_SAMPLERATE_SFT)
-		& DP_CAPABILITY_SAMPLERATE_MASK;
-	word_length = (tmp >> DP_CAPABILITY_BITWIDTH_SFT)
-			& DP_CAPABILITY_BITWIDTH_MASK;
-
-	switch (channel) {
-	case DP_CHANNEL_2:
-		channel = 2;
-		break;
-	case DP_CHANNEL_8:
-		channel = 8;
-		break;
-	default:
-		channel = 2;
-		break;
-	}
-
-	switch (fs) {
-	case DP_SAMPLERATE_32:
-		fs = FS_32K;
-		break;
-	case DP_SAMPLERATE_44:
-		fs = FS_44K;
-		break;
-	case DP_SAMPLERATE_48:
-		fs = FS_48K;
-		break;
-	case DP_SAMPLERATE_96:
-		fs = FS_96K;
-		break;
-	case DP_SAMPLERATE_192:
-		fs = FS_192K;
-		break;
-	default:
-		fs = FS_48K;
-		break;
-	}
-
-	switch (word_length) {
-	case DP_BITWIDTH_16:
-		word_length = WL_16BIT;
-		break;
-	case DP_BITWIDTH_20:
-		word_length = WL_20BIT;
-		break;
-	case DP_BITWIDTH_24:
-		word_length = WL_24BIT;
-		break;
-	default:
-		word_length = WL_24BIT;
-		break;
-	}
-
-	mtk_dp_i2s_audio_sdp_channel_setting(mtk_dp, encoder_id, channel,
-					     fs, word_length);
-	mtk_dp_i2s_audio_ch_status_set(mtk_dp, encoder_id, channel,
-				       fs, word_length);
-	mtk_dp_audio_pg_enable(mtk_dp, encoder_id, channel, fs, true);
-	mtk_dp_i2s_audio_set_m_div(mtk_dp, encoder_id, 4);
 }
 
 void mtk_dp_dsc_get_capability(u8 *dsc_cap)
@@ -3090,7 +3137,7 @@ void mtk_dp_phy_power_on(struct mtk_dp *mtk_dp)
 	PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_PLL_CTL_0,
 			    0x3 << FORCE_PWR_STATE_VAL_FLDMASK_POS, FORCE_PWR_STATE_VAL_FLDMASK);
 
-	DP_MSG("DPTX PHYD power on\n");
+	DP_MSG("DP PHYD power on\n");
 }
 
 static void mtk_dp_phy_power_down(struct mtk_dp *mtk_dp)
@@ -3107,7 +3154,7 @@ static void mtk_dp_phy_power_down(struct mtk_dp *mtk_dp)
 	PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_SW_RST,
 			    BIT(1) | BIT(3), BIT(1) | BIT(3));
 
-	DP_MSG("DPTX PHYD power down\n");
+	DP_MSG("DP PHYD power down\n");
 }
 
 void mtk_dp_phyd_power_off(struct mtk_dp *mtk_dp)
@@ -3117,7 +3164,7 @@ void mtk_dp_phyd_power_off(struct mtk_dp *mtk_dp)
 	PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_PLL_CTL_0,
 			    0x0, FORCE_PWR_STATE_VAL_FLDMASK);
 
-	DP_MSG("DPTX PHYD power off\n");
+	DP_MSG("DP PHYD power off\n");
 }
 
 static void mtk_dp_phy_reset_swing_pre(struct mtk_dp *mtk_dp)
@@ -3461,7 +3508,7 @@ bool mtk_dp_ssc_check(struct mtk_dp *mtk_dp, u8 *p_enable)
 #else
 	*p_enable = false;
 
-	DP_MSG("DPTX not support SSC, force off !\n");
+	DP_MSG("DP not support SSC, force off !\n");
 #endif
 
 	status = *p_enable ? BIT(4) : 0;
@@ -3519,47 +3566,6 @@ void mtk_dp_video_mute_sw(struct mtk_dp *mtk_dp, const enum dp_encoder_id encode
 	else
 		/* [3] Sw ov Mode [2] mute value */
 		WRITE_BYTE_MASK(mtk_dp, REG_304C_DP_ENCODER0_P0 + reg_offset, 0, BIT(2));
-}
-
-void mtk_dp_audio_mute(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable)
-{
-	u32 reg_offset = DP_REG_OFFSET(encoder_id);
-
-	DP_FUNC();
-
-	mtk_dp->info[encoder_id].audio_mute = enable;
-
-	if (enable) {
-		WRITE_2BYTE_MASK(mtk_dp,
-				 REG_3030_DP_ENCODER0_P0 + reg_offset,
-				 VBID_AUDIO_MUTE_FLAG_SW_DP_ENCODER0_P0_FLDMASK,
-			VBID_AUDIO_MUTE_FLAG_SW_DP_ENCODER0_P0_FLDMASK);
-
-		WRITE_2BYTE_MASK(mtk_dp,
-				 REG_3030_DP_ENCODER0_P0 + reg_offset,
-				 VBID_AUDIO_MUTE_FLAG_SEL_DP_ENCODER0_P0_FLDMASK,
-			VBID_AUDIO_MUTE_FLAG_SEL_DP_ENCODER0_P0_FLDMASK);
-
-		WRITE_BYTE_MASK(mtk_dp,
-				REG_3088_DP_ENCODER0_P0 + reg_offset,
-			0x0, AU_EN_DP_ENCODER0_P0_FLDMASK);
-		WRITE_BYTE(mtk_dp,
-			   REG_30A4_DP_ENCODER0_P0 + reg_offset, 0x00);
-
-		/* a fifo reset */
-		WRITE_2BYTE_MASK(mtk_dp, REG_33F4_DP_ENCODER1_P0 + reg_offset, BIT(9), BIT(9));
-		WRITE_2BYTE_MASK(mtk_dp, REG_33F4_DP_ENCODER1_P0 + reg_offset, 0x0, BIT(9));
-	} else {
-		WRITE_2BYTE_MASK(mtk_dp,
-				 REG_3030_DP_ENCODER0_P0 + reg_offset, 0x00,
-			VBID_AUDIO_MUTE_FLAG_SEL_DP_ENCODER0_P0_FLDMASK);
-
-		WRITE_BYTE_MASK(mtk_dp, REG_3088_DP_ENCODER0_P0 + reg_offset,
-				AU_EN_DP_ENCODER0_P0_FLDMASK,
-			AU_EN_DP_ENCODER0_P0_FLDMASK);
-		WRITE_BYTE(mtk_dp,
-			   REG_30A4_DP_ENCODER0_P0 + reg_offset, 0x0F);
-	}
 }
 
 void mtk_dp_sdp_set_asp_count_init(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
@@ -4044,17 +4050,21 @@ void mtk_dp_set_dp_out(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_i
 
 void mtk_dp_verify_clock(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
-	u64 m, n, ls_clk, pix_clk;
+	u64 m, n, ls_clk, pix_clk, fs;
 	u32 reg_offset = DP_REG_OFFSET(encoder_id);
 
-	m = READ_4BYTE(mtk_dp, REG_33C8_DP_ENCODER1_P0 + reg_offset);
 	n = 0x8000;
 	ls_clk = mtk_dp->training_info.link_rate;
 	ls_clk *= 27;
 
-	pix_clk = m * ls_clk * 1000 / n;
-	DP_MSG("Encoder:%d, DP calc pixel clock:%llu Hz, dp_intf clock:%lluHz\n",
-	       encoder_id, pix_clk, pix_clk / 4);
+	m = READ_4BYTE(mtk_dp, REG_33C8_DP_ENCODER1_P0 + reg_offset);
+	pix_clk = m * ls_clk * 1000 * 1000 / n;
+	DP_MSG("[%d] video M:0x%llx, DP calc pixel clock:%llu Hz, dp_intf clock:%llu Hz\n",
+	       encoder_id, m, pix_clk, pix_clk / 4);
+
+	m = READ_4BYTE(mtk_dp, REG_33D0_DP_ENCODER1_P0);
+	fs = m * ls_clk * 1000 * 1000 / (n * 512);
+	DP_MSG("[%d] audio M:0x%llx, fs:%llu\n", encoder_id, m, fs);
 }
 
 void mtk_dp_video_enable(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable)
@@ -4155,7 +4165,7 @@ void mtk_dp_deinit(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 	mtk_dp_video_mute_sw(mtk_dp, encoder_id, true);
 
 	mtk_dp->training_info.check_cap_times = 0;
-	mtk_dp->video_enable = false;
+	mtk_dp->enabled = false;
 	mtk_dp->dp_ready = false;
 	mtk_dp_phy_set_idle_pattern(mtk_dp, true);
 	if (mtk_dp->has_fec) {
@@ -4507,10 +4517,6 @@ void mtk_dp_hotplug_uevent(unsigned int event)
 	DP_FUNC("event:%d\n", event);
 	mtk_dp_notify_uevent_user(&dp_notify_data,
 				  event > 0 ? DP_NOTIFY_STATE_ACTIVE : DP_NOTIFY_STATE_NO_DEVICE);
-
-	if (g_mtk_dp->info[0].audio_cap != 0) /* todo */
-		extcon_set_state_sync(dp_extcon, EXTCON_DISP_HDMI,
-				      event > 0 ? true : false);
 }
 
 u16 mtk_dp_hpd_get_irq_status(struct mtk_dp *mtk_dp)
@@ -4721,7 +4727,7 @@ void mtk_dp_hpd_handle_in_isr(struct mtk_dp *mtk_dp)
 
 	/* handle IRQ in thread */
 	if (mtk_dp->training_info.phy_status & HPD_INT_EVNET)
-		DP_MSG("****** [DPTX] HPD_INT ****** \r\n\n");
+		DP_MSG("****** [DP] HPD_INT ****** \r\n\n");
 }
 
 void mtk_dp_hpd_isr_event(struct mtk_dp *mtk_dp)
@@ -4811,6 +4817,7 @@ void mtk_dp_init_variable(struct mtk_dp *mtk_dp)
 	mtk_dp->plug_in = false;
 	mtk_dp->need_debounce = false;
 	mtk_dp->mst_enable = false;
+	mtk_dp->audio_enable = false;
 }
 
 void mtk_dp_initial_setting(struct mtk_dp *mtk_dp)
@@ -4956,12 +4963,12 @@ void mtk_dp_disconnect_release(struct mtk_dp *mtk_dp)
 {
 	int i;
 
-	if (mtk_dp->video_enable) {
+	if (mtk_dp->enabled) {
 		if (mtk_dp->mst_enable)
 			mtk_dp_mst_video_disable(mtk_dp);
 		else
 			mtk_dp_video_disable(mtk_dp);
-		mtk_dp->video_enable = false;
+		mtk_dp->enabled = false;
 		mtk_dp->state = DP_STATE_INITIAL;
 	}
 
@@ -5089,7 +5096,7 @@ static void mtk_dp_encoder_disable(struct drm_encoder *encoder)
 		return;
 	}
 
-	if (!mtk_dp->video_enable)
+	if (!mtk_dp->enabled)
 		return;
 
 	if (mtk_dp->mst_enable)
@@ -5097,8 +5104,10 @@ static void mtk_dp_encoder_disable(struct drm_encoder *encoder)
 	else
 		mtk_dp_video_disable(mtk_dp);
 
-	mtk_dp->video_enable = false;
+	mtk_dp->enabled = false;
 	mtk_dp->state = DP_STATE_INITIAL;
+
+	mtk_dp_update_plugged_status(mtk_dp);
 }
 
 static void mtk_dp_encoder_enable(struct drm_encoder *encoder)
@@ -5112,10 +5121,10 @@ static void mtk_dp_encoder_enable(struct drm_encoder *encoder)
 		return;
 	}
 
-	if (mtk_dp->video_enable)
+	if (mtk_dp->enabled)
 		return;
 
-	mtk_dp->video_enable = true;
+	mtk_dp->enabled = true;
 	queue_work(mtk_dp->dp_wq, &mtk_dp->dp_work);
 }
 
@@ -5334,6 +5343,9 @@ static int mtk_dp_connector_get_modes(struct drm_connector *connector)
 	struct mtk_dp *mtk_dp;
 	struct mtk_dp_connector *mtk_connector;
 	int ret, num_modes = 0;
+	struct mtk_dp_audio_cfg *audio_caps;
+	struct cea_sad *sads;
+	int index;
 
 	DP_FUNC();
 
@@ -5354,6 +5366,13 @@ static int mtk_dp_connector_get_modes(struct drm_connector *connector)
 			goto fail;
 		}
 	}
+
+	/* audio caps */
+	index = mtk_dp_connector_index(mtk_dp, mtk_connector);
+	audio_caps = &mtk_dp->info[index].audio_cur_cfg;
+	audio_caps->sad_count = drm_edid_to_sad(mtk_connector->edid, &sads);
+	kfree(sads);
+	audio_caps->detect_monitor = drm_detect_monitor_audio(mtk_connector->edid);
 
 	ret = drm_connector_update_edid_property(&mtk_connector->connector, mtk_connector->edid);
 	if (ret) {
@@ -6359,30 +6378,38 @@ int mtk_dp_handle(struct mtk_dp *mtk_dp)
 		break;
 
 	case DP_STATE_PREPARE:
-		DP_DBG("pattern_gen:%d, video_enable:%d, audio_enable:%d, audio_cap:%d\n",
-		       mtk_dp->info[0].pattern_gen, mtk_dp->video_enable,
-			   mtk_dp->audio_enable, mtk_dp->info[0].audio_cap);
+		DP_DBG("pattern_gen:%d, enable:%d, audio_enable:%d, audio_cap:%d\n",
+		       mtk_dp->info[DP_ENCODER_ID_0].pattern_gen, mtk_dp->enabled,
+			   mtk_dp->audio_enable, mtk_dp->info[DP_ENCODER_ID_0].audio_cap);
 
-		if (mtk_dp->info[0].pattern_gen) {
-			mtk_dp->video_enable = true;
-			mtk_dp->info[0].input_src = DP_SRC_PG;
+		if (mtk_dp->info[DP_ENCODER_ID_0].pattern_gen) {
+			mtk_dp->enabled = true;
+			mtk_dp->info[DP_ENCODER_ID_0].input_src = DP_SRC_PG;
 		}
 
-		if (mtk_dp->video_enable) {
-			msleep(WAIT_DPINTF_CLOCK);
-
-			mtk_dp_video_enable(mtk_dp, DP_ENCODER_ID_0, true);
-		}
-
-		if (mtk_dp->audio_enable && mtk_dp->info[0].audio_cap != 0) { /* todo */
-			/* mtk_dp_i2s_audio_config(mtk_dp, DP_ENCODER_ID_0); */
-			/* mtk_dp_audio_mute(mtk_dp, DP_ENCODER_ID_0, false); */
-		}
-
-		if (mtk_dp->video_enable || mtk_dp->audio_enable)
-			mtk_dp->state = DP_STATE_NORMAL;
-		else
+		if (!mtk_dp->enabled) {
 			ret = DP_RET_WAIT_TRIGGER;
+			break;
+		}
+
+		msleep(WAIT_DPINTF_CLOCK);
+
+		mtk_dp_video_enable(mtk_dp, DP_ENCODER_ID_0, true);
+
+		mtk_dp->audio_enable =
+			mtk_dp_parse_audio_cap(mtk_dp,
+					       &mtk_dp->info[DP_ENCODER_ID_0].audio_cur_cfg);
+
+		if (mtk_dp->audio_enable) {
+			mtk_dp_audio_config(mtk_dp, DP_ENCODER_ID_0);
+			mtk_dp_audio_mute(mtk_dp, DP_ENCODER_ID_0, false);
+		} else {
+			memset(&mtk_dp->info[DP_ENCODER_ID_0].audio_cur_cfg, 0,
+			       sizeof(mtk_dp->info[DP_ENCODER_ID_0].audio_cur_cfg));
+		}
+
+		mtk_dp->state = DP_STATE_NORMAL;
+		mtk_dp_update_plugged_status(mtk_dp);
 
 		break;
 
@@ -6453,6 +6480,126 @@ static void mtk_dp_main_handle(struct work_struct *data)
 	DP_FUNC("handle end\n");
 }
 
+/*
+ * HDMI audio codec callbacks
+ */
+static int mtk_dp_audio_hw_params(struct device *dev, void *data,
+				  struct hdmi_codec_daifmt *daifmt,
+				  struct hdmi_codec_params *params)
+{
+	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+	enum dp_encoder_id encoder_id;
+
+	DP_FUNC();
+
+	if (!mtk_dp->enabled) {
+		DP_MSG("%s, DP is not ready!\n", __func__);
+		return -ENODEV;
+	}
+
+	for (encoder_id = 0; encoder_id < DP_ENCODER_ID_MAX; encoder_id++) {
+		mtk_dp->info[encoder_id].audio_cur_cfg.channels = params->cea.channels;
+		mtk_dp->info[encoder_id].audio_cur_cfg.word_length_bits = params->sample_width;
+		mtk_dp->info[encoder_id].audio_cur_cfg.sample_rate = params->sample_rate;
+
+		mtk_dp_audio_config(mtk_dp, encoder_id);
+	}
+
+	return 0;
+}
+
+static int mtk_dp_audio_startup(struct device *dev, void *data)
+{
+	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+	enum dp_encoder_id encoder_id;
+
+	DP_FUNC();
+
+	for (encoder_id = 0; encoder_id < DP_ENCODER_ID_MAX; encoder_id++)
+		mtk_dp_audio_mute(mtk_dp, encoder_id, false);
+
+	return 0;
+}
+
+static void mtk_dp_audio_shutdown(struct device *dev, void *data)
+{
+	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+	enum dp_encoder_id encoder_id;
+
+	DP_FUNC();
+
+	for (encoder_id = 0; encoder_id < DP_ENCODER_ID_MAX; encoder_id++)
+		mtk_dp_audio_mute(mtk_dp, encoder_id, true);
+}
+
+static int mtk_dp_audio_get_eld(struct device *dev, void *data, uint8_t *buf,
+				size_t len)
+{
+	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+
+	DP_FUNC();
+
+	if (!mtk_dp->enabled) {
+		DP_MSG("%s, DP is not ready!\n", __func__);
+		return -ENODEV;
+	}
+
+	if (!mtk_dp->mtk_connector[DP_ENCODER_ID_0] ||
+	    !mtk_dp->mtk_connector[DP_ENCODER_ID_0]->edid) {
+		DP_ERR("audio eld not found!\n");
+		memset(buf, 0, len);
+	} else {
+		memcpy(buf, mtk_dp->mtk_connector[DP_ENCODER_ID_0]->connector.eld, len);
+	}
+
+	return 0;
+}
+
+static int mtk_dp_audio_hook_plugged_cb(struct device *dev, void *data,
+					hdmi_codec_plugged_cb fn,
+					struct device *codec_dev)
+{
+	struct mtk_dp *mtk_dp = data;
+
+	DP_FUNC();
+
+	mutex_lock(&mtk_dp->update_plugged_status_lock);
+	mtk_dp->plugged_cb = fn;
+	mtk_dp->codec_dev = codec_dev;
+	mutex_unlock(&mtk_dp->update_plugged_status_lock);
+
+	mtk_dp_update_plugged_status(mtk_dp);
+
+	return 0;
+}
+
+static const struct hdmi_codec_ops mtk_dp_audio_codec_ops = {
+	.hw_params = mtk_dp_audio_hw_params,
+	.audio_startup = mtk_dp_audio_startup,
+	.audio_shutdown = mtk_dp_audio_shutdown,
+	.get_eld = mtk_dp_audio_get_eld,
+	.hook_plugged_cb = mtk_dp_audio_hook_plugged_cb,
+	.no_capture_mute = 1,
+};
+
+static int mtk_dp_register_audio_driver(struct device *dev)
+{
+	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+	struct hdmi_codec_pdata codec_data = {
+		.ops = &mtk_dp_audio_codec_ops,
+		.max_i2s_channels = 8,
+		.i2s = 1,
+		.data = mtk_dp,
+	};
+
+	mtk_dp->audio_pdev = platform_device_register_data(dev,
+							   HDMI_CODEC_DRV_NAME,
+							   PLATFORM_DEVID_AUTO,
+							   &codec_data,
+							   sizeof(codec_data));
+	return PTR_ERR_OR_ZERO(mtk_dp->audio_pdev);
+}
+
 static int mtk_dp_dt_parse_pdata(struct mtk_dp *mtk_dp,
 				 struct platform_device *pdev)
 {
@@ -6510,6 +6657,8 @@ static int mtk_drm_dp_probe(struct platform_device *pdev)
 	mtk_dp->uevent_to_hwc = false;
 	mtk_dp->disp_state = DP_DISP_STATE_NONE;
 
+	mtk_dp->data = (struct mtk_dp_data *)of_device_get_match_data(dev);
+
 #if ATTACH_BRIDGE
 	ret = drm_of_find_panel_or_bridge(dev->of_node, 2, 0, NULL, &mtk_dp->next_bridge);
 	if (!mtk_dp->next_bridge) {
@@ -6534,12 +6683,24 @@ static int mtk_drm_dp_probe(struct platform_device *pdev)
 
 	mtk_dp_aux_init(mtk_dp);
 
+	platform_set_drvdata(pdev, mtk_dp);
+
+	if (mtk_dp->data->audio_supported) {
+		mutex_init(&mtk_dp->update_plugged_status_lock);
+
+		ret = mtk_dp_register_audio_driver(dev);
+		if (ret) {
+			DP_MSG("Failed to register audio driver: %d\n", ret);
+			return ret;
+		}
+	}
+
 	DP_MSG("%s, type:%d, irq:%d\n", __func__, 0, irq_num);
 	irq_set_status_flags(irq_num, IRQ_TYPE_LEVEL_HIGH);
 	ret = devm_request_irq(&pdev->dev, irq_num, mtk_dp_hpd_event,
 			       IRQ_TYPE_LEVEL_HIGH, dev_name(&pdev->dev), mtk_dp);
 	if (ret) {
-		DP_MSG("failed to request mediatek dptx irq\n");
+		DP_MSG("failed to request mediatek dp irq\n");
 		return -EPROBE_DEFER;
 	}
 
@@ -6551,30 +6712,25 @@ static int mtk_drm_dp_probe(struct platform_device *pdev)
 		DP_ERR("switch_dev_register failed, returned:%d!\n", ret);
 	dp_extcon = devm_extcon_dev_allocate(&pdev->dev, dp_cable);
 	if (IS_ERR(dp_extcon)) {
-		DP_ERR("Couldn't allocate dptx extcon device\n");
+		DP_ERR("Couldn't allocate dp extcon device\n");
 		return PTR_ERR(dp_extcon);
 	}
 	dp_extcon->dev.init_name = "dp_audio";
 	ret = devm_extcon_dev_register(&pdev->dev, dp_extcon);
 	if (ret) {
-		pr_info("failed to register dptx extcon:%d\n", ret);
+		pr_info("failed to register dp extcon:%d\n", ret);
 		return ret;
 	}
 	g_mtk_dp = mtk_dp;
 
 	mutex_init(&dp_lock);
-	platform_set_drvdata(pdev, mtk_dp);
 	mtk_dp->dp_wq = create_singlethread_workqueue("mtk_dp_wq");
 	if (!mtk_dp->dp_wq) {
-		DP_ERR("Failed to create dptx workqueue\n");
+		DP_ERR("Failed to create dp workqueue\n");
 		return -ENOMEM;
 	}
 
 	INIT_WORK(&mtk_dp->dp_work, mtk_dp_main_handle);
-
-	mtk_dp->data = (struct mtk_dp_data *)of_device_get_match_data(dev);
-
-	platform_set_drvdata(pdev, mtk_dp);
 
 	mtk_dp->bridge.funcs = &mtk_dp_bridge_funcs;
 	mtk_dp->bridge.of_node = dev->of_node;
@@ -6660,7 +6816,7 @@ static const struct mtk_dp_data mt8196_dp_data = {
 	.bridge_type = DRM_MODE_CONNECTOR_DisplayPort,
 	.smc_cmd = BIT(5),
 	.efuse_fmt = mt8196_dp_efuse_fmt,
-	.audio_support = true,
+	.audio_supported = true,
 	.audio_m_div2_bit = 0,
 };
 

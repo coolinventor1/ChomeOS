@@ -464,8 +464,8 @@ static void mtk_dp_mst_drv_init_variable(struct mtk_dp *mtk_dp)
 		mtk_dp->info[encoder_id].depth = DP_COLOR_DEPTH_8BIT;
 		mtk_dp->info[encoder_id].format = DP_PIXELFORMAT_RGB;
 		mtk_dp->info[encoder_id].is_dsc = false;
-		mtk_dp->info[encoder_id].audio_freq = FS_192K;
-		mtk_dp->info[encoder_id].audio_ch = 2;
+		mtk_dp->info[encoder_id].audio_cur_cfg.sample_rate = 192000;
+		mtk_dp->info[encoder_id].audio_cur_cfg.channels = 2;
 		mtk_dp->info[encoder_id].port = NULL;
 		mtk_dp->info[encoder_id].input_src = DP_SRC_DPINTF;//to check
 		mtk_dp->info[encoder_id].pattern_gen = false;//to check
@@ -492,10 +492,6 @@ static void mtk_dp_mst_drv_stream_enable(struct mtk_dp *mtk_dp,
 					 unsigned long vcpi_mask, int max_payloads)
 {
 	enum dp_encoder_id encoder_id;
-	u8 channel;
-	enum audio_fs fs;
-	enum audio_len len = WL_24BIT;
-	u8 div = 0x4;
 
 	DP_MSG("vcpi_mask:0x%lx, max_payloads:0x%x\n", vcpi_mask, max_payloads);
 
@@ -505,26 +501,10 @@ static void mtk_dp_mst_drv_stream_enable(struct mtk_dp *mtk_dp,
 		if (!(BIT(encoder_id) & vcpi_mask))
 			continue;
 
-		channel = mtk_dp->info[encoder_id].audio_ch;
-		fs = mtk_dp->info[encoder_id].audio_freq;
-
 		mtk_dp_video_enable(mtk_dp, encoder_id, true);
 
 		if (mtk_dp->audio_enable) {
-			DP_MSG("audio %d ch %d, Fs %d, len %d, div %d\n",
-			       encoder_id, channel, fs, len, div);
-			if (mtk_dp->info[encoder_id].input_src == DP_SRC_PG) {
-				mtk_dp_audio_pg_enable(mtk_dp, encoder_id,
-						       channel, fs, true);
-				mtk_dp_audio_ch_status_set(mtk_dp, encoder_id,
-							   channel, fs, len);
-				mtk_dp_audio_mdiv_set(mtk_dp, encoder_id, div);
-				mtk_dp_audio_sdp_setting(mtk_dp, encoder_id, channel);
-			} else {
-				mtk_dp_audio_pg_enable(mtk_dp, encoder_id,
-						       channel, fs, false);
-				mtk_dp_i2s_audio_config(mtk_dp, encoder_id);
-			}
+			mtk_dp_audio_config(mtk_dp, encoder_id);
 			mtk_dp_audio_mute(mtk_dp, encoder_id, false);
 		} else {
 			DP_MSG("Audio disable, due to audio_enable is False\n");
@@ -1292,10 +1272,11 @@ u8 *mtk_dp_mst_drv_send_remote_i2c_read
 	u8 edid_temp[128] = {0x0};
 	u8 *edid = kmalloc(DPTX_EDID_SIZE, GFP_KERNEL);
 
-	if (!edid)
+	if (!edid) {
 		DP_ERR("kmalloc EDID fail\n");
-	else
-		memset(edid, 0, DPTX_EDID_SIZE);
+		return NULL;
+	}
+	memset(edid, 0, DPTX_EDID_SIZE);
 
 	msgs[0].addr = 0x30; //Write_I2C_Device_Identifier
 	msgs[0].buf = i2c_data_to_write_buff_segment; //I2C_Data_To_Write
@@ -1695,7 +1676,7 @@ void mtk_dp_mst_drv_reset(struct mtk_dp *mtk_dp,
 		//mtk_dp_mst_drv_stream_enable(mgr->vcpi_mask, mgr->max_payloads);
 	//}
 	mtk_dp->mst_enable = false;
-	mtk_dp->video_enable = false;
+	mtk_dp->enabled = false;
 }
 
 void mtk_dp_mst_drv_encoder_reset_all(struct mtk_dp *mtk_dp)
@@ -1801,7 +1782,7 @@ u8 mtk_dp_mst_drv_handler(struct mtk_dp *mtk_dp)
 	case DP_STATE_PREPARE:
 		DP_MSG("===MST prepare===\n");
 
-		if (mtk_dp->video_enable) {
+		if (mtk_dp->enabled) {
 			mtk_dp_mst_drv_fec_handler(mtk_dp);
 #if ENABLE_SERDES_MST
 			mtk_dp_mst_payload_handler(mtk_dp);
@@ -1897,16 +1878,21 @@ void mtk_dp_mst_drv_sideband_msg_irq_clear(struct mtk_dp *mtk_dp)
 void mtk_dp_mst_drv_sideband_msg_rdy_clear(struct mtk_dp *mtk_dp)
 {
 	u8 dpcd_buf[2], temp[1];
+	int ret;
 
 	/*Clear RDY bit after got the sideband MSG*/
 	if (mtk_dp->training_info.sink_ext_cap_en) {
-		drm_dp_dpcd_read(&mtk_dp->aux, DPCD_02002, dpcd_buf, 0x2);
+		ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_02002, dpcd_buf, 0x2);
+		if (ret < 0)
+			return;
 		if (dpcd_buf[0x1] & 0x30) {
 			temp[0] = (dpcd_buf[0x1] & 0x30);
 			drm_dp_dpcd_write(&mtk_dp->aux, DPCD_02003, temp, 0x1);
 		}
 	} else {
-		drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00200, dpcd_buf, 0x2);
+		ret = drm_dp_dpcd_read(&mtk_dp->aux, DPCD_00200, dpcd_buf, 0x2);
+		if (ret < 0)
+			return;
 		if (dpcd_buf[0x1] & 0x30) {
 			temp[0] = (dpcd_buf[0x1] & 0x30);
 			drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00201, temp, 0x1);

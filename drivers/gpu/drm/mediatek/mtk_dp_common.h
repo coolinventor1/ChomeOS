@@ -18,6 +18,7 @@
 #include <drm/drm_encoder.h>
 #include <drm/display/drm_dp_helper.h>
 #include <drm/display/drm_dp_mst_helper.h>
+#include <sound/hdmi-codec.h>
 
 #define ENABLE_SERDES_MST 0
 #define SERDES_MST_SINK_COUNT 2
@@ -332,7 +333,7 @@ struct mtk_dp_data {
 	int bridge_type;
 	unsigned int smc_cmd;
 	const struct mtk_dp_efuse_fmt *efuse_fmt;
-	bool audio_support;
+	bool audio_supported;
 	bool audio_pkt_in_hblank_area;
 	u16 audio_m_div2_bit;
 };
@@ -362,22 +363,25 @@ struct dp_timing_parameter {
 #endif
 };
 
-struct dp_info {
-	u8 input_src;
-	u8 depth;
-	u8 format;
-	unsigned int audio_cap;
-	unsigned int audio_config;
-	struct dp_timing_parameter dp_output_timing;
+struct mtk_dp_audio_cfg {
+	bool detect_monitor;
+	int sad_count;
+	int sample_rate;
+	int word_length_bits;
+	int channels;
+};
 
+struct dp_info {
+	struct dp_timing_parameter dp_output_timing;
+	struct mtk_dp_audio_cfg audio_cur_cfg;
+	struct mtk_drm_dp_mst_port *port;
 	bool pattern_gen : 1;
 	bool audio_mute : 1;
 	bool video_mute : 1;
-
-	u8 audio_freq;
-	u8 audio_ch;
+	u8 input_src;
+	u8 depth;
+	u8 format;
 	bool is_dsc;
-	struct mtk_drm_dp_mst_port *port;
 };
 
 struct dp_training_info {
@@ -924,8 +928,7 @@ struct mtk_dp {
 	u32 uevent_to_hwc;
 	int disp_state;
 	bool plug_in;
-	bool audio_enable;
-	bool video_enable;
+	bool enabled;
 	bool dp_ready;
 	bool has_dsc;
 	bool has_fec;
@@ -947,29 +950,14 @@ struct mtk_dp {
 	struct mtk_drm_dp_mst_topology_mgr mtk_mgr;
 	struct mtk_dp_connector *mtk_connector[DP_ENCODER_NUM];
 #endif
-};
 
-u32 mtk_dp_read(struct mtk_dp *mtk_dp, u32 offset);
-void mtk_dp_write(struct mtk_dp *mtk_dp, u32 offset, u32 val);
-void mtk_dp_mask(struct mtk_dp *mtk_dp, u32 offset, u32 val, u32 mask);
-void mtk_dp_write_byte(struct mtk_dp *mtk_dp, u32 addr, u8 val, u32 mask);
-u32 mtk_dp_phy_read(struct mtk_dp *mtk_dp, u32 offset);
-void mtk_dp_phy_write(struct mtk_dp *mtk_dp, u32 offset, u32 val);
-void mtk_dp_phy_mask(struct mtk_dp *mtk_dp, u32 offset, u32 val, u32 mask);
-void mtk_dp_phy_write_byte(struct mtk_dp *mtk_dp, u32 addr, u8 val, u32 mask);
-void mtk_dp_fec_enable(struct mtk_dp *mtk_dp, bool enable);
-void mtk_dp_video_enable(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable);
-void mtk_dp_audio_pg_enable(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, u8 channel,
-			    u8 fs, u8 enable);
-void mtk_dp_audio_ch_status_set(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
-				u8 channel, u8 fs, u8 word_length);
-void mtk_dp_audio_mdiv_set(struct mtk_dp *mtk_dp,
-			   const enum dp_encoder_id encoder_id, u8 div);
-void mtk_dp_audio_sdp_setting(struct mtk_dp *mtk_dp,
-			      const enum dp_encoder_id encoder_id, u8 channel);
-void mtk_dp_i2s_audio_config(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id);
-void mtk_dp_audio_mute(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable);
-void mtk_dp_video_mute(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id, bool enable);
-u8 mtk_dp_color_get_bpp(u8 color_format, u8 color_depth);
-void mtk_dp_encoder_reset(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id);
+	/* For audio */
+	bool audio_enable;
+	hdmi_codec_plugged_cb plugged_cb;
+	struct platform_device *audio_pdev;
+
+	struct device *codec_dev;
+	/* protect the plugged_cb as it's used in both bridge ops and audio */
+	struct mutex update_plugged_status_lock;
+};
 #endif

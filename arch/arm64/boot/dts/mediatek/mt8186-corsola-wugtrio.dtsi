@@ -20,8 +20,12 @@
 	hx9023s@28 {
 		compatible = "tyhx,hx9023s";
 		reg = <0x28>;
+<<<<<<< HEAD   (a01594 FROMLIST: drm/panel: boe-th101mb31ig002: Modify Starry panel)
 		pinctrl-0 = <&sar_sensor_pins>;
 		interrupts-extended = <&pio 5 IRQ_TYPE_LEVEL_LOW>;
+=======
+		interrupts-extended = <&pio 5 IRQ_TYPE_EDGE_FALLING>;
+>>>>>>> CHANGE (c04193 CHROMIUM: arm64: dts: mt8186-wugtrio: Modify the interrupt t)
 
 		#address-cells = <1>;
 		#size-cells = <0>;

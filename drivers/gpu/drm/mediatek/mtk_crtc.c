@@ -25,6 +25,7 @@
 #include "mtk_drm_drv.h"
 #include "mtk_gem.h"
 #include "mtk_plane.h"
+#include "mtk_disp_drv.h"
 
 /*
  * struct mtk_crtc - MediaTek specific crtc structure.
@@ -84,6 +85,7 @@ struct mtk_crtc {
 
 struct mtk_crtc_state {
 	struct drm_crtc_state		base;
+	struct dsc_info dsc;
 
 	bool				pending_config;
 	unsigned int			pending_width;

@@ -13,6 +13,7 @@
 #include "mtk_disp_exdma.h"
 #include "mtk_mdp_rdma.h"
 #include "mtk_plane.h"
+#include "mtk_ddp_comp.h"
 
 int mtk_aal_clk_enable(struct device *dev);
 void mtk_aal_clk_disable(struct device *dev);
@@ -82,6 +83,14 @@ void mtk_disp_outproc_disable_vblank(struct device *dev);
 void mtk_dpi_start(struct device *dev);
 void mtk_dpi_stop(struct device *dev);
 unsigned int mtk_dpi_encoder_index(struct device *dev);
+void mtk_dpi_get_dsc_info(struct device *dev, struct dsc_info *dsc_info);
+
+void mtk_dsc_config(struct device *dev, unsigned int w,
+			   unsigned int h, unsigned int vrefresh,
+			   unsigned int bpc, struct cmdq_pkt *cmdq_pkt);
+void mtk_dsc_start(struct device *dev);
+void mtk_dsc_stop(struct device *dev);
+void mtk_dsc_set_dsc_info(struct device *dev, const struct dsc_info *dsc_info);
 
 void mtk_dvo_start(struct device *dev);
 void mtk_dvo_stop(struct device *dev);

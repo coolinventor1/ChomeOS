@@ -423,5 +423,11 @@
 			clock-names = "baud", "bus";
 			status = "disabled";
 		};
+
+		watchdog: watchdog@1c00a000 {
+			compatible = "mediatek,mt8189-wdt";
+			reg = <0 0x1c00a000 0 0x1000>;
+			#reset-cells = <1>;
+		};
 	};
 };

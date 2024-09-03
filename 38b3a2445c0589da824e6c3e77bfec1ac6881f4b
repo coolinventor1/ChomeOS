@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f02a719_62cc3a25",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 4178,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-09-03T11:15:42Z",
+      "side": 1,
+      "message": "I am thinking of splitting this change to a stand alone CHROMIUM patch, but I guess it\u0027s okay to just change it in this patch. Up to you.",
+      "revId": "38b3a2445c0589da824e6c3e77bfec1ac6881f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

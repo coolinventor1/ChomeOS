@@ -3093,20 +3093,6 @@ int mtk_drm_dp_mst_topology_mgr_set_mst(struct mtk_drm_dp_mst_topology_mgr *mgr,
 		int lane_count;
 		int link_rate;
 
-		/* get dpcd info */
-		ret = drm_dp_dpcd_read(&mst_mtk_dp->aux,
-				       DPCD_00000, mgr->dpcd, DP_RECEIVER_CAP_SIZE);
-		if (ret != DP_RECEIVER_CAP_SIZE) {
-			DP_ERR("failed to read DPCD, ret %d\n", ret);
-			goto out_fail;
-		}
-
-		mgr->max_lane_count = (mgr->dpcd[2] & 0xf) < mgr->max_lane_count ?
-				(mgr->dpcd[2] & 0xf) : mgr->max_lane_count;
-
-		mgr->max_link_rate = (mgr->dpcd[1] * 27000) < mgr->max_link_rate ?
-				(mgr->dpcd[1] * 27000) : mgr->max_link_rate;
-
 		lane_count = (mst_mtk_dp->training_info.link_lane_count & 0xf)
 			< mgr->max_lane_count ?
 			(mst_mtk_dp->training_info.link_lane_count & 0xf) : mgr->max_lane_count;
@@ -3115,6 +3101,10 @@ int mtk_drm_dp_mst_topology_mgr_set_mst(struct mtk_drm_dp_mst_topology_mgr *mgr,
 				(mst_mtk_dp->training_info.link_rate * 27000) : mgr->max_link_rate;
 
 		mgr->pbn_div = mtk_drm_dp_get_vc_payload_bw(mgr, link_rate, lane_count);
+		DP_MSG("ori:%d %d, cal:%d %d, pbn_div:%d\n",
+		       mst_mtk_dp->training_info.link_rate,
+		       mst_mtk_dp->training_info.link_lane_count,
+		       link_rate, lane_count, mgr->pbn_div);
 
 		if (mgr->pbn_div == 0) {
 			ret = -DPTX_STATUS_ERR;
@@ -3335,6 +3325,8 @@ static int mtk_drm_dp_mst_handle_down_rep(struct mtk_drm_dp_mst_topology_mgr *mg
 			DP_ERR("txmsg\n");
 		else
 			DP_ERR("mstb, txmsg->dst\n");
+
+		goto out_clear_reply;
 	}
 
 	mtk_drm_dp_sideband_parse_reply(mgr, msg, &txmsg->reply);
@@ -3357,6 +3349,9 @@ static int mtk_drm_dp_mst_handle_down_rep(struct mtk_drm_dp_mst_topology_mgr *mg
 	wake_up_all_work();
 
 	return 0;
+
+out_clear_reply:
+	memset(msg, 0, sizeof(struct drm_dp_sideband_msg_rx));
 
 out:
 	if (mstb)

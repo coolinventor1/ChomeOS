@@ -437,5 +437,12 @@
 			clock-names = "baud", "bus";
 			uart-line = <0>;
 		};
+
+		watchdog: watchdog@1c00a000 {
+			compatible = "mediatek,mt8189-wdt";
+			reg = <0 0x1c00a000 0 0x1000>;
+			#reset-cells = <1>;
+			mediatek,disable-extrst;
+		};
 	};
 };

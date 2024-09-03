@@ -229,16 +229,36 @@ struct vcp_ipi_irq vcp_ipi_irqs[] = {
 struct device *vcp_io_devs[VCP_IOMMU_DEV_NUM];
 struct device *vcp_power_devs;
 
+void __iomem *vcp_get_sram_virt(void)
+{
+	return vcpreg.sram;
+}
+
+int mmup_enable_count(void)
+{
+	return pwclkcnt;
+}
+
+bool is_mmup_enable(void)
+{
+	if (vcpreg.core_nums > 1)
+		return true;
+	return false;
+}
+
 struct vcp_status_fp vcp_helper_fp = {
 	.vcp_get_reserve_mem_phys	= vcp_get_reserve_mem_phys,
 	.vcp_get_reserve_mem_virt	= vcp_get_reserve_mem_virt,
 	.vcp_get_reserve_mem_size	= vcp_get_reserve_mem_size,
+	.vcp_get_sram_virt		= vcp_get_sram_virt,
 	.vcp_register_feature		= vcp_register_feature,
 	.vcp_deregister_feature		= vcp_deregister_feature,
 	.is_vcp_ready				= is_vcp_ready,
 	.vcp_A_register_notify		= vcp_A_register_notify,
 	.vcp_A_unregister_notify	= vcp_A_unregister_notify,
 	.vcp_cmd					= vcp_cmd,
+	.mmup_enable_count		= mmup_enable_count,
+	.is_mmup_enable			= is_mmup_enable,
 	.is_vcp_suspending			= is_vcp_suspending,
 	.is_vcp_ao					= is_vcp_ao,
 	.get_ipidev					= get_ipidev,

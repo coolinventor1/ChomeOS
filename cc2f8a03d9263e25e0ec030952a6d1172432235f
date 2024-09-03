@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb25928_3a8563e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1496163
+      },
+      "writtenOn": "2024-09-03T13:33:23Z",
+      "side": 1,
+      "message": "Could you take a look at this - these two patches seem to fix wifi.Reset for RT8852BE on dedede.",
+      "revId": "cc2f8a03d9263e25e0ec030952a6d1172432235f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

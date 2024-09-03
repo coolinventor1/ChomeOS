@@ -847,4 +847,4 @@
 #define SMMU_L49_GCE_D				MTK_SMMU_PORT_ID(49, 1)
 #define SMMU_L49_GCE_M				MTK_SMMU_PORT_ID(49, 2)
 
-#endif /* _DTS_IOMMU_PORT_MT8196_H_ */
+#endif /* __DTS_IOMMU_PORT_MT8196_H__ */

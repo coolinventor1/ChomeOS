@@ -197,7 +197,7 @@ static const struct mtk_drm_route mt8188_mtk_ddp_main_routes[] = {
 
 static const struct mtk_drm_route mt8196_mtk_ddp_routes[] = {
 	{2, DDP_COMPONENT_DSI0},
-//	{2, DDP_COMPONENT_DP_INTF1},
+	{2, DDP_COMPONENT_DP_INTF1},
 };
 
 static const unsigned int mt8192_mtk_ddp_main[] = {
@@ -917,6 +917,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DISP_DITHER },
 	{ .compatible = "mediatek,mt8195-disp-dsc",
 	  .data = (void *)MTK_DISP_DSC },
+	{ .compatible = "mediatek,mt8196-disp-dsc",
+	  .data = (void *)MTK_DISP_DSC },
 	{ .compatible = "mediatek,mt8167-disp-gamma",
 	  .data = (void *)MTK_DISP_GAMMA, },
 	{ .compatible = "mediatek,mt8173-disp-gamma",
@@ -1312,6 +1314,7 @@ static struct platform_driver * const mtk_drm_drivers[] = {
 	&mtk_padding_driver,
 	&mtk_dp_phy_driver,
 	&mtk_dvo_driver,
+	&mtk_dsc_driver,
 };
 
 static int __init mtk_drm_init(void)

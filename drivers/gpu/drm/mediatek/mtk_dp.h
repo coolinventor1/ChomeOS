@@ -38,4 +38,9 @@ struct drm_connector *mtk_dp_add_connector(struct drm_dp_mst_topology_mgr *mgr,
 					   struct drm_dp_mst_port *port, const char *path);
 void mtk_dp_hotplug_uevent(unsigned int event);
 struct mtk_dp_connector *mtk_dp_create_connector(struct mtk_dp *mtk_dp, enum dp_out_mode out_mode);
+u32 mtk_dp_dsc_cal_clock(struct drm_display_mode *mode);
+void mtk_dp_sdp_path_reset(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id);
+bool mtk_dp_parse_audio_cap(struct mtk_dp *mtk_dp, struct mtk_dp_audio_cfg *cfg);
+void mtk_dp_audio_info(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+		       int *ch, int *fs, int *len);
 #endif

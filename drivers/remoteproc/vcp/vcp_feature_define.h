@@ -32,6 +32,7 @@
 /* vcp Core ID definition */
 enum vcp_core_id {
 	VCP_ID          = 0,
+	VCP_A_ID        = 0,
 	MMUP_ID         = 1,
 	VCP_CORE_TOTAL  = 2,
 };

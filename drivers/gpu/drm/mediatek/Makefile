@@ -24,7 +24,8 @@ mediatek-drm-y := mtk_crtc.o \
 		  mtk_plane.o \
 		  mtk_drm_edp.o \
 		  mtk_drm_edp_phy.o \
-		  mtk_dvo.o
+		  mtk_dvo.o \
+		  mtk_dp_dsc.o
 
 obj-$(CONFIG_DRM_MEDIATEK) += mediatek-drm.o
 

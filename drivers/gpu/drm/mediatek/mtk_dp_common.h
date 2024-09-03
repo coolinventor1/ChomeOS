@@ -47,6 +47,12 @@
 
 #define DP_HPD_DEBOUNCE 100
 
+#define DP_DSC_BPP 8
+
+#define DP_BITWIDTH_16    BIT(0)
+#define DP_BITWIDTH_20    BIT(1)
+#define DP_BITWIDTH_24    BIT(2)
+
 #define PHY_READ_2BYTE(mtk_dp, reg) mtk_dp_phy_read(mtk_dp, reg)
 #define PHY_READ_4BYTE(mtk_dp, reg) mtk_dp_phy_read(mtk_dp, reg)
 #define PHY_READ_BYTE(mtk_dp, reg) mtk_dp_phy_read(mtk_dp, reg)
@@ -106,6 +112,17 @@ enum audio_len {
 	WL_MAX,
 };
 
+enum audio_m_div {
+	DP_AUDIO_M_DIV_M1	= 0x0,
+	DP_AUDIO_M_DIV_M2	= 0x1,
+	DP_AUDIO_M_DIV_M4	= 0x2,
+	DP_AUDIO_M_DIV_M8	= 0x3,
+	DP_AUDIO_M_DIV_D2	= 0x4,
+	DP_AUDIO_M_DIV_D4	= 0x5,
+	DP_AUDIO_M_DIV_NA	= 0x6,
+	DP_AUDIO_M_DIV_D8	= 0x7,
+};
+
 enum dp_color_depth {
 	DP_COLOR_DEPTH_6BIT = 0,
 	DP_COLOR_DEPTH_8BIT = 1,
@@ -143,6 +160,7 @@ enum dp_link_rate {
 	DP_LINK_RATE_HBR2 = 0x14,
 	DP_LINK_RATE_HBR25 = 0x19,
 	DP_LINK_RATE_HBR3 = 0x1E,
+	DP_LINK_RATE_UHBR10  = 0x20,
 };
 
 enum dp_lt_pattern {
@@ -336,6 +354,7 @@ struct mtk_dp_data {
 	bool audio_supported;
 	bool audio_pkt_in_hblank_area;
 	u16 audio_m_div2_bit;
+	bool dsc_support;
 };
 
 struct dp_timing_parameter {
@@ -375,13 +394,16 @@ struct dp_info {
 	struct dp_timing_parameter dp_output_timing;
 	struct mtk_dp_audio_cfg audio_cur_cfg;
 	struct mtk_drm_dp_mst_port *port;
+	u8 dsc_dpcd[DP_DSC_RECEIVER_CAP_SIZE];
+	union dp_pps pps;
 	bool pattern_gen : 1;
 	bool audio_mute : 1;
 	bool video_mute : 1;
 	u8 input_src;
 	u8 depth;
 	u8 format;
-	bool is_dsc;
+	u32 video_m;
+	u32 video_n;
 };
 
 struct dp_training_info {
@@ -408,7 +430,6 @@ struct dp_training_info {
 	u8 dpcd_rev;
 	u8 sink_count;
 	u8 check_cap_times;
-	u8 ssc_delta;
 };
 
 struct dp_phy_parameter {
@@ -421,6 +442,8 @@ struct mtk_dp_connector {
 	struct drm_dp_mst_port *port;
 	struct drm_connector connector;
 	struct drm_encoder *encoder;
+	struct drm_property *prop_dsc_enable;
+	struct drm_property *prop_dsc_cfg;
 
 	struct drm_display_mode mode;
 	struct edid *edid;
@@ -845,7 +868,6 @@ struct mtk_drm_dp_vcpi_allocation {
 	struct mtk_drm_dp_mst_port *port;
 	int vcpi;
 	int pbn;
-	bool dsc_enabled;
 	struct list_head next;
 };
 
@@ -930,7 +952,7 @@ struct mtk_dp {
 	bool plug_in;
 	bool enabled;
 	bool dp_ready;
-	bool has_dsc;
+	bool sink_dsc_capable;
 	bool has_fec;
 	bool dsc_enable;
 	struct mtk_drm_private *priv;

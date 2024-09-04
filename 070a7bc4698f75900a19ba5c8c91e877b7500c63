@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dccc566a_588330ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-09-04T01:15:51Z",
+      "side": 1,
+      "message": "hi shawn\n\nThe owner of R129 has approved to merge，please help review. thanks\n\nhttps://partnerissuetracker.corp.google.com/issues/351299717#comment16",
+      "revId": "070a7bc4698f75900a19ba5c8c91e877b7500c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

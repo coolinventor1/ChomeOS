@@ -225,8 +225,8 @@ SYSCALL_DEFINE1(brk, unsigned long, brk)
 
 	/* Always allow shrinking brk. */
 	if (brk <= mm->brk) {
-		//pr_info("disable shrink");
-		//goto out;
+		pr_info("disable shrink");
+		goto out;
 
 		/* Search one past newbrk */
 		vma_iter_init(&vmi, mm, newbrk);
@@ -3118,7 +3118,7 @@ static int do_brk_flags(struct vma_iterator *vmi, struct vm_area_struct *vma,
 	 * Note: This happens *after* clearing old mappings in some code paths.
 	 */
 	flags |= VM_DATA_DEFAULT_FLAGS | VM_ACCOUNT | mm->def_flags;
-	// flags |= VM_SEALED;
+	flags |= VM_SEALED;
 
 	if (!may_expand_vm(mm, flags, len >> PAGE_SHIFT))
 		return -ENOMEM;

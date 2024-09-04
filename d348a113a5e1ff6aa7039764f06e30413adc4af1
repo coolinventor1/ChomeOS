@@ -16,6 +16,24 @@
       "message": "Should we consider pulling down the upstream efuse patch to make this a clean cherry-pick? Would it be a long chain if we do that?",
       "revId": "d348a113a5e1ff6aa7039764f06e30413adc4af1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9e4b18_95106880",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-09-04T04:24:31Z",
+      "side": 1,
+      "message": "The reason is that we have conflicting downstream CHROMIUMs - new nodes, different label names for LVTS efuse data etc. It\u0027s not about the upstream patches.",
+      "parentUuid": "d592e754_90cc9513",
+      "revId": "d348a113a5e1ff6aa7039764f06e30413adc4af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

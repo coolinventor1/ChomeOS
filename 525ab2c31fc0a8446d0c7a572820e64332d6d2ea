@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "499e7263_d08443ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2024-09-04T13:50:47Z",
+      "side": 1,
+      "message": "The bug was in the dependent patch, so this patch is the same. I\u0027ve noted that in the commit message now.",
+      "parentUuid": "928fc57c_4de9c9b7",
+      "revId": "525ab2c31fc0a8446d0c7a572820e64332d6d2ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "63931407_2e7c2cca",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2

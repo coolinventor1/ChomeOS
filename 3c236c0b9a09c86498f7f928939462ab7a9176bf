@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7930575e_ed48cb48",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1565707
+      },
+      "writtenOn": "2024-09-04T17:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "850f3924_7aeb05a2",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 51
+      },
+      "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0e09586_239d225b",
@@ -195,6 +219,30 @@
       "writtenOn": "2024-08-29T19:20:34Z",
       "side": 1,
       "message": "place each assignment on a separate line.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "566a3fa3_dc0cadff",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1565707
+      },
+      "writtenOn": "2024-09-04T17:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "341795b4_bc6c33b2",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -297,6 +345,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78186fc_5ef64b78",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1565707
+      },
+      "writtenOn": "2024-09-04T17:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3afc12a8_f18e77ca",
+      "range": {
+        "startLine": 183,
+        "startChar": 27,
+        "endLine": 183,
+        "endChar": 60
+      },
+      "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "774aab2a_418c7645",
@@ -310,6 +382,30 @@
       "writtenOn": "2024-08-29T19:20:34Z",
       "side": 1,
       "message": "each field declaration on a separate line.",
+      "range": {
+        "startLine": 184,
+        "startChar": 10,
+        "endLine": 189,
+        "endChar": 22
+      },
+      "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b9304b3_3f158776",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1565707
+      },
+      "writtenOn": "2024-09-04T17:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "774aab2a_418c7645",
       "range": {
         "startLine": 184,
         "startChar": 10,
@@ -391,6 +487,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7676fd5_75317f0b",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1565707
+      },
+      "writtenOn": "2024-09-04T17:08:53Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "ec2f1513_47ce9ca9",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 204,
+        "endChar": 53
+      },
+      "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f3ea1c8_79603cb8",
@@ -458,6 +578,30 @@
           ]
         }
       ],
+      "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "371a1569_82f43f49",
+        "filename": "include/trace/events/cros_file.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1565707
+      },
+      "writtenOn": "2024-09-04T17:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f3ea1c8_79603cb8",
+      "range": {
+        "startLine": 232,
+        "startChar": 32,
+        "endLine": 232,
+        "endChar": 61
+      },
       "revId": "3c236c0b9a09c86498f7f928939462ab7a9176bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -3628,7 +3628,9 @@ struct vm_area_struct *_install_special_mapping(
 	unsigned long addr, unsigned long len,
 	unsigned long vm_flags, const struct vm_special_mapping *spec)
 {
-	//vm_flags |= VM_SEALED;
+#ifdef CONFIG_64BIT
+	vm_flags |= VM_SEALED;
+#endif
 	return __install_special_mapping(mm, addr, len, vm_flags, (void *)spec,
 					&special_mapping_vmops);
 }

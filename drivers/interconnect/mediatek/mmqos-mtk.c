@@ -3,10 +3,11 @@
  * Copyright (c) 2019 MediaTek Inc.
  * Author: Ming-Fan Chen <ming-fan.chen@mediatek.com>
  */
-#ifndef MMQOS_MTK_C
-#define MMQOS_MTK_C
+#ifndef __MMQOS_MTK_C__
+#define __MMQOS_MTK_C__
 
 #include <dt-bindings/interconnect/mtk,mmqos.h>
+#include <dt-bindings/memory/mtk-memory-port.h>
 #include <linux/clk.h>
 #include <linux/delay.h>
 #include <linux/interconnect.h>
@@ -17,19 +18,28 @@
 #include <linux/pm_opp.h>
 #include <linux/proc_fs.h>
 #include <linux/regulator/consumer.h>
+
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
 #include <linux/soc/mediatek/mtk_mmdvfs.h>
+#endif
+
 #include <linux/sched/clock.h>
 #include <soc/mediatek/smi.h>
 #include <soc/mediatek/dramc.h>
+
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
 #include <soc/mediatek/mmdvfs_v3.h>
-#include "mtk_iommu.h"
-#include "mmqos_events.h"
+#endif
+
 #include "mmqos-global.h"
 #include "mmqos-mtk.h"
-#include "mtk_qos_bound.h"
+
+#if IS_ENABLED(CONFIG_MTK_MMQOS_VCP)
 #include "mmqos-vcp.h"
 #include "mmqos-vcp-memory.h"
+#endif
 
+#include <linux/delay.h>
 
 #if IS_ENABLED(CONFIG_MTK_EMI)
 #include <soc/mediatek/emi.h>
@@ -37,10 +47,10 @@
 
 #if IS_ENABLED(CONFIG_DEBUG_FS)
 #include <linux/debugfs.h>
-#include <mt-plat/mrdump.h>
 #endif
 
 #define CREATE_TRACE_POINTS
+#include "mmqos_events.h"
 
 #define SHIFT_ROUND(a, b)                          ((((a) - 1) >> (b)) + 1)
 #define icc_to_MBps(x)                             ((x) / 1000)
@@ -81,6 +91,8 @@
 #define TOTAL_BW(i)                                (gmmqos->mmpc_total_mmqos_bw + 4 * i)
 #define TOTAL_HRT_BW                               (gmmqos->mmpc_total_pmqos_bw)
 #define TOTAL_SRT_BW                               (gmmqos->mmpc_total_pmqos_bw + 4)
+
+#define QOS_BOUND_BW_FREE		0x1
 
 enum mmqos_rw_type {
 	path_no_type = 0,
@@ -219,6 +231,7 @@ static void mmqos_update_comm_bw(struct device *dev,
 {
 	u32 comm_bw = 0;
 	u32 value;
+	bool hard_limit;
 
 	if (!freq || !dev)
 		return;
@@ -232,7 +245,9 @@ static void mmqos_update_comm_bw(struct device *dev,
 			((bw_peak > 0 || !qos_bound) ? 0x1000 : 0x3000);
 	else
 		value = 0x1200;
-	mtk_smi_common_bw_set(dev, comm_port, value);
+
+	hard_limit = !!(value & BIT(13));
+	mtk_smi_common_bw_set(dev, comm_port, hard_limit, value);
 	if (log_level & 1 << log_bw)
 		dev_notice(dev, "comm port=%d bw=%d freq=%d qos_bound=%d value=%#x\n",
 			comm_port, comm_bw, freq, qos_bound, value);
@@ -425,11 +440,13 @@ static void set_total_bw_to_emi(struct common_node *comm_node)
 		MMQOS_DBG("comm%d avg %d peak %d",
 			comm_id, icc_to_MBps(avg_bw), icc_to_MBps(peak_bw));
 
+#if IS_ENABLED(CONFIG_MTK_MMQOS_VCP)
 	if (MEM_BASE != NULL) {
 		writel(total_bw_to_vcp, MEM_APMCU_TOTAL_BW);
 		if (log_level & 1 << log_bw)
 			MMQOS_DBG("total_bw_to_vcp:%d", total_bw_to_vcp);
 	}
+#endif
 
 	MMQOS_SYSTRACE_BEGIN("to EMI avg %d peak %d\n",
 		icc_to_MBps(avg_bw), icc_to_MBps(peak_bw));
@@ -590,8 +607,10 @@ static void start_write_bw(void)
 	// for hfrp timeout debug
 	readl_relaxed(gmmqos->mminfra_base + MMINFRA_DUMMY);
 	//enable vcp
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
 	if (mmqos_state & VMMRC_VCP_ENABLE)
 		mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_MMQOS);
+#endif
 
 	if (mmqos_state & MMPC_ENABLE)
 		write_register(APMCU_MASK_OFFSET, 0);
@@ -613,8 +632,10 @@ static void stop_write_bw(void)
 	}
 
 	//disable vcp
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
 	if (mmqos_state & VMMRC_VCP_ENABLE)
 		mtk_mmdvfs_enable_vcp(false, VCP_PWR_USR_MMQOS);
+#endif
 }
 
 void clear_reg_value(bool is_on)
@@ -1277,6 +1298,7 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 		if (value > mmqos->max_ratio || larb_port_node->is_max_ostd)
 			value = mmqos->max_ratio;
 #endif
+
 #ifdef ENABLE_INTERCONNECT_V2
 		if (icc_to_MBps(src->v2_mix_bw)) {
 			value = SHIFT_ROUND(
@@ -1430,6 +1452,7 @@ static int mtk_mmqos_aggregate(struct icc_node *node,
 	default:
 		return 0;
 	}
+
 	if (base_node) {
 		if (*agg_avg == 0 && *agg_peak == 0)
 			base_node->mix_bw = 0;
@@ -1483,6 +1506,8 @@ static bool mtk_mmqos_path_is_write(struct icc_node *node)
 			pr_notice("[mmqos][larb] node_id:0x%x is_write:%d\n",
 						node->id, larb_node->is_write);
 
+		break;
+	default:
 		break;
 	}
 
@@ -1796,17 +1821,24 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	struct common_port_node *comm_port_node;
 	struct larb_node *larb_node;
 	struct larb_port_node *larb_port_node;
-	struct mtk_iommu_data *smi_imu;
+	struct mtk_smi_larb_iommu *larb_imu[MTK_LARB_NR_MAX];
+#if IS_ENABLED(CONFIG_MTK_DRAMC) && IS_ENABLED(CONFIG_MTK_EMI)
 	int i, j, id, num_larbs = 0, ret, ddr_type, max_freq, chn_cnt;
+#else
+	int i, j, id, num_larbs = 0, ret;
+#endif
 	const struct mtk_mmqos_desc *mmqos_desc;
 	const struct mtk_node_desc *node_desc;
+	struct device *dev_root;
 	struct device *larb_dev;
 	struct mmqos_hrt *hrt;
 	struct device_node *np;
+#if IS_ENABLED(CONFIG_MTK_DVFSRC)
 	struct platform_device *comm_pdev, *larb_pdev;
+#else
+	struct platform_device *larb_pdev;
+#endif
 	struct proc_dir_entry *dir, *proc, *last_proc;
-	phys_addr_t pa = 0ULL;
-	unsigned long va;
 
 	mmqos = devm_kzalloc(&pdev->dev, sizeof(*mmqos), GFP_KERNEL);
 	if (!mmqos)
@@ -1815,21 +1847,16 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	gmmqos = mmqos;
 
 	mmqos->dev = &pdev->dev;
-	smi_imu = devm_kzalloc(&pdev->dev, sizeof(*smi_imu), GFP_KERNEL);
-	if (!smi_imu)
-		return -ENOMEM;
+
+	 for (i = 0; i < MTK_LARB_NR_MAX; i++) {
+		larb_imu[i] = devm_kzalloc(&pdev->dev, sizeof(struct mtk_smi_larb_iommu), GFP_KERNEL);
+		if (!larb_imu[i])
+			goto err;
+	 }
 
 	last_rec = kzalloc(sizeof(*last_rec), GFP_KERNEL);
 	if (!last_rec)
 		return -ENOMEM;
-
-	va = (unsigned long) last_rec;
-	pa = __pa_nodebug(va);
-	if (va && pa) {
-		ret = mrdump_mini_add_extra_file(va, pa, PAGE_SIZE, "LAST_MMQOS");
-		if (ret)
-			MMQOS_DBG("failed:%d va:%#lx pa:%pa", ret, va, &pa);
-	}
 
 	chn_bw_rec = devm_kzalloc(&pdev->dev,
 		sizeof(*chn_bw_rec), GFP_KERNEL);
@@ -1852,9 +1879,11 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		if (!of_device_is_available(np))
 			continue;
 		larb_pdev = of_find_device_by_node(np);
-		if (!larb_pdev) {
+		dev_root = bus_get_dev_root(pdev->dev.bus);
+		if (!larb_pdev && dev_root) {
 			larb_pdev = of_platform_device_create(
-				np, NULL, platform_bus_type.dev_root);
+				np, NULL, dev_root);
+			put_device(dev_root);
 			if (!larb_pdev || !larb_pdev->dev.driver) {
 				of_node_put(np);
 				return -EPROBE_DEFER;
@@ -1862,7 +1891,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		}
 		if (of_property_read_u32(np, "mediatek,larb-id", &id))
 			id = num_larbs;
-		smi_imu->larb_imu[id].dev = &larb_pdev->dev;
+		larb_imu[id]->dev = &larb_pdev->dev;
 		num_larbs += 1;
 	}
 
@@ -1945,6 +1974,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			INIT_LIST_HEAD(&comm_node->list);
 			list_add_tail(&comm_node->list, &mmqos->comm_list);
 			INIT_LIST_HEAD(&comm_node->comm_port_list);
+#if IS_ENABLED(CONFIG_MTK_DVFSRC)
 			comm_node->icc_path = of_icc_get(&pdev->dev,
 				mmqos_desc->comm_icc_path_names[
 						MASK_8(node->id)]);
@@ -1996,6 +2026,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			dev_pm_opp_of_add_table(comm_node->comm_dev);
 			comm_node->base = base_node;
 			node->data = (void *)comm_node;
+#endif
 			break;
 		case MTK_MMQOS_NODE_COMMON_PORT:
 			comm_port_node = devm_kzalloc(&pdev->dev,
@@ -2029,8 +2060,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			}
 
 			comm_port_node = node->links[0]->data;
-			larb_dev = smi_imu->larb_imu[node->id &
-					(MTK_LARB_NR_MAX-1)].dev;
+			larb_dev = larb_imu[node->id &
+					(MTK_LARB_NR_MAX-1)]->dev;
 			if (larb_dev) {
 				comm_port_node->larb_dev = larb_dev;
 				larb_node->larb_dev = larb_dev;
@@ -2048,7 +2079,10 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 				if (node->id == mmqos_desc->report_bw_larbs[j]) {
 					larb_node->is_report_bw_larbs = true;
 					id = mmqos_desc->report_bw_real_larbs[j];
-					larb_dev = smi_imu->larb_imu[id & (MTK_LARB_NR_MAX-1)].dev;
+					/*
+					 *larb_dev = smi_imu->larb_imu[id & (MTK_LARB_NR_MAX-1)].dev;
+					 */
+					larb_dev = larb_imu[id & (MTK_LARB_NR_MAX-1)]->dev;
 					larb_node->larb_dev = larb_dev;
 				}
 			}
@@ -2109,6 +2143,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		goto err;
 	}
 
+#if IS_ENABLED(CONFIG_MTK_DRAMC) && IS_ENABLED(CONFIG_MTK_EMI)
 	ddr_type = mtk_dramc_get_ddr_type();
 	if (ddr_type == TYPE_LPDDR4 ||
 		ddr_type == TYPE_LPDDR4X || ddr_type == TYPE_LPDDR4P)
@@ -2117,7 +2152,6 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		memcpy(hrt, &mmqos_desc->hrt, sizeof(mmqos_desc->hrt));
 	pr_notice("[mmqos] ddr type: %d\n", mtk_dramc_get_ddr_type());
 
-#if IS_ENABLED(CONFIG_MTK_DRAMC) && IS_ENABLED(CONFIG_MTK_EMI)
 	max_freq = mtk_dramc_get_steps_freq(0);
 	chn_cnt = mtk_emicen_get_ch_cnt();
 	if (max_freq > 0 && chn_cnt > 0)
@@ -2132,12 +2166,13 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	mtk_mmqos_init_hrt(hrt);
 	g_hrt = hrt;
 	mmqos->nb.notifier_call = update_mm_clk;
-	register_mmdvfs_notifier(&mmqos->nb);
 	ret = mtk_mmqos_register_hrt_sysfs(&pdev->dev);
 	if (ret)
 		dev_notice(&pdev->dev, "sysfs create fail\n");
 	platform_set_drvdata(pdev, mmqos);
-	devm_kfree(&pdev->dev, smi_imu);
+	for (i = 0; i < MTK_LARB_NR_MAX; i++)
+		if (larb_imu[i])
+			devm_kfree(&pdev->dev, larb_imu[i]);
 
 	mutex_init(&gmmqos->bw_lock);
 
@@ -2164,6 +2199,11 @@ err:
 		mtk_icc_node_del(node);
 		mtk_icc_node_destroy(node->id);
 	}
+
+	for (i = 0; i < MTK_LARB_NR_MAX; i++)
+	if (larb_imu[i])
+		devm_kfree(&pdev->dev, larb_imu[i]);
+
 	mtk_icc_provider_del(&mmqos->prov);
 
 	return ret;
@@ -2172,7 +2212,9 @@ EXPORT_SYMBOL_GPL(mtk_mmqos_probe);
 
 int mtk_mmqos_v2_probe(struct platform_device *pdev)
 {
+#if IS_ENABLED(CONFIG_MTK_MMQOS_VCP)
 	struct task_struct *kthr_vcp;
+#endif
 	u32 base_tmp, mminfra_base_tmp, range;
 	int ret, probe_ret;
 
@@ -2229,10 +2271,12 @@ int mtk_mmqos_v2_probe(struct platform_device *pdev)
 		gmmqos->vmmrc_base = NULL;
 	}
 
+#if IS_ENABLED(CONFIG_MTK_MMQOS_VCP)
 	if (mmqos_state & VCP_ENABLE)
 		kthr_vcp = kthread_run(mmqos_vcp_init_thread, NULL, "mmqos-vcp");
 	else
 		MMQOS_DBG("VCP not enable");
+#endif
 
 	return probe_ret;
 }
@@ -2249,8 +2293,6 @@ int mtk_mmqos_remove(struct platform_device *pdev)
 	}
 
 	mtk_icc_provider_del(&mmqos->prov);
-	unregister_mmdvfs_notifier(&mmqos->nb);
-
 	mtk_mmqos_unregister_hrt_sysfs(&pdev->dev);
 
 	return 0;
@@ -2351,6 +2393,7 @@ noinline int tracing_mark_write(char *fmt, ...)
 	return 0;
 }
 
+#if IS_ENABLED(CONFIG_MTK_MMQOS_VCP)
 static char* get_subsys_name(int sid)
 {
 	switch(sid) {
@@ -2412,9 +2455,11 @@ static void mmpc_ftrace_dump(void)
 		read_register(TOTAL_HRT_BW) << DRAM_BW_UNIT_SHIFT,
 		read_register(TOTAL_SRT_BW) << DRAM_BW_UNIT_SHIFT);
 }
+#endif
 
 static int mmqos_dbg_ftrace_thread(void *data)
 {
+#if IS_ENABLED(CONFIG_MTK_MMQOS_VCP)
 	int retry = 0;
 
 	while (!mmqos_is_init_done()) {
@@ -2490,6 +2535,7 @@ static int mmqos_dbg_ftrace_thread(void *data)
 		}
 		msleep(20);
 	}
+#endif
 
 	return 0;
 }
@@ -2558,11 +2604,13 @@ static int mmqos_set_state(const char *val, const struct kernel_param *kp)
 	MMQOS_DBG("sync mmqos_state: %d -> %d", mmqos_state, state);
 	mmqos_state = state;
 
+#if IS_ENABLED(CONFIG_MTK_MMQOS_VCP)
 	if (mmqos_state & VCP_ENABLE) {
 		mtk_mmqos_enable_vcp(true);
 		ret = mmqos_vcp_ipi_send(FUNC_SYNC_STATE, mmqos_state, NULL);
 		mtk_mmqos_enable_vcp(false);
 	}
+#endif
 
 	return ret;
 }

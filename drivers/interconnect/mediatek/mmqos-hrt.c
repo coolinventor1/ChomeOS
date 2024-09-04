@@ -7,9 +7,11 @@
 #include <linux/module.h>
 #include <linux/regulator/consumer.h>
 #include <linux/sched/clock.h>
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
 #include <soc/mediatek/mmdvfs_v3.h>
-#include "mmqos-mtk.h"
 #include "mtk-mmdvfs-debug.h"
+#endif
+#include "mmqos-mtk.h"
 
 #define CREATE_TRACE_POINTS
 #include "mmqos_hrt_events.h"
@@ -175,7 +177,9 @@ s32 mtk_mmqos_set_hrt_bw(enum hrt_type type, u32 bw)
 	}
 	if (unlikely(!disp_report_bw) && type == HRT_DISP) {
 		disp_report_bw = true;
+#if IS_ENABLED(CONFIG_MTK_MMDEBUG)
 		mtk_mmdvfs_debug_release_step0();
+#endif
 	}
 
 	return 0;
@@ -284,7 +288,9 @@ static int enable_vcp_blocking(void *data)
 	pr_notice("%s: increase lock_count=%d\n", __func__,
 		atomic_read(&mmqos_hrt->lock_count));
 
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
 	mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_MMQOS);
+#endif
 
 	atomic_dec(&mmqos_hrt->lock_count);
 	wake_up(&mmqos_hrt->hrt_wait);
@@ -303,7 +309,9 @@ static void set_camera_max_bw(u32 bw)
 	if (mmqos_hrt->cam_max_bw == 0 && bw > 0)
 		thread_vcp = kthread_run(enable_vcp_blocking, NULL, "enable vcp");
 	else if (mmqos_hrt->cam_max_bw > 0 && bw == 0)
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
 		mtk_mmdvfs_enable_vcp(false, VCP_PWR_USR_MMQOS);
+#endif
 
 	mmqos_hrt->cam_max_bw = bw;
 	record_cam_hrt(bw);

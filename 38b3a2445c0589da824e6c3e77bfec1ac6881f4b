@@ -16,6 +16,24 @@
       "message": "I am thinking of splitting this change to a stand alone CHROMIUM patch, but I guess it\u0027s okay to just change it in this patch. Up to you.",
       "revId": "38b3a2445c0589da824e6c3e77bfec1ac6881f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a423ff69_0a95f2d0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 4178,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-09-04T04:29:50Z",
+      "side": 1,
+      "message": "Done in CL:5829020",
+      "parentUuid": "7f02a719_62cc3a25",
+      "revId": "38b3a2445c0589da824e6c3e77bfec1ac6881f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

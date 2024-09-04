@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cedb0a9_c1a7eaab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-09-04T03:03:00Z",
+      "side": 1,
+      "message": "Hi Hugo,\n\nAny concerns if we land the series to chromeos-6.6?  FWIW, ARC container shouldn\u0027t run with chromeos-6.6.",
+      "revId": "fb5ff737ad06c82adbf874b2088c2b136366ff05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

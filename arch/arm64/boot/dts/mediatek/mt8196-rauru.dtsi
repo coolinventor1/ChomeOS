@@ -1213,6 +1213,7 @@ ap_i2c_eusb: &i2c6 {
 };
 
 &dp_tx {
+	#sound-dai-cells = <0>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&dptx_pin>;
 	direct-dp;

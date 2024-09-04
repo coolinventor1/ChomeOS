@@ -5500,6 +5500,7 @@ static void wait_oob_link_list_ready(struct r8152 *tp)
 	int i;
 
 	for (i = 0; i < 1000; i++) {
+<<<<<<< HEAD   (99a185 BACKPORT: FROMLIST: ALSA: usb-audio: Add logitech Audio prof)
 		if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
 			break;
 		ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL);
@@ -5522,6 +5523,12 @@ static void r8156b_wait_loading_flash(struct r8152 *tp)
 				break;
 			usleep_range(1000, 2000);
 		}
+=======
+		ocp_data = ocp_read_byte(tp, MCU_TYPE_PLA, PLA_OOB_CTRL);
+		if (ocp_data & LINK_LIST_READY)
+			break;
+		usleep_range(1000, 2000);
+>>>>>>> BRANCH (4826c6 Linux 5.4.283)
 	}
 }
 

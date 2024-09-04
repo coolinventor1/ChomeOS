@@ -920,11 +920,17 @@ void mtk_crtc_async_update(struct drm_crtc *crtc, struct drm_plane *plane,
 static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 				   struct drm_atomic_state *state)
 {
+	int crtc_index = drm_crtc_index(crtc);
 	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct drm_crtc_state *crtc_state = state->crtcs[crtc_index].new_state;
+	struct mtk_crtc_state *mtk_crtc_state = to_mtk_crtc_state(crtc_state);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 	int ret;
 	int i, j;
 	int mmsys_cnt = 0;
+	struct device *dev;
+	struct mtk_drm_private *priv;
+	unsigned int mmsys;
 
 	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
 
@@ -955,6 +961,36 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 	}
 
 	mtk_crtc_update_output(crtc, state);
+
+	//mtk_dsc_get_dsc_info
+	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[i];
+
+		mmsys = mtk_crtc->conn_routes_sys;
+		priv = ((struct mtk_drm_private *)crtc->dev->dev_private)->all_drm_private[mmsys];
+		dev = priv->dev;
+
+		if (mtk_ddp_comp_get_type(comp->id) == MTK_DP_INTF) {
+			dev_dbg(dev, "Updated DSC info path index %d\n",
+				mtk_crtc->ddp_comp_nr - 1);
+			mtk_ddp_comp_get_dsc_info(comp, &mtk_crtc_state->dsc);
+		}
+	}
+
+	//mtk_dsc_set_dsc_info
+	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[i];
+
+		mmsys = mtk_crtc->conn_routes_sys;
+		priv = ((struct mtk_drm_private *)crtc->dev->dev_private)->all_drm_private[mmsys];
+		dev = priv->dev;
+
+		if (mtk_ddp_comp_get_type(comp->id) == MTK_DISP_DSC) {
+			dev_dbg(dev, "Updated DSC info path index %d\n",
+					mtk_crtc->ddp_comp_nr - 1);
+			mtk_ddp_comp_set_dsc_info(comp, &mtk_crtc_state->dsc);
+		}
+	}
 
 	ret = mtk_crtc_ddp_hw_init(mtk_crtc);
 	if (ret) {

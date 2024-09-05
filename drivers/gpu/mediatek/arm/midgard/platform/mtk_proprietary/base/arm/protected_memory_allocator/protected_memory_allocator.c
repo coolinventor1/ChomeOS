@@ -112,7 +112,7 @@ static phys_addr_t alloc_sec_dma_heap(struct simple_pma_device *const epma_dev, 
 	phys_addr_t pma_base = 0;
 	uint64_t phy_addr = 0;
 	u64 sec_handle = 0;
-	static const char heap_name[] = "mtk_prot_page-uncached";
+	static const char heap_name[] = "restricted_mtk_cma";
 	//TODO try svp_page or prot_page
 	// mtk_prot_page-uncached mtk_svp_page-uncached mtk_svp_region-aligned mtk_prot_region-aligned
 
@@ -1091,4 +1091,3 @@ MODULE_IMPORT_NS(DMA_BUF);
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("ARM Ltd.");
 MODULE_VERSION("1.0");
-

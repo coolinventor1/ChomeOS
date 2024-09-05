@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc3ad8a_86129994",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-09-05T05:18:05Z",
+      "side": 0,
+      "message": "Matched upstream code - The boolean function amdgpu_vcn_using_unified_queue is no longer used and that check is now done through the field adev-\u003evcn.using_unified_queue",
+      "revId": "dc61aee0d93a5f6638ad6eb3a749eebbd122e326",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

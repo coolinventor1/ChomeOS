@@ -1,6 +1,74 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d3f78e_caf0bd86",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-09-05T05:18:05Z",
+      "side": 1,
+      "message": "Matched upstream code - Added a depth check to acpi_execute_reg_methods function to evaluate regions only inside scope of device objects.",
+      "revId": "e5b9190014b8a0b5def92360fd12937986677b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8caaf3_2d5b001c",
+        "filename": "drivers/gpu/drm/msm/disp/dpu1/dpu_kms.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-09-05T05:18:05Z",
+      "side": 1,
+      "message": "The patch https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2276791 is tagged FROMLIST and the lts version has been merged upstream. Incorporated changes from upstream.",
+      "revId": "e5b9190014b8a0b5def92360fd12937986677b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e19dfe_0307814f",
+        "filename": "drivers/gpu/drm/msm/msm_mdss.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-09-05T05:18:05Z",
+      "side": 1,
+      "message": "Added structure member .reg_bus_bw which has been done upstream",
+      "revId": "e5b9190014b8a0b5def92360fd12937986677b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e5f998_6aeb71dd",
+        "filename": "fs/fuse/inode.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-09-05T05:18:05Z",
+      "side": 1,
+      "message": "Used code from chromeOS patch, unsure about this, needs review",
+      "revId": "e5b9190014b8a0b5def92360fd12937986677b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e77b1618_a4e7cbdf",
@@ -14,6 +82,24 @@
       "writtenOn": "2024-08-30T12:16:11Z",
       "side": 1,
       "message": "Should it be kfree(fc) here?",
+      "revId": "e5b9190014b8a0b5def92360fd12937986677b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1ab3f2_23adf696",
+        "filename": "fs/fuse/inode.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-09-05T05:18:05Z",
+      "side": 1,
+      "message": "That\u0027s what it is in upstream, should i add that?",
+      "parentUuid": "e77b1618_a4e7cbdf",
       "revId": "e5b9190014b8a0b5def92360fd12937986677b1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

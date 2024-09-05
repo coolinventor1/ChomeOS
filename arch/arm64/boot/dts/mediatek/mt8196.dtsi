@@ -590,6 +590,12 @@
 			reg = <0 0xa0200000 0 0x01e00000>; /* 30MB */
 			no-map;
 		};
+
+		mali_protected: mali-protected@a2000000 { /* 16MB */
+			compatible = "mali-reserved";
+			reg = <0x0 0xa2000000 0x0 0x01000000>;
+			no-map;
+		};
 	};
 
 	timer: timer {
@@ -4545,7 +4551,8 @@
 				"EVENT",
 				"PWR",
 				"GPUEB_MBOX1";
-			//protected-memory-allocator = <&gpu_protected_memory_allocator>;
+			protected-memory-allocator = <&gpu_protected_memory_allocator>;
+			//operating-points-v2 = <&gpu_mali_opp>;
 			#cooling-cells = <2>;
 			ged-supply = <&ged>;
 			system-coherency = <31>;
@@ -4649,6 +4656,7 @@
 			      <0 0x487e0000 0 0x10000>;
 			interrupts = <GIC_SPI 616 IRQ_TYPE_LEVEL_HIGH 0>;
 			interrupt-names = "combined";
+			status = "disabled";
 		};
 
 		gpu_smmu_tbu_0_pmu: smmu-pmu@48642000 {
@@ -5123,6 +5131,17 @@
 				opp-hz = /bits/ 64 <338000000>;
 				opp-microvolt = <550000>;
 			};
+		};
+
+		gpu_protected_memory_allocator: protected-memory-allocator {
+			compatible = "arm,protected-memory-allocator";
+			memory-region = <&mali_protected>;
+			pma-version = <2>;
+			gpr-id = <6>;
+			gmpu-table-size = <0x0>;
+			protected-reserve-size = <0x200000>;
+			disable-init-gpu-iommu = <0>;
+			gpufreq-supply = <&gpufreq>;
 		};
 
 		gpufreq_wrapper: gpufreq-wrapper {

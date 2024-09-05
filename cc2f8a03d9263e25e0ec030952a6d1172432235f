@@ -16,6 +16,23 @@
       "message": "Could you take a look at this - these two patches seem to fix wifi.Reset for RT8852BE on dedede.",
       "revId": "cc2f8a03d9263e25e0ec030952a6d1172432235f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13226868_542a7d29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2024-09-05T15:51:37Z",
+      "side": 1,
+      "message": "Recommend deprecating/abandoning in favor of http://crrev.com/c/5836308.",
+      "revId": "cc2f8a03d9263e25e0ec030952a6d1172432235f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

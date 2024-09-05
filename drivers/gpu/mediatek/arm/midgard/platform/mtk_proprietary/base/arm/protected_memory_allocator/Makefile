@@ -42,14 +42,11 @@ subdir-ccflags-y += $(ccflags-y)
 ifeq ($(CONFIG_MALI_PROTECTED_MEMORY_ALLOCATOR), y)
 
 ifeq ($(MTK_PLATFORM_VERSION), mt8196)
-CONFIG_MALI_MTK_GPU_IOMMU := y
+CONFIG_MALI_MTK_GPU_IOMMU := n
 CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP := y
 CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE := y
+CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP_2MB := n
 endif
-
-CONFIG_MALI_MTK_GPU_IOMMU ?= n
-CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP ?= n
-CONFIG_MALI_MTK_GPU_PMA_PAGE_HEAP_2MB ?= n
 
 ifeq ($(CONFIG_MALI_MTK_GPU_IOMMU), y)
 ccflags-y += -DCONFIG_MALI_MTK_GPU_IOMMU
@@ -67,7 +64,6 @@ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/trusted_mem/public \
              -Wno-unused-function -Wno-unused-variable
 endif
 
-ccflags-y += -DCONFIG_MALI_MTK_GPU_PROTECTED_MEMORY_SUPPORT
+#ccflags-y += -DCONFIG_MALI_MTK_GPU_PROTECTED_MEMORY_SUPPORT
 obj-y += protected_memory_allocator.o
 endif
-

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e9e5b69_0fce4ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-09-06T07:28:56Z",
+      "side": 1,
+      "message": "I would wait for Seanbot, just to be sure of no issues.",
+      "revId": "a07043028de67c9510c07fc39d55670bc2662543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

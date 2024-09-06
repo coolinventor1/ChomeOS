@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec1ba514_bce45aec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2024-09-06T01:48:55Z",
+      "side": 1,
+      "message": "Merge approved for R129\n\nhttps://partnerissuetracker.corp.google.com/issues/352477466#comment41",
+      "revId": "2a450a81f73831a8bc09569e31adba8342cf2fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

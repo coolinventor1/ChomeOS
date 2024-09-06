@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5130039d_5a361ca0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-09-06T21:23:17Z",
+      "side": 1,
+      "message": "krabby board is proto and is not used in the lab, you can consider dropping this.",
+      "revId": "0421a8620a6bb2af12831351941637077fcc60be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

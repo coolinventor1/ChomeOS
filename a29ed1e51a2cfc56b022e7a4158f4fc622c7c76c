@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5b7e1d_26283032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-09-06T07:57:52Z",
+      "side": 1,
+      "message": "Can you also approve this series for v6.6?",
+      "revId": "a29ed1e51a2cfc56b022e7a4158f4fc622c7c76c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

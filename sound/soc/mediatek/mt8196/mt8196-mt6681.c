@@ -73,6 +73,13 @@ struct mt8196_mt6681_priv {
 	void *private_data;
 };
 
+static struct snd_soc_jack_pin mt8196_dp_jack_pins[] = {
+	{
+		.pin = "DP",
+		.mask = SND_JACK_LINEOUT,
+	},
+};
+
 static struct snd_soc_jack_pin nau8825_jack_pins[] = {
 	{
 		.pin    = "Headphone Jack",
@@ -100,6 +107,7 @@ static const struct snd_soc_dapm_widget mt8196_dumb_spk_widgets[] = {
 static const struct snd_soc_dapm_widget mt8196_nau8825_widgets[] = {
 	SND_SOC_DAPM_HP("Headphone Jack", NULL),
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
+	SND_SOC_DAPM_SINK("DP"),
 };
 
 static const struct snd_kcontrol_new mt8196_nau8825_controls[] = {
@@ -288,6 +296,37 @@ static int mt8196_mt6681_i2s_hw_params(struct snd_pcm_substream *substream,
 static const struct snd_soc_ops mt8196_mt6681_i2s_ops = {
 	.hw_params = mt8196_mt6681_i2s_hw_params,
 };
+
+static int mt8196_dptx_hw_params(struct snd_pcm_substream *substream,
+				 struct snd_pcm_hw_params *params)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	unsigned int rate = params_rate(params);
+	unsigned int mclk_fs_ratio = 256;
+	unsigned int mclk_fs = rate * mclk_fs_ratio;
+	struct snd_soc_dai *dai = snd_soc_rtd_to_cpu(rtd, 0);
+
+	return snd_soc_dai_set_sysclk(dai, 0, mclk_fs, SND_SOC_CLOCK_OUT);
+}
+
+static const struct snd_soc_ops mt8196_dptx_ops = {
+	.hw_params = mt8196_dptx_hw_params,
+};
+
+static int mt8196_dptx_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
+				       struct snd_pcm_hw_params *params)
+{
+	dev_info(rtd->dev, "%s(), fix format to 32bit\n", __func__);
+
+	/* fix BE i2s format to 32bit, clean param mask first */
+	snd_mask_reset_range(hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT),
+			     0, (__force unsigned int)SNDRV_PCM_FORMAT_LAST);
+
+	params_set_format(params, SNDRV_PCM_FORMAT_S32_LE);
+
+	return 0;
+}
+
 
 #if defined(SUPPORT_MT6681_FEATURE)
 static int mt8196_mt6681_mtkaif_calibration(struct snd_soc_pcm_runtime *rtd)
@@ -1518,8 +1557,8 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 		SND_SOC_DAILINK_REG(capture_etdm_in6),
 	},
 	{
-		.name = "Playback_HDMI",
-		.stream_name = "Playback_HDMI",
+		.name = "HDMI_FE",
+		.stream_name = "HDMI Playback",
 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
 			    SND_SOC_DPCM_TRIGGER_PRE},
 		.dynamic = 1,
@@ -1984,7 +2023,11 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 		SND_SOC_DAILINK_REG(tdm),
 	},
 	{
-		.name = "TDM_DPTX",
+		.name = "TDM_DPTX_BE",
+		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
+			| SND_SOC_DAIFMT_GATED,
+		.ops = &mt8196_dptx_ops,
+		.be_hw_params_fixup = mt8196_dptx_hw_params_fixup,
 		.no_pcm = 1,
 		.dpcm_playback = 1,
 		.ignore_suspend = 1,
@@ -2304,6 +2347,33 @@ static int mt8196_dumb_amp_init(struct snd_soc_pcm_runtime *rtd)
 	return 0;
 }
 
+
+static int mt8196_dptx_codec_init(struct snd_soc_pcm_runtime *rtd)
+{
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(rtd->card);
+	struct mt8196_mt6681_priv *priv = soc_card_data->mach_priv;
+	struct snd_soc_component *component = snd_soc_rtd_to_codec(rtd, 0)->component;
+	int ret = 0;
+
+	ret = snd_soc_card_jack_new_pins(rtd->card, "DP Jack", SND_JACK_LINEOUT,
+					 &priv->dp_jack, mt8196_dp_jack_pins,
+					 ARRAY_SIZE(mt8196_dp_jack_pins));
+	if (ret) {
+		dev_err(rtd->dev, "%s, new jack failed: %d\n", __func__, ret);
+		return ret;
+	}
+
+	ret = snd_soc_component_set_jack(component, &priv->dp_jack, NULL);
+	if (ret) {
+		dev_err(rtd->dev, "%s, set jack failed on %s (ret=%d)\n",
+			__func__, component->name, ret);
+		return ret;
+	}
+
+	return 0;
+}
+
+
 static int mt8196_headset_codec_init(struct snd_soc_pcm_runtime *rtd)
 {
 	struct snd_soc_card *card = rtd->card;
@@ -2550,7 +2620,11 @@ static int mt8196_mt6681_dev_probe(struct platform_device *pdev)
 				dai_link->platforms->of_node = platform_node;
 		}
 
-		if (strcmp(dai_link->name, "I2SOUT6_BE") == 0 ||
+		if (strcmp(dai_link->name, "TDM_DPTX_BE") == 0) {
+			if (strcmp(dai_link->codecs->dai_name, "snd-soc-dummy-dai")) {
+				dai_link->init = mt8196_dptx_codec_init;
+			}
+		} else if (strcmp(dai_link->name, "I2SOUT6_BE") == 0 ||
 			   strcmp(dai_link->name, "I2SIN6_BE") == 0) {
 			if (!strcmp(dai_link->codecs->dai_name, NAU8825_CODEC_DAI)) {
 				dai_link->ops = &mt8196_nau8825_ops;

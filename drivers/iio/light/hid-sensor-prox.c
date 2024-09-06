@@ -238,7 +238,15 @@ static int prox_capture_sample(struct hid_sensor_hub_device *hsdev,
 	default:
 		return -EINVAL;
 	}
-	prox_state->human_presence[chan] = *(u32 *)raw_data;
+
+	switch (raw_len) {
+	case 1:
+		prox_state->human_presence[chan] = *(u8 *)raw_data;
+		break;
+	case 4:
+		prox_state->human_presence[chan] = *(u32 *)raw_data;
+		break;
+	}
 
 	return 0;
 }

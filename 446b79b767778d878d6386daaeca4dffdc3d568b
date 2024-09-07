@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c09c3c_af48fa29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-09-07T02:56:30Z",
+      "side": 1,
+      "message": "The specified commit is already a part of this series.",
+      "revId": "446b79b767778d878d6386daaeca4dffdc3d568b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

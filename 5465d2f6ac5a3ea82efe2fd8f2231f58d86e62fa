@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c113edae_d5961906",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-09-07T00:18:03Z",
+      "side": 1,
+      "message": "All the suggested commits are already a part of this series.",
+      "revId": "5465d2f6ac5a3ea82efe2fd8f2231f58d86e62fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

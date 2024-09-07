@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf088b81_c309496e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-09-07T00:15:02Z",
+      "side": 1,
+      "message": "`0df2ac59bebfa tracefs: Fix inode allocation` is not applicable as the new inode allocation was added in 5.18. This does the allocation the way it was 5.17 and earlier.",
+      "revId": "e65e5d92563ed2a0fc6c409cb2072495bda31c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

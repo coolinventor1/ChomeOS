@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ac60c5_9107d0e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2024-09-09T15:38:22Z",
+      "side": 1,
+      "message": "LGTM, as long as the upstream-debt reviewer is okay with this patch, which has been sent upstream.",
+      "revId": "593e7d149b0b598831d4791713328b156bd09317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

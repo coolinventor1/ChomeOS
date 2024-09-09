@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87dbca2a_270c842f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-09-09T02:56:07Z",
+      "side": 1,
+      "message": "Ran CCA preview on v6.6 brya-kernelnext",
+      "revId": "a656f1cd5f7954e9671f33b74884b0fe4beb425a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

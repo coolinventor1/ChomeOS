@@ -297,7 +297,7 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
 	kthread_run(vcp_msg_process_thread, fw, "dec_msq_queue_proc");
 
 	fw->vcp->vsi_addr = (char *)vcp_get_reserve_mem_virt(mem_id);
-	fw->vcp->vsi_core_addr = fw->vcp->vsi_addr + SZ_4K;
+	fw->vcp->vsi_core_addr = fw->vcp->vsi_addr + VCODEC_VSI_LEN;
 	fw->vcp->vsi_size = vcp_get_reserve_mem_size(mem_id);
 	fw->vcp->iova_addr = (char *)vcp_get_reserve_mem_phys(mem_id);
 

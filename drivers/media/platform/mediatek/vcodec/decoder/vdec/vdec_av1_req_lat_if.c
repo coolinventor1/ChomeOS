@@ -777,8 +777,6 @@ static int vdec_av1_slice_init_cdf_table(struct vdec_av1_slice_instance *instanc
 	struct mtk_vcodec_dec_ctx *ctx;
 	struct vdec_av1_slice_init_vsi *vsi;
 	int ret;
-	int av1_vsi_len = round_up(sizeof(struct vdec_av1_slice_vsi),
-		VCODEC_DEC_ALIGNED_64);
 
 	ctx = instance->ctx;
 	vsi = instance->vpu.vsi;
@@ -796,7 +794,8 @@ static int vdec_av1_slice_init_cdf_table(struct vdec_av1_slice_instance *instanc
 
 	if (!instance->ctx->is_secure_playback) {
 		if (mtk_vcodec_fw_get_type(ctx->dev->fw_handler) == VCP)
-			remote_cdf_table = (unsigned char *)instance->core_vsi + av1_vsi_len;
+			remote_cdf_table = (unsigned char *)instance->core_vsi +
+					    VCODEC_AV1_TABLE_START;
 		else
 			remote_cdf_table = mtk_vcodec_fw_map_dm_addr(ctx->dev->fw_handler,
 				(u32)vsi->cdf_table_addr);
@@ -819,8 +818,6 @@ static int vdec_av1_slice_init_iq_table(struct vdec_av1_slice_instance *instance
 	struct mtk_vcodec_dec_ctx *ctx;
 	struct vdec_av1_slice_init_vsi *vsi;
 	int ret;
-	int av1_vsi_len = round_up(sizeof(struct vdec_av1_slice_vsi),
-		VCODEC_DEC_ALIGNED_64);
 
 	ctx = instance->ctx;
 	vsi = instance->vpu.vsi;
@@ -837,7 +834,7 @@ static int vdec_av1_slice_init_iq_table(struct vdec_av1_slice_instance *instance
 	if (!instance->ctx->is_secure_playback) {
 		if (mtk_vcodec_fw_get_type(ctx->dev->fw_handler) == VCP)
 			remote_iq_table = (unsigned char *)instance->core_vsi +
-				av1_vsi_len + AV1_CDF_TABLE_SIZE;
+				VCODEC_AV1_TABLE_START + AV1_CDF_TABLE_SIZE;
 		else
 			remote_iq_table = mtk_vcodec_fw_map_dm_addr(ctx->dev->fw_handler,
 				(u32)vsi->iq_table_addr);
@@ -1915,8 +1912,6 @@ static int vdec_av1_slice_init(struct mtk_vcodec_dec_ctx *ctx)
 	struct vdec_av1_slice_instance *instance;
 	struct vdec_av1_slice_init_vsi *vsi;
 	int ret;
-	int av1_vsi_len = round_up(sizeof(struct vdec_av1_slice_vsi),
-		VCODEC_DEC_ALIGNED_64);
 
 	instance = kzalloc(sizeof(*instance), GFP_KERNEL);
 	if (!instance)
@@ -1956,8 +1951,7 @@ static int vdec_av1_slice_init(struct mtk_vcodec_dec_ctx *ctx)
 			mtk_vcodec_dec_get_shm_buffer_va(ctx->dev, MTK_VDEC_CORE,
 							 OPTEE_DATA_INDEX);
 	else if (mtk_vcodec_fw_get_type(ctx->dev->fw_handler) == VCP)
-		instance->core_vsi = mtk_vcodec_vcp_get_vsi(ctx->dev->fw_handler, 1) +
-			av1_vsi_len;
+		instance->core_vsi = mtk_vcodec_vcp_get_vsi(ctx->dev->fw_handler, 0);
 	else
 		instance->core_vsi = mtk_vcodec_fw_map_dm_addr(ctx->dev->fw_handler,
 							       (u32)vsi->core_vsi);

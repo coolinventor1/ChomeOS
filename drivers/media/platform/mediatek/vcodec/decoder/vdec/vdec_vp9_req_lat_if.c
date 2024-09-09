@@ -509,7 +509,6 @@ static int vdec_vp9_slice_init_default_frame_ctx(struct vdec_vp9_slice_instance 
 	struct vdec_vp9_slice_frame_ctx *frame_ctx;
 	struct mtk_vcodec_dec_ctx *ctx;
 	struct vdec_vp9_slice_init_vsi *vsi;
-	unsigned int vsi_size;
 	int ret = 0;
 
 	ctx = instance->ctx;
@@ -517,9 +516,10 @@ static int vdec_vp9_slice_init_default_frame_ctx(struct vdec_vp9_slice_instance 
 	if (!ctx || !vsi)
 		return -EINVAL;
 
-	vsi_size = ALIGN(sizeof(*instance->core_vsi), VCODEC_DEC_ALIGNED_64);
 	if (mtk_vcodec_fw_get_type(ctx->dev->fw_handler) == VCP) {
-		remote_frame_ctx = (struct vdec_vp9_slice_frame_ctx *)((unsigned char *)instance->core_vsi + vsi_size);
+		remote_frame_ctx =
+			(struct vdec_vp9_slice_frame_ctx *)((unsigned char *)instance->core_vsi +
+			 VCODEC_VSI_LEN);
 		vdec_vp9_slice_default_frame_ctx = remote_frame_ctx;
 	} else
 		remote_frame_ctx = mtk_vcodec_fw_map_dm_addr(ctx->dev->fw_handler,
@@ -1917,7 +1917,7 @@ static int vdec_vp9_slice_init(struct mtk_vcodec_dec_ctx *ctx)
 	} else {
 		vsi_size = ALIGN(sizeof(*instance->core_vsi), VCODEC_DEC_ALIGNED_64);
 		if (mtk_vcodec_fw_get_type(fw_handler) == VCP)
-			instance->core_vsi = mtk_vcodec_vcp_get_vsi(fw_handler, 1) + vsi_size;
+			instance->core_vsi = mtk_vcodec_vcp_get_vsi(fw_handler, 0);
 		else
 			instance->core_vsi = mtk_vcodec_fw_map_dm_addr(fw_handler,
 								       (u32)vsi->core_vsi);

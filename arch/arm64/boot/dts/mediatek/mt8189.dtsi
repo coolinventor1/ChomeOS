@@ -438,6 +438,15 @@
 			uart-line = <0>;
 		};
 
+		auxadc: adc@11019000 {
+			compatible = "mediatek,mt8189-auxadc", "mediatek,mt8173-auxadc";
+			reg = <0 0x11019000 0 0x1000>;
+			clocks = <&clk26m>;
+			clock-names = "main";
+			#io-channel-cells = <1>;
+			status = "disabled";
+		};
+
 		watchdog: watchdog@1c00a000 {
 			compatible = "mediatek,mt8189-wdt";
 			reg = <0 0x1c00a000 0 0x1000>;

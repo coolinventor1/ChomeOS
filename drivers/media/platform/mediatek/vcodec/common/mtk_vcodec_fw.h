@@ -8,6 +8,9 @@
 
 #include "../../vpu/mtk_vpu.h"
 
+#define VCODEC_VSI_LEN (0x2000)
+#define VCODEC_AV1_TABLE_START (0x2000 + 0x1000)
+
 struct mtk_vcodec_dec_dev;
 struct mtk_vcodec_enc_dev;
 

@@ -375,7 +375,7 @@ struct vdec_hevc_slice_inst {
 
 static unsigned int vdec_hevc_get_mv_buf_size(unsigned int width, unsigned int height)
 {
-	const unsigned int unit_size = (width / 16) * (height / 16) + 16;
+	const unsigned int unit_size = (width / 16) * (height / 16) + 64;
 
 	return 64 * unit_size;
 }

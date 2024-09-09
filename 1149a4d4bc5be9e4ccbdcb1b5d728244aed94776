@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46201bc2_a455c972",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529437
+      },
+      "writtenOn": "2024-09-09T21:14:24Z",
+      "side": 1,
+      "message": "I have rebased to the ToT but not sure why it still shows `Merge Conflict`",
+      "revId": "1149a4d4bc5be9e4ccbdcb1b5d728244aed94776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

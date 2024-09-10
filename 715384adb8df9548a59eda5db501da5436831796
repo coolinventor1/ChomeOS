@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9874e7a_81ac6d61",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-09-10T07:58:57Z",
+      "side": 1,
+      "message": "This patch is just to unblock Harvey. I have no intention to land it as is. First Egis needs to figure out if the proper ID",
+      "parentUuid": "5d49e62c_26c6f6c3",
+      "revId": "715384adb8df9548a59eda5db501da5436831796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3511f3b2_bffb7cad",
         "filename": "drivers/iio/light/hid-sensor-prox.c",
         "patchSetId": 3
@@ -117,6 +135,24 @@
           ]
         }
       ],
+      "revId": "715384adb8df9548a59eda5db501da5436831796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "737ef955_a3c008da",
+        "filename": "include/linux/hid-sensor-ids.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-09-10T07:58:57Z",
+      "side": 1,
+      "message": "I used the data from the report. Egis needs to work with standard comitee or use another id.",
+      "parentUuid": "c34c1ac8_cc4b6216",
       "revId": "715384adb8df9548a59eda5db501da5436831796",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

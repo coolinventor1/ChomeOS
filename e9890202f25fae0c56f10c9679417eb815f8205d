@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3a2b39_42748599",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2024-09-10T03:10:35Z",
+      "side": 1,
+      "message": "R128 is on the stable channel now. We cannot merge it without approval. Given devices shipped in October will be getting R130 update automatically, I wonder if this is still necessary, if the fix is only for Karis.",
+      "revId": "e9890202f25fae0c56f10c9679417eb815f8205d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

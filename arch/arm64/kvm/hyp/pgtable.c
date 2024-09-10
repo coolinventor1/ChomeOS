@@ -46,6 +46,8 @@
 
 #define KVM_PTE_LEAF_ATTR_HI_S1_GP	BIT(50)
 
+#define KVM_PTE_LEAF_ATTR_HI_NO_FWB	BIT(59)
+
 #define KVM_PTE_LEAF_ATTR_S2_PERMS	(KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R | \
 					 KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W | \
 					 KVM_PTE_LEAF_ATTR_HI_S2_XN)
@@ -662,9 +664,12 @@ u64 kvm_get_vtcr(u64 mmfr0, u64 mmfr1, u32 phys_shift)
 	return vtcr;
 }
 
-static bool stage2_has_fwb(struct kvm_pgtable *pgt)
+static bool stage2_pte_has_fwb(struct kvm_pgtable *pgt, kvm_pte_t pte)
 {
 	if (!cpus_have_const_cap(ARM64_HAS_STAGE2_FWB))
+		return false;
+
+	if (pte & KVM_PTE_LEAF_ATTR_HI_NO_FWB)
 		return false;
 
 	return !(pgt->flags & KVM_PGTABLE_S2_NOFWB);
@@ -690,15 +695,20 @@ void kvm_tlb_flush_vmid_range(struct kvm_s2_mmu *mmu,
 	}
 }
 
-#define KVM_S2_MEMATTR(pgt, attr) PAGE_S2_MEMATTR(attr, stage2_has_fwb(pgt))
+#define KVM_S2_MEMATTR(pgt, pte, attr) PAGE_S2_MEMATTR(attr, stage2_pte_has_fwb(pgt, pte))
 
 static int stage2_set_prot_attr(struct kvm_pgtable *pgt, enum kvm_pgtable_prot prot,
 				kvm_pte_t *ptep)
 {
 	bool device = prot & KVM_PGTABLE_PROT_DEVICE;
-	kvm_pte_t attr = device ? KVM_S2_MEMATTR(pgt, DEVICE_nGnRE) :
-			    KVM_S2_MEMATTR(pgt, NORMAL);
+	kvm_pte_t attr = 0;
 	u32 sh = KVM_PTE_LEAF_ATTR_LO_S2_SH_IS;
+
+	if (prot & KVM_PGTABLE_PROT_S2_NOFWB)
+		attr |= KVM_PTE_LEAF_ATTR_HI_NO_FWB;
+
+	attr |= device ? KVM_S2_MEMATTR(pgt, attr, DEVICE_nGnRE) :
+			    KVM_S2_MEMATTR(pgt, attr, NORMAL);
 
 	if (!(prot & KVM_PGTABLE_PROT_X))
 		attr |= KVM_PTE_LEAF_ATTR_HI_S2_XN;
@@ -732,6 +742,8 @@ enum kvm_pgtable_prot kvm_pgtable_stage2_pte_prot(kvm_pte_t pte)
 		prot |= KVM_PGTABLE_PROT_W;
 	if (!(pte & KVM_PTE_LEAF_ATTR_HI_S2_XN))
 		prot |= KVM_PGTABLE_PROT_X;
+	if (pte & KVM_PTE_LEAF_ATTR_HI_NO_FWB)
+		prot |= KVM_PGTABLE_PROT_S2_NOFWB;
 
 	return prot;
 }
@@ -834,7 +846,7 @@ static void stage2_make_pte(const struct kvm_pgtable_visit_ctx *ctx, kvm_pte_t n
 	smp_store_release(ctx->ptep, new);
 }
 
-static bool stage2_unmap_defer_tlb_flush(struct kvm_pgtable *pgt)
+static bool stage2_unmap_defer_tlb_flush(struct kvm_pgtable *pgt, kvm_pte_t pte)
 {
 	/*
 	 * If FEAT_TLBIRANGE is implemented, defer the individual
@@ -844,7 +856,7 @@ static bool stage2_unmap_defer_tlb_flush(struct kvm_pgtable *pgt)
 	 * system supporting FWB as the optimization is entirely
 	 * pointless when the unmap walker needs to perform CMOs.
 	 */
-	return system_supports_tlb_range() && stage2_has_fwb(pgt);
+	return system_supports_tlb_range() && stage2_pte_has_fwb(pgt, pte);
 }
 
 static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
@@ -864,7 +876,7 @@ static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
 		if (kvm_pte_table(ctx->old, ctx->level)) {
 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
 				     0);
-		} else if (!stage2_unmap_defer_tlb_flush(pgt)) {
+		} else if (!stage2_unmap_defer_tlb_flush(pgt, ctx->old)) {
 			kvm_call_hyp(__kvm_tlb_flush_vmid_ipa, mmu, ctx->addr,
 				     ctx->level);
 		}
@@ -876,7 +888,7 @@ static void stage2_unmap_put_pte(const struct kvm_pgtable_visit_ctx *ctx,
 static bool stage2_pte_cacheable(struct kvm_pgtable *pgt, kvm_pte_t pte)
 {
 	u64 memattr = pte & KVM_PTE_LEAF_ATTR_LO_S2_MEMATTR;
-	return memattr == KVM_S2_MEMATTR(pgt, NORMAL);
+	return memattr == KVM_S2_MEMATTR(pgt, pte, NORMAL);
 }
 
 static bool stage2_pte_executable(kvm_pte_t pte)
@@ -1117,7 +1129,7 @@ static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
 		if (mm_ops->page_count(childp) != 1)
 			return 0;
 	} else if (stage2_pte_cacheable(pgt, ctx->old)) {
-		need_flush = !stage2_has_fwb(pgt);
+		need_flush = !stage2_pte_has_fwb(pgt, ctx->old);
 	}
 
 	/*
@@ -1140,14 +1152,24 @@ static int stage2_unmap_walker(const struct kvm_pgtable_visit_ctx *ctx,
 int kvm_pgtable_stage2_unmap(struct kvm_pgtable *pgt, u64 addr, u64 size)
 {
 	int ret;
+	unsigned long flags;
+	kvm_pte_t pte = 0;
+	u32 level = ~0;
 	struct kvm_pgtable_walker walker = {
 		.cb	= stage2_unmap_walker,
 		.arg	= pgt,
 		.flags	= KVM_PGTABLE_WALK_LEAF | KVM_PGTABLE_WALK_TABLE_POST,
 	};
 
+	local_irq_save(flags);
+	ret = kvm_pgtable_get_leaf(pgt, addr, &pte, &level);
+	local_irq_restore(flags);
+
+	if (ret)
+		return ret;
+
 	ret = kvm_pgtable_walk(pgt, addr, size, &walker);
-	if (stage2_unmap_defer_tlb_flush(pgt))
+	if (stage2_unmap_defer_tlb_flush(pgt, pte))
 		/* Perform the deferred TLB invalidations */
 		kvm_tlb_flush_vmid_range(pgt->mmu, addr, size);
 
@@ -1315,6 +1337,9 @@ int kvm_pgtable_stage2_relax_perms(struct kvm_pgtable *pgt, u64 addr,
 	if (prot & KVM_PGTABLE_PROT_W)
 		set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
 
+	if (prot & KVM_PGTABLE_S2_NOFWB)
+		set |= KVM_PTE_LEAF_ATTR_HI_NO_FWB;
+
 	if (prot & KVM_PGTABLE_PROT_X)
 		clr |= KVM_PTE_LEAF_ATTR_HI_S2_XN;
 
@@ -1348,9 +1373,6 @@ int kvm_pgtable_stage2_flush(struct kvm_pgtable *pgt, u64 addr, u64 size)
 		.flags	= KVM_PGTABLE_WALK_LEAF,
 		.arg	= pgt,
 	};
-
-	if (stage2_has_fwb(pgt))
-		return 0;
 
 	return kvm_pgtable_walk(pgt, addr, size, &walker);
 }

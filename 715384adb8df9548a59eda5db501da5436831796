@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d49e62c_26c6f6c3",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-09-10T07:21:11Z",
+      "side": 1,
+      "message": "split config and driver CL. You can probably use crrev.com/c/5568771.",
+      "revId": "715384adb8df9548a59eda5db501da5436831796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3511f3b2_bffb7cad",
+        "filename": "drivers/iio/light/hid-sensor-prox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-09-10T07:21:11Z",
+      "side": 1,
+      "message": "what is the relation between this array and prox_usage_ids? Both define usage_id.",
+      "revId": "715384adb8df9548a59eda5db501da5436831796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c8707b_1873649d",
+        "filename": "drivers/iio/light/hid-sensor-prox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-09-10T07:21:11Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t.channel \u003d CHANNEL_SCAN_INDEX_PROXIMITY,\n```\n\nconsider defining a macro with `channel` as argument instead of repeating 3 times almost the same thing.",
+      "revId": "715384adb8df9548a59eda5db501da5436831796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "645f79ed_8c8f01b9",
+        "filename": "drivers/iio/light/hid-sensor-prox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-09-10T07:21:11Z",
+      "side": 1,
+      "message": "consider adding a timestamp channel, maybe in a different CL.",
+      "revId": "715384adb8df9548a59eda5db501da5436831796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8019a5e1_173382f4",
+        "filename": "include/linux/hid-sensor-ids.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-09-10T07:21:11Z",
+      "side": 1,
+      "message": "Split in a different CL, since its goal is to match the HID standard.",
+      "revId": "715384adb8df9548a59eda5db501da5436831796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34c1ac8_cc4b6216",
+        "filename": "include/linux/hid-sensor-ids.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2024-09-10T07:21:11Z",
+      "side": 1,
+      "message": "Can you cite the standard? The one I was using:\n```\n 04BD-04CF Data Field: Biometric Reserved\n```\nBut I may be out of date.",
+      "fixSuggestions": [
+        {
+          "fixId": "9725ce9f_2199ec7c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/linux/hid-sensor-ids.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "#define HID_USAGE_SENSOR_HUMAN_ATTENTION                        0x2004bf\n"
+            }
+          ]
+        }
+      ],
+      "revId": "715384adb8df9548a59eda5db501da5436831796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

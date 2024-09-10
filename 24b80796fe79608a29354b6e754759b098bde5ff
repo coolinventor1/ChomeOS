@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "307a32e3_ca88a0dd",
+        "filename": "drivers/char/tpm/tpm_tis_i2c_cr50.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2024-09-10T16:43:10Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "563a45ba_de222325",
+      "revId": "24b80796fe79608a29354b6e754759b098bde5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34c51c6d_8f4b4c0e",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-10T16:34:18Z",
       "side": 1,
       "message": "Shouldn\u0027t we add ti50 as well?",
+      "revId": "24b80796fe79608a29354b6e754759b098bde5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "692555f4_ca0b5ebb",
+        "filename": "drivers/char/tpm/tpm_tis_i2c_cr50.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2024-09-10T16:43:10Z",
+      "side": 1,
+      "message": "I don\u0027t thinks so, but I don\u0027t know for sure. We don\u0027t really use `ti50` anywhere as a driver name -- just cr50. Really the name should be `gsc` for GoogleSecurityChip at this point though",
+      "parentUuid": "34c51c6d_8f4b4c0e",
       "revId": "24b80796fe79608a29354b6e754759b098bde5ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80985241_0c75f062",
+        "filename": "drivers/char/tpm/tpm_tis_i2c_cr50.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2024-09-10T16:43:10Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "34b92fcc_f598e034",
+      "revId": "24b80796fe79608a29354b6e754759b098bde5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86834813_69c0d342",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-09-10T16:41:17Z",
       "side": 1,
       "message": "Can `.name` be updated by `tpm_cr50_vid_to_name()` to match the TPM name? If so, should it?",
+      "revId": "24b80796fe79608a29354b6e754759b098bde5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffbf7917_7d5ed488",
+        "filename": "drivers/char/tpm/tpm_tis_i2c_cr50.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2024-09-10T16:43:10Z",
+      "side": 1,
+      "message": "I feel like this is the name of the driver itself, and we didn\u0027t touch the name when we introduced the first ti50 variant, so I am hesitant to touch it now for the second ti50 variant, but honestly I don\u0027t know what is the correct thing here.",
+      "parentUuid": "86834813_69c0d342",
       "revId": "24b80796fe79608a29354b6e754759b098bde5ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

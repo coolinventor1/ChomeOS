@@ -34,6 +34,24 @@
       "parentUuid": "9b3a2b39_42748599",
       "revId": "e9890202f25fae0c56f10c9679417eb815f8205d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd6934d_eaafb337",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2024-09-10T16:53:32Z",
+      "side": 1,
+      "message": "OK. I didn\u0027t notice it is stabilize branch. LGTM.",
+      "parentUuid": "f8bac2ec_c5147359",
+      "revId": "e9890202f25fae0c56f10c9679417eb815f8205d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

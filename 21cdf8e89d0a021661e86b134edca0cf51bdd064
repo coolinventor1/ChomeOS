@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e6787b8_44819da7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-09-10T15:46:54Z",
+      "side": 1,
+      "message": "Doesn\u0027t hurt and already passed the CQ, so sure.",
+      "revId": "21cdf8e89d0a021661e86b134edca0cf51bdd064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

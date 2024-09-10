@@ -2024,6 +2024,12 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
 	if ((new->base_gfn + new->npages) > (kvm_phys_size(kvm) >> PAGE_SHIFT))
 		return -EFAULT;
 
+
+	if (new->flags & KVM_MEM_NON_COHERENT_DMA)
+		kvm->arch.mmu.pgt->flags |= KVM_PGTABLE_S2_NOFWB;
+	else
+		kvm->arch.mmu.pgt->flags &= ~KVM_PGTABLE_S2_NOFWB;
+
 	hva = new->userspace_addr;
 	reg_end = hva + (new->npages << PAGE_SHIFT);
 

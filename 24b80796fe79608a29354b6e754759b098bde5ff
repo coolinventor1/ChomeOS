@@ -50,6 +50,23 @@
       "message": "nit: \n```suggestion\n\t\treturn \"unknown\";\n```\nAs it should never happen.",
       "revId": "24b80796fe79608a29354b6e754759b098bde5ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86834813_69c0d342",
+        "filename": "drivers/char/tpm/tpm_tis_i2c_cr50.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-09-10T16:41:17Z",
+      "side": 1,
+      "message": "Can `.name` be updated by `tpm_cr50_vid_to_name()` to match the TPM name? If so, should it?",
+      "revId": "24b80796fe79608a29354b6e754759b098bde5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

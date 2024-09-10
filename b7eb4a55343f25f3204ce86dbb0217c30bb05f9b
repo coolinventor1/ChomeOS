@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca08edd_01705068",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-09-10T17:55:43Z",
+      "side": 1,
+      "message": "If this is going to be submitted with these review comment changes, this needs a `CHROMIUM` tag as well, since this is diverging from upstream.",
+      "revId": "b7eb4a55343f25f3204ce86dbb0217c30bb05f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

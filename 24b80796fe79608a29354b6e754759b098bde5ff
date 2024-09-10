@@ -139,6 +139,24 @@
       "parentUuid": "86834813_69c0d342",
       "revId": "24b80796fe79608a29354b6e754759b098bde5ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50957b65_81ac4dde",
+        "filename": "drivers/char/tpm/tpm_tis_i2c_cr50.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-09-10T17:55:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ffbf7917_7d5ed488",
+      "revId": "24b80796fe79608a29354b6e754759b098bde5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

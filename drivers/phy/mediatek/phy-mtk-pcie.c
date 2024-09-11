@@ -37,6 +37,7 @@
 #define TPLL_PWE_ON_STB_T_SEL_TO_3	0x3
 #define PEXTP_DIG_GLB_50		0x50
 #define RG_XTP_CKM_EN_L1S0		BIT(13)
+#define RG_XTP_CKM_EN_L1S1		BIT(14)
 #define PEXTP_DIG_PROBE_OUT		0xd0
 #define PEXTP_DIG_GLB_70		0x70
 #define RG_XTP_PIPE_UPDT		BIT(4)
@@ -575,6 +576,8 @@ static int mtk_pcie_phy_init_8196(struct phy *phy)
 
 	mtk_phy_update_field(pcie_phy->sif_base + PEXTP_DIG_GLB_30, RG_XTP_CKBG_STAL_STB_T_SEL,
 			     CKBG_STAL_STB_T_SEL_TO_0);
+
+	mtk_phy_clear_bits(pcie_phy->sif_base + PEXTP_DIG_GLB_50, RG_XTP_CKM_EN_L1S1);
 
 	/* not bypass pipe reset, pipe reset will reset TPLL */
 	mtk_phy_clear_bits(pcie_phy->sif_base + PEXTP_DIG_GLB_20, RG_XTP_BYPASS_PIPE_RST_RC);

@@ -165,7 +165,6 @@ static struct ipu_psys_desc *ipu_psys_desc_alloc(int fd)
 
 struct ipu_psys_pg *__get_pg_buf(struct ipu_psys *psys, size_t pg_size)
 {
-	struct device *dev = &psys->adev->auxdev.dev;
 	struct ipu_psys_pg *kpg;
 	unsigned long flags;
 
@@ -183,8 +182,8 @@ struct ipu_psys_pg *__get_pg_buf(struct ipu_psys *psys, size_t pg_size)
 	if (!kpg)
 		return NULL;
 
-	kpg->pg = dma_alloc_attrs(dev, pg_size,  &kpg->pg_dma_addr,
-				  GFP_KERNEL, 0);
+	kpg->pg = ipu6_dma_alloc(psys->adev, pg_size,  &kpg->pg_dma_addr,
+				 GFP_KERNEL, 0);
 	if (!kpg->pg) {
 		kfree(kpg);
 		return NULL;
@@ -401,13 +400,16 @@ static struct sg_table *ipu_dma_buf_map(struct dma_buf_attachment *attach,
 					enum dma_data_direction dir)
 {
 	struct ipu_dma_buf_attach *ipu_attach = attach->priv;
+	struct pci_dev *pdev = to_pci_dev(attach->dev);
+	struct ipu6_device *isp = pci_get_drvdata(pdev);
+	struct ipu6_bus_device *adev = isp->psys;
 	unsigned long attrs;
 	int ret;
 
 	attrs = DMA_ATTR_SKIP_CPU_SYNC;
-	ret = dma_map_sgtable(attach->dev, ipu_attach->sgt, dir, attrs);
+	ret = ipu6_dma_map_sgtable(adev, ipu_attach->sgt, dir, attrs);
 	if (ret < 0) {
-		dev_dbg(attach->dev, "buf map failed\n");
+		dev_dbg(attach->dev, "ipu6 buf map failed\n");
 
 		return ERR_PTR(-EIO);
 	}
@@ -416,8 +418,8 @@ static struct sg_table *ipu_dma_buf_map(struct dma_buf_attachment *attach,
 	 * Initial cache flush to avoid writing dirty pages for buffers which
 	 * are later marked as IPU_BUFFER_FLAG_NO_FLUSH.
 	 */
-	dma_sync_sg_for_device(attach->dev, ipu_attach->sgt->sgl,
-			       ipu_attach->sgt->orig_nents, DMA_BIDIRECTIONAL);
+	ipu6_dma_sync_sg(adev, ipu_attach->sgt->sgl,
+			 ipu_attach->sgt->orig_nents);
 
 	return ipu_attach->sgt;
 }
@@ -425,7 +427,11 @@ static struct sg_table *ipu_dma_buf_map(struct dma_buf_attachment *attach,
 static void ipu_dma_buf_unmap(struct dma_buf_attachment *attach,
 			      struct sg_table *sgt, enum dma_data_direction dir)
 {
-	dma_unmap_sgtable(attach->dev, sgt, dir, DMA_ATTR_SKIP_CPU_SYNC);
+	struct pci_dev *pdev = to_pci_dev(attach->dev);
+	struct ipu6_device *isp = pci_get_drvdata(pdev);
+	struct ipu6_bus_device *adev = isp->psys;
+
+	ipu6_dma_unmap_sgtable(adev, sgt, dir, DMA_ATTR_SKIP_CPU_SYNC);
 }
 
 static int ipu_dma_buf_mmap(struct dma_buf *dbuf, struct vm_area_struct *vma)
@@ -763,11 +769,12 @@ static void ipu_psys_kbuffer_lru(struct ipu_psys_fh *fh,
 struct ipu_psys_kbuffer *ipu_psys_mapbuf_locked(int fd, struct ipu_psys_fh *fh)
 {
 	struct ipu_psys *psys = fh->psys;
-	struct device *dev = &psys->adev->auxdev.dev;
+	struct device *dev = &psys->adev->isp->pdev->dev;
 	struct ipu_psys_kbuffer *kbuf;
 	struct ipu_psys_desc *desc;
 	struct dma_buf *dbuf;
 	struct iosys_map dmap;
+	int ret;
 
 	dbuf = dma_buf_get(fd);
 	if (IS_ERR(dbuf))
@@ -831,6 +838,15 @@ struct ipu_psys_kbuffer *ipu_psys_mapbuf_locked(int fd, struct ipu_psys_fh *fh)
 		goto kbuf_map_fail;
 	}
 
+	if (!kbuf->userptr) {
+		ret = ipu6_dma_map_sgtable(psys->adev, kbuf->sgt,
+					   DMA_BIDIRECTIONAL, 0);
+		if (ret < 0) {
+			dev_dbg(dev, "ipu6 buf map failed\n");
+			goto ipu_dmap_fail;
+		}
+	}
+
 	kbuf->dma_addr = sg_dma_address(kbuf->sgt->sgl);
 
 	if (!kbuf->userptr)
@@ -839,7 +855,7 @@ struct ipu_psys_kbuffer *ipu_psys_mapbuf_locked(int fd, struct ipu_psys_fh *fh)
 	dmap.is_iomem = false;
 	if (dma_buf_vmap_unlocked(kbuf->dbuf, &dmap)) {
 		dev_dbg(dev, "dma buf vmap failed\n");
-		goto kbuf_map_fail;
+		goto dma_vmap_fail;
 	}
 	kbuf->kaddr = dmap.vaddr;
 
@@ -850,6 +866,13 @@ mapbuf_end:
 	kbuf->valid = true;
 	return kbuf;
 
+dma_vmap_fail:
+	if (!kbuf->userptr)
+		ipu6_dma_unmap_sgtable(psys->adev, kbuf->sgt,
+				       DMA_BIDIRECTIONAL, 0);
+ipu_dmap_fail:
+	dma_buf_unmap_attachment_unlocked(kbuf->db_attach, kbuf->sgt,
+					  DMA_BIDIRECTIONAL);
 kbuf_map_fail:
 	ipu_buffer_del(fh, kbuf);
 	ipu_psys_kbuf_unmap(kbuf);
@@ -1386,9 +1409,9 @@ static int ipu6_psys_probe(struct auxiliary_device *auxdev,
 		kpg = kzalloc(sizeof(*kpg), GFP_KERNEL);
 		if (!kpg)
 			goto out_free_pgs;
-		kpg->pg = dma_alloc_attrs(dev, IPU_PSYS_PG_MAX_SIZE,
-					  &kpg->pg_dma_addr,
-					  GFP_KERNEL, 0);
+		kpg->pg = ipu6_dma_alloc(adev, IPU_PSYS_PG_MAX_SIZE,
+					 &kpg->pg_dma_addr,
+					 GFP_KERNEL, 0);
 		if (!kpg->pg) {
 			kfree(kpg);
 			goto out_free_pgs;
@@ -1441,7 +1464,7 @@ out_release_fw_com:
 	ipu6_fw_com_release(psys->fwcom, 1);
 out_free_pgs:
 	list_for_each_entry_safe(kpg, kpg0, &psys->pgs, list) {
-		dma_free_attrs(dev, kpg->size, kpg->pg, kpg->pg_dma_addr, 0);
+		ipu6_dma_free(adev, kpg->size, kpg->pg, kpg->pg_dma_addr, 0);
 		kfree(kpg);
 	}
 
@@ -1466,6 +1489,7 @@ out_unregister_chr_region:
 
 static void ipu6_psys_remove(struct auxiliary_device *auxdev)
 {
+	struct ipu6_bus_device *adev = auxdev_to_adev(auxdev);
 	struct device *dev = &auxdev->dev;
 	struct ipu_psys *psys = dev_get_drvdata(&auxdev->dev);
 	struct ipu_psys_pg *kpg, *kpg0;
@@ -1480,7 +1504,7 @@ static void ipu6_psys_remove(struct auxiliary_device *auxdev)
 	mutex_lock(&ipu_psys_mutex);
 
 	list_for_each_entry_safe(kpg, kpg0, &psys->pgs, list) {
-		dma_free_attrs(dev, kpg->size, kpg->pg, kpg->pg_dma_addr, 0);
+		ipu6_dma_free(adev, kpg->size, kpg->pg, kpg->pg_dma_addr, 0);
 		kfree(kpg);
 	}
 

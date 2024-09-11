@@ -24,7 +24,10 @@
 #define DISP_REG_OVL_OUTPROC_INTSTA				0x008
 #define DISP_REG_OVL_OUTPROC_DATAPATH_CON			0x010
 #define DATAPATH_CON_OUTPUT_CLAMP					BIT(26)
-
+#define DISP_REG_OVL_OUTPROC_TRIG				0x00c
+#define OVL_OUTPROC_SW_TRIG						BIT(0)
+#define OVL_OUTPROC_CRC_EN						BIT(8)
+#define OVL_OUTPROC_CRC_CLR						BIT(9)
 #define DISP_REG_OVL_OUTPROC_EN					0x020
 #define OVL_OUTPROC_OVL_EN						BIT(0)
 #define DISP_REG_OVL_OUTPROC_RST				0x024
@@ -32,6 +35,11 @@
 #define DISP_REG_OVL_OUTPROC_SHADOW_CTRL			0x028
 #define OVL_OUTPROC_BYPASS_SHADOW					BIT(2)
 #define DISP_REG_OVL_OUTPROC_ROI_SIZE				0x030
+#define DISP_REG_OVL_OUTPROC_CRC				0x100
+#define DISP_REG_OVL_OUTPROC_MODE				0x114
+#define OVL_OUTPROC_OP_8BIT_MODE					BIT(4)
+#define OVL_OUTPROC_HG_FOVL_CK_ON					BIT(8)
+#define OVL_OUTPROC_HF_FOVL_CK_ON					BIT(10)
 
 struct mtk_disp_outproc {
 	void __iomem		*regs;
@@ -40,7 +48,33 @@ struct mtk_disp_outproc {
 	void			*vblank_cb_data;
 	int			irq;
 	struct cmdq_client_reg	cmdq_reg;
+	struct mtk_crtc_crc crc;
 };
+
+static const u32 outproc_crc_ofs[] = {
+	DISP_REG_OVL_OUTPROC_CRC,
+};
+
+size_t mtk_disp_outproc_crc_cnt(struct device *dev)
+{
+	struct mtk_disp_outproc *priv = dev_get_drvdata(dev);
+
+	return priv->crc.cnt;
+}
+
+u32 *mtk_disp_outproc_crc_entry(struct device *dev)
+{
+	struct mtk_disp_outproc *priv = dev_get_drvdata(dev);
+
+	return priv->crc.va;
+}
+
+void mtk_disp_outproc_crc_read(struct device *dev)
+{
+	struct mtk_disp_outproc *priv = dev_get_drvdata(dev);
+
+	mtk_crtc_read_crc(&priv->crc, priv->regs);
+}
 
 void mtk_disp_outproc_register_vblank_cb(struct device *dev,
 					 void (*vblank_cb)(void *),
@@ -110,6 +144,9 @@ void mtk_disp_outproc_config(struct device *dev, unsigned int w,
 void mtk_disp_outproc_start(struct device *dev)
 {
 	struct mtk_disp_outproc *priv = dev_get_drvdata(dev);
+	unsigned int outproc_mode_mask = OVL_OUTPROC_HG_FOVL_CK_ON |
+									OVL_OUTPROC_HF_FOVL_CK_ON |
+									OVL_OUTPROC_OP_8BIT_MODE;
 
 	mtk_ddp_write_mask(NULL, OVL_OUTPROC_RST, &priv->cmdq_reg, priv->regs,
 			   DISP_REG_OVL_OUTPROC_RST, OVL_OUTPROC_RST);
@@ -119,6 +156,20 @@ void mtk_disp_outproc_start(struct device *dev)
 		      DISP_REG_OVL_OUTPROC_INTSTA);
 	mtk_ddp_write_mask(NULL, OVL_OUTPROC_OVL_EN, &priv->cmdq_reg, priv->regs,
 			   DISP_REG_OVL_OUTPROC_EN, OVL_OUTPROC_OVL_EN);
+
+	mtk_ddp_write_mask(NULL, OVL_OUTPROC_HG_FOVL_CK_ON |
+							OVL_OUTPROC_HF_FOVL_CK_ON |
+							OVL_OUTPROC_OP_8BIT_MODE,
+						&priv->cmdq_reg, priv->regs,
+						DISP_REG_OVL_OUTPROC_MODE, outproc_mode_mask);
+
+	if (priv->crc.cnt) {
+		writel(OVL_OUTPROC_CRC_EN, priv->regs + DISP_REG_OVL_OUTPROC_TRIG);
+
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+		mtk_crtc_start_crc_cmdq(&priv->crc);
+#endif
+	}
 }
 
 void mtk_disp_outproc_stop(struct device *dev)
@@ -129,6 +180,10 @@ void mtk_disp_outproc_stop(struct device *dev)
 		      DISP_REG_OVL_OUTPROC_INTEN);
 	mtk_ddp_write_mask(NULL, 0, &priv->cmdq_reg, priv->regs,
 			   DISP_REG_OVL_OUTPROC_EN, OVL_OUTPROC_OVL_EN);
+
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+		mtk_crtc_stop_crc_cmdq(&priv->crc);
+#endif
 }
 
 int mtk_disp_outproc_clk_enable(struct device *dev)
@@ -184,10 +239,21 @@ static int mtk_disp_outproc_probe(struct platform_device *pdev)
 		return PTR_ERR(priv->clk);
 	}
 
+	mtk_crtc_init_crc(&priv->crc, outproc_crc_ofs, ARRAY_SIZE(outproc_crc_ofs),
+			  DISP_REG_OVL_OUTPROC_TRIG, OVL_OUTPROC_CRC_CLR);
+
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	ret = cmdq_dev_get_client_reg(dev, &priv->cmdq_reg, 0);
 	if (ret)
 		dev_dbg(dev, "No mediatek,gce-client-reg\n");
+
+	if (of_property_read_u32_index(dev->of_node,
+				       "mediatek,gce-events", 0,
+				       &priv->crc.cmdq_event))
+		dev_warn(dev, "failed to get gce-events for crc\n");
+
+	priv->crc.cmdq_reg = &priv->cmdq_reg;
+	mtk_crtc_create_crc_cmdq(dev, &priv->crc);
 #endif
 
 	priv->irq = platform_get_irq(pdev, 0);
@@ -214,6 +280,9 @@ static int mtk_disp_outproc_probe(struct platform_device *pdev)
 
 static int mtk_disp_outproc_remove(struct platform_device *pdev)
 {
+	struct mtk_disp_outproc *priv = dev_get_drvdata(&pdev->dev);
+
+	mtk_crtc_destroy_crc(&priv->crc);
 	component_del(&pdev->dev, &mtk_disp_outproc_component_ops);
 	return 0;
 }

@@ -50,6 +50,24 @@
       "message": "With commit nit, unless you upload the patch to the list.",
       "revId": "e0d07c5e53546efee8e69547c870c83a6e33b637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ac2ac3_2a27a3e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2024-09-11T03:51:19Z",
+      "side": 1,
+      "message": "Already uploaded to list",
+      "parentUuid": "c02a43e3_e9a2fb42",
+      "revId": "e0d07c5e53546efee8e69547c870c83a6e33b637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

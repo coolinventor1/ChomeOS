@@ -34,6 +34,24 @@
       "parentUuid": "5f603f21_588ae8e6",
       "revId": "5e258614ea5698b385a86c7eaa5ea127f9b16c53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b93d06_e7b0503e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2024-09-11T10:32:18Z",
+      "side": 1,
+      "message": "Hi Ying, Uploading upstream may affect other customers.\nOr if there is a BT device connected, enable echo enabled \u003e /sys/bus/usb/devices/xxx/power/wakeup from the host. This is also a method.",
+      "parentUuid": "7596212c_2c3b6eb8",
+      "revId": "5e258614ea5698b385a86c7eaa5ea127f9b16c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

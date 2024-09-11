@@ -28,9 +28,13 @@
 
 #include "../pci.h"
 
-#define PEXTP_CFG_BASE			0x169e0000
+#define PEXTP_CFG_BASE0			0x169b0000
+#define PEXTP_CFG_BASE1			0x169e0000
 #define PEXTP_CFG_MAP_SIZE		0x100
+#define PEXTP_CLOCK_CON			0x20
+#define P0_LOWPOWER_CK_SEL		BIT(0)
 #define PEXTP_REQ_CTRL_0		0x7c
+#define PEXTP_26M_REQ_FORCE_ON		BIT(0)
 #define PEXTP_PCIE26M_BYPASS		BIT(4)
 
 #define PCIE_SETTING_REG		0x80
@@ -76,6 +80,9 @@
 #define PCIE_INT_STATUS_REG		0x184
 #define PCIE_MSI_SET_ENABLE_REG		0x190
 #define PCIE_MSI_SET_ENABLE		GENMASK(PCIE_MSI_SET_NUM - 1, 0)
+#define PCIE_LOW_POWER_CTRL		0x194
+#define FORCE_DIS_L0S			BIT(8)
+#define FORCE_DIS_L11			BIT(10)
 
 #define PCIE_AXI_IF_CTRL_REG		0x1a8
 #define PCIE_AXI0_SLV_RESP_MASK		BIT(12)
@@ -118,6 +125,9 @@ static const char *const dsc_power_supplies[] = {
 	"pcie3v3",
 	"pcie12v",
 };
+#define PCIE_RESOURCE_CTRL		0xd2c
+#define SYS_CLK_RDY_TIME		GENMASK(7, 0)
+#define SYS_CLK_RDY_TIME_TO_10US	0xa
 
 struct mtk_gen3_pcie;
 
@@ -1216,20 +1226,42 @@ static int mt8196_pcie_pre_init(struct mtk_gen3_pcie *pcie)
 	u32 val;
 	int port_num;
 
-	port_num = of_get_pci_domain_nr(dev->of_node);
-	if (port_num == 0)
-		return 0;
-
 	/* Don't let PCIe AXI0 reply slave error */
 	val = readl_relaxed(pcie->base + PCIE_AXI_IF_CTRL_REG);
 	val |= PCIE_AXI0_SLV_RESP_MASK;
 	writel_relaxed(val, pcie->base + PCIE_AXI_IF_CTRL_REG);
 
-	/* PCIe 1 and 2 need to bypass PMRC signal */
-	pextp = ioremap(PEXTP_CFG_BASE, PEXTP_CFG_MAP_SIZE);
+	/* Adjust SYS_CLK_RDY_TIME ot 10us to avoid glitch */
+	val = readl_relaxed(pcie->base + PCIE_RESOURCE_CTRL);
+	val &= ~SYS_CLK_RDY_TIME;
+	val |= SYS_CLK_RDY_TIME_TO_10US;
+	writel_relaxed(val, pcie->base + PCIE_RESOURCE_CTRL);
+
+	/* Disable L0s and L1.1 from RC side */
+	val = readl_relaxed(pcie->base + PCIE_LOW_POWER_CTRL);
+	val |= (FORCE_DIS_L11 | FORCE_DIS_L0S);
+	writel_relaxed(val, pcie->base + PCIE_LOW_POWER_CTRL);
+
+	port_num = of_get_pci_domain_nr(dev->of_node);
+	if (port_num == 0)
+		pextp = ioremap(PEXTP_CFG_BASE0, PEXTP_CFG_MAP_SIZE);
+	else
+		pextp = ioremap(PEXTP_CFG_BASE1, PEXTP_CFG_MAP_SIZE);
+
+	val = readl_relaxed(pextp + PEXTP_CLOCK_CON);
+	val &= ~P0_LOWPOWER_CK_SEL;
+	writel_relaxed(val, pextp + PEXTP_CLOCK_CON);
+
+	/* Force pcie_26m_req */
+	val = readl_relaxed(pextp + PEXTP_REQ_CTRL_0);
+	val |= PEXTP_26M_REQ_FORCE_ON;
+	writel_relaxed(val, pextp + PEXTP_REQ_CTRL_0);
+
+	/* Bypass pcie_26m_ack signal */
 	val = readl_relaxed(pextp + PEXTP_REQ_CTRL_0);
 	val |= PEXTP_PCIE26M_BYPASS;
 	writel_relaxed(val, pextp + PEXTP_REQ_CTRL_0);
+
 	iounmap(pextp);
 
 	return 0;

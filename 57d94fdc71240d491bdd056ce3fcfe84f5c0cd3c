@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad0a701_71b3fa07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-09-12T00:43:12Z",
+      "side": 1,
+      "message": "Verified at b/358684733#comment11. Merge approved at b/364635400#comment21 and b/364635400#comment23.",
+      "revId": "57d94fdc71240d491bdd056ce3fcfe84f5c0cd3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

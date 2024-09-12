@@ -59,6 +59,23 @@
 	};
 };
 
+&i2c3 {
+	/delete-node/ tas2563@4c;
+
+	quad_tas2563: tas2563@4d {
+		compatible = "ti,tas2563";
+		reg = <0x4d>, /* Woffer Left */
+			<0x4f>,	/* Tweeter Left */
+			<0x4c>, /* Woffer Right */
+			<0x4e>; /* Tweeter Right */
+
+		#sound-dai-cells = <0>;
+		reset-gpios = <&pio 174 GPIO_ACTIVE_HIGH>;
+		interrupts-extended = <&pio 9 IRQ_TYPE_LEVEL_LOW>;
+		status = "okay";
+	};
+};
+
 &i2c4 {
 	anx_bridge: anx7625@58 {
 		compatible = "analogix,anx7625";
@@ -208,10 +225,6 @@ pp1800_tchscr: &mt6373_vsim1 {
 };
 
 &rt5682s {
-	status = "okay";
-};
-
-&quad_tas2563 {
 	status = "okay";
 };
 

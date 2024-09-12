@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e380d9e4_e7ac8fbb",
+        "filename": "arch/arm64/kvm/hyp/pgtable.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2024-09-12T20:00:20Z",
+      "side": 1,
+      "message": "Now that we have a pgtable whose memslots may or may not use FWB, some of the paths gated by `stage2_has_fwb` might need changes as well.",
+      "revId": "36b62d028d066aa1c2f30dc5e520da9d74d3febd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

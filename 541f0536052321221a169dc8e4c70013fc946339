@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec71f9b_ff32f0d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-09-12T22:40:01Z",
+      "side": 1,
+      "message": "Isn\u0027t the preferred way to just get this automatically? The next continuous rebase will pick up everything that happened in the 6.6 branch...",
+      "revId": "541f0536052321221a169dc8e4c70013fc946339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

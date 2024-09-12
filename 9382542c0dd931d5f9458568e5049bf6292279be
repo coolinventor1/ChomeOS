@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab723e97_425dabaf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-09-12T16:25:33Z",
+      "side": 1,
+      "message": "My understanding is that you would change \"port@0\" to just \"port\" and then get rid of \"reg\". I believe that\u0027s valid, but I think even better is to just get rid of the parent \"ports\" and just have \"port\".\n\nMaybe examples and schema in \u003chttps://github.com/devicetree-org/dt-schema/blob/main/dtschema/schemas/graph.yaml\u003e would help?",
+      "range": {
+        "startLine": 474,
+        "startChar": 5,
+        "endLine": 475,
+        "endChar": 16
+      },
+      "revId": "9382542c0dd931d5f9458568e5049bf6292279be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

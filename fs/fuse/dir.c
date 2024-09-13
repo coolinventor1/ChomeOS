@@ -526,6 +526,7 @@ out_err:
 	return err;
 }
 
+<<<<<<< HEAD   (ecc823 CHROMIUM: Bluetooth: Prevent Reset on Suspend for RTL8852)
 static void *extend_arg(struct fuse_in_arg *buf, u32 bytes)
 {
 	void *p;
@@ -593,6 +594,17 @@ static int get_create_ext(struct fuse_args *args,
 		err = get_security_context(dentry, mode, &ext);
 	if (!err && fc->create_supp_group)
 		err = get_create_supp_group(dir, &ext);
+=======
+static int get_create_ext(struct fuse_args *args, struct dentry *dentry,
+			  umode_t mode)
+{
+	struct fuse_conn *fc = get_fuse_conn_super(dentry->d_sb);
+	struct fuse_in_arg ext = { .size = 0, .value = NULL };
+	int err = 0;
+
+	if (fc->init_security)
+		err = get_security_context(dentry, mode, &ext);
+>>>>>>> BRANCH (5f55ca Linux 6.1.110)
 
 	if (!err && ext.size) {
 		WARN_ON(args->in_numargs >= ARRAY_SIZE(args->in_args));
@@ -676,9 +688,15 @@ static int _fuse_create_open(struct inode *dir, struct dentry *entry,
 	args.out_args[1].size = sizeof(outopen);
 	args.out_args[1].value = &outopen;
 
+<<<<<<< HEAD   (ecc823 CHROMIUM: Bluetooth: Prevent Reset on Suspend for RTL8852)
 	err = get_create_ext(&args, dir, entry, mode);
 	if (err)
 		goto out_put_forget_req;
+=======
+	err = get_create_ext(&args, entry, mode);
+	if (err)
+		goto out_free_ff;
+>>>>>>> BRANCH (5f55ca Linux 6.1.110)
 
 	err = fuse_simple_request(fm, &args);
 	free_ext_value(&args);
@@ -1028,7 +1046,11 @@ static int create_new_entry(struct fuse_mount *fm, struct fuse_args *args,
 	args->out_args[0].value = &outarg;
 
 	if (args->opcode != FUSE_LINK) {
+<<<<<<< HEAD   (ecc823 CHROMIUM: Bluetooth: Prevent Reset on Suspend for RTL8852)
 		err = get_create_ext(args, dir, entry, mode);
+=======
+		err = get_create_ext(args, entry, mode);
+>>>>>>> BRANCH (5f55ca Linux 6.1.110)
 		if (err)
 			goto out_put_forget_req;
 	}
@@ -1490,7 +1512,7 @@ int fuse_update_attributes(struct inode *inode, struct file *file, u32 mask)
 }
 
 int fuse_reverse_inval_entry(struct fuse_conn *fc, u64 parent_nodeid,
-			     u64 child_nodeid, struct qstr *name)
+			     u64 child_nodeid, struct qstr *name, u32 flags)
 {
 	int err = -ENOTDIR;
 	struct inode *parent;
@@ -1517,7 +1539,9 @@ int fuse_reverse_inval_entry(struct fuse_conn *fc, u64 parent_nodeid,
 		goto unlock;
 
 	fuse_dir_changed(parent);
-	fuse_invalidate_entry(entry);
+	if (!(flags & FUSE_EXPIRE_ONLY))
+		d_invalidate(entry);
+	fuse_invalidate_entry_cache(entry);
 
 	if (child_nodeid != 0 && d_really_is_positive(entry)) {
 		inode_lock(d_inode(entry));

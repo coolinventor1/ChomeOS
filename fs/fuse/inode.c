@@ -1338,7 +1338,12 @@ void fuse_send_init(struct fuse_mount *fm)
 		FUSE_NO_OPENDIR_SUPPORT | FUSE_EXPLICIT_INVAL_DATA |
 		FUSE_PASSTHROUGH |
 		FUSE_HANDLE_KILLPRIV_V2 | FUSE_SETXATTR_EXT | FUSE_INIT_EXT |
+<<<<<<< HEAD   (ecc823 CHROMIUM: Bluetooth: Prevent Reset on Suspend for RTL8852)
 		FUSE_SECURITY_CTX | FUSE_CREATE_SUPP_GROUP;
+=======
+		FUSE_SECURITY_CTX |
+		FUSE_HAS_EXPIRE_ONLY;
+>>>>>>> BRANCH (5f55ca Linux 6.1.110)
 #ifdef CONFIG_FUSE_DAX
 	if (fm->fc->dax)
 		flags |= FUSE_MAP_ALIGNMENT;

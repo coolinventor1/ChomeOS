@@ -199,11 +199,19 @@
  *  - add FUSE_TMPFILE
  *
  *  7.38
+<<<<<<< HEAD   (ecc823 CHROMIUM: Bluetooth: Prevent Reset on Suspend for RTL8852)
  *  - add total_extlen to fuse_in_header
  *  - add FUSE_MAX_NR_SECCTX
  *  - add extension header
  *  - add FUSE_EXT_GROUPS
  *  - add FUSE_CREATE_SUPP_GROUP
+=======
+ *  - add FUSE_EXPIRE_ONLY flag to fuse_notify_inval_entry
+ *  - add FOPEN_PARALLEL_DIRECT_WRITES
+ *  - add total_extlen to fuse_in_header
+ *  - add FUSE_MAX_NR_SECCTX
+ *  - add extension header
+>>>>>>> BRANCH (5f55ca Linux 6.1.110)
  */
 
 #ifndef _LINUX_FUSE_H
@@ -239,7 +247,7 @@
 #define FUSE_KERNEL_VERSION 7
 
 /** Minor version number of this interface */
-#define FUSE_KERNEL_MINOR_VERSION 37
+#define FUSE_KERNEL_MINOR_VERSION 38
 
 /** The node ID of the root inode */
 #define FUSE_ROOT_ID 1
@@ -311,7 +319,11 @@ struct fuse_file_lock {
  * FOPEN_CACHE_DIR: allow caching this directory
  * FOPEN_STREAM: the file is stream-like (no file position at all)
  * FOPEN_NOFLUSH: don't flush data cache on close (unless FUSE_WRITEBACK_CACHE)
+<<<<<<< HEAD   (ecc823 CHROMIUM: Bluetooth: Prevent Reset on Suspend for RTL8852)
  * FOPEN_FILE_CREATED: the file was indeed created
+=======
+ * FOPEN_PARALLEL_DIRECT_WRITES: Allow concurrent direct writes on the same inode
+>>>>>>> BRANCH (5f55ca Linux 6.1.110)
  */
 #define FOPEN_DIRECT_IO		(1 << 0)
 #define FOPEN_KEEP_CACHE	(1 << 1)
@@ -319,7 +331,11 @@ struct fuse_file_lock {
 #define FOPEN_CACHE_DIR		(1 << 3)
 #define FOPEN_STREAM		(1 << 4)
 #define FOPEN_NOFLUSH		(1 << 5)
+<<<<<<< HEAD   (ecc823 CHROMIUM: Bluetooth: Prevent Reset on Suspend for RTL8852)
 #define FOPEN_FILE_CREATED	(1 << 7)
+=======
+#define FOPEN_PARALLEL_DIRECT_WRITES	(1 << 6)
+>>>>>>> BRANCH (5f55ca Linux 6.1.110)
 
 /**
  * INIT request/reply flags
@@ -365,8 +381,12 @@ struct fuse_file_lock {
  * FUSE_SECURITY_CTX:	add security context to create, mkdir, symlink, and
  *			mknod
  * FUSE_HAS_INODE_DAX:  use per inode DAX
+<<<<<<< HEAD   (ecc823 CHROMIUM: Bluetooth: Prevent Reset on Suspend for RTL8852)
  * FUSE_CREATE_SUPP_GROUP: add supplementary group info to create, mkdir,
  *			symlink and mknod (single group that matches parent)
+=======
+ * FUSE_HAS_EXPIRE_ONLY: kernel supports expiry-only entry invalidation
+>>>>>>> BRANCH (5f55ca Linux 6.1.110)
  */
 #define FUSE_ASYNC_READ		(1 << 0)
 #define FUSE_POSIX_LOCKS	(1 << 1)
@@ -403,9 +423,13 @@ struct fuse_file_lock {
 /* bits 32..63 get shifted down 32 bits into the flags2 field */
 #define FUSE_SECURITY_CTX	(1ULL << 32)
 #define FUSE_HAS_INODE_DAX	(1ULL << 33)
+<<<<<<< HEAD   (ecc823 CHROMIUM: Bluetooth: Prevent Reset on Suspend for RTL8852)
 #define FUSE_CREATE_SUPP_GROUP	(1ULL << 34)
 /* to avoid conflicts, non-upstream flags should be in the rightmost bits */
 #define FUSE_PASSTHROUGH	(1ULL << 63)
+=======
+#define FUSE_HAS_EXPIRE_ONLY	(1ULL << 35)
+>>>>>>> BRANCH (5f55ca Linux 6.1.110)
 
 /**
  * CUSE INIT request/reply flags
@@ -506,6 +530,7 @@ struct fuse_file_lock {
 #define FUSE_SETXATTR_ACL_KILL_SGID	(1 << 0)
 
 /**
+<<<<<<< HEAD   (ecc823 CHROMIUM: Bluetooth: Prevent Reset on Suspend for RTL8852)
  * extension type
  * FUSE_MAX_NR_SECCTX: maximum value of &fuse_secctx_header.nr_secctx
  * FUSE_EXT_GROUPS: &fuse_supp_groups extension
@@ -514,6 +539,20 @@ enum fuse_ext_type {
 	/* Types 0..31 are reserved for fuse_secctx_header */
 	FUSE_MAX_NR_SECCTX	= 31,
 	FUSE_EXT_GROUPS		= 32,
+=======
+ * notify_inval_entry flags
+ * FUSE_EXPIRE_ONLY
+ */
+#define FUSE_EXPIRE_ONLY		(1 << 0)
+
+/**
+ * extension type
+ * FUSE_MAX_NR_SECCTX: maximum value of &fuse_secctx_header.nr_secctx
+ */
+enum fuse_ext_type {
+	/* Types 0..31 are reserved for fuse_secctx_header */
+	FUSE_MAX_NR_SECCTX	= 31,
+>>>>>>> BRANCH (5f55ca Linux 6.1.110)
 };
 
 enum fuse_opcode {
@@ -915,6 +954,7 @@ struct fuse_in_header {
 	uint32_t	pid;
 	uint16_t	total_extlen; /* length of extensions in 8byte units */
 	uint16_t	padding;
+<<<<<<< HEAD   (ecc823 CHROMIUM: Bluetooth: Prevent Reset on Suspend for RTL8852)
 };
 
 /* fuse_passthrough_out for passthrough V1 */
@@ -923,6 +963,8 @@ struct fuse_passthrough_out {
 	/* For future implementation */
 	uint32_t	len;
 	void		*vec;
+=======
+>>>>>>> BRANCH (5f55ca Linux 6.1.110)
 };
 
 struct fuse_out_header {
@@ -967,7 +1009,7 @@ struct fuse_notify_inval_inode_out {
 struct fuse_notify_inval_entry_out {
 	uint64_t	parent;
 	uint32_t	namelen;
-	uint32_t	padding;
+	uint32_t	flags;
 };
 
 struct fuse_notify_delete_out {
@@ -1098,6 +1140,7 @@ struct fuse_ext_header {
 	uint32_t	type;
 };
 
+<<<<<<< HEAD   (ecc823 CHROMIUM: Bluetooth: Prevent Reset on Suspend for RTL8852)
 /**
  * struct fuse_supp_groups - Supplementary group extension
  * @nr_groups: number of supplementary groups
@@ -1108,4 +1151,6 @@ struct fuse_supp_groups {
 	uint32_t	groups[];
 };
 
+=======
+>>>>>>> BRANCH (5f55ca Linux 6.1.110)
 #endif /* _LINUX_FUSE_H */

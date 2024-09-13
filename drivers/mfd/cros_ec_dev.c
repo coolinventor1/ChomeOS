@@ -5,6 +5,7 @@
  * Copyright (C) 2014 Google, Inc.
  */
 
+#include <linux/acpi.h>
 #include <linux/dmi.h>
 #include <linux/kconfig.h>
 #include <linux/mfd/core.h>
@@ -115,11 +116,6 @@ static const struct cros_feature_to_cells cros_subdevices[] = {
 		.mfd_cells	= cros_ec_rtc_cells,
 		.num_cells	= ARRAY_SIZE(cros_ec_rtc_cells),
 	},
-	{
-		.id		= EC_FEATURE_UCSI_PPM,
-		.mfd_cells	= cros_ec_ucsi_cells,
-		.num_cells	= ARRAY_SIZE(cros_ec_ucsi_cells),
-	},
 };
 
 static const struct mfd_cell cros_ec_platform_cells[] = {
@@ -139,6 +135,16 @@ static const struct mfd_cell cros_ec_lightbar_cells[] = {
 static const struct mfd_cell cros_ec_vbc_cells[] = {
 	{ .name = "cros-ec-vbc", }
 };
+
+/* ACPI ID to check for UCSI USB-C devices. */
+static const struct acpi_device_id ucsi_acpi_device_ids[] = {
+	{ "GOOG0021", 0 },
+};
+
+static int ucsi_acpi_match(struct device *dev, void *data)
+{
+	return !!acpi_match_device(ucsi_acpi_device_ids, dev);
+}
 
 static void cros_ec_class_release(struct device *dev)
 {
@@ -224,6 +230,29 @@ static int ec_device_probe(struct platform_device *pdev)
 					"failed to add %s subdevice: %d\n",
 					cros_subdevices[i].mfd_cells->name,
 					retval);
+		}
+	}
+
+	/*
+	 * cros_ec_ucsi will match devices with a "GOOG0021" ACPI ID. If there
+	 * is no "GOOG0021" ACPI device on a board with the UCSI PPM feature,
+	 * hotplug cros_ec_ucsi.
+	 */
+	if (cros_ec_check_features(ec, EC_FEATURE_USB_PD) &&
+	    cros_ec_check_features(ec, EC_FEATURE_UCSI_PPM)) {
+		struct device *ucsi_dev = device_find_child(ec->ec_dev->dev,
+							    NULL,
+							    ucsi_acpi_match);
+		if (!ucsi_dev) {
+			retval = mfd_add_hotplug_devices(ec->dev,
+						cros_ec_ucsi_cells,
+						ARRAY_SIZE(cros_ec_ucsi_cells));
+			if (retval)
+				dev_warn(ec->dev,
+					 "failed to add cros_ec_ucsi: %d\n",
+					 retval);
+		} else {
+			put_device(ucsi_dev);
 		}
 	}
 

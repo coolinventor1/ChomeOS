@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c45fffa_837b1c9f",
+        "filename": "arch/arm64/kvm/hyp/pgtable.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1353,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-09-13T21:31:39Z",
+      "side": 0,
+      "message": "to get pte, we still need to walk the table, so just remove this optimization",
+      "range": {
+        "startLine": 1352,
+        "startChar": 1,
+        "endLine": 1353,
+        "endChar": 11
+      },
+      "revId": "0a13d43106da40acd77a81f638b332bfdf4a82a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1327,5 +1327,5 @@ void ath10k_core_unregister(struct ath10k *ar);
 int ath10k_core_fetch_board_file(struct ath10k *ar, int bd_ie_type);
 int ath10k_core_check_dt(struct ath10k *ar);
 void ath10k_core_free_board_files(struct ath10k *ar);
-
+void ath10k_core_check_workqueue(struct ath10k *ar);
 #endif /* _CORE_H_ */

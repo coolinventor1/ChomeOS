@@ -25,6 +25,7 @@
 #include "testmode.h"
 #include "wmi-ops.h"
 #include "coredump.h"
+#include "iface.h"
 
 unsigned int ath10k_debug_mask;
 EXPORT_SYMBOL(ath10k_debug_mask);
@@ -3288,7 +3289,9 @@ void ath10k_core_unregister(struct ath10k *ar)
 	 * Otherwise we will fail to submit commands to FW and mac80211 will be
 	 * unhappy about callback failures.
 	 */
+	pr_err("%s, %d",__func__, __LINE__);
 	ath10k_mac_unregister(ar);
+	pr_err("%s, %d",__func__, __LINE__);
 
 	ath10k_testmode_destroy(ar);
 
@@ -3450,7 +3453,11 @@ void ath10k_core_destroy(struct ath10k *ar)
 	ath10k_debug_destroy(ar);
 	ath10k_coredump_destroy(ar);
 	ath10k_htt_tx_destroy(&ar->htt);
+	pr_err("%s, %d, before ath10k_core_check_workqueue",__func__, __LINE__);
+	ath10k_check_workqueue(ar);
 	ath10k_wmi_free_host_mem(ar);
+	pr_err("%s, %d, before ath10k_mac_destroy",__func__, __LINE__);
+	ath10k_check_workqueue(ar);
 	ath10k_mac_destroy(ar);
 }
 EXPORT_SYMBOL(ath10k_core_destroy);

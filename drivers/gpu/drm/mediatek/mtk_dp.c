@@ -49,6 +49,7 @@
 #include <drm/display/drm_dsc_helper.h>
 #include <drm/display/drm_dsc.h>
 #include <drm/drm_atomic_helper.h>
+#include <drm/display/drm_hdcp_helper.h>
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_edid.h>
@@ -66,6 +67,8 @@
 
 #include "mtk_dp.h"
 #include "mtk_dp_reg.h"
+#include "mtk_dp_hdcp1x.h"
+#include "mtk_dp_hdcp2.h"
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_DP_MST_SUPPORT)
 #include "mtk_dp_mst.h"
 #include "mtk_dp_mst_drv.h"
@@ -157,6 +160,8 @@
 
 #define HPD_DEBOUNCE 100
 #define WAIT_DPINTF_CLOCK 2000
+
+#define MTK_DP_HDCP_HANDLE_RETRIES 800000
 
 enum aux_reply_cmd {
 	AUX_REPLY_ACK = 0x00,
@@ -402,14 +407,14 @@ u8 pps_4k60[128] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 };
 
-u64 get_system_time(void)
+u64 mtk_dp_get_system_time(void)
 {
 	return ktime_get_mono_fast_ns();
 }
 
-u64 get_time_diff(u64 pre_time)
+u64 mtk_dp_get_time_diff(u64 pre_time)
 {
-	u64 post_time = get_system_time();
+	u64 post_time = mtk_dp_get_system_time();
 
 	return (post_time - pre_time);
 }
@@ -606,6 +611,14 @@ void mtk_dp_write_byte(struct mtk_dp *mtk_dp,
 		mtk_dp_mask(mtk_dp, addr - 1, (u32)(val << 8), (mask << 8));
 	else
 		mtk_dp_mask(mtk_dp, addr, (u32)val, mask);
+}
+
+int mtk_dp_update_bits(struct mtk_dp *mtk_dp, u32 offset,
+		       u32 val, u32 mask)
+{
+	mtk_dp_mask(mtk_dp, offset, val, mask);
+
+	return 0;
 }
 
 u32 mtk_dp_phy_read(struct mtk_dp *mtk_dp, u32 offset)
@@ -5050,6 +5063,172 @@ void mtk_dp_disconnect_release(struct mtk_dp *mtk_dp)
 	mtk_dp_init_variable(mtk_dp);
 }
 
+void mtk_dp_hdcp_update_value(struct mtk_dp *mtk_dp, u32 value)
+{
+	if (mtk_dp->hdcp_info.content_protection == value)
+		return;
+
+	mtk_dp->hdcp_info.content_protection = value;
+	if (mtk_dp->hdcp_info.content_protection == DRM_MODE_CONTENT_PROTECTION_UNDESIRED)
+		return;
+
+	schedule_work(&mtk_dp->prop_work);
+}
+
+static void mtk_dp_hdcp_get_info(struct mtk_dp *mtk_dp)
+{
+	dp_tx_hdcp2x_get_info(&mtk_dp->hdcp_info);
+	dp_tx_hdcp1x_get_info(&mtk_dp->hdcp_info);
+}
+
+static void mtk_dp_hdcp_disable(struct mtk_dp *mtk_dp)
+{
+	DP_MSG("[HDCP] dp disable HDCP\n");
+	mutex_lock(&mtk_dp->hdcp_mutex);
+
+	if (mtk_dp->hdcp_info.auth_status == AUTH_ZERO)
+		goto end;
+
+	if (mtk_dp->hdcp_info.auth_version == HDCP_VERSION_2X)
+		dp_tx_hdcp2x_disable(&mtk_dp->hdcp_info);
+	else if (mtk_dp->hdcp_info.auth_version == HDCP_VERSION_1X)
+		dp_tx_hdcp1x_disable(&mtk_dp->hdcp_info);
+
+end:
+	cancel_delayed_work_sync(&mtk_dp->check_work);
+	mtk_dp_hdcp_update_value(mtk_dp, DRM_MODE_CONTENT_PROTECTION_DESIRED);
+
+	mutex_unlock(&mtk_dp->hdcp_mutex);
+}
+
+static void mtk_dp_hdcp_check_work(struct work_struct *work)
+{
+	struct mtk_dp *mtk_dp = container_of(to_delayed_work(work),
+		struct mtk_dp, check_work);
+
+	if (mtk_dp->hdcp_info.auth_version == HDCP_VERSION_2X &&
+	    (!dp_tx_hdcp2x_check_link(&mtk_dp->hdcp_info))) {
+		schedule_delayed_work(&mtk_dp->check_work, DRM_HDCP2_CHECK_PERIOD_MS);
+	} else if (mtk_dp->hdcp_info.auth_version == HDCP_VERSION_1X &&
+		(!dp_tx_hdcp1x_check_link(&mtk_dp->hdcp_info))) {
+		schedule_delayed_work(&mtk_dp->check_work, DRM_HDCP_CHECK_PERIOD_MS);
+	}
+}
+
+static void mtk_dp_hdcp_handle(struct work_struct *data)
+{
+	struct mtk_dp *mtk_dp = container_of(data, struct mtk_dp, hdcp_work);
+	unsigned long check_link_interval = DRM_HDCP_CHECK_PERIOD_MS;
+	int ret = -EINVAL;
+
+	mutex_lock(&mtk_dp->hdcp_mutex);
+
+	if (mtk_dp->hdcp_info.auth_status == AUTH_PASS)
+		goto end;
+
+	mtk_dp_hdcp_get_info(mtk_dp);
+
+	if (mtk_dp->hdcp_info.hdcp2_info.capable) {
+		ret = dp_tx_hdcp2x_enable(&mtk_dp->hdcp_info);
+		if (!ret)
+			check_link_interval = DRM_HDCP2_CHECK_PERIOD_MS;
+	}
+
+	if (ret && mtk_dp->hdcp_info.hdcp1x_info.capable &&
+	    mtk_dp->hdcp_info.hdcp_content_type != DRM_MODE_HDCP_CONTENT_TYPE1)
+		ret = dp_tx_hdcp1x_enable(&mtk_dp->hdcp_info);
+
+	if (!ret) {
+		schedule_delayed_work(&mtk_dp->check_work, check_link_interval);
+		mtk_dp_hdcp_update_value(mtk_dp, DRM_MODE_CONTENT_PROTECTION_ENABLED);
+	}
+
+end:
+	mutex_unlock(&mtk_dp->hdcp_mutex);
+}
+
+static void mtk_dp_hdcp_enable(struct mtk_dp *mtk_dp)
+{
+	if (!mtk_dp->training_info.cable_plug_in || !mtk_dp->enabled)
+		return;
+
+	DP_MSG("[HDCP] dp start HDCP work\n");
+	queue_work(mtk_dp->hdcp_workqueue, &mtk_dp->hdcp_work);
+}
+
+static void mtk_dp_hdcp_prop_work(struct work_struct *work)
+{
+	struct mtk_dp *mtk_dp;
+	struct drm_device *drm_dev;
+
+	mtk_dp = container_of(work, struct mtk_dp, prop_work);
+
+	if (!mtk_dp->mtk_connector[DP_ENCODER_ID_0]) {
+		DP_MSG("[HDCP] Connector is null\n");
+		return;
+	}
+
+	drm_dev = mtk_dp->mtk_connector[DP_ENCODER_ID_0]->connector.dev;
+
+	drm_modeset_lock(&drm_dev->mode_config.connection_mutex, NULL);
+
+	if (mtk_dp->hdcp_info.content_protection != DRM_MODE_CONTENT_PROTECTION_UNDESIRED) {
+		DP_MSG("[HDCP] Update CP, content protection: %d, auth status:%d\n",
+		       mtk_dp->hdcp_info.content_protection, mtk_dp->hdcp_info.auth_status);
+
+		/* only update between ENABLED/DESIRED */
+		drm_hdcp_update_content_protection(
+						   &mtk_dp->mtk_connector[0]->connector,
+						   mtk_dp->hdcp_info.content_protection);
+	}
+
+	drm_modeset_unlock(&drm_dev->mode_config.connection_mutex);
+}
+
+static void mtk_dp_hdcp_atomic_check(struct mtk_dp *mtk_dp, struct drm_connector_state *state)
+{
+	unsigned int current_protection = mtk_dp->hdcp_info.content_protection;
+	unsigned int new_protection = state->content_protection;
+	bool type_changed = state->hdcp_content_type != mtk_dp->hdcp_info.hdcp_content_type;
+	bool protection_changed = current_protection != new_protection;
+	bool disable = false;
+	bool enable = false;
+
+	DP_MSG("[HDCP] atomic check, old[%d, %d], new[%d, %d]\n",
+	       mtk_dp->hdcp_info.content_protection, mtk_dp->hdcp_info.hdcp_content_type,
+		state->content_protection, state->hdcp_content_type);
+
+	if (type_changed) {
+		/*
+		 * With the current protection as ENABLED/DESIRED,
+		 * re-authenticate with new content type if the content type changed.
+		 */
+		mtk_dp->hdcp_info.hdcp_content_type = state->hdcp_content_type;
+		mtk_dp->hdcp_info.hdcp2_info.stream_id_type = state->hdcp_content_type;
+
+		if (current_protection != DRM_MODE_CONTENT_PROTECTION_UNDESIRED)
+			disable = true;
+
+		if (new_protection != DRM_MODE_CONTENT_PROTECTION_UNDESIRED)
+			enable = true;
+	} else if (protection_changed) {
+		if (new_protection == DRM_MODE_CONTENT_PROTECTION_UNDESIRED)
+			disable = true;
+		else
+			enable = true;
+	} else if (new_protection == DRM_MODE_CONTENT_PROTECTION_DESIRED) {
+		enable = true;
+	}
+
+	if (disable)
+		mtk_dp_hdcp_disable(mtk_dp);
+
+	if (enable) {
+		mtk_dp->hdcp_info.content_protection = DRM_MODE_CONTENT_PROTECTION_DESIRED;
+		mtk_dp_hdcp_enable(mtk_dp);
+	}
+}
+
 enum drm_mode_status mtk_dp_check_mode(struct mtk_dp *mtk_dp,
 				       struct drm_display_mode *mode, int bpp, bool *dsc)
 {
@@ -5233,10 +5412,12 @@ static void mtk_dp_encoder_disable(struct drm_encoder *encoder)
 	if (!mtk_dp->enabled)
 		return;
 
-	if (mtk_dp->mst_enable)
+	if (mtk_dp->mst_enable) {
 		mtk_dp_mst_video_disable(mtk_dp);
-	else
+	} else {
 		mtk_dp_video_disable(mtk_dp);
+		mtk_dp_hdcp_disable(mtk_dp);
+	}
 
 	mtk_dp->enabled = false;
 	mtk_dp->state = DP_STATE_INITIAL;
@@ -5495,6 +5676,17 @@ static int mtk_dp_connector_atomic_check(struct drm_connector *connector,
 {
 	struct drm_connector_state *conn_state;
 	struct drm_crtc_state *crtc_state;
+	struct mtk_dp_connector *mtk_connector;
+	struct mtk_dp *mtk_dp;
+	enum dp_encoder_id encoder_id;
+
+	mtk_connector = container_of(connector, struct mtk_dp_connector, connector);
+	mtk_dp = mtk_connector->mtk_dp;
+	encoder_id = mtk_dp_connector_index(mtk_dp, mtk_connector);
+	if (encoder_id == DP_ENCODER_ID_0) {
+		mtk_dp->connector_state = drm_atomic_get_connector_state(state, connector);
+		mtk_dp_hdcp_atomic_check(mtk_dp, mtk_dp->connector_state);
+	}
 
 	conn_state = drm_atomic_get_new_connector_state(state, connector);
 	if (WARN_ON(!conn_state))
@@ -5642,6 +5834,7 @@ struct mtk_dp_connector *mtk_dp_create_connector(struct mtk_dp *mtk_dp, enum dp_
 		kfree(mtk_connector);
 		return NULL;
 	}
+	drm_connector_attach_content_protection_property(&mtk_connector->connector, true);
 
 	mtk_connector->encoder = bridge->encoder;
 
@@ -6564,6 +6757,18 @@ int mtk_dp_handle(struct mtk_dp *mtk_dp)
 		mtk_dp->state = DP_STATE_NORMAL;
 		mtk_dp_update_plugged_status(mtk_dp);
 
+		if (!IS_ERR(mtk_dp->connector_state)) {
+			DP_MSG("hdcp_content_type:%d, content protection: %d",
+			       mtk_dp->connector_state->hdcp_content_type,
+			       mtk_dp->connector_state->content_protection);
+			if (mtk_dp->connector_state->content_protection ==
+				DRM_MODE_CONTENT_PROTECTION_DESIRED) {
+				mtk_dp->hdcp_info.hdcp_content_type =
+					mtk_dp->connector_state->hdcp_content_type;
+				mtk_dp_hdcp_enable(mtk_dp);
+			}
+		}
+
 		break;
 
 	case DP_STATE_NORMAL:
@@ -6600,7 +6805,7 @@ bool mtk_dp_done(struct mtk_dp *mtk_dp)
 static void mtk_dp_main_handle(struct work_struct *data)
 {
 	struct mtk_dp *mtk_dp = container_of(data, struct mtk_dp, dp_work);
-	u64 starttime = get_system_time();
+	u64 starttime = mtk_dp_get_system_time();
 
 	if (mtk_dp->need_debounce) {
 		msleep(HPD_DEBOUNCE);
@@ -6610,7 +6815,7 @@ static void mtk_dp_main_handle(struct work_struct *data)
 	DP_FUNC("go");
 
 	do {
-		if (get_time_diff(starttime) > 5000000000ULL) {
+		if (mtk_dp_get_time_diff(starttime) > 5000000000ULL) {
 			DP_ERR("Handle time over 5s\n");
 			break;
 		}
@@ -6895,6 +7100,17 @@ static int mtk_drm_dp_probe(struct platform_device *pdev)
 	base = ioremap(0x31b50000, 0x1000);
 	writel(0xc2fc224d, base + 0x78);
 
+	mutex_init(&mtk_dp->hdcp_mutex);
+	init_waitqueue_head(&mtk_dp->hdcp_info.hdcp2_info.cp_irq_queue);
+	INIT_WORK(&mtk_dp->hdcp_work, mtk_dp_hdcp_handle);
+	INIT_WORK(&mtk_dp->prop_work, mtk_dp_hdcp_prop_work);
+	INIT_DELAYED_WORK(&mtk_dp->check_work, mtk_dp_hdcp_check_work);
+	mtk_dp->hdcp_workqueue = create_workqueue("mtk_dp_hdcp_work");
+	if (!mtk_dp->hdcp_workqueue) {
+		DP_MSG("failed to create hdcp work queue");
+		return -ENOMEM;
+	}
+
 	DP_FUNC("done\n");
 
 	return ret;
@@ -6924,7 +7140,7 @@ static int mtk_dp_suspend(struct device *dev)
 
 	mtk_dp->disp_state = DP_DISP_STATE_SUSPENDING;
 
-	dev_info(mtk_dp->dev, "[DP] suspend +\n");
+	DP_MSG("[DP] suspend +\n");
 
 	mtk_dp_hpd_interrupt_enable(mtk_dp, false);
 	mtk_dp_disconnect_release(mtk_dp);
@@ -6932,7 +7148,7 @@ static int mtk_dp_suspend(struct device *dev)
 	mtk_dp->disp_state = DP_DISP_STATE_SUSPEND;
 	pm_runtime_put_sync(mtk_dp->dev);
 
-	dev_info(mtk_dp->dev, "[DP] suspend -\n");
+	DP_MSG("[DP] suspend -\n");
 
 	return 0;
 }
@@ -6946,7 +7162,7 @@ static int mtk_dp_resume(struct device *dev)
 		return 0;
 	}
 
-	dev_info(mtk_dp->dev, "[DP] resume +\n");
+	DP_MSG("[DP] resume +\n");
 
 	pm_runtime_get_sync(dev);
 	mtk_dp->disp_state = DP_DISP_STATE_RESUME;
@@ -6954,7 +7170,7 @@ static int mtk_dp_resume(struct device *dev)
 	mtk_dp_init_port(mtk_dp);
 	mtk_dp_hpd_interrupt_enable(mtk_dp, true);
 
-	dev_info(mtk_dp->dev, "[DP] resume -\n");
+	DP_MSG("[DP] resume -\n");
 
 	return 0;
 }

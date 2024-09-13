@@ -20,6 +20,8 @@
 #include <drm/display/drm_dp_mst_helper.h>
 #include <sound/hdmi-codec.h>
 
+#include "tlc_dp_hdcp.h"
+
 #define ENABLE_SERDES_MST 0
 #define SERDES_MST_SINK_COUNT 2
 
@@ -932,11 +934,18 @@ struct mtk_dp {
 	struct dp_training_info training_info;
 	int training_state;
 	int training_state_pre;
-	wait_queue_head_t control_wq;
-	struct task_struct *control_task;
 
 	struct workqueue_struct *dp_wq;
 	struct work_struct dp_work;
+
+	struct mtk_hdcp_info hdcp_info;
+	struct work_struct hdcp_work;
+	struct work_struct prop_work;
+	struct delayed_work check_work;
+	struct workqueue_struct *hdcp_workqueue;
+	struct drm_connector_state *connector_state;
+	/* This mutex is used to synchronize HDCP operations in the driver */
+	struct mutex hdcp_mutex;
 
 	u32 min_clock;
 	u32 max_clock;

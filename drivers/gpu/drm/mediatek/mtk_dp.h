@@ -43,4 +43,9 @@ void mtk_dp_sdp_path_reset(struct mtk_dp *mtk_dp, const enum dp_encoder_id encod
 bool mtk_dp_parse_audio_cap(struct mtk_dp *mtk_dp, struct mtk_dp_audio_cfg *cfg);
 void mtk_dp_audio_info(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
 		       int *ch, int *fs, int *len);
+u64 mtk_dp_get_system_time(void);
+u64 mtk_dp_get_time_diff(u64 pre_time);
+u32 mtk_dp_read(struct mtk_dp *mtk_dp, u32 offset);
+int mtk_dp_update_bits(struct mtk_dp *mtk_dp, u32 offset, u32 val, u32 mask);
+void mtk_dp_hdcp_update_value(struct mtk_dp *mtk_dp, u32 value);
 #endif

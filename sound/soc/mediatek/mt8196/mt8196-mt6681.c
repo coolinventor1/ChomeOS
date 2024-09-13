@@ -2495,14 +2495,16 @@ static int mt8196_rt5682s_i2s_hw_params(struct snd_pcm_substream *substream,
 		return ret;
 	}
 
+	dev_info(card->dev, "%s set mclk rate: %d\n", __func__, rate * 512);
+
 	ret = snd_soc_dai_set_sysclk(codec_dai, RT5682S_SCLK_S_MCLK,
-				     24576000, SND_SOC_CLOCK_IN);
+				     rate * 512, SND_SOC_CLOCK_IN);
 	if (ret) {
 		dev_err(card->dev, "failed to set sysclk\n");
 		return ret;
 	}
 
-	return snd_soc_dai_set_sysclk(cpu_dai, 0, rate * 128,
+	return snd_soc_dai_set_sysclk(cpu_dai, 0, rate * 512,
 				      SND_SOC_CLOCK_OUT);
 }
 

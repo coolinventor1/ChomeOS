@@ -4602,8 +4602,11 @@ void ath10k_halt(struct ath10k *ar)
 	ath10k_scan_finish(ar);
 	ath10k_peer_cleanup_all(ar);
 	ath10k_stop_radar_confirmation(ar);
+	pr_err("%s, %d",__func__, __LINE__);
 	ath10k_core_stop(ar);
+	pr_err("%s, %d",__func__, __LINE__);
 	ath10k_hif_power_down(ar);
+	pr_err("%s, %d",__func__, __LINE__);
 
 	spin_lock_bh(&ar->data_lock);
 	list_for_each_entry(arvif, &ar->arvifs, list)
@@ -5180,8 +5183,10 @@ static void ath10k_stop(struct ieee80211_hw *hw)
 	struct ath10k *ar = hw->priv;
 	u32 opt;
 
+	pr_err("%s, %d",__func__, __LINE__);
 	ath10k_drain_tx(ar);
 
+	pr_err("%s, %d",__func__, __LINE__);
 	mutex_lock(&ar->conf_mutex);
 	if (ar->state != ATH10K_STATE_OFF) {
 		if (!ar->hw_rfkill_on) {

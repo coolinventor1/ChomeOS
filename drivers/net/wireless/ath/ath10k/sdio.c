@@ -133,13 +133,11 @@ static void ath10k_sdio_check_workqueue(struct ath10k_sdio *ar_sdio)
 {
         pr_err("%s, %d, check sdio work queue",__func__, __LINE__);
         if (ar_sdio) {
-                pr_err("%s, %d, ar_sdio memory access OK",__func__, __LINE__);
-                pr_err("%s, %d, ar_sdio address %pK",__func__, __LINE__, ar_sdio);
+                pr_err("%s, %d, ar_sdio memory access OK, address %pK",__func__, __LINE__, ar_sdio);
                 if (ar_sdio->workqueue)
-                        pr_err("%s, %d, ar_sdio->workqueue memory access OK",__func__, __LINE__);
+                        pr_err("%s, %d, ar_sdio->workqueue memory access OK, address %pK",__func__, __LINE__, ar_sdio->workqueue);
                 else
-                        pr_err("%s, %d, ar_sdio->workqueue is NULL !!!",__func__, __LINE__);
-                pr_err("%s, %d, ar_sdio->workqueue address %pK",__func__, __LINE__, ar_sdio->workqueue);
+                        pr_err("%s, %d, ar_sdio->workqueue is NULL !!!, address %pK",__func__, __LINE__, ar_sdio->workqueue);
         } else
                 pr_err("%s, %d, ar_sdio is NULL !!!",__func__, __LINE__);
 
@@ -1641,9 +1639,13 @@ static void ath10k_sdio_hif_power_down(struct ath10k *ar)
 	del_timer_sync(&ar_sdio->sleep_timer);
 	ath10k_sdio_set_mbox_sleep(ar, true);
 
+	pr_err("%s, %d, sdio_claim_host",__func__, __LINE__);
+        ath10k_sdio_check_workqueue(ar_sdio);
 	/* Disable the card */
 	sdio_claim_host(ar_sdio->func);
 
+	pr_err("%s, %d, sdio_disable_func",__func__, __LINE__);
+        ath10k_sdio_check_workqueue(ar_sdio);
 	ret = sdio_disable_func(ar_sdio->func);
 	if (ret) {
 		ath10k_warn(ar, "unable to disable sdio function: %d\n", ret);
@@ -1651,12 +1653,18 @@ static void ath10k_sdio_hif_power_down(struct ath10k *ar)
 		return;
 	}
 
+	pr_err("%s, %d, mmc_hw_reset",__func__, __LINE__);
+        ath10k_sdio_check_workqueue(ar_sdio);
 	ret = mmc_hw_reset(ar_sdio->func->card->host);
 	if (ret)
 		ath10k_warn(ar, "unable to reset sdio: %d\n", ret);
 
+	pr_err("%s, %d, sdio_release_host",__func__, __LINE__);
+        ath10k_sdio_check_workqueue(ar_sdio);
 	sdio_release_host(ar_sdio->func);
 
+	pr_err("%s, %d, out",__func__, __LINE__);
+        ath10k_sdio_check_workqueue(ar_sdio);
 	ar_sdio->is_disabled = true;
 }
 
@@ -1971,14 +1979,22 @@ static void ath10k_sdio_irq_disable(struct ath10k *ar)
 	if (!ret)
 		ath10k_warn(ar, "sdio irq disable request timed out\n");
 
+	pr_err("%s, %d, sdio_claim_host",__func__, __LINE__);
+        ath10k_sdio_check_workqueue(ar_sdio);
 	sdio_claim_host(ar_sdio->func);
 
+	pr_err("%s, %d, sdio_release_irq",__func__, __LINE__);
+        ath10k_sdio_check_workqueue(ar_sdio);
 	ret = sdio_release_irq(ar_sdio->func);
 	if (ret)
 		ath10k_warn(ar, "failed to release sdio interrupt: %d\n", ret);
 
+	pr_err("%s, %d, sdio_release_host",__func__, __LINE__);
+        ath10k_sdio_check_workqueue(ar_sdio);
 	sdio_release_host(ar_sdio->func);
 
+	pr_err("%s, %d, out",__func__, __LINE__);
+	ath10k_sdio_check_workqueue(ar_sdio);
 out:
 	kfree_skb(skb);
 }
@@ -2018,6 +2034,8 @@ static void ath10k_sdio_hif_stop(struct ath10k *ar)
 	spin_unlock_bh(&ar_sdio->wr_async_lock);
 
 	ath10k_core_napi_sync_disable(ar);
+	pr_err("%s, %d, out",__func__, __LINE__);
+        ath10k_sdio_check_workqueue(ar_sdio);
 }
 
 #ifdef CONFIG_PM
@@ -2679,15 +2697,25 @@ static void ath10k_sdio_remove(struct sdio_func *func)
 	ath10k_dbg(ar, ATH10K_DBG_BOOT,
 		   "sdio removed func %d vendor 0x%x device 0x%x\n",
 		   func->num, func->vendor, func->device);
-
+	
+	pr_err("%s, %d, before ath10k_core_unregister, check:",__func__, __LINE__);
+	ath10k_sdio_check_workqueue(ar_sdio);
 	ath10k_core_unregister(ar);
-
-	netif_napi_del(&ar->napi);
-
-	ath10k_core_destroy(ar);
-
+	
+	pr_err("%s, %d, after ath10k_core_unregister->netif_napi_del, check:",__func__, __LINE__);
 	ath10k_sdio_check_workqueue(ar_sdio);
 
+	netif_napi_del(&ar->napi);
+	pr_err("%s, %d, after ath10k_sdio_check_workqueue, check:",__func__, __LINE__);
+	ath10k_sdio_check_workqueue(ar_sdio);
+
+	pr_err("%s, %d, ath10k_core_destroy",__func__, __LINE__);
+	ath10k_core_destroy(ar);
+
+	pr_err("%s, %d, after ath10k_core_destroy, check:",__func__, __LINE__);
+	ath10k_sdio_check_workqueue(ar_sdio);
+
+	pr_err("%s, %d, destroy_workqueue",__func__, __LINE__);
 	destroy_workqueue(ar_sdio->workqueue);
 
 	pr_err("%s, %d, Shouldn't be here before BUG fix",__func__, __LINE__);

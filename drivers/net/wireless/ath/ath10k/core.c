@@ -3029,11 +3029,14 @@ void ath10k_core_stop(struct ath10k *ar)
 	    ar->state != ATH10K_STATE_UTF)
 		ath10k_wait_for_suspend(ar, WMI_PDEV_SUSPEND_AND_DISABLE_INTR);
 
+	pr_err("%s, %d",__func__, __LINE__);
 	ath10k_hif_stop(ar);
+	pr_err("%s, %d",__func__, __LINE__);
 	ath10k_htt_tx_stop(&ar->htt);
 	ath10k_htt_rx_free(&ar->htt);
 	ath10k_wmi_detach(ar);
 
+	pr_err("%s, %d",__func__, __LINE__);
 	ar->id.bmi_ids_valid = false;
 }
 EXPORT_SYMBOL(ath10k_core_stop);

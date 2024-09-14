@@ -4218,22 +4218,6 @@ void mtk_dp_video_config(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder
 	}
 }
 
-void mtk_dp_deinit(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
-{
-	mtk_dp_video_mute(mtk_dp, encoder_id, true);
-	mtk_dp_audio_mute(mtk_dp, encoder_id, true);
-	mtk_dp_video_mute_sw(mtk_dp, encoder_id, true);
-
-	mtk_dp->training_info.check_cap_times = 0;
-	mtk_dp->enabled = false;
-	mtk_dp->dp_ready = false;
-	mtk_dp_phy_set_idle_pattern(mtk_dp, true);
-	if (mtk_dp->has_fec) {
-		mtk_dp_fec_enable(mtk_dp, false);
-		mtk_dp->has_fec = false;
-	}
-}
-
 void mtk_dp_stop_sent_sdp(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
 {
 	u8 pkg_type;
@@ -5030,6 +5014,8 @@ void mtk_dp_disconnect_release(struct mtk_dp *mtk_dp)
 			mtk_dp_video_disable(mtk_dp);
 		mtk_dp->enabled = false;
 		mtk_dp->state = DP_STATE_INITIAL;
+
+		mtk_dp_update_plugged_status(mtk_dp);
 	}
 
 	for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_connector); i++) {
@@ -5037,9 +5023,7 @@ void mtk_dp_disconnect_release(struct mtk_dp *mtk_dp)
 			mtk_dp->mtk_connector[i]->out_mode = DP_OUT_NONE;
 	}
 
-	mtk_dp_init_variable(mtk_dp);
 	mtk_dp_phy_set_idle_pattern(mtk_dp, true);
-
 	if (mtk_dp->has_fec)
 		mtk_dp_fec_enable(mtk_dp, false);
 
@@ -5055,6 +5039,8 @@ void mtk_dp_disconnect_release(struct mtk_dp *mtk_dp)
 			mtk_dp->mtk_connector[i]->edid = NULL;
 		}
 	}
+
+	mtk_dp_init_variable(mtk_dp);
 }
 
 enum drm_mode_status mtk_dp_check_mode(struct mtk_dp *mtk_dp,
@@ -5859,7 +5845,7 @@ static const struct drm_bridge_funcs mtk_dp_bridge_funcs = {
 	.attach = mtk_dp_bridge_attach,
 };
 
-int mtk_dp_hpd_handle_in_thread(struct mtk_dp *mtk_dp)
+int mtk_dp_hpd_handle(struct mtk_dp *mtk_dp)
 {
 	int ret = DP_RET_NOERR;
 	u8 i;
@@ -6070,7 +6056,7 @@ u8 mtk_dp_training_pre_check(struct mtk_dp *mtk_dp)
 	}
 
 	if (mtk_dp->training_info.phy_status & HPD_INT_EVNET)
-		mtk_dp_hpd_handle_in_thread(mtk_dp);
+		mtk_dp_hpd_handle(mtk_dp);
 
 	if (mtk_dp->training_state < DP_TRAINING_STATE_TRAINING) {
 		DP_MSG("Retraining!\n");
@@ -6396,7 +6382,7 @@ int mtk_dp_set_training_start(struct mtk_dp *mtk_dp)
 	return DP_RET_TRANING_FAIL;
 }
 
-int mtk_dp_training_handler(struct mtk_dp *mtk_dp)
+int mtk_dp_training_handle(struct mtk_dp *mtk_dp)
 {
 	int ret = DP_RET_NOERR;
 	enum dp_encoder_id encoder_id = 0;
@@ -6546,10 +6532,8 @@ int mtk_dp_handle(struct mtk_dp *mtk_dp)
 		       mtk_dp->info[DP_ENCODER_ID_0].pattern_gen, mtk_dp->enabled,
 			   mtk_dp->audio_enable, mtk_dp->info[DP_ENCODER_ID_0].audio_cap);
 
-		if (mtk_dp->info[DP_ENCODER_ID_0].pattern_gen) {
-			mtk_dp->enabled = true;
+		if (mtk_dp->info[DP_ENCODER_ID_0].pattern_gen)
 			mtk_dp->info[DP_ENCODER_ID_0].input_src = DP_SRC_PG;
-		}
 
 		if (!mtk_dp->enabled) {
 			ret = DP_RET_WAIT_TRIGGER;
@@ -6626,14 +6610,14 @@ static void mtk_dp_main_handle(struct work_struct *data)
 			break;
 		}
 
-		if (mtk_dp_hpd_handle_in_thread(mtk_dp) != DP_RET_NOERR)
+		if (mtk_dp_hpd_handle(mtk_dp) != DP_RET_NOERR)
 			break;
 
-		if (mtk_dp_training_handler(mtk_dp) != DP_RET_NOERR)
+		if (mtk_dp_training_handle(mtk_dp) != DP_RET_NOERR)
 			break;
 
 		if (mtk_dp->mst_enable) {
-			if (mtk_dp_mst_drv_handler(mtk_dp) != DP_RET_NOERR)
+			if (mtk_dp_mst_drv_handle(mtk_dp) != DP_RET_NOERR)
 				break;
 		} else {
 			if (mtk_dp_handle(mtk_dp) != DP_RET_NOERR)

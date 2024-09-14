@@ -89,12 +89,17 @@
 #define DSI_HSA_WC		0x80
 #define DSI_HBP_WC		0x84
 #define DSI_HFP_WC		0x88
+/* It a temporially defined here to avoid compilation error */
+#define HFP_HS_VB_PS_WC		GENMASK(30, 16)
+#define HFP_HS_EN		BIT(31)
 
 #define DSI_CMDQ_SIZE		0x44
 #define CMDQ_SIZE			0x3f
 #define CMDQ_SIZE_SEL		BIT(15)
 
 #define DSI_HSTX_CKL_WC		0x100
+/* It a temporarily defined here to avoid compilation error */
+#define HSTX_CKL_WC			GENMASK(15, 2)
 
 #define DSI_RX_DATA0		0x104
 #define DSI_RX_DATA1		0x108
@@ -128,6 +133,7 @@
 
 #define DSI_PHY_TIMECON2	0x608
 #define CONT_DET			(0xff << 0)
+#define DA_HS_SYNC			(0xff << 8)
 #define CLK_ZERO			(0xff << 16)
 #define CLK_TRAIL			(0xff << 24)
 
@@ -514,7 +520,7 @@ static void mtk_dsi_rxtx_control(struct mtk_dsi *dsi)
 
 static void mtk_dsi_ps_control(struct mtk_dsi *dsi, bool config_vact)
 {
-	u32 dsi_buf_bpp, ps_val, ps_wc, vact_nl;
+	u32 dsi_buf_bpp, ps_val, ps_wc;
 
 	if (dsi->format == MIPI_DSI_FMT_RGB565)
 		dsi_buf_bpp = 2;
@@ -544,8 +550,7 @@ static void mtk_dsi_ps_control(struct mtk_dsi *dsi, bool config_vact)
 	}
 
 	if (config_vact) {
-		vact_nl = FIELD_PREP(VACT_NL, dsi->vm.vactive);
-		writel(vact_nl, dsi->regs + DSI_VACT_NL);
+		writel(dsi->vm.vactive, dsi->regs + DSI_VACT_NL);
 		writel(ps_wc, dsi->regs + DSI_HSTX_CKL_WC);
 	}
 	writel(ps_val, dsi->regs + DSI_PSCTRL);
@@ -693,8 +698,7 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 	writel(vm->vactive, dsi->regs + DSI_VACT_NL);
 
 	if (dsi->driver_data->has_size_ctl)
-		writel(FIELD_PREP(DSI_HEIGHT, vm->vactive) |
-			FIELD_PREP(DSI_WIDTH, vm->hactive),
+		writel(vm->vactive << 16 | vm->hactive,
 			dsi->regs + DSI_SIZE_CON);
 
 	if (dsi->driver_data->support_per_frame_lp)

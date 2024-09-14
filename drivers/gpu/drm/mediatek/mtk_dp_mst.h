@@ -16,7 +16,7 @@ void mtk_dp_mst_drv_reset(struct mtk_dp *mtk_dp, struct mtk_drm_dp_mst_topology_
 			  u8 is_plug);
 void mtk_dp_mst_drv_sideband_msg_irq_clear(struct mtk_dp *mtk_dp);
 void mtk_dp_mst_drv_sideband_msg_rdy_clear(struct mtk_dp *mtk_dp);
-u8 mtk_dp_mst_drv_handler(struct mtk_dp *mtk_dp);
+u8 mtk_dp_mst_drv_handle(struct mtk_dp *mtk_dp);
 void mtk_dp_mst_drv_video_mute_all(struct mtk_dp *mtk_dp);
 void mtk_dp_mst_drv_audio_mute_all(struct mtk_dp *mtk_dp);
 void mtk_dp_mst_video_disable(struct mtk_dp *mtk_dp);

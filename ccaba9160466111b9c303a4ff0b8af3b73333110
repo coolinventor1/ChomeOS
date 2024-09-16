@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97fcbd9d_417cd9c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2024-09-16T22:32:11Z",
+      "side": 1,
+      "message": "Requesting review prior to upstreaming.\n\nNote prior related task in b/335414032",
+      "revId": "ccaba9160466111b9c303a4ff0b8af3b73333110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa3f1611_a67bb448",

@@ -16,6 +16,24 @@
       "message": "Typo (issus -\u003e issue). +2 first so you should be able to submit this right after fixing the typo.",
       "revId": "c1e8f0c73a7d0da2f9efacf85f876c64dee83fbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22905708_6965d2fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-09-16T09:40:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17340974_d09eb826",
+      "revId": "c1e8f0c73a7d0da2f9efacf85f876c64dee83fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

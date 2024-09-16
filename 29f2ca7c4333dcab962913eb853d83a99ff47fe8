@@ -16,6 +16,24 @@
       "message": "Let\u0027s add the following explanations to the commit message:\n- This is effectively a revert squash of the previous series.\n- We do this because the series is too big (~99 patches) and we don\u0027t want to destroy the git history.\n- This CHROMIUM patch is meant to be temporary until we find the fix.",
       "revId": "29f2ca7c4333dcab962913eb853d83a99ff47fe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889c6fbe_09beaa85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-09-16T09:10:11Z",
+      "side": 1,
+      "message": "Got it. Thanks you both for the follow-up",
+      "parentUuid": "38d5fcc4_9916dfe7",
+      "revId": "29f2ca7c4333dcab962913eb853d83a99ff47fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

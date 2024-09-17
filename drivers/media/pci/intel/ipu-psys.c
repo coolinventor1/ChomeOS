@@ -39,6 +39,7 @@ MODULE_PARM_DESC(async_fw_init, "Enable asynchronous firmware initialization");
 
 #define IPU_PSYS_NUM_DEVICES		4
 
+#define IPU_PSYS_INVALID_DESC		(-1)
 #define IPU_PSYS_MAX_NUM_DESCS		1024
 #define IPU_PSYS_MAX_NUM_BUFS		1024
 #define IPU_PSYS_MAX_NUM_BUFS_LRU	12
@@ -581,6 +582,7 @@ static inline void ipu_psys_kbuf_unmap(struct ipu_psys_kbuffer *kbuf)
 						  DMA_BIDIRECTIONAL);
 	if (!IS_ERR_OR_NULL(kbuf->db_attach))
 		dma_buf_detach(kbuf->dbuf, kbuf->db_attach);
+
 	dma_buf_put(kbuf->dbuf);
 
 	kbuf->db_attach = NULL;
@@ -709,9 +711,19 @@ static int ipu_psys_getbuf(struct ipu_psys_buffer *buf, struct ipu_psys_fh *fh)
 		return -EINVAL;
 	}
 
-	kbuf = ipu_psys_kbuffer_alloc();
-	if (!kbuf)
+	/*
+	 * Set desc->fd to IPU_PSYS_INVALID_DESC here and update to actual
+	 * fd value once we have one (after dma_buf_fd())
+	 */
+	desc = ipu_psys_desc_alloc(IPU_PSYS_INVALID_DESC);
+	if (!desc)
 		return -ENOMEM;
+
+	kbuf = ipu_psys_kbuffer_alloc();
+	if (!kbuf) {
+		kfree(desc);
+		return -ENOMEM;
+	}
 
 	kbuf->len = buf->len;
 	kbuf->userptr = buf->base.userptr;
@@ -724,27 +736,33 @@ static int ipu_psys_getbuf(struct ipu_psys_buffer *buf, struct ipu_psys_fh *fh)
 
 	dbuf = dma_buf_export(&exp_info);
 	if (IS_ERR(dbuf)) {
+		kfree(desc);
 		kfree(kbuf);
 		return PTR_ERR(dbuf);
 	}
 
+	/*
+	 * Get extra ref-count, because the driver will keep dma_buf
+	 * pointer on active/inactive fh buffer lists.
+	 */
+	dma_buf_get(dbuf);
+
+	/* Make sure this is the last point of failure */
 	ret = dma_buf_fd(dbuf, 0);
 	if (ret < 0) {
+		/* Put extra ref-count */
 		dma_buf_put(dbuf);
+		/* Final put, release */
+		dma_buf_put(dbuf);
+		kfree(desc);
 		return ret;
 	}
 
+	desc->fd = ret;
 	buf->base.fd = ret;
 	buf->flags &= ~IPU_BUFFER_FLAG_USERPTR;
 	buf->flags |= IPU_BUFFER_FLAG_DMA_HANDLE;
 	kbuf->flags = buf->flags;
-
-	desc = ipu_psys_desc_alloc(ret);
-	if (!desc) {
-		dma_buf_put(dbuf);
-		return -ENOMEM;
-	}
-
 	kbuf->dbuf = dbuf;
 
 	mutex_lock(&fh->mutex);

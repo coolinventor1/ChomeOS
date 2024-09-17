@@ -581,6 +581,7 @@ static inline void ipu_psys_kbuf_unmap(struct ipu_psys_kbuffer *kbuf)
 						  DMA_BIDIRECTIONAL);
 	if (!IS_ERR_OR_NULL(kbuf->db_attach))
 		dma_buf_detach(kbuf->dbuf, kbuf->db_attach);
+
 	dma_buf_put(kbuf->dbuf);
 
 	kbuf->db_attach = NULL;
@@ -709,9 +710,19 @@ static int ipu_psys_getbuf(struct ipu_psys_buffer *buf, struct ipu_psys_fh *fh)
 		return -EINVAL;
 	}
 
-	kbuf = ipu_psys_kbuffer_alloc();
-	if (!kbuf)
+	/*
+	 * Set desc->fd to -1 here and update to actual value once we have
+	 * a real fd: after dma_buf_fd().
+	 */
+	desc = ipu_psys_desc_alloc(-1);
+	if (!desc)
 		return -ENOMEM;
+
+	kbuf = ipu_psys_kbuffer_alloc();
+	if (!kbuf) {
+		kfree(desc);
+		return -ENOMEM;
+	}
 
 	kbuf->len = buf->len;
 	kbuf->userptr = buf->base.userptr;
@@ -724,27 +735,37 @@ static int ipu_psys_getbuf(struct ipu_psys_buffer *buf, struct ipu_psys_fh *fh)
 
 	dbuf = dma_buf_export(&exp_info);
 	if (IS_ERR(dbuf)) {
+		kfree(desc);
 		kfree(kbuf);
 		return PTR_ERR(dbuf);
 	}
 
+	/*
+	 * Get extra ref-count, because the driver will keep dma_buf
+	 * pointer in the fh buffer lists.
+	 *
+	 * Error here should never happen, not clear what to do in case
+	 * of failure
+	 */
+	if (WARN_ON_ONCE(!dma_buf_get(dbuf)))
+		return -EINVAL;
+
+	/* Make sure this is the last point of failure */
 	ret = dma_buf_fd(dbuf, 0);
 	if (ret < 0) {
+		/* Put extra ref-count */
 		dma_buf_put(dbuf);
+		/* Final put, release */
+		dma_buf_put(dbuf);
+		kfree(desc);
 		return ret;
 	}
 
+	desc->fd = ret;
 	buf->base.fd = ret;
 	buf->flags &= ~IPU_BUFFER_FLAG_USERPTR;
 	buf->flags |= IPU_BUFFER_FLAG_DMA_HANDLE;
 	kbuf->flags = buf->flags;
-
-	desc = ipu_psys_desc_alloc(ret);
-	if (!desc) {
-		dma_buf_put(dbuf);
-		return -ENOMEM;
-	}
-
 	kbuf->dbuf = dbuf;
 
 	mutex_lock(&fh->mutex);

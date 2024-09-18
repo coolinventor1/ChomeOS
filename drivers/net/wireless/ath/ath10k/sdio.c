@@ -1672,8 +1672,6 @@ static int ath10k_sdio_hif_tx_sg(struct ath10k *ar, u8 pipe_id,
 			return ret;
 	}
 
-	pr_err("%s, %d, wr_async_work",__func__, __LINE__);
-	ath10k_check_workqueue(ar);
 	queue_work(ar_sdio->workqueue, &ar_sdio->wr_async_work);
 
 	return 0;

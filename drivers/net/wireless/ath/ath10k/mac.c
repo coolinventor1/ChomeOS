@@ -9415,6 +9415,8 @@ void ath10k_mac_destroy(struct ath10k *ar)
 	struct ieee80211_ops *ops = ar->ops;
 
 	ieee80211_free_hw(ar->hw);
+	pr_err("%s, %d, before kfree(ops)",__func__, __LINE__);
+	ath10k_check_workqueue(ar);
 	kfree(ops);
 }
 

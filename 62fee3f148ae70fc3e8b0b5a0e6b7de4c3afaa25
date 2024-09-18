@@ -34,6 +34,24 @@
       "parentUuid": "11ff4a57_e47323ef",
       "revId": "62fee3f148ae70fc3e8b0b5a0e6b7de4c3afaa25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e368e6d8_696a26fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-09-18T21:11:15Z",
+      "side": 1,
+      "message": "The reason (I think) is that in HEAD (chromiumos kernel), file `drivers/iommu/dmar.c` was renamed to `drivers/iommu/intel/dmar.c`, But the change from the stable branch is in `drivers/iommu/dmar.c`, but the `git merge` intelligently applied the change to the renamed file `drivers/iommu/intel/dmar.c`. Thats why we see both files listed here.",
+      "parentUuid": "2aa2d72c_9c03e86a",
+      "revId": "62fee3f148ae70fc3e8b0b5a0e6b7de4c3afaa25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

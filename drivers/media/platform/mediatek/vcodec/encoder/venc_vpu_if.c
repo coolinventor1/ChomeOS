@@ -7,13 +7,24 @@
 #include "mtk_vcodec_enc_drv.h"
 #include "venc_ipi_msg.h"
 #include "venc_vpu_if.h"
+#include "../common/mtk_vcodec_fw_vcp.h"
+
+#define IPI_VSI_OFFSET_MASK 0x0FFFFFFF
 
 static void handle_enc_init_msg(struct venc_vpu_inst *vpu, const void *data)
 {
 	const struct venc_vpu_ipi_msg_init *msg = data;
+	__u64 pa_start;
+	__u64 vsi_offset;
 
 	vpu->inst_addr = msg->vpu_inst_addr;
-	vpu->vsi = mtk_vcodec_fw_map_dm_addr(vpu->ctx->dev->fw_handler,
+
+	if (mtk_vcodec_fw_get_type(vpu->ctx->dev->fw_handler) == VCP) {
+		pa_start = (__u64)mtk_vcodec_vcp_get_vsi(vpu->ctx->dev->fw_handler, 0);
+		vsi_offset = ((msg->vpu_vsi_addr & IPI_VSI_OFFSET_MASK) - (pa_start & IPI_VSI_OFFSET_MASK));
+		vpu->vsi = (void *)((__u64)mtk_vcodec_vcp_get_vsi(vpu->ctx->dev->fw_handler, 1) + vsi_offset);
+	} else
+		vpu->vsi = mtk_vcodec_fw_map_dm_addr(vpu->ctx->dev->fw_handler,
 					     msg->vpu_inst_addr);
 
 	/* Firmware version field value is unspecified on MT8173. */
@@ -151,6 +162,10 @@ int vpu_enc_init(struct venc_vpu_inst *vpu)
 	memset(&out, 0, sizeof(out));
 	out.msg_id = AP_IPIMSG_ENC_INIT;
 	out.venc_inst = (unsigned long)vpu;
+	out.codec_type = vpu->ctx->q_data[MTK_Q_DATA_DST].fmt->fourcc;
+	if (mtk_vcodec_fw_get_type(vpu->ctx->dev->fw_handler) == VCP)
+		out.shared_iova = mtk_vcodec_vcp_get_vsi(vpu->ctx->dev->fw_handler, 0);
+
 	if (vpu_enc_send_msg(vpu, &out, sizeof(out))) {
 		mtk_venc_err(vpu->ctx, "AP_IPIMSG_ENC_INIT fail");
 		return -EINVAL;
@@ -260,7 +275,7 @@ static int vpu_enc_encode_32bits(struct venc_vpu_inst *vpu,
 		sizeof(struct venc_ap_ipi_msg_enc);
 	struct venc_ap_ipi_msg_enc_ext out;
 
-	mtk_venc_debug(vpu->ctx, "bs_mode %d ->", bs_mode);
+	mtk_venc_debug(vpu->ctx, "%s, bs_mode %d ->", __func__, bs_mode);
 
 	memset(&out, 0, sizeof(out));
 	out.base.msg_id = AP_IPIMSG_ENC_ENCODE;

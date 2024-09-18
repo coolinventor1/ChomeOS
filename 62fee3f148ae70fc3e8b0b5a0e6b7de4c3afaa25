@@ -16,6 +16,24 @@
       "message": "I don\u0027t see conflicts in IOMMU files. Am I missing something?",
       "revId": "62fee3f148ae70fc3e8b0b5a0e6b7de4c3afaa25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa2d72c_9c03e86a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-09-18T21:04:10Z",
+      "side": 1,
+      "message": "I am not sure why this file is shown here, but the change is valid, comes without conflict and brought by commit `26cd726c321a68 iommu/vt-d: Handle volatile descriptor status read`",
+      "parentUuid": "11ff4a57_e47323ef",
+      "revId": "62fee3f148ae70fc3e8b0b5a0e6b7de4c3afaa25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

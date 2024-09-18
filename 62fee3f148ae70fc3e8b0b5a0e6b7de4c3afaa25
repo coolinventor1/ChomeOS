@@ -52,6 +52,23 @@
       "parentUuid": "2aa2d72c_9c03e86a",
       "revId": "62fee3f148ae70fc3e8b0b5a0e6b7de4c3afaa25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d7b8cd_8051e2fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-09-18T23:28:09Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8736424074029265345) is being automatically retried for the following reasons:\n- Some tests are now retryable:fizz-cq.hw.cq-minimal, nami-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "62fee3f148ae70fc3e8b0b5a0e6b7de4c3afaa25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

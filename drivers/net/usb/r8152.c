@@ -3,6 +3,7 @@
  *  Copyright (c) 2014 Realtek Semiconductor Corp. All rights reserved.
  */
 
+#include "linux/mutex.h"
 #include <linux/signal.h>
 #include <linux/slab.h>
 #include <linux/module.h>
@@ -1234,9 +1235,8 @@ int r8152_control_msg(struct r8152 *tp, unsigned int pipe, __u8 request,
 	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
 		return -ENODEV;
 
-	ret = usb_control_msg(udev, pipe, request, requesttype,
-			      value, index, data, size,
-			      USB_CTRL_GET_TIMEOUT);
+	ret = usb_control_msg(udev, pipe, request, requesttype, value, index,
+			      data, size, USB_CTRL_GET_TIMEOUT);
 
 	/* No need to issue a reset to report an error if the USB device got
 	 * unplugged; just return immediately.
@@ -6484,6 +6484,8 @@ static void rtl8153b_down(struct r8152 *tp)
 		return;
 	}
 
+	pr_info("rtl8153b_down");
+
 	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3);
 	ocp_data |= PLA_MCU_SPDWN_EN;
 	ocp_write_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3, ocp_data);
@@ -8415,6 +8417,8 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 
 	rtl_set_accessible(tp);
 
+	pr_info("Device is now accessible ....");
+
 	/* reset the MAC address in case of policy change */
 	if (determine_ethernet_addr(tp, &sa) >= 0)
 		dev_set_mac_address (tp->netdev, &sa, NULL);
@@ -8611,6 +8615,14 @@ static int rtl8152_system_suspend(struct r8152 *tp)
 		tp->rtl_ops.down(tp);
 		napi_enable(napi);
 		tasklet_enable(&tp->tx_tl);
+	}
+
+	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags)) {
+		mutex_unlock(&tp->control);
+		usb_reset_device(tp->udev);
+		pr_info("Resetting device for second chance ....");
+		tp->rtl_ops.down(tp);
+		mutex_unlock(&tp->control);
 	}
 
 	/* If we're inaccessible here then some of the work that we did to

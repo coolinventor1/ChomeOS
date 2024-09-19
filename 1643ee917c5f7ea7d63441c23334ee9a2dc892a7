@@ -16,6 +16,24 @@
       "message": "Hi, please tag this CL correctly as I think this is accepted patch. We probably need to revert the old `FROMLIST` patches as well.",
       "revId": "1643ee917c5f7ea7d63441c23334ee9a2dc892a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b674a956_be3d06db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550677
+      },
+      "writtenOn": "2024-09-19T01:25:06Z",
+      "side": 1,
+      "message": "Yeah it is an accepted patch. So IIUC revert the FROMLIST wait for that to land then CP this over?",
+      "parentUuid": "50a02ef5_22003bdb",
+      "revId": "1643ee917c5f7ea7d63441c23334ee9a2dc892a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

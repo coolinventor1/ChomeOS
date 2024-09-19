@@ -444,5 +444,13 @@
 			#reset-cells = <1>;
 			mediatek,disable-extrst;
 		};
+
+		systimer: systimer@1cc10000 {
+			compatible = "mediatek,mt6878-timer",
+				     "mediatek,mt6765-timer";
+			reg = <0 0x1cc10000 0 0x1000>;
+			interrupts = <GIC_SPI 249 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&clk13m>;
+		};
 	};
 };

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f78635_c87a16a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-09-19T06:36:33Z",
+      "side": 1,
+      "message": "Relanding should be using the upstream patch here.",
+      "revId": "37236da7a4040e2c51393f215d5fca941f6395e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b2d23a4_3c0b558d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-09-19T06:36:33Z",
+      "side": 1,
+      "message": "Make a dependency cycle with the reverting CL (this case it should be CL:5875520) and make sure they land together.",
+      "revId": "37236da7a4040e2c51393f215d5fca941f6395e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

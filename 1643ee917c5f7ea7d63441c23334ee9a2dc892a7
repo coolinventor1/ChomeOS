@@ -34,6 +34,24 @@
       "parentUuid": "50a02ef5_22003bdb",
       "revId": "1643ee917c5f7ea7d63441c23334ee9a2dc892a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8de6ec9_e9fbfc8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-09-19T01:26:14Z",
+      "side": 1,
+      "message": "It should not be necessary. Revert the `FROMLIST` and reland a `FROMGIT` at this timeframe should be good enough to remove tech debt.",
+      "parentUuid": "b674a956_be3d06db",
+      "revId": "1643ee917c5f7ea7d63441c23334ee9a2dc892a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

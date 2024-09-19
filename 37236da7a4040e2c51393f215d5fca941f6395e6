@@ -33,6 +33,24 @@
       "message": "Make a dependency cycle with the reverting CL (this case it should be CL:5875520) and make sure they land together.",
       "revId": "37236da7a4040e2c51393f215d5fca941f6395e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38fd0b1_b0d21583",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1550677
+      },
+      "writtenOn": "2024-09-19T17:39:43Z",
+      "side": 1,
+      "message": "I am going to abandon these and reland the  revert with Upstream as we discussed.",
+      "parentUuid": "4b2d23a4_3c0b558d",
+      "revId": "37236da7a4040e2c51393f215d5fca941f6395e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50a02ef5_22003bdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-09-19T01:06:13Z",
+      "side": 1,
+      "message": "Hi, please tag this CL correctly as I think this is accepted patch. We probably need to revert the old `FROMLIST` patches as well.",
+      "revId": "1643ee917c5f7ea7d63441c23334ee9a2dc892a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

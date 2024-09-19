@@ -8597,6 +8597,7 @@ out1:
 static int rtl8152_system_suspend(struct r8152 *tp)
 {
 	struct net_device *netdev = tp->netdev;
+	int i;
 
 	netif_device_detach(netdev);
 
@@ -8608,7 +8609,18 @@ static int rtl8152_system_suspend(struct r8152 *tp)
 		tasklet_disable(&tp->tx_tl);
 		napi_disable(napi);
 		cancel_delayed_work_sync(&tp->schedule);
-		tp->rtl_ops.down(tp);
+		for (i = 0; i < 3; ++i) {
+			tp->rtl_ops.down(tp);
+			if (!test_bit(RTL8152_INACCESSIBLE, &tp->flags)) {
+				break;
+			}
+			// Sleep a "robouts" amount of time to wait for the USB reset to complete.
+			msleep(500);
+			dev_info(
+				&netdev->dev,
+				"Tried to put device down failed, attempt %d failed",
+				i);
+		}
 		napi_enable(napi);
 		tasklet_enable(&tp->tx_tl);
 	}

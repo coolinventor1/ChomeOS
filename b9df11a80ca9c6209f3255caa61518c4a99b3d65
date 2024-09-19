@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d715423_72036b4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-09-19T18:10:42Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8736358099220101345) is being automatically retried for the following reasons:\n- Some tests are now retryable:drallion-cq.hw.cq-minimal, hatch-cq.hw.cq-medium, hatch-cq.hw.cq-minimal, hatch-cq.hw.crostini-slow-cq, octopus-cq.hw.cq-minimal,...\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "b9df11a80ca9c6209f3255caa61518c4a99b3d65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

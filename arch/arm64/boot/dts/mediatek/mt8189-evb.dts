@@ -5,6 +5,7 @@
  */
 /dts-v1/;
 #include "mt8189.dtsi"
+#include <dt-bindings/pinctrl/mt8189-pinfunc.h>
 
 / {
 	model = "MediaTek MT8189 evaluation board";

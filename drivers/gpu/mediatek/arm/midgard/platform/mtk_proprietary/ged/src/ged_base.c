@@ -87,4 +87,3 @@ unsigned int ged_get_segment_id(void)
 	return g_ged_segment_id;
 }
 EXPORT_SYMBOL(ged_get_segment_id);
-

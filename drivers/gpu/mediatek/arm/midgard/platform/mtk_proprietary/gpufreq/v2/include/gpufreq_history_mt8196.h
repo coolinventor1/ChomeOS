@@ -3,7 +3,8 @@
  * Copyright (C) 2023 MediaTek Inc.
  */
 
-#pragma once
+#ifndef __GPUFREQ_HISTORY_MT8196_H__
+#define __GPUFREQ_HISTORY_MT8196_H__
 
 /**************************************************
  * Definition
@@ -14,12 +15,12 @@
 /* Log Record to SYS SRAM           */
 /* 1 log = 4(bytes) * 8 = 32(bytes) */
 /* 32(bytes) * 100 = 3200 = C80h    */
-#define GPUFREQ_HISTORY_LOG_NUM		100
-#define GPUFREQ_HISTORY_LOG_ENTRY	8
-#define GPUFREQ_HISTORY_SYSRAM_BASE	0x00118800
-#define GPUFREQ_HISTORY_SYSRAM_SIZE	((GPUFREQ_HISTORY_LOG_NUM * GPUFREQ_HISTORY_LOG_ENTRY) << 2)
-#define GPUFREQ_HISTORY_OFFS_LOG_S	(GPUFREQ_HISTORY_SYSRAM_BASE)
-#define GPUFREQ_HISTORY_OFFS_LOG_E	(GPUFREQ_HISTORY_OFFS_LOG_S + GPUFREQ_HISTORY_SYSRAM_SIZE)
+#define GPUFREQ_HISTORY_LOG_NUM         100
+#define GPUFREQ_HISTORY_LOG_ENTRY       8
+#define GPUFREQ_HISTORY_SYSRAM_BASE     0x00118800
+#define GPUFREQ_HISTORY_SYSRAM_SIZE    ((GPUFREQ_HISTORY_LOG_NUM * GPUFREQ_HISTORY_LOG_ENTRY) << 2)
+#define GPUFREQ_HISTORY_OFFS_LOG_S     (GPUFREQ_HISTORY_SYSRAM_BASE)
+#define GPUFREQ_HISTORY_OFFS_LOG_E     (GPUFREQ_HISTORY_OFFS_LOG_S + GPUFREQ_HISTORY_SYSRAM_SIZE)
 
 /**************************************************
  * Structure
@@ -60,3 +61,4 @@ unsigned int __gpufreq_get_delsel_bit(void);
  * Variable
  **************************************************/
 
+#endif /* __GPUFREQ_HISTORY_MT8196_H__ */

@@ -22,6 +22,30 @@
       },
       "revId": "d10a6e44c5045dbcc137c15a35bb083a52d232b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3f8f4d_0a059ece",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3057273
+      },
+      "writtenOn": "2024-09-20T01:37:03Z",
+      "side": 1,
+      "message": "Hi, Hsin-Yi:\n\nThe change is pinctrl for lowing the driving strength of SDIO to reduce the radiation noise level and meet the requirement(-3dB).\nIt depends on the system placement and the grounding design of WiFi module.\n\nThanks.",
+      "parentUuid": "16ab0d40_5f236a2f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "d10a6e44c5045dbcc137c15a35bb083a52d232b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

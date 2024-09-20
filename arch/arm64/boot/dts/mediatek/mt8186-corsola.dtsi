@@ -264,7 +264,7 @@
 		};
 	};
 
-	rt1019p: speaker-codec {
+	rt1019p: rt1019p {
 		compatible = "realtek,rt1019p";
 		pinctrl-names = "default";
 		pinctrl-0 = <&rt1019p_pins_default>;

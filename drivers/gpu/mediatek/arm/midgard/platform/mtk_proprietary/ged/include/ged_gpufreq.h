@@ -58,4 +58,3 @@ extern void mt_gpufreq_disable_MTCMOS(bool bEnableHWAPM);
 extern void mt_gpufreq_set_loading(unsigned int gpu_loading); /* legacy */
 
 #endif /* _MT_GPUFREQ_H_ */
-

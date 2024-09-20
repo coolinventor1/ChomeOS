@@ -91,4 +91,3 @@ void set_cmd_info(struct cmd_info *cmd, unsigned int ori_value, unsigned int val
 ssize_t get_cmd_info_dump(char *buf, int sz, ssize_t pos, struct cmd_info *cmd);
 
 #endif
-

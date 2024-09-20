@@ -189,4 +189,3 @@ void mt_gpufreq_set_loading(unsigned int gpu_loading)
 	;
 }
 #endif
-

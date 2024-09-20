@@ -20,26 +20,26 @@
 /**************************************************
  * Misc Definition
  **************************************************/
-#define GPUOP(_freq, _volt, _vsram, _posdiv, _margin, _power)\
-	{\
-		.freq = _freq,\
-		.volt = _volt,\
-		.vsram = _vsram,\
-		.posdiv = _posdiv,\
-		.margin = _margin,\
-		.power = _power\
+#define GPUOP(_freq, _volt, _vsram, _posdiv, _margin, _power) \
+	{                                  \
+		.freq = _freq,                 \
+		.volt = _volt,                 \
+		.vsram = _vsram,               \
+		.posdiv = _posdiv,             \
+		.margin = _margin,             \
+		.power = _power                \
 	}
-#define ADJOP(_oppidx, _freq, _volt, _vsram)\
-	{\
-		.oppidx = _oppidx,\
-		.freq = _freq,\
-		.volt = _volt,\
-		.vsram = _vsram,\
+#define ADJOP(_oppidx, _freq, _volt, _vsram) \
+	{                                  \
+		.oppidx = _oppidx,             \
+		.freq = _freq,                 \
+		.volt = _volt,                 \
+		.vsram = _vsram,               \
 	}
-#define REGOP(_addr, _val)\
-	{\
-		.addr = _addr,\
-		.val = _val,\
+#define REGOP(_addr, _val) \
+	{                                  \
+		.addr = _addr,                 \
+		.val = _val,                   \
 	}
 #ifndef MAX
 #define MAX(x, y) (((x) < (y)) ? (y) : (x))
@@ -48,7 +48,7 @@
 #define MIN(x, y) (((x) < (y)) ? (x) : (y))
 #endif
 #ifndef ARRAY_ASSIGN
-#define ARRAY_ASSIGN(dst, src, len)	(memcpy(dst, src, sizeof((dst)[0]) * len))
+#define ARRAY_ASSIGN(dst, src, len)     (memcpy(dst, src, sizeof((dst)[0]) * len))
 #endif
 
 /**************************************************
@@ -221,4 +221,3 @@ static inline void __gpufreq_abort(const char *exception_string, ...)
 }
 
 #endif /* __GPUFREQ_COMMON_H__ */
-

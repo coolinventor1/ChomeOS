@@ -103,4 +103,3 @@ int gpufreq_history_init(void)
 
 	return GPUFREQ_SUCCESS;
 }
-

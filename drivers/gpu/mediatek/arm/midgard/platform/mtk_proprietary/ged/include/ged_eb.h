@@ -853,5 +853,5 @@ static struct {
 
 };
 
-#endif // __GED_EB_H__
 
+#endif // __GED_EB_H__

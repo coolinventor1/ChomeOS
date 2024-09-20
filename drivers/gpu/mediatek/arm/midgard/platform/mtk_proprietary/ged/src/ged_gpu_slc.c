@@ -142,4 +142,3 @@ GED_ERROR ged_gpu_slc_exit(void)
 	return GED_OK;
 	}
 #endif /* MTK_GPU_SLC_POLICY */
-

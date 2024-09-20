@@ -982,4 +982,3 @@ MODULE_DEVICE_TABLE(of, g_ged_of_match);
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("MediaTek GED Driver");
 MODULE_AUTHOR("MediaTek Inc.");
-

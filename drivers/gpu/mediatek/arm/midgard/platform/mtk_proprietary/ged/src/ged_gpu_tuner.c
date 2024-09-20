@@ -598,4 +598,3 @@ int ged_bridge_gpu_tuner_status(
 
 	return GED_OK;
 }
-

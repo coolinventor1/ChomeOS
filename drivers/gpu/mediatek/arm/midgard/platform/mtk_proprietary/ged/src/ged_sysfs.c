@@ -80,4 +80,3 @@ void ged_sysfs_exit(void)
 	kobject_put(ged_kobj);
 	ged_kobj = NULL;
 }
-

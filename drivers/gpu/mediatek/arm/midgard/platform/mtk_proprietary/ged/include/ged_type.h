@@ -117,4 +117,3 @@ struct GED_DVFS_UM_QUERY_PACK {
 };
 
 #endif
-

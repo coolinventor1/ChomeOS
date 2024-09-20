@@ -142,4 +142,3 @@ void __gpufreq_history_memory_uninit(void)
 {
 
 }
-

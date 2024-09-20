@@ -57,4 +57,3 @@ int ged_get_top_freq_by_virt_opp(int oppidx);
 unsigned int ged_gpufreq_get_dcs_sysram(void);
 
 #endif /* __GED_GPUFREQ_V2_H__ */
-

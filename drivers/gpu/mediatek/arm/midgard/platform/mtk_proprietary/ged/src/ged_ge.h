@@ -25,4 +25,3 @@ int ged_ge_set(int ge_fd, int region_id, int u32_offset,
 int ged_dmabuf_set_name(int32_t share_fd, char *name);
 
 #endif
-

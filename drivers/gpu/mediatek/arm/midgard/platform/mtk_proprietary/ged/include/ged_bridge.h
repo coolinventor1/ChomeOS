@@ -116,4 +116,3 @@ int ged_bridge_create_timeline(
 	struct GED_BRIDGE_OUT_CREATE_TIMELINE *out);
 
 #endif
-

@@ -44,6 +44,38 @@
 
 #define MAX_STRING_LENGTH	64
 
+
+//Timer for polling battery charge status
+static struct timer_list battery_timer;
+
+static int update_pl4_values(void) {
+	acpi_status status;
+	int err;
+	unsigned long long pl4_add_value =  0;
+	unsigned long long pl4_data_value = 0;
+
+	status = acpi_evaluate_integer(NULL, "\\_SB.DPTF.TFN1.PL4A", NULL, &pl4_add_value);
+	if (ACPI_FAILURE(status)) {
+		pr_err("Failed to read pl4 address value: %s\n", acpi_format_exception(status));
+		return 0;
+	}
+
+	status = acpi_evaluate_integer(NULL, "\\_SB.DPTF.TFN1.PL4D", NULL, &pl4_data_value);
+	if (ACPI_FAILURE(status)) {
+		pr_err("Failed to read pl4 data value: %s\n", acpi_format_exception(status));
+		return 0;
+	}
+
+	pr_info("pl4_add value: 0x%llx  and pl4_data value:0x%llx\n", pl4_add_value,pl4_data_value);
+
+	err = wrmsrl_safe(pl4_add_value, (pl4_data_value*8));
+	if (err) {
+		pr_err("Failed to update to PL4 MSR: %d\n", err);
+		return 0;
+	}
+	return 1;
+}
+
 MODULE_AUTHOR("Paul Diefenbaugh");
 MODULE_AUTHOR("Alexey Starikovskiy <astarikovskiy@suse.de>");
 MODULE_DESCRIPTION("ACPI Battery Driver");
@@ -1240,6 +1272,65 @@ fail:
 	return result;
 }
 
+static int get_current_battery_charge(void) {
+	struct power_supply *psy = NULL;
+	union power_supply_propval prop;
+	int ret;
+
+	struct device *dev;
+	struct class_dev_iter iter;
+
+	// Iterate over all power supplies to find the battery
+	class_dev_iter_init(&iter, power_supply_class, NULL, NULL);
+	while ((dev = class_dev_iter_next(&iter))) {
+		 psy = dev_get_drvdata(dev);
+		 if (psy && psy->desc->type == POWER_SUPPLY_TYPE_BATTERY) {
+			  break;
+		 }
+		  psy = NULL;
+	}
+	class_dev_iter_exit(&iter);
+
+	if (!psy) {
+		pr_err("Battery not found\n");
+		return -ENODEV;
+	}
+
+        ret = power_supply_get_property(psy, POWER_SUPPLY_PROP_CAPACITY, &prop);
+	power_supply_put(psy);
+
+	if (ret < 0) {
+		pr_err("Failed to read battery charge\n");
+		return ret;
+	}
+
+	return prop.intval; // Battery capacity as a percentage
+}
+
+
+/* Function to check battery charge status
+ * This function monitors the battery charge status
+ * and once its charged above the critical threshold i.e 5%
+ * it updated the pl4 to the max
+ */
+static void check_battery_charge_status(struct timer_list *t) {
+	int battery_charge = get_current_battery_charge();
+	int ret = 0;
+
+	if (battery_charge > ACPI_BATTERY_STATE_CRITICAL ) {
+		ret  = update_pl4_values();
+		if (ret == 1){
+			pr_info("battery charge is above 4%%, PL4 updated and timer stopped.\n");
+		}else {
+			pr_info("Failed to update PL4 MSR \n");
+		}
+		return; // stop the timer
+	}
+        // Re-arm the timer for another 5 seconds
+        mod_timer(&battery_timer, jiffies + msecs_to_jiffies(5000));
+}
+
+
 static void acpi_battery_remove(struct acpi_device *device)
 {
 	struct acpi_battery *battery = NULL;
@@ -1313,12 +1404,22 @@ static int __init acpi_battery_init(void)
 	if (acpi_disabled)
 		return -ENODEV;
 
+	pr_info("Starting battery charge monitor...\n");
+	// Initialize timer
+	timer_setup(&battery_timer, check_battery_charge_status, 0);
+	// Set timer to fire in 5 seconds
+	mod_timer(&battery_timer, jiffies + msecs_to_jiffies(5000));
+
+
 	async_cookie = async_schedule(acpi_battery_init_async, NULL);
 	return 0;
 }
 
 static void __exit acpi_battery_exit(void)
 {
+	del_timer(&battery_timer);
+	pr_info("Battery charge monitor stopped.\n");
+
 	async_synchronize_cookie(async_cookie + 1);
 	if (battery_driver_registered) {
 		acpi_bus_unregister_driver(&acpi_battery_driver);

@@ -41,4 +41,3 @@ int gpueb_get_send_pin_count(void);
 #endif
 
 #endif /* __GPUEB_IPI_H__ */
-

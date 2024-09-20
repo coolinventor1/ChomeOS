@@ -14,4 +14,3 @@ unsigned long ged_monitor_3D_fence_done_time(void);
 int ged_monitor_3D_fence_get_count(void);
 
 #endif
-

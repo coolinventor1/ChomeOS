@@ -8,4 +8,3 @@
 void __gpu_smmu_config(enum gpufreq_power_state power);
 
 #endif /* __GPUSMMU_COMMOM_H__ */
-

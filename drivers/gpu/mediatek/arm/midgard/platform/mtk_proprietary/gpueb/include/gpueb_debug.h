@@ -98,4 +98,3 @@ void gpueb_trigger_wdt(const char *name);
 void gpueb_dump_status(char *log_buf, int *log_len, int log_size);
 
 #endif /* __GPUEB_DEBUG_H__ */
-

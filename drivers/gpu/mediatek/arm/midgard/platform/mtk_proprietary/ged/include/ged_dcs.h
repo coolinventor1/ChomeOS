@@ -58,4 +58,3 @@ unsigned int dcs_get_adjust_non_dcs_th(void);
 
 
 #endif /* __GED_DCS_H__ */
-

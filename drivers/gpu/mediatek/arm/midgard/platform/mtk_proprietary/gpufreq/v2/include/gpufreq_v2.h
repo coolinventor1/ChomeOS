@@ -12,20 +12,20 @@
 /**************************************************
  * Definition
  **************************************************/
-#define GPUFREQ_DEBUG_ENABLE		(0)
-#define GPUFREQ_TRACE_ENABLE		(0)
-#define GPUFREQ_FORCE_WDT_ENABLE	(0)
-#define GPUFERQ_TAG			"[GPU/FREQ]"
-#define GPUFREQ_TRACE_TAG		"[GPU/TRACE]"
-#define GPUFREQ_MEM_TABLE_IDX		(1)
-#define GPUFREQ_MAGIC_NUMBER		(0xBABADADA)
-#define GPUFREQ_MAX_OPP_NUM		(70)
-#define GPUFREQ_MAX_ADJ_NUM		(10)
-#define GPUFREQ_MAX_REG_NUM		(70)
-#define GPUFREQ_MAX_GPM3_NUM		(20)
-#define GPUFREQ_MAX_BUSTRK_NUM		(10)
-#define GPUFREQ_DUMP_INFRA_SIZE		(8192)
-#define GPUFREQ_UNREFERENCED(param)	((void)(param))
+#define GPUFREQ_DEBUG_ENABLE            (0)
+#define GPUFREQ_TRACE_ENABLE            (0)
+#define GPUFREQ_FORCE_WDT_ENABLE        (0)
+#define GPUFERQ_TAG                     "[GPU/FREQ]"
+#define GPUFREQ_TRACE_TAG               "[GPU/TRACE]"
+#define GPUFREQ_MEM_TABLE_IDX           (1)
+#define GPUFREQ_MAGIC_NUMBER            (0xBABADADA)
+#define GPUFREQ_MAX_OPP_NUM             (70)
+#define GPUFREQ_MAX_ADJ_NUM             (10)
+#define GPUFREQ_MAX_REG_NUM             (70)
+#define GPUFREQ_MAX_GPM3_NUM            (20)
+#define GPUFREQ_MAX_BUSTRK_NUM          (10)
+#define GPUFREQ_DUMP_INFRA_SIZE         (8192)
+#define GPUFREQ_UNREFERENCED(param)     ((void)(param))
 #define GPUFREQ_PROFILE_TYPE_STRING(type) \
 	( \
 		type == PROF_PWR_ON ? __stringify(PWR_ON) : \
@@ -99,23 +99,23 @@ enum gpufreq_posdiv {
 };
 
 enum gpufreq_dvfs_state {
-	DVFS_FREE		= 0,		/* 0000 0000 0000 */
-	DVFS_DISABLE		= BIT(0),	/* 0000 0000 0001 */
-	DVFS_POWEROFF		= BIT(1),	/* 0000 0000 0010 */
-	DVFS_FIX_OPP		= BIT(2),	/* 0000 0000 0100 */
-	DVFS_FIX_FREQ_VOLT	= BIT(3),	/* 0000 0000 1000 */
-	DVFS_AGING_KEEP		= BIT(4),	/* 0000 0001 0000 */
-	DVFS_SLEEP		= BIT(5),	/* 0000 0010 0000 */
-	DVFS_MSSV_TEST		= BIT(6),	/* 0000 0100 0000 */
-	DVFS_VMETER_CALI	= BIT(7),	/* 0000 1000 0000 */
-	DVFS_PRE_SLEEP		= BIT(8),	/* 0001 0000 0000 */
-	DVFS_PTP3_DEBUG		= BIT(9),	/* 0010 0000 0000 */
-	DVFS_SES_CALI		= BIT(10),	/* 0100 0000 0000 */
+	DVFS_FREE          = 0,       /* 0000 0000 0000 */
+	DVFS_DISABLE       = BIT(0),  /* 0000 0000 0001 */
+	DVFS_POWEROFF      = BIT(1),  /* 0000 0000 0010 */
+	DVFS_FIX_OPP       = BIT(2),  /* 0000 0000 0100 */
+	DVFS_FIX_FREQ_VOLT = BIT(3),  /* 0000 0000 1000 */
+	DVFS_AGING_KEEP    = BIT(4),  /* 0000 0001 0000 */
+	DVFS_SLEEP         = BIT(5),  /* 0000 0010 0000 */
+	DVFS_MSSV_TEST     = BIT(6),  /* 0000 0100 0000 */
+	DVFS_VMETER_CALI   = BIT(7),  /* 0000 1000 0000 */
+	DVFS_PRE_SLEEP     = BIT(8),  /* 0001 0000 0000 */
+	DVFS_PTP3_DEBUG    = BIT(9),  /* 0010 0000 0000 */
+	DVFS_SES_CALI      = BIT(10), /* 0100 0000 0000 */
 };
 
 enum gpufreq_target {
 	TARGET_DEFAULT = 0,
-	TARGET_GPU	 = 1,
+	TARGET_GPU     = 1,
 	TARGET_STACK,
 	TARGET_INVALID,
 };
@@ -126,77 +126,86 @@ enum gpufreq_power_state {
 };
 
 enum gpufreq_test_mode {
-	TEST_NORMAL	= 0,
+	TEST_NORMAL    = 0,
 	TEST_ADVANCED  = 1,
 	TEST_PRIVILEGE = 2,
 };
 
 enum gpufreq_config_target {
-	CONFIG_TARGET_INVALID	= -1,
-	CONFIG_TEST_MODE	= 0,
-	CONFIG_STRESS_TEST	= 1,
-	CONFIG_MARGIN		= 2,
-	CONFIG_GPM1		= 3,
-	CONFIG_GPM3		= 4,
-	CONFIG_DFD		= 5,
-	CONFIG_IMAX_GPU		= 6,
-	CONFIG_IMAX_STACK	= 7,
-	CONFIG_IMAX_SRAM	= 8,
-	CONFIG_PMAX_STACK	= 9,
-	CONFIG_DYN_GPU		= 10,
-	CONFIG_DYN_STACK	= 11,
-	CONFIG_DYN_SRAM_GPU	= 12,
-	CONFIG_DYN_SRAM_STACK   = 13,
-	CONFIG_IPS		= 14,
-	CONFIG_FAKE_MTCMOS_CTRL = 15,
-	CONFIG_MCUETM_CLK	= 16,
-	CONFIG_PTP3		= 17,
-	CONFIG_MFG2_BEFORE_OFF  = 18,
-	CONFIG_DEVAPC_HANDLE	= 19,
-	CONFIG_GPU_PROFILING	= 20,
+	CONFIG_TARGET_INVALID        = -1,
+	CONFIG_TEST_MODE             = 0,
+	CONFIG_STRESS_TEST           = 1,
+	CONFIG_MARGIN                = 2,
+	CONFIG_GPM1                  = 3,
+	CONFIG_GPM3                  = 4,
+	CONFIG_DFD                   = 5,
+	CONFIG_IMAX_GPU              = 6,
+	CONFIG_IMAX_STACK            = 7,
+	CONFIG_IMAX_SRAM             = 8,
+	CONFIG_PMAX_STACK            = 9,
+	CONFIG_DYN_GPU               = 10,
+	CONFIG_DYN_STACK             = 11,
+	CONFIG_DYN_SRAM_GPU          = 12,
+	CONFIG_DYN_SRAM_STACK        = 13,
+	CONFIG_IPS                   = 14,
+	CONFIG_FAKE_MTCMOS_CTRL      = 15,
+	CONFIG_MCUETM_CLK            = 16,
+	CONFIG_PTP3                  = 17,
+	CONFIG_MFG2_BEFORE_OFF       = 18,
+	CONFIG_DEVAPC_HANDLE         = 19,
+	CONFIG_GPU_PROFILING         = 20,
+	CONFIG_AP_IMPL_BOUNDARY      = 100, /* implement on AP */
+	CONFIG_WB_TEST_ONCE          = 101,
+	CONFIG_WB_MFG1_SLAVE_STRESS  = 102,
 };
 
 enum gpufreq_config_value {
-	CONFIG_VAL_INVALID	= -2,
-	CONFIG_VAL_IGNORE	= -1,
-	FEAT_DISABLE		= 0,
-	FEAT_ENABLE		= 1,
-	DFD_FORCE_DUMP		= 2,
-	IPS_VMIN_GET		= 3,
-	STRESS_RANDOM		= 4,
-	STRESS_TRAVERSE		= 5,
-	STRESS_MAX_MIN		= 6,
-	PTP3_SAFE_MARGIN	= 7,
-	DATA_UPDATE		= 8,
+	CONFIG_VAL_INVALID = -2,
+	CONFIG_VAL_IGNORE  = -1,
+	FEAT_DISABLE       = 0,
+	FEAT_ENABLE        = 1,
+	DFD_FORCE_DUMP     = 2,
+	IPS_VMIN_GET       = 3,
+	STRESS_RANDOM      = 4,
+	STRESS_TRAVERSE    = 5,
+	STRESS_MAX_MIN     = 6,
+	STRESS_ASCENDING   = 7,
+	STRESS_DESCENDING  = 8,
+	STRESS_SLT2        = 9,
+	PTP3_SAFE_MARGIN   = 10,
+	DATA_UPDATE        = 11,
+	DATA_LEVEL_0       = 12,
+	DATA_LEVEL_1       = 13,
+	DATA_LEVEL_2       = 14,
 };
 
 enum gpufreq_chip_type {
-	GPUIC_NORMAL		= 0,
-	GPUIC_OVERDRIVE		= 1,
+	GPUIC_NORMAL      = 0,
+	GPUIC_OVERDRIVE   = 1,
 };
 
 enum gpuppm_reserved_idx {
-	GPUPPM_DEFAULT_IDX	= -1,
-	GPUPPM_RESET_IDX	= -2,
-	GPUPPM_KEEP_IDX		= -3,
+	GPUPPM_DEFAULT_IDX = -1,
+	GPUPPM_RESET_IDX   = -2,
+	GPUPPM_KEEP_IDX    = -3,
 };
 
 enum gpuppm_limiter {
-	LIMIT_SEGMENT		= 0,
-	LIMIT_DEBUG		= 1,
-	LIMIT_GPM3		= 2,
-	LIMIT_PEAK_POWER	= 3,
-	LIMIT_THERMAL_AP	= 4,
-	LIMIT_THERMAL_EB	= 5,
-	LIMIT_SRAMRC		= 6,
-	LIMIT_BATT_OC		= 7,
-	LIMIT_BATT_PERCENT	= 8,
-	LIMIT_LOW_BATT		= 9,
-	LIMIT_PBM		= 10,
-	LIMIT_APIBOOST		= 11,
-	LIMIT_POWERHAL		= 12,
-	LIMIT_FIXCMD		= 13,
-	LIMIT_NUM		= 14,
+	LIMIT_SEGMENT      = 0,
+	LIMIT_DEBUG        = 1,
+	LIMIT_GPM3         = 2,
+	LIMIT_PEAK_POWER   = 3,
+	LIMIT_THERMAL_AP   = 4,
+	LIMIT_THERMAL_EB   = 5,
+	LIMIT_SRAMRC       = 6,
+	LIMIT_BATT_OC      = 7,
+	LIMIT_BATT_PERCENT = 8,
+	LIMIT_LOW_BATT     = 9,
+	LIMIT_PBM          = 10,
+	LIMIT_APIBOOST     = 11,
+	LIMIT_POWERHAL     = 12,
+	LIMIT_FIXCMD       = 13,
+	LIMIT_NUM          = 14,
 };
 
 enum gpuppm_limit_type {
@@ -212,7 +221,7 @@ enum gpufreq_opp_direct {
 };
 
 enum gpufreq_dvfs_mode {
-	LEGACY_SW_DVFS	= 0, /* default */
+	LEGACY_SW_DVFS    = 0, /* default */
 	SW_DUAL_LOOP_DVFS = 1,
 	HW_DUAL_LOOP_DVFS = 2,
 };
@@ -223,77 +232,77 @@ enum gpufreq_delsel_mode {
 };
 
 enum gpufreq_gpm3_prot_mode {
-	GPM3_DISABLE		= 0, /* default */
-	GPM3_0_IMAX_PROT	= 1,
-	GPM3_5_IMAX_PROT	= 2,
+	GPM3_DISABLE     = 0, /* default */
+	GPM3_0_IMAX_PROT = 1,
+	GPM3_5_IMAX_PROT = 2,
 };
 
 enum gpufreq_brcast_mode {
-	BRCAST_DISABLE		= 0, /* default */
-	BRCAST_SW_REFILLED	= 1,
-	BRCAST_WITH_AUTO_DMA	= 2,
-	BRCAST_SW_ONLY_ACK	= 3, /* SW refill and only check ACK */
+	BRCAST_DISABLE       = 0, /* default */
+	BRCAST_SW_REFILLED   = 1,
+	BRCAST_WITH_AUTO_DMA = 2,
+	BRCAST_SW_ONLY_ACK   = 3, /* SW refill and only check ACK */
 };
 
 enum gpufreq_brisket_mode {
-	BRISKET_UNSUPPORTED	= -1,
-	BRISKET_DISABLE		= 0, /* default */
-	BRISKET_ENABLE		= 1,
+	BRISKET_UNSUPPORTED = -1,
+	BRISKET_DISABLE     = 0, /* default */
+	BRISKET_ENABLE      = 1,
 };
 
 enum gpufreq_dfd_mode {
-	GPU_DFD_DISABLE	= 0, /* default */
-	GPU_DFD2_0	= 1,
-	GPU_DFD3_6	= 2,
-	GPU_DFD6_0	= 3,
+	GPU_DFD_DISABLE = 0, /* default */
+	GPU_DFD2_0      = 1,
+	GPU_DFD3_6      = 2,
+	GPU_DFD6_0      = 3,
 };
 
 enum gpufreq_profile_type {
-	PROF_PWR_ON	= 0,
-	PROF_PWR_OFF	= 1,
-	PROF_ACTIVE	= 2,
-	PROF_SLEEP	= 3,
-	PROF_DVFS	= 4,
-	PROF_TYPE_NUM	= 5,
+	PROF_PWR_ON   = 0,
+	PROF_PWR_OFF  = 1,
+	PROF_ACTIVE   = 2,
+	PROF_SLEEP    = 3,
+	PROF_DVFS     = 4,
+	PROF_TYPE_NUM = 5,
 };
 
 enum gpufreq_profile_index {
-	PROF_IDX_START	= 0,
-	PROF_IDX_END	= 1,
-	PROF_IDX_COUNT	= 2,
-	PROF_IDX_ONCE	= 3,
-	PROF_IDX_TOTAL	= 4,
-	PROF_IDX_AVG	= 5,
-	PROF_IDX_MAX	= 6,
-	PROF_IDX_MIN	= 7,
-	PROF_IDX_NUM	= 8,
+	PROF_IDX_START = 0,
+	PROF_IDX_END   = 1,
+	PROF_IDX_COUNT = 2,
+	PROF_IDX_ONCE  = 3,
+	PROF_IDX_TOTAL = 4,
+	PROF_IDX_AVG   = 5,
+	PROF_IDX_MAX   = 6,
+	PROF_IDX_MIN   = 7,
+	PROF_IDX_NUM   = 8,
 };
 
 enum gpufreq_profile_op {
 	PROF_OP_START  = 0,
-	PROF_OP_END	= 1,
+	PROF_OP_END    = 1,
 	PROF_OP_RESULT = 2,
 };
 
 enum gpufreq_bus_tracker_type {
-	BUS_VCORE_AR	= 0,
-	BUS_VCORE_AW	= 1,
-	BUS_VGPU_AR	= 2,
-	BUS_VGPU_AW	= 3,
-	BUS_GPUEB_AR	= 4,
-	BUS_GPUEB_AW	= 5,
+	BUS_VCORE_AR = 0,
+	BUS_VCORE_AW = 1,
+	BUS_VGPU_AR  = 2,
+	BUS_VGPU_AW  = 3,
+	BUS_GPUEB_AR = 4,
+	BUS_GPUEB_AW = 5,
 };
 
 /**************************************************
  * Structure
  **************************************************/
 struct gpufreq_opp_info {
-	unsigned int freq;		/* KHz */
-	unsigned int volt;		/* mV x 100 */
-	unsigned int vsram;		/* mV x 100 */
+	unsigned int freq;            /* KHz */
+	unsigned int volt;            /* mV x 100 */
+	unsigned int vsram;           /* mV x 100 */
 	enum gpufreq_posdiv posdiv;
-	unsigned int margin;		/* mV x 100 */
-	unsigned int power;		 /* mW */
+	unsigned int margin;          /* mV x 100 */
+	unsigned int power;           /* mW */
 };
 
 struct gpufreq_adj_info {
@@ -424,10 +433,19 @@ struct gpufreq_preoc_info {
 	unsigned int scale_factor;
 };
 
+struct gpufreq_slt2_bmodel {
+	unsigned int vgpu_h1;
+	unsigned int vgpu_h;
+	unsigned int vgpu_l;
+	unsigned int vstack_h1;
+	unsigned int vstack_h;
+	unsigned int vstack_l;
+};
+
 /**************************************************
  * Shared Status
  **************************************************/
-#define GPUFREQ_SHARED_STATUS_SIZE	  (sizeof(struct gpufreq_shared_status))
+#define GPUFREQ_SHARED_STATUS_SIZE      (sizeof(struct gpufreq_shared_status))
 struct gpufreq_shared_status {
 	int magic;
 	int cur_oppidx_gpu;
@@ -472,6 +490,8 @@ struct gpufreq_shared_status {
 	unsigned int lkg_ht_info_gpu;
 	unsigned int lkg_ht_info_stack;
 	unsigned int lkg_ht_info_sram;
+	unsigned int dac_low_vgpu;
+	unsigned int dac_low_vstack;
 	unsigned int cur_ceiling;
 	unsigned int cur_floor;
 	unsigned int cur_c_limiter;
@@ -491,6 +511,7 @@ struct gpufreq_shared_status {
 	unsigned int sb_version;
 	unsigned int ptp_version;
 	unsigned int dbg_version;
+	unsigned int kdbg_version;
 	unsigned int gpm1_mode;
 	unsigned int gpm3_mode;
 	unsigned int dfd_mode;
@@ -526,8 +547,7 @@ struct gpufreq_shared_status {
 	struct gpufreq_preoc_info preoc_info;
 	struct gpufreq_bus_tracker_info bus_slv_error[GPUFREQ_MAX_BUSTRK_NUM];
 	struct gpufreq_bus_tracker_info bus_slv_timeout[GPUFREQ_MAX_BUSTRK_NUM];
-	unsigned int corerepair_id;
-	unsigned int corerepair_mask;
+	struct gpufreq_slt2_bmodel slt2_bmodel;
 };
 
 /**************************************************
@@ -651,9 +671,10 @@ int gpufreq_get_oppidx_by_freq(enum gpufreq_target target, unsigned int freq);
 unsigned int gpufreq_get_leakage_power(enum gpufreq_target target, unsigned int volt);
 unsigned int gpufreq_get_dynamic_power(enum gpufreq_target target,
 	unsigned int freq, unsigned int volt);
+int gpufreq_get_cur_temperature(void);
 int gpufreq_set_limit(enum gpufreq_target target,
 	enum gpuppm_limiter limiter, int ceiling_info, int floor_info);
-int gpufreq_get_cur_limit_idx(enum gpufreq_target target, enum gpuppm_limit_type limit);
+int gpufreq_get_cur_limit_idx(enum gpufreq_target target,enum gpuppm_limit_type limit);
 unsigned int gpufreq_get_cur_limiter(enum gpufreq_target target, enum gpuppm_limit_type limit);
 int gpufreq_power_control(enum gpufreq_power_state power);
 int gpufreq_active_sleep_control(enum gpufreq_power_state power);
@@ -679,7 +700,5 @@ int gpufreq_fix_dual_custom_freq_volt(unsigned int fgpu, unsigned int vgpu,
 	unsigned int fstack, unsigned int vstack);
 int gpufreq_set_mfgsys_config(enum gpufreq_config_target target, enum gpufreq_config_value val);
 int gpufreq_mssv_commit(unsigned int target, unsigned int val);
-int gpufreq_get_core_repair(unsigned int *core_repair_mask, unsigned int *core_repair_idx);
 
 #endif /* __GPUFREQ_V2_H__ */
-

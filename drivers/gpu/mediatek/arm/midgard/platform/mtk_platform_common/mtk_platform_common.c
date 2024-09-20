@@ -586,8 +586,7 @@ static void mtk_register_dump(struct seq_file *file, void *va, u32 pa, size_t si
 
 	seq_printf(file, "==== dump register start (VA: 0x%llx, PA: 0x%08x, SIZE: 0x%zx) ====\n",
 		addr_va, addr_pa, size);
-	seq_puts(file, "                                            3 2 1 0  7 6 5 4  B A 9 8  F E D C\n");
-
+	seq_puts(file, "                                          3 2 1 0  7 6 5 4  B A 9 8  F E D C\n");
 	while (addr_va < (addr_va + size) ) {
 		seq_printf(file, "[VA: 0x%llx, PA: 0x%08x] %08x %08x %08x %08x\n",
 			addr_va, addr_pa,
@@ -645,9 +644,7 @@ static bool mtk_debug_set_gpu_always_on(struct seq_file *file)
 static int mtk_debug_dump_gpu_register(struct seq_file *file, void *data)
 {
 #define LABEL_FORMAT	"[%-20s]: "
-
 	struct kbase_device *kbdev = file->private;
-	uint valid_mask, repair_id;
 
 	if (IS_ERR_OR_NULL(kbdev))
 		return -1;
@@ -655,25 +652,19 @@ static int mtk_debug_dump_gpu_register(struct seq_file *file, void *data)
 	/* set gpu always-on */
 	seq_printf(file, LABEL_FORMAT "%s\n", "GPU ALWAYS-ON",
 		mtk_debug_set_gpu_always_on(file) ? "ENABLED" : "DISABLED");
-
-	/* get coremask info */
-	gpufreq_get_core_repair(&valid_mask, &repair_id);
-	seq_printf(file, LABEL_FORMAT "0x%08x (mask: 0x%08x)\n", "CORE_REPAIR", repair_id, valid_mask);
+	seq_printf(file, LABEL_FORMAT "0x%08x\n", "CORE_MASK", gpufreq_get_shader_present());
 
 	/* dump gpu register */
 #define READ_GPU_REGISTER_32(REG)\
 	seq_printf(file, LABEL_FORMAT "0x%08x\n", #REG, (u32)kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(REG)))
 
-	READ_GPU_REGISTER_32(GPU_ID);
 	READ_GPU_REGISTER_32(SHADER_PRESENT);
 	READ_GPU_REGISTER_32(SHADER_READY);
 
 #undef READ_GPU_REGISTER_32
 #undef LABEL_FORMAT
-
 	mtk_debug_dump_gpu_register_value(file, true);
 	return 0;
-
 }
 
 static int mtk_gpu_debugfs_open(struct inode *in, struct file *file)

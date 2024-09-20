@@ -24,4 +24,3 @@ extern int g_real_oppfreq_num;
 extern int g_real_minfreq_idx;
 
 #endif
-

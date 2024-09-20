@@ -9,7 +9,7 @@
 /**************************************************
  * Definition
  **************************************************/
-#define GPUFREQ_HISTORY_SIZE		(0x2000 >> 2)
+#define GPUFREQ_HISTORY_SIZE            (0x2000 >> 2)
 
 /**************************************************
  * Structure
@@ -23,4 +23,3 @@ int gpufreq_history_init(void);
 const unsigned int *gpufreq_history_get_log(void);
 
 #endif /* __GPUFREQ_HISTORY_H__ */
-

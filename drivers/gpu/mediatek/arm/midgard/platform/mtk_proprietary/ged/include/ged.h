@@ -21,4 +21,3 @@ void ged_get_latest_perf_state(long long *t_cpu_remained,
 				long *t_gpu_target);
 
 #endif
-

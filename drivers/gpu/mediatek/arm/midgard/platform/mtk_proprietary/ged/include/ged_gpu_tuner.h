@@ -45,4 +45,3 @@ GED_ERROR ged_gpu_tuner_exit(void);
 #endif
 
 #endif
-

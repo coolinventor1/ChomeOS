@@ -9,7 +9,7 @@
 /**************************************************
  * Definition
  **************************************************/
-#define GPUFREQ_MSSV_TEST_MODE		(0)
+#define GPUFREQ_MSSV_TEST_MODE          (0)
 
 /**************************************************
  * Enumeration
@@ -32,4 +32,3 @@ enum gpufreq_mssv_target {
 
 
 #endif /* __GPUFREQ_MSSV_H__ */
-

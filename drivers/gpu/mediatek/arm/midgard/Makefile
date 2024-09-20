@@ -105,10 +105,7 @@ CONFIG_MALI_MTK_CROSS_QUEUE_SYNC_RECOVERY_REPORT := n
 
 # make $(src) as absolute path if it is not already, by prefixing $(srctree)
 # This is to prevent any build issue due to wrong path.
-
-# MTK modify for Google build.sh
-# src:=$(if $(patsubst /%,,$(src)),$(srctree)/$(src),$(src))
-KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
+src:=$(if $(patsubst /%,,$(src)),$(srctree)/$(src),$(src))
 
 #
 # Prevent misuse when Kernel configurations are not present by default
@@ -159,11 +156,10 @@ endif
 # *** MTK ***
 #$(info *GPU [mtk-Kbuild] src = $(src))
 #$(info *GPU [mtk-Kbuild] srctree = $(srctree))
-#$(info *GPU [mtk-Kbuild] KO_CODE_PATH = $(KO_CODE_PATH))
-include $(KO_CODE_PATH)/Kbuild-mtk-custom-env
-include $(KO_CODE_PATH)/platform/mtk_platform_common/Kbuild
-ccflags-y += -I$(KO_CODE_PATH)/include
-subdir-ccflags-y += -I$(KO_CODE_PATH)/include
+include $(src)/Kbuild-mtk-custom-env
+include $(src)/platform/mtk_platform_common/Kbuild
+ccflags-y += -I$(src)/include
+subdir-ccflags-y += -I$(src)/include
 
 # Driver version string which is returned to userspace via an ioctl
 MALI_RELEASE_NAME ?= '"r48p0-00dev1"'
@@ -182,7 +178,7 @@ CONFIG_MALI_PLATFORM_NAME ?= "devicetree"
 # Kconfig passes in the name with quotes for in-tree builds - remove them.
 MALI_PLATFORM_DIR := $(shell echo $(CONFIG_MALI_PLATFORM_NAME))
 
-include $(KO_CODE_PATH)/platform/$(MALI_PLATFORM_DIR)/Kbuild
+include $(src)/platform/$(MALI_PLATFORM_DIR)/Kbuild
 
 ifeq ($(CONFIG_MALI_CSF_SUPPORT),y)
 	MALI_JIT_PRESSURE_LIMIT_BASE = 0
@@ -239,10 +235,10 @@ ccflags-y += \
 	-I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/arm/midgard/platform/mtk_proprietary/gpueb/include \
 	-I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/trusted_mem/public \
 	-I$(DEVICE_MODULES_PATH)/drivers/dma-buf/heaps \
-	#-I$(KO_CODE_PATH) \
-	#-I$(KO_CODE_PATH)/platform/$(MALI_PLATFORM_DIR) \
-	#-I$(KO_CODE_PATH)/../../../base \
-	#-I$(KO_CODE_PATH)/../../../../include
+	-I$(src) \
+	#-I$(src)/platform/$(MALI_PLATFORM_DIR) \
+	#-I$(src)/../../../base \
+	#-I$(src)/../../../../include
 
 ifeq ($(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE), y)
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/slbc
@@ -257,7 +253,8 @@ subdir-ccflags-y += $(ccflags-y)
 #
 # Kernel Modules
 #
-
+$(info *GPU [mtk-Kbuild] CONFIG_MALI_MIDGARD=$(CONFIG_MALI_MIDGARD))
+obj-$(CONFIG_MALI_MIDGARD) += mali_kbase.o
 obj-$(CONFIG_MALI_ARBITRATION) += arbitration/
 obj-$(CONFIG_MALI_KUTF)	+= tests/
 
@@ -329,29 +326,29 @@ endif
 
 
 INCLUDE_SUBDIR = \
-	$(KO_CODE_PATH)/context/Kbuild \
-	$(KO_CODE_PATH)/debug/Kbuild \
-	$(KO_CODE_PATH)/device/Kbuild \
-	$(KO_CODE_PATH)/backend/gpu/Kbuild \
-	$(KO_CODE_PATH)/mmu/Kbuild \
-	$(KO_CODE_PATH)/tl/Kbuild \
-	$(KO_CODE_PATH)/hwcnt/Kbuild \
-	$(KO_CODE_PATH)/gpu/Kbuild \
-	$(KO_CODE_PATH)/hw_access/Kbuild \
-	$(KO_CODE_PATH)/thirdparty/Kbuild \
-#	$(KO_CODE_PATH)/platform/$(MALI_PLATFORM_DIR)/Kbuild
+	$(src)/context/Kbuild \
+	$(src)/debug/Kbuild \
+	$(src)/device/Kbuild \
+	$(src)/backend/gpu/Kbuild \
+	$(src)/mmu/Kbuild \
+	$(src)/tl/Kbuild \
+	$(src)/hwcnt/Kbuild \
+	$(src)/gpu/Kbuild \
+	$(src)/hw_access/Kbuild \
+	$(src)/thirdparty/Kbuild \
+#	$(src)/platform/$(MALI_PLATFORM_DIR)/Kbuild
 
 ifeq ($(CONFIG_MALI_CSF_SUPPORT),y)
-	INCLUDE_SUBDIR += $(KO_CODE_PATH)/csf/Kbuild
+	INCLUDE_SUBDIR += $(src)/csf/Kbuild
 endif
 
 ifeq ($(CONFIG_MALI_ARBITER_SUPPORT),y)
-	INCLUDE_SUBDIR += $(KO_CODE_PATH)/arbiter/Kbuild
+	INCLUDE_SUBDIR += $(src)/arbiter/Kbuild
 endif
 
 ifeq ($(CONFIG_MALI_DEVFREQ),y)
 	ifeq ($(CONFIG_DEVFREQ_THERMAL),y)
-		INCLUDE_SUBDIR += $(KO_CODE_PATH)/ipa/Kbuild
+		INCLUDE_SUBDIR += $(src)/ipa/Kbuild
 	endif
 endif
 
@@ -365,5 +362,3 @@ endif
 
 # *** MTK Proprietary ***
 obj-y += platform/mtk_proprietary/
-
-obj-$(CONFIG_MALI_MIDGARD) += mali_kbase.o

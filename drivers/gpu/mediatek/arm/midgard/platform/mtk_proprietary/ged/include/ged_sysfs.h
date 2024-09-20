@@ -34,4 +34,3 @@ void ged_sysfs_exit(void);
 extern struct kobject *kernel_kobj;
 
 #endif
-

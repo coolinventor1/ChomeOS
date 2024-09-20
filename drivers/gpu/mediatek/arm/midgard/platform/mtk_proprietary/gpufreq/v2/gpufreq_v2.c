@@ -4,7 +4,7 @@
  */
 
 /**
- * @file	gpufreq_v2.c
+ * @file    gpufreq_v2.c
  * @brief   GPU-DVFS Driver Common Wrapper
  */
 
@@ -127,35 +127,13 @@ struct devapc_excep_callbacks bus_tracker_cb = {
  * ===============================================
  */
 
-int gpufreq_get_core_repair(unsigned int *core_repair_mask, unsigned int *core_repair_idx)
-{
-	int ret = GPUFREQ_EINVAL;
-
-	if (core_repair_mask == NULL || core_repair_idx == NULL) {
-		ret =  GPUFREQ_EINVAL;
-		goto done;
-	}
-
-	if (g_shared_status) {
-		*core_repair_mask = g_shared_status->corerepair_mask;
-		*core_repair_idx  = g_shared_status->corerepair_id;
-		ret = GPUFREQ_SUCCESS;
-	} else {
-		GPUFREQ_LOGE("null gpufreq shared memory (ENOENT)");
-		ret = GPUFREQ_ENOMEM;
-	}
-done:
-	return ret;
-}
-EXPORT_SYMBOL(gpufreq_get_core_repair);
-
 /***********************************************************************************
- * Function Name	  : gpufreq_bringup
- * Inputs			 : -
- * Outputs			: -
- * Returns			: status - Current status of bring-up
- * Description		: Check GPUFREQ bring-up status
- *					  If it's bring-up status, GPUFREQ is out-of-function
+ * Function Name      : gpufreq_bringup
+ * Inputs             : -
+ * Outputs            : -
+ * Returns            : status - Current status of bring-up
+ * Description        : Check GPUFREQ bring-up status
+ *                      If it's bring-up status, GPUFREQ is out-of-function
  ***********************************************************************************/
 unsigned int gpufreq_bringup(void)
 {
@@ -164,12 +142,12 @@ unsigned int gpufreq_bringup(void)
 EXPORT_SYMBOL(gpufreq_bringup);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_power_ctrl_enable
- * Inputs			 : -
- * Outputs			: -
- * Returns			: status - Current status of power control
- * Description		: Check whether power control of GPU HW is enable
- *					  If it's disabled, GPU HW is always power-on
+ * Function Name      : gpufreq_power_ctrl_enable
+ * Inputs             : -
+ * Outputs            : -
+ * Returns            : status - Current status of power control
+ * Description        : Check whether power control of GPU HW is enable
+ *                      If it's disabled, GPU HW is always power-on
  ***********************************************************************************/
 unsigned int gpufreq_power_ctrl_enable(void)
 {
@@ -185,12 +163,12 @@ unsigned int gpufreq_power_ctrl_enable(void)
 EXPORT_SYMBOL(gpufreq_power_ctrl_enable);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_active_sleep_ctrl_enable
- * Inputs			 : -
- * Outputs			: -
- * Returns			: status - Current status of active-idle control
- * Description		: Check whether active-idle control of GPU HW is enable
- *					  If it's disabled, GPU HW is always active
+ * Function Name      : gpufreq_active_sleep_ctrl_enable
+ * Inputs             : -
+ * Outputs            : -
+ * Returns            : status - Current status of active-idle control
+ * Description        : Check whether active-idle control of GPU HW is enable
+ *                      If it's disabled, GPU HW is always active
  ***********************************************************************************/
 unsigned int gpufreq_active_sleep_ctrl_enable(void)
 {
@@ -206,11 +184,11 @@ unsigned int gpufreq_active_sleep_ctrl_enable(void)
 EXPORT_SYMBOL(gpufreq_active_sleep_ctrl_enable);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_power_state
- * Inputs			 : -
- * Outputs			: -
- * Returns			: state - Current status of GPU power
- * Description		: Get current power state
+ * Function Name      : gpufreq_get_power_state
+ * Inputs             : -
+ * Outputs            : -
+ * Returns            : state - Current status of GPU power
+ * Description        : Get current power state
  ***********************************************************************************/
 unsigned int gpufreq_get_power_state(void)
 {
@@ -228,12 +206,12 @@ unsigned int gpufreq_get_power_state(void)
 EXPORT_SYMBOL(gpufreq_get_power_state);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_dvfs_state
- * Inputs			 : -
- * Outputs			: -
- * Returns			: state - Current status of GPU DVFS
- * Description		: Get current DVFS state
- *					  If it isn't DVFS_FREE, then DVFS is fixed in some state
+ * Function Name      : gpufreq_get_dvfs_state
+ * Inputs             : -
+ * Outputs            : -
+ * Returns            : state - Current status of GPU DVFS
+ * Description        : Get current DVFS state
+ *                      If it isn't DVFS_FREE, then DVFS is fixed in some state
  ***********************************************************************************/
 unsigned int gpufreq_get_dvfs_state(void)
 {
@@ -249,12 +227,12 @@ unsigned int gpufreq_get_dvfs_state(void)
 EXPORT_SYMBOL(gpufreq_get_dvfs_state);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_shader_present
- * Inputs			 : -
- * Outputs			: -
- * Returns			: shader_present - Current shader cores
- * Description		: Get GPU shader cores
- *					  This is for Mali GPU DDK to control power domain of shader cores
+ * Function Name      : gpufreq_get_shader_present
+ * Inputs             : -
+ * Outputs            : -
+ * Returns            : shader_present - Current shader cores
+ * Description        : Get GPU shader cores
+ *                      This is for Mali GPU DDK to control power domain of shader cores
  ***********************************************************************************/
 unsigned int gpufreq_get_shader_present(void)
 {
@@ -270,11 +248,11 @@ unsigned int gpufreq_get_shader_present(void)
 EXPORT_SYMBOL(gpufreq_get_shader_present);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_segment_id
- * Inputs			 : -
- * Outputs			: -
- * Returns			: segment_id - Segment of GPU
- * Description		: Get GPU segment ID
+ * Function Name      : gpufreq_get_segment_id
+ * Inputs             : -
+ * Outputs            : -
+ * Returns            : segment_id - Segment of GPU
+ * Description        : Get GPU segment ID
  ***********************************************************************************/
 unsigned int gpufreq_get_segment_id(void)
 {
@@ -290,11 +268,11 @@ unsigned int gpufreq_get_segment_id(void)
 EXPORT_SYMBOL(gpufreq_get_segment_id);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_dump_infra_status
- * Inputs			 : -
- * Outputs			: -
- * Returns			: -
- * Description		: Dump GPU related infra status
+ * Function Name      : gpufreq_dump_infra_status
+ * Inputs             : -
+ * Outputs            : -
+ * Returns            : -
+ * Description        : Dump GPU related infra status
  ***********************************************************************************/
 void gpufreq_dump_infra_status(void)
 {
@@ -303,11 +281,11 @@ void gpufreq_dump_infra_status(void)
 EXPORT_SYMBOL(gpufreq_dump_infra_status);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_dump_infra_status_logbuffer
- * Inputs			 : -
- * Outputs			: -
- * Returns			: -
- * Description		: Dump GPU related infra status and write to log buffer
+ * Function Name      : gpufreq_dump_infra_status_logbuffer
+ * Inputs             : -
+ * Outputs            : -
+ * Returns            : -
+ * Description        : Dump GPU related infra status and write to log buffer
  ***********************************************************************************/
 void gpufreq_dump_infra_status_logbuffer(char *log_buf, int *log_len, int log_size)
 {
@@ -316,11 +294,11 @@ void gpufreq_dump_infra_status_logbuffer(char *log_buf, int *log_len, int log_si
 EXPORT_SYMBOL(gpufreq_dump_infra_status_logbuffer);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_cur_freq
- * Inputs			 : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
- * Outputs			: -
- * Returns			: freq   - Current freq of given target
- * Description		: Query current frequency of the target
+ * Function Name      : gpufreq_get_cur_freq
+ * Inputs             : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ * Outputs            : -
+ * Returns            : freq   - Current freq of given target
+ * Description        : Query current frequency of the target
  ***********************************************************************************/
 unsigned int gpufreq_get_cur_freq(enum gpufreq_target target)
 {
@@ -368,11 +346,11 @@ done:
 EXPORT_SYMBOL(gpufreq_get_cur_out_freq);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_cur_volt
- * Inputs			 : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
- * Outputs			: -
- * Returns			: volt   - Current volt of given target
- * Description		: Query current voltage of the target
+ * Function Name      : gpufreq_get_cur_volt
+ * Inputs             : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ * Outputs            : -
+ * Returns            : volt   - Current volt of given target
+ * Description        : Query current voltage of the target
  ***********************************************************************************/
 unsigned int gpufreq_get_cur_volt(enum gpufreq_target target)
 {
@@ -394,11 +372,11 @@ done:
 EXPORT_SYMBOL(gpufreq_get_cur_volt);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_cur_vsram
- * Inputs			 : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
- * Outputs			: -
- * Returns			: vsram  - Current vsram volt of given target
- * Description		: Query current vsram voltage of the target
+ * Function Name      : gpufreq_get_cur_vsram
+ * Inputs             : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ * Outputs            : -
+ * Returns            : vsram  - Current vsram volt of given target
+ * Description        : Query current vsram voltage of the target
  ***********************************************************************************/
 unsigned int gpufreq_get_cur_vsram(enum gpufreq_target target)
 {
@@ -420,11 +398,11 @@ done:
 EXPORT_SYMBOL(gpufreq_get_cur_vsram);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_cur_power
- * Inputs			 : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
- * Outputs			: -
- * Returns			: power  - Current power of given target
- * Description		: Query current power of the target
+ * Function Name      : gpufreq_get_cur_power
+ * Inputs             : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ * Outputs            : -
+ * Returns            : power  - Current power of given target
+ * Description        : Query current power of the target
  ***********************************************************************************/
 unsigned int gpufreq_get_cur_power(enum gpufreq_target target)
 {
@@ -446,11 +424,11 @@ done:
 EXPORT_SYMBOL(gpufreq_get_cur_power);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_max_power
- * Inputs			 : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
- * Outputs			: -
- * Returns			: power  - Max power of given target in working table
- * Description		: Query maximum power of the target
+ * Function Name      : gpufreq_get_max_power
+ * Inputs             : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ * Outputs            : -
+ * Returns            : power  - Max power of given target in working table
+ * Description        : Query maximum power of the target
  ***********************************************************************************/
 unsigned int gpufreq_get_max_power(enum gpufreq_target target)
 {
@@ -472,11 +450,11 @@ done:
 EXPORT_SYMBOL(gpufreq_get_max_power);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_min_power
- * Inputs			 : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
- * Outputs			: -
- * Returns			: power  - Min power of given target in working table
- * Description		: Query minimum power of the target
+ * Function Name      : gpufreq_get_min_power
+ * Inputs             : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ * Outputs            : -
+ * Returns            : power  - Min power of given target in working table
+ * Description        : Query minimum power of the target
  ***********************************************************************************/
 unsigned int gpufreq_get_min_power(enum gpufreq_target target)
 {
@@ -498,11 +476,11 @@ done:
 EXPORT_SYMBOL(gpufreq_get_min_power);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_cur_oppidx
- * Inputs			 : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
- * Outputs			: -
- * Returns			: oppidx - Current working OPP index of given target
- * Description		: Query current working OPP index of the target
+ * Function Name      : gpufreq_get_cur_oppidx
+ * Inputs             : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ * Outputs            : -
+ * Returns            : oppidx - Current working OPP index of given target
+ * Description        : Query current working OPP index of the target
  ***********************************************************************************/
 int gpufreq_get_cur_oppidx(enum gpufreq_target target)
 {
@@ -524,11 +502,11 @@ done:
 EXPORT_SYMBOL(gpufreq_get_cur_oppidx);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_opp_num
- * Inputs			 : target  - Target of GPU DVFS (GPU, STACK, DEFAULT)
- * Outputs			: -
- * Returns			: opp_num - # of OPP index in working table of given target
- * Description		: Query number of OPP index in working table of the target
+ * Function Name      : gpufreq_get_opp_num
+ * Inputs             : target  - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ * Outputs            : -
+ * Returns            : opp_num - # of OPP index in working table of given target
+ * Description        : Query number of OPP index in working table of the target
  ***********************************************************************************/
 int gpufreq_get_opp_num(enum gpufreq_target target)
 {
@@ -550,12 +528,12 @@ done:
 EXPORT_SYMBOL(gpufreq_get_opp_num);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_freq_by_idx
- * Inputs			 : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
- *					  oppidx - Worknig OPP index of the target
- * Outputs			: -
- * Returns			: freq   - Freq of given target at given working OPP index
- * Description		: Query freq of the target by working OPP index
+ * Function Name      : gpufreq_get_freq_by_idx
+ * Inputs             : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ *                      oppidx - Worknig OPP index of the target
+ * Outputs            : -
+ * Returns            : freq   - Freq of given target at given working OPP index
+ * Description        : Query freq of the target by working OPP index
  ***********************************************************************************/
 unsigned int gpufreq_get_freq_by_idx(enum gpufreq_target target, int oppidx)
 {
@@ -592,12 +570,12 @@ done:
 EXPORT_SYMBOL(gpufreq_get_freq_by_idx);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_power_by_idx
- * Inputs			 : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
- *					  oppidx - Worknig OPP index of the target
- * Outputs			: -
- * Returns			: power  - Power of given target at given working OPP index
- * Description		: Query volt of the target by working OPP index
+ * Function Name      : gpufreq_get_power_by_idx
+ * Inputs             : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ *                      oppidx - Worknig OPP index of the target
+ * Outputs            : -
+ * Returns            : power  - Power of given target at given working OPP index
+ * Description        : Query volt of the target by working OPP index
  ***********************************************************************************/
 unsigned int gpufreq_get_power_by_idx(enum gpufreq_target target, int oppidx)
 {
@@ -634,12 +612,12 @@ done:
 EXPORT_SYMBOL(gpufreq_get_power_by_idx);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_oppidx_by_freq
- * Inputs			 : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
- *					  freq   - Freq of the target
- * Outputs			: -
- * Returns			: oppidx - Working OPP index of given target that has given freq
- * Description		: Query working OPP index of the target that has the frequency
+ * Function Name      : gpufreq_get_oppidx_by_freq
+ * Inputs             : target - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ *                      freq   - Freq of the target
+ * Outputs            : -
+ * Returns            : oppidx - Working OPP index of given target that has given freq
+ * Description        : Query working OPP index of the target that has the frequency
  ***********************************************************************************/
 int gpufreq_get_oppidx_by_freq(enum gpufreq_target target, unsigned int freq)
 {
@@ -676,12 +654,12 @@ done:
 EXPORT_SYMBOL(gpufreq_get_oppidx_by_freq);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_leakage_power
- * Inputs			 : target	- Target of GPU DVFS (GPU, STACK, DEFAULT)
- *					  volt	  - Voltage of the target
- * Outputs			: -
- * Returns			: p_leakage - Leakage power of given target computed by given volt
- * Description		: Compute leakage power of the target by the voltage
+ * Function Name      : gpufreq_get_leakage_power
+ * Inputs             : target    - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ *                      volt      - Voltage of the target
+ * Outputs            : -
+ * Returns            : p_leakage - Leakage power of given target computed by given volt
+ * Description        : Compute leakage power of the target by the voltage
  ***********************************************************************************/
 unsigned int gpufreq_get_leakage_power(enum gpufreq_target target, unsigned int volt)
 {
@@ -718,14 +696,14 @@ done:
 EXPORT_SYMBOL(gpufreq_get_leakage_power);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_dynamic_power
- * Inputs			 : target	- Target of GPU DVFS (GPU, STACK, DEFAULT)
- *					  freq	  - Frequency of the target
- *					  volt	  - Voltage of the target
- * Outputs			: -
- * Returns			: p_dynamic - Dynamic power of given target computed by given freq
- *								  and volt
- * Description		: Compute dynamic power of the target by the frequency and voltage
+ * Function Name      : gpufreq_get_dynamic_power
+ * Inputs             : target    - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ *                      freq      - Frequency of the target
+ *                      volt      - Voltage of the target
+ * Outputs            : -
+ * Returns            : p_dynamic - Dynamic power of given target computed by given freq
+ *                                  and volt
+ * Description        : Compute dynamic power of the target by the frequency and voltage
  ***********************************************************************************/
 unsigned int gpufreq_get_dynamic_power(enum gpufreq_target target,
 	unsigned int freq, unsigned int volt)
@@ -749,13 +727,33 @@ done:
 EXPORT_SYMBOL(gpufreq_get_dynamic_power);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_power_control
- * Inputs			 : power		  - Target power state
- * Outputs			: -
- * Returns			: power_count	- Success
- *					  GPUFREQ_EINVAL - Failure
- *					  GPUFREQ_ENOENT - Null implementation
- * Description		: Control power state of whole MFG system
+ * Function Name      : gpufreq_get_cur_temperature
+ * Inputs             : -
+ * Outputs            : -
+ * Returns            : temper - Current temperature of GPU
+ * Description        : Query current temperature of GPU
+ ***********************************************************************************/
+int gpufreq_get_cur_temperature(void)
+{
+	int temper = -274;
+
+	if (g_shared_status)
+		temper = g_shared_status->temperature;
+	else
+		GPUFREQ_LOGE("null gpufreq shared memory (ENOENT)");
+
+	return temper;
+}
+EXPORT_SYMBOL(gpufreq_get_cur_temperature);
+
+/***********************************************************************************
+ * Function Name      : gpufreq_power_control
+ * Inputs             : power          - Target power state
+ * Outputs            : -
+ * Returns            : power_count    - Success
+ *                      GPUFREQ_EINVAL - Failure
+ *                      GPUFREQ_ENOENT - Null implementation
+ * Description        : Control power state of whole MFG system
  ***********************************************************************************/
 int gpufreq_power_control(enum gpufreq_power_state power)
 {
@@ -805,13 +803,13 @@ done:
 EXPORT_SYMBOL(gpufreq_power_control);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_active_sleep_control
- * Inputs			 : power		  - Target power state
- * Outputs			: -
- * Returns			: active_count   - Success
- *					  GPUFREQ_EINVAL - Failure
- *					  GPUFREQ_ENOENT - Null implementation
- * Description		: Control runtime active-idle state of GPU
+ * Function Name      : gpufreq_active_sleep_control
+ * Inputs             : power          - Target power state
+ * Outputs            : -
+ * Returns            : active_count   - Success
+ *                      GPUFREQ_EINVAL - Failure
+ *                      GPUFREQ_ENOENT - Null implementation
+ * Description        : Control runtime active-idle state of GPU
  ***********************************************************************************/
 int gpufreq_active_sleep_control(enum gpufreq_power_state power)
 {
@@ -860,15 +858,15 @@ done:
 EXPORT_SYMBOL(gpufreq_active_sleep_control);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_commit
- * Inputs			 : target		  - Target of GPU DVFS (GPU, STACK, DEFAULT)
- *					  oppidx		  - Working OPP index of the target
- * Outputs			: -
- * Returns			: GPUFREQ_SUCCESS - Success
- *					  GPUFREQ_EINVAL  - Failure
- *					  GPUFREQ_ENOENT  - Null implementation
- * Description		: Commit DVFS request to the target with working OPP index
- *					  It will be constrained by the limit recorded in GPU PPM
+ * Function Name      : gpufreq_commit
+ * Inputs             : target          - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ *                      oppidx          - Working OPP index of the target
+ * Outputs            : -
+ * Returns            : GPUFREQ_SUCCESS - Success
+ *                      GPUFREQ_EINVAL  - Failure
+ *                      GPUFREQ_ENOENT  - Null implementation
+ * Description        : Commit DVFS request to the target with working OPP index
+ *                      It will be constrained by the limit recorded in GPU PPM
  ***********************************************************************************/
 int gpufreq_commit(enum gpufreq_target target, int oppidx)
 {
@@ -916,15 +914,15 @@ done:
 EXPORT_SYMBOL(gpufreq_commit);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_dual_commit
- * Inputs			 : gpu_oppidx	  - Working OPP index of GPU
- *					  stack_oppidx	- Working OPP index of STACK
- * Outputs			: -
- * Returns			: GPUFREQ_SUCCESS - Success
- *					  GPUFREQ_EINVAL  - Failure
- *					  GPUFREQ_ENOENT  - Null implementation
- * Description		: Commit DVFS request to both GPU & STACK with working OPP index
- *					  It will be constrained by the limit recorded in GPU PPM
+ * Function Name      : gpufreq_dual_commit
+ * Inputs             : gpu_oppidx      - Working OPP index of GPU
+ *                      stack_oppidx    - Working OPP index of STACK
+ * Outputs            : -
+ * Returns            : GPUFREQ_SUCCESS - Success
+ *                      GPUFREQ_EINVAL  - Failure
+ *                      GPUFREQ_ENOENT  - Null implementation
+ * Description        : Commit DVFS request to both GPU & STACK with working OPP index
+ *                      It will be constrained by the limit recorded in GPU PPM
  ***********************************************************************************/
 int gpufreq_dual_commit(int gpu_oppidx, int stack_oppidx)
 {
@@ -970,17 +968,17 @@ done:
 EXPORT_SYMBOL(gpufreq_dual_commit);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_set_limit
- * Inputs			 : target		  - Target of GPU DVFS (GPU, STACK, DEFAULT)
- *					  limiter		 - Pre-defined user that set limit to GPU DVFS
- *					  ceiling_info	- Upper limit info (oppidx, freq, volt, power, ...)
- *					  floor_info	  - Lower limit info (oppidx, freq, volt, power, ...)
- * Outputs			: -
- * Returns			: GPUFREQ_SUCCESS - Success
- *					  GPUFREQ_EINVAL  - Failure
- *					  GPUFREQ_ENOENT  - Null implementation
- * Description		: Set ceiling and floor limit to GPU DVFS by specified limiter
- *					  It will immediately trigger DVFS if current OPP violates limit
+ * Function Name      : gpufreq_set_limit
+ * Inputs             : target          - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ *                      limiter         - Pre-defined user that set limit to GPU DVFS
+ *                      ceiling_info    - Upper limit info (oppidx, freq, volt, power, ...)
+ *                      floor_info      - Lower limit info (oppidx, freq, volt, power, ...)
+ * Outputs            : -
+ * Returns            : GPUFREQ_SUCCESS - Success
+ *                      GPUFREQ_EINVAL  - Failure
+ *                      GPUFREQ_ENOENT  - Null implementation
+ * Description        : Set ceiling and floor limit to GPU DVFS by specified limiter
+ *                      It will immediately trigger DVFS if current OPP violates limit
  ***********************************************************************************/
 int gpufreq_set_limit(enum gpufreq_target target,
 	enum gpuppm_limiter limiter, int ceiling_info, int floor_info)
@@ -1033,12 +1031,12 @@ done:
 EXPORT_SYMBOL(gpufreq_set_limit);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_cur_limit_idx
- * Inputs			 : target	- Target of GPU DVFS (GPU, STACK, DEFAULT)
- *					  limit	 - Type of limit (GPUPPM_CEILING, GPUPPM_FLOOR)
- * Outputs			: -
- * Returns			: limit_idx - Working OPP index of ceiling or floor
- * Description		: Query current working OPP index of ceiling or floor limit
+ * Function Name      : gpufreq_get_cur_limit_idx
+ * Inputs             : target    - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ *                      limit     - Type of limit (GPUPPM_CEILING, GPUPPM_FLOOR)
+ * Outputs            : -
+ * Returns            : limit_idx - Working OPP index of ceiling or floor
+ * Description        : Query current working OPP index of ceiling or floor limit
  ***********************************************************************************/
 int gpufreq_get_cur_limit_idx(enum gpufreq_target target, enum gpuppm_limit_type limit)
 {
@@ -1066,12 +1064,12 @@ done:
 EXPORT_SYMBOL(gpufreq_get_cur_limit_idx);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_cur_limiter
- * Inputs			 : target  - Target of GPU DVFS (GPU, STACK, DEFAULT)
- *					  limit   - Type of limit (GPUPPM_CEILING, GPUPPM_FLOOR)
- * Outputs			: -
- * Returns			: limiter - Pre-defined user that set limit to GPU DVFS
- * Description		: Query which user decide current ceiling and floor OPP index
+ * Function Name      : gpufreq_get_cur_limiter
+ * Inputs             : target  - Target of GPU DVFS (GPU, STACK, DEFAULT)
+ *                      limit   - Type of limit (GPUPPM_CEILING, GPUPPM_FLOOR)
+ * Outputs            : -
+ * Returns            : limiter - Pre-defined user that set limit to GPU DVFS
+ * Description        : Query which user decide current ceiling and floor OPP index
  ***********************************************************************************/
 unsigned int gpufreq_get_cur_limiter(enum gpufreq_target target, enum gpuppm_limit_type limit)
 {
@@ -1099,12 +1097,12 @@ done:
 EXPORT_SYMBOL(gpufreq_get_cur_limiter);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_core_mask_table
- * Inputs			 : -
- * Outputs			: -
- * Returns			: core_mask_table  - Pointer to array of core mask structure
- * Description		: Get core mask table
- *					  This is for DCS to scale the number of shader cores
+ * Function Name      : gpufreq_get_core_mask_table
+ * Inputs             : -
+ * Outputs            : -
+ * Returns            : core_mask_table  - Pointer to array of core mask structure
+ * Description        : Get core mask table
+ *                      This is for DCS to scale the number of shader cores
  ***********************************************************************************/
 struct gpufreq_core_mask_info *gpufreq_get_core_mask_table(void)
 {
@@ -1121,12 +1119,12 @@ struct gpufreq_core_mask_info *gpufreq_get_core_mask_table(void)
 EXPORT_SYMBOL(gpufreq_get_core_mask_table);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_core_num
- * Inputs			 : -
- * Outputs			: -
- * Returns			: core_num  - # of GPU Shader cores
- * Description		: Get number of GPU shader cores
- *					  This is for DCS to scale the number of shader cores
+ * Function Name      : gpufreq_get_core_num
+ * Inputs             : -
+ * Outputs            : -
+ * Returns            : core_num  - # of GPU Shader cores
+ * Description        : Get number of GPU shader cores
+ *                      This is for DCS to scale the number of shader cores
  ***********************************************************************************/
 unsigned int gpufreq_get_core_num(void)
 {
@@ -1143,11 +1141,11 @@ unsigned int gpufreq_get_core_num(void)
 EXPORT_SYMBOL(gpufreq_get_core_num);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_pdca_config
- * Inputs			 : power		  - Target power state
- * Outputs			: -
- * Returns			: -
- * Description		: Manually control PDCA setting
+ * Function Name      : gpufreq_pdca_config
+ * Inputs             : power          - Target power state
+ * Outputs            : -
+ * Returns            : -
+ * Description        : Manually control PDCA setting
  ***********************************************************************************/
 void gpufreq_pdca_config(enum gpufreq_power_state power)
 {
@@ -1173,11 +1171,11 @@ void gpufreq_pdca_config(enum gpufreq_power_state power)
 EXPORT_SYMBOL(gpufreq_pdca_config);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_fake_mtcmos_control
- * Inputs			 : power		  - Target power state
- * Outputs			: -
- * Returns			: -
- * Description		: Fake PWR_CON value of SPM MFG register
+ * Function Name      : gpufreq_fake_mtcmos_control
+ * Inputs             : power          - Target power state
+ * Outputs            : -
+ * Returns            : -
+ * Description        : Fake PWR_CON value of SPM MFG register
  ***********************************************************************************/
 void gpufreq_fake_mtcmos_control(enum gpufreq_power_state power)
 {
@@ -1189,8 +1187,8 @@ void gpufreq_fake_mtcmos_control(enum gpufreq_power_state power)
 EXPORT_SYMBOL(gpufreq_fake_mtcmos_control);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_update_debug_opp_info
- * Description		: Only for GPUFREQ internal debug purpose
+ * Function Name      : gpufreq_update_debug_opp_info
+ * Description        : Only for GPUFREQ internal debug purpose
  ***********************************************************************************/
 int gpufreq_update_debug_opp_info(void)
 {
@@ -1218,8 +1216,8 @@ int gpufreq_update_debug_opp_info(void)
 }
 
 /***********************************************************************************
- * Function Name	  : gpufreq_get_working_table
- * Description		: Only for GPUFREQ internal debug purpose
+ * Function Name      : gpufreq_get_working_table
+ * Description        : Only for GPUFREQ internal debug purpose
  ***********************************************************************************/
 const struct gpufreq_opp_info *gpufreq_get_working_table(enum gpufreq_target target)
 {
@@ -1241,8 +1239,8 @@ done:
 EXPORT_SYMBOL(gpufreq_get_working_table);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_switch_limit
- * Description		: Only for GPUFREQ internal debug purpose
+ * Function Name      : gpufreq_switch_limit
+ * Description        : Only for GPUFREQ internal debug purpose
  ***********************************************************************************/
 int gpufreq_switch_limit(enum gpufreq_target target,
 	enum gpuppm_limiter limiter, int c_enable, int f_enable)
@@ -1291,8 +1289,8 @@ done:
 }
 
 /***********************************************************************************
- * Function Name	  : gpufreq_fix_target_oppidx
- * Description		: Only for GPUFREQ internal debug purpose
+ * Function Name      : gpufreq_fix_target_oppidx
+ * Description        : Only for GPUFREQ internal debug purpose
  ***********************************************************************************/
 int gpufreq_fix_target_oppidx(enum gpufreq_target target, int oppidx)
 {
@@ -1341,8 +1339,8 @@ done:
 }
 
 /***********************************************************************************
- * Function Name	  : gpufreq_fix_dual_target_oppidx
- * Description		: Only for GPUFREQ internal debug purpose
+ * Function Name      : gpufreq_fix_dual_target_oppidx
+ * Description        : Only for GPUFREQ internal debug purpose
  ***********************************************************************************/
 int gpufreq_fix_dual_target_oppidx(int gpu_oppidx, int stack_oppidx)
 {
@@ -1385,8 +1383,8 @@ done:
 }
 
 /***********************************************************************************
- * Function Name	  : gpufreq_fix_custom_freq_volt
- * Description		: Only for GPUFREQ internal debug purpose
+ * Function Name      : gpufreq_fix_custom_freq_volt
+ * Description        : Only for GPUFREQ internal debug purpose
  ***********************************************************************************/
 int gpufreq_fix_custom_freq_volt(enum gpufreq_target target,
 	unsigned int freq, unsigned int volt)
@@ -1437,8 +1435,8 @@ done:
 }
 
 /***********************************************************************************
- * Function Name	  : gpufreq_fix_dual_custom_freq_volt
- * Description		: Only for GPUFREQ internal debug purpose
+ * Function Name      : gpufreq_fix_dual_custom_freq_volt
+ * Description        : Only for GPUFREQ internal debug purpose
  ***********************************************************************************/
 int gpufreq_fix_dual_custom_freq_volt(unsigned int fgpu, unsigned int vgpu,
 	unsigned int fstack, unsigned int vstack)
@@ -1484,8 +1482,8 @@ done:
 }
 
 /***********************************************************************************
- * Function Name	  : gpufreq_set_mfgsys_config
- * Description		: Only for GPUFREQ internal debug purpose
+ * Function Name      : gpufreq_set_mfgsys_config
+ * Description        : Only for GPUFREQ internal debug purpose
  ***********************************************************************************/
 int gpufreq_set_mfgsys_config(enum gpufreq_config_target target, enum gpufreq_config_value val)
 {
@@ -1493,7 +1491,7 @@ int gpufreq_set_mfgsys_config(enum gpufreq_config_target target, enum gpufreq_co
 	int ret = GPUFREQ_SUCCESS;
 
 	/* implement on EB */
-	if (g_gpueb_support && g_gpufreq_ready) {
+	if (g_gpueb_support && g_gpufreq_ready && target < CONFIG_AP_IMPL_BOUNDARY) {
 		raw_spin_lock_irqsave(&gpufreq_ipi_lock, g_ipi_irq_flags);
 		send_msg.cmd_id = CMD_SET_MFGSYS_CONFIG;
 		send_msg.u.mfg_cfg.target = target;
@@ -1516,8 +1514,8 @@ int gpufreq_set_mfgsys_config(enum gpufreq_config_target target, enum gpufreq_co
 EXPORT_SYMBOL(gpufreq_set_mfgsys_config);
 
 /***********************************************************************************
- * Function Name	  : gpufreq_mssv_commit
- * Description		: Only for GPUFREQ MSSV test purpose
+ * Function Name      : gpufreq_mssv_commit
+ * Description        : Only for GPUFREQ MSSV test purpose
  ***********************************************************************************/
 int gpufreq_mssv_commit(unsigned int target, unsigned int val)
 {
@@ -1557,8 +1555,8 @@ int gpufreq_mssv_commit(unsigned int target, unsigned int val)
 }
 
 /***********************************************************************************
- * Function Name	  : gpufreq_ipi_to_gpueb
- * Description		: Only for GPUFREQ internal IPI purpose
+ * Function Name      : gpufreq_ipi_to_gpueb
+ * Description        : Only for GPUFREQ internal IPI purpose
  ***********************************************************************************/
 static int gpufreq_ipi_to_gpueb(struct gpufreq_ipi_data data)
 {
@@ -1595,8 +1593,8 @@ done:
 }
 
 /***********************************************************************************
- * Function Name	  : gpufreq_validate_target
- * Description		: Validate gpufreq target and re-assign default target
+ * Function Name      : gpufreq_validate_target
+ * Description        : Validate gpufreq target and re-assign default target
  ***********************************************************************************/
 static int gpufreq_validate_target(unsigned int *target)
 {
@@ -1616,8 +1614,8 @@ static int gpufreq_validate_target(unsigned int *target)
 }
 
 /***********************************************************************************
- * Function Name	  : gpufreq_dump_infra_status_no_lock
- * Description		: Only for GPUFREQ internal use
+ * Function Name      : gpufreq_dump_infra_status_no_lock
+ * Description        : Only for GPUFREQ internal use
  ***********************************************************************************/
 static void gpufreq_dump_infra_status_no_lock(char *log_buf, int *log_len, int log_size)
 {
@@ -1633,8 +1631,8 @@ static void gpufreq_dump_infra_status_no_lock(char *log_buf, int *log_len, int l
 }
 
 /***********************************************************************************
- * Function Name	  : gpufreq_dump_dvfs_status
- * Description		: Dump DVFS status from shared memory
+ * Function Name      : gpufreq_dump_dvfs_status
+ * Description        : Dump DVFS status from shared memory
  ***********************************************************************************/
 static void gpufreq_dump_dvfs_status(char *log_buf, int *log_len, int log_size)
 {
@@ -1707,8 +1705,8 @@ static void gpufreq_dump_dvfs_status(char *log_buf, int *log_len, int log_size)
 }
 
 /***********************************************************************************
- * Function Name	  : gpufreq_dump_power_tracker_status
- * Description		: Dump PDC power tracker status
+ * Function Name      : gpufreq_dump_power_tracker_status
+ * Description        : Dump PDC power tracker status
  ***********************************************************************************/
 static void gpufreq_dump_power_tracker_status(void)
 {
@@ -1724,8 +1722,8 @@ static void gpufreq_dump_power_tracker_status(void)
 }
 
 /***********************************************************************************
- * Function Name	  : gpufreq_abort
- * Description		: Trigger exception when fatal error and dump infra status
+ * Function Name      : gpufreq_abort
+ * Description        : Trigger exception when fatal error and dump infra status
  ***********************************************************************************/
 static void gpufreq_abort(void)
 {
@@ -1910,6 +1908,14 @@ static int gpufreq_gpueb_init(void)
 	struct gpufreq_ipi_data send_msg = {};
 	void __iomem *gpueb_gpr_addr = NULL;
 
+	/* power on GPUEB */
+	ret = gpueb_ctrl(GHPM_ON, MFG1_OFF, SUSPEND_POWER_ON);
+	if (unlikely(ret)) {
+		GPUFREQ_LOGE("fail to power on GPUEB (%d)", ret);
+		gpufreq_abort();
+		goto done;
+	}
+
 	/* init ipi channel */
 	g_ipi_channel = gpueb_get_send_PIN_ID_by_name("IPI_ID_GPUFREQ");
 	if (unlikely(g_ipi_channel < 0)) {
@@ -1924,6 +1930,7 @@ static int gpufreq_gpueb_init(void)
 	g_ipi_magic = readl(gpueb_gpr_addr);
 	if (unlikely(!g_ipi_magic)) {
 		GPUFREQ_LOGE("fail to init ipi magic number");
+		gpufreq_abort();
 		ret = GPUFREQ_EINVAL;
 		goto done;
 	}
@@ -1939,6 +1946,14 @@ static int gpufreq_gpueb_init(void)
 	if (unlikely(ret))
 		GPUFREQ_LOGE("fail to init gpufreq shared memory");
 	raw_spin_unlock_irqrestore(&gpufreq_ipi_lock, g_ipi_irq_flags);
+
+	/* power off GPUEB */
+	ret = gpueb_ctrl(GHPM_OFF, MFG1_OFF, SUSPEND_POWER_OFF);
+	if (unlikely(ret)) {
+		GPUFREQ_LOGE("fail to power off GPUEB (%d)", ret);
+		gpufreq_abort();
+		goto done;
+	}
 
 done:
 	return ret;
@@ -2033,4 +2048,3 @@ module_exit(gpufreq_wrapper_exit);
 MODULE_DEVICE_TABLE(of, g_gpufreq_wrapper_of_match);
 MODULE_DESCRIPTION("MediaTek GPU-DVFS wrapper driver");
 MODULE_LICENSE("GPL");
-

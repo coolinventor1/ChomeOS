@@ -69,4 +69,3 @@ GED_ERROR ged_thread_destroy(GED_THREAD_HANDLE hThread)
 	ged_free(psThreadData, sizeof(struct GED_THREAD_DATA));
 	return GED_OK;
 }
-

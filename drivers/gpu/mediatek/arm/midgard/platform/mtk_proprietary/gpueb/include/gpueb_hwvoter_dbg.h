@@ -23,4 +23,3 @@ struct hwvoter_ipi_test_t {
 extern int gpueb_hw_voter_dbg_init(void);
 
 #endif  /* __GPUEB_HW_VOTER_DBG_H__ */
-

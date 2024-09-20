@@ -19,9 +19,6 @@ $(info *GPU [mtk-Kbuild] KO_CODE_PATH = $(KO_CODE_PATH))
 $(info *GPU [mtk-Kbuild] DEVICE_MODULES_PATH = $(DEVICE_MODULES_PATH))
 endif
 
-# build support for a ARM Mali Midgard GPU
-CONFIG_MALI_MIDGARD := $(CONFIG_MTK_GPU_SUPPORT)
-
 # use mtk platform
 CONFIG_MALI_PLATFORM_NAME := $(MTK_PLATFORM)
 

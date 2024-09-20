@@ -81,4 +81,3 @@ struct pdma_sram {
 void pdma_lock_reclaim(u32 kctx_id);
 
 #endif /* GPU_PDMA_H */
-

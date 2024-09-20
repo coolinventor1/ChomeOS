@@ -28,4 +28,3 @@ struct gpueb_reserve_mblock {
 extern struct gpueb_reserve_mblock *gpueb_reserve_mblock_ary;
 
 #endif /* __GPUEB_RESERVED_MEM_H__ */
-

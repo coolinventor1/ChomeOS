@@ -38,4 +38,3 @@ struct gpumpu_ipi_send_data {
 int gpueb_gpumpu_init(struct platform_device *pdev);
 
 #endif /* __GPUEB_GPUMPU_H__ */
-

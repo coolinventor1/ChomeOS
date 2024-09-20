@@ -71,4 +71,3 @@ struct GpuRawCounter {
 };
 
 #endif /* __GED_ASYNC_H__ */
-

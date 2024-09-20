@@ -9,15 +9,15 @@
 /**************************************************
  * Definition
  **************************************************/
-#define LIMITOP(_limiter, _name, _priority, _ceiling, _c_en, _floor, _f_en)\
-	{\
-		.limiter = _limiter,\
-		.name = _name,\
-		.priority = _priority,\
-		.ceiling = _ceiling,\
-		.c_enable = _c_en,\
-		.floor = _floor,\
-		.f_enable = _f_en,\
+#define LIMITOP(_limiter, _name, _priority, _ceiling, _c_en, _floor, _f_en) \
+	{                                      \
+		.limiter = _limiter,               \
+		.name = _name,                     \
+		.priority = _priority,             \
+		.ceiling = _ceiling,               \
+		.c_enable = _c_en,                 \
+		.floor = _floor,                   \
+		.f_enable = _f_en,                 \
 	}
 
 /**************************************************
@@ -25,7 +25,7 @@
  **************************************************/
 enum gpuppm_priority {
 	GPUPPM_PRIO_NONE = 0, /* the lowest priority */
-	GPUPPM_PRIO_1 = 1,
+	GPUPPM_PRIO_1    = 1,
 	GPUPPM_PRIO_2,
 	GPUPPM_PRIO_3,
 	GPUPPM_PRIO_4,
@@ -72,4 +72,3 @@ unsigned int gpuppm_get_c_limiter(void);
 unsigned int gpuppm_get_f_limiter(void);
 
 #endif /* __GPUPPM_H__ */
-

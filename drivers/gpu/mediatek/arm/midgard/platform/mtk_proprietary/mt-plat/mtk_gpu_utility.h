@@ -117,4 +117,3 @@ void mtk_gpu_fence_debug_dump(int fd, int pid, int type, int timeouts);
 #endif
 
 #endif
-

@@ -42,4 +42,3 @@ int gpueb_log_if_open(struct inode *inode, struct file *file);
 extern struct device_attribute dev_attr_gpueb_mobile_log;
 
 #endif /* __GPUEB_LOGGER_H__ */
-

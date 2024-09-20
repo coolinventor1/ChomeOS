@@ -47,4 +47,3 @@ struct GED_FILE_PRIVATE_BASE {
 };
 
 #endif
-

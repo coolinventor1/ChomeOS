@@ -120,4 +120,3 @@ extern spinlock_t gsGpuUtilLock;
 
 // extern unsigned int g_gpufreqv2;
 #endif
-

@@ -42,4 +42,3 @@ void ged_hashtable_iterator_delete(GED_HASHTABLE_HANDLE hHashTable,
 unsigned long ged_hashtable_get_count(GED_HASHTABLE_HANDLE hHashTable);
 
 #endif
-

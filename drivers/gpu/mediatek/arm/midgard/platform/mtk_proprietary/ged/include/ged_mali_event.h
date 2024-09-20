@@ -53,4 +53,3 @@ int ged_mali_event_register_gpu_reset_done_callback(gpu_reset_done_notify_callba
 int ged_mali_event_unregister_gpu_reset_done_callback(gpu_reset_done_notify_callback func_cb);
 
 #endif /* __GED_MALI_EVENT_H__ */
-

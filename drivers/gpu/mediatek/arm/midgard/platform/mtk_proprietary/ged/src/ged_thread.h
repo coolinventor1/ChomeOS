@@ -18,4 +18,3 @@ GED_ERROR ged_thread_create(GED_THREAD_HANDLE *phThread,
 GED_ERROR ged_thread_destroy(GED_THREAD_HANDLE hThread);
 
 #endif
-

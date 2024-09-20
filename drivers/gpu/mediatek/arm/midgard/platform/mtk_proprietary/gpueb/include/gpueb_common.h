@@ -81,4 +81,3 @@ int mfg0_pwr_sta(void);
 int is_gpueb_wfi(void);
 
 #endif /* __GPUEB_COMMON_H__ */
-

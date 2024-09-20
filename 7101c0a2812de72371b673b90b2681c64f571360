@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7f03b4_d38e30a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529893
+      },
+      "writtenOn": "2024-09-20T22:08:09Z",
+      "side": 1,
+      "message": "wifi_matfunc on zork/gumboz looks good.  https://ci.chromium.org/ui/p/chromeos/builders/testplatform/cros_test_platform/b8736256963082089617",
+      "revId": "7101c0a2812de72371b673b90b2681c64f571360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

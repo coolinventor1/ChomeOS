@@ -306,4 +306,3 @@ int ged_mali_event_unregister_gpu_reset_done_callback(gpu_reset_done_notify_call
 	return ret;
 }
 EXPORT_SYMBOL(ged_mali_event_unregister_gpu_reset_done_callback);
-

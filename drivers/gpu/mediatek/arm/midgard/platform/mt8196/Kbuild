@@ -19,7 +19,7 @@
 #
 #
 
-include $(srctree)/$(src)/Kbuild-mtk-custom-env
+include $(src)/Kbuild-mtk-custom-env
 
 mali_kbase-y += \
 	platform/$(MALI_PLATFORM_DIR)/mali_kbase_config_mt8196.o
@@ -28,4 +28,3 @@ ccflags-y += \
 	-I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/base/power/include
 ccflags-y += \
 	-I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat
-

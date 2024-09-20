@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0045c6f_a0fe01a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-09-20T08:03:57Z",
+      "side": 1,
+      "message": "That won\u0027t be accepted by upstream. The node names are supposed to be generic.\n\nIf you actually need to know which component it is, you should read the compatible string from the device tree under `/proc/device-tree/...`",
+      "revId": "2bfc9d9b809939ffa846e8be23f9927cc187b950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

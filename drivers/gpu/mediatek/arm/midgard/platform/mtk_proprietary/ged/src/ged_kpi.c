@@ -2907,6 +2907,7 @@ GED_ERROR ged_kpi_target_fps_hint(int promotion_enable, int target_fps)
 	trace_ged_tracing_mark_write(5566, "vsync_target_fps", g_target_fps_vsync);
 	return ret;
 }
+/* ------------------------------------------------------------------- */
 void ged_kpi_set_target_FPS_api(u64 ulID, int target_FPS, int target_FPS_margin)
 {
 #ifdef MTK_GED_KPI
@@ -3300,4 +3301,3 @@ bool ged_kpi_get_stable_lb(void)
 {
 	return g_stable_lb;
 }
-

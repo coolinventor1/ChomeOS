@@ -26,4 +26,3 @@ struct plat_ipi_send_data {
 int gpueb_plat_service_init(struct platform_device *pdev);
 
 #endif /* __GPUEB_PLAT_SERVICE_H__ */
-

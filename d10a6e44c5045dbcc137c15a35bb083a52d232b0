@@ -70,6 +70,30 @@
       },
       "revId": "d10a6e44c5045dbcc137c15a35bb083a52d232b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28852fed_76c06aef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-09-20T02:00:16Z",
+      "side": 1,
+      "message": "Next time please add more description in the commit message.",
+      "parentUuid": "fbcdec98_7310521e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "d10a6e44c5045dbcc137c15a35bb083a52d232b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

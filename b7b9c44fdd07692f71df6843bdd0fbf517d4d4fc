@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "727c1c32_f725de69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2024-09-20T23:42:33Z",
+      "side": 1,
+      "message": "LGTM. Hope automated testing will catch regression if any.",
+      "revId": "b7b9c44fdd07692f71df6843bdd0fbf517d4d4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d35715_e731f55f",
+        "filename": "drivers/net/wireless/ath/ath11k/reg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2024-09-20T23:42:33Z",
+      "side": 1,
+      "message": "This line changes the state of 11d scan without cancelling ongoing 11d scan work. I am not sure about the side effect of this since I am not an expert of ath11k. I rely on automated testing for identifying any regression caused by this CL.",
+      "range": {
+        "startLine": 815,
+        "startChar": 20,
+        "endLine": 815,
+        "endChar": 35
+      },
+      "revId": "b7b9c44fdd07692f71df6843bdd0fbf517d4d4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

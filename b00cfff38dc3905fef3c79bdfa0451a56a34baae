@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "099b5d84_c62da8a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-09-21T13:23:51Z",
+      "side": 1,
+      "message": "fshao@ Can you help to test tast.graphics.Idle.dvfs on ciri with crrev/c/5874494? I miss this while reverting the whole series.",
+      "revId": "b00cfff38dc3905fef3c79bdfa0451a56a34baae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

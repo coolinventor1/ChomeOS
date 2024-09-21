@@ -583,7 +583,7 @@ int mtk_eint_do_suspend(struct mtk_eint *eint)
 			port = j >> 5;
 			writel_relaxed(~inst.wake_mask[port],
 				       inst.base + port*4 + eint->comp->regs->mask_set);
-			writel_relaxed(inst.wake_mask[j],
+			writel_relaxed(inst.wake_mask[port],
 				       inst.base + port*4 + eint->comp->regs->mask_clr);
 		}
 	}
@@ -604,7 +604,7 @@ int mtk_eint_do_resume(struct mtk_eint *eint)
 			port = j >> 5;
 			writel_relaxed(~inst.cur_mask[port],
 				       inst.base + port*4 + eint->comp->regs->mask_set);
-			writel_relaxed(inst.cur_mask[j],
+			writel_relaxed(inst.cur_mask[port],
 				       inst.base + port*4 + eint->comp->regs->mask_clr);
 		}
 	}
@@ -863,18 +863,6 @@ static DRIVER_ATTR_RW(eint_pin_status);
 
 static const struct mtk_eint_compatible default_compat = {
 	.regs = &mtk_generic_eint_regs,
-};
-
-static const struct mtk_eint_compatible mt6983_compat = {
-	.ops = {
-		.ack = mt6983_eint_ack,
-	},
-	.regs = &mtk_generic_eint_regs,
-};
-
-static const struct of_device_id eint_compatible_ids[] = {
-	{ .compatible = "mediatek,mt6983-pinctrl", .data = &mt6983_compat },
-	{ }
 };
 
 int mtk_eint_do_init(struct mtk_eint *eint)

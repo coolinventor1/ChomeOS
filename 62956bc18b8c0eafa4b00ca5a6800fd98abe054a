@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b431e873_0060a58a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-09-22T07:19:27Z",
+      "side": 1,
+      "message": "CTS on brya\n\n```\nTotal Tests       : 720\nPASSED            : 718\nFAILED            : 1\n```",
+      "revId": "62956bc18b8c0eafa4b00ca5a6800fd98abe054a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

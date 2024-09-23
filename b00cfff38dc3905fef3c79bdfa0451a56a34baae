@@ -16,6 +16,24 @@
       "message": "fshao@ Can you help to test tast.graphics.Idle.dvfs on ciri with crrev/c/5874494? I miss this while reverting the whole series.",
       "revId": "b00cfff38dc3905fef3c79bdfa0451a56a34baae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59798d6b_288ecd2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-09-23T03:35:29Z",
+      "side": 1,
+      "message": "The test passed. LGTM",
+      "parentUuid": "099b5d84_c62da8a7",
+      "revId": "b00cfff38dc3905fef3c79bdfa0451a56a34baae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a63b000_a857b7d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2024-09-23T23:30:14Z",
+      "side": 1,
+      "message": "I reviewed hid-jabra.c code; this Looks Good To Me.",
+      "revId": "f22e7684559f3ebc327af0d3f1105123f3955440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

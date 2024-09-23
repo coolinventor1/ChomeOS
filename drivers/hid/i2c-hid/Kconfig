@@ -74,7 +74,7 @@ config I2C_HID_OF_GOODIX
 
 config I2C_HID_OF_EGISVISION
         tristate "Driver for EgisVision hid-i2c based devices on OF systems"
-        depends on OF
+        depends on OF || ACPI
         depends on DRM || !DRM
         select I2C_HID_CORE
         help

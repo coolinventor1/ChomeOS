@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a36b163_61e8f0c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551873
+      },
+      "writtenOn": "2024-09-23T15:04:23Z",
+      "side": 1,
+      "message": "Separate the CL between the main board(mt8186) and the project(veluza)",
+      "revId": "7030e1d63b931ea29360197d7fc2e1be82504f22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

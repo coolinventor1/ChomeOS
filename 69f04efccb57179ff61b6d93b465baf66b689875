@@ -34,6 +34,24 @@
       "parentUuid": "47f1303e_40531a72",
       "revId": "69f04efccb57179ff61b6d93b465baf66b689875",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3feaae80_caf8e498",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-09-23T08:15:12Z",
+      "side": 1,
+      "message": "Hi Brent, yes I agree that Chromebooks should be using AVS driver after uprev. I am just leaving notes here that if this breaks something in uprev/Flex, we can locate this quickly.",
+      "parentUuid": "2f2cc06c_087f6c94",
+      "revId": "69f04efccb57179ff61b6d93b465baf66b689875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

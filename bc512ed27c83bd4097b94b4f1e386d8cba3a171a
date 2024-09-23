@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d41fb0_aa519935",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2024-09-23T00:11:43Z",
+      "side": 1,
+      "message": "Merged approved in https://partnerissuetracker.corp.google.com/issues/349064455#comment32.",
+      "revId": "bc512ed27c83bd4097b94b4f1e386d8cba3a171a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

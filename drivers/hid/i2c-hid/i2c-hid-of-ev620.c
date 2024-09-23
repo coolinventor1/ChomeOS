@@ -82,14 +82,17 @@ int ev620_send_command(struct i2c_client *client, u8 vendor_cmd, u32 addr, u8* t
 	}
 	
 	ret = i2c_transfer(client->adapter, msgs, 1);
+	printk(KERN_ERR "%s:%d %s ret=%d\n", __FILE__,__LINE__,__func__, ret);
 	if (ret < 0) {
 		return EV_STS_DEVICE_IO_CONTROL;
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 	msleep(2);
 	if (vendor_cmd == VCMD_MODE_DATA || vendor_cmd == VCMD_DEV_FW_TRANSFER_START || vendor_cmd == VCMD_HID_BRI_RESET) {
 		
 		return EV_STS_OK; //in this case, no need check response
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 
 	//read response data
@@ -99,20 +102,26 @@ int ev620_send_command(struct i2c_client *client, u8 vendor_cmd, u32 addr, u8* t
 	msgs[1].buf = rx_buf;
 
 	ret = i2c_transfer(client->adapter, msgs+1, 1);
+	printk(KERN_ERR "%s:%d %s ret=%d\n", __FILE__,__LINE__,__func__, ret);
 	if (ret < 0) {
 		return EV_STS_DEVICE_IO_CONTROL;
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	if (tx_data == NULL && rx_data == NULL)//command only
 		return EV_STS_OK; //in this case, no need check response
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	if (rx_buf[5] != packetid) {
+		printk(KERN_ERR "%s:%d %s 0x%x != 0x%x\n", __FILE__,__LINE__,__func__, rx_buf[5], packetid);
 		return EV_STS_INVALID_PACKET_ID;
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	if (rx_len > 0 && rx_data) {
 		memcpy(rx_data, rx_buf + 6, rx_len);
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	return EV_STS_OK;
 }
@@ -309,85 +318,107 @@ static int ev620_flashless(struct i2c_client *client)
 	u8 crc_buf[16];
 	const struct firmware *flashless_raw_data = NULL;
 
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
+
 	if (EV_STS_OK != (sts= ev620_ic_version(client, &ic_ver)))
 		goto clean_up;
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	if (ic_ver != 0x0620) { //check ic version
 		sts = EV_STS_IC_VERSION_NOMATCH;
 		goto clean_up;
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 	
 	if (EV_STS_OK != (sts = ev620_RAM_version(client, &ram_ver)))
 		goto clean_up;
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	if (ram_ver!= 0x00) {
 		sts = EV_STS_IN_MODULE_CODE;
 		ev620_fw_ready = 1;
 		goto clean_up;
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	if (EV_STS_OK != (sts = ev620_check_clock(client, 0x20000,0x09))) //clk0
 		goto clean_up;
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 	if (EV_STS_OK != (sts = ev620_check_clock(client, 0x20002,0x80))) //clk1
 		goto clean_up;
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 	if (EV_STS_OK != (sts = ev620_check_clock(client, 0x20200,0x31))) //clk2
 		goto clean_up;
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 	if (EV_STS_OK != (sts = ev620_check_clock(client, 0x20204,0x80))) //clk3
 		goto clean_up;
 	
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 	if (EV_STS_OK != (sts = ev620_read_sensor_type(client, &sensor_type)))
 		goto clean_up;
 
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 	if (EV_STS_OK != (sts = ev620_sensor_reset(client))) {
 		goto clean_up;
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	msleep(1100); //wait for sensor reset
 
 	char data_file[48];
 	sprintf(data_file, "flashless_128k_%s_v1.5.1.0500_MPS1.9.bin",ev620_sensor_name(sensor_type));
 	sts = request_firmware(&flashless_raw_data, data_file, &client->dev);
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 	if (EV_STS_OK != (sts = ev620_flashless_start(client))) {
 		goto clean_up;
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	firmware_crc = ev620_crc16_calculate((u8*)flashless_raw_data->data + 0x1000, 0x3800);
 	sts = ev620_burst_write(client, (u8*)flashless_raw_data->data + 0x1000, 0x3800, 1);
 	if (sts != EV_STS_OK) {
 		goto clean_up;
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	weight_crc = ev620_crc16_calculate((u8*)flashless_raw_data->data + 0xA000, 0x15ff4);
 	sts = ev620_burst_write(client, (u8*)flashless_raw_data->data + 0xA000, 0x15ff4, 1);
 	if (sts != EV_STS_OK) {
 		goto clean_up;
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 	
 	if (EV_STS_OK != (sts = ev620_get_crc(client, crc_buf))) {
 		goto clean_up;
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	if (*((u16*)crc_buf) != firmware_crc) {
 		sts = EV_STS_FW_CRC_NOMATCH;
 		goto clean_up;
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	if (*((u16*)(crc_buf + 2)) != weight_crc) {
 		sts = EV_STS_WGT_CRC_NOMATCH;
 		goto clean_up;
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	if (EV_STS_OK != (sts = ev620_firmware_init(client))) {
 		goto clean_up;
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	if (EV_STS_OK != (sts = ev620_als_power_on(client))) {
 		goto clean_up;
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	if (EV_STS_OK != (sts = ev620_acs_power_on(client))) {
 		goto clean_up;
 	}
+	printk(KERN_ERR "%s:%d %s\n", __FILE__,__LINE__,__func__);
 
 	pr_info("EV620 Flashless success, version=%s, Sensor Type=%d", EV620_DRIVER_VERSION, sensor_type);
 

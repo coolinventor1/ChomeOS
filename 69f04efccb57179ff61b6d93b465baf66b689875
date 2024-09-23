@@ -16,6 +16,24 @@
       "message": "Leaving a note here this should break some probing if we only get one of these patches. @mattedavis@google.com",
       "revId": "69f04efccb57179ff61b6d93b465baf66b689875",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f2cc06c_087f6c94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2024-09-23T08:03:40Z",
+      "side": 1,
+      "message": "SKL drivers are removed from mainline. KBL chromebooks are supposed to use AVS driver.",
+      "parentUuid": "47f1303e_40531a72",
+      "revId": "69f04efccb57179ff61b6d93b465baf66b689875",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

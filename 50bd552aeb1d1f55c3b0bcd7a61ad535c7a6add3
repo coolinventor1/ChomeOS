@@ -34,6 +34,24 @@
       "parentUuid": "d30b446f_a7d5eeae",
       "revId": "50bd552aeb1d1f55c3b0bcd7a61ad535c7a6add3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30710009_318f7582",
+        "filename": "drivers/net/wireless/realtek/rtw89/rtw8852b_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14670,
+      "author": {
+        "id": 1496163
+      },
+      "writtenOn": "2024-09-24T08:29:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "df057541_db5b4457",
+      "revId": "50bd552aeb1d1f55c3b0bcd7a61ad535c7a6add3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

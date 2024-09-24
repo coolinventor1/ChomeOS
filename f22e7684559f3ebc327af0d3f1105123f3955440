@@ -51,6 +51,24 @@
       "message": "Seems like some strange behaviour with the hid-core driver. It might be worth looking into fixing that driver.",
       "revId": "f22e7684559f3ebc327af0d3f1105123f3955440",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c10e4f_55fb7bb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2024-09-24T18:53:46Z",
+      "side": 1,
+      "message": "Yes, the hid driver has claimed some vendor defined usages FF00 to FFFF, which should not be claimed in a generic driver. I will open a bug to track this. Take a rough look, it might affect multiple vendors.",
+      "parentUuid": "886ccb75_79d87240",
+      "revId": "f22e7684559f3ebc327af0d3f1105123f3955440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

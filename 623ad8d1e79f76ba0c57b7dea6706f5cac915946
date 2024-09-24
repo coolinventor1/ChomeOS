@@ -52,6 +52,24 @@
       "parentUuid": "efaeafeb_02bdd8d0",
       "revId": "623ad8d1e79f76ba0c57b7dea6706f5cac915946",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c65094d2_9a3a7d25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-09-24T21:15:49Z",
+      "side": 1,
+      "message": "I agree that it doesn\u0027t sound like this should impact other AMD devices. Let\u0027s land this and work with AMD to find an upstream fix.\n\nI\u0027d also be interested to know if this is reproducible in kernel-upstream",
+      "parentUuid": "4b764fca_21dd1017",
+      "revId": "623ad8d1e79f76ba0c57b7dea6706f5cac915946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

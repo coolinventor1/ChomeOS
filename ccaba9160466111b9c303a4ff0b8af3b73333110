@@ -33,6 +33,24 @@
       "message": "nit: use tabs to stay consistent with surrounding lines.",
       "revId": "ccaba9160466111b9c303a4ff0b8af3b73333110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad9fa6d_2626a1c8",
+        "filename": "drivers/hid/hid-ids.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2024-09-24T00:57:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa3f1611_a67bb448",
+      "revId": "ccaba9160466111b9c303a4ff0b8af3b73333110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

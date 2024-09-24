@@ -2458,6 +2458,7 @@
 			compatible = "mediatek,mt8196-audiosys", "syscon";
 			reg = <0 0x1a110000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&scpsys MT8196_POWER_DOMAIN_AUDIO>;
 		};
 
 		afe: mt8196-afe-pcm@1a110000 {
@@ -3995,6 +3996,7 @@
 			reg = <0 0x34000000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_ISP_MAIN>;
 		};
 
 		smi_larb9: smi-larb9@34001000 {
@@ -4087,6 +4089,7 @@
 			compatible = "mediatek,mt8196-dip_top_dip1", "syscon";
 			reg = <0 0x34110000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_ISP_DIP>;
 		};
 
 		smi_larb10: smi-larb10@34120000 {
@@ -4106,6 +4109,7 @@
 			compatible = "mediatek,mt8196-dip_nr1_dip1", "syscon";
 			reg = <0 0x34130000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_ISP_DIP>;
 		};
 
 		smi_larb15: smi-larb15@34140000 {
@@ -4125,6 +4129,7 @@
 			compatible = "mediatek,mt8196-dip_nr2_dip1", "syscon";
 			reg = <0 0x34170000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_ISP_DIP>;
 		};
 
 		smi_larb39: smi-larb39@34180000 {
@@ -4157,6 +4162,7 @@
 			compatible = "mediatek,mt8196-wpe1_dip1", "syscon";
 			reg = <0 0x34220000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_ISP_WPE_EIS>;
 		};
 
 		smi_larb11: smi-larb11@34230000 {
@@ -4189,6 +4195,7 @@
 			compatible = "mediatek,mt8196-wpe2_dip1", "syscon";
 			reg = <0 0x34520000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_ISP_WPE_TNR>;
 		};
 
 		smi_larb22: smi-larb22@34530000 {
@@ -4208,6 +4215,7 @@
 			compatible = "mediatek,mt8196-wpe3_dip1", "syscon";
 			reg = <0 0x34620000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_ISP_WPE_LITE>;
 		};
 
 		smi_larb23: smi-larb23@34630000 {
@@ -4227,6 +4235,7 @@
 			compatible = "mediatek,mt8196-traw_dip1", "syscon";
 			reg = <0 0x34710000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_ISP_TRAW>;
 		};
 
 		smi_larb28: smi-larb28@34720000 {
@@ -4259,6 +4268,7 @@
 			compatible = "mediatek,mt8196-traw_cap_dip1", "syscon";
 			reg = <0 0x34740000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_ISP_TRAW>;
 		};
 
 		img_vcore_d1a_clk: syscon@34780000 {
@@ -4266,6 +4276,7 @@
 			reg = <0 0x34780000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_ISP_MAIN>;
 		};
 
 		smi_img_vcore_sub_comm0: smi-img-vcore-sub-comm0@34781000 {
@@ -4359,6 +4370,7 @@
 			compatible = "mediatek,mt8196-vdecsys_soc", "syscon";
 			reg = <0 0x3600f000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VDE0>;
 		};
 
 		smi_larb4: smi-larb4@3602e000 {
@@ -4377,6 +4389,7 @@
 			compatible = "mediatek,mt8196-vdecsys", "syscon";
 			reg = <0 0x3602f000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VDE1>;
 		};
 
 		venc_gcon_clk: syscon@38000000 {
@@ -4384,6 +4397,7 @@
 			reg = <0 0x38000000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VEN0>;
 		};
 
 		smi_larb7: smi-larb7@38010000 {
@@ -4446,6 +4460,7 @@
 			reg = <0 0x38800000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VEN1>;
 		};
 
 		smi_larb8: smi-larb8@38810000 {
@@ -4513,6 +4528,7 @@
 			reg = <0 0x38c00000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VEN2>;
 		};
 
 		smi_larb24: smi-larb24@38c10000 {
@@ -4564,6 +4580,7 @@
 			reg = <0 0x3a000000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_CAM_MAIN>;
 		};
 
 		smi_larb13: smi-larb13@3a001000 {
@@ -4767,66 +4784,77 @@
 			compatible = "mediatek,mt8196-camsys_mraw", "syscon";
 			reg = <0 0x3a740000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_CAM_MRAW>;
 		};
 
 		camsys_ipe_clk: syscon@3a7a0000 {
 			compatible = "mediatek,mt8196-camsys_ipe", "syscon";
 			reg = <0 0x3a7a0000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_CAM_MRAW>;
 		};
 
 		camsys_rawa_clk: syscon@3a8c0000 {
 			compatible = "mediatek,mt8196-camsys_rawa", "syscon";
 			reg = <0 0x3a8c0000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_CAM_RAWA>;
 		};
 
 		camsys_rmsa_clk: syscon@3a8d0000 {
 			compatible = "mediatek,mt8196-camsys_rmsa", "syscon";
 			reg = <0 0x3a8d0000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_CAM_RMSA>;
 		};
 
 		camsys_yuva_clk: syscon@3a8e0000 {
 			compatible = "mediatek,mt8196-camsys_yuva", "syscon";
 			reg = <0 0x3a8e0000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_CAM_RAWA>;
 		};
 
 		camsys_rawb_clk: syscon@3a9c0000 {
 			compatible = "mediatek,mt8196-camsys_rawb", "syscon";
 			reg = <0 0x3a9c0000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_CAM_RAWB>;
 		};
 
 		camsys_rmsb_clk: syscon@3a9d0000 {
 			compatible = "mediatek,mt8196-camsys_rmsb", "syscon";
 			reg = <0 0x3a9d0000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_CAM_RMSB>;
 		};
 
 		camsys_yuvb_clk: syscon@3a9e0000 {
 			compatible = "mediatek,mt8196-camsys_yuvb", "syscon";
 			reg = <0 0x3a9e0000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_CAM_RAWB>;
 		};
 
 		camsys_rawc_clk: syscon@3aac0000 {
 			compatible = "mediatek,mt8196-camsys_rawc", "syscon";
 			reg = <0 0x3aac0000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_CAM_RAWC>;
 		};
 
 		camsys_rmsc_clk: syscon@3aad0000 {
 			compatible = "mediatek,mt8196-camsys_rmsc", "syscon";
 			reg = <0 0x3aad0000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_CAM_RMSC>;
 		};
 
 		camsys_yuvc_clk: syscon@3aae0000 {
 			compatible = "mediatek,mt8196-camsys_yuvc", "syscon";
 			reg = <0 0x3aae0000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_CAM_RAWC>;
 		};
 
 		ccu_main_clk: syscon@3c800000 {
@@ -4834,6 +4862,7 @@
 			reg = <0 0x3c800000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_CAM_CCU>;
 		};
 
 		smi_larb30: smi-larb30@3c801000 {
@@ -4889,12 +4918,14 @@
 			compatible = "mediatek,mt8196-cam_vcore_r1a", "syscon";
 			reg = <0 0x3c805000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_CAM_MAIN>;
 		};
 
 		mdpsys_config_clk: syscon@3e000000 {
 			compatible = "mediatek,mt8196-mdpsys", "syscon";
 			reg = <0 0x3e000000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_MML0_SHUTDOWN>;
 		};
 
 		smi_larb2: smi-larb2@3e030000 {
@@ -4914,6 +4945,7 @@
 			compatible = "mediatek,mt8196-mdpsys1", "syscon";
 			reg = <0 0x3e400000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_MML1_SHUTDOWN>;
 		};
 
 		smi_larb3: smi-larb3@3e430000 {
@@ -4934,6 +4966,7 @@
 			reg = <0 0x3e800000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
 			#clock-cells = <1>;
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_DISP_VCORE>;
 		};
 
 		smi_disp_dram_sub_comm0: smi-disp-dram-sub-comm0@3e810000 {

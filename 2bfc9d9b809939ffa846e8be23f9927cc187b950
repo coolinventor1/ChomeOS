@@ -70,6 +70,24 @@
       "parentUuid": "1579867a_9402e192",
       "revId": "2bfc9d9b809939ffa846e8be23f9927cc187b950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "823debef_fff3fad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-09-24T08:56:35Z",
+      "side": 1,
+      "message": "On v5.15 it\u0027s using the old \"specific\" device node name...\n\nSo, `/proc/device-tree/rt1019p/compatible` ...\n\nI suggest aligning the device tree node name on v5.15 with what is upstreamed and in v6.6, i.e. apply the inverse of this CL on v5.15.",
+      "parentUuid": "eca39d56_151087a2",
+      "revId": "2bfc9d9b809939ffa846e8be23f9927cc187b950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -88,6 +88,24 @@
       "parentUuid": "eca39d56_151087a2",
       "revId": "2bfc9d9b809939ffa846e8be23f9927cc187b950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8879a617_da8e9a59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2024-09-24T08:58:17Z",
+      "side": 1,
+      "message": "Acknowledged. However, we currently do directly read `/sys/kernel/debug/asoc/components` for certain info such as HWID, and we would have to change that part first before applying the CL proposed.",
+      "parentUuid": "eca39d56_151087a2",
+      "revId": "2bfc9d9b809939ffa846e8be23f9927cc187b950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

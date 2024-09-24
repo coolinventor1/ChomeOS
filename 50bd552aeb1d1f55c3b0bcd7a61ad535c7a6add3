@@ -16,6 +16,24 @@
       "message": "Is there a reason that we don\u0027t need rtw89_8852b_tx_shape_lmt_ru that exists in the upstream?",
       "revId": "50bd552aeb1d1f55c3b0bcd7a61ad535c7a6add3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df057541_db5b4457",
+        "filename": "drivers/net/wireless/realtek/rtw89/rtw8852b_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14670,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2024-09-24T03:49:12Z",
+      "side": 1,
+      "message": "The tx_shape_lmt_ru is for next generation chip, i.e. 11be. RTL8852BE (11ax) won\u0027t really use tx_shape_lmt_ru table.\nIn case backporting lots of commits to support code for 11be new format, backporting 11ax tables to old format looks more simple to me.\n\n---\nBesides, if 11be code is required someday, `.tx_shape \u003d \u0026rtw89_8852b_tx_shape_lmt,` will get compile failures. Then, I will aware changes in this commit.",
+      "parentUuid": "d30b446f_a7d5eeae",
+      "revId": "50bd552aeb1d1f55c3b0bcd7a61ad535c7a6add3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

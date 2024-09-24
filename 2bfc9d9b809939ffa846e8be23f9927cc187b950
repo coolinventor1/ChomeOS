@@ -16,6 +16,24 @@
       "message": "That won\u0027t be accepted by upstream. The node names are supposed to be generic.\n\nIf you actually need to know which component it is, you should read the compatible string from the device tree under `/proc/device-tree/...`",
       "revId": "2bfc9d9b809939ffa846e8be23f9927cc187b950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dacb22f_4ed17012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2024-09-24T08:01:24Z",
+      "side": 1,
+      "message": "Hi Chen-Yu, it\u0027s good if we have another place find the component name. However, I can\u0027t find the codec name in this directory(I checked compatible file in both /proc/device-tree/sound/ and /proc/device-tree). Could you point out the exact path we should read? Thanks.",
+      "parentUuid": "f0045c6f_a0fe01a3",
+      "revId": "2bfc9d9b809939ffa846e8be23f9927cc187b950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

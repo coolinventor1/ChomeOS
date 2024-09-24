@@ -34,6 +34,24 @@
       "parentUuid": "f0045c6f_a0fe01a3",
       "revId": "2bfc9d9b809939ffa846e8be23f9927cc187b950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1579867a_9402e192",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-09-24T08:03:28Z",
+      "side": 1,
+      "message": "`/proc/device-tree/\u003ccomponent device node path\u003e/compatible`\n\nSo in this case, `/proc/device-tree/speaker-codec/compatible`.",
+      "parentUuid": "6dacb22f_4ed17012",
+      "revId": "2bfc9d9b809939ffa846e8be23f9927cc187b950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

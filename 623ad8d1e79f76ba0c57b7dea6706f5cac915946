@@ -34,6 +34,24 @@
       "parentUuid": "17c43e80_aa97758e",
       "revId": "623ad8d1e79f76ba0c57b7dea6706f5cac915946",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b764fca_21dd1017",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2024-09-24T19:12:44Z",
+      "side": 1,
+      "message": "This seems reasonable to me, especially since the other AMD devices are not running 6.6 at the moment. Since this is something we\u0027d probably be picking to release channels, I think I\u0027d still like to get any comments from Drew, but LGTM.",
+      "parentUuid": "efaeafeb_02bdd8d0",
+      "revId": "623ad8d1e79f76ba0c57b7dea6706f5cac915946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

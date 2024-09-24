@@ -106,6 +106,24 @@
       "parentUuid": "eca39d56_151087a2",
       "revId": "2bfc9d9b809939ffa846e8be23f9927cc187b950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b361a5_33884fb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-09-24T09:06:55Z",
+      "side": 1,
+      "message": "You could probably make HWID a two-step process: first read `/sys/kernel/debug/asoc/components`, and if the name seems very generic, go look at `/proc/device-tree/\u003cgeneric name\u003e/compatible`.",
+      "parentUuid": "8879a617_da8e9a59",
+      "revId": "2bfc9d9b809939ffa846e8be23f9927cc187b950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

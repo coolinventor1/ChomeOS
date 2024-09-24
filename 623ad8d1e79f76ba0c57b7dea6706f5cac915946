@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c43e80_aa97758e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2024-09-24T02:05:00Z",
+      "side": 1,
+      "message": "This one is a little bit out of my depth. Will it affect other AMD platforms, or is the code guybrush specific?",
+      "revId": "623ad8d1e79f76ba0c57b7dea6706f5cac915946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

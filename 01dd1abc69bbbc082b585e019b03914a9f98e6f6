@@ -16,6 +16,29 @@
       "message": "for testing",
       "revId": "01dd1abc69bbbc082b585e019b03914a9f98e6f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a3ba5b_16dbb40c",
+        "filename": "include/linux/property.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2024-09-24T04:11:07Z",
+      "side": 1,
+      "message": "comment for testing",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 1
+      },
+      "revId": "01dd1abc69bbbc082b585e019b03914a9f98e6f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

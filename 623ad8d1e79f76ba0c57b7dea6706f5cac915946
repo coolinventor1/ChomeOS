@@ -16,6 +16,24 @@
       "message": "This one is a little bit out of my depth. Will it affect other AMD platforms, or is the code guybrush specific?",
       "revId": "623ad8d1e79f76ba0c57b7dea6706f5cac915946",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efaeafeb_02bdd8d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-09-24T16:56:07Z",
+      "side": 1,
+      "message": "I\u0027m not an expert here either, but looking at `dmesg` and comparing Guybrush to Skyrim, my guess based on this being a `dcn21` file is that it only affects Guybrush:\n\n#### Guybrush\n\n```\nnipperkin-rev4 ~ # dmesg | grep -i dcn\n[    1.168722] [drm] Display Core v3.2.247 initialized on DCN 2.1\n```\n\n#### Skyrim\n\n```\nmarkarth-rev3 ~ # dmesg | grep -i dcn\n[    0.761598] [drm] Display Core v3.2.247 initialized on DCN 3.1.6\n```\n\nI haven\u0027t checked any other AMD devices though.\n\n----\n\nFrom the description of the definitions:\n\n```\n\t/**\n\t * @MPC_SPLIT_DYNAMIC: DC will automatically decide how to split the\n\t * pipe in order to bring the best trade-off between performance and\n\t * power consumption. This is the recommended option.\n\t */\n\tMPC_SPLIT_DYNAMIC \u003d 0,\n```\n\n```\n\t/**\n\t * @MPC_SPLIT_AVOID_MULT_DISP: With this option, DC will only try to\n\t * optimize the pipe utilization when using a single display; if the\n\t * user connects to a second display, DC will avoid pipe split.\n\t */\n\tMPC_SPLIT_AVOID_MULT_DISP \u003d 2,\n```\n\n`MPC_SPLIT_AVOID_MULT_DISP` was used in kernel v5.10 (Guybrush\u0027s previous kernel) and v5.15 (Skyrim\u0027s original kernel), so we\u0027ve at least been happy with it before:\n\n[`src/third_party/kernel/v5.10/drivers/gpu/drm/amd/display/dc/dcn21/dcn21_resource.c`](https://source.corp.google.com/h/chrome-internal/chromeos/superproject/+/main:src/third_party/kernel/v5.10/drivers/gpu/drm/amd/display/dc/dcn21/dcn21_resource.c;drc\u003d66cb22cca6a911e6abbc0b082d7472046168860d;l\u003d877)\n\n[`src/third_party/kernel/v5.15/drivers/gpu/drm/amd/display/dc/dcn21/dcn21_resource.c`](https://source.corp.google.com/h/chrome-internal/chromeos/superproject/+/main:src/third_party/kernel/v5.15/drivers/gpu/drm/amd/display/dc/dcn21/dcn21_resource.c;l\u003d647)\n\nI\u0027ve validated that Skyrim behaves correctly with the recreate steps on kernel v6.6, but I\u0027m not sure what else we should be checking (if anything). It behaved correctly beforehand also though, so it doesn\u0027t actually require this fix like Guybrush does (and, based on the above, it may not even be picking it up).",
+      "parentUuid": "17c43e80_aa97758e",
+      "revId": "623ad8d1e79f76ba0c57b7dea6706f5cac915946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

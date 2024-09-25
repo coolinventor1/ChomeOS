@@ -4194,7 +4194,9 @@ void mtk_dp_video_config(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder
 				    mtk_dp->info[encoder_id].video_m,
 				    mtk_dp->info[encoder_id].video_n);
 
-	drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00160, &data, 0x1);
+	if (mtk_dp->sink_dsc_capable)
+		drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00160, &data, 0x1);
+
 	drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00270, &data, 0x1);
 
 	/* interlace not support */

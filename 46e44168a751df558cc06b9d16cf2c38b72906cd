@@ -16,6 +16,23 @@
       "message": "Zhaoxiong, could you please share here which bug requests merge approval for R129?",
       "revId": "46e44168a751df558cc06b9d16cf2c38b72906cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e9a284c_c31a414b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2024-09-25T00:11:17Z",
+      "side": 1,
+      "message": "Merge approved for R129 - b/364961205#comment11",
+      "revId": "46e44168a751df558cc06b9d16cf2c38b72906cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

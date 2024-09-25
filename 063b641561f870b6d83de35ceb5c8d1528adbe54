@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "224fcfeb_2d877caf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2024-09-25T15:51:51Z",
+      "side": 1,
+      "message": "Why is it required?\nIs DRM_FBDEV_EMULATION required only to workaround the bright flashing issue prior to the splashscreen showing up?\nThe splashscreen works before and after this change?",
+      "revId": "063b641561f870b6d83de35ceb5c8d1528adbe54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a847a2f4_490e51b8",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2024-09-25T15:51:51Z",
+      "side": 1,
+      "message": "This ends up enabling fbdev_emulation for many drivers, not just the radeon driver. Could there be other side effects with this enabled?",
+      "revId": "063b641561f870b6d83de35ceb5c8d1528adbe54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

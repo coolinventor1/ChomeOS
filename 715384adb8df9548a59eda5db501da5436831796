@@ -89,6 +89,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c9b7809_5c8f1dbf",
+        "filename": "drivers/iio/light/hid-sensor-prox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1349355
+      },
+      "writtenOn": "2024-09-26T07:31:06Z",
+      "side": 1,
+      "message": "Am I understanding it right that this only push one single channel, instead of 2 or 3?",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 40
+      },
+      "revId": "715384adb8df9548a59eda5db501da5436831796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6572d414_1ab52185",
+        "filename": "drivers/iio/light/hid-sensor-prox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1349355
+      },
+      "writtenOn": "2024-09-26T07:31:06Z",
+      "side": 1,
+      "message": "I\u0027ve added some logs to print the values, and it seems that we get correct data:\n\n```\n[   57.057128] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample, usage_id: 2098353, raw_len: 1\n[   57.057144] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample chan: 0, 1\n[   57.057161] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample, usage_id: 2098365, raw_len: 1\n[   57.057177] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample chan: 2, 0\n[   57.257102] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample, usage_id: 2097665, raw_len: 1\n[   57.257149] hid-sensor-hub 0003:2CE3:1800.0001: Invalid usage_id\n[   57.257164] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample, usage_id: 2097666, raw_len: 1\n[   57.257181] hid-sensor-hub 0003:2CE3:1800.0001: Invalid usage_id\n[   57.257195] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample, usage_id: 2098353, raw_len: 1\n[   57.257211] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample chan: 0, 1\n[   57.257227] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample, usage_id: 2098365, raw_len: 1\n[   57.257243] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample chan: 2, 1\n[   57.857073] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample, usage_id: 2097665, raw_len: 1\n[   57.857123] hid-sensor-hub 0003:2CE3:1800.0001: Invalid usage_id\n[   57.857139] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample, usage_id: 2097666, raw_len: 1\n[   57.857157] hid-sensor-hub 0003:2CE3:1800.0001: Invalid usage_id\n[   57.857171] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample, usage_id: 2098353, raw_len: 1\n[   57.857188] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample chan: 0, 1\n[   57.857205] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample, usage_id: 2098365, raw_len: 1\n[   57.857221] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample chan: 2, 0\n[   59.257034] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample, usage_id: 2097665, raw_len: 1\n[   59.257074] hid-sensor-hub 0003:2CE3:1800.0001: Invalid usage_id\n[   59.257089] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample, usage_id: 2097666, raw_len: 1\n[   59.257106] hid-sensor-hub 0003:2CE3:1800.0001: Invalid usage_id\n[   59.257120] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample, usage_id: 2098353, raw_len: 1\n[   59.257136] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample chan: 0, 0\n[   59.257153] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample, usage_id: 2098365, raw_len: 1\n[   59.257169] hid-sensor-hub 0003:2CE3:1800.0001: prox_capture_sample chan: 2, 0\n```",
+      "revId": "715384adb8df9548a59eda5db501da5436831796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8019a5e1_173382f4",
         "filename": "include/linux/hid-sensor-ids.h",
         "patchSetId": 3

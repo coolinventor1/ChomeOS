@@ -23,6 +23,7 @@
 #include "hda.h"
 
 #define HDA_FW_BOOT_ATTEMPTS	3
+#define HDA_FW_DL_ATTEMPTS	3
 #define HDA_CL_STREAM_FORMAT 0x40
 
 static struct hdac_ext_stream *cl_stream_prepare(struct snd_sof_dev *sdev, unsigned int format,
@@ -336,6 +337,10 @@ int hda_dsp_cl_boot_firmware(struct snd_sof_dev *sdev)
 	struct firmware stripped_firmware;
 	int ret, ret1, i;
 
+	if (sdev->fw_ready.flags & SOF_IPC_INFO_D3_PERSISTENT) {
+		dev_dbg(sdev->dev, "IMR restore supported\n");
+	}
+
 	chip_info = desc->chip_info;
 
 	if (plat_data->fw->size <= plat_data->fw_offset) {
@@ -406,7 +411,15 @@ int hda_dsp_cl_boot_firmware(struct snd_sof_dev *sdev)
 	 * at this point DSP ROM has been initialized and
 	 * should be ready for code loading and firmware boot
 	 */
-	ret = cl_copy_fw(sdev, stream);
+	for (i = 0; i < HDA_FW_DL_ATTEMPTS; i++) {
+		dev_dbg(sdev->dev,
+			"Attempting iteration %d of code loading...\n", i);
+
+		ret = cl_copy_fw(sdev, stream);
+		if (!ret)
+			break;
+	}
+
 	if (!ret)
 		dev_dbg(sdev->dev, "Firmware download successful, booting...\n");
 	else

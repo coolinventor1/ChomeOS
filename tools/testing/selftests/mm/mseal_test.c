@@ -18,6 +18,14 @@
 #include <sys/vfs.h>
 #include <sys/stat.h>
 
+#define __NR_munmap 215
+
+#define __NR_mremap 216
+
+#define __NR_mprotect 226
+
+#define __NR_madvise 233
+
 /*
  * need those definition for manually build using gcc.
  * gcc -I ../../../../usr/include   -DDEBUG -O3  -DDEBUG -O3 mseal_test.c -o mseal_test
@@ -134,7 +142,7 @@ static void *sys_mmap(void *addr, unsigned long len, unsigned long prot,
 	void *sret;
 
 	errno = 0;
-	sret = (void *) syscall(__NR_mmap, addr, len, prot,
+	sret = (void *) syscall(__NR_mmap2, addr, len, prot,
 		flags, fd, offset);
 	return sret;
 }
@@ -214,13 +222,20 @@ static void set_pkey(int pkey, unsigned long pkey_value)
 	new_pkey_reg = set_pkey_bits(__read_pkey_reg(), pkey, pkey_value);
 	__write_pkey_reg(new_pkey_reg);
 }
-
+ 
 static void setup_single_address(int size, void **ptrOut)
 {
 	void *ptr;
+	unsigned long page_size = getpagesize();
 
-	ptr = sys_mmap(NULL, size, PROT_READ, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
-	*ptrOut = ptr;
+	*ptrOut = (void *) MAP_FAILED;
+	ptr = mmap(NULL, size + 2 * page_size, PROT_READ, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+	if (ptr != (void *) -1) {
+		/* add 2 page at the beginning and end to avoid auto-merge of mapping */
+		sys_mprotect(ptr, page_size, PROT_NONE);
+		sys_mprotect(ptr + size + page_size, page_size, PROT_NONE);
+		*ptrOut = ptr + page_size;
+	}
 }
 
 static void setup_single_address_rw(int size, void **ptrOut)
@@ -298,10 +313,12 @@ static void test_seal_unmapped_start(void)
 	unsigned long size = 4 * page_size;
 
 	setup_single_address(size, &ptr);
+	printf("ptr=%lx, size=%lx\n",ptr,size);
 	FAIL_TEST_IF_FALSE(ptr != (void *)-1);
 
 	/* munmap 2 pages from ptr. */
 	ret = sys_munmap(ptr, 2 * page_size);
+	printf("ret=%d\n",ret);
 	FAIL_TEST_IF_FALSE(!ret);
 
 	/* mprotect will fail because 2 pages from ptr are unmapped. */
@@ -467,10 +484,16 @@ static void test_seal_invalid_input(void)
 	unsigned long size = 4 * page_size;
 	int ret;
 
-	setup_single_address(8 * page_size, &ptr);
+	setup_single_address(9 * page_size, &ptr);
 	FAIL_TEST_IF_FALSE(ptr != (void *)-1);
-	ret = clean_single_address(ptr + 4 * page_size, 4 * page_size);
+
+	ret = clean_single_address(ptr, page_size);
 	FAIL_TEST_IF_FALSE(!ret);
+
+	ret = clean_single_address(ptr + 5 * page_size, 4 * page_size);
+	FAIL_TEST_IF_FALSE(!ret);
+
+	ptr = ptr + page_size;
 
 	/* invalid flag */
 	ret = syscall(__NR_mseal, ptr, size, 0x20);

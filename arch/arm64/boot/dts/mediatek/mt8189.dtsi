@@ -374,7 +374,12 @@
 			      <0 0x11d40000 0 0x1000>,
 			      <0 0x11e20000 0 0x1000>,
 			      <0 0x11e30000 0 0x1000>,
-			      <0 0x11f20000 0 0x1000>;
+			      <0 0x11f20000 0 0x1000>,
+			      <0 0x11ce0000 0 0x1000>,
+			      <0 0x11de0000 0 0x1000>,
+			      <0 0x11e60000 0 0x1000>,
+			      <0 0x1c01e000 0 0x1000>,
+			      <0 0x11f00000 0 0x1000>;
 			reg-names = "gpio_base",
 				    "iocfg_lm_base",
 				    "iocfg_rb0_base",
@@ -384,11 +389,17 @@
 				    "iocfg_bm2_base",
 				    "iocfg_lt0_base",
 				    "iocfg_lt1_base",
-				    "iocfg_rt_base";
+				    "iocfg_rt_base",
+				    "eint-e",
+				    "eint-s",
+				    "eint-w",
+				    "eint-c",
+				    "eint-n";
 			gpio-controller;
 			#gpio-cells = <2>;
 			gpio-ranges = <&pio 0 0 182>;
 			interrupt-controller;
+			interrupts = <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
 			#interrupt-cells = <2>;
 		};
 

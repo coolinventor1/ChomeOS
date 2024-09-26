@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a039169_518e4510",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-09-26T19:43:35Z",
+      "side": 1,
+      "message": "The earlier patches in this \"Fixes\" series all came in through stable and we have all the rest here in this series. LGTM.\n\n* [v3,01/14] drm/mediatek: Add missing plane settings when async update - from stable\n* [v3,02/14] drm/mediatek: Use 8-bit alpha in ETHDR - from stable\n* [v3,03/14] drm/mediatek: Fix XRGB setting error in OVL - from stable\n* [v3,04/14] drm/mediatek: Fix XRGB setting error in Mixer - from stable\n* [v3,05/14] drm/mediatek: Fix destination alpha error in OVL - from stable\n* [v3,06/14] drm/mediatek: Turn off the layers with zero width or height - from stable\n* [v3,07/14] drm/mediatek: Add OVL compatible name for MT8195 - from stable\n* [v3,08/14] drm/mediatek: Add DRM_MODE_ROTATE_0 to rotation property - in this series\n* [v3,09/14] drm/mediatek: Add new color format MACROs in OVL - in this series\n* [v3,10/14] drm/mediatek: Set DRM mode configs accordingly - in this series\n* [v3,11/14] drm/mediatek: Support more 10bit formats in OVL - in this series\n* [v3,12/14] drm/mediatek: Support RGBA8888 and RGBX8888 in OVL on MT8195 - in this series\n* [v3,13/14] drm/mediatek: Support DRM plane alpha in OVL - in this series\n* [v3,14/14] drm/mediatek: Support DRM plane alpha in Mixer - in this series",
+      "revId": "4ed0e63028e3ecc118a12c6c34b75ce7ac08e1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

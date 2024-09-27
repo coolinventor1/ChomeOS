@@ -454,6 +454,8 @@ static int mtk_apu_probe(struct platform_device *pdev)
 	if (!apu->hw_logger_data)
 		dev_err(dev, "failed to get hw-logger data\n");
 
+	mtk_apu_init_mdw_dev(dev);
+
 	spin_lock_init(&apu->reg_lock);
 
 	if (!data->flags.fast_on_off) {
@@ -536,6 +538,8 @@ void mtk_apu_rproc_exit(void)
 }
 
 MODULE_IMPORT_NS(MTK_APU_PWR);
+MODULE_IMPORT_NS(MTK_APU_MDW);
+MODULE_IMPORT_NS(MTK_APU_MVPU);
 MODULE_IMPORT_NS(MTK_APU_MAILBOX);
 
 module_init(mtk_apu_rproc_init);

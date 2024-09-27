@@ -160,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a9b4753_62f2858e",
+        "filename": "drivers/iio/light/hid-sensor-prox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-09-27T07:01:10Z",
+      "side": 1,
+      "message": "Is that a limitation of the iioservice?\n\n(I have no problem with the channel swap, I am just curious).\n\nbtw if we consider \"graduate\" this CL we should swap the order in prox_channels.",
+      "parentUuid": "f72aaceb_fcfce423",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 40
+      },
+      "revId": "715384adb8df9548a59eda5db501da5436831796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6572d414_1ab52185",
         "filename": "drivers/iio/light/hid-sensor-prox.c",
         "patchSetId": 3

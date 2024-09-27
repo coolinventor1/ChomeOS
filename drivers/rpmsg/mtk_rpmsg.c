@@ -157,10 +157,23 @@ static int mtk_rpmsg_trysend(struct rpmsg_endpoint *ept, void *data, int len)
 					  len, 0);
 }
 
+static int mtk_rpmsg_set_signals(struct rpmsg_endpoint *ept, void *data, int on, u32 off)
+{
+	struct mtk_rpmsg_rproc_subdev *mtk_subdev =
+		to_mtk_rpmsg_endpoint(ept)->mtk_subdev;
+
+	if ((on==1 && off==0) || (on==0 && off==1))
+		return mtk_subdev->info->power_on_off(mtk_subdev->pdev, ept->addr, on, off);
+
+	pr_err("%s: invalid on/off value\n", __func__);
+	return -EINVAL;
+}
+
 static const struct rpmsg_endpoint_ops mtk_rpmsg_endpoint_ops = {
 	.destroy_ept = mtk_rpmsg_destroy_ept,
 	.send = mtk_rpmsg_send,
 	.trysend = mtk_rpmsg_trysend,
+	.sendto = mtk_rpmsg_set_signals,
 };
 
 static void mtk_rpmsg_release_device(struct device *dev)

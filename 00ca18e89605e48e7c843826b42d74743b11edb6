@@ -16,6 +16,24 @@
       "message": "I don\u0027t really have any context here and it\u0027s not an area I\u0027m terribly knowledgeable about. With context I can try to comment more here, but I wonder if sxm@ or suleiman@ would know someone better?",
       "revId": "00ca18e89605e48e7c843826b42d74743b11edb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9aac422_035e5468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-09-27T16:11:17Z",
+      "side": 1,
+      "message": "context: start from b/360295883#comment34. It\u0027s verified with CTS related tests on ToT this week.\n\nrelevant patch on intel: CL:5479189\n\ntldr: ARM64_HAS_STAGE2_FWB, enabled by default for mt8196 cpu, doesn\u0027t work for gpu memory access on arcvm. we either completely disable it or like CL:5479189, do a per memory slot/PTE cache policy. Previous implementation it\u0027s flagged with PBHA but PBHA is not suggested to be modified.",
+      "parentUuid": "1b01509e_bee1e58b",
+      "revId": "00ca18e89605e48e7c843826b42d74743b11edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -619,6 +619,11 @@
 			no-map;
 		};
 
+		apu_reserve_memory: apu-reserve-memory@95000000 {
+			compatible = "shared-dma-pool";
+			reg = <0 0x95000000 0 0x1400000>;
+		};
+
 		gpueb_resv_mem: gpueb-reserved-memory@a0000000 {
 			compatible = "mediatek,gpueb-resv-mem";
 			reg = <0 0xa0000000 0 0x200000>; /* 2 MB */
@@ -2424,6 +2429,30 @@
 			reg = <0 0x180f3000 0 0x1000>;
 			vio-idx-num = <39>;
 			interrupts = <GIC_SPI 866 IRQ_TYPE_LEVEL_HIGH 0>;
+		};
+
+		apu_top_3: apu-top-3@19020000 {
+			compatible = "mt8196,apu_top_3";
+			reg = <0 0x19020000 0 0x1000>,
+				<0 0x190e0000 0 0x4000>,
+				<0 0x190f0000 0 0x1000>;
+			reg-names =
+				"apu_rcx",
+				"apu_vcore",
+				"apu_rpc";
+		};
+
+		apusys_hw_logger: apusys-hw-logger@19024000 {
+			compatible = "mediatek,apusys-hw-logger";
+			reg = <0 0x19024000 0 0x1000>;
+			reg-names = "apu_logtop";
+			interrupts = <GIC_SPI 632 IRQ_TYPE_EDGE_RISING 0>;
+			interrupt-names = "apu_logtop";
+			iommus = <&apu_smmu 12>;
+			aov-log-buf-sz = <0x0>;
+			enable-interrupt = <0x1>;
+			access-rcx-in-atf = <0x1>;
+			interrupt-lbc-sz = <0x80000>;
 		};
 
 		adsp: adsp@1a000000 {
@@ -5200,6 +5229,106 @@
 			status = "disabled";
 		};
 
+		apusys_rv: apusys-rv@19001000 {
+			compatible = "mediatek,mt8196-apusys_rv";
+			memory-region = <&apu_reserve_memory>;
+			iommus = <&apu_smmu 9>;
+			interrupts = <GIC_SPI 629 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupt-names = "apu_wdt";
+			mboxes = <&apu_mailbox 0>;
+			mediatek,hw-logger = <&apusys_hw_logger>;
+			apu-ctrl {
+				compatible = "mediatek,apu-ctrl-rpmsg";
+				mediatek,rpmsg-name = "apu-ctrl-rpmsg";
+			};
+
+			apu-top-rpmsg {
+				compatible = "mediatek,aputop-rpmsg";
+				mediatek,rpmsg-name = "apu_top_3_rpmsg";
+			};
+
+			apu-mdw-rpmsg {
+				compatible = "mediatek,apu-mdw-rpmsg-v5";
+				mediatek,rpmsg-name = "apu-mdw-rpmsg";
+				version = <5>;
+			};
+
+			apu-apummu {
+				compatible = "mediatek,apu-apummu-rpmsg";
+				mediatek,rpmsg-name = "apu-apummu-rpmsg";
+			};
+
+			apu-apummu-rx {
+				compatible = "mediatek,apu-apummu-rx";
+				mediatek,rpmsg-name = "apu-apummu-rx";
+			};
+
+			apu-edma {
+				compatible = "mediatek,apu-edma-rpmsg";
+				mediatek,rpmsg-name = "apu-edma-rpmsg";
+			};
+
+			edma-rx {
+				compatible = "mediatek,edma-rx-rpmsg";
+				mediatek,rpmsg-name = "edma-rx-rpmsg";
+			};
+
+			apu-mnoc {
+				compatible = "mediatek,apu-mnoc-rpmsg";
+				mediatek,rpmsg-name = "apu-mnoc-rpmsg";
+			};
+
+			mdla-tx-rpmsg {
+				compatible = "mediatek,mdla-tx-rpmsg";
+				mediatek,rpmsg-name = "mdla-tx-rpmsg";
+			};
+
+			mdla-rx-rpmsg {
+				compatible = "mediatek,mdla-rx-rpmsg";
+				mediatek,rpmsg-name = "mdla-rx-rpmsg";
+			};
+
+			mvpu-tx-rpmsg {
+				compatible = "mediatek,mvpu-tx-rpmsg";
+				mediatek,rpmsg-name = "mvpu-tx-rpmsg";
+			};
+
+			mvpu-rx-rpmsg {
+				compatible = "mediatek,mvpu-rx-rpmsg";
+				mediatek,rpmsg-name = "mvpu-rx-rpmsg";
+			};
+
+			aps-tx-rpmsg {
+				compatible = "mediatek,aps-tx-rpmsg";
+				mediatek,rpmsg-name = "aps-tx-rpmsg";
+			};
+
+			aps-rx-rpmsg {
+				compatible = "mediatek,aps-rx-rpmsg";
+				mediatek,rpmsg-name = "aps-rx-rpmsg";
+			};
+
+			sapu-lock-rpmsg {
+				compatible = "mediatek,apu-lock-rv-rpmsg";
+				mediatek,rpmsg-name = "apu-lock-rv-rpmsg";
+			};
+
+			apu-scp-mdw-rpmsg {
+				compatible = "mediatek,apu-scp-mdw-rpmsg";
+				mediatek,rpmsg-name = "apu-scp-mdw-rpmsg";
+			};
+
+			apu-scp-np-recover-rpmsg {
+				compatible = "mediatek,apu-scp-np-recover-rpmsg";
+				mediatek,rpmsg-name = "apu-scp-np-recover-rpmsg";
+			};
+
+			apu-ipi-ut-rpmsg {
+				compatible = "mediatek,apu-ipi-ut-rpmsg";
+				mediatek,rpmsg-name = "apu-ipi-ut-rpmsg";
+			};
+		};
+
 		gpu_smmu_tbu_0_pmu: smmu-pmu@48642000 {
 			compatible = "arm,smmu-v3-pmcg";
 			reg = <0 0x48642000 0 0x1000>,
@@ -5403,11 +5532,15 @@
 			#iommu-cells = <1>;
 			tcu-prefetch = <2>;
 			mediatek,axslc;
+			smmu-mediatek-parents = <&apu_top_3>;
 
 			iommu-groups {
 				apu_iommu_group_0: apu-iommu-group-code {
 					label = "apu_code";
-					mtk,iommu-dma-range = <0x0 0x40000000 0x0 0xc0000000>;
+					mtk,iommu-dma-range = <
+						0x0 0x40000000 0x0 0xc000000
+						0x0 0x50000000 0x0 0x1c000000
+						0x0 0x70000000 0x0 0x90000000>;
 					mtk,smmu-mode = "dma";
 				};
 				apu_iommu_group_1: apu-iommu-group-data {
@@ -5451,6 +5584,22 @@
 			reg = <0 0x4c0a2000 0 0x1000>,
 			      <0 0x4c0b2000 0 0x1000>;
 			mtk,smmu = <&apu_smmu>;
+		};
+
+		apu_mailbox: mailbox@4c200000 {
+			compatible = "mediatek,mt8196-apu-mailbox";
+			reg = <0 0x4c200000 0 0xfffff>;
+			interrupts = <GIC_SPI 638 IRQ_TYPE_LEVEL_HIGH 0>;
+			#mbox-cells = <1>;
+		};
+
+		apusys-apummu {
+			compatible = "mediatek,rv-apummu-mt8196";
+			#address-cells = <2>;
+			#size-cells = <2>;
+			// dma-ranges = <0x0 0x0 0x0 0x0 0x1 0x0>;
+			apu-rv-dev = <&apusys_rv>;
+			iommus = <&apu_smmu 0xd>;
 		};
 
 		ged: ged {
@@ -5800,6 +5949,31 @@
 
 		mgm: mgm {
 			compatible = "arm,physical-memory-group-manager";
+		};
+
+		mtk_apu_mem_code: mtk-apu-mem-code {
+			compatible = "mediatek, apu_mem_code";
+			#address-cells = <2>;
+			#size-cells = <2>;
+			type = <1>;
+			mask = /bits/ 64 <0x00000003ffffffff>;
+			iommus = <&apu_smmu 0xb>;
+		};
+
+		mtk_apu_mem_data: mtk-apu-mem-data {
+			compatible = "mediatek, apu_mem_data";
+			#address-cells = <2>;
+			#size-cells = <2>;
+			type = <2>;
+			mask = /bits/ 64 <0x00000003ffffffff>;
+			iommus = <&apu_smmu 0xa>;
+		};
+
+		mvpu {
+			compatible = "mediatek, mt8196-mvpu";
+			core-num = <2>;
+			mask = /bits/ 64 <0x00000003ffffffff>;
+			iommus = <&apu_smmu 0xf>;
 		};
 
 		sound: sound {

@@ -136,6 +136,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f72aaceb_fcfce423",
+        "filename": "drivers/iio/light/hid-sensor-prox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1349355
+      },
+      "writtenOn": "2024-09-27T06:57:31Z",
+      "side": 1,
+      "message": "Turns out that data needs to be continuous, while we have a dummy channel that doesn\u0027t exist in the sensor.\n\nSwapping the 2nd and the 3rd channels for now, to make the first two channels available.\n\nNow that iioservice can get both presence and attention channels.",
+      "parentUuid": "cd6bf0c9_47e8e1e1",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 40
+      },
+      "revId": "715384adb8df9548a59eda5db501da5436831796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6572d414_1ab52185",
         "filename": "drivers/iio/light/hid-sensor-prox.c",
         "patchSetId": 3

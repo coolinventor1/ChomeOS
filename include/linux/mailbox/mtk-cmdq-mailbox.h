@@ -75,9 +75,13 @@ struct cmdq_pkt {
 	dma_addr_t		pa_base;
 	size_t			cmd_buf_size; /* command occupied size */
 	size_t			buf_size; /* real buffer size */
+	struct device		*dev;
 	void			*cl;
 };
 
-u8 cmdq_get_shift_pa(struct mbox_chan *chan);
+u8 cmdq_get_shift_pa(struct device *dev);
+u64 cmdq_get_offset_pa(struct device *dev);
+bool cmdq_subsys_is_valid(struct device *dev, u8 subsys);
+bool cmdq_addr_need_offset(struct device *dev, u32 addr);
 
 #endif /* __MTK_CMDQ_MAILBOX_H__ */

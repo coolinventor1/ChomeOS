@@ -97,6 +97,16 @@ static inline u32 cmdq_reg_revert_addr(u32 addr, const struct gce_plat *pdata)
 	return ((addr << pdata->shift) - pdata->mminfra_offset);
 }
 
+/* TODO: this API should be implemented by mminfra driver */
+static void cmdq_mminfra_sel_enable(struct cmdq *cmdq, bool enable)
+{
+	/* enable mminfra_ao_gce_sel for GCE IRQ,*/
+	void *reg = ioremap(0x30080000, 0x1000) + 0x418;
+	u32 mask = BIT(0), value = enable ? BIT(0) : 0;
+
+	writel((readl(reg) & ~mask) | (value & mask), reg);
+}
+
 static void cmdq_vm_toggle(struct cmdq *cmdq, bool enable)
 {
 	u32 vm_cpr_gsize = 0, vm_map0 = 0, vm_map1 = 0, vm_map2 = 0, vm_map3 = 0;
@@ -197,6 +207,9 @@ static void cmdq_init(struct cmdq *cmdq)
 	int i;
 
 	WARN_ON(clk_bulk_enable(cmdq->pdata->gce_num, cmdq->clocks));
+
+	if (cmdq->pdata->mminfra_offset)
+		cmdq_mminfra_sel_enable(cmdq, true);
 
 	cmdq_vm_toggle(cmdq, true);
 	cmdq_gctl_value_toggle(cmdq, true);
@@ -382,6 +395,9 @@ static int cmdq_runtime_resume(struct device *dev)
 	if (ret)
 		return ret;
 
+	if (cmdq->pdata->mminfra_offset)
+		cmdq_mminfra_sel_enable(cmdq, true);
+
 	cmdq_vm_toggle(cmdq, true);
 	cmdq_gctl_value_toggle(cmdq, true);
 	return 0;
@@ -393,6 +409,10 @@ static int cmdq_runtime_suspend(struct device *dev)
 
 	cmdq_gctl_value_toggle(cmdq, false);
 	cmdq_vm_toggle(cmdq, false);
+
+	if (cmdq->pdata->mminfra_offset)
+		cmdq_mminfra_sel_enable(cmdq, false);
+
 	clk_bulk_disable(cmdq->pdata->gce_num, cmdq->clocks);
 	return 0;
 }

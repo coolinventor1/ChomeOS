@@ -184,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e33f652_d5789161",
+        "filename": "drivers/iio/light/hid-sensor-prox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1349355
+      },
+      "writtenOn": "2024-09-27T07:04:27Z",
+      "side": 1,
+      "message": "No, it\u0027s a limitation of iio device: `iio_push_to_buffers`.\n\nYeah we can swap the order, while maybe we want to fix it properly afterwards :)",
+      "parentUuid": "8a9b4753_62f2858e",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 40
+      },
+      "revId": "715384adb8df9548a59eda5db501da5436831796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6572d414_1ab52185",
         "filename": "drivers/iio/light/hid-sensor-prox.c",
         "patchSetId": 3

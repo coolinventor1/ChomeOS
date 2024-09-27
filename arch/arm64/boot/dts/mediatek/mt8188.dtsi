@@ -1538,9 +1538,9 @@
 
 		spi0: spi@1100a000 {
 			compatible = "mediatek,mt8188-spi-ipm", "mediatek,spi-ipm";
+			reg = <0 0x1100a000 0 0x1000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			reg = <0 0x1100a000 0 0x1000>;
 			interrupts = <GIC_SPI 191 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_UNIVPLL_D6_D2>,
 				 <&topckgen CLK_TOP_SPI>,
@@ -1584,9 +1584,9 @@
 
 		spi1: spi@11010000 {
 			compatible = "mediatek,mt8188-spi-ipm", "mediatek,spi-ipm";
+			reg = <0 0x11010000 0 0x1000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			reg = <0 0x11010000 0 0x1000>;
 			interrupts = <GIC_SPI 192 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_UNIVPLL_D6_D2>,
 				 <&topckgen CLK_TOP_SPI>,
@@ -1597,9 +1597,9 @@
 
 		spi2: spi@11012000 {
 			compatible = "mediatek,mt8188-spi-ipm", "mediatek,spi-ipm";
+			reg = <0 0x11012000 0 0x1000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			reg = <0 0x11012000 0 0x1000>;
 			interrupts = <GIC_SPI 193 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_UNIVPLL_D6_D2>,
 				 <&topckgen CLK_TOP_SPI>,
@@ -1610,9 +1610,9 @@
 
 		spi3: spi@11013000 {
 			compatible = "mediatek,mt8188-spi-ipm", "mediatek,spi-ipm";
+			reg = <0 0x11013000 0 0x1000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			reg = <0 0x11013000 0 0x1000>;
 			interrupts = <GIC_SPI 194 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_UNIVPLL_D6_D2>,
 				 <&topckgen CLK_TOP_SPI>,
@@ -1623,9 +1623,9 @@
 
 		spi4: spi@11018000 {
 			compatible = "mediatek,mt8188-spi-ipm", "mediatek,spi-ipm";
+			reg = <0 0x11018000 0 0x1000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			reg = <0 0x11018000 0 0x1000>;
 			interrupts = <GIC_SPI 195 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_UNIVPLL_D6_D2>,
 				 <&topckgen CLK_TOP_SPI>,
@@ -1636,9 +1636,9 @@
 
 		spi5: spi@11019000 {
 			compatible = "mediatek,mt8188-spi-ipm", "mediatek,spi-ipm";
+			reg = <0 0x11019000 0 0x1000>;
 			#address-cells = <1>;
 			#size-cells = <0>;
-			reg = <0 0x11019000 0 0x1000>;
 			interrupts = <GIC_SPI 196 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_UNIVPLL_D6_D2>,
 				 <&topckgen CLK_TOP_SPI>,
@@ -2119,12 +2119,45 @@
 			#address-cells = <1>;
 			#size-cells = <1>;
 
+			efuse_gpu_tbl0: efuse@40 {
+				reg = <0x40 0x4>;
+			};
+
+			efuse_gpu_tbl1: efuse@4c {
+				reg = <0x4c 0x4>;
+			};
+
+			efuse_hdmi_rx: efuse@50 {
+				reg = <0x50 0xc>;
+			};
+
+			efuse_hdmi_tx: efuse@184 {
+				reg = <0x184 0x4>;
+			};
+
+			efuse_csi0: efuse@18c {
+				reg = <0x18c 0x4>;
+			};
+
+			efuse_csi1: efuse@190 {
+				reg = <0x190 0x4>;
+			};
+
 			dp_calib_data: dp-calib@1a0 {
 				reg = <0x1a0 0xc>;
 			};
 
 			lvts_efuse_data1: lvts1-calib@1ac {
 				reg = <0x1ac 0x40>;
+			};
+
+			efuse_svs_calib: efuse@534 {
+				reg = <0x534 0x68>;
+			};
+
+			efuse_gpu_volt_bin: efuse@581 {
+				reg = <0x581 0x1>;
+				bits = <0 3>;
 			};
 
 			socinfo-data1@7a0 {
@@ -2137,7 +2170,7 @@
 		};
 
 		gpu: gpu@13000000 {
-			compatible = "mediatek,mt8188-mali", "arm,mali-valhall-jm";
+			compatible = "mediatek,mt8188-mali", "arm,mali-valhall";
 			reg = <0 0x13000000 0 0x4000>;
 
 			clocks = <&mfgcfg CLK_MFGCFG_BG3D>;
@@ -2145,13 +2178,14 @@
 				     <GIC_SPI 382 IRQ_TYPE_LEVEL_HIGH 0>,
 				     <GIC_SPI 381 IRQ_TYPE_LEVEL_HIGH 0>;
 			interrupt-names = "job", "mmu", "gpu";
+			nvmem-cells = <&efuse_gpu_volt_bin>;
+			nvmem-cell-names = "volt-bin";
 			operating-points-v2 = <&gpu_opp_table>;
 			power-domains = <&spm MT8188_POWER_DOMAIN_MFG2>,
 					<&spm MT8188_POWER_DOMAIN_MFG3>,
 					<&spm MT8188_POWER_DOMAIN_MFG4>;
 			power-domain-names = "core0", "core1", "core2";
 			#cooling-cells = <2>;
-			status = "disabled";
 		};
 
 		mfgcfg: clock-controller@13fbf000 {

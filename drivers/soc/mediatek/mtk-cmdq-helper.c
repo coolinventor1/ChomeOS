@@ -212,6 +212,9 @@ int cmdq_pkt_write(struct cmdq_pkt *pkt, u8 subsys, u32 pa_base, u16 offset, u32
 
 		err = cmdq_pkt_append_command(pkt, inst);
 	} else {
+		if (cmdq_addr_need_offset(pkt->dev, pa_base))
+			pa_base += cmdq_get_offset_pa(pkt->dev);
+
 		err = cmdq_pkt_assign(pkt, 0, CMDQ_ADDR_HIGH(pa_base));
 		if (err < 0)
 			return err;
@@ -242,12 +245,16 @@ int cmdq_pkt_write_mask(struct cmdq_pkt *pkt, u8 subsys, u32 pa_base,
 		}
 		err = cmdq_pkt_write(pkt, subsys, pa_base, offset_mask, value);
 	} else {
+		if (cmdq_addr_need_offset(pkt->dev, pa_base))
+			pa_base += cmdq_get_offset_pa(pkt->dev);
+
 		err = cmdq_pkt_assign(pkt, 0, CMDQ_ADDR_HIGH(pa_base));
 		if (err < 0)
 			return err;
 
 		err = cmdq_pkt_write_s_mask_value(pkt, 0, CMDQ_ADDR_LOW(offset), value, mask);
 	}
+
 	return err;
 }
 EXPORT_SYMBOL(cmdq_pkt_write_mask);
@@ -337,6 +344,12 @@ int cmdq_pkt_mem_move(struct cmdq_pkt *pkt, dma_addr_t src_addr, dma_addr_t dst_
 	const u16 high_addr_reg_idx  = CMDQ_THR_SPR_IDX0;
 	const u16 value_reg_idx = CMDQ_THR_SPR_IDX1;
 	int ret;
+
+	if (cmdq_addr_need_offset(pkt->dev, src_addr))
+		src_addr += cmdq_get_offset_pa(pkt->dev);
+
+	if (cmdq_addr_need_offset(pkt->dev, dst_addr))
+		dst_addr += cmdq_get_offset_pa(pkt->dev);
 
 	/* read the value of src_addr into high_addr_reg_idx */
 	ret = cmdq_pkt_assign(pkt, high_addr_reg_idx, CMDQ_ADDR_HIGH(src_addr));
@@ -432,6 +445,9 @@ int cmdq_pkt_poll(struct cmdq_pkt *pkt, u8 subsys, u32 pa_base,
 		inst.offset = offset;
 		inst.subsys = subsys;
 	} else {
+		if (cmdq_addr_need_offset(pkt->dev, pa_base))
+			pa_base += cmdq_get_offset_pa(pkt->dev);
+
 		err = cmdq_pkt_assign(pkt, CMDQ_POLL_ADDR_GPR, pa_base);
 		if (err < 0)
 			return err;
@@ -467,6 +483,9 @@ int cmdq_pkt_poll_addr(struct cmdq_pkt *pkt, dma_addr_t addr, u32 value, u32 mas
 	struct cmdq_instruction inst = { {0} };
 	u8 use_mask = 0;
 	int ret;
+
+	if (cmdq_addr_need_offset(pkt->dev, addr))
+		addr += cmdq_get_offset_pa(pkt->dev);
 
 	/*
 	 * Append an MASK instruction to set the mask for following POLL instruction
@@ -545,11 +564,14 @@ EXPORT_SYMBOL(cmdq_pkt_assign);
 
 int cmdq_pkt_jump_abs(struct cmdq_pkt *pkt, dma_addr_t addr, u8 shift_pa)
 {
-	struct cmdq_instruction inst = {
-		.op = CMDQ_CODE_JUMP,
-		.offset = CMDQ_JUMP_ABSOLUTE,
-		.value = addr >> shift_pa
-	};
+	struct cmdq_instruction inst = {};
+
+	if (cmdq_addr_need_offset(pkt->dev, addr))
+		addr += cmdq_get_offset_pa(pkt->dev);
+
+	inst.op = CMDQ_CODE_JUMP;
+	inst.offset = CMDQ_JUMP_ABSOLUTE;
+	inst.value = addr >> shift_pa;
 	return cmdq_pkt_append_command(pkt, inst);
 }
 EXPORT_SYMBOL(cmdq_pkt_jump_abs);
@@ -586,9 +608,10 @@ int cmdq_pkt_finalize(struct cmdq_pkt *pkt)
 
 	/* JUMP to end */
 	inst.op = CMDQ_CODE_JUMP;
-	inst.value = CMDQ_JUMP_PASS >>
-		cmdq_get_shift_pa(((struct cmdq_client *)pkt->cl)->chan);
-	return cmdq_pkt_append_command(pkt, inst);
+	inst.value = CMDQ_JUMP_PASS >> cmdq_get_shift_pa(pkt->dev);
+	err = cmdq_pkt_append_command(pkt, inst);
+
+	return err;
 }
 EXPORT_SYMBOL(cmdq_pkt_finalize);
 

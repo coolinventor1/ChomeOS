@@ -824,10 +824,9 @@ static void mtk_jpeg_dec_buf_queue(struct vb2_buffer *vb)
 		return;
 	}
 
-	if (ctx->state == MTK_JPEG_INIT) {
+	if (mtk_jpeg_check_resolution_change(ctx, &jpeg_src_buf->dec_param)) {
 		struct vb2_queue *dst_vq = v4l2_m2m_get_vq(
 			ctx->fh.m2m_ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
-
 		mtk_jpeg_queue_src_chg_event(ctx);
 		mtk_jpeg_set_queue_data(ctx, param);
 		ctx->state = vb2_is_streaming(dst_vq) ?
@@ -867,16 +866,6 @@ static void mtk_jpeg_dec_stop_streaming(struct vb2_queue *q)
 	 */
 	if (ctx->state == MTK_JPEG_SOURCE_CHANGE &&
 	    V4L2_TYPE_IS_CAPTURE(q->type)) {
-		struct mtk_jpeg_src_buf *src_buf;
-
-		vb = v4l2_m2m_next_src_buf(ctx->fh.m2m_ctx);
-		src_buf = mtk_jpeg_vb2_to_srcbuf(&vb->vb2_buf);
-		if (IS_ERR_OR_NULL(src_buf)) {
-			v4l2_err(&ctx->jpeg->v4l2_dev,
-				"Error!! src_buf is IS_ERR_OR_NULL: 0x%p\n", src_buf);
-		} else {
-			mtk_jpeg_set_queue_data(ctx, &src_buf->dec_param);
-		}
 		ctx->state = MTK_JPEG_RUNNING;
 	} else if (V4L2_TYPE_IS_OUTPUT(q->type)) {
 		ctx->state = MTK_JPEG_INIT;
@@ -1681,6 +1670,7 @@ retry_select:
 			     &src_buf->vb2_buf);
 	mtk_jpeg_set_enc_params(ctx, comp_jpeg[hw_id]->reg_base);
 	mtk_jpeg_enc_start(comp_jpeg[hw_id]->reg_base);
+	ctx->state = MTK_JPEG_RUNNING;
 	v4l2_m2m_job_finish(jpeg->m2m_dev, ctx->fh.m2m_ctx);
 	spin_unlock_irqrestore(&comp_jpeg[hw_id]->hw_lock, flags);
 
@@ -1744,12 +1734,8 @@ retry_select:
 	jpeg_src_buf = mtk_jpeg_vb2_to_srcbuf(&src_buf->vb2_buf);
 	jpeg_dst_buf = mtk_jpeg_vb2_to_srcbuf(&dst_buf->vb2_buf);
 
-	if (mtk_jpeg_check_resolution_change(ctx,
-					     &jpeg_src_buf->dec_param)) {
-		mtk_jpeg_queue_src_chg_event(ctx);
-		ctx->state = MTK_JPEG_SOURCE_CHANGE;
-		goto getbuf_fail;
-	}
+	if (ctx->state == MTK_JPEG_SOURCE_CHANGE)
+		goto dec_end;
 
 	jpeg_src_buf->curr_ctx = ctx;
 	jpeg_src_buf->frame_num = ctx->total_frame_num;

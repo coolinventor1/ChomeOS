@@ -2,6 +2,7 @@
 //
 // Copyright(c) 2023 Intel Corporation. All rights reserved.
 
+#define DEBUG
 #include <sound/soc.h>
 #include "../common/soc-intel-quirks.h"
 #include "hda_dsp_common.h"

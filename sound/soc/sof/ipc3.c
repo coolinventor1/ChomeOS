@@ -7,6 +7,7 @@
 //
 //
 
+#define DEBUG
 #include <sound/sof/stream.h>
 #include <sound/sof/control.h>
 #include <trace/events/sof.h>

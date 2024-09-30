@@ -16,6 +16,23 @@
       "message": "Hi Hugo,\n\nAny concerns if we land the series to chromeos-6.6?  FWIW, ARC container shouldn\u0027t run with chromeos-6.6.",
       "revId": "fb5ff737ad06c82adbf874b2088c2b136366ff05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d9d339_756086f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2024-09-30T02:01:55Z",
+      "side": 1,
+      "message": "Sorry for the delay, I missed the email and completely missed the patch in my gerrit list.\n\nLGTM as long as we are absolutely sure we won\u0027t have ARC container R or P on any device running 6.6",
+      "revId": "fb5ff737ad06c82adbf874b2088c2b136366ff05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

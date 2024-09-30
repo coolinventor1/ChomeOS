@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9550336_9e4a0f65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-09-30T07:29:01Z",
+      "side": 1,
+      "message": "Please revert https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5642059 instead",
+      "revId": "9692099a0dd120c41b02763835b1f88c0974ded5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

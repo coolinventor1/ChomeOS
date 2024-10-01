@@ -75,4 +75,3 @@ struct kbase_jd_atom *kbase_gpu_inspect(struct kbase_device *kbdev, unsigned int
 void kbase_gpu_dump_slots(struct kbase_device *kbdev);
 
 #endif /* _KBASE_HWACCESS_GPU_H_ */
-

@@ -41,4 +41,3 @@ struct kbase_context;
 void kbasep_jd_debugfs_ctx_init(struct kbase_context *kctx);
 
 #endif /*_KBASE_JD_DEBUGFS_H*/
-

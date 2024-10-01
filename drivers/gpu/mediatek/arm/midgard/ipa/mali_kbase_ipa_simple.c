@@ -358,4 +358,3 @@ struct kbase_ipa_model_ops kbase_simple_ipa_model_ops = {
 	.get_static_coeff = &model_static_coeff,
 };
 KBASE_EXPORT_TEST_API(kbase_simple_ipa_model_ops);
-

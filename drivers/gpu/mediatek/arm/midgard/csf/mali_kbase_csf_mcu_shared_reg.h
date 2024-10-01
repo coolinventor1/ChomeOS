@@ -137,4 +137,3 @@ int kbase_csf_mcu_shared_regs_data_init(struct kbase_device *kbdev);
 void kbase_csf_mcu_shared_regs_data_term(struct kbase_device *kbdev);
 
 #endif /* _KBASE_CSF_MCU_SHARED_REG_H_ */
-

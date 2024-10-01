@@ -25,4 +25,3 @@ ifeq ($(CONFIG_MALI_CSF_SUPPORT),y)
 else
     mali_kbase-y += gpu/backend/mali_kbase_gpu_fault_jm.o
 endif
-

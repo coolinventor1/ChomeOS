@@ -930,4 +930,3 @@ void mtk_common_device_term(struct kbase_device *kbdev)
 
 	mtk_platform_pm_term(kbdev);
 }
-

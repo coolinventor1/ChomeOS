@@ -29,6 +29,7 @@ endif
 #
 # Default configuration values
 #
+
 # Dependency resolution is done through statements as Kconfig
 # is not supported for out-of-tree builds.
 #
@@ -234,7 +235,6 @@ endif
 # KBUILD_EXTRA_SYMBOLS to prevent warnings about unknown functions
 #
 BASE_SYMBOLS =
-
 
 EXTRA_SYMBOLS += \
     $(BASE_SYMBOLS)

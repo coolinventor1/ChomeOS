@@ -69,6 +69,24 @@
       "parentUuid": "8fe931a5_9b504577",
       "revId": "00ca18e89605e48e7c843826b42d74743b11edb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb57a5f_20a6acec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-10-01T03:19:22Z",
+      "side": 1,
+      "message": "https://lore.kernel.org/all/20240105195551.GE50406@nvidia.com/ this is the discussion thread.",
+      "parentUuid": "5faa17cc_c9a583e1",
+      "revId": "00ca18e89605e48e7c843826b42d74743b11edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

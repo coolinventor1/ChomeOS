@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7debccb_1d858317",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-01T08:01:55Z",
+      "side": 1,
+      "message": "Can you add a comment here to document the behavior whether `reusable` is used or not?\n\nIt looks like it use dynamic mem block from CMA when `reusable` is set, otherwise it\u0027s considered as using the carveout memory.",
+      "revId": "10a510d6d64d847e1026afa651862f0d917b82ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1c2054_070bfae9",
+        "filename": "drivers/dma-buf/heaps/restricted_heap_mtk.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-01T08:01:55Z",
+      "side": 1,
+      "message": "I personally prefer a INFO or DEBUG line to inform that carveout memory is used for debugging purpose, but it\u0027s optional and up to you.",
+      "revId": "10a510d6d64d847e1026afa651862f0d917b82ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

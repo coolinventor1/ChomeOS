@@ -275,6 +275,9 @@ usb_mode_show(struct device *dev, struct device_attribute *attr, char *buf)
 			len += sprintf(buf + len, "%s ", usb_modes[i]);
 	}
 
+	if (len == 0)
+		len = sprintf(buf, "[%s] ", usb_modes[0]);
+
 	buf[len - 1] = '\n';
 	return len;
 }

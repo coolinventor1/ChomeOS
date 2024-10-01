@@ -166,4 +166,3 @@ void kbase_debug_assert_register_hook(kbase_debug_assert_hook *func, void *param
 void kbasep_debug_assert_call_hook(void);
 
 #endif /* _KBASE_DEBUG_H */
-

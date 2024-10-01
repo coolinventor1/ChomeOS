@@ -69,4 +69,3 @@ void kbase_csf_protected_memory_free(struct kbase_device *const kbdev,
 				     struct protected_memory_allocation **pma, size_t num_pages,
 				     bool is_small_page);
 #endif
-

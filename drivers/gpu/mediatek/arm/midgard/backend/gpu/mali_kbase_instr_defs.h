@@ -58,4 +58,3 @@ struct kbase_instr_backend {
 };
 
 #endif /* _KBASE_INSTR_DEFS_H_ */
-

@@ -40,4 +40,3 @@ int kbase_csf_fence_timer_debugfs_init(struct kbase_device *kbdev);
 void kbase_csf_fence_timer_debugfs_term(struct kbase_device *kbdev);
 
 #endif /* _KBASE_CSF_KCPU_FENCE_SIGNAL_DEBUGFS_H_ */
-

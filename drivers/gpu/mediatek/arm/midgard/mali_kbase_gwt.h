@@ -52,4 +52,3 @@ int kbase_gpu_gwt_stop(struct kbase_context *kctx);
 int kbase_gpu_gwt_dump(struct kbase_context *kctx, union kbase_ioctl_cinstr_gwt_dump *gwt_dump);
 
 #endif /* _KBASE_GWT_H */
-

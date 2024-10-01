@@ -51,4 +51,3 @@ void kbase_trace_mali_total_alloc_pages_change(u32 dev_id, long long event);
 #endif /* CONFIG_MALI_GATOR_SUPPORT */
 
 #endif /* _KBASE_GATOR_H_ */
-

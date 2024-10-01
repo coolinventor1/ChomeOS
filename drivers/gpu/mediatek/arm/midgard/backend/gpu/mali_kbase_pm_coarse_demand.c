@@ -65,4 +65,3 @@ const struct kbase_pm_policy kbase_pm_coarse_demand_policy_ops = {
 };
 
 KBASE_EXPORT_TEST_API(kbase_pm_coarse_demand_policy_ops);
-

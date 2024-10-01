@@ -26,4 +26,3 @@
 #include "mali_power_gpu_work_period_trace.h"
 #endif /* CONFIG_MALI_TRACE_POWER_GPU_WORK_PERIOD */
 #endif
-

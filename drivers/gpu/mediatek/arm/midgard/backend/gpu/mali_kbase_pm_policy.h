@@ -102,4 +102,3 @@ static inline bool kbase_pm_cores_requested(struct kbase_device *kbdev, bool sha
 }
 
 #endif /* _KBASE_PM_POLICY_H_ */
-

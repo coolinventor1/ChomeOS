@@ -42,4 +42,3 @@ void kbase_csf_tiler_heap_debugfs_init(struct kbase_context *kctx);
 void kbase_csf_tiler_heap_total_debugfs_init(struct kbase_context *kctx);
 
 #endif /* _KBASE_CSF_TILER_HEAP_DEBUGFS_H_ */
-

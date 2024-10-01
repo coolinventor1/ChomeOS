@@ -136,4 +136,3 @@ static inline bool kbase_debug_csf_fault_dump_complete(struct kbase_device *kbde
 #endif /* CONFIG_DEBUG_FS */
 
 #endif /*_KBASE_DEBUG_CSF_FAULT_H*/
-

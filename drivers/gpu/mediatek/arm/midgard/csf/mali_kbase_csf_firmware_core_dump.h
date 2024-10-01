@@ -63,4 +63,3 @@ int kbase_csf_firmware_core_dump_entry_parse(struct kbase_device *kbdev, const u
 void kbase_csf_firmware_core_dump_init(struct kbase_device *const kbdev);
 
 #endif /* _KBASE_CSF_FIRMWARE_CORE_DUMP_H_ */
-

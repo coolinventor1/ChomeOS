@@ -13,7 +13,7 @@ KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
 MTK_TOP = $(srctree)/drivers/misc/mediatek/
 
 ifeq ($(BUILD_CONFIG_PRINT), y)
-$(info *GPU [mtk-Kbuild] building r48p0 DDK ...)
+$(info *GPU [mtk-Kbuild] building r51p0-00eac0 DDK ...)
 $(info *GPU [mtk-Kbuild] srctree = $(srctree))
 $(info *GPU [mtk-Kbuild] KO_CODE_PATH = $(KO_CODE_PATH))
 $(info *GPU [mtk-Kbuild] DEVICE_MODULES_PATH = $(DEVICE_MODULES_PATH))
@@ -54,7 +54,6 @@ ccflags-$(CONFIG_MALI_TRACE_POWER_GPU_WORK_PERIOD) += -DCONFIG_MALI_TRACE_POWER_
 ccflags-$(CONFIG_DEBUG_FS) += -DCONFIG_DEBUG_FS
 ccflags-$(CONFIG_PROC_FS) += -DCONFIG_PROC_FS
 ccflags-$(CONFIG_MTK_GPU_COMMON_DVFS_SUPPORT) += -DCONFIG_MALI_MTK_DVFS_POLICY
-ccflags-$(CONFIG_MTK_GPU_COMMON_DVFS_SUPPORT) += -DCONFIG_MALI_MTK_DVFS_LOADING_MODE
 ccflags-$(CONFIG_MALI_MIDGARD_DVFS) += -DCONFIG_MALI_MIDGARD_DVFS
 ccflags-$(CONFIG_MALI_CSF_SUPPORT) += -DCONFIG_MALI_CSF_SUPPORT
 ccflags-$(CONFIG_MALI_FENCE_DEBUG) += -DCONFIG_MALI_FENCE_DEBUG

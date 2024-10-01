@@ -11,7 +11,6 @@
 
 extern struct devfreq_cooling_power mtk_devfreq_cooling_power_ops;
 
-//#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
 #if KERNEL_VERSION(5, 11, 0) <= LINUX_VERSION_CODE
 int mtk_devfreq_thermal_get_real_power(struct devfreq *df,
 							u32 *power,
@@ -28,4 +27,3 @@ unsigned long mtk_devfreq_thermal_get_dynamic_power(struct devfreq *devfreq,
 #endif /* LINUX_VERSION_CODE >= KERNEL_VERSION(5, 11, 0) */
 
 #endif /* __MTK_GPU_IPA_H__ */
-

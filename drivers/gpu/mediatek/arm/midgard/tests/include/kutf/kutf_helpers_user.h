@@ -175,4 +175,3 @@ int kutf_helper_receive_check_val(struct kutf_helper_named_val *named_val,
 void kutf_helper_output_named_val(struct kutf_helper_named_val *named_val);
 
 #endif /* _KERNEL_UTF_HELPERS_USER_H_ */
-

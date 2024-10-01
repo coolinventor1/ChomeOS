@@ -35,4 +35,3 @@ struct kbase_context;
 void kbase_csf_kcpu_debugfs_init(struct kbase_context *kctx);
 
 #endif /* _KBASE_CSF_KCPU_DEBUGFS_H_ */
-

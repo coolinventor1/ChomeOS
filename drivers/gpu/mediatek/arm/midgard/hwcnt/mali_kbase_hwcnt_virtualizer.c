@@ -742,4 +742,3 @@ bool kbase_hwcnt_virtualizer_queue_work(struct kbase_hwcnt_virtualizer *hvirt,
 
 	return kbase_hwcnt_context_queue_work(hvirt->hctx, work);
 }
-

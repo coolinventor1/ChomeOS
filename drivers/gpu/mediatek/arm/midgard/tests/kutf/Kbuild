@@ -30,4 +30,3 @@ kutf-y := \
     kutf_helpers_user.o \
     kutf_kprobe.o
 endif
-

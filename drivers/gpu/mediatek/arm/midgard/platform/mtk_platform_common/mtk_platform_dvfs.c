@@ -10,7 +10,7 @@
 #include <platform/mtk_platform_common.h>
 #include <backend/gpu/mali_kbase_pm_internal.h>
 #include <backend/gpu/mali_kbase_pm_defs.h>
-#include <csf/ipa_control/mali_kbase_csf_ipa_control_ex.h>
+//#include <csf/ipa_control/mali_kbase_csf_ipa_control_ex.h>
 #include <mtk_gpufreq.h>
 #include <mtk_gpu_utility.h>
 #include <platform/mtk_platform_common/mtk_platform_dvfs.h>

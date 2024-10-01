@@ -109,4 +109,3 @@ union kbase_ktrace_backend {
 #endif /* KBASE_KTRACE_TARGET_RBUF */
 
 #endif /* _KBASE_DEBUG_KTRACE_DEFS_JM_H_ */
-

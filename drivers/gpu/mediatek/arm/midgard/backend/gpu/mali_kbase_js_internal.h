@@ -70,4 +70,3 @@ void kbase_backend_timer_suspend(struct kbase_device *kbdev);
 void kbase_backend_timer_resume(struct kbase_device *kbdev);
 
 #endif /* _KBASE_JS_BACKEND_H_ */
-

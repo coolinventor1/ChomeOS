@@ -24,4 +24,3 @@
 #define CREATE_TRACE_POINTS
 #include "mali_power_gpu_frequency_trace.h"
 #endif
-

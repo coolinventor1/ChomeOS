@@ -87,4 +87,3 @@ void kbase_csf_cpu_queue_debugfs_init(struct kbase_context *kctx)
 }
 
 #endif /* CONFIG_DEBUG_FS */
-

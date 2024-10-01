@@ -120,4 +120,3 @@ struct priority_control_manager_device {
 };
 
 #endif /* _PRIORITY_CONTROL_MANAGER_H_ */
-

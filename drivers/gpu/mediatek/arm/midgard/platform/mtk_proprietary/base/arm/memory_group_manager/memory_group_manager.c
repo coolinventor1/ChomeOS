@@ -1186,8 +1186,10 @@ static int example_mgm_get_import_memory_id(struct memory_group_manager_device *
 	return IMPORTED_MEMORY_ID;
 }
 
-static u64 example_mgm_update_gpu_pte(struct memory_group_manager_device *const mgm_dev,
-				      unsigned int const group_id, int const mmu_level, u64 pte)
+
+static u64 example_mgm_update_gpu_pte(struct memory_group_manager_device *mgm_dev,
+			  unsigned int group_id, unsigned int pbha_id,
+			  unsigned int pte_flags, int mmu_level, u64 pte)
 {
 	struct mgm_groups *const data = mgm_dev->data;
 

@@ -155,4 +155,3 @@ void kbase_csf_fence_timer_debugfs_term(struct kbase_device *kbdev)
 {
 	CSTD_UNUSED(kbdev);
 }
-

@@ -70,4 +70,3 @@ TRACE_EVENT(
 
 /* This part must be outside protection */
 #include <trace/define_trace.h>
-

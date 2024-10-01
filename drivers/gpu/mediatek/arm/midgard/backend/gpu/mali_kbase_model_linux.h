@@ -144,4 +144,3 @@ void gpu_device_set_data(void *model, void *data);
 void *gpu_device_get_data(void *model);
 
 #endif /* _KBASE_MODEL_LINUX_H_ */
-

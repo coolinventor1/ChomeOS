@@ -293,4 +293,3 @@ static inline void kbase_ipa_protection_mode_switch_event(struct kbase_device *k
 #endif /* (defined(CONFIG_MALI_DEVFREQ) && defined(CONFIG_DEVFREQ_THERMAL)) */
 
 #endif
-

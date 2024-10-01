@@ -470,4 +470,3 @@ void kutf_helper_output_named_val(struct kutf_helper_named_val *named_val)
 	}
 }
 EXPORT_SYMBOL(kutf_helper_output_named_val);
-

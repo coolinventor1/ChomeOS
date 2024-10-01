@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
 /*
  *
- * (C) COPYRIGHT 2010-2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2010-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -30,9 +30,10 @@
 #include <linux/module.h>
 
 static inline void kbase_gpu_gwt_setup_page_permission(struct kbase_context *kctx,
-						       unsigned long flag, struct rb_node *node)
+						       unsigned long flag,
+						       struct kbase_reg_zone *zone)
 {
-	struct rb_node *rbnode = node;
+	struct rb_node *rbnode = rb_first(&zone->reg_rbtree);
 
 	while (rbnode) {
 		struct kbase_va_region *reg;
@@ -55,10 +56,8 @@ static inline void kbase_gpu_gwt_setup_page_permission(struct kbase_context *kct
 
 static void kbase_gpu_gwt_setup_pages(struct kbase_context *kctx, unsigned long flag)
 {
-	kbase_gpu_gwt_setup_page_permission(kctx, flag,
-					    rb_first(&kctx->reg_zone[SAME_VA_ZONE].reg_rbtree));
-	kbase_gpu_gwt_setup_page_permission(kctx, flag,
-					    rb_first(&kctx->reg_zone[CUSTOM_VA_ZONE].reg_rbtree));
+	kbase_gpu_gwt_setup_page_permission(kctx, flag, &kctx->reg_zone[SAME_VA_ZONE]);
+	kbase_gpu_gwt_setup_page_permission(kctx, flag, &kctx->reg_zone[CUSTOM_VA_ZONE]);
 }
 
 int kbase_gpu_gwt_start(struct kbase_context *kctx)
@@ -178,21 +177,19 @@ int kbase_gpu_gwt_dump(struct kbase_context *kctx, union kbase_ioctl_cinstr_gwt_
 	u32 ubuf_count = 0;
 	__user void *user_addr = (__user void *)(uintptr_t)gwt_dump->in.addr_buffer;
 	__user void *user_sizes = (__user void *)(uintptr_t)gwt_dump->in.size_buffer;
+	size_t copy_size;
+	int ret = 0;
+
+	/* We don't have any valid user space buffer to copy the write modified addresses. */
+	if (!gwt_dump->in.len || !gwt_dump->in.addr_buffer || !gwt_dump->in.size_buffer)
+		return -EINVAL;
 
 	kbase_gpu_vm_lock(kctx);
 
 	if (!kctx->gwt_enabled) {
-		kbase_gpu_vm_unlock(kctx);
 		/* gwt_dump shouldn't be called when gwt is disabled */
-		return -EPERM;
-	}
-
-	if (!gwt_dump->in.len || !gwt_dump->in.addr_buffer || !gwt_dump->in.size_buffer) {
-		kbase_gpu_vm_unlock(kctx);
-		/* We don't have any valid user space buffer to copy the
-		 * write modified addresses.
-		 */
-		return -EINVAL;
+		ret = -EPERM;
+		goto unlock_and_exit;
 	}
 
 	if (list_empty(&kctx->gwt_snapshot_list) && !list_empty(&kctx->gwt_current_list)) {
@@ -227,19 +224,23 @@ int kbase_gpu_gwt_dump(struct kbase_context *kctx, union kbase_ioctl_cinstr_gwt_
 		}
 
 		if (count) {
-			err = copy_to_user((user_addr + (ubuf_count * sizeof(u64))),
-					   (void *)addr_buffer, count * sizeof(u64));
-			if (err) {
-				dev_err(kctx->kbdev->dev, "Copy to user failure\n");
-				kbase_gpu_vm_unlock(kctx);
-				return err;
+			if (check_mul_overflow((size_t)count, sizeof(u64), &copy_size)) {
+				ret = -EINVAL;
+				goto unlock_and_exit;
 			}
-			err = copy_to_user((user_sizes + (ubuf_count * sizeof(u64))),
-					   (void *)num_page_buffer, count * sizeof(u64));
+
+			err = copy_to_user((user_addr + (ubuf_count * sizeof(u64))),
+					   (void *)addr_buffer, copy_size);
 			if (err) {
 				dev_err(kctx->kbdev->dev, "Copy to user failure\n");
-				kbase_gpu_vm_unlock(kctx);
-				return err;
+				goto unlock_and_exit;
+			}
+
+			err = copy_to_user((user_sizes + (ubuf_count * sizeof(u64))),
+					   (void *)num_page_buffer, copy_size);
+			if (err) {
+				dev_err(kctx->kbdev->dev, "Copy to user failure\n");
+				goto unlock_and_exit;
 			}
 
 			ubuf_count += count;
@@ -255,7 +256,7 @@ int kbase_gpu_gwt_dump(struct kbase_context *kctx, union kbase_ioctl_cinstr_gwt_
 		gwt_dump->out.more_data_available = 0;
 
 	gwt_dump->out.no_of_addr_collected = ubuf_count;
+unlock_and_exit:
 	kbase_gpu_vm_unlock(kctx);
-	return 0;
+	return ret;
 }
-

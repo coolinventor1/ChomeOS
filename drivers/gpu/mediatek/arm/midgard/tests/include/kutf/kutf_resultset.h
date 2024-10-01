@@ -177,4 +177,3 @@ void kutf_clear_waiting_for_input(struct kutf_result_set *set);
 #endif /* __KERNEL__ */
 
 #endif /* _KERNEL_UTF_RESULTSET_H_ */
-

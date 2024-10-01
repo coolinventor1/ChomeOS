@@ -166,4 +166,3 @@ void kbase_instr_hwcnt_on_unrecoverable_error(struct kbase_device *kbdev);
 void kbase_instr_hwcnt_on_before_reset(struct kbase_device *kbdev);
 
 #endif /* _KBASE_HWACCESS_INSTR_H_ */
-

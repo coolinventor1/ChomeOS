@@ -299,12 +299,8 @@ struct kbase_kcpu_command_queue {
 	struct kbase_context *kctx;
 	struct kbase_kcpu_command commands[KBASEP_KCPU_QUEUE_SIZE];
 	struct work_struct work;
-#if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
 	struct list_head high_prio_work;
 	atomic_t pending_kick;
-#else
-	struct workqueue_struct *wq;
-#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
 	struct work_struct timeout_work;
 	u8 start_offset;
 	u8 id;
@@ -323,14 +319,6 @@ struct kbase_kcpu_command_queue {
 #endif /* CONFIG_SYNC_FILE */
 	struct timer_list fence_signal_timeout;
 	atomic_t fence_signal_pending_cnt;
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-	/* For ARM kcpu command - FENCE_SIGNAL timeout */
-	unsigned int fence_signal_command_timeout_counter;
-	char fence_signal_command_timeout_fence[32];
-	/* For ARM kcpu command - FENCE_WAIT timeout */
-	unsigned int fence_wait_command_timeout_counter;
-	char fence_wait_command_timeout_fence[32];
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 };
 
 /**
@@ -447,4 +435,3 @@ void kbase_csf_kcpu_queue_resume_timers(struct kbase_device *kbdev);
 
 bool kbase_kcpu_command_fence_has_force_signaled(struct kbase_kcpu_command_fence_info *fence_info);
 #endif /* _KBASE_CSF_KCPU_H_ */
-

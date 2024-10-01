@@ -34,4 +34,3 @@
 int kbase_set_mmu_quirks(struct kbase_device *kbdev);
 
 #endif /* _KBASE_L2_MMU_CONFIG_H */
-

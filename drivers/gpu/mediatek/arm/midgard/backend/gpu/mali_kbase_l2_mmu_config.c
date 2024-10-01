@@ -118,4 +118,3 @@ int kbase_set_mmu_quirks(struct kbase_device *kbdev)
 
 	return 0;
 }
-

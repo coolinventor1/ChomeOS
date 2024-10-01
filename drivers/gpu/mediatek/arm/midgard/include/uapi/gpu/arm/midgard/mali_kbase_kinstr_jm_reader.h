@@ -67,4 +67,3 @@ enum kbase_kinstr_jm_reader_atom_state {
 };
 
 #endif /* _UAPI_KBASE_KINSTR_JM_READER_H_ */
-

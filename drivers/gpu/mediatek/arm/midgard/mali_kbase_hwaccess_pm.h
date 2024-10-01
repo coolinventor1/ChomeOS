@@ -221,4 +221,3 @@ int kbase_pm_protected_mode_enable(struct kbase_device *kbdev);
 int kbase_pm_protected_mode_disable(struct kbase_device *kbdev);
 
 #endif /* _KBASE_HWACCESS_PM_H_ */
-

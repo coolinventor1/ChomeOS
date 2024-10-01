@@ -41,4 +41,3 @@ bob_kernel_module {
         enabled: true,
     },
 }
-

@@ -190,4 +190,3 @@ void kbasep_ktrace_add_csf_kcpu(struct kbase_device *kbdev, enum kbase_ktrace_co
 	} while (0)
 
 #endif /* _KBASE_DEBUG_KTRACE_CSF_H_ */
-

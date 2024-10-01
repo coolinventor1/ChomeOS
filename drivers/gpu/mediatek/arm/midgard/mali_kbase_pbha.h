@@ -76,4 +76,3 @@ void kbase_pbha_write_settings(struct kbase_device *kbdev);
 int kbase_pbha_read_dtb(struct kbase_device *kbdev);
 
 #endif /* _KBASE_PBHA_H */
-

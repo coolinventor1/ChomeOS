@@ -47,4 +47,3 @@ int kbase_hwcnt_backend_csf_if_fw_create(struct kbase_device *kbdev,
 void kbase_hwcnt_backend_csf_if_fw_destroy(struct kbase_hwcnt_backend_csf_if *if_fw);
 
 #endif /* _KBASE_HWCNT_BACKEND_CSF_IF_FW_H_ */
-

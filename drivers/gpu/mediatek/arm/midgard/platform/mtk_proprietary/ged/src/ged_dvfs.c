@@ -870,6 +870,10 @@ void (*ged_dvfs_cal_gpu_utilization_ex_fp)(unsigned int *pui32Loading,
 	unsigned int *pui32Block, unsigned int *pui32Idle,
 	void *Util_Ex) = NULL;
 EXPORT_SYMBOL(ged_dvfs_cal_gpu_utilization_ex_fp);
+
+void (*ged_dvfs_cal_gpu_utilization_fp)(unsigned int *pui32Loading,
+		unsigned int *pui32Block, unsigned int *pui32Idle);
+EXPORT_SYMBOL(ged_dvfs_cal_gpu_utilization_fp);
 //-----------------------------------------------------------------------------
 /* MBrain */
 static void ged_dvfs_update_opp_cost(u32 loading, u32 cur_opp_idx)

@@ -62,4 +62,3 @@ void kbase_amba_set_shareable_cache_support(struct kbase_device *kbdev)
 	}
 #endif /* MALI_USE_CSF */
 }
-

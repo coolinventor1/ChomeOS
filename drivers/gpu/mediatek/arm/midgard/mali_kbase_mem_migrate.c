@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
 /*
  *
- * (C) COPYRIGHT 2022-2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2022-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -28,6 +28,9 @@
 #include <mali_kbase_mem_migrate.h>
 #include <mmu/mali_kbase_mmu.h>
 
+/* Static key used to determine if page migration is enabled or not */
+static DEFINE_STATIC_KEY_FALSE(page_migration_static_key);
+
 /* Global integer used to determine if module parameter value has been
  * provided and if page migration feature is enabled.
  * Feature is disabled on all platforms by default.
@@ -50,15 +53,6 @@ MODULE_PARM_DESC(kbase_page_migration_enabled,
 
 KBASE_EXPORT_TEST_API(kbase_page_migration_enabled);
 
-bool kbase_is_page_migration_enabled(void)
-{
-	/* Handle uninitialised int case */
-	if (kbase_page_migration_enabled < 0)
-		return false;
-	return IS_ENABLED(CONFIG_PAGE_MIGRATION_SUPPORT) && kbase_page_migration_enabled;
-}
-KBASE_EXPORT_SYMBOL(kbase_is_page_migration_enabled);
-
 #if (KERNEL_VERSION(6, 0, 0) <= LINUX_VERSION_CODE)
 static const struct movable_operations movable_ops;
 #endif
@@ -74,7 +68,13 @@ bool kbase_alloc_page_metadata(struct kbase_device *kbdev, struct page *p, dma_a
 	if (!IS_ENABLED(CONFIG_PAGE_MIGRATION_SUPPORT))
 		return false;
 
-	page_md = kzalloc(sizeof(struct kbase_page_metadata), GFP_KERNEL);
+	/* Composite large-page is excluded from migration, trigger a warn if a development
+	 * wrongly leads to it.
+	 */
+	if (is_huge_head(as_tagged(page_to_phys(p))) || is_partial(as_tagged(page_to_phys(p))))
+		dev_WARN(kbdev->dev, "%s: migration-metadata attempted on large-page.", __func__);
+
+	page_md = kmem_cache_zalloc(kbdev->page_metadata_slab, GFP_KERNEL);
 	if (!page_md)
 		return false;
 
@@ -135,7 +135,7 @@ static void kbase_free_page_metadata(struct kbase_device *kbdev, struct page *p,
 	dma_addr = kbase_dma_addr(p);
 	dma_unmap_page(dev, dma_addr, PAGE_SIZE, DMA_BIDIRECTIONAL);
 
-	kfree(page_md);
+	kmem_cache_free(kbdev->page_metadata_slab, page_md);
 	set_page_private(p, 0);
 	ClearPagePrivate(p);
 }
@@ -227,9 +227,9 @@ static int kbasep_migrate_page_pt_mapped(struct page *old_page, struct page *new
 	 */
 	kbase_gpu_vm_lock_with_pmode_sync(kctx);
 
-	ret = kbase_mmu_migrate_page(
-		as_tagged(page_to_phys(old_page)), as_tagged(page_to_phys(new_page)), old_dma_addr,
-		new_dma_addr, PGD_VPFN_LEVEL_GET_LEVEL(page_md->data.pt_mapped.pgd_vpfn_level));
+	ret = kbase_mmu_migrate_pgd_page(as_tagged(page_to_phys(old_page)),
+					 as_tagged(page_to_phys(new_page)), old_dma_addr,
+					 new_dma_addr);
 
 	if (ret == 0) {
 		dma_unmap_page(kbdev->dev, old_dma_addr, PAGE_SIZE, DMA_BIDIRECTIONAL);
@@ -299,9 +299,9 @@ static int kbasep_migrate_page_allocated_mapped(struct page *old_page, struct pa
 				    << PAGE_SHIFT,
 			    PAGE_SIZE, 1);
 
-	ret = kbase_mmu_migrate_page(as_tagged(page_to_phys(old_page)),
-				     as_tagged(page_to_phys(new_page)), old_dma_addr, new_dma_addr,
-				     MIDGARD_MMU_BOTTOMLEVEL);
+	ret = kbase_mmu_migrate_data_page(as_tagged(page_to_phys(old_page)),
+					  as_tagged(page_to_phys(new_page)), old_dma_addr,
+					  new_dma_addr);
 
 	if (ret == 0) {
 		dma_unmap_page(kctx->kbdev->dev, old_dma_addr, PAGE_SIZE, DMA_BIDIRECTIONAL);
@@ -679,11 +679,15 @@ void kbase_mem_migrate_init(struct kbase_device *kbdev)
 	 * integer for a negative value to see if insmod parameter was
 	 * passed in at all (it will override the default negative value).
 	 */
-	if (kbase_page_migration_enabled < 0)
-		kbase_page_migration_enabled = kbdev->pagesize_2mb ? 1 : 0;
-	else
+	if (kbase_page_migration_enabled < 0) {
+		if (kbase_is_large_pages_enabled())
+			static_branch_inc(&page_migration_static_key);
+	} else {
 		dev_info(kbdev->dev, "Page migration support explicitly %s at insmod.",
 			 kbase_page_migration_enabled ? "enabled" : "disabled");
+		if (kbase_page_migration_enabled)
+			static_branch_inc(&page_migration_static_key);
+	}
 
 	spin_lock_init(&mem_migrate->free_pages_lock);
 	INIT_LIST_HEAD(&mem_migrate->free_pages_list);
@@ -709,3 +713,8 @@ void kbase_mem_migrate_term(struct kbase_device *kbdev)
 #endif
 }
 
+bool kbase_is_page_migration_enabled(void)
+{
+	return static_branch_unlikely(&page_migration_static_key);
+}
+KBASE_EXPORT_TEST_API(kbase_is_page_migration_enabled);

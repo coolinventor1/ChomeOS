@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
 /*
  *
- * (C) COPYRIGHT 2020-2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2020-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -24,65 +24,6 @@
 
 #include <linux/types.h>
 #include "../mali_base_common_kernel.h"
-
-/* Memory allocation, access/hint flags & mask specific to CSF GPU.
- *
- * See base_mem_alloc_flags.
- */
-
-/* Must be FIXED memory. */
-#define BASE_MEM_FIXED ((base_mem_alloc_flags)1 << 8)
-
-/* CSF event memory
- *
- * If Outer shareable coherence is not specified or not available, then on
- * allocation kbase will automatically use the uncached GPU mapping.
- * There is no need for the client to specify BASE_MEM_UNCACHED_GPU
- * themselves when allocating memory with the BASE_MEM_CSF_EVENT flag.
- *
- * This memory requires a permanent mapping
- *
- * See also kbase_reg_needs_kernel_mapping()
- */
-#define BASE_MEM_CSF_EVENT ((base_mem_alloc_flags)1 << 19)
-
-/* Unused bit for CSF, only used in JM for BASE_MEM_TILER_ALIGN_TOP */
-#define BASE_MEM_UNUSED_BIT_20 ((base_mem_alloc_flags)1 << 20)
-
-/* Unused bit for CSF, only used in JM for BASE_MEM_FLAG_MAP_FIXED */
-#define BASE_MEM_UNUSED_BIT_27 ((base_mem_alloc_flags)1 << 27)
-
-/* Must be FIXABLE memory: its GPU VA will be determined at a later point,
- * at which time it will be at a fixed GPU VA.
- */
-#define BASE_MEM_FIXABLE ((base_mem_alloc_flags)1 << 29)
-
-/* Note that the number of bits used for base_mem_alloc_flags
- * must be less than BASE_MEM_FLAGS_NR_BITS !!!
- */
-
-/* A mask of all the flags which are only valid for allocations within kbase,
- * and may not be passed from user space.
- */
-#define BASEP_MEM_FLAGS_KERNEL_ONLY (BASEP_MEM_PERMANENT_KERNEL_MAPPING | BASEP_MEM_NO_USER_FREE)
-
-/* A mask of all flags that should not be queried */
-#define BASE_MEM_DONT_QUERY \
-	(BASE_MEM_COHERENT_SYSTEM_REQUIRED | BASE_MEM_IMPORT_SHARED | BASE_MEM_SAME_VA)
-
-/* A mask of all currently reserved flags */
-#define BASE_MEM_FLAGS_RESERVED ((base_mem_alloc_flags)0)
-
-/* A mask of all bits that are not used by a flag on CSF */
-#define BASE_MEM_FLAGS_UNUSED (BASE_MEM_UNUSED_BIT_20 | BASE_MEM_UNUSED_BIT_27)
-
-/* Special base mem handles specific to CSF.
- */
-#define BASEP_MEM_CSF_USER_REG_PAGE_HANDLE (47ul << LOCAL_PAGE_SHIFT)
-#define BASEP_MEM_CSF_USER_IO_PAGES_HANDLE (48ul << LOCAL_PAGE_SHIFT)
-
-#define KBASE_CSF_NUM_USER_IO_PAGES_HANDLE \
-	((BASE_MEM_COOKIE_BASE - BASEP_MEM_CSF_USER_IO_PAGES_HANDLE) >> LOCAL_PAGE_SHIFT)
 
 /* Valid set of just-in-time memory allocation flags */
 #define BASE_JIT_ALLOC_VALID_FLAGS ((__u8)0)
@@ -182,10 +123,7 @@ enum base_kcpu_command_type {
 	BASE_KCPU_COMMAND_TYPE_JIT_ALLOC,
 	BASE_KCPU_COMMAND_TYPE_JIT_FREE,
 	BASE_KCPU_COMMAND_TYPE_GROUP_SUSPEND,
-	BASE_KCPU_COMMAND_TYPE_ERROR_BARRIER,
-#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
-	BASE_KCPU_COMMAND_TYPE_COUNT
-#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
+	BASE_KCPU_COMMAND_TYPE_ERROR_BARRIER
 };
 
 /**
@@ -516,7 +454,7 @@ struct base_gpu_queue_error_fault_payload {
  *                                          progress timeout.
  * @BASE_GPU_QUEUE_GROUP_ERROR_TILER_HEAP_OOM: Fatal error due to running out
  *                                             of tiler heap memory.
- * @BASE_GPU_QUEUE_GROUP_QUEUE_ERROR_FAULT: Fault error reported for GPU
+ * @BASE_GPU_QUEUE_GROUP_QUEUE_ERROR_FAULT: Fault error associated with GPU
  *                                          command queue.
  * @BASE_GPU_QUEUE_GROUP_ERROR_FATAL_COUNT: The number of GPU error types
  *
@@ -555,8 +493,7 @@ struct base_gpu_queue_group_error {
  * enum base_csf_notification_type - Notification type
  *
  * @BASE_CSF_NOTIFICATION_EVENT:                 Notification with kernel event
- * @BASE_CSF_NOTIFICATION_GPU_QUEUE_GROUP_ERROR: Notification with GPU fatal
- *                                               error
+ * @BASE_CSF_NOTIFICATION_GPU_QUEUE_GROUP_ERROR: Notification with GPU error
  * @BASE_CSF_NOTIFICATION_CPU_QUEUE_DUMP:        Notification with dumping cpu
  *                                               queue
  * @BASE_CSF_NOTIFICATION_COUNT:                 The number of notification type
@@ -569,23 +506,6 @@ enum base_csf_notification_type {
 	BASE_CSF_NOTIFICATION_CPU_QUEUE_DUMP,
 	BASE_CSF_NOTIFICATION_COUNT
 };
-
-#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
-/**
- * enum mtk_base_csf_notification_dump_cmd - Dump command
- *
- * @MTK_BASE_CSF_CPU_QUEUE_DUMP:                 Dump CPU Queues
- * @MTK_BASE_CSF_CPU_QUEUE_DUMP_RAW:             Dump raw CPU Queues
- * @MTK_BASE_CSF_CPU_QUEUE_DUMP_COUNT:           The number of dump command
- *
- * This type is used for &struct_base_csf_notification.payload.dump.cmd.
- */
-enum mtk_base_csf_notification_dump_cmd {
-	MTK_BASE_CSF_CPU_QUEUE_DUMP = 0,
-	MTK_BASE_CSF_CPU_QUEUE_DUMP_RAW,
-	MTK_BASE_CSF_CPU_QUEUE_DUMP_COUNT
-};
-#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
 
 /**
  * struct base_csf_notification - Event or error notification
@@ -610,11 +530,7 @@ struct base_csf_notification {
 			__u8 padding[7];
 			struct base_gpu_queue_group_error error;
 		} csg_error;
-#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
-		struct {
-			__u8 cmd;
-		} dump;
-#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
+
 		__u8 align[56];
 	} payload;
 };
@@ -663,4 +579,3 @@ struct mali_base_gpu_core_props {
 };
 
 #endif /* _UAPI_BASE_CSF_KERNEL_H_ */
-

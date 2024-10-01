@@ -93,4 +93,3 @@ const struct dma_fence_ops kbase_fence_ops = { .wait = dma_fence_default_wait,
 #endif /* MALI_USE_CSF */
 
 KBASE_EXPORT_TEST_API(kbase_fence_ops);
-

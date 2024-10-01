@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
 /*
  *
- * (C) COPYRIGHT 2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2023-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -184,6 +184,7 @@
  * Begin MMU MEMATTR register values
  */
 #define AS_MEMATTR_ATTRIBUTE0_MEMORY_TYPE_SHARED 0x0
+
 
 /* CSF_CONFIG register */
 #define CSF_CONFIG_FORCE_COHERENCY_FEATURES_SHIFT 2
@@ -405,6 +406,8 @@
 /* GPU IRQ flags */
 #define GPU_FAULT (1U << 0) /* A GPU Fault has occurred */
 #define GPU_PROTECTED_FAULT (1U << 1) /* A GPU fault has occurred in protected mode */
+
+
 #define RESET_COMPLETED (1U << 8) /* Set when a reset has completed.  */
 #define POWER_CHANGED_SINGLE \
 	(1U << 9) /* Set when a single core has finished powering up or down. */
@@ -423,23 +426,7 @@
 	(((reg_val)&GPU_FEATURES_RAY_TRACING_MASK) >> GPU_FEATURES_RAY_TRACING_SHIFT)
 /* End of GPU_FEATURES register */
 
-/*
- * In Debug build,
- * GPU_IRQ_REG_COMMON | POWER_CHANGED_SINGLE is used to clear and unmask
- * interrupts sources of GPU_IRQ by writing it onto GPU_IRQ_CLEAR/MASK registers.
- * Note that POWER_CHANGED_SINGLE is only used for internal testing.
- *
- * In Release build,
- * GPU_IRQ_REG_COMMON is used.
- *
- * Note:
- * CLEAN_CACHES_COMPLETED - Used separately for cache operation.
- * DOORBELL_MIRROR - Do not have it included for GPU_IRQ_REG_COMMON
- *                   as it can't be cleared by GPU_IRQ_CLEAR, thus interrupt storm might happen
- */
-#define GPU_IRQ_REG_COMMON \
-	(GPU_FAULT | GPU_PROTECTED_FAULT | RESET_COMPLETED | POWER_CHANGED_ALL | MCU_STATUS_GPU_IRQ)
+#define GPU_IRQ_REG_COMMON (GPU_FAULT | GPU_PROTECTED_FAULT | MCU_STATUS_GPU_IRQ)
 
 
 #endif /* _MALI_KBASE_REGMAP_CSF_MACROS_H_ */
-

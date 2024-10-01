@@ -174,4 +174,3 @@ const char *kbase_gpu_exception_name(u32 const exception_code)
 
 	return e;
 }
-

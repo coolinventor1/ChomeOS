@@ -165,4 +165,3 @@ bool kbase_job_fault_get_reg_snapshot(struct kbase_context *kctx)
 }
 
 #endif
-

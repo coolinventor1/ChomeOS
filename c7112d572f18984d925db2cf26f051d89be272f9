@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d587059_bfa30218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2024-10-01T00:30:19Z",
+      "side": 1,
+      "message": "(LGTM, waiting for prohr@\u0027s feedback on the 6.6 cherry pick before +2)",
+      "revId": "c7112d572f18984d925db2cf26f051d89be272f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

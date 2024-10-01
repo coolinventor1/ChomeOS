@@ -29,4 +29,3 @@ static inline vm_fault_t vmf_insert_pfn_prot(struct vm_area_struct *vma, unsigne
 	return VM_FAULT_NOPAGE;
 }
 #endif
-

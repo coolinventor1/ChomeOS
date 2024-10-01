@@ -227,4 +227,3 @@ const struct
 #undef MIPE_HEADER_ENUM_MSG_ID
 
 /* clang-format on */
-

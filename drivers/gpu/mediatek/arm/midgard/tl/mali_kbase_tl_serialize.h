@@ -109,4 +109,3 @@ static inline size_t kbasep_serialize_timestamp(void *buffer, size_t pos)
 	return kbasep_serialize_bytes(buffer, pos, &timestamp, sizeof(timestamp));
 }
 #endif /* _KBASE_TL_SERIALIZE_H */
-

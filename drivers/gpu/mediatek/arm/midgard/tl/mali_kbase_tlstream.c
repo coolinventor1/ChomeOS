@@ -283,4 +283,3 @@ size_t kbase_tlstream_flush_stream(struct kbase_tlstream *stream)
 	spin_unlock_irqrestore(&stream->lock, flags);
 	return wb_size;
 }
-

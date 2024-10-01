@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dcae002_37d71f9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-10-01T23:47:00Z",
+      "side": 1,
+      "message": "Could we just pick:\n```\ncdc66553c413 cpumask: Introduce cpumask_first_and_and()\n```\n...before this one? That patch seems harmless, avoids conflicts, and means that if someone later decides that we need to cherry-pick that patch they won\u0027t have to track down what happened...",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "f3ff0ce3e737eee38cc29255ecb7cd4268bea4f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

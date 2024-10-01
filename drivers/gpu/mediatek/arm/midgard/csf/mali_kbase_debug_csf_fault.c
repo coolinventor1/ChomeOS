@@ -275,4 +275,3 @@ void kbase_debug_csf_fault_term(struct kbase_device *kbdev)
 	CSTD_UNUSED(kbdev);
 }
 #endif /* CONFIG_DEBUG_FS */
-

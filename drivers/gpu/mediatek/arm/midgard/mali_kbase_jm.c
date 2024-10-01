@@ -151,4 +151,3 @@ struct kbase_jd_atom *kbase_jm_complete(struct kbase_device *kbdev, struct kbase
 	return kbase_js_complete_atom(katom, end_timestamp);
 }
 #endif /* !MALI_USE_CSF */
-

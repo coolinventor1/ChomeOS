@@ -322,4 +322,3 @@ bool kbasep_js_ctx_attr_ctx_release_atom(struct kbase_device *kbdev, struct kbas
 
 	return runpool_state_changed;
 }
-

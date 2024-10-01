@@ -131,4 +131,3 @@ static inline void kbase_ctx_flag_set(struct kbase_context *kctx, enum kbase_con
 	atomic_or(flag, &kctx->flags);
 }
 #endif /* _KBASE_CONTEXT_H_ */
-

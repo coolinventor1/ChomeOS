@@ -83,4 +83,3 @@
 #define MCU_STATUS 0x704
 
 #endif /* _MALI_KBASE_REGMAP_LEGACY_CSF_H_ */
-

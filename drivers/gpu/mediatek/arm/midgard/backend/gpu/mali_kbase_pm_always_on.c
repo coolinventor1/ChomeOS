@@ -73,4 +73,3 @@ const struct kbase_pm_policy kbase_pm_always_on_policy_ops = {
 };
 
 KBASE_EXPORT_TEST_API(kbase_pm_always_on_policy_ops);
-

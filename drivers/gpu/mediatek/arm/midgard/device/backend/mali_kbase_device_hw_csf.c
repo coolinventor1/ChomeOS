@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
 /*
  *
- * (C) COPYRIGHT 2020-2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2020-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -28,15 +28,16 @@
 #include <mali_kbase_reset_gpu.h>
 #include <mmu/mali_kbase_mmu.h>
 #include <mali_kbase_ctx_sched.h>
+#include <mmu/mali_kbase_mmu_faults_decoder.h>
 
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-#include <platform/mtk_platform_common/mtk_platform_logbuffer.h>
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+bool kbase_is_gpu_removed(struct kbase_device *kbdev)
+{
+	if (!kbase_has_arbiter(kbdev))
+		return false;
 
-#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
-#include <ged_mali_event.h>
-#include <platform/mtk_platform_common/mtk_platform_mali_event.h>
-#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
+
+	return (KBASE_REG_READ(kbdev, GPU_CONTROL_ENUM(GPU_ID)) == 0);
+}
 
 /**
  * kbase_report_gpu_fault - Report a GPU fault of the device.
@@ -72,25 +73,12 @@ static void kbase_gpu_fault_interrupt(struct kbase_device *kbdev)
 			kbase_report_gpu_fault(kbdev, status, as_nr, as_valid);
 
 			dev_err(kbdev->dev, "GPU bus fault triggering gpu-reset ...\n");
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-			mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-				"GPU bus fault triggering gpu-reset ...\n");
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-			if (kbase_prepare_to_reset_gpu(kbdev, RESET_FLAGS_HWC_UNRECOVERABLE_ERROR)) {
-#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
-				ged_mali_event_update_gpu_reset_nolock(GPU_RESET_BUS_FAULT);
-#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
+			if (kbase_prepare_to_reset_gpu(kbdev, RESET_FLAGS_HWC_UNRECOVERABLE_ERROR))
 				kbase_reset_gpu(kbdev);
-			}
 		} else {
 			/* Handle Bus fault */
-			if (kbase_mmu_bus_fault_interrupt(kbdev, status, as_nr)) {
+			if (kbase_mmu_bus_fault_interrupt(kbdev, status, as_nr))
 				dev_warn(kbdev->dev, "fail to handle GPU bus fault ...\n");
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-				mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-					"fail to handle GPU bus fault ...\n");
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-			}
 		}
 	} else
 		kbase_report_gpu_fault(kbdev, status, as_nr, as_valid);
@@ -100,31 +88,29 @@ static void kbase_gpu_fault_interrupt(struct kbase_device *kbdev)
 void kbase_gpu_interrupt(struct kbase_device *kbdev, u32 val)
 {
 	u32 power_changed_mask = (POWER_CHANGED_ALL | MCU_STATUS_GPU_IRQ);
+	struct kbase_csf_scheduler *scheduler = &kbdev->csf.scheduler;
+	bool is_legacy_gpu_irq_mask = true;
 
 
 	KBASE_KTRACE_ADD(kbdev, CORE_GPU_IRQ, NULL, val);
+
+
 	if (val & GPU_FAULT)
 		kbase_gpu_fault_interrupt(kbdev);
 
 	if (val & GPU_PROTECTED_FAULT) {
-		struct kbase_csf_scheduler *scheduler = &kbdev->csf.scheduler;
 		unsigned long flags;
 
 		dev_err_ratelimited(kbdev->dev, "GPU fault in protected mode");
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			"GPU fault in protected mode\n");
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
-		queue_work(kbdev->mtk_enop_metadata_dump_workq, &kbdev->mtk_enop_metadata_dump_work);
-#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
 
 		/* Mask the protected fault interrupt to avoid the potential
 		 * deluge of such interrupts. It will be unmasked on GPU reset.
 		 */
 		spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
 		kbase_reg_write32(kbdev, GPU_CONTROL_ENUM(GPU_IRQ_MASK),
-				  GPU_IRQ_REG_ALL & ~GPU_PROTECTED_FAULT);
+				  kbase_reg_gpu_irq_all(is_legacy_gpu_irq_mask) &
+					  ~GPU_PROTECTED_FAULT);
+
 		spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
 
 		kbase_csf_scheduler_spin_lock(kbdev, &flags);
@@ -141,20 +127,13 @@ void kbase_gpu_interrupt(struct kbase_device *kbdev, u32 val)
 						     DF_GPU_PROTECTED_FAULT);
 
 			scheduler->active_protm_grp->faulted = true;
-#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
-			ged_mali_event_update_pmode_flag_nolock(DEVICE_LOST_PMODE_FAULT);
-#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
 			kbase_csf_add_group_fatal_error(scheduler->active_protm_grp, &err_payload);
 			kbase_event_wakeup(scheduler->active_protm_grp->kctx);
 		}
 		kbase_csf_scheduler_spin_unlock(kbdev, flags);
 
-		if (kbase_prepare_to_reset_gpu(kbdev, RESET_FLAGS_HWC_UNRECOVERABLE_ERROR)) {
-#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
-			ged_mali_event_update_gpu_reset_nolock(GPU_RESET_PMODE_FAULT);
-#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
+		if (kbase_prepare_to_reset_gpu(kbdev, RESET_FLAGS_HWC_UNRECOVERABLE_ERROR))
 			kbase_reset_gpu(kbdev);
-		}
 
 		/* Defer the clearing to the GPU reset sequence */
 		val &= ~GPU_PROTECTED_FAULT;
@@ -165,7 +144,7 @@ void kbase_gpu_interrupt(struct kbase_device *kbdev, u32 val)
 
 	/* Defer clearing CLEAN_CACHES_COMPLETED to kbase_clean_caches_done.
 	 * We need to acquire hwaccess_lock to avoid a race condition with
-	 * kbase_gpu_cache_flush_and_busy_wait
+	 * kbase_gpu_cache_flush_and_busy_wait.
 	 */
 	KBASE_KTRACE_ADD(kbdev, CORE_GPU_IRQ_CLEAR, NULL, val & ~CLEAN_CACHES_COMPLETED);
 	kbase_reg_write32(kbdev, GPU_CONTROL_ENUM(GPU_IRQ_CLEAR), val & ~CLEAN_CACHES_COMPLETED);
@@ -175,10 +154,57 @@ void kbase_gpu_interrupt(struct kbase_device *kbdev, u32 val)
 		unsigned long flags;
 
 		dev_dbg(kbdev->dev, "Doorbell mirror interrupt received");
+
+		/* Assume that the doorbell comes from userspace which
+		 * presents new works in order to invalidate a possible GPU
+		 * idle event.
+		 * If the doorbell was raised by KBase then the FW would handle
+		 * the pending doorbell then raise a 2nd GBL_IDLE IRQ which
+		 * would allow us to put the GPU to sleep.
+		 */
+		atomic_set(&scheduler->gpu_no_longer_idle, true);
+
 		spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
 		kbase_pm_disable_db_mirror_interrupt(kbdev);
-		kbdev->pm.backend.exit_gpu_sleep_mode = true;
-		kbase_csf_scheduler_invoke_tick(kbdev);
+
+		if (likely(kbdev->pm.backend.mcu_state == KBASE_MCU_IN_SLEEP)) {
+			if (IS_ENABLED(CONFIG_MALI_DEBUG)) {
+				u32 const mcu_status =
+					kbase_reg_read32(kbdev, GPU_CONTROL_ENUM(MCU_STATUS));
+				WARN_ON_ONCE(MCU_STATUS_VALUE_GET(mcu_status) !=
+					     MCU_STATUS_VALUE_HALT);
+			}
+
+			kbdev->pm.backend.exit_gpu_sleep_mode = true;
+			kbase_csf_scheduler_invoke_tick(kbdev);
+		} else if (atomic_read(&kbdev->csf.scheduler.fw_soi_enabled) &&
+			   (kbdev->pm.backend.mcu_state != KBASE_MCU_ON_PEND_SLEEP)) {
+			/* Ensure that the MCU has become halted/not enabled
+			 * before re-enabling DB notification, otherwise FW
+			 * might not have had a chance to go to sleep after
+			 * having issued a HALT request. This could cause
+			 * issues if the MCU becomes halted later unexpectedly.
+			 * This wait is expected to complete instantly in all
+			 * cases so timeouts are tolerable.
+			 */
+			u32 mcu_status;
+			int err = read_poll_timeout_atomic(
+				kbase_reg_read32, mcu_status,
+				MCU_STATUS_VALUE_GET(mcu_status) != MCU_STATUS_VALUE_ENABLED, 1,
+				kbase_get_timeout_ms(kbdev, CSF_FIRMWARE_SOI_HALT_TIMEOUT) *
+					USEC_PER_MSEC,
+				false, kbdev, GPU_CONTROL_ENUM(MCU_STATUS));
+			if (unlikely(err))
+				dev_warn(kbdev->dev, "MCU hasn't halted after automatic sleep");
+
+			/* The firmware is going to sleep on its own but new
+			 * doorbells were rung before we manage to handle
+			 * the GLB_IDLE IRQ in the bottom half. We shall enable
+			 * DB notification to allow the DB to be handled by FW.
+			 */
+			dev_dbg(kbdev->dev, "Re-enabling MCU immediately following DB_MIRROR IRQ");
+			kbase_pm_enable_mcu_db_notification(kbdev);
+		}
 		spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
 	}
 #endif
@@ -205,9 +231,12 @@ void kbase_gpu_interrupt(struct kbase_device *kbdev, u32 val)
 		 * cores.
 		 */
 		if (kbdev->pm.backend.l2_always_on ||
-		    kbase_hw_has_issue(kbdev, BASE_HW_ISSUE_TTRX_921))
+		    kbase_hw_has_issue(kbdev, KBASE_HW_ISSUE_TTRX_921))
 			kbase_pm_power_changed(kbdev);
 	}
+
+	if (val & MCU_STATUS_GPU_IRQ)
+		wake_up_all(&kbdev->csf.event_wait);
 
 	KBASE_KTRACE_ADD(kbdev, CORE_GPU_IRQ_DONE, NULL, val);
 }

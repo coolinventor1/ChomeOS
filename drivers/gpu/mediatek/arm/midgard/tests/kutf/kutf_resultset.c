@@ -155,4 +155,3 @@ void kutf_clear_waiting_for_input(struct kutf_result_set *set)
 	set->flags &= ~KUTF_RESULT_SET_WAITING_FOR_INPUT;
 	spin_unlock(&kutf_result_lock);
 }
-

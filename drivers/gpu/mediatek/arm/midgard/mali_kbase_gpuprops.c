@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
 /*
  *
- * (C) COPYRIGHT 2011-2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2011-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -48,19 +48,11 @@
 #define THREAD_MTQ_DEFAULT 4
 #define THREAD_MTGS_DEFAULT 10
 
-#if IS_ENABLED(CONFIG_MALI_MTK_COMMON)
-#include <mtk_gpufreq.h>
-#include <platform/mtk_platform_common.h>
-#endif /* CONFIG_MALI_MTK_COMMON */
-
 int kbase_gpuprops_get_curr_config_props(struct kbase_device *kbdev,
 					 struct curr_config_props *const curr_config)
 {
 	struct kbase_current_config_regdump curr_config_regdump;
 	int err;
-#if IS_ENABLED(CONFIG_MALI_MTK_COMMON)
-	u64 force_shader_present = 0;
-#endif /* CONFIG_MALI_MTK_COMMON */
 
 	if (WARN_ON(!kbdev) || WARN_ON(!curr_config))
 		return -EINVAL;
@@ -81,27 +73,6 @@ int kbase_gpuprops_get_curr_config_props(struct kbase_device *kbdev,
 	curr_config->l2_present = curr_config_regdump.l2_present;
 
 	curr_config->shader_present = curr_config_regdump.shader_present;
-
-#if IS_ENABLED(CONFIG_MALI_MTK_COMMON)
-	/* MTK Modify: Force to set current shader_present. */
-#if IS_ENABLED(CONFIG_MTK_GPUFREQ_V2)
-	force_shader_present = mtk_common_gpufreq_bringup() ?
-		0 : (u64)gpufreq_get_shader_present();
-#else
-	force_shader_present = mtk_common_gpufreq_bringup() ?
-		0 : (u64)mt_gpufreq_get_shader_present();
-#endif /* CONFIG_MTK_GPUFREQ_V2 */
-
-	if (force_shader_present != 0 &&
-		(force_shader_present != curr_config->shader_present) &&
-		(force_shader_present & curr_config->shader_present)) {
-		dev_info(kbdev->dev, "Force curr_config shader_present from 0x%llX to 0x%llX",
-			curr_config->shader_present,
-			force_shader_present & curr_config->shader_present);
-
-		curr_config->shader_present &= force_shader_present;
-	}
-#endif /* CONFIG_MALI_MTK_COMMON */
 
 	curr_config->num_cores = hweight64(curr_config->shader_present);
 
@@ -232,9 +203,6 @@ static int kbase_gpuprops_get_props(struct kbase_device *kbdev)
 	struct kbasep_gpuprops_regdump *regdump;
 
 	int i, err;
-#if IS_ENABLED(CONFIG_MALI_MTK_COMMON)
-	u64 force_shader_present = 0;
-#endif /* CONFIG_MALI_MTK_COMMON */
 
 	if (WARN_ON(kbdev == NULL) || WARN_ON(kbdev->gpu_props.priv_data == NULL))
 		return -EINVAL;
@@ -248,28 +216,6 @@ static int kbase_gpuprops_get_props(struct kbase_device *kbdev)
 		return err;
 
 	gpu_props->shader_present = regdump->shader_present;
-
-#if IS_ENABLED(CONFIG_MALI_MTK_COMMON)
-	/* MTK Modify: Force to set current shader_present. */
-#if IS_ENABLED(CONFIG_MTK_GPUFREQ_V2)
-	force_shader_present = mtk_common_gpufreq_bringup() ?
-		0 : (u64)gpufreq_get_shader_present();
-#else
-	force_shader_present = mtk_common_gpufreq_bringup() ?
-		0 : (u64)mt_gpufreq_get_shader_present();
-#endif /* CONFIG_MTK_GPUFREQ_V2 */
-
-	if (force_shader_present != 0 &&
-		(force_shader_present != gpu_props->shader_present) &&
-		(force_shader_present & gpu_props->shader_present)) {
-		dev_info(kbdev->dev, "Force shader_present from 0x%llX to 0x%llX",
-		gpu_props->shader_present,
-		force_shader_present & gpu_props->shader_present);
-
-		gpu_props->shader_present &= force_shader_present;
-	}
-#endif /* CONFIG_MALI_MTK_COMMON */
-
 	gpu_props->tiler_present = regdump->tiler_present;
 	gpu_props->stack_present = regdump->stack_present;
 	gpu_props->l2_present = regdump->l2_present;
@@ -491,7 +437,7 @@ int kbase_gpuprops_update_l2_features(struct kbase_device *kbdev)
 {
 	int err = 0;
 
-	if (kbase_hw_has_feature(kbdev, BASE_HW_FEATURE_L2_CONFIG)) {
+	if (kbase_hw_has_feature(kbdev, KBASE_HW_FEATURE_L2_CONFIG)) {
 		struct kbasep_gpuprops_regdump *regdump = &PRIV_DATA_REGDUMP(kbdev);
 
 		/* Check for L2 cache size & hash overrides */
@@ -727,6 +673,7 @@ static void kbase_populate_user_data(struct kbase_device *kbdev, struct gpu_prop
 	else
 		data->thread_props.max_workgroup_size = regdump->thread_max_workgroup_size;
 
+
 	if (regdump->thread_max_barrier_size == 0)
 		data->thread_props.max_barrier_size = THREAD_MBS_DEFAULT;
 	else
@@ -753,7 +700,7 @@ static void kbase_populate_user_data(struct kbase_device *kbdev, struct gpu_prop
 		data->thread_props.max_thread_group_split = THREAD_MTGS_DEFAULT;
 	}
 
-	if (!kbase_hw_has_feature(kbdev, BASE_HW_FEATURE_THREAD_GROUP_SPLIT))
+	if (!kbase_hw_has_feature(kbdev, KBASE_HW_FEATURE_THREAD_GROUP_SPLIT))
 		data->thread_props.max_thread_group_split = 0;
 
 	/* Raw Register Values */
@@ -897,4 +844,3 @@ int kbase_device_populate_max_freq(struct kbase_device *kbdev)
 	kbdev->gpu_props.gpu_freq_khz_max = DEFAULT_GPU_FREQ_KHZ_MAX;
 	return 0;
 }
-

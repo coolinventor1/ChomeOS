@@ -162,4 +162,3 @@ void kbase_csf_tiler_heap_total_debugfs_init(struct kbase_context *kctx)
 }
 
 #endif /* CONFIG_DEBUG_FS */
-

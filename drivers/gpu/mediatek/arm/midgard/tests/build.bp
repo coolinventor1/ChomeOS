@@ -54,4 +54,3 @@ bob_defaults {
         "-Wno-unused-parameter",
     ],
 }
-

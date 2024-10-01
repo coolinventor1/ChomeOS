@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
 /*
  *
- * (C) COPYRIGHT 2022-2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2022-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -25,11 +25,6 @@
 #include "mali_kbase_csf.h"
 #include "mali_kbase_csf_mcu_shared_reg.h"
 #include <mali_kbase_mem_migrate.h>
-
-#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
-#include <ged_mali_event.h>
-#include <platform/mtk_platform_common/mtk_platform_mali_event.h>
-#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
 
 /* Scaling factor in pre-allocating shared regions for suspend bufs and userios */
 #define MCU_SHARED_REGS_PREALLOCATE_SCALE (8)
@@ -155,9 +150,6 @@ static bool notify_group_csg_reg_map_error(struct kbase_queue_group *group)
 
 		dev_err(kbdev->dev, "Fatal: group_%d_%d_%d exceeded shared region map retry limit",
 			group->kctx->tgid, group->kctx->id, group->handle);
-#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
-		ged_mali_event_update_device_lost_nolock(DEVICE_LOST_CSG_REG_MAP_ERROR);
-#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
 		kbase_csf_add_group_fatal_error(group, &err_payload);
 		kbase_event_wakeup(group->kctx);
 	}
@@ -743,6 +735,13 @@ int kbase_csf_mcu_shared_regs_data_init(struct kbase_device *kbdev)
 	u32 i;
 	int err;
 
+	if (kbdev->csf.num_doorbells < nr_groups) {
+		dev_err(kbdev->dev,
+			"Insufficient number of doorbell register pages: %u, expected at least %u",
+			kbdev->csf.num_doorbells, nr_groups);
+		return -EINVAL;
+	}
+
 	shared_regs->userio_mem_rd_flags = get_userio_mmu_flags(kbdev);
 	INIT_LIST_HEAD(&shared_regs->unused_csg_regs);
 
@@ -827,4 +826,3 @@ void kbase_csf_mcu_shared_regs_data_term(struct kbase_device *kbdev)
 	kfree(shared_regs->dummy_phys);
 	kfree(shared_regs->pma_phys);
 }
-

@@ -23,4 +23,3 @@ obj-m += mali_kutf_clk_rate_trace_test_portal.o
 
 mali_kutf_clk_rate_trace_test_portal-y := mali_kutf_clk_rate_trace_test.o
 endif
-

@@ -86,4 +86,3 @@ void kbasep_ktrace_msg_init(struct kbase_ktrace *ktrace, struct kbase_ktrace_msg
 #endif /* KBASE_KTRACE_TARGET_RBUF */
 
 #endif /* _KBASE_DEBUG_KTRACE_INTERNAL_H_ */
-

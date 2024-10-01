@@ -103,4 +103,3 @@ fail_pool:
 	return NULL;
 }
 EXPORT_SYMBOL(kutf_mempool_alloc);
-

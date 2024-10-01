@@ -263,4 +263,3 @@ void kbase_event_cleanup(struct kbase_context *kctx)
 }
 
 KBASE_EXPORT_TEST_API(kbase_event_cleanup);
-

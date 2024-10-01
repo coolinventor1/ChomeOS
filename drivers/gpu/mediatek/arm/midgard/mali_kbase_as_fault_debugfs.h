@@ -53,4 +53,3 @@ static inline void kbase_as_fault_debugfs_new(struct kbase_device *kbdev, unsign
 }
 
 #endif /*_KBASE_AS_FAULT_DEBUG_FS_H*/
-

@@ -126,4 +126,3 @@ void kbase_timeline_stats(struct kbase_timeline *timeline, u32 *bytes_collected,
 void kbase_timeline_io_debugfs_init(struct kbase_device *kbdev);
 
 #endif /* _KBASE_TIMELINE_H */
-

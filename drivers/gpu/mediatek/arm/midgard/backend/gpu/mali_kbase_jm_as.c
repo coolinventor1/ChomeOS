@@ -235,4 +235,3 @@ bool kbase_backend_use_ctx(struct kbase_device *kbdev, struct kbase_context *kct
 
 	return true;
 }
-

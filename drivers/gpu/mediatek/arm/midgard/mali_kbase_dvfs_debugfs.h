@@ -33,4 +33,3 @@ struct kbase_device;
 void kbase_dvfs_status_debugfs_init(struct kbase_device *kbdev);
 
 #endif /* _KBASE_DVFS_DEBUGFS_H_ */
-

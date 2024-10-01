@@ -106,4 +106,3 @@
 #define JS_FLUSH_ID_NEXT 0x70 /* (RW) Next job slot n cache flush ID */
 
 #endif /* _MALI_KBASE_REGMAP_LEGACY_JM_H_ */
-

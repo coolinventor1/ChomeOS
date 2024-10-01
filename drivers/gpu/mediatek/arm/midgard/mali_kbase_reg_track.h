@@ -441,4 +441,3 @@ static inline u64 kbase_reg_zone_end_pfn(struct kbase_reg_zone *zone)
 }
 
 #endif /* _KBASE_REG_TRACK_H_ */
-

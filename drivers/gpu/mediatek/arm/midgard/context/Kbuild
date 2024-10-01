@@ -25,4 +25,3 @@ ifeq ($(CONFIG_MALI_CSF_SUPPORT),y)
 else
     mali_kbase-y += context/backend/mali_kbase_context_jm.o
 endif
-

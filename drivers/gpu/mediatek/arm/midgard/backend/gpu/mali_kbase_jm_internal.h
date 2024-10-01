@@ -146,4 +146,3 @@ void kbase_job_slot_term(struct kbase_device *kbdev);
 void kbase_gpu_cache_clean(struct kbase_device *kbdev);
 
 #endif /* _KBASE_JM_HWACCESS_H_ */
-

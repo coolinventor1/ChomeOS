@@ -23,4 +23,3 @@
 #define _UAPI_KBASE_GPU_REGMAP_JM_H_
 
 #endif /* _UAPI_KBASE_GPU_REGMAP_JM_H_ */
-

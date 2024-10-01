@@ -9,7 +9,6 @@
 #include <mtk_gpufreq.h>
 #include <linux/version.h>
 
-//#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
 #if KERNEL_VERSION(5, 11, 0) <= LINUX_VERSION_CODE
 int mtk_devfreq_thermal_get_real_power(struct devfreq *df,
 						u32 *power,
@@ -66,4 +65,3 @@ struct devfreq_cooling_power mtk_devfreq_cooling_power_ops = {
 	.get_dynamic_power = &mtk_devfreq_thermal_get_dynamic_power,
 };
 #endif /* LINUX_VERSION_CODE >= KERNEL_VERSION(5, 11, 0) */
-

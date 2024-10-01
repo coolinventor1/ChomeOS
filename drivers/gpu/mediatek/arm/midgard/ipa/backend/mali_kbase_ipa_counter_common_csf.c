@@ -429,4 +429,3 @@ void kbase_ipa_counter_common_model_term(struct kbase_ipa_model *model)
 	kbase_ipa_detach_ipa_control(model_data);
 	kfree(model_data);
 }
-

@@ -48,4 +48,3 @@ struct kbase_hwaccess_data {
 };
 
 #endif /* _KBASE_HWACCESS_DEFS_H_ */
-

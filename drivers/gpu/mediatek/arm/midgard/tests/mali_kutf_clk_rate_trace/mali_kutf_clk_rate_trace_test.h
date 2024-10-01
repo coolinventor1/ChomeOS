@@ -152,4 +152,3 @@ enum kbasep_clk_rate_trace_req {
 #define MAX_REPLY_NAME_LEN 32
 
 #endif /* _KUTF_CLK_RATE_TRACE_TEST_H_ */
-

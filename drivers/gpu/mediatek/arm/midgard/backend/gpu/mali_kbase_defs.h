@@ -133,4 +133,3 @@ struct kbase_backend_data {
 };
 
 #endif /* _KBASE_HWACCESS_GPU_DEFS_H_ */
-

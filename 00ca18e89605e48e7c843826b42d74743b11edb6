@@ -87,6 +87,24 @@
       "parentUuid": "5faa17cc_c9a583e1",
       "revId": "00ca18e89605e48e7c843826b42d74743b11edb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53dd30e9_1be16011",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-10-01T09:39:26Z",
+      "side": 1,
+      "message": "hmm, https://patchwork.kernel.org/project/linux-arm-kernel/patch/20240224150546.368-2-ankita@nvidia.com/ the first patch is similar to what is done here. \n\nThe valud use for flags is different (cache bit is the same). It also has more safety check on prot_x. \n\nI\u0027ll test if this patch works. The patch is for vfio and we still need to set it through memslot flag since this is how crosvm passed it here.",
+      "parentUuid": "6cb57a5f_20a6acec",
+      "revId": "00ca18e89605e48e7c843826b42d74743b11edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

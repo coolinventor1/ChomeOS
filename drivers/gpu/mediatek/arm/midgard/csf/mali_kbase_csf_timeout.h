@@ -64,4 +64,3 @@ void kbase_csf_timeout_term(struct kbase_device *kbdev);
 u64 kbase_csf_timeout_get(struct kbase_device *const kbdev);
 
 #endif /* _KBASE_CSF_TIMEOUT_H_ */
-

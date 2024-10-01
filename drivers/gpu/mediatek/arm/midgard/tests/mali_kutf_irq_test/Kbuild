@@ -23,4 +23,3 @@ obj-m += mali_kutf_irq_test.o
 
 mali_kutf_irq_test-y := mali_kutf_irq_test_main.o
 endif
-

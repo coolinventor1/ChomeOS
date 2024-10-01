@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
 /*
  *
- * (C) COPYRIGHT 2010-2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2010-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -58,19 +58,11 @@
 #if MALI_USE_CSF
 #include "csf/mali_kbase_csf_firmware.h"
 #include "csf/mali_kbase_csf_tiler_heap.h"
-#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM)
-#include "csf/mali_kbase_csf_tiler_heap_reclaim.h"
-#endif /* CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM */
 #include "csf/mali_kbase_csf_csg_debugfs.h"
 #include "csf/mali_kbase_csf_cpu_queue.h"
 #include "csf/mali_kbase_csf_event.h"
-#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
-#include "csf/mali_kbase_csf_db_validation.h"
-#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 #endif
-#ifdef CONFIG_MALI_ARBITER_SUPPORT
 #include "arbiter/mali_kbase_arbiter_pm.h"
-#endif
 
 #include "mali_kbase_cs_experimental.h"
 
@@ -82,6 +74,7 @@
 #if IS_ENABLED(CONFIG_DEBUG_FS)
 #include "mali_kbase_pbha_debugfs.h"
 #endif
+#include "mali_kbase_ioctl_helpers.h"
 
 #include <linux/module.h>
 #include <linux/init.h>
@@ -127,43 +120,6 @@
 
 #include <mali_kbase_caps.h>
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_FS) || IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
-#include <platform/mtk_platform_common.h>
-#endif /* CONFIG_MALI_MTK_DEBUG_FS || CONFIG_MALI_MTK_DEBUG_DUMP */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-#include <platform/mtk_platform_common/mtk_platform_logbuffer.h>
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_IDLE_STRESS_TEST)
-#include <platform/mtk_platform_common/mtk_platform_gpu_idle_test.h>
-#endif /* CONFIG_MALI_MTK_GPU_IDLE_STRESS_TEST */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
-#include <mtk_heap.h>
-#include <slbc_ops.h>
-#include <linux/memory_group_manager.h>
-#endif
-
-#if defined(CONFIG_MALI_MTK_GPU_BM_CSF)
-#include <ged_gpu_bm.h>
-#endif /* CONFIG_MALI_MTK_GPU_BM_CSF */
-
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && \
-	IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY) && \
-	IS_ENABLED(CONFIG_MALI_MTK_GPU_DVFS_HINT_26M_LOADING)
-#include "platform/mtk_platform_common/mtk_platform_dvfs_hint_26m_perf_cnting_ex.h"
-#endif /* CONFIG_MALI_MIDGARD_DVFS && CONFIG_MALI_MTK_DVFS_POLICY */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_CROSS_QUEUE_SYNC_RECOVERY)
-#include <platform/mtk_platform_common/mtk_platform_qinspect_recovery.h>
-#endif /* CONFIG_MALI_MTK_CROSS_QUEUE_SYNC_RECOVERY */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
-#include <ged_mali_event.h>
-#include <platform/mtk_platform_common/mtk_platform_mali_event.h>
-#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
-
 #define KERNEL_SIDE_DDK_VERSION_STRING "K:" MALI_RELEASE_NAME "(GPL)"
 
 /**
@@ -188,6 +144,9 @@ struct mali_kbase_capability_def {
 /*
  * This must be kept in-sync with mali_kbase_cap
  *
+ * The table must specify all available capabilities defined in mali_kbase_cap.
+ * The major and minor version of unsupported capabilities must be set to U16_MAX.
+ *
  * TODO: The alternative approach would be to embed the cap enum values
  * in the table. Less efficient but potentially safer.
  */
@@ -195,19 +154,39 @@ static const struct mali_kbase_capability_def kbase_caps_table[MALI_KBASE_NUM_CA
 #if MALI_USE_CSF
 	{ 1, 0 }, /* SYSTEM_MONITOR */
 	{ 1, 0 }, /* JIT_PRESSURE_LIMIT */
-	{ 1, 22 }, /* MEM_DONT_NEED */
-	{ 1, 0 }, /* MEM_GROW_ON_GPF */
-	{ 1, 0 }, /* MEM_PROTECTED */
-	{ 1, 26 }, /* MEM_IMPORT_SYNC_ON_MAP_UNMAP */
-	{ 1, 26 } /* MEM_KERNEL_SYNC */
+	{ 1, 22 }, /* QUERY_MEM_DONT_NEED */
+	{ 1, 0 }, /* QUERY_MEM_GROW_ON_GPF */
+	{ 1, 0 }, /* QUERY_MEM_PROTECTED */
+	{ 1, 26 }, /* QUERY_MEM_IMPORT_SYNC_ON_MAP_UNMAP */
+	{ 1, 26 }, /* QUERY_MEM_KERNEL_SYNC */
+	{ 1, 28 }, /* QUERY_MEM_SAME_VA */
+	{ 1, 31 }, /* REJECT_ALLOC_MEM_DONT_NEED */
+	{ 1, 31 }, /* REJECT_ALLOC_MEM_PROTECTED_IN_UNPROTECTED_ALLOCS */
+	{ U16_MAX, U16_MAX }, /* REJECT_ALLOC_MEM_UNUSED_BIT_8 */
+	{ U16_MAX, U16_MAX }, /* REJECT_ALLOC_MEM_UNUSED_BIT_19 */
+	{ 1, 31 }, /* REJECT_ALLOC_MEM_UNUSED_BIT_20 */
+	{ 1, 31 }, /* REJECT_ALLOC_MEM_UNUSED_BIT_27 */
+	{ 1, 32 }, /* REJECT_ALLOC_MEM_UNUSED_BIT_5 */
+	{ 1, 32 }, /* REJECT_ALLOC_MEM_UNUSED_BIT_7 */
+	{ U16_MAX, U16_MAX } /* REJECT_ALLOC_MEM_UNUSED_BIT_29 */
 #else
 	{ 11, 15 }, /* SYSTEM_MONITOR */
 	{ 11, 25 }, /* JIT_PRESSURE_LIMIT */
-	{ 11, 40 }, /* MEM_DONT_NEED */
-	{ 11, 2 }, /* MEM_GROW_ON_GPF */
-	{ 11, 2 }, /* MEM_PROTECTED */
-	{ 11, 43 }, /* MEM_IMPORT_SYNC_ON_MAP_UNMAP */
-	{ 11, 43 } /* MEM_KERNEL_SYNC */
+	{ 11, 40 }, /* QUERY_MEM_DONT_NEED */
+	{ 11, 2 }, /* QUERY_MEM_GROW_ON_GPF */
+	{ 11, 2 }, /* QUERY_MEM_PROTECTED */
+	{ 11, 43 }, /* QUERY_MEM_IMPORT_SYNC_ON_MAP_UNMAP */
+	{ 11, 43 }, /* QUERY_MEM_KERNEL_SYNC */
+	{ 11, 44 }, /* QUERY_MEM_SAME_VA */
+	{ 11, 46 }, /* REJECT_ALLOC_MEM_DONT_NEED */
+	{ 11, 46 }, /* REJECT_ALLOC_MEM_PROTECTED_IN_UNPROTECTED_ALLOCS */
+	{ 11, 46 }, /* REJECT_ALLOC_MEM_UNUSED_BIT_8 */
+	{ 11, 46 }, /* REJECT_ALLOC_MEM_UNUSED_BIT_19 */
+	{ U16_MAX, U16_MAX }, /* REJECT_ALLOC_MEM_UNUSED_BIT_20 */
+	{ 11, 48 }, /* REJECT_ALLOC_MEM_UNUSED_BIT_27 */
+	{ 11, 48 }, /* REJECT_ALLOC_MEM_UNUSED_BIT_5 */
+	{ 11, 48 }, /* REJECT_ALLOC_MEM_UNUSED_BIT_7 */
+	{ 11, 48 } /* REJECT_ALLOC_MEM_UNUSED_BIT_29 */
 #endif
 };
 
@@ -220,7 +199,7 @@ static struct mutex kbase_probe_mutex;
  * mali_kbase_supports_cap - Query whether a kbase capability is supported
  *
  * @api_version: API version to convert
- * @cap:         Capability to query for - see mali_kbase_caps.h
+ * @cap:         Capability to query for - see mali_kbase_caps.h. Shouldn't be negative.
  *
  * Return: true if the capability is supported
  */
@@ -231,13 +210,10 @@ bool mali_kbase_supports_cap(unsigned long api_version, enum mali_kbase_cap cap)
 
 	struct mali_kbase_capability_def const *cap_def;
 
-	if (WARN_ON(cap < 0))
-		return false;
-
 	if (WARN_ON(cap >= MALI_KBASE_NUM_CAPS))
 		return false;
 
-	cap_def = &kbase_caps_table[(int)cap];
+	cap_def = &kbase_caps_table[cap];
 	required_ver = KBASE_API_VERSION(cap_def->required_major, cap_def->required_minor);
 	supported = (api_version >= required_ver);
 
@@ -527,6 +503,9 @@ int kbase_get_irqs(struct kbase_device *kbdev)
 
 	kbdev->nr_irqs = 0;
 	result = get_irqs(kbdev, pdev);
+	if (!result)
+		return result;
+
 	if (result)
 		dev_err(kbdev->dev, "Invalid or No interrupt resources");
 
@@ -859,7 +838,7 @@ static int kbase_api_mem_alloc_ex(struct kbase_context *kctx,
 				  union kbase_ioctl_mem_alloc_ex *alloc_ex)
 {
 	struct kbase_va_region *reg;
-	u64 flags = alloc_ex->in.flags;
+	base_mem_alloc_flags flags = alloc_ex->in.flags;
 	u64 gpu_va;
 
 	/* Calls to this function are inherently asynchronous, with respect to
@@ -891,7 +870,7 @@ static int kbase_api_mem_alloc_ex(struct kbase_context *kctx,
 	if ((flags & BASE_MEM_FIXABLE) && (atomic64_read(&kctx->num_fixed_allocs) > 0))
 		return -EINVAL;
 
-	if (flags & BASEP_MEM_FLAGS_KERNEL_ONLY)
+	if (flags & BASE_MEM_FLAGS_KERNEL_ONLY)
 		return -ENOMEM;
 
 	/* The fixed_address parameter must be either a non-zero, page-aligned
@@ -935,13 +914,8 @@ static int kbase_api_mem_alloc_ex(struct kbase_context *kctx,
 		flags |= (BASE_MEM_SAME_VA | BASE_MEM_CACHED_CPU | BASE_MEM_COHERENT_SYSTEM);
 	}
 
-#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
-	reg = kbase_mem_alloc(kctx, alloc_ex->in.va_pages, alloc_ex->in.commit_pages,
-			      alloc_ex->in.extension, &flags, &gpu_va, mmu_sync_info, KBASE_MEM_API);
-#else
 	reg = kbase_mem_alloc(kctx, alloc_ex->in.va_pages, alloc_ex->in.commit_pages,
 			      alloc_ex->in.extension, &flags, &gpu_va, mmu_sync_info);
-#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 
 	if (!reg)
 		return -ENOMEM;
@@ -974,7 +948,7 @@ static int kbase_api_mem_alloc(struct kbase_context *kctx, union kbase_ioctl_mem
 static int kbase_api_mem_alloc(struct kbase_context *kctx, union kbase_ioctl_mem_alloc *alloc)
 {
 	struct kbase_va_region *reg;
-	u64 flags = alloc->in.flags;
+	base_mem_alloc_flags flags = alloc->in.flags;
 	u64 gpu_va;
 
 	/* Calls to this function are inherently asynchronous, with respect to
@@ -985,7 +959,7 @@ static int kbase_api_mem_alloc(struct kbase_context *kctx, union kbase_ioctl_mem
 	if (!kbase_mem_allow_alloc(kctx))
 		return -EINVAL;
 
-	if (flags & BASEP_MEM_FLAGS_KERNEL_ONLY)
+	if (flags & BASE_MEM_FLAGS_KERNEL_ONLY)
 		return -ENOMEM;
 
 	/* Force SAME_VA if a 64-bit client.
@@ -1100,16 +1074,6 @@ static int kbase_api_get_ddk_version(struct kbase_context *kctx,
 static int kbase_api_mem_jit_init(struct kbase_context *kctx,
 				  struct kbase_ioctl_mem_jit_init *jit_init)
 {
-	size_t i;
-
-	for (i = 0; i < sizeof(jit_init->padding); i++) {
-		/* Ensure all padding bytes are 0 for potential future
-		 * extension
-		 */
-		if (jit_init->padding[i])
-			return -EINVAL;
-	}
-
 	return kbase_region_tracker_init_jit(kctx, jit_init->va_pages, jit_init->max_allocations,
 					     jit_init->trim_level, jit_init->group_id,
 					     jit_init->phys_pages);
@@ -1175,48 +1139,56 @@ static int kbase_api_mem_commit(struct kbase_context *kctx, struct kbase_ioctl_m
 static int kbase_api_mem_alias(struct kbase_context *kctx, union kbase_ioctl_mem_alias *alias)
 {
 	struct base_mem_aliasing_info *ai;
-	u64 flags;
+	base_mem_alloc_flags flags;
 	int err;
+	size_t copy_size;
 
-	if (alias->in.nents == 0 || alias->in.nents > BASE_MEM_ALIAS_MAX_ENTS)
-		return -EINVAL;
+	if (alias->in.nents == 0 || alias->in.nents > BASE_MEM_ALIAS_MAX_ENTS) {
+		err = -EINVAL;
+		goto exit;
+	}
 
 	ai = vmalloc(sizeof(*ai) * alias->in.nents);
-	if (!ai)
-		return -ENOMEM;
+	if (!ai) {
+		err = -ENOMEM;
+		goto exit;
+	}
 
-	err = copy_from_user(ai, u64_to_user_ptr(alias->in.aliasing_info),
-			     sizeof(*ai) * alias->in.nents);
+	if (check_mul_overflow(sizeof(*ai), (size_t)alias->in.nents, &copy_size)) {
+		err = -EINVAL;
+		goto free_alloc;
+	}
+
+	err = copy_from_user(ai, u64_to_user_ptr(alias->in.aliasing_info), copy_size);
 	if (err) {
-		vfree(ai);
-		return -EFAULT;
+		err = -EFAULT;
+		goto free_alloc;
 	}
 
 	flags = alias->in.flags;
-	if (flags & BASEP_MEM_FLAGS_KERNEL_ONLY) {
-		vfree(ai);
-		return -EINVAL;
+	if (flags & BASE_MEM_FLAGS_KERNEL_ONLY) {
+		err = -EINVAL;
+		goto free_alloc;
 	}
 
 	alias->out.gpu_va = kbase_mem_alias(kctx, &flags, alias->in.stride, alias->in.nents, ai,
 					    &alias->out.va_pages);
 
 	alias->out.flags = flags;
-
-	vfree(ai);
-
 	if (alias->out.gpu_va == 0)
-		return -ENOMEM;
-
-	return 0;
+		err = -ENOMEM;
+free_alloc:
+	vfree(ai);
+exit:
+	return err;
 }
 
 static int kbase_api_mem_import(struct kbase_context *kctx, union kbase_ioctl_mem_import *import)
 {
 	int ret;
-	u64 flags = import->in.flags;
+	base_mem_alloc_flags flags = import->in.flags;
 
-	if (flags & BASEP_MEM_FLAGS_KERNEL_ONLY)
+	if (flags & BASE_MEM_FLAGS_KERNEL_ONLY)
 		return -ENOMEM;
 
 	ret = kbase_mem_import(kctx, import->in.type, u64_to_user_ptr(import->in.phandle),
@@ -1231,7 +1203,7 @@ static int kbase_api_mem_import(struct kbase_context *kctx, union kbase_ioctl_me
 static int kbase_api_mem_flags_change(struct kbase_context *kctx,
 				      struct kbase_ioctl_mem_flags_change *change)
 {
-	if (change->flags & BASEP_MEM_FLAGS_KERNEL_ONLY)
+	if (change->flags & BASE_MEM_FLAGS_KERNEL_ONLY)
 		return -ENOMEM;
 
 	return kbase_mem_flags_change(kctx, change->gpu_va, change->flags, change->mask);
@@ -1322,19 +1294,24 @@ static int kbase_api_sticky_resource_map(struct kbase_context *kctx,
 	int ret;
 	u64 i;
 	u64 gpu_addr[BASE_EXT_RES_COUNT_MAX];
+	size_t copy_size;
 
 	if (!map->count || map->count > BASE_EXT_RES_COUNT_MAX)
 		return -EOVERFLOW;
 
-	ret = copy_from_user(gpu_addr, u64_to_user_ptr(map->address), sizeof(u64) * map->count);
+	if (check_mul_overflow(sizeof(u64), (size_t)map->count, &copy_size))
+		return -EINVAL;
+
+	ret = copy_from_user(gpu_addr, u64_to_user_ptr(map->address), copy_size);
 
 	if (ret != 0)
 		return -EFAULT;
 
+	down_read(kbase_mem_get_process_mmap_lock());
 	kbase_gpu_vm_lock_with_pmode_sync(kctx);
 
 	for (i = 0; i < map->count; i++) {
-		if (!kbase_sticky_resource_acquire(kctx, gpu_addr[i])) {
+		if (!kbase_sticky_resource_acquire(kctx, gpu_addr[i], current->mm)) {
 			/* Invalid resource */
 			ret = -EINVAL;
 			break;
@@ -1349,6 +1326,7 @@ static int kbase_api_sticky_resource_map(struct kbase_context *kctx,
 	}
 
 	kbase_gpu_vm_unlock_with_pmode_sync(kctx);
+	up_read(kbase_mem_get_process_mmap_lock());
 
 	return ret;
 }
@@ -1359,11 +1337,15 @@ static int kbase_api_sticky_resource_unmap(struct kbase_context *kctx,
 	int ret;
 	u64 i;
 	u64 gpu_addr[BASE_EXT_RES_COUNT_MAX];
+	size_t copy_size;
 
 	if (!unmap->count || unmap->count > BASE_EXT_RES_COUNT_MAX)
 		return -EOVERFLOW;
 
-	ret = copy_from_user(gpu_addr, u64_to_user_ptr(unmap->address), sizeof(u64) * unmap->count);
+	if (check_mul_overflow(sizeof(u64), (size_t)unmap->count, &copy_size))
+		return -EINVAL;
+
+	ret = copy_from_user(gpu_addr, u64_to_user_ptr(unmap->address), copy_size);
 
 	if (ret != 0)
 		return -EFAULT;
@@ -1445,7 +1427,6 @@ static int kbasep_cs_queue_group_create_1_6(struct kbase_context *kctx,
 					    union kbase_ioctl_cs_queue_group_create_1_6 *create)
 {
 	int ret;
-	size_t i;
 	union kbase_ioctl_cs_queue_group_create
 		new_create = { .in = {
 				       .tiler_mask = create->in.tiler_mask,
@@ -1458,15 +1439,7 @@ static int kbasep_cs_queue_group_create_1_6(struct kbase_context *kctx,
 				       .compute_max = create->in.compute_max,
 			       } };
 
-	for (i = 0; i < ARRAY_SIZE(create->in.padding); i++) {
-		if (create->in.padding[i] != 0) {
-			dev_warn(kctx->kbdev->dev, "Invalid padding not 0 in queue group create\n");
-			return -EINVAL;
-		}
-	}
-
 	ret = kbase_csf_queue_group_create(kctx, &new_create);
-
 	create->out.group_handle = new_create.out.group_handle;
 	create->out.group_uid = new_create.out.group_uid;
 
@@ -1477,7 +1450,6 @@ static int kbasep_cs_queue_group_create_1_18(struct kbase_context *kctx,
 					     union kbase_ioctl_cs_queue_group_create_1_18 *create)
 {
 	int ret;
-	size_t i;
 	union kbase_ioctl_cs_queue_group_create
 		new_create = { .in = {
 				       .tiler_mask = create->in.tiler_mask,
@@ -1492,15 +1464,7 @@ static int kbasep_cs_queue_group_create_1_18(struct kbase_context *kctx,
 				       .dvs_buf = create->in.dvs_buf,
 			       } };
 
-	for (i = 0; i < ARRAY_SIZE(create->in.padding); i++) {
-		if (create->in.padding[i] != 0) {
-			dev_warn(kctx->kbdev->dev, "Invalid padding not 0 in queue group create\n");
-			return -EINVAL;
-		}
-	}
-
 	ret = kbase_csf_queue_group_create(kctx, &new_create);
-
 	create->out.group_handle = new_create.out.group_handle;
 	create->out.group_uid = new_create.out.group_uid;
 
@@ -1589,6 +1553,7 @@ static int kbase_ioctl_cs_get_glb_iface(struct kbase_context *kctx,
 	int err = 0;
 	u32 const max_group_num = param->in.max_group_num;
 	u32 const max_total_stream_num = param->in.max_total_stream_num;
+	size_t copy_size;
 
 	if (max_group_num > MAX_SUPPORTED_CSGS)
 		return -EINVAL;
@@ -1626,16 +1591,27 @@ static int kbase_ioctl_cs_get_glb_iface(struct kbase_context *kctx,
 			&param->out.glb_version, &param->out.features, &param->out.group_num,
 			&param->out.prfcnt_size, &param->out.instr_features);
 
-		if (copy_to_user(user_groups, group_data,
-				 MIN(max_group_num, param->out.group_num) * sizeof(*group_data)))
+		if (check_mul_overflow((size_t)(MIN(max_group_num, param->out.group_num)),
+				       sizeof(*group_data), &copy_size))
+			err = -EINVAL;
+	}
+
+	if (!err) {
+		if (copy_to_user(user_groups, group_data, copy_size))
 			err = -EFAULT;
 	}
 
-	if (!err)
-		if (copy_to_user(user_streams, stream_data,
-				 MIN(max_total_stream_num, param->out.total_stream_num) *
-					 sizeof(*stream_data)))
+	if (!err) {
+		if (check_mul_overflow(
+			    (size_t)(MIN(max_total_stream_num, param->out.total_stream_num)),
+			    sizeof(*stream_data), &copy_size))
+			err = -EINVAL;
+	}
+
+	if (!err) {
+		if (copy_to_user(user_streams, stream_data, copy_size))
 			err = -EFAULT;
+	}
 
 	kfree(group_data);
 	kfree(stream_data);
@@ -1656,10 +1632,6 @@ static int kbase_ioctl_read_user_page(struct kbase_context *kctx,
 
 	/* As of now, only LATEST_FLUSH is supported */
 	if (unlikely(user_page->in.offset != LATEST_FLUSH))
-		return -EINVAL;
-
-	/* Validating padding that must be zero */
-	if (unlikely(user_page->in.padding != 0))
 		return -EINVAL;
 
 	spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
@@ -1688,173 +1660,29 @@ kbasep_ioctl_context_priority_check(struct kbase_context *kctx,
 	return 0;
 }
 
-#define KBASE_HANDLE_IOCTL(cmd, function, arg)                                         \
-	do {                                                                           \
-		int ret;                                                               \
-		BUILD_BUG_ON(_IOC_DIR(cmd) != _IOC_NONE);                              \
-		dev_dbg(arg->kbdev->dev, "Enter ioctl %s\n", #function);               \
-		ret = function(arg);                                                   \
-		dev_dbg(arg->kbdev->dev, "Return %d from ioctl %s\n", ret, #function); \
-		return ret;                                                            \
-	} while (0)
-
-#define KBASE_HANDLE_IOCTL_IN(cmd, function, type, arg)                                \
-	do {                                                                           \
-		type param;                                                            \
-		int ret, err;                                                          \
-		dev_dbg(arg->kbdev->dev, "Enter ioctl %s\n", #function);               \
-		BUILD_BUG_ON(_IOC_DIR(cmd) != _IOC_WRITE);                             \
-		BUILD_BUG_ON(sizeof(param) != _IOC_SIZE(cmd));                         \
-		err = copy_from_user(&param, uarg, sizeof(param));                     \
-		if (err)                                                               \
-			return -EFAULT;                                                \
-		ret = function(arg, &param);                                           \
-		dev_dbg(arg->kbdev->dev, "Return %d from ioctl %s\n", ret, #function); \
-		return ret;                                                            \
-	} while (0)
-
-#define KBASE_HANDLE_IOCTL_OUT(cmd, function, type, arg)                               \
-	do {                                                                           \
-		type param;                                                            \
-		int ret, err;                                                          \
-		dev_dbg(arg->kbdev->dev, "Enter ioctl %s\n", #function);               \
-		BUILD_BUG_ON(_IOC_DIR(cmd) != _IOC_READ);                              \
-		BUILD_BUG_ON(sizeof(param) != _IOC_SIZE(cmd));                         \
-		memset(&param, 0, sizeof(param));                                      \
-		ret = function(arg, &param);                                           \
-		err = copy_to_user(uarg, &param, sizeof(param));                       \
-		if (err)                                                               \
-			return -EFAULT;                                                \
-		dev_dbg(arg->kbdev->dev, "Return %d from ioctl %s\n", ret, #function); \
-		return ret;                                                            \
-	} while (0)
-
-#define KBASE_HANDLE_IOCTL_INOUT(cmd, function, type, arg)                             \
-	do {                                                                           \
-		type param;                                                            \
-		int ret, err;                                                          \
-		dev_dbg(arg->kbdev->dev, "Enter ioctl %s\n", #function);               \
-		BUILD_BUG_ON(_IOC_DIR(cmd) != (_IOC_WRITE | _IOC_READ));               \
-		BUILD_BUG_ON(sizeof(param) != _IOC_SIZE(cmd));                         \
-		err = copy_from_user(&param, uarg, sizeof(param));                     \
-		if (err)                                                               \
-			return -EFAULT;                                                \
-		ret = function(arg, &param);                                           \
-		err = copy_to_user(uarg, &param, sizeof(param));                       \
-		if (err)                                                               \
-			return -EFAULT;                                                \
-		dev_dbg(arg->kbdev->dev, "Return %d from ioctl %s\n", ret, #function); \
-		return ret;                                                            \
-	} while (0)
-
 static int kbasep_ioctl_set_limited_core_count(
 	struct kbase_context *kctx,
 	struct kbase_ioctl_set_limited_core_count *set_limited_core_count)
 {
 	const u64 shader_core_mask = kbase_pm_get_present_cores(kctx->kbdev, KBASE_PM_CORE_SHADER);
-	const u64 limited_core_mask = ((u64)1 << (set_limited_core_count->max_core_count)) - 1;
+	const u8 max_core_count = set_limited_core_count->max_core_count;
+	u64 limited_core_mask = 0;
 
-	if ((shader_core_mask & limited_core_mask) == 0) {
-		/* At least one shader core must be available after applying the mask */
+	/* Sanity check to avoid shift-out-of-bounds */
+	if (max_core_count > 64)
 		return -EINVAL;
-	}
+	else if (max_core_count == 64)
+		limited_core_mask = UINT64_MAX;
+	else
+		limited_core_mask = ((u64)1 << max_core_count) - 1;
+
+	/* At least one shader core must be available after applying the mask */
+	if ((shader_core_mask & limited_core_mask) == 0)
+		return -EINVAL;
 
 	kctx->limited_core_mask = limited_core_mask;
 	return 0;
 }
-
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-static int kbasep_ioctl_internal_fence_wait(struct kbase_context *kctx,
-			struct kbase_ioctl_internal_fence_wait *fence_wait)
-{
-#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
-	if (fence_wait->time_in_microseconds == 2000 || fence_wait->time_in_microseconds == 3000 ||
-		fence_wait->time_in_microseconds == 4000 || fence_wait->time_in_microseconds == 5000) {
-		ged_mali_event_notify_fence_timeout_event(kctx->tgid, FENCE_TYPE_INTERNAL, fence_wait->time_in_microseconds/1000);
-	}
-#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
-	if (fence_wait->time_in_microseconds == 2000 || fence_wait->time_in_microseconds == 3000) {
-		dev_info(kctx->kbdev->dev, "ctx:%d_%d cpu queue:%llx Internal fence wait timeouts(%llu ms)! flags=0x%x pid=%u",
-	         kctx->tgid, kctx->id, fence_wait->queue,
-	         fence_wait->time_in_microseconds,
-	         fence_wait->flags,
-	         fence_wait->pid);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			 "ctx:%d_%d cpu queue:%llx Internal fence wait timeouts(%llu ms)! flags=0x%x pid=%u\n",
-	         kctx->tgid, kctx->id, fence_wait->queue,
-	         fence_wait->time_in_microseconds,
-	         fence_wait->flags,
-	         fence_wait->pid);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-		if (fence_wait->flags & BASE_INTERNAL_FENCE_WAIT_DUMP_FLAG) {
-#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
-			struct kbase_context *kctx_pid;
-			mtk_common_debug(MTK_COMMON_DBG_DUMP_INFRA_STATUS, kctx, MTK_DBG_HOOK_FENCE_INTERNAL_TIMEOUT);
-			mtk_common_debug(MTK_COMMON_DBG_DUMP_PM_STATUS, kctx, MTK_DBG_HOOK_FENCE_INTERNAL_TIMEOUT);
-			mtk_common_debug(MTK_COMMON_DBG_DUMP_DB_BY_SETTING, kctx, MTK_DBG_HOOK_FENCE_INTERNAL_TIMEOUT);
-			if (kctx->tgid != (int)fence_wait->pid) {
-				list_for_each_entry(kctx_pid, &kctx->kbdev->kctx_list, kctx_list_link) {
-					if (kctx_pid->tgid == (int)fence_wait->pid) {
-						mtk_common_debug(MTK_COMMON_DBG_CSF_DUMP_GROUPS_QUEUES, kctx_pid, MTK_DBG_HOOK_FENCE_INTERNAL_TIMEOUT);
-						break;
-					}
-				}
-			} else
-				mtk_common_debug(MTK_COMMON_DBG_CSF_DUMP_GROUPS_QUEUES, kctx, MTK_DBG_HOOK_FENCE_INTERNAL_TIMEOUT);
-#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
-		}
-	}
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_TIMEOUT_RESET)
-	if (fence_wait->time_in_microseconds == 3000) {
-		if (kbase_prepare_to_reset_gpu(kctx->kbdev, RESET_FLAGS_NONE)) {
-			dev_info(kctx->kbdev->dev, "ctx:%d_%d cpu queue:%llx Internal fence timeouts(%llu ms)! Trigger GPU reset",
-					 kctx->tgid, kctx->id, fence_wait->queue,
-					 fence_wait->time_in_microseconds);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-				mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-					"ctx:%d_%d cpu queue:%llx Internal fence timeouts(%llu ms)! Trigger GPU reset\n",
-					kctx->tgid, kctx->id, fence_wait->queue,
-					fence_wait->time_in_microseconds);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
-			ged_mali_event_update_gpu_reset_nolock(GPU_RESET_INTERNAL_FENCE_TIMEOUT);
-#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
-			kbase_reset_gpu(kctx->kbdev);
-		} else {
-			dev_info(kctx->kbdev->dev, "ctx:%d_%d cpu queue:%llx Internal fence timeouts(%llu ms)! Other threads are already resetting the GPU",
-					 kctx->tgid, kctx->id, fence_wait->queue,
-					 fence_wait->time_in_microseconds);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-				mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-					"ctx:%d_%d cpu queue:%llx Internal fence timeouts(%llu ms)! Other threads are already resetting the GPU\n",
-					kctx->tgid, kctx->id, fence_wait->queue,
-					fence_wait->time_in_microseconds);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-		}
-	}
-#endif /* CONFIG_MALI_MTK_FENCE_TIMEOUT_RESET */
-#if IS_ENABLED(CONFIG_MALI_MTK_CROSS_QUEUE_SYNC_RECOVERY)
-	if ((fence_wait->time_in_microseconds == 4000 || fence_wait->time_in_microseconds == 5000 ||
-		fence_wait->time_in_microseconds == 6000 || fence_wait->time_in_microseconds == 7000 ||
-		fence_wait->time_in_microseconds == 8000 || fence_wait->time_in_microseconds == 9000) &&
-		(fence_wait->queue != 0)) {
-		mutex_lock(&recovery_lock);
-		dev_info(kctx->kbdev->dev,
-			"ctx:%d_%d cpu queue:%llx Internal fence timeouts(%llu ms)! Trigger cross queue sync recovery",
-			kctx->tgid, kctx->id, fence_wait->queue, fence_wait->time_in_microseconds);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			"ctx:%d_%d cpu queue:%llx Internal fence timeouts(%llu ms)! Trigger cross queue sync recovery\n",
-			kctx->tgid, kctx->id, fence_wait->queue, fence_wait->time_in_microseconds);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-		mtk_qinspect_recovery(kctx, QINSPECT_CPU_QUEUE, &fence_wait->queue);
-		mutex_unlock(&recovery_lock);
-	}
-#endif /* CONFIG_MALI_MTK_CROSS_QUEUE_SYNC_RECOVERY */
-	return 0;
-}
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 
 static long kbase_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
@@ -2155,13 +1983,6 @@ static long kbase_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 				      kbasep_ioctl_set_limited_core_count,
 				      struct kbase_ioctl_set_limited_core_count, kctx);
 		break;
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-	case KBASE_IOCTL_INTERNAL_FENCE_WAIT:
-		KBASE_HANDLE_IOCTL_IN(KBASE_IOCTL_INTERNAL_FENCE_WAIT,
-					kbasep_ioctl_internal_fence_wait,
-					struct kbase_ioctl_internal_fence_wait, kctx);
-		break;
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 	}
 
 	dev_warn(kbdev->dev, "Unknown ioctl 0x%x nr:%d", cmd, _IOC_NR(cmd));
@@ -2369,83 +2190,6 @@ static const struct file_operations kbase_fops = {
 	.get_unmapped_area = kbase_get_unmapped_area,
 };
 
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && \
-	IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY) && \
-	IS_ENABLED(CONFIG_MALI_MTK_GPU_DVFS_HINT_26M_LOADING)
-static ssize_t dvfs_hint_26m_perf_cnting_show(struct device *dev, struct device_attribute *attr, char *const buf)
-{
-	struct kbase_device *kbdev;
-	ssize_t ret = 0;
-
-	kbdev = to_kbase_device(dev);
-	if (!kbdev)
-		return -ENODEV;
-
-	if (dvfs_hint_26m_perf_cnting_enable)
-		ret += scnprintf(buf + ret, PAGE_SIZE - ret, "dvfs_hint_26m_perf_cnting is enabled\n");
-	else
-		ret += scnprintf(buf + ret, PAGE_SIZE - ret, "dvfs_hint_26m_perf_cnting is disabled\n");
-
-	return ret;
-}
-static ssize_t dvfs_hint_26m_perf_cnting_store(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
-{
-	struct kbase_device *kbdev;
-	int ret;
-	int dvfs_hint_26m_perf_cnting;
-
-	kbdev = to_kbase_device(dev);
-	if (!kbdev)
-		return -ENODEV;
-
-	ret = kstrtoint(buf, 0, &dvfs_hint_26m_perf_cnting);
-	if (ret < 0)
-		pr_info("%s: strtoint failed\n", __func__);
-
-	dvfs_hint_26m_perf_cnting_enable = dvfs_hint_26m_perf_cnting;
-
-	return count;
-}
-static DEVICE_ATTR_RW(dvfs_hint_26m_perf_cnting);
-
-static ssize_t ipa_enable_show(struct device *dev, struct device_attribute *attr, char *const buf)
-{
-	struct kbase_device *kbdev;
-	ssize_t ret = 0;
-
-	kbdev = to_kbase_device(dev);
-	if (!kbdev)
-		return -ENODEV;
-
-	if (Enable_IPA)
-		ret += scnprintf(buf + ret, PAGE_SIZE - ret, "ipa is enabled\n");
-	else
-		ret += scnprintf(buf + ret, PAGE_SIZE - ret, "ipa is disabled\n");
-
-	return ret;
-}
-static ssize_t ipa_enable_store(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
-{
-	struct kbase_device *kbdev;
-	int ret;
-	int ipa_enable;
-
-	kbdev = to_kbase_device(dev);
-	if (!kbdev)
-		return -ENODEV;
-
-	ret = kstrtoint(buf, 0, &ipa_enable);
-	if (ret < 0)
-		pr_info("%s: strtoint failed\n", __func__);
-
-	Enable_IPA = ipa_enable;
-
-	return count;
-}
-static DEVICE_ATTR_RW(ipa_enable);
-
-#endif /* CONFIG_MALI_MIDGARD_DVFS && CONFIG_MALI_MTK_DVFS_POLICY && CONFIG_MALI_MTK_GPU_DVFS_HINT_26M_LOADING*/
-
 /**
  * power_policy_show - Show callback for the power_policy sysfs file.
  *
@@ -2558,28 +2302,6 @@ static ssize_t power_policy_store(struct device *dev, struct device_attribute *a
  */
 static DEVICE_ATTR_RW(power_policy);
 
-#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM)
-static ssize_t force_reclaim_show(struct device *dev, struct device_attribute *attr, char * const buf)
-{
-	return 0;
-}
-
-static ssize_t force_reclaim_store(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
-{
-	struct kbase_device *kbdev;
-
-	kbdev = to_kbase_device(dev);
-	if (!kbdev) {
-		pr_info("[KBASE] Bad kbdev!\n");
-		return -ENODEV;
-	}
-	mtk_force_reclaim(kbdev);
-	return count;
-}
-
-static DEVICE_ATTR_RW(force_reclaim);
-#endif /* CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM */
-
 /*
  * core_mask_show - Show callback for the core_mask sysfs file.
  *
@@ -2647,51 +2369,50 @@ static int core_mask_parse(struct kbase_device *const kbdev, const char *const b
 {
 	int err = kstrtou64(buf, 0, &mask->new_core_mask);
 
-	if (err) {
-#if IS_ENABLED(CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH)
-		dev_dbg(kbdev->dev, "Couldn't process core mask write operation.\n");
-#else /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
+	if (err)
 		dev_err(kbdev->dev, "Couldn't process core mask write operation.\n");
-#endif /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
-        }
+
 	return err;
 }
 
 static int core_mask_set(struct kbase_device *kbdev, struct kbase_core_mask *const new_mask)
 {
 	u64 new_core_mask = new_mask->new_core_mask;
-	u64 shader_present = kbdev->gpu_props.shader_present;
+	u64 shader_present;
+	unsigned long flags;
+	int ret = 0;
 
-	lockdep_assert_held(&kbdev->pm.lock);
-	lockdep_assert_held(&kbdev->hwaccess_lock);
+	kbase_csf_scheduler_lock(kbdev);
+	kbase_pm_lock(kbdev);
+	spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
+
+	shader_present = kbdev->gpu_props.shader_present;
 
 	if ((new_core_mask & shader_present) != new_core_mask) {
-#if IS_ENABLED(CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH)
-		dev_dbg(kbdev->dev,
-#else /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
 		dev_err(kbdev->dev,
-#endif /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
-			"Invalid core mask 0x%llX: Includes non-existent cores (present = 0x%llX)",
+			"Invalid requested core mask 0x%llX: Includes non-existent cores (present = 0x%llX)",
 			new_core_mask, shader_present);
-		return -EINVAL;
-
+		ret = -EINVAL;
+		goto exit;
 	} else if (!(new_core_mask & shader_present & kbdev->pm.backend.ca_cores_enabled)) {
-#if IS_ENABLED(CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH)
-		dev_dbg(kbdev->dev,
-#else /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
 		dev_err(kbdev->dev,
-#endif /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
-			"Invalid core mask 0x%llX: No intersection with currently available cores (present = 0x%llX, CA enabled = 0x%llX)",
+			"Invalid requested core mask 0x%llX: No intersection with currently available cores (present = 0x%llX, CA enabled = 0x%llX)",
 			new_core_mask, kbdev->gpu_props.shader_present,
 			kbdev->pm.backend.ca_cores_enabled);
-		return -EINVAL;
+		ret = -EINVAL;
+		goto exit;
 	}
 
 
 	if (kbdev->pm.debug_core_mask != new_core_mask)
 		kbase_pm_set_debug_core_mask(kbdev, new_core_mask);
 
-	return 0;
+exit:
+	spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
+	kbase_pm_unlock(kbdev);
+	kbase_csf_scheduler_unlock(kbdev);
+
+	return ret;
 }
 #else
 struct kbase_core_mask {
@@ -2728,15 +2449,23 @@ static int core_mask_set(struct kbase_device *kbdev, struct kbase_core_mask *con
 {
 	u64 shader_present = kbdev->gpu_props.shader_present;
 	u64 group_core_mask = kbdev->gpu_props.coherency_info.group.core_mask;
-	u64 *new_core_mask = &new_mask->new_core_mask[0];
+	u64 *new_core_mask;
+	unsigned long flags;
+	int ret = 0;
 	size_t i;
+
+	kbase_pm_lock(kbdev);
+	spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
+
+	new_core_mask = &new_mask->new_core_mask[0];
 
 	for (i = 0; i < BASE_JM_MAX_NR_SLOTS; ++i) {
 		if ((new_core_mask[i] & shader_present) != new_core_mask[i]) {
 			dev_err(kbdev->dev,
 				"Invalid core mask 0x%llX for JS %zu: Includes non-existent cores (present = 0x%llX)",
 				new_core_mask[i], i, shader_present);
-			return -EINVAL;
+			ret = -EINVAL;
+			goto exit;
 
 		} else if (!(new_core_mask[i] & shader_present &
 			     kbdev->pm.backend.ca_cores_enabled)) {
@@ -2744,17 +2473,20 @@ static int core_mask_set(struct kbase_device *kbdev, struct kbase_core_mask *con
 				"Invalid core mask 0x%llX for JS %zu: No intersection with currently available cores (present = 0x%llX, CA enabled = 0x%llX)",
 				new_core_mask[i], i, kbdev->gpu_props.shader_present,
 				kbdev->pm.backend.ca_cores_enabled);
-			return -EINVAL;
+			ret = -EINVAL;
+			goto exit;
 		} else if (!(new_core_mask[i] & group_core_mask)) {
 			dev_err(kbdev->dev,
 				"Invalid core mask 0x%llX for JS %zu: No intersection with group 0 core mask 0x%llX",
 				new_core_mask[i], i, group_core_mask);
-			return -EINVAL;
+			ret = -EINVAL;
+			goto exit;
 		} else if (!(new_core_mask[i] & kbdev->gpu_props.curr_config.shader_present)) {
 			dev_err(kbdev->dev,
 				"Invalid core mask 0x%llX for JS %zu: No intersection with current core mask 0x%llX",
 				new_core_mask[i], i, kbdev->gpu_props.curr_config.shader_present);
-			return -EINVAL;
+			ret = -EINVAL;
+			goto exit;
 		}
 	}
 
@@ -2765,7 +2497,11 @@ static int core_mask_set(struct kbase_device *kbdev, struct kbase_core_mask *con
 		}
 	}
 
-	return 0;
+exit:
+	spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
+	kbase_pm_unlock(kbdev);
+
+	return ret;
 }
 
 #endif
@@ -2789,7 +2525,6 @@ static ssize_t core_mask_store(struct device *dev, struct device_attribute *attr
 	struct kbase_core_mask core_mask = {};
 
 	int err;
-	unsigned long flags;
 
 	CSTD_UNUSED(attr);
 
@@ -2802,16 +2537,10 @@ static ssize_t core_mask_store(struct device *dev, struct device_attribute *attr
 	if (err)
 		return err;
 
-	mutex_lock(&kbdev->pm.lock);
-	spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
-
 	err = core_mask_set(kbdev, &core_mask);
 
-	spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
-	mutex_unlock(&kbdev->pm.lock);
-
 	if (err)
-	return err;
+		return err;
 
 	return count;
 }
@@ -3417,8 +3146,8 @@ static ssize_t gpuinfo_show(struct device *dev, struct device_attribute *attr, c
 		{ .id = GPU_ID_PRODUCT_TVAX, .name = "Mali-G310" },
 		{ .id = GPU_ID_PRODUCT_LTUX, .name = "Mali-G615" },
 		{ .id = GPU_ID_PRODUCT_LTIX, .name = "Mali-G620" },
-		{ .id = GPU_ID_PRODUCT_TKRX, .name = "Mali-TKRX" },
-		{ .id = GPU_ID_PRODUCT_LKRX, .name = "Mali-LKRX" },
+		{ .id = GPU_ID_PRODUCT_TKRX, .name = "Mali-G725" },
+		{ .id = GPU_ID_PRODUCT_LKRX, .name = "Mali-G625" },
 	};
 	const char *product_name = "(Unknown Mali GPU)";
 	struct kbase_device *kbdev;
@@ -3477,6 +3206,19 @@ static ssize_t gpuinfo_show(struct device *dev, struct device_attribute *attr, c
 			product_name = "Mali-G720-Immortalis";
 		else
 			product_name = (nr_cores >= 6) ? "Mali-G720" : "Mali-G620";
+
+		dev_dbg(kbdev->dev, "GPU ID_Name: %s (ID: 0x%x), nr_cores(%u)\n", product_name,
+			product_id, nr_cores);
+	}
+
+	if (product_model == GPU_ID_PRODUCT_TKRX) {
+		const bool rt_supported = gpu_props->gpu_features.ray_intersection;
+		const u8 nr_cores = gpu_props->num_cores;
+
+		if ((nr_cores >= 10) && rt_supported)
+			product_name = "Mali-G925-Immortalis";
+		else
+			product_name = (nr_cores >= 6) ? "Mali-G725" : "Mali-G625";
 
 		dev_dbg(kbdev->dev, "GPU ID_Name: %s (ID: 0x%x), nr_cores(%u)\n", product_name,
 			product_id, nr_cores);
@@ -4611,16 +4353,6 @@ int registers_map(struct kbase_device *const kbdev)
 	kbdev->reg_start = reg_res->start;
 	kbdev->reg_size = resource_size(reg_res);
 
-#if MALI_USE_CSF
-	if (kbdev->reg_size <
-	    (CSF_HW_DOORBELL_PAGE_OFFSET + CSF_NUM_DOORBELL * CSF_HW_DOORBELL_PAGE_SIZE)) {
-		dev_err(kbdev->dev,
-			"Insufficient register space, will override to the required size\n");
-		kbdev->reg_size =
-			CSF_HW_DOORBELL_PAGE_OFFSET + CSF_NUM_DOORBELL * CSF_HW_DOORBELL_PAGE_SIZE;
-	}
-#endif
-
 	err = kbase_common_reg_map(kbdev);
 	if (err) {
 		dev_err(kbdev->dev, "Failed to map registers\n");
@@ -4635,7 +4367,7 @@ void registers_unmap(struct kbase_device *kbdev)
 	kbase_common_reg_unmap(kbdev);
 }
 
-#if defined(CONFIG_MALI_ARBITER_SUPPORT) && defined(CONFIG_OF)
+#if defined(CONFIG_OF)
 
 static bool kbase_is_pm_enabled(const struct device_node *gpu_node)
 {
@@ -4662,17 +4394,6 @@ static bool kbase_is_pm_enabled(const struct device_node *gpu_node)
 	return is_pm_enable;
 }
 
-static bool kbase_is_pv_enabled(const struct device_node *gpu_node)
-{
-	const void *arbiter_if_node;
-
-	arbiter_if_node = of_get_property(gpu_node, "arbiter-if", NULL);
-	if (!arbiter_if_node)
-		arbiter_if_node = of_get_property(gpu_node, "arbiter_if", NULL);
-
-	return arbiter_if_node ? true : false;
-}
-
 static bool kbase_is_full_coherency_enabled(const struct device_node *gpu_node)
 {
 	const void *coherency_dts;
@@ -4686,72 +4407,61 @@ static bool kbase_is_full_coherency_enabled(const struct device_node *gpu_node)
 	}
 	return false;
 }
+#endif /* defined(CONFIG_OF) */
 
-#endif /* CONFIG_MALI_ARBITER_SUPPORT && CONFIG_OF */
-
-int kbase_device_pm_init(struct kbase_device *kbdev)
+int kbase_device_backend_init(struct kbase_device *kbdev)
 {
 	int err = 0;
 
-#if defined(CONFIG_MALI_ARBITER_SUPPORT) && defined(CONFIG_OF)
-	u32 product_model;
+#if defined(CONFIG_OF)
+	/*
+	 * Attempt to initialize arbitration.
+	 * If the platform is not suitable for arbitration, return -EPERM.
+	 * The device initialization should not fail but kbase will
+	 * not support arbitration.
+	 */
+	if (kbase_is_pm_enabled(kbdev->dev->of_node)) {
+		/* Arbitration AND power management invalid */
+		dev_dbg(kbdev->dev, "Arbitration not supported with power management");
+		return -EPERM;
+	}
 
-	if (kbase_is_pv_enabled(kbdev->dev->of_node)) {
-		dev_info(kbdev->dev, "Arbitration interface enabled\n");
-		if (kbase_is_pm_enabled(kbdev->dev->of_node)) {
-			/* Arbitration AND power management invalid */
-			dev_err(kbdev->dev,
-				"Invalid combination of arbitration AND power management\n");
-			return -EPERM;
-		}
-		if (kbase_is_full_coherency_enabled(kbdev->dev->of_node)) {
-			/* Arbitration AND full coherency invalid */
-			dev_err(kbdev->dev,
-				"Invalid combination of arbitration AND full coherency\n");
-			return -EPERM;
-		}
-		err = kbase_arbiter_pm_early_init(kbdev);
-		if (err == 0) {
-			/* Check if Arbitration is running on
-			 * supported GPU platform
-			 */
-			kbase_pm_register_access_enable(kbdev);
+	if (kbase_is_full_coherency_enabled(kbdev->dev->of_node)) {
+		/* Arbitration AND full coherency invalid */
+		dev_dbg(kbdev->dev, "Arbitration not supported with full coherency");
+		return -EPERM;
+	}
+
+	err = kbase_arbiter_pm_early_init(kbdev);
+	if (err == 0) {
+#if !MALI_USE_CSF
+		u32 product_model;
+
+		/*
+		 * Attempt to obtain and parse gpu_id in the event an external AW module
+		 * is used for messaging. We should have access to GPU at this point.
+		 */
+		if (kbdev->gpu_props.gpu_id.arch_major == 0)
 			kbase_gpuprops_parse_gpu_id(&kbdev->gpu_props.gpu_id,
 						    kbase_reg_get_gpu_id(kbdev));
-			kbase_pm_register_access_disable(kbdev);
-			product_model = kbdev->gpu_props.gpu_id.product_model;
 
-			if (product_model != GPU_ID_PRODUCT_TGOX &&
-			    product_model != GPU_ID_PRODUCT_TNOX &&
-			    product_model != GPU_ID_PRODUCT_TBAX) {
-				kbase_arbiter_pm_early_term(kbdev);
-				dev_err(kbdev->dev, "GPU platform not suitable for arbitration\n");
-				return -EPERM;
-			}
+		product_model = kbdev->gpu_props.gpu_id.product_model;
+		if (product_model != GPU_ID_PRODUCT_TGOX && product_model != GPU_ID_PRODUCT_TNOX &&
+		    product_model != GPU_ID_PRODUCT_TBAX) {
+			kbase_arbiter_pm_early_term(kbdev);
+			dev_dbg(kbdev->dev, "GPU platform not suitable for arbitration");
+			return -EPERM;
 		}
-	} else {
-		kbdev->arb.arb_if = NULL;
-		kbdev->arb.arb_dev = NULL;
-		err = power_control_init(kbdev);
+#endif /* !MALI_USE_CSF */
+		dev_info(kbdev->dev, "Arbitration interface enabled");
 	}
-#else
-	err = power_control_init(kbdev);
-#endif /* CONFIG_MALI_ARBITER_SUPPORT && CONFIG_OF */
+#endif /* defined(CONFIG_OF) */
 	return err;
 }
 
-void kbase_device_pm_term(struct kbase_device *kbdev)
+void kbase_device_backend_term(struct kbase_device *kbdev)
 {
-#ifdef CONFIG_MALI_ARBITER_SUPPORT
-#if IS_ENABLED(CONFIG_OF)
-	if (kbase_is_pv_enabled(kbdev->dev->of_node))
-		kbase_arbiter_pm_early_term(kbdev);
-	else
-		power_control_term(kbdev);
-#endif /* CONFIG_OF */
-#else
-	power_control_term(kbdev);
-#endif
+	kbase_arbiter_pm_early_term(kbdev);
 }
 
 int power_control_init(struct kbase_device *kbdev)
@@ -5071,104 +4781,6 @@ static const struct file_operations kbase_device_debugfs_mem_pool_max_size_fops 
 	.release = single_release,
 };
 
-#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
-static int kbase_device_debugfs_jit_reclaim_timeout_ms_show(struct seq_file *sfile,
-	void *data)
-{
-	void *const jit_reclaim_timeout_ms = sfile->private;
-
-	CSTD_UNUSED(data);
-
-	seq_printf(sfile, "%u\n", *(u32 *) jit_reclaim_timeout_ms);
-
-	return 0;
-}
-
-static ssize_t kbase_device_debugfs_jit_reclaim_timeout_ms_write(struct file *file,
-		const char __user *ubuf, size_t count, loff_t *ppos)
-{
-	const struct seq_file *const sfile = (struct seq_file *) file->private_data;
-	void *const jit_reclaim_timeout_ms = sfile->private;
-	unsigned long val = 0;
-	int err = 0;
-
-	CSTD_UNUSED(ppos);
-	err = kstrtoul_from_user(ubuf, count, 0, &val);
-	if (err)
-		return err;
-
-	*((u32 *) jit_reclaim_timeout_ms) = val;
-
-	return count;
-}
-
-static int kbase_device_debugfs_jit_reclaim_timeout_ms_open(struct inode *in,
-	struct file *file)
-{
-	return single_open(file, kbase_device_debugfs_jit_reclaim_timeout_ms_show,
-		in->i_private);
-}
-
-static const struct file_operations
-	kbase_device_debugfs_jit_reclaim_timeout_ms_fops = {
-	.owner = THIS_MODULE,
-	.open = kbase_device_debugfs_jit_reclaim_timeout_ms_open,
-	.read = seq_read,
-	.write = kbase_device_debugfs_jit_reclaim_timeout_ms_write,
-	.llseek = seq_lseek,
-	.release = single_release,
-};
-#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
-static int kbase_device_debugfs_pt_clustering_show(struct seq_file *sfile,
-						   void *data)
-{
-	void *const enable = sfile->private;
-	CSTD_UNUSED(data);
-
-	seq_printf(sfile, "%u\n", *(bool *) enable);
-
-	return 0;
-}
-
-static ssize_t kbase_device_debugfs_pt_clustering_write(struct file *file,
-							const char __user *ubuf,
-							size_t count, loff_t *ppos)
-{
-	const struct seq_file *const sfile = (struct seq_file *) file->private_data;
-	void *const enable = sfile->private;
-	unsigned long val = 0;
-	int err = 0;
-	CSTD_UNUSED(ppos);
-
-	err = kstrtoul_from_user(ubuf, count, 0, &val);
-	if (err)
-		return err;
-
-	*((bool *) enable) = val;
-
-	return count;
-}
-
-static int kbase_device_debugfs_pt_clustering_open(struct inode *in,
-						   struct file *file)
-{
-	return single_open(file, kbase_device_debugfs_pt_clustering_show,
-			   in->i_private);
-}
-
-static const struct file_operations
-	kbase_device_debugfs_pt_clustering_fops = {
-	.owner = THIS_MODULE,
-	.open = kbase_device_debugfs_pt_clustering_open,
-	.read = seq_read,
-	.write = kbase_device_debugfs_pt_clustering_write,
-	.llseek = seq_lseek,
-	.release = single_release,
-};
-#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
-
 /**
  * debugfs_ctx_defaults_init - Create the default configuration of new contexts in debugfs
  * @kbdev: An instance of the GPU platform device, allocated from the probe method of the driver.
@@ -5208,10 +4820,6 @@ static struct dentry *debugfs_ctx_defaults_init(struct kbase_device *const kbdev
 
 	return dentry;
 }
-
-#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
-void kbase_csf_db_valid_test_debugfs_init(struct kbase_device *kbdev);
-#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
 
 /**
  * init_debugfs - Create device-wide debugfs directories and files for the Mali driver
@@ -5294,7 +4902,7 @@ static struct dentry *init_debugfs(struct kbase_device *kbdev)
 	if (IS_ERR_OR_NULL(dentry))
 		return dentry;
 
-	if (kbase_hw_has_feature(kbdev, BASE_HW_FEATURE_PROTECTED_DEBUG_MODE)) {
+	if (kbase_hw_has_feature(kbdev, KBASE_HW_FEATURE_PROTECTED_DEBUG_MODE)) {
 		dentry = debugfs_create_file("protected_debug_mode", 0444,
 					     kbdev->mali_debugfs_directory, kbdev,
 					     &fops_protected_debug_mode);
@@ -5312,34 +4920,14 @@ static struct dentry *init_debugfs(struct kbase_device *kbdev)
 		return dentry;
 	}
 
-#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
-	debugfs_create_file("jit_reclaim_timeout_ms", 0644,
-			kbdev->mali_debugfs_directory,
-			&kbdev->jit_reclaim_timeout_ms,
-			&kbase_device_debugfs_jit_reclaim_timeout_ms_fops);
-#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
-	debugfs_create_file("pt_clustering", 0644,
-			    kbdev->mali_debugfs_directory,
-			    &kbdev->pt_clustering_enable,
-			    &kbase_device_debugfs_pt_clustering_fops);
-#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
-
 	kbase_ktrace_debugfs_init(kbdev);
 
 #ifdef CONFIG_MALI_DEVFREQ
 #if IS_ENABLED(CONFIG_DEVFREQ_THERMAL)
-#if !IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_THERMAL)
 	if (kbdev->devfreq)
 		kbase_ipa_debugfs_init(kbdev);
-#endif /* CONFIG_MALI_MTK_DEVFREQ_THERMAL */
 #endif /* CONFIG_DEVFREQ_THERMAL */
 #endif /* CONFIG_MALI_DEVFREQ */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_IDLE_STRESS_TEST)
-	mtk_debug_gpu_idle_test_debugfs_init(kbdev);
-#endif /* CONFIG_MALI_MTK_GPU_IDLE_STRESS_TEST */
 
 #if !MALI_USE_CSF
 	dentry = debugfs_create_file("serialize_jobs", 0644, kbdev->mali_debugfs_directory, kbdev,
@@ -5352,16 +4940,6 @@ static struct dentry *init_debugfs(struct kbase_device *kbdev)
 #endif
 	kbase_dvfs_status_debugfs_init(kbdev);
 
-#if MALI_USE_CSF
-#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL)
-	kbase_csf_db_valid_debugfs_init(kbdev);
-	kbase_csf_db_valid_test_debugfs_init(kbdev);
-#endif /* CONFIG_MALI_MTK_WHITEBOX_MISSING_DOORBELL */
-#endif
-
-#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_FS)
-	mtk_common_debugfs_init(kbdev);
-#endif /* CONFIG_MALI_MTK_DEBUG_FS */
 
 	return dentry;
 }
@@ -6022,67 +5600,6 @@ static DEVICE_ATTR_RW(mcu_shader_pwroff_timeout_ns);
 
 #endif /* MALI_USE_CSF */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_MMU_DBG_LOG)
-/**
- * mmu_dbg_config_show - Get the KBase MMU debug config value.
- *
- * @dev:  The device this sysfs file is for.
- * @attr: The attributes of the sysfs file.
- * @buf:  The output buffer for the sysfs file contents
- *
- * Get value for configuring MMU debug log
- *
- * Return: The number of bytes output to @buf if the
- *         function succeeded. A Negative value on failure.
- */
-static ssize_t mmu_dbg_config_show(struct device *dev, struct device_attribute *attr, char * const buf)
-{
-	struct kbase_device *kbdev = dev_get_drvdata(dev);
-	u32 mmu_dbg_config_value;
-
-	if (!kbdev) {
-		pr_info("[KBASE] Bad kbdev!\n");
-		return -ENODEV;
-	}
-
-	mmu_dbg_config_value = kbdev->mmu_dbg_config_value;
-	return scnprintf(buf, PAGE_SIZE, "%u\n", mmu_dbg_config_value);
-}
-
-/**
- * mmu_dbg_config_store - Set the KBase MMU debug config value.
- *
- * @dev:   The device with sysfs file is for
- * @attr:  The attributes of the sysfs file
- * @buf:   The value written to the sysfs file
- * @count: The number of bytes to write to the sysfs file
- *
- * The value for configuring MMU debug log
- *
- * Return: @count if the function succeeded. An error code on failure.
- */
-static ssize_t mmu_dbg_config_store(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
-{
-	struct kbase_device *kbdev = dev_get_drvdata(dev);
-	u32 mmu_dbg_config_value;
-
-	if (!kbdev) {
-		pr_info("[KBASE] Bad kbdev!\n");
-		return -ENODEV;
-	}
-
-	if (kstrtouint(buf, 0, &mmu_dbg_config_value))
-		return -EINVAL;
-
-	kbdev->mmu_dbg_config_value = mmu_dbg_config_value;
-	pr_info("[KBASE] mmu_dbg_config_value=%d\n", mmu_dbg_config_value);
-
-	return count;
-}
-
-static DEVICE_ATTR_RW(mmu_dbg_config);
-#endif /* CONFIG_MALI_MTK_KBASE_MMU_DBG_LOG */
-
 static struct attribute *kbase_scheduling_attrs[] = {
 #if !MALI_USE_CSF
 	&dev_attr_serialize_jobs.attr,
@@ -6119,12 +5636,6 @@ static struct attribute *kbase_attrs[] = {
 #endif /* !MALI_USE_CSF */
 	&dev_attr_power_policy.attr,
 	&dev_attr_core_mask.attr,
-#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM)
-	&dev_attr_force_reclaim.attr,
-#endif /* CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM */
-#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_MMU_DBG_LOG)
-	&dev_attr_mmu_dbg_config.attr,
-#endif /* CONFIG_MALI_MTK_PAGE_FAULT_WB_TILER_RECLAIM */
 	&dev_attr_mem_pool_size.attr,
 	&dev_attr_mem_pool_max_size.attr,
 	&dev_attr_lp_mem_pool_size.attr,
@@ -6132,12 +5643,6 @@ static struct attribute *kbase_attrs[] = {
 #if !MALI_USE_CSF
 	&dev_attr_js_ctx_scheduling_mode.attr,
 #endif /* !MALI_USE_CSF */
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && \
-	IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY) && \
-	IS_ENABLED(CONFIG_MALI_MTK_GPU_DVFS_HINT_26M_LOADING)
-	&dev_attr_dvfs_hint_26m_perf_cnting.attr,
-	&dev_attr_ipa_enable.attr,
-#endif /* CONFIG_MALI_MIDGARD_DVFS && CONFIG_MALI_MTK_DVFS_POLICY && CONFIG_MALI_MTK_GPU_DVFS_HINT_26M_LOADING*/
 	NULL
 };
 
@@ -6189,19 +5694,11 @@ int kbase_sysfs_init(struct kbase_device *kbdev)
 		sysfs_remove_group(&kbdev->dev->kobj, &kbase_attr_group);
 	}
 
-#if IS_ENABLED(CONFIG_MALI_MTK_SYSFS)
-	mtk_common_sysfs_init(kbdev);
-#endif /* CONFIG_MALI_MTK_SYSFS */
-
 	return err;
 }
 
 void kbase_sysfs_term(struct kbase_device *kbdev)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_SYSFS)
-	mtk_common_sysfs_term(kbdev);
-#endif /* CONFIG_MALI_MTK_SYSFS */
-
 	sysfs_remove_group(&kbdev->dev->kobj, &kbase_mempool_attr_group);
 	sysfs_remove_group(&kbdev->dev->kobj, &kbase_scheduling_attr_group);
 	sysfs_remove_group(&kbdev->dev->kobj, &kbase_attr_group);
@@ -6257,9 +5754,11 @@ static int kbase_platform_device_probe(struct platform_device *pdev)
 
 	kbdev->dev = &pdev->dev;
 
+#if IS_ENABLED(CONFIG_REGULATOR)
 #if (KERNEL_VERSION(6, 0, 0) <= LINUX_VERSION_CODE)
 	kbdev->token = -EPERM;
 #endif /* (KERNEL_VERSION(6, 0, 0) <= LINUX_VERSION_CODE) */
+#endif /* IS_ENABLED(CONFIG_REGULATOR) */
 
 	dev_set_drvdata(kbdev->dev, kbdev);
 #if (KERNEL_VERSION(5, 3, 0) <= LINUX_VERSION_CODE)
@@ -6279,12 +5778,6 @@ static int kbase_platform_device_probe(struct platform_device *pdev)
 		mutex_unlock(&kbase_probe_mutex);
 #endif
 	} else {
-
-#if defined(CONFIG_MALI_MTK_GPU_BM_CSF)
-		err = mtk_bandwidth_resource_init();
-		if (err)
-			pr_info("@%s: GPU BM init failed (CSF)\n", __func__);
-#endif /* CONFIG_MALI_MTK_GPU_BM_CSF */
 #if (KERNEL_VERSION(6, 1, 0) <= LINUX_VERSION_CODE)
 		/* Since upstream is not exporting mmap_min_addr, kbase at the
 		 * moment is unable to track possible kernel changes via sysfs.
@@ -6294,10 +5787,6 @@ static int kbase_platform_device_probe(struct platform_device *pdev)
 #endif
 
 		dev_info(kbdev->dev, "Probed as %s\n", dev_name(kbdev->mdev.this_device));
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kbdev, MTK_LOGBUFFER_TYPE_EXCEPTION,
-			"Probed as %s\n", dev_name(kbdev->mdev.this_device));
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
 		if (PAGE_SHIFT != 12)
 			dev_warn(kbdev->dev, "Experimental feature: %s with Page Size of %luKiB",
 				 dev_name(kbdev->mdev.this_device), PAGE_SIZE / 1024);
@@ -6306,11 +5795,11 @@ static int kbase_platform_device_probe(struct platform_device *pdev)
 #if (KERNEL_VERSION(5, 3, 0) <= LINUX_VERSION_CODE)
 		mutex_unlock(&kbase_probe_mutex);
 #endif
-#ifdef CONFIG_MALI_ARBITER_SUPPORT
-		mutex_lock(&kbdev->pm.lock);
-		kbase_arbiter_pm_vm_event(kbdev, KBASE_VM_GPU_INITIALIZED_EVT);
-		mutex_unlock(&kbdev->pm.lock);
-#endif
+		if (kbase_has_arbiter(kbdev)) {
+			mutex_lock(&kbdev->pm.lock);
+			kbase_arbiter_pm_vm_event(kbdev, KBASE_VM_GPU_INITIALIZED_EVT);
+			mutex_unlock(&kbdev->pm.lock);
+		}
 	}
 
 	return err;
@@ -6350,11 +5839,6 @@ static int kbase_device_suspend(struct device *dev)
 		flush_workqueue(kbdev->devfreq_queue.workq);
 	}
 #endif
-#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
-	slbc_invalidate(ID_GPU, slbc_gid_val(ID_GPU));
-	slbc_gid_release(ID_GPU, slbc_gid_val(ID_GPU));
-#endif
-
 	return 0;
 }
 
@@ -6370,10 +5854,6 @@ static int kbase_device_suspend(struct device *dev)
 static int kbase_device_resume(struct device *dev)
 {
 	struct kbase_device *kbdev = to_kbase_device(dev);
-#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
-	int gid = slbc_gid_val(ID_GPU);
-	struct slbc_gid_data slbc_data = {0x51ca11ca,0,0,0,0,0,0,0,0};
-#endif
 
 	if (!kbdev)
 		return -ENODEV;
@@ -6389,10 +5869,6 @@ static int kbase_device_resume(struct device *dev)
 	if (kbdev->devfreq)
 		kbase_devfreq_enqueue_work(kbdev, DEVFREQ_WORK_RESUME);
 #endif
-#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
-	slbc_gid_request(ID_GPU, &gid, &slbc_data);
-	slbc_validate(ID_GPU, slbc_gid_val(ID_GPU));
-#endif /* CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE */
 	return 0;
 }
 
@@ -6525,14 +6001,10 @@ static const struct dev_pm_ops kbase_pm_ops = {
 };
 
 #if IS_ENABLED(CONFIG_OF)
-#if IS_ENABLED(CONFIG_MALI_MTK_COMMON)
-static const struct of_device_id kbase_dt_ids[] = { { .compatible = "arm,mali-valhall" },
-#else
 static const struct of_device_id kbase_dt_ids[] = { { .compatible = "arm,malit6xx" },
 						    { .compatible = "arm,mali-midgard" },
 						    { .compatible = "arm,mali-bifrost" },
 						    { .compatible = "arm,mali-valhall" },
-#endif /* CONFIG_MALI_MTK_COMMON */
 						    { /* sentinel */ } };
 MODULE_DEVICE_TABLE(of, kbase_dt_ids);
 #endif
@@ -6624,4 +6096,3 @@ void kbase_trace_mali_total_alloc_pages_change(u32 dev_id, long long event)
 	trace_mali_total_alloc_pages_change(dev_id, event);
 }
 #endif /* CONFIG_MALI_GATOR_SUPPORT */
-

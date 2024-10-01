@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
 /*
  *
- * (C) COPYRIGHT 2019-2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2019-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -25,13 +25,6 @@
 #include "mali_kbase_csf.h"
 #include "mali_kbase_csf_event.h"
 
-#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_THREAD_DEBUG)
-#include "mali_linux_trace.h"
-#endif /* CONFIG_MALI_MTK_KBASE_THREAD_DEBUG */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY)
-#include <ged_dvfs.h>
-#endif /* CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY */
 /**
  * kbase_csf_scheduler_queue_start() - Enable the running of GPU command queue
  *                                     on firmware.
@@ -519,7 +512,6 @@ void kbase_csf_scheduler_enqueue_sync_update_work(struct kbase_context *kctx);
  */
 void kbase_csf_scheduler_enqueue_protm_event_work(struct kbase_queue_group *group);
 
-#if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
 /**
  * kbase_csf_scheduler_enqueue_kcpuq_work() - Wake up kbase_csf_scheduler_kthread() to process
  *                                            pending commands for a KCPU queue.
@@ -527,7 +519,6 @@ void kbase_csf_scheduler_enqueue_protm_event_work(struct kbase_queue_group *grou
  * @queue: The queue to process pending commands for
  */
 void kbase_csf_scheduler_enqueue_kcpuq_work(struct kbase_kcpu_command_queue *queue);
-#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
 
 /**
  * kbase_csf_scheduler_wait_for_kthread_pending_work - Wait until a pending work has completed in
@@ -555,23 +546,9 @@ static inline void kbase_csf_scheduler_invoke_tick(struct kbase_device *kbdev)
 {
 	struct kbase_csf_scheduler *const scheduler = &kbdev->csf.scheduler;
 
-#if IS_ENABLED(CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY)
-	if (ged_gpu_apo_support()) {
-		hrtimer_cancel(&scheduler->apo_idle_timer);
-
-		ged_get_predict_active_time();
-	}
-#endif /* CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY */
 	KBASE_KTRACE_ADD(kbdev, SCHEDULER_TICK_INVOKE, NULL, 0u);
 	if (atomic_cmpxchg(&scheduler->pending_tick_work, false, true) == false)
-#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_THREAD_DEBUG)
-	{
-		mali_kthread_event("queue work", scheduler, "schedule_on_tick");
 		complete(&scheduler->kthread_signal);
-	}
-#else
-		complete(&scheduler->kthread_signal);
-#endif /* CONFIG_MALI_MTK_KBASE_THREAD_DEBUG */
 }
 
 /**
@@ -591,14 +568,7 @@ static inline void kbase_csf_scheduler_invoke_tock(struct kbase_device *kbdev)
 
 	KBASE_KTRACE_ADD(kbdev, SCHEDULER_TOCK_INVOKE, NULL, 0u);
 	if (atomic_cmpxchg(&scheduler->pending_tock_work, false, true) == false)
-#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_THREAD_DEBUG)
-	{
-		mali_kthread_event("queue work", scheduler, "schedule_on_tock");
 		complete(&scheduler->kthread_signal);
-	}
-#else
-		complete(&scheduler->kthread_signal);
-#endif /* CONFIG_MALI_MTK_KBASE_THREAD_DEBUG */
 }
 
 /**
@@ -664,11 +634,8 @@ int kbase_csf_scheduler_handle_runtime_suspend(struct kbase_device *kbdev);
  * @kbdev: Pointer to the device
  *
  * This function is called when a GPU idle IRQ has been raised.
- *
- * Return: true if the PM state machine needs to be invoked after the processing
- *         of GPU idle irq, otherwise false.
  */
-bool kbase_csf_scheduler_process_gpu_idle_event(struct kbase_device *kbdev);
+void kbase_csf_scheduler_process_gpu_idle_event(struct kbase_device *kbdev);
 
 /**
  * kbase_csf_scheduler_get_nr_active_csgs() - Get the number of active CSGs
@@ -726,5 +693,7 @@ void kbase_csf_scheduler_force_wakeup(struct kbase_device *kbdev);
 void kbase_csf_scheduler_force_sleep(struct kbase_device *kbdev);
 #endif
 
-#endif /* _KBASE_CSF_SCHEDULER_H_ */
+bool is_gpu_level_suspend_supported(struct kbase_device *const kbdev);
 
+
+#endif /* _KBASE_CSF_SCHEDULER_H_ */

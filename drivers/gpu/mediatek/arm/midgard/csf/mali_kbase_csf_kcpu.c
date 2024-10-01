@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
 /*
  *
- * (C) COPYRIGHT 2018-2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2018-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -32,10 +32,6 @@
 #include <linux/export.h>
 #include <linux/version_compat_defs.h>
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
-#include <platform/mtk_platform_common.h>
-#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
-
 #if IS_ENABLED(CONFIG_SYNC_FILE)
 #include "mali_kbase_fence.h"
 #include "mali_kbase_sync.h"
@@ -43,28 +39,7 @@
 static DEFINE_SPINLOCK(kbase_csf_fence_lock);
 #endif
 
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-#include <platform/mtk_platform_common/mtk_platform_logbuffer.h>
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_TIMEOUT_RESET)
-#include <mali_kbase_reset_gpu.h>
-#endif /* CONFIG_MALI_MTK_FENCE_TIMEOUT_RESET */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_CROSS_QUEUE_SYNC_RECOVERY)
-#include <platform/mtk_platform_common/mtk_platform_qinspect_recovery.h>
-#endif /* CONFIG_MALI_MTK_CROSS_QUEUE_SYNC_RECOVERY */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
-#include <ged_mali_event.h>
-#include <platform/mtk_platform_common/mtk_platform_mali_event.h>
-#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-#define FENCE_WAIT_TIMEOUT_MS 2000
-#else /* CONFIG_MALI_MTK_FENCE_DEBUG */
 #define FENCE_WAIT_TIMEOUT_MS 3000
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 
 static int kbase_kcpu_map_import_prepare(struct kbase_kcpu_command_queue *kcpu_queue,
 					 struct base_kcpu_command_import_info *import_info,
@@ -380,6 +355,7 @@ static int kbase_kcpu_jit_allocate_prepare(struct kbase_kcpu_command_queue *kcpu
 	u32 count = alloc_info->count;
 	int ret = 0;
 	u32 i;
+	size_t copy_size;
 
 	lockdep_assert_held(&kcpu_queue->lock);
 
@@ -396,7 +372,12 @@ static int kbase_kcpu_jit_allocate_prepare(struct kbase_kcpu_command_queue *kcpu
 		goto out;
 	}
 
-	if (copy_from_user(info, data, sizeof(*info) * count) != 0) {
+	if (check_mul_overflow(sizeof(*info), (size_t)count, &copy_size)) {
+		ret = -EINVAL;
+		goto out_free;
+	}
+
+	if (copy_from_user(info, data, copy_size) != 0) {
 		ret = -EINVAL;
 		goto out_free;
 	}
@@ -466,16 +447,12 @@ static void kbase_kcpu_jit_allocate_finish(struct kbase_kcpu_command_queue *queu
 
 static void enqueue_kcpuq_work(struct kbase_kcpu_command_queue *queue)
 {
-#if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
 	struct kbase_context *const kctx = queue->kctx;
 
 	if (!atomic_read(&kctx->prioritized))
 		queue_work(kctx->csf.kcpu_queues.kcpu_wq, &queue->work);
 	else
 		kbase_csf_scheduler_enqueue_kcpuq_work(queue);
-#else
-	queue_work(queue->wq, &queue->work);
-#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
 }
 
 /**
@@ -571,6 +548,7 @@ static int kbase_kcpu_jit_free_prepare(struct kbase_kcpu_command_queue *kcpu_que
 	u32 count = free_info->count;
 	int ret;
 	u32 i;
+	size_t copy_size;
 
 	lockdep_assert_held(&kcpu_queue->lock);
 
@@ -592,7 +570,12 @@ static int kbase_kcpu_jit_free_prepare(struct kbase_kcpu_command_queue *kcpu_que
 		goto out_free;
 	}
 
-	if (copy_from_user(ids, data, sizeof(*ids) * count)) {
+	if (check_mul_overflow(sizeof(*ids), (size_t)count, &copy_size)) {
+		ret = -EINVAL;
+		goto out_free;
+	}
+
+	if (copy_from_user(ids, data, copy_size)) {
 		ret = -EINVAL;
 		goto out_free;
 	}
@@ -812,21 +795,6 @@ static int kbase_kcpu_cqs_wait_process(struct kbase_device *kbdev,
 			if (sig_set) {
 				bool error = false;
 
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-				/* Dump the CQS wait object that is set for fence timeout debug */
-				if (queue->fence_signal_command_timeout_counter >= 2) {
-					dev_info(kbdev->dev,
-						"ctx:%d_%d kcpu queue:%u Command - CQS_WAIT obj [0x%.16llx] is set!!",
-						queue->kctx->tgid, queue->kctx->id, queue->id, cqs_wait->objs[i].addr);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-					mtk_logbuffer_type_print(kbdev,
-						MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-						"ctx:%d_%d kcpu queue:%u Command - CQS_WAIT obj [0x%.16llx] is set!!\n",
-						queue->kctx->tgid, queue->kctx->id, queue->id, cqs_wait->objs[i].addr);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-				}
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
-
 				bitmap_set(cqs_wait->signaled, i, 1);
 				if ((cqs_wait->inherit_err_flags & (1U << i)) &&
 				    evt[BASEP_EVENT32_ERR_OFFSET / sizeof(u32)] > 0) {
@@ -883,22 +851,35 @@ static int kbase_kcpu_cqs_wait_prepare(struct kbase_kcpu_command_queue *queue,
 	struct base_cqs_wait_info *objs;
 	unsigned int nr_objs = cqs_wait_info->nr_objs;
 	unsigned int i;
+	size_t copy_size;
+	int ret = 0;
 
 	lockdep_assert_held(&queue->lock);
 
-	if (nr_objs > BASEP_KCPU_CQS_MAX_NUM_OBJS)
-		return -EINVAL;
+	if (nr_objs > BASEP_KCPU_CQS_MAX_NUM_OBJS) {
+		ret = -EINVAL;
+		goto exit;
+	}
 
-	if (!nr_objs)
-		return -EINVAL;
+	if (!nr_objs) {
+		ret = -EINVAL;
+		goto exit;
+	}
 
 	objs = kcalloc(nr_objs, sizeof(*objs), GFP_KERNEL);
-	if (!objs)
-		return -ENOMEM;
+	if (!objs) {
+		ret = -ENOMEM;
+		goto exit;
+	}
 
-	if (copy_from_user(objs, u64_to_user_ptr(cqs_wait_info->objs), nr_objs * sizeof(*objs))) {
-		kfree(objs);
-		return -ENOMEM;
+	if (check_mul_overflow((size_t)nr_objs, sizeof(*objs), &copy_size)) {
+		ret = -EINVAL;
+		goto free_and_exit;
+	}
+
+	if (copy_from_user(objs, u64_to_user_ptr(cqs_wait_info->objs), copy_size)) {
+		ret = -ENOMEM;
+		goto free_and_exit;
 	}
 
 	/* Check the CQS objects as early as possible. By checking their alignment
@@ -907,16 +888,16 @@ static int kbase_kcpu_cqs_wait_prepare(struct kbase_kcpu_command_queue *queue,
 	 */
 	for (i = 0; i < nr_objs; i++) {
 		if (!kbase_kcpu_cqs_is_aligned(objs[i].addr, BASEP_CQS_DATA_TYPE_U32)) {
-			kfree(objs);
-			return -EINVAL;
+			ret = -EINVAL;
+			goto free_and_exit;
 		}
 	}
 
 	if (++queue->cqs_wait_count == 1) {
 		if (kbase_csf_event_wait_add(queue->kctx, event_cqs_callback, queue)) {
-			kfree(objs);
 			queue->cqs_wait_count--;
-			return -ENOMEM;
+			ret = -ENOMEM;
+			goto free_and_exit;
 		}
 	}
 
@@ -932,12 +913,14 @@ static int kbase_kcpu_cqs_wait_prepare(struct kbase_kcpu_command_queue *queue,
 		if (--queue->cqs_wait_count == 0) {
 			kbase_csf_event_wait_remove(queue->kctx, event_cqs_callback, queue);
 		}
-
-		kfree(objs);
-		return -ENOMEM;
+		ret = -ENOMEM;
+		goto free_and_exit;
 	}
-
-	return 0;
+exit:
+	return ret;
+free_and_exit:
+	kfree(objs);
+	return ret;
 }
 
 static void kbase_kcpu_cqs_set_process(struct kbase_device *kbdev,
@@ -988,22 +971,35 @@ static int kbase_kcpu_cqs_set_prepare(struct kbase_kcpu_command_queue *kcpu_queu
 	struct base_cqs_set *objs;
 	unsigned int nr_objs = cqs_set_info->nr_objs;
 	unsigned int i;
+	size_t copy_size;
+	int ret = 0;
 
 	lockdep_assert_held(&kcpu_queue->lock);
 
-	if (nr_objs > BASEP_KCPU_CQS_MAX_NUM_OBJS)
-		return -EINVAL;
+	if (nr_objs > BASEP_KCPU_CQS_MAX_NUM_OBJS) {
+		ret = -EINVAL;
+		goto exit;
+	}
 
-	if (!nr_objs)
-		return -EINVAL;
+	if (!nr_objs) {
+		ret = -EINVAL;
+		goto exit;
+	}
 
 	objs = kcalloc(nr_objs, sizeof(*objs), GFP_KERNEL);
-	if (!objs)
-		return -ENOMEM;
+	if (!objs) {
+		ret = -ENOMEM;
+		goto exit;
+	}
 
-	if (copy_from_user(objs, u64_to_user_ptr(cqs_set_info->objs), nr_objs * sizeof(*objs))) {
-		kfree(objs);
-		return -ENOMEM;
+	if (check_mul_overflow((size_t)nr_objs, sizeof(*objs), &copy_size)) {
+		ret = -EINVAL;
+		goto free_and_exit;
+	}
+
+	if (copy_from_user(objs, u64_to_user_ptr(cqs_set_info->objs), copy_size)) {
+		ret = -ENOMEM;
+		goto free_and_exit;
 	}
 
 	/* Check the CQS objects as early as possible. By checking their alignment
@@ -1012,8 +1008,8 @@ static int kbase_kcpu_cqs_set_prepare(struct kbase_kcpu_command_queue *kcpu_queu
 	 */
 	for (i = 0; i < nr_objs; i++) {
 		if (!kbase_kcpu_cqs_is_aligned(objs[i].addr, BASEP_CQS_DATA_TYPE_U32)) {
-			kfree(objs);
-			return -EINVAL;
+			ret = -EINVAL;
+			goto free_and_exit;
 		}
 	}
 
@@ -1021,7 +1017,11 @@ static int kbase_kcpu_cqs_set_prepare(struct kbase_kcpu_command_queue *kcpu_queu
 	current_command->info.cqs_set.nr_objs = nr_objs;
 	current_command->info.cqs_set.objs = objs;
 
-	return 0;
+exit:
+	return ret;
+free_and_exit:
+	kfree(objs);
+	return ret;
 }
 
 static void
@@ -1145,23 +1145,35 @@ static int kbase_kcpu_cqs_wait_operation_prepare(
 	struct base_cqs_wait_operation_info *objs;
 	unsigned int nr_objs = cqs_wait_operation_info->nr_objs;
 	unsigned int i;
+	size_t copy_size;
+	int ret = 0;
 
 	lockdep_assert_held(&queue->lock);
 
-	if (nr_objs > BASEP_KCPU_CQS_MAX_NUM_OBJS)
-		return -EINVAL;
+	if (nr_objs > BASEP_KCPU_CQS_MAX_NUM_OBJS) {
+		ret = -EINVAL;
+		goto exit;
+	}
 
-	if (!nr_objs)
-		return -EINVAL;
+	if (!nr_objs) {
+		ret = -EINVAL;
+		goto exit;
+	}
 
 	objs = kcalloc(nr_objs, sizeof(*objs), GFP_KERNEL);
-	if (!objs)
-		return -ENOMEM;
+	if (!objs) {
+		ret = -ENOMEM;
+		goto exit;
+	}
 
-	if (copy_from_user(objs, u64_to_user_ptr(cqs_wait_operation_info->objs),
-			   nr_objs * sizeof(*objs))) {
-		kfree(objs);
-		return -ENOMEM;
+	if (check_mul_overflow((size_t)nr_objs, sizeof(*objs), &copy_size)) {
+		ret = -EINVAL;
+		goto free_and_exit;
+	}
+
+	if (copy_from_user(objs, u64_to_user_ptr(cqs_wait_operation_info->objs), copy_size)) {
+		ret = -ENOMEM;
+		goto free_and_exit;
 	}
 
 	/* Check the CQS objects as early as possible. By checking their alignment
@@ -1171,16 +1183,16 @@ static int kbase_kcpu_cqs_wait_operation_prepare(
 	for (i = 0; i < nr_objs; i++) {
 		if (!kbase_kcpu_cqs_is_data_type_valid(objs[i].data_type) ||
 		    !kbase_kcpu_cqs_is_aligned(objs[i].addr, objs[i].data_type)) {
-			kfree(objs);
-			return -EINVAL;
+			ret = -EINVAL;
+			goto free_and_exit;
 		}
 	}
 
 	if (++queue->cqs_wait_count == 1) {
 		if (kbase_csf_event_wait_add(queue->kctx, event_cqs_callback, queue)) {
-			kfree(objs);
 			queue->cqs_wait_count--;
-			return -ENOMEM;
+			ret = -ENOMEM;
+			goto free_and_exit;
 		}
 	}
 
@@ -1198,11 +1210,15 @@ static int kbase_kcpu_cqs_wait_operation_prepare(
 			kbase_csf_event_wait_remove(queue->kctx, event_cqs_callback, queue);
 		}
 
-		kfree(objs);
-		return -ENOMEM;
+		ret = -ENOMEM;
+		goto free_and_exit;
 	}
 
-	return 0;
+exit:
+	return ret;
+free_and_exit:
+	kfree(objs);
+	return ret;
 }
 
 static void kbasep_kcpu_cqs_do_set_operation_32(struct kbase_kcpu_command_queue *queue,
@@ -1310,23 +1326,35 @@ static int kbase_kcpu_cqs_set_operation_prepare(
 	struct base_cqs_set_operation_info *objs;
 	unsigned int nr_objs = cqs_set_operation_info->nr_objs;
 	unsigned int i;
+	size_t copy_size;
+	int ret = 0;
 
 	lockdep_assert_held(&kcpu_queue->lock);
 
-	if (nr_objs > BASEP_KCPU_CQS_MAX_NUM_OBJS)
-		return -EINVAL;
+	if (nr_objs > BASEP_KCPU_CQS_MAX_NUM_OBJS) {
+		ret = -EINVAL;
+		goto exit;
+	}
 
-	if (!nr_objs)
-		return -EINVAL;
+	if (!nr_objs) {
+		ret = -EINVAL;
+		goto exit;
+	}
 
 	objs = kcalloc(nr_objs, sizeof(*objs), GFP_KERNEL);
-	if (!objs)
-		return -ENOMEM;
+	if (!objs) {
+		ret = -ENOMEM;
+		goto exit;
+	}
 
-	if (copy_from_user(objs, u64_to_user_ptr(cqs_set_operation_info->objs),
-			   nr_objs * sizeof(*objs))) {
-		kfree(objs);
-		return -ENOMEM;
+	if (check_mul_overflow((size_t)nr_objs, sizeof(*objs), &copy_size)) {
+		ret = -EINVAL;
+		goto free_and_exit;
+	}
+
+	if (copy_from_user(objs, u64_to_user_ptr(cqs_set_operation_info->objs), copy_size)) {
+		ret = -ENOMEM;
+		goto free_and_exit;
 	}
 
 	/* Check the CQS objects as early as possible. By checking their alignment
@@ -1336,8 +1364,8 @@ static int kbase_kcpu_cqs_set_operation_prepare(
 	for (i = 0; i < nr_objs; i++) {
 		if (!kbase_kcpu_cqs_is_data_type_valid(objs[i].data_type) ||
 		    !kbase_kcpu_cqs_is_aligned(objs[i].addr, objs[i].data_type)) {
-			kfree(objs);
-			return -EINVAL;
+			ret = -EINVAL;
+			goto free_and_exit;
 		}
 	}
 
@@ -1345,7 +1373,11 @@ static int kbase_kcpu_cqs_set_operation_prepare(
 	current_command->info.cqs_set_operation.nr_objs = nr_objs;
 	current_command->info.cqs_set_operation.objs = objs;
 
-	return 0;
+exit:
+	return ret;
+free_and_exit:
+	kfree(objs);
+	return ret;
 }
 
 #if IS_ENABLED(CONFIG_SYNC_FILE)
@@ -1401,9 +1433,6 @@ static void kbasep_kcpu_fence_wait_cancel(struct kbase_kcpu_command_queue *kcpu_
 	fence_info->fence = NULL;
 }
 
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-static void fence_wait_timeout_start(struct kbase_kcpu_command_queue *cmd);
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 /**
  * fence_timeout_callback() - Timeout callback function for fence-wait
  *
@@ -1422,21 +1451,11 @@ static void fence_timeout_callback(struct timer_list *timer)
 	struct kbase_kcpu_command_fence_info *fence_info;
 	struct dma_fence *fence;
 	struct kbase_sync_fence_info info;
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-	struct dma_fence_array *fence_array;
-	struct dma_fence **fences = NULL;
-	unsigned int i, num_fences;
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 
 	if (cmd->type != BASE_KCPU_COMMAND_TYPE_FENCE_WAIT) {
 		dev_err(kctx->kbdev->dev,
 			"%s: Unexpected command type %d in ctx:%d_%d kcpu queue:%u", __func__,
 			cmd->type, kctx->tgid, kctx->id, kcpu_queue->id);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			"%s: Unexpected command type %d in ctx:%d_%d kcpu queue:%u\n", __func__,
-			cmd->type, kctx->tgid, kctx->id, kcpu_queue->id);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
 		return;
 	}
 
@@ -1446,11 +1465,6 @@ static void fence_timeout_callback(struct timer_list *timer)
 	if (!fence) {
 		dev_err(kctx->kbdev->dev, "no fence found in ctx:%d_%d kcpu queue:%u", kctx->tgid,
 			kctx->id, kcpu_queue->id);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			"no fence found in ctx:%d_%d kcpu queue:%u\n", kctx->tgid,
-			kctx->id, kcpu_queue->id);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
 		return;
 	}
 
@@ -1459,104 +1473,16 @@ static void fence_timeout_callback(struct timer_list *timer)
 	if (info.status == 1) {
 		enqueue_kcpuq_work(kcpu_queue);
 	} else if (info.status == 0) {
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-		/* Use context#seqno as uniqe id of the fence to operate timeout counter */
-		if (!strcmp(kcpu_queue->fence_wait_command_timeout_fence, info.name)) {
-			kcpu_queue->fence_wait_command_timeout_counter ++;
-		} else {
-			strncpy(kcpu_queue->fence_wait_command_timeout_fence, info.name, 32);
-			kcpu_queue->fence_wait_command_timeout_fence[31] = '\0';
-			kcpu_queue->fence_wait_command_timeout_counter = 1;
-		}
-
-		dev_info(kctx->kbdev->dev,
-			 "ctx:%d_%d kcpu queue:%u Command - FENCE_WAIT timeout(%d ms) on fence[%pK] context#seqno:%s (driver=%s, timeline=%s)",
-			 kctx->tgid, kctx->id, kcpu_queue->id,
-			 (kcpu_queue->fence_wait_command_timeout_counter * FENCE_WAIT_TIMEOUT_MS),
-			 fence, info.name,
-			 fence->ops->get_driver_name(fence), fence->ops->get_timeline_name(fence));
-
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			 "ctx:%d_%d kcpu queue:%u Command - FENCE_WAIT timeout(%d ms) on fence[%pK] context#seqno:%s (driver=%s, timeline=%s)\n",
-			 kctx->tgid, kctx->id, kcpu_queue->id,
-			 (kcpu_queue->fence_wait_command_timeout_counter * FENCE_WAIT_TIMEOUT_MS),
-			 fence, info.name,
-			 fence->ops->get_driver_name(fence), fence->ops->get_timeline_name(fence));
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-		/* Check if fence wait on the display fence */
-		if(strstr(fence->ops->get_timeline_name(fence), "-P_0_")) {
-			pr_info("KCPU Queue is blocked by display fence timeout");
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-			mtk_logbuffer_type_print(kctx->kbdev,
-				MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-				"KCPU Queue is blocked by display fence timeout");
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-		}
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
-
-		/* Check if dma_fence_array and dump all fences */
-		if (dma_fence_is_array(fence)) {
-			fence_array = to_dma_fence_array(fence);
-			if (fence_array) {
-				fences = fence_array->fences;
-				num_fences = fence_array->num_fences;
-
-				for (i = 0; i < num_fences; i++) {
-					if (fences[i]) {
-						dev_info(kctx->kbdev->dev, "context#seqno:%s dma_fence_array[%d] (driver=%s, timeline=%s) status=%s",
-							info.name, i, fences[i]->ops->get_driver_name(fences[i]), fences[i]->ops->get_timeline_name(fences[i]),
-							dma_fence_is_signaled(fences[i]) ? "signaled" : "not signaled");
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-						mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-							"context#seqno:%s dma_fence_array[%d] (driver=%s, timeline=%s) status=%s\n",
-							info.name, i, fences[i]->ops->get_driver_name(fences[i]), fences[i]->ops->get_timeline_name(fences[i]),
-							dma_fence_is_signaled(fences[i]) ? "signaled" : "not signaled");
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-							/* Check if fence array include the non signal display fence */
-							if(!dma_fence_is_signaled(fences[i]) && strstr(fences[i]->ops->get_timeline_name(fences[i]), "-P_0_")) {
-								pr_info("KCPU Queue is blocked by display fence timeout");
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-								mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-									"KCPU Queue is blocked by display fence timeout");
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-							}
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
-					} else {
-						dev_info(kctx->kbdev->dev, "context#seqno:%s dma_fence_array[%d] null and log bypass",
-						info.name, i);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-						mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-							"context#seqno:%s dma_fence_array[%d] null and log bypass\n", info.name, i);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-					}
-				}
-			}
-		}
-
-		/* Raise the fence timeout timer again */
-		fence_wait_timeout_start(kcpu_queue);
-#else /* CONFIG_MALI_MTK_FENCE_DEBUG */
 		dev_warn(kctx->kbdev->dev, "fence has not yet signalled in %ums",
 			 FENCE_WAIT_TIMEOUT_MS);
 		dev_warn(kctx->kbdev->dev,
 			 "ctx:%d_%d kcpu queue:%u still waiting for fence[%pK] context#seqno:%s",
 			 kctx->tgid, kctx->id, kcpu_queue->id, fence, info.name);
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 	} else {
 		dev_warn(kctx->kbdev->dev, "fence has got error");
 		dev_warn(kctx->kbdev->dev,
 			 "ctx:%d_%d kcpu queue:%u faulty fence[%pK] context#seqno:%s error(%d)",
 			 kctx->tgid, kctx->id, kcpu_queue->id, fence, info.name, info.status);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			"fence has got error\n");
-		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			"ctx:%d_%d kcpu queue:%u faulty fence[%pK] context#seqno:%s error(%d)\n",
-			kctx->tgid, kctx->id, kcpu_queue->id, fence, info.name, info.status);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
 	}
 
 	kbase_fence_put(fence);
@@ -1772,15 +1698,8 @@ static void kcpu_force_signal_fence(struct kbase_kcpu_command_queue *kcpu_queue)
 				 "kbase KCPU[%pK] cmd%d fence[%pK] force signaled\n", kcpu_queue,
 				 i + 1, fence);
 
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-			dev_info(kctx->kbdev->dev, "MTK bypass set error to dma fence\n");
-#else /* CONFIG_MALI_MTK_FENCE_DEBUG */
-#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
-			ged_mali_event_update_device_lost_nolock(DEVICE_LOST_FORCE_FENCE_SIGNAL);
-#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
 			/* set ETIMEDOUT error flag before signal the fence*/
 			dma_fence_set_error_helper(fence, -ETIMEDOUT);
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 
 			/* force signal fence */
 			status =
@@ -1811,30 +1730,8 @@ static void kcpu_force_signal_fence(struct kbase_kcpu_command_queue *kcpu_queue)
 static void kcpu_queue_force_fence_signal(struct kbase_kcpu_command_queue *kcpu_queue)
 {
 	mutex_lock(&kcpu_queue->lock);
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-	if (kcpu_queue->fence_signal_command_timeout_counter == 12) {
-		unsigned int fence_signal_command_timeout_ms;
-
-		fence_signal_command_timeout_ms = kcpu_queue->fence_signal_command_timeout_counter *
-			kbase_get_timeout_ms(kcpu_queue->kctx->kbdev, KCPU_FENCE_SIGNAL_TIMEOUT);
-
-		dev_info(kcpu_queue->kctx->kbdev->dev,
-			"ctx:%d_%d kcpu queue:%u Command - FENCE_SIGNAL timeout(%d ms)! Trigger force signal fence",
-			kcpu_queue->kctx->tgid, kcpu_queue->kctx->id, kcpu_queue->id, fence_signal_command_timeout_ms);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kcpu_queue->kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			"ctx:%d_%d kcpu queue:%u Command - FENCE_SIGNAL timeout(%d ms)! Trigger force signal fence\n",
-			kcpu_queue->kctx->tgid, kcpu_queue->kctx->id, kcpu_queue->id, fence_signal_command_timeout_ms);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-		kcpu_force_signal_fence(kcpu_queue);
-		mutex_unlock(&kcpu_queue->lock);
-	} else {
-		mutex_unlock(&kcpu_queue->lock);
-	}
-#else /* CONFIG_MALI_MTK_FENCE_DEBUG */
 	kcpu_force_signal_fence(kcpu_queue);
 	mutex_unlock(&kcpu_queue->lock);
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 }
 
 /**
@@ -1852,11 +1749,7 @@ static void fence_signal_timeout_cb(struct timer_list *timer)
 		container_of(timer, struct kbase_kcpu_command_queue, fence_signal_timeout);
 	struct kbase_context *const kctx = kcpu_queue->kctx;
 #ifdef CONFIG_MALI_FENCE_DEBUG
-#if IS_ENABLED(CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH)
-	dev_dbg(kctx->kbdev->dev, "kbase KCPU fence signal timeout callback triggered");
-#else /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
 	dev_warn(kctx->kbdev->dev, "kbase KCPU fence signal timeout callback triggered");
-#endif /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
 #endif
 
 	/* If we have additional pending fence signal commands in the queue, re-arm for the
@@ -1864,18 +1757,10 @@ static void fence_signal_timeout_cb(struct timer_list *timer)
 	 * global configuration option is set.
 	 */
 	if (atomic_read(&kctx->kbdev->fence_signal_timeout_enabled)) {
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-		if (atomic_read(&kcpu_queue->fence_signal_pending_cnt) > 0)
-#else /* CONFIG_MALI_MTK_FENCE_DEBUG */
 		if (atomic_read(&kcpu_queue->fence_signal_pending_cnt) > 1)
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 			fence_signal_timeout_start(kcpu_queue);
 
-#if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
 		queue_work(kctx->csf.kcpu_queues.kcpu_wq, &kcpu_queue->timeout_work);
-#else
-		queue_work(kcpu_queue->wq, &kcpu_queue->timeout_work);
-#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
 	}
 }
 
@@ -1884,9 +1769,6 @@ static int kbasep_kcpu_fence_signal_process(struct kbase_kcpu_command_queue *kcp
 {
 	struct kbase_context *const kctx = kcpu_queue->kctx;
 	int ret;
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-	struct kbase_sync_fence_info info;
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 
 	/* already force signaled */
 	if (kbase_kcpu_command_fence_has_force_signaled(fence_info))
@@ -1894,30 +1776,6 @@ static int kbasep_kcpu_fence_signal_process(struct kbase_kcpu_command_queue *kcp
 
 	if (WARN_ON(!fence_info->fence))
 		return -EINVAL;
-
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-	kbase_sync_fence_info_get(fence_info->fence, &info);
-	if (!strcmp(kcpu_queue->fence_signal_command_timeout_fence, info.name)) {
-		/* The fence timeout log is start from 2s.
-		 * In order to check if the timeout fence is signaled, we have this log if the timeout counter is greater than or equal to 2.
-		 */
-		if (kcpu_queue->fence_signal_command_timeout_counter >= 2) {
-			dev_info(kctx->kbdev->dev,
-				"ctx:%d_%d kcpu queue:%u Command - FENCE_SIGNAL timeout fence[%pK] context#seqno:%s is signaled!! (driver=%s, timeline=%s)",
-				kctx->tgid, kctx->id, kcpu_queue->id, fence_info->fence, info.name,
-				fence_info->fence->ops->get_driver_name(fence_info->fence),
-				fence_info->fence->ops->get_timeline_name(fence_info->fence));
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-			mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-				"ctx:%d_%d kcpu queue:%u Command - FENCE_SIGNAL timeout fence[%pK] context#seqno:%s is signaled!! (driver=%s, timeline=%s)\n",
-				kctx->tgid, kctx->id, kcpu_queue->id, fence_info->fence, info.name,
-				fence_info->fence->ops->get_driver_name(fence_info->fence),
-				fence_info->fence->ops->get_timeline_name(fence_info->fence));
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-		}
-		kcpu_queue->fence_signal_command_timeout_counter = 0;
-	}
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 
 	ret = dma_fence_signal(fence_info->fence);
 
@@ -2097,12 +1955,6 @@ static void kcpu_fence_timeout_dump(struct kbase_kcpu_command_queue *queue,
 	struct dma_fence *fence;
 	struct kbase_sync_fence_info info;
 	u16 i;
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-	unsigned int fence_signal_command_timeout_ms;
-	unsigned int fence_signal_command_timeout_counter;
-	const unsigned int sf_shift_ms = 300;
-	char sf_name[] = "surfaceflinger";
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 
 	mutex_lock(&queue->lock);
 
@@ -2144,134 +1996,6 @@ static void kcpu_fence_timeout_dump(struct kbase_kcpu_command_queue *queue,
 
 	kbase_sync_fence_info_get(fence, &info);
 
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-	/* 1. Use context#seqno as uniqe id of the fence to accumulate timeout counter */
-	if (!strcmp(queue->fence_signal_command_timeout_fence, info.name)) {
-		queue->fence_signal_command_timeout_counter ++;
-	} else {
-		/* Shift SF wiht sf_shift_ms to prevent timeout overlap and dump missing */
-		if (!memcmp(kctx->comm, sf_name, sizeof(sf_name))) {
-			strncpy(queue->fence_signal_command_timeout_fence, info.name, 32);
-			queue->fence_signal_command_timeout_fence[31] = '\0';
-			/* Set the counter to 0 and wait the sf_shift_ms timeout to be the first time timeout */
-			queue->fence_signal_command_timeout_counter = 0;
-			mod_timer(&queue->fence_signal_timeout, jiffies + msecs_to_jiffies(sf_shift_ms));
-
-			kbase_fence_put(fence);
-			mutex_unlock(&queue->lock);
-			return;
-		} else {
-			strncpy(queue->fence_signal_command_timeout_fence, info.name, 32);
-			queue->fence_signal_command_timeout_fence[31] = '\0';
-			queue->fence_signal_command_timeout_counter = 1;
-		}
-	}
-
-	/* 2. Calculate the timeout value in ms and have the log */
-	fence_signal_command_timeout_counter = queue->fence_signal_command_timeout_counter;
-	fence_signal_command_timeout_ms =
-		fence_signal_command_timeout_counter * kbase_get_timeout_ms(kctx->kbdev, KCPU_FENCE_SIGNAL_TIMEOUT);
-
-#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
-	if ((fence_signal_command_timeout_counter == 2) || (fence_signal_command_timeout_counter == 3) ||
-		(fence_signal_command_timeout_counter == 4) || (fence_signal_command_timeout_counter == 5)) {
-		ged_mali_event_notify_fence_timeout_event(kctx->tgid, FENCE_TYPE_KCPU_QUEUE, fence_signal_command_timeout_counter);
-	}
-#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
-
-	/* 3. Have the log and dump when timeout 2s, 3s and every 5Ns */
-	if ((fence_signal_command_timeout_counter == 2) || (fence_signal_command_timeout_counter == 3)
-		|| ((fence_signal_command_timeout_counter % 5) == 0)) {
-		dev_info(kctx->kbdev->dev,
-			"ctx:%d_%d kcpu queue:%u Command - FENCE_SIGNAL timeout(%d ms) on fence[%pK] context#seqno:%s (driver=%s, timeline=%s)",
-			kctx->tgid, kctx->id, queue->id,
-			fence_signal_command_timeout_ms,
-			fence, info.name,
-			fence->ops->get_driver_name(fence), fence->ops->get_timeline_name(fence));
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			"ctx:%d_%d kcpu queue:%u Command - FENCE_SIGNAL timeout(%d ms) on fence[%pK] context#seqno:%s (driver=%s, timeline=%s)\n",
-			kctx->tgid, kctx->id, queue->id,
-			fence_signal_command_timeout_ms,
-			fence, info.name,
-			fence->ops->get_driver_name(fence), fence->ops->get_timeline_name(fence));
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-	}
-
-	/* 4. Dump the group information when timeout 2s, 3s */
-	if ((fence_signal_command_timeout_counter == 2) || (fence_signal_command_timeout_counter == 3)) {
-		//kbasep_print(kbpr, "------------------------------------------------\n");
-		//kbasep_print(kbpr, "KCPU Fence signal timeout detected for ctx:%d_%d\n", kctx->tgid, kctx->id);
-		//kbasep_print(kbpr, "------------------------------------------------\n");
-		//kbasep_print(kbpr, "Kcpu queue:%u still waiting for fence[%pK] context#seqno:%s\n", queue->id, fence, info.name);
-		//kbasep_print(kbpr, "Fence metadata timeline name: %s\n", kcpu_fence->metadata->timeline_name);
-
-		kbase_fence_put(fence);
-		mutex_unlock(&queue->lock);
-
-		//kbasep_csf_csg_active_dump_print(kctx->kbdev, kbpr);
-		//kbasep_csf_csg_dump_print(kctx, kbpr);
-		//kbasep_csf_sync_gpu_dump_print(kctx, kbpr);
-		if (kbpr)
-			kbasep_csf_sync_kcpu_dump_print(kctx, kbpr);
-		//kbasep_csf_cpu_queue_dump_print(kctx, kbpr);
-
-		//kbasep_print(kbpr, "-----------------------------------------------\n");
-#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
-		mtk_common_debug(MTK_COMMON_DBG_DUMP_INFRA_STATUS, kctx, MTK_DBG_HOOK_MALI_FENCE_SIGNAL_TIMEOUT);
-		mtk_common_debug(MTK_COMMON_DBG_DUMP_GIC_STATUS, kctx, MTK_DBG_HOOK_MALI_FENCE_SIGNAL_TIMEOUT);
-		mtk_common_debug(MTK_COMMON_DBG_DUMP_PM_STATUS, kctx, MTK_DBG_HOOK_MALI_FENCE_SIGNAL_TIMEOUT);
-		mtk_common_debug(MTK_COMMON_DBG_DUMP_DB_BY_SETTING, kctx, MTK_DBG_HOOK_MALI_FENCE_SIGNAL_TIMEOUT);
-		mtk_common_debug(MTK_COMMON_DBG_CSF_DUMP_GROUPS_QUEUES, kctx, MTK_DBG_HOOK_MALI_FENCE_SIGNAL_TIMEOUT);
-#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
-	/* 5. Trigger reset when timeout 3s */
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_TIMEOUT_RESET)
-		if (fence_signal_command_timeout_counter == 3) {
-			if (kbase_prepare_to_reset_gpu(kctx->kbdev, RESET_FLAGS_NONE)) {
-				dev_info(kctx->kbdev->dev, "KCPU queue command timeouts(%d ms)! Trigger GPU reset",
-					fence_signal_command_timeout_ms);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-				mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-					"KCPU queue command timeouts(%d ms)! Trigger GPU reset\n",
-					fence_signal_command_timeout_ms);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-#if IS_ENABLED(CONFIG_MALI_MTK_MBRAIN_SUPPORT)
-				ged_mali_event_update_gpu_reset_nolock(GPU_RESET_KCPU_FENCE_TIMEOUT);
-#endif /* CONFIG_MALI_MTK_MBRAIN_SUPPORT */
-				kbase_reset_gpu(kctx->kbdev);
-			} else {
-				dev_info(kctx->kbdev->dev, "KCPU queue command timeouts(%d ms)! Other threads are already resetting the GPU",
-					fence_signal_command_timeout_ms);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-				mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-					"KCPU queue command timeouts(%d ms)! Other threads are already resetting the GPU\n",
-					fence_signal_command_timeout_ms);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-			}
-		}
-#endif /* CONFIG_MALI_MTK_FENCE_TIMEOUT_RESET */
-	} else {
-		kbase_fence_put(fence);
-		mutex_unlock(&queue->lock);
-	}
-#if IS_ENABLED(CONFIG_MALI_MTK_CROSS_QUEUE_SYNC_RECOVERY)
-	if (fence_signal_command_timeout_counter == 4 || fence_signal_command_timeout_counter == 5
-		|| fence_signal_command_timeout_counter == 6 || fence_signal_command_timeout_counter == 7
-		|| fence_signal_command_timeout_counter == 7 || fence_signal_command_timeout_counter == 9) {
-		mutex_lock(&recovery_lock);
-		dev_info(kctx->kbdev->dev,
-			"ctx:%d_%d kcpu queue:%u Command - FENCE_SIGNAL timeout(%d ms)! Trigger cross queue sync recovery",
-			kctx->tgid, kctx->id, queue->id, fence_signal_command_timeout_ms);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			"ctx:%d_%d kcpu queue:%u Command - FENCE_SIGNAL timeout(%d ms)! Trigger cross queue sync recovery\n",
-			kctx->tgid, kctx->id, queue->id, fence_signal_command_timeout_ms);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-		mtk_qinspect_recovery(kctx, QINSPECT_KCPU_QUEUE, queue);
-		mutex_unlock(&recovery_lock);
-	}
-#endif /* CONFIG_MALI_MTK_CROSS_QUEUE_SYNC_RECOVERY */
-#else /* CONFIG_MALI_MTK_FENCE_DEBUG */
 	kbasep_print(kbpr, "------------------------------------------------\n");
 	kbasep_print(kbpr, "KCPU Fence signal timeout detected for ctx:%d_%d\n", kctx->tgid,
 		     kctx->id);
@@ -2291,7 +2015,6 @@ static void kcpu_fence_timeout_dump(struct kbase_kcpu_command_queue *queue,
 	kbasep_csf_cpu_queue_dump_print(kctx, kbpr);
 
 	kbasep_print(kbpr, "-----------------------------------------------\n");
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 }
 
 static void kcpu_queue_timeout_worker(struct work_struct *data)
@@ -2301,19 +2024,11 @@ static void kcpu_queue_timeout_worker(struct work_struct *data)
 	struct kbasep_printer *kbpr = NULL;
 
 	kbpr = kbasep_printer_buffer_init(queue->kctx->kbdev, KBASEP_PRINT_TYPE_DEV_WARN);
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-	kcpu_fence_timeout_dump(queue, kbpr);
-	if (kbpr) {
-		kbasep_printer_buffer_flush(kbpr);
-		kbasep_printer_term(kbpr);
-	}
-#else /* CONFIG_MALI_MTK_FENCE_DEBUG */
 	if (kbpr) {
 		kcpu_fence_timeout_dump(queue, kbpr);
 		kbasep_printer_buffer_flush(kbpr);
 		kbasep_printer_term(kbpr);
 	}
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
 
 	kcpu_queue_force_fence_signal(queue);
 }
@@ -2374,7 +2089,6 @@ static int delete_queue(struct kbase_context *kctx, u32 id)
 
 		cancel_work_sync(&queue->timeout_work);
 
-#if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
 		/*
 		 * Drain a pending request to process this queue in
 		 * kbase_csf_scheduler_kthread() if any. By this point the
@@ -2382,16 +2096,8 @@ static int delete_queue(struct kbase_context *kctx, u32 id)
 		 */
 		kbase_csf_scheduler_wait_for_kthread_pending_work(kctx->kbdev,
 								  &queue->pending_kick);
-#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_THREAD_DEBUG)
-		WARN_ON(atomic_read(&queue->pending_kick) != 0 || !list_empty(&queue->high_prio_work));
-#endif /* CONFIG_MALI_MTK_KBASE_THREAD_DEBUG */
-#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
 
 		cancel_work_sync(&queue->work);
-
-#if IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
-		destroy_workqueue(queue->wq);
-#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
 
 		mutex_destroy(&queue->lock);
 
@@ -2570,7 +2276,7 @@ void kbase_csf_kcpu_queue_process(struct kbase_kcpu_command_queue *queue, bool d
 
 				kbase_gpu_vm_lock_with_pmode_sync(queue->kctx);
 				meta = kbase_sticky_resource_acquire(queue->kctx,
-								     cmd->info.import.gpu_va);
+								     cmd->info.import.gpu_va, NULL);
 				kbase_gpu_vm_unlock_with_pmode_sync(queue->kctx);
 
 				if (meta == NULL) {
@@ -3022,7 +2728,6 @@ out:
 
 int kbase_csf_kcpu_queue_context_init(struct kbase_context *kctx)
 {
-#if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
 	kctx->csf.kcpu_queues.kcpu_wq =
 		alloc_workqueue("mali_kcpu_wq_%i_%i", 0, 0, kctx->tgid, kctx->id);
 	if (kctx->csf.kcpu_queues.kcpu_wq == NULL) {
@@ -3030,7 +2735,6 @@ int kbase_csf_kcpu_queue_context_init(struct kbase_context *kctx)
 			"Failed to initialize KCPU queue high-priority workqueue");
 		return -ENOMEM;
 	}
-#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
 
 	mutex_init(&kctx->csf.kcpu_queues.lock);
 
@@ -3050,9 +2754,7 @@ void kbase_csf_kcpu_queue_context_term(struct kbase_context *kctx)
 
 	mutex_destroy(&kctx->csf.kcpu_queues.lock);
 
-#if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
 	destroy_workqueue(kctx->csf.kcpu_queues.kcpu_wq);
-#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
 }
 KBASE_EXPORT_TEST_API(kbase_csf_kcpu_queue_context_term);
 
@@ -3077,17 +2779,9 @@ kbase_csf_kcpu_queue_metadata_new(struct kbase_context *kctx, u64 fence_context)
 	};
 
 	/* Please update MAX_TIMELINE_NAME macro when making changes to the string. */
-	n = snprintf(metadata->timeline_name, MAX_TIMELINE_NAME, "%u-%d_%u-%llu-kcpu",
-		     kctx->kbdev->id, kctx->tgid, kctx->id, fence_context);
+	n = scnprintf(metadata->timeline_name, MAX_TIMELINE_NAME, "%u-%d_%u-%llu-kcpu",
+		      kctx->kbdev->id, kctx->tgid, kctx->id, fence_context);
 	if (WARN_ON(n >= MAX_TIMELINE_NAME)) {
-#if IS_ENABLED(CONFIG_MALI_MTK_CREATE_KCPU_QUEUE_DEBUG)
-		dev_warn(kctx->kbdev->dev, "%s: Invalid timeline name length : %d exceed limit %ld",
-			__func__, n, MAX_TIMELINE_NAME);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			"%s: Invalid timeline name length : %d exceed limit %d", __func__, n, MAX_TIMELINE_NAME);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-#endif /* CONFIG_MALI_MTK_CREATE_KCPU_QUEUE_DEBUG */
 		kfree(metadata);
 		metadata = NULL;
 		goto early_ret;
@@ -3098,6 +2792,7 @@ kbase_csf_kcpu_queue_metadata_new(struct kbase_context *kctx, u64 fence_context)
 early_ret:
 	return metadata;
 }
+KBASE_ALLOW_ERROR_INJECTION_TEST_API(kbase_csf_kcpu_queue_metadata_new, ERRNO_NULL);
 
 int kbase_csf_kcpu_queue_new(struct kbase_context *kctx, struct kbase_ioctl_kcpu_queue_new *newq)
 {
@@ -3115,42 +2810,17 @@ int kbase_csf_kcpu_queue_new(struct kbase_context *kctx, struct kbase_ioctl_kcpu
 
 	idx = find_first_zero_bit(kctx->csf.kcpu_queues.in_use, KBASEP_MAX_KCPU_QUEUES);
 	if (idx >= (int)KBASEP_MAX_KCPU_QUEUES) {
-#if IS_ENABLED(CONFIG_MALI_MTK_CREATE_KCPU_QUEUE_DEBUG)
-		dev_warn(kctx->kbdev->dev, "%s: Cannot create KCPU queue idx : %d exceed limit %d",
-			__func__, idx, (int)KBASEP_MAX_KCPU_QUEUES);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			"%s: Cannot create KCPU queue idx : %d exceed limit %d\n",
-			__func__, idx, (int)KBASEP_MAX_KCPU_QUEUES);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-#endif /* CONFIG_MALI_MTK_CREATE_KCPU_QUEUE_DEBUG */
 		ret = -ENOMEM;
 		goto out;
 	}
 
 	if (WARN_ON(kctx->csf.kcpu_queues.array[idx])) {
-#if IS_ENABLED(CONFIG_MALI_MTK_CREATE_KCPU_QUEUE_DEBUG)
-		dev_warn(kctx->kbdev->dev, "%s: KCPU queue idx %d is not free", __func__, idx);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			"%s: KCPU queue idx %d is not free\n", __func__, idx);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-#endif /* CONFIG_MALI_MTK_CREATE_KCPU_QUEUE_DEBUG */
 		ret = -EINVAL;
 		goto out;
 	}
 
 	queue = vzalloc(sizeof(*queue));
-
 	if (!queue) {
-#if IS_ENABLED(CONFIG_MALI_MTK_CREATE_KCPU_QUEUE_DEBUG)
-		dev_warn(kctx->kbdev->dev, "%s: Allocate kcpu queue (size=%zu) failed.",
-			__func__, sizeof(*queue));
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			"%s: Allocate kcpu queue (size=%zu) failed.", __func__, sizeof(*queue));
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-#endif /* CONFIG_MALI_MTK_CREATE_KCPU_QUEUE_DEBUG */
 		ret = -ENOMEM;
 		goto out;
 	}
@@ -3167,29 +2837,14 @@ int kbase_csf_kcpu_queue_new(struct kbase_context *kctx, struct kbase_ioctl_kcpu
 
 	mutex_init(&queue->lock);
 	INIT_WORK(&queue->work, kcpu_queue_process_worker);
-#if !IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
 	INIT_LIST_HEAD(&queue->high_prio_work);
 	atomic_set(&queue->pending_kick, 0);
-#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
 	INIT_WORK(&queue->timeout_work, kcpu_queue_timeout_worker);
 	INIT_LIST_HEAD(&queue->jit_blocked);
 
-	if (IS_ENABLED(CONFIG_MALI_FENCE_DEBUG))
-		kbase_timer_setup(&queue->fence_timeout, fence_timeout_callback);
-
 	if (IS_ENABLED(CONFIG_SYNC_FILE)) {
-		atomic_set(&queue->fence_signal_pending_cnt, 0);
-		kbase_timer_setup(&queue->fence_signal_timeout, fence_signal_timeout_cb);
-
 		metadata = kbase_csf_kcpu_queue_metadata_new(kctx, queue->fence_context);
 		if (!metadata) {
-#if IS_ENABLED(CONFIG_MALI_MTK_CREATE_KCPU_QUEUE_DEBUG)
-			dev_warn(kctx->kbdev->dev, "%s: Allocate metadata (size=%zu) failed", __func__, sizeof(*metadata));
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-			mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			     "%s: Allocate metadata (size=%zu) failed", __func__, sizeof(*metadata));
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-#endif /* CONFIG_MALI_MTK_CREATE_KCPU_QUEUE_DEBUG */
 			vfree(queue);
 			ret = -ENOMEM;
 			goto out;
@@ -3197,25 +2852,12 @@ int kbase_csf_kcpu_queue_new(struct kbase_context *kctx, struct kbase_ioctl_kcpu
 
 		queue->metadata = metadata;
 		atomic_inc(&kctx->kbdev->live_fence_metadata);
+		atomic_set(&queue->fence_signal_pending_cnt, 0);
+		kbase_timer_setup(&queue->fence_signal_timeout, fence_signal_timeout_cb);
 	}
 
-#if IS_ENABLED(CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE)
-	queue->wq = alloc_workqueue("mali_kbase_csf_kcpu_wq_%i", WQ_UNBOUND | WQ_HIGHPRI, 0, idx);
-	if (queue->wq == NULL) {
-#if IS_ENABLED(CONFIG_MALI_MTK_CREATE_KCPU_QUEUE_DEBUG)
-		dev_warn(kctx->kbdev->dev, "%s: Fail to allocate workqueue", __func__);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			"%s: Fail to allocate workqueue", __func__);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-#endif /* CONFIG_MALI_MTK_CREATE_KCPU_QUEUE_DEBUG */
-		vfree(queue);
-		kfree(metadata);
-		ret = -ENOMEM;
-
-		goto out;
-	}
-#endif /* CONFIG_MALI_MTK_USE_WORKQUEUE_FOR_CSF_SCHEDULE */
+	if (IS_ENABLED(CONFIG_MALI_FENCE_DEBUG))
+		kbase_timer_setup(&queue->fence_timeout, fence_timeout_callback);
 
 	bitmap_set(kctx->csf.kcpu_queues.in_use, (unsigned int)idx, 1);
 	kctx->csf.kcpu_queues.array[idx] = queue;
@@ -3228,14 +2870,6 @@ int kbase_csf_kcpu_queue_new(struct kbase_context *kctx, struct kbase_ioctl_kcpu
 					      queue->num_pending_cmds);
 
 	KBASE_KTRACE_ADD_CSF_KCPU(kctx->kbdev, KCPU_QUEUE_CREATE, queue, queue->fence_context, 0);
-
-#if IS_ENABLED(CONFIG_MALI_MTK_FENCE_DEBUG)
-	queue->fence_signal_command_timeout_counter = 0;
-	queue->fence_wait_command_timeout_counter = 0;
-	memset(queue->fence_signal_command_timeout_fence, 0, sizeof(queue->fence_signal_command_timeout_fence));
-	memset(queue->fence_wait_command_timeout_fence, 0, sizeof(queue->fence_wait_command_timeout_fence));
-#endif /* CONFIG_MALI_MTK_FENCE_DEBUG */
-
 out:
 	mutex_unlock(&kctx->csf.kcpu_queues.lock);
 
@@ -3324,4 +2958,3 @@ void kbase_csf_kcpu_queue_resume_timers(struct kbase_device *kbdev)
 		mutex_unlock(&kcpu_ctx->lock);
 	}
 }
-

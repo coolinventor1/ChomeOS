@@ -13,4 +13,3 @@ u64 mtk_diagnosis_mode_get_dump_mask(void);
 
 
 #endif /* __MTK_PLATFORM_DIAGNOSIS_MODE_H__ */
-

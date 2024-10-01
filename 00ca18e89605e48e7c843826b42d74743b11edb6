@@ -105,6 +105,24 @@
       "parentUuid": "6cb57a5f_20a6acec",
       "revId": "00ca18e89605e48e7c843826b42d74743b11edb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa9df66_0ce571df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-10-01T22:45:33Z",
+      "side": 1,
+      "message": "5 is outer NC and inner NC. \n7 is outer NC and inner WB. \n\n5 doesn\u0027t work here. Only inner WB outer WB or outer NC inner WB works here. WT doesn\u0027t work either.",
+      "parentUuid": "53dd30e9_1be16011",
+      "revId": "00ca18e89605e48e7c843826b42d74743b11edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

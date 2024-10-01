@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
 /*
  *
- * (C) COPYRIGHT 2014-2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2014-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -31,12 +31,7 @@
 #if IS_ENABLED(CONFIG_MALI_TRACE_POWER_GPU_WORK_PERIOD)
 #include <mali_kbase_gpu_metrics.h>
 #endif
-#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
-#include <platform/mtk_platform_common.h>
-#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-#include <platform/mtk_platform_common/mtk_platform_logbuffer.h>
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
+
 /*
  * Hold the runpool_mutex for this
  */
@@ -51,7 +46,7 @@ static inline bool timer_callback_should_run(struct kbase_device *kbdev, int nr_
 	}
 #endif /* CONFIG_MALI_DEBUG */
 
-	if (kbase_hw_has_issue(kbdev, BASE_HW_ISSUE_9435)) {
+	if (kbase_hw_has_issue(kbdev, KBASE_HW_ISSUE_9435)) {
 		/* Timeouts would have to be 4x longer (due to micro-
 		 * architectural design) to support OpenCL conformance tests, so
 		 * only run the timer when there's:
@@ -105,7 +100,7 @@ static enum hrtimer_restart timer_callback(struct hrtimer *timer)
 			/* The current version of the model doesn't support
 			 * Soft-Stop
 			 */
-			if (!kbase_hw_has_issue(kbdev, BASE_HW_ISSUE_5736)) {
+			if (!kbase_hw_has_issue(kbdev, KBASE_HW_ISSUE_5736)) {
 				u32 ticks = atom->ticks++;
 
 #if !defined(CONFIG_MALI_JOB_DUMP) && !defined(CONFIG_MALI_VECTOR_DUMP)
@@ -179,16 +174,6 @@ static enum hrtimer_restart timer_callback(struct hrtimer *timer)
 						kbdev->dev,
 						"JS: Job Hard-Stopped (took more than %u ticks at %u ms/tick)",
 						ticks, ms);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-					mtk_logbuffer_type_print(kbdev,
-						MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-						"JS: Job Hard-Stopped (took more than %u ticks at %u ms/tick)\n",
-						ticks, ms);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
-					mtk_common_debug(MTK_COMMON_DBG_DUMP_PM_STATUS, NULL, MTK_DBG_HOOK_NA);
-					mtk_common_debug(MTK_COMMON_DBG_DUMP_INFRA_STATUS, NULL, MTK_DBG_HOOK_NA);
-#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
 					kbase_job_slot_hardstop(atom->kctx, s, atom);
 #endif
 				} else if (ticks == gpu_reset_ticks) {
@@ -224,16 +209,6 @@ static enum hrtimer_restart timer_callback(struct hrtimer *timer)
 						kbdev->dev,
 						"JS: Job Hard-Stopped (took more than %u ticks at %u ms/tick)",
 						ticks, ms);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-					mtk_logbuffer_type_print(kbdev,
-						MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-						"JS: Job Hard-Stopped (took more than %u ticks at %u ms/tick)\n",
-						ticks, ms);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
-					mtk_common_debug(MTK_COMMON_DBG_DUMP_PM_STATUS, NULL, MTK_DBG_HOOK_NA);
-					mtk_common_debug(MTK_COMMON_DBG_DUMP_INFRA_STATUS, NULL, MTK_DBG_HOOK_NA);
-#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
 					kbase_job_slot_hardstop(atom->kctx, s, atom);
 #endif
 				} else if (ticks == js_devdata->gpu_reset_ticks_dumping) {
@@ -385,4 +360,3 @@ void kbase_backend_timeouts_changed(struct kbase_device *kbdev)
 
 	backend->timeouts_updated = true;
 }
-

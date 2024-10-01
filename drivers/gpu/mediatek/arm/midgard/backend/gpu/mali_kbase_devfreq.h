@@ -67,4 +67,3 @@ void kbase_devfreq_enqueue_work(struct kbase_device *kbdev, enum kbase_devfreq_w
 void kbase_devfreq_opp_translate(struct kbase_device *kbdev, unsigned long freq, u64 *core_mask,
 				 unsigned long *freqs, unsigned long *volts);
 #endif /* _BASE_DEVFREQ_H_ */
-

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
 /*
  *
- * (C) COPYRIGHT 2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2023-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -1523,4 +1523,3 @@ const char *kbase_reg_get_enum_string(u32 reg_enum)
 	return enum_strings[reg_enum];
 }
 #endif /* CONFIG_MALI_DEBUG */
-

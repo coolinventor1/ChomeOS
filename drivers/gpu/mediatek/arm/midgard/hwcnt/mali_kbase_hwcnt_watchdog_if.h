@@ -87,4 +87,3 @@ struct kbase_hwcnt_watchdog_interface {
 };
 
 #endif /* _KBASE_HWCNT_WATCHDOG_IF_H_ */
-

@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
 /*
  *
- * (C) COPYRIGHT 2011-2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2011-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -28,8 +28,8 @@
 #define _KBASE_DEFS_H_
 
 #include <mali_kbase_config.h>
-#include <mali_base_hwconfig_features.h>
-#include <mali_base_hwconfig_issues.h>
+#include <mali_kbase_hwconfig_features.h>
+#include <mali_kbase_hwconfig_issues.h>
 #include <mali_kbase_mem_lowlevel.h>
 #include <mmu/mali_kbase_mmu_hw.h>
 #include <backend/gpu/mali_kbase_instr_defs.h>
@@ -52,17 +52,11 @@
 #include <linux/version_compat_defs.h>
 
 
-#if IS_ENABLED(CONFIG_DEBUG_FS)
-#include <linux/debugfs.h>
-#endif /* CONFIG_DEBUG_FS */
-
 #ifdef CONFIG_MALI_DEVFREQ
 #include <linux/devfreq.h>
 #endif /* CONFIG_MALI_DEVFREQ */
 
-#ifdef CONFIG_MALI_ARBITER_SUPPORT
 #include <arbiter/mali_kbase_arbiter_defs.h>
-#endif /* CONFIG_MALI_ARBITER_SUPPORT */
 
 #include <linux/memory_group_manager.h>
 
@@ -73,16 +67,8 @@
 #include <linux/file.h>
 #include <linux/sizes.h>
 #include <linux/clk.h>
+#include <linux/debugfs.h>
 #include <linux/regulator/consumer.h>
-
-#if IS_ENABLED(CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH)
-#include "platform/mtk_platform_utils.h"
-#endif /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-#include <platform/mtk_platform_common/mtk_platform_logbuffer.h>
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-
 
 /** Number of milliseconds before we time out on a GPU soft/hard reset */
 #define RESET_TIMEOUT 500
@@ -299,24 +285,33 @@ struct kbase_fault {
 #define MAX_PAGES_FOR_FREE_PGDS ((size_t)9)
 
 /* Maximum number of pointers to free PGDs */
-#define MAX_FREE_PGDS ((PAGE_SIZE / sizeof(struct page *)) * MAX_PAGES_FOR_FREE_PGDS)
+#define MAX_FREE_PGDS ((PAGE_SIZE / sizeof(phys_addr_t)) * MAX_PAGES_FOR_FREE_PGDS)
 
 /**
  * struct kbase_mmu_table  - object representing a set of GPU page tables
- * @mmu_lock:             Lock to serialize the accesses made to multi level GPU
- *                        page tables
- * @pgd:                  Physical address of the page allocated for the top
- *                        level page table of the context, this is used for
- *                        MMU HW programming as the address translation will
- *                        start from the top level page table.
- * @group_id:             A memory group ID to be passed to a platform-specific
- *                        memory group manager.
- *                        Valid range is 0..(MEMORY_GROUP_MANAGER_NR_GROUPS-1).
- * @kctx:                 If this set of MMU tables belongs to a context then
- *                        this is a back-reference to the context, otherwise
- *                        it is NULL.
- * @scratch_mem:          Scratch memory used for MMU operations, which are
- *                        serialized by the @mmu_lock.
+ * @mmu_lock:                Lock to serialize the accesses made to multi level GPU
+ *                           page tables
+ * @pgd:                     Physical address of the page allocated for the top
+ *                           level page table of the context, this is used for
+ *                           MMU HW programming as the address translation will
+ *                           start from the top level page table.
+ * @group_id:                A memory group ID to be passed to a platform-specific
+ *                           memory group manager.
+ *                           Valid range is 0..(MEMORY_GROUP_MANAGER_NR_GROUPS-1).
+ * @kctx:                    If this set of MMU tables belongs to a context then
+ *                           this is a back-reference to the context, otherwise
+ *                           it is NULL.
+ * @scratch_mem:             Scratch memory used for MMU operations, which are
+ *                           serialized by the @mmu_lock.
+ * @pgd_pages_list:          List head to link all 16K/64K pages allocated for the PGDs of mmut.
+ *                           These pages will be used to allocate 4KB PGD pages for
+ *                           the GPU page table.
+ *                           Linked with &kbase_page_metadata.data.pt_mapped.pgd_link.
+ * @last_allocated_pgd_page: Pointer to PGD page from where the last sub page
+ *                           was allocated for mmut.
+ * @last_freed_pgd_page:     Pointer to PGD page to which the last freed 4K sub page
+ *                           was returned for mmut.
+ * @num_free_pgd_sub_pages:  The total number of free 4K PGD pages in the mmut.
  */
 struct kbase_mmu_table {
 	struct mutex mmu_lock;
@@ -334,7 +329,7 @@ struct kbase_mmu_table {
 			 * @levels: Array of PGD pages, large enough to copy one PGD
 			 *          for each level of the MMU table.
 			 */
-			u64 levels[MIDGARD_MMU_BOTTOMLEVEL][PAGE_SIZE / sizeof(u64)];
+			u64 levels[MIDGARD_MMU_BOTTOMLEVEL][GPU_PAGE_SIZE / sizeof(u64)];
 		} teardown_pages;
 		/**
 		 * @free_pgds: Scratch memory used for insertion, update and teardown
@@ -343,11 +338,18 @@ struct kbase_mmu_table {
 		 */
 		struct {
 			/** @pgds: Array of pointers to PGDs to free. */
-			struct page *pgds[MAX_FREE_PGDS];
+			phys_addr_t pgds[MAX_FREE_PGDS];
 			/** @head_index: Index of first free element in the PGDs array. */
 			size_t head_index;
 		} free_pgds;
 	} scratch_mem;
+
+#if GPU_PAGES_PER_CPU_PAGE > 1
+	struct list_head pgd_pages_list;
+	struct page *last_allocated_pgd_page;
+	struct page *last_freed_pgd_page;
+	u32 num_free_pgd_sub_pages;
+#endif
 };
 
 #if MALI_USE_CSF
@@ -373,14 +375,9 @@ static inline int kbase_as_has_page_fault(struct kbase_as *as, struct kbase_faul
  *
  * @used_pages:   Tracks usage of OS shared memory. Updated when OS memory is
  *                allocated/freed.
- * @ir_threshold: Fraction of the maximum size of an allocation that grows
- *                on GPU page fault that can be used before the driver
- *                switches to incremental rendering, in 1/256ths.
- *                0 means disabled.
  */
 struct kbasep_mem_device {
 	atomic_t used_pages;
-	atomic_t ir_threshold;
 };
 
 struct kbase_clk_rate_listener;
@@ -485,9 +482,7 @@ struct kbase_pm_device_data {
 #if MALI_USE_CSF
 	bool runtime_active;
 #endif
-#ifdef CONFIG_MALI_ARBITER_SUPPORT
 	atomic_t gpu_lost;
-#endif /* CONFIG_MALI_ARBITER_SUPPORT */
 	wait_queue_head_t zero_active_count_wait;
 	wait_queue_head_t resume_wait;
 
@@ -503,10 +498,8 @@ struct kbase_pm_device_data {
 	void (*callback_power_runtime_term)(struct kbase_device *kbdev);
 	u32 dvfs_period;
 	struct kbase_pm_backend_data backend;
-#ifdef CONFIG_MALI_ARBITER_SUPPORT
 	struct kbase_arbiter_vm_state *arb_vm_state;
 	atomic_t gpu_users_waiting;
-#endif /* CONFIG_MALI_ARBITER_SUPPORT */
 	struct kbase_clk_rate_trace_manager clk_rtm;
 };
 
@@ -738,56 +731,6 @@ struct kbase_mem_migrate {
 #endif
 };
 
-#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
-#define MMU_DEBUG_INFO_BUFFER_SIZE 4096
-
-enum kbase_mmu_dbg_op_type {
-	MMU_OP_MAP = 0,
-	MMU_OP_UNMAP = 1,
-};
-
-/**
- * struct kbase_mmu_debug_info - Kernel mmu debug information
- *
- * @time:  Kernel time of the record (ns).
- * @pgds:  Number of pyhsical pages.
- * @va:    Shifted page frame number of the GPU virtual pages to unmap.
- * @tgid:  Thread group ID of the process whose thread created the context.
- * @id:    Unique identifier for the context, indicates the number of
- *         contexts which have been created for the device so far.
- * @as_nr: Address space number, for GPU cache maintenance operations
- *         that happen outside a specific kbase context.
- * @ipm:   Whether page migration metadata should be ignored.
- *
- */
-struct kbase_mmu_debug_info {
-	u64 time;
-	size_t pgds;
-	u64 va;
-	pid_t tgid;
-	u32 id;
-	int as_nr;
-	bool ipm;
-	enum kbase_mmu_dbg_op_type mmu_op_type;
-};
-#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_TRIGGER_KE)
-enum exception_type {
-	EXCEPTION_BIT_STUCK = 0,
-	EXCEPTION_PM_TIMED_OUT = 1,
-	EXCEPTION_RESET_FAILED = 2,
-};
-#endif /* CONFIG_MALI_MTK_TRIGGER_KE */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_MMU_DBG_LOG)
-enum mmu_dbg_log_config {
-	MMU_DBG_CFG_LOG_DIS = 0,
-	MMU_DBG_CFG_LOG_EN = 1,
-	MMU_DBG_CFG_LOG_BT_EN = 2,
-};
-#endif /* CONFIG_MALI_MTK_KBASE_MMU_DBG_LOG */
-
 /**
  * struct kbase_device   - Object representing an instance of GPU platform device,
  *                         allocated from the probe method of mali driver.
@@ -888,8 +831,6 @@ enum mmu_dbg_log_config {
  * @as_free:               Bitpattern of free/available GPU address spaces.
  * @mmu_mask_change:       Lock to serialize the access to MMU interrupt mask
  *                         register used in the handling of Bus & Page faults.
- * @pagesize_2mb:          Boolean to determine whether 2MiB page sizes are
- *                         supported and used where possible.
  * @gpu_props:             Object containing complete information about the
  *                         configuration/properties of GPU HW device in use.
  * @hw_issues_mask:        List of SW workarounds for HW issues
@@ -1000,7 +941,7 @@ enum mmu_dbg_log_config {
  * @ipa.last_sample_time:  Records the time when counters, used for dynamic
  *                         energy estimation, were last sampled.
  * @previous_frequency:    Previous frequency of GPU clock used for
- *                         BASE_HW_ISSUE_GPU2017_1336 workaround, This clock is
+ *                         KBASE_HW_ISSUE_GPU2017_1336 workaround, This clock is
  *                         restored when L2 is powered on.
  * @job_fault_debug:       Flag to control the dumping of debug data for job faults,
  *                         set when the 'job_fault' debugfs file is opened.
@@ -1122,7 +1063,8 @@ enum mmu_dbg_log_config {
  *                          KCPU queue. These structures may outlive kbase module
  *                          itself. Therefore, in such a case, a warning should be
  *                          be produced.
- * @va_region_slab:         kmem_cache (slab) for allocated kbase_va_region structures.
+ * @va_region_slab:         kmem_cache (slab) for allocated @kbase_va_region structures.
+ * @page_metadata_slab:     kmem_cache (slab) for allocated @kbase_page_metadata structures.
  * @fence_signal_timeout_enabled: Global flag for whether fence signal timeout tracking
  *                                is enabled.
  * @pcm_prioritized_process_nb: Notifier block for the Priority Control Manager
@@ -1141,11 +1083,6 @@ struct kbase_device {
 	u64 reg_start;
 	size_t reg_size;
 	void __iomem *reg;
-#if IS_ENABLED(CONFIG_MALI_MTK_GPUEB_IRQ)
-	int gpueb_irq;
-	u64 low_volt_count;
-	u64 brcast_timeout_count;
-#endif /* CONFIG_MALI_MTK_GPUEB_IRQ */
 	struct {
 		void __iomem **regs;
 		u32 *flags;
@@ -1195,12 +1132,10 @@ struct kbase_device {
 
 	spinlock_t mmu_mask_change;
 
-	bool pagesize_2mb;
-
 	struct kbase_gpu_props gpu_props;
 
-	unsigned long hw_issues_mask[(BASE_HW_ISSUE_END + BITS_PER_LONG - 1) / BITS_PER_LONG];
-	unsigned long hw_features_mask[(BASE_HW_FEATURE_END + BITS_PER_LONG - 1) / BITS_PER_LONG];
+	unsigned long hw_issues_mask[(KBASE_HW_ISSUE_END + BITS_PER_LONG - 1) / BITS_PER_LONG];
+	unsigned long hw_features_mask[(KBASE_HW_FEATURE_END + BITS_PER_LONG - 1) / BITS_PER_LONG];
 
 	struct {
 		atomic_t count;
@@ -1215,6 +1150,12 @@ struct kbase_device {
 	 *                         restore to L2_CONFIG upon GPU reset.
 	 */
 	u8 pbha_propagate_bits;
+
+	/**
+	 * @mma_wa_id: The PBHA ID to use for the PBHA OVERRIDE based workaround for MMA violation.
+	 *
+	 */
+	u32 mma_wa_id;
 
 #if MALI_USE_CSF
 	struct kbase_hwcnt_backend_csf_if hwcnt_backend_csf_if_fw;
@@ -1302,7 +1243,6 @@ struct kbase_device {
 	atomic_t job_fault_debug;
 #endif /* !MALI_USE_CSF */
 
-#if IS_ENABLED(CONFIG_DEBUG_FS)
 	struct dentry *mali_debugfs_directory;
 	struct dentry *debugfs_ctx_directory;
 	struct dentry *debugfs_instr_directory;
@@ -1324,7 +1264,6 @@ struct kbase_device {
 		u32 reg_offset;
 	} regs_dump_debugfs_data;
 #endif /* !MALI_CUSTOMER_RELEASE */
-#endif /* CONFIG_DEBUG_FS */
 
 	atomic_t ctx_num;
 
@@ -1382,9 +1321,6 @@ struct kbase_device {
 	u32 sysc_alloc[GPU_SYSC_ALLOC_COUNT];
 
 	struct mutex fw_load_lock;
-#if IS_ENABLED(CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE)
-	struct mutex ghpm_lock;
-#endif /* CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE */
 #if MALI_USE_CSF
 	/* CSF object for the GPU device. */
 	struct kbase_csf_device csf;
@@ -1418,33 +1354,20 @@ struct kbase_device {
 	} dummy_job_wa;
 	bool dummy_job_wa_loaded;
 
-#ifdef CONFIG_MALI_ARBITER_SUPPORT
 	struct kbase_arbiter_device arb;
-#endif
 	/* Priority Control Manager device */
 	struct priority_control_manager_device *pcm_dev;
 
 	struct notifier_block oom_notifier_block;
 
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-	struct mtk_logbuffer_info logbuf_regular;
-	struct mtk_logbuffer_info logbuf_critical;
-	struct mtk_logbuffer_info logbuf_exception;
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
 
 	struct kbase_mem_migrate mem_migrate;
-
-#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
-	struct mutex register_check_lock;
-	struct kbase_mmu_debug_info mmu_dbg[MMU_DEBUG_INFO_BUFFER_SIZE];
-	struct mutex mmu_debug_info_lock;
-	size_t mmu_debug_info_head;
-#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
 
 #if MALI_USE_CSF && IS_ENABLED(CONFIG_SYNC_FILE)
 	atomic_t live_fence_metadata;
 #endif
 	struct kmem_cache *va_region_slab;
+	struct kmem_cache *page_metadata_slab;
 
 #if IS_ENABLED(CONFIG_MALI_TRACE_POWER_GPU_WORK_PERIOD)
 	/**
@@ -1458,36 +1381,6 @@ struct kbase_device {
 
 	struct notifier_block pcm_prioritized_process_nb;
 
-#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
-	u32 jit_reclaim_timeout_ms;
-#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING)
-	phys_addr_t rank_boundary;
-	bool pt_clustering_enable;
-#endif /* CONFIG_MALI_MTK_PAGE_TABLE_CLUSTERING */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_TRIGGER_KE)
-	u32 exception_mask;
-#endif /* CONFIG_MALI_MTK_TRIGGER_KE */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_DUMP)
-	struct workqueue_struct *mtk_enop_metadata_dump_workq;
-	struct work_struct mtk_enop_metadata_dump_work;
-	bool reset_required_after_power_on;
-#endif /* CONFIG_MALI_MTK_DEBUG_DUMP */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_KBASE_MMU_DBG_LOG)
-	u32 mmu_dbg_config_value;
-#endif /* CONFIG_MALI_MTK_TRIGGER_KE */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_WHITEBOX_MEMORY_FOOTPRINT)
-	bool mem_whitebox_debug;
-#endif /* CONFIG_MALI_MTK_WHITEBOX_MEMORY_FOOTPRINT */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_GPU_RESET_DEBUG)
-	u32 reset_exception_mask;
-#endif /* CONFIG_MALI_MTK_GPU_RESET_DEBUG */
 };
 
 /**
@@ -1533,11 +1426,11 @@ enum kbase_file_state {
  *                       the kbase_file_state enumeration.
  */
 struct kbase_file {
-	struct kbase_device  *kbdev;
-	struct file          *filp;
+	struct kbase_device *kbdev;
+	struct file *filp;
 	struct kbase_context *kctx;
-	unsigned long         api_version;
-	atomic_t              setup_state;
+	unsigned long api_version;
+	atomic_t setup_state;
 };
 #if MALI_JIT_PRESSURE_LIMIT_BASE
 /**
@@ -1715,27 +1608,6 @@ struct kbase_sub_alloc {
 	struct page *page;
 	DECLARE_BITMAP(sub_pages, NUM_PAGES_IN_2MB_LARGE_PAGE);
 };
-
-
-#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
-enum kbase_memory_category {
-	KBASE_MEM_API, // 0
-	KBASE_MEM_GROW, // 1
-	KBASE_MEM_JIT, // 2
-	KBASE_MEM_MMU, // 3
-	KBASE_MEM_TILER, // 4
-	KBASE_MEM_LABEL_COUNT, // 5
-	KBASE_MEM_CONTEXT = KBASE_MEM_LABEL_COUNT, // 5
-	KBASE_MEM_JM, // 6
-	KBASE_MEM_UNKNOWN, // 7
-	KBASE_MEM_COUNT // 8
-};
-
-static char category_str_list[KBASE_MEM_COUNT][10] = {"API", "GROW", "JIT", "MMU", "TILER", "CONTEXT", "JM", "UNKNOWN"};
-
-/** Max length of the process name */
-#define MAX_PROCESS_NAME_LEN        128
-#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 
 /**
  * struct kbase_context - Kernel base context
@@ -2067,11 +1939,6 @@ struct kbase_context {
 	atomic_t used_pages;
 	atomic_t nonmapped_pages;
 	atomic_t permanent_mapped_pages;
-#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
-	bool target_mem_profiling;
-	char process_name[MAX_PROCESS_NAME_LEN];
-	atomic_t used_pages_categories[KBASE_MEM_LABEL_COUNT];
-#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 
 	struct kbase_mem_pool_group mem_pools;
 
@@ -2163,10 +2030,6 @@ struct kbase_context {
 #endif
 
 	char comm[TASK_COMM_LEN];
-
-#if IS_ENABLED(CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG)
-	char group_leader_comm[TASK_COMM_LEN];
-#endif /* CONFIG_MALI_MTK_UNHANDLED_PAGE_FAULT_DEBUG */
 };
 
 #ifdef CONFIG_MALI_CINSTR_GWT
@@ -2255,9 +2118,20 @@ static inline u64 kbase_get_lock_region_min_size_log2(struct kbase_gpu_props con
 	return 15; /* 32 kB */
 }
 
+/**
+ * kbase_has_arbiter - Check whether GPU has an arbiter.
+ *
+ * @kbdev: KBase device.
+ *
+ * Return: True if there is an arbiter, False otherwise.
+ */
+static inline bool kbase_has_arbiter(struct kbase_device *kbdev)
+{
+	return (bool)kbdev->arb.arb_if;
+}
+
 /* Conversion helpers for setting up high resolution timers */
 #define HR_TIMER_DELAY_MSEC(x) (ns_to_ktime(((u64)(x)) * 1000000U))
 #define HR_TIMER_DELAY_NSEC(x) (ns_to_ktime(x))
 
 #endif /* _KBASE_DEFS_H_ */
-

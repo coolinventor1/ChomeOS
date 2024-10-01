@@ -100,4 +100,3 @@ int mtk_debug_dump_enop_metadata_init(struct kbase_device *kbdev);
 void mtk_debug_dump_enop_metadata(struct kbase_device *kbdev);
 
 #endif /* __MTK_PLATFORM_DEBUG_H__ */
-

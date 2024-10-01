@@ -10,7 +10,6 @@
 #include <platform/mtk_platform_common.h>
 #include <backend/gpu/mali_kbase_pm_internal.h>
 #include <backend/gpu/mali_kbase_pm_defs.h>
-//#include <csf/ipa_control/mali_kbase_csf_ipa_control_ex.h>
 #include <mtk_gpufreq.h>
 #include <mtk_gpu_utility.h>
 #include <platform/mtk_platform_common/mtk_platform_dvfs.h>
@@ -129,11 +128,6 @@ void mtk_common_cal_gpu_utilization_ex(unsigned int *pui32Loading,
 						unsigned int *pui32Block,
 						unsigned int *pui32Idle,
 						void *Util_Ex)
-#else
-void mtk_common_cal_gpu_utilization(unsigned int *pui32Loading,
-					unsigned int *pui32Block,
-					unsigned int *pui32Idle)
-#endif
 {
 #if MALI_USE_CSF
 	struct kbase_device *kbdev = (struct kbase_device *)mtk_common_get_kbdev();
@@ -272,6 +266,12 @@ void mtk_common_cal_gpu_utilization(unsigned int *pui32Loading,
 	}
 #endif /* MALI_USE_CSF */
 }
+#else
+void mtk_common_cal_gpu_utilization(unsigned int *pui32Loading,	unsigned int *pui32Block,
+					unsigned int *pui32Idle)
+{
+}
+#endif
 
 #if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && \
 	IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
@@ -443,4 +443,3 @@ int mtk_dvfs_term(struct kbase_device *kbdev)
 	mtk_set_gpu_idle_fp = NULL;
 	return 0;
 }
-

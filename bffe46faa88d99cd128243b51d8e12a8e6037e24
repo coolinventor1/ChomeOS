@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06540c9_efcbf006",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-10-01T23:47:35Z",
+      "side": 1,
+      "message": "As per other patches, I tried to see if we could avoid conflicts. I think conflicts can be safely avoided with these, though I haven\u0027t tested them:\n\n```\n57f728d59f00 cpumask: kernel-doc cleanups and additions\n897fa2c38c07 cpumask: add cpumask_any_and_but()\ncdc66553c413 cpumask: Introduce cpumask_first_and_and()\n4e1a7df45480 cpumask: Add enabled cpumask for present CPUs that can be brought online\n```",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 26
+      },
+      "revId": "bffe46faa88d99cd128243b51d8e12a8e6037e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -153,4 +153,3 @@ int kbase_debugfs_helper_seq_write(struct file *file, const char __user *ubuf, s
 				   size_t nelems, kbase_debugfs_helper_set_attr_fn *set_attr_fn);
 
 #endif /*_KBASE_DEBUGFS_HELPER_H_ */
-

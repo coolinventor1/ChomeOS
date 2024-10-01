@@ -108,4 +108,3 @@ void kbase_as_fault_debugfs_init(struct kbase_device *kbdev)
 	CSTD_UNUSED(kbdev);
 #endif /* CONFIG_DEBUG_FS */
 }
-

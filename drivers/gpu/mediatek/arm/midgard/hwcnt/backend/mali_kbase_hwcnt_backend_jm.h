@@ -56,4 +56,3 @@ int kbase_hwcnt_backend_jm_create(struct kbase_device *kbdev,
 void kbase_hwcnt_backend_jm_destroy(struct kbase_hwcnt_backend_interface *iface);
 
 #endif /* _KBASE_HWCNT_BACKEND_JM_H_ */
-

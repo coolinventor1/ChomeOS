@@ -112,7 +112,7 @@ static int pm_callback_power_on_nolock(struct kbase_device *kbdev)
 
 	if (!gpufreq_power_ctrl_enable()) {
 		mtk_common_pm_mfg_active();
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
 		ged_dvfs_gpu_clock_switch_notify(GED_POWER_ON);
 #endif
 		return 0;
@@ -144,7 +144,7 @@ static int pm_callback_power_on_nolock(struct kbase_device *kbdev)
 
 	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_3);
 
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
 	ged_dvfs_gpu_clock_switch_notify(GED_POWER_ON);
 #endif
 
@@ -172,7 +172,7 @@ static void pm_callback_power_off_nolock(struct kbase_device *kbdev)
 	mtk_common_ged_pwr_hint(0); /* Off mode */
 #endif
 
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
 	ged_dvfs_gpu_clock_switch_notify(GED_POWER_OFF);
 #endif
 
@@ -365,7 +365,7 @@ static void pm_callback_runtime_gpu_active(struct kbase_device *kbdev)
 
 	kbdev->pm.runtime_active = true;
 
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
 	ged_dvfs_gpu_clock_switch_notify(GED_POWER_ON);
 #endif
 
@@ -430,7 +430,7 @@ if (ged_gpu_apo_support() == APO_2_0_NORMAL_SUPPORT) {
 }
 #endif /* CONFIG_MALI_MTK_ADAPTIVE_POWER_POLICY */
 
-#if IS_ENABLED(CONFIG_MALI_MIDGARD_DVFS) && IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
 	ged_dvfs_gpu_clock_switch_notify(GED_SLEEP);
 #endif
 
@@ -647,4 +647,3 @@ void mtk_platform_cpu_cache_request(struct kbase_device *kbdev, int request, enu
 	spin_unlock_irqrestore(&g_dsu_request_lock, flags);
 }
 #endif
-

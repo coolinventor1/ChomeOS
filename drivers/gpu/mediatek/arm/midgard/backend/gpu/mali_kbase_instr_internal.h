@@ -39,4 +39,3 @@ void kbasep_cache_clean_worker(struct work_struct *data);
 void kbase_instr_hwcnt_sample_done(struct kbase_device *kbdev);
 
 #endif /* _KBASE_INSTR_INTERNAL_H_ */
-

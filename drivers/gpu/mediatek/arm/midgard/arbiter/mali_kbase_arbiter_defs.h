@@ -74,4 +74,3 @@ struct kbase_arbiter_device {
 };
 
 #endif /* _MALI_KBASE_ARBITER_DEFS_H_ */
-

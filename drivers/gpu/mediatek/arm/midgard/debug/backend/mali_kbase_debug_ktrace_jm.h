@@ -295,4 +295,3 @@ void kbasep_ktrace_add_jm(struct kbase_device *kbdev, enum kbase_ktrace_code cod
 	} while (0)
 
 #endif /* _KBASE_DEBUG_KTRACE_JM_H_ */
-

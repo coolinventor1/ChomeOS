@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
 /*
  *
- * (C) COPYRIGHT 2010-2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2010-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -40,6 +40,7 @@
 #include <linux/version.h>
 #include <mali_kbase.h>
 #include <mali_kbase_mem_linux.h>
+#include <mali_kbase_mem_flags.h>
 #include <tl/mali_kbase_tracepoints.h>
 #include <uapi/gpu/arm/midgard/mali_kbase_ioctl.h>
 #include <mmu/mali_kbase_mmu.h>
@@ -47,17 +48,6 @@
 #include <mali_kbase_trace_gpu_mem.h>
 #include <mali_kbase_reset_gpu.h>
 #include <linux/version_compat_defs.h>
-
-#if IS_ENABLED(CONFIG_MTK_TRUSTED_MEMORY_SUBSYSTEM) && IS_ENABLED(CONFIG_MTK_GZ_KREE) && IS_ENABLED(CONFIG_MALI_MTK_PROTECTED_PATCH)
-#include <trusted_mem_api.h>
-#include <mtk_heap.h>
-#elif IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
-#include <mtk_heap.h>
-#endif /* CONFIG_MTK_TRUSTED_MEMORY_SUBSYSTEM && CONFIG_MTK_GZ_KREE && CONFIG_MALI_MTK_PROTECTED_PATCH */
-
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-#include <platform/mtk_platform_common/mtk_platform_logbuffer.h>
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
 
 #if ((KERNEL_VERSION(5, 3, 0) <= LINUX_VERSION_CODE) || \
      (KERNEL_VERSION(5, 0, 0) > LINUX_VERSION_CODE))
@@ -93,8 +83,6 @@
  */
 #define KBASE_MEM_ION_SYNC_WORKAROUND
 #endif
-
-#define IR_THRESHOLD_STEPS (256u)
 
 /*
  * fully_backed_gpf_memory - enable full physical backing of all grow-on-GPU-page-fault
@@ -305,15 +293,9 @@ void kbase_phy_alloc_mapping_put(struct kbase_context *kctx, struct kbase_vmap_s
 	 */
 }
 
-#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
 struct kbase_va_region *kbase_mem_alloc(struct kbase_context *kctx, u64 va_pages, u64 commit_pages,
-					u64 extension, u64 *flags, u64 *gpu_va,
-					enum kbase_caller_mmu_sync_info mmu_sync_info, enum kbase_memory_category category)
-#else
-struct kbase_va_region *kbase_mem_alloc(struct kbase_context *kctx, u64 va_pages, u64 commit_pages,
-					u64 extension, u64 *flags, u64 *gpu_va,
+					u64 extension, base_mem_alloc_flags *flags, u64 *gpu_va,
 					enum kbase_caller_mmu_sync_info mmu_sync_info)
-#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 {
 	struct kbase_va_region *reg;
 	enum kbase_memory_zone zone;
@@ -331,15 +313,14 @@ struct kbase_va_region *kbase_mem_alloc(struct kbase_context *kctx, u64 va_pages
 	if (!(*flags & BASE_MEM_FIXED))
 		*gpu_va = 0; /* return 0 on failure */
 #else
-	if (!(*flags & BASE_MEM_FLAG_MAP_FIXED))
+	if (!(*flags & BASEP_MEM_FLAG_MAP_FIXED))
 		*gpu_va = 0; /* return 0 on failure */
 #endif
 	else
 		dev_dbg(dev, "Keeping requested GPU VA of 0x%llx\n", (unsigned long long)*gpu_va);
 
-	if (!kbase_check_alloc_flags(*flags)) {
-		dev_warn(dev, "%s called with bad flags (%llx)", __func__,
-			 (unsigned long long)*flags);
+	if (!kbase_check_alloc_flags(kctx, *flags)) {
+		dev_warn(dev, "%s called with bad flags (%llx)", __func__, *flags);
 		goto bad_flags;
 	}
 
@@ -351,6 +332,12 @@ struct kbase_va_region *kbase_mem_alloc(struct kbase_context *kctx, u64 va_pages
 		*flags &= ~(BASE_MEM_COHERENT_SYSTEM_REQUIRED | BASE_MEM_COHERENT_SYSTEM);
 	}
 #endif
+
+	/* Ensure GPU cached if CPU cached */
+	if ((*flags & BASE_MEM_CACHED_CPU) != 0) {
+		dev_warn_once(dev, "Clearing BASE_MEM_UNCACHED_GPU flag to avoid MMA violation\n");
+		*flags &= ~BASE_MEM_UNCACHED_GPU;
+	}
 
 	if ((*flags & BASE_MEM_UNCACHED_GPU) != 0 &&
 	    (*flags & BASE_MEM_COHERENT_SYSTEM_REQUIRED) != 0) {
@@ -423,17 +410,8 @@ struct kbase_va_region *kbase_mem_alloc(struct kbase_context *kctx, u64 va_pages
 		*flags &= ~BASE_MEM_CACHED_CPU;
 
 	if (*flags & BASE_MEM_GROW_ON_GPF) {
-		unsigned int const ir_threshold =
-			(unsigned int)atomic_read(&kctx->kbdev->memdev.ir_threshold);
-
-		reg->threshold_pages =
-			((va_pages * ir_threshold) + (IR_THRESHOLD_STEPS / 2)) / IR_THRESHOLD_STEPS;
-	} else
-		reg->threshold_pages = 0;
-
-	if (*flags & BASE_MEM_GROW_ON_GPF) {
-		/* kbase_check_alloc_sizes() already checks extension is valid for
-		 * assigning to reg->extension
+		/* kbase_check_alloc_sizes() already checks extension is valid for assigning to
+		 * reg->extension.
 		 */
 		reg->extension = extension;
 #if !MALI_USE_CSF
@@ -444,9 +422,6 @@ struct kbase_va_region *kbase_mem_alloc(struct kbase_context *kctx, u64 va_pages
 		reg->extension = 0;
 	}
 
-#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
-	reg->gpu_alloc->category = reg->cpu_alloc->category = ((*flags & BASE_MEM_GROW_ON_GPF) && (KBASE_MEM_JIT != category)) ? KBASE_MEM_GROW : category;
-#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 	if (kbase_alloc_phy_pages(reg, va_pages, commit_pages) != 0) {
 		dev_warn(dev, "Failed to allocate %lld pages (va_pages=%lld)",
 			 (unsigned long long)commit_pages, (unsigned long long)va_pages);
@@ -493,7 +468,7 @@ struct kbase_va_region *kbase_mem_alloc(struct kbase_context *kctx, u64 va_pages
 	} else /* we control the VA */ {
 		size_t align = 1;
 
-		if (kctx->kbdev->pagesize_2mb) {
+		if (kbase_is_large_pages_enabled()) {
 			/* If there's enough (> 33 bits) of GPU VA space, align to 2MB
 			* boundaries. The similar condition is used for mapping from
 			* the SAME_VA zone inside kbase_context_get_unmapped_area().
@@ -617,11 +592,11 @@ int kbase_mem_query(struct kbase_context *kctx, u64 gpu_addr, u64 query, u64 *co
 			*out |= BASE_MEM_COHERENT_SYSTEM;
 		if (KBASE_REG_SHARE_IN & reg->flags)
 			*out |= BASE_MEM_COHERENT_LOCAL;
-		if (mali_kbase_supports_mem_dont_need(kctx->api_version)) {
+		if (mali_kbase_supports_query_mem_dont_need(kctx->api_version)) {
 			if (KBASE_REG_DONT_NEED & reg->flags)
 				*out |= BASE_MEM_DONT_NEED;
 		}
-		if (mali_kbase_supports_mem_grow_on_gpf(kctx->api_version)) {
+		if (mali_kbase_supports_query_mem_grow_on_gpf(kctx->api_version)) {
 			/* Prior to this version, this was known about by
 			 * user-side but we did not return them. Returning
 			 * it caused certain clients that were not expecting
@@ -631,7 +606,7 @@ int kbase_mem_query(struct kbase_context *kctx, u64 gpu_addr, u64 query, u64 *co
 			if (KBASE_REG_PF_GROW & reg->flags)
 				*out |= BASE_MEM_GROW_ON_GPF;
 		}
-		if (mali_kbase_supports_mem_protected(kctx->api_version)) {
+		if (mali_kbase_supports_query_mem_protected(kctx->api_version)) {
 			/* Prior to this version, this was known about by
 			 * user-side but we did not return them. Returning
 			 * it caused certain clients that were not expecting
@@ -660,15 +635,26 @@ int kbase_mem_query(struct kbase_context *kctx, u64 gpu_addr, u64 query, u64 *co
 #endif /* MALI_USE_CSF */
 		if (KBASE_REG_GPU_VA_SAME_4GB_PAGE & reg->flags)
 			*out |= BASE_MEM_GPU_VA_SAME_4GB_PAGE;
-		if (mali_kbase_supports_mem_import_sync_on_map_unmap(kctx->api_version)) {
+		if (mali_kbase_supports_query_mem_import_sync_on_map_unmap(kctx->api_version)) {
 			if (reg->gpu_alloc->type == KBASE_MEM_TYPE_IMPORTED_UMM) {
 				if (reg->gpu_alloc->imported.umm.need_sync)
 					*out |= BASE_MEM_IMPORT_SYNC_ON_MAP_UNMAP;
 			}
 		}
-		if (mali_kbase_supports_mem_kernel_sync(kctx->api_version)) {
+		if (mali_kbase_supports_query_mem_kernel_sync(kctx->api_version)) {
 			if (unlikely(reg->cpu_alloc != reg->gpu_alloc))
 				*out |= BASE_MEM_KERNEL_SYNC;
+		}
+		if (mali_kbase_supports_query_mem_same_va(kctx->api_version)) {
+			if (kbase_bits_to_zone(reg->flags) == SAME_VA_ZONE) {
+				/* Imported memory is an edge case, where declaring it SAME_VA
+				 * would be ambiguous.
+				 */
+				if (reg->gpu_alloc->type != KBASE_MEM_TYPE_IMPORTED_UMM &&
+				    reg->gpu_alloc->type != KBASE_MEM_TYPE_IMPORTED_USER_BUF) {
+					*out |= BASE_MEM_SAME_VA;
+				}
+			}
 		}
 
 		*out |= kbase_mem_group_id_set(reg->cpu_alloc->group_id);
@@ -705,23 +691,10 @@ static unsigned long kbase_mem_evictable_reclaim_count_objects(struct shrinker *
 
 	int evict_nents = atomic_read(&kctx->evict_nents);
 	unsigned long nr_freeable_items;
-#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
-	struct kbase_mem_phy_alloc *alloc, *tmp;
-	struct kbase_device *kbdev;
-	u64 jit_reclaim_timeout_ns = 0;
-	u64 now_ns;
-#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
-	kbdev = kctx->kbdev;
-	jit_reclaim_timeout_ns = kbdev->jit_reclaim_timeout_ms * 1000000ULL;
-#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
-
-#if !IS_ENABLED(CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH)
 	WARN(in_atomic(),
 	     "Shrinker called in atomic context. The caller must use GFP_ATOMIC or similar, then Shrinkers must not be called. gfp_mask==%x\n",
 	     sc->gfp_mask);
-#endif /* CONFIG_MALI_MTK_PREVENT_PRINTK_TOO_MUCH */
 
 	if (unlikely(evict_nents < 0)) {
 		dev_err(kctx->kbdev->dev, "invalid evict_nents(%d)", evict_nents);
@@ -729,31 +702,6 @@ static unsigned long kbase_mem_evictable_reclaim_count_objects(struct shrinker *
 	} else {
 		nr_freeable_items = (unsigned long)evict_nents;
 	}
-
-#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
-	now_ns = ktime_get_raw_ns();
-
-	mutex_lock(&kctx->jit_evict_lock);
-
-	list_for_each_entry_safe(alloc, tmp, &kctx->evict_list, evict_node) {
-		if (!alloc->reg)
-			continue;
-
-		if (alloc->reg->last_used_ts == 0 || now_ns - alloc->reg->last_used_ts > jit_reclaim_timeout_ns)
-			continue;
-
-		pr_debug("mem_evictable count_object: tgid=%d, jit_usage_id=%u, total=%lu, exclude=%lu",
-			 kctx->tgid, alloc->reg->jit_usage_id,
-			 nr_freeable_items, alloc->reg->gpu_alloc->nents);
-
-		/* exclude those recently used jit mem */
-		nr_freeable_items -= alloc->reg->gpu_alloc->nents;
-	}
-
-	mutex_unlock(&kctx->jit_evict_lock);
-
-	trace_mali_mem_evictable_count(kctx, nr_freeable_items);
-#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
 
 #if KERNEL_VERSION(4, 19, 0) <= LINUX_VERSION_CODE
 	if (nr_freeable_items == 0)
@@ -789,21 +737,11 @@ static unsigned long kbase_mem_evictable_reclaim_scan_objects(struct shrinker *s
 	struct kbase_mem_phy_alloc *alloc;
 	struct kbase_mem_phy_alloc *tmp;
 	unsigned long freed = 0;
-#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
-	struct kbase_device *kbdev;
-	u64 jit_reclaim_timeout_ns = 0;
-	u64 now_ns;
-#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
 
 	kctx = KBASE_GET_KBASE_DATA_FROM_SHRINKER(s, struct kbase_context, reclaim);
-#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
-	kbdev = kctx->kbdev;
-	jit_reclaim_timeout_ns = kbdev->jit_reclaim_timeout_ms * 1000000ULL;
-	now_ns = ktime_get_raw_ns();
-#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
 
 #if MALI_USE_CSF
-	if (!down_read_trylock(&kctx->kbdev->csf.pmode_sync_sem)) {
+	if (!down_read_trylock(&kctx->kbdev->csf.mmu_sync_sem)) {
 		dev_warn(kctx->kbdev->dev,
 			 "Can't shrink GPU memory when P.Mode entrance is in progress");
 		return 0;
@@ -816,18 +754,6 @@ static unsigned long kbase_mem_evictable_reclaim_scan_objects(struct shrinker *s
 
 		if (!alloc->reg)
 			continue;
-
-#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
-		if (alloc->reg->last_used_ts != 0 && now_ns - alloc->reg->last_used_ts <= jit_reclaim_timeout_ns) {
-			trace_mali_mem_evictable_reclaim(kctx, alloc->reg->jit_usage_id,
-				now_ns, alloc->reg->last_used_ts, true);
-
-			continue;
-		} else {
-			trace_mali_mem_evictable_reclaim(kctx, alloc->reg->jit_usage_id,
-				now_ns, alloc->reg->last_used_ts, false);
-		}
-#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
 
 		err = kbase_mem_shrink_gpu_mapping(kctx, alloc->reg, 0, alloc->nents);
 
@@ -860,7 +786,7 @@ static unsigned long kbase_mem_evictable_reclaim_scan_objects(struct shrinker *s
 
 	mutex_unlock(&kctx->jit_evict_lock);
 #if MALI_USE_CSF
-	up_read(&kctx->kbdev->csf.pmode_sync_sem);
+	up_read(&kctx->kbdev->csf.mmu_sync_sem);
 #endif
 	return freed;
 }
@@ -907,9 +833,6 @@ void kbase_mem_evictable_mark_reclaim(struct kbase_mem_phy_alloc *alloc)
 
 	KBASE_TLSTREAM_AUX_PAGESALLOC(kbdev, kctx->id, (u64)new_page_count);
 	kbase_trace_gpu_mem_usage_dec(kbdev, kctx, alloc->nents);
-#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
-	kbase_trace_free_pages(kbdev->id, kctx, alloc->nents, (size_t)alloc->pages, alloc->category);
-#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 }
 
 /**
@@ -932,9 +855,6 @@ static void kbase_mem_evictable_unmark_reclaim(struct kbase_mem_phy_alloc *alloc
 
 	KBASE_TLSTREAM_AUX_PAGESALLOC(kbdev, kctx->id, (u64)new_page_count);
 	kbase_trace_gpu_mem_usage_inc(kbdev, kctx, alloc->nents);
-#if IS_ENABLED(CONFIG_MALI_MTK_MEMORY_DEBUG)
-	kbase_trace_alloc_pages(kbdev->id, kctx, alloc->nents, (size_t)alloc->pages, alloc->category);
-#endif /* CONFIG_MALI_MTK_MEMORY_DEBUG */
 }
 
 void kbase_mem_evictable_make(struct kbase_mem_phy_alloc *gpu_alloc)
@@ -961,11 +881,7 @@ void kbase_mem_evictable_make(struct kbase_mem_phy_alloc *gpu_alloc)
 	/* Indicate to page migration that the memory can be reclaimed by the shrinker.
 	 */
 	if (kbase_is_page_migration_enabled())
-		kbase_set_phy_alloc_page_status(gpu_alloc, NOT_MOVABLE);
-
-#if IS_ENABLED(CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING)
-	gpu_alloc->reg->last_used_ts = 0;
-#endif /* CONFIG_MALI_MTK_JIT_RECLAIM_ANTITHRASHING */
+		kbase_set_phy_alloc_page_status(kctx, gpu_alloc, NOT_MOVABLE);
 
 	mutex_unlock(&kctx->jit_evict_lock);
 	kbase_mem_evictable_mark_reclaim(gpu_alloc);
@@ -1023,7 +939,7 @@ bool kbase_mem_evictable_unmake(struct kbase_mem_phy_alloc *gpu_alloc)
 			 * from.
 			 */
 			if (kbase_is_page_migration_enabled())
-				kbase_set_phy_alloc_page_status(gpu_alloc, ALLOCATED_MAPPED);
+				kbase_set_phy_alloc_page_status(kctx, gpu_alloc, ALLOCATED_MAPPED);
 		}
 	}
 
@@ -1041,7 +957,8 @@ bool kbase_mem_evictable_unmake(struct kbase_mem_phy_alloc *gpu_alloc)
  *
  * Return: 0 on success, error code otherwise.
  */
-static int kbase_mem_flags_change_imported_umm(struct kbase_context *kctx, unsigned int flags,
+static int kbase_mem_flags_change_imported_umm(struct kbase_context *kctx,
+					       base_mem_alloc_flags flags,
 					       struct kbase_va_region *reg)
 {
 	unsigned int real_flags = 0;
@@ -1124,7 +1041,7 @@ static int kbase_mem_flags_change_imported_umm(struct kbase_context *kctx, unsig
  *
  * Return: 0 on success, error code otherwise.
  */
-static int kbase_mem_flags_change_native(struct kbase_context *kctx, unsigned int flags,
+static int kbase_mem_flags_change_native(struct kbase_context *kctx, base_mem_alloc_flags flags,
 					 struct kbase_va_region *reg)
 {
 	bool kbase_reg_dont_need_flag = (KBASE_REG_DONT_NEED & reg->flags);
@@ -1156,8 +1073,8 @@ static int kbase_mem_flags_change_native(struct kbase_context *kctx, unsigned in
 	return ret;
 }
 
-int kbase_mem_flags_change(struct kbase_context *kctx, u64 gpu_addr, unsigned int flags,
-			   unsigned int mask)
+int kbase_mem_flags_change(struct kbase_context *kctx, u64 gpu_addr, base_mem_alloc_flags flags,
+			   base_mem_alloc_flags mask)
 {
 	struct kbase_va_region *reg;
 	int ret = -EINVAL;
@@ -1234,8 +1151,8 @@ out_unlock:
 
 #define KBASE_MEM_IMPORT_HAVE_PAGES (1UL << BASE_MEM_FLAGS_NR_BITS)
 
-int kbase_mem_do_sync_imported(struct kbase_context *kctx, struct kbase_va_region *reg,
-			       enum kbase_sync_type sync_fn)
+int kbase_sync_imported_umm(struct kbase_context *kctx, struct kbase_va_region *reg,
+			    enum kbase_sync_type sync_fn)
 {
 	int ret = -EINVAL;
 	struct dma_buf __maybe_unused *dma_buf;
@@ -1302,15 +1219,9 @@ int kbase_mem_do_sync_imported(struct kbase_context *kctx, struct kbase_va_regio
 		break;
 	}
 
-	if (unlikely(ret)) {
+	if (unlikely(ret))
 		dev_warn(kctx->kbdev->dev, "Failed to sync mem region %pK at GPU VA %llx: %d\n",
 			 reg, reg->start_pfn, ret);
-#if IS_ENABLED(CONFIG_MALI_MTK_LOG_BUFFER)
-		mtk_logbuffer_type_print(kctx->kbdev, MTK_LOGBUFFER_TYPE_CRITICAL | MTK_LOGBUFFER_TYPE_EXCEPTION,
-			 "Failed to sync mem region %pK at GPU VA %llx: %d\n",
-			 reg, reg->start_pfn, ret);
-#endif /* CONFIG_MALI_MTK_LOG_BUFFER */
-	}
 
 	return ret;
 }
@@ -1333,7 +1244,7 @@ static void kbase_mem_umm_unmap_attachment(struct kbase_context *kctx,
 					  alloc->imported.umm.sgt, DMA_BIDIRECTIONAL);
 #else
 	dma_buf_unmap_attachment(alloc->imported.umm.dma_attachment, alloc->imported.umm.sgt,
- 				 DMA_BIDIRECTIONAL);
+				 DMA_BIDIRECTIONAL);
 #endif
 	alloc->imported.umm.sgt = NULL;
 
@@ -1383,57 +1294,15 @@ static int kbase_mem_umm_map_attachment(struct kbase_context *kctx, struct kbase
 	for_each_sg(sgt->sgl, s, sgt->nents, i) {
 		size_t j, pages = PFN_UP(sg_dma_len(s));
 
-#if IS_ENABLED(CONFIG_MTK_TRUSTED_MEMORY_SUBSYSTEM) && IS_ENABLED(CONFIG_MTK_GZ_KREE) && IS_ENABLED(CONFIG_MALI_MTK_PROTECTED_PATCH)
-		uint64_t phy_addr = 0;
-
-		if (reg->flags & KBASE_REG_PROTECTED) {
-			struct dma_buf *dma_buf = reg->gpu_alloc->imported.umm.dma_buf;
-			u64 sec_handle = dmabuf_to_secure_handle(dma_buf);
-
-			if (sec_handle && is_support_secure_handle(dma_buf)) {
-				// For region base sec mem
-				// use trusted_mem api
-#if IS_ENABLED(CONFIG_ARM_FFA_TRANSPORT)
-				trusted_mem_ffa_query_pa(&sec_handle, &phy_addr);
-#else
-				trusted_mem_api_query_pa(0, 0, 0, NULL, &sec_handle, NULL, 0, 0, &phy_addr);
-#endif
-			} else {
-				// For page base sec mem
-				// use sg_phys to get PA
-				phy_addr = sg_phys(s);
-			}
-
-			if (phy_addr == 0) {
-				dev_warn(kctx->kbdev->dev,
-					"can't get PA: sec_handle=%llx, phy_addr=%llx\n",
-					(unsigned long long)sec_handle,
-					(unsigned long long)phy_addr);
-				err = -EINVAL;
-				goto err_unmap_attachment;
-			}
-		} else
-			phy_addr = sg_phys(s);
-#endif /* CONFIG_MTK_TRUSTED_MEMORY_SUBSYSTEM && CONFIG_MTK_GZ_KREE && CONFIG_MALI_MTK_PROTECTED_PATCH */
-
 		WARN_ONCE(sg_dma_len(s) & (PAGE_SIZE - 1),
 			  "sg_dma_len(s)=%u is not a multiple of PAGE_SIZE\n", sg_dma_len(s));
 
-#if IS_ENABLED(CONFIG_MTK_TRUSTED_MEMORY_SUBSYSTEM) && IS_ENABLED(CONFIG_MTK_GZ_KREE) && IS_ENABLED(CONFIG_MALI_MTK_PROTECTED_PATCH)
-		WARN_ONCE(phy_addr & (PAGE_SIZE-1),
-		"sg_phys(s)=%llx is not aligned to PAGE_SIZE\n",
-		(unsigned long long) phy_addr);
-
-		for (j = 0; (j < pages) && (count < reg->nr_pages); j++, count++)
-			*pa++ = as_tagged(phy_addr + (j << PAGE_SHIFT));
-#else
 		WARN_ONCE(sg_dma_address(s) & (PAGE_SIZE - 1),
 			  "sg_dma_address(s)=%llx is not aligned to PAGE_SIZE\n",
 			  (unsigned long long)sg_dma_address(s));
 
 		for (j = 0; (j < pages) && (count < reg->nr_pages); j++, count++)
 			*pa++ = as_tagged(sg_dma_address(s) + (j << PAGE_SHIFT));
-#endif /* CONFIG_MTK_TRUSTED_MEMORY_SUBSYSTEM && CONFIG_MTK_GZ_KREE && CONFIG_MALI_MTK_PROTECTED_PATCH */
 		WARN_ONCE(j < pages, "sg list from dma_buf_map_attachment > dma_buf->size=%zu\n",
 			  alloc->imported.umm.dma_buf->size);
 	}
@@ -1478,7 +1347,7 @@ int kbase_mem_umm_map(struct kbase_context *kctx, struct kbase_va_region *reg)
 		if (IS_ENABLED(CONFIG_MALI_DMA_BUF_LEGACY_COMPAT) ||
 		    alloc->imported.umm.need_sync) {
 			if (!kbase_is_region_invalid_or_free(reg)) {
-				err = kbase_mem_do_sync_imported(kctx, reg, KBASE_SYNC_TO_DEVICE);
+				err = kbase_sync_imported_umm(kctx, reg, KBASE_SYNC_TO_DEVICE);
 				WARN_ON_ONCE(err);
 			}
 		}
@@ -1540,7 +1409,7 @@ void kbase_mem_umm_unmap(struct kbase_context *kctx, struct kbase_va_region *reg
 		if (IS_ENABLED(CONFIG_MALI_DMA_BUF_LEGACY_COMPAT) ||
 		    alloc->imported.umm.need_sync) {
 			if (!kbase_is_region_invalid_or_free(reg)) {
-				int err = kbase_mem_do_sync_imported(kctx, reg, KBASE_SYNC_TO_CPU);
+				int err = kbase_sync_imported_umm(kctx, reg, KBASE_SYNC_TO_CPU);
 				WARN_ON_ONCE(err);
 			}
 		}
@@ -1592,7 +1461,7 @@ static int get_umm_memory_group_id(struct kbase_context *kctx, struct dma_buf *d
  * object that wraps the dma-buf.
  */
 static struct kbase_va_region *kbase_mem_from_umm(struct kbase_context *kctx, int fd, u64 *va_pages,
-						u64 *flags, u32 padding)
+						  base_mem_alloc_flags *flags, u32 padding)
 {
 	struct kbase_va_region *reg;
 	struct dma_buf *dma_buf;
@@ -1601,36 +1470,27 @@ static struct kbase_va_region *kbase_mem_from_umm(struct kbase_context *kctx, in
 	bool shared_zone = false;
 	bool need_sync = false;
 	int group_id;
-#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
-	int gid = 0;
-	struct slbc_gid_data slbc_data = {0x51ca11ca,0,0,0,0,0,0,0,0};
-#endif
-
-	/* 64-bit address range is the max */
-	if (*va_pages > (U64_MAX / PAGE_SIZE))
-		return NULL;
 
 	dma_buf = dma_buf_get(fd);
 	if (IS_ERR_OR_NULL(dma_buf))
 		return NULL;
-#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
-	gid = dma_buf_get_gid(dma_buf);
-#endif
+
 	dma_attachment = dma_buf_attach(dma_buf, kctx->kbdev->dev);
 	if (IS_ERR_OR_NULL(dma_attachment)) {
 		dma_buf_put(dma_buf);
 		return NULL;
 	}
 
-	*va_pages = (PAGE_ALIGN(dma_buf->size) >> PAGE_SHIFT) + padding;
-	if (!*va_pages) {
-		dma_buf_detach(dma_buf, dma_attachment);
-		dma_buf_put(dma_buf);
-		return NULL;
-	}
+	*va_pages = (PAGE_ALIGN(dma_buf->size) >> PAGE_SHIFT) + (u64)padding;
+	if (!*va_pages)
+		goto dma_buf_exit;
+
+	/* 64-bit address range is the max */
+	if (*va_pages > (U64_MAX / PAGE_SIZE))
+		goto dma_buf_exit;
 
 	if (!kbase_import_size_is_valid(kctx->kbdev, *va_pages))
-		return NULL;
+		goto dma_buf_exit;
 
 	/* ignore SAME_VA */
 	*flags &= ~BASE_MEM_SAME_VA;
@@ -1668,20 +1528,10 @@ static struct kbase_va_region *kbase_mem_from_umm(struct kbase_context *kctx, in
 
 	reg = kbase_ctx_alloc_free_region(kctx, zone, 0, *va_pages);
 
-	if (!reg) {
-		dma_buf_detach(dma_buf, dma_attachment);
-		dma_buf_put(dma_buf);
-		return NULL;
-	}
+	if (!reg)
+		goto dma_buf_exit;
 
 	group_id = get_umm_memory_group_id(kctx, dma_buf);
-#if IS_ENABLED(CONFIG_MALI_MTK_SLC_ALL_CACHE_MODE)
-	/* GPU only GID is controlled along with power flow */
-	if (gid == slbc_gid_val(ID_GPU_W)) {
-		slbc_gid_request(ID_GPU_W,&gid,&slbc_data);
-		slbc_validate(ID_GPU_W,gid);
-	}
-#endif
 
 	reg->gpu_alloc = kbase_alloc_create(kctx, *va_pages, KBASE_MEM_TYPE_IMPORTED_UMM, group_id);
 	if (IS_ERR_OR_NULL(reg->gpu_alloc))
@@ -1737,6 +1587,10 @@ error_out:
 no_alloc:
 	kfree(reg);
 
+dma_buf_exit:
+	dma_buf_detach(dma_buf, dma_attachment);
+	dma_buf_put(dma_buf);
+
 	return NULL;
 }
 
@@ -1751,7 +1605,8 @@ u32 kbase_get_cache_line_alignment(struct kbase_device *kbdev)
 
 static struct kbase_va_region *kbase_mem_from_user_buffer(struct kbase_context *kctx,
 							  unsigned long address, unsigned long size,
-							  u64 *va_pages, u64 *flags)
+							  u64 *va_pages,
+							  base_mem_alloc_flags *flags)
 {
 	struct kbase_va_region *reg;
 	enum kbase_memory_zone zone = CUSTOM_VA_ZONE;
@@ -1883,7 +1738,7 @@ bad_size:
 	return NULL;
 }
 
-u64 kbase_mem_alias(struct kbase_context *kctx, u64 *flags, u64 stride, u64 nents,
+u64 kbase_mem_alias(struct kbase_context *kctx, base_mem_alloc_flags *flags, u64 stride, u64 nents,
 		    struct base_mem_aliasing_info *ai, u64 *num_pages)
 {
 	struct kbase_va_region *reg;
@@ -2105,7 +1960,8 @@ bad_flags:
 }
 
 int kbase_mem_import(struct kbase_context *kctx, enum base_mem_import_type type,
-		     void __user *phandle, u32 padding, u64 *gpu_va, u64 *va_pages, u64 *flags)
+		     void __user *phandle, u32 padding, u64 *gpu_va, u64 *va_pages,
+		     base_mem_alloc_flags *flags)
 {
 	struct kbase_va_region *reg;
 
@@ -2222,7 +2078,7 @@ int kbase_mem_import(struct kbase_context *kctx, enum base_mem_import_type type,
 	}
 
 	/* clear out private flags */
-	*flags &= ((1UL << BASE_MEM_FLAGS_NR_BITS) - 1);
+	*flags &= BASE_MEM_ALL_FLAGS_MASK;
 
 	kbase_gpu_vm_unlock_with_pmode_sync(kctx);
 
@@ -2457,7 +2313,7 @@ int kbase_mem_shrink(struct kbase_context *const kctx, struct kbase_va_region *c
 	}
 
 	delta = old_pages - new_pages;
-	if (kctx->kbdev->pagesize_2mb) {
+	if (kbase_is_large_pages_enabled()) {
 		struct tagged_addr *start_free = reg->gpu_alloc->pages + new_pages;
 
 		/* Move the end of new commited range to a valid location.
@@ -3244,7 +3100,7 @@ static int kbase_vmap_phy_pages(struct kbase_context *kctx, struct kbase_va_regi
 		return -ENOMEM;
 	}
 
-	if (reg->flags & KBASE_REG_DONT_NEED)
+	if (kbase_is_region_shrinkable(reg))
 		return -EINVAL;
 
 	prot = PAGE_KERNEL;
@@ -3890,4 +3746,3 @@ static int kbase_csf_cpu_mmap_user_reg_page(struct kbase_context *kctx, struct v
 }
 
 #endif /* MALI_USE_CSF */
-

@@ -268,4 +268,3 @@ void kbase_ipa_control_protm_entered(struct kbase_device *kbdev);
 void kbase_ipa_control_protm_exited(struct kbase_device *kbdev);
 
 #endif /* _KBASE_CSF_IPA_CONTROL_H_ */
-

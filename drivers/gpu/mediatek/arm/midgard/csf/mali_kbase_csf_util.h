@@ -99,4 +99,3 @@ void kbasep_puts(struct kbasep_printer *kbpr, const char *str);
 void kbasep_print(struct kbasep_printer *kbpr, const char *fmt, ...);
 
 #endif /* _KBASE_CSF_UTIL_H_ */
-

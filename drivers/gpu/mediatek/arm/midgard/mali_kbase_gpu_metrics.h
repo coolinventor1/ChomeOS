@@ -170,4 +170,3 @@ void kbase_gpu_metrics_term(struct kbase_device *kbdev);
 
 #endif
 #endif /* _KBASE_GPU_METRICS_H_ */
-

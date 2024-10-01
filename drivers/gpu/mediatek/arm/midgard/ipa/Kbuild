@@ -33,4 +33,3 @@ else
         ipa/backend/mali_kbase_ipa_counter_jm.o \
         ipa/backend/mali_kbase_ipa_counter_common_jm.o
 endif
-

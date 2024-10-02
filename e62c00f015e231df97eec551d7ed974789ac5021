@@ -16,6 +16,24 @@
       "message": "We do we want to remove this? Also the removal of `pinctrl-names` should be unrelated to the reset pins.",
       "revId": "e62c00f015e231df97eec551d7ed974789ac5021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13de608d_59e725db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1588887
+      },
+      "writtenOn": "2024-10-02T09:02:38Z",
+      "side": 1,
+      "message": "Well I couldn\u0027t get touchscreens to run. There was no response on I2C, changing `reset-gpios` polarity `GPIO_ACTIVE_HIGH` doesn\u0027t helped neither. Additionally in 5.15 `reset-gpios` wasn\u0027t even used.",
+      "parentUuid": "d8a6c73b_7d0ccdb7",
+      "revId": "e62c00f015e231df97eec551d7ed974789ac5021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

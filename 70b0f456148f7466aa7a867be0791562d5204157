@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88004ee9_ed813fd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-10-02T19:28:52Z",
+      "side": 1,
+      "message": "I approved the dependencies since those are picks from upstream. I\u0027m leaving this one for Suleiman.",
+      "revId": "70b0f456148f7466aa7a867be0791562d5204157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

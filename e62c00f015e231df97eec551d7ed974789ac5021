@@ -70,6 +70,24 @@
       "parentUuid": "33fb068b_9ebce1f4",
       "revId": "e62c00f015e231df97eec551d7ed974789ac5021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df39b9b_bda9fca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1588887
+      },
+      "writtenOn": "2024-10-02T12:26:01Z",
+      "side": 1,
+      "message": "I changed compatible and it now works fine, but this compatible don\u0027t match touch screen in the Squirtle.\n\nI\u0027m wondering that adding new timings and upstreming them is necessary.",
+      "parentUuid": "0d61e5c2_6ff1956c",
+      "revId": "e62c00f015e231df97eec551d7ed974789ac5021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

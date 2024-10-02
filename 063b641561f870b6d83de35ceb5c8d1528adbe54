@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd21d34_d8e6da45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1560837
+      },
+      "writtenOn": "2024-10-02T17:56:11Z",
+      "side": 1,
+      "message": "Without DRM_FBDEV_ENABLED this and some other devices have strobing before the splash screen during boot. The issue doesn\u0027t seem to deal with the backlight but some part of the screen rendering.",
+      "parentUuid": "224fcfeb_2d877caf",
+      "revId": "063b641561f870b6d83de35ceb5c8d1528adbe54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a847a2f4_490e51b8",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-25T15:51:51Z",
       "side": 1,
       "message": "This ends up enabling fbdev_emulation for many drivers, not just the radeon driver. Could there be other side effects with this enabled?",
+      "revId": "063b641561f870b6d83de35ceb5c8d1528adbe54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1946d88_e5bf38e5",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1560837
+      },
+      "writtenOn": "2024-10-02T17:56:11Z",
+      "side": 1,
+      "message": "There shouldn\u0027t be any effect on devices using DRM directly. For older devices requiring fbdev this will cause them to use the emulation layer. \n\nIn my testing aside from fixing the strobing before the splash screen on the affected device I haven\u0027t seen any behavior differences on this or other devices.\n\nFrom the documentation on CONFIG_DRM_FBDEV_EMULATION: \u0027If in doubt, say \"Y\".\u0027",
+      "parentUuid": "a847a2f4_490e51b8",
       "revId": "063b641561f870b6d83de35ceb5c8d1528adbe54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -88,6 +88,24 @@
       "parentUuid": "0d61e5c2_6ff1956c",
       "revId": "e62c00f015e231df97eec551d7ed974789ac5021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b51d581_136aa34e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-10-02T12:52:52Z",
+      "side": 1,
+      "message": "If the post-rest delay you wait is longer than the minimum requirement of the touch screen used by Squirtle, I think it\u0027s fine unless you want to save a few msecs while probing.\nBtw\n1. It looks like you accidentally remove `reset-gpios` from one of the touchscreen. \n\n2. By looking at dts file, I guess there is a second source touch screen used by Squirtle. You may want to test both touch screens.",
+      "parentUuid": "9df39b9b_bda9fca1",
+      "revId": "e62c00f015e231df97eec551d7ed974789ac5021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8a6c73b_7d0ccdb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-10-02T08:40:59Z",
+      "side": 1,
+      "message": "We do we want to remove this? Also the removal of `pinctrl-names` should be unrelated to the reset pins.",
+      "revId": "e62c00f015e231df97eec551d7ed974789ac5021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

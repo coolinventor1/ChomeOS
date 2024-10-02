@@ -52,6 +52,24 @@
       "parentUuid": "13de608d_59e725db",
       "revId": "e62c00f015e231df97eec551d7ed974789ac5021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d61e5c2_6ff1956c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-10-02T09:44:39Z",
+      "side": 1,
+      "message": "The reason is that now the touchscreen driver we used resets the touchscreen while probing (introduced by https://lore.kernel.org/all/20230413093625.71146-4-hdegoede@redhat.com/) without having proper post-reset delay. Furthermore, maintainer don\u0027t like reading the delay from device tree.\n\nThe better and upstream-able solution is switching to the dedicated driver and specifying the post-reset delay in `.data` e.g. `i2c-hid-of-elan.c`\n\nHere\u0027s the change I\u0027m planning to land for jacuzzi: crrev.com/c/5850233",
+      "parentUuid": "33fb068b_9ebce1f4",
+      "revId": "e62c00f015e231df97eec551d7ed974789ac5021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

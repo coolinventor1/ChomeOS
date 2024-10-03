@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d2efc0_3518722a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada-spherion-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-10-03T15:14:17Z",
+      "side": 1,
+      "message": "Given the post-reset delay issue that occurred on jacuzzi and corsola, I\u0027m worried about it will also happen on other platforms. Did you test this on v6.6 or upstream?",
+      "revId": "69d38630ab3e2224a44a5734ad826ab04c013f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "parentUuid": "40d2efc0_3518722a",
       "revId": "69d38630ab3e2224a44a5734ad826ab04c013f82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946fe3c2_9eee48fd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada-spherion-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-10-03T15:27:20Z",
+      "side": 1,
+      "message": "Yeah, I agree that we should land this patch. Just to bring this topic up before I forget.\n\nI have some explanation about the post-reset delay issue in another comment (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5899211/comments/d8a6c73b_7d0ccdb7), and this only happens on v6.6 and upstream.",
+      "parentUuid": "2e7254b4_f5d9a780",
+      "revId": "69d38630ab3e2224a44a5734ad826ab04c013f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

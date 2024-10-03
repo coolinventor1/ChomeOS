@@ -52,6 +52,24 @@
       "parentUuid": "2e7254b4_f5d9a780",
       "revId": "69d38630ab3e2224a44a5734ad826ab04c013f82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6ace0e_21562ba2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada-spherion-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-10-03T16:58:57Z",
+      "side": 1,
+      "message": "Ugh, looks like we need Chen-Yu\u0027s series here pretty badly. \n\nTaking the reset line out of https://crrev.com/c/5899211 makes some sense because the two trackpad driver instances can probe in parallel and only one will be able to get the reset line. ...but, that being said, not specifying the reset line seems non-ideal too, though at least the bindings doc does list the reset line as optional:\n```\n    description: Reset GPIO; not all touchscreens using eKTH6915 hook this up.\n```\n\nHere I guess you\u0027re using hid-over-i2c directly and no reset line, so it _should_ be OK how you have it assuming EEs are happy with how the power sequencing looks.",
+      "parentUuid": "946fe3c2_9eee48fd",
+      "revId": "69d38630ab3e2224a44a5734ad826ab04c013f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -124,6 +124,24 @@
       "parentUuid": "5b51d581_136aa34e",
       "revId": "e62c00f015e231df97eec551d7ed974789ac5021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8352b79a_25346071",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1588887
+      },
+      "writtenOn": "2024-10-04T13:38:54Z",
+      "side": 1,
+      "message": "I\u0027m going pull this patch set https://lore.kernel.org/all/20240129115216.96479-2-krzysztof.kozlowski@linaro.org/. Seems that is a solution for shared gpios, but `chromeos-6.6` is missing some commits.",
+      "parentUuid": "6ae228a4_8ee566e2",
+      "revId": "e62c00f015e231df97eec551d7ed974789ac5021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

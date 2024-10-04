@@ -70,6 +70,24 @@
       "parentUuid": "946fe3c2_9eee48fd",
       "revId": "69d38630ab3e2224a44a5734ad826ab04c013f82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac2eff1_e6bc8986",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada-spherion-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-10-04T05:07:48Z",
+      "side": 1,
+      "message": "Actually I still don\u0027t have a device with Synaptics trackpad to test this. Previously we asked a xWF from SJC to verify the patch.\n\nLet\u0027s just land this anyway as it\u0027s an upstream patch, and I\u0027ll see if we can ship a device with such trackpad to TPE. It\u0027s better to test it out now rather than hoping people will test this in the next kernel uprev.\n\nFWIW this patch is picked to chromeos-6.6 because I wanted to make it appear on the continuous rebase. But now we got some mali issues on the continuous rebase, so I\u0027m not sure if we will enable the testings on continuous rebase on asurada in the near future.",
+      "parentUuid": "0d6ace0e_21562ba2",
+      "revId": "69d38630ab3e2224a44a5734ad826ab04c013f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

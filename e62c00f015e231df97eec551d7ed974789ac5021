@@ -106,6 +106,24 @@
       "parentUuid": "9df39b9b_bda9fca1",
       "revId": "e62c00f015e231df97eec551d7ed974789ac5021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ae228a4_8ee566e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1588887
+      },
+      "writtenOn": "2024-10-04T10:23:22Z",
+      "side": 1,
+      "message": "1. Leaving two `reset-gpios` causes both devices to fail probe. I will try to use `gpio-shared`\n2. At the moment I don\u0027t have a Squirtle with another touch screen, I will try to get one, but it will take some time.",
+      "parentUuid": "5b51d581_136aa34e",
+      "revId": "e62c00f015e231df97eec551d7ed974789ac5021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

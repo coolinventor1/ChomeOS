@@ -581,9 +581,6 @@ static void __blk_mark_disk_dead(struct gendisk *disk)
 	if (test_and_set_bit(GD_DEAD, &disk->state))
 		return;
 
-	if (test_bit(GD_OWNS_QUEUE, &disk->state))
-		blk_queue_flag_set(QUEUE_FLAG_DYING, disk->queue);
-
 	/*
 	 * Stop buffered writers from dirtying pages that can't be written out.
 	 */
@@ -640,6 +637,16 @@ void del_gendisk(struct gendisk *disk)
 		return;
 
 	disk_del_events(disk);
+
+	/*
+	 * Set QUEUE_FLAG_DYING unconditionally, even if we don't own
+	 * the queue (e.g. scsi), so that blk_queue_enter() will see it
+	 * and error-out, unlocking ->open_mutex.  This should be done
+	 * before we attempt to acquire ->open_mutex.
+	 */
+	blk_queue_flag_set(QUEUE_FLAG_DYING, disk->queue);
+	/* Make blk_queue_enter() reexamine the DYING flag. */
+	wake_up_all(&disk->queue->mq_freeze_wq);
 
 	/*
 	 * Prevent new openers by unlinked the bdev inode.
@@ -705,6 +712,9 @@ void del_gendisk(struct gendisk *disk)
 	}
 	rq_qos_exit(q);
 	blk_mq_unquiesce_queue(q);
+
+	if (!test_bit(GD_OWNS_QUEUE, &disk->state))
+		blk_queue_flag_clear(QUEUE_FLAG_DYING, disk->queue);
 
 	/*
 	 * If the disk does not own the queue, allow using passthrough requests

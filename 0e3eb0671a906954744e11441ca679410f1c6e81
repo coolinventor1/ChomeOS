@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5adf7721_0ddc4c58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-10-07T03:50:45Z",
+      "side": 1,
+      "message": "FWIW, for a \"UPSTREAM\" patch, the info is irrelevant as it should be from Linus\u0027s tree.",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 72
+      },
+      "revId": "0e3eb0671a906954744e11441ca679410f1c6e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

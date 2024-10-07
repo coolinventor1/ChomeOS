@@ -142,6 +142,24 @@
       "parentUuid": "6ae228a4_8ee566e2",
       "revId": "e62c00f015e231df97eec551d7ed974789ac5021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "412a86e6_8c25f0fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-10-07T07:30:12Z",
+      "side": 1,
+      "message": "This is a known issue. I\u0027m working to solve this properly. In the meantime, please just comment out the `reset-gpios` property from both device nodes. The reset GPIO line is set to high through the `touchscreen_pins` pinctrl pinconfig setting.\n\nFor more background on the issue and the solution I\u0027m working on, please check out this patch series https://lore.kernel.org/all/20240911072751.365361-1-wenst@chromium.org/.\n\nShared GPIOs is not really the correct description, because on a given device, only one of those touchscreens actually exist.",
+      "parentUuid": "8352b79a_25346071",
+      "revId": "e62c00f015e231df97eec551d7ed974789ac5021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

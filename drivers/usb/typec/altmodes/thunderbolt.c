@@ -10,32 +10,7 @@
 #include <linux/mutex.h>
 #include <linux/module.h>
 #include <linux/usb/pd_vdo.h>
-#include <linux/usb/typec_altmode.h>
-
-#define USB_TYPEC_VENDOR_INTEL		0x8087
-
-/* TBT3 Device Discover Mode VDO bits */
-#define TBT_MODE			BIT(0)
-#define TBT_ADAPTER(_vdo_)		(((_vdo_) & BIT(16)) >> 16)
-#define   TBT_ADAPTER_LEGACY		0
-#define   TBT_ADAPTER_TBT3		1
-#define TBT_INTEL_SPECIFIC_B0		BIT(26)
-#define TBT_VENDOR_SPECIFIC_B0		BIT(30)
-#define TBT_VENDOR_SPECIFIC_B1		BIT(31)
-
-/* TBT3 Cable Discover Mode VDO bits */
-#define TBT_CABLE_SPEED(_vdo_)		(((_vdo_) & GENMASK(18, 16)) >> 16)
-#define   TBT_CABLE_USB3_GEN1		1
-#define   TBT_CABLE_USB3_PASSIVE	2
-#define   TBT_CABLE_10_AND_20GBPS	3
-#define TBT_CABLE_ROUNDED		BIT(19)
-#define TBT_CABLE_OPTICAL		BIT(21)
-#define TBT_CABLE_RETIMER		BIT(22)
-#define TBT_CABLE_LINK_TRAINING		BIT(23)
-
-/* TBT3 Device Enter Mode VDO bits */
-#define TBT_ENTER_MODE_CABLE_SPEED(_s_)	(((_s_) & GENMASK(2, 0)) << 16)
-#define TBT_ENTER_MODE_ACTIVE_CABLE	BIT(24)
+#include <linux/usb/typec_tbt.h>
 
 enum tbt_state {
 	TBT_STATE_IDLE,
@@ -73,7 +48,7 @@ static int tbt_enter_mode(struct tbt_altmode *tbt)
 			vdo |= TBT_ENTER_MODE_ACTIVE_CABLE;
 
 		vdo |= TBT_ENTER_MODE_CABLE_SPEED(TBT_CABLE_SPEED(plug->vdo));
-		vdo |= plug->vdo & TBT_CABLE_ROUNDED;
+		vdo |= TBT_SET_CABLE_ROUNDED(TBT_CABLE_ROUNDED_SUPPORT(plug->vdo));
 		vdo |= plug->vdo & TBT_CABLE_OPTICAL;
 		vdo |= plug->vdo & TBT_CABLE_RETIMER;
 		vdo |= plug->vdo & TBT_CABLE_LINK_TRAINING;
@@ -289,7 +264,7 @@ static bool tbt_ready(struct typec_altmode *alt)
 			continue;
 		}
 
-		if (!plug || plug->svid != USB_TYPEC_VENDOR_INTEL)
+		if (!plug || plug->svid != USB_TYPEC_TBT_SID)
 			break;
 
 		plug->desc = "Thunderbolt3";
@@ -303,7 +278,7 @@ static bool tbt_ready(struct typec_altmode *alt)
 }
 
 static const struct typec_device_id tbt_typec_id[] = {
-	{ USB_TYPEC_VENDOR_INTEL, TYPEC_ANY_MODE },
+	{ USB_TYPEC_TBT_SID, TYPEC_ANY_MODE },
 	{ }
 };
 MODULE_DEVICE_TABLE(typec, tbt_typec_id);

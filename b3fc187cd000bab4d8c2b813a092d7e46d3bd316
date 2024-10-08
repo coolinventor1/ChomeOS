@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e425cb_e9ecd935",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-10-08T16:03:40Z",
+      "side": 1,
+      "message": "Any reason why https://patchwork.freedesktop.org/patch/573011/?series\u003d127858 from the same series is not included?",
+      "revId": "b3fc187cd000bab4d8c2b813a092d7e46d3bd316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

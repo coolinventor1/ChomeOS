@@ -642,6 +642,16 @@ void del_gendisk(struct gendisk *disk)
 	disk_del_events(disk);
 
 	/*
+	 * Tell the file system to write back all dirty data and shut down if
+	 * it hasn't been notified earlier.
+	 */
+	if (!test_bit(GD_DEAD, &disk->state))
+		blk_report_disk_dead(disk, false);
+	/* TODO: big comment */
+	blk_queue_flag_set(QUEUE_FLAG_DYING, disk->queue);
+	__blk_mark_disk_dead(disk);
+
+	/*
 	 * Prevent new openers by unlinked the bdev inode.
 	 */
 	mutex_lock(&disk->open_mutex);
@@ -650,17 +660,9 @@ void del_gendisk(struct gendisk *disk)
 	mutex_unlock(&disk->open_mutex);
 
 	/*
-	 * Tell the file system to write back all dirty data and shut down if
-	 * it hasn't been notified earlier.
-	 */
-	if (!test_bit(GD_DEAD, &disk->state))
-		blk_report_disk_dead(disk, false);
-
-	/*
 	 * Drop all partitions now that the disk is marked dead.
 	 */
 	mutex_lock(&disk->open_mutex);
-	__blk_mark_disk_dead(disk);
 	xa_for_each_start(&disk->part_tbl, idx, part, 1)
 		drop_partition(part);
 	mutex_unlock(&disk->open_mutex);
@@ -705,6 +707,10 @@ void del_gendisk(struct gendisk *disk)
 	}
 	rq_qos_exit(q);
 	blk_mq_unquiesce_queue(q);
+
+	/* TODO: big comment */
+	if (!test_bit(GD_OWNS_QUEUE, &disk->state))
+		blk_queue_flag_clear(QUEUE_FLAG_DYING, disk->queue);
 
 	/*
 	 * If the disk does not own the queue, allow using passthrough requests

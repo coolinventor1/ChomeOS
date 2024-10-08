@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96241acb_ec0a79ab",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-squirtle.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-10-08T15:47:45Z",
+      "side": 1,
+      "message": "Can you add some comments to explain why the reset pins are commented instead of getting removed? People might be confused if they see a commented line in this file without further explanation.",
+      "revId": "94f330d12ba053af43634f73cb7c6ddf2201b707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

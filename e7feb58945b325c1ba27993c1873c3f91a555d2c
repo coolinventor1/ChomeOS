@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6435003_027cac64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-10-08T11:16:04Z",
+      "side": 1,
+      "message": "Add `BUG` and `TEST` but not `UPSTREAM-TASK`.",
+      "revId": "e7feb58945b325c1ba27993c1873c3f91a555d2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

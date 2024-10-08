@@ -33,6 +33,24 @@
       "message": "why not `tas_priv-\u003eirq_info.irq_gpio`?  I think it\u0027s already there:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5624353/3/include/sound/tas2781.h#93",
       "revId": "d9e92896b25748472a9226573177ff44b1aedf8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c9d99e6_2f45bb6e",
+        "filename": "sound/soc/codecs/tas2781-i2c.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1513207
+      },
+      "writtenOn": "2024-10-08T06:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "079b6070_51cfd05d",
+      "revId": "d9e92896b25748472a9226573177ff44b1aedf8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

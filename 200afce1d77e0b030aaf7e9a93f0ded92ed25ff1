@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3808d11e_02cc6917",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2024-10-08T18:37:29Z",
+      "side": 1,
+      "message": "Isn\u0027t the driver doing DMA into this buffer? vmalloc()ed memory will not work for it.",
+      "revId": "200afce1d77e0b030aaf7e9a93f0ded92ed25ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

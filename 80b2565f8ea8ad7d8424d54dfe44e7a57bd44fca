@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5805f7f5_4e9be8a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-10-08T10:47:25Z",
+      "side": 1,
+      "message": "I think merging this commit in `BACKPORT: FROMLIST: media: platform: mtk-isp: Add Mediatek sensor interface driver` and noting in the commit message is better.",
+      "revId": "80b2565f8ea8ad7d8424d54dfe44e7a57bd44fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

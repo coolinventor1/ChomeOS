@@ -68,8 +68,14 @@
 	>;
 };
 
+<<<<<<< HEAD   (3d40d8 CHROMIUM: arm64: dts: mt8186-wugtrio: Modify the interrupt t)
 &target {
 	temperature = <98000>;
+=======
+&fhctl {
+	mediatek,hopping-ssc-percent = <1>;
+	status = "okay";
+>>>>>>> CHANGE (57031d Revert "CHROMIUM: arm64: dts: mt8186: Set thermal trip point)
 };
 
 &u2port0 {

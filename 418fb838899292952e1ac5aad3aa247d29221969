@@ -34,6 +34,24 @@
       "parentUuid": "73217a87_6f5628d9",
       "revId": "418fb838899292952e1ac5aad3aa247d29221969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ff3ce9_58e53684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1361667
+      },
+      "writtenOn": "2024-10-09T09:50:19Z",
+      "side": 1,
+      "message": "I see the amd64-generic build is failing on TOT, regardless of my patch. while intel and arm-generic builds are fine.",
+      "parentUuid": "fbe562df_886ec357",
+      "revId": "418fb838899292952e1ac5aad3aa247d29221969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

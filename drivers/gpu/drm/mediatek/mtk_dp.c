@@ -3598,10 +3598,11 @@ void mtk_dp_video_mute(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_i
 		mtk_dp_atf_call(DP_ATF_VIDEO_UNMUTE, 0);
 	}
 
-	//HW workaround, switch video path to idle (DSC bypass is NULL for Source)
-	WRITE_2BYTE_MASK(mtk_dp, REG_31C4_DP_ENCODER0_P0 + reg_offset,
-			 (enable ? 1 : 0) << DSC_BYPASS_EN_DP_ENCODER0_P0_FLDMASK_POS,
-		DSC_BYPASS_EN_DP_ENCODER0_P0_FLDMASK);
+	if (mtk_dp->dsc_enable)
+		//HW workaround, switch video path to idle (DSC bypass is NULL for Source)
+		WRITE_2BYTE_MASK(mtk_dp, REG_31C4_DP_ENCODER0_P0 + reg_offset,
+				 (enable ? 1 : 0) << DSC_BYPASS_EN_DP_ENCODER0_P0_FLDMASK_POS,
+			DSC_BYPASS_EN_DP_ENCODER0_P0_FLDMASK);
 
 	WRITE_BYTE_MASK(mtk_dp, 0x402C, 0, BIT(4));
 	WRITE_BYTE_MASK(mtk_dp, 0x402C, 1, BIT(4));
@@ -4715,8 +4716,11 @@ void mtk_dp_hpd_check_sink_event(struct mtk_dp *mtk_dp)
 			return;
 		}
 	}
-	mtk_dp_check_sink_lock(mtk_dp, dpcd_20x, dpcd_200c);
-	mtk_dp_check_sink_esi(mtk_dp, DP_ENCODER_ID_0, dpcd_20x, dpcd_2002); /* todo */
+
+	if (mtk_dp->dp_ready) {
+		mtk_dp_check_sink_lock(mtk_dp, dpcd_20x, dpcd_200c);
+		mtk_dp_check_sink_esi(mtk_dp, DP_ENCODER_ID_0, dpcd_20x, dpcd_2002); /* todo */
+	}
 }
 
 void mtk_dp_hpd_handle_in_isr(struct mtk_dp *mtk_dp)

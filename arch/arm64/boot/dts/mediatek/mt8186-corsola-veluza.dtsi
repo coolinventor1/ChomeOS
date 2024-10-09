@@ -68,8 +68,14 @@
 	>;
 };
 
+<<<<<<< HEAD   (2b6a8c FROMLIST: drm/panel: boe-th101mb31ig002: Modify Starry panel)
 &target {
 	temperature = <98000>;
+=======
+&fhctl {
+	mediatek,hopping-ssc-percent = <1>;
+	status = "okay";
+>>>>>>> CHANGE (57031d Revert "CHROMIUM: arm64: dts: mt8186: Set thermal trip point)
 };
 
 &u2port0 {

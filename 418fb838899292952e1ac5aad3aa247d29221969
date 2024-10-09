@@ -16,6 +16,24 @@
       "message": "hi vamshi, this patch doesn\u0027t even build",
       "revId": "418fb838899292952e1ac5aad3aa247d29221969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe562df_886ec357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1361667
+      },
+      "writtenOn": "2024-10-09T04:29:25Z",
+      "side": 1,
+      "message": "Hi Curtis, Intel build worked, i will check other builds also. Thanks",
+      "parentUuid": "73217a87_6f5628d9",
+      "revId": "418fb838899292952e1ac5aad3aa247d29221969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

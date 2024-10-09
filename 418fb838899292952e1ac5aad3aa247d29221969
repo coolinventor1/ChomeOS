@@ -52,6 +52,24 @@
       "parentUuid": "fbe562df_886ec357",
       "revId": "418fb838899292952e1ac5aad3aa247d29221969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7cbe36c_0d989927",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2024-10-09T16:45:45Z",
+      "side": 1,
+      "message": "amd64 is just the x86_64 build, Also your patch broke the arm build and intel boards such as dedede.\n```\nchromeos-kernel-6_1-6.1.112-r1624: /mnt/host/source/src/third_party/kernel/v6.1/sound/soc/sof/intel/hda-loader.c:51:25: error: \nchromeos-kernel-6_1-6.1.112-r1624:       conflicting types for \u0027hda_cl_stream_prepare\u0027\nchromeos-kernel-6_1-6.1.112-r1624:    51 | struct hdac_ext_stream *hda_cl_stream_prepare(struct snd_sof_dev *sdev, ...\nchromeos-kernel-6_1-6.1.112-r1624:       |                         ^\nchromeos-kernel-6_1-6.1.112-r1624: /mnt/host/source/src/third_party/kernel/v6.1/sound/soc/sof/intel/hda.h:696:25: note: \nchromeos-kernel-6_1-6.1.112-r1624:       previous declaration is here\nchromeos-kernel-6_1-6.1.112-r1624:   696 | struct hdac_ext_stream *hda_cl_stream_prepare(struct snd_sof_dev *sdev, ...\nchromeos-kernel-6_1-6.1.112-r1624:       |                         ^\nchromeos-kernel-6_1-6.1.112-r1624: /mnt/host/source/src/third_party/kernel/v6.1/sound/soc/sof/intel/hda-loader.c:76:52: error: \nchromeos-kernel-6_1-6.1.112-r1624:       use of undeclared identifier \u0027dev\u0027; did you mean \u0027sdev\u0027?\nchromeos-kernel-6_1-6.1.112-r1624:    76 |                 ret \u003d snd_dma_alloc_pages(SNDRV_DMA_TYPE_DEV_SG, dev, si...\nchromeos-kernel-6_1-6.1.112-r1624:       |                                                                  ^~~\nchromeos-kernel-6_1-6.1.112-r1624:       |                                                                  sdev\nchromeos-kernel-6_1-6.1.112-r1624: /mnt/host/source/src/third_party/kernel/v6.1/sound/soc/sof/intel/hda-loader.c:51:67: note: \nchromeos-kernel-6_1-6.1.112-r1624:       \u0027sdev\u0027 declared here\nchromeos-kernel-6_1-6.1.112-r1624:    51 | struct hdac_ext_stream *hda_cl_stream_prepare(struct snd_sof_dev *sdev, ...\nchromeos-kernel-6_1-6.1.112-r1624:       |                                                                   ^\nchromeos-kernel-6_1-6.1.112-r1624:   LD [M]  sound/soc/samsung/snd-soc-odroid.o\nchromeos-kernel-6_1-6.1.112-r1624: 2 errors generated.\nchromeos-kernel-6_1-6.1.112-r1624: make[6]: *** [/mnt/host/source/src/third_party/kernel/v6.1/scripts/Makefile.build:250: sound/soc/sof/intel/hda-loader.o] Error 1\n```\n\nyour last two arguments are reversed between the signature and the definition, also the unused variable",
+      "parentUuid": "e1ff3ce9_58e53684",
+      "revId": "418fb838899292952e1ac5aad3aa247d29221969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "Please include a TEST tag describing how the change was tested.",
       "revId": "40f82228f5e65f60d7bc95df497f7e429992e98f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde9d0c0_f838fd2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529893
+      },
+      "writtenOn": "2024-10-09T23:04:41Z",
+      "side": 1,
+      "message": "Manually tested on jacuzzi, wifi.UdevRename passed without crash. The commit message may be\n\nTEST\u003dtast run $DUT wifi.UdevRename passed on jacuzzi",
+      "parentUuid": "af2247e7_898db56b",
+      "revId": "40f82228f5e65f60d7bc95df497f7e429992e98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

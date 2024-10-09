@@ -16,6 +16,24 @@
       "message": "Merge this into `BACKPORT: FROMLIST: media: platform: mtk-isp: Add Mediatek CAM driver` and `BACKPORT: FROMLIST: media: platform: mtk-isp: Add Mediatek sensor interface driver`, which these files are added.",
       "revId": "11993b0fecbe4225dc08235b6e3ac68ecbce77e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f1b779_38e9f684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-10-09T07:47:38Z",
+      "side": 1,
+      "message": "done\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5733716/5..6\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5733719/6..7",
+      "parentUuid": "96be602e_5a1a25b1",
+      "revId": "11993b0fecbe4225dc08235b6e3ac68ecbce77e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

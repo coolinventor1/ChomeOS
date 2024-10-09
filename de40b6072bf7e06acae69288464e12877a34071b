@@ -16,6 +16,24 @@
       "message": "matched upstream code",
       "revId": "de40b6072bf7e06acae69288464e12877a34071b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce81f5b_e71286d7",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7996/mcu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-10-09T20:27:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbe58cbe_e0df7aa5",
+      "revId": "de40b6072bf7e06acae69288464e12877a34071b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -5859,14 +5859,14 @@ static int print_node_mglru(struct lruvec *lruvec, char *buf, int orig_pos)
 		msecs = jiffies_to_msecs(jiffies - READ_ONCE(lrugen->timestamps[gen]));
 
 		print_pos += snprintf(buf + print_pos, PAGE_SIZE - print_pos,
-			" %10lu %10u", seq, msecs);
+			"\t\t%lu\t%u", seq, msecs);
 
 		for (type = 0; type < ANON_AND_FILE; type++) {
 			long size = 0;
 
 			if (seq < min_seq[type]) {
 				print_pos += snprintf(buf + print_pos,
-					PAGE_SIZE - print_pos, "         -0 ");
+					PAGE_SIZE - print_pos, "\t\t-0\t");
 				continue;
 			}
 
@@ -5874,7 +5874,7 @@ static int print_node_mglru(struct lruvec *lruvec, char *buf, int orig_pos)
 				size += READ_ONCE(lrugen->nr_pages[gen][type][zone]);
 
 			print_pos += snprintf(buf + print_pos,
-				PAGE_SIZE - print_pos, " %10lu ", max(size, 0L));
+				PAGE_SIZE - print_pos, "\t%lu\t", max(size, 0L));
 		}
 
 		print_pos += snprintf(buf + print_pos, PAGE_SIZE - print_pos, "\n");
@@ -5911,11 +5911,11 @@ static ssize_t show_lru_gen_admin(struct kobject *kobj, struct kobj_attribute *a
 						path[0] = 0;
 #endif
 					buf_len += snprintf(buf + buf_len, PAGE_SIZE - buf_len,
-						"memcg %5hu %s\n", mem_cgroup_id(memcg), path);
+						"memcg\t%u\n", mem_cgroup_id(memcg));
 				}
 
 				buf_len += snprintf(buf + buf_len, PAGE_SIZE - buf_len,
-					" node %5d\n", nid);
+					" node\t%d\n", nid);
 				buf_len += print_node_mglru(lruvec, buf, buf_len);
 			}
 		}

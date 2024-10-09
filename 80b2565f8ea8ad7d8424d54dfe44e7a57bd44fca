@@ -16,6 +16,24 @@
       "message": "I think merging this commit in `BACKPORT: FROMLIST: media: platform: mtk-isp: Add Mediatek sensor interface driver` and noting in the commit message is better.",
       "revId": "80b2565f8ea8ad7d8424d54dfe44e7a57bd44fca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80909fc2_f42eb45e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-10-09T07:28:32Z",
+      "side": 1,
+      "message": "done\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5733719/5..6",
+      "parentUuid": "5805f7f5_4e9be8a0",
+      "revId": "80b2565f8ea8ad7d8424d54dfe44e7a57bd44fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

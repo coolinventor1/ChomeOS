@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dcf7f49_12b30a3d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-squirtle.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-10-10T14:55:41Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 27,
+        "startChar": 61,
+        "endLine": 27,
+        "endChar": 62
+      },
+      "revId": "1d8806ef0adfa5cb9633f990c8c627e0e0c7aba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a508f11_b7f19d7d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-squirtle.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-10-10T14:55:41Z",
+      "side": 1,
+      "message": "Can you also mention that those pins have been pulled high in `touchscreen_pins` pinctrl pinconfig setting?\n\nBy the way, I prefer to use `/* */` commenting style to follow the kernel coding style.",
+      "revId": "1d8806ef0adfa5cb9633f990c8c627e0e0c7aba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

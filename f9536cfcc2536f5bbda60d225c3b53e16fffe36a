@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b9da447_eaac5211",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2024-10-10T20:16:06Z",
+      "side": 1,
+      "message": "please add `UPSTREAM-TASK\u003db:372732227`",
+      "revId": "f9536cfcc2536f5bbda60d225c3b53e16fffe36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

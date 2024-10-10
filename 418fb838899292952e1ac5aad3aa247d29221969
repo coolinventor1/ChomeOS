@@ -70,6 +70,24 @@
       "parentUuid": "e1ff3ce9_58e53684",
       "revId": "418fb838899292952e1ac5aad3aa247d29221969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419d4abb_0f6ba501",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381907
+      },
+      "writtenOn": "2024-10-10T07:47:07Z",
+      "side": 1,
+      "message": "Thanks Curtis. Ack, made the changes accordingly. Verified the build with intel dedede board.",
+      "parentUuid": "b7cbe36c_0d989927",
+      "revId": "418fb838899292952e1ac5aad3aa247d29221969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

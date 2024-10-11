@@ -10639,7 +10639,7 @@ __init static void enable_instances(void)
 
 		/* Only allow non mapped buffers to be deleted */
 		if (!start)
-			trace_array_put(tr);
+			tr->ref++;
 
 		while ((tok = strsep(&curr_str, ","))) {
 			early_enable_events(tr, tok, true);

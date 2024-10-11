@@ -3619,6 +3619,11 @@
 			mediatek,larb = <&smi_larb0>;
 			iommus = <&mm_smmu 144>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L0_P2_OVL_RDMA2)
+					 &mmqos SLAVE_COMMON(0)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L0_P2_OVL_RDMA2)
+					 &mmqos SLAVE_COMMON(0)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl0_exdma3: dma-controller@32860000 {
@@ -3628,6 +3633,11 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL0_DORMANT>;
 			mediatek,larb = <&smi_larb1>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L1_P2_OVL_RDMA3)
+					 &mmqos SLAVE_COMMON(0)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L1_P2_OVL_RDMA3)
+					 &mmqos SLAVE_COMMON(0)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl0_exdma4: dma-controller@32870000 {
@@ -3637,6 +3647,11 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL0_DORMANT>;
 			mediatek,larb = <&smi_larb20>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L20_P3_OVL_RDMA4)
+					 &mmqos SLAVE_COMMON(1)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L20_P3_OVL_RDMA4)
+					 &mmqos SLAVE_COMMON(1)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl0_exdma5: dma-controller@32880000 {
@@ -3646,6 +3661,11 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL0_DORMANT>;
 			mediatek,larb = <&smi_larb21>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L21_P3_OVL_RDMA5)
+					 &mmqos SLAVE_COMMON(1)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L21_P3_OVL_RDMA5)
+					 &mmqos SLAVE_COMMON(1)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl0_exdma6: dma-controller@32890000 {
@@ -3655,6 +3675,11 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL0_DORMANT>;
 			mediatek,larb = <&smi_larb1>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L1_P3_OVL_RDMA6)
+					 &mmqos SLAVE_COMMON(0)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L1_P3_OVL_RDMA6)
+					 &mmqos SLAVE_COMMON(0)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl0_exdma7: dma-controller@328a0000 {
@@ -3664,6 +3689,11 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL0_DORMANT>;
 			mediatek,larb = <&smi_larb0>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L0_P3_OVL_RDMA7)
+					 &mmqos SLAVE_COMMON(0)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L0_P3_OVL_RDMA7)
+					 &mmqos SLAVE_COMMON(0)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl0_exdma8: dma-controller@328b0000 {
@@ -3673,6 +3703,11 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL0_DORMANT>;
 			mediatek,larb = <&smi_larb21>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L21_P4_OVL_RDMA8)
+					 &mmqos SLAVE_COMMON(1)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L21_P4_OVL_RDMA8)
+					 &mmqos SLAVE_COMMON(1)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl0_exdma9: dma-controller@328c0000 {
@@ -3682,6 +3717,11 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL0_DORMANT>;
 			mediatek,larb = <&smi_larb20>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L20_P4_OVL_RDMA9)
+					 &mmqos SLAVE_COMMON(1)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L20_P4_OVL_RDMA9)
+					 &mmqos SLAVE_COMMON(1)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl0_blender0: blender@328d0000 {
@@ -3860,6 +3900,11 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL1_DORMANT>;
 			mediatek,larb = <&smi_larb34>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L34_P2_OVL_RDMA2)
+					 &mmqos SLAVE_COMMON(1)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L34_P2_OVL_RDMA2)
+					 &mmqos SLAVE_COMMON(1)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl1_exdma3: dma-controller@32c60000 {
@@ -3869,6 +3914,11 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL1_DORMANT>;
 			mediatek,larb = <&smi_larb35>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L35_P2_OVL_RDMA3)
+					 &mmqos SLAVE_COMMON(1)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L35_P2_OVL_RDMA3)
+					 &mmqos SLAVE_COMMON(1)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl1_exdma4: dma-controller@32c70000 {
@@ -3878,6 +3928,11 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL1_DORMANT>;
 			mediatek,larb = <&smi_larb36>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L36_P3_OVL_RDMA4)
+					 &mmqos SLAVE_COMMON(0)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L36_P3_OVL_RDMA4)
+					 &mmqos SLAVE_COMMON(0)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl1_exdma5: dma-controller@32c80000 {
@@ -3887,6 +3942,11 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL1_DORMANT>;
 			mediatek,larb = <&smi_larb37>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L37_P3_OVL_RDMA5)
+					 &mmqos SLAVE_COMMON(0)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L37_P3_OVL_RDMA5)
+					 &mmqos SLAVE_COMMON(0)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl1_exdma6: dma-controller@32c90000 {
@@ -3896,6 +3956,11 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL1_DORMANT>;
 			mediatek,larb = <&smi_larb35>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L35_P3_OVL_RDMA6)
+					 &mmqos SLAVE_COMMON(1)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L35_P3_OVL_RDMA6)
+					 &mmqos SLAVE_COMMON(1)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl1_exdma7: dma-controller@32ca0000 {
@@ -3905,6 +3970,11 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL1_DORMANT>;
 			mediatek,larb = <&smi_larb34>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L34_P3_OVL_RDMA7)
+					 &mmqos SLAVE_COMMON(1)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L34_P3_OVL_RDMA7)
+					 &mmqos SLAVE_COMMON(1)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl1_exdma8: dma-controller@32cb0000 {
@@ -3914,6 +3984,11 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL1_DORMANT>;
 			mediatek,larb = <&smi_larb37>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L37_P4_OVL_RDMA8)
+					 &mmqos SLAVE_COMMON(0)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L37_P4_OVL_RDMA8)
+					 &mmqos SLAVE_COMMON(0)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl1_exdma9: dma-controller@32cc0000 {
@@ -3923,6 +3998,11 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL1_DORMANT>;
 			mediatek,larb = <&smi_larb36>;
 			#dma-cells = <1>;
+			interconnects = <&mmqos MASTER_LARB_PORT(SMMU_L36_P4_OVL_RDMA9)
+					 &mmqos SLAVE_COMMON(0)>,
+					<&mmqos MASTER_LARB_PORT(SMMU_L36_P4_OVL_RDMA9)
+					 &mmqos SLAVE_COMMON(0)>;
+			interconnect-names = "srt_qos", "hrt_qos";
 		};
 
 		disp_ovl1_blender0: blender@32cd0000 {
@@ -4676,6 +4756,13 @@
 			clock-names = "apb", "smi";
 			mediatek,smi = <&smi_mdp_common>;
 			mediatek,common-id = <12>;
+		};
+
+		disp_dpc: disp-dpc@3e8f0000 {
+			compatible = "mediatek,mt8196-disp-dpc";
+			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_MM_INFRA1>;
+			operating-points-v2 = <&opp_table_disp>;
+			reg = <0 0x3e8f0000 0 0x1000>;
 		};
 
 		dp_tx: dp-tx@3ec00000 {

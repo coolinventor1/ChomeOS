@@ -65,6 +65,8 @@ void mtk_disp_exdma_config(struct device *dev, struct mtk_plane_state *state,
 			   struct cmdq_pkt *cmdq_pkt);
 const u32 *mtk_disp_exdma_get_formats(struct device *dev);
 size_t mtk_disp_exdma_get_num_formats(struct device *dev);
+void mtk_disp_exdma_set_hrt_bw(struct device *dev, unsigned int bw);
+void mtk_disp_exdma_set_srt_bw(struct device *dev, unsigned int bw);
 
 void mtk_disp_outproc_start(struct device *dev);
 void mtk_disp_outproc_stop(struct device *dev);
@@ -85,6 +87,7 @@ void mtk_dpi_stop(struct device *dev);
 unsigned int mtk_dpi_encoder_index(struct device *dev);
 void mtk_dpi_get_dsc_info(struct device *dev, struct dsc_info *dsc_info);
 void mtk_dsi_get_dsc_info(struct device *dev, struct dsc_info *dsc_info);
+void mtk_dpi_get_hrt_bw_by_datarate(struct device *dev, unsigned long long *bw_base);
 
 int mtk_dsc_clk_enable(struct device *dev);
 void mtk_dsc_clk_disable(struct device *dev);
@@ -98,10 +101,12 @@ void mtk_dsc_set_dsc_info(struct device *dev, const struct dsc_info *dsc_info);
 void mtk_dvo_start(struct device *dev);
 void mtk_dvo_stop(struct device *dev);
 unsigned int mtk_dvo_encoder_index(struct device *dev);
+void mtk_dvo_get_hrt_bw_by_datarate(struct device *dev, unsigned long long *bw_base);
 
 void mtk_dsi_ddp_start(struct device *dev);
 void mtk_dsi_ddp_stop(struct device *dev);
 unsigned int mtk_dsi_encoder_index(struct device *dev);
+void mtk_dsi_get_hrt_bw_by_datarate(struct device *dev, unsigned long long *bw_base);
 
 int mtk_gamma_clk_enable(struct device *dev);
 void mtk_gamma_clk_disable(struct device *dev);
@@ -187,6 +192,12 @@ unsigned int mtk_ovlsys_adaptor_layer_nr(struct device *dev);
 struct device *mtk_ovlsys_adaptor_dma_dev_get(struct device *dev);
 const u32 *mtk_ovlsys_adaptor_get_formats(struct device *dev);
 size_t mtk_ovlsys_adaptor_get_num_formats(struct device *dev);
+void mtk_ovlsys_adaptor_fifo_sel(struct device *dev, struct device *mmsys_dev, unsigned int id);
+void mtk_ovlsys_adaptor_get_channel_id(struct device *dev, unsigned int idx,
+				       unsigned int *channel_id);
+void mtk_ovlsys_adaptor_set_hrt_bw(struct device *dev, unsigned int idx, unsigned int bw);
+void mtk_ovlsys_adaptor_set_srt_bw(struct device *dev, unsigned int idx, unsigned int bw);
+bool mtk_ovlsys_adaptor_ready(struct device *dev);
 
 void mtk_ovl_adaptor_add_comp(struct device *dev, struct mtk_mutex *mutex);
 void mtk_ovl_adaptor_remove_comp(struct device *dev, struct mtk_mutex *mutex);

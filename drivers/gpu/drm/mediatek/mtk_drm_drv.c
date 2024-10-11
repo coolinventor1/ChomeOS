@@ -29,6 +29,8 @@
 
 #include "mtk_crtc.h"
 #include "mtk_ddp_comp.h"
+#include "mtk_disp_drv.h"
+#include "mtk_disp_pmqos.h"
 #include "mtk_drm_drv.h"
 #include "mtk_gem.h"
 
@@ -740,6 +742,8 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	drm_kms_helper_poll_init(drm);
 	drm_mode_config_reset(drm);
 
+	if (private->dpc_dev)
+		mtk_drm_mmdvfs_init(private->dpc_dev);
 	return 0;
 
 err_component_unbind:
@@ -840,6 +844,19 @@ static int mtk_drm_bind(struct device *dev)
 			return -EPROBE_DEFER;
 		}
 		private->vdisp_ao_dev = &pdev->dev;
+	}
+
+	if (private->dpc_node) {
+		pdev = of_find_device_by_node(private->dpc_node);
+		if (!pdev) {
+			dev_err(dev, "Waiting for dpc device %pOF\n",
+				private->dpc_node);
+			of_node_put(private->mutex_node);
+			of_node_put(private->vdisp_ao_node);
+			of_node_put(private->dpc_node);
+			return -EPROBE_DEFER;
+		}
+		private->dpc_dev = &pdev->dev;
 	}
 
 	private->mtk_drm_bound = true;
@@ -1003,6 +1020,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DISP_UFOE },
 	{ .compatible = "mediatek,mt8173-disp-wdma",
 	  .data = (void *)MTK_DISP_WDMA },
+	{ .compatible = "mediatek,mt8196-disp-dpc",
+	  .data = (void *)MTK_DPC },
 	{ .compatible = "mediatek,mt2701-dpi",
 	  .data = (void *)MTK_DPI },
 	{ .compatible = "mediatek,mt8167-dsi",
@@ -1098,6 +1117,11 @@ static int mtk_drm_probe(struct platform_device *pdev)
 						      (void *)&ovlsys_priv,
 						      sizeof(struct mtk_drm_ovlsys_private));
 		private->ddp_comp[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0].dev = &ovl_adaptor->dev;
+		if (!mtk_ovlsys_adaptor_ready(&ovl_adaptor->dev)) {
+			dev_dbg(&ovl_adaptor->dev, "Wait comp ready");
+			platform_device_unregister(ovl_adaptor);
+			return -EPROBE_DEFER;
+		}
 		mtk_ddp_comp_init(NULL, &private->ddp_comp[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0],
 				  DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0);
 		component_match_add(dev, &match, compare_dev, &ovl_adaptor->dev);
@@ -1114,6 +1138,12 @@ static int mtk_drm_probe(struct platform_device *pdev)
 						      PLATFORM_DEVID_AUTO,
 						      (void *)&ovlsys_priv,
 						      sizeof(struct mtk_drm_ovlsys_private));
+		if (!mtk_ovlsys_adaptor_ready(&ovl_adaptor->dev)) {
+			dev_dbg(&ovl_adaptor->dev, "Wait comp ready");
+			platform_device_unregister(ovl_adaptor);
+			return -EPROBE_DEFER;
+		}
+
 		private->ddp_comp[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1].dev = &ovl_adaptor->dev;
 		mtk_ddp_comp_init(NULL, &private->ddp_comp[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1],
 				  DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1);
@@ -1130,6 +1160,12 @@ static int mtk_drm_probe(struct platform_device *pdev)
 							    PLATFORM_DEVID_AUTO,
 							    (void *)&ovlsys_priv,
 							    sizeof(struct mtk_drm_ovlsys_private));
+		if (!mtk_ovlsys_adaptor_ready(&ovl_adaptor->dev)) {
+			dev_dbg(&ovl_adaptor->dev, "Wait comp ready");
+			platform_device_unregister(ovl_adaptor);
+			return -EPROBE_DEFER;
+		}
+
 		private->ddp_comp[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2].dev = &ovl_adaptor->dev;
 		mtk_ddp_comp_init(NULL, &private->ddp_comp[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2],
 				  DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2);
@@ -1168,6 +1204,12 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		if (comp_type == MTK_VDISP_AO) {
 			private->vdisp_ao_node = of_node_get(node);
 			dev_dbg(dev, "get vdisp_ao node");
+			continue;
+		}
+
+		if (comp_type == MTK_DPC) {
+			private->dpc_node = of_node_get(node);
+			dev_dbg(dev, "get dpc node");
 			continue;
 		}
 
@@ -1249,6 +1291,7 @@ static void mtk_drm_remove(struct platform_device *pdev)
 	pm_runtime_disable(&pdev->dev);
 	of_node_put(private->mutex_node);
 	of_node_put(private->vdisp_ao_node);
+	of_node_put(private->dpc_node);
 	for (i = 0; i < DDP_COMPONENT_DRM_ID_MAX; i++)
 		of_node_put(private->comp_node[i]);
 }

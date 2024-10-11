@@ -297,8 +297,7 @@ static const struct file_operations sched_debug_fops = {
 
 enum dl_param {
 	DL_RUNTIME = 0,
-	DL_PERIOD,
-	DL_DEFER
+	DL_PERIOD
 };
 
 static unsigned long long fair_server_period_max = (1ULL << 22) * NSEC_PER_USEC; /* ~4 seconds */
@@ -309,7 +308,7 @@ static ssize_t sched_fair_server_write(struct file *filp, const char __user *ubu
 {
 	unsigned long flags;
 	long cpu = (long) ((struct seq_file *) filp->private_data)->private;
-	u64 runtime, period, defer;
+	u64 runtime, period;
 	struct rq *rq = cpu_rq(cpu);
 	size_t err;
 	int retval;
@@ -323,7 +322,6 @@ static ssize_t sched_fair_server_write(struct file *filp, const char __user *ubu
 
 	runtime  = rq->fair_server.dl_runtime;
 	period = rq->fair_server.dl_period;
-	defer = rq->fair_server.dl_defer;
 
 	switch (param) {
 	case DL_RUNTIME:
@@ -336,17 +334,11 @@ static ssize_t sched_fair_server_write(struct file *filp, const char __user *ubu
 			goto out;
 		period = value;
 		break;
-	case DL_DEFER:
-		if (defer == value)
-			goto out;
-		defer = value;
-		break;
 	}
 
 	if (runtime > period ||
 	    period > fair_server_period_max ||
-	    period < fair_server_period_min ||
-	    defer > 1) {
+	    period < fair_server_period_min) {
 		cnt = -EINVAL;
 		goto out;
 	}
@@ -356,17 +348,9 @@ static ssize_t sched_fair_server_write(struct file *filp, const char __user *ubu
 		dl_server_stop(&rq->fair_server);
 	}
 
-	/*
-	 * The defer does not change utilization, so just
-	 * setting it is enough.
-	 */
-	if (rq->fair_server.dl_defer != defer) {
-		rq->fair_server.dl_defer = defer;
-	} else {
-		retval = dl_server_apply_params(&rq->fair_server, runtime, period, 0);
-		if (retval)
-			cnt = retval;
-	}
+	retval = dl_server_apply_params(&rq->fair_server, runtime, period, 0);
+	if (retval)
+		cnt = retval;
 
 	if (rq->cfs.h_nr_running)
 		dl_server_start(&rq->fair_server);
@@ -390,8 +374,6 @@ static size_t sched_fair_server_show(struct seq_file *m, void *v, enum dl_param 
 	case DL_PERIOD:
 		value = rq->fair_server.dl_period;
 		break;
-	case DL_DEFER:
-		value = rq->fair_server.dl_defer;
 	}
 
 	seq_printf(m, "%llu\n", value);
@@ -449,31 +431,6 @@ static const struct file_operations fair_server_period_fops = {
 	.release	= single_release,
 };
 
-static ssize_t
-sched_fair_server_defer_write(struct file *filp, const char __user *ubuf,
-			      size_t cnt, loff_t *ppos)
-{
-	return sched_fair_server_write(filp, ubuf, cnt, ppos, DL_DEFER);
-}
-
-static int sched_fair_server_defer_show(struct seq_file *m, void *v)
-{
-	return sched_fair_server_show(m, v, DL_DEFER);
-}
-
-static int sched_fair_server_defer_open(struct inode *inode, struct file *filp)
-{
-	return single_open(filp, sched_fair_server_defer_show, inode->i_private);
-}
-
-static const struct file_operations fair_server_defer_fops = {
-	.open		= sched_fair_server_defer_open,
-	.write		= sched_fair_server_defer_write,
-	.read		= seq_read,
-	.llseek		= seq_lseek,
-	.release	= single_release,
-};
-
 static struct dentry *debugfs_sched;
 
 static void debugfs_fair_server_init(void)
@@ -494,7 +451,6 @@ static void debugfs_fair_server_init(void)
 
 		debugfs_create_file("runtime", 0644, d_cpu, (void *) cpu, &fair_server_runtime_fops);
 		debugfs_create_file("period", 0644, d_cpu, (void *) cpu, &fair_server_period_fops);
-		debugfs_create_file("defer", 0644, d_cpu, (void *) cpu, &fair_server_defer_fops);
 	}
 }
 

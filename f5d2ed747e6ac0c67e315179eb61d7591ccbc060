@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f360c27_34a840a4",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-10-11T09:26:30Z",
+      "side": 0,
+      "message": "Is this deleted accidentally?",
+      "revId": "f5d2ed747e6ac0c67e315179eb61d7591ccbc060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

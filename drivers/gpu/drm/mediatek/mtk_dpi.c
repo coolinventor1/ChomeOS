@@ -956,6 +956,20 @@ void mtk_dpi_get_dsc_info(struct device *dev, struct dsc_info *dsc_info)
 	dev_info(dev, "get dsc info, compression_enable:%d\n", dsc_info->compression_enable);
 }
 
+void mtk_dpi_get_hrt_bw_by_datarate(struct device *dev, unsigned long long *bw_base)
+{
+	struct mtk_dpi *dpi = dev_get_drvdata(dev);
+	int htotal, vtotal, vrefresh;
+
+	htotal = dpi->mode.htotal;
+	vtotal = dpi->mode.vtotal;
+	vrefresh = drm_mode_vrefresh(&dpi->mode);
+
+	*bw_base = (unsigned long long)div_u64(vtotal * htotal * vrefresh * 4, 1000000);
+
+	dev_dbg(dev, "Frame Bw:%llu", *bw_base);
+}
+
 static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 {
 	struct mtk_dpi *dpi = dev_get_drvdata(dev);

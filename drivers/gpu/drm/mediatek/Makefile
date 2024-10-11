@@ -13,6 +13,7 @@ mediatek-drm-y := mtk_crtc.o \
 		  mtk_disp_ovlsys_adaptor.o \
 		  mtk_disp_ovl.o \
 		  mtk_disp_ovl_adaptor.o \
+		  mtk_disp_pmqos.o \
 		  mtk_disp_rdma.o \
 		  mtk_drm_drv.o \
 		  mtk_dsi.o \
@@ -43,3 +44,5 @@ mtk-dp-objs := 	mtk_dp.o \
 		  mtk_dp_hdcp2.o
 
 obj-$(CONFIG_DRM_MEDIATEK_DP) += mtk-dp.o
+
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/mtk-interconnect/

@@ -8,6 +8,7 @@
 #include <linux/mailbox_controller.h>
 #include <linux/of.h>
 #include <linux/pm_runtime.h>
+#include <linux/soc/mediatek/mtk-dpc.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 #include <linux/soc/mediatek/mtk-mmsys.h>
 #include <linux/soc/mediatek/mtk-mutex.h>
@@ -16,6 +17,8 @@
 
 #include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
+#include <drm/drm_fourcc.h>
+#include <drm/drm_framebuffer.h>
 #include <drm/display/drm_dsc_helper.h>
 #include <drm/drm_probe_helper.h>
 #include <drm/drm_vblank.h>
@@ -23,71 +26,10 @@
 
 #include "mtk_crtc.h"
 #include "mtk_ddp_comp.h"
+#include "mtk_disp_pmqos.h"
 #include "mtk_drm_drv.h"
 #include "mtk_gem.h"
 #include "mtk_plane.h"
-
-/*
- * struct mtk_crtc - MediaTek specific crtc structure.
- * @base: crtc object.
- * @enabled: records whether crtc_enable succeeded
- * @planes: array of 4 drm_plane structures, one for each overlay plane
- * @pending_planes: whether any plane has pending changes to be applied
- * @mmsys_dev: pointer to the mmsys device for configuration registers
- * @mutex: handle to one of the ten disp_mutex streams
- * @ddp_comp_nr: number of components in ddp_comp
- * @ddp_comp: array of pointers the mtk_ddp_comp structures used by this crtc
- *
- * TODO: Needs update: this header is missing a bunch of member descriptions.
- */
-struct mtk_crtc {
-	struct drm_crtc			base;
-	bool				enabled;
-
-	bool				pending_needs_vblank;
-	struct drm_pending_vblank_event	*event;
-
-	struct drm_plane		*planes;
-	unsigned int			layer_nr;
-	bool				pending_planes;
-	bool				pending_async_planes;
-
-#if IS_REACHABLE(CONFIG_MTK_CMDQ)
-	struct cmdq_client		cmdq_client;
-	struct cmdq_pkt			cmdq_handle;
-	u32				cmdq_event;
-	u32				cmdq_vblank_cnt;
-	wait_queue_head_t		cb_blocking_queue;
-
-	struct cmdq_client		sec_cmdq_client;
-	bool				sec_cmdq_working;
-	wait_queue_head_t		sec_cb_blocking_queue;
-#endif
-
-	struct device			*mmsys_dev[MAX_MMSYS];
-	struct device			*dma_dev;
-	struct device			*vdisp_ao_dev;
-	struct mtk_mutex		*mutex[MAX_MMSYS];
-	unsigned int			ddp_comp_nr;
-	struct mtk_ddp_comp		**ddp_comp;
-	enum mtk_drm_mmsys		*ddp_comp_sys;
-	bool				exist[MAX_MMSYS];
-	unsigned int			num_conn_routes;
-	const struct mtk_drm_route	*conn_routes;
-	enum mtk_drm_mmsys		conn_routes_sys;
-
-	/* lock for display hardware access */
-	struct mutex			hw_lock;
-	bool				config_updating;
-	/* lock for config_updating to cmd buffer */
-	spinlock_t			config_lock;
-
-	/* support crc */
-	struct mtk_ddp_comp		*crc_provider;
-	struct drm_vblank_work		crc_work;
-
-	bool				sec_on;
-};
 
 struct mtk_crtc_state {
 	struct drm_crtc_state		base;
@@ -97,6 +39,8 @@ struct mtk_crtc_state {
 	unsigned int			pending_width;
 	unsigned int			pending_height;
 	unsigned int			pending_vrefresh;
+	unsigned int			pending_hrt_bw;
+	unsigned int			pending_channel_bw[BW_CHANNEL_NR];
 };
 
 struct mtk_crtc_comp_info {
@@ -384,6 +328,7 @@ static void mtk_crtc_reset(struct drm_crtc *crtc)
 static struct drm_crtc_state *mtk_crtc_duplicate_state(struct drm_crtc *crtc)
 {
 	struct mtk_crtc_state *state;
+	int i;
 
 	state = kmalloc(sizeof(*state), GFP_KERNEL);
 	if (!state)
@@ -394,6 +339,9 @@ static struct drm_crtc_state *mtk_crtc_duplicate_state(struct drm_crtc *crtc)
 	WARN_ON(state->base.crtc != crtc);
 	state->base.crtc = crtc;
 	state->pending_config = false;
+	state->pending_hrt_bw = NO_PENDING_HRT;
+	for (i = 0; i < BW_CHANNEL_NR; i++)
+		state->pending_channel_bw[i] = NO_PENDING_HRT;
 
 	return &state->base;
 }
@@ -508,6 +456,166 @@ struct mtk_ddp_comp *mtk_ddp_comp_for_plane(struct drm_crtc *crtc,
 	return NULL;
 }
 
+static unsigned int mtk_crtc_hrt_frame_bw(struct drm_crtc *crtc)
+{
+	unsigned long long bw = 0;
+	struct mtk_crtc *mtk_crtc;
+	struct mtk_ddp_comp *output_comp;
+
+	mtk_crtc = to_mtk_crtc(crtc);
+
+	output_comp = mtk_crtc->ddp_comp[mtk_crtc->ddp_comp_nr - 1];
+	mtk_ddp_comp_hrt_bw_get(output_comp, &bw);
+
+	return (unsigned int)bw;
+}
+
+static void mtk_crtc_pre_update_hrt_state(struct drm_crtc *crtc)
+{
+	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct mtk_crtc_state *state;
+	unsigned int bw = 0;
+	unsigned int count = 0;
+	int i, j;
+
+	state = to_mtk_crtc_state(mtk_crtc->base.state);
+	bw = mtk_crtc_hrt_frame_bw(crtc);
+
+	for (i = 0; i < mtk_crtc->layer_nr; i++) {
+		struct drm_plane *plane = &mtk_crtc->planes[i];
+		struct mtk_plane_state *plane_state;
+
+		plane_state = to_mtk_plane_state(plane->state);
+		if (plane_state->pending.enable) {
+			const struct drm_format_info *info = plane->state->fb->format;
+			int bpp;
+
+			count++;
+			bpp = drm_format_info_bpp(info, 0);
+			mtk_crtc->qos_ctx->plane_hrt_req[i] = bw * bpp / 8 / 4;
+		} else {
+			mtk_crtc->qos_ctx->plane_hrt_req[i] = 0;
+		}
+	}
+
+	bw = bw * count;
+	if (bw >= mtk_crtc->qos_ctx->last_hrt_req)
+		mtk_disp_set_hrt_bw(mtk_crtc, bw);
+	else if (bw < mtk_crtc->qos_ctx->last_hrt_req)
+		state->pending_hrt_bw = bw;
+	mtk_crtc->qos_ctx->last_hrt_req = bw;
+
+	for (i = 0; i < BW_CHANNEL_NR; i++) {
+		unsigned int channel_bw = 0;
+
+		for (j = 0; j < mtk_crtc->layer_nr; j++)
+			if (mtk_crtc->qos_ctx->plane_channel_id[j] == i)
+				channel_bw += mtk_crtc->qos_ctx->plane_hrt_req[j];
+
+		if (channel_bw >= mtk_crtc->qos_ctx->last_channel_hrt_req[i])
+			mtk_disp_set_channel_hrt_bw(mtk_crtc, channel_bw, i);
+		else if (channel_bw < mtk_crtc->qos_ctx->last_channel_hrt_req[i])
+			state->pending_channel_bw[i] = channel_bw;
+
+		mtk_crtc->qos_ctx->last_channel_hrt_req[i] = channel_bw;
+	}
+
+	for (i = 0; i < mtk_crtc->layer_nr; i++) {
+		struct drm_plane *plane = &mtk_crtc->planes[i];
+		struct mtk_plane_state *plane_state;
+		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+
+		plane_state = to_mtk_plane_state(plane->state);
+
+		if (mtk_crtc->qos_ctx->plane_hrt_req[i] < mtk_crtc->qos_ctx->last_plane_hrt_req[i])
+			plane_state->pending.hrt_bw = mtk_crtc->qos_ctx->plane_hrt_req[i];
+		else if (mtk_crtc->qos_ctx->plane_hrt_req[i] >
+			 mtk_crtc->qos_ctx->last_plane_hrt_req[i])
+			mtk_ddp_comp_hrt_bw_set(comp, i, mtk_crtc->qos_ctx->plane_hrt_req[i]);
+
+		mtk_crtc->qos_ctx->last_plane_hrt_req[i] = mtk_crtc->qos_ctx->plane_hrt_req[i];
+	}
+}
+
+static void mtk_crtc_post_update_hrt_state(struct mtk_crtc *mtk_crtc)
+{
+	struct mtk_crtc_state *state = to_mtk_crtc_state(mtk_crtc->base.state);
+	int i;
+
+	for (i = 0; i < mtk_crtc->layer_nr; i++) {
+		struct drm_plane *plane = &mtk_crtc->planes[i];
+		struct mtk_plane_state *plane_state;
+		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+
+		plane_state = to_mtk_plane_state(plane->state);
+		if (plane_state->pending.hrt_bw != NO_PENDING_HRT)
+			mtk_ddp_comp_hrt_bw_set(comp, i, plane_state->pending.hrt_bw);
+	}
+
+	if (state->pending_hrt_bw != NO_PENDING_HRT)
+		mtk_disp_set_hrt_bw(mtk_crtc, state->pending_hrt_bw);
+
+	for (i = 0; i < BW_CHANNEL_NR; i++)
+		if (state->pending_channel_bw[i] != NO_PENDING_HRT)
+			mtk_disp_set_channel_hrt_bw(mtk_crtc, state->pending_channel_bw[i], i);
+}
+
+static void mtk_crtc_update_srt_state(struct drm_crtc *crtc)
+{
+	struct mtk_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct mtk_crtc_state *state;
+	unsigned int total_srt = 0;
+	unsigned int vdisplay, vtotal, vrefresh;
+	int i, j;
+
+	state = to_mtk_crtc_state(mtk_crtc->base.state);
+
+	vdisplay = crtc->state->adjusted_mode.vdisplay;
+	vtotal = crtc->state->adjusted_mode.vtotal;
+	vrefresh = drm_mode_vrefresh(&crtc->state->adjusted_mode);
+
+	for (i = 0; i < mtk_crtc->layer_nr; i++) {
+		struct drm_plane *plane = &mtk_crtc->planes[i];
+		struct mtk_plane_state *plane_state;
+		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+
+		plane_state = to_mtk_plane_state(plane->state);
+		if (plane_state->pending.enable) {
+			const struct drm_format_info *info = plane->state->fb->format;
+			int bpp;
+			unsigned long long bw;
+
+			/* SRT BW = w * h * bpp * vrefresh * blanking_ratio */
+			bpp = drm_format_info_bpp(info, 0);
+			bw = plane_state->pending.width * plane_state->pending.height * bpp / 8;
+			do_div(bw, 1000);
+			bw *= vtotal / vdisplay * vrefresh;
+			do_div(bw, 1000);
+			mtk_crtc->qos_ctx->plane_srt_req[i] = bw;
+		} else {
+			mtk_crtc->qos_ctx->plane_srt_req[i] = 0;
+		}
+
+		if (mtk_crtc->qos_ctx->plane_srt_req[i] != mtk_crtc->qos_ctx->last_plane_srt_req[i])
+			mtk_ddp_comp_srt_bw_set(comp, i, mtk_crtc->qos_ctx->plane_srt_req[i]);
+
+		mtk_crtc->qos_ctx->last_plane_srt_req[i] = mtk_crtc->qos_ctx->plane_srt_req[i];
+		total_srt += mtk_crtc->qos_ctx->plane_srt_req[i];
+	}
+
+	mtk_disp_clear_channel_srt_bw(mtk_crtc);
+	mtk_disp_set_srt_bw(mtk_crtc, total_srt);
+	for (i = 0; i < BW_CHANNEL_NR; i++) {
+		unsigned int channel_bw = 0;
+
+		for (j = 0; j < mtk_crtc->layer_nr; j++)
+			if (mtk_crtc->qos_ctx->plane_channel_id[j] == i)
+				channel_bw += mtk_crtc->qos_ctx->plane_srt_req[j];
+
+		mtk_disp_set_channel_srt_bw(mtk_crtc, channel_bw, i);
+	}
+}
+
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 {
@@ -533,6 +641,8 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 		mtk_crtc = container_of(cmdq_cl, struct mtk_crtc, cmdq_client);
 
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
+
+	mtk_crtc_post_update_hrt_state(mtk_crtc);
 
 	spin_lock_irqsave(&mtk_crtc->config_lock, flags);
 	if (mtk_crtc->config_updating)
@@ -598,6 +708,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 	int ret;
 	int i, j;
 	enum mtk_drm_mmsys mmsys;
+	struct mtk_ddp_comp *output_comp;
 
 	if (WARN_ON(!crtc->state))
 		return -EINVAL;
@@ -627,6 +738,13 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 		return ret;
 	}
 
+	mtk_drm_set_mmclk_by_pixclk(crtc, crtc->state->adjusted_mode.crtc_clock / 1000, __func__);
+	pr_debug("crtc%d (%dx%d-%dx%d) mtk_drm_set_mmclk_by_pixclk: %d Mpixels/s",
+		 drm_crtc_index(crtc), crtc->state->adjusted_mode.crtc_hdisplay,
+		 crtc->state->adjusted_mode.crtc_vdisplay, crtc->state->adjusted_mode.crtc_htotal,
+		 crtc->state->adjusted_mode.crtc_vtotal,
+		 crtc->state->adjusted_mode.crtc_clock / 1000);
+
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (mtk_crtc->exist[i])
 			mtk_mmsys_top_clk_enable(mtk_crtc->mmsys_dev[i]);
@@ -653,6 +771,13 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (mtk_crtc->exist[i])
 			mtk_mmsys_default_config(mtk_crtc->mmsys_dev[i]);
+
+	output_comp = mtk_crtc->ddp_comp[mtk_crtc->ddp_comp_nr - 1];
+	if (output_comp) {
+		mmsys = mtk_crtc->ddp_comp_sys[0];
+		mtk_ddp_comp_fifo_sel(mtk_crtc->ddp_comp[0], mtk_crtc->mmsys_dev[mmsys],
+				      output_comp->id);
+	}
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr - 1; i++) {
 		mmsys = mtk_crtc->ddp_comp_sys[i];
@@ -774,6 +899,7 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_crtc *mtk_crtc)
 		if (mtk_crtc->exist[i])
 			mtk_mmsys_top_clk_disable(mtk_crtc->mmsys_dev[i]);
 
+	mtk_drm_set_mmclk_by_pixclk(crtc, 0, __func__);
 	pm_runtime_put_sync(drm->dev);
 
 	if (crtc->state->event && !crtc->state->active) {
@@ -869,6 +995,8 @@ static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)
 	int i, ret = 0;
 	unsigned long flags;
 
+	mtk_crtc_pre_update_hrt_state(crtc);
+	mtk_crtc_update_srt_state(crtc);
 	mutex_lock(&mtk_crtc->hw_lock);
 
 	spin_lock_irqsave(&mtk_crtc->config_lock, flags);
@@ -1194,6 +1322,17 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 		}
 	}
 
+#if IS_REACHABLE(CONFIG_DPC)
+	if (mtk_crtc->dpc_dev) {
+		ret = pm_runtime_resume_and_get(mtk_crtc->dpc_dev);
+		if (ret < 0) {
+			DRM_DEV_ERROR(mtk_crtc->dpc_dev,
+				      "Failed to enable power domain: %d\n", ret);
+			return;
+		}
+		dpc_config(mtk_crtc->dpc_dev, DPC_SUBSYS_DISP, true);
+	}
+#endif
 	mtk_crtc_update_output(crtc, state);
 
 	/* Get dsc_info from output comp */
@@ -1240,7 +1379,6 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
 	if (!mtk_crtc->enabled)
 		return;
-
 	mtk_crtc_disable_secure_state(crtc);
 
 	for (i = 0; i < MAX_MMSYS; i++)
@@ -1271,6 +1409,16 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 
 	drm_crtc_vblank_off(crtc);
 	mtk_crtc_ddp_hw_fini(mtk_crtc);
+
+#if IS_REACHABLE(CONFIG_DPC)
+	if (mtk_crtc->dpc_dev) {
+		dpc_config(mtk_crtc->dpc_dev, DPC_SUBSYS_DISP, false);
+		ret = pm_runtime_put(mtk_crtc->dpc_dev);
+		if (ret < 0)
+			DRM_DEV_ERROR(mtk_crtc->dpc_dev,
+				      "Failed to disable power domain: %d\n", ret);
+	}
+#endif
 
 	if (mmsys_cnt == 1) {
 		ret = pm_runtime_put(comp->dev);
@@ -1563,6 +1711,10 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 	if (!mtk_crtc)
 		return -ENOMEM;
 
+	mtk_crtc->qos_ctx = devm_kzalloc(dev, sizeof(struct mtk_crtc_qos_ctx), GFP_KERNEL);
+	if (!mtk_crtc->qos_ctx)
+		return -ENOMEM;
+
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (priv->all_drm_private[i])
 			mtk_crtc->mmsys_dev[i] = priv->all_drm_private[i]->mmsys_dev;
@@ -1650,6 +1802,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 	mtk_crtc->dma_dev = mtk_ddp_comp_dma_dev_get(&priv->ddp_comp[path[0].comp_id]);
 
 	mtk_crtc->vdisp_ao_dev = priv->vdisp_ao_dev;
+	mtk_crtc->dpc_dev = priv->dpc_dev;
 	ret = mtk_crtc_init(drm_dev, mtk_crtc, crtc_i);
 	if (ret < 0)
 		return ret;
@@ -1659,6 +1812,11 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 	drm_crtc_enable_color_mgmt(&mtk_crtc->base, 0, has_ctm, gamma_lut_size);
 	mutex_init(&mtk_crtc->hw_lock);
 	spin_lock_init(&mtk_crtc->config_lock);
+
+	if (mtk_crtc->layer_nr)
+		for (i = 0; i < mtk_crtc->layer_nr; i++)
+			mtk_ddp_comp_channel_id_get(&priv->ddp_comp[path[0].comp_id], i,
+						    &mtk_crtc->qos_ctx->plane_channel_id[i]);
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	mtk_crtc->cmdq_client.client.dev = mtk_crtc->mmsys_dev[priv->data->mmsys_id];

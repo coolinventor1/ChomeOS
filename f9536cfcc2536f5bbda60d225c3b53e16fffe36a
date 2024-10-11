@@ -16,6 +16,24 @@
       "message": "please add `UPSTREAM-TASK\u003db:372732227`",
       "revId": "f9536cfcc2536f5bbda60d225c3b53e16fffe36a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697d63cb_bfe5c0a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1361667
+      },
+      "writtenOn": "2024-10-11T07:45:53Z",
+      "side": 1,
+      "message": "added, can you please cc me to bug id 372732227",
+      "parentUuid": "6b9da447_eaac5211",
+      "revId": "f9536cfcc2536f5bbda60d225c3b53e16fffe36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

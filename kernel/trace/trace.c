@@ -10504,9 +10504,13 @@ __init static void enable_instances(void)
 			continue;
 		}
 
-		/* Only allow non mapped buffers to be deleted */
-		if (!start)
-			trace_array_put(tr);
+		/*
+		 * If start is set, then this is a mapped buffer, and
+		 * cannot be deleted by user space, so keep the reference
+		 * to it.
+		 */
+		if (start)
+			tr->ref++;
 	}
 }
 

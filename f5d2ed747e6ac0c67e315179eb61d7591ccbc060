@@ -16,6 +16,24 @@
       "message": "Is this deleted accidentally?",
       "revId": "f5d2ed747e6ac0c67e315179eb61d7591ccbc060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ba4da5_e715d209",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-10-12T16:35:09Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "1f360c27_34a840a4",
+      "revId": "f5d2ed747e6ac0c67e315179eb61d7591ccbc060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

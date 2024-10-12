@@ -1040,8 +1040,11 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 	data = msg->buffer;
 
 	if (mtk_dp->disp_state == DP_DISP_STATE_SUSPENDING ||
-	    mtk_dp->disp_state == DP_DISP_STATE_SUSPEND)
-		return -EAGAIN;
+	    mtk_dp->disp_state == DP_DISP_STATE_SUSPEND ||
+	    !mtk_dp->training_info.cable_plug_in) {
+		msg->reply = DP_AUX_NATIVE_REPLY_NACK | DP_AUX_I2C_REPLY_NACK;
+		return -EIO;
+	}
 
 	switch (cmd) {
 	case DP_AUX_I2C_MOT:

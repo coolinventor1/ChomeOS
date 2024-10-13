@@ -16,6 +16,24 @@
       "message": "Any reason why https://patchwork.freedesktop.org/patch/573011/?series\u003d127858 from the same series is not included?",
       "revId": "b3fc187cd000bab4d8c2b813a092d7e46d3bd316",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c09be7c1_1c461afa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2024-10-13T23:51:18Z",
+      "side": 1,
+      "message": "That patch already backport into cros kernel 6.6 branch.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5471102",
+      "parentUuid": "87e425cb_e9ecd935",
+      "revId": "b3fc187cd000bab4d8c2b813a092d7e46d3bd316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

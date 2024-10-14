@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45bac9dc_738cbd9a",
+        "filename": "fs/proc/base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-10-14T06:18:42Z",
+      "side": 1,
+      "message": "Referred to https://lore.kernel.org/all/20240802080225.89408-1-adrian.ratiu@collabora.com/ which is accepted upstream",
+      "revId": "cf9688256ade4ec504d9886f819eb168126e05c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

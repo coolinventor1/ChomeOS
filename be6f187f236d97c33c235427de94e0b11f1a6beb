@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b6e0ca_03a53fd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-10-14T14:29:52Z",
+      "side": 1,
+      "message": "Looks right as a short term fix. Reverting an UPSTREAM patch is debt, though, so we\u0027ll need to make sure upstream gets fixed.",
+      "revId": "be6f187f236d97c33c235427de94e0b11f1a6beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

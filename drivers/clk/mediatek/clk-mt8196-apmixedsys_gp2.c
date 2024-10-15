@@ -51,12 +51,12 @@
 #define MT8196_PLL_FMIN		(1500UL * MHZ)
 #define MT8196_INTEGER_BITS	8
 
-#define PLL_FENC(_id, _name, _fenc_sta_ofs, _fenc_sta_bit,	\
+#define PLL_FENC(_id, _name, _reg, _fenc_sta_ofs, _fenc_sta_bit,\
 		 _flags, _pd_reg, _pd_shift,			\
 		 _pcw_reg, _pcw_shift, _pcwbits) {		\
 		.id = _id,					\
 		.name = _name,					\
-		.reg = 0,					\
+		.reg = _reg,					\
 		.fenc_sta_ofs = _fenc_sta_ofs,			\
 		.fenc_sta_bit = _fenc_sta_bit,			\
 		.flags = (_flags | CLK_FENC_ENABLE),		\
@@ -71,31 +71,31 @@
 	}
 
 static const struct mtk_pll_data apmixed2_plls[] = {
-	PLL_FENC(CLK_APMIXED2_MAINPLL2, "mainpll2",
+	PLL_FENC(CLK_APMIXED2_MAINPLL2, "mainpll2", MAINPLL2_CON0,
 		0x03C, 6, 0,
 		MAINPLL2_CON1, 24,
 		MAINPLL2_CON1, 0, 22),
-	PLL_FENC(CLK_APMIXED2_UNIVPLL2, "univpll2",
+	PLL_FENC(CLK_APMIXED2_UNIVPLL2, "univpll2", UNIVPLL2_CON0,
 		0x03C, 5, 0,
 		UNIVPLL2_CON1, 24,
 		UNIVPLL2_CON1, 0, 22),
-	PLL_FENC(CLK_APMIXED2_MMPLL2, "mmpll2",
+	PLL_FENC(CLK_APMIXED2_MMPLL2, "mmpll2", MMPLL2_CON0,
 		0x03C, 4, 0,
 		MMPLL2_CON1, 24,
 		MMPLL2_CON1, 0, 22),
-	PLL_FENC(CLK_APMIXED2_IMGPLL, "imgpll",
+	PLL_FENC(CLK_APMIXED2_IMGPLL, "imgpll", IMGPLL_CON0,
 		0x03C, 3, 0,
 		IMGPLL_CON1, 24,
 		IMGPLL_CON1, 0, 22),
-	PLL_FENC(CLK_APMIXED2_TVDPLL1, "tvdpll1",
+	PLL_FENC(CLK_APMIXED2_TVDPLL1, "tvdpll1", TVDPLL1_CON0,
 		0x03C, 2, 0,
 		TVDPLL1_CON1, 24,
 		TVDPLL1_CON1, 0, 22),
-	PLL_FENC(CLK_APMIXED2_TVDPLL2, "tvdpll2",
+	PLL_FENC(CLK_APMIXED2_TVDPLL2, "tvdpll2", TVDPLL2_CON0,
 		0x03C, 1, 0,
 		TVDPLL2_CON1, 24,
 		TVDPLL2_CON1, 0, 22),
-	PLL_FENC(CLK_APMIXED2_TVDPLL3, "tvdpll3",
+	PLL_FENC(CLK_APMIXED2_TVDPLL3, "tvdpll3", TVDPLL3_CON0,
 		0x03C, 0, 0,
 		TVDPLL3_CON1, 24,
 		TVDPLL3_CON1, 0, 22),

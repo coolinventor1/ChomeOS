@@ -129,12 +129,12 @@
 #define MT8196_PLL_FMIN		(1500UL * MHZ)
 #define MT8196_INTEGER_BITS	8
 
-#define PLL_FENC(_id, _name, _fenc_sta_ofs, _fenc_sta_bit,	\
+#define PLL_FENC(_id, _name, _reg, _fenc_sta_ofs, _fenc_sta_bit,\
 			_flags, _pd_reg, _pd_shift,		\
 			 _pcw_reg, _pcw_shift, _pcwbits) {	\
 		.id = _id,					\
 		.name = _name,					\
-		.reg = 0,					\
+		.reg = _reg,					\
 		.fenc_sta_ofs = _fenc_sta_ofs,			\
 		.fenc_sta_bit = _fenc_sta_bit,			\
 		.flags = (_flags | CLK_FENC_ENABLE),		\
@@ -704,11 +704,11 @@ static const struct mtk_mux vlp_ck_muxes[] = {
 };
 
 static const struct mtk_pll_data vlp_ck_plls[] = {
-	PLL_FENC(CLK_VLP_CK_VLP_APLL1, "vlp_apll1",
+	PLL_FENC(CLK_VLP_CK_VLP_APLL1, "vlp_apll1", VLP_APLL1_CON0,
 		0x0358, 1, 0,
 		VLP_APLL1_CON1, 24,
 		VLP_APLL1_CON2, 0, 32),
-	PLL_FENC(CLK_VLP_CK_VLP_APLL2, "vlp_apll2",
+	PLL_FENC(CLK_VLP_CK_VLP_APLL2, "vlp_apll2", VLP_APLL2_CON0,
 		0x0358, 0, 0,
 		VLP_APLL2_CON1, 24,
 		VLP_APLL2_CON2, 0, 32),

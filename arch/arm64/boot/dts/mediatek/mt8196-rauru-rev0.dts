@@ -31,7 +31,7 @@
 
 &sound {
 	compatible = "mediatek,mt8196-nau8825-sound";
-	model = "mt8196_n8825";
+	model = "mt8196_nau8318_8825";
 	mediatek,adsp = <&adsp>;
 	mediatek,dai-link = "AFE_SOF_DL_24CH", "AFE_SOF_DL1", "AFE_SOF_UL0",
 			"AFE_SOF_UL1", "AFE_SOF_UL2", "HDMI_FE", "I2SIN6_BE",

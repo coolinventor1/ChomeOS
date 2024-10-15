@@ -569,13 +569,13 @@
 
 		afe_dma_mem_reserved: snd-dma-mem-region@90600000 {
 			compatible = "shared-dma-pool";
-			reg = <0 0x90600000 0 0x100000>;
+			reg = <0 0x90600000 0 0x200000>;
 			no-map;
 		};
 
-		adsp_dma_mem_reserved: adsp-dma-mem-region@90700000 {
+		adsp_dma_mem_reserved: adsp-dma-mem-region@90800000 {
 			compatible = "shared-dma-pool";
-			reg = <0 0x90700000 0 0x100000>;
+			reg = <0 0x90800000 0 0x100000>;
 			no-map;
 		};
 

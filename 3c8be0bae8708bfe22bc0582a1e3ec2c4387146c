@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cbff409_c448a47f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-10-15T22:58:11Z",
+      "side": 1,
+      "message": "The mentioned fix commit is already a part of this series.",
+      "revId": "3c8be0bae8708bfe22bc0582a1e3ec2c4387146c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -17,6 +17,7 @@
 #include <linux/regmap.h>
 #include <linux/of_device.h>
 #include <linux/arm-smccc.h> /* for Kernel Native SMC API */
+#include <linux/of_reserved_mem.h>
 #include <linux/soc/mediatek/mtk_sip_svc.h> /* for SMC ID table */
 
 #include "mt8196-afe-common.h"
@@ -1231,6 +1232,7 @@ static int mt8196_echo_ref_xrun_assert_set(struct snd_kcontrol *kcontrol,
 	return 0;
 }
 
+#if IS_ENABLED(CONFIG_SND_SOC_MTK_SRAM)
 static int mt8196_sram_size_get(struct snd_kcontrol *kcontrol,
 				struct snd_ctl_elem_value *ucontrol)
 {
@@ -1243,6 +1245,7 @@ static int mt8196_sram_size_get(struct snd_kcontrol *kcontrol,
 
 	return 0;
 }
+#endif
 
 static int mt8196_vow_barge_in_irq_id_get(struct snd_kcontrol *kcontrol,
 					  struct snd_ctl_elem_value *ucontrol)
@@ -1632,8 +1635,10 @@ static const struct snd_kcontrol_new mt8196_pcm_kcontrols[] = {
 		       mt8196_primary_scene_get, mt8196_primary_scene_set),
 	SOC_SINGLE_EXT("voip_rx_scenario", SND_SOC_NOPM, 0, 0x1, 0,
 		       mt8196_voip_scene_get, mt8196_voip_scene_set),
+#if IS_ENABLED(CONFIG_SND_SOC_MTK_SRAM)
 	SOC_SINGLE_EXT("sram_size", SND_SOC_NOPM, 0, 0xffffffff, 0,
 		       mt8196_sram_size_get, NULL),
+#endif
 	SOC_SINGLE_EXT("vow_barge_in_irq_id", SND_SOC_NOPM, 0, 0x3ffff, 0,
 		       mt8196_vow_barge_in_irq_id_get, NULL),
 #if IS_ENABLED(CONFIG_SND_SOC_MTK_AUDIO_DSP) && !defined(SKIP_SB_DSP)
@@ -5914,6 +5919,7 @@ static int mt8196_afe_pcm_copy(struct snd_pcm_substream *substream,
 	return ret;
 }
 
+#if IS_ENABLED(CONFIG_SND_SOC_MTK_SRAM)
 static int mt8196_set_memif_sram_mode(struct device *dev,
 				      enum mtk_audio_sram_mode sram_mode)
 {
@@ -6059,6 +6065,7 @@ static int mt8196_set_sram_mode(struct device *dev,
 static const struct mtk_audio_sram_ops mt8196_sram_ops = {
 	.set_sram_mode = mt8196_set_sram_mode,
 };
+#endif
 
 static u32 copy_from_buffer_request(void *dest, size_t destsize, const void *src,
 				    size_t srcsize, u32 offset, size_t request)
@@ -10977,6 +10984,10 @@ static int mt8196_afe_pcm_dev_probe(struct platform_device *pdev)
 
 	pr_info("+%s()\n", __func__);
 
+	ret = of_reserved_mem_device_init(&pdev->dev);
+	if (ret)
+		dev_dbg(&pdev->dev, "failed to assign memory region: %d\n", ret);
+
 	ret = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(34));
 	if (ret)
 		return ret;
@@ -11048,6 +11059,7 @@ static int mt8196_afe_pcm_dev_probe(struct platform_device *pdev)
 	if (ret)
 		dev_info(dev, "init gpio error\n");
 
+#if IS_ENABLED(CONFIG_SND_SOC_MTK_SRAM)
 	/* init sram */
 	afe->sram = devm_kzalloc(&pdev->dev, sizeof(struct mtk_audio_sram),
 				 GFP_KERNEL);
@@ -11057,6 +11069,7 @@ static int mt8196_afe_pcm_dev_probe(struct platform_device *pdev)
 	ret = mtk_audio_sram_init(dev, afe->sram, &mt8196_sram_ops);
 	if (ret)
 		return ret;
+#endif
 
 	/* init memif */
 	/* IPM2.0 no need banding */

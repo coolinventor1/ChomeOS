@@ -174,5 +174,7 @@ int hfi_session_set_property(struct venus_inst *inst, u32 ptype, void *pdata);
 int hfi_session_process_buf(struct venus_inst *inst, struct hfi_frame_data *f);
 irqreturn_t hfi_isr_thread(int irq, void *dev_id);
 irqreturn_t hfi_isr(int irq, void *dev);
+void hfi_isr_disable_sync(struct venus_inst *inst);
+void hfi_isr_enable(struct venus_inst *inst);
 
 #endif

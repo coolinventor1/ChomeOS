@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be625ffa_b0579986",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2024-10-16T23:00:17Z",
+      "side": 1,
+      "message": "Hi Vamshi, can you please hit V+1 when you are ready to submit",
+      "revId": "a6225cba0817a6dd81d51a26fb65ec44a2a2379b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

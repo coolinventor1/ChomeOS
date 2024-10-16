@@ -185,6 +185,13 @@
 	};
 };
 
+/delete-node/ &mt6373_vcn18io;
+
+pp1800_tchscr: &mt6373_vsim1 {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+};
+
 &backlight {
 	status = "disabled";
 };

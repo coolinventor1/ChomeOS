@@ -1536,6 +1536,12 @@ static int venc_close(struct file *file)
 {
 	struct venus_inst *inst = to_inst(file);
 
+	/*
+	 * Make sure we don't have pending IRQs and no threaded IRQ
+	 * handler is running, which would race with inst destruction.
+	 */
+	hfi_isr_disable_sync(inst);
+
 	venc_pm_get(inst);
 
 	v4l2_m2m_ctx_release(inst->m2m_ctx);
@@ -1552,6 +1558,12 @@ static int venc_close(struct file *file)
 	venc_pm_put(inst, false);
 
 	kfree(inst);
+
+	/*
+	 * inst is gone from the core->instances list, re-enable IRQ and
+	 * threaded IRQ
+	 */
+	hfi_isr_enable(inst);
 	return 0;
 }
 

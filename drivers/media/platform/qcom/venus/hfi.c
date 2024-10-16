@@ -261,6 +261,19 @@ void hfi_session_destroy(struct venus_inst *inst)
 }
 EXPORT_SYMBOL_GPL(hfi_session_destroy);
 
+void hfi_isr_disable_sync(struct venus_inst *inst)
+{
+	disable_irq(inst->core->irq);
+	synchronize_irq(inst->core->irq);
+}
+EXPORT_SYMBOL_GPL(hfi_isr_disable_sync);
+
+void hfi_isr_enable(struct venus_inst *inst)
+{
+	enable_irq(inst->core->irq);
+}
+EXPORT_SYMBOL_GPL(hfi_isr_enable);
+
 int hfi_session_deinit(struct venus_inst *inst)
 {
 	const struct hfi_ops *ops = inst->core->ops;

@@ -16,6 +16,23 @@
       "message": "Looks right as a short term fix. Reverting an UPSTREAM patch is debt, though, so we\u0027ll need to make sure upstream gets fixed.",
       "revId": "be6f187f236d97c33c235427de94e0b11f1a6beb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f256fd7f_72e94cdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-10-16T15:53:27Z",
+      "side": 1,
+      "message": "Given that the revert still hasn\u0027t landed, what do you think about landing \u003chttps://crrev.com/c/5938107\u003e instead? A FROMLIST patch is less debt than an revert of an UPSTREAM patch...",
+      "revId": "be6f187f236d97c33c235427de94e0b11f1a6beb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

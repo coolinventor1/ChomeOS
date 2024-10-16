@@ -531,7 +531,7 @@
 	firmware: firmware {
 		mtk_svp_heap {
 			compatible = "mediatek,secure_heap";
-			memory-region = <&secure_cma_reserved>;
+			memory-region = <&restricted_region>;
 		};
 
 		optee {
@@ -637,10 +637,10 @@
 			no-map;
 		};
 
-		secure_cma_reserved: secure_cma_region@a3000000 {
+		restricted_region: secure-region@a3000000 {
 			compatible = "mediatek,dynamic-restricted-region";
 			reg = <0 0xa3000000 0 0x1bc00000>;
-			reusable;
+			no-map;
 		};
 	};
 

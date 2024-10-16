@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b964f159_9aabdea9",
+        "filename": "drivers/media/platform/qcom/venus/hfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-10-16T06:07:46Z",
+      "side": 1,
+      "message": "Do you need to call synchronize? disable_irq does it for you:\nhttps://docs.kernel.org/core-api/genericirq.html#c.disable_irq\n\nIf this is try, then maybe you want to remove the helpers and call\nenable_irq(inst-\u003ecore-\u003eirq);/disable_irq(inst-\u003ecore-\u003eirq);\n\nFrom venc_close()",
+      "revId": "a3bd5022e1ce9d52311f42bbd91440d6ebb0e34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd3e7016_adc88962",
+        "filename": "drivers/media/platform/qcom/venus/venc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1535,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-10-16T06:07:46Z",
+      "side": 1,
+      "message": "Do we need to also patch vdec_close()",
+      "revId": "a3bd5022e1ce9d52311f42bbd91440d6ebb0e34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

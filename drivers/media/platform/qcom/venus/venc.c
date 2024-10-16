@@ -1538,9 +1538,25 @@ static int venc_close(struct file *file)
 
 	venc_pm_get(inst);
 
+	/*
+	 * First, remove the inst from the ->instances list, so that
+	 * to_instance() will return NULL.
+	 */
+	hfi_session_destroy(inst);
+	/*
+	 * Second, make sure we don't have IRQ/IRQ-thread currently running or
+	 * pending execution (disable_irq() calls synchronize_irq()), which
+	 * can race with the inst destruction.
+	 */
+	disable_irq(inst->core->irq);
+	/*
+	 * Lastly, inst is gone from the core->instances list and we don't
+	 * have running/pending IRQ/IRQ-thread, proceed with the destruction
+	 */
+	enable_irq(inst->core->irq);
+
 	v4l2_m2m_ctx_release(inst->m2m_ctx);
 	v4l2_m2m_release(inst->m2m_dev);
-	hfi_session_destroy(inst);
 	v4l2_fh_del(&inst->fh);
 	v4l2_fh_exit(&inst->fh);
 	venc_ctrl_deinit(inst);

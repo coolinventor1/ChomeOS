@@ -16,6 +16,23 @@
       "message": "+dianders for OWNERS",
       "revId": "6a34efe50a636010fbe1e55e8d7e28f11531790c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4000d533_1bd5ea11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-10-17T16:41:59Z",
+      "side": 1,
+      "message": "OK if we have to land this, but I\u0027d ask: why do we even still care about chromeos-4.14? Shouldn\u0027t we just stop testing it? Maybe Matt Davis or Garrick knows?",
+      "revId": "6a34efe50a636010fbe1e55e8d7e28f11531790c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

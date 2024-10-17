@@ -16,6 +16,24 @@
       "message": "f3b8788cde61 (\"LSM: Identify modules by more than name\")",
       "revId": "caa504c9c6c4d91b1aa6e388913945a37570ee1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51583513_d2169139",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1605167
+      },
+      "writtenOn": "2024-10-17T17:09:08Z",
+      "side": 1,
+      "message": "In the commit message you can find Kcr-depends-on-sha tag.\ncommit: f3b8788cde61b02f1e6c202f8fac4360e6adbafc LSM: Identify modules by more than name",
+      "parentUuid": "86768403_cb735ea8",
+      "revId": "caa504c9c6c4d91b1aa6e388913945a37570ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951258b5_ec71ad00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529893
+      },
+      "writtenOn": "2024-10-17T16:32:46Z",
+      "side": 1,
+      "message": "This patch has already landed \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5444113",
+      "revId": "dd6b737868a9b333e33d71c4d580ed1174dbf150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

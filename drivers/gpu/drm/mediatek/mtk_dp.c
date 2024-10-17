@@ -6254,8 +6254,6 @@ enum dp_train_stage mtk_dp_training_flow(struct mtk_dp *mtk_dp, u8 link_rate, u8
 		mtk_dp->training_info.link_lane_count = lane_count;
 
 		mtk_dp_set_scramble(mtk_dp, true);
-		temp[0] = (lane_count | DP_AUX_SET_ENAHNCED_FRAME);
-		drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00101, temp, 0x1);
 		mtk_dp_set_enhanced_frame_mode(mtk_dp, ENABLE_DP_EF_MODE);
 
 		DP_MSG("Training PASS, link rate:0x%x, lane count:%d\n",

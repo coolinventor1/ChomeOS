@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e517172_8a928839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-10-17T02:40:27Z",
+      "side": 1,
+      "message": "+Ricardo, who leads the camera kernel work, as reviewer.",
+      "revId": "676ad4ef0c15a9507d844d83da0397d2712bfb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

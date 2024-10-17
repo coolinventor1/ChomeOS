@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0995e95d_fe3c7f7a",
+        "filename": "fs/proc/base.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-10-17T22:03:52Z",
+      "side": 0,
+      "message": "I am sorry, I missed this before. We should keep the latest change. In this case, the latest change is from stable. This change you previously mentioned (https://lore.kernel.org/all/20240802080225.89408-1-adrian.ratiu@collabora.com/) is the one you discarded.",
+      "revId": "6319d1e039cd8961117134312be0fb72c9632e37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

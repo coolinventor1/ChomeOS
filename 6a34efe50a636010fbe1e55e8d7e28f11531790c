@@ -69,6 +69,24 @@
       "parentUuid": "293e26d5_ebf80ad4",
       "revId": "6a34efe50a636010fbe1e55e8d7e28f11531790c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79140b2b_2f5b01c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2024-10-17T18:53:45Z",
+      "side": 1,
+      "message": "SGTM - we have a workaround in the toolchain to support 4.14; if https://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/5941395 comes back clean, I think we can drop that :)",
+      "parentUuid": "d6b9275e_fce64782",
+      "revId": "6a34efe50a636010fbe1e55e8d7e28f11531790c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

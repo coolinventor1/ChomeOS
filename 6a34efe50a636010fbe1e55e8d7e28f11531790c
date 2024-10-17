@@ -33,6 +33,24 @@
       "message": "OK if we have to land this, but I\u0027d ask: why do we even still care about chromeos-4.14? Shouldn\u0027t we just stop testing it? Maybe Matt Davis or Garrick knows?",
       "revId": "6a34efe50a636010fbe1e55e8d7e28f11531790c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "293e26d5_ebf80ad4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2024-10-17T16:46:09Z",
+      "side": 1,
+      "message": "There are no devices actively using 4.14. Ross Zwisler was doing some experiments on that kernel (specifically because we\u0027re not using it) so I\u0027m adding him just in case he has a comment here either way.",
+      "parentUuid": "4000d533_1bd5ea11",
+      "revId": "6a34efe50a636010fbe1e55e8d7e28f11531790c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

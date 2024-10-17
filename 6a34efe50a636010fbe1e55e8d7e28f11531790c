@@ -51,6 +51,24 @@
       "parentUuid": "4000d533_1bd5ea11",
       "revId": "6a34efe50a636010fbe1e55e8d7e28f11531790c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b9275e_fce64782",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2024-10-17T16:53:11Z",
+      "side": 1,
+      "message": "We can ignore v4.14.  http://go/cros-unmonitored-builds has completed and removing v4.14 from our codebase is on my todo list.",
+      "parentUuid": "293e26d5_ebf80ad4",
+      "revId": "6a34efe50a636010fbe1e55e8d7e28f11531790c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

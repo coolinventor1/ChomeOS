@@ -16,6 +16,24 @@
       "message": "Build failures and mismerge.",
       "revId": "a92fb1e2cc0499843c584c49e2637ed8a30f0399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae276f8a_e4b9d4e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-10-17T08:27:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4773dc07_df2c6d98",
+      "revId": "a92fb1e2cc0499843c584c49e2637ed8a30f0399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

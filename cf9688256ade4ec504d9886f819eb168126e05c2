@@ -16,6 +16,24 @@
       "message": "Referred to https://lore.kernel.org/all/20240802080225.89408-1-adrian.ratiu@collabora.com/ which is accepted upstream",
       "revId": "cf9688256ade4ec504d9886f819eb168126e05c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7398ff31_c919f705",
+        "filename": "fs/proc/base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-10-17T08:27:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "45bac9dc_738cbd9a",
+      "revId": "cf9688256ade4ec504d9886f819eb168126e05c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

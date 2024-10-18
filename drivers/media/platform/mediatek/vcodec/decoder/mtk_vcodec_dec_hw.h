@@ -11,6 +11,7 @@
 #include <linux/platform_device.h>
 
 #include "mtk_vcodec_dec_drv.h"
+#include "mtk_vcodec_dec_dvfs.h"
 
 #define VDEC_HW_ACTIVE_ADDR 0x0
 #define VDEC_HW_ACTIVE_MASK BIT(4)
@@ -55,6 +56,8 @@ struct mtk_vdec_hw_dev {
 	int dec_irq;
 	struct mtk_vcodec_pm pm;
 	int hw_idx;
+
+	struct mtk_vcodec_dec_dvfs vdec_dvfs;
 };
 
 #endif /* _MTK_VCODEC_DEC_HW_H_ */

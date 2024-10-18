@@ -1,0 +1,454 @@
+// SPDX-License-Identifier: GPL-2.0
+
+#include <linux/clk.h>
+#include <linux/list.h>
+#include <linux/of_address.h>
+#include <linux/of_platform.h>
+#include <linux/pm_opp.h>
+#include <linux/regulator/consumer.h>
+#include <linux/slab.h>
+#include <linux/types.h>
+#include <soc/mediatek/smi.h>
+#include <linux/delay.h>
+
+#include "mtk_vcodec_dec_pm.h"
+#include "../common/mtk_vcodec_util.h"
+#include "mtk_vcodec_dec_dvfs.h"
+#include "vdec_drv_if.h"
+#include "mtk-interconnect.h"
+#include "mtk_vcodec_dec_hw.h"
+
+static
+struct mtk_vcodec_dec_dvfs *mtk_vdec_get_dvfs(struct mtk_vcodec_dec_dev *main_dev, int hw_idx)
+{
+	struct mtk_vdec_hw_dev *subdev_dev;
+
+	subdev_dev = mtk_vcodec_get_hw_dev(main_dev, hw_idx);
+	if (!subdev_dev)
+		return NULL;
+
+	return &subdev_dev->vdec_dvfs;
+}
+
+void mtk_prepare_vdec_dvfs(struct mtk_vcodec_dec_dvfs *vdec_dvfs)
+{
+	struct device *dev = &vdec_dvfs->sub_dev->plat_dev->dev;
+	struct dev_pm_opp *opp = 0;
+	unsigned long freq = 0;
+	int i = 0, ret;
+
+	INIT_LIST_HEAD(&vdec_dvfs->vdec_dvfs_inst);
+
+	ret = dev_pm_opp_of_add_table(dev);
+	if (ret < 0) {
+		vdec_dvfs->vdec_reg = 0;
+		mtk_dvfs_err(dev, "failed to get opp table (%d)", ret);
+		return;
+	}
+
+	vdec_dvfs->vdec_reg = devm_regulator_get_optional(dev, "mmdvfs-dvfsrc-vcore");
+	if (IS_ERR_OR_NULL(vdec_dvfs->vdec_reg)) {
+		mtk_dvfs_err(dev, "failed to get regulator");
+		vdec_dvfs->vdec_reg = 0;
+		vdec_dvfs->vdec_mmdvfs_clk = devm_clk_get(dev, "mmdvfs_clk");
+		if (IS_ERR_OR_NULL(vdec_dvfs->vdec_mmdvfs_clk)) {
+			mtk_dvfs_err(dev, "failed to get mmdvfs_clk.");
+			vdec_dvfs->vdec_mmdvfs_clk = 0;
+		} else {
+			mtk_dvfs_debug(dev, 4, "get vdec_mmdvfs_clk successfully");
+		}
+	} else {
+		mtk_dvfs_debug(dev, 4, "get regulator successfully");
+	}
+
+	/* Not support the highest frequency. */
+
+	vdec_dvfs->vdec_freq_cnt = dev_pm_opp_get_opp_count(dev);
+	if (vdec_dvfs->vdec_freq_cnt > VDEC_OPP_NUM) {
+		mtk_dvfs_err(dev, "opp freqs cnt is too small %d %d.", vdec_dvfs->vdec_freq_cnt,
+			     VDEC_OPP_NUM);
+	} else {
+		mtk_dvfs_debug(dev, 1, "dev->vdec_freq_cnt:%d", vdec_dvfs->vdec_freq_cnt);
+	}
+
+	for (i = 0; i < vdec_dvfs->vdec_freq_cnt && i < VDEC_OPP_NUM; i++) {
+		opp = dev_pm_opp_find_freq_ceil(dev, &freq);
+		if (IS_ERR(opp))
+			break;
+
+		vdec_dvfs->vdec_freqs[i] = freq;
+		dev_pm_opp_put(opp);
+
+		mtk_dvfs_debug(dev, 1, "vdec_freqs[%d]:%ld", i, vdec_dvfs->vdec_freqs[i]);
+		freq++;
+	}
+
+	mtk_vcodec_dvfs_tbl_init(vdec_dvfs);
+}
+EXPORT_SYMBOL_GPL(mtk_prepare_vdec_dvfs);
+
+void mtk_unprepare_vdec_dvfs(struct mtk_vcodec_dec_dvfs *vdec_dvfs)
+{
+	/* Set to lowest clock before leaving */
+	mtk_vcodec_dvfs_tbl_deinit(vdec_dvfs);
+}
+
+static void set_vdec_opp(struct mtk_vcodec_dec_dvfs *vdec_dvfs, u32 freq)
+{
+	struct device *dev = &vdec_dvfs->sub_dev->plat_dev->dev;
+	unsigned long freq_64 = (unsigned long)freq;
+	struct dev_pm_opp *opp = 0;
+	int volt = 0;
+	int ret = 0;
+
+	opp = dev_pm_opp_find_freq_ceil(dev, &freq_64);
+	volt = dev_pm_opp_get_voltage(opp);
+	dev_pm_opp_put(opp);
+
+	if (vdec_dvfs->vdec_mmdvfs_clk) {
+		ret = clk_set_rate(vdec_dvfs->vdec_mmdvfs_clk, freq_64);
+		if (ret)
+			mtk_dvfs_err(dev, "failed to set mmdvfs rate %lu\n", freq_64);
+
+		mtk_dvfs_debug(dev, 8, "freq %u, find_freq %lu", freq, freq_64);
+	} else if (vdec_dvfs->vdec_reg) {
+		ret = regulator_set_voltage(vdec_dvfs->vdec_reg, volt, INT_MAX);
+		if (ret)
+			mtk_dvfs_err(dev, "failed to set regulator voltage %d\n", volt);
+
+		mtk_dvfs_debug(dev, 8, "freq %u, voltage %d", freq, volt);
+	}
+}
+
+void vcodec_pmqos_helper_update(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
+{
+	struct mtk_vcodec_dec_dvfs *vdec_dvfs = mtk_vdec_get_dvfs(ctx->dev, hw_idx);
+	struct device *dev = &vdec_dvfs->sub_dev->plat_dev->dev;
+	bool overspec_bw = false;
+	u64 target_bw = 0;
+	int i;
+
+	for (i = 0; i < vdec_dvfs->vdec_larb_cnt; i++) {
+		target_bw = (u64)vdec_dvfs->vdec_larb_bw[i].larb_base_bw *
+			vdec_dvfs->vdec_dvfs_params.target_freq /
+			vdec_dvfs->vdec_dvfs_params.min_freq;
+
+		if (vdec_dvfs->vdec_larb_bw[i].larb_type >= VCODEC_LARB_SUM) {
+			mtk_dvfs_err(dev, "unknown larb type %d\n",
+				     vdec_dvfs->vdec_larb_bw[i].larb_type);
+			return;
+		}
+
+		if (vdec_dvfs->vdec_dvfs_params.target_freq ==
+		    vdec_dvfs->vdec_dvfs_params.min_freq) {
+			mtk_icc_set_bw(vdec_dvfs->vdec_qos_req[i], MBps_to_icc(0), 0);
+			mtk_dvfs_debug(dev, 8, "larb %d bw %u (min opp, no request) MB/s",
+				       vdec_dvfs->vdec_larb_bw[i].larb_id, (u32)target_bw);
+		} else if (overspec_bw) {
+			// bw overspec handling
+			mtk_icc_set_bw(vdec_dvfs->vdec_qos_req[i], MBps_to_icc(0), 0);
+			mtk_dvfs_debug(dev, 0, "overspec, request 0 (dflt)");
+		} else {
+			mtk_icc_set_bw(vdec_dvfs->vdec_qos_req[i], MBps_to_icc((u32)target_bw), 0);
+			mtk_dvfs_debug(dev, 8, "larb %d bw %u MB/s",
+				       vdec_dvfs->vdec_larb_bw[i].larb_id, (u32)target_bw);
+		}
+	}
+}
+
+void vcodec_pmqos_helper_remove(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
+{
+	struct mtk_vcodec_dec_dvfs *vdec_dvfs = mtk_vdec_get_dvfs(ctx->dev, hw_idx);
+	struct device *dev = &vdec_dvfs->sub_dev->plat_dev->dev;
+	u64 target_bw = 0;
+	int i;
+
+	for (i = 0; i < vdec_dvfs->vdec_larb_cnt; i++) {
+		target_bw = (u64)vdec_dvfs->vdec_larb_bw[i].larb_base_bw *
+			vdec_dvfs->vdec_dvfs_params.target_freq /
+			vdec_dvfs->vdec_dvfs_params.min_freq;
+
+		if (list_empty(&vdec_dvfs->vdec_dvfs_inst)) /* no more instances */
+			target_bw = 0;
+
+		if (vdec_dvfs->vdec_larb_bw[i].larb_type < VCODEC_LARB_SUM) {
+			if (vdec_dvfs->vdec_dvfs_params.target_freq ==
+			    vdec_dvfs->vdec_dvfs_params.min_freq) {
+				mtk_icc_set_bw(vdec_dvfs->vdec_qos_req[i], MBps_to_icc(0), 0);
+				mtk_dvfs_debug(dev, 8, "[VDEC] larb %d bw %u (min opp) MB/s",
+					       vdec_dvfs->vdec_larb_bw[i].larb_id, (u32)target_bw);
+			} else {
+				mtk_icc_set_bw(vdec_dvfs->vdec_qos_req[i],
+					       MBps_to_icc((u32)target_bw), 0);
+				mtk_dvfs_debug(dev, 8, "[VDEC] larb %d w %u MB/s",
+					       vdec_dvfs->vdec_larb_bw[i].larb_id, (u32)target_bw);
+			}
+		} else {
+			mtk_dvfs_debug(dev, 8, "[VDEC] unknown larb type %d",
+				       vdec_dvfs->vdec_larb_bw[i].larb_type);
+		}
+	}
+}
+
+static void vcodec_dvfs_helper_update_freq(struct mtk_vcodec_dec_ctx *ctx, int hw_id)
+{
+	struct mtk_vcodec_dec_dvfs *vdec_dvfs = mtk_vdec_get_dvfs(ctx->dev, hw_id);
+	struct device *dev;
+
+	dev = &vdec_dvfs->sub_dev->plat_dev->dev;
+	if (!mtk_vcodec_dvfs_update_picinfo(ctx, vdec_dvfs))
+		return;
+
+	mtk_vcodec_dvfs_update_freq(vdec_dvfs, MTK_INST_DECODER);
+	if (vdec_dvfs->vdec_dvfs_params.target_freq == vdec_dvfs->vdec_dvfs_params.work_freq)
+		return;
+
+	vdec_dvfs->vdec_dvfs_params.work_freq = vdec_dvfs->vdec_dvfs_params.target_freq;
+}
+
+static void vcodec_dvfs_helper_remove_freq(struct mtk_vcodec_dec_ctx *ctx, int hw_id)
+{
+	struct mtk_vcodec_dec_dvfs *vdec_dvfs = mtk_vdec_get_dvfs(ctx->dev, hw_id);
+	struct device *dev;
+
+	dev = &vdec_dvfs->sub_dev->plat_dev->dev;
+	if (!mtk_vcodec_dvfs_remove_picinfo(ctx, vdec_dvfs))
+		return;
+
+	mtk_vcodec_dvfs_update_freq(vdec_dvfs, MTK_INST_DECODER);
+	if (vdec_dvfs->vdec_dvfs_params.target_freq == vdec_dvfs->vdec_dvfs_params.work_freq)
+		return;
+
+	vdec_dvfs->vdec_dvfs_params.work_freq = vdec_dvfs->vdec_dvfs_params.target_freq;
+}
+
+void vcodec_dvfs_helper_set_opp(struct mtk_vcodec_dec_ctx *ctx, int hw_id)
+{
+	struct mtk_vcodec_dec_dvfs *vdec_dvfs = mtk_vdec_get_dvfs(ctx->dev, hw_id);
+
+	set_vdec_opp(vdec_dvfs, vdec_dvfs->vdec_dvfs_params.work_freq);
+}
+EXPORT_SYMBOL_GPL(vcodec_dvfs_helper_set_opp);
+
+void mtk_vdec_dvfs_begin_inst(struct mtk_vcodec_dec_ctx *ctx, int hw_id)
+{
+	struct mtk_vcodec_dec_dvfs *vdec_dvfs = mtk_vdec_get_dvfs(ctx->dev, hw_id);
+	struct device *dev;
+
+	if (!vdec_dvfs) {
+		mtk_dvfs_err(dev, "can not get dvfs: %d", hw_id);
+		return;
+	}
+
+	dev = &vdec_dvfs->sub_dev->plat_dev->dev;
+	vcodec_dvfs_helper_update_freq(ctx, hw_id);
+}
+EXPORT_SYMBOL_GPL(mtk_vdec_dvfs_begin_inst);
+
+void mtk_vdec_dvfs_end_inst(struct mtk_vcodec_dec_ctx *ctx, int hw_id)
+{
+	struct mtk_vcodec_dec_dvfs *vdec_dvfs = mtk_vdec_get_dvfs(ctx->dev, hw_id);
+	struct device *dev = &vdec_dvfs->sub_dev->plat_dev->dev;
+
+	if (!vdec_dvfs) {
+		mtk_dvfs_err(dev, "can not get dvfs: %d", hw_id);
+		return;
+	}
+
+	dev = &vdec_dvfs->sub_dev->plat_dev->dev;
+	vcodec_dvfs_helper_remove_freq(ctx, hw_id);
+}
+EXPORT_SYMBOL_GPL(mtk_vdec_dvfs_end_inst);
+
+void mtk_vdec_pmqos_begin_inst(struct mtk_vcodec_dec_ctx *ctx, int hw_id)
+{
+	struct mtk_vcodec_dec_dvfs *vdec_dvfs = mtk_vdec_get_dvfs(ctx->dev, hw_id);
+
+	if (vdec_dvfs->vdec_dvfs_params.target_freq == vdec_dvfs->vdec_dvfs_params.min_freq)
+		return;
+
+	vcodec_pmqos_helper_update(ctx, hw_id);
+}
+EXPORT_SYMBOL_GPL(mtk_vdec_pmqos_begin_inst);
+
+void mtk_vdec_pmqos_end_inst(struct mtk_vcodec_dec_ctx *ctx, int hw_id)
+{
+	struct mtk_vcodec_dec_dvfs *vdec_dvfs = mtk_vdec_get_dvfs(ctx->dev, hw_id);
+
+	if (vdec_dvfs->vdec_dvfs_params.target_freq == vdec_dvfs->vdec_dvfs_params.min_freq)
+		return;
+
+	vcodec_pmqos_helper_remove(ctx, hw_id);
+}
+EXPORT_SYMBOL_GPL(mtk_vdec_pmqos_end_inst);
+
+void mtk_vdec_mmpc_update(struct mtk_vcodec_dec_ctx *ctx, int hw_id, bool hw_begin)
+{
+	struct mtk_vcodec_dec_dvfs *vdec_dvfs = mtk_vdec_get_dvfs(ctx->dev, hw_id);
+	void __iomem *xpc_addr = vdec_dvfs->sub_dev->reg_base[VDEC_HW_XPC];
+#if VDEC_DUMP_MMPC
+	void __iomem *mmpc_addr = vdec_dvfs->sub_dev->reg_base[VDEC_HW_MMPC];
+#endif
+	struct device *dev = &vdec_dvfs->sub_dev->plat_dev->dev;
+	struct vcodec_pc_bw *larb_bw = vdec_dvfs->vdec_pc_bw;
+	unsigned int read_val, set_ctrl = 0, done_offset = 0, min_freq;
+	unsigned long read_pc, write_pc, total_pc;
+	void __iomem *target_addr;
+	int i = 0, freq, timeout_cnt = 0;
+
+	freq = vdec_dvfs->vdec_dvfs_params.work_freq;
+	if (!freq) {
+		freq = vdec_dvfs->vdec_dvfs_params.min_freq;
+		mtk_dvfs_err(dev, "hw_id: %d freq is zero\n", hw_id);
+	}
+
+	for (i = 0; i < VDEC_LARB_HW_NUM; i++) {
+		if (hw_id != vdec_dvfs->vdec_pc_bw[i].hw_id)
+			continue;
+
+		read_pc = vdec_dvfs->vdec_pc_bw[i].base.r;
+		write_pc = vdec_dvfs->vdec_pc_bw[i].base.w;
+
+		min_freq = vdec_dvfs->vdec_dvfs_params.min_freq;
+		vdec_dvfs->vdec_pc_bw[i].target.r = read_pc * freq / min_freq;
+		vdec_dvfs->vdec_pc_bw[i].target.w = write_pc * freq / min_freq;
+	}
+
+	done_offset = (hw_id == MTK_VDEC_CORE) ? 0x400000 : 0x2000000;
+	set_ctrl = (hw_id == MTK_VDEC_CORE) ? VDEC_MMPC_BW_CTRL_CORE : VDEC_MMPC_BW_CTRL_LAT;
+
+	for (i = 0; i < VDEC_LARB_HW_NUM; i++) {
+		if (hw_id != larb_bw[i].hw_id)
+			continue;
+
+		target_addr = xpc_addr + larb_bw[i].reg_offset;
+		if (hw_begin) {
+			total_pc = (larb_bw[i].target.w << 16) + larb_bw[i].target.r;
+			writel(total_pc, target_addr);
+			mtk_dvfs_debug(dev, 3, "hw:%d %d 0x%lx write_val:0x%lx read_val:0x%x\n",
+				       hw_id, i, (unsigned long)target_addr, total_pc,
+				       readl(target_addr));
+		} else {
+			writel(0, target_addr);
+			mtk_dvfs_debug(dev, 3, "hw:%d %d 0x%lx write_val:0x%lx read_val:0x%x\n",
+				       hw_id, i, (unsigned long)target_addr, total_pc,
+				       readl(target_addr));
+		}
+	}
+
+	writel(0x1, xpc_addr + set_ctrl);
+	udelay(5);
+	read_val = readl(xpc_addr + VDEC_MMPC_BW_SET_DONE);
+	while ((read_val & done_offset) != 0) {
+		udelay(5);
+		timeout_cnt++;
+		if (timeout_cnt > 10) {
+			mtk_dvfs_err(dev, "[VQOS][VDEC] polling hw %d BW timeout\n", hw_id);
+			break;
+		}
+		read_val = readl(xpc_addr + VDEC_MMPC_BW_SET_DONE);
+	}
+#if VDEC_DUMP_MMPC
+	mtk_dvfs_err(dev, "[VQOS][VDEC] ++ dump vdec mmpc ++\n");
+	for (i = 0; i < VDEC_HFRP_HW_BW_NUM; i++) {
+		target_addr = mmpc_addr + VDEC_HFRP_HW_BW_0 + 4 * i;
+		read_val = readl(target_addr);
+		mtk_dvfs_err(dev, "[VQOS][VDEC] 0x%lx: BW%d: %d BW%d: %d BW%d: %d\n",
+			     (unsigned long)target_addr,
+			     i * 3 + 2, ((read_val & 0x3ff00000) >> 20),
+			     i * 3 + 1, ((read_val & 0xffc00) >> 10),
+			     i * 3, (read_val & 0x3ff));
+	}
+	read_val = readl(mmpc_addr + VDEC_HFRP_HW_BW_SRT);
+	mtk_dvfs_err(dev, "[VQOS][VDEC] 0x%lx: VDEC_SRT_TOTAL: %d\n",
+		     (unsigned long)mmpc_addr + VDEC_HFRP_HW_BW_SRT, read_val);
+#endif
+}
+EXPORT_SYMBOL_GPL(mtk_vdec_mmpc_update);
+
+static void fill_dvfs_params(struct mtk_vcodec_dec_dev *main_dev, int hw_idx, uint32_t *data)
+{
+	struct platform_device *pdev;
+	struct mtk_vdec_hw_dev *subdev_dev;
+	struct mtk_vcodec_dec_dvfs *vdec_dvfs;
+	u32 *share_data = data;
+	int data_count = 12, i;
+
+	subdev_dev = mtk_vcodec_get_hw_dev(main_dev, hw_idx);
+	if (!subdev_dev)
+		return;
+
+	vdec_dvfs = &subdev_dev->vdec_dvfs;
+	if (vdec_dvfs->dvfs_params_updated)
+		return;
+
+	if (!vdec_dvfs->vdec_tput)
+		return;
+
+	pdev = vdec_dvfs->sub_dev->plat_dev;
+	for (i = 0; i < vdec_dvfs->vdec_tput_cnt; i++) {
+		vdec_dvfs->vdec_tput[i].codec_type = MTK_INST_DECODER;
+		vdec_dvfs->vdec_tput[i].codec_fmt = share_data[data_count];
+		vdec_dvfs->vdec_tput[i].config = share_data[data_count + 1];
+		vdec_dvfs->vdec_tput[i].cy_per_mb_1 = share_data[data_count + 2];
+		vdec_dvfs->vdec_tput[i].cy_per_mb_2 = share_data[data_count + 3];
+		data_count += 4;
+	}
+
+	if (!vdec_dvfs->vdec_pc_bw)
+		return;
+
+	for (i = 0; i < VDEC_LARB_HW_NUM; i++) {
+		vdec_dvfs->vdec_pc_bw[i].hw_id = share_data[data_count];
+		vdec_dvfs->vdec_pc_bw[i].base.r = share_data[data_count + 1];
+		vdec_dvfs->vdec_pc_bw[i].base.w = share_data[data_count + 2];
+		vdec_dvfs->vdec_pc_bw[i].reg_offset = share_data[data_count + 3];
+		data_count += 4;
+	}
+
+	if (hw_idx == MTK_VDEC_CORE) {
+		data_count += 6;
+		for (i = 0; i < vdec_dvfs->vdec_larb_cnt; i++) {
+			vdec_dvfs->vdec_larb_bw[i].larb_id = share_data[data_count];
+			vdec_dvfs->vdec_larb_bw[i].larb_type = share_data[data_count + 1];
+			vdec_dvfs->vdec_larb_bw[i].larb_base_bw = share_data[data_count + 2];
+			data_count += 3;
+		}
+	} else {
+		for (i = 0; i < vdec_dvfs->vdec_larb_cnt; i++) {
+			vdec_dvfs->vdec_larb_bw[i].larb_id = share_data[data_count];
+			vdec_dvfs->vdec_larb_bw[i].larb_type = share_data[data_count + 1];
+			vdec_dvfs->vdec_larb_bw[i].larb_base_bw = share_data[data_count + 2];
+			data_count += 3;
+		}
+	}
+
+	for (i = 0; i < vdec_dvfs->vdec_tput_cnt; i++)
+		mtk_dvfs_debug(&pdev->dev, 0, "tput[%d] fmt 0x%x, cfg %d, cy1 %u, cy2 %u", i,
+			       vdec_dvfs->vdec_tput[i].codec_fmt,
+			       vdec_dvfs->vdec_tput[i].config,
+			       vdec_dvfs->vdec_tput[i].cy_per_mb_1,
+			       vdec_dvfs->vdec_tput[i].cy_per_mb_2);
+
+	for (i = 0; i < VDEC_LARB_HW_NUM; i++)
+		mtk_dvfs_debug(&pdev->dev, 0, "pc bw[%d]: hw_id %u r %d w %u offset %u", i,
+			       vdec_dvfs->vdec_pc_bw[i].hw_id,
+			       vdec_dvfs->vdec_pc_bw[i].base.r,
+			       vdec_dvfs->vdec_pc_bw[i].base.w,
+			       vdec_dvfs->vdec_pc_bw[i].reg_offset);
+
+	for (i = 0; i < vdec_dvfs->vdec_larb_cnt; i++)
+		mtk_dvfs_debug(&pdev->dev, 0, "larb[%d]: larb_id %u type %d, bw %u", i,
+			       vdec_dvfs->vdec_larb_bw[i].larb_id,
+			       vdec_dvfs->vdec_larb_bw[i].larb_type,
+			       vdec_dvfs->vdec_larb_bw[i].larb_base_bw);
+
+	vdec_dvfs->dvfs_params_updated = true;
+}
+
+void mtk_vdec_fill_dvfs_params(struct mtk_vcodec_dec_dev *main_dev, uint32_t *data)
+{
+	fill_dvfs_params(main_dev, MTK_VDEC_CORE, data);
+	fill_dvfs_params(main_dev, MTK_VDEC_LAT0, data);
+}
+EXPORT_SYMBOL_GPL(mtk_vdec_fill_dvfs_params);

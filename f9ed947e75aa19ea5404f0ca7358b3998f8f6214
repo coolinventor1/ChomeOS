@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4178912_ec6521b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-10-18T00:43:34Z",
+      "side": 1,
+      "message": "Hey Abhishek and Lukasz, can you take a look at this series? This patch is only preventing sending GET_PDOs to partners if we do not know whether or not they support the power role we are requesting PDOs for. There is still some GET_PDO redundancy in the driver. Might be something we want to take another look at when we work on upstreaming the changes here.",
+      "revId": "f9ed947e75aa19ea5404f0ca7358b3998f8f6214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

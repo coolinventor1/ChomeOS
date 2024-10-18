@@ -16,6 +16,24 @@
       "message": "We really don\u0027t want to revert these.",
       "revId": "2b70b8a53885aeb0914515497fd3e1457a1817db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8913426f_cb33ada4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3199436
+      },
+      "writtenOn": "2024-10-18T15:45:00Z",
+      "side": 1,
+      "message": "Indeed, you will find a few indications how those conflicts should be solved in b:325891891\n\nI\u0027m leaving review comments as hints for conflicts resolution; ideally the remainder should be reworked for consistency with the upstream foll_force changes (e.g. `always/ptrace/never` rather than `all/ptracer/off`), but it would make sense to consider it a potential follow-up task.\n\nFeel free to let me know if further support is needed on this.",
+      "parentUuid": "90b3bb62_441856f9",
+      "revId": "2b70b8a53885aeb0914515497fd3e1457a1817db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

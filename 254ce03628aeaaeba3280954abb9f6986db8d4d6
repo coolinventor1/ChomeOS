@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f6f1c5_184607dc",
+        "filename": "Documentation/admin-guide/kernel-parameters.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 4107,
+      "author": {
+        "id": 3199436
+      },
+      "writtenOn": "2024-10-18T15:45:00Z",
+      "side": 0,
+      "message": "This can indeed be reverted as it is now replaced with `proc_mem.force_override`. The rest should be kept.",
+      "range": {
+        "startLine": 4099,
+        "startChar": 0,
+        "endLine": 4107,
+        "endChar": 0
+      },
+      "revId": "254ce03628aeaaeba3280954abb9f6986db8d4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "692ca0c9_a005afc8",
+        "filename": "fs/proc/base.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 3199436
+      },
+      "writtenOn": "2024-10-18T15:45:00Z",
+      "side": 0,
+      "message": "In this file, basically everything *not* explicitly related to foll_force should be kept.\n\nThe above block being related to foll_force, it can be reverted (along with `DEFINE_EARLY_PROC_MEM_RESTRICT(foll_force);` on L223)",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 0
+      },
+      "revId": "254ce03628aeaaeba3280954abb9f6986db8d4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eda0761c_0ec58981",
+        "filename": "fs/proc/base.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 3199436
+      },
+      "writtenOn": "2024-10-18T15:45:00Z",
+      "side": 0,
+      "message": "This function (`__mem_rw_get_foll_force_flag()`) can indeed be reverted as it is replaced with upstream\u0027s `proc_mem_foll_force()`.",
+      "range": {
+        "startLine": 990,
+        "startChar": 0,
+        "endLine": 1004,
+        "endChar": 1
+      },
+      "revId": "254ce03628aeaaeba3280954abb9f6986db8d4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be0848b_3b094589",
+        "filename": "fs/proc/base.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 3199436
+      },
+      "writtenOn": "2024-10-18T15:45:00Z",
+      "side": 0,
+      "message": "This uses the downstream function for checking the foll_force status, and can therefore be reverted as upstream will bring in a new check here.",
+      "range": {
+        "startLine": 1050,
+        "startChar": 0,
+        "endLine": 1052,
+        "endChar": 0
+      },
+      "revId": "254ce03628aeaaeba3280954abb9f6986db8d4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db837bd_7283ee2d",
+        "filename": "security/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 3199436
+      },
+      "writtenOn": "2024-10-18T15:45:00Z",
+      "side": 0,
+      "message": "This whole section can be reverted, the rest should be kept",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 0
+      },
+      "revId": "254ce03628aeaaeba3280954abb9f6986db8d4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

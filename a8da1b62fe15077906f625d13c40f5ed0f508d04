@@ -50,6 +50,24 @@
       "message": "Yeah, this looks good to me as well.\n\nBut I also agree with the question asked in crrev/c/5905318 about why we still care to fix kernel v4.14.",
       "revId": "a8da1b62fe15077906f625d13c40f5ed0f508d04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a612110_850cd385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2024-10-18T15:24:07Z",
+      "side": 1,
+      "message": "from the toolchain perspective, we only care because we\u0027re carrying a patch to keep 4.14 builders green. I uploaded a CL to remove them if it\u0027s been turned down fully: https://chrome-internal-review.googlesource.com/c/chromeos/infra/config/+/7762167",
+      "parentUuid": "e5845d47_90385ef6",
+      "revId": "a8da1b62fe15077906f625d13c40f5ed0f508d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

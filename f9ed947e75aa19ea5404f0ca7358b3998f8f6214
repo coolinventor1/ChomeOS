@@ -16,6 +16,40 @@
       "message": "Hey Abhishek and Lukasz, can you take a look at this series? This patch is only preventing sending GET_PDOs to partners if we do not know whether or not they support the power role we are requesting PDOs for. There is still some GET_PDO redundancy in the driver. Might be something we want to take another look at when we work on upstreaming the changes here.",
       "revId": "f9ed947e75aa19ea5404f0ca7358b3998f8f6214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f5b371_602cf41c",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-10-18T22:07:05Z",
+      "side": 1,
+      "message": "This is confusing to me... if the connector is acting as a source, don\u0027t get SRC pdos?",
+      "revId": "f9ed947e75aa19ea5404f0ca7358b3998f8f6214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce8fcb8_3c0d045c",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-10-18T22:07:05Z",
+      "side": 1,
+      "message": "Assuming ordering of GET_PDOs doesn\u0027t matter, reduce this to:\n\n```\ncur_role \u003d !!(con-\u003estatus.flags \u0026 UCSI_CONSTAT_PWR_DIR);\n\nif (is_source(cur_role) || con-\u003edrp_partner) {\n  ...\n}\n\nif (!is_source(cur_role) || con-\u003edrp_partner) {\n  ...\n}\n```",
+      "revId": "f9ed947e75aa19ea5404f0ca7358b3998f8f6214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

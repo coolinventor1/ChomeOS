@@ -33,6 +33,23 @@
       "message": "Yeah regardless of clang specifics this is clearly how the code should have been written in the first place.",
       "revId": "a8da1b62fe15077906f625d13c40f5ed0f508d04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5845d47_90385ef6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2024-10-18T06:57:31Z",
+      "side": 1,
+      "message": "Yeah, this looks good to me as well.\n\nBut I also agree with the question asked in crrev/c/5905318 about why we still care to fix kernel v4.14.",
+      "revId": "a8da1b62fe15077906f625d13c40f5ed0f508d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

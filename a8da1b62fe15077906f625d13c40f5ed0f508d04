@@ -16,6 +16,23 @@
       "message": "Simple and clean; I see how this resolves the problem and I\u0027m unable to think of any adverse effects for this change.\n\nI don\u0027t have owner\u0027s approval, so my approval here is not worth much unfortunately.",
       "revId": "a8da1b62fe15077906f625d13c40f5ed0f508d04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4fdadb_f3f2d155",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2024-10-18T01:19:19Z",
+      "side": 1,
+      "message": "Yeah regardless of clang specifics this is clearly how the code should have been written in the first place.",
+      "revId": "a8da1b62fe15077906f625d13c40f5ed0f508d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

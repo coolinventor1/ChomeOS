@@ -86,6 +86,24 @@
       "parentUuid": "3ce8fcb8_3c0d045c",
       "revId": "f9ed947e75aa19ea5404f0ca7358b3998f8f6214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b9b7b9_721bc22c",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2024-10-21T20:19:46Z",
+      "side": 1,
+      "message": "I concur with Jameson\u0027s analysis here. If the connector\u0027s state is source, we don\u0027t know at that point if the port partner is capable of responding to Get_Source_Cap PD message. The only thing that\u0027s mandatory for a PD sink is a response to Get_Sink_Capabilities, where it\u0027s required to respond with Sink Capabilities, which is why we do that first.\n\nIf and only if the sink cap\u0027s 1st PDO responds back with DRP\u003d1, then we are clear to proceed and query Source Caps. Otherwise, we assume there are no source caps, and it\u0027s a pure sink.\n\nThe reverse is also true, which is the else clause below too. We can save on querying for Sink Capabilities for things like a dedicated power supply (charging brick) because it will say right in its Source Capability that it is DRP\u003d0, so we don\u0027t have to send it Get_Sink_Cap. We\u0027ll save some unnecessary PD chatter.",
+      "parentUuid": "e4675982_66ebf80e",
+      "revId": "f9ed947e75aa19ea5404f0ca7358b3998f8f6214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

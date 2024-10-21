@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f487d320_708a3d05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-10-21T23:43:05Z",
+      "side": 1,
+      "message": "I am seeing https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5941474 make power source selection flakier.\n\nThe issue is that there are 2 places where we are requesting source PDOs. \n\n1. ucsi_get_src_pdos - This populates con-\u003esrc_pdos which is used by the UCSI power supply class. It has up to 30 retries.\n2. ucsi_register_partner_pdos - This is used to register PD caps with the typec connector class. It doesn\u0027t have any retries. Worse yet, the first attempt registers a partner usb_power_delivery object which prevents subsequent calls to this function from even attempting to GET_PDOs.\n\nSo, if the first GET_PDO command from ucsi_register_partner_pdos fails, we will never register the PDOs with the typec connector class and the power supply driver will not recognize a connected DRP. This updates the function to unregister the usb_power_delivery object when the function fails so that subsequent calls will request PDOs. This also adds retries when queuing ucsi_register_partner_pdos. Let me know if you have any questions.",
+      "revId": "921c2c68d8be531bf55ccd97f784d81cdfcfc39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

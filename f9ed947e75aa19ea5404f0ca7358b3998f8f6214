@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94e1db9_f3679d98",
+        "filename": "drivers/usb/typec/ucsi/psy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-10-21T22:10:02Z",
+      "side": 1,
+      "message": "I realized this would regress power source selection in some cases. The power supply class relies entirely on `con-\u003esrc_pdos` to determine if the partner is a DRP. But, this will not be populated if the partner is acting as a sink. Only the GET_PDO requests to populate PD caps will be run for both source and sink PDOs when connected to DRPs. I\u0027ve updated this to use `con-\u003edrp_partner` which should always be set for DRPs regardless of whether they act as source or sink.",
+      "range": {
+        "startLine": 219,
+        "startChar": 21,
+        "endLine": 219,
+        "endChar": 29
+      },
+      "revId": "f9ed947e75aa19ea5404f0ca7358b3998f8f6214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8f5b371_602cf41c",

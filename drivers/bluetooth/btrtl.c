@@ -1287,6 +1287,9 @@ void btrtl_set_quirks(struct hci_dev *hdev, struct btrtl_device_info *btrtl_dev)
 	    btrtl_dev->project_id == CHIP_ID_8852BT)
 		set_bit(HCI_QUIRK_FORCE_REMOTE_WAKE, &hdev->quirks);
 
+	if (btrtl_dev->project_id == CHIP_ID_8852BT)
+		hdev->wbs_pkt_len = 60;
+
 	if (!btrtl_dev->ic_info)
 		return;
 

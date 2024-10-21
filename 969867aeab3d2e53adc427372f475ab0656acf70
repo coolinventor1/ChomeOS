@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab186fa5_45aeea56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-10-21T15:03:03Z",
+      "side": 1,
+      "message": "nit: Is this really needed? Does any chromeos observability tool use this tracepoint? We might need to change it as well in case if we use this trace somewhere",
+      "revId": "969867aeab3d2e53adc427372f475ab0656acf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

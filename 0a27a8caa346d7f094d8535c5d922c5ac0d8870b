@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9deb1870_81119763",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-10-22T11:29:49Z",
+      "side": 1,
+      "message": "IPU6 is a bit complicated for 6.12 :) Part of it has landed upstream.\n\nI think the best we could do is a CL similar to: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3034663 \n\nnamed: copy IPU6 driver from v6.6 branch.\n\nAnd we copy the content of drivers/media/pci/intel/ipu6 from the tree that this CL uses:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5890041/6\n\nPlease note that Intel is still validating the userspace for this driver",
+      "revId": "0a27a8caa346d7f094d8535c5d922c5ac0d8870b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

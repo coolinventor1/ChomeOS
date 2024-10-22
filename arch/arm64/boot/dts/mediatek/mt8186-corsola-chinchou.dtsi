@@ -316,6 +316,19 @@
 	>;
 };
 
+&cros_ec {
+	ec_thermal_sensors: thermal-sensors {
+		compatible = "google,cros-ec-thermals";
+		#thermal-sensor-cells = <1>;
+		t-board {
+			idx = <0>;
+		};
+		charge-chip {
+			idx = <1>;
+		};
+	};
+};
+
 &thermal_zones {
 	cpu-ntc {
 		polling-delay = <1000>; /* milliseconds */
@@ -382,6 +395,33 @@
 					THERMAL_NO_LIMIT
 					THERMAL_NO_LIMIT>;
 				contribution = <1024>;
+			};
+		};
+	};
+
+	ec-sensor-1 {
+		polling-delay = <1000>; /* milliseconds */
+		polling-delay-passive = <0>; /* milliseconds */
+		thermal-sensors = <&ec_thermal_sensors 0>;
+
+		trips {
+			trip-point@0 {
+				temperature = <50000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+		};
+	};
+	charge-chip {
+		polling-delay = <1000>; /* milliseconds */
+		polling-delay-passive = <0>; /* milliseconds */
+		thermal-sensors = <&ec_thermal_sensors 1>;
+
+		trips {
+			trip-point@0 {
+				temperature = <50000>;
+				hysteresis = <2000>;
+				type = "passive";
 			};
 		};
 	};

@@ -76,6 +76,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd592a2_2969bed0",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-10-22T20:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34147334_7c8f6c23",
+      "revId": "f9ed947e75aa19ea5404f0ca7358b3998f8f6214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ce8fcb8_3c0d045c",
@@ -143,6 +161,24 @@
       "side": 1,
       "message": "Given the current behavior is causing issues with our compliance testing, I am going to go ahead and submit this. If you have any more feedback, let me know and I\u0027ll submit a follow-up.",
       "parentUuid": "90b9b7b9_721bc22c",
+      "revId": "f9ed947e75aa19ea5404f0ca7358b3998f8f6214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e14936_1ec068fd",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-10-22T20:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9b36373_97cffe26",
       "revId": "f9ed947e75aa19ea5404f0ca7358b3998f8f6214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

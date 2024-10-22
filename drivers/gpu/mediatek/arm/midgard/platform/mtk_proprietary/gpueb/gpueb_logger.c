@@ -114,7 +114,6 @@ ssize_t gpueb_log_read(char __user *data, size_t len)
 {
 	unsigned int w_pos, r_pos;
 	unsigned int datalen = 0;
-	char *buf;
 
 	if (!gpueb_logger_inited)
 		gpueb_log_i(GPUEB_TAG, "!gpueb_logger_inited");
@@ -144,8 +143,6 @@ ssize_t gpueb_log_read(char __user *data, size_t len)
 		datalen = 0;
 		goto error;
 	}
-
-	buf = ((char *) gpueb_log_ctl) + gpueb_log_ctl->buff_ofs + r_pos;
 
 	len = datalen;
 	/* Memory copy from log buf */

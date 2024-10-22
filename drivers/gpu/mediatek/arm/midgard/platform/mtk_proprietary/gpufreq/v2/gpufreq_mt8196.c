@@ -798,7 +798,9 @@ static void __gpufreq_wb_mfg1_slave_stress(void)
 	if (g_wb_mfg1_slave_stress) {
 		for (i = 0; i < 100; i++) {
 			val = DRV_Reg32(MALI_GPU_ID);
+			GPUFREQ_LOGI("MALI_GPU_ID: %d", val);
 			val = DRV_Reg32(MFG_TOP_CG_CON);
+			GPUFREQ_LOGI("MFG_TOP_CG_CON: %d", val);
 		}
 	}
 }

@@ -22,6 +22,30 @@
       },
       "revId": "dc34775004416cce5b19d0d38d0b0988891cb80b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756cf287_1b2d7759",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3131,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2024-10-22T04:31:20Z",
+      "side": 1,
+      "message": "It actual would. \nI did not notice this CL is different from crrev/c/5435495.\n\nAnd this should defintley be reverted.",
+      "parentUuid": "4d03c46d_d9c7ecc4",
+      "range": {
+        "startLine": 3131,
+        "startChar": 3,
+        "endLine": 3131,
+        "endChar": 26
+      },
+      "revId": "dc34775004416cce5b19d0d38d0b0988891cb80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

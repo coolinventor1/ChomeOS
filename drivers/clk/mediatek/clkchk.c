@@ -3,7 +3,8 @@
 // Copyright (c) 2020 MediaTek Inc.
 // Author: Owen Chen <owen.chen@mediatek.com>
 
-#define pr_fmt(fmt) "[clkchk] " fmt
+#define pr_dbg(fmt, ...) \
+	pr_notice("[CLKDBG] %s:%d: " fmt, __func__, __LINE__, ##__VA_ARGS__)
 
 #include <linux/interrupt.h>
 #include <linux/notifier.h>
@@ -41,32 +42,6 @@ bool check_bypass_status;
 void __attribute__((weak)) clkchk_set_cfg(void)
 {
 }
-
-enum clk_evt_type {
-	CLK_EVT_HWV_CG_TIMEOUT = 0,
-	CLK_EVT_HWV_CG_CHK_PWR = 1,
-	CLK_EVT_LONG_BUS_LATENCY = 2,
-	CLK_EVT_HWV_PLL_TIMEOUT = 3,
-	CLK_EVT_CLK_TRACE = 4,
-	CLK_EVT_TRIGGER_TRACE_DUMP = 5,
-	CLK_EVT_IPI_CG_TIMEOUT = 6,
-	CLK_EVT_SET_PARENT_TIMEOUT = 7,
-	CLK_EVT_BYPASS_PLL = 8,
-	CLK_EVT_SET_PARENT_ERR = 9,
-	CLK_EVT_MMINFRA_HWV_TIMEOUT = 10,
-	CLK_EVT_CHECK_APMIXED_STAT = 11,
-	CLK_EVT_NUM,
-};
-
-struct clk_event_data {
-	struct regmap *regmap;
-	struct regmap *hwv_regmap;
-	int event_type;
-	const char *name;
-	u32 ofs;
-	u32 id;
-	u32 shift;
-};
 
 static const struct clkchk_ops *clkchk_ops;
 static struct provider_clk clkchk_pvd_clks[MAX_CLK_NUM], clkdbg_pvd_clks[MAX_CLK_NUM];
@@ -177,6 +152,8 @@ static void setup_provider_clk(struct provider_clk *pvdck)
 	pvdck->pwr_mask = INV_MSK;
 }
 
+static bool force_get_clks = false;
+
 struct provider_clk *get_all_provider_clks(bool is_internal)
 {
 	struct provider_clk *temp_clks;
@@ -184,7 +161,7 @@ struct provider_clk *get_all_provider_clks(bool is_internal)
 	unsigned int n = 0;
 
 	if (is_internal) {
-		if (clkchk_pvd_clks[0].ck != NULL)
+		if (clkchk_pvd_clks[0].ck != NULL && !force_get_clks)
 			return clkchk_pvd_clks;
 
 		temp_clks = &clkchk_pvd_clks[0];
@@ -370,35 +347,20 @@ EXPORT_SYMBOL(clkchk_pvdck_is_prepared);
 
 bool clkchk_pvdck_is_enabled(struct provider_clk *pvdck)
 {
-	struct clk_hw *hw, *p_hw, *grandp_hw, *greatp_hw;
+	struct clk_hw *hw;
 
-	if (clkchk_pvdck_is_on(pvdck) == 1) {
-		hw = __clk_get_hw(pvdck->ck);
-		p_hw = clk_hw_get_parent(hw);
+	if (!pvdck)
+		return false;
 
-		if (IS_ERR_OR_NULL(hw))
-			return false;
+	if (!clkchk_pvdck_is_on(pvdck))
+		return false;
 
-		if (IS_ERR_OR_NULL(p_hw))
-			return false;
-		else {
-			grandp_hw = clk_hw_get_parent(p_hw);
-			if (!IS_ERR_OR_NULL(grandp_hw)) {
-				if (!strcmp("clk26m", clk_hw_get_name(grandp_hw)))
-					return false;
-				greatp_hw = clk_hw_get_parent(grandp_hw);
-				if (!IS_ERR_OR_NULL(greatp_hw) && !strcmp("clk26m", clk_hw_get_name(greatp_hw)))
-					return false;
-			}
-		}
+	hw = __clk_get_hw(pvdck->ck);
 
-		if (!clk_hw_is_enabled(p_hw))
-			return false;
+	if (IS_ERR_OR_NULL(hw))
+		return false;
 
-		return clk_hw_is_enabled(hw);
-	}
-
-	return false;
+	return clk_hw_is_enabled(hw);
 }
 EXPORT_SYMBOL(clkchk_pvdck_is_enabled);
 
@@ -422,7 +384,8 @@ static void dump_enabled_clks(struct provider_clk *pvdck)
 	struct clk_hw *c_hw = __clk_get_hw(pvdck->ck);
 	struct clk_hw *p_hw;
 
-	if (!clkchk_pvdck_is_prepared(pvdck) && !clkchk_pvdck_is_enabled(pvdck))
+	/* If SW ref_count=0 (PLL/CG) or HW disabled (Mux), skip dump clk. */
+	if (!clkchk_pvdck_is_enabled(pvdck))
 		return;
 
 	if (clkchk_ops == NULL || clkchk_ops->get_off_pll_names == NULL)
@@ -459,6 +422,9 @@ static void dump_enabled_clks(struct provider_clk *pvdck)
 					clkchk_pvdck_is_enabled(pvdck),
 					clk_hw_get_rate(c_hw),
 					p_hw ? clk_hw_get_name(p_hw) : "None");
+#if IS_ENABLED(CONFIG_MTK_DUMP_CLK_REFCNT_BY_DEVICE)
+			dump_clk_user_info(c_hw);
+#endif
 			break;
 		}
 	}
@@ -523,6 +489,14 @@ static bool check_pll_off(void)
 		return true;
 
 	return false;
+}
+
+static bool is_pll_chk_bug_on(void)
+{
+	if (clkchk_ops == NULL || clkchk_ops->is_pll_chk_bug_on == NULL)
+		return false;
+
+	return clkchk_ops->is_pll_chk_bug_on();
 }
 
 static bool clkchk_is_retry_bug_on(bool reset_cnt)
@@ -607,6 +581,7 @@ int mtk_clk_check_muxes(void)
 {
 	struct clk *clk;
 	int i;
+	int ret = 0;
 
 	if (!clkchk_ops || !clkchk_ops->get_vf_name
 			|| !clkchk_ops->get_vf_num)
@@ -620,7 +595,15 @@ int mtk_clk_check_muxes(void)
 
 		pr_notice("name: %s\n", name);
 		clk = __clk_chk_lookup(name);
-		clk_notifier_register(clk, &mtk_clk_notifier);
+
+		if (clk) {
+			ret = clk_notifier_register(clk, &mtk_clk_notifier);
+			if(ret)
+				pr_err("clk: %s notifier register failed!\n", name);
+		} else {
+			pr_err("clk: %s lookup failed!\n", name);
+			continue;
+		}
 	}
 
 	return 0;
@@ -645,7 +628,13 @@ static void clkchk_check_apmixed_sta(bool bug_on)
 
 static int clk_chk_dev_pm_suspend(struct device *dev)
 {
-	struct provider_clk *pvdck = get_all_provider_clks(true);
+	struct provider_clk *pvdck;
+
+	pr_notice("%s()\n", __func__);
+
+	force_get_clks = true;
+	pvdck = get_all_provider_clks(true);
+	force_get_clks = false;
 
 	if (check_pll_off()) {
 		for (; pvdck->ck != NULL; pvdck++)
@@ -653,6 +642,8 @@ static int clk_chk_dev_pm_suspend(struct device *dev)
 
 
 		clkchk_dump_pll_reg(false);
+		if (is_pll_chk_bug_on() || pdchk_get_bug_on_stat())
+			WARN_ON(1);
 
 #if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
 		aee_kernel_warning_api(__FILE__, __LINE__,
@@ -686,22 +677,6 @@ EXPORT_SYMBOL(clk_chk_dev_pm_ops);
 /*
  * for clock exception event handling
  */
-
-static void clkchk_dump_hwv_history(struct regmap *regmap, u32 id)
-{
-	if (clkchk_ops == NULL || clkchk_ops->dump_hwv_history == NULL)
-		return;
-
-	clkchk_ops->dump_hwv_history(regmap, id);
-}
-
-static void clkchk_get_bus_reg(void)
-{
-	if (clkchk_ops == NULL || clkchk_ops->get_bus_reg == NULL)
-		return;
-
-	clkchk_ops->get_bus_reg();
-}
 
 static void clkchk_dump_bus_reg(struct regmap *regmap, u32 ofs)
 {
@@ -752,6 +727,31 @@ static void clkchk_trigger_trace_dump(unsigned int enable)
 	clkchk_ops->trigger_trace_dump(enable);
 }
 
+static void clkchk_cg_timeout_handle(struct regmap *regmap, u32 id, u32 shift)
+{
+	if (clkchk_ops == NULL || clkchk_ops->cg_timeout_handle == NULL)
+		return;
+
+	clkchk_ops->cg_timeout_handle(regmap, id, shift);
+}
+
+int clkchk_chk_pm_state(void)
+{
+	if (clkchk_ops == NULL || clkchk_ops->chk_pm_state == NULL)
+		return 0;
+
+	return clkchk_ops->chk_pm_state();
+}
+EXPORT_SYMBOL_GPL(clkchk_chk_pm_state);
+
+static void clkchk_verify_debug_flow(void)
+{
+	if (clkchk_ops == NULL || clkchk_ops->verify_debug_flow == NULL)
+		return;
+
+	return clkchk_ops->verify_debug_flow();
+}
+
 static int clkchk_evt_handling(struct notifier_block *nb,
 			unsigned long flags, void *data)
 {
@@ -765,15 +765,11 @@ static int clkchk_evt_handling(struct notifier_block *nb,
 	switch (clkd->event_type) {
 	case CLK_EVT_HWV_CG_TIMEOUT:
 	case CLK_EVT_IPI_CG_TIMEOUT:
-		clkchk_dump_hwv_history(clkd->hwv_regmap, clkd->id);
-		clkchk_dump_bus_reg(clkd->regmap, clkd->ofs);
+		clkchk_cg_timeout_handle(clkd->hwv_regmap, clkd->id, clkd->shift);
 		break;
 	case CLK_EVT_HWV_CG_CHK_PWR:
 		if (clkchk_is_cg_chk_pwr_on())
 			clkchk_cg_chk(clkd->name);
-		break;
-	case CLK_EVT_LONG_BUS_LATENCY:
-		clkchk_get_bus_reg();
 		break;
 	case CLK_EVT_HWV_PLL_TIMEOUT:
 		clkchk_dump_pll_reg(true);
@@ -800,6 +796,9 @@ static int clkchk_evt_handling(struct notifier_block *nb,
 	case CLK_EVT_CHECK_APMIXED_STAT:
 		clkchk_check_apmixed_sta(clkd->shift);
 		break;
+	case CLK_EVT_DEBUG_FLOW_VERIFY:
+		clkchk_verify_debug_flow();
+		break;
 	default:
 		pr_notice("cannot get flags identify\n");
 		break;
@@ -814,8 +813,8 @@ int set_clkchk_notify(void)
 
 	mtk_clkchk_notifier.notifier_call = clkchk_evt_handling;
 	//r = register_mtk_clk_notifier(&mtk_clkchk_notifier);
-	if (r)
-		pr_err("clk-chk notifier register err(%d)\n", r);
+	//if (r)
+	//	pr_err("clk-chk notifier register err(%d)\n", r);
 
 	return r;
 }

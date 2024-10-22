@@ -2267,10 +2267,10 @@ int MTK_kbase_vinstr_hwcnt_reader_setup(
 	struct kbase_kinstr_prfcnt_context *kinstr_ctx,
 	union kbase_ioctl_kinstr_prfcnt_setup *setup)
 {
-	int err, ret;
+	int err;
 	const uint64_t user_data_sample = 0xDEADBEEF;
 	int fd;
-	size_t item_count, max_item_count;
+	size_t max_item_count;
 	size_t bytes;
 	struct prfcnt_request_item *req_arr = NULL;
 	struct kbase_kinstr_prfcnt_client *cli = NULL;
@@ -2301,7 +2301,7 @@ int MTK_kbase_vinstr_hwcnt_reader_setup(
 	{
 		return -EINVAL;
 	}
-	item_count = setup->in.request_item_count;
+
 	metadata = kbase_hwcnt_virtualizer_metadata(kinstr_ctx->hvirt);
 	max_item_count = kbasep_kinstr_prfcnt_get_enum_info_count(metadata);
 
@@ -2334,7 +2334,7 @@ int MTK_kbase_vinstr_hwcnt_reader_setup(
 	else {
 		// cli->active = true;
 		/* Start Client */
-		ret = kbasep_kinstr_prfcnt_client_start(cli, (__u64)user_data_sample);
+		kbasep_kinstr_prfcnt_client_start(cli, (__u64)user_data_sample);
 	}
 
 	fd = err;

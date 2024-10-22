@@ -217,6 +217,7 @@ struct scp_domain {
 	struct regulator *supply;
 	struct regmap *hwv_regmap;
 	bool rtff_flag;
+	bool is_on;
 };
 
 struct scp_ctrl_reg {
@@ -700,6 +701,8 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	if (ret < 0)
 		goto err_pwr_ack;
 
+	scpd->is_on = true;
+
 	return 0;
 
 err_pwr_ack:
@@ -804,6 +807,8 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	if (ret < 0)
 		goto out;
 
+	scpd->is_on = false;
+
 	return 0;
 
 out:
@@ -860,6 +865,8 @@ static int scpsys_md_power_on(struct generic_pm_domain *genpd)
 	if (ret < 0)
 		goto err;
 
+	scpd->is_on = true;
+
 	return 0;
 
 err:
@@ -914,6 +921,8 @@ static int scpsys_md_power_off(struct generic_pm_domain *genpd)
 	ret = scpsys_regulator_disable(scpd);
 	if (ret < 0)
 		goto out;
+
+	scpd->is_on = false;
 
 	return 0;
 
@@ -1019,6 +1028,8 @@ static int scpsys_hwv_power_on(struct generic_pm_domain *genpd)
 		goto out;
 	}
 
+	scpd->is_on = true;
+
 	return 0;
 out:
 	dev_err(scp->dev, "Failed to power on domain %s(%d)\n", genpd->name, ret);
@@ -1076,6 +1087,8 @@ static int scpsys_hwv_power_off(struct generic_pm_domain *genpd)
 		dev_err(scp->dev, "Failed to regulator disable %s(%d)\n", genpd->name, ret);
 		return ret;
 	}
+
+	scpd->is_on = false;
 
 	return 0;
 out:
@@ -2758,4 +2771,13 @@ static struct platform_driver scpsys_drv = {
 		.of_match_table = of_scpsys_match_tbl,
 	},
 };
+
+bool get_mtcmos_sw_state(struct generic_pm_domain *pd)
+{
+	struct scp_domain *scpd = container_of(pd, struct scp_domain, genpd);
+
+	return scpd->is_on;
+}
+EXPORT_SYMBOL(get_mtcmos_sw_state);
+
 builtin_platform_driver(scpsys_drv);

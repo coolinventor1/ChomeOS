@@ -22,12 +22,13 @@
 #define EVT_LEN				40
 #define PWR_ID_SHIFT			0
 #define PWR_STA_SHIFT			8
-#define HWV_INT_MTCMOS_TRIGGER		0x0018
-#define HWV_IRQ_STATUS			0x0500
+#define HWV_INT_TMOUT_TRIGGER		0x7D007D
+#define HWV_IRQ_STATUS			0x1500
 
 static DEFINE_SPINLOCK(pwr_trace_lock);
 static unsigned int pwr_event[EVT_LEN];
 static unsigned int evt_cnt, suspend_cnt;
+static bool pdchk_bug_on_flag = true;
 
 static void trace_power_event(unsigned int id, unsigned int pwr_sta)
 {
@@ -990,6 +991,9 @@ static enum chk_sys_id debug_dump_id[] = {
 	mfg_ao,
 	mfgsc0_ao,
 	mfgsc1_ao,
+	ven1,
+	hwv,
+	mm_hwv,
 	mm_vcore_pm,
 	isp_main_pm,
 	isp_dip_pm,
@@ -1025,24 +1029,10 @@ static enum chk_sys_id debug_dump_id[] = {
 
 static void debug_dump(unsigned int id, unsigned int pwr_sta)
 {
-	const struct fmeter_clk *fclks;
 	int i, parent_id = PD_NULL;
 
 	if (id >= MT8196_CHK_PD_NUM)
 		return;
-
-	fclks = mt_get_fmeter_clks();
-
-	set_subsys_reg_dump_mt8196(debug_dump_id);
-
-	get_subsys_reg_dump_mt8196();
-
-	/* vcp no need to vote mminfra
-	if (pwr_sta) {
-		vcp_cmd_ex(HWCCF_FEATURE_ID, VCP_DUMP, "scpsys_hwv_on");
-	} else {
-		vcp_cmd_ex(HWCCF_FEATURE_ID, VCP_DUMP, "scpsys_hwv_off");
-	} */
 
 	for (i = 0; i < ARRAY_SIZE(mtk_subsys_check); i++) {
 		if (mtk_subsys_check[i].pd_id == id) {
@@ -1060,16 +1050,10 @@ static void debug_dump(unsigned int id, unsigned int pwr_sta)
 			print_subsys_reg_mt8196(mtk_subsys_check[i].chk_id);
 	}
 
-	dump_power_event();
-
-	for (; fclks != NULL && fclks->type != FT_NULL; fclks++) {
-		if (fclks->type != VLPCK && fclks->type != SUBSYS)
-			pr_notice("[%s] %d khz\n", fclks->name,
-				mt_get_fmeter_freq(fclks->id, fclks->type));
-	}
-
-	mdelay(5000);
-	BUG_ON(1);
+	if (pwr_sta)
+		clkchk_debug_dump_mt8196(debug_dump_id, "scpsys_hwv_on", pdchk_bug_on_flag, pdchk_bug_on_flag);
+	else
+		clkchk_debug_dump_mt8196(debug_dump_id, "scpsys_hwv_off", pdchk_bug_on_flag, pdchk_bug_on_flag);
 }
 
 static enum chk_sys_id log_dump_id[] = {
@@ -1161,6 +1145,8 @@ static u32 get_pd_pwr_status(int pd_id)
 		return 0;
 
 	for (i = 0; i < ARRAY_SIZE(pd_pwr_sta); i++) {
+		if (pd_pwr_sta[i].base == mmpc)
+			continue;
 		if (pd_id == pd_pwr_sta[i].pd_id) {
 			val = get_mt8196_reg_value(pd_pwr_sta[i].base, pd_pwr_sta[i].ofs);
 			if ((val & pd_pwr_sta[i].msk) == pd_pwr_sta[i].msk)
@@ -1177,7 +1163,15 @@ static int off_mtcmos_id[] = {
 	MT8196_CHK_PD_SSUSB_P1,
 	MT8196_CHK_PD_SSUSB_P23,
 	MT8196_CHK_PD_SSUSB_PHY_P2,
-	MT8196_CHK_PD_SSRSYS,
+	MT8196_CHK_PD_SSUSB_DP_PHY_P0,
+	MT8196_CHK_PD_SSUSB_P0,
+	MT8196_CHK_PD_PEXTP_MAC0,
+	MT8196_CHK_PD_PEXTP_MAC1,
+	MT8196_CHK_PD_PEXTP_MAC2,
+	MT8196_CHK_PD_PEXTP_PHY0,
+	MT8196_CHK_PD_PEXTP_PHY1,
+	MT8196_CHK_PD_PEXTP_PHY2,
+	MT8196_CHK_PD_MM_PROC,
 	MT8196_CHK_PD_ISP_TRAW,
 	MT8196_CHK_PD_ISP_DIP,
 	MT8196_CHK_PD_ISP_MAIN,
@@ -1224,19 +1218,10 @@ static int off_mtcmos_id[] = {
 static int notice_mtcmos_id[] = {
 	MT8196_CHK_PD_MD1,
 	MT8196_CHK_PD_CONN,
-	MT8196_CHK_PD_SSUSB_DP_PHY_P0,
-	MT8196_CHK_PD_SSUSB_P0,
-	MT8196_CHK_PD_PEXTP_MAC0,
-	MT8196_CHK_PD_PEXTP_MAC1,
-	MT8196_CHK_PD_PEXTP_MAC2,
-	MT8196_CHK_PD_PEXTP_PHY0,
-	MT8196_CHK_PD_PEXTP_PHY1,
-	MT8196_CHK_PD_PEXTP_PHY2,
 	MT8196_CHK_PD_AUDIO,
 	MT8196_CHK_PD_ADSP_TOP,
 	MT8196_CHK_PD_ADSP_INFRA,
 	MT8196_CHK_PD_ADSP_AO,
-	MT8196_CHK_PD_MM_PROC,
 	PD_NULL,
 };
 
@@ -1252,7 +1237,7 @@ static int *get_notice_mtcmos_id(void)
 
 static bool is_mtcmos_chk_bug_on(void)
 {
-#if (BUG_ON_CHK_ENABLE) || (IS_ENABLED(CONFIG_MTK_CLKMGR_DEBUG))
+#if (BUG_ON_CHK_ENABLE) && (IS_ENABLED(CONFIG_MTK_CLKMGR_DEBUG))
 	return true;
 #endif
 	return false;
@@ -1284,13 +1269,25 @@ static void check_hwv_irq_sta(void)
 {
 	u32 irq_sta;
 
-	irq_sta = get_mt8196_reg_value(hwv_ext, HWV_IRQ_STATUS);
+	irq_sta = get_mt8196_reg_value(hwv, HWV_IRQ_STATUS);
+	pr_notice("hwv irq: %x\n", irq_sta);
 
-	if ((irq_sta & HWV_INT_MTCMOS_TRIGGER) == HWV_INT_MTCMOS_TRIGGER)
+	if ((irq_sta & HWV_INT_TMOUT_TRIGGER) == HWV_INT_TMOUT_TRIGGER)
 		debug_dump(MT8196_CHK_PD_NUM, 0);
 }
 
-static const char *mt8196_chk_pd_name[MT8196_CHK_PD_NUM] = {
+static void check_mm_hwv_irq_sta(void)
+{
+	u32 irq_sta;
+
+	irq_sta = get_mt8196_reg_value(mm_hwv, HWV_IRQ_STATUS);
+	pr_notice("mm hwv irq: %x\n", irq_sta);
+
+	if ((irq_sta & HWV_INT_TMOUT_TRIGGER) != 0)
+		debug_dump(MT8196_CHK_PD_NUM, 0);
+}
+
+const char *mt8196_chk_pd_name[MT8196_CHK_PD_NUM] = {
 	[0] = "md1",
 	[1] = "conn",
 	[2] = "ssusb_p0",
@@ -1354,11 +1351,23 @@ static const char *mt8196_chk_pd_name[MT8196_CHK_PD_NUM] = {
 
 static const char *get_pd_name(int idx)
 {
-	if (idx < MT8196_CHK_PD_NUM)
+	if (idx >= 0 && idx < MT8196_CHK_PD_NUM)
 		return mt8196_chk_pd_name[idx];
 
 	return NULL;
 }
+
+static void verify_debug_flow(struct clk_event_data *clkd)
+{
+	pdchk_bug_on_flag = false;
+	/* power on timeout */
+	debug_dump(clkd->id, PD_PWR_ON);
+	/* power off timeout */
+	debug_dump(clkd->id, PD_PWR_OFF);
+	pdchk_bug_on_flag = true;
+}
+
+extern bool get_mtcmos_sw_state(struct generic_pm_domain *pd);
 
 /*
  * init functions
@@ -1379,17 +1388,23 @@ static struct pdchk_ops pdchk_mt8196_ops = {
 	.dump_power_event = dump_power_event,
 	.is_suspend_retry_stop = pdchk_is_suspend_retry_stop,
 	.check_hwv_irq_sta = check_hwv_irq_sta,
+	.check_mm_hwv_irq_sta = check_mm_hwv_irq_sta,
 	.get_pd_name = get_pd_name,
+	.get_mtcmos_sw_state = get_mtcmos_sw_state,
+	.verify_debug_flow = verify_debug_flow,
 };
 
 static int pd_chk_mt8196_probe(struct platform_device *pdev)
 {
+	int ret = 0;
+
 	suspend_cnt = 0;
 
-	pdchk_common_init(&pdchk_mt8196_ops);
-	pdchk_hwv_irq_init(pdev);
+	ret = pdchk_common_init(&pdchk_mt8196_ops);
+	//pdchk_hwv_irq_init(pdev);
+	//set_pdchk_notify();
 
-	return 0;
+	return ret;
 }
 
 static const struct of_device_id of_match_pdchk_mt8196[] = {
@@ -1424,6 +1439,6 @@ static void __exit pd_chk_exit(void)
 	platform_driver_unregister(&pd_chk_mt8196_drv);
 }
 
-late_initcall(pd_chk_init);
+subsys_initcall(pd_chk_init);
 module_exit(pd_chk_exit);
 MODULE_LICENSE("GPL");

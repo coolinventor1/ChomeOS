@@ -1150,7 +1150,6 @@ EXPORT_SYMBOL(gpufreq_get_core_num);
 void gpufreq_pdca_config(enum gpufreq_power_state power)
 {
 	struct gpufreq_ipi_data send_msg = {};
-	int ret = GPUFREQ_SUCCESS;
 
 	/* implement on EB */
 	if (g_gpueb_support && g_gpufreq_ready) {
@@ -1158,7 +1157,7 @@ void gpufreq_pdca_config(enum gpufreq_power_state power)
 		send_msg.cmd_id = CMD_PDCA_CONFIG;
 		send_msg.u.power = power;
 
-		ret = gpufreq_ipi_to_gpueb(send_msg);
+		gpufreq_ipi_to_gpueb(send_msg);
 		raw_spin_unlock_irqrestore(&gpufreq_ipi_lock, g_ipi_irq_flags);
 	/* implement on AP */
 	} else {

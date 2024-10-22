@@ -3,112 +3,81 @@
  * Copyright (c) 2021 MediaTek Inc.
  */
 
+#include <governor.h>
 #include <mali_kbase.h>
-#include <platform/mtk_platform_common.h>
+#include <mtk_gpufreq.h>
 #include <backend/gpu/mali_kbase_pm_internal.h>
 #include <backend/gpu/mali_kbase_pm_defs.h>
-#include "governor.h"
+#include <platform/mtk_platform_common.h>
 #include <platform/mtk_platform_common/mtk_platform_devfreq_governor.h>
-#include <mtk_gpufreq.h>
+
+#ifndef KHZ_TO_HZ
+#define KHZ_TO_HZ(KHz)	((KHz)*1000)
+#endif
+
+#define DUPLICATE_OPP_NUM 2
 
 static int mtk_devfreq_governor_get_target_freq(struct devfreq *df, unsigned long *freq)
 {
-	/*
-	 * target callback should be able to get floor value as
-	 * said in devfreq.h
-	 */
-	int err;
+	int ret;
 
-	err = devfreq_update_stats(df);
-	if (err)
-		return err;
+	ret = devfreq_update_stats(df);
+	if (ret)
+		return ret;
 
-	*freq = (!df->scaling_max_freq) ? UINT_MAX : df->scaling_max_freq;
+	*freq = KHZ_TO_HZ(gpufreq_get_freq_by_idx(TARGET_STACK, 0));
 
 	return 0;
 }
 
 static int mtk_devfreq_governor_event_handler(struct devfreq *devfreq, unsigned int event, void *data)
 {
-	switch (event) {
-	case DEVFREQ_GOV_START:
-		devfreq_monitor_start(devfreq);
-		break;
+	int ret = 0;
 
-	case DEVFREQ_GOV_STOP:
-		devfreq_monitor_stop(devfreq);
-		break;
-
-	case DEVFREQ_GOV_UPDATE_INTERVAL:
-		devfreq_update_interval(devfreq, (unsigned int *)data);
-		break;
-
-	case DEVFREQ_GOV_SUSPEND:
-		devfreq_monitor_suspend(devfreq);
-		break;
-
-	case DEVFREQ_GOV_RESUME:
-		devfreq_monitor_resume(devfreq);
-		break;
-
-	default:
-		break;
+	if (event == DEVFREQ_GOV_START) {
+		mutex_lock(&devfreq->lock);
+		ret = update_devfreq(devfreq);
+		mutex_unlock(&devfreq->lock);
 	}
 
-	return 0;
+	return ret;
 }
 
-struct devfreq_governor mtk_devfreq_governor_dummy = {
-	.name			= MTK_GPU_DEVFREQ_GOVERNOR_DUMMY,
+struct devfreq_governor mtk_devfreq_governor_gpueb = {
+	.name = MTK_GPU_DEVFREQ_GOVERNOR_GPUEB,
 	.get_target_freq = mtk_devfreq_governor_get_target_freq,
-	.event_handler   = mtk_devfreq_governor_event_handler,
+	.event_handler = mtk_devfreq_governor_event_handler,
 };
 
 static int mtk_devfreq_governor_target(struct device *dev, unsigned long *freq, u32 flags)
 {
-	int opp_idx = 0;
-	unsigned int pow = 0;
-	unsigned long freq_khz = 0;
-	static int resume;
 	struct kbase_device *kbdev = (struct kbase_device *)mtk_common_get_kbdev();
-
-	/* Now only thermal throttle will limit opps in devfreq
-	 * So the request opp freq would reflect the valid pow
-	 * Look up that power as throttle limit
-	 * and apply legacy throttle flow
-	 */
+	struct devfreq *devfreq = kbdev->devfreq;
+	int opp_idx = -1;
+	unsigned long freq_khz = 0;
 
 	freq_khz = *freq / 1000;
 
-	if (mtk_common_gpufreq_bringup() || IS_ERR_OR_NULL(kbdev)) {
-		kbdev->current_nominal_freq = 0;
+	if (IS_ERR_OR_NULL(kbdev) || devfreq == NULL || devfreq->governor == NULL) {
+		pr_err("@%s: Invalid input parameter\n", __func__);
 		return 0;
 	}
 
 #if defined(CONFIG_MTK_GPUFREQ_V2)
-	(void)(pow);
-	(void)(opp_idx);
-	(void)(resume);
-
-	gpufreq_set_limit(TARGET_DEFAULT, LIMIT_THERMAL_AP, freq_khz, GPUPPM_KEEP_IDX);
-
-	kbdev->current_nominal_freq =
-		gpufreq_get_cur_freq(TARGET_DEFAULT) * 1000; /* khz to hz*/
-#else
-	opp_idx = mt_gpufreq_get_opp_idx_by_freq(freq_khz);
-	if (opp_idx) {
-		pow = mt_gpufreq_get_power_by_idx(opp_idx);
-		mt_gpufreq_thermal_protect(pow);
-		resume = 0;
+	if (!strcmp(devfreq->governor->name, MTK_GPU_DEVFREQ_GOVERNOR_GPUEB) ||
+		!strcmp(devfreq->governor->name, DEVFREQ_GOV_SIMPLE_ONDEMAND)) {
+		gpufreq_fix_target_oppidx(TARGET_STACK, -1);
+		gpufreq_set_limit(TARGET_STACK, LIMIT_THERMAL_AP, freq_khz, GPUPPM_KEEP_IDX);
 	} else {
-		if (!resume) {
-			mt_gpufreq_thermal_protect(0);
-			resume = 1;
-		}
+		opp_idx = gpufreq_get_oppidx_by_freq(TARGET_STACK, freq_khz);
+		gpufreq_set_limit(TARGET_STACK, LIMIT_THERMAL_AP, freq_khz, GPUPPM_KEEP_IDX);
+		gpufreq_fix_target_oppidx(TARGET_STACK, opp_idx);
 	}
 
-	opp_idx = mt_gpufreq_get_cur_freq_index();
-	kbdev->current_nominal_freq = mt_gpufreq_get_freq_by_idx(opp_idx) * 1000;
+	kbdev->current_nominal_freq = KHZ_TO_HZ(gpufreq_get_cur_freq(TARGET_STACK));
+
+	pr_info("@%s: governor=%s, freq=%lu, current_nominal_freq=%lu, opp_idx=%d\n",
+		__func__, devfreq->governor->name, *freq, kbdev->current_nominal_freq, opp_idx);
 #endif /* CONFIG_MTK_GPUFREQ_V2 */
 
 	return 0;
@@ -119,7 +88,7 @@ static int mtk_common_devfreq_get_cur_freq(struct device *dev, unsigned long *fr
 	struct kbase_device *kbdev = (struct kbase_device *)mtk_common_get_kbdev();
 
 	if (!IS_ERR_OR_NULL(kbdev))
-		*freq = kbdev->current_nominal_freq;
+		*freq = KHZ_TO_HZ(gpufreq_get_cur_freq(TARGET_STACK));
 	else
 		*freq = 0;
 
@@ -140,26 +109,49 @@ void mtk_devfreq_governor_update_profile(struct devfreq_dev_profile *dp)
 	dp->exit = NULL;
 }
 
+#if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_ENABLE)
+int mtk_devfreq_init_freq_table(struct kbase_device *kbdev,
+							struct devfreq_dev_profile *dp)
+{
+	unsigned int i = 0;
+	int count;
+
+	count = gpufreq_get_opp_num(TARGET_STACK);
+	if (count < 0)
+		return count;
+
+	count = count - DUPLICATE_OPP_NUM; /* for the lowest frequency of stack */
+
+	dp->freq_table = kmalloc_array((size_t)count, sizeof(dp->freq_table[0]), GFP_KERNEL);
+	if (!dp->freq_table)
+		return -ENOMEM;
+
+	for (i = 0; i < count; i++)
+		dp->freq_table[i] = KHZ_TO_HZ(gpufreq_get_freq_by_idx(TARGET_STACK, i));
+
+	if ((unsigned int)count != i)
+		dev_warn(kbdev->dev, "Unable to enumerate all OPPs (%d!=%u\n", count, i);
+
+	dp->max_state = i;
+
+	return 0;
+}
+#endif /* CONFIG_MALI_MTK_DEVFREQ_ENABLE */
+
 int mtk_devfreq_governor_init(struct kbase_device *kbdev)
 {
 	int ret = 0;
 
-	ret = devfreq_add_governor(&mtk_devfreq_governor_dummy);
+	ret = devfreq_add_governor(&mtk_devfreq_governor_gpueb);
 	if (ret || IS_ERR_OR_NULL(kbdev)) {
-		pr_info("@%s: Failed to add governor '%s' (ret: %d)\n",
-				__func__, mtk_devfreq_governor_dummy.name, ret);
+		pr_err("@%s: Failed to add governor '%s' (ret: %d)\n",
+				__func__, mtk_devfreq_governor_gpueb.name, ret);
 		return ret;
 	}
 
-	if (mtk_common_gpufreq_bringup()) {
-		kbdev->current_nominal_freq = 0;
-	} else {
 #if defined(CONFIG_MTK_GPUFREQ_V2)
-		kbdev->current_nominal_freq = gpufreq_get_cur_freq(TARGET_DEFAULT) * 1000;
-#else
-		kbdev->current_nominal_freq = mt_gpufreq_get_freq_by_idx(mt_gpufreq_get_cur_freq_index()) * 1000;
+	kbdev->current_nominal_freq = KHZ_TO_HZ(gpufreq_get_cur_freq(TARGET_STACK));
 #endif /* CONFIG_MTK_GPUFREQ_V2 */
-	}
 
 	return ret;
 }
@@ -168,13 +160,12 @@ int mtk_devfreq_governor_term(struct kbase_device *kbdev)
 {
 	int ret = 0;
 
-	ret = devfreq_remove_governor(&mtk_devfreq_governor_dummy);
+	ret = devfreq_remove_governor(&mtk_devfreq_governor_gpueb);
 	if (ret) {
-		pr_info("@%s: Failed to remove governor '%s' (ret: %d)\n",
-				__func__, mtk_devfreq_governor_dummy.name, ret);
+		pr_err("@%s: Failed to remove governor '%s' (ret: %d)\n",
+				__func__, mtk_devfreq_governor_gpueb.name, ret);
 		return ret;
 	}
 
 	return ret;
 }
-

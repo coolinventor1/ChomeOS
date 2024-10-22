@@ -50,6 +50,30 @@
       ],
       "revId": "59f816ec2df8916db66f54d174f1cb8cdf14c4ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7379de90_e1fcb93a",
+        "filename": "drivers/media/usb/uvc/uvcvideo.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2024-10-22T09:06:27Z",
+      "side": 1,
+      "message": "You mean UVC_QUIRK_PRIVACY_DURING_STREAM after UVC_QUIRK_INVALID_DEVICE_SOF? Sorry but this AI-suggested fix dims the picture.",
+      "parentUuid": "72ae659d_e81ced88",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 50
+      },
+      "revId": "59f816ec2df8916db66f54d174f1cb8cdf14c4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

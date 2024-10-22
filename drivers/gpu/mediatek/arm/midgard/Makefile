@@ -102,6 +102,7 @@ CONFIG_MALI_MTK_MBRAIN_SUPPORT := y
 CONFIG_MALI_MTK_WHITEBOX_FORCE_TERMINATE_CSG := y
 CONFIG_MALI_MTK_GPU_RESET_DEBUG := y
 CONFIG_MALI_MTK_CROSS_QUEUE_SYNC_RECOVERY_REPORT := n
+CONFIG_MALI_MTK_DEVFREQ_ENABLE := y
 
 # make $(src) as absolute path if it is not already, by prefixing $(srctree)
 # This is to prevent any build issue due to wrong path.

@@ -653,8 +653,13 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 	dp->get_cur_freq = kbase_devfreq_cur_freq;
 	dp->exit = kbase_devfreq_exit;
 
+#if !IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_ENABLE)
 	if (kbase_devfreq_init_freq_table(kbdev, dp))
 		return -EFAULT;
+#else
+	if (mtk_devfreq_init_freq_table(kbdev, dp))
+		return -EFAULT;
+#endif /* CONFIG_MALI_MTK_DEVFREQ_ENABLE */
 
 	if (dp->max_state > 0) {
 		/* Record the maximum frequency possible */
@@ -682,12 +687,11 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 
 #if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_GOVERNOR)
 	mtk_devfreq_governor_update_profile(dp);
-
-	kbdev->devfreq = devfreq_add_device(kbdev->dev, dp,
-				MTK_GPU_DEVFREQ_GOVERNOR_DUMMY, NULL);
+	kbdev->devfreq = devfreq_add_device(kbdev->dev, dp, MTK_GPU_DEVFREQ_GOVERNOR_GPUEB, NULL);
 #else
 	kbdev->devfreq = devfreq_add_device(kbdev->dev, dp, "simple_ondemand", NULL);
 #endif /* CONFIG_MALI_MTK_DEVFREQ_GOVERNOR */
+
 	if (IS_ERR(kbdev->devfreq)) {
 		err = PTR_ERR(kbdev->devfreq);
 		kbdev->devfreq = NULL;

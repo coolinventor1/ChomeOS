@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "247b39e8_60eba18d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-10-22T17:41:23Z",
+      "side": 1,
+      "message": "Note: For revert/re-pick I usually force a circular dependency to make sure that the CQ doesn\u0027t accidentally take the revert w/out the re-add.\n\nThat would be:\n\n```\nCq-Depend: chromium:5952227\n```\n\nIn this case it\u0027s probably not a huge deal, but it\u0027s a good habit to get into since I\u0027ve seen the CQ hiccup enough.",
+      "revId": "6bcf37148d2b9521d7459795244c53969e8015ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4a0a6d59_34cc9e1c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

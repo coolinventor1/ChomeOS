@@ -16,6 +16,23 @@
       "message": "-1 verify to leave to Flex team to decide forward fix or revert first.",
       "revId": "1f76db8389307fd57280ef8518b3adfc90ae93bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6cffe3_5dd67525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533827
+      },
+      "writtenOn": "2024-10-22T16:06:12Z",
+      "side": 1,
+      "message": "This will break Floss for flex devices described in b/332349377 (WsP chips).\n\nHowever Floss is still behind a feature flag for Flex, so it wouldn\u0027t be user facing. I\u0027ll work on a CL that guards this packet size setting behind a conditional. Appreciate pinging the Flex team about this!",
+      "revId": "1f76db8389307fd57280ef8518b3adfc90ae93bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

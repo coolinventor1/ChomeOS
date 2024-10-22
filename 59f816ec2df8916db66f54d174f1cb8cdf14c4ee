@@ -74,6 +74,30 @@
       },
       "revId": "59f816ec2df8916db66f54d174f1cb8cdf14c4ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ffd37d7_8a2c6c45",
+        "filename": "drivers/media/usb/uvc/uvcvideo.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-10-22T09:09:43Z",
+      "side": 1,
+      "message": "I mean that any \"ChromeOS quirk\" should start from the last bit to the first bit.\n\nSomething like this:\n\n```\n#define UVC_QUIRK_INVALID_DEVICE_SOF\t0x00010000\n\n// ChromeOS Quirks\n#define UVC_QUIRK_PRIVACY_DURING_STREAM\t0x80000000\n#define UVC_OTHER_QUIRK                 0x40000000 \n```",
+      "parentUuid": "7379de90_e1fcb93a",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 50
+      },
+      "revId": "59f816ec2df8916db66f54d174f1cb8cdf14c4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

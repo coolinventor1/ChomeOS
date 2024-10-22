@@ -122,6 +122,30 @@
       },
       "revId": "59f816ec2df8916db66f54d174f1cb8cdf14c4ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898030f8_aa105a6a",
+        "filename": "drivers/media/usb/uvc/uvcvideo.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-10-22T09:14:11Z",
+      "side": 1,
+      "message": "Yep, and 6 was never a good value ;)",
+      "parentUuid": "e289a1a4_36d4b8ff",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 50
+      },
+      "revId": "59f816ec2df8916db66f54d174f1cb8cdf14c4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

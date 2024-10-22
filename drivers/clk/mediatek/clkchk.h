@@ -6,6 +6,9 @@
 #include <linux/pm_domain.h>
 #include <linux/regmap.h>
 
+#ifndef __MTK_CLK_CHK_H
+#define __MTK_CLK_CHK_H
+
 #define CLK_NULL		0
 #define PD_NULL		-1
 #define VCORE_NULL	-1
@@ -20,6 +23,33 @@ struct seq_file;
 
 #define ADDR(rn)	(rn->base->virt + rn->ofs)
 #define PHYSADDR(rn)	(rn->base->phys + rn->ofs)
+
+enum clk_evt_type {
+	CLK_EVT_HWV_CG_TIMEOUT = 0,
+	CLK_EVT_HWV_CG_CHK_PWR = 1,
+	CLK_EVT_LONG_BUS_LATENCY = 2,
+	CLK_EVT_HWV_PLL_TIMEOUT = 3,
+	CLK_EVT_CLK_TRACE = 4,
+	CLK_EVT_TRIGGER_TRACE_DUMP = 5,
+	CLK_EVT_IPI_CG_TIMEOUT = 6,
+	CLK_EVT_SET_PARENT_TIMEOUT = 7,
+	CLK_EVT_BYPASS_PLL = 8,
+	CLK_EVT_SET_PARENT_ERR = 9,
+	CLK_EVT_MMINFRA_HWV_TIMEOUT = 10,
+	CLK_EVT_CHECK_APMIXED_STAT = 11,
+	CLK_EVT_DEBUG_FLOW_VERIFY = 12,
+	CLK_EVT_NUM,
+};
+
+struct clk_event_data {
+	struct regmap *regmap;
+	struct regmap *hwv_regmap;
+	int event_type;
+	const char *name;
+	u32 ofs;
+	u32 id;
+	u32 shift;
+};
 
 enum PWR_STA_TYPE {
 	PWR_STA,
@@ -99,6 +129,9 @@ struct clkchk_ops {
 	void (*check_apmixed_sta)(bool bug_on);
 	void (*dev_pm_resume)(void);
 	void (*external_dump)(void);
+	void (*cg_timeout_handle)(struct regmap *regmap, u32 id, u32 shift);
+	int (*chk_pm_state)(void);
+	void (*verify_debug_flow)(void);
 };
 
 int pwr_hw_is_on(enum PWR_STA_TYPE type, s32 val);
@@ -115,3 +148,6 @@ extern bool pdchk_get_bug_on_stat(void);
 extern void pdchk_dump_trace_evt(void);
 extern const struct dev_pm_ops clk_chk_dev_pm_ops;
 extern void clkchk_external_dump(void);
+extern int clkchk_chk_pm_state(void);
+
+#endif /* __MTK_CLK_CHK_H */

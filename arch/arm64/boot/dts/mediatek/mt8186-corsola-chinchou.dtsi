@@ -327,6 +327,13 @@
 			idx = <1>;
 		};
 	};
+
+	charge_chip: charge-chip {
+		compatible = "google,cros-ec-charge";
+
+		min-milliamp = <100>;
+		max-milliamp = <3300>;
+	};
 };
 
 &thermal_zones {

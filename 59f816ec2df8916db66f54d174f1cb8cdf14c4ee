@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ae659d_e81ced88",
+        "filename": "drivers/media/usb/uvc/uvcvideo.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-10-22T09:02:36Z",
+      "side": 1,
+      "message": "this does not look good to me.\n\nCan we move it or the end?\n\n0x80000000",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fa881848_9816a208",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/media/usb/uvc/uvcvideo.h",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "drivers/media/usb/uvc/uvcvideo.h",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 80,
+                "endChar": 0
+              },
+              "replacement": "#define UVC_QUIRK_PRIVACY_DURING_STREAM\t0x80000000\n"
+            }
+          ]
+        }
+      ],
+      "revId": "59f816ec2df8916db66f54d174f1cb8cdf14c4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

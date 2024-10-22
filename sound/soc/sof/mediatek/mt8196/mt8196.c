@@ -364,31 +364,6 @@ static int mt8196_dsp_probe(struct snd_sof_dev *sdev)
 	mtk_adsp_ipc_set_data(priv->dsp_ipc, priv);
 	priv->dsp_ipc->ops = &dsp_ops;
 
-	/* step1. Clr ADSP_ALTVEC_C0 */
-	snd_sof_dsp_write(sdev, DSP_SECREG_BAR, ADSP_ALTVEC_C0, 0);
-	snd_sof_dsp_write(sdev, DSP_SECREG_BAR, ADSP_ALTVECSEL, 0);
-
-	/* step2. Set ADSP_ALTVEC_C0/SEL(core boot address) */
-	snd_sof_dsp_write(sdev, DSP_SECREG_BAR, ADSP_ALTVEC_C0, SRAM_PHYS_BASE_FROM_DSP_VIEW);
-	snd_sof_dsp_write(sdev, DSP_SECREG_BAR, ADSP_ALTVECSEL, ADSP_ALTVECSEL_C0);
-
-	/* step3. Hold RUNSTALL to stop core */
-	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, ADSP_HIFI_RUNSTALL,
-				RUNSTALL, RUNSTALL);
-
-	/* step4. Assert ADSP reset */
-	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, ADSP_CFGREG_SW_RSTN,
-				SW_RSTN_C0 | SW_DBG_RSTN_C0,
-				SW_RSTN_C0 | SW_DBG_RSTN_C0);
-
-	/* hardware requirement */
-	udelay(1);
-
-	/* step5. Release core reset */
-	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, ADSP_CFGREG_SW_RSTN,
-				SW_RSTN_C0 | SW_DBG_RSTN_C0,
-				0);
-
 	return 0;
 
 exit_pdev_unregister:
@@ -407,7 +382,8 @@ static void mt8196_dsp_remove(struct snd_sof_dev *sdev)
 	platform_device_unregister(priv->ipc_dev);
 	mt8196_sof_hifixdsp_shutdown(sdev);
 	adsp_sram_power_off(sdev);
-	mt8196_adsp_clock_off(sdev);
+
+	return;
 }
 
 static int mt8196_dsp_shutdown(struct snd_sof_dev *sdev)
@@ -417,26 +393,19 @@ static int mt8196_dsp_shutdown(struct snd_sof_dev *sdev)
 
 static int mt8196_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 {
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, ADSP_IO_CONFIG, ADSP_CLK_SEL, 0);
 	mt8196_sof_hifixdsp_shutdown(sdev);
 	adsp_sram_power_off(sdev);
-	mt8196_adsp_clock_off(sdev);
 
 	return 0;
 }
 
 static int mt8196_dsp_resume(struct snd_sof_dev *sdev)
 {
-	int ret;
-
-	ret = mt8196_adsp_clock_on(sdev);
-	if (ret) {
-		dev_err(sdev->dev, "mt8196_adsp_clock_on fail!\n");
-		return ret;
-	}
-
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, ADSP_IO_CONFIG, ADSP_CLK_SEL, 1);
 	adsp_sram_power_on(sdev);
 
-	return ret;
+	return 0;
 }
 
 /* on mt8196 there is 1 to 1 match between type and BAR idx */

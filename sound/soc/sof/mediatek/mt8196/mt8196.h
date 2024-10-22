@@ -23,6 +23,8 @@ struct snd_sof_dev;
 #define ADSP_CFGREG_SW_RSTN		0x0000
 #define SW_DBG_RSTN_C0			BIT(0)
 #define SW_RSTN_C0			BIT(4)
+#define ADSP_IO_CONFIG			0x000C
+#define ADSP_CLK_SEL			BIT(31)
 #define ADSP_HIFI_RUNSTALL		0x0108
 #define TRACEMEMREADY			BIT(15)
 #define RUNSTALL			BIT(12)

@@ -105,6 +105,23 @@
       "parentUuid": "79140b2b_2f5b01c2",
       "revId": "6a34efe50a636010fbe1e55e8d7e28f11531790c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41b4b52_d4965318",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2024-10-22T19:50:46Z",
+      "side": 1,
+      "message": "Actually, caroline was on v4.19, so that\u0027s the kernel that was being held up by unmonitored builds, not v4.14.  \n\nI think we should garbage collect both of them.",
+      "revId": "6a34efe50a636010fbe1e55e8d7e28f11531790c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

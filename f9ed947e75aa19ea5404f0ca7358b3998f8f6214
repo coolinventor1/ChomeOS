@@ -181,6 +181,24 @@
       "parentUuid": "b9b36373_97cffe26",
       "revId": "f9ed947e75aa19ea5404f0ca7358b3998f8f6214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e4aa45_313701c4",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-10-22T20:25:58Z",
+      "side": 1,
+      "message": "Ack -- let\u0027s get this merged first.",
+      "parentUuid": "36e14936_1ec068fd",
+      "revId": "f9ed947e75aa19ea5404f0ca7358b3998f8f6214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

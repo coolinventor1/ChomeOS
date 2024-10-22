@@ -2096,6 +2096,7 @@ static void ath10k_mac_handle_beacon_miss_iter(void *data, u8 *mac,
 	if (!arvif->is_up)
 		return;
 
+	pr_err("%s, %d",__func__, __LINE__);
 	ieee80211_beacon_loss(vif);
 
 	/* Firmware doesn't report beacon loss events repeatedly. If AP probe
@@ -2103,6 +2104,7 @@ static void ath10k_mac_handle_beacon_miss_iter(void *data, u8 *mac,
 	 * doesn't make sense to continue operation. Queue connection loss work
 	 * which can be cancelled when beacon is received.
 	 */
+	pr_err("%s, %d, queue connection loss work",__func__, __LINE__);
 	ieee80211_queue_delayed_work(hw, &arvif->connection_loss_work,
 				     ATH10K_CONNECTION_LOSS_HZ);
 }

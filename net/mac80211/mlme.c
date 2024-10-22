@@ -2577,6 +2577,7 @@ static void ieee80211_mgd_probe_ap_send(struct ieee80211_sub_if_data *sdata)
 	u8 unicast_limit = max(1, max_probe_tries - 3);
 	struct sta_info *sta;
 
+	pr_err("%s, %d",__func__, __LINE__);
 	/*
 	 * Try sending broadcast probe requests for the last three
 	 * probe requests after the first ones failed since some
@@ -2593,6 +2594,7 @@ static void ieee80211_mgd_probe_ap_send(struct ieee80211_sub_if_data *sdata)
 	 * the AP.
 	 */
 	ifmgd->probe_send_count++;
+	pr_err("%s, %d, ifmgd->probe_send_count %d",__func__, __LINE__, ifmgd->probe_send_count);
 
 	if (dst) {
 		mutex_lock(&sdata->local->sta_mtx);
@@ -2604,6 +2606,7 @@ static void ieee80211_mgd_probe_ap_send(struct ieee80211_sub_if_data *sdata)
 
 	if (ieee80211_hw_check(&sdata->local->hw, REPORTS_TX_ACK_STATUS)) {
 		ifmgd->nullfunc_failed = false;
+		pr_err("%s, %d, ieee80211_send_nullfunc",__func__, __LINE__);
 		ieee80211_send_nullfunc(sdata->local, sdata, false);
 	} else {
 		int ssid_len;
@@ -2615,6 +2618,7 @@ static void ieee80211_mgd_probe_ap_send(struct ieee80211_sub_if_data *sdata)
 		else
 			ssid_len = ssid[1];
 
+		pr_err("%s, %d, ieee80211_mlme_send_probe_req",__func__, __LINE__);
 		ieee80211_mlme_send_probe_req(sdata, sdata->vif.addr, dst,
 					      ssid + 2, ssid_len,
 					      ifmgd->associated->channel);
@@ -2622,6 +2626,7 @@ static void ieee80211_mgd_probe_ap_send(struct ieee80211_sub_if_data *sdata)
 	}
 
 	ifmgd->probe_timeout = jiffies + msecs_to_jiffies(probe_wait_ms);
+	pr_err("%s, %d",__func__, __LINE__);
 	run_again(sdata, ifmgd->probe_timeout);
 }
 
@@ -2630,6 +2635,8 @@ static void ieee80211_mgd_probe_ap(struct ieee80211_sub_if_data *sdata,
 {
 	struct ieee80211_if_managed *ifmgd = &sdata->u.mgd;
 	bool already = false;
+
+	pr_err("%s, %d",__func__, __LINE__);
 
 	if (!ieee80211_sdata_running(sdata))
 		return;
@@ -2640,6 +2647,8 @@ static void ieee80211_mgd_probe_ap(struct ieee80211_sub_if_data *sdata,
 		goto out;
 
 	mutex_lock(&sdata->local->mtx);
+
+	pr_err("%s, %d",__func__, __LINE__);
 
 	if (sdata->local->tmp_channel || sdata->local->scanning) {
 		mutex_unlock(&sdata->local->mtx);
@@ -2672,8 +2681,10 @@ static void ieee80211_mgd_probe_ap(struct ieee80211_sub_if_data *sdata,
 
 	mutex_unlock(&sdata->local->mtx);
 
-	if (already)
+	if (already) {
+		pr_err("%s, %d, already",__func__, __LINE__);
 		goto out;
+	}
 
 	mutex_lock(&sdata->local->iflist_mtx);
 	ieee80211_recalc_ps(sdata->local);
@@ -2798,6 +2809,8 @@ static void ieee80211_beacon_connection_loss_work(struct work_struct *work)
 			     u.mgd.beacon_connection_loss_work);
 	struct ieee80211_if_managed *ifmgd = &sdata->u.mgd;
 
+	pr_err("%s, %d, associated %d, connection_loss %d, driver_disconnect %d",
+			__func__, __LINE__, ifmgd->associated, ifmgd->connection_loss, ifmgd->driver_disconnect);
 	if (ifmgd->associated)
 		ifmgd->beacon_loss_count++;
 
@@ -2833,7 +2846,9 @@ void ieee80211_beacon_loss(struct ieee80211_vif *vif)
 
 	trace_api_beacon_loss(sdata);
 
+	pr_err("%s, %d",__func__, __LINE__);
 	sdata->u.mgd.connection_loss = false;
+	pr_err("%s, %d, queue beacon_connection_loss_work",__func__, __LINE__);
 	ieee80211_queue_work(hw, &sdata->u.mgd.beacon_connection_loss_work);
 }
 EXPORT_SYMBOL(ieee80211_beacon_loss);
@@ -2845,7 +2860,10 @@ void ieee80211_connection_loss(struct ieee80211_vif *vif)
 
 	trace_api_connection_loss(sdata);
 
+	pr_err("%s, %d",__func__, __LINE__);
+
 	sdata->u.mgd.connection_loss = true;
+	pr_err("%s, %d, queue beacon_connection_loss_work",__func__, __LINE__);
 	ieee80211_queue_work(hw, &sdata->u.mgd.beacon_connection_loss_work);
 }
 EXPORT_SYMBOL(ieee80211_connection_loss);
@@ -4589,6 +4607,8 @@ void ieee80211_sta_work(struct ieee80211_sub_if_data *sdata)
 
 	sdata_lock(sdata);
 
+	pr_err("%s, %d",__func__, __LINE__);
+
 	if (ifmgd->status_received) {
 		__le16 fc = ifmgd->status_fc;
 		bool status_acked = ifmgd->status_acked;
@@ -4681,9 +4701,14 @@ void ieee80211_sta_work(struct ieee80211_sub_if_data *sdata)
 			max_tries = max_probe_tries;
 
 		/* ACK received for nullfunc probing frame */
+		pr_err("%s, %d, probe_send_count %d, nullfunc_failed %d, max_tries %d",
+				__func__, __LINE__, ifmgd->probe_send_count, ifmgd->nullfunc_failed,
+				max_tries);
+		pr_err("%s, %d, ieee80211_hw_check(&local->hw, REPORTS_TX_ACK_STATUS) %d",__func__, __LINE__, ieee80211_hw_check(&local->hw, REPORTS_TX_ACK_STATUS));
 		if (!ifmgd->probe_send_count)
 			ieee80211_reset_ap_probe(sdata);
 		else if (ifmgd->nullfunc_failed) {
+			pr_err("%s, %d, ifmgd->nullfunc_failed",__func__, __LINE__);
 			if (ifmgd->probe_send_count < max_tries) {
 				mlme_dbg(sdata,
 					 "No ack for nullfunc frame to AP %pM, try %d/%i\n",
@@ -4704,6 +4729,7 @@ void ieee80211_sta_work(struct ieee80211_sub_if_data *sdata)
 			mlme_dbg(sdata,
 				 "Failed to send nullfunc to AP %pM after %dms, disconnecting\n",
 				 bssid, probe_wait_ms);
+			pr_err("%s, %d, ieee80211_sta_connection_lost",__func__, __LINE__);
 			ieee80211_sta_connection_lost(sdata, bssid,
 				WLAN_REASON_DISASSOC_DUE_TO_INACTIVITY, false);
 		} else if (ifmgd->probe_send_count < max_tries) {

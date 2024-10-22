@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ded761e_c80ba79a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2024-10-22T04:42:27Z",
+      "side": 1,
+      "message": "-1 verify to leave to Flex team to decide forward fix or revert first.",
+      "revId": "1f76db8389307fd57280ef8518b3adfc90ae93bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

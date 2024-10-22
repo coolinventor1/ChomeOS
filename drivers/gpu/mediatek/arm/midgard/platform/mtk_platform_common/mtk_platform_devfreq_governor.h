@@ -9,13 +9,15 @@
 #include <linux/devfreq.h>
 
 /* DEVFREQ governor name */
-#define MTK_GPU_DEVFREQ_GOVERNOR_DUMMY "dummy"
-
-extern struct devfreq_governor mtk_devfreq_governor_dummy;
+#define MTK_GPU_DEVFREQ_GOVERNOR_GPUEB "gpueb"
 
 void mtk_devfreq_governor_update_profile(struct devfreq_dev_profile *dp);
 int mtk_devfreq_governor_init(struct kbase_device *kbdev);
 int mtk_devfreq_governor_term(struct kbase_device *kbdev);
 
-#endif /* __MTK_GPU_DEVFREQ_GOVERNOR_H__ */
+#if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_ENABLE)
+int mtk_devfreq_init_freq_table(struct kbase_device *kbdev,
+							struct devfreq_dev_profile *dp);
+#endif
 
+#endif /* __MTK_GPU_DEVFREQ_GOVERNOR_H__ */

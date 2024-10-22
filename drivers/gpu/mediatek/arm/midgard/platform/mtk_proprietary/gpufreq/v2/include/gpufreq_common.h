@@ -207,11 +207,10 @@ static inline void __gpufreq_footprint_power_count(int power_count)
 static inline void __gpufreq_abort(const char *exception_string, ...)
 {
 	va_list args;
-	int cx = 0;
 	char tmp_string[512];
 
 	va_start(args, exception_string);
-	cx = vsnprintf(tmp_string, sizeof(tmp_string), exception_string, args);
+	vsnprintf(tmp_string, sizeof(tmp_string), exception_string, args);
 	va_end(args);
 
 	GPUFREQ_LOGE("[ABORT]: %s", tmp_string);

@@ -254,7 +254,7 @@ subdir-ccflags-y += $(ccflags-y)
 #
 # Kernel Modules
 #
-$(info *GPU [mtk-Kbuild] CONFIG_MALI_MIDGARD=$(CONFIG_MALI_MIDGARD))
+#$(info *GPU [mtk-Kbuild] CONFIG_MALI_MIDGARD=$(CONFIG_MALI_MIDGARD))
 obj-$(CONFIG_MALI_MIDGARD) += mali_kbase.o
 obj-$(CONFIG_MALI_ARBITRATION) += arbitration/
 obj-$(CONFIG_MALI_KUTF)	+= tests/

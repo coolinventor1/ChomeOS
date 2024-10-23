@@ -16,6 +16,23 @@
       "message": "Please review implementation of software cursor for udl driver.\nThis implementation is based on old software cursor from 5.4 ChromeOS kernel, but using atomic cursor plane.",
       "revId": "198ff017bc3a601534f3e382ffeb3f6997e2cb28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8037c066_32e843a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2024-10-23T08:51:30Z",
+      "side": 1,
+      "message": "Please review implementation of software cursor for udl driver.\nThis implementation is based on old software cursor from 5.4 ChromeOS kernel, but using atomic cursor plane.",
+      "revId": "198ff017bc3a601534f3e382ffeb3f6997e2cb28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

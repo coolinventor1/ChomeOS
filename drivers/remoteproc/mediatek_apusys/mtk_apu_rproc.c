@@ -152,7 +152,9 @@ static int mtk_apu_setup_sec_mem(struct mtk_apu *apu)
 		return -EINVAL;
 	}
 
-	return mtk_apu_rv_smc_call(apu->dev, MTK_APUSYS_KERNEL_OP_APUSYS_RV_SETUP_SEC_MEM, 0);
+	// return mtk_apu_rv_smc_call(apu->dev, MTK_APUSYS_KERNEL_OP_APUSYS_RV_SETUP_SEC_MEM, 0);
+	pr_info("[DEV] bypass %s for now\n", __func__);
+	return 0;
 }
 
 static void *mtk_apu_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iomem)

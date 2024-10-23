@@ -16,6 +16,23 @@
       "message": "Looks good to me.",
       "revId": "bec5b8853f167f84ea0884ea2cf864c709dc93d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96984c8d_13932d76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-10-23T07:18:10Z",
+      "side": 1,
+      "message": "I think this is probably a good thing to have. Could you send the patch upstream, please?\n\nMy only concern is that it could potentially break video decoders, but maybe we\u0027re okay, because typically the bitstream data to decode is passed to the driver in MMAP buffers.",
+      "revId": "bec5b8853f167f84ea0884ea2cf864c709dc93d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

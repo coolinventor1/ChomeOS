@@ -343,6 +343,9 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 		con |= state->base.alpha & OVL_CON_ALPHA;
 	}
 
+	DRM_DEBUG_DRIVER("%s idx %d blend_mode %d alpha 0x%X con 0x%X\n",
+			__func__, idx, blend_mode, state->base.alpha, con);
+
 	/* CONST_BLD must be enabled for XRGB formats although the alpha channel
 	 * can be ignored, or OVL will still read the value from memory.
 	 * For RGB888 related formats, whether CONST_BLD is enabled or not won't

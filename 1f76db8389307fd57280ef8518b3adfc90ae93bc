@@ -50,6 +50,24 @@
       "message": "Alternatively (or in addition), we can land [this CL](https://crrev.com/c/5953809), which will limit the scope of the packet length fix to WsP chips, as intended",
       "revId": "1f76db8389307fd57280ef8518b3adfc90ae93bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49df21f_e4a25670",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533827
+      },
+      "writtenOn": "2024-10-23T18:22:46Z",
+      "side": 1,
+      "message": "We landed the other CL. Let\u0027s abandon this CL.",
+      "parentUuid": "91cf1776_eb705f8e",
+      "revId": "1f76db8389307fd57280ef8518b3adfc90ae93bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

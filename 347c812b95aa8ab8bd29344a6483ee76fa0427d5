@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe0c83c1_ba42372d",
+        "filename": "drivers/media/common/videobuf2/videobuf2-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-10-23T05:31:06Z",
+      "side": 1,
+      "message": "I think this only applies to CAPTURE buffers, since for OUTPUT buffers bytesused is given by the application. Given that, I think we may want to check this conditionally only for CAPTURE queues and also rename this variable to max_bytesused to signify that we don\u0027t know the exact number until the hardware actually fills in the buffer.",
+      "revId": "347c812b95aa8ab8bd29344a6483ee76fa0427d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dcb5def_34559a10",
+        "filename": "drivers/media/common/videobuf2/videobuf2-v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-10-23T05:31:06Z",
+      "side": 1,
+      "message": "Hmm, since |bytesused| is |min_length + data_offset|, this condition will always be false.\n\nI think all we need to check here is the second half, but I suspect this could break video encoders, because they produce bitstream of variable length, while min_length would be just the total buffer size requested by REQBUFS (or CREATE_BUFS).",
+      "range": {
+        "startLine": 239,
+        "startChar": 8,
+        "endLine": 239,
+        "endChar": 48
+      },
+      "revId": "347c812b95aa8ab8bd29344a6483ee76fa0427d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

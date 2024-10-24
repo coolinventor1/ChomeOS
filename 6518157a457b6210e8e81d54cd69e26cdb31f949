@@ -34,6 +34,24 @@
       "parentUuid": "baac61aa_a3f56fe5",
       "revId": "6518157a457b6210e8e81d54cd69e26cdb31f949",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38044455_c267e46e",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-10-24T05:12:01Z",
+      "side": 1,
+      "message": "I think in both cases (enc/dec) it should be something like this:\n\n```\n@@ -1748,10 +1748,28 @@ static int vdec_close(struct file *file)\n        vdec_pm_get(inst);\n \n        cancel_work_sync(\u0026inst-\u003edelayed_process_work);\n+       hfi_session_destroy(inst);\n+\n+       /*\n+        * First, remove the inst from the -\u003einstances list, so that\n+        * to_instance() will return NULL.\n+        */\n+       hfi_session_destroy(inst);\n+       /*\n+        * Second, make sure we don\u0027t have IRQ/IRQ-thread currently running or\n+        * pending execution (disable_irq() calls synchronize_irq()), which\n+        * can race with the inst destruction.\n+        */\n+       disable_irq(inst-\u003ecore-\u003eirq);\n+       /*\n+        * Lastly, inst is gone from the core-\u003einstances list and we don\u0027t\n+        * have running/pending IRQ/IRQ-thread, proceed with the destruction\n+        */\n+       enable_irq(inst-\u003ecore-\u003eirq);\n+\n        v4l2_m2m_ctx_release(inst-\u003em2m_ctx);\n        v4l2_m2m_release(inst-\u003em2m_dev);\n        ida_destroy(\u0026inst-\u003edpb_ids);\n-       hfi_session_destroy(inst);\n        v4l2_fh_del(\u0026inst-\u003efh);\n        v4l2_fh_exit(\u0026inst-\u003efh);\n        vdec_ctrl_deinit(inst);\n```",
+      "parentUuid": "914f839a_426be6d1",
+      "revId": "6518157a457b6210e8e81d54cd69e26cdb31f949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "It kind of feels like a very heavy gun approach, especially given that we may have other instances running asynchronously and waiting for interrupts.\n\nWould it make sense instead to remove the instance from the list under a spin_lock_irqsave() and then call something like synchronize_irq() before running the rest of the destruction code below?",
       "revId": "6518157a457b6210e8e81d54cd69e26cdb31f949",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914f839a_426be6d1",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-10-24T04:55:34Z",
+      "side": 1,
+      "message": "Replacing `core-\u003elock` mutex will be a much bigger change, which may not even be possible, because `core-\u003elock` synchronizes many things (including -\u003eops callbacks invocations and so on).\n\n\nWait... this patch actually doesn\u0027t make any sense. Let me look more.",
+      "parentUuid": "baac61aa_a3f56fe5",
+      "revId": "6518157a457b6210e8e81d54cd69e26cdb31f949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

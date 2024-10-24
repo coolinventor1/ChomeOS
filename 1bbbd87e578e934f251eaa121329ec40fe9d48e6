@@ -16,6 +16,24 @@
       "message": "This is a revert of something we got from stable and this it\u0027s upstream debt. Please create an upstream tracking but and mark with UPSTREAM-TASK.",
       "revId": "1bbbd87e578e934f251eaa121329ec40fe9d48e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adcdb1f2_ac1f69ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2024-10-24T19:34:24Z",
+      "side": 1,
+      "message": "done, http://b/375454630 | \"[Revert] Patches related to hana ARC rotation\"",
+      "parentUuid": "d2ecdae0_e29796c4",
+      "revId": "1bbbd87e578e934f251eaa121329ec40fe9d48e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

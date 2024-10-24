@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d15732f_ce4eb73d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-10-24T03:12:34Z",
+      "side": 1,
+      "message": "As a followup, maybe rework it to use the `supported-hw` feature of the OPP core? Reference what is in place for Corsola in the 6.6 branch.",
+      "revId": "b469cc676be2db40bacd2f853f86dc2c98b62be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

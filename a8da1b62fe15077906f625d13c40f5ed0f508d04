@@ -68,6 +68,24 @@
       "parentUuid": "e5845d47_90385ef6",
       "revId": "a8da1b62fe15077906f625d13c40f5ed0f508d04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e7622a_14b2a8c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3523079
+      },
+      "writtenOn": "2024-10-24T12:14:14Z",
+      "side": 1,
+      "message": "Just a heads-up, that CL’s been merged.",
+      "parentUuid": "0a612110_850cd385",
+      "revId": "a8da1b62fe15077906f625d13c40f5ed0f508d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

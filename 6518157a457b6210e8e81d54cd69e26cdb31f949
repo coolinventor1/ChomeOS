@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baac61aa_a3f56fe5",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-10-24T04:37:13Z",
+      "side": 1,
+      "message": "It kind of feels like a very heavy gun approach, especially given that we may have other instances running asynchronously and waiting for interrupts.\n\nWould it make sense instead to remove the instance from the list under a spin_lock_irqsave() and then call something like synchronize_irq() before running the rest of the destruction code below?",
+      "revId": "6518157a457b6210e8e81d54cd69e26cdb31f949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

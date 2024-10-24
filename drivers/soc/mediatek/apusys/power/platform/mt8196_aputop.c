@@ -4,6 +4,7 @@
  */
 
 #include <linux/arm-smccc.h>
+#include <linux/devfreq.h>
 #include <linux/io.h>
 #include <linux/iopoll.h>
 #include <linux/mailbox/mtk-apu-mailbox.h>
@@ -13,6 +14,7 @@
 #include <soc/mediatek/mtk_sip_svc.h>
 #include "mt8196_apupwr.h"
 #include "mtk_apu_top.h"
+#include "mtk_apu_pwr_ipi.h"
 
 static const char *reg_name[APUPW_MAX_REGS] = {
 	"apu_rcx", "apu_vcore", "apu_rpc"
@@ -133,9 +135,85 @@ static int mt8196_apu_top_on(struct device *dev)
 	return 0;
 }
 
+static int mtk_apu_set_limit_freq(int max_freq)
+{
+	struct mtk_apu_pwr_rpmsg_data rpmsg_data;
+
+	memset(&rpmsg_data, 0, sizeof(struct mtk_apu_pwr_rpmsg_data));
+
+	rpmsg_data.cmd = MTK_APU_PWR_SET_LIMIT_FREQ;
+	rpmsg_data.data0 = max_freq;
+	return mtk_apu_pwr_send_rpmsg(&rpmsg_data, 100);
+}
+
+static int mtk_apu_get_remote_freq(void)
+{
+	struct mtk_apu_pwr_rpmsg_data rpmsg_data;
+
+	memset(&rpmsg_data, 0, sizeof(struct mtk_apu_pwr_rpmsg_data));
+
+	rpmsg_data.cmd = MTK_APU_PWR_GET_CURR_FREQ;
+	return mtk_apu_pwr_send_rpmsg(&rpmsg_data, 100);
+}
+
+static int mtk_apu_freq_target(struct device *dev, unsigned long *freq, u32 flags)
+{
+	struct dev_pm_opp *opp;
+	unsigned long rate;
+
+	rcu_read_lock();
+
+	flags |= DEVFREQ_FLAG_LEAST_UPPER_BOUND;
+
+	opp = devfreq_recommended_opp(dev, freq, flags);
+	if (IS_ERR(opp)) {
+		rcu_read_unlock();
+		dev_err(dev, "%s: failed to get recommended opp for %lu hz\n", __func__, *freq);
+		return PTR_ERR(opp);
+	}
+	rate = dev_pm_opp_get_freq(opp);
+
+	rcu_read_unlock();
+
+	rate /= 1000; /* to KHz */
+
+	if (mtk_apu_set_limit_freq(rate) == -EPROBE_DEFER)
+		dev_warn(dev, "Device is not ready, skip setting limit freq\n");
+
+	return 0;
+}
+
+static int mtk_apu_get_cur_freq(struct device *dev, unsigned long *freq)
+{
+	int ret;
+
+	ret = mtk_apu_get_remote_freq();
+
+	if (ret == -EPROBE_DEFER) {
+		dev_warn(dev, "Device is not ready, use default frequency\n");
+		*freq = 1800000;
+	} else if (ret) {
+		dev_err(dev, "Failed to get current frequency, ret = %d\n", ret);
+		*freq = 0;
+		return ret;
+	} else {
+		*freq = mtk_apu_get_curr_freq();
+	}
+
+	return 0;
+}
+
+static struct devfreq_dev_profile devfreq_dev_profile = {
+	.initial_freq = 1800000000,
+	.polling_ms = 0,
+	.target = mtk_apu_freq_target,
+	.get_cur_freq = mtk_apu_get_cur_freq,
+};
+
 static int mt8196_apu_top_pb(struct platform_device *pdev)
 {
 	int ret = 0, val = 0;
+	struct devfreq *devfreq;
 
 	ret = init_reg_base(pdev);
 	if (ret) {
@@ -159,6 +237,16 @@ static int mt8196_apu_top_pb(struct platform_device *pdev)
 		dev_err(&pdev->dev, "%s: Failed to release hw sema (%d)\n", __func__, ret);
 		return ret;
 	}
+
+	ret = dev_pm_opp_of_add_table(&pdev->dev);
+	if (ret)
+		dev_err(&pdev->dev, "%s: failed to add opp table (%d)\n", __func__, ret);
+
+	devfreq = devm_devfreq_add_device(&pdev->dev, &devfreq_dev_profile, DEVFREQ_GOV_PERFORMANCE, NULL);
+	if (IS_ERR(devfreq))
+		dev_err(&pdev->dev, "%s: failed to register devfreq (%ld)\n", __func__, PTR_ERR(devfreq));
+	else
+		dev_info(&pdev->dev, "%s: registered devfreq\n", __func__);
 
 	return ret;
 }

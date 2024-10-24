@@ -43,6 +43,7 @@ static struct platform_driver mtk_apu_top_drv = {
 };
 
 MODULE_IMPORT_NS(MTK_APU_MAILBOX);
+MODULE_IMPORT_NS(MTK_APU_PWR_IPI_TX);
 
 module_platform_driver(mtk_apu_top_drv);
 MODULE_DESCRIPTION("MediaTek APU Power Driver");

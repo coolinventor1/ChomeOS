@@ -2382,8 +2382,46 @@
 			interrupts = <GIC_SPI 866 IRQ_TYPE_LEVEL_HIGH 0>;
 		};
 
+		apu_opp_table: apu-opp-table {
+			compatible = "operating-points-v2";
+			opp@1800000000 {
+				opp-hz = /bits/ 64 <1800000000>;
+			};
+			opp@1600000000 {
+				opp-hz = /bits/ 64 <1600000000>;
+			};
+			opp@1450000000 {
+				opp-hz = /bits/ 64 <1450000000>;
+			};
+			opp@1300000000 {
+				opp-hz = /bits/ 64 <1300000000>;
+			};
+			opp@1115000000 {
+				opp-hz = /bits/ 64 <1115000000>;
+			};
+			opp@930000000 {
+				opp-hz = /bits/ 64 <930000000>;
+			};
+			opp@730000000 {
+				opp-hz = /bits/ 64 <730000000>;
+			};
+			opp@630000000 {
+				opp-hz = /bits/ 64 <630000000>;
+			};
+			opp@530000000 {
+				opp-hz = /bits/ 64 <530000000>;
+			};
+			opp@457500000 {
+				opp-hz = /bits/ 64 <457500000>;
+			};
+			opp@385000000 {
+				opp-hz = /bits/ 64 <385000000>;
+			};
+		};
+
 		apu_top_3: apu-top-3@19020000 {
 			compatible = "mt8196,apu_top_3";
+			operating-points-v2 = <&apu_opp_table>;
 			reg = <0 0x19020000 0 0x1000>,
 				<0 0x190e0000 0 0x4000>,
 				<0 0x190f0000 0 0x1000>;

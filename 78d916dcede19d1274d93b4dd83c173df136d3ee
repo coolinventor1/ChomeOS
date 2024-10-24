@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f2199a_07bdbae7",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-10-24T05:50:21Z",
+      "side": 1,
+      "message": "Do you have 2 `hfi_session_destroy(inst)`. is that what you want?",
+      "range": {
+        "startLine": 1751,
+        "startChar": 1,
+        "endLine": 1751,
+        "endChar": 27
+      },
+      "revId": "78d916dcede19d1274d93b4dd83c173df136d3ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235a947c_f479de65",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-10-24T05:50:21Z",
+      "side": 1,
+      "message": "Don\u0027t you just need to call synchronize_irq() instead of disable/enable?",
+      "range": {
+        "startLine": 1759,
+        "startChar": 1,
+        "endLine": 1768,
+        "endChar": 29
+      },
+      "revId": "78d916dcede19d1274d93b4dd83c173df136d3ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

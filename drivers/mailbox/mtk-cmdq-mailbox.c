@@ -101,7 +101,7 @@ static inline u32 cmdq_reg_revert_addr(u32 addr, const struct gce_plat *pdata)
 static void cmdq_mminfra_sel_enable(struct cmdq *cmdq, bool enable)
 {
 	/* enable mminfra_ao_gce_sel for GCE IRQ,*/
-	void *reg = ioremap(0x30080000, 0x1000) + 0x418;
+	void *reg = ioremap(0x1e800000, 0x1000) + 0x914;
 	u32 mask = BIT(0), value = enable ? BIT(0) : 0;
 
 	writel((readl(reg) & ~mask) | (value & mask), reg);
@@ -917,6 +917,18 @@ static const struct gce_plat gce_plat_mt8196 = {
 	.gce_num = 2
 };
 
+static const struct gce_plat gce_plat_mt8189 = {
+	.thread_nr = 32,
+	.shift = 3,
+	.mminfra_offset = 0x40000000, /* 1GB */
+	.control_by_sw = true,
+	.sw_ddr_en = true,
+	.dma_mask_bit = 35,
+	.secure_thread_nr = 2,
+	.secure_thread_min = 8,
+	.gce_num = 2
+};
+
 static const struct of_device_id cmdq_of_ids[] = {
 	{.compatible = "mediatek,mt6779-gce", .data = (void *)&gce_plat_mt6779},
 	{.compatible = "mediatek,mt8173-gce", .data = (void *)&gce_plat_mt8173},
@@ -926,6 +938,7 @@ static const struct of_device_id cmdq_of_ids[] = {
 	{.compatible = "mediatek,mt8192-gce", .data = (void *)&gce_plat_mt8192},
 	{.compatible = "mediatek,mt8195-gce", .data = (void *)&gce_plat_mt8195},
 	{.compatible = "mediatek,mt8196-gce", .data = (void *)&gce_plat_mt8196},
+	{.compatible = "mediatek,mt8189-gce", .data = (void *)&gce_plat_mt8189},
 	{}
 };
 

@@ -566,6 +566,20 @@
 			mediatek,disable-extrst;
 		};
 
+		gce: gce@1e980000 {
+			compatible = "mediatek,mt8189-gce";
+			reg = <0 0x1e980000 0 0x4000>;
+			interrupts = <GIC_SPI 290 IRQ_TYPE_LEVEL_HIGH 0>;
+			#mbox-cells = <2>;
+		};
+
+		gce_m: gce@1e990000 {
+			compatible = "mediatek,mt8189-gce";
+			reg = <0 0x1e990000 0 0x4000>;
+			interrupts = <GIC_SPI 286 IRQ_TYPE_LEVEL_HIGH 0>;
+			#mbox-cells = <2>;
+		};
+
 		systimer: systimer@1cc10000 {
 			compatible = "mediatek,mt6878-timer",
 				     "mediatek,mt6765-timer";

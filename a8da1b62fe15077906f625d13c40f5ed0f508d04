@@ -86,6 +86,24 @@
       "parentUuid": "0a612110_850cd385",
       "revId": "a8da1b62fe15077906f625d13c40f5ed0f508d04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7acf588c_7799eddb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2024-10-25T17:56:36Z",
+      "side": 1,
+      "message": "thanks! we can abandon this CL stack then",
+      "parentUuid": "74e7622a_14b2a8c6",
+      "revId": "a8da1b62fe15077906f625d13c40f5ed0f508d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

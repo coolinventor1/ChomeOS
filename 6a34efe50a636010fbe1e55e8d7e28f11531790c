@@ -122,6 +122,24 @@
       "message": "Actually, caroline was on v4.19, so that\u0027s the kernel that was being held up by unmonitored builds, not v4.14.  \n\nI think we should garbage collect both of them.",
       "revId": "6a34efe50a636010fbe1e55e8d7e28f11531790c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "910d9fa0_a5c0a58a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3523079
+      },
+      "writtenOn": "2024-10-25T10:05:57Z",
+      "side": 1,
+      "message": "So, should I close this pair of CLs?",
+      "parentUuid": "c41b4b52_d4965318",
+      "revId": "6a34efe50a636010fbe1e55e8d7e28f11531790c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

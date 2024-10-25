@@ -16,6 +16,41 @@
       "message": "For some reason I’m unable to build this kernel locally even without this CL applied:\n\n```\nCannot find symbol for section 4: .text.hot..kernel/sys_ni.o: failed\nmake[2]: *** [/mnt/host/source/src/third_party/kernel/v5.4/scripts/Makefile.build:261: kernel/sys_ni.o] Error 1\n```\n\nOTOH CQ dry-run failed for some other reason (see above).",
       "revId": "3f7e12879c20ce7d3156b3a4ee711b5052ad27d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e7d8ee6_b3327c06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3523079
+      },
+      "writtenOn": "2024-10-25T12:34:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c922563f_0908ba72",
+      "revId": "3f7e12879c20ce7d3156b3a4ee711b5052ad27d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bb280ff_c93807b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3523079
+      },
+      "writtenOn": "2024-10-25T12:34:07Z",
+      "side": 1,
+      "message": "Resolving temporarily to re-run CQ dry-run.",
+      "revId": "3f7e12879c20ce7d3156b3a4ee711b5052ad27d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

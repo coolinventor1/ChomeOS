@@ -140,6 +140,24 @@
       "parentUuid": "c41b4b52_d4965318",
       "revId": "6a34efe50a636010fbe1e55e8d7e28f11531790c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2366faa8_c34b8a70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-10-25T14:28:56Z",
+      "side": 1,
+      "message": "Are you still blocked? I think the idea was to confirm that there\u0027s no need to build chromeos-4.14 and then abandon these CLs. If you still think there\u0027s some reason to build chromeos-4.14 and we can\u0027t get away with it then we can review and land these CLs.",
+      "parentUuid": "910d9fa0_a5c0a58a",
+      "revId": "6a34efe50a636010fbe1e55e8d7e28f11531790c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

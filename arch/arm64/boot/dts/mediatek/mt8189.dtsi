@@ -800,6 +800,71 @@
 			#clock-cells = <1>;
 		};
 
+		ufsphy: ufsphy@112a0000 {
+			compatible = "mediatek,mt8183-ufsphy";
+			reg = <0 0x112a0000 0 0x10000>;
+			#phy-cells = <0>;
+			mphy-ver = <1>;
+		};
+
+		ufshci: ufshci@112b0000 {
+			compatible = "mediatek,mt8183-ufshci";
+			reg = <0 0x112b0000 0 0x2300>;
+			phys = <&ufsphy>;
+			interrupts = <GIC_SPI 393 IRQ_TYPE_LEVEL_HIGH 0>;
+
+			clocks =
+				<&clk26m>,
+				<&clk26m>,
+				<&clk26m>,
+				<&clk26m>,
+				<&clk26m>,
+				<&clk26m>,
+				<&clk26m>,
+				<&clk26m>,
+				<&clk26m>,
+				<&clk26m>,
+				<&clk26m>,
+				<&clk26m>,
+				<&clk26m>;
+
+			clock-names =
+				"ufs_sel",
+				"ufs_fde",
+				"ufs_mbist",
+				"unipro_tx_sym",
+				"unipro_rx_sym0",
+				"unipro_rx_sym1",
+				"unipro_sys",
+				"unipro_phy_sap",
+				"phy_top_ahb_s_bus",
+				"ufshci_ufs",
+				"ufshci_aes",
+				"ufshci_ufs_ahb",
+				"ufshci_aes_axi";
+
+			freq-table-hz =
+				<0 0>,
+				<0 0>,
+				<0 0>,
+				<0 0>,
+				<0 0>,
+				<0 0>,
+				<0 0>,
+				<0 0>,
+				<0 0>,
+				<0 0>,
+				<0 0>,
+				<0 0>,
+				<0 0>;
+
+			mediatek,ufs-qos;
+			mediatek,ufs-mphy-debug;
+			mediatek,ufs-disable-mcq;
+			mediatek,ufs-rtff-mtcmos;
+			mediatek,ufs-bypass-vccqx-lpm;
+		};
+
 		pcie: pcie@112f0000 {
 			device_type = "pci";
 			compatible = "mediatek,mt8189-pcie",

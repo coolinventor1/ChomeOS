@@ -1106,6 +1106,7 @@ void ieee80211_tx_status_ext(struct ieee80211_hw *hw,
 	if (pubsta) {
 		struct ieee80211_sub_if_data *sdata = sta->sdata;
 
+		pr_err("%s, %d, acked %d, noack_success %d",__func__, __LINE__, acked, noack_success);
 		if (!acked && !noack_success)
 			sta->status_stats.retry_failed++;
 		sta->status_stats.retry_count += retry_count;
@@ -1116,6 +1117,7 @@ void ieee80211_tx_status_ext(struct ieee80211_hw *hw,
 				ieee80211_sta_tx_notify(sdata, (void *) skb->data,
 							acked, info->status.tx_time);
 
+			pr_err("%s, %d, WLAN_STA_PS_STA ? %d",__func__, __LINE__, test_sta_flag(sta, WLAN_STA_PS_STA));
 			if (acked) {
 				sta->status_stats.last_ack = jiffies;
 

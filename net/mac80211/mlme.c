@@ -2544,6 +2544,7 @@ void ieee80211_sta_tx_notify(struct ieee80211_sub_if_data *sdata,
 {
 	ieee80211_sta_tx_wmm_ac_notify(sdata, hdr, tx_time);
 
+	pr_err("%s, %d, ack %d",__func__, __LINE__, ack);
 	if (!ieee80211_is_any_nullfunc(hdr->frame_control) ||
 	    !sdata->u.mgd.probe_send_count)
 		return;
@@ -4607,7 +4608,7 @@ void ieee80211_sta_work(struct ieee80211_sub_if_data *sdata)
 
 	sdata_lock(sdata);
 
-	pr_err("%s, %d",__func__, __LINE__);
+	pr_err("%s, %d, status_received %d",__func__, __LINE__, ifmgd->status_received);
 
 	if (ifmgd->status_received) {
 		__le16 fc = ifmgd->status_fc;

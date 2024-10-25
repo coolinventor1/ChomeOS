@@ -2846,6 +2846,7 @@ static void ath10k_htt_rx_tx_compl_ind(struct ath10k *ar,
 
 	switch (status) {
 	case HTT_DATA_TX_STATUS_NO_ACK:
+		pr_err("%s, %d, HTT_DATA_TX_STATUS_NO_ACK -> HTT_TX_COMPL_STATE_NOACK",__func__, __LINE__);
 		tx_done.status = HTT_TX_COMPL_STATE_NOACK;
 		break;
 	case HTT_DATA_TX_STATUS_OK:
@@ -4005,6 +4006,7 @@ bool ath10k_htt_t2h_msg_handler(struct ath10k *ar, struct sk_buff *skb)
 
 		tx_done.msdu_id = __le32_to_cpu(resp->mgmt_tx_completion.desc_id);
 
+		pr_err("%s, %d, TX_COMPLETION->status %d",__func__, __LINE__, status);
 		switch (status) {
 		case HTT_MGMT_TX_STATUS_OK:
 			tx_done.status = HTT_TX_COMPL_STATE_ACK;
@@ -4018,6 +4020,7 @@ bool ath10k_htt_t2h_msg_handler(struct ath10k *ar, struct sk_buff *skb)
 			}
 			break;
 		case HTT_MGMT_TX_STATUS_RETRY:
+			pr_err("%s, %d, beacon miss should reach here -> HTT_TX_COMPL_STATE_NOACK",__func__, __LINE__);
 			tx_done.status = HTT_TX_COMPL_STATE_NOACK;
 			break;
 		case HTT_MGMT_TX_STATUS_DROP:

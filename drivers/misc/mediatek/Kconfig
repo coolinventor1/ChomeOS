@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0
+source "drivers/misc/mediatek/slbc/Kconfig"
 
 menu "Tinysys"
 source "drivers/misc/mediatek/sspm/Kconfig"

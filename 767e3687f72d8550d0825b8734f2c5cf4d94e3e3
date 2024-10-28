@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ebce8d4_e082f647",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,phy-dp.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3253801
+      },
+      "writtenOn": "2024-10-28T03:12:20Z",
+      "side": 1,
+      "message": "discussed offline， and will modified it.",
+      "parentUuid": "9f7b2752_334be37e",
+      "range": {
+        "startLine": 13,
+        "startChar": 12,
+        "endLine": 13,
+        "endChar": 14
+      },
+      "revId": "767e3687f72d8550d0825b8734f2c5cf4d94e3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aab37814_1b90b975",
         "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,phy-dp.yaml",
         "patchSetId": 9
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-22T03:21:02Z",
       "side": 1,
       "message": "Please tune the description with AI tools, example from GPT:\n\n```\nMediaTek DP may require hardware-specific configuration to ensure optimal display\nperformance. This includes adjustments to SSC values, which may be necessary\nto mitigate visual glitches when using certain docking stations.\n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "767e3687f72d8550d0825b8734f2c5cf4d94e3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8284147_c1b9ecb7",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,phy-dp.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3253801
+      },
+      "writtenOn": "2024-10-28T03:12:20Z",
+      "side": 1,
+      "message": "discussed offline， and will modified it.",
+      "parentUuid": "aab37814_1b90b975",
       "range": {
         "startLine": 14,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89a3b640_d38f5cc2",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,phy-dp.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3253801
+      },
+      "writtenOn": "2024-10-28T03:12:20Z",
+      "side": 1,
+      "message": "discussed offline， and will modified it.",
+      "parentUuid": "e6312993_cb3d838a",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "767e3687f72d8550d0825b8734f2c5cf4d94e3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c3cda6f_94f68fa9",
         "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,phy-dp.yaml",
         "patchSetId": 9
@@ -100,6 +172,24 @@
       "writtenOn": "2024-10-22T03:21:02Z",
       "side": 1,
       "message": "Add `additionalProperties: false` between required and examples",
+      "revId": "767e3687f72d8550d0825b8734f2c5cf4d94e3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a26edf75_c1bd268d",
+        "filename": "Documentation/devicetree/bindings/display/mediatek/mediatek,phy-dp.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3253801
+      },
+      "writtenOn": "2024-10-28T03:12:20Z",
+      "side": 1,
+      "message": "discussed offline， and will modified it.",
+      "parentUuid": "6c3cda6f_94f68fa9",
       "revId": "767e3687f72d8550d0825b8734f2c5cf4d94e3e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

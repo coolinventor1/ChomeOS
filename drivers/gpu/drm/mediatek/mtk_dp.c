@@ -4198,11 +4198,6 @@ void mtk_dp_video_config(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder
 				    mtk_dp->info[encoder_id].video_m,
 				    mtk_dp->info[encoder_id].video_n);
 
-	if (mtk_dp->sink_dsc_capable)
-		drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00160, &data, 0x1);
-
-	drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00270, &data, 0x1);
-
 	/* interlace not support */
 	dp_timing->video_ip_mode = DP_VIDEO_PROGRESSIVE;
 	mtk_dp_msa_set(mtk_dp, encoder_id);
@@ -4221,6 +4216,9 @@ void mtk_dp_video_config(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder
 	} else {
 		mtk_dp_dsc_pps_send(mtk_dp, encoder_id);
 		mtk_dp_dsc_enable(mtk_dp, encoder_id, true);
+
+		if (mtk_dp->sink_dsc_capable)
+			drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00160, &data, 0x1);
 	}
 }
 

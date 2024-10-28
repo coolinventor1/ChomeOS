@@ -129,7 +129,7 @@ enum slc_ach_uid {
 struct slbc_data {
 	unsigned int uid;
 	unsigned int type;
-	ssize_t size;
+	size_t size;
 	unsigned int flag;
 	int ret;
 	unsigned int timeout;

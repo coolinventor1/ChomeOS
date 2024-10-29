@@ -2096,6 +2096,11 @@ static void ath10k_mac_handle_beacon_miss_iter(void *data, u8 *mac,
 	if (!arvif->is_up)
 		return;
 
+	if (ar->htt.disable_tx_comp) {
+		ieee80211_connection_loss(vif);
+		return;
+	}
+
 	pr_err("%s, %d",__func__, __LINE__);
 	ieee80211_beacon_loss(vif);
 
@@ -3821,6 +3826,8 @@ static int ath10k_mac_tx_submit(struct ath10k *ar,
 {
 	struct ath10k_htt *htt = &ar->htt;
 	int ret = -EINVAL;
+
+	pr_err("%s, %d",__func__, __LINE__);
 
 	switch (txpath) {
 	case ATH10K_MAC_TX_HTT:

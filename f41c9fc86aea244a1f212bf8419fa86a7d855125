@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5eaf794_6dde3de5",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-10-29T18:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4301c98_15ec1baa",
+      "revId": "f41c9fc86aea244a1f212bf8419fa86a7d855125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4affef23_26226889",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f9f39d_5abba924",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-10-29T18:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4affef23_26226889",
+      "revId": "f41c9fc86aea244a1f212bf8419fa86a7d855125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab785dab_229d8912",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-10-29T15:45:04Z",
       "side": 1,
       "message": "Please remove empty line.",
+      "revId": "f41c9fc86aea244a1f212bf8419fa86a7d855125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "168ead8d_3cb4b042",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-10-29T18:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab785dab_229d8912",
       "revId": "f41c9fc86aea244a1f212bf8419fa86a7d855125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a19fbb2_d6ff304b",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-10-29T18:03:22Z",
+      "side": 1,
+      "message": "This is us giving up because the PPM is unresponsive. Scheduling this work again would not be useful because the PPM stays busy.\n\nIf the PPM becomes un-busy, it will generate an interrupt anyway and we can continue.",
+      "parentUuid": "d4a4bcea_ce24d651",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "f41c9fc86aea244a1f212bf8419fa86a7d855125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98a7e0fe_3f64ff2f",
@@ -88,6 +166,30 @@
       "writtenOn": "2024-10-29T15:45:04Z",
       "side": 1,
       "message": "Why do we need to call schedule_delayed_work here again after we acked command ?",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 42
+      },
+      "revId": "f41c9fc86aea244a1f212bf8419fa86a7d855125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e4b47f7_17b08bac",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-10-29T18:03:22Z",
+      "side": 1,
+      "message": "We get into this state seemingly because we\u0027re not getting interrupts on write completion during resume. Technically, \u0027acking\u0027 the command could trigger a connector status update which cancels this task (so the ucsi_resume never runs). \n\nWe may be ok without it but it\u0027s safer to reschedule this + check the CCI again. I\u0027ll add a better comment.",
+      "parentUuid": "98a7e0fe_3f64ff2f",
       "range": {
         "startLine": 209,
         "startChar": 0,

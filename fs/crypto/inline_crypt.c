@@ -245,7 +245,10 @@ int fscrypt_derive_sw_secret(struct super_block *sb, const u8 *wrapped_key,
 			     u8 sw_secret[BLK_CRYPTO_SW_SECRET_SIZE])
 {
 	struct blk_crypto_profile *profile;
-	int num_devs;
+	struct block_device **devs;
+	unsigned int num_devs;
+	unsigned int i;
+	int err;
 
 	/* The filesystem must be mounted with -o inlinecrypt */
 	if (!(sb->s_flags & SB_INLINECRYPT))
@@ -257,31 +260,22 @@ int fscrypt_derive_sw_secret(struct super_block *sb, const u8 *wrapped_key,
 	 * uses block devices with different crypto profiles.  This way, there
 	 * is no ambiguity about which ->derive_sw_secret method to call.
 	 */
-	profile = bdev_get_queue(sb->s_bdev)->crypto_profile;
-	num_devs = fscrypt_get_num_devices(sb);
-	if (num_devs > 1) {
-		struct request_queue **devs =
-			kmalloc_array(num_devs, sizeof(*devs), GFP_KERNEL);
-		int i;
-
-		if (!devs)
-			return -ENOMEM;
-
-		fscrypt_get_devices(sb, num_devs, devs);
-
-		for (i = 0; i < num_devs; i++) {
-			if (devs[i]->crypto_profile != profile) {
-				fscrypt_warn(NULL,
-					     "unsupported multi-device configuration for hardware-wrapped keys");
-				kfree(devs);
-				return -EOPNOTSUPP;
-			}
+	devs = fscrypt_get_devices(sb, &num_devs);
+	if (IS_ERR(devs))
+		return PTR_ERR(devs);
+	profile = bdev_get_queue(devs[0])->crypto_profile;
+	for (i = 1; i < num_devs; i++) {
+		if (bdev_get_queue(devs[i])->crypto_profile != profile) {
+			fscrypt_warn(NULL,
+				     "unsupported multi-device configuration for hardware-wrapped keys");
+			kfree(devs);
+			return -EOPNOTSUPP;
 		}
-		kfree(devs);
 	}
-
-	return blk_crypto_derive_sw_secret(profile, wrapped_key,
-					   wrapped_key_size, sw_secret);
+	err = blk_crypto_derive_sw_secret(profile, wrapped_key,
+					  wrapped_key_size, sw_secret);
+	kfree(devs);
+	return err;
 }
 
 bool __fscrypt_inode_uses_inline_crypto(const struct inode *inode)

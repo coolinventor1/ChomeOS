@@ -2874,8 +2874,7 @@ static int deactivate_pte_range(pmd_t *pmd, unsigned long addr,
 		page = pmd_page(*pmd);
 		folio = page_folio(page);
 		folio_get(folio);
-
-		if (folio_precise_page_mapcount(folio, page) > 1)
+		if (folio_likely_mapped_shared(folio))
 			goto huge_put;
 
 		if (next - addr != folio_size(folio)) {
@@ -2919,7 +2918,7 @@ regular_page:
 
 		folio_get(folio);
 		if (folio_nr_pages(folio) > 1) {
-			if (folio_precise_page_mapcount(folio, page) != 1) {
+			if (folio_likely_mapped_shared(folio)) {
 				folio_put(folio);
 				break;
 			}
@@ -2944,7 +2943,7 @@ regular_page:
 
 		VM_BUG_ON_FOLIO(folio_nr_pages(folio) > 1, folio);
 
-		if (folio_precise_page_mapcount(folio, page) > 1)
+		if (folio_likely_mapped_shared(folio))
 			goto folio_put;
 
 		ptep_test_and_clear_young(vma, addr, pte);
@@ -2990,7 +2989,7 @@ static int reclaim_pte_range(pmd_t *pmd, unsigned long addr,
 		folio = page_folio(page);
 		folio_get(folio);
 
-		if (type != RECLAIM_SHMEM && folio_precise_page_mapcount(folio, page) > 1)
+		if (type != RECLAIM_SHMEM && folio_likely_mapped_shared(folio))
 			goto huge_put;
 
 		if (!data->nr_to_try)
@@ -3063,7 +3062,7 @@ regular_page:
 
 		folio_get(folio);
 		if (folio_nr_pages(folio) > 1) {
-			if (type != RECLAIM_SHMEM && folio_precise_page_mapcount(folio, page) != 1) {
+			if (type != RECLAIM_SHMEM && folio_likely_mapped_shared(folio)) {
 				folio_put(folio);
 				break;
 			}
@@ -3092,7 +3091,7 @@ regular_page:
 		if (!PageLRU(page))
 			goto folio_put;
 
-		if (type != RECLAIM_SHMEM && folio_precise_page_mapcount(folio, page) > 1)
+		if (type != RECLAIM_SHMEM && folio_likely_mapped_shared(folio))
 			goto folio_put;
 
 		if (!isolate_folio_to_list(folio, &folio_list))

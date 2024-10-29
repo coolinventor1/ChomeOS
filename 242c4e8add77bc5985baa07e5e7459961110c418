@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a0fc6f_680d470c",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1507,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-10-29T06:13:59Z",
+      "side": 1,
+      "message": "just a side note: if you use the *best text editor*, then I can recommend this plugin https://github.com/vivien/vim-linux-coding-style  it\u0027ll automatically fix indent to follow kernel coding styles.\n\n\nhttps://www.vim.org/scripts/script.php?script_id\u003d4369",
+      "range": {
+        "startLine": 1503,
+        "startChar": 1,
+        "endLine": 1507,
+        "endChar": 21
+      },
+      "revId": "242c4e8add77bc5985baa07e5e7459961110c418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

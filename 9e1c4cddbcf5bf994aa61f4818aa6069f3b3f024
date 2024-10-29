@@ -22,6 +22,30 @@
       },
       "revId": "9e1c4cddbcf5bf994aa61f4818aa6069f3b3f024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65fc1cb_fb14e99c",
+        "filename": "drivers/pwm/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-10-29T06:00:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92b28193_4692821f",
+      "range": {
+        "startLine": 697,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 58
+      },
+      "revId": "9e1c4cddbcf5bf994aa61f4818aa6069f3b3f024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

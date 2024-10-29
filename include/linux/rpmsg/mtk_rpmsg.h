@@ -12,7 +12,6 @@
 #include <linux/soc/mediatek/mtk-mbox.h>
 
 typedef void (*ipi_handler_t)(void *data, unsigned int len, void *priv);
-typedef int (*ipi_top_handler_t)(void *data, unsigned int len, void *priv);
 
 /*
  * struct mtk_rpmsg_info - IPI functions tied to the rpmsg device.
@@ -20,7 +19,6 @@ typedef int (*ipi_top_handler_t)(void *data, unsigned int len, void *priv);
  * @unregister_ipi: unregister IPI handler for a registered IPI id.
  * @send_ipi: send IPI to an IPI id. wait is the timeout (in msecs) to wait
  *            until response, or 0 if there's no timeout.
- * @power_on_off: send power on/off command to apusys_rv
  * @ns_ipi_id: the IPI id used for name service, or -1 if name service isn't
  *             supported.
  */
@@ -30,8 +28,6 @@ struct mtk_rpmsg_info {
 	void (*unregister_ipi)(struct platform_device *pdev, u32 id);
 	int (*send_ipi)(struct platform_device *pdev, u32 id,
 			void *buf, unsigned int len, unsigned int wait);
-	int (*power_on_off)(struct platform_device *pdev, u32 id,
-		u32 on, u32 off);
 	int ns_ipi_id;
 };
 

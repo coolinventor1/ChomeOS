@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4301c98_15ec1baa",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2024-10-29T15:45:04Z",
+      "side": 1,
+      "message": "Please add description of WRITE_TMO_CTR_MAX define.",
+      "revId": "f41c9fc86aea244a1f212bf8419fa86a7d855125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4affef23_26226889",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2024-10-29T15:45:04Z",
+      "side": 1,
+      "message": "Nice catch with the missing msecs_to_jiffies ;)",
+      "revId": "f41c9fc86aea244a1f212bf8419fa86a7d855125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab785dab_229d8912",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2024-10-29T15:45:04Z",
+      "side": 1,
+      "message": "Please remove empty line.",
+      "revId": "f41c9fc86aea244a1f212bf8419fa86a7d855125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a4bcea_ce24d651",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2024-10-29T15:45:04Z",
+      "side": 1,
+      "message": "When we exceed WRITE_TMO_CTR_MAX threshold maybe it makes sense to both log dev_err(\"PPM unresponsive ...\") and try again by calling schedule_delayed_work",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 51
+      },
+      "revId": "f41c9fc86aea244a1f212bf8419fa86a7d855125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a7e0fe_3f64ff2f",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2024-10-29T15:45:04Z",
+      "side": 1,
+      "message": "Why do we need to call schedule_delayed_work here again after we acked command ?",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 42
+      },
+      "revId": "f41c9fc86aea244a1f212bf8419fa86a7d855125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

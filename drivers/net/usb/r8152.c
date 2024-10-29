@@ -3,6 +3,7 @@
  *  Copyright (c) 2014 Realtek Semiconductor Corp. All rights reserved.
  */
 
+#include "linux/printk.h"
 #include <linux/signal.h>
 #include <linux/slab.h>
 #include <linux/module.h>
@@ -1210,6 +1211,9 @@ static unsigned int agg_buf_sz = 16384;
  */
 #define REGISTER_ACCESS_MAX_RESETS	3
 
+static int debug_fail_resume = 0;
+static int debug_in_resume = 0;
+
 static void rtl_set_inaccessible(struct r8152 *tp)
 {
 	set_bit(RTL8152_INACCESSIBLE, &tp->flags);
@@ -1233,9 +1237,12 @@ int r8152_control_msg(struct r8152 *tp, unsigned int pipe, __u8 request,
 	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
 		return -ENODEV;
 
-	ret = usb_control_msg(udev, pipe, request, requesttype,
-			      value, index, data, size,
-			      USB_CTRL_GET_TIMEOUT);
+	if (debug_fail_resume == 1) {
+		ret = -22;
+	} else {
+		ret = usb_control_msg(udev, pipe, request, requesttype, value,
+				      index, data, size, USB_CTRL_GET_TIMEOUT);
+	}
 
 	/* No need to issue a reset to report an error if the USB device got
 	 * unplugged; just return immediately.
@@ -1670,6 +1677,8 @@ static int __rtl8152_set_mac_address(struct net_device *netdev, void *p,
 		if (ret < 0)
 			goto out1;
 	}
+
+	printk("debug: r8152:__rtl8152_set_mac_address");
 
 	mutex_lock(&tp->control);
 
@@ -6464,6 +6473,8 @@ static void rtl8153b_up(struct r8152 *tp)
 {
 	u32 ocp_data;
 
+	printk("debug: r8152: rtl8153b_up called");
+
 	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
 		return;
 
@@ -6471,7 +6482,10 @@ static void rtl8153b_up(struct r8152 *tp)
 	r8153_u2p3en(tp, false);
 	r8153_aldps_en(tp, false);
 
+	debug_fail_resume = debug_in_resume;
 	r8153_first_init(tp);
+	debug_fail_resume = 0;
+
 	ocp_write_dword(tp, MCU_TYPE_USB, USB_RX_BUF_TH, RX_THR_B);
 
 	ocp_data = ocp_read_word(tp, MCU_TYPE_PLA, PLA_MAC_PWR_CTRL3);
@@ -8422,11 +8436,15 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 	if (!tp || !test_bit(PROBED_WITH_NO_ERRORS, &tp->flags))
 		goto exit;
 
+	printk("debug: r8152: rtl8152_post_reset");
+
 	rtl_set_accessible(tp);
 
 	/* reset the MAC address in case of policy change */
-	if (determine_ethernet_addr(tp, &sa) >= 0)
-		dev_set_mac_address (tp->netdev, &sa, NULL);
+	if (determine_ethernet_addr(tp, &sa) >= 0) {
+		printk("debug: r8152: determine_ethernet_addr condition");
+		dev_set_mac_address(tp->netdev, &sa, NULL);
+	}
 
 	netdev = tp->netdev;
 	if (!netif_running(netdev))
@@ -8434,6 +8452,8 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 
 	set_bit(WORK_ENABLE, &tp->flags);
 	if (netif_carrier_ok(netdev)) {
+		printk("debug: r8152: opppsss, another deadlock");
+
 		mutex_lock(&tp->control);
 		tp->rtl_ops.enable(tp);
 		rtl_start_rx(tp);
@@ -8520,6 +8540,8 @@ static int rtl8152_system_resume(struct r8152 *tp)
 {
 	struct net_device *netdev = tp->netdev;
 
+	printk("rtl8152_system_resume called");
+
 	netif_device_attach(netdev);
 
 	if (netif_running(netdev) && (netdev->flags & IFF_UP)) {
@@ -8528,6 +8550,19 @@ static int rtl8152_system_resume(struct r8152 *tp)
 		set_bit(WORK_ENABLE, &tp->flags);
 		usb_submit_urb(tp->intr_urb, GFP_NOIO);
 	}
+
+	/* If the device is RTL8152_INACCESSIBLE here then we should do a
+	 * reset. This is important because the usb_lock_device_for_reset()
+	 * that happens as a result of usb_queue_reset_device() will silently
+	 * fail if the device was suspended or if too much time passed.
+	 *
+	 * NOTE: The device is locked here so we can directly do the reset.
+	 * We don't need usb_lock_device_for_reset() because that's just a
+	 * wrapper over device_lock() and device_resume() (which calls us)
+	 * does that for us.
+	 */
+	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
+		usb_reset_device(tp->udev);
 
 	return 0;
 }
@@ -8641,6 +8676,8 @@ static int rtl8152_resume(struct usb_interface *intf)
 	struct r8152 *tp = usb_get_intfdata(intf);
 	int ret;
 
+	debug_in_resume = 1;
+
 	mutex_lock(&tp->control);
 
 	rtl_reset_ocp_base(tp);
@@ -8652,18 +8689,7 @@ static int rtl8152_resume(struct usb_interface *intf)
 
 	mutex_unlock(&tp->control);
 
-	/* If the device is RTL8152_INACCESSIBLE here then we should do a
-	 * reset. This is important because the usb_lock_device_for_reset()
-	 * that happens as a result of usb_queue_reset_device() will silently
-	 * fail if the device was suspended or if too much time passed.
-	 *
-	 * NOTE: The device is locked here so we can directly do the reset.
-	 * We don't need usb_lock_device_for_reset() because that's just a
-	 * wrapper over device_lock() and device_resume() (which calls us)
-	 * does that for us.
-	 */
-	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
-		usb_reset_device(tp->udev);
+	debug_in_resume = 0;
 
 	return ret;
 }

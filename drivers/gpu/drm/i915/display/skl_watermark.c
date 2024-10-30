@@ -3008,6 +3008,7 @@ static void skl_wm_get_hw_state(struct drm_i915_private *i915)
 	struct intel_dbuf_state *dbuf_state =
 		to_intel_dbuf_state(i915->display.dbuf.obj.state);
 	struct intel_crtc *crtc;
+	printk("@@@ skl_wm_get_hw_state");
 
 	if (HAS_MBUS_JOINING(i915))
 		dbuf_state->joined_mbus = intel_de_read(i915, MBUS_CTL) & MBUS_JOIN;
@@ -3027,6 +3028,8 @@ static void skl_wm_get_hw_state(struct drm_i915_private *i915)
 		struct intel_crtc_state *crtc_state =
 			to_intel_crtc_state(crtc->base.state);
 		enum pipe pipe = crtc->pipe;
+		printk("\t@@@ pipe: 0x%x", crtc->pipe);
+
 		unsigned int mbus_offset;
 		enum plane_id plane_id;
 		u8 slices;
@@ -3646,6 +3649,8 @@ static enum pipe intel_mbus_joined_pipe(struct intel_atomic_state *state,
 	const struct intel_crtc_state *new_crtc_state;
 	struct intel_crtc *crtc;
 
+	printk("@@@ intel_mbus_joined_pipe");
+
 	drm_WARN_ON(&i915->drm, !dbuf_state->joined_mbus);
 	drm_WARN_ON(&i915->drm, !is_power_of_2(dbuf_state->active_pipes));
 
@@ -3695,6 +3700,9 @@ void intel_dbuf_mbus_pre_ddb_update(struct intel_atomic_state *state)
 	const struct intel_dbuf_state *old_dbuf_state =
 		intel_atomic_get_old_dbuf_state(state);
 
+	printk("@@@ intel_dbuf_mbus_pre_ddb_update, new_dbuf_state: %p", new_dbuf_state);
+
+
 	if (!new_dbuf_state)
 		return;
 
@@ -3719,6 +3727,9 @@ void intel_dbuf_mbus_post_ddb_update(struct intel_atomic_state *state)
 
 	if (!new_dbuf_state)
 		return;
+
+	printk("@@@ intel_dbuf_mbus_post_ddb_update, new_dbuf_state: %p", new_dbuf_state);
+
 
 	if (old_dbuf_state->joined_mbus && !new_dbuf_state->joined_mbus) {
 		enum pipe pipe = intel_mbus_joined_pipe(state, old_dbuf_state);

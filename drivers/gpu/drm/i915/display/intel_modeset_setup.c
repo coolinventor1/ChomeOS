@@ -686,6 +686,8 @@ static void intel_modeset_readout_hw_state(struct drm_i915_private *i915)
 	struct intel_connector *connector;
 	struct drm_connector_list_iter conn_iter;
 	u8 active_pipes = 0;
+	printk("@@@ intel_modeset_readout_hw_state");
+
 
 	for_each_intel_crtc(&i915->drm, crtc) {
 		struct intel_crtc_state *crtc_state =
@@ -713,6 +715,8 @@ static void intel_modeset_readout_hw_state(struct drm_i915_private *i915)
 
 	cdclk_state->active_pipes = active_pipes;
 	dbuf_state->active_pipes = active_pipes;
+	printk("\t@@@ active_pipes: 0x%x", active_pipes);
+
 
 	readout_plane_state(i915);
 
@@ -937,6 +941,7 @@ void intel_modeset_setup_hw_state(struct drm_i915_private *i915,
 	struct intel_encoder *encoder;
 	struct intel_crtc *crtc;
 	intel_wakeref_t wakeref;
+	printk("@@@ intel_modeset_setup_hw_state");
 
 	wakeref = intel_display_power_get(i915, POWER_DOMAIN_INIT);
 

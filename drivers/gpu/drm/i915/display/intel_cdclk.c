@@ -1583,8 +1583,10 @@ static void bxt_get_cdclk(struct drm_i915_private *dev_priv,
 	}
 
  out:
-	if (DISPLAY_VER(dev_priv) >= 20)
+	if (DISPLAY_VER(dev_priv) >= 20) {
 		cdclk_config->joined_mbus = intel_de_read(dev_priv, MBUS_CTL) & MBUS_JOIN;
+		printk("@@@ cdclk_config->joined_mbus: 0x%x", cdclk_config->joined_mbus);
+	}
 	/*
 	 * Can't read this out :( Let's assume it's
 	 * at least what the CDCLK frequency requires.

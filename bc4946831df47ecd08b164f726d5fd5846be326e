@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ed10ea_4f7202bf",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1535,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2024-10-30T22:11:21Z",
+      "side": 1,
+      "message": "This broke kernel builds when !CONFIG_LRU_GEN because lru_raw_gen_from_flags() is undefined.  Can you fix this?  Thanks!",
+      "range": {
+        "startLine": 1535,
+        "startChar": 12,
+        "endLine": 1535,
+        "endChar": 34
+      },
+      "revId": "bc4946831df47ecd08b164f726d5fd5846be326e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

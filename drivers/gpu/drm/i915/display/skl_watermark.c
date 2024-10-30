@@ -3012,6 +3012,15 @@ static void skl_wm_get_hw_state(struct drm_i915_private *i915)
 	if (HAS_MBUS_JOINING(i915))
 		dbuf_state->joined_mbus = intel_de_read(i915, MBUS_CTL) & MBUS_JOIN;
 
+	printk("@@@ HAS_MBUS_JOINING(i915): 0x%x", HAS_MBUS_JOINING(i915));
+
+	printk("@@@ dbuf_state->joined_mbus: 0x%x", dbuf_state->joined_mbus);
+
+	// Pretend that some inactive external pipe has joined mbus
+	printk("@@@ forcing joined_mbus to true");
+	dbuf_state->joined_mbus = true;
+
+
 	dbuf_state->mdclk_cdclk_ratio = intel_mdclk_cdclk_ratio(i915, &i915->display.cdclk.hw);
 
 	for_each_intel_crtc(&i915->drm, crtc) {

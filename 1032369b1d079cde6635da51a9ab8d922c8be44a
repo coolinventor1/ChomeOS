@@ -16,6 +16,24 @@
       "message": "I would suggest following up with the vendor to verify that they have alterative options for storing and loading the parameter file.",
       "revId": "1032369b1d079cde6635da51a9ab8d922c8be44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0e8946_cb8e7b67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-10-30T06:04:11Z",
+      "side": 1,
+      "message": "Just tested, the driver has a fallback name and that matches to the parameter file we have today, so everything works as expected.",
+      "parentUuid": "08777c53_71c5a357",
+      "revId": "1032369b1d079cde6635da51a9ab8d922c8be44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

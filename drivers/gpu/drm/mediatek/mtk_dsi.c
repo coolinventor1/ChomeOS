@@ -797,9 +797,13 @@ static void mtk_dsi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 	int ret;
 
+	DRM_DEBUG_DRIVER("%s +\n", __func__);
+
 	ret = mtk_dsi_poweron(dsi);
 	if (ret < 0)
 		DRM_ERROR("failed to power on dsi\n");
+
+	DRM_DEBUG_DRIVER("%s -\n", __func__);
 }
 
 static void mtk_dsi_bridge_atomic_post_disable(struct drm_bridge *bridge,
@@ -807,7 +811,11 @@ static void mtk_dsi_bridge_atomic_post_disable(struct drm_bridge *bridge,
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 
+	DRM_DEBUG_DRIVER("%s +\n", __func__);
+
 	mtk_dsi_poweroff(dsi);
+
+	DRM_DEBUG_DRIVER("%s -\n", __func__);
 }
 
 static const struct drm_bridge_funcs mtk_dsi_bridge_funcs = {

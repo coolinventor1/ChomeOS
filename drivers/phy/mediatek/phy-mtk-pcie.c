@@ -5,6 +5,7 @@
  */
 
 #include <linux/bitfield.h>
+#include <linux/clk.h>
 #include <linux/module.h>
 #include <linux/nvmem-consumer.h>
 #include <linux/of.h>
@@ -238,6 +239,8 @@ struct mtk_pcie_phy_data {
  * @sif_base: IO mapped register base address of system interface
  * @data: pointer to SoC dependent data
  * @num_lanes: supported lane numbers
+ * @num_clks: PCIe PHY clocks count
+ * @clks: PCIe PHY clocks
  * @sw_efuse_en: software eFuse enable status
  * @efuse_glb_intr: internal resistor selection of TX bias current data
  * @efuse: pointer to eFuse data for each lane
@@ -250,6 +253,8 @@ struct mtk_pcie_phy {
 	const struct mtk_pcie_phy_data *data;
 
 	int num_lanes;
+	int num_clks;
+	struct clk_bulk_data *clks;
 	bool sw_efuse_en;
 	u32 efuse_glb_intr;
 	u32 *efuse_info;
@@ -298,6 +303,14 @@ static int mtk_pcie_phy_init(struct phy *phy)
 			return ret;
 	}
 
+	if (pcie_phy->num_clks > 0) {
+		ret = clk_bulk_prepare_enable(pcie_phy->num_clks, pcie_phy->clks);
+		if (ret) {
+			dev_info(pcie_phy->dev, "failed to enable clocks\n");
+			return ret;
+		}
+	}
+
 	if (!pcie_phy->sw_efuse_en)
 		return 0;
 
@@ -311,8 +324,19 @@ static int mtk_pcie_phy_init(struct phy *phy)
 	return 0;
 }
 
+static int mtk_pcie_phy_exit(struct phy *phy)
+{
+	struct mtk_pcie_phy *pcie_phy = phy_get_drvdata(phy);
+
+	if (pcie_phy->num_clks > 0)
+		clk_bulk_disable_unprepare(pcie_phy->num_clks, pcie_phy->clks);
+
+	return 0;
+}
+
 static const struct phy_ops mtk_pcie_phy_ops = {
 	.init	= mtk_pcie_phy_init,
+	.exit	= mtk_pcie_phy_exit,
 	.owner	= THIS_MODULE,
 };
 
@@ -414,6 +438,11 @@ static int mtk_pcie_phy_probe(struct platform_device *pdev)
 		dev_info(dev, "Failed to get num-lanes, set as 1\n");
 		pcie_phy->num_lanes = 1;
 	}
+
+	/* Some PHY may not have clks, only print warning in that case */
+	pcie_phy->num_clks = devm_clk_bulk_get_all(dev, &pcie_phy->clks);
+	if (pcie_phy->num_clks < 0)
+		dev_info(dev, "Failed to get clocks, pcie-phy may not works as expects\n");
 
 	pcie_phy->data = of_device_get_match_data(dev);
 	if (!pcie_phy->data)

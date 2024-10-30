@@ -13,7 +13,6 @@
 #include <soc/mediatek/mtk_dvfsrc.h>
 #include <soc/mediatek/mtk_sip_svc.h>
 #include <dt-bindings/soc/mtk,dvfsrc.h>
-#include "mtk-scpsys.h"
 #include <linux/interrupt.h>
 #include <linux/of_irq.h>
 
@@ -386,11 +385,6 @@ static void mt8196_set_vcore_level(struct mtk_dvfsrc *dvfsrc, u32 level)
 	spin_unlock(&dvfsrc->req_lock);
 }
 
-static void mt8196_set_vscp_level(struct mtk_dvfsrc *dvfsrc, u32 level)
-{
-	dvfsrc_rmw(dvfsrc, DVFSRC_VCORE_REQUEST, level, 0x7, 12);
-}
-
 void dvfsrc_set_power_model_ddr_request(const struct device *dev, int level)
 {
 	struct mtk_dvfsrc *dvfsrc = dev_get_drvdata(dev);
@@ -745,60 +739,6 @@ int mtk_dvfsrc_query_info(const struct device *dev, u32 cmd, int *data)
 }
 EXPORT_SYMBOL(mtk_dvfsrc_query_info);
 
-static int dvfsrc_set_performance(struct notifier_block *b,
-				  unsigned long pstate, void *v)
-{
-	bool match = false;
-	int i;
-	struct mtk_dvfsrc *dvfsrc;
-	struct scp_event_data *sc = v;
-	struct dvfsrc_domain *d;
-	u32 highest;
-
-	if (sc->event_type != MTK_SCPSYS_PSTATE)
-		return 0;
-
-	dvfsrc = container_of(b, struct mtk_dvfsrc, scpsys_notifier);
-
-	/* feature not support */
-	if (!dvfsrc->dvd->num_domains)
-		return 0;
-
-	d = dvfsrc->dvd->domains;
-
-	if (pstate > dvfsrc->curr_opps->num_opp) {
-		dev_err(dvfsrc->dev, "pstate out of range = %ld\n", pstate);
-		return 0;
-	}
-
-	mutex_lock(&dvfsrc->pstate_lock);
-
-	for (i = 0, highest = 0; i < dvfsrc->dvd->num_domains; i++, d++) {
-		if (sc->domain_id == d->id) {
-			d->state = pstate;
-			match = true;
-		}
-		highest = max(highest, d->state);
-	}
-
-	if (!match)
-		goto out;
-
-	/* pstat start from level 1, array index start from 0 */
-	mtk_dvfsrc_send_request(dvfsrc->dev, MTK_DVFSRC_CMD_OPP_REQUEST,
-				highest - 1);
-
-out:
-	mutex_unlock(&dvfsrc->pstate_lock);
-	return 0;
-}
-
-static void pstate_notifier_register(struct mtk_dvfsrc *dvfsrc)
-{
-	dvfsrc->scpsys_notifier.notifier_call = dvfsrc_set_performance;
-	register_scpsys_notifier(&dvfsrc->scpsys_notifier);
-}
-
 static irqreturn_t mtk_dvfsrc_irq_handler_thread(int irq, void *data)
 {
 	struct mtk_dvfsrc *dvfsrc = data;
@@ -896,8 +836,6 @@ static int mtk_dvfsrc_probe(struct platform_device *pdev)
 
 	dvfsrc->curr_opps = &dvfsrc->dvd->opps_desc[dvfsrc->dram_type];
 	platform_set_drvdata(pdev, dvfsrc);
-	if (dvfsrc->dvd->num_domains)
-		pstate_notifier_register(dvfsrc);
 
 	ret = devm_request_threaded_irq(dvfsrc->dev, platform_get_irq(pdev, 0),
 					NULL, mtk_dvfsrc_irq_handler_thread,
@@ -971,7 +909,6 @@ err:
 	.set_emi_level = mt8196_set_emi_level,		\
 	.set_dram_hrtbw = mt8196_set_dram_hrtbw,	\
 	.set_vcore_level = mt8196_set_vcore_level,	\
-	.set_vscp_level = mt8196_set_vscp_level,	\
 	.wait_for_vcore_level = mt8196_wait_for_vcore_level,	\
 	.wait_for_dram_level = mt8196_wait_for_dram_level
 

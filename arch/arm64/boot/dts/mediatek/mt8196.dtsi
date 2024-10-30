@@ -1374,6 +1374,7 @@
 				#phy-cells = <1>;
 				mediatek,hwpll-mode;
 				mediatek,refclk-sel;
+				mediatek,discth = <10>;
 				usb2jtag = <&infracfg_ao_clk 1>;
 			};
 		};
@@ -1390,6 +1391,7 @@
 				clocks = <&clk26m>;
 				clock-names = "ref";
 				#phy-cells = <1>;
+				mediatek,discth = <10>;
 				mediatek,refclk-sel;
 			};
 		};

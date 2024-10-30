@@ -1337,8 +1337,11 @@
 				   <&u3port0 PHY_TYPE_USB3>;
 			#address-cells = <2>;
 			#size-cells = <2>;
-			clocks = <&clk26m>;
-			clock-names = "sys_ck";
+			clocks = <&vlp_cksys_clk CLK_VLP_CK_USB_TOP_SEL>,
+				<&vlp_cksys_clk CLK_VLP_CK_USB_XHCI_SEL>,
+				<&cksys_clk CLK_CK_USB_FMCNT_P1_SEL>;
+			clock-names = "sys_ck", "xhci_ck", "frmcnt_ck";
+			power-domains = <&scpsys MT8196_POWER_DOMAIN_SSUSB_P0>;
 			mediatek,syscon-wakeup = <&usbwkcfg_ao_clk 0x200 107>;
 			wakeup-source;
 			status = "disabled";
@@ -1353,8 +1356,11 @@
 					      <&pio 276 IRQ_TYPE_LEVEL_LOW>;
 			interrupt-names = "host","wakeup";
 			phys = <&u2port1 PHY_TYPE_USB2>;
-			clocks = <&clk26m>;
-			clock-names = "sys_ck";
+			clocks = <&cksys_clk CLK_CK_USB_TOP_1P_SEL>,
+				<&cksys_clk CLK_CK_USB_XHCI_1P_SEL>,
+				<&cksys_clk CLK_CK_USB_FMCNT_P1_SEL>;
+			clock-names = "sys_ck", "xhci_ck", "frmcnt_ck";
+			power-domains = <&scpsys MT8196_POWER_DOMAIN_SSUSB_P1>;
 			mediatek,syscon-wakeup = <&usbwkcfg_ao_clk 0x200 108>;
 			wakeup-source;
 			status = "disabled";
@@ -1402,6 +1408,7 @@
 			reg = <0 0x16773000 0 0x200>;
 			#address-cells = <2>;
 			#size-cells = <2>;
+			power-domains = <&scpsys MT8196_POWER_DOMAIN_SSUSB_DP_PHY_P0>;
 			status = "disabled";
 
 			u3port0: usb3-phy0@16773400 {

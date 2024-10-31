@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f552138f_5e9a57e7",
+        "filename": "drivers/net/wireless/realtek/rtw89/fw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4040,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2024-10-31T18:42:11Z",
+      "side": 1,
+      "message": "rtw89_set_channel() was replaced with rtw89_chanctx_proceed() in this commit:\n\nhttps://github.com/pkshih/rtw/commit/5f499ce69b8dfcae6c7459eb30175c2495b8441f\n\nIs cherry-picking above commit to Kernel 6.6 involved with too many chained commits? If you consider picking it up too, this CL ends up with FROMGIT thus cleaner code base. Thanks!",
+      "range": {
+        "startLine": 4040,
+        "startChar": 1,
+        "endLine": 4040,
+        "endChar": 18
+      },
+      "revId": "cc3f23416737639bd6f35b73d7701c95b8d688d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

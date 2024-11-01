@@ -22,6 +22,30 @@
       },
       "revId": "cc3f23416737639bd6f35b73d7701c95b8d688d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cff9d7b_fcab80f8",
+        "filename": "drivers/net/wireless/realtek/rtw89/fw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4040,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2024-11-01T03:10:57Z",
+      "side": 1,
+      "message": "\u003e Is cherry-picking above commit to Kernel 6.6 involved with too many chained commits?\n\nYes. There will be many chained commits which have nothing to do with b:363823256.\nSince I was notified that the bug is a bit urgent, I backported this commits first.\n\n---\nWhen I work on a merge of those chained commits in the future, I will revert this backported commit and re-apply the UPSTREAM/FROMGIT version.",
+      "parentUuid": "f552138f_5e9a57e7",
+      "range": {
+        "startLine": 4040,
+        "startChar": 1,
+        "endLine": 4040,
+        "endChar": 18
+      },
+      "revId": "cc3f23416737639bd6f35b73d7701c95b8d688d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

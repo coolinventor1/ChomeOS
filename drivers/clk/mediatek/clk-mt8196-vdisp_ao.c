@@ -49,9 +49,8 @@ static const struct mtk_gate_regs mm_v_hwv_regs = {
 		.parent_name = _parent,			\
 		.regs = &mm_v_cg_regs,			\
 		.shift = _shift,			\
-		.ops = &mtk_clk_gate_ops_setclr,	\
-		.flags = CLK_IS_CRITICAL |		\
-			 CLK_OPS_PARENT_ENABLE,		\
+		.ops = &mtk_clk_gate_ops_setclr_enable,	\
+		.flags = CLK_OPS_PARENT_ENABLE,		\
 	}
 
 #define GATE_HWV_MM_V(_id, _name, _parent, _shift) {	\

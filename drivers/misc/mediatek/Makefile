@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0
 
 obj-$(CONFIG_MTK_SLBC) += slbc/
+obj-$(CONFIG_MTK_CM_MGR) += cm_mgr/
 
 export MTK_PLATFORM := $(subst ",,$(CONFIG_MTK_PLATFORM)")
 obj-$(CONFIG_MTK_TINYSYS_SCMI) += tinysys_scmi/

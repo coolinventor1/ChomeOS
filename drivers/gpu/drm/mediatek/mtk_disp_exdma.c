@@ -103,6 +103,10 @@ static const u32 formats[] = {
 	DRM_FORMAT_RGBA1010102,
 	DRM_FORMAT_BGRA1010102,
 	DRM_FORMAT_ARGB2101010,
+	DRM_FORMAT_XRGB2101010,
+	DRM_FORMAT_RGBX1010102,
+	DRM_FORMAT_XBGR2101010,
+	DRM_FORMAT_BGRX1010102,
 };
 
 struct mtk_disp_exdma {
@@ -111,6 +115,22 @@ struct mtk_disp_exdma {
 	struct cmdq_client_reg	cmdq_reg;
 	struct device *larb;
 };
+
+static inline bool is_10bit_rgb(u32 fmt)
+{
+	switch (fmt) {
+	case DRM_FORMAT_XRGB2101010:
+	case DRM_FORMAT_ARGB2101010:
+	case DRM_FORMAT_RGBX1010102:
+	case DRM_FORMAT_RGBA1010102:
+	case DRM_FORMAT_XBGR2101010:
+	case DRM_FORMAT_ABGR2101010:
+	case DRM_FORMAT_BGRX1010102:
+	case DRM_FORMAT_BGRA1010102:
+		return true;
+	}
+	return false;
+}
 
 static unsigned int exdma_fmt_convert(unsigned int fmt, unsigned int blend_mode)
 {
@@ -129,28 +149,31 @@ static unsigned int exdma_fmt_convert(unsigned int fmt, unsigned int blend_mode)
 	case DRM_FORMAT_RGBX8888:
 	case DRM_FORMAT_RGBA8888:
 	case DRM_FORMAT_RGBA1010102:
+	case DRM_FORMAT_RGBX1010102:
 		return ((blend_mode == MTK_FMT_PREMULTIPLIED) ?
 			OVL_CON_CLRFMT_PABGR8888 : OVL_CON_CLRFMT_ABGRB8888) |
-			((fmt == DRM_FORMAT_RGBA1010102) ?
-			OVL_CON_CLRFMT_NB_10_BIT : 0);
+			(is_10bit_rgb(fmt) ? OVL_CON_CLRFMT_NB_10_BIT : 0);
 	case DRM_FORMAT_BGRX8888:
 	case DRM_FORMAT_BGRA8888:
 	case DRM_FORMAT_BGRA1010102:
+	case DRM_FORMAT_BGRX1010102:
 		return ((blend_mode == MTK_FMT_PREMULTIPLIED) ?
 			OVL_CON_CLRFMT_PARGB8888 : OVL_CON_CLRFMT_ARGB8888) |
-			((fmt == DRM_FORMAT_BGRA1010102) ?
-			OVL_CON_CLRFMT_NB_10_BIT : 0);
+			(is_10bit_rgb(fmt) ? OVL_CON_CLRFMT_NB_10_BIT : 0);
 	case DRM_FORMAT_XRGB8888:
 	case DRM_FORMAT_ARGB8888:
 	case DRM_FORMAT_ARGB2101010:
+	case DRM_FORMAT_XRGB2101010:
 		return ((blend_mode == MTK_FMT_PREMULTIPLIED) ?
 			OVL_CON_CLRFMT_PBGRA8888 : OVL_CON_CLRFMT_BGRA8888) |
-			((fmt == DRM_FORMAT_ARGB2101010) ?
-			OVL_CON_CLRFMT_NB_10_BIT : 0);
+			(is_10bit_rgb(fmt) ? OVL_CON_CLRFMT_NB_10_BIT : 0);
 	case DRM_FORMAT_XBGR8888:
 	case DRM_FORMAT_ABGR8888:
+	case DRM_FORMAT_ABGR2101010:
+	case DRM_FORMAT_XBGR2101010:
 		return ((blend_mode == MTK_FMT_PREMULTIPLIED) ?
-			OVL_CON_CLRFMT_PRGBA8888 : OVL_CON_CLRFMT_RGBA8888);
+			OVL_CON_CLRFMT_PRGBA8888 : OVL_CON_CLRFMT_RGBA8888) |
+			(is_10bit_rgb(fmt) ? OVL_CON_CLRFMT_NB_10_BIT : 0);
 	case DRM_FORMAT_UYVY:
 		return OVL_CON_CLRFMT_UYVY;
 	case DRM_FORMAT_YUYV:

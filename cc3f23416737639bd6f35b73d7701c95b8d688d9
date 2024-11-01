@@ -46,6 +46,30 @@
       },
       "revId": "cc3f23416737639bd6f35b73d7701c95b8d688d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c50362_e1e38e5c",
+        "filename": "drivers/net/wireless/realtek/rtw89/fw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4040,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2024-11-01T18:58:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1cff9d7b_fcab80f8",
+      "range": {
+        "startLine": 4040,
+        "startChar": 1,
+        "endLine": 4040,
+        "endChar": 18
+      },
+      "revId": "cc3f23416737639bd6f35b73d7701c95b8d688d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

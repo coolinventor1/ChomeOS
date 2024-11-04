@@ -249,23 +249,30 @@ static int mtk_disp_outproc_probe(struct platform_device *pdev)
 
 	if (of_property_read_u32_index(dev->of_node,
 				       "mediatek,gce-events", 0,
-				       &priv->crc.cmdq_event))
-		dev_warn(dev, "failed to get gce-events for crc\n");
+				       &priv->crc.cmdq_event)) {
+		dev_dbg(dev, "mediatek,gce-events not defined\n");
+	} else {
+		priv->crc.cmdq_reg = &priv->cmdq_reg;
+		mtk_crtc_create_crc_cmdq(dev, &priv->crc);
+	}
 
-	priv->crc.cmdq_reg = &priv->cmdq_reg;
-	mtk_crtc_create_crc_cmdq(dev, &priv->crc);
 #endif
 
-	priv->irq = platform_get_irq(pdev, 0);
-	if (priv->irq < 0)
-		priv->irq = 0;
+	if (of_property_read_u32_index(dev->of_node,
+				       "interrupts", 0, &ret)) {
+		dev_dbg(dev, "interrupts not defined\n");
+	} else {
+		priv->irq = platform_get_irq(pdev, 0);
+		if (priv->irq < 0)
+			priv->irq = 0;
 
-	if (priv->irq) {
-		ret = devm_request_irq(dev, priv->irq, mtk_disp_outproc_irq_handler,
-				       IRQF_TRIGGER_NONE, dev_name(dev), priv);
-		if (ret < 0) {
-			dev_err(dev, "Failed to request irq %d: %d\n", priv->irq, ret);
-			return ret;
+		if (priv->irq) {
+			ret = devm_request_irq(dev, priv->irq, mtk_disp_outproc_irq_handler,
+					IRQF_TRIGGER_NONE, dev_name(dev), priv);
+			if (ret < 0) {
+				dev_err(dev, "Failed to request irq %d: %d\n", priv->irq, ret);
+				return ret;
+			}
 		}
 	}
 

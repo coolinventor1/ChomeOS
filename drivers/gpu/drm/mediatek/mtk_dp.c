@@ -5177,8 +5177,7 @@ static void mtk_dp_hdcp_prop_work(struct work_struct *work)
 		       mtk_dp->hdcp_info.content_protection, mtk_dp->hdcp_info.auth_status);
 
 		/* only update between ENABLED/DESIRED */
-		drm_hdcp_update_content_protection(
-						   &mtk_dp->mtk_connector[0]->connector,
+		drm_hdcp_update_content_protection(&mtk_dp->mtk_connector[0]->connector,
 						   mtk_dp->hdcp_info.content_protection);
 	}
 
@@ -6995,6 +6994,117 @@ static int mtk_dp_dt_parse_pdata(struct mtk_dp *mtk_dp,
 	return 0;
 }
 
+static void mtk_dp_mac_power(bool enable)
+{
+	void *base;
+
+	base = ioremap(0x31b50000, 0x100);
+
+	if (enable) {
+		writel((readl(base + 0x78) | (1 << 0)), base + 0x78); // Set bit 0 to 1
+		writel((readl(base + 0x78) & ~(1 << 4)), base + 0x78); // Clear bit 4(enable)
+	} else {
+		writel((readl(base + 0x78) & ~(1 << 0)), base + 0x78); // Clear bit 0 (reset)
+		writel((readl(base + 0x78) |  (1 << 4)), base + 0x78); // Set bit 4 to 1(enable)
+	}
+
+	iounmap(base);
+}
+
+#ifdef CONFIG_PM_SLEEP
+static int mtk_dp_suspend(struct device *dev)
+{
+	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+
+	if (!mtk_dp) {
+		DP_MSG("[DP] suspend, dp not initial\n");
+		return 0;
+	}
+
+	if (mtk_dp->disp_state == DP_DISP_STATE_SUSPENDING ||
+	    mtk_dp->disp_state == DP_DISP_STATE_SUSPEND) {
+		DP_MSG("[DP] have suspended and do nothing\n");
+		return 0;
+	}
+
+	mtk_dp->disp_state = DP_DISP_STATE_SUSPENDING;
+
+	DP_MSG("[DP] suspend +\n");
+
+	// no need disconnect interrupt, and set cable in as false
+	mtk_dp_hpd_interrupt_enable(mtk_dp, false);
+	mtk_dp->training_info.cable_plug_in = false;
+
+	mtk_dp_disconnect_release(mtk_dp);
+
+	mtk_dp_mac_power(false);
+
+	clk_disable_unprepare(mtk_dp->pclk);
+
+	mtk_dp->disp_state = DP_DISP_STATE_SUSPEND;
+	DP_MSG("pm_runtime_put_sync\n");
+	pm_runtime_put_sync(mtk_dp->dev);
+
+	DP_MSG("[DP] suspend -\n");
+
+	return 0;
+}
+
+static int mtk_dp_resume(struct device *dev)
+{
+	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+
+	if (!mtk_dp) {
+		DP_MSG("[DP] resume, dp not initial\n");
+		return 0;
+	}
+
+	if (mtk_dp->disp_state == DP_DISP_STATE_RESUME) {
+		DP_MSG("[DP] have resumed and do nothing\n");
+		return 0;
+	}
+
+	DP_MSG("[DP] resume +\n");
+
+	DP_MSG("pm_runtime_get_sync\n");
+	pm_runtime_get_sync(dev);
+	mtk_dp->disp_state = DP_DISP_STATE_RESUME;
+
+	clk_prepare_enable(mtk_dp->pclk);
+
+	mtk_dp_mac_power(false);
+	mtk_dp_mac_power(true);
+
+	mtk_dp_init_port(mtk_dp);
+	mtk_dp_hpd_interrupt_enable(mtk_dp, true);
+
+	DP_MSG("[DP] resume -\n");
+
+	return 0;
+}
+#endif
+
+static int mtk_drm_dp_notifier(struct notifier_block *notifier,
+			       unsigned long pm_event, void *unused)
+{
+	struct mtk_dp *mtk_dp = container_of(notifier, struct mtk_dp, notifier);
+	struct device *dev = mtk_dp->dev;
+
+	DP_MSG("%s pm_event %lu dev %s usage_count %d nb priority %d\n",
+	       __func__, pm_event, dev_name(dev), atomic_read(&dev->power.usage_count),
+	       notifier->priority);
+
+	switch (pm_event) {
+	case PM_SUSPEND_PREPARE:
+		mtk_dp_suspend(dev);
+		return NOTIFY_OK;
+	case PM_POST_SUSPEND:
+		mtk_dp_resume(dev);
+		return NOTIFY_OK;
+	}
+	return NOTIFY_DONE;
+}
+
 static int mtk_drm_dp_probe(struct platform_device *pdev)
 {
 	struct mtk_dp *mtk_dp;
@@ -7002,7 +7112,6 @@ static int mtk_drm_dp_probe(struct platform_device *pdev)
 	int ret;
 	struct mtk_drm_private *mtk_priv = dev_get_drvdata(dev);
 	int irq_num = 0;
-	void *base;
 
 	mtk_dp = devm_kmalloc(dev, sizeof(*mtk_dp), GFP_KERNEL | __GFP_ZERO);
 	if (!mtk_dp)
@@ -7027,6 +7136,7 @@ static int mtk_drm_dp_probe(struct platform_device *pdev)
 #endif
 
 	pm_runtime_enable(mtk_dp->dev);
+	DP_MSG("pm_runtime_get_sync\n");
 	pm_runtime_get_sync(mtk_dp->dev);
 
 	irq_num = platform_get_irq(pdev, 0);
@@ -7097,9 +7207,6 @@ static int mtk_drm_dp_probe(struct platform_device *pdev)
 	if (ret)
 		return ret;
 
-	base = ioremap(0x31b50000, 0x1000);
-	writel(0xc2fc224d, base + 0x78);
-
 	mutex_init(&mtk_dp->hdcp_mutex);
 	init_waitqueue_head(&mtk_dp->hdcp_info.hdcp2_info.cp_irq_queue);
 	INIT_WORK(&mtk_dp->hdcp_work, mtk_dp_hdcp_handle);
@@ -7110,6 +7217,33 @@ static int mtk_drm_dp_probe(struct platform_device *pdev)
 		DP_MSG("failed to create hdcp work queue");
 		return -ENOMEM;
 	}
+
+	mtk_dp_mac_power(false);
+	mtk_dp_mac_power(true);
+
+	mtk_dp->pclk = devm_clk_get(mtk_dp->dev, "MUX_DP");
+	if (IS_ERR(mtk_dp->pclk))
+		return dev_err_probe(dev, PTR_ERR(mtk_dp->pclk),
+				     "Failed to get pixel clock\n");
+	mtk_dp->pclk_src = devm_clk_get(mtk_dp->dev, "CK_26M");
+	if (IS_ERR(mtk_dp->pclk_src))
+		return dev_err_probe(dev, PTR_ERR(mtk_dp->pclk_src),
+				     "Failed to get pixel source clock\n");
+
+	ret = clk_prepare_enable(mtk_dp->pclk);
+	if (ret < 0)
+		DP_MSG("Failed to enable pclk:%d\n", ret);
+
+	ret = clk_set_parent(mtk_dp->pclk, mtk_dp->pclk_src);
+	if (ret < 0)
+		DP_MSG("Failed to clk_set_parent:%d\n", ret);
+
+	DP_MSG("pclk:%ld\n", clk_get_rate(mtk_dp->pclk));
+
+	mtk_dp->notifier.notifier_call = mtk_drm_dp_notifier;
+	ret = register_pm_notifier(&mtk_dp->notifier);
+	if (ret)
+		DP_ERR("register pm notifier failed %d", ret);
 
 	DP_FUNC("done\n");
 
@@ -7127,54 +7261,6 @@ static int mtk_drm_dp_remove(struct platform_device *pdev)
 
 	return 0;
 }
-
-#ifdef CONFIG_PM_SLEEP
-static int mtk_dp_suspend(struct device *dev)
-{
-	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
-
-	if (!mtk_dp) {
-		pr_info("[DP] suspend, dp not initial\n");
-		return 0;
-	}
-
-	mtk_dp->disp_state = DP_DISP_STATE_SUSPENDING;
-
-	DP_MSG("[DP] suspend +\n");
-
-	mtk_dp_hpd_interrupt_enable(mtk_dp, false);
-	mtk_dp_disconnect_release(mtk_dp);
-
-	mtk_dp->disp_state = DP_DISP_STATE_SUSPEND;
-	pm_runtime_put_sync(mtk_dp->dev);
-
-	DP_MSG("[DP] suspend -\n");
-
-	return 0;
-}
-
-static int mtk_dp_resume(struct device *dev)
-{
-	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
-
-	if (!mtk_dp) {
-		pr_info("[DP] resume, dp not initial\n");
-		return 0;
-	}
-
-	DP_MSG("[DP] resume +\n");
-
-	pm_runtime_get_sync(dev);
-	mtk_dp->disp_state = DP_DISP_STATE_RESUME;
-
-	mtk_dp_init_port(mtk_dp);
-	mtk_dp_hpd_interrupt_enable(mtk_dp, true);
-
-	DP_MSG("[DP] resume -\n");
-
-	return 0;
-}
-#endif
 
 static SIMPLE_DEV_PM_OPS(mtk_dp_pm_ops,
 		mtk_dp_suspend, mtk_dp_resume);

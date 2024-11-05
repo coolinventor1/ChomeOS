@@ -343,6 +343,24 @@
 		interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH 0>;
 	};
 
+	infra_iommu_m4: infra-iommu@10330000 {
+		compatible = "mediatek,mt8189-iommu-infra";
+		reg = <0 0x10330000 0 0x1000>;
+		interrupts = <GIC_SPI 553 IRQ_TYPE_LEVEL_HIGH 0>;
+		clocks = <&clk26m>;
+		clock-names = "bclk";
+		#iommu-cells = <1>;
+	};
+
+	infra_iommu_m7: infra-iommu@1033a000 {
+		compatible = "mediatek,mt8189-iommu-infra";
+		reg = <0 0x1033a000 0 0x1000>;
+		interrupts = <GIC_SPI 543 IRQ_TYPE_LEVEL_HIGH 0>;
+		clocks = <&clk26m>;
+		clock-names = "bclk";
+		#iommu-cells = <1>;
+	};
+
 	soc {
 		compatible = "simple-bus";
 		#address-cells = <2>;
@@ -513,11 +531,274 @@
 				<208 3 26 1>,<209 3 27 1>;
 		};
 
+		pciephy: t-phy@11e50700 {
+			compatible = "mediatek,mt8189-tphy",
+				     "mediatek,generic-tphy-v2";
+			#address-cells = <1>;
+			#size-cells = <1>;
+			ranges = <0x0 0x0 0x11e50700 0x700>;
+			status = "disabled";
+
+			pcieport: pcie-phy@0 {
+				reg = <0 0x700>;
+				#phy-cells = <1>;
+			};
+		};
+
+		smi_larb0: smi-larb0@1401c000 {
+			compatible = "mediatek,smi_larb0",
+				     "mediatek,mt8189-smi-larb", "mediatek,smi-larb";
+			reg = <0 0x1401c000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,larb-id = <0>;
+			mediatek,smi = <&smi_disp_common>;
+		};
+
+		smi_larb1: smi-larb1@1401d000 {
+			compatible = "mediatek,smi_larb1",
+				     "mediatek,mt8189-smi-larb", "mediatek,smi-larb";
+			reg = <0 0x1401d000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,larb-id = <1>;
+			mediatek,smi = <&smi_disp_common>;
+		};
+
+		smi_larb9: smi-larb9@1502e000 {
+			compatible = "mediatek,smi_larb9",
+				     "mediatek,mt8189-smi-larb", "mediatek,smi-larb";
+			reg = <0 0x1502e000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,larb-id = <9>;
+			mediatek,smi = <&smi_disp_common>;
+		};
+
+		smi_img_2x1_sub_comm: smi-img-2x1-sub-comm@1502f000 {
+			compatible = "mediatek,mt8189-smi-common",
+				     "mediatek,smi-common", "syscon", "mediatek,smi-sub-common";
+			reg = <0 0x1502f000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi", "gals0";
+			mediatek,common-id = <7>;
+		};
+
+		smi_larb11: smi-larb11@1582e000 {
+			compatible = "mediatek,smi_larb11",
+				     "mediatek,mt8189-smi-larb", "mediatek,smi-larb";
+			reg = <0 0x1582e000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,larb-id = <11>;
+			mediatek,smi = <&smi_disp_common>;
+		};
+
+		smi_larb4: smi-larb4@1602e000 {
+			compatible = "mediatek,smi_larb4",
+				     "mediatek,mt8189-smi-larb", "mediatek,smi-larb";
+			reg = <0 0x1602e000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,larb-id = <4>;
+			mediatek,smi = <&smi_disp_common>;
+		};
+
+		smi_larb7: smi-larb7@17010000 {
+			compatible = "mediatek,smi_larb7",
+				     "mediatek,mt8189-smi-larb", "mediatek,smi-larb";
+			reg = <0 0x17010000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,larb-id = <7>;
+			mediatek,smi = <&smi_disp_common>;
+		};
+
+		apu_iommu: iommu@19010000 {
+			compatible = "mediatek,mt8189-iommu-apu";
+			reg = <0 0x19010000 0 0x1000>;
+			interrupts = <GIC_SPI 597 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&clk26m>;
+			clock-names = "bclk";
+			#iommu-cells = <1>;
+		};
+
+		smi_larb13: smi-larb13@1a001000 {
+			compatible = "mediatek,smi_larb13",
+				     "mediatek,mt8189-smi-larb", "mediatek,smi-larb";
+			reg = <0 0x1a001000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,larb-id = <13>;
+			mediatek,smi = <&smi_disp_common>;
+		};
+
+		smi_larb14: smi-larb14@1a002000 {
+			compatible = "mediatek,smi_larb14",
+				     "mediatek,mt8189-smi-larb", "mediatek,smi-larb";
+			reg = <0 0x1a002000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,larb-id = <14>;
+			mediatek,smi = <&smi_disp_common>;
+		};
+
+		smi_cam_3x1_sub_comm: smi-cam-3x1-sub-comm@1a00c000 {
+			compatible = "mediatek,mt8189-smi-common", "mediatek,smi-common",
+				     "syscon", "mediatek,smi-sub-common";
+			reg = <0 0x1a00c000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,common-id = <5>;
+		};
+
+		smi_cam_4x1_sub_comm: smi-cam-4x1-sub-comm@1a00d000 {
+			compatible = "mediatek,mt8189-smi-common", "mediatek,smi-common",
+				     "syscon", "mediatek,smi-sub-common";
+			reg = <0 0x1a00d000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,common-id = <6>;
+		};
+
+		smi_larb16: smi-larb16@1a00f000 {
+			compatible = "mediatek,smi_larb16",
+				     "mediatek,mt8189-smi-larb", "mediatek,smi-larb";
+			reg = <0 0x1a00f000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,larb-id = <16>;
+			mediatek,smi = <&smi_disp_common>;
+		};
+
+		smi_larb17: smi-larb17@1a010000 {
+			compatible = "mediatek,smi_larb17",
+				     "mediatek,mt8189-smi-larb", "mediatek,smi-larb";
+			reg = <0 0x1a010000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,larb-id = <17>;
+			mediatek,smi = <&smi_disp_common>;
+		};
+
+		smi_ipe_2x1_sub_comm: smi-ipe-2x1-sub-comm@1b00e000 {
+			compatible = "mediatek,mt8189-smi-common", "mediatek,smi-common",
+				     "syscon", "mediatek,smi-sub-common";
+			reg = <0 0x1b00e000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,common-id = <8>;
+		};
+
+		smi_larb19: smi-larb19@1b10f000 {
+			compatible = "mediatek,smi_larb19",
+				     "mediatek,mt8189-smi-larb", "mediatek,smi-larb";
+			reg = <0 0x1b10f000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,larb-id = <19>;
+			mediatek,smi = <&smi_disp_common>;
+		};
+
+		smi_larb20: smi-larb20@1b00f000 {
+			compatible = "mediatek,smi_larb20",
+				     "mediatek,mt8189-smi-larb", "mediatek,smi-larb";
+			reg = <0 0x1b00f000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,larb-id = <20>;
+			mediatek,smi = <&smi_disp_common>;
+		};
+
 		watchdog: watchdog@1c00a000 {
 			compatible = "mediatek,mt8189-wdt";
 			reg = <0 0x1c00a000 0 0x1000>;
 			#reset-cells = <1>;
 			mediatek,disable-extrst;
+		};
+
+		smi_disp_common: smi-disp-comm@1e801000 {
+			compatible = "mediatek,mt8189-smi-common",
+				     "mediatek,smi-common", "syscon";
+			reg = <0 0x1e801000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,common-id = <0>;
+		};
+
+		mm_iommu: iommu@1e802000 {
+			compatible = "mediatek,mt8189-iommu-mm";
+			reg = <0 0x1e802000 0 0x5000>;
+			interrupts = <GIC_SPI 278 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 279 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 280 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 281 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 282 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&clk26m>;
+			clock-names = "bclk";
+			#iommu-cells = <1>;
+			mediatek,larbs = <&smi_larb0 &smi_larb1 &smi_larb2 &smi_larb4 &smi_larb7
+					  &smi_larb9 &smi_larb11 &smi_larb13 &smi_larb14
+					  &smi_larb16 &smi_larb17 &smi_larb19 &smi_larb20>;
+		};
+
+		disp_ssc0_smi_2x1_sub_comm: disp-ssc0-smi-2x1-sub-comm@1e807000 {
+			compatible = "mediatek,mt8189-smi-common", "mediatek,smi-common",
+				     "syscon", "mediatek,smi-sub-common";
+			reg = <0 0x1e807000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,common-id = <1>;
+		};
+
+		disp_ssc1_smi_2x1_sub_comm: disp-ssc1-smi-2x1-sub-comm@1e808000 {
+			compatible = "mediatek,mt8189-smi-common", "mediatek,smi-common",
+				     "syscon", "mediatek,smi-sub-common";
+			reg = <0 0x1e808000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,common-id = <2>;
+		};
+
+		mminfra_smi_3x1_sub_comm: mminfra-smi-3x1-sub-comm@1e809000 {
+			compatible = "mediatek,mt8189-smi-common", "mediatek,smi-common",
+				     "syscon", "mediatek,smi-sub-common";
+			reg = <0 0x1e809000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,smi = <&smi_disp_common>;
+			mediatek,common-id = <3>;
+		};
+
+		mminfra_smi_2x1_sub_comm: mminfra-smi-2x1-sub-comm@1e80a000 {
+			compatible = "mediatek,mt8189-smi-common", "mediatek,smi-common",
+				     "syscon", "mediatek,smi-sub-common";
+			reg = <0 0x1e80a000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,common-id = <4>;
 		};
 
 		gce: gce@1e980000 {
@@ -540,6 +821,131 @@
 			reg = <0 0x1cc10000 0 0x1000>;
 			interrupts = <GIC_SPI 249 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk13m>;
+		};
+
+		i2c0: i2c@11c20000 {
+			compatible = "mediatek,mt8188-i2c";
+			reg = <0 0x11c20000 0 0x1000>,
+				<0 0x11300200 0 0x80>;
+			interrupts = <GIC_SPI 274 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&clk26m>,
+				<&clk26m>;
+			clock-names = "main", "dma";
+			clock-div = <1>;
+			status = "disabled";
+		};
+
+		i2c1: i2c@11c21000 {
+			compatible = "mediatek,mt8188-i2c";
+			reg = <0 0x11c21000 0 0x1000>,
+				<0 0x11300300 0 0x80>;
+			interrupts = <GIC_SPI 275 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&clk26m>,
+				<&clk26m>;
+			clock-names = "main", "dma";
+			clock-div = <1>;
+			status = "disabled";
+		};
+
+		i2c2: i2c@11b20000 {
+			compatible = "mediatek,mt8188-i2c";
+			reg = <0 0x11b20000 0 0x1000>,
+				<0 0x11300400 0 0x80>;
+			interrupts = <GIC_SPI 276 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&clk26m>,
+				<&clk26m>;
+			clock-names = "main", "dma";
+			clock-div = <1>;
+			status = "disabled";
+		};
+
+		i2c3: i2c@11d70000 {
+			compatible = "mediatek,mt8188-i2c";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <0 0x11d70000 0 0x1000>,
+				<0 0x11300500 0 0x80>;
+			interrupts = <GIC_SPI 277 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&clk26m>,
+				<&clk26m>;
+			clock-names = "main", "dma";
+			clock-div = <1>;
+			status = "disabled";
+		};
+
+		i2c4: i2c@11d71000 {
+			compatible = "mediatek,mt8188-i2c";
+			reg = <0 0x11d71000 0 0x1000>,
+				<0 0x11300600 0 0x80>;
+			interrupts = <GIC_SPI 208 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&clk26m>,
+				<&clk26m>;
+			clock-names = "main", "dma";
+			clock-div = <1>;
+			status = "disabled";
+		};
+
+		i2c5: i2c@11d72000 {
+			compatible = "mediatek,mt8188-i2c";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <0 0x11d72000 0 0x1000>,
+				<0 0x11300700 0 0x80>;
+			interrupts = <GIC_SPI 209 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&clk26m>,
+				<&clk26m>;
+			clock-names = "main", "dma";
+			clock-div = <1>;
+			status = "disabled";
+		};
+
+		i2c6: i2c@11d73000 {
+			compatible = "mediatek,mt8188-i2c";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <0 0x11d73000 0 0x1000>,
+				<0 0x11300800 0 0x80>;
+			interrupts = <GIC_SPI 210 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&clk26m>,
+				<&clk26m>;
+			clock-names = "main", "dma";
+			clock-div = <1>;
+			status = "disabled";
+		};
+
+		i2c7: i2c@11f30000 {
+			compatible = "mediatek,mt8188-i2c";
+			reg = <0 0x11f30000 0 0x1000>,
+				<0 0x11300900 0 0x80>;
+			interrupts = <GIC_SPI 211 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&clk26m>,
+				<&clk26m>;
+			clock-names = "main", "dma";
+			clock-div = <1>;
+			status = "disabled";
+		};
+
+		i2c8: i2c@11f31000 {
+			compatible = "mediatek,mt8188-i2c";
+			reg = <0 0x11f31000 0 0x1000>,
+				<0 0x11300a00 0 0x80>;
+			interrupts = <GIC_SPI 212 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&clk26m>,
+				<&clk26m>;
+			clock-names = "main", "dma";
+			clock-div = <1>;
+			status = "disabled";
+		};
+
+		smi_larb2: smi-larb2@1f002000 {
+			compatible = "mediatek,smi_larb2",
+				     "mediatek,mt8189-smi-larb", "mediatek,smi-larb";
+			reg = <0 0x1f002000 0 0x1000>;
+			clocks = <&clk26m>,
+				 <&clk26m>;
+			clock-names = "apb", "smi";
+			mediatek,larb-id = <2>;
+			mediatek,smi = <&smi_disp_common>;
 		};
 
 		emiisu {

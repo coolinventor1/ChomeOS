@@ -497,6 +497,7 @@ static void mtk_dpi_power_off(struct mtk_dpi *dpi)
 
 	mtk_dpi_disable(dpi);
 
+	clk_disable_unprepare(dpi->pclk);
 	clk_disable_unprepare(dpi->pclk_src[TVDPLL_PLL]);
 	clk_disable_unprepare(dpi->hf_fdp_ck);
 	clk_disable_unprepare(dpi->hf_fmm_ck);
@@ -509,6 +510,8 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 	if (++dpi->refcount != 1)
 		return 0;
 
+	dev_info(dpi->dev, "power on\n");
+
 	ret = clk_prepare_enable(dpi->hf_fmm_ck);
 	if (ret) {
 		dev_info(dpi->dev, "Failed to enable hf_fmm_ck clock: %d\n", ret);
@@ -518,19 +521,29 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 	ret = clk_prepare_enable(dpi->hf_fdp_ck);
 	if (ret) {
 		dev_info(dpi->dev, "Failed to enable hf_fdp_ck clock: %d\n", ret);
-		goto err_pixel;
+		clk_disable_unprepare(dpi->hf_fmm_ck);
+		goto err_refcount;
 	}
 
 	ret = clk_prepare_enable(dpi->pclk_src[TVDPLL_PLL]);
 	if (ret) {
 		dev_info(dpi->dev, "Failed to enable pclk_src: %d\n", ret);
-		goto err_pixel;
+		clk_disable_unprepare(dpi->hf_fmm_ck);
+		clk_disable_unprepare(dpi->hf_fdp_ck);
+		goto err_refcount;
+	}
+
+	ret = clk_prepare_enable(dpi->pclk);
+	if (ret) {
+		dev_info(dpi->dev, "Failed to enable pclk:%d\n", ret);
+		clk_disable_unprepare(dpi->hf_fmm_ck);
+		clk_disable_unprepare(dpi->hf_fdp_ck);
+		clk_disable_unprepare(dpi->pclk_src[TVDPLL_PLL]);
+		goto err_refcount;
 	}
 
 	return 0;
 
-err_pixel:
-	clk_disable_unprepare(dpi->hf_fmm_ck);
 err_refcount:
 	dpi->refcount--;
 	return ret;
@@ -1279,18 +1292,6 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	}
 
 	mt8196_get_clk(dpi);
-
-	ret = clk_prepare_enable(dpi->pclk);
-	if (ret < 0)
-		dev_info(dev, "Failed to enable pclk:%d\n",
-			 ret);
-
-	ret = clk_set_parent(dpi->pclk, dpi->pclk_src[TCK_26M]);
-	if (ret < 0)
-		dev_info(dev, "Failed to clk_set_parent:%d\n",
-			 ret);
-	dev_info(dev, "pclk:%ld\n",
-		 clk_get_rate(dpi->pclk));
 
 	dpi->irq = platform_get_irq(pdev, 0);
 	if (dpi->irq < 0)

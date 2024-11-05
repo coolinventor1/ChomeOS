@@ -934,6 +934,9 @@ struct mtk_dp {
 	struct dp_training_info training_info;
 	int training_state;
 	int training_state_pre;
+	struct notifier_block notifier;
+	struct clk *pclk;
+	struct clk *pclk_src;
 
 	struct workqueue_struct *dp_wq;
 	struct work_struct dp_work;

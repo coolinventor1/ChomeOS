@@ -20,18 +20,21 @@
 
 void *mtk_vcodec_vcp_get_vsi(struct mtk_vcodec_fw *fw, int is_lat)
 {
-	if (fw->fw_use == ENCODER) {
-		if (is_lat)
-			return fw->vcp->vsi_addr;
-		return fw->vcp->iova_addr;
-	}
-
-	 if (is_lat)
+	if (fw->fw_use == ENCODER)
 		return fw->vcp->vsi_addr;
-	 else
+
+	if (is_lat)
+		return fw->vcp->vsi_addr;
+	else
 		return fw->vcp->vsi_core_addr;
 }
 EXPORT_SYMBOL_GPL(mtk_vcodec_vcp_get_vsi);
+
+dma_addr_t mtk_vcodec_vcp_get_vsi_iova(struct mtk_vcodec_fw *fw)
+{
+	return fw->vcp->iova_addr;
+}
+EXPORT_SYMBOL_GPL(mtk_vcodec_vcp_get_vsi_iova);
 
 static void vcp_ipi_lock(struct mtk_vcp *vcp, u32 ipi_id)
 {
@@ -287,7 +290,7 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
 
 		fw->vcp->vsi_addr = (char *)vcp_get_reserve_mem_virt(mem_id);
 		fw->vcp->vsi_size = vcp_get_reserve_mem_size(mem_id);
-		fw->vcp->iova_addr = (char *)vcp_get_reserve_mem_phys(mem_id);
+		fw->vcp->iova_addr = vcp_get_reserve_mem_phys(mem_id);
 
 		dev_dbg(&fw->pdev->dev, "enc vcp init done => va: 0x%llx size:0x%x iova:0x%llx.\n",
 			(u64)fw->vcp->vsi_addr, fw->vcp->vsi_size, fw->vcp->iova_addr);
@@ -302,7 +305,7 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
 	fw->vcp->vsi_addr = (char *)vcp_get_reserve_mem_virt(mem_id);
 	fw->vcp->vsi_core_addr = fw->vcp->vsi_addr + VCODEC_VSI_LEN;
 	fw->vcp->vsi_size = vcp_get_reserve_mem_size(mem_id);
-	fw->vcp->iova_addr = (char *)vcp_get_reserve_mem_phys(mem_id);
+	fw->vcp->iova_addr = vcp_get_reserve_mem_phys(mem_id);
 
 	init_waitqueue_head(&fw->vcp->msg_wq[VCP_IPI_LAT_DECODER]);
 	init_waitqueue_head(&fw->vcp->msg_wq[VCP_IPI_CORE_DECODER]);
@@ -384,7 +387,7 @@ struct mtk_vcodec_fw *mtk_vcodec_fw_vcp_init(void *priv, enum mtk_vcodec_fw_use 
 
 	fw = devm_kzalloc(&plat_dev->dev, sizeof(*fw), GFP_KERNEL);
 	if (!fw)
-		return -ENOMEM;
+		return ERR_PTR(-ENOMEM);
 
 	fw->type = VCP;
 	fw->pdev = plat_dev;
@@ -393,7 +396,7 @@ struct mtk_vcodec_fw *mtk_vcodec_fw_vcp_init(void *priv, enum mtk_vcodec_fw_use 
 	fw->vcp = devm_kzalloc(&plat_dev->dev, sizeof(*(fw->vcp)), GFP_KERNEL);
 	if (!fw->vcp) {
 		dev_dbg(&fw->pdev->dev, "vcodec vcp initialized fail.\n");
-		return -ENOMEM;
+		return ERR_PTR(-ENOMEM);
 	}
 
 	INIT_LIST_HEAD(&fw->vcp->msg_queue.msg_list);

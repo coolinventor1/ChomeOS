@@ -1875,7 +1875,6 @@ static int vdec_vp9_slice_init(struct mtk_vcodec_dec_ctx *ctx)
 	struct vdec_vp9_slice_instance *instance;
 	struct vdec_vp9_slice_init_vsi *vsi;
 	struct mtk_vcodec_fw *fw_handler;
-	unsigned int vsi_size;
 	int ret;
 
 	instance = kzalloc(sizeof(*instance), GFP_KERNEL);
@@ -1917,7 +1916,6 @@ static int vdec_vp9_slice_init(struct mtk_vcodec_dec_ctx *ctx)
 		}
 		instance->irq = 0;
 	} else {
-		vsi_size = ALIGN(sizeof(*instance->core_vsi), VCODEC_DEC_ALIGNED_64);
 		if (mtk_vcodec_fw_get_type(fw_handler) == VCP)
 			instance->core_vsi = mtk_vcodec_vcp_get_vsi(fw_handler, 0);
 		else

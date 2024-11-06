@@ -52,6 +52,24 @@
       "parentUuid": "ce9f5fa0_caf30eca",
       "revId": "0dbcf788c47dae21fd33c6310ac7a516096e10d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "751b795a_f4cfbbd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405522
+      },
+      "writtenOn": "2024-11-06T17:39:30Z",
+      "side": 1,
+      "message": "This patch also blocks a P1 issue b/341976458.",
+      "parentUuid": "fc2f6def_7ba7a6c1",
+      "revId": "0dbcf788c47dae21fd33c6310ac7a516096e10d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

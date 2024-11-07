@@ -471,7 +471,7 @@ static bool __check_pll_off(const char * const *name)
 	for (; *name != NULL; name++) {
 		struct provider_clk *pvdck = __clk_chk_lookup_pvdck(*name);
 
-		if (!clkchk_pvdck_is_enabled(pvdck))
+		if (!clkchk_pvdck_is_prepared(pvdck))
 			continue;
 
 		pr_notice("suspend warning[0m: %s is on\n", *name);

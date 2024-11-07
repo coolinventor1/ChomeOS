@@ -55,7 +55,7 @@ static const struct mtk_gate_regs ven11_hwv_regs = {
 		.ops = &mtk_clk_dummy_ops,	\
 	}
 
-#define GATE_HWV_VEN10(_id, _name, _parent, _shift) {	\
+#define GATE_HWV_VEN10_FLAGS(_id, _name, _parent, _shift, _flags) {	\
 		.id = _id,				\
 		.name = _name,				\
 		.parent_name = _parent,			\
@@ -65,9 +65,13 @@ static const struct mtk_gate_regs ven11_hwv_regs = {
 		.shift = _shift,			\
 		.ops = &mtk_clk_gate_ops_hwv_inv,	\
 		.dma_ops = &mtk_clk_gate_ops_setclr_inv,\
-		.flags = CLK_USE_HW_VOTER |		\
-			 CLK_OPS_PARENT_ENABLE		\
+		.flags = _flags |			\
+			 CLK_USE_HW_VOTER |		\
+			 CLK_OPS_PARENT_ENABLE,		\
 	}
+
+#define GATE_HWV_VEN10(_id, _name, _parent, _shift)	\
+	GATE_HWV_VEN10_FLAGS(_id, _name, _parent, _shift, 0)
 
 #define GATE_VEN11(_id, _name, _parent, _shift) {	\
 		.id = _id,				\
@@ -98,7 +102,7 @@ static const struct mtk_gate_regs ven11_hwv_regs = {
 		.ops = &mtk_clk_gate_ops_hwv,		\
 		.dma_ops = &mtk_clk_gate_ops_setclr,	\
 		.flags = CLK_USE_HW_VOTER |		\
-			 CLK_OPS_PARENT_ENABLE,		\
+			 CLK_OPS_PARENT_ENABLE		\
 	}
 
 static const struct mtk_gate ven1_clks[] = {
@@ -143,8 +147,8 @@ static const struct mtk_gate ven1_clks[] = {
 			"ck2_venc_ck", 29),
 	GATE_VEN10_V(CLK_VEN1_CKE29_VENC_ADAB_CTRL_VENC, "ven1_venc_adab_ctrl_venc",
 			"ven1_venc_adab_ctrl"),
-	GATE_HWV_VEN10(CLK_VEN1_CKE29_VENC_XPC_CTRL, "ven1_venc_xpc_ctrl",
-			"ck2_venc_ck", 30),
+	GATE_HWV_VEN10_FLAGS(CLK_VEN1_CKE29_VENC_XPC_CTRL, "ven1_venc_xpc_ctrl",
+			"ck2_venc_ck", 30, CLK_IGNORE_UNUSED),
 	GATE_VEN10_V(CLK_VEN1_CKE29_VENC_XPC_CTRL_VENC, "ven1_venc_xpc_ctrl_venc",
 			"ven1_venc_xpc_ctrl"),
 	GATE_VEN10_V(CLK_VEN1_CKE29_VENC_XPC_CTRL_JPGENC, "ven1_venc_xpc_ctrl_jpgenc",
@@ -257,7 +261,7 @@ static const struct mtk_gate_regs ven21_hwv_regs = {
 		.ops = &mtk_clk_gate_ops_hwv,		\
 		.dma_ops = &mtk_clk_gate_ops_setclr,	\
 		.flags = CLK_USE_HW_VOTER |		\
-			 CLK_OPS_PARENT_ENABLE,		\
+			 CLK_OPS_PARENT_ENABLE		\
 	}
 
 static const struct mtk_gate ven2_clks[] = {

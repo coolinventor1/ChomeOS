@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768571ca_45ccfae3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2024-11-07T18:42:52Z",
+      "side": 1,
+      "message": "Please add a Cq-Depend on chromium:6002399 to ensure that they are all merged together",
+      "revId": "bc64ab233389bcfe35a465eaaf0206694af0fce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

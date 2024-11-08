@@ -46,6 +46,30 @@
       },
       "revId": "57f2f3bc0373783ff8a29616738abd4b72ded134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6d9f499_1de0e575",
+        "filename": "drivers/usb/gadget/function/f_audio_source.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2024-11-08T08:09:11Z",
+      "side": 1,
+      "message": "Kernel builds fine without this, so let\u0027s drop!",
+      "parentUuid": "9b43b181_b21e3b22",
+      "range": {
+        "startLine": 863,
+        "startChar": 0,
+        "endLine": 864,
+        "endChar": 52
+      },
+      "revId": "57f2f3bc0373783ff8a29616738abd4b72ded134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

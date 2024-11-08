@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7091833b_f7f119e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-11-08T15:16:11Z",
+      "side": 1,
+      "message": "Why only this one and not also:\n\n```\nbe8f7f2281a2 HID: hid-goodix: Return 0 when receiving an empty HID feature package\n```",
+      "revId": "7b459b5add6c603bbaf7c5098b183da60bee6036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

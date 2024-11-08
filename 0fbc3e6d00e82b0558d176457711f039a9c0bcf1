@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52475c7_dc92b7ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-11-08T07:27:56Z",
+      "side": 1,
+      "message": "It\u0027s better to land this FROMLIST before reverting the previous CHROMIUM patches.",
+      "revId": "0fbc3e6d00e82b0558d176457711f039a9c0bcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

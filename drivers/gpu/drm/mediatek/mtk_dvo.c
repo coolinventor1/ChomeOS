@@ -837,15 +837,6 @@ mtk_dvo_bridge_mode_valid(struct drm_bridge *bridge,
 			  const struct drm_display_info *info,
 			  const struct drm_display_mode *mode)
 {
-	struct mtk_dvo *dvo = bridge_to_dvo(bridge);
-
-	pr_info("[eDPTX] %s\n", __func__);
-	if (mode->clock > dvo->conf->max_clock_khz) {
-		pr_info("[eDPTX] Invalid mode mode->clock= %d\n", mode->clock);
-		return MODE_CLOCK_HIGH;
-	}
-
-	pr_info("[eDPTX] Valid mode mode->clock=%d\n", mode->clock);
 	return MODE_OK;
 }
 

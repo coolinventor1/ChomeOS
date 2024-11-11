@@ -814,8 +814,15 @@
 			ranges = <0x82000000 0 0x30000000
 				  0x0 0x30000000 0 0x04000000>;
 
+			clocks = <&pericfg_ao_clk CLK_PERAO_AXI>,
+				 <&pericfg_ao_clk CLK_PERAO_AHB_APB>,
+				 <&pericfg_ao_clk CLK_PERAO_TL>,
+				 <&pericfg_ao_clk CLK_PERAO_REF>,
+				 <&topckgen_clk CLK_TOP_F26M_CK_EN>;
+
 			phys = <&pcieport PHY_TYPE_PCIE>;
 			phy-names = "pcie-phy";
+			power-domains = <&scpsys MT8189_POWER_DOMAIN_PCIE>;
 
 			#interrupt-cells = <1>;
 			interrupt-map-mask = <0 0 0 7>;
@@ -905,6 +912,7 @@
 			#address-cells = <1>;
 			#size-cells = <1>;
 			ranges = <0x0 0x0 0x11e50700 0x700>;
+			power-domains = <&scpsys MT8189_POWER_DOMAIN_PCIE_PHY>;
 			status = "disabled";
 
 			pcieport: pcie-phy@0 {

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe104eae_c4f06756",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-11-11T22:50:38Z",
+      "side": 1,
+      "message": "Hey Benson and Abhishek, there is a bug in the way we currently check for a DRP partner in the ucsi driver. The function which sets the connector variable noting that there is a DRP partner connected will check PDOs returned from the port on init. This causes the driver to mistake any USB PD device connected at boot as a DRP.\n\nCan you take a look a this update to only check partner PDOs when looking for a DRP partner?",
+      "revId": "2ba9e8d208e84fda7fbe256e628b78b00161c916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

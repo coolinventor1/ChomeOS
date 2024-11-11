@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8fdc89_5545256b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292633
+      },
+      "writtenOn": "2024-11-11T05:44:57Z",
+      "side": 1,
+      "message": "1f66fe62cc092d2f6a2f895ec3be86d2c326947c",
+      "revId": "8e5480df99ed89a7d4c306e26c75c72b02c4cbdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -86,6 +86,16 @@
 	status = "disable";
 };
 
+&pcie {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pcie_pins_default>;
+	status = "okay";
+};
+
+&pciephy {
+	status = "okay";
+};
+
 &pio{
 	i2c0_pins:i2c0{
 		pins-bus{
@@ -155,6 +165,15 @@
 			pinmux = <PINMUX_GPIO68__FUNC_SDA8>,
 					<PINMUX_GPIO67__FUNC_SCL8>;
 			bias-disable;
+		};
+	};
+
+	pcie_pins_default: pcie-default {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO48__FUNC_WAKEN>,
+				 <PINMUX_GPIO49__FUNC_PERSTN>,
+				 <PINMUX_GPIO50__FUNC_CLKREQN>;
+			bias-pull-up;
 		};
 	};
 };

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e9a8ad_4af2b598",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3490892
+      },
+      "writtenOn": "2024-11-11T00:29:34Z",
+      "side": 1,
+      "message": "I\u0027ve built and tested the chromium tree 5.15 (at commit 3f37c55c6291ee0e5) with this change and it\u0027s working fine. Checking the diff, only change is in the strscpy (that in later kernels could have 2 arguments, but in 5.15 has necessarily 3), so all seems fine. Cheers!",
+      "revId": "e38c79778a63fb49e5515ec47837f519559c150e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

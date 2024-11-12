@@ -52,6 +52,24 @@
       "parentUuid": "602fc81a_798d40a5",
       "revId": "672832e41a82ac1da328e3670e99a37491011142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c7e1be_74cc0aeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2024-11-12T16:04:43Z",
+      "side": 1,
+      "message": "One advantage of backporting them is I guess we need to prepare for 6.12 at some point and 6.12 will have these patches. So lets backport and go through the debug pain  (if any) now?",
+      "parentUuid": "b5a6a84e_510721f0",
+      "revId": "672832e41a82ac1da328e3670e99a37491011142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

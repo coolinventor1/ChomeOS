@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f57894bc_deb65621",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2024-11-12T15:48:44Z",
+      "side": 1,
+      "message": "I was looking at the upstream commits based on Juri\u0027s response and see that there are some fixes and reworks for dlserver which includes this fix as well. Should we backport them as a whole so as to be inline with upstream code?\n\nThese are the commits that I can see which might be relevant:\nd16b7eb6f523 sched/deadline: Use hrtick_enabled_dl() before start_hrtick_dl()\nb2d70222dbf2 sched: Add put_prev_task(.next)\nbd9bbc96e835 sched: Rework dl_server\nfd03c5b85855 sched: Rework pick_next_task()\n4686cc598f66 sched: Clean up DL server vs core sched\ndae4320b29f0 sched: Fixup set_next_task() implementations\n9c602adb799e sched/deadline: Fix schedstats vs deadline servers",
+      "revId": "672832e41a82ac1da328e3670e99a37491011142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

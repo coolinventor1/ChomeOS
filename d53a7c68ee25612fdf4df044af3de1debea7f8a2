@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26803e98_2ed6449f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3584063
+      },
+      "writtenOn": "2024-11-12T13:08:25Z",
+      "side": 1,
+      "message": "I guess what you mean is that i forgot to modify that file?",
+      "parentUuid": "a125b89f_9efe468c",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 55
+      },
+      "revId": "d53a7c68ee25612fdf4df044af3de1debea7f8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c290b67a_2719bae0",
         "filename": "drivers/hid/i2c-hid/i2c-hid-of-ev620.c",
         "patchSetId": 2

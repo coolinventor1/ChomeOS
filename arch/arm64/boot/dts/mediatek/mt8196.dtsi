@@ -961,6 +961,43 @@
 		compatible = "arm,physical-memory-group-manager";
 	};
 
+	mmqos-wrapper {
+		compatible = "mediatek,mt8196-mmqos-wrapper";
+	};
+
+	mmqos: interconnect {
+		compatible = "mediatek,mt8196-mmqos";
+		#mtk-interconnect-cells = <1>;
+		mediatek,larbs-supply = <&smi_larb0 &smi_larb1  &smi_larb2
+					&smi_larb3  &smi_larb4  &smi_larb5  &smi_larb6
+					&smi_larb7  &smi_larb8  &smi_larb20 &smi_larb21
+					&smi_larb24 &smi_larb32 &smi_larb33 &smi_larb34
+					&smi_larb35 &smi_larb36 &smi_larb37 &smi_larb41
+					&smi_larb42 &smi_larb47>;
+		mediatek,commons-supply = <&smi_disp_common>, <&smi_mdp_common>;
+		mmqos-state = <0x3c25>;
+		mmqos-log-level = <0>;
+		clocks = <&cksys_gp2_clk CLK_CK2_MMINFRA_SEL>,
+			<&cksys_gp2_clk CLK_CK2_MMINFRA_SEL>;
+		clock-names = "mm", "mdp";
+		interconnects = <&dvfsrc MT6873_MASTER_MMSYS &dvfsrc MT6873_SLAVE_DDR_EMI>,
+				<&dvfsrc MT6873_MASTER_HRT_MMSYS
+				&dvfsrc MT6873_SLAVE_HRT_DDR_EMI>;
+		interconnect-names = "icc-bw", "icc-hrt-bw";
+
+		vmmrc-base = <0x31a90000>;
+		vmmrc-range = <0x1000>;
+		vmmrc-mask = <0x84c>;
+		vmmrc-on-table = <0x89c>;
+		mminfra-base = <0x30000000>;
+		mmpc-sw-en-all-on = <0x3ffffff>;
+		mmpc-cam-hw-bw = <0x9f4>;
+		mmpc-cam-hw-bw-hrt = <0xab4>;
+		mmpc-total-mmqos-bw = <0x98c>;
+		mmpc-total-pmqos-bw = <0x9ec>;
+		vmmrc-level-hex = <0x5f0>;
+	};
+
 	soc {
 		compatible = "simple-bus";
 		#address-cells = <2>;

@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d711638d_26a795d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3584063
+      },
+      "writtenOn": "2024-11-12T02:26:02Z",
+      "side": 1,
+      "message": "Are you referring to this file \"drivers/hid/i2c-hid/Makefile\" ?",
+      "parentUuid": "252ae794_622ca097",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 55
+      },
+      "revId": "d53a7c68ee25612fdf4df044af3de1debea7f8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c290b67a_2719bae0",
         "filename": "drivers/hid/i2c-hid/i2c-hid-of-ev620.c",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-11T11:16:12Z",
       "side": 1,
       "message": "You can remove this #ifdef. The driver will not build without ACPI",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 18
+      },
+      "revId": "d53a7c68ee25612fdf4df044af3de1debea7f8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41aa9591_3bbbe300",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-of-ev620.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 3584063
+      },
+      "writtenOn": "2024-11-12T02:26:02Z",
+      "side": 1,
+      "message": "ok i will remove it.",
+      "parentUuid": "c290b67a_2719bae0",
       "range": {
         "startLine": 368,
         "startChar": 0,

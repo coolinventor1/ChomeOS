@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36848f11_02e7f5e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-11-12T12:16:15Z",
+      "side": 1,
+      "message": "Since the driver does not support DT anymore. You should rename the file to something like i2c-hid-ev620.c\n\nThe symbol name should be renamed to something like CONFIG_I2C_HID_EV620 for consistency,\n\nLike I said on the chat you need to look into the firmware guidelines: https://docs.kernel.org/driver-api/firmware/firmware-usage-guidelines.html before you send the driver with the Mailing list.",
+      "revId": "abd6270ef2f0663a461202bbfb3d92a78671678a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

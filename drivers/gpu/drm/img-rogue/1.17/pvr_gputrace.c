@@ -930,6 +930,9 @@ static void _GpuTraceProcessPackets(PVRSRV_RGXDEV_INFO *psDevInfo,
 	PVR_DPF((PVR_DBG_VERBOSE, "_GpuTraceProcessPackets: TL "
 			"Packets processed %03d, HWPerf packets %03d, sent %03d",
 			ui32TlPackets, ui32HWPerfPackets, ui32HWPerfPacketsSent));
+        (void)ui32TlPackets;
+        (void)ui32HWPerfPackets;
+        (void)ui32HWPerfPacketsSent;
 
 	PVR_DPF_RETURN;
 }

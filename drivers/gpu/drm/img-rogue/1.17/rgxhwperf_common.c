@@ -3489,7 +3489,7 @@ PVRSRV_ERROR RGXHWPerfAcquireEvents(
 	}
 
 	PVR_DPF((PVR_DBG_VERBOSE, "RGXHWPerfAcquireEvents: TL Packets processed %03d", ui32TlPackets));
-
+        (void)ui32TlPackets;
 	psDevData->bRelease[eStreamId] = IMG_FALSE;
 	if (psHDRptr >= (PVRSRVTL_PPACKETHDR)((void *)pBufferEnd))
 	{

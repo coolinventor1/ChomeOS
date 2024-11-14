@@ -3614,6 +3614,9 @@ PMRChangeSparseMemOSMem(PMR_IMPL_PRIVDATA pPriv,
 			psDMAPhysArray[uiFreepgidx] = (dma_addr_t)0;
 		}
 	}
+        (void)psPage;
+        (void)pvDMAVAddr;
+        (void)psDMAPAddr;
 
 	/* Free the additional free pages */
 	if (0 != ui32AdtnlFreePages)

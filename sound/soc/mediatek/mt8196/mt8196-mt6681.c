@@ -41,6 +41,7 @@ bool mt6681_probe_done;
 #define RT5682S_HS_PRESENT	BIT(1)
 #define ES8326_HS_PRESENT	BIT(2)
 #define MAX98390_TWO_AMP	BIT(3)
+#define RT5650_HS_PRESENT	BIT(4)
 
 #define NAU8318_CODEC_DAI     "nau8315-hifi"
 #define TAS2563_CODEC_DAI     "tas2781_codec"
@@ -55,6 +56,11 @@ bool mt6681_probe_done;
  * Rt5682s
  */
 #define RT5682S_CODEC_DAI     "rt5682s-aif1"
+
+/*
+ * Rt5650
+ */
+#define RT5650_CODEC_DAI     "rt5645-aif1"
 
 #define SOF_DMA_DL1 "SOF_DMA_DL1"
 #define SOF_DMA_DL_24CH "SOF_DMA_DL_24CH"
@@ -2422,6 +2428,7 @@ static int mt8196_headset_codec_init(struct snd_soc_pcm_runtime *rtd)
 	struct snd_soc_component *component = snd_soc_rtd_to_codec(rtd, 0)->component;
 	struct snd_soc_jack *jack = &priv->headset_jack;
 	int ret;
+	int type;
 
 	ret = snd_soc_dapm_new_controls(&card->dapm, mt8196_nau8825_widgets,
 					ARRAY_SIZE(mt8196_nau8825_widgets));
@@ -2453,7 +2460,9 @@ static int mt8196_headset_codec_init(struct snd_soc_pcm_runtime *rtd)
 	snd_jack_set_key(jack->jack, SND_JACK_BTN_1, KEY_VOICECOMMAND);
 	snd_jack_set_key(jack->jack, SND_JACK_BTN_2, KEY_VOLUMEUP);
 	snd_jack_set_key(jack->jack, SND_JACK_BTN_3, KEY_VOLUMEDOWN);
-	ret = snd_soc_component_set_jack(component, jack, NULL);
+
+	type = SND_JACK_HEADSET | SND_JACK_BTN_0 | SND_JACK_BTN_1 | SND_JACK_BTN_2 | SND_JACK_BTN_3;
+	ret = snd_soc_component_set_jack(component, jack,(void *)&type);
 
 	if (ret) {
 		dev_err(rtd->dev, "Headset Jack call-back failed: %d\n", ret);
@@ -2564,6 +2573,7 @@ static int mt8196_mt6681_dev_probe(struct platform_device *pdev)
 	struct snd_soc_dai_link *dai_link;
 	bool init_nau8825 = false;
 	bool init_rt5682s = false;
+	bool init_rt5650 = false;
 	bool init_dumb = false;
 	int ret, i;
 
@@ -2686,6 +2696,13 @@ static int mt8196_mt6681_dev_probe(struct platform_device *pdev)
 					dai_link->exit = mt8196_headset_codec_exit;
 					init_rt5682s = true;
 				}
+			} else if (!strcmp(dai_link->codecs->dai_name, RT5650_CODEC_DAI)) {
+				dai_link->ops = &mt8196_rt5682s_i2s_ops;
+				if (!init_rt5650) {
+					dai_link->init = mt8196_headset_codec_init;
+					dai_link->exit = mt8196_headset_codec_exit;
+					init_rt5650 = true;
+				}
 			} else {
 				if (strcmp(dai_link->codecs->dai_name, "snd-soc-dummy-dai")) {
 					if (!init_dumb) {
@@ -2742,11 +2759,17 @@ static struct mt8196_card_data mt8196_rt5682s_card = {
 	.quirk = RT5682S_HS_PRESENT,
 };
 
+static struct mt8196_card_data mt8196_rt5650_card = {
+	.name = "mt8196_rt5650",
+	.quirk = RT5650_HS_PRESENT,
+};
+
 #if IS_ENABLED(CONFIG_OF)
 static const struct of_device_id mt8196_mt6681_dt_match[] = {
 	{.compatible = "mediatek,mt8196-mt6681-sound", .data = &mt8196_evb_card,},
 	{.compatible = "mediatek,mt8196-nau8825-sound", .data = &mt8196_nau8825_card,},
 	{.compatible = "mediatek,mt8196-rt5682s-sound", .data = &mt8196_rt5682s_card,},
+	{.compatible = "mediatek,mt8196-rt5650-sound", .data = &mt8196_rt5650_card,},
 	{}
 };
 

@@ -75,7 +75,6 @@
 #define UVC_QUIRK_WAKE_AUTOSUSPEND	0x00002000
 #define UVC_QUIRK_NO_RESET_RESUME	0x00004000
 #define UVC_QUIRK_DISABLE_AUTOSUSPEND	0x00008000
-#define UVC_QUIRK_PRIVACY_DURING_STREAM	0x80000000
 #define UVC_QUIRK_INVALID_DEVICE_SOF	0x00010000
 
 /* Format flags */
@@ -90,7 +89,6 @@ struct gpio_desc;
 struct sg_table;
 struct uvc_control;
 struct uvc_device;
-struct uvc_control;
 struct uvc_video_chain;
 
 /*
@@ -106,8 +104,6 @@ struct uvc_control_info {
 
 	u16 size;
 	u32 flags;
-
-	int (*init)(struct uvc_device *dev, struct uvc_control *ctrl);
 };
 
 struct uvc_control_mapping {
@@ -119,10 +115,11 @@ struct uvc_control_mapping {
 	u8 entity[16];
 	u8 selector;
 
-	/* Size of the v4l2 control. Required for compound controls. */
-	u8 v4l2_size;
-	/* UVC data size. Required for all controls. */
-	u8 data_size;
+	/*
+	 * Size of the control data in the payload of the UVC control GET and
+	 * SET requests, expressed in bits.
+	 */
+	u8 size;
 
 	u8 offset;
 	enum v4l2_ctrl_type v4l2_type;
@@ -139,15 +136,10 @@ struct uvc_control_mapping {
 	const struct uvc_control_mapping *(*filter_mapping)
 				(struct uvc_video_chain *chain,
 				struct uvc_control *ctrl);
-	s32 (*get)(struct uvc_control_mapping *mapping, u8 query,
-		   const u8 *data);
-	int (*get_compound)(struct uvc_control_mapping *mapping, const u8 *data,
-			    u8 *data_out);
-	void (*set)(struct uvc_control_mapping *mapping, s32 value,
-		    u8 *data);
-	int (*set_compound)(struct uvc_control_mapping *mapping,
-			    const u8 *data_in, const u8 *data_min,
-			    const u8 *data_max, u8 *data);
+	int (*get)(struct uvc_control_mapping *mapping, u8 query,
+		   const void *uvc_in, size_t v4l2_size, void *v4l2_out);
+	int (*set)(struct uvc_control_mapping *mapping, size_t v4l2_size,
+		   const void *v4l2_in, void *uvc_out);
 };
 
 struct uvc_control {
@@ -247,9 +239,6 @@ struct uvc_entity {
 			u8  *bmControls;
 			struct gpio_desc *gpio_privacy;
 			int irq;
-			struct mutex event_mutex;
-			int last_event_val;
-			bool is_gpio_ready;
 		} gpio;
 	};
 
@@ -277,14 +266,6 @@ struct uvc_frame {
 	u32 dwDefaultFrameInterval;
 	const u32 *dwFrameInterval;
 };
-
-struct uvc_roi {
-	u16 wROI_Top;
-	u16 wROI_Left;
-	u16 wROI_Bottom;
-	u16 wROI_Right;
-	u16 bmAutoControls;
-} __packed;
 
 struct uvc_format {
 	u8 type;
@@ -537,6 +518,7 @@ struct uvc_streaming {
 		unsigned int head;
 		unsigned int count;
 		unsigned int size;
+		unsigned int last_sof_overflow;
 
 		u16 last_sof;
 		u16 sof_offset;
@@ -593,8 +575,6 @@ struct uvc_device {
 
 	const struct uvc_device_info *info;
 
-	struct mutex lock;		/* Protects users */
-	unsigned int users;
 	atomic_t nmappings;
 
 	/* Video control interface */
@@ -616,6 +596,8 @@ struct uvc_device {
 	struct usb_host_endpoint *int_ep;
 	struct urb *int_urb;
 	struct uvc_status *status;
+	struct mutex status_lock; /* Protects status_users */
+	unsigned int status_users;
 	bool flush_status;
 
 	struct input_dev *input;
@@ -755,9 +737,6 @@ extern const struct v4l2_file_operations uvc_fops;
 int uvc_mc_register_entities(struct uvc_video_chain *chain);
 void uvc_mc_cleanup_entity(struct uvc_entity *entity);
 
-/* Privacy gpio */
-void uvc_gpio_event(struct uvc_device *dev);
-
 /* Video */
 int uvc_video_init(struct uvc_streaming *stream);
 int uvc_video_suspend(struct uvc_streaming *stream);
@@ -785,14 +764,16 @@ int uvc_register_video_device(struct uvc_device *dev,
 int uvc_status_init(struct uvc_device *dev);
 void uvc_status_unregister(struct uvc_device *dev);
 void uvc_status_cleanup(struct uvc_device *dev);
-int uvc_status_start(struct uvc_device *dev, gfp_t flags);
-void uvc_status_stop(struct uvc_device *dev);
+int uvc_status_resume(struct uvc_device *dev);
+void uvc_status_suspend(struct uvc_device *dev);
+int uvc_status_get(struct uvc_device *dev);
+void uvc_status_put(struct uvc_device *dev);
 
 /* Controls */
 extern const struct v4l2_subscribed_event_ops uvc_ctrl_sub_ev_ops;
 
 int uvc_query_v4l2_ctrl(struct uvc_video_chain *chain,
-			struct v4l2_queryctrl *v4l2_ctrl);
+			struct v4l2_query_ext_ctrl *v4l2_ctrl);
 int uvc_query_v4l2_menu(struct uvc_video_chain *chain,
 			struct v4l2_querymenu *query_menu);
 
@@ -819,10 +800,8 @@ static inline int uvc_ctrl_rollback(struct uvc_fh *handle)
 	return __uvc_ctrl_commit(handle, 1, NULL);
 }
 
-int uvc_ctrl_get(struct uvc_video_chain *chain, struct v4l2_ext_control *xctrl);
-int uvc_ctrl_get_boundary(struct uvc_video_chain *chain,
-			  struct v4l2_ext_control *xctrl,
-			  u32 v4l2_which);
+int uvc_ctrl_get(struct uvc_video_chain *chain, u32 which,
+		 struct v4l2_ext_control *xctrl);
 int uvc_ctrl_set(struct uvc_fh *handle, struct v4l2_ext_control *xctrl);
 int uvc_ctrl_is_accessible(struct uvc_video_chain *chain, u32 v4l2_id,
 			   const struct v4l2_ext_controls *ctrls,
@@ -849,7 +828,5 @@ void uvc_debugfs_cleanup_stream(struct uvc_streaming *stream);
 
 size_t uvc_video_stats_dump(struct uvc_streaming *stream, char *buf,
 			    size_t size);
-
-struct uvc_roi *uvc_ctrl_roi(struct uvc_video_chain *chain, u8 query);
 
 #endif

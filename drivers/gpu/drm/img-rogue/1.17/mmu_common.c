@@ -3142,7 +3142,7 @@ MMU_MapPages(MMU_CONTEXT *psMMUContext,
 #if defined(PDUMP)
 	PDUMPCOMMENT(psDevNode, "Wired up %d Page Table entries (out of %d)", ui32MappedCount, ui32MapPageCount);
 #endif /*PDUMP*/
-
+        (void)ui32MappedCount;
 	return PVRSRV_OK;
 
 e3:

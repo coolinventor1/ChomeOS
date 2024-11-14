@@ -2926,6 +2926,7 @@ static IMG_UINT32 _CleanCheckpointPool(_SYNC_CHECKPOINT_CONTEXT *psContext)
 		        ui32NullScpCount));
 	}
 #endif
+        (void)ui32NullScpCount;
 
 	dllist_foreach_node(&sCleanupList, psThis, psNext)
 	{

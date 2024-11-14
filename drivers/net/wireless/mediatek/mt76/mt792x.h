@@ -336,6 +336,8 @@ static inline bool mt792x_dma_need_reinit(struct mt792x_dev *dev)
 	mt76_connac_mutex_release(&(dev)->mt76, &(dev)->pm)
 
 void mt792x_stop(struct ieee80211_hw *hw);
+void mt792x_regd_channel_update(struct wiphy *wiphy,
+				struct mt792x_dev *dev);
 void mt792x_pm_wake_work(struct work_struct *work);
 void mt792x_pm_power_save_work(struct work_struct *work);
 void mt792x_reset(struct mt76_dev *mdev);

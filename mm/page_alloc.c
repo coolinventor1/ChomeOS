@@ -301,6 +301,14 @@ static inline void set_pcppage_migratetype(struct page *page, int migratetype)
 
 static gfp_t saved_gfp_mask;
 
+#define CHROMEOS_ZRAM_BASED_SWAP	1
+
+#ifdef CHROMEOS_ZRAM_BASED_SWAP
+#define PM_GFP_MASK	(__GFP_FS)
+#else
+#define PM_GFP_MASK	(__GFP_IO | __GFP_FS)
+#endif
+
 void pm_restore_gfp_mask(void)
 {
 	WARN_ON(!mutex_is_locked(&system_transition_mutex));
@@ -315,12 +323,12 @@ void pm_restrict_gfp_mask(void)
 	WARN_ON(!mutex_is_locked(&system_transition_mutex));
 	WARN_ON(saved_gfp_mask);
 	saved_gfp_mask = gfp_allowed_mask;
-	gfp_allowed_mask &= ~(__GFP_IO | __GFP_FS);
+	gfp_allowed_mask &= ~PM_GFP_MASK;
 }
 
 bool pm_suspended_storage(void)
 {
-	if ((gfp_allowed_mask & (__GFP_IO | __GFP_FS)) == (__GFP_IO | __GFP_FS))
+	if ((gfp_allowed_mask & PM_GFP_MASK) == PM_GFP_MASK)
 		return false;
 	return true;
 }

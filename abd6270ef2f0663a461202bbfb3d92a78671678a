@@ -34,6 +34,24 @@
       "parentUuid": "36848f11_02e7f5e1",
       "revId": "abd6270ef2f0663a461202bbfb3d92a78671678a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b86dbc8_2a0195c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-11-14T19:30:32Z",
+      "side": 1,
+      "message": "no worries, we can take it from here.\n\nDo we still need to disable ALS or that is fixed already?\n\nThanks!",
+      "parentUuid": "2d94a7c6_8b1bd860",
+      "revId": "abd6270ef2f0663a461202bbfb3d92a78671678a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

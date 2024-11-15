@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75802a55_3cc7d2d8",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-11-15T05:50:53Z",
+      "side": 1,
+      "message": "what about:\n\nreturn ev620_i2c_write(client, 0x141C0, write_map, sizeof(write_map));",
+      "revId": "e83b736ff51c4320e323b0a81e2e55172914a709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fdad074d_0e5aba02",
         "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
         "patchSetId": 5

@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0c72eea_6d995d47",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3584063
+      },
+      "writtenOn": "2024-11-15T06:05:03Z",
+      "side": 1,
+      "message": "Both of them are possible",
+      "parentUuid": "096530b5_e7790c3f",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 60
+      },
+      "revId": "e83b736ff51c4320e323b0a81e2e55172914a709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75802a55_3cc7d2d8",
         "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
         "patchSetId": 5

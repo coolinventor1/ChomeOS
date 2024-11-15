@@ -1,0 +1,86 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2024 Google LLC
+ */
+
+/dts-v1/;
+#include "mt8196-rauru-hylia.dtsi"
+
+/ {
+	model = "Google Hylia 0x7FFFFFFF and sku0 board";
+	compatible = "google,hylia-sku2147483647", "google,hylia-sku0",
+		"google,hylia", "mediatek,mt8196";
+};
+
+&cros_ec{
+	keyboard-backlight {
+		compatible = "google,cros-kbd-led-backlight";
+	};
+};
+
+/*C30BWL*/
+&keyboard_controller {
+	linux,keymap = <
+		CROS_TOP_ROW_KEYMAP_V30
+		CROS_MAIN_KEYMAP_V30
+
+		MATRIX_KEY(0x00, 0x02, KEY_BACK)		    /* T1 */
+		MATRIX_KEY(0x03, 0x02, KEY_REFRESH)		    /* T2 */
+		MATRIX_KEY(0x02, 0x02, KEY_ZOOM)		    /* T3 */
+		MATRIX_KEY(0x01, 0x02, KEY_SCALE)		    /* T4 */
+		MATRIX_KEY(0x04, 0x04, KEY_SYSRQ)		    /* T5 */
+		MATRIX_KEY(0x02, 0x04, KEY_BRIGHTNESSDOWN)	/* T6 */
+		MATRIX_KEY(0x01, 0x04, KEY_BRIGHTNESSUP)	/* T7 */
+		MATRIX_KEY(0x02, 0x0b, KEY_KBDILLUMTOGGLE)	/* T8 */
+		MATRIX_KEY(0x01, 0x09, KEY_DICTATE)		    /* T9 */
+		MATRIX_KEY(0x00, 0x04, KEY_ACCESSIBILITY)   /* T10 */
+		MATRIX_KEY(0x00, 0x01, KEY_MICMUTE)		    /* T11 */
+		MATRIX_KEY(0x01, 0x05, KEY_MUTE)		    /* T12 */
+		MATRIX_KEY(0x03, 0x05, KEY_VOLUMEDOWN)	    /* T13 */
+		MATRIX_KEY(0x00, 0x0b, KEY_VOLUMEUP)		/* T14 */
+	>;
+};
+
+&sound {
+	compatible = "mediatek,mt8196-rt5650-sound";
+	model = "mt8196_rt5650";
+	mediatek,adsp = <&adsp>;
+	mediatek,dai-link = "AFE_SOF_DL_24CH", "AFE_SOF_DL1", "AFE_SOF_UL0",
+			"AFE_SOF_UL1", "AFE_SOF_UL2", "Capture_9", "I2SIN6_BE",
+			"I2SOUT6_BE", "AP_DMIC_BE", "AP_DMIC_CH34_BE", 
+			"TDM_DPTX_BE", "AP_DMIC_MULTICH_BE";
+	status = "okay";
+
+	dai-link-0 {
+		link-name = "I2SOUT6_BE";
+		mediatek,clk-provider = "cpu";
+		codec {
+			sound-dai = <&rt5650>;
+		};
+	};
+
+	dai-link-1 {
+		link-name = "I2SIN6_BE";
+		mediatek,clk-provider = "cpu";
+		codec {
+			sound-dai = <&rt5650>;
+		};
+	};
+
+	dai-link-2 {
+		link-name = "TDM_DPTX_BE";
+		codec {
+			sound-dai = <&dp_tx>;
+		};
+	};
+};
+
+&afe {
+	/* Only for ETDM in/out 4 */
+	etdm-out-ch = <2>;
+	etdm-in-ch = <2>;
+	etdm-out-sync = <0>; /* 0: disable; 1: enable */
+	etdm-in-sync = <0>; /* 0: disable; 1: enable */
+	etdm-ip-mode = <0>; /* 0: One IP multi-channel 1: Multi-IP 2-channel */
+	status = "okay";
+};

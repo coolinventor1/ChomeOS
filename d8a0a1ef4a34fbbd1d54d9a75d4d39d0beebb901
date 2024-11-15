@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe96914b_7b4d4ca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-11-15T08:51:31Z",
+      "side": 1,
+      "message": "The counterpart change in EC (IIUC):\n\nhttps://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/5446488/6/zephyr/program/corsola/veluza/project.conf#20",
+      "revId": "d8a0a1ef4a34fbbd1d54d9a75d4d39d0beebb901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

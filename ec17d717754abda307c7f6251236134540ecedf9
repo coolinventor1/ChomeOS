@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e97bf250_d450c407",
+        "filename": "drivers/platform/chrome/cros_ec_charge.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2024-11-15T08:34:17Z",
+      "side": 1,
+      "message": "The `drivers/power/supply/cros_charge-control.c` requires the `ACPI_BATTERY`, which means we cannot use it on ARM platform devices; The `drivers/power/supply/cros_usbpd-charger.c` only controls the PD charging current, which cannot directly control the charger chip on the device; The `drivers/power/supply/cros_peripheral_charger.c` controls the behavior of charging peripheral devices, which is one of the route for controlling current flow through charger, but we still need another route for controlling charging of the system.\n\nThe hwmon does offer a current type resource, so I will try making it as a current resource in hwmon system, and register it is a thermal cooling device.",
+      "parentUuid": "2d41590b_25204181",
+      "revId": "ec17d717754abda307c7f6251236134540ecedf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb9b8925_70c93584",
         "filename": "drivers/platform/chrome/cros_ec_charge.c",
         "patchSetId": 1

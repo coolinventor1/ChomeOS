@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0362b01e_04dd0ad5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-11-15T09:51:02Z",
+      "side": 1,
+      "message": "```\nThis reverts commit 19b7a837df1cad072155e1ac94b0490b4215ee40\n\nReason for revert: \u003cINSERT REASONING HERE\u003e\n\nOriginal change\u0027s description:\n\u003e FROMLIST: iommu/vt-d: Use passthrough mode for the Intel IPUs\n\u003e\n\u003e Intel IPU(Image Processing Unit) has its own (IO)MMU hardware,\n\u003e The IPU driver allocates its own page table that is not mapped\n\u003e via the DMA, and thus the Intel IOMMU driver blocks access giving\n\u003e this error:\n\u003e\n\u003e DMAR: DRHD: handling fault status reg 3\n\u003e DMAR: [DMA Read] Request device [00:05.0] PASID ffffffff\n\u003e       fault addr 76406000 [fault reason 06] PTE Read access is not set\n\u003e\n\u003e As IPU is not an external facing device which is not risky, so use\n\u003e IOMMU passthrough mode for Intel IPUs.\n\u003e\n\u003e Fixes: 26f5689592e2 (\"media: staging/intel-ipu3: mmu: Implement driver\")\n\u003e Signed-off-by: Bingbu Cao \u003cbingbu.cao@intel.com\u003e\n\u003e (am from https://patchwork.kernel.org/patch/13089529/)\n\u003e (also found at https://lore.kernel.org/r/20230105082857.4180299-1-bingbu.cao@intel.com)\n\u003e\n\u003e UPSTREAM-TASK\u003db:149068439\n\u003e UPSTREAM-TASK\u003db:149068672\n\u003e BUG\u003db:264596409\n\u003e TEST\u003dSanity checked basic camera functions on Skolas and Brya\n\u003e\n\u003e Change-Id: Icb203e1a958f3998536f16f50138918a800e9192\n\u003e Reviewed-on: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4153367\n\u003e Tested-by: Tian Shu Qiu \u003ctian.shu.qiu@intel.corp-partner.google.com\u003e\n\u003e Reviewed-by: Sergey Senozhatsky \u003csenozhatsky@chromium.org\u003e\n\u003e Reviewed-by: Sean Paul \u003csean@poorly.run\u003e\n\u003e Commit-Queue: Sergey Senozhatsky \u003csenozhatsky@chromium.org\u003e\n\u003e Reviewed-on: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4169799\n\u003e Commit-Queue: Guenter Roeck \u003cgroeck@chromium.org\u003e\n\u003e Reviewed-by: Guenter Roeck \u003cgroeck@chromium.org\u003e\n\u003e Tested-by: Guenter Roeck \u003cgroeck@chromium.org\u003e\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 61
+      },
+      "revId": "64d0af15c3d7c09aa1921c73e28cb3e5826a0057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

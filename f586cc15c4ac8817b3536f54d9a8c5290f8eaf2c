@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "525d4ec3_f5ba18a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-11-15T09:59:48Z",
+      "side": 1,
+      "message": "Instead of this patch: Can we try to cherry-pick\nhttps://git.linuxtv.org/media.git/commit/drivers/media/pci/intel/ipu6/Kconfig?id\u003dde6c85bf918ea52d5c680f0d130b37ee2ff152d6\nand\nhttps://git.linuxtv.org/media.git/commit/drivers/media/pci/intel/ipu6/Kconfig?id\u003dde6c85bf918ea52d5c680f0d130b37ee2ff152d6\n\nWe are trying to limit the number of CHROMIUM: patches.",
+      "revId": "f586cc15c4ac8817b3536f54d9a8c5290f8eaf2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

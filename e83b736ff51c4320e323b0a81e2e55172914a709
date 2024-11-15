@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096530b5_e7790c3f",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-11-15T05:29:36Z",
+      "side": 1,
+      "message": "any reason to use a random_byte vs a increasing sequence number?",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 60
+      },
+      "revId": "e83b736ff51c4320e323b0a81e2e55172914a709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdad074d_0e5aba02",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-11-15T05:29:36Z",
+      "side": 1,
+      "message": "no need for als_power_on and acs_power_on?",
+      "range": {
+        "startLine": 363,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 13
+      },
+      "revId": "e83b736ff51c4320e323b0a81e2e55172914a709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

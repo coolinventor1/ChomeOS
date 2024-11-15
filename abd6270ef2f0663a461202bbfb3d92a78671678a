@@ -52,6 +52,24 @@
       "parentUuid": "2d94a7c6_8b1bd860",
       "revId": "abd6270ef2f0663a461202bbfb3d92a78671678a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f69efc_9df06cf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3584063
+      },
+      "writtenOn": "2024-11-15T03:58:16Z",
+      "side": 1,
+      "message": "We are still working on it. And the latest release firmware does not include ALS in the report descriptor.",
+      "parentUuid": "6b86dbc8_2a0195c6",
+      "revId": "abd6270ef2f0663a461202bbfb3d92a78671678a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -248,9 +248,13 @@ static int mt7925u_suspend(struct usb_interface *intf, pm_message_t state)
 	pm->suspended = true;
 	flush_work(&dev->reset_work);
 
-	err = mt76_connac_mcu_set_hif_suspend(&dev->mt76, true);
-	if (err)
+	mt76_connac_mcu_set_hif_suspend_v2(mdev, true, false);
+	err = wait_event_timeout(dev->wait,
+				 dev->hif_idle, 3 * HZ);
+	if (!err) {
+		err = -ETIMEDOUT;
 		goto failed;
+	}
 
 	mt76u_stop_rx(&dev->mt76);
 	mt76u_stop_tx(&dev->mt76);
@@ -298,7 +302,11 @@ static int mt7925u_resume(struct usb_interface *intf)
 	if (err < 0)
 		goto failed;
 
-	err = mt76_connac_mcu_set_hif_suspend(&dev->mt76, false);
+	mt76_connac_mcu_set_hif_suspend_v2(mdev, false, false);
+	err = wait_event_timeout(dev->wait,
+				 dev->hif_resumed, 3 * HZ);
+	if (!err)
+		err = -ETIMEDOUT;
 failed:
 	pm->suspended = false;
 

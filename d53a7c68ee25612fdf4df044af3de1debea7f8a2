@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2edc75dd_a2601db7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-11-16T13:30:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "062d2021_7eaf7a5c",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 55
+      },
+      "revId": "d53a7c68ee25612fdf4df044af3de1debea7f8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c290b67a_2719bae0",
@@ -181,6 +205,30 @@
       "side": 1,
       "message": "ok i will remove it.",
       "parentUuid": "c290b67a_2719bae0",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 18
+      },
+      "revId": "d53a7c68ee25612fdf4df044af3de1debea7f8a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80ac6d13_a601c41a",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-of-ev620.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-11-16T13:30:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "41aa9591_3bbbe300",
       "range": {
         "startLine": 368,
         "startChar": 0,

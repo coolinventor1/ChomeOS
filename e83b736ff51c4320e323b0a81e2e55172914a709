@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc2c275_0edfa3a2",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-11-16T13:30:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "67d1e7fa_25a6fcb1",
+      "revId": "e83b736ff51c4320e323b0a81e2e55172914a709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "241c3917_94a4a9d1",
@@ -154,6 +172,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4a283a_9003468a",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-11-16T13:30:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "efc74683_c5fed88d",
+      "range": {
+        "startLine": 349,
+        "startChar": 9,
+        "endLine": 349,
+        "endChar": 13
+      },
+      "revId": "e83b736ff51c4320e323b0a81e2e55172914a709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdad074d_0e5aba02",
@@ -191,6 +233,30 @@
       "side": 1,
       "message": "Yes",
       "parentUuid": "fdad074d_0e5aba02",
+      "range": {
+        "startLine": 363,
+        "startChar": 1,
+        "endLine": 363,
+        "endChar": 13
+      },
+      "revId": "e83b736ff51c4320e323b0a81e2e55172914a709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d614b28_659db21c",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-11-16T13:30:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f54a387a_fd5c66f7",
       "range": {
         "startLine": 363,
         "startChar": 1,

@@ -1029,8 +1029,10 @@ static int madvise_vma_behavior(struct vm_area_struct *vma,
 	struct anon_vma_name *anon_name;
 	unsigned long new_flags = vma->vm_flags;
 
-	if (unlikely(!can_modify_vma_madv(vma, behavior)))
+	if (unlikely(!can_modify_vma_madv(vma, behavior))) {
+		pr_info("reject madvise behavior=%d pid=%d,comm=%s", behavior, current->pid, current->comm);
 		return -EPERM;
+	}
 
 	switch (behavior) {
 	case MADV_REMOVE:

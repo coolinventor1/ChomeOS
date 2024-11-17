@@ -585,12 +585,14 @@ mprotect_fixup(struct vma_iterator *vmi, struct mmu_gather *tlb,
 	pgoff_t pgoff;
 	int error;
 
-	if (!can_modify_vma(vma))
-		return -EPERM;
-
 	if (newflags == oldflags) {
 		*pprev = vma;
 		return 0;
+	}
+
+	if (!can_modify_vma_mprotect(vma, newflags)) {
+		pr_info("reject mprotect pid=%d,comm=%s", current->pid, current->comm);
+		return -EPERM;
 	}
 
 	/*

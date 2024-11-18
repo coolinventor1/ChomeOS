@@ -67,9 +67,6 @@
 #define CMDQ_JUMP_BY_OFFSET		0x10000000
 #define CMDQ_JUMP_BY_PA			0x10000001
 
-#define CMDQ_REG_SHIFT_ADDR(addr, pdata) (((addr) + pdata->mminfra_offset) >> pdata->shift)
-#define CMDQ_REG_REVERT_ADDR(addr, pdata) (((addr) << pdata->shift) - pdata->mminfra_offset)
-
 #define CMDQ_THR_IDX(thread, cmdq)	(((thread)->base - (cmdq)->base - CMDQ_THR_BASE) \
 					 / CMDQ_THR_SIZE)
 
@@ -80,16 +77,25 @@
 struct gce_plat {
 	u32 thread_nr;
 	u8 shift;
-	u64 mminfra_offset;
+	dma_addr_t mminfra_offset;
 	bool control_by_sw;
 	bool sw_ddr_en;
 	bool gce_vm;
 	u32 dma_mask_bit;
-	u8 subsys_num;
 	u32 secure_thread_nr;
 	u32 secure_thread_min;
 	u32 gce_num;
 };
+
+static inline u32 cmdq_reg_shift_addr(u32 addr, const struct gce_plat *pdata)
+{
+	return ((addr + pdata->mminfra_offset) >> pdata->shift);
+}
+
+static inline u32 cmdq_reg_revert_addr(u32 addr, const struct gce_plat *pdata)
+{
+	return ((addr << pdata->shift) - pdata->mminfra_offset);
+}
 
 /* TODO: this API should be implemented by mminfra driver */
 static void cmdq_mminfra_sel_enable(struct cmdq *cmdq, bool enable)
@@ -113,33 +119,25 @@ static void cmdq_sw_ddr_enable(struct cmdq *cmdq, bool enable)
 	clk_bulk_disable(cmdq->pdata->gce_num, cmdq->clocks);
 }
 
-u8 cmdq_get_shift_pa(struct device *dev)
+u8 cmdq_get_shift_pa(struct mbox_chan *chan)
 {
-	struct cmdq *cmdq = dev_get_drvdata(dev);
+	struct cmdq *cmdq = container_of(chan->mbox, struct cmdq, mbox);
 
 	return cmdq->pdata->shift;
 }
 EXPORT_SYMBOL(cmdq_get_shift_pa);
 
-u64 cmdq_get_offset_pa(struct device *dev)
+dma_addr_t cmdq_get_offset_pa(struct mbox_chan *chan)
 {
-	struct cmdq *cmdq = dev_get_drvdata(dev);
+	struct cmdq *cmdq = container_of(chan->mbox, struct cmdq, mbox);
 
 	return cmdq->pdata->mminfra_offset;
 }
 EXPORT_SYMBOL(cmdq_get_offset_pa);
 
-bool cmdq_subsys_is_valid(struct device *dev, u8 subsys)
+bool cmdq_addr_need_offset(struct mbox_chan *chan, dma_addr_t addr)
 {
-	struct cmdq *cmdq = dev_get_drvdata(dev);
-
-	return (subsys < cmdq->pdata->subsys_num);
-}
-EXPORT_SYMBOL(cmdq_subsys_is_valid);
-
-bool cmdq_addr_need_offset(struct device *dev, u32 addr)
-{
-	struct cmdq *cmdq = dev_get_drvdata(dev);
+	struct cmdq *cmdq = container_of(chan->mbox, struct cmdq, mbox);
 
 	if (cmdq->pdata->mminfra_offset == 0)
 		return false;
@@ -254,7 +252,7 @@ static void cmdq_task_insert_into_thread(struct cmdq_task *task)
 				prev_task->pkt->cmd_buf_size, DMA_TO_DEVICE);
 	prev_task_base[CMDQ_NUM_CMD(prev_task->pkt) - 1] =
 		(u64)CMDQ_JUMP_BY_PA << 32 |
-		CMDQ_REG_SHIFT_ADDR(task->pa_base, task->cmdq->pdata);
+		cmdq_reg_shift_addr(task->pa_base, task->cmdq->pdata);
 	dma_sync_single_for_device(dev, prev_task->pa_base,
 				   prev_task->pkt->cmd_buf_size, DMA_TO_DEVICE);
 
@@ -319,7 +317,7 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 	else
 		return;
 
-	curr_pa = CMDQ_REG_SHIFT_ADDR(readl(thread->base + CMDQ_THR_CURR_ADDR), cmdq->pdata);
+	curr_pa = cmdq_reg_shift_addr(readl(thread->base + CMDQ_THR_CURR_ADDR), cmdq->pdata);
 
 	task = list_first_entry_or_null(&thread->task_busy_list,
 					struct cmdq_task, list_entry);
@@ -500,9 +498,9 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		 */
 		WARN_ON(cmdq_thread_reset(cmdq, thread) < 0);
 
-		writel(CMDQ_REG_SHIFT_ADDR(task->pa_base, cmdq->pdata),
+		writel(cmdq_reg_shift_addr(task->pa_base, cmdq->pdata),
 		       thread->base + CMDQ_THR_CURR_ADDR);
-		writel(CMDQ_REG_SHIFT_ADDR(task->pa_base + pkt->cmd_buf_size, cmdq->pdata),
+		writel(cmdq_reg_shift_addr(task->pa_base + pkt->cmd_buf_size, cmdq->pdata),
 		       thread->base + CMDQ_THR_END_ADDR);
 
 		writel(thread->priority, thread->base + CMDQ_THR_PRIORITY);
@@ -510,9 +508,9 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		writel(CMDQ_THR_ENABLED, thread->base + CMDQ_THR_ENABLE_TASK);
 	} else {
 		WARN_ON(cmdq_thread_suspend(cmdq, thread) < 0);
-		curr_pa = CMDQ_REG_REVERT_ADDR(readl(thread->base + CMDQ_THR_CURR_ADDR),
+		curr_pa = cmdq_reg_revert_addr(readl(thread->base + CMDQ_THR_CURR_ADDR),
 					       cmdq->pdata);
-		end_pa = CMDQ_REG_REVERT_ADDR(readl(thread->base + CMDQ_THR_END_ADDR),
+		end_pa = cmdq_reg_revert_addr(readl(thread->base + CMDQ_THR_END_ADDR),
 					      cmdq->pdata);
 		/* check boundary */
 		if (curr_pa == end_pa - CMDQ_INST_SIZE ||
@@ -845,7 +843,6 @@ static const struct gce_plat gce_plat_mt6779 = {
 	.thread_nr = 24,
 	.shift = 3,
 	.control_by_sw = false,
-	.subsys_num = 30,
 	.gce_num = 1
 };
 
@@ -853,7 +850,6 @@ static const struct gce_plat gce_plat_mt8173 = {
 	.thread_nr = 16,
 	.shift = 0,
 	.control_by_sw = false,
-	.subsys_num = 4,
 	.gce_num = 1
 };
 
@@ -861,7 +857,6 @@ static const struct gce_plat gce_plat_mt8183 = {
 	.thread_nr = 24,
 	.shift = 0,
 	.control_by_sw = false,
-	.subsys_num = 30,
 	.gce_num = 1
 };
 
@@ -870,7 +865,6 @@ static const struct gce_plat gce_plat_mt8186 = {
 	.shift = 3,
 	.control_by_sw = true,
 	.sw_ddr_en = true,
-	.subsys_num = 30,
 	.gce_num = 1
 };
 
@@ -878,7 +872,6 @@ static const struct gce_plat gce_plat_mt8188 = {
 	.thread_nr = 32,
 	.shift = 3,
 	.control_by_sw = true,
-	.subsys_num = 26,
 	.secure_thread_nr = 2,
 	.secure_thread_min = 8,
 	.gce_num = 2
@@ -888,7 +881,6 @@ static const struct gce_plat gce_plat_mt8192 = {
 	.thread_nr = 24,
 	.shift = 3,
 	.control_by_sw = true,
-	.subsys_num = 30,
 	.gce_num = 1
 };
 
@@ -896,7 +888,6 @@ static const struct gce_plat gce_plat_mt8195 = {
 	.thread_nr = 24,
 	.shift = 3,
 	.control_by_sw = true,
-	.subsys_num = 26,
 	.secure_thread_nr = 2,
 	.secure_thread_min = 8,
 	.gce_num = 2
@@ -910,7 +901,6 @@ static const struct gce_plat gce_plat_mt8196 = {
 	.sw_ddr_en = true,
 	.gce_vm = true,
 	.dma_mask_bit = 35,
-	.subsys_num = 30,
 	.secure_thread_nr = 3,
 	.secure_thread_min = 8,
 	.gce_num = 2

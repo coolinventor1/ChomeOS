@@ -9,6 +9,7 @@
  * battery charging and regulator control, firmware update.
  */
 
+#include <linux/delay.h>
 #include <linux/interrupt.h>
 #include <linux/module.h>
 #include <linux/of_platform.h>
@@ -19,6 +20,7 @@
 #include <linux/suspend.h>
 
 #include "cros_ec.h"
+#define MAX_RETRY_COUNT 1
 
 static struct cros_ec_platform ec_p = {
 	.ec_name = CROS_EC_DEV_NAME,
@@ -181,6 +183,7 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 {
 	struct device *dev = ec_dev->dev;
 	int err = 0;
+	int retry = 0;
 
 	BLOCKING_INIT_NOTIFIER_HEAD(&ec_dev->event_notifier);
 	BLOCKING_INIT_NOTIFIER_HEAD(&ec_dev->panic_notifier);
@@ -204,10 +207,15 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 	mutex_init(&ec_dev->lock);
 	lockdep_set_class(&ec_dev->lock, &ec_dev->lockdep_key);
 
-	err = cros_ec_query_all(ec_dev);
-	if (err) {
-		dev_err(dev, "Cannot identify the EC: error %d\n", err);
-		goto exit;
+	/* Allow for retries in case ec is busy during query */
+	while(retry <= MAX_RETRY_COUNT) {
+		err = cros_ec_query_all(ec_dev);
+		if (err && retry == MAX_RETRY_COUNT) {
+			dev_err(dev, "Cannot identify the EC: error %d\n", err);
+			goto exit;
+		}
+		msleep(10);
+		retry++;
 	}
 
 	if (ec_dev->irq > 0) {

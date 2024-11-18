@@ -879,13 +879,15 @@ static void mtk_dpi_bridge_pre_enable(struct drm_bridge *bridge)
 
 	mtk_dpi_power_on(dpi);
 	mtk_dpi_set_display_mode(dpi, &dpi->mode);
+
+	mtk_dpi_enable(dpi);
 }
 
 static void mtk_dpi_bridge_enable(struct drm_bridge *bridge)
 {
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
 
-	mtk_dpi_enable(dpi);
+	dev_info(dpi->dev, "dpi enabled\n");
 }
 
 static enum drm_mode_status

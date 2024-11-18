@@ -213,19 +213,6 @@ enum dp_swing_num {
 	DP_SWING3 = 0x03,
 };
 
-enum dp_training_state {
-	DP_TRAINING_STATE_STARTUP = 0x0,
-	DP_TRAINING_STATE_CHECKCAP = 0x1,
-	DP_TRAINING_STATE_CHECKEDID = 0x2,
-	DP_TRAINING_STATE_TRAINING_PRE = 0x3,
-	DP_TRAINING_STATE_TRAINING = 0x4,
-	DP_TRAINING_STATE_CHECKTIMING = 0x5,
-	DP_TRAINING_STATE_NORMAL = 0x6,
-	DP_TRAINING_STATE_POWERSAVE = 0x7,
-	DP_TRAINING_STATE_DPIDLE = 0x8,
-	DP_TRAINING_STATE_MAX,
-};
-
 enum dp_return_status {
 	DP_RET_NOERR = 0,
 	DP_RET_PLUG_OUT = 1,
@@ -234,7 +221,6 @@ enum dp_return_status {
 	DP_RET_EDID_FAIL = 4,
 	DP_RET_TRANING_FAIL = 5,
 	DP_RET_RETRANING = 6,
-	DP_RET_WAIT_TRIGGER = 7,
 };
 
 enum dp_state {
@@ -450,7 +436,6 @@ struct mtk_dp_connector {
 	struct drm_display_mode mode;
 	struct edid *edid;
 	enum dp_out_mode out_mode;
-	bool assigned;
 };
 
 struct mtk_drm_dp_vcpi {
@@ -929,26 +914,26 @@ struct mtk_dp {
 	u8 rx_cap[16];
 	struct drm_display_mode mode[DP_ENCODER_NUM];
 	struct dp_info info[DP_ENCODER_NUM];
-	int state;
-	int state_pre;
 	struct dp_training_info training_info;
-	int training_state;
-	int training_state_pre;
 	struct notifier_block notifier;
 	struct clk *pclk;
 	struct clk *pclk_src;
 
-	struct workqueue_struct *dp_wq;
-	struct work_struct dp_work;
+	/* irq_thread_lock is used to protect phy_status */
+	spinlock_t irq_thread_lock;
 
 	struct mtk_hdcp_info hdcp_info;
 	struct work_struct hdcp_work;
 	struct work_struct prop_work;
+	struct work_struct mst_main_work;
 	struct delayed_work check_work;
+	struct workqueue_struct *mst_workqueue;
 	struct workqueue_struct *hdcp_workqueue;
 	struct drm_connector_state *connector_state;
 	/* This mutex is used to synchronize HDCP operations in the driver */
 	struct mutex hdcp_mutex;
+	/* This mutex is used to control mst flow in the driver */
+	struct mutex mst_mutex;
 
 	u32 min_clock;
 	u32 max_clock;
@@ -957,9 +942,7 @@ struct mtk_dp {
 
 	void __iomem *regs;
 	void __iomem *phyd_regs;
-	struct clk *dp_tx_clk;
 
-	u32 uevent_to_hwc;
 	int disp_state;
 	bool plug_in;
 	bool enabled;
@@ -974,12 +957,13 @@ struct mtk_dp {
 	bool need_debounce;
 
 #if IS_ENABLED(CONFIG_DRM_MEDIATEK_DP_MST_SUPPORT)
+	int mst_state;
 	bool mst_enable;
 	bool mst_start;
 	bool mst_fec_en;
+	u8 mst_enable_count;
 	bool mst_dfp_change;
-	bool mst_cancel_work;
-	bool mst_abort_prepare;
+
 	struct drm_dp_mst_topology_mgr mgr;
 	struct mtk_drm_dp_mst_topology_mgr mtk_mgr;
 	struct mtk_dp_connector *mtk_connector[DP_ENCODER_NUM];

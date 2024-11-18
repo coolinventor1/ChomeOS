@@ -103,6 +103,7 @@ struct mtk_drm_dp {
 	struct mtk_drm_dp_payload payload[DP_PAYLOAD_MAX];
 	struct mtk_drm_dp_mst_branch *mstb[DP_LCT_MAX];
 	u8 end_of_msg_trans_flag;
+	bool handle_rep;
 	u8 current_request_type;
 	struct mtk_drm_dp_mst_port port_debug_real[DP_LCT_MAX][DP_PORT_NUM_MAX];
 	struct mtk_drm_dp_mst_branch branch_debug_real[DP_LCT_MAX];

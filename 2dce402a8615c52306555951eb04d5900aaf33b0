@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a87e43_572f3a39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2024-11-18T23:49:29Z",
+      "side": 1,
+      "message": "Please document the changes made to pass the build issues and the additional revert/cherry-picks in the Notes: section in the commit message.",
+      "revId": "2dce402a8615c52306555951eb04d5900aaf33b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

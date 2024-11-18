@@ -78,7 +78,7 @@ static void mtk_dp_mst_hal_trans_enable(struct mtk_dp *mtk_dp, const bool enable
 	u32 port_mux = enable ? 0x04 : 0x00;
 	u32 value = 0x0;
 
-	if (mtk_dp->training_state == DP_TRAINING_STATE_NORMAL && enable != 0x0)
+	if (mtk_dp->dp_ready && enable != 0x0)
 		value = 0x1;
 
 	/* enable need wait training lock otherwise TPS4 training fail */
@@ -181,9 +181,9 @@ void mtk_dp_mst_hal_mst_config(struct mtk_dp *mtk_dp)
 	/* This function is executed after link training done */
 	enum dp_lane_count lane_count = mtk_dp->training_info.link_lane_count;
 
-	if (mtk_dp->training_state != DP_TRAINING_STATE_NORMAL) {
+	if (!mtk_dp->dp_ready) {
 		DP_ERR("Un-expected training state %d while setting mst lane count\n",
-		       mtk_dp->training_state);
+		       mtk_dp->dp_ready);
 	}
 
 	/* 0: 1lane,  1: 2lane,  2: 4lane */
@@ -664,40 +664,6 @@ static void mtk_dp_mst_drv_update_payload(struct mtk_dp *mtk_dp,
 #endif
 }
 
-void mtk_dp_mst_drv_timing_getting(struct drm_display_mode *mode,
-				   struct dp_timing_parameter *dp_timing)
-{
-	struct videomode vm = {0};
-
-	vm.hactive = mode->hdisplay;
-	vm.hfront_porch = mode->hsync_start - mode->hdisplay;
-	vm.hsync_len = mode->hsync_end - mode->hsync_start;
-	vm.hback_porch = mode->htotal - mode->hsync_end;
-	vm.vactive = mode->vdisplay;
-	vm.vfront_porch = mode->vsync_start - mode->vdisplay;
-	vm.vsync_len = mode->vsync_end - mode->vsync_start;
-	vm.vback_porch = mode->vtotal - mode->vsync_end;
-	vm.pixelclock = mode->clock * 1000;
-
-	dp_timing->frame_rate = mode->clock * 1000 /
-		mode->htotal / mode->vtotal;
-	dp_timing->htt = mode->htotal;
-	dp_timing->hbp = vm.hback_porch;
-	dp_timing->hsw = vm.hsync_len;
-	dp_timing->hsp = 1; /* todo */
-	dp_timing->hfp = vm.hfront_porch;
-	dp_timing->hde = vm.hactive;
-	dp_timing->vtt = mode->vtotal;
-	dp_timing->vbp = vm.vback_porch;
-	dp_timing->vsw = vm.vsync_len;
-	dp_timing->vsp = 1; /* todo */
-	dp_timing->vfp = vm.vfront_porch;
-	dp_timing->vde = vm.vactive;
-
-	/* interlace not support */
-	dp_timing->video_ip_mode = DP_VIDEO_PROGRESSIVE;
-}
-
 u8 mtk_dp_mst_drv_find_vcpi_slots(struct mtk_dp *mtk_dp,
 				  int pbn_div, const int pbn_allocating)
 {
@@ -1167,8 +1133,10 @@ void mtk_dp_mst_drv_start(struct mtk_dp *mtk_dp, struct mtk_drm_dp_mst_topology_
 	 * disabling MST if it was already enabled
 	 */
 	ret = drm_dp_dpcd_writeb(&mtk_dp->aux, DP_MSTM_CTRL, 0);
-	if (ret < 0)
+	if (ret < 0) {
+		DP_MSG("fail to write DP_MSTM_CTRL\n");
 		return;
+	}
 
 #if DP_DRM_COMMON //to check
 	drm_dp_mst_topology_mgr_set_mst(&mtk_dp->mgr, true);
@@ -1185,7 +1153,6 @@ void mtk_dp_mst_drv_start(struct mtk_dp *mtk_dp, struct mtk_drm_dp_mst_topology_
  */
 void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp, struct mtk_drm_dp_mst_topology_mgr *mgr)
 {
-	mtk_dp->mst_start = false;
 	DP_MSG("MST stop\n");
 
 	mtk_dp_mst_drv_fec_enable(mtk_dp, false);
@@ -1214,6 +1181,8 @@ void mtk_dp_mst_drv_stop(struct mtk_dp *mtk_dp, struct mtk_drm_dp_mst_topology_m
 
 	/* DPTx global variable reset */
 	mtk_dp_mst_drv_init_variable(mtk_dp);
+
+	mtk_dp->mst_start = false;
 }
 
 void mtk_dp_mst_drv_video_mute_all(struct mtk_dp *mtk_dp)
@@ -1549,7 +1518,6 @@ void mtk_dp_mst_stop_serdes(struct mtk_dp *mtk_dp)
 	u8 temp_value[0x3] = {0x0, 0x0, 0x3F};
 	u8 ret = 0;
 
-	mtk_dp->mst_start = false;
 	DP_MSG("MST stop\n");
 
 	mtk_dp_mst_drv_fec_enable(mtk_dp, false);
@@ -1568,6 +1536,8 @@ void mtk_dp_mst_stop_serdes(struct mtk_dp *mtk_dp)
 
 	/* DPTx global variable reset */
 	mtk_dp_mst_drv_init_variable(mtk_dp);
+
+	mtk_dp->mst_start = false;
 }
 #endif
 
@@ -1590,7 +1560,7 @@ void mtk_dp_mst_video_disable(struct mtk_dp *mtk_dp)
 
 	for (i = 0; i < ARRAY_SIZE(mtk_dp->mtk_connector); i++) {
 		if (mtk_dp->mtk_connector[i]) {
-			mtk_dp->mtk_connector[i]->assigned = false;
+			mtk_dp->mtk_connector[i]->out_mode = DP_OUT_NONE;
 			kfree(mtk_dp->mtk_connector[i]->edid);
 			mtk_dp->mtk_connector[i]->edid = NULL;
 		}
@@ -1604,22 +1574,9 @@ void mtk_dp_mst_video_disable(struct mtk_dp *mtk_dp)
 void mtk_dp_mst_drv_reset(struct mtk_dp *mtk_dp,
 			  struct mtk_drm_dp_mst_topology_mgr *mgr, u8 is_plug)
 {
-	u8 dpcd[DP_RECEIVER_CAP_SIZE];
-
-	if (mtk_dp->mst_dfp_change) {
-		DP_MSG("dfp change, no need reset\n");
-		return;
-	}
-
 	DP_MSG("Reset MST, is_plug %d\r\n", is_plug);
 	mtk_dp_mst_drv_video_mute_all(mtk_dp);
 	mtk_dp_mst_drv_audio_mute_all(mtk_dp);
-
-	dpcd[0] = mtk_dp->training_info.dp_version;
-	if (drm_dp_read_mst_cap(&mtk_dp->aux, dpcd) == false) {
-		DP_MSG("connected device not support MST\n");
-		mtk_dp->mst_enable = false;
-	}
 
 	//if (is_plug) {
 #if ENABLE_SERDES_MST
@@ -1629,13 +1586,11 @@ void mtk_dp_mst_drv_reset(struct mtk_dp *mtk_dp,
 #endif
 		mtk_dp_mst_drv_video_mute_all(mtk_dp);
 		mtk_dp_mst_drv_audio_mute_all(mtk_dp);
-		mtk_dp->state = DP_STATE_INITIAL;
+		mtk_dp->mst_state = DP_STATE_INITIAL;
 	//} else {
 		//mtk_dp_mst_drv_update_payload(mgr);
 		//mtk_dp_mst_drv_stream_enable(mgr->vcpi_mask, mgr->max_payloads);
 	//}
-	mtk_dp->mst_enable = false;
-	mtk_dp->enabled = false;
 }
 
 void mtk_dp_mst_drv_encoder_reset_all(struct mtk_dp *mtk_dp)
@@ -1661,171 +1616,200 @@ u8 mtk_dp_mst_drv_handle(struct mtk_dp *mtk_dp)
 {
 	u8 ret = DP_RET_NOERR;
 
-	if (!mtk_dp->dp_ready)
-		return DP_RET_NOERR;
+	DP_FUNC("go");
 
-	if (!mtk_dp->training_info.cable_plug_in)
-		return DP_RET_PLUG_OUT;
+	do {
+		if (!mtk_dp->dp_ready || !mtk_dp->mst_enable ||
+		    ret == DP_RET_WAIT_TRIGGER) {
+			ret = DP_RET_NOERR;
+			break;
+		}
 
-	if (!mtk_dp->mst_enable)
-		return DP_RET_NOERR;
+		if (!mtk_dp->training_info.cable_plug_in) {
+			ret = DP_RET_PLUG_OUT;
+			break;
+		}
 
-	/* update MST state machine and print log */
-	//if (mtk_dp->state != mtk_dp->state_pre)
-		//mtk_dp_mst_drv_print_state();
-
-	mtk_dp->state_pre = mtk_dp->state;
-
-	if (mtk_dp->state > DP_STATE_IDLE &&
-	    mtk_dp->training_state != DP_TRAINING_STATE_NORMAL) {
-		DP_ERR("lose lock!!!traininig state %x\n\n", mtk_dp->training_state);
+		if (mtk_dp->mst_state > DP_STATE_IDLE && !mtk_dp->dp_ready) {
+			DP_ERR("lose lock!!! dp_ready:0x%x\n\n", mtk_dp->dp_ready);
 #if ENABLE_SERDES_MST
-		mtk_dp_mst_stop_serdes(mtk_dp);
+			mtk_dp_mst_stop_serdes(mtk_dp);
 #else
-		mtk_dp_mst_drv_stop(mtk_dp, &mtk_dp->mtk_mgr);
+			mtk_dp_mst_drv_stop(mtk_dp, &mtk_dp->mtk_mgr);
 #endif
-		mtk_dp_mst_drv_video_mute_all(mtk_dp);
-		mtk_dp_mst_drv_audio_mute_all(mtk_dp);
-		mtk_dp->state = DP_STATE_INITIAL;
-	}
-
-	switch (mtk_dp->state) {
-	case DP_STATE_INITIAL:  // wait primary branch support Mst
-		if (mtk_dp->mst_enable) {
-			DP_MSG("===MST enable===\n");
-
 			mtk_dp_mst_drv_video_mute_all(mtk_dp);
 			mtk_dp_mst_drv_audio_mute_all(mtk_dp);
-#if DPTX_MST_HDCP_ENABLE
-			mtk_dptx_hdcp13_enable_encrypt(false);
-			mtk_dptx_hdcp23_enable_encrypt(false);
-#endif
-#if ENABLE_SERDES_MST
-			mtk_dp_mst_init_serdes(mtk_dp);
-#else
-			mtk_dp_mst_drv_init(mtk_dp);
-#endif
-			mtk_dp->state = DP_STATE_IDLE;
+			mtk_dp->mst_state = DP_STATE_INITIAL;
 		}
-		break;
 
-	case DP_STATE_IDLE: //wait DP Tx training done
-		if (mtk_dp->training_state == DP_TRAINING_STATE_NORMAL) {
-			DP_MSG("===MST start===\n");
+		switch (mtk_dp->mst_state) {
+		case DP_STATE_INITIAL:  // wait primary branch support Mst
+			if (mtk_dp->mst_enable) {
+				DP_MSG("===MST enable===\n");
 
-#if ENABLE_SERDES_MST
-			mtk_dp_mst_start_serdes(mtk_dp);
-#else
-			mtk_dp_mst_drv_start(mtk_dp, &mtk_dp->mtk_mgr);
-#endif
-			if (mtk_dp->mst_dfp_change)
-				mtk_dp->mst_dfp_change = false;
-
-			if (mtk_dp->mst_abort_prepare) {
-				mtk_dp->mst_abort_prepare = false;
-				mtk_dp->mst_cancel_work = true;
-				break;
-			}
-
-			mtk_dp->state = DP_STATE_PREPARE;
-
-			if (mtk_dp->uevent_to_hwc) {
-				mtk_dp_hotplug_uevent(1);
-				mtk_dp->uevent_to_hwc = false;
-			} else {
-				DP_MSG("Skip uevent(1)\n");
-			}
-		}
-		break;
-
-	case DP_STATE_PREPARE:
-		DP_MSG("===MST prepare===\n");
-
-		if (mtk_dp->enabled) {
-			mtk_dp_mst_drv_fec_handler(mtk_dp);
-#if ENABLE_SERDES_MST
-			mtk_dp_mst_payload_handler_serdes(mtk_dp);
-#else
-			mtk_dp_mst_drv_payload_handler(mtk_dp, &mtk_dp->mtk_mgr);
-#endif
-			//mtk_dp_mst_drv_encoder_reset_all(mtk_dp);
-
+				mtk_dp_mst_drv_video_mute_all(mtk_dp);
+				mtk_dp_mst_drv_audio_mute_all(mtk_dp);
 #if DPTX_MST_HDCP_ENABLE
-			mtk_dp->state = DP_STATE_AUTH;
-
-			if (mtk_dp->hdcp_handle.enable) {
-				DP_MSG("Start Auth HDCP22!\n");
-				mtk_dptx_hdcp23_set_start_auth(true);
-			} else if (mtk_dp->hdcp13_info.enable) {
-				DP_MSG("[DPTX] HDCP13 auth start!\n");
-				mtk_dp->hdcp13_info.main_state = HDCP13_MAIN_STATE_A0;
-				mtk_dp->hdcp13_info.sub_state = HDCP13_SUB_STATE_IDLE;
-				mtk_dp->hdcp13_info.retry_count = 0;
-			}
-#else
-			mtk_dp->state = DP_STATE_NORMAL;
-#endif
-		} else {
-			ret = DP_RET_WAIT_TRIGGER;
-		}
-		break;
-
-#if DPTX_MST_HDCP_ENABLE
-	case DP_STATE_AUTH:
-		if (mtk_dp->hdcp13_info.enable) {
-			if (mtk_dp->auth_status == AUTH_PASS) {
-				DP_MSG("HDCP 13 auth passed!\n");
-				mtk_dp->state = DP_STATE_NORMAL;
-			} else if (mtk_dp->auth_status == AUTH_FAIL) {
-				mtk_dp->state = DP_STATE_IDLE;
-				DP_ERR("HDCP 13 auth failed!\n");
 				mtk_dptx_hdcp13_enable_encrypt(false);
-			}
-			mtk_dptx_hdcp13_fsm();
-		} else if (mtk_dp->hdcp_handle.enable) {
-			if (mtk_dp->auth_status == AUTH_PASS) {
-				DP_MSG("HDCP 23 auth passed!\n");
-				mtk_dp->state = DP_STATE_NORMAL;
-			} else if (mtk_dp->auth_status == AUTH_FAIL) {
-				DP_ERR("HDCP 23 auth failed!\n");
-				mtk_dp->state = DP_STATE_IDLE;
 				mtk_dptx_hdcp23_enable_encrypt(false);
+#endif
+#if ENABLE_SERDES_MST
+				mtk_dp_mst_init_serdes(mtk_dp);
+#else
+				mtk_dp_mst_drv_init(mtk_dp);
+#endif
+				mtk_dp->mst_state = DP_STATE_IDLE;
+				DP_MSG("===MST enabled===\n");
 			}
-			mtk_dptx_hdcp23_fsm();
-		} else {
-			DP_MSG("Sink Not support HDCP, skip auth!\n");
-			mtk_dp->state = DP_STATE_NORMAL;
-		}
+			break;
 
-		break;
+		case DP_STATE_IDLE: //wait DP Tx training done
+			if (mtk_dp->dp_ready) {
+				DP_MSG("===MST start===\n");
+
+#if ENABLE_SERDES_MST
+				mtk_dp_mst_start_serdes(mtk_dp);
+#else
+				mtk_dp_mst_drv_start(mtk_dp, &mtk_dp->mtk_mgr);
 #endif
 
-	case DP_STATE_NORMAL:
-		DP_MSG("===MST normal===\n");
+				mtk_dp->mst_state = DP_STATE_PREPARE;
+
+				mtk_dp_hotplug_uevent(1);
+
+				DP_MSG("===MST started===\n");
+			}
+			break;
+
+		case DP_STATE_PREPARE:
+			DP_MSG("===MST prepare===\n");
+
+			if (mtk_dp->enabled) {
+				mtk_dp_mst_drv_fec_handler(mtk_dp);
+#if ENABLE_SERDES_MST
+				mtk_dp_mst_payload_handler_serdes(mtk_dp);
+#else
+				mtk_dp_mst_drv_payload_handler(mtk_dp, &mtk_dp->mtk_mgr);
+#endif
+				//mtk_dp_mst_drv_encoder_reset_all(mtk_dp);
 
 #if DPTX_MST_HDCP_ENABLE
-		if (mtk_dp->hdcp13_info.enable)
-			mtk_dptx_hdcp13_fsm();
-		else if (mtk_dp->hdcp_handle.enable)
-			mtk_dptx_hdcp23_fsm();
-#endif
+				mtk_dp->mst_state = DP_STATE_AUTH;
 
-		if (mtk_dp->training_state != DP_TRAINING_STATE_NORMAL) {
-			DP_MSG("[MST] DPTX Link Status Change!%d\r\n", mtk_dp->training_state);
-			mtk_dp_mst_video_disable(mtk_dp);
-			mtk_dp->state = DP_STATE_INITIAL;
+				if (mtk_dp->hdcp_handle.enable) {
+					DP_MSG("Start Auth HDCP22!\n");
+					mtk_dptx_hdcp23_set_start_auth(true);
+				} else if (mtk_dp->hdcp13_info.enable) {
+					DP_MSG("[DPTX] HDCP13 auth start!\n");
+					mtk_dp->hdcp13_info.main_state = HDCP13_MAIN_STATE_A0;
+					mtk_dp->hdcp13_info.sub_state = HDCP13_SUB_STATE_IDLE;
+					mtk_dp->hdcp13_info.retry_count = 0;
+				}
+#else
+				mtk_dp->mst_state = DP_STATE_NORMAL;
+#endif
+				DP_MSG("===MST prepared===\n");
+			} else {
+				ret =  DP_RET_WAIT_TRIGGER;
+			}
+			break;
+
 #if DPTX_MST_HDCP_ENABLE
-			mtk_dptx_hdcp13_enable_encrypt(false);
-			mtk_dptx_hdcp23_enable_encrypt(false);
-#endif
-		}
-		break;
+		case DP_STATE_AUTH:
+			if (mtk_dp->hdcp13_info.enable) {
+				if (mtk_dp->auth_status == AUTH_PASS) {
+					DP_MSG("HDCP 13 auth passed!\n");
+					mtk_dp->mst_state = DP_STATE_NORMAL;
+				} else if (mtk_dp->auth_status == AUTH_FAIL) {
+					mtk_dp->mst_state = DP_STATE_IDLE;
+					DP_ERR("HDCP 13 auth failed!\n");
+					mtk_dptx_hdcp13_enable_encrypt(false);
+				}
+				mtk_dptx_hdcp13_fsm();
+			} else if (mtk_dp->hdcp_handle.enable) {
+				if (mtk_dp->auth_status == AUTH_PASS) {
+					DP_MSG("HDCP 23 auth passed!\n");
+					mtk_dp->mst_state = DP_STATE_NORMAL;
+				} else if (mtk_dp->auth_status == AUTH_FAIL) {
+					DP_ERR("HDCP 23 auth failed!\n");
+					mtk_dp->mst_state = DP_STATE_IDLE;
+					mtk_dptx_hdcp23_enable_encrypt(false);
+				}
+				mtk_dptx_hdcp23_fsm();
+			} else {
+				DP_MSG("Sink Not support HDCP, skip auth!\n");
+				mtk_dp->mst_state = DP_STATE_NORMAL;
+			}
 
-	default:
-		DP_ERR("[MST] Current State invalid, please check !!!\n");
-		break;
-	}
+			break;
+#endif
+
+		case DP_STATE_NORMAL:
+			DP_MSG("===MST normal===\n");
+
+#if DPTX_MST_HDCP_ENABLE
+			if (mtk_dp->hdcp13_info.enable)
+				mtk_dptx_hdcp13_fsm();
+			else if (mtk_dp->hdcp_handle.enable)
+				mtk_dptx_hdcp23_fsm();
+#endif
+
+			if (!mtk_dp->dp_ready) {
+				DP_MSG("[MST] DPTX Link Status Change!%d\r\n", mtk_dp->dp_ready);
+				mtk_dp_mst_video_disable(mtk_dp);
+				mtk_dp->mst_state = DP_STATE_INITIAL;
+#if DPTX_MST_HDCP_ENABLE
+				mtk_dptx_hdcp13_enable_encrypt(false);
+				mtk_dptx_hdcp23_enable_encrypt(false);
+#endif
+			}
+			break;
+
+		default:
+			DP_ERR("[MST] Current State invalid, please check !!!\n");
+			break;
+		}
+	} while (mtk_dp->mst_state != DP_STATE_NORMAL);
+
+	DP_FUNC("end");
 
 	return ret;
 }
+
+void mtk_dp_mst_main_handle(struct work_struct *data)
+{
+	struct mtk_dp *mtk_dp = container_of(data, struct mtk_dp, mst_main_work);
+	u64 starttime = mtk_dp_get_system_time();
+
+	DP_FUNC("go");
+
+	while (mtk_dp->enabled &&
+	       mtk_dp->mst_enable_count != mtk_dp->training_info.sink_count &&
+	       mtk_dp_get_time_diff(starttime) < 2000000000ULL) {
+		DP_MSG("wait enable, continue");
+		msleep(20);
+		continue;
+	}
+
+	if (!mtk_dp->training_info.cable_plug_in || !mtk_dp->dp_ready ||
+	    !mtk_dp->enabled || !mtk_dp->mst_enable)
+		return;
+
+	/* time interval too small between two enable, and a work may be in the workqueue */
+	cancel_work(&mtk_dp->mst_main_work);
+	if (mtk_dp->mst_state > DP_STATE_PREPARE) {
+		mutex_lock(&mtk_dp->mst_mutex);
+		mtk_dp_mst_video_disable(mtk_dp);
+		mtk_dp->mst_state = DP_STATE_INITIAL;
+		mtk_dp_mst_drv_handle(mtk_dp);
+		mutex_unlock(&mtk_dp->mst_mutex);
+	} else {
+		mutex_lock(&mtk_dp->mst_mutex);
+		mtk_dp_mst_drv_handle(mtk_dp);
+		mutex_unlock(&mtk_dp->mst_mutex);
+	}
+
+	DP_FUNC("end\n");
+}
 #endif
+

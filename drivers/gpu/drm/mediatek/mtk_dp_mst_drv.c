@@ -3084,8 +3084,10 @@ int mtk_drm_dp_mst_topology_mgr_set_mst(struct mtk_drm_dp_mst_topology_mgr *mgr,
 		goto out_fail;
 	}
 
-	if (mst_state == mgr->mst_state)
+	if (mst_state == mgr->mst_state) {
+		DP_MSG("mst_state already set:%d\n", mst_state);
 		goto out_fail;
+	}
 	mgr->mst_state = mst_state;
 	/* set the device into MST mode */
 	if (mst_state) {
@@ -3891,6 +3893,7 @@ int mtk_drm_dp_mst_topology_mgr_init(struct mtk_dp *mtk_dp, struct mtk_drm_dp_ms
 	mgr->max_lane_count = max_lane_count;
 	mgr->max_link_rate = max_link_rate;
 	mgr->conn_base_id = conn_base_id;
+	mgr->mst_state = false;
 
 	if (max_payloads + 1 > (int)sizeof(mgr->payload_mask) * 8 ||
 	    max_payloads + 1 > (int)sizeof(mgr->vcpi_mask) * 8)

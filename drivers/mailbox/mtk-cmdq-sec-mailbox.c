@@ -489,7 +489,6 @@ static int cmdq_sec_irq_notify_start(struct cmdq_sec *cmdq)
 		return -ENOMEM;
 
 	cmdq->clt_pkt.buf_size = PAGE_SIZE;
-	cmdq->clt_pkt.dev = &cmdq->dev;
 	dma_addr = dma_map_single(cmdq->pdata->mbox->dev, cmdq->clt_pkt.va_base,
 				  cmdq->clt_pkt.buf_size, DMA_TO_DEVICE);
 	if (dma_mapping_error(cmdq->pdata->mbox->dev, dma_addr)) {

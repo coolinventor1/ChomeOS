@@ -161,7 +161,6 @@ static int mtk_drm_cmdq_pkt_create(struct cmdq_client *client, struct cmdq_pkt *
 	pkt->cl = (void *)client;
 
 	dev = client->chan->mbox->dev;
-	pkt->dev = dev;
 	dma_addr = dma_map_single(dev, pkt->va_base, pkt->buf_size,
 				  DMA_TO_DEVICE);
 	if (dma_mapping_error(dev, dma_addr)) {
@@ -1913,7 +1912,7 @@ void mtk_crtc_create_crc_cmdq(struct device *dev, struct mtk_crtc_crc *crc)
 
 	/* jump to head of the cmdq packet */
 	cmdq_pkt_jump_abs(&crc->cmdq_handle, crc->cmdq_handle.pa_base,
-			  cmdq_get_shift_pa(crc->cmdq_handle.dev));
+			  cmdq_get_shift_pa(crc->cmdq_client.chan));
 
 	return;
 

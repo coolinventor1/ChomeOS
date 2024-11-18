@@ -1044,8 +1044,10 @@ static bool mtk_drm_dp_sideband_parse_req(const struct mtk_drm_dp_mst_topology_m
 
 	switch (msg->req_type) {
 	case DP_CONNECTION_STATUS_NOTIFY:
+		DP_MSG("DP_CONNECTION_STATUS_NOTIFY\n");
 		return mtk_drm_dp_sideband_parse_connection_status_notify(mgr, raw, msg);
 	case DP_RESOURCE_STATUS_NOTIFY:
+		DP_MSG("DP_RESOURCE_STATUS_NOTIFY\n");
 		return mtk_drm_dp_sideband_parse_resource_status_notify(mgr, raw, msg);
 	default:
 		DP_ERR("Got unknown request 0x%02x (%s)\n",
@@ -1255,21 +1257,23 @@ static int mtk_drm_dp_mst_wait_tx_reply(struct mtk_drm_dp_mst_branch *mstb,
 #ifndef DPTX_FPGA
 	mdelay(100);
 #endif
-	while (++counter < 200) {
+	while (++counter < 500) {
 		mdelay(1);
 		DP_DBG("wait reply %d, phy_status:%d\n",
 		       counter, mst_mtk_dp->training_info.phy_status);
 
-		if ((mst_mtk_dp->training_info.phy_status & DPTX_PHY_HPD_INT_EVNET)
-				== DPTX_PHY_HPD_INT_EVNET) {
-			mst_mtk_dp->training_info.phy_status &= (~DPTX_PHY_HPD_INT_EVNET);
-			mtk_dp_hpd_check_sink_event(mst_mtk_dp);
-		}
-
 		// Wait, until all the messages have been received
-		if (mtk_drm_dp->end_of_msg_trans_flag)
+		if ((mtk_drm_dp->end_of_msg_trans_flag && !mtk_drm_dp->handle_rep) ||
+		    !mst_mtk_dp->training_info.cable_plug_in ||
+			!mst_mtk_dp->dp_ready ||
+			!mst_mtk_dp->mst_enable ||
+			mst_mtk_dp->mst_dfp_change)
 			break;
 	}
+
+	if (!mtk_drm_dp->end_of_msg_trans_flag)
+		DP_MSG("fail to wait reply\n");
+
 	mtk_drm_dp->end_of_msg_trans_flag = false; //clear the flag
 #else
 	int i;
@@ -3084,8 +3088,10 @@ int mtk_drm_dp_mst_topology_mgr_set_mst(struct mtk_drm_dp_mst_topology_mgr *mgr,
 		goto out_fail;
 	}
 
-	if (mst_state == mgr->mst_state)
+	if (mst_state == mgr->mst_state) {
+		DP_MSG("mst_state already set:%d\n", mst_state);
 		goto out_fail;
+	}
 	mgr->mst_state = mst_state;
 	/* set the device into MST mode */
 	if (mst_state) {
@@ -3300,6 +3306,8 @@ static int mtk_drm_dp_mst_handle_down_rep(struct mtk_drm_dp_mst_topology_mgr *mg
 	struct mtk_drm_dp_mst_branch *mstb = NULL;
 	struct mtk_drm_dp_sideband_msg_rx *msg = &mgr->down_rep_recv;
 
+	mtk_drm_dp->handle_rep = true;
+
 	if (!mtk_drm_dp_get_one_sb_msg(mgr, false, &mstb))
 		goto out;
 
@@ -3348,6 +3356,8 @@ static int mtk_drm_dp_mst_handle_down_rep(struct mtk_drm_dp_mst_topology_mgr *mg
 
 	wake_up_all_work();
 
+	mtk_drm_dp->handle_rep = false;
+
 	return 0;
 
 out_clear_reply:
@@ -3356,6 +3366,8 @@ out_clear_reply:
 out:
 	if (mstb)
 		mtk_drm_dp_mst_topology_put_mstb(mstb);
+
+	mtk_drm_dp->handle_rep = false;
 
 	return 0;
 }
@@ -3437,18 +3449,24 @@ static int mtk_drm_dp_mst_handle_up_req(struct mtk_drm_dp_mst_topology_mgr *mgr)
 
 	DP_MSG("Handle Up Req\n");
 
+	mtk_drm_dp->handle_rep = true;
+
 	if (!mtk_drm_dp_get_one_sb_msg(mgr, true, NULL))
 		goto out;
 
-	if (!mgr->up_req_recv.have_eomt)
+	if (!mgr->up_req_recv.have_eomt) {
+		mtk_drm_dp->handle_rep = false;
 		return 0;
+	}
 
 	up_req = kmalloc(sizeof(*up_req), GFP_KERNEL);
 	DP_MSG("malloc for up_req with %lu\n",
 	       sizeof(struct mtk_drm_dp_pending_up_req));
 	memset(up_req, 0, sizeof(struct mtk_drm_dp_pending_up_req));
-	if (!up_req)
+	if (!up_req) {
+		mtk_drm_dp->handle_rep = false;
 		return -DPTX_STATUS_ERR;
+	}
 
 	INIT_LIST_HEAD(&up_req->next);
 	mtk_drm_dp->end_of_msg_trans_flag = false;//clear the flag
@@ -3496,6 +3514,7 @@ static int mtk_drm_dp_mst_handle_up_req(struct mtk_drm_dp_mst_topology_mgr *mgr)
 
 out:
 	memset(&mgr->up_req_recv, 0, sizeof(struct mtk_drm_dp_sideband_msg_rx));
+	mtk_drm_dp->handle_rep = false;
 	return 0;
 }
 
@@ -3891,6 +3910,7 @@ int mtk_drm_dp_mst_topology_mgr_init(struct mtk_dp *mtk_dp, struct mtk_drm_dp_ms
 	mgr->max_lane_count = max_lane_count;
 	mgr->max_link_rate = max_link_rate;
 	mgr->conn_base_id = conn_base_id;
+	mgr->mst_state = false;
 
 	if (max_payloads + 1 > (int)sizeof(mgr->payload_mask) * 8 ||
 	    max_payloads + 1 > (int)sizeof(mgr->vcpi_mask) * 8)

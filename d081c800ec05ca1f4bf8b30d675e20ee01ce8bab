@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6541df0a_dc8c28b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-11-19T15:40:27Z",
+      "side": 1,
+      "message": "Both suggested fix commits are already part of this series.",
+      "revId": "d081c800ec05ca1f4bf8b30d675e20ee01ce8bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

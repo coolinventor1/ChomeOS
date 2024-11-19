@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c971d06b_35fe5e57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2024-11-19T19:18:15Z",
+      "side": 1,
+      "message": "Hi Qifeng and Jack, is this patch about to be made irrelevant by our process to sync to upstream? I don\u0027t think we want to add any more CHROMIUM patches to this project unless there is a very strong reason.",
+      "revId": "00f7426bef9243feeb0411f9064499fa43e265a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

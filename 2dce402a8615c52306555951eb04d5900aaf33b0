@@ -16,6 +16,24 @@
       "message": "Please document the changes made to pass the build issues and the additional revert/cherry-picks in the Notes: section in the commit message.",
       "revId": "2dce402a8615c52306555951eb04d5900aaf33b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dbc0d13_182f7358",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-11-19T04:33:45Z",
+      "side": 1,
+      "message": "There were no reverts/cherry-picks, this was done only by the script, but it did no t fully perform the merge.",
+      "parentUuid": "64a87e43_572f3a39",
+      "revId": "2dce402a8615c52306555951eb04d5900aaf33b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

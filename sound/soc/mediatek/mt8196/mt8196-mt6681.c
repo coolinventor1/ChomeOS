@@ -80,6 +80,13 @@ static struct snd_soc_jack_pin mt8196_dp_jack_pins[] = {
 	},
 };
 
+static struct snd_soc_jack_pin mt8196_hdmi_jack_pins[] = {
+	{
+		.pin = "HDMI",
+		.mask = SND_JACK_LINEOUT,
+	},
+};
+
 static struct snd_soc_jack_pin nau8825_jack_pins[] = {
 	{
 		.pin    = "Headphone Jack",
@@ -1891,7 +1898,6 @@ static struct snd_soc_dai_link mt8196_mt6681_dai_links[] = {
 		.no_pcm = 1,
 		.dpcm_playback = 1,
 		.ignore_suspend = 1,
-		.be_hw_params_fixup = mt8196_i2s_hw_params_fixup,
 		SND_SOC_DAILINK_REG(i2sout3),
 	},
 	{
@@ -2347,7 +2353,6 @@ static int mt8196_dumb_amp_init(struct snd_soc_pcm_runtime *rtd)
 	return 0;
 }
 
-
 static int mt8196_dptx_codec_init(struct snd_soc_pcm_runtime *rtd)
 {
 	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(rtd->card);
@@ -2373,6 +2378,30 @@ static int mt8196_dptx_codec_init(struct snd_soc_pcm_runtime *rtd)
 	return 0;
 }
 
+static int mt8196_hdmi_codec_init(struct snd_soc_pcm_runtime *rtd)
+{
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(rtd->card);
+	struct mt8196_mt6681_priv *priv = soc_card_data->mach_priv;
+	struct snd_soc_component *component = snd_soc_rtd_to_codec(rtd, 0)->component;
+	int ret = 0;
+
+	ret = snd_soc_card_jack_new_pins(rtd->card, "HDMI Jack", SND_JACK_LINEOUT,
+					 &priv->hdmi_jack, mt8196_hdmi_jack_pins,
+					 ARRAY_SIZE(mt8196_hdmi_jack_pins));
+	if (ret) {
+		dev_err(rtd->dev, "%s, new jack failed: %d\n", __func__, ret);
+		return ret;
+	}
+
+	ret = snd_soc_component_set_jack(component, &priv->hdmi_jack, NULL);
+	if (ret) {
+		dev_err(rtd->dev, "%s, set jack failed on %s (ret=%d)\n",
+			__func__, component->name, ret);
+		return ret;
+	}
+
+	return 0;
+}
 
 static int mt8196_headset_codec_init(struct snd_soc_pcm_runtime *rtd)
 {
@@ -2625,6 +2654,10 @@ static int mt8196_mt6681_dev_probe(struct platform_device *pdev)
 		if (strcmp(dai_link->name, "TDM_DPTX_BE") == 0) {
 			if (strcmp(dai_link->codecs->dai_name, "snd-soc-dummy-dai")) {
 				dai_link->init = mt8196_dptx_codec_init;
+			}
+		} else if (strcmp(dai_link->name, "I2SOUT3_BE") == 0) {
+			if (strcmp(dai_link->codecs->dai_name, "snd-soc-dummy-dai")) {
+				dai_link->init = mt8196_hdmi_codec_init;
 			}
 		} else if (strcmp(dai_link->name, "I2SOUT6_BE") == 0 ||
 			   strcmp(dai_link->name, "I2SIN6_BE") == 0) {

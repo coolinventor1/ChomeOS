@@ -16,8 +16,10 @@
 #include "mt8196-clk.h"
 
 static const char *adsp_clks[ADSP_CLK_MAX] = {
-	[CLK_TOP_AUDIODSP] = "clk_top_adsp_sel",
-	[CLK_TOP_ADSP_BUS] = "clk_top_clk26m",
+	[CLK_TOP_ADSP_SEL] = "clk_top_adsp_sel",
+	[CLK_TOP_CLK26M] = "clk_top_clk26m",
+	[CLK_TOP_ADSPPLL] = "clk_top_adsppll",
+
 };
 
 int mt8196_adsp_init_clock(struct snd_sof_dev *sdev)
@@ -46,18 +48,10 @@ static int adsp_enable_all_clock(struct snd_sof_dev *sdev)
 	struct device *dev = sdev->dev;
 	int ret;
 
-	ret = clk_prepare_enable(priv->clk[CLK_TOP_AUDIODSP]);
+	ret = clk_prepare_enable(priv->clk[CLK_TOP_ADSP_SEL]);
 	if (ret) {
 		dev_err(dev, "%s clk_prepare_enable(audiodsp) fail %d\n",
 			__func__, ret);
-		return ret;
-	}
-
-	ret = clk_prepare_enable(priv->clk[CLK_TOP_ADSP_BUS]);
-	if (ret) {
-		dev_err(dev, "%s clk_prepare_enable(adsp_bus) fail %d\n",
-			__func__, ret);
-		clk_disable_unprepare(priv->clk[CLK_TOP_AUDIODSP]);
 		return ret;
 	}
 
@@ -68,8 +62,7 @@ static void adsp_disable_all_clock(struct snd_sof_dev *sdev)
 {
 	struct adsp_priv *priv = sdev->pdata->hw_pdata;
 
-	clk_disable_unprepare(priv->clk[CLK_TOP_ADSP_BUS]);
-	clk_disable_unprepare(priv->clk[CLK_TOP_AUDIODSP]);
+	clk_disable_unprepare(priv->clk[CLK_TOP_ADSP_SEL]);
 }
 
 int mt8196_adsp_clock_on(struct snd_sof_dev *sdev)
@@ -92,6 +85,7 @@ int mt8196_adsp_clock_on(struct snd_sof_dev *sdev)
 					UART_BCLK_CG | UART_RSTN,UART_BCLK_CG | UART_RSTN);
 	if (ret < 0)
 		dev_err(sdev->dev, "Failed to update DSP register: %d\n", ret);
+
 
 	return 0;
 }

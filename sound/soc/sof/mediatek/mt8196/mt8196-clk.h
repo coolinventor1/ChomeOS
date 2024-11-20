@@ -11,8 +11,9 @@ struct snd_sof_dev;
 
 /* DSP clock */
 enum adsp_clk_id {
-	CLK_TOP_AUDIODSP,
-	CLK_TOP_ADSP_BUS,
+	CLK_TOP_ADSP_SEL,
+	CLK_TOP_CLK26M,
+	CLK_TOP_ADSPPLL,
 	ADSP_CLK_MAX
 };
 

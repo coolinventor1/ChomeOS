@@ -677,6 +677,9 @@ static ssize_t usb_mode_store(struct device *dev, struct device_attribute *attr,
 	if (mode < 0)
 		return mode;
 
+	if (mode && !(BIT(mode - 1) & partner->usb_capability))
+		return -EOPNOTSUPP;
+
 	if (mode == partner->usb_mode)
 		return size;
 
@@ -684,7 +687,7 @@ static ssize_t usb_mode_store(struct device *dev, struct device_attribute *attr,
 	if (ret)
 		return ret;
 
-	typec_partner_set_usb_mode(partner, mode);
+	partner->usb_mode = mode;
 
 	return size;
 }

@@ -2060,6 +2060,7 @@ static void typec_partner_attach(struct typec_connector *con, struct device *dev
 
 	if (partner) {
 		typec_partner_set_usb_mode(partner, usb_mode);
+		sysfs_update_group(&partner->dev.kobj, &typec_partner_group);
 		typec_partner_link_device(partner, dev);
 		put_device(&partner->dev);
 	}

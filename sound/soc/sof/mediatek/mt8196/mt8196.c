@@ -8,6 +8,7 @@
  * Hardware interface for audio DSP on mt8196
  */
 
+#include <linux/clk.h>
 #include <linux/delay.h>
 #include <linux/firmware.h>
 #include <linux/io.h>
@@ -393,16 +394,24 @@ static int mt8196_dsp_shutdown(struct snd_sof_dev *sdev)
 
 static int mt8196_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 {
+	struct adsp_priv *priv = sdev->pdata->hw_pdata;
+
 	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, ADSP_IO_CONFIG, ADSP_CLK_SEL, 0);
+	clk_set_parent(priv->clk[CLK_TOP_ADSP_SEL], priv->clk[CLK_TOP_CLK26M]);
 	mt8196_sof_hifixdsp_shutdown(sdev);
 	adsp_sram_power_off(sdev);
+	clk_disable_unprepare(priv->clk[CLK_TOP_ADSP_SEL]);
 
 	return 0;
 }
 
 static int mt8196_dsp_resume(struct snd_sof_dev *sdev)
 {
-	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, ADSP_IO_CONFIG, ADSP_CLK_SEL, 1);
+	struct adsp_priv *priv = sdev->pdata->hw_pdata;
+
+	clk_prepare_enable(priv->clk[CLK_TOP_ADSP_SEL]);
+	clk_set_parent(priv->clk[CLK_TOP_ADSP_SEL], priv->clk[CLK_TOP_ADSPPLL]);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, ADSP_IO_CONFIG, ADSP_CLK_SEL, BIT(31));
 	adsp_sram_power_on(sdev);
 
 	return 0;

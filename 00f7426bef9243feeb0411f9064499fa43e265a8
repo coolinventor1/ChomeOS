@@ -16,6 +16,24 @@
       "message": "Hi Qifeng and Jack, is this patch about to be made irrelevant by our process to sync to upstream? I don\u0027t think we want to add any more CHROMIUM patches to this project unless there is a very strong reason.",
       "revId": "00f7426bef9243feeb0411f9064499fa43e265a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0cb37a_6ef07954",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521087
+      },
+      "writtenOn": "2024-11-20T10:27:40Z",
+      "side": 1,
+      "message": "Hi Daniel, \n\nYes, this patch is only used for devlink flash.The logic of devlink will be replaced by the upstream logic along with this one.\n\nHowever, Lenovo\u0027s end customers have discovered this problem and Lenovo believe that it has a very large impact, and they have requested to fix it to the old OS version, so we can only submit this patch before the upstream is fully tested and merged.\n\nThanks.",
+      "parentUuid": "c971d06b_35fe5e57",
+      "revId": "00f7426bef9243feeb0411f9064499fa43e265a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

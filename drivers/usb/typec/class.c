@@ -635,7 +635,8 @@ void typec_partner_set_usb_mode(struct typec_partner *partner, enum usb_mode usb
 		return;
 
 	partner->usb_capability |= BIT(usb_mode - 1);
-	partner->usb_mode = usb_mode;
+	if (partner->usb_mode < usb_mode)
+		partner->usb_mode = usb_mode;
 	sysfs_notify(&partner->dev.kobj, NULL, "usb_mode");
 }
 EXPORT_SYMBOL_GPL(typec_partner_set_usb_mode);

@@ -48,6 +48,7 @@
 #define MTK_SCPD_RTFF_DELAY		BIT(11)
 #define MTK_SCPD_REMOVE_MD_RSTB		BIT(12)
 #define MTK_SCPD_IRQ_SAVE		BIT(13)
+#define MTK_SCPD_ALWAYS_ON		BIT(14)
 #define MTK_SCPD_CAPS(_scpd, _x)	((_scpd)->data->caps & (_x))
 
 #define SPM_VDE_PWR_CON			0x0210
@@ -1229,6 +1230,8 @@ struct scp *init_scp(struct platform_device *pdev, const struct scp_soc_data *so
 			genpd->flags |= GENPD_FLAG_ACTIVE_WAKEUP;
 		if (MTK_SCPD_CAPS(scpd, MTK_SCPD_IRQ_SAVE))
 			genpd->flags |= GENPD_FLAG_IRQ_SAFE;
+		if (MTK_SCPD_CAPS(scpd, MTK_SCPD_ALWAYS_ON))
+			genpd->flags |= GENPD_FLAG_ALWAYS_ON;
 	}
 
 	return scp;
@@ -1933,7 +1936,7 @@ static const struct scp_domain_data scp_domain_mt8196_spm_hwv_data[] = {
 			BUS_PROT_IGN(MT8196_SPM_BP_SPM, 0xDC, 0xE0, 0xD8, 0x208,
 				MT8196_SPM_PROT_EN_BUS_ADSP_INFRA),
 		},
-		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_NON_CPU_RTFF,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_NON_CPU_RTFF | MTK_SCPD_ALWAYS_ON,
 	},
 	[MT8196_POWER_DOMAIN_ADSP_AO] = {
 		.name = "adsp-ao",
@@ -1942,7 +1945,7 @@ static const struct scp_domain_data scp_domain_mt8196_spm_hwv_data[] = {
 			BUS_PROT_IGN(MT8196_SPM_BP_SPM, 0xDC, 0xE0, 0xD8, 0x208,
 				MT8196_SPM_PROT_EN_BUS_ADSP_AO),
 		},
-		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_NON_CPU_RTFF,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_NON_CPU_RTFF | MTK_SCPD_ALWAYS_ON,
 	},
 	[MT8196_POWER_DOMAIN_MM_PROC_DORMANT] = {
 		.name = "mm-proc-dormant",

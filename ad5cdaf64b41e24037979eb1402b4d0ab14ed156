@@ -16,6 +16,24 @@
       "message": "I think we need to satisfy the bindings review first.",
       "revId": "ad5cdaf64b41e24037979eb1402b4d0ab14ed156",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef8fd26a_0eb4bf6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2024-11-20T05:19:38Z",
+      "side": 1,
+      "message": "I am testing running it as a cooling device, and found there might be some more changes needed. I will mark the CLs related with the charge chip as WIP. so we can review these CLs later.",
+      "parentUuid": "81c2932a_3eb16c15",
+      "revId": "ad5cdaf64b41e24037979eb1402b4d0ab14ed156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

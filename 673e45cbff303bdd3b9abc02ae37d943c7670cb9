@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a354d9_23df2882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-11-21T13:40:31Z",
+      "side": 1,
+      "message": "Bingu, could you split this patch in smaller patches and/or provide a better commit message.\n\nThere seems to be a big chunk of changes compared to the driver that was on the tree.\n\nThanks!",
+      "revId": "673e45cbff303bdd3b9abc02ae37d943c7670cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

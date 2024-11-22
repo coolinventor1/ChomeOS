@@ -34,6 +34,24 @@
       "parentUuid": "e3a354d9_23df2882",
       "revId": "673e45cbff303bdd3b9abc02ae37d943c7670cb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37da318_a226dec6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-11-22T07:34:21Z",
+      "side": 1,
+      "message": "That sounds good. Please keep the previous commit:\n`CHROMIUM: Restore downstream PSYS driver`\nit makes it easier to review the code.\n\nAlso only add   `drivers/media/pci/intel/ipu6/Makefile` on the last CL, that way the whole thing will be bisectable.\n\nThanks!",
+      "parentUuid": "4ea8eedd_6f3cada9",
+      "revId": "673e45cbff303bdd3b9abc02ae37d943c7670cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

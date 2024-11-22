@@ -16,6 +16,24 @@
       "message": "Bingu, could you split this patch in smaller patches and/or provide a better commit message.\n\nThere seems to be a big chunk of changes compared to the driver that was on the tree.\n\nThanks!",
       "revId": "673e45cbff303bdd3b9abc02ae37d943c7670cb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea8eedd_6f3cada9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2024-11-22T00:09:20Z",
+      "side": 1,
+      "message": "Ricardo,\n\nI could split the psys driver as files.\nAnd describe the main changes from the legacy psys driver in commit message.\nIs it fine for you?",
+      "parentUuid": "e3a354d9_23df2882",
+      "revId": "673e45cbff303bdd3b9abc02ae37d943c7670cb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

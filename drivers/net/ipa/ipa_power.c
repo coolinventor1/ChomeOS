@@ -360,6 +360,8 @@ void ipa_power_retention(struct ipa *ipa, bool enable)
 	if (!power->qmp)
 		return;		/* Not needed on this platform */
 
+	dev_info(power->dev, "DOUG: Sending QMP %sable request\n",
+		 enable ? "en" : "dis");
 	ret = qmp_send(power->qmp, fmt, enable ? '1' : '0');
 	if (ret)
 		dev_err(power->dev, "error %d sending QMP %sable request\n",

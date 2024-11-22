@@ -155,6 +155,7 @@ static void ipa_uc_response_hdlr(struct ipa *ipa)
 	case IPA_UC_RESPONSE_INIT_COMPLETED:
 		if (ipa->uc_powered) {
 			ipa->uc_loaded = true;
+			dev_info(dev, "DOUG: %s about to call ipa_power_retention(true)\n", __func__);
 			ipa_power_retention(ipa, true);
 			pm_runtime_mark_last_busy(dev);
 			(void)pm_runtime_put_autosuspend(dev);

@@ -5,6 +5,7 @@
 
 #include "../mtk_vcodec_enc.h"
 #include "../mtk_vcodec_enc_drv.h"
+#include "../mtk_vcodec_enc_dvfs.h"
 #include "../venc_drv_base.h"
 #include "../venc_drv_if.h"
 #include "../venc_vpu_if.h"
@@ -18,7 +19,8 @@
 #define PPS_SIZE 128
 #define MAX_DPB_SIZE	16
 #define MAX_VENC_CORE	3
-#define VENC_CONFIG_LENGTH 128
+#define VENC_CONFIG_LENGTH 115
+#define VENC_CAP_CONFIG_LENGTH 128
 #define VENC_PIC_BITSTREAM_BYTE_CNT 0x0098
 
 enum venc_codec_type {
@@ -84,6 +86,10 @@ struct venc_config {
 	__u32 reserved[VENC_CONFIG_LENGTH];
 };
 
+struct venc_cap_config {
+	unsigned int cap_config[VENC_CAP_CONFIG_LENGTH];
+};
+
 /**
  * struct venc_work_buf - Structure for working buffer information
  *                               AP-W/R : AP is writer/reader on this item
@@ -137,6 +143,7 @@ struct venc_info {
  */
 struct venc_vsi {
 	struct venc_config config;
+	struct venc_cap_config cap;
 	struct venc_work_buf_list bufs;
 	struct venc_info venc;
 };
@@ -175,6 +182,8 @@ static int venc_init(struct mtk_vcodec_enc_ctx *ctx)
 		kfree(inst);
 	else
 		ctx->drv_handle = inst;
+
+	mtk_venc_fill_dvfs_param(inst->ctx->dev, inst->vsi->cap.cap_config);
 
 	return ret;
 }

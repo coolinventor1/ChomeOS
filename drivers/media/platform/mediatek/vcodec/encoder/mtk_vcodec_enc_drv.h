@@ -11,6 +11,7 @@
 #include "../common/mtk_vcodec_dbgfs.h"
 #include "../common/mtk_vcodec_fw_priv.h"
 #include "../common/mtk_vcodec_util.h"
+#include "mtk_vcodec_enc_dvfs.h"
 
 #define MTK_VCODEC_ENC_NAME	"mtk-vcodec-enc"
 
@@ -190,6 +191,10 @@ struct mtk_vcodec_enc_ctx {
  * @pm: power management control
  * @enc_capability: used to identify encode capability
  * @dbgfs: debug log related information
+ *
+ * @venc_gcon: encoder syscon
+ * @dvfs_mux: encoder dvfs lock
+ * @venc_dvfs: encoder dvfs parameters
  */
 struct mtk_vcodec_enc_dev {
 	struct v4l2_device v4l2_dev;
@@ -218,6 +223,10 @@ struct mtk_vcodec_enc_dev {
 	struct mtk_vcodec_pm pm;
 	unsigned int enc_capability;
 	struct mtk_vcodec_dbgfs dbgfs;
+
+	void __iomem *venc_gcon;
+	struct mutex dvfs_mux;
+	struct mtk_vcodec_enc_dvfs venc_dvfs;
 };
 
 static inline struct mtk_vcodec_enc_ctx *fh_to_enc_ctx(struct v4l2_fh *fh)

@@ -10,6 +10,7 @@
 #include <linux/irq.h>
 #include <linux/module.h>
 #include <linux/of.h>
+#include <linux/of_address.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <media/v4l2-event.h>
@@ -233,6 +234,33 @@ static const struct v4l2_file_operations mtk_vcodec_fops = {
 	.mmap		= v4l2_m2m_fop_mmap,
 };
 
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
+static void __iomem *mtk_venc_get_gcon(struct platform_device *pdev)
+{
+	struct device_node *vencsys_node;
+	struct resource res;
+	void   __iomem *gcon = NULL;
+	int	   ret;
+
+	vencsys_node = of_find_compatible_node(NULL, NULL, "mediatek,mt8196-vencsys");
+	if (!vencsys_node) {
+		dev_info(&pdev->dev, "no vencsys node\n");
+		return NULL;
+	}
+
+	ret = of_address_to_resource(vencsys_node, 0, &res);
+	if (ret) {
+		dev_err(&pdev->dev, "can't map vencsys registers\n");
+		goto out;
+	}
+
+	gcon = ioremap(res.start, resource_size(&res));
+out:
+	of_node_put(vencsys_node);
+	return gcon;
+}
+#endif
+
 static int mtk_vcodec_probe(struct platform_device *pdev)
 {
 	struct mtk_vcodec_enc_dev *dev;
@@ -305,6 +333,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	mutex_init(&dev->enc_mutex);
 	mutex_init(&dev->dev_mutex);
 	mutex_init(&dev->dev_ctx_lock);
+	mutex_init(&dev->dvfs_mux);
 	spin_lock_init(&dev->irqlock);
 
 	snprintf(dev->v4l2_dev.name, sizeof(dev->v4l2_dev.name), "%s",
@@ -362,6 +391,12 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	}
 
 	mtk_vcodec_dbgfs_init(dev, true);
+
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
+	dev->venc_gcon = mtk_venc_get_gcon(pdev);
+	mtk_venc_prepare_dvfs(dev);
+	mtk_venc_prepare_emi_bw(dev);
+#endif
 	dev_dbg(&pdev->dev,  "[MTK VCODEC] encoder %d registered as /dev/video%d",
 		dev->venc_pdata->core_id, vfd_enc->num);
 
@@ -475,6 +510,12 @@ MODULE_DEVICE_TABLE(of, mtk_vcodec_enc_match);
 static void mtk_vcodec_enc_remove(struct platform_device *pdev)
 {
 	struct mtk_vcodec_enc_dev *dev = platform_get_drvdata(pdev);
+
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
+	mtk_venc_unprepare_dvfs(dev);
+	if (dev->venc_gcon)
+		iounmap(dev->venc_gcon);
+#endif
 
 	destroy_workqueue(dev->encode_workqueue);
 	if (dev->m2m_dev_enc)

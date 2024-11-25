@@ -1803,7 +1803,7 @@ static const struct scp_domain_data scp_domain_mt8196_spm_hwv_data[] = {
 			BUS_PROT_IGN(MT8196_SPM_BP_SPM, 0xDC, 0xE0, 0xD8, 0x208,
 				MT8196_SPM_PROT_EN_BUS_SSUSB_DP_PHY_P0),
 		},
-		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_NON_CPU_RTFF,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_NON_CPU_RTFF | MTK_SCPD_ALWAYS_ON,
 	},
 	[MT8196_POWER_DOMAIN_SSUSB_P0] = {
 		.name = "ssusb-p0",
@@ -1814,7 +1814,7 @@ static const struct scp_domain_data scp_domain_mt8196_spm_hwv_data[] = {
 			BUS_PROT_IGN(MT8196_SPM_BP_SPM, 0xDC, 0xE0, 0xD8, 0x208,
 				MT8196_SPM_PROT_EN_BUS_SSUSB_P0),
 		},
-		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_NON_CPU_RTFF,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_NON_CPU_RTFF | MTK_SCPD_ALWAYS_ON,
 	},
 	[MT8196_POWER_DOMAIN_SSUSB_P1] = {
 		.name = "ssusb-p1",
@@ -1825,7 +1825,7 @@ static const struct scp_domain_data scp_domain_mt8196_spm_hwv_data[] = {
 			BUS_PROT_IGN(MT8196_SPM_BP_SPM, 0xDC, 0xE0, 0xD8, 0x208,
 				MT8196_SPM_PROT_EN_BUS_SSUSB_P1),
 		},
-		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_NON_CPU_RTFF,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_NON_CPU_RTFF | MTK_SCPD_ALWAYS_ON,
 	},
 	[MT8196_POWER_DOMAIN_SSUSB_P23] = {
 		.name = "ssusb-p23",
@@ -1834,7 +1834,7 @@ static const struct scp_domain_data scp_domain_mt8196_spm_hwv_data[] = {
 			BUS_PROT_IGN(MT8196_SPM_BP_SPM, 0xDC, 0xE0, 0xD8, 0x208,
 				MT8196_SPM_PROT_EN_BUS_SSUSB_P23),
 		},
-		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_NON_CPU_RTFF,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_NON_CPU_RTFF | MTK_SCPD_BYPASS_INIT_ON,
 	},
 	[MT8196_POWER_DOMAIN_SSUSB_PHY_P2] = {
 		.name = "ssusb-phy-p2",
@@ -1845,7 +1845,7 @@ static const struct scp_domain_data scp_domain_mt8196_spm_hwv_data[] = {
 			BUS_PROT_IGN(MT8196_SPM_BP_SPM, 0xDC, 0xE0, 0xD8, 0x208,
 				MT8196_SPM_PROT_EN_BUS_SSUSB_PHY_P2),
 		},
-		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_NON_CPU_RTFF,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_NON_CPU_RTFF | MTK_SCPD_BYPASS_INIT_ON,
 	},
 	[MT8196_POWER_DOMAIN_PEXTP_MAC0] = {
 		.name = "pextp-mac0",

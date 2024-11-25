@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0dc4c71_ad10bfc2",
+        "filename": "net/core/dst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2024-11-25T04:45:38Z",
+      "side": 1,
+      "message": "crrev/c/4909041 replaced call_rcu with call_rcu_hurry. Retaining that change.",
+      "range": {
+        "startLine": 177,
+        "startChar": 3,
+        "endLine": 177,
+        "endChar": 17
+      },
+      "revId": "b643acb19e2e3ae630b8250c26f20f5e9254404c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

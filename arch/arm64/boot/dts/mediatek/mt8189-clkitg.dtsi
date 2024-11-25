@@ -399,18 +399,6 @@
 			<&dem_clk CLK_DEM_SYSCLK_EN>;
 	};
 
-	bring-up-pd-ufs0@3 {
-		compatible = "mediatek,scpsys-bring-up";
-		reg = <0x3>;
-		power-domains = <&scpsys MT8189_POWER_DOMAIN_UFS0>;
-	};
-
-	bring-up-pd-ufs0-phy@4 {
-		compatible = "mediatek,scpsys-bring-up";
-		reg = <0x4>;
-		power-domains = <&scpsys MT8189_POWER_DOMAIN_UFS0_PHY>;
-	};
-
 	bring-up-pd-adsp-top-dormant@7 {
 		compatible = "mediatek,scpsys-bring-up";
 		reg = <0x7>;

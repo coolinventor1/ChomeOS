@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "649e7f58_5adb4af1",
+        "filename": "drivers/gpu/drm/amd/amdkfd/kfd_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2024-11-26T05:50:37Z",
+      "side": 1,
+      "message": "Upstream change has started passing the address of second argument: https://gitlab.com/linux-kernel/stable/-/commit/e7831613cbbcd9058d3658fbcdc5d5884ceb2e0c#85d9dd8946c25643e99fe65f14be37ce690b9093 \n\nThe if block was removed from ChromeOS a while back and is also not present in upstream main branch. So, have continued to not include it in ChromeOS.",
+      "range": {
+        "startLine": 868,
+        "startChar": 2,
+        "endLine": 868,
+        "endChar": 55
+      },
+      "revId": "886557401a4a313081484a899f102b1c413663ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87830960_9d7c589a",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2024-11-26T05:50:37Z",
+      "side": 1,
+      "message": "crrev/c/3831732 added this if wrapper which was not merged upstream.",
+      "range": {
+        "startLine": 1461,
+        "startChar": 1,
+        "endLine": 1462,
+        "endChar": 41
+      },
+      "revId": "886557401a4a313081484a899f102b1c413663ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6fdc05_1f4f0b03",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2024-11-26T05:50:37Z",
+      "side": 1,
+      "message": "Upstream has changed hdev-\u003ereq_skb with hdev-\u003esent_cmd: https://gitlab.com/linux-kernel/stable/-/commit/0337fb092873a4146aa854acb554675b49c8f6b5#fcb99edb70bbef535219298fd808b6c73d6353ed",
+      "range": {
+        "startLine": 1463,
+        "startChar": 12,
+        "endLine": 1463,
+        "endChar": 20
+      },
+      "revId": "886557401a4a313081484a899f102b1c413663ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36a2105_eb94c9d3",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5454,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2024-11-26T05:50:37Z",
+      "side": 1,
+      "message": "Upstream has reverted this commit which has added reason as the third argument due to performance regression in 6.1 branch.\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/net/bluetooth/hci_sync.c?h\u003dv6.1.119\u0026id\u003d903227b6168bb99fd57d4e3c9c1b5014986198e0\n\nThe change where return value of hci_connect_cancel_sync is returned directly was replaced with the newer ChromeOS logic in crrev/c/4821268 (tagged as BACKPORT).\n\nIn order to resolve the merge conflict, I have only removed the `reason` argument.",
+      "range": {
+        "startLine": 5454,
+        "startChar": 2,
+        "endLine": 5454,
+        "endChar": 44
+      },
+      "revId": "886557401a4a313081484a899f102b1c413663ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -21,7 +21,6 @@
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
 #include <linux/platform_device.h>
-#include <linux/printk.h>
 #include <linux/reboot.h>
 #include <linux/suspend.h>
 
@@ -33,6 +32,12 @@
 
 /* True if ACPI device is present */
 static bool cros_ec_lpc_acpi_device_found;
+
+/*
+ * TODO(gwendal): make is part of the device, add dev argument to
+ * cros_ec_lpc...read/write().
+ */
+u8 *base;
 
 /**
  * struct lpc_driver_ops - LPC driver operations
@@ -86,6 +91,7 @@ static u8 cros_ec_lpc_write_bytes(unsigned int offset, unsigned int length,
 	return sum;
 }
 
+#if 0
 /*
  * An instance of the read function of struct lpc_driver_ops, used for the
  * MEC variant of LPC EC.
@@ -122,6 +128,49 @@ static u8 cros_ec_lpc_mec_write_bytes(unsigned int offset, unsigned int length,
 					 offset - EC_HOST_CMD_REGION0,
 					 length, (u8 *)msg) :
 		cros_ec_lpc_write_bytes(offset, length, msg);
+}
+#endif
+
+static u8 cros_ec_lpc_direct_read(unsigned int offset, unsigned int length,
+				 u8 *dest)
+{
+	int sum = 0;
+	int i;
+
+	// Check range
+	if (offset < EC_HOST_CMD_REGION0 || offset > EC_LPC_ADDR_MEMMAP +
+			EC_MEMMAP_SIZE) {
+		return cros_ec_lpc_read_bytes(offset, length, dest);
+	}
+
+	for (i = 0; i < length; ++i) {
+		dest[i] = *(base + offset - EC_HOST_CMD_REGION0 + i);
+		sum += dest[i];
+	}
+
+	/* Return checksum of all bytes read */
+	return sum;
+}
+
+static u8 cros_ec_lpc_direct_write(unsigned int offset, unsigned int length,
+				 const u8 *msg)
+{
+	int sum = 0;
+	int i;
+
+	// Check range
+	if (offset < EC_HOST_CMD_REGION0 || offset > EC_LPC_ADDR_MEMMAP +
+			EC_MEMMAP_SIZE) {
+		return cros_ec_lpc_write_bytes(offset, length, msg);
+	}
+
+	for (i = 0; i < length; ++i) {
+		*(base + offset - EC_HOST_CMD_REGION0 + i) = msg[i];
+		sum += msg[i];
+	}
+
+	/* Return checksum of all bytes written */
+	return sum;
 }
 
 static int ec_response_timed_out(void)
@@ -349,6 +398,8 @@ static void cros_ec_lpc_acpi_notify(acpi_handle device, u32 value, void *data)
 
 static int cros_ec_lpc_probe(struct platform_device *pdev)
 {
+	struct resource mem;
+	struct resource *res;
 	struct device *dev = &pdev->dev;
 	struct acpi_device *adev;
 	acpi_status status;
@@ -356,6 +407,30 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 	u8 buf[2] = {};
 	int irq, ret;
 
+#if 0
+	addr = platform_get_mem_or_io(pdev, 0);
+	if (!addr) {
+		dev_err(dev, "GG no resource\n");
+		return -EINVAL;
+	}
+	dev_err(dev, "resource_type: %lu - start 0x%08llx\n", resource_type(addr), addr->start);
+#endif
+	mem.start = 0xFE0B0000;
+	mem.end = 0xFE0C0000;
+	res = devm_request_mem_region(dev, mem.start, resource_size(&mem), dev_name(dev));
+	if (!res) {
+		dev_err(dev, "Unable to map memory map EC registers region.\n");
+		return -EBUSY;
+	}
+	base = devm_ioremap(dev, mem.start, resource_size(&mem));
+	if (IS_ERR(base)) {
+		dev_err(dev, "ioremap failed: %ld\n", PTR_ERR(base));
+		return PTR_ERR(base);
+	}
+	cros_ec_lpc_ops.read = cros_ec_lpc_direct_read;
+	cros_ec_lpc_ops.write = cros_ec_lpc_direct_write;
+
+#if 0
 	/*
 	 * The Framework Laptop (and possibly other non-ChromeOS devices)
 	 * only exposes the eight I/O ports that are required for the Microchip EC.
@@ -378,6 +453,7 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 	 */
 	cros_ec_lpc_ops.read = cros_ec_lpc_mec_read_bytes;
 	cros_ec_lpc_ops.write = cros_ec_lpc_mec_write_bytes;
+#endif
 	cros_ec_lpc_ops.read(EC_LPC_ADDR_MEMMAP + EC_MEMMAP_ID, 2, buf);
 	if (buf[0] != 'E' || buf[1] != 'C') {
 		if (!devm_request_region(dev, EC_LPC_ADDR_MEMMAP, EC_MEMMAP_SIZE,

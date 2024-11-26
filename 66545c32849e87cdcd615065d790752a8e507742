@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23d8352_01f8e5a5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-11-26T03:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4843405_c3dcce46",
+      "range": {
+        "startLine": 187,
+        "startChar": 14,
+        "endLine": 187,
+        "endChar": 31
+      },
+      "revId": "66545c32849e87cdcd615065d790752a8e507742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c970fe7_8c7b5012",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-11-26T02:56:58Z",
       "side": 1,
       "message": "Can you try if this can be removed? I don\u0027t think the driver uses this.",
+      "revId": "66545c32849e87cdcd615065d790752a8e507742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53c0a99_0d2617cc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-11-26T03:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c970fe7_8c7b5012",
       "revId": "66545c32849e87cdcd615065d790752a8e507742",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

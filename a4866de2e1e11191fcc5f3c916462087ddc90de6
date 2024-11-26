@@ -17,6 +17,24 @@
       "tag": "mailMessageId\u003d\u003cCAL7KBRcXsPdeCnHkFrAX-SuAo3hPU9a1ho6Tu5hk\u003dxydPGmo0Q@mail.gmail.com\u003e",
       "revId": "a4866de2e1e11191fcc5f3c916462087ddc90de6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "910da242_e42cb560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-11-26T11:03:25Z",
+      "side": 1,
+      "message": "That\u0027s untouched in mt8195-cherry.dtsi",
+      "parentUuid": "72ad400a_0e452959",
+      "revId": "a4866de2e1e11191fcc5f3c916462087ddc90de6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

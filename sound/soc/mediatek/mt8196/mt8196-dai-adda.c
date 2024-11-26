@@ -358,6 +358,87 @@ enum {
 	SUPPLY_SEQ_ADDA_UL_ON,
 };
 
+static int mtk_adda_ul_src_dmic_phase_sync(struct mtk_base_afe *afe)
+{
+	dev_info(afe->dev, "%s() set dmic phase sync\n", __func__);
+	// ul0~1
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON1,
+		UL0_PHASE_SYNC_HCLK_SET_MASK_SFT,
+		0x1 << UL0_PHASE_SYNC_HCLK_SET_SFT);
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON1,
+		UL0_PHASE_SYNC_FCLK_SET_MASK_SFT,
+		0x1 << UL0_PHASE_SYNC_FCLK_SET_SFT);
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON1,
+		UL1_PHASE_SYNC_HCLK_SET_MASK_SFT,
+		0x1 << UL1_PHASE_SYNC_HCLK_SET_SFT);
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON1,
+		UL1_PHASE_SYNC_FCLK_SET_MASK_SFT,
+		0x1 << UL1_PHASE_SYNC_FCLK_SET_SFT);
+	// dmic 0
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON1,
+		DMIC0_PHASE_SYNC_FCLK_SET_MASK_SFT,
+		0x1 << DMIC0_PHASE_SYNC_FCLK_SET_SFT);
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON1,
+		DMIC0_PHASE_SYNC_HCLK_SET_MASK_SFT,
+		0x1 << DMIC0_PHASE_SYNC_HCLK_SET_SFT);
+	// dmic 1
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON1,
+		DMIC1_PHASE_SYNC_FCLK_SET_MASK_SFT,
+		0x1 << DMIC1_PHASE_SYNC_FCLK_SET_SFT);
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON1,
+		DMIC1_PHASE_SYNC_HCLK_SET_MASK_SFT,
+		0x1 << DMIC1_PHASE_SYNC_HCLK_SET_SFT);
+	// ul0~1 phase sync clock
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON0,
+		DMIC1_PHASE_HCLK_SEL_MASK_SFT,
+		0x1 << DMIC1_PHASE_HCLK_SEL_SFT);
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON0,
+		DMIC1_PHASE_FCLK_SEL_MASK_SFT,
+		0x1 << DMIC1_PHASE_FCLK_SEL_SFT);
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON0,
+		DMIC0_PHASE_HCLK_SEL_MASK_SFT,
+		0x1 << DMIC0_PHASE_HCLK_SEL_SFT);
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON0,
+		DMIC0_PHASE_FCLK_SEL_MASK_SFT,
+		0x1 << DMIC0_PHASE_FCLK_SEL_SFT);
+	// dmic 0
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON0,
+		UL1_PHASE_HCLK_SEL_MASK_SFT,
+		0x2 << UL1_PHASE_HCLK_SEL_SFT);
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON0,
+		UL1_PHASE_FCLK_SEL_MASK_SFT,
+		0x2 << UL1_PHASE_FCLK_SEL_SFT);
+	// dmic 1
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON0,
+		UL0_PHASE_HCLK_SEL_MASK_SFT,
+		0x2 << UL0_PHASE_HCLK_SEL_SFT);
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON0,
+		UL0_PHASE_FCLK_SEL_MASK_SFT,
+		0x2 << UL0_PHASE_FCLK_SEL_SFT);
+
+	return 0;
+}
+
+static int mtk_adda_ul_src_dmic_phase_sync_clock(struct mtk_base_afe *afe)
+{
+	dev_info(afe->dev, "%s(), dmic turn on phase sync clk\n", __func__);
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON0,
+		UL_PHASE_SYNC_HCLK_1_ON_MASK_SFT,
+		0x1 << UL_PHASE_SYNC_HCLK_1_ON_SFT);
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON0,
+		UL_PHASE_SYNC_HCLK_0_ON_MASK_SFT,
+		0x1 << UL_PHASE_SYNC_HCLK_0_ON_SFT);
+
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON0,
+		UL_PHASE_SYNC_FCLK_1_ON_MASK_SFT,
+		0x1 << UL_PHASE_SYNC_FCLK_1_ON_SFT);
+	regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON0,
+		UL_PHASE_SYNC_FCLK_0_ON_MASK_SFT,
+		0x1 << UL_PHASE_SYNC_FCLK_0_ON_SFT);
+
+	return 0;
+}
+
 static int mtk_adda_ul_src_dmic(struct mtk_base_afe *afe, int id)
 {
 	unsigned int reg_con0 = 0, reg_con1 = 0;
@@ -1288,16 +1369,18 @@ static int mtk_stf_event(struct snd_soc_dapm_widget *w,
 enum {
 	ADDA_UL_MUX_MTKAIF = 0,
 	ADDA_UL_MUX_AP_DMIC,
-	ADDA_UL_MUX_MASK = 0x1,
+	ADDA_UL_MUX_AP_DMIC_MULTICH,
+	ADDA_UL_MUX_MASK = 0x3,
 };
 
 static const char *const adda_ul_mux_map[] = {
-	"MTKAIF", "AP_DMIC"
+	"MTKAIF", "AP_DMIC", "AP_DMIC_MULTI_CH",
 };
 
 static int adda_ul_map_value[] = {
 	ADDA_UL_MUX_MTKAIF,
 	ADDA_UL_MUX_AP_DMIC,
+	ADDA_UL_MUX_AP_DMIC_MULTICH,
 };
 
 static SOC_VALUE_ENUM_SINGLE_DECL(adda_ul_mux_map_enum,
@@ -1593,9 +1676,11 @@ static const struct snd_soc_dapm_route mtk_dai_adda_routes[] = {
 	/* capture */
 	{"ADDA_UL_Mux", "MTKAIF", "ADDA Capture"},
 	{"ADDA_UL_Mux", "AP_DMIC", "AP DMIC Capture"},
+	{"ADDA_UL_Mux", "AP_DMIC_MULTI_CH", "AP DMIC MULTICH Capture"},
 
 	{"ADDA_CH34_UL_Mux", "MTKAIF", "ADDA CH34 Capture"},
 	{"ADDA_CH34_UL_Mux", "AP_DMIC", "AP DMIC CH34 Capture"},
+	{"ADDA_CH34_UL_Mux", "AP_DMIC_MULTI_CH", "AP DMIC MULTICH Capture"},
 
 	{"ADDA_CH56_UL_Mux", "MTKAIF", "ADDA CH56 Capture"},
 
@@ -1627,6 +1712,14 @@ static const struct snd_soc_dapm_route mtk_dai_adda_routes[] = {
 	{"AP DMIC CH34 Capture", NULL, "ADDA_CH34_FIFO"},
 	{"AP DMIC CH34 Capture", NULL, "AP_DMIC_CH34_EN"},
 
+	{"AP DMIC MULTICH Capture", NULL, "ADDA Enable"},
+	{"AP DMIC MULTICH Capture", NULL, "ADDA Capture Enable"},
+	{"AP DMIC MULTICH Capture", NULL, "ADDA CH34 Capture Enable"},
+	{"AP DMIC MULTICH Capture", NULL, "ADDA_FIFO"},
+	{"AP DMIC MULTICH Capture", NULL, "ADDA_CH34_FIFO"},
+	{"AP DMIC MULTICH Capture", NULL, "AP_DMIC_EN"},
+	{"AP DMIC MULTICH Capture", NULL, "AP_DMIC_CH34_EN"},
+
 	{"ADDA CH56 Capture", NULL, "ADDA Enable"},
 	{"ADDA CH56 Capture", NULL, "ADDA CH56 Capture Enable"},
 	{"ADDA CH56 Capture", NULL, "AUD_PAD_CLK"},
@@ -1638,6 +1731,7 @@ static const struct snd_soc_dapm_route mtk_dai_adda_routes[] = {
 
 	{"AP DMIC Capture", NULL, "AP_DMIC_INPUT"},
 	{"AP DMIC CH34 Capture", NULL, "AP_DMIC_CH34_INPUT"},
+	{"AP DMIC MULTICH Capture", NULL, "AP_DMIC_INPUT"},
 
 	/* sidetone filter */
 	{"Sidetone Filter", "Switch", "STF_CH1"},
@@ -1772,6 +1866,7 @@ static int mtk_dai_adda_hw_params(struct snd_pcm_substream *substream,
 		switch (id) {
 		case MT8196_DAI_ADDA:
 		case MT8196_DAI_AP_DMIC:
+		case MT8196_DAI_AP_DMIC_MULTICH:
 #ifdef MTKAIF4
 			if (afe_priv->audio_r_miso1_enable == 1) {
 				/* AFE_ADDA_MTKAIFV4_RX_CFG0 */
@@ -1941,6 +2036,15 @@ static int mtk_dai_adda_hw_params(struct snd_pcm_substream *substream,
 		case MT8196_DAI_AP_DMIC_CH34:
 			mtk_adda_ul_src_dmic(afe, id);
 			break;
+		case MT8196_DAI_AP_DMIC_MULTICH:
+			regmap_update_bits(afe->regmap, AFE_ADDA_ULSRC_PHASE_CON1,
+					DMIC_CLK_PHASE_SYNC_SET_MASK_SFT,
+					0x1 << DMIC_CLK_PHASE_SYNC_SET_SFT);
+			mtk_adda_ul_src_dmic_phase_sync(afe);
+			mtk_adda_ul_src_dmic(afe, MT8196_DAI_AP_DMIC);
+			mtk_adda_ul_src_dmic(afe, MT8196_DAI_AP_DMIC_CH34);
+			mtk_adda_ul_src_dmic_phase_sync_clock(afe);
+			break;
 		default:
 			break;
 		}
@@ -2044,6 +2148,18 @@ static struct snd_soc_dai_driver mtk_dai_adda_driver[] = {
 		},
 		.ops = &mtk_dai_adda_ops,
 	},
+	{
+		.name = "AP_DMIC_MULTICH",
+		.id = MT8196_DAI_AP_DMIC_MULTICH,
+		.capture = {
+			.stream_name = "AP DMIC MULTICH Capture",
+			.channels_min = 1,
+			.channels_max = 4,
+			.rates = MTK_ADDA_CAPTURE_RATES,
+			.formats = MTK_ADDA_FORMATS,
+		},
+		.ops = &mtk_dai_adda_ops,
+	},
 };
 
 int mt8196_dai_adda_register(struct mtk_base_afe *afe)
@@ -2082,6 +2198,11 @@ int mt8196_dai_adda_register(struct mtk_base_afe *afe)
 		return ret;
 
 	ret = mt8196_dai_set_priv(afe, MT8196_DAI_ADDA_CH56,
+				  sizeof(struct mtk_afe_adda_priv), NULL);
+	if (ret)
+		return ret;
+
+	ret = mt8196_dai_set_priv(afe, MT8196_DAI_AP_DMIC_MULTICH,
 				  sizeof(struct mtk_afe_adda_priv), NULL);
 	if (ret)
 		return ret;

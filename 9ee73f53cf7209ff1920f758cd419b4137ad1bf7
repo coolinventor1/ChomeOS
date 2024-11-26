@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8385a1_fc4bd920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2024-11-26T10:04:35Z",
+      "side": 1,
+      "message": "The merge conflicts are same as in crrev/c/6041108 (6.1.117).",
+      "revId": "9ee73f53cf7209ff1920f758cd419b4137ad1bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

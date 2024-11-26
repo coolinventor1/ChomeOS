@@ -16,6 +16,24 @@
       "message": "Harvey, can you take a look and +2 if this fixes your issue?",
       "revId": "ac9d02b11aecc36a5e59a112ad9b65f29b52e96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f9a0e6_1f328206",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349355
+      },
+      "writtenOn": "2024-11-26T09:23:10Z",
+      "side": 1,
+      "message": "CTS passed. Thanks for the work, Olivia!",
+      "parentUuid": "179f0589_30fd2d3c",
+      "revId": "ac9d02b11aecc36a5e59a112ad9b65f29b52e96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8730272757917560817) is being automatically retried for the following reasons:\n- Some child builders are now retryable:cq-orchestrator\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "ee27ec97487c67b9996bcfa15cc8126778c8ef10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8659cb_f9a7081c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-11-26T01:38:43Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8730269008087954177) is being automatically retried for the following reasons:\n- Some child builders are now retryable:arm64-generic-kernel-v5_4-buildtest-cq, host-packages-cq, zork-cq, cq-orchestrator\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "ee27ec97487c67b9996bcfa15cc8126778c8ef10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

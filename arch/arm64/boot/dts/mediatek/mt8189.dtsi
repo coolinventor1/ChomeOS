@@ -9,6 +9,7 @@
 #include <dt-bindings/phy/phy.h>
 #include <dt-bindings/power/mt8189-power.h>
 #include <dt-bindings/reset/ti-syscon.h>
+#include <dt-bindings/spmi/spmi.h>
 #include "mediatek,mt8189-memory-port.h"
 
 / {
@@ -1425,6 +1426,19 @@
 			#clock-cells = <1>;
 		};
 
+		spmi: spmi@1cc06000 {
+			compatible = "mediatek,mt8189-spmi";
+			reg = <0 0x1cc06000 0 0x0008ff>,
+			      <0 0x1cc00000 0 0x000100>;
+			reg-names = "pmif", "spmimst";
+			clocks = <&vlpcfg_reg_bus_clk CLK_VLPCFG_REG_PMIF_SPMI_P_SYS>,
+				 <&vlpcfg_reg_bus_clk CLK_VLPCFG_REG_PMIF_SPMI_P_TMR>,
+				 <&vlp_cksys_clk CLK_VLP_CK_SPMI_P_MST_SEL>;
+			clock-names = "pmif_sys_ck", "pmif_tmr_ck", "spmimst_clk_mux";
+			#address-cells = <2>;
+			#size-cells = <0>;
+		};
+
 		systimer: systimer@1cc10000 {
 			compatible = "mediatek,mt8189-timer",
 				     "mediatek,mt6878-timer",
@@ -1432,6 +1446,18 @@
 			reg = <0 0x1cc10000 0 0x1000>;
 			interrupts = <GIC_SPI 249 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk13m>;
+		};
+
+		pwrap: pwrap@1cc04000 {
+			compatible = "mediatek,mt8189-pwrap";
+			reg = <0 0x1cc04000 0 0x1000>;
+			reg-names = "pwrap";
+			interrupts = <GIC_SPI 496 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks =  <&vlpcfg_reg_bus_clk CLK_VLPCFG_REG_PMIF_SPMI_M_SYS>,
+				  <&vlpcfg_reg_bus_clk CLK_VLPCFG_REG_PMIF_SPMI_M_TMR>;
+			clock-names = "spi", "wrap";
+			assigned-clocks = <&vlp_cksys_clk CLK_VLP_CK_PWRAP_ULPOSC_SEL>;
+			assigned-clock-parents = <&topckgen_clk CLK_TOP_OSC_D10>;
 		};
 
 		vadsys_clk: syscon@1e010000 {
@@ -1568,4 +1594,5 @@
 	};
 };
 
+#include "mt6319.dtsi"
 #include "mt6359.dtsi"

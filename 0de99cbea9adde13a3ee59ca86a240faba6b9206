@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1d27b2_7fa5cc96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531147
+      },
+      "writtenOn": "2024-11-27T17:28:55Z",
+      "side": 1,
+      "message": "Submitting because Kernel 5.4 is broken, and this resolves it.  Please revert and apply an alternative fix if not desirable",
+      "revId": "0de99cbea9adde13a3ee59ca86a240faba6b9206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

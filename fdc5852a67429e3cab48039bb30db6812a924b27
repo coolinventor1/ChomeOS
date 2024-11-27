@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f26bb5_44f3a728",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2024-11-27T01:19:13Z",
+      "side": 1,
+      "message": "Note, commit 912da2c384d51 (\"ring-buffer: Do not have boot mapped buffers hook to CPU hotplug\") was reverted upstream. It wasn\u0027t the right fix. The proper fix is commit 2cf9733891a (\"ring-buffer: Fix refcount setting of boot mapped buffers\") which is backported in this series.",
+      "revId": "fdc5852a67429e3cab48039bb30db6812a924b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

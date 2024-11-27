@@ -87,6 +87,24 @@
       "parentUuid": "aa7a1655_875961b6",
       "revId": "b04f44d6c52cad2d8079a388e476f7fa06f7b197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6460fdcf_d92eda00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-11-27T09:43:49Z",
+      "side": 1,
+      "message": "What I want to say is, upstream introduces `audio-routing` property to try to fully get rid of the vendor-specific `mediatek,dai-link`, and ideally the audio driver would behave the same even without the latter, including the external display audio case.\nIt sounds like a driver bug or uncovered case if adding back `mediatek,dai-link` fixes the mentioned issue.",
+      "parentUuid": "9fc9a142_98ca9840",
+      "revId": "b04f44d6c52cad2d8079a388e476f7fa06f7b197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

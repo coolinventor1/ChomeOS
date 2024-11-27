@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e426bf73_2ff52806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-11-27T20:30:21Z",
+      "side": 1,
+      "message": "Ugh, needed to adjust the format code for size_t",
+      "revId": "7a1e0cb645237cbed5762b70869ab0a725091700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "parentUuid": "04adb925_4d68a0ab",
       "revId": "b04f44d6c52cad2d8079a388e476f7fa06f7b197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa7a1655_875961b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-11-27T06:04:21Z",
+      "side": 1,
+      "message": "..., so there seems to be some unnoticed issues in the external audio routing path.",
+      "parentUuid": "04adb925_4d68a0ab",
+      "revId": "b04f44d6c52cad2d8079a388e476f7fa06f7b197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

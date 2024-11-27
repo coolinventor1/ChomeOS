@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d0dc9c_cf43cdcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550898
+      },
+      "writtenOn": "2024-11-27T08:19:59Z",
+      "side": 1,
+      "message": "Just to confirm, this patch will land only in ChromeOS and then will eventually be reverted once we have gathered new details, right?\n\nIs there a major reason not to have this patch upstream as well?",
+      "revId": "62c7ac8c10a225528d62e6b3ca45ee49b6564be3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

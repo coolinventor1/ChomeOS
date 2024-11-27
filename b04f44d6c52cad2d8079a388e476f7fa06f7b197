@@ -16,6 +16,24 @@
       "message": "I\u0027m okay to revert this to fix the regression, but eventually we still want to remove this. Ideally the external display audio shouldn\u0027t rely on it",
       "revId": "b04f44d6c52cad2d8079a388e476f7fa06f7b197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb0906f_8a35c05e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2024-11-27T06:03:36Z",
+      "side": 1,
+      "message": "Acknowledged.",
+      "parentUuid": "04adb925_4d68a0ab",
+      "revId": "b04f44d6c52cad2d8079a388e476f7fa06f7b197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

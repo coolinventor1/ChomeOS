@@ -2812,6 +2812,7 @@ static const struct snd_soc_dapm_route mtk_dai_i2s_routes[] = {
 
 	/* i2sin6 */
 	{"I2SIN6", NULL, "I2SIN6_GPIO"},
+	{"I2SIN6", NULL, "I2SOUT6_GPIO"},
 	{"I2SIN6", NULL, "I2SIN0_EN", mtk_afe_i2s_share_connect},
 	{"I2SIN6", NULL, "I2SIN1_EN", mtk_afe_i2s_share_connect},
 	{"I2SIN6", NULL, "I2SIN2_EN", mtk_afe_i2s_share_connect},

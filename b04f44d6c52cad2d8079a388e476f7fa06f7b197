@@ -52,6 +52,23 @@
       "parentUuid": "04adb925_4d68a0ab",
       "revId": "b04f44d6c52cad2d8079a388e476f7fa06f7b197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ea4907_e622d645",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-11-27T06:06:08Z",
+      "side": 1,
+      "message": "+folks working on Geralt 6.6 uprev to check on the external display audio for viz, it should be reproducible on 6.6",
+      "revId": "b04f44d6c52cad2d8079a388e476f7fa06f7b197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

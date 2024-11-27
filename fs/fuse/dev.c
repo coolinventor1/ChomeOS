@@ -21,6 +21,7 @@
 #include <linux/swap.h>
 #include <linux/splice.h>
 #include <linux/sched.h>
+#include <linux/sched/sysctl.h>
 
 MODULE_ALIAS_MISCDEV(FUSE_MINOR);
 MODULE_ALIAS("devname:fuse");
@@ -368,17 +369,42 @@ static void request_wait_answer(struct fuse_req *req)
 	int err;
 
 	if (!fc->no_interrupt) {
-		/* Any signal may interrupt this */
-		err = wait_event_interruptible(req->waitq,
+		/* We can use CONFIG_DEFAULT_HUNG_TASK_TIMEOUT here */
+		unsigned long hang_check = sysctl_hung_task_timeout_secs;
+
+		if (hang_check) {
+			/* Any signal or timeout may interrupt this */
+			err = wait_event_interruptible_timeout(req->waitq,
+					test_bit(FR_FINISHED, &req->flags),
+					hang_check * (HZ / 2));
+			if (err > 0)
+				return;
+
+			/* Timeout elapsed */
+			WARN_ON_ONCE(err == 0);
+		} else {
+			/* Any signal may interrupt this */
+			err = wait_event_interruptible(req->waitq,
 					test_bit(FR_FINISHED, &req->flags));
-		if (!err)
-			return;
+
+			if (!err)
+				return;
+		}
 
 		set_bit(FR_INTERRUPTED, &req->flags);
 		/* matches barrier in fuse_dev_do_read() */
 		smp_mb__after_atomic();
-		if (test_bit(FR_SENT, &req->flags))
+		spin_lock(&fiq->lock);
+		if (test_bit(FR_SENT, &req->flags)) {
+			spin_unlock(&fiq->lock);
 			queue_interrupt(req);
+		} else {
+			list_del(&req->list);
+			spin_unlock(&fiq->lock);
+			/* Propagate the error code to the upper layer */
+			req->out.h.error = -EIO;
+			return;
+		}
 	}
 
 	if (!test_bit(FR_FORCE, &req->flags)) {

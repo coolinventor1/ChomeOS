@@ -105,6 +105,24 @@
       "parentUuid": "9fc9a142_98ca9840",
       "revId": "b04f44d6c52cad2d8079a388e476f7fa06f7b197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955b51c0_d7315964",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112716
+      },
+      "writtenOn": "2024-11-28T06:15:16Z",
+      "side": 1,
+      "message": "@bailideng@google.com please file an issuetracker for MTK to follow it up",
+      "parentUuid": "6460fdcf_d92eda00",
+      "revId": "b04f44d6c52cad2d8079a388e476f7fa06f7b197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

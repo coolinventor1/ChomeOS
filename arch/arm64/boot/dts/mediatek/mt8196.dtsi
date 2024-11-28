@@ -4917,6 +4917,11 @@
 			gpufreq-supply = <&gpufreq>;
 		};
 
+		gpu_dcs: gpu-dcs {
+			compatible = "mediatek,gpu_dcs";
+			dcs-policy-support = <0>;
+		};
+
 		gpu_dvfs_mode: gpu-loading-mode {
 			compatible = "mediatek,gpu_loading_mode";
 			dvfs-loading-mode = <0>;

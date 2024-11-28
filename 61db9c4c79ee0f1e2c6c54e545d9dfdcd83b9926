@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc3d7a9_1e3558f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-11-28T11:08:11Z",
+      "side": 1,
+      "message": "This also breaks the schema check from the bindings, but `mt8195-lvts`, which is used by cherry 6.6 now, is not described in the bindings as well. So I guess it\u0027s okay.",
+      "revId": "61db9c4c79ee0f1e2c6c54e545d9dfdcd83b9926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

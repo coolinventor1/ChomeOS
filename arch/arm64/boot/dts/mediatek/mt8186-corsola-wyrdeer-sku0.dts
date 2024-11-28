@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2023 Google LLC
+ *
+ */
+
+/dts-v1/;
+#include "mt8186-corsola-wyrdeer.dtsi"
+
+/ {
+	model = "Google wyrdeer sku0/unprovisioned board";
+	compatible = "google,wyrdeer-sku0", "google,wyrdeer-sku2147483647",
+				"google,wyrdeer", "mediatek,mt8186";
+};

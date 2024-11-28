@@ -46,6 +46,30 @@
       },
       "revId": "a6c1cfcfcbb9e792b445958e7c1bd51e47873cb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a41178f_f77187eb",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-11-28T08:57:46Z",
+      "side": 1,
+      "message": "Hmm, I guess if it gets adjusted to a shorter value, the already pending waits would still use the old (longer) timeout and trigger the watchdog, but maybe we don\u0027t care...\n\n(If we care, then we need some kind of notification on change and wake-up the waiters to update the time-out and re-enter waiting again, which is kind of a pain to implement...)",
+      "parentUuid": "2e75c383_43e1762a",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 59
+      },
+      "revId": "a6c1cfcfcbb9e792b445958e7c1bd51e47873cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

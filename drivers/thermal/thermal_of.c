@@ -167,7 +167,7 @@ out_of_node_put:
 	return ERR_PTR(ret);
 }
 
-static struct device_node *of_thermal_zone_find(struct device_node *sensor, int id)
+static struct device_node *of_thermal_zone_find(struct device_node *sensor, int id, int *index)
 {
 	struct device_node *np, *tz;
 	struct of_phandle_args sensor_specs;
@@ -211,6 +211,7 @@ static struct device_node *of_thermal_zone_find(struct device_node *sensor, int 
 								  sensor_specs.args[0] : 0)) {
 				pr_debug("sensor %pOFn id=%d belongs to %pOFn\n", sensor, id, child);
 				tz = no_free_ptr(child);
+				*index = i;
 				goto out;
 			}
 		}
@@ -247,9 +248,9 @@ static int thermal_of_monitor_init(struct device_node *np, int *delay, int *pdel
 static void thermal_of_parameters_init(struct device_node *np,
 				       struct thermal_zone_params *tzp)
 {
-	int coef[2];
-	int ncoef = ARRAY_SIZE(coef);
-	int prop, ret;
+	//int coef[2];
+	//int ncoef = ARRAY_SIZE(coef);
+	int prop;//, ret;
 
 	tzp->no_hwmon = true;
 
@@ -261,6 +262,7 @@ static void thermal_of_parameters_init(struct device_node *np,
 	 * thermal zone. Thus, we are considering only the first two
 	 * values as slope and offset.
 	 */
+	 /*
 	ret = of_property_read_u32_array(np, "coefficients", coef, ncoef);
 	if (ret) {
 		coef[0] = 1;
@@ -269,6 +271,9 @@ static void thermal_of_parameters_init(struct device_node *np,
 
 	tzp->slope = coef[0];
 	tzp->offset = coef[1];
+	*/
+	tzp->slope = 1;
+	tzp->offset = 0;
 }
 
 static struct device_node *thermal_of_zone_get_by_name(struct thermal_zone_device *tz)
@@ -452,6 +457,73 @@ static void thermal_of_zone_unregister(struct thermal_zone_device *tz)
 	kfree(ops);
 }
 
+static int weighted_get_temp(struct thermal_zone_device *tz, int *temp)
+{
+	struct thermal_zone_device_sensor *sensor;
+	int local_temp;
+	int total_weight = 0;
+	int total_temp = 0;
+	int ret;
+
+	list_for_each_entry(sensor, &tz->sensors, node) {
+		tz->devdata = sensor->devdata;
+		ret = sensor->get_temp(tz, &local_temp);
+		if (ret)
+			continue;
+		total_weight += sensor->weight;
+		total_temp += local_temp * sensor->weight;
+	}
+	*temp = total_temp / total_weight;
+	return 0;
+}
+
+struct find_zone_by_name_data {
+	struct device_node *np_candidate;
+	struct thermal_zone_device *found_tz;
+};
+
+static int find_zone_by_name(struct thermal_zone_device *tz, void *data)
+{
+	struct find_zone_by_name_data *iter_data = data;
+	struct device_node *np = iter_data->np_candidate;
+
+	if (!strncmp(tz->type, np->name, THERMAL_NAME_LENGTH)) {
+		iter_data->found_tz = tz;
+		return 1;
+	}
+
+	return 0;
+}
+
+static int set_up_zone_dev_sensor(struct thermal_zone_device *tz, int index,
+				  struct device_node *zone_np, void *data,
+				  const struct thermal_zone_device_ops *ops)
+{
+	struct thermal_zone_device_sensor *zone_dev_sensor;
+	int *coef;
+	int ncoef = index + 1;
+	int ret;
+
+	zone_dev_sensor =
+		devm_kzalloc(&tz->device, sizeof(*zone_dev_sensor), GFP_KERNEL);
+	if (IS_ERR(zone_dev_sensor))
+		return PTR_ERR(zone_dev_sensor);
+
+	zone_dev_sensor->get_temp = ops->get_temp;
+	zone_dev_sensor->devdata = data;
+
+	coef = kcalloc(ncoef, sizeof(int), GFP_KERNEL);
+	if (!coef)
+		return -ENOMEM;
+	ret = of_property_read_u32_array(zone_np, "coefficients", coef, ncoef);
+	zone_dev_sensor->weight = ret ? 1 : coef[index];
+	kfree(coef);
+
+	list_add_tail(&zone_dev_sensor->node, &tz->sensors);
+
+	return 0;
+}
+
 /**
  * thermal_of_zone_register - Register a thermal zone with device node
  * sensor
@@ -476,6 +548,7 @@ static struct thermal_zone_device *thermal_of_zone_register(struct device_node *
 							    const struct thermal_zone_device_ops *ops)
 {
 	struct thermal_zone_device *tz;
+	struct find_zone_by_name_data iter_data;
 	struct thermal_trip *trips;
 	struct thermal_zone_params tzp = {};
 	struct thermal_zone_device_ops *of_ops;
@@ -483,17 +556,28 @@ static struct thermal_zone_device *thermal_of_zone_register(struct device_node *
 	int delay, pdelay;
 	int ntrips, mask;
 	int ret;
+	int index;
 
 	of_ops = kmemdup(ops, sizeof(*ops), GFP_KERNEL);
 	if (!of_ops)
 		return ERR_PTR(-ENOMEM);
 
-	np = of_thermal_zone_find(sensor, id);
+	np = of_thermal_zone_find(sensor, id, &index);
 	if (IS_ERR(np)) {
 		if (PTR_ERR(np) != -ENODEV)
 			pr_err("Failed to find thermal zone for %pOFn id=%d\n", sensor, id);
 		ret = PTR_ERR(np);
 		goto out_kfree_of_ops;
+	}
+
+	iter_data.np_candidate = np;
+	for_each_thermal_zone(find_zone_by_name, &iter_data);
+	if (iter_data.found_tz) {
+		kfree(of_ops);
+
+		ret = set_up_zone_dev_sensor(iter_data.found_tz, index, np,
+					     data, ops);
+		return ret ? ERR_PTR(ret) : iter_data.found_tz;
 	}
 
 	trips = thermal_of_trips_init(np, &ntrips);
@@ -529,12 +613,19 @@ static struct thermal_zone_device *thermal_of_zone_register(struct device_node *
 	if (ret) {
 		pr_err("Failed to enabled thermal zone '%s', id=%d: %d\n",
 		       tz->type, tz->id, ret);
-		thermal_of_zone_unregister(tz);
-		return ERR_PTR(ret);
+		goto out_unregister_thermal;
 	}
+
+	ret = set_up_zone_dev_sensor(tz, index, np, data, ops);
+	if (ret)
+		goto out_unregister_thermal;
+
+	tz->ops->get_temp = weighted_get_temp;
 
 	return tz;
 
+out_unregister_thermal:
+	thermal_of_zone_unregister(tz);
 out_kfree_trips:
 	kfree(trips);
 out_kfree_of_ops:

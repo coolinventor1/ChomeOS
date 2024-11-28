@@ -111,6 +111,13 @@ struct thermal_cooling_device {
 	struct list_head node;
 };
 
+struct thermal_zone_device_sensor {
+	int (*get_temp)(struct thermal_zone_device *tz, int *temp);
+	void *devdata;
+	int weight;
+	struct list_head node;
+};
+
 /**
  * struct thermal_zone_device - structure for a thermal zone
  * @id:		unique id number for each thermal zone
@@ -178,6 +185,7 @@ struct thermal_zone_device {
 	int prev_high_trip;
 	atomic_t need_update;
 	struct thermal_zone_device_ops *ops;
+	struct list_head sensors;
 	struct thermal_zone_params *tzp;
 	struct thermal_governor *governor;
 	void *governor_data;

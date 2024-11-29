@@ -16,6 +16,24 @@
       "message": "Note that this is not tagged with `geralt-6.6` because we don\u0027t need this patch if CL:5528009 is not picked up.",
       "revId": "20857315f4387f93c94a77e21727f6a55fef756f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c014fe_aff4f6d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-11-29T04:19:37Z",
+      "side": 1,
+      "message": "Actually CL:5528009 is included in `android15-6.6-desktop`. Adding geralt-6.6 hashtag to these two changes.",
+      "parentUuid": "f88b8114_0f7c0e3e",
+      "revId": "20857315f4387f93c94a77e21727f6a55fef756f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d826a218_e1aa1edc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-11-29T03:18:13Z",
+      "side": 1,
+      "message": "I have this and some other patches queued in my series: crrev/c/6047517",
+      "revId": "c9ccab3aedb1ab43551bce9302514441c310ce37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

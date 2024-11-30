@@ -2521,43 +2521,7 @@ mt76_connac_mcu_set_wow_ctrl(struct mt76_phy *phy, struct ieee80211_vif *vif,
 }
 EXPORT_SYMBOL_GPL(mt76_connac_mcu_set_wow_ctrl);
 
-int mt76_connac_mcu_set_hif_suspend(struct mt76_dev *dev, bool suspend)
-{
-	struct {
-		struct {
-			u8 hif_type; /* 0x0: HIF_SDIO
-				      * 0x1: HIF_USB
-				      * 0x2: HIF_PCIE
-				      */
-			u8 pad[3];
-		} __packed hdr;
-		struct hif_suspend_tlv {
-			__le16 tag;
-			__le16 len;
-			u8 suspend;
-			u8 pad[7];
-		} __packed hif_suspend;
-	} req = {
-		.hif_suspend = {
-			.tag = cpu_to_le16(0), /* 0: UNI_HIF_CTRL_BASIC */
-			.len = cpu_to_le16(sizeof(struct hif_suspend_tlv)),
-			.suspend = suspend,
-		},
-	};
-
-	if (mt76_is_mmio(dev))
-		req.hdr.hif_type = 2;
-	else if (mt76_is_usb(dev))
-		req.hdr.hif_type = 1;
-	else if (mt76_is_sdio(dev))
-		req.hdr.hif_type = 0;
-
-	return mt76_mcu_send_msg(dev, MCU_UNI_CMD(HIF_CTRL), &req,
-				 sizeof(req), true);
-}
-EXPORT_SYMBOL_GPL(mt76_connac_mcu_set_hif_suspend);
-
-int mt76_connac_mcu_set_hif_suspend_v2(struct mt76_dev *dev, bool suspend, bool wait_resp)
+int mt76_connac_mcu_set_hif_suspend(struct mt76_dev *dev, bool suspend, bool wait_resp)
 {
 	struct {
 		struct {
@@ -2591,7 +2555,7 @@ int mt76_connac_mcu_set_hif_suspend_v2(struct mt76_dev *dev, bool suspend, bool 
 	return mt76_mcu_send_msg(dev, MCU_UNI_CMD(HIF_CTRL), &req,
 				 sizeof(req), wait_resp);
 }
-EXPORT_SYMBOL_GPL(mt76_connac_mcu_set_hif_suspend_v2);
+EXPORT_SYMBOL_GPL(mt76_connac_mcu_set_hif_suspend);
 
 void mt76_connac_mcu_set_suspend_iter(void *priv, u8 *mac,
 				      struct ieee80211_vif *vif)

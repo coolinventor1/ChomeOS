@@ -246,9 +246,10 @@ static int mt7925u_suspend(struct usb_interface *intf, pm_message_t state)
 	int err;
 
 	pm->suspended = true;
+	dev->hif_resumed = false;
 	flush_work(&dev->reset_work);
 
-	mt76_connac_mcu_set_hif_suspend_v2(mdev, true, false);
+	mt76_connac_mcu_set_hif_suspend(mdev, true, false);
 	err = wait_event_timeout(dev->wait,
 				 dev->hif_idle, 3 * HZ);
 	if (!err) {
@@ -277,6 +278,7 @@ static int mt7925u_resume(struct usb_interface *intf)
 	bool reinit = true;
 	int err, i;
 
+	dev->hif_idle = false;
 	for (i = 0; i < 10; i++) {
 		u32 val = mt76_rr(dev, MT_WF_SW_DEF_CR_USB_MCU_EVENT);
 
@@ -302,7 +304,7 @@ static int mt7925u_resume(struct usb_interface *intf)
 	if (err < 0)
 		goto failed;
 
-	mt76_connac_mcu_set_hif_suspend_v2(mdev, false, false);
+	mt76_connac_mcu_set_hif_suspend(mdev, false, false);
 	err = wait_event_timeout(dev->wait,
 				 dev->hif_resumed, 3 * HZ);
 	if (!err)

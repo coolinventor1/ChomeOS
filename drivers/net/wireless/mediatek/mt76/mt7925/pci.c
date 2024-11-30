@@ -442,7 +442,7 @@ static int mt7925_pci_suspend(struct device *device)
 	struct mt76_dev *mdev = pci_get_drvdata(pdev);
 	struct mt792x_dev *dev = container_of(mdev, struct mt792x_dev, mt76);
 	struct mt76_connac_pm *pm = &dev->pm;
-	int i, err;
+	int i, err, ret;
 
 	pm->suspended = true;
 	dev->hif_resumed = false;
@@ -465,10 +465,12 @@ static int mt7925_pci_suspend(struct device *device)
 	mt7925_mcu_set_deep_sleep(dev, true);
 
 	mt76_connac_mcu_set_hif_suspend(mdev, true, false);
-	err = wait_event_timeout(dev->wait,
+	ret = wait_event_timeout(dev->wait,
 				 dev->hif_idle, 3 * HZ);
-	if (!err)
+	if (!ret) {
+		err = -ETIMEDOUT;
 		goto restore_suspend;
+	}
 
 	napi_disable(&mdev->tx_napi);
 	mt76_worker_disable(&mdev->tx_worker);
@@ -513,9 +515,9 @@ restore_napi:
 		mt7925_mcu_set_deep_sleep(dev, false);
 
 	mt76_connac_mcu_set_hif_suspend(mdev, false, false);
-	err = wait_event_timeout(dev->wait,
+	ret = wait_event_timeout(dev->wait,
 				 dev->hif_resumed, 3 * HZ);
-	if (!err)
+	if (!ret)
 		err = -ETIMEDOUT;
 restore_suspend:
 	pm->suspended = false;
@@ -532,7 +534,7 @@ static int mt7925_pci_resume(struct device *device)
 	struct mt76_dev *mdev = pci_get_drvdata(pdev);
 	struct mt792x_dev *dev = container_of(mdev, struct mt792x_dev, mt76);
 	struct mt76_connac_pm *pm = &dev->pm;
-	int i, err;
+	int i, err, ret;
 
 	dev->hif_idle = false;
 	err = mt792x_mcu_drv_pmctrl(dev);
@@ -564,9 +566,9 @@ static int mt7925_pci_resume(struct device *device)
 	local_bh_enable();
 
 	mt76_connac_mcu_set_hif_suspend(mdev, false, false);
-	err = wait_event_timeout(dev->wait,
+	ret = wait_event_timeout(dev->wait,
 				 dev->hif_resumed, 3 * HZ);
-	if (!err) {
+	if (!ret) {
 		err = -ETIMEDOUT;
 		goto failed;
 	}

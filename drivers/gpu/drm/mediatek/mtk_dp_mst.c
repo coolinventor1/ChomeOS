@@ -1668,7 +1668,7 @@ u8 mtk_dp_mst_drv_handle(struct mtk_dp *mtk_dp)
 
 				mtk_dp->mst_state = DP_STATE_PREPARE;
 
-				mtk_dp_hotplug_uevent(1);
+				mtk_dp_hotplug_uevent(mtk_dp);
 
 				DP_MSG("===MST started===\n");
 			}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39334345_073e00bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-02T05:32:56Z",
+      "side": 1,
+      "message": "It seems seanbot can\u0027t spot the file mode difference, so I\u0027m going to send this patch with the CR-1 from seanbot.",
+      "revId": "6ecf64931419c403093d71f95fa23f45b5bdbd64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

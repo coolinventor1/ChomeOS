@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e9485ef_16c326fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-12-02T16:43:29Z",
+      "side": 1,
+      "message": "There are no AMD boards running kernel v6.1, so this patch won\u0027t actually affect anything.\n\nI\u0027m going to land it anyway though, since it\u0027s easier to just CR+2 and move on with life, rather than trying to educate everyone not to bother accepting anything anymore. It should also help prevent merge conflicts for any future FIXES patches.",
+      "revId": "0fc452ca0dfdc52d91b3aa36cb39ac403ebe5271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

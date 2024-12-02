@@ -353,29 +353,12 @@ union dp_rx_audio_chsts {
 	u8 audio_chsts_raw[IEC_CH_STATUS_LEN];
 };
 
-struct notify_dev {
-	const char *name;
-	struct device *dev;
-	int index;
-	int state;
-
-	ssize_t (*print_name)(struct notify_dev *sdev, char *buf);
-	ssize_t (*print_state)(struct notify_dev *sdev, char *buf);
-};
-
 struct drm_display_limit_mode {
 	int hdisplay;
 	int vdisplay;
 	int vrefresh;
 	int clock;
 	int valid;
-};
-
-struct mtk_dp *g_mtk_dp;
-static atomic_t device_count;
-static const unsigned int dp_cable[] = {
-	EXTCON_DISP_HDMI, /* audio framework not support DP */
-	EXTCON_NONE,
 };
 
 static const u32 mt8196_input_fmts[] = {
@@ -390,25 +373,6 @@ static const u32 mt8196_output_fmts[] = {
 	MEDIA_BUS_FMT_YUYV8_1X16,
 };
 
-struct extcon_dev *dp_extcon;
-/* Mutex for synchronizing access to the DisplayPort resources */
-struct mutex dp_lock;
-struct notify_dev dp_notify_data;
-struct class *switch_class;
-u8 pps_4k60[128] = {
-	0x12, 0x00, 0x00, 0x8d, 0x30, 0x80, 0x08, 0x70, 0x0f, 0x00, 0x00, 0x08,
-	0x07, 0x80, 0x07, 0x80,	0x02, 0x00, 0x04, 0xc0, 0x00, 0x20, 0x01, 0x1e,
-	0x00, 0x1a, 0x00, 0x0c, 0x0d, 0xb7, 0x03, 0x94,	0x18, 0x00, 0x10, 0xf0,
-	0x03, 0x0c, 0x20, 0x00, 0x06, 0x0b, 0x0b, 0x33, 0x0e, 0x1c, 0x2a, 0x38,
-	0x46, 0x54, 0x62, 0x69, 0x70, 0x77, 0x79, 0x7b, 0x7d, 0x7e, 0x01, 0x02,
-	0x01, 0x00, 0x09, 0x40,	0x09, 0xbe, 0x19, 0xfc, 0x19, 0xfa, 0x19, 0xf8,
-	0x1a, 0x38, 0x1a, 0x78, 0x22, 0xb6, 0x2a, 0xb6, 0x2a, 0xf6, 0x2a, 0xf4,
-	0x43, 0x34, 0x63, 0x74, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	0x00, 0x00, 0x00, 0x00,	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
-};
-
 u64 mtk_dp_get_system_time(void)
 {
 	return ktime_get_mono_fast_ns();
@@ -419,131 +383,6 @@ u64 mtk_dp_get_time_diff(u64 pre_time)
 	u64 post_time = mtk_dp_get_system_time();
 
 	return (post_time - pre_time);
-}
-
-static ssize_t state_show(struct device *dev,
-			  struct device_attribute *attr, char *buf)
-{
-	int ret;
-	struct notify_dev *sdev = (struct notify_dev *)
-		dev_get_drvdata(dev);
-
-	if (sdev->print_state) {
-		ret = sdev->print_state(sdev, buf);
-		if (ret >= 0)
-			return ret;
-	}
-	return sprintf(buf, "%d\n", sdev->state);
-}
-
-static ssize_t name_show(struct device *dev, struct device_attribute *attr,
-			 char *buf)
-{
-	int ret;
-	struct notify_dev *sdev = (struct notify_dev *)
-		dev_get_drvdata(dev);
-
-	if (sdev->print_name) {
-		ret = sdev->print_name(sdev, buf);
-		if (ret >= 0)
-			return ret;
-	}
-	return sprintf(buf, "%s\n", sdev->name);
-}
-
-static DEVICE_ATTR_RO(state);
-static DEVICE_ATTR_RO(name);
-
-static int mtk_dp_create_switch_class(void)
-{
-	if (!switch_class) {
-		switch_class = class_create("switch");
-		if (IS_ERR(switch_class))
-			return PTR_ERR(switch_class);
-		atomic_set(&device_count, 0);
-	}
-	return 0;
-}
-
-int mtk_dp_uevent_dev_register(struct notify_dev *sdev)
-{
-	int ret;
-
-	if (!switch_class) {
-		ret = mtk_dp_create_switch_class();
-
-		if (ret == 0) {
-			DP_DBG("create switch class success\n");
-		} else {
-			DP_ERR("create switch class fail\n");
-			return ret;
-		}
-	}
-
-	sdev->index = atomic_inc_return(&device_count);
-	sdev->dev = device_create(switch_class, NULL,
-				  MKDEV(0, sdev->index), NULL, sdev->name);
-
-	if (sdev->dev) {
-		DP_DBG("device create ok, index:0x%x\n", sdev->index);
-		ret = 0;
-	} else {
-		DP_ERR("device create fail, index:0x%x\n", sdev->index);
-		ret = -1;
-		return ret;
-	}
-
-	ret = device_create_file(sdev->dev, &dev_attr_state);
-	if (ret < 0) {
-		device_destroy(switch_class, MKDEV(0, sdev->index));
-		DP_ERR("switch: Failed to register driver %s\n",
-		       sdev->name);
-	}
-
-	ret = device_create_file(sdev->dev, &dev_attr_name);
-	if (ret < 0) {
-		device_remove_file(sdev->dev, &dev_attr_state);
-		DP_ERR("switch: Failed to register driver %s\n",
-		       sdev->name);
-	}
-
-	dev_set_drvdata(sdev->dev, sdev);
-	sdev->state = 0;
-
-	return ret;
-}
-
-int mtk_dp_notify_uevent_user(struct notify_dev *sdev, int state)
-{
-	int ret;
-	char *envp[3];
-	char name_buf[120];
-	char state_buf[120];
-
-	if (!sdev)
-		return -1;
-
-	if (sdev->state != state)
-		sdev->state = state;
-
-	ret = snprintf(name_buf, sizeof(name_buf), "SWITCH_NAME=%s", sdev->name);
-	if (ret < 0) {
-		DP_ERR("%s, snprintf fail\n", __func__);
-		return ret;
-	}
-	envp[0] = name_buf;
-	ret = snprintf(state_buf, sizeof(state_buf), "SWITCH_STATE=%d", sdev->state);
-	if (ret < 0) {
-		DP_ERR("%s, snprintf fail\n", __func__);
-		return ret;
-	}
-	envp[1] = state_buf;
-	envp[2] = NULL;
-	DP_MSG("uevent name:%s, state:%s\n", envp[0], envp[1]);
-
-	kobject_uevent_env(&sdev->dev->kobj, KOBJ_CHANGE, envp);
-
-	return 0;
 }
 
 unsigned long mtk_dp_atf_call(unsigned int cmd, unsigned int para)
@@ -4548,23 +4387,14 @@ bool mtk_dp_check_sink_cap(struct mtk_dp *mtk_dp)
 	return true;
 }
 
-void mtk_dp_hotplug_uevent(unsigned int event)
+void mtk_dp_hotplug_uevent(struct mtk_dp *mtk_dp)
 {
-	if (!g_mtk_dp) {
-		DP_ERR("%s, dp not initial\n", __func__);
-		return;
-	}
-
-	if (g_mtk_dp->drm_dev) {
-		DP_FUNC("notify drm framework hotplug event\n");
-		drm_helper_hpd_irq_event(g_mtk_dp->drm_dev);
+	if (mtk_dp->drm_dev) {
+		DP_MSG("notify drm framework hotplug event\n");
+		drm_helper_hpd_irq_event(mtk_dp->drm_dev);
 	} else {
-		DP_FUNC("there is no drm dev\n");
+		DP_MSG("there is no drm dev\n");
 	}
-
-	DP_FUNC("event:%d\n", event);
-	mtk_dp_notify_uevent_user(&dp_notify_data,
-				  event > 0 ? DP_NOTIFY_STATE_ACTIVE : DP_NOTIFY_STATE_NO_DEVICE);
 }
 
 u16 mtk_dp_hpd_get_irq_status(struct mtk_dp *mtk_dp)
@@ -4684,7 +4514,7 @@ void mtk_dp_hpd_check_sink_event(struct mtk_dp *mtk_dp)
 				}
 			}
 
-			mtk_dp_hotplug_uevent(0);
+			mtk_dp_hotplug_uevent(mtk_dp);
 			mutex_unlock(&mtk_dp->mst_mutex);
 
 			/* wait disable the video*/
@@ -4721,7 +4551,7 @@ void mtk_dp_hpd_check_sink_event(struct mtk_dp *mtk_dp)
 			mutex_unlock(&mtk_dp->mst_mutex);
 
 			if (!mtk_dp->mst_enable)
-				mtk_dp_hotplug_uevent(1);
+				mtk_dp_hotplug_uevent(mtk_dp);
 
 			return;
 		}
@@ -6528,7 +6358,7 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 		if (!mtk_dp->training_info.cable_plug_in) {
 			DP_MSG("HPD_DISCON\n");
 
-			mtk_dp_hotplug_uevent(0);
+			mtk_dp_hotplug_uevent(mtk_dp);
 
 			mtk_dp_disconnect_release(mtk_dp);
 		} else {
@@ -6575,7 +6405,7 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 			mutex_unlock(&mtk_dp->mst_mutex);
 
 			if (!mtk_dp->mst_enable)
-				mtk_dp_hotplug_uevent(1);
+				mtk_dp_hotplug_uevent(mtk_dp);
 		}
 	}
 
@@ -6901,27 +6731,6 @@ static int mtk_drm_dp_probe(struct platform_device *pdev)
 		return -EPROBE_DEFER;
 	}
 
-	dp_notify_data.name = "hdmi";  /* now hwc not support DP */
-	dp_notify_data.index = 0;
-	dp_notify_data.state = DP_NOTIFY_STATE_NO_DEVICE;
-	ret = mtk_dp_uevent_dev_register(&dp_notify_data);
-	if (ret)
-		DP_ERR("switch_dev_register failed, returned:%d!\n", ret);
-	dp_extcon = devm_extcon_dev_allocate(&pdev->dev, dp_cable);
-	if (IS_ERR(dp_extcon)) {
-		DP_ERR("Couldn't allocate dp extcon device\n");
-		return PTR_ERR(dp_extcon);
-	}
-	dp_extcon->dev.init_name = "dp_audio";
-	ret = devm_extcon_dev_register(&pdev->dev, dp_extcon);
-	if (ret) {
-		pr_info("failed to register dp extcon:%d\n", ret);
-		return ret;
-	}
-	g_mtk_dp = mtk_dp;
-
-	mutex_init(&dp_lock);
-
 	mtk_dp->bridge.funcs = &mtk_dp_bridge_funcs;
 	mtk_dp->bridge.of_node = dev->of_node;
 	mtk_dp->bridge.type = mtk_dp->data->bridge_type;
@@ -6981,8 +6790,6 @@ static int mtk_drm_dp_probe(struct platform_device *pdev)
 
 static int mtk_drm_dp_remove(struct platform_device *pdev)
 {
-	mutex_destroy(&dp_lock);
-
 	return 0;
 }
 

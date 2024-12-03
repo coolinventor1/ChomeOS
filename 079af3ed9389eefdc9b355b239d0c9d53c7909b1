@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6eae6f1_0a3ef640",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-12-03T16:09:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is correct, I think it should be:\n\n```\nwhile(!wait_event_interruptible_timeout(req-\u003ewaitq,\n\t\t\t\t\ttest_bit(FR_FINISHED, \u0026req-\u003eflags),\n\t\t\t\t\thang_check * (HZ / 2)));\n```\n\nThe whole point of this is to not arbitrarily attach a timeout to the hung task timeout and here you\u0027re going to be limited by 1/2 the hung task timeout which is not correct.",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 28
+      },
+      "revId": "079af3ed9389eefdc9b355b239d0c9d53c7909b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

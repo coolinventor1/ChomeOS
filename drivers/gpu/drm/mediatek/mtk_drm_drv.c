@@ -565,7 +565,8 @@ static bool mtk_drm_get_all_drm_priv(struct device *dev)
 	if (drm_priv->data->mmsys_dev_num == cnt) {
 		for (i = 0; i < MAX_MMSYS; i++)
 			for (j = 0; j < MAX_MMSYS; j++)
-				all_drm_priv[j]->all_drm_private[i] = all_drm_priv[i];
+				if (all_drm_priv[j])
+					all_drm_priv[j]->all_drm_private[i] = all_drm_priv[i];
 
 		return true;
 	}

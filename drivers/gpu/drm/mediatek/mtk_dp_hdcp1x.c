@@ -547,6 +547,9 @@ int dp_tx_hdcp1x_check_link(struct mtk_hdcp_info *hdcp_info)
 
 	mutex_lock(&mtk_dp->hdcp_mutex);
 
+	if (mtk_dp->hdcp_info.cancel_check)
+		goto end;
+
 	if (mtk_dp->hdcp_info.auth_status != AUTH_PASS)
 		goto end;
 

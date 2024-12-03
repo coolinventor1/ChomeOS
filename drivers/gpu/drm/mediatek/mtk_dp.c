@@ -4809,13 +4809,15 @@ static void mtk_dp_hdcp_disable(struct mtk_dp *mtk_dp)
 	if (mtk_dp->hdcp_info.auth_status == AUTH_ZERO)
 		goto end;
 
+	mtk_dp->hdcp_info.cancel_check = true;
+	cancel_delayed_work_sync(&mtk_dp->check_work);
+
 	if (mtk_dp->hdcp_info.auth_version == HDCP_VERSION_2X)
 		dp_tx_hdcp2x_disable(&mtk_dp->hdcp_info);
 	else if (mtk_dp->hdcp_info.auth_version == HDCP_VERSION_1X)
 		dp_tx_hdcp1x_disable(&mtk_dp->hdcp_info);
 
 end:
-	cancel_delayed_work_sync(&mtk_dp->check_work);
 	mtk_dp_hdcp_update_value(mtk_dp, DRM_MODE_CONTENT_PROTECTION_DESIRED);
 
 	mutex_unlock(&mtk_dp->hdcp_mutex);
@@ -4859,6 +4861,7 @@ static void mtk_dp_hdcp_handle(struct work_struct *data)
 		ret = dp_tx_hdcp1x_enable(&mtk_dp->hdcp_info);
 
 	if (!ret) {
+		mtk_dp->hdcp_info.cancel_check = false;
 		schedule_delayed_work(&mtk_dp->check_work, check_link_interval);
 		mtk_dp_hdcp_update_value(mtk_dp, DRM_MODE_CONTENT_PROTECTION_ENABLED);
 	}

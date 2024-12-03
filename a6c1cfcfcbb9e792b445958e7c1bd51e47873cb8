@@ -94,6 +94,30 @@
       },
       "revId": "a6c1cfcfcbb9e792b445958e7c1bd51e47873cb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd381f01_22c7ee39",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-12-03T05:27:29Z",
+      "side": 1,
+      "message": "\u003e Yeah, even watchdog itself won\u0027t see updated values until the next iteration\n\nAh, okay, so that actually makes things easier, because there is just a very small race window, or possibly none depending on when exactly the watchdog is programmed.",
+      "parentUuid": "dc08ad63_5c155a71",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 59
+      },
+      "revId": "a6c1cfcfcbb9e792b445958e7c1bd51e47873cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

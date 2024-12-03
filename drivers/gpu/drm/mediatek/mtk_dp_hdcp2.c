@@ -44,10 +44,6 @@ static void dp_tx_hdcp2x_set_auth_pass(struct mtk_hdcp_info *hdcp_info, bool ena
 		mtk_dp_update_bits(mtk_dp, REG_34A4_DP_TRANS_P0,
 				   HDCP22_AUTH_DONE_DP_TRANS_P0_FLDMASK,
 				   HDCP22_AUTH_DONE_DP_TRANS_P0_FLDMASK);
-	} else {
-		mtk_dp_update_bits(mtk_dp, REG_3400_DP_TRANS_P0, 0, HDCP_SEL_DP_TRANS_P0_FLDMASK);
-		mtk_dp_update_bits(mtk_dp, REG_34A4_DP_TRANS_P0, 0,
-				   HDCP22_AUTH_DONE_DP_TRANS_P0_FLDMASK);
 	}
 }
 
@@ -62,6 +58,15 @@ static int dp_tx_hdcp2x_enable_auth(struct mtk_hdcp_info *hdcp_info, bool enable
 		ret = tee_hdcp_enable_encrypt(hdcp_info, enable, HDCP_NONE);
 		if (ret)
 			return ret;
+
+		do {
+			udelay(200);
+		} while (mtk_dp_read(mtk_dp, REG_34A4_DP_TRANS_P0 + 1) & BIT(5));
+
+		mtk_dp_update_bits(mtk_dp, REG_3400_DP_TRANS_P0, 0, HDCP_SEL_DP_TRANS_P0_FLDMASK);
+		mtk_dp_update_bits(mtk_dp, REG_34A4_DP_TRANS_P0, 0,
+				   HDCP22_AUTH_DONE_DP_TRANS_P0_FLDMASK);
+
 		mtk_dp_update_bits(mtk_dp,
 				   REG_3000_DP_ENCODER0_P0,
 				   0, HDCP_FRAME_EN_DP_ENCODER0_P0_FLDMASK);
@@ -885,6 +890,9 @@ int dp_tx_hdcp2x_check_link(struct mtk_hdcp_info *hdcp_info)
 	int tmp = 0;
 
 	mutex_lock(&mtk_dp->hdcp_mutex);
+
+	if (mtk_dp->hdcp_info.cancel_check)
+		goto end;
 
 	if (mtk_dp->hdcp_info.auth_status != AUTH_PASS)
 		goto end;

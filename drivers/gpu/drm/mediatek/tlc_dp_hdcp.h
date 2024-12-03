@@ -96,6 +96,7 @@ struct hdcp2_info {
 
 struct mtk_hdcp_info {
 	bool g_init;
+	bool cancel_check;
 	u8 auth_status;
 	u8 auth_version;
 	u32 hdcp_content_type;

@@ -190,6 +190,30 @@
       },
       "revId": "079af3ed9389eefdc9b355b239d0c9d53c7909b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7720526a_a344e617",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-12-04T14:08:36Z",
+      "side": 1,
+      "message": "I wonder if a simple loop with a check on signal pending would be sufficient?",
+      "parentUuid": "c6c1bef0_cbf11d1e",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 28
+      },
+      "revId": "079af3ed9389eefdc9b355b239d0c9d53c7909b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -142,6 +142,30 @@
       },
       "revId": "079af3ed9389eefdc9b355b239d0c9d53c7909b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa4282f_d9c8f829",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-12-04T13:57:08Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to add this in the kernel for now to confirm if it\u0027s the issue, but the whole point of this wait being interruptible wait rather than an uniterruptible wait is that it can be killed by a userspace signal right?",
+      "parentUuid": "78714cd9_e12b763b",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 28
+      },
+      "revId": "079af3ed9389eefdc9b355b239d0c9d53c7909b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

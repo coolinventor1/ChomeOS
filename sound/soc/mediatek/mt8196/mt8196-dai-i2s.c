@@ -3276,6 +3276,8 @@ static const struct snd_soc_dapm_route mtk_dai_i2s_routes[] = {
 	/* SOF Downlink */
 	{"I2SOUT6_CH1", "DL1_CH1", "SOF_DMA_DL1"},
 	{"I2SOUT6_CH2", "DL1_CH2", "SOF_DMA_DL1"},
+	{"I2SOUT6_CH1", "DL_24CH_CH1", "SOF_DMA_DL_24CH"},
+	{"I2SOUT6_CH2", "DL_24CH_CH2", "SOF_DMA_DL_24CH"},
 
 	{"I2SOUT6", NULL, "I2SOUT6_CH1"},
 	{"I2SOUT6", NULL, "I2SOUT6_CH2"},

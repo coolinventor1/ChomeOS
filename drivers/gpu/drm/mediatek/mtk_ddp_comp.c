@@ -390,6 +390,8 @@ static const struct mtk_ddp_comp_funcs ddp_dvo = {
 };
 
 static const struct mtk_ddp_comp_funcs ddp_dsc = {
+	.clk_enable = mtk_dsc_clk_enable,
+	.clk_disable = mtk_dsc_clk_disable,
 	.config = mtk_dsc_config,
 	.start = mtk_dsc_start,
 	.stop = mtk_dsc_stop,

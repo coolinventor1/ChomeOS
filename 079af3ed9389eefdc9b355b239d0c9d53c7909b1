@@ -46,6 +46,30 @@
       },
       "revId": "079af3ed9389eefdc9b355b239d0c9d53c7909b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7185700e_9be3a6ae",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-12-04T03:15:10Z",
+      "side": 1,
+      "message": "No, the whole point here is exactly to abort long operations and avoid waiting for stalled operations forever.  `bio_submit_wait()` is a different thing, it silences the watchdog because some local I/O operations can take long time.  `FUSE`, in our case, can take forever, if we have unresponsive server, or bad network connection between local server and remote server, etc.",
+      "parentUuid": "ba31e018_353abb91",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 28
+      },
+      "revId": "079af3ed9389eefdc9b355b239d0c9d53c7909b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

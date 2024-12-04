@@ -166,6 +166,30 @@
       },
       "revId": "079af3ed9389eefdc9b355b239d0c9d53c7909b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c1bef0_cbf11d1e",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-12-04T14:06:45Z",
+      "side": 1,
+      "message": "\u003e If the task is killable, which it is, why not enforce the timeout in userspace\n\nI asked the same question and has the same idea in the chat.  I have no idea how to do that, and where that user-space watchdog should be.\n\nEven if I\u0027d have... the requests we are talking about are not killable, they are interruptible, but even for interrupted requests fuse queues interrupt (if the request is already in the user-space) and then falls-through to \"FORCE\" mode where it stays in wait_event() until user-space pings it.  Which is not what we want to.\n\nThe \"delete request and return\" exists only for killable requests, which is not what we use:\n\n```\n        if (!fc-\u003eno_interrupt) {\n                /* Any signal may interrupt this */\n                err \u003d wait_event_interruptible(req-\u003ewaitq,\n                                        test_bit(FR_FINISHED, \u0026req-\u003eflags));\n                if (!err)\n                        return;\n\n                set_bit(FR_INTERRUPTED, \u0026req-\u003eflags);\n                /* matches barrier in fuse_dev_do_read() */\n                smp_mb__after_atomic();\n                if (test_bit(FR_SENT, \u0026req-\u003eflags))\n                        queue_interrupt(req);\n        }\n\n        if (!test_bit(FR_FORCE, \u0026req-\u003eflags)) {\n                /* Only fatal signals may interrupt this */\n                err \u003d wait_event_killable(req-\u003ewaitq,\n                                        test_bit(FR_FINISHED, \u0026req-\u003eflags));\n                if (!err)\n                        return;\n\n                spin_lock(\u0026fiq-\u003elock);\n                /* Request is not yet in userspace, bail out */\n                if (test_bit(FR_PENDING, \u0026req-\u003eflags)) {\n                        list_del(\u0026req-\u003elist);\n                        spin_unlock(\u0026fiq-\u003elock);\n                        __fuse_put_request(req);\n                        req-\u003eout.h.error \u003d -EINTR;\n                        return;\n                }\n                spin_unlock(\u0026fiq-\u003elock);\n        }\n\n        /*\n         * Either request is already in userspace, or it was forced.\n         * Wait it out.\n         */\n        wait_event(req-\u003ewaitq, test_bit(FR_FINISHED, \u0026req-\u003eflags));\n```",
+      "parentUuid": "afa4282f_d9c8f829",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 28
+      },
+      "revId": "079af3ed9389eefdc9b355b239d0c9d53c7909b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

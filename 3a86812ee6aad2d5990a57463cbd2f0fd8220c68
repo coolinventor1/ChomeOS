@@ -16,6 +16,24 @@
       "message": "The original code looks good to me. \n\nBut if you have properly bisected, lets revert fast and fix later.",
       "revId": "3a86812ee6aad2d5990a57463cbd2f0fd8220c68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f5b16f_cb504728",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2024-12-04T00:15:09Z",
+      "side": 1,
+      "message": "Yeah. This was found in a bisect. It doesn\u0027t make sense to me yet either, though.\n\nFYI, I\u0027m combining the two reverts into one CL chain right now to resolve the merge conflict on the parent CL.",
+      "parentUuid": "887c6d52_e4f036ba",
+      "revId": "3a86812ee6aad2d5990a57463cbd2f0fd8220c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

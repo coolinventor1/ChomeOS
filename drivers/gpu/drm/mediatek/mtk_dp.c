@@ -5609,7 +5609,7 @@ struct mtk_dp_connector *mtk_dp_create_connector(struct mtk_dp *mtk_dp, enum dp_
 					DRM_MODE_PROP_ATOMIC, "dp_dsc_enable");
 	if (!prop) {
 		DP_MSG("create con, failed to create property dp_dsc_enable\n");
-		return -ENOMEM;
+		return ERR_PTR(-ENOMEM);
 	}
 	mtk_dp->mtk_connector[con_index]->prop_dsc_enable = prop;
 
@@ -5618,7 +5618,7 @@ struct mtk_dp_connector *mtk_dp_create_connector(struct mtk_dp *mtk_dp, enum dp_
 		"dp_dsc_cfg", sizeof(struct drm_dsc_config));
 	if (!prop) {
 		DP_MSG("create con, failed to create property dp_dsc_cfg\n");
-		return -ENOMEM;
+		return ERR_PTR(-ENOMEM);
 	}
 	mtk_dp->mtk_connector[con_index]->prop_dsc_cfg = prop;
 

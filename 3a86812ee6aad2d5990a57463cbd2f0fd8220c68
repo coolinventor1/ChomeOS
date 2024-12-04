@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "887c6d52_e4f036ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-12-04T00:12:53Z",
+      "side": 1,
+      "message": "The original code looks good to me. \n\nBut if you have properly bisected, lets revert fast and fix later.",
+      "revId": "3a86812ee6aad2d5990a57463cbd2f0fd8220c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

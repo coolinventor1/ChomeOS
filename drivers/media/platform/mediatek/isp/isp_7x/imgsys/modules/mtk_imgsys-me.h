@@ -9,7 +9,7 @@
 #ifndef _MTK_IMGSYS_ME_H_
 #define _MTK_IMGSYS_ME_H_
 
-#include "../imgsys/mtk_imgsys-dev.h"
+#include "../mtk_imgsys-dev.h"
 
 struct ipesys_me_clocks {
 	struct clk_bulk_data *clks;

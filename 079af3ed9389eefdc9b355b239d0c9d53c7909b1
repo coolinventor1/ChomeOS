@@ -94,6 +94,30 @@
       },
       "revId": "079af3ed9389eefdc9b355b239d0c9d53c7909b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5269ed24_f0588875",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-12-04T07:39:59Z",
+      "side": 1,
+      "message": "Upstream fuse-watchdog moves in similar direction. Once fuse-watchdog detects stalled request (60 seconds timeout at this moment) it kills the connection and all of its requests (pending or in-flight).",
+      "parentUuid": "4b4f536c_f646966d",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 28
+      },
+      "revId": "079af3ed9389eefdc9b355b239d0c9d53c7909b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

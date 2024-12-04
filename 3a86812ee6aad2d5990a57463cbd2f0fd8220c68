@@ -34,6 +34,24 @@
       "parentUuid": "887c6d52_e4f036ba",
       "revId": "3a86812ee6aad2d5990a57463cbd2f0fd8220c68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7255d7c_bdb8361a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-12-04T00:23:29Z",
+      "side": 1,
+      "message": "I thinkt that you can make a chain of reverts. No need to squash the two CLs.\n\nPlease coordinate with Sergey before you revert https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6011188",
+      "parentUuid": "66f5b16f_cb504728",
+      "revId": "3a86812ee6aad2d5990a57463cbd2f0fd8220c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

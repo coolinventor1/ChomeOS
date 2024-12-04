@@ -118,6 +118,30 @@
       },
       "revId": "079af3ed9389eefdc9b355b239d0c9d53c7909b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78714cd9_e12b763b",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2024-12-04T13:55:38Z",
+      "side": 1,
+      "message": "I guess what I\u0027m asking is why should the fuse timeout here be at all related to the hung task timeout? If the task is killable, which it is, why not enforce the timeout in userspace, that\u0027s the correct fix IMO. It\u0027s fine IMO to do the loop to prevent the hung task timeout but the actual timeout should come from something in userspace as this is a userspace daemon, and iiuc that\u0027s what fuse-watchdog does, no?",
+      "parentUuid": "5269ed24_f0588875",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 28
+      },
+      "revId": "079af3ed9389eefdc9b355b239d0c9d53c7909b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

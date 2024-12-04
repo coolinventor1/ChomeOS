@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f20a7f_02f00c5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2024-12-04T00:22:45Z",
+      "side": 1,
+      "message": "Sorry, Ricardo. My latest patchset dropped your CR+2.",
+      "revId": "cf758c3dd7fd9a476744484d676ba166f9cff18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

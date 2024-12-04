@@ -381,6 +381,9 @@ struct fuse_req {
 
 	/** fuse_mount this request belongs to */
 	struct fuse_mount *fm;
+
+	/** When (in jiffies) the request was created */
+	unsigned long create_time;
 };
 
 struct fuse_iqueue;
@@ -794,6 +797,20 @@ struct fuse_conn {
 
 	/** List of filesystems using this connection */
 	struct list_head mounts;
+<<<<<<< HEAD   (640350 Merge "CHROMIUM: Merge 'v5.10.234' into chromeos-5.10" into )
+=======
+
+	/* New writepages go into this bucket */
+	struct fuse_sync_bucket __rcu *curr_bucket;
+
+	/** IDR for passthrough requests */
+	struct idr passthrough_req;
+
+	/** Protects passthrough_req */
+	spinlock_t passthrough_req_lock;
+
+	struct task_struct *watchdog;
+>>>>>>> CHANGE (5bc7c6 CHROMIUM: fuse: add hung_request watchdog)
 };
 
 /*
@@ -1018,6 +1035,8 @@ void fuse_request_end(struct fuse_req *req);
 /* Abort all requests */
 void fuse_abort_conn(struct fuse_conn *fc);
 void fuse_wait_aborted(struct fuse_conn *fc);
+void init_fuse_watchdog(struct fuse_conn *fc);
+void terminate_fuse_watchdog(struct fuse_conn *fc);
 
 /**
  * Invalidate inode attributes

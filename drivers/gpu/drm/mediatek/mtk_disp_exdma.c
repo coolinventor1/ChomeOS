@@ -76,6 +76,9 @@
 #define DISP_REG_OVL_PITCH			0x2f4
 #define OVL_L0_SRC_PITCH				GENMASK(15, 0)
 #define OVL_L0_CONST_BLD				BIT(28)
+#define DISP_REG_OVL_L0_GUSER_EXT		0x2fc
+#define OVL_RDMA0_L0_VCSEL				BIT(5)
+#define OVL_RDMA0_HDR_L0_VCSEL				BIT(21)
 #define DISP_REG_OVL_CON			0x300
 #define DISP_OVL_CON_FLD_INT_MTX_SEL			GENMASK(19, 16)
 #define DISP_OVL_CON_INT_MTX_BT601_TO_RGB		(6 << 16)
@@ -309,6 +312,10 @@ void mtk_disp_exdma_config(struct device *dev, struct mtk_plane_state *state,
 	mtk_ddp_write_mask(cmdq_pkt, OVL_OP_8BIT_MODE | OVL_HG_FOVL_CK_ON | OVL_HF_FOVL_CK_ON,
 			   &priv->cmdq_reg, priv->regs, DISP_REG_OVL_EN_CON,
 			   OVL_OP_8BIT_MODE | OVL_HG_FOVL_CK_ON | OVL_HF_FOVL_CK_ON);
+
+	mtk_ddp_write_mask(cmdq_pkt, OVL_RDMA0_L0_VCSEL | OVL_RDMA0_HDR_L0_VCSEL,
+			   &priv->cmdq_reg, priv->regs, DISP_REG_OVL_L0_GUSER_EXT,
+			   OVL_RDMA0_L0_VCSEL | OVL_RDMA0_HDR_L0_VCSEL);
 
 	if (blend_mode == DRM_MODE_BLEND_PIXEL_NONE)
 		mtk_ddp_write_mask(cmdq_pkt, OVL_L0_CONST_BLD | pending->pitch,

@@ -111,6 +111,7 @@ struct mtk_dsc_data {
 struct mtk_dsc {
 	struct device *dev;
 	void __iomem *regs;
+	struct clk *clk;
 	struct mtk_ddp_comp	 ddp_comp;
 	const struct mtk_dsc_data *data;
 	struct drm_dsc_config dsc_cfg;
@@ -395,6 +396,25 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 		dev_info(dev, "wrong version minor");
 }
 
+int mtk_dsc_clk_enable(struct device *dev)
+{
+	struct mtk_dsc *dsc = dev_get_drvdata(dev);
+	int ret;
+
+	ret = clk_prepare_enable(dsc->clk);
+	if (ret < 0)
+		dev_info(dsc->dev, "Failed to enable clk:%d\n", ret);
+
+	return ret;
+}
+
+void mtk_dsc_clk_disable(struct device *dev)
+{
+	struct mtk_dsc *dsc = dev_get_drvdata(dev);
+
+	clk_disable_unprepare(dsc->clk);
+}
+
 static int mtk_dsc_bind(struct device *dev, struct device *master,
 			void *data)
 {
@@ -448,6 +468,11 @@ static int mtk_dsc_probe(struct platform_device *pdev)
 	ret = component_add(dev, &mtk_dsc_component_ops);
 	if (ret)
 		return dev_err_probe(dev, ret, "Failed to add component.\n");
+
+	dsc->clk = devm_clk_get(dsc->dev, NULL);
+	if (IS_ERR(dsc->clk))
+		return dev_err_probe(dev, PTR_ERR(dsc->clk),
+				     "Failed to get clock\n");
 
 	dev_info(dsc->dev, "done\n");
 

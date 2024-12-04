@@ -52,6 +52,24 @@
       "parentUuid": "66f5b16f_cb504728",
       "revId": "3a86812ee6aad2d5990a57463cbd2f0fd8220c68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24dbe1dc_65dba330",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2024-12-04T00:25:47Z",
+      "side": 1,
+      "message": "👍 Yeah. I\u0027m not squashing. I\u0027ll check in with Sergey though and share what I\u0027ve found so far.\n\nWe will also need to comment upstream about the issue that I\u0027m seeing.",
+      "parentUuid": "d7255d7c_bdb8361a",
+      "revId": "3a86812ee6aad2d5990a57463cbd2f0fd8220c68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

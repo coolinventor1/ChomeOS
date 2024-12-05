@@ -3,6 +3,7 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
+#include <asm/delay.h>
 #include <linux/kernel.h>
 #include <linux/dma-mapping.h>
 
@@ -12,6 +13,8 @@
 #include "mvpu_plat.h"
 #include "linux/soc/mediatek/apu_mvpu_config.h"
 
+#define PLAT_POLL_TIMEOUT	(1000*100)	// 1000 ms
+#define PLAT_POLL_PERIOD	(10)	// 10 us
 
 int mvpu_config_init(struct mtk_apu *apu)
 {
@@ -20,9 +23,22 @@ int mvpu_config_init(struct mtk_apu *apu)
 	dma_addr_t mvpu_da_l1;
 	dma_addr_t mvpu_da_itcm;
 	struct mtk_apu_mvpu_preempt_data *info;
-	struct mvpu_preempt_buffer *preempt_buffer = &g_mvpu_platdata->preempt_buffer;
-	uint32_t nr_core_ids = g_mvpu_platdata->core_num;
-	uint32_t sw_preemption_level = g_mvpu_platdata->sw_preemption_level;
+	struct mvpu_preempt_buffer *preempt_buffer;
+	uint32_t nr_core_ids;
+	uint32_t sw_preemption_level;
+
+	while (g_mvpu_platdata == NULL)
+		for (int i=0; i<PLAT_POLL_TIMEOUT; i++)
+			udelay(PLAT_POLL_PERIOD);
+
+	if (g_mvpu_platdata == NULL) {
+		pr_err("%s: g_mvpu_platdata is NULL\n", __func__);
+		return -EINVAL;
+	}
+
+	preempt_buffer = &g_mvpu_platdata->preempt_buffer;
+	nr_core_ids = g_mvpu_platdata->core_num;
+	sw_preemption_level = g_mvpu_platdata->sw_preemption_level;
 
 	pr_info("%s core number = %d, sw_preemption_level = 0x%x\n", __func__,
 			nr_core_ids, sw_preemption_level);

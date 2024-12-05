@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc2f540_8948a546",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551422
+      },
+      "writtenOn": "2024-12-05T05:34:42Z",
+      "side": 1,
+      "message": "Notes on some similar changes I was experimenting with",
+      "revId": "b40db77bcb2568ab788193818daeebacbf7034dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9495f738_5592d5e2",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1551422
+      },
+      "writtenOn": "2024-12-05T05:34:42Z",
+      "side": 1,
+      "message": "I was playing with this too.  I had to also set SND_SOC_MT8196\u003dm and SND_SOC_RT5682S\u003dm to get a fully modular audio stack.  Even then I couldn\u0027t get the PCM devices to re-probe correctly, but maybe that\u0027s addressed by the larger CL?",
+      "revId": "b40db77bcb2568ab788193818daeebacbf7034dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

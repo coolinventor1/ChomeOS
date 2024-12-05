@@ -248,6 +248,8 @@ static int mt8196_apu_top_pb(struct platform_device *pdev)
 	else
 		dev_info(&pdev->dev, "%s: registered devfreq\n", __func__);
 
+	dev_set_drvdata(&pdev->dev, &apupw);
+
 	return ret;
 }
 

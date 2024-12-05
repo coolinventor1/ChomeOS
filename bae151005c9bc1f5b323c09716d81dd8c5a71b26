@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6450cd30_fb69c8af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1584967
+      },
+      "writtenOn": "2024-12-05T17:23:05Z",
+      "side": 1,
+      "message": "It is upstream: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dd5e79eeba3086a52593b295ac4bf6eddd64d4aad",
+      "parentUuid": "504d255e_df805347",
+      "revId": "bae151005c9bc1f5b323c09716d81dd8c5a71b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f1c768_dc5dcbbc",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-12-05T14:02:43Z",
+      "side": 1,
+      "message": "It is discouraged to implement retries like this.\n\nIt is preferred to have a main function to do the retries. Goto should only used for error handling.\n\n```\nev620_send_command_retry() {\n   for (i \u003d\u003d 0 ; i\u003c N_RETRIES; i++) {\n      ret \u003dev620_send_command_retry();\n      if (!ret)\n          break;\n\n   }\n   return ret;\n}\n```",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 14
+      },
+      "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07fe4c95_700af7dd",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-12-05T14:02:43Z",
+      "side": 1,
+      "message": "nit: move this to the beggining of the function",
+      "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c8f5641_51edb868",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-12-05T14:02:43Z",
+      "side": 1,
+      "message": "nit: I would just write `packetid++` here",
+      "range": {
+        "startLine": 91,
+        "startChar": 14,
+        "endLine": 91,
+        "endChar": 22
+      },
+      "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "729a7249_ab02d436",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-12-05T14:02:43Z",
+      "side": 1,
+      "message": "There is no lock mechanism required to access the module after i2c_hid_core_probe() has been called.\n\nWhat happens if the hid subsystem makes i2c calls interleaved with yours?",
+      "range": {
+        "startLine": 506,
+        "startChar": 11,
+        "endLine": 506,
+        "endChar": 40
+      },
+      "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301acf78_fc603239",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-12-05T14:02:43Z",
+      "side": 1,
+      "message": "I guess the issue that you are facing is that the device is for some reason dying while it is in use.\n\nI do not believe that handling it with a thread is the right way to fix it. Can\u0027t you solve it in the firmare? You might have some challeges landing this upstream.\n\n\nA slightly better version of this can be:\n\n\n```\nprobe() {\n   ret \u003d  ev620_flashless_hid_probe(client);\n   if (ret)\n      return ret;\n   schedule_delayed_work(is_hardware alive)\n   return;\n }\n```\n\nBut please make sure that:\n- It is absolutely impossible to fix this in the hardware (can you at least describe when the device will die).\n- You do not have any race condition with the i2c_hid code",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 13
+      },
+      "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

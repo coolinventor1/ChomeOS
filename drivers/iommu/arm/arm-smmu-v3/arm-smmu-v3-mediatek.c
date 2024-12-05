@@ -559,7 +559,7 @@ struct arm_smmu_device *arm_smmu_v3_impl_mtk_init(struct arm_smmu_device *smmu)
 			return ERR_PTR(-ENODEV);
 		}
 
-		if (!parent_pdev->dev.driver) {
+		if (!device_is_bound(&parent_pdev->dev)) {
 			dev_err(dev, "Delay since its parent driver is not ready.\n");
 			return ERR_PTR(-EPROBE_DEFER);
 		}

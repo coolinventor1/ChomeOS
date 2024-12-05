@@ -16,6 +16,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8729429257791455153) is being automatically retried for the following reasons:\n- Some child builders are now retryable:nissa-cq, rex-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "477db59d1d852fc219f28215eca4c5f8d430bd3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762f248a_c0af3336",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001886
+      },
+      "writtenOn": "2024-12-05T13:33:34Z",
+      "side": 1,
+      "message": "This is same as the one in the Intel series: https://crrev.com/c/6059154. I think we would prefer merge the Intel one to avoid duplication and merge conflict.",
+      "revId": "477db59d1d852fc219f28215eca4c5f8d430bd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

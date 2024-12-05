@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e99dac41_42b98941",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-12-05T07:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09204aec_7938987b",
+      "range": {
+        "startLine": 189,
+        "startChar": 7,
+        "endLine": 189,
+        "endChar": 24
+      },
+      "revId": "54cadaea7dc6189bcb38056c9c41a3c3aaa9d2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed343bac_e230d659",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d98861d7_56f9cde3",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-12-05T07:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed343bac_e230d659",
+      "range": {
+        "startLine": 104,
+        "startChar": 84,
+        "endLine": 104,
+        "endChar": 85
+      },
+      "revId": "54cadaea7dc6189bcb38056c9c41a3c3aaa9d2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cccc1cc_942b6f55",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-12-05T02:50:33Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 130,
+        "startChar": 84,
+        "endLine": 130,
+        "endChar": 85
+      },
+      "revId": "54cadaea7dc6189bcb38056c9c41a3c3aaa9d2bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f39851d_aeb542a9",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-12-05T07:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cccc1cc_942b6f55",
       "range": {
         "startLine": 130,
         "startChar": 84,

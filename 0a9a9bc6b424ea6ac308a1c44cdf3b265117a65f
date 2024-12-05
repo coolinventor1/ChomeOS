@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "facd2bb1_3c746aaa",
+        "filename": "mm/memblock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2201,
+      "author": {
+        "id": 1508185
+      },
+      "writtenOn": "2024-12-05T09:37:28Z",
+      "side": 1,
+      "message": "Is this \u0027__init\u0027 required?",
+      "range": {
+        "startLine": 2201,
+        "startChar": 12,
+        "endLine": 2201,
+        "endChar": 18
+      },
+      "revId": "0a9a9bc6b424ea6ac308a1c44cdf3b265117a65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

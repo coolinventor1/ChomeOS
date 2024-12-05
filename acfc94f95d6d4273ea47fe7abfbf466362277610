@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f342bfcf_49014d5b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-12-05T02:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5060ffb0_eb7cc5ec",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46309320_914ebbf3",
@@ -112,6 +136,30 @@
       "writtenOn": "2024-05-13T01:24:32Z",
       "side": 1,
       "message": "do we need a name for it?",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6fbb4a_fcbe9210",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-12-05T02:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46309320_914ebbf3",
       "range": {
         "startLine": 27,
         "startChar": 1,
@@ -145,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c88703_6a11e170",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-12-05T02:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31982434_489b4ec1",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 15
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5cd97c9_9feacbec",
@@ -168,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05086a40_64e868bd",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-12-05T02:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5cd97c9_9feacbec",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d70afa5e_335cb4e5",
@@ -181,6 +277,30 @@
       "writtenOn": "2024-05-13T01:24:32Z",
       "side": 1,
       "message": "Please clean up the unused fields.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5956f1d2_0c2235fc",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-12-05T02:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d70afa5e_335cb4e5",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -237,6 +357,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f29b31f_15b9a0e7",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-12-05T02:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c19dec14_61357b75",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 41
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "389eb4be_f3fbf72d",
@@ -250,6 +394,30 @@
       "writtenOn": "2024-05-13T01:24:32Z",
       "side": 1,
       "message": "remove",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 45
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd8b795a_af6a0736",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-12-05T02:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "389eb4be_f3fbf72d",
       "range": {
         "startLine": 337,
         "startChar": 0,
@@ -283,6 +451,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc36c75_b2e59289",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-12-05T02:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52fb2fcc_9f9c62f9",
+      "range": {
+        "startLine": 372,
+        "startChar": 4,
+        "endLine": 372,
+        "endChar": 24
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "915fdb07_98b0dd52",
@@ -296,6 +488,30 @@
       "writtenOn": "2024-05-13T01:24:32Z",
       "side": 1,
       "message": "remove",
+      "range": {
+        "startLine": 514,
+        "startChar": 1,
+        "endLine": 514,
+        "endChar": 62
+      },
+      "revId": "acfc94f95d6d4273ea47fe7abfbf466362277610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ffa7d5a_647dcd42",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-scp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2024-12-05T02:50:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "915fdb07_98b0dd52",
       "range": {
         "startLine": 514,
         "startChar": 1,

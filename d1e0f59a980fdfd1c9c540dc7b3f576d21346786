@@ -1,5 +1,40 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd1b110_ab6541fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2024-12-05T11:22:28Z",
+      "side": 1,
+      "message": "there are internal targets which has ACTIVE_TCS \u003d 0, if that is the case and we borrow sleep/wake TCS for active transaction, not caching will not work as the data in sleep/wake TCS will be lost.",
+      "revId": "d1e0f59a980fdfd1c9c540dc7b3f576d21346786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14ceef0_9c421502",
+        "filename": "drivers/soc/qcom/rpmh.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2024-12-05T11:22:28Z",
+      "side": 1,
+      "message": "has OSI does not guarantee that it is also enabled, it only tells if firmware supports OSI or not. depends on the device tree idle stats are flattened or hierarchical kept.",
+      "revId": "d1e0f59a980fdfd1c9c540dc7b3f576d21346786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

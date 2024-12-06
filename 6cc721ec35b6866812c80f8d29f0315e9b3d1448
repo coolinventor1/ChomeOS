@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9b57f2_9c965ad3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-06T12:29:40Z",
+      "side": 1,
+      "message": "Do we have a feature request issue specifically for Rauru?",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "6cc721ec35b6866812c80f8d29f0315e9b3d1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61eeab99_6854e0c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-06T12:29:40Z",
+      "side": 1,
+      "message": "emerge-rauru sys-kernel/chromeos-kernel-6_6\n\n(this applies to all CLs in the Rauru kernel ToT)",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 49
+      },
+      "revId": "6cc721ec35b6866812c80f8d29f0315e9b3d1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063ade40_4e520972",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-06T12:29:40Z",
+      "side": 1,
+      "message": "b:379039600",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "6cc721ec35b6866812c80f8d29f0315e9b3d1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e012c340_64ded5eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-06T12:29:40Z",
+      "side": 1,
+      "message": "The patch itself LGTM, just to fix the commit messages for tracking and bots.\n\nYou can move this to the bottom of ToT, then we can start merging it.\n\nBTW, do we need \n`[PATCH v6 3/8] soc: mediatek: cmdq: Add cmdq_pkt_logic_command to support math operation` and \n`[PATCH v6 4/8] mailbox: mtk-cmdq: Support GCE loop packets in interrupt handler`?\n\nhttps://lore.kernel.org/all/20240525230810.24623-4-jason-jh.lin@mediatek.com/",
+      "revId": "6cc721ec35b6866812c80f8d29f0315e9b3d1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

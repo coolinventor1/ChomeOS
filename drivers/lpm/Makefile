@@ -1,0 +1,38 @@
+LPM_BUILD_FOLDER=$(srctree)/drivers/lpm
+
+ccflags-y += -I$(LPM_BUILD_FOLDER)/inc/
+ccflags-y += -I$(LPM_BUILD_FOLDER)
+
+subdir-ccflags-y += -I$(LPM_BUILD_FOLDER)/inc/
+subdir-ccflags-y += -I$(LPM_BUILD_FOLDER)/lpm_trace_event/
+subdir-ccflags-y += -I$(LPM_BUILD_FOLDER)/mtk_lpm_fs/
+
+#mtk-lpm fs source files
+include $(LPM_BUILD_FOLDER)/mtk_lpm_fs/Makefile
+ccflags-y += -I$(LPM_BUILD_FOLDER)/mtk_lpm_fs/
+MTK_LPM_FS = $(mtk_lpm_fs_objs:%.o=mtk_lpm_fs/%.o)
+
+#mtk-lpm platform source files
+include $(LPM_BUILD_FOLDER)/platform/Makefile
+ccflags-y += -I$(LPM_BUILD_FOLDER)/platform/
+LPM_PLATFORM = $(lpm_platform_objs:%.o=platform/%.o)
+
+#mtk-lpm trace evetn source files
+include $(LPM_BUILD_FOLDER)/lpm_trace_event/Makefile
+ccflags-y += -I$(LPM_BUILD_FOLDER)/lpm_trace_event/
+ccflags-y += -I$(LPM_BUILD_FOLDER)/inc/lpm_trace_event/
+ccflags-y += ${lpm_trace_event_cflags}
+LPM_TRACEEVENT = $(lpm_trace_event_objs:%.o=lpm_trace_event/%.o)
+
+#mtk-lpm common source files
+LPM_MODULE += lpm_module.o
+LPM_MODULE += lpm_call.o
+LPM_MODULE += lpm_registry.o
+
+#Generic build
+LPM_SRC = $(LPM_MODULE) $(MTK_LPM_FS) $(LPM_PLATFORM)
+obj-y = mtk-lpm.o
+mtk-lpm-objs += $(LPM_SRC)
+
+obj-y += lpm_trace_event/
+obj-y += modules/

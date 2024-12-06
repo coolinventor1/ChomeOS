@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe09c5a_5ab4b31a",
+        "filename": "net/netfilter/nft_set_pipapo.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-12-06T06:17:04Z",
+      "side": 1,
+      "message": "changed nft_piapo_field to const struct",
+      "revId": "dae72889ce0b1b9ab9ba3ef87fd2d319281f5d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96bef404_65600c68",
+        "filename": "net/netfilter/nft_set_pipapo.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-12-06T06:17:04Z",
+      "side": 1,
+      "message": "changed nft_piapo_field to const struct.",
+      "revId": "dae72889ce0b1b9ab9ba3ef87fd2d319281f5d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd002f50_d7dbe730",
+        "filename": "net/netfilter/nft_set_pipapo.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-12-06T06:17:04Z",
+      "side": 1,
+      "message": "CQ was failing due to nft_piapo_field not being const struct, this was done in upstream too.",
+      "revId": "dae72889ce0b1b9ab9ba3ef87fd2d319281f5d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd62bd88_582b2358",
+        "filename": "net/netfilter/nft_set_pipapo.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2024-12-06T06:17:04Z",
+      "side": 1,
+      "message": "CQ was failing due to nft_piapo_field not being const struct, this was done in upstream too.",
+      "revId": "dae72889ce0b1b9ab9ba3ef87fd2d319281f5d0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

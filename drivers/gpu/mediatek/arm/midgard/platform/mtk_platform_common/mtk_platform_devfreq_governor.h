@@ -20,7 +20,6 @@ int mtk_devfreq_governor_term(struct kbase_device *kbdev);
 int mtk_devfreq_init_freq_table(struct kbase_device *kbdev,
 							struct devfreq_dev_profile *dp);
 
-int mtk_devfreq_get_cur_gpu_rate(u32 *freq_hz);
 #endif
 
 #endif /* __MTK_GPU_DEVFREQ_GOVERNOR_H__ */

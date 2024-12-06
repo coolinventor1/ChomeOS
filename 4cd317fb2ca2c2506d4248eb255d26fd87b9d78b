@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "affb3c6b_0123f4e0",
+        "filename": "fs/fuse/dev.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-12-06T03:45:34Z",
+      "side": 1,
+      "message": "The thing that \"scared\" me was that `!connected` means that we should kill that connection, we should not be running watchdog on such a connection, so `goto sleep` here might not do what is needed, at the same time if `!connected` then `kthread_stop()` should be done from somewhere by now, so we are not really supposed to still be in this loop at this point.  So in the end I decided to drop it, because it\u0027s sort of non-trivial.",
+      "parentUuid": "dbdca689_7a2a8edf",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "4cd317fb2ca2c2506d4248eb255d26fd87b9d78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ca34df72_5a4c9fe0",
         "filename": "fs/fuse/dev.c",
         "patchSetId": 14

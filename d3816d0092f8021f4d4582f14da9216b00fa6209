@@ -132,6 +132,30 @@
       },
       "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc06ea4_2d8fe87d",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-12-06T12:13:29Z",
+      "side": 1,
+      "message": "I understand that, but I think this code will race with i2c_hid. I think they expect that none uses the i2c devices while they own the code.\n\nThis should be fixed in firmware.",
+      "parentUuid": "a998b386_e5456a45",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 13
+      },
+      "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

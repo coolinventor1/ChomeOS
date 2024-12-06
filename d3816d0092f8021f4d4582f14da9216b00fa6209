@@ -108,6 +108,30 @@
       },
       "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a998b386_e5456a45",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 3584063
+      },
+      "writtenOn": "2024-12-06T10:57:16Z",
+      "side": 1,
+      "message": "\"Handling with a thread\" suggests a process of ensuring that the firmware we have loaded remains intact and operational, unaffected by any unexpected circumstances.\nThe primary concern is maintaining a continuous power supply. Any power loss could lead us revert to its default configuration, disabling essential features like presence and attention detection. Additionally, the current method of verifying our device\u0027s state is not entirely accurate.",
+      "parentUuid": "301acf78_fc603239",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 13
+      },
+      "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

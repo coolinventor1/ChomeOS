@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb59f73_feee5e3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-12-06T00:30:33Z",
+      "side": 1,
+      "message": "Please squash into the parent patch and abandon this. There\u0027s no reason to keep an extra patch in the stack.",
+      "revId": "e734d1c8b153c21aca27b89ef657bca5836151b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+obj-$(CONFIG_MTK_LOW_POWER_MODULE) += v2/

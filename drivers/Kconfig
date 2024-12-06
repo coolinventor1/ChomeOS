@@ -247,4 +247,6 @@ source "drivers/cdx/Kconfig"
 
 source "drivers/pkglist/Kconfig"
 
+source "drivers/lpm/Kconfig"
+
 endmenu

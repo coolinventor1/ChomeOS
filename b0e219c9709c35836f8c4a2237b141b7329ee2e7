@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbfc6ba2_8ff69c66",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi-sku0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-12-06T00:32:13Z",
+      "side": 1,
+      "message": "whitespace damage",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 1
+      },
+      "revId": "b0e219c9709c35836f8c4a2237b141b7329ee2e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e471aeff_9fea316c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi-sku0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-12-06T00:32:13Z",
+      "side": 1,
+      "message": "Please have a newline at the end of the file.",
+      "revId": "b0e219c9709c35836f8c4a2237b141b7329ee2e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

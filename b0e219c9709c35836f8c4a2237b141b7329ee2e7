@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b81b1d_b8493a10",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi-sku0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1549192
+      },
+      "writtenOn": "2024-12-06T03:38:12Z",
+      "side": 1,
+      "message": "fix on https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6073889/1",
+      "parentUuid": "cbfc6ba2_8ff69c66",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 1
+      },
+      "revId": "b0e219c9709c35836f8c4a2237b141b7329ee2e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e471aeff_9fea316c",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-12-06T00:32:13Z",
       "side": 1,
       "message": "Please have a newline at the end of the file.",
+      "revId": "b0e219c9709c35836f8c4a2237b141b7329ee2e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6831a26_f6cf2882",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi-sku0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1549192
+      },
+      "writtenOn": "2024-12-06T03:38:12Z",
+      "side": 1,
+      "message": "fix on https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6073889/1",
+      "parentUuid": "e471aeff_9fea316c",
       "revId": "b0e219c9709c35836f8c4a2237b141b7329ee2e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

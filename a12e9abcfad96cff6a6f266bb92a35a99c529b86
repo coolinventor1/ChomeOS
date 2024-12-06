@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8fa17fa_d81cbe0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-06T12:33:36Z",
+      "side": 1,
+      "message": "Do we still have all these conflicts mentioned by Sean Paul (bot) on v6.6? I\u0027d expect a cleaner apply comparing to v6.1...?",
+      "revId": "a12e9abcfad96cff6a6f266bb92a35a99c529b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

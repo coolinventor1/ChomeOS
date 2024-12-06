@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1626524f_8435a15b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-12-06T01:12:27Z",
+      "side": 1,
+      "message": "This feels like it should be squashed into the original CL adding Rauru and then abandoned. Please yell if you disagree.",
+      "revId": "487c02c74063af9fa76f3c06d8b8bf3a21f81524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

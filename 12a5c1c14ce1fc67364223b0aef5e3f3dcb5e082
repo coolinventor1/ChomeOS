@@ -16,6 +16,23 @@
       "message": "git push origin HEAD:refs/for/main",
       "revId": "12a5c1c14ce1fc67364223b0aef5e3f3dcb5e082",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c5208a_3736588c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3777662
+      },
+      "writtenOn": "2024-12-07T06:38:50Z",
+      "side": 1,
+      "message": "Linux kernel with ChromiumOS branches",
+      "revId": "12a5c1c14ce1fc67364223b0aef5e3f3dcb5e082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

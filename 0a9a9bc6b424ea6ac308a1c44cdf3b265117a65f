@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d2ee7b8_6cdb55ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3490892
+      },
+      "writtenOn": "2024-12-08T18:18:05Z",
+      "side": 1,
+      "message": "I\u0027ve reviewed the code and tested on ChromeOS 6.6 (built from commit ebfb3a7ab8), all seems fine. There\u0027s the change in the function strscpy(), but that\u0027s just due to the function signature change in recent kernels, which makes total sense in a backport. Cheers!",
+      "revId": "0a9a9bc6b424ea6ac308a1c44cdf3b265117a65f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "facd2bb1_3c746aaa",

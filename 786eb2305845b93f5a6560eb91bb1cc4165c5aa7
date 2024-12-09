@@ -39,6 +39,30 @@
       },
       "revId": "786eb2305845b93f5a6560eb91bb1cc4165c5aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd56638_fb893042",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans-gen2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1110572
+      },
+      "writtenOn": "2024-12-09T21:57:28Z",
+      "side": 1,
+      "message": "Tried to... but apparently I can\u0027t override Miri\u0027s change 😞",
+      "parentUuid": "6bc2c907_17326e5c",
+      "range": {
+        "startLine": 539,
+        "startChar": 3,
+        "endLine": 539,
+        "endChar": 38
+      },
+      "revId": "786eb2305845b93f5a6560eb91bb1cc4165c5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

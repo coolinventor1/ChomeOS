@@ -131,6 +131,42 @@
 	status = "disable";
 };
 
+&spi0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi0_pins>;
+	status = "disable";
+};
+
+&spi1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi1_pins>;
+	status = "disable";
+};
+
+&spi2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi2_pins>;
+	status = "disable";
+};
+
+&spi3 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi3_pins>;
+	status = "disable";
+};
+
+&spi4 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi4_pins>;
+	status = "disable";
+};
+
+&spi5 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi5_pins>;
+	status = "disable";
+};
+
 &pcie {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pcie_pins_default>;
@@ -225,6 +261,60 @@
 			pinmux = <PINMUX_GPIO68__FUNC_SDA8>,
 					<PINMUX_GPIO67__FUNC_SCL8>;
 			bias-disable;
+		};
+	};
+
+	spi0_pins: spi0-default {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO69__FUNC_SPIM0_CSB>,
+				<PINMUX_GPIO70__FUNC_SPIM0_CLK>,
+				<PINMUX_GPIO71__FUNC_SPIM0_MO>,
+				<PINMUX_GPIO72__FUNC_SPIM0_MI>;
+		};
+	};
+
+	spi1_pins: spi1-default {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO73__FUNC_SPIM1_CSB>,
+				<PINMUX_GPIO74__FUNC_SPIM1_CLK>,
+				<PINMUX_GPIO75__FUNC_SPIM1_MO>,
+				<PINMUX_GPIO76__FUNC_SPIM1_MI>;
+		};
+	};
+
+	spi2_pins: spi2-default {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO77__FUNC_SPIM2_CSB>,
+				<PINMUX_GPIO78__FUNC_SPIM2_CLK>,
+				<PINMUX_GPIO79__FUNC_SPIM2_MO>,
+				<PINMUX_GPIO80__FUNC_SPIM2_MI>;
+		};
+	};
+
+	spi3_pins: spi3-default {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO0__FUNC_SPIM3_A_CSB>,
+				<PINMUX_GPIO1__FUNC_SPIM3_A_CLK>,
+				<PINMUX_GPIO2__FUNC_SPIM3_A_MO>,
+				<PINMUX_GPIO3__FUNC_SPIM3_A_MI>;
+		};
+	};
+
+	spi4_pins: spi4-default {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO4__FUNC_SPIM4_A_CSB>,
+				<PINMUX_GPIO5__FUNC_SPIM4_A_CLK>,
+				<PINMUX_GPIO6__FUNC_SPIM4_A_MO>,
+				<PINMUX_GPIO7__FUNC_SPIM4_A_MI>;
+		};
+	};
+
+	spi5_pins: spi5-default {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO8__FUNC_SPIM5_A_CSB>,
+				<PINMUX_GPIO9__FUNC_SPIM5_A_CLK>,
+				<PINMUX_GPIO10__FUNC_SPIM5_A_MO>,
+				<PINMUX_GPIO11__FUNC_SPIM5_A_MI>;
 		};
 	};
 

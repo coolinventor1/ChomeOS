@@ -239,11 +239,34 @@ static const struct i2c_algorithm ec_i2c_algorithm = {
 	.functionality	= ec_i2c_functionality,
 };
 
+static int ec_i2c_passthru_protect_status(struct cros_ec_device *ec,
+					       int i2c_port, int *status)
+{
+	struct ec_params_i2c_passthru_protect params = {
+		.subcmd = EC_CMD_I2C_PASSTHRU_PROTECT_STATUS,
+		.port = i2c_port,
+	};
+	struct ec_response_i2c_passthru_protect response;
+	int result;
+
+	result = cros_ec_cmd(ec, 0, EC_CMD_I2C_PASSTHRU_PROTECT, &params,
+			     sizeof(params), &response, sizeof(response));
+	if (result < 0)
+		return result;
+	if (result < sizeof(response))
+		return -1;
+
+	*status = response.status;
+
+	return 0;
+}
+
 static int ec_i2c_probe(struct platform_device *pdev)
 {
 	struct cros_ec_device *ec = dev_get_drvdata(pdev->dev.parent);
 	struct device *dev = &pdev->dev;
 	struct ec_i2c_device *bus = NULL;
+	int protect_status;
 	u32 remote_bus;
 	int err;
 
@@ -262,6 +285,10 @@ static int ec_i2c_probe(struct platform_device *pdev)
 		return err;
 	}
 	bus->remote_bus = remote_bus;
+
+	if (!ec_i2c_passthru_protect_status(ec, remote_bus, &protect_status) &&
+	    protect_status)
+		return -EPERM;
 
 	bus->ec = ec;
 	bus->dev = dev;

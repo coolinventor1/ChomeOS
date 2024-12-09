@@ -1229,9 +1229,9 @@ static const struct mtk_mux ck_muxes[] = {
 		CLK_CFG_13, CLK_CFG_13_SET, CLK_CFG_13_CLR,
 		16, 1, 23, CLK_CFG_UPDATE1, TOP_MUX_ADSP_SHIFT,
 		CLK_FENC_STATUS_MON_1, 9),
-	MUX_CLR_SET_UPD(CLK_CK_ADSP_UARTHUB_BCLK_SEL, "ck_adsp_uarthub_b_sel",
+	MUX_GATE_CLR_SET_UPD(CLK_CK_ADSP_UARTHUB_BCLK_SEL, "ck_adsp_uarthub_b_sel",
 		ck_adsp_uarthub_b_parents, CLK_CFG_13, CLK_CFG_13_SET,
-		CLK_CFG_13_CLR, 24, 2,
+		CLK_CFG_13_CLR, 24, 2, 31,
 		CLK_CFG_UPDATE1, TOP_MUX_ADSP_UARTHUB_BCLK_SHIFT),
 	/* CLK_CFG_14 */
 	MUX_GATE_FENC_CLR_SET_UPD(CLK_CK_DPMAIF_MAIN_SEL, "ck_dpmaif_main_sel", ck_dpmaif_main_parents,

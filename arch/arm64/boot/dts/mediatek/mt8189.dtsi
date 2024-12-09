@@ -2561,6 +2561,43 @@
 						  "ck_26m";
 		};
 
+		vdec@16000000 {
+			compatible = "mediatek,mt8189-vcodec-dec";
+			reg = <0 0x16000000 0 0x1000>;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			ranges = <0 0 0 0x16000000 0 0x26000>;
+			dma-ranges = <0x1 0x0 0x0 0x40000000 0x0 0xfff00000>;
+			iommus = <&mm_iommu M4U_L4_P0_HW_VDEC_MC_EXT>;
+			mediatek,scp = <&scp>;
+
+			vcodec_core: video-codec@16025000 {
+				compatible = "mediatek,mtk-vcodec-core";
+				reg = <0 0x25000 0 0x1000>;
+				iommus = <&mm_iommu M4U_L4_P0_HW_VDEC_MC_EXT>,
+					 <&mm_iommu M4U_L4_P1_HW_VDEC_UFO_EXT>,
+					 <&mm_iommu M4U_L4_P2_HW_VDEC_PP_EXT>,
+					 <&mm_iommu M4U_L4_P3_HW_VDEC_PRED_RD_EXT>,
+					 <&mm_iommu M4U_L4_P4_HW_VDEC_PRED_WR_EXT>,
+					 <&mm_iommu M4U_L4_P5_HW_VDEC_PPWRAP_EXT>,
+					 <&mm_iommu M4U_L4_P6_HW_VDEC_TILE_EXT>,
+					 <&mm_iommu M4U_L4_P7_HW_VDEC_VLD_EXT>,
+					 <&mm_iommu M4U_L4_P8_HW_VDEC_VLD2_EXT>,
+					 <&mm_iommu M4U_L4_P9_HW_VDEC_AVC_MV_EXT>,
+					 <&mm_iommu M4U_L4_P10_HW_VDEC_RG_CTRL_DMA_EXT>,
+					 <&mm_iommu M4U_L4_P11_HW_VDEC_UFO_ENC_EXT>;
+				interrupts = <GIC_SPI 488 IRQ_TYPE_LEVEL_HIGH 0>;
+				clocks = <&topckgen_clk CLK_TOP_VDEC_SEL>,
+					 <&vdec_core_clk CLK_VDEC_CORE_VDEC_CKEN>,
+					 <&vdec_core_clk CLK_VDEC_CORE_LARB_CKEN>,
+					 <&topckgen_clk CLK_TOP_MAINPLL_D4>;
+				clock-names = "vdec-sel", "vdec-soc-vdec", "vdec", "vdec-top";
+				assigned-clocks = <&topckgen_clk CLK_TOP_VDEC_SEL>;
+				assigned-clock-parents = <&topckgen_clk CLK_TOP_MAINPLL_D4>;
+				power-domains = <&scpsys MT8189_POWER_DOMAIN_VDE0>;
+				mediatek,scp = <&scp>;
+			};
+		};
 	};
 };
 

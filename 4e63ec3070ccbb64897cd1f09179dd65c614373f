@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c7e1aa7_bd4c63e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-09T05:40:57Z",
+      "side": 1,
+      "message": "can you further squash this patch to the main patch where APU / MVPU is introduced? (and attach links in BUG\u003d to that as well)",
+      "revId": "4e63ec3070ccbb64897cd1f09179dd65c614373f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "282d6ade_4551fdef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-09T05:40:57Z",
+      "side": 1,
+      "message": "and also `b:378841499`",
+      "revId": "4e63ec3070ccbb64897cd1f09179dd65c614373f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

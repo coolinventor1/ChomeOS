@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84c56b3_6b475a0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2024-12-09T10:24:44Z",
+      "side": 1,
+      "message": "The root cause for the kernel build issues is that we are missing commit 490be7ba2a018093fbfa6c2dd80d7d0c190c4c98 from upstream.",
+      "revId": "06e1304001f3fc4813bb9d45397a8a2394e51a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

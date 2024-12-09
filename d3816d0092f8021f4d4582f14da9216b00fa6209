@@ -156,6 +156,30 @@
       },
       "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abfd684a_3fd454d1",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 3584063
+      },
+      "writtenOn": "2024-12-09T11:39:21Z",
+      "side": 1,
+      "message": "Definitely. We haven\u0027t found a suitable approach to handle this situation through the kernel driver yet. Could we explore the possibility of addressing this issue from the user space? \nAddressing this issue at the firmware level would necessitate hardware modifications. Employing GPIO pins for status monitoring is one potential solution, but this warrants further investigation.",
+      "parentUuid": "7bc06ea4_2d8fe87d",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 13
+      },
+      "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

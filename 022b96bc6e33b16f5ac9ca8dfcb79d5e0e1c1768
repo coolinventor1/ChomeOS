@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8195a19_fc3c8c73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-12-09T17:17:46Z",
+      "side": 1,
+      "message": "This change is also in Shawn\u0027s stack: https://crrev.com/c/5951948/1. I left a comment on that change asking why we\u0027re bringing in the revert, but not the changes that are the rationale for the revert.\n\nCan you please coordinate with Shawn on these?",
+      "revId": "022b96bc6e33b16f5ac9ca8dfcb79d5e0e1c1768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

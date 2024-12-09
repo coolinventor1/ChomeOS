@@ -3667,6 +3667,11 @@ EXPORT_SYMBOL_GPL(kmsg_dump_rewind);
 static atomic_t printk_cpulock_owner = ATOMIC_INIT(-1);
 static atomic_t printk_cpulock_nested = ATOMIC_INIT(0);
 
+bool is_printk_cpu_sync_owner(void)
+{
+	return (atomic_read(&printk_cpulock_owner) == raw_smp_processor_id());
+}
+
 /**
  * __printk_wait_on_cpu_lock() - Busy wait until the printk cpu-reentrant
  *                               spinning lock is not owned by any CPU.

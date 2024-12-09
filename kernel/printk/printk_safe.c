@@ -37,8 +37,13 @@ asmlinkage int vprintk(const char *fmt, va_list args)
 	/*
 	 * Use the main logbuf even in NMI. But avoid calling console
 	 * drivers that might have their own locks.
+	 *
+	 * A context holding the printk cpu lock must not spin waiting for
+	 * another CPU. For legacy printing, it could be the console_lock
+	 * or the port lock.
 	 */
-	if (this_cpu_read(printk_context) || in_nmi())
+	if (this_cpu_read(printk_context) || in_nmi() ||
+	    is_printk_cpu_sync_owner())
 		return vprintk_deferred(fmt, args);
 
 	/* No obstacles. */

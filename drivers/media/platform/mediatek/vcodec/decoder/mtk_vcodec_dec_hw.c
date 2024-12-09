@@ -101,13 +101,16 @@ static irqreturn_t mtk_vdec_hw_irq_handler(int irq, void *priv)
 		writel(dec_done_status | VDEC_IRQ_CFG, vdec_misc_addr);
 		writel(dec_done_status & ~VDEC_IRQ_CLR, vdec_misc_addr);
 
-		if (dev->hw_idx == MTK_VDEC_LAT0) {
-			mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], 3, 1, 1);
-			mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], 3, 0, 1);
-		} else {
-			mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], 3, (1 << 4),
-						   (1 << 4));
-			mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], 3, 0, (1 << 4));
+		if (dev->main_dev->chip_name == MTK_VDEC_MT8196) {
+			if (dev->hw_idx == MTK_VDEC_LAT0) {
+				mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], 3, 1, 1);
+				mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], 3, 0, 1);
+			} else {
+				mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], 3, (1 << 4),
+							   (1 << 4));
+				mtk_vdec_hw_write_reg_mask(dev->reg_base[VDEC_HW_XPC], 3, 0,
+							   (1 << 4));
+			}
 		}
 
 		wake_up_dec_ctx(ctx, MTK_INST_IRQ_RECEIVED, dev->hw_idx);

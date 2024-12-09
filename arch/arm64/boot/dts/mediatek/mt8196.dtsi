@@ -556,6 +556,21 @@
 		reg = <0 0x80000000 0 0x40000000>;
 	};
 
+	mtklpm: mtklpm {
+		compatible = "mediatek,mtk-lpm";
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+		lpm-kernel-suspend = <0>;
+		suspend-method = "enable";
+	};
+
+	sleep@1c004000 {
+		compatible = "mediatek,sleep";
+		reg = <0 0x1c004000 0 0xa000>;
+		interrupts = <GIC_PPI 797 IRQ_TYPE_LEVEL_HIGH 0>;
+	};
+
 	pmu_hunter: pmu-hunter {
 		compatible = "arm,cortex-a720-pmu";
 		interrupt-parent = <&gic>;

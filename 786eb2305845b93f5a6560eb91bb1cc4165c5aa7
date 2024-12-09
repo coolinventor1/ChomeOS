@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "791d6b75_dcb0cbaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2024-12-09T21:14:40Z",
+      "side": 1,
+      "message": "CR+2 to unblock",
+      "revId": "786eb2305845b93f5a6560eb91bb1cc4165c5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc2c907_17326e5c",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans-gen2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2024-12-09T21:14:40Z",
+      "side": 1,
+      "message": "It would be good to have a specific log message here so we can identify cases where that workaround is triggered",
+      "range": {
+        "startLine": 539,
+        "startChar": 3,
+        "endLine": 539,
+        "endChar": 38
+      },
+      "revId": "786eb2305845b93f5a6560eb91bb1cc4165c5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

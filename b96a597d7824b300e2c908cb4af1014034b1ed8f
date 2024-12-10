@@ -16,6 +16,24 @@
       "message": "IIUC, this might get stuck in an endless loop if the Wi-Fi device keeps disconnecting. I think we need to limit the number of re-enumeration. This would stop the system from endlessly trying to reconnect if the device is persistently failing, wdyt?",
       "revId": "b96a597d7824b300e2c908cb4af1014034b1ed8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cdc63ad_8b9e452a",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans-gen2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2024-12-10T08:41:21Z",
+      "side": 1,
+      "message": "I\u0027m guessing that in \"normal\" cases it won\u0027t matter that much, the user would eventually reboot to recover WiFi if the chipset doesn\u0027t come back up on the bus. If there is indeed an infinite loop (@Intel folks, is there?) then maybe it\u0027s a problem if the device can\u0027t go to suspend until the user has rebooted? A bit far fetched, but it wouldn\u0027t hurt to handle the case cleanly if need be.\n\nRegardless, it would be good to add a log message when this mechanism is triggered, we really want to be able to detect that case easily in feedback reports. @Miriam, could you add a log message? Or maybe Arowa you can do it yourself, I see you\u0027re the uploader of the CL, which might prevent Miriam from making changes.",
+      "parentUuid": "01876ee3_e39eb51e",
+      "revId": "b96a597d7824b300e2c908cb4af1014034b1ed8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

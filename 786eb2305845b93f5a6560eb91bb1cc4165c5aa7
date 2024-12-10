@@ -63,6 +63,30 @@
       },
       "revId": "786eb2305845b93f5a6560eb91bb1cc4165c5aa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f968f5_71f31466",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/pcie/trans-gen2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2024-12-10T11:16:06Z",
+      "side": 1,
+      "message": "I can do it, will upload an updated version with a log message",
+      "parentUuid": "ddd56638_fb893042",
+      "range": {
+        "startLine": 539,
+        "startChar": 3,
+        "endLine": 539,
+        "endChar": 38
+      },
+      "revId": "786eb2305845b93f5a6560eb91bb1cc4165c5aa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

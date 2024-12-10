@@ -919,6 +919,11 @@ struct mtk_dp {
 	struct clk *pclk;
 	struct clk *pclk_src;
 
+	struct device *genpd_dp_tx;
+	struct device *genpd_dp_phy;
+	struct device_link *genpd_dl_dp_tx;
+	struct device_link *genpd_dl_dp_phy;
+
 	/* irq_thread_lock is used to protect phy_status */
 	spinlock_t irq_thread_lock;
 

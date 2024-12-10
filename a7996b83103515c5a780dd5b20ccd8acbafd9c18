@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e49fdb_3fd821a4",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-me.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-12-10T07:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "162db277_6e9f8571",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "a7996b83103515c5a780dd5b20ccd8acbafd9c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cdfa8df_dc60bba0",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9843e427_5e2f0d5b",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-me.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-12-10T07:15:58Z",
+      "side": 1,
+      "message": "I use the function of_address_to_resource to get the register address.",
+      "parentUuid": "3cdfa8df_dc60bba0",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 14
+      },
+      "revId": "a7996b83103515c5a780dd5b20ccd8acbafd9c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e48baaf2_5b847dcb",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-me.c",
         "patchSetId": 6
@@ -60,6 +108,30 @@
       "writtenOn": "2024-12-10T03:34:27Z",
       "side": 1,
       "message": "We should remove these now.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 41
+      },
+      "revId": "a7996b83103515c5a780dd5b20ccd8acbafd9c18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab50bff_d9b63c81",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-me.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2024-12-10T07:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e48baaf2_5b847dcb",
       "range": {
         "startLine": 103,
         "startChar": 0,

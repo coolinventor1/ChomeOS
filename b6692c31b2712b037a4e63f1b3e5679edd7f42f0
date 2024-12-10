@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c981753b_a9a30aab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-10T02:43:54Z",
+      "side": 1,
+      "message": "please squash this to a parent CL, and append `b:369287566` to BUG\u003d of the parent CL",
+      "revId": "b6692c31b2712b037a4e63f1b3e5679edd7f42f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

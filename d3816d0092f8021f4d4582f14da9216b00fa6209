@@ -228,6 +228,30 @@
       },
       "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "495cab8a_2eca0d7e",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-12-11T16:45:25Z",
+      "side": 1,
+      "message": "I\u0027d suggest that we implment this when we found an issue. And then evaluate the impact of the mitigation.",
+      "parentUuid": "6646ce95_1a95bf81",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 13
+      },
+      "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

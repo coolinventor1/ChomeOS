@@ -398,24 +398,23 @@ int btmtk_process_coredump(struct hci_dev *hdev, struct sk_buff *skb)
 		fallthrough;
 	case HCI_DEVCOREDUMP_ACTIVE:
 	default:
-		err = hci_devcd_append(hdev, skb);
-		if (err < 0)
-			break;
-		data->cd_info.cnt++;
-
 		/* Mediatek coredump data would be more than MTK_COREDUMP_NUM */
 		if (data->cd_info.cnt > MTK_COREDUMP_NUM &&
-		    skb->len > MTK_COREDUMP_END_LEN)
+		    skb->len > MTK_COREDUMP_END_LEN) {
 			if (!memcmp((char *)&skb->data[skb->len - MTK_COREDUMP_END_LEN],
 				    MTK_COREDUMP_END, MTK_COREDUMP_END_LEN - 1)) {
+				hci_devcd_append(hdev, skb);
 				bt_dev_info(hdev, "Mediatek coredump end");
 				hci_devcd_complete(hdev);
 			}
-
+		} else {
+			hci_devcd_append(hdev, skb);
+			data->cd_info.cnt++;
+		}
 		break;
 	}
 
-	return err;
+	return 0;
 }
 EXPORT_SYMBOL_GPL(btmtk_process_coredump);
 

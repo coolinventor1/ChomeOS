@@ -204,6 +204,30 @@
       },
       "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6646ce95_1a95bf81",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 3584063
+      },
+      "writtenOn": "2024-12-11T13:07:43Z",
+      "side": 1,
+      "message": "The thread architecture was a direct port from our Windows implementation, and as such, we didn\u0027t initially consider the nuances of the Linux environment\n\nIf there were a way to check the device status from userspace, we wouldn\u0027t need to use a thread-based architecture in the kernel driver.\n\nWe would like to have a mechanism to verify if we have returned to the initial state. Power loss is the most feared scenario. \nOther possibilities include watchdog triggers, although we haven\u0027t encountered such situations yet. This is purely a precautionary measure",
+      "parentUuid": "ef09f77b_86ab2b9d",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 13
+      },
+      "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

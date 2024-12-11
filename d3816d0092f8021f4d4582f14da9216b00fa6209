@@ -180,6 +180,30 @@
       },
       "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef09f77b_86ab2b9d",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-ev620.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2024-12-11T08:42:51Z",
+      "side": 1,
+      "message": "I am not sure how can we fix a race condition in the kernel from userspace.\n\nPlease correct me if I am wrong, but wouln\u0027t a power loss be only caused by a bad hardware design? In that case, it should be fixed in the hardware not with a hack in the driver.\n\nOther than power loss, under what circumstances are you seeing the device going into its default configuration",
+      "parentUuid": "abfd684a_3fd454d1",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 13
+      },
+      "revId": "d3816d0092f8021f4d4582f14da9216b00fa6209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

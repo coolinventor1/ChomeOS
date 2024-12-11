@@ -676,6 +676,7 @@ static int cmdq_probe(struct platform_device *pdev)
 		return err;
 	}
 
+<<<<<<< HEAD   (aaa7e9 CHROMIUM: soc: mediatek: mtk-socinfo: update soc_id and mach)
 	/* If Runtime PM is not available enable the clocks now. */
 	if (!IS_ENABLED(CONFIG_PM)) {
 		err = cmdq_runtime_resume(dev);
@@ -690,6 +691,8 @@ static int cmdq_probe(struct platform_device *pdev)
 	pm_runtime_set_autosuspend_delay(dev, CMDQ_MBOX_AUTOSUSPEND_DELAY_MS);
 	pm_runtime_use_autosuspend(dev);
 
+=======
+>>>>>>> BRANCH (22a054 Linux 6.6.64)
 	err = devm_mbox_controller_register(dev, &cmdq->mbox);
 	if (err < 0) {
 		dev_err(dev, "failed to register mailbox: %d\n", err);

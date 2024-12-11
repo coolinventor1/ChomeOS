@@ -294,13 +294,23 @@ void __init x86_flattree_get_config(void)
 			map_len = size;
 		}
 
+<<<<<<< HEAD   (aaa7e9 CHROMIUM: soc: mediatek: mtk-socinfo: update soc_id and mach)
 		early_init_dt_verify(dt);
+=======
+		early_init_dt_verify(dt, __pa(dt));
+>>>>>>> BRANCH (22a054 Linux 6.6.64)
 	}
 
 	unflatten_and_copy_device_tree();
 
 	if (initial_dtb)
 		early_memunmap(dt, map_len);
+<<<<<<< HEAD   (aaa7e9 CHROMIUM: soc: mediatek: mtk-socinfo: update soc_id and mach)
+=======
+}
+#else
+static inline void x86_flattree_get_config(void) { }
+>>>>>>> BRANCH (22a054 Linux 6.6.64)
 #endif
 	if (of_have_populated_dt())
 		x86_init.mpparse.parse_smp_cfg = x86_dtb_parse_smp_config;

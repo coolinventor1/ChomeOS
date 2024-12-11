@@ -177,7 +177,11 @@ int vkms_output_init_default(struct vkms_device *vkmsdev)
 	connector = vkms_connector_init(vkmsdev);
 	if (IS_ERR(connector)) {
 		DRM_ERROR("Failed to init connector\n");
+<<<<<<< HEAD   (aaa7e9 CHROMIUM: soc: mediatek: mtk-socinfo: update soc_id and mach)
 		return PTR_ERR(connector);
+=======
+		return ret;
+>>>>>>> BRANCH (22a054 Linux 6.6.64)
 	}
 
 	encoder = vkms_encoder_init(vkmsdev, "encoder-default");
@@ -225,6 +229,7 @@ validate_vkms_configfs_no_dangling_objects(struct vkms_device *vkmsdev)
 	struct vkms_configfs *configfs = vkmsdev->configfs;
 	struct config_item *item;
 
+<<<<<<< HEAD   (aaa7e9 CHROMIUM: soc: mediatek: mtk-socinfo: update soc_id and mach)
 	// 1. Planes
 	list_for_each_entry(item, &configfs->planes_group.cg_children,
 			    ci_entry) {
@@ -433,4 +438,7 @@ int vkms_output_init(struct vkms_device *vkmsdev)
 	drm_mode_config_reset(dev);
 
 	return 0;
+=======
+	return ret;
+>>>>>>> BRANCH (22a054 Linux 6.6.64)
 }

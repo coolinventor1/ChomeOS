@@ -122,6 +122,11 @@ __media_ioctl(struct file *filp, unsigned int cmd, unsigned long arg,
 static long media_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 {
 	struct media_devnode *devnode = media_devnode_data(filp);
+	struct media_device *dev = devnode->media_dev;
+if((strstr(dev_name(dev->dev), "imgsys"))) {
+	dev_err(dev->dev, "[OOO][media_ioctl]Received ioctl: cmd=0x%08x, arg=0x%lx\n", cmd, arg);}
+if (!media_devnode_is_registered(devnode))
+	pr_err("[OOO][ERROR][media_ioctl] devnode is not registered\n");
 
 	return __media_ioctl(filp, cmd, arg, devnode->fops->ioctl);
 }

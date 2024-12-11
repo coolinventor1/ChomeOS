@@ -169,8 +169,8 @@ static int mtk_imgsys_link_setup(struct media_entity *entity,
 
 	pipe->nodes[pad].flags &= ~MEDIA_LNK_FL_ENABLED;
 	pipe->nodes[pad].flags |= flags & MEDIA_LNK_FL_ENABLED;
-
-	dev_dbg(pipe->imgsys_dev->dev,
+//WARN_ON(1);
+	dev_err(pipe->imgsys_dev->dev,
 		"%s: link setup, flags(0x%x), (%s)%d -->(%s)%d, nodes_enabled(0x%llx)\n",
 		pipe->desc->name, flags, local->entity->name, local->index,
 		remote->entity->name, remote->index, pipe->nodes_enabled);
@@ -400,6 +400,9 @@ static int mtk_imgsys_vb2_start_streaming(struct vb2_queue *vq,
 	}
 
 	mutex_lock(&pipe->lock);
+	dev_err(pipe->imgsys_dev->dev,
+                         "%s:%s: %d\n",
+                         pipe->desc->name, node->desc->name, node->flags);
 	if (!(node->flags & MEDIA_LNK_FL_ENABLED)) {
 		dev_info(pipe->imgsys_dev->dev,
 			 "%s:%s: stream on failed, node is not enabled\n",
@@ -686,6 +689,7 @@ static int mtk_imgsys_videoc_enum_fmt(struct file *file, void *fh,
 	strscpy(f->description, node->desc->description, sizeof(f->description));
 	f->pixelformat = node->desc->fmts[f->index].fmt->format;
 	f->flags = 0;
+	pr_info("[OOO][%s][%d]\n",__func__,__LINE__);
 
 	return 0;
 }
@@ -702,7 +706,7 @@ static int mtk_imgsys_meta_enum_format(struct file *file, void *fh,
 
 	f->pixelformat = node->vdev_fmt.fmt.meta.dataformat;
 	f->flags = 0;
-
+pr_info("[OOO][%s][%d]\n",__func__,__LINE__);
 	return 0;
 }
 
@@ -1154,14 +1158,18 @@ static int mtk_imgsys_video_device_v4l2_register(struct mtk_imgsys_pipe *pipe,
 	dev_dbg(pipe->imgsys_dev->dev, "registered vdev: %s\n",
 		vdev->name);
 
-	if (V4L2_TYPE_IS_OUTPUT(node->desc->buf_type))
+	if (V4L2_TYPE_IS_OUTPUT(node->desc->buf_type)) {
 		ret = media_create_pad_link(&vdev->entity, 0,
 					    &pipe->subdev.entity,
 					    node->desc->id, node->flags);
-	else
+pr_info("[OOO][%s][%d]%d\n",__func__,__LINE__,node->flags);
+	}
+	else {
 		ret = media_create_pad_link(&pipe->subdev.entity,
 					    node->desc->id, &vdev->entity,
 					    0, node->flags);
+pr_info("[OOO][%s][%d]%d\n",__func__,__LINE__,node->flags);
+	}
 	if (ret)
 		goto err_video_unregister_device;
 
@@ -1176,6 +1184,7 @@ static int mtk_imgsys_video_device_v4l2_register(struct mtk_imgsys_pipe *pipe,
 	link = media_create_intf_link(&vdev->entity,
 				      &vdev->intf_devnode->intf,
 				      node->flags);
+	pr_info("[OOO][%s][%d]%d\n",__func__,__LINE__,node->flags);
 	if (!link) {
 		ret = -ENOMEM;
 		goto err_rm_devnode;

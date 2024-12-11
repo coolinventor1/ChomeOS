@@ -3046,7 +3046,8 @@ static long __video_do_ioctl(struct file *file,
 
 	if (test_bit(V4L2_FL_USES_V4L2_FH, &vfd->flags))
 		vfh = file->private_data;
-
+if(((cmd&0xFF) == 0x12)&& strstr(dev_name(vfd->v4l2_dev->dev), "imgsys"))
+	dev_info(vfd->v4l2_dev->dev, "[OOO][__video_do_ioctl] Received ioctl command: cmd=0x%08x\n", cmd);
 	/*
 	 * We need to serialize streamon/off with queueing new requests.
 	 * These ioctls may trigger the cancellation of a streaming

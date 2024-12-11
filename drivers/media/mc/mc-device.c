@@ -444,7 +444,21 @@ static long media_device_ioctl(struct file *filp, unsigned int cmd,
 	void __user *arg = (void __user *)__arg;
 	char __karg[256], *karg = __karg;
 	long ret;
+if(((cmd &0xFF) == 0x3) && strstr(dev_name(dev->dev), "imgsys")) {
+dev_err(dev->dev, "[OOO]Received ioctl: cmd=0x%08x, arg=0x%lx\n", cmd, __arg);
 
+	struct media_link_desc link_desc;
+
+            if (copy_from_user(&link_desc, (void __user *)arg, sizeof(link_desc))) {
+                dev_err(dev->dev, "Failed to copy media_link_desc from user space\n");
+                return -EFAULT;
+            }
+
+dev_info(dev->dev, "Source Pad Index: %u\n", link_desc.source.index);
+dev_info(dev->dev, "Sink Pad Index: %u\n", link_desc.sink.index);
+dev_info(dev->dev, "Flags: 0x%08x\n", link_desc.flags);
+dev_info(dev->dev, "Reserved: [%u, %u]\n", link_desc.reserved[0], link_desc.reserved[1]);
+}
 	if (_IOC_NR(cmd) >= ARRAY_SIZE(ioctl_info)
 	    || ioctl_info[_IOC_NR(cmd)].cmd != cmd)
 		return -ENOIOCTLCMD;

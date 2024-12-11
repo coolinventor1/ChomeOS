@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf105a43_af604580",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2024-12-11T22:42:54Z",
+      "side": 1,
+      "message": "LGTM. Deferring +2 to Yunke.",
+      "revId": "0112f5b6bc7fe3bddfb161cdc89f33b2f0558d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

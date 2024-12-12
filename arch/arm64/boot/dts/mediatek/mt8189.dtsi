@@ -1896,6 +1896,9 @@
 	};
 
 };
+&mt6359rtc {
+	status = "okay";
+};
 
 &pmic {
 	interrupts-extended = <&pio 194 IRQ_TYPE_LEVEL_HIGH>;

@@ -38,3 +38,15 @@ Description:
 		Show if the AP mode entry EC feature is supported.
 		It indicates whether the EC waits for direction from the AP
 		to enter Type-C altmodes or USB4 mode.
+
+What:		/sys/class/chromeos/<ec-device-name>/dp_states
+Date:		December 2024
+Description:
+		Show the mux state for each typec port.
+		The entry shows if DP is connected.
+
+What:		/sys/class/chromeos/<ec-device-name>/hpd_states
+Date:		December 2024
+Description:
+		Show the mux state for each typec port.
+		The entry shows if hpd level is asserted.

@@ -20,6 +20,7 @@
 #include "hw.h"
 #include "hif.h"
 #include "txrx.h"
+#include "pci_common.h"
 
 #define ATH10K_WMI_BARRIER_ECHO_ID 0xBA991E9
 #define ATH10K_WMI_BARRIER_TIMEOUT_HZ (3 * HZ)
@@ -1955,9 +1956,18 @@ int ath10k_wmi_cmd_send(struct ath10k *ar, struct sk_buff *skb, u32 cmd_id)
 		dev_kfree_skb_any(skb);
 
 	if (ret == -EAGAIN) {
-		ath10k_warn(ar, "wmi command %d timeout, restarting hardware\n",
-			    cmd_id);
-		ath10k_core_start_recovery(ar);
+#ifdef CONFIG_ATH10K_PCI
+		if (!ath10k_pci_is_awake_imp(ar) ||
+		    (ath10k_pci_check_errors(ar) == -ENODEV)) {
+			ath10k_warn(ar, "PCIe is broken, won't restart hardware\n");
+		} else {
+#else
+		{
+#endif
+			ath10k_warn(ar, "wmi command %d timeout, restarting hardware\n",
+				    cmd_id);
+			ath10k_core_start_recovery(ar);
+		}
 	}
 
 	return ret;

@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c16f20b9_904eff79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-12T09:00:49Z",
+      "side": 1,
+      "message": "Unfortunately, this driver is totally downstreamed.",
+      "parentUuid": "a34fa7db_2ccb39d1",
+      "revId": "0fb09e5d319063bff49c14bace7cfa339e4cb2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5c9f1e3_77dd3efb",
         "filename": "drivers/hid/hid-himax.c",
         "patchSetId": 1

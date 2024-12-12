@@ -3761,6 +3761,7 @@ static const struct spi_device_id spi_nor_dev_ids[] = {
 	{ "mr25h10" },  /*   1 Mib, 40 MHz */
 	{ "mr25h40" },  /*   4 Mib, 40 MHz */
 
+	{ "xm25lu64c" },
 	{ },
 };
 MODULE_DEVICE_TABLE(spi, spi_nor_dev_ids);

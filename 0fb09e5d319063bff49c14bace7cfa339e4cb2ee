@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a34fa7db_2ccb39d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-12T08:59:42Z",
+      "side": 1,
+      "message": "Actually, I think we can send the fix out and at least land as FROMLIST. We can probably wait for FROMGIT as this is not urgent at the moment.",
+      "revId": "0fb09e5d319063bff49c14bace7cfa339e4cb2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5c9f1e3_77dd3efb",
+        "filename": "drivers/hid/hid-himax.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5343,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-12T08:59:42Z",
+      "side": 1,
+      "message": "+wenst@, Do you know if we need to keep this part?",
+      "range": {
+        "startLine": 5337,
+        "startChar": 0,
+        "endLine": 5343,
+        "endChar": 6
+      },
+      "revId": "0fb09e5d319063bff49c14bace7cfa339e4cb2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

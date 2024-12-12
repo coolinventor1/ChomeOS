@@ -1686,3 +1686,8 @@
 
 #include "mt6319.dtsi"
 #include "mt6359.dtsi"
+
+&mt6359rtc {
+	status = "okay";
+};
+

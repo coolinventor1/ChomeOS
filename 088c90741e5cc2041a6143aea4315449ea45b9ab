@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a5f46a_7f54becc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521087
+      },
+      "writtenOn": "2024-12-13T08:26:31Z",
+      "side": 1,
+      "message": "chromeos-scoped@luci-project-accounts.iam.gserviceaccount.com",
+      "revId": "088c90741e5cc2041a6143aea4315449ea45b9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a4b347_1eb05ae6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521087
+      },
+      "writtenOn": "2024-12-13T08:26:31Z",
+      "side": 1,
+      "message": "chromeos-scoped@luci-project-accounts.iam.gserviceaccount.com",
+      "revId": "088c90741e5cc2041a6143aea4315449ea45b9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

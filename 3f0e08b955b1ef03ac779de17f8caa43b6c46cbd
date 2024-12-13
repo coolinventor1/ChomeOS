@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5042478_284666bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-13T11:21:32Z",
+      "side": 1,
+      "message": "CHROMIUM:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccd0f21a_636e2c82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-13T11:21:32Z",
+      "side": 1,
+      "message": "`UPSTREAM-TASK\u003db:383958187`",
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6eba758_056f5889",
+        "filename": "drivers/remoteproc/mcupm/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-13T11:21:32Z",
+      "side": 1,
+      "message": "It looks like v1 is not used for MT8196? If so, drop all the v1 code (and maybe other unused code)",
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e7c83c_bd0a15f8",
+        "filename": "drivers/remoteproc/mcupm/v1/mcupm_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-13T11:21:32Z",
+      "side": 1,
+      "message": "This is 1... and you may have 2 entries if MCUPM_SYS_PI_SUPPORT is defined?",
+      "range": {
+        "startLine": 71,
+        "startChar": 56,
+        "endLine": 71,
+        "endChar": 73
+      },
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d8363c2_6f07bb58",
+        "filename": "drivers/remoteproc/mcupm/v1/mcupm_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-13T11:21:32Z",
+      "side": 1,
+      "message": "Just suggestion: use macros or functions for the repetive pr_debug usages for mcupm_reserve_mblock / mcupm_reserve_mem_get_*",
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d40d95_e90cd404",
+        "filename": "drivers/remoteproc/mcupm/v1/mcupm_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-13T11:21:32Z",
+      "side": 1,
+      "message": "drop commented pr_debug, same for the rest",
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f78a92_855b7084",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-13T11:21:32Z",
+      "side": 1,
+      "message": "nit: -EINVAL",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 19
+      },
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccaed52f_c1b59e6f",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-13T11:21:32Z",
+      "side": 1,
+      "message": "nit: `ret`",
+      "range": {
+        "startLine": 116,
+        "startChar": 10,
+        "endLine": 116,
+        "endChar": 17
+      },
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e368e45_261d7431",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-13T11:21:32Z",
+      "side": 1,
+      "message": "nit: no else needed here... but trivial anyway",
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

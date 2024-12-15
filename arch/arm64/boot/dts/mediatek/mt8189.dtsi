@@ -10,6 +10,7 @@
 #include <dt-bindings/power/mt8189-power.h>
 #include <dt-bindings/reset/ti-syscon.h>
 #include <dt-bindings/spmi/spmi.h>
+#include <dt-bindings/thermal/thermal.h>
 #include "mediatek,mt8189-memory-port.h"
 
 / {
@@ -470,6 +471,17 @@
 		emicfg_ao_mem_clk: syscon@10270000 {
 			compatible = "mediatek,mt8189-emicfg-ao-mem", "syscon";
 			reg = <0 0x10270000 0 0x1000>;
+		};
+
+		lvts: lvts@10315000 {
+			compatible = "mediatek,mt8189-lvts";
+			reg = <0 0x10315000 0 0x1000>,
+			      <0 0x10316000 0 0x1000>;
+			interrupts = <GIC_SPI 218 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 219 IRQ_TYPE_LEVEL_HIGH 0>;
+			#thermal-sensor-cells = <1>;
+			nvmem-cells = <&lvts_e_data1>, <&lvts_e_data2>;
+			nvmem-cell-names = "e_data1", "e_data2";
 		};
 
 		infra_iommu_m4: infra-iommu@10330000 {
@@ -1127,6 +1139,14 @@
 			#address-cells = <1>;
 			#size-cells = <1>;
 
+			lvts_e_data1: data1@1a4 {
+				reg = <0x1a4 0x54>;
+			};
+
+			lvts_e_data2: data2@1f8 {
+				reg = <0x1f8 0x8>;
+			};
+
 			socinfo-data1@7a0 {
 				reg = <0x7a0 0x4>;
 			};
@@ -1691,6 +1711,316 @@
 			mediatek,larb-id = <SMI_L2_ID>;
 			mediatek,smi = <&smi_disp_common>;
 			power-domains = <&scpsys MT8189_POWER_DOMAIN_MDP0>;
+		};
+
+		thermal_zones: thermal-zones {
+			soc_max: soc_max {
+				polling-delay = <1000>; /* milliseconds */
+				polling-delay-passive = <100>; /* milliseconds */
+				thermal-sensors = <&lvts 0>;
+				sustainable-power = <1200>;
+
+				trips {
+					threshold: trip-point@0 {
+						temperature = <68000>;
+						hysteresis = <2000>;
+						type = "passive";
+					};
+
+					target: target@1 {
+						temperature = <85000>;
+						hysteresis = <2000>;
+						type = "passive";
+					};
+
+					soc_max_crit: soc-max-crit@0 {
+						temperature = <103000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+
+				cooling-maps {
+					map0 {
+						trip = <&target>;
+						cooling-device =
+							<&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+							<&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+							<&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+							<&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+							<&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,
+							<&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+						contribution = <2345>;
+					};
+
+					map1 {
+						trip = <&target>;
+						cooling-device =
+							<&cpu6 THERMAL_NO_LIMIT	THERMAL_NO_LIMIT>,
+							<&cpu7 THERMAL_NO_LIMIT	THERMAL_NO_LIMIT>;
+						contribution = <1024>;
+					};
+
+					map2 {
+						trip = <&target>;
+						cooling-device =
+							<&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+						contribution = <1134>;
+					};
+				};
+			};
+
+			cpu-big1-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 1>;
+
+				trips {
+					cpu_big1_crit: cpu-big1-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			cpu-big2-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 2>;
+
+				trips {
+					cpu_big2_crit: cpu-big2-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			cpu-big3-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 3>;
+
+				trips {
+					cpu_big3_crit: cpu-big3-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			cpu-big4-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 4>;
+
+				trips {
+					cpu_big4_crit: cpu-big4-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			cpu-lit1-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 5>;
+
+				trips {
+					cpu_little1_crit: cpu-little1-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			cpu-lit2-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 6>;
+
+				trips {
+					cpu_little2_crit: cpu-little2-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			cpu-lit3-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 7>;
+
+				trips {
+					cpu_little3_crit: cpu-little3-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			cpu-lit4-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 8>;
+
+				trips {
+					cpu_little4_crit: cpu-little4-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			cpu-lit5-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 9>;
+
+				trips {
+					cpu_little5_crit: cpu-little5-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			cpu-lit6-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 10>;
+
+				trips {
+					cpu_little6_crit: cpu-little6-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			cpu-lit7-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 11>;
+
+				trips {
+					cpu_little7_crit: cpu-little7-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			cpu-lit8-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 12>;
+
+				trips {
+					cpu_little8_crit: cpu-little8-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			soc1-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 13>;
+
+				trips {
+					soc1_crit: soc1-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			soc2-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 14>;
+
+				trips {
+					soc2_crit: soc2-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			soc3-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 15>;
+
+				trips {
+					soc3_crit: soc3-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			apu-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 16>;
+
+				trips {
+					apu_crit: apu-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			gpu1-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 17>;
+
+				trips {
+					gpu1_crit: gpu1-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
+
+			gpu2-thermal {
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 18>;
+
+				trips {
+					gpu2_crit: gpu2-crit {
+						temperature = <119000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+			};
 		};
 	};
 };

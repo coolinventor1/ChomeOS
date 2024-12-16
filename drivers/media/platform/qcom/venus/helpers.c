@@ -27,6 +27,11 @@ enum dpb_buf_owner {
 	FIRMWARE,
 };
 
+enum dpb_buf_owner {
+	DRIVER,
+	FIRMWARE,
+};
+
 struct intbuf {
 	struct list_head list;
 	u32 type;

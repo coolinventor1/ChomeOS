@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a455ab65_c02a14a0",
+        "filename": "drivers/cpufreq/Kconfig.arm",
+        "patchSetId": 8
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "Move to be the next of ARM_OMAP2PLUS_CPUFREQ",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c96f727_7776fbe4",
+        "filename": "drivers/cpufreq/Makefile",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "Move to be the next of ARM_OMAP2PLUS_CPUFREQ",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f342fbf0_67808420",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "Use enum instead of -1, 0, 1. Also use driver data instead of global variable. You can refer drivers/cpufreq/mediatek-cpufreq-hw.c",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c22a6a8_09ceb14a",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "I don\u0027t find where this function being called.",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a2c049_5ea6ad2c",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "Use driver data instead of global variable. You can refer drivers/cpufreq/mediatek-cpufreq-hw.c",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a84ef0d_3a1c0477",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "Is `platform_get_resource`+`request_mem_region`+`ioremap` equvilent to  `devm_platform_ioremap_resource`? or maybe `devm_platform_ioremap_resource_byname` if you give it a name.",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a560d3_aeb4a0b8",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "index by REG_FREQ_HW_STATE instead.",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1680bec2_869fe658",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "Read/Write error should be EIO?",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba811c9_2b265e57",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "I didn\u0027t fine this node?",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

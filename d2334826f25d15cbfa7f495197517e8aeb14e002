@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5043a416_d0352747",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "devm_platform_ioremap_resource_byname?",
+      "revId": "d2334826f25d15cbfa7f495197517e8aeb14e002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d78874_17e3e952",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "goto fdvfs_disable",
+      "revId": "d2334826f25d15cbfa7f495197517e8aeb14e002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6401cd48_5b62945a",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "devm_platform_ioremap_resource_byname?",
+      "revId": "d2334826f25d15cbfa7f495197517e8aeb14e002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e524031b_9dfa7f30",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "Compare index with frequency is weird. I guess index here means frequency if index is too big. If so, I think we should make it clear here. Or if using index as frequency only happens when per_core_enabled is true, we should merge this in the previous if-else.",
+      "revId": "d2334826f25d15cbfa7f495197517e8aeb14e002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8099951_868ab3aa",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "ENOTSUP?",
+      "revId": "d2334826f25d15cbfa7f495197517e8aeb14e002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14110932_3e0d4626",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "ENOTSUP?",
+      "revId": "d2334826f25d15cbfa7f495197517e8aeb14e002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b8f9d1f_a923d97a",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "Add label before kfree and then you can use goto instead of kfree and return in this function.",
+      "revId": "d2334826f25d15cbfa7f495197517e8aeb14e002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e31f431d_dccf9acc",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "ENOTSUP? although I think the caller won\u0027t check the return value.",
+      "revId": "d2334826f25d15cbfa7f495197517e8aeb14e002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f735f8f7_300ccdc5",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "I prefer using phandle instead.",
+      "revId": "d2334826f25d15cbfa7f495197517e8aeb14e002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9bcff5_80a62a55",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "!hvfs_node",
+      "revId": "d2334826f25d15cbfa7f495197517e8aeb14e002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d06f577_b719c59c",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "!pdev_c",
+      "revId": "d2334826f25d15cbfa7f495197517e8aeb14e002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "becdb6b7_c5057d01",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:19Z",
+      "side": 1,
+      "message": "goto release_region?",
+      "revId": "d2334826f25d15cbfa7f495197517e8aeb14e002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

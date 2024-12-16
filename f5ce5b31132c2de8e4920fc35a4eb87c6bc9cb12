@@ -3,6 +3,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5664c1bb_2fca325c",
+        "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T10:34:24Z",
+      "side": 1,
+      "message": "Does this depend on SCMI and CM_MGR?",
+      "revId": "f5ce5b31132c2de8e4920fc35a4eb87c6bc9cb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9382e627_7d2ab26a",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_ipi.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T10:34:24Z",
+      "side": 1,
+      "message": "Move into driver data",
+      "revId": "f5ce5b31132c2de8e4920fc35a4eb87c6bc9cb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "338288d6_43e53d64",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_ipi.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T10:34:24Z",
+      "side": 1,
+      "message": "Can\u0027t this merge into the one in drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+      "revId": "f5ce5b31132c2de8e4920fc35a4eb87c6bc9cb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "150cbbf1_f5e40dd9",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_ipi.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T10:34:24Z",
+      "side": 1,
+      "message": "Does this exist?",
+      "revId": "f5ce5b31132c2de8e4920fc35a4eb87c6bc9cb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b2a74e3_92c7407f",
         "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
         "patchSetId": 9
@@ -37,6 +105,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfee063b_dc052f12",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T10:34:24Z",
+      "side": 1,
+      "message": "Using `devm_platform_ioremap_resource`? or maybe `devm_platform_ioremap_resource_byname` if you give it a name.",
+      "revId": "f5ce5b31132c2de8e4920fc35a4eb87c6bc9cb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c8a2737_37435e4d",
         "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
         "patchSetId": 9
@@ -48,6 +133,108 @@
       "writtenOn": "2024-12-16T07:49:24Z",
       "side": 1,
       "message": "Use debugfs instead if this is only fro debug. You can refer https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6083912/1/drivers/remoteproc/mediatek_apusys/mtk_apu_hw_logger.c#1121",
+      "revId": "f5ce5b31132c2de8e4920fc35a4eb87c6bc9cb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e05ef6_7f9237b5",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T10:34:24Z",
+      "side": 1,
+      "message": "Does this exist?",
+      "revId": "f5ce5b31132c2de8e4920fc35a4eb87c6bc9cb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4bcfb13_ae7032b0",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T10:34:24Z",
+      "side": 1,
+      "message": "Does this exist?",
+      "revId": "f5ce5b31132c2de8e4920fc35a4eb87c6bc9cb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301976c7_2bf01077",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T10:34:24Z",
+      "side": 1,
+      "message": "Does this exist? And also those properties below",
+      "revId": "f5ce5b31132c2de8e4920fc35a4eb87c6bc9cb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392704eb_f6923a15",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T10:34:24Z",
+      "side": 1,
+      "message": "I prefer using phandle",
+      "revId": "f5ce5b31132c2de8e4920fc35a4eb87c6bc9cb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5448c67_406f67f7",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T10:34:24Z",
+      "side": 1,
+      "message": "Using `devm_platform_ioremap_resource`? or maybe `devm_platform_ioremap_resource_byname` if you give it a name.",
+      "revId": "f5ce5b31132c2de8e4920fc35a4eb87c6bc9cb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df10a57_d6b24bb4",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T10:34:24Z",
+      "side": 1,
+      "message": "Use module_platform_driver instead",
       "revId": "f5ce5b31132c2de8e4920fc35a4eb87c6bc9cb12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

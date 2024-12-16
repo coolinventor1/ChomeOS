@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3beaae7c_f99aef15",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_optee.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T12:17:39Z",
+      "side": 1,
+      "message": "nit: How about using for-loop",
+      "revId": "03417ca1b5ad4d4a4b113cf67e1b2a5041dc7d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

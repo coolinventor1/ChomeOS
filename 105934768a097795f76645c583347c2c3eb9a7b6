@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fce04a5c_c552b967",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:47Z",
+      "side": 1,
+      "message": "What\u0027s this compatible string for?",
+      "revId": "105934768a097795f76645c583347c2c3eb9a7b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3be7cf_eaa6ef5a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-16T05:06:47Z",
+      "side": 1,
+      "message": "What\u0027s this compatible string for?",
+      "revId": "105934768a097795f76645c583347c2c3eb9a7b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

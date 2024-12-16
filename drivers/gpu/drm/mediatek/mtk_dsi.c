@@ -74,12 +74,13 @@
 #define HSTX_CKLP_EN			BIT(16)
 
 #define DSI_PSCTRL		0x3c
-#define DSI_PS_WC			0x3fff
-#define DSI_PS_SEL			(3 << 16)
+#define DSI_PS_WC			0x7fff
+#define DSI_PS_SEL			(0xf << 16)
 #define PACKED_PS_16BIT_RGB565		0
 #define PACKED_PS_18BIT_RGB666		1
 #define LOOSELY_PS_24BIT_RGB666		2
 #define PACKED_PS_24BIT_RGB888		3
+#define COMPRESSED_PIXEL_STREAM		5
 
 #define DSI_VSA_NL		0x60
 #define DSI_VBP_NL		0x64
@@ -196,6 +197,7 @@
 #define PACKED_PS_18BIT_RGB666		1
 #define LOOSELY_PS_24BIT_RGB666		2
 #define PACKED_PS_24BIT_RGB888		3
+#define COMPRESSED_PIXEL_STREAM		5
 
 #define DSI_VSA_NL		0x20
 #define DSI_VBP_NL		0x24
@@ -343,6 +345,8 @@ struct mtk_dsi {
 	u32 irq_data;
 	wait_queue_head_t irq_wait_queue;
 	const struct mtk_dsi_driver_data *driver_data;
+	struct drm_dsc_config *dsc_config;
+	bool dsc_enable;
 };
 
 static inline struct mtk_dsi *bridge_to_dsi(struct drm_bridge *b)
@@ -524,25 +528,27 @@ static void mtk_dsi_ps_control(struct mtk_dsi *dsi, bool config_vact)
 	/* Word count */
 	ps_wc = FIELD_PREP(DSI_PS_WC, dsi->vm.hactive * dsi_buf_bpp);
 	ps_val = ps_wc;
-
 	/* Pixel Stream type */
-	switch (dsi->format) {
-	default:
-		fallthrough;
-	case MIPI_DSI_FMT_RGB888:
-		ps_val |= FIELD_PREP(DSI_PS_SEL, PACKED_PS_24BIT_RGB888);
-		break;
-	case MIPI_DSI_FMT_RGB666:
-		ps_val |= FIELD_PREP(DSI_PS_SEL, LOOSELY_PS_24BIT_RGB666);
-		break;
-	case MIPI_DSI_FMT_RGB666_PACKED:
-		ps_val |= FIELD_PREP(DSI_PS_SEL, PACKED_PS_18BIT_RGB666);
-		break;
-	case MIPI_DSI_FMT_RGB565:
-		ps_val |= FIELD_PREP(DSI_PS_SEL, PACKED_PS_16BIT_RGB565);
-		break;
+	if (dsi->dsc_enable) {
+		ps_val |= FIELD_PREP(DSI_PS_SEL, COMPRESSED_PIXEL_STREAM);
+	} else {
+		switch (dsi->format) {
+		default:
+			fallthrough;
+		case MIPI_DSI_FMT_RGB888:
+			ps_val |= FIELD_PREP(DSI_PS_SEL, PACKED_PS_24BIT_RGB888);
+			break;
+		case MIPI_DSI_FMT_RGB666:
+			ps_val |= FIELD_PREP(DSI_PS_SEL, LOOSELY_PS_24BIT_RGB666);
+			break;
+		case MIPI_DSI_FMT_RGB666_PACKED:
+			ps_val |= FIELD_PREP(DSI_PS_SEL, PACKED_PS_18BIT_RGB666);
+			break;
+		case MIPI_DSI_FMT_RGB565:
+			ps_val |= FIELD_PREP(DSI_PS_SEL, PACKED_PS_16BIT_RGB565);
+			break;
+		}
 	}
-
 	if (config_vact) {
 		vact_nl = FIELD_PREP(VACT_NL, dsi->vm.vactive);
 		writel(vact_nl, dsi->regs + DSI_VACT_NL);
@@ -810,6 +816,20 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 
 	dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * bit_per_pixel,
 					  dsi->lanes);
+	if(dsi->dsc_enable)
+		dsi->vm.hactive = DIV_ROUND_UP_ULL(dsi->vm.hactive, 3);
+	if(dsi->dsc_enable) {
+		dsi->vm.pixelclock = (dsi->vm.hactive + dsi->vm.hfront_porch
+			+ dsi->vm.hback_porch
+			+ dsi->vm.hsync_len) *
+			dsi->vm.pixelclock /
+			(dsi->vm.hactive * 3
+			+ dsi->vm.hfront_porch
+			+ dsi->vm.hback_porch
+			+ dsi->vm.hsync_len);
+		dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * bit_per_pixel,
+					  dsi->lanes);
+	}
 
 	ret = clk_set_rate(dsi->hs_clk, dsi->data_rate);
 	if (ret < 0) {
@@ -998,7 +1018,7 @@ mtk_dsi_bridge_mode_valid(struct drm_bridge *bridge,
 	if (bpp < 0)
 		return MODE_ERROR;
 
-	if (mode->clock * bpp / dsi->lanes > 1500000)
+	if (mode->clock * bpp / dsi->lanes > 1500000 * 3)
 		return MODE_CLOCK_HIGH;
 
 	return MODE_OK;
@@ -1076,6 +1096,25 @@ unsigned int mtk_dsi_encoder_index(struct device *dev)
 	return encoder_index;
 }
 
+void mtk_dsi_get_dsc_info(struct device *dev, struct dsc_info *dsc_info)
+{
+	struct mtk_dsi *dsi = dev_get_drvdata(dev);
+
+	if (!dsi || !dsi->dsc_config) {
+		pr_err("Invalid dsi or dsc_config is NULL\n");
+	if (dsc_info) {
+		memset(&dsc_info->dsc_config, 0, sizeof(struct drm_dsc_config));
+		dsc_info->compression_enable = false;
+	}
+		return;
+	}
+	if (dsc_info && dsi->dsc_config->dsc_version_major != 0) {
+		dsc_info->compression_enable = true;
+		dsi->dsc_enable = true;
+		memcpy(&dsc_info->dsc_config, dsi->dsc_config, sizeof(struct drm_dsc_config));
+	}
+}
+
 static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
 {
 	int ret;
@@ -1112,6 +1151,7 @@ static int mtk_dsi_host_attach(struct mipi_dsi_host *host,
 	dsi->lanes = device->lanes;
 	dsi->format = device->format;
 	dsi->mode_flags = device->mode_flags;
+	dsi->dsc_config = device->dsc;
 	dsi->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 0, 0);
 	if (IS_ERR(dsi->next_bridge))
 		return PTR_ERR(dsi->next_bridge);

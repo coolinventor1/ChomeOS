@@ -1189,7 +1189,7 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 		priv = ((struct mtk_drm_private *)crtc->dev->dev_private)->all_drm_private[mmsys];
 		dev = priv->dev;
 
-		if (mtk_ddp_comp_get_type(comp->id) == MTK_DP_INTF) {
+		if (mtk_ddp_comp_get_type(comp->id) == MTK_DP_INTF || mtk_ddp_comp_get_type(comp->id) == MTK_DSI) {
 			dev_dbg(dev, "Updated DSC info path index %d\n",
 				mtk_crtc->ddp_comp_nr - 1);
 			mtk_ddp_comp_get_dsc_info(comp, &mtk_crtc_state->dsc);

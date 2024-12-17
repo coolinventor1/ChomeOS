@@ -1125,6 +1125,21 @@
 			};
 		};
 
+		efuse: efuse@11f10000 {
+			compatible = "mediatek,mt8189-efuse", "mediatek,efuse";
+			reg = <0 0x11f10000 0 0x1000>;
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			socinfo-data1@7a0 {
+				reg = <0x7a0 0x4>;
+			};
+
+			socinfo-data2@7e0 {
+				reg = <0x7e0 0x4>;
+			};
+		};
+
 		i2c7: i2c@11f30000 {
 			compatible = "mediatek,mt8188-i2c";
 			reg = <0 0x11f30000 0 0x1000>,

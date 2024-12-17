@@ -22,6 +22,12 @@ config MTK_GPUFREQ_V2
 	  CONFIG_MTK_GPUFREQ_V2 defines
 	  if the gpufreq driver should go to version 2
 
+config MTK_QOS_FRAMEWORK
+	bool "MTK QoS Framework"
+	help
+	  This kernel config can be used to enable MTK QOS FRAMEWORK
+	  for GPU QoS.
+
 menu "ARM GPU Configuration"
 source "$(MALI_KCONFIG_EXT_PREFIX)drivers/gpu/mediatek/arm/Kconfig"
 endmenu

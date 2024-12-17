@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb65451_f734cf8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-17T10:36:42Z",
+      "side": 1,
+      "message": "+Xavier\n\nThe comment is for Analogix to upstream their patches. Those are minor and shouldn\u0027t cause actual problem I guess.\n\nWe can pick up the patch as-is into ToT for working around the issue for now, given the priority.",
+      "revId": "f2710d4f43e6c04ddf165ab7e4b83e825416bfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9650ad2f_cbc72fa4",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-17T10:36:42Z",
+      "side": 1,
+      "message": "why some have `\u0026 0xFF` while some don\u0027t? I thought they should all apply the same",
+      "range": {
+        "startLine": 502,
+        "startChar": 34,
+        "endLine": 502,
+        "endChar": 53
+      },
+      "revId": "f2710d4f43e6c04ddf165ab7e4b83e825416bfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70724723_f21d5124",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-17T10:36:42Z",
+      "side": 1,
+      "message": "`for (i \u003d 0; i \u003c PPS_SIZE; i +\u003d PPS_BLOCK_SIZE)` to reduce unnecessary mul/div operations.",
+      "revId": "f2710d4f43e6c04ddf165ab7e4b83e825416bfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d825f434_b4ccfe14",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-17T10:36:42Z",
+      "side": 1,
+      "message": "bool",
+      "range": {
+        "startLine": 587,
+        "startChar": 30,
+        "endLine": 587,
+        "endChar": 32
+      },
+      "revId": "f2710d4f43e6c04ddf165ab7e4b83e825416bfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c97bca2_bb11bd36",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-17T10:36:42Z",
+      "side": 1,
+      "message": "```\n\tu8 reg_data;\n\n\tif (ctx-\u003edsc_en)\n\t\treg_val \u003d dsc_div(reg_val);\n\n\treg_data \u003d (high_byte ? (reg_val \u003e\u003e 8) : reg_val) \u0026 0xFF;\n```",
+      "range": {
+        "startLine": 589,
+        "startChar": 0,
+        "endLine": 598,
+        "endChar": 31
+      },
+      "revId": "f2710d4f43e6c04ddf165ab7e4b83e825416bfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5491e2b2_b323b5af",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-17T10:36:42Z",
+      "side": 1,
+      "message": "use `true` and `false`",
+      "range": {
+        "startLine": 637,
+        "startChar": 38,
+        "endLine": 637,
+        "endChar": 39
+      },
+      "revId": "f2710d4f43e6c04ddf165ab7e4b83e825416bfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

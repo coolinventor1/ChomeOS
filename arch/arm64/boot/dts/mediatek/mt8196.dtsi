@@ -2468,6 +2468,7 @@
 			mbox-spare-reg = <&apu_mailbox>;
 			mediatek,hw-logger = <&apusys_hw_logger>;
 			mediatek,apu-power = <&apu_top_3>;
+			#cooling-cells = <2>;
 
 			apu-ctrl {
 				compatible = "mediatek,apu-ctrl-rpmsg";
@@ -2478,6 +2479,7 @@
 				compatible = "mediatek,aputop-rpmsg";
 				mediatek,rpmsg-name = "mtk_apu_pwr_ipi_tx";
 				operating-points-v2 = <&apu_opp_table>;
+				/*#cooling-cells = <2>;*/
 			};
 
 			apu-mdw-rpmsg {

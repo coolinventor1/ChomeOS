@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c12a78f_1d2d7123",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_av1_req_lat_if.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-17T11:46:04Z",
+      "side": 1,
+      "message": "Is remving ALIGN() fine on other boards?",
+      "revId": "0bc63fef917c91ffdaae73376fe32c27a0852f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

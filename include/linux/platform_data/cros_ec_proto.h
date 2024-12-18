@@ -39,6 +39,29 @@
 #define EC_MAX_RESPONSE_OVERHEAD	32
 
 /*
+<<<<<<< HEAD   (591e61 UPSTREAM: ASoC: rt5645: Fix the electric noise due to the CB)
+||||||| BASE
+ * EC panic is not covered by the standard (0-F) ACPI notify values.
+ * Arbitrarily choosing B0 to notify ec panic, which is in the 84-BF
+ * device specific ACPI notify range.
+ */
+#define ACPI_NOTIFY_CROS_EC_PANIC 0xB0
+
+/*
+=======
+ * EC panic is not covered by the standard (0-F) ACPI notify values.
+ * Arbitrarily choosing B0 to notify ec panic, which is in the 84-BF
+ * device specific ACPI notify range.
+ */
+#define ACPI_NOTIFY_CROS_EC_PANIC 0xB0
+
+/*
+ * ACPI notify value for MKBP host event.
+ */
+#define ACPI_NOTIFY_CROS_EC_MKBP 0x80
+
+/*
+>>>>>>> CHANGE (830ee1 FROMLIST: platform/chrome: cros_ec_lpc: Only check for event)
  * Command interface between EC and AP, for LPC, I2C and SPI interfaces.
  */
 enum {

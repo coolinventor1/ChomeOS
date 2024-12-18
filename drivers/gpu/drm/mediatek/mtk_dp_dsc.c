@@ -394,7 +394,7 @@ void mtk_dsc_config(struct device *dev, unsigned int w, unsigned int h,
 	else if (dsc->dsc_cfg.dsc_version_minor == 2)
 		mtk_dsc_write(dsc, DISP_REG_DSC_SHADOW, 0x40);
 	else
-		dev_info(dev, "wrong version minor");
+		dev_info(dev, "wrong version minor:%d", dsc->dsc_cfg.dsc_version_minor);
 }
 
 int mtk_dsc_clk_enable(struct device *dev)

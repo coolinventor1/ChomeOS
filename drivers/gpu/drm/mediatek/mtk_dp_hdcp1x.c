@@ -553,7 +553,7 @@ int dp_tx_hdcp1x_check_link(struct mtk_hdcp_info *hdcp_info)
 	if (mtk_dp->hdcp_info.auth_status != AUTH_PASS)
 		goto end;
 
-	if (!mtk_dp->training_info.cable_plug_in || !mtk_dp->enabled)
+	if (!mtk_dp->training_info.cable_plug_in)
 		goto disable;
 
 	ret = drm_dp_dpcd_read(&mtk_dp->aux, DP_AUX_HDCP_BSTATUS, &bstatus, 1);
@@ -571,7 +571,7 @@ int dp_tx_hdcp1x_check_link(struct mtk_hdcp_info *hdcp_info)
 
 disable:
 	ret = dp_tx_hdcp1x_disable(hdcp_info);
-	if (ret || !mtk_dp->training_info.cable_plug_in || !mtk_dp->enabled) {
+	if (ret || !mtk_dp->training_info.cable_plug_in) {
 		ret = -EAGAIN;
 		mtk_dp_hdcp_update_value(mtk_dp, DRM_MODE_CONTENT_PROTECTION_DESIRED);
 		goto end;

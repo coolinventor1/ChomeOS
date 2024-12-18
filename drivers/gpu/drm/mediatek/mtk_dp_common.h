@@ -6,12 +6,12 @@
 #ifndef __MTK_DP_COMMON_H__
 #define __MTK_DP_COMMON_H__
 
-#define ATTACH_BRIDGE 0
+#define DP_SUPPORT_DSC 1
+#define SUPPORT_YUV422 1
 
-#define DP_SUPPORT_MAX_LINKRATE	DP_LINK_RATE_HBR3
+#define DP_SUPPORT_MAX_LINKRATE		DP_LINK_RATE_HBR3
 #define DP_SUPPORT_MAX_LANECOUNT	DP_2LANE
 
-#define CONFIG_DRM_MEDIATEK_DP_MST_SUPPORT 1
 #define DP_DRM_COMMON	0
 
 #include <drm/drm_bridge.h>
@@ -19,37 +19,30 @@
 #include <drm/display/drm_dp_helper.h>
 #include <drm/display/drm_dp_mst_helper.h>
 #include <sound/hdmi-codec.h>
+#include <linux/media-bus-format.h>
+#include <drm/display/drm_hdcp_helper.h>
 
 #include "tlc_dp_hdcp.h"
 
-#define ENABLE_SERDES_MST 0
-#define SERDES_MST_SINK_COUNT 2
-
-#define DP_ENCODER_NUM 2
+#define DP_ENCODER_NUM   2
 #define DP_CONNECTOR_NUM 16
-#define DP_PAYLOAD_MAX	8
+#define DP_PAYLOAD_MAX	 8
 
-#define DP_PHY_LEVEL_COUNT            10
-#define DP_REG_OFFSET(a)		((a) * 0xA00)
+#define DP_FIRST_CON	0
+#define DP_SST_ENCODER_PORT 0
+#define DP_ENCODER_ENDPOINT 0
+
+#define DP_PHY_LEVEL_COUNT  10
+#define DP_REG_OFFSET(a)	((a) * 0xA00)
 
 #define HPD_CONNECT			BIT(0)
-#define HPD_DISCONNECT			BIT(10)
-#define HPD_INITIAL_STATE		0
-#define HPD_INT_EVNET			BIT(2)
+#define HPD_DISCONNECT		BIT(10)
+#define HPD_INITIAL_STATE	0
+#define HPD_INT_EVNET		BIT(2)
 
-#define PATTERN_80B			0x4
-#define PATTERN_D10_2			0x1
-#define PATTERN_HBR2_COM_EYE		0x5
-#define PATTERN_NONE			0x0
-#define PATTERN_PRBS7			0x3
-#define PATTERN_SYMBOL_ERR		0x2
+#define DP_HPD_DEBOUNCE	100
 
-#define CP2520_PATTERN2         0x6
-#define CP2520_PATTERN3         0x7
-
-#define DP_HPD_DEBOUNCE 100
-
-#define DP_DSC_BPP 8
+#define DP_DSC_BPP			8
 
 #define DP_BITWIDTH_16    BIT(0)
 #define DP_BITWIDTH_20    BIT(1)
@@ -175,12 +168,6 @@ enum dp_lt_pattern {
 	DP_20_TPS2 = BIT(15),
 };
 
-enum dp_out_mode {
-	DP_OUT_NONE = 0,
-	DP_OUT_SST = 1,
-	DP_OUT_MST  = 2,
-};
-
 enum dp_pg_typesel {
 	DP_PG_NONE = 0x0,
 	DP_PG_PURE_COLOR = 0x1,
@@ -201,11 +188,6 @@ enum dp_preemphasis_num {
 	DP_PREEMPHASIS3 = 0x03,
 };
 
-enum dp_source_type {
-	DP_SRC_DPINTF = 0,
-	DP_SRC_PG = 1,
-};
-
 enum dp_swing_num {
 	DP_SWING0 = 0x00,
 	DP_SWING1 = 0x01,
@@ -223,39 +205,9 @@ enum dp_return_status {
 	DP_RET_RETRANING = 6,
 };
 
-enum dp_state {
-	DP_STATE_INITIAL = 0,
-	DP_STATE_IDLE = 1,
-	DP_STATE_PREPARE = 2,
-	DP_STATE_NORMAL = 3,
-#if IS_ENABLED(CONFIG_DRM_MEDIATEK_DP_MST_SUPPORT)
-	DP_STATE_AUTH = 4,
-#endif
-};
-
 enum dp_video_mode {
 	DP_VIDEO_INTERLACE = 0,
 	DP_VIDEO_PROGRESSIVE = 1,
-};
-
-enum dp_video_timing {
-	SINK_640_480 = 0,
-	SINK_800_600,
-	SINK_1280_720,
-	SINK_1280_960,
-	SINK_1280_1024,
-	SINK_1920_1080,
-	SINK_1920_1080_120_RB,
-	SINK_1920_1080_120,
-	SINK_1080_2460,
-	SINK_1920_1200,
-	SINK_1920_1440,
-	SINK_2560_1440,
-	SINK_2560_1600,
-	SINK_3840_2160_30,
-	SINK_3840_2160,
-	SINK_7680_4320,
-	SINK_MAX,
 };
 
 union dp_misc {
@@ -343,6 +295,7 @@ struct mtk_dp_data {
 	bool audio_pkt_in_hblank_area;
 	u16 audio_m_div2_bit;
 	bool dsc_support;
+	bool mst_support;
 };
 
 struct dp_timing_parameter {
@@ -365,9 +318,7 @@ struct dp_timing_parameter {
 	u8 frame_rate;
 	u64 pixcel_rate;
 	int video_ip_mode;
-#if IS_ENABLED(CONFIG_DRM_MEDIATEK_DP_MST_SUPPORT)
 	union dp_misc misc;
-#endif
 };
 
 struct mtk_dp_audio_cfg {
@@ -381,13 +332,10 @@ struct mtk_dp_audio_cfg {
 struct dp_info {
 	struct dp_timing_parameter dp_output_timing;
 	struct mtk_dp_audio_cfg audio_cur_cfg;
-	struct mtk_drm_dp_mst_port *port;
-	u8 dsc_dpcd[DP_DSC_RECEIVER_CAP_SIZE];
 	union dp_pps pps;
 	bool pattern_gen : 1;
 	bool audio_mute : 1;
 	bool video_mute : 1;
-	u8 input_src;
 	u8 depth;
 	u8 format;
 	u32 video_m;
@@ -425,493 +373,32 @@ struct dp_phy_parameter {
 	unsigned char cp1;
 };
 
-struct mtk_dp_connector {
+struct mtk_dp_con {
 	struct mtk_dp *mtk_dp;
 	struct drm_dp_mst_port *port;
 	struct drm_connector connector;
 	struct drm_encoder *encoder;
-	struct drm_property *prop_dsc_enable;
-	struct drm_property *prop_dsc_cfg;
+	enum dp_encoder_id encoder_id;
 
-	struct drm_display_mode mode;
+	struct drm_dp_aux *dsc_aux;
+	u8 dsc_dpcd[DP_DSC_RECEIVER_CAP_SIZE];
+	u8 fec_cap;
+	u8 dsc_hblank_expansion_quirk:1;
+	u8 dsc_decompression_enabled:1;
+
 	struct edid *edid;
-	enum dp_out_mode out_mode;
-};
-
-struct mtk_drm_dp_vcpi {
-	int vcpi;
-	int pbn;
-	int aligned_pbn;
-	int num_slots;
-};
-
-struct mtk_drm_dp_mst_port {
-	/**
-	 * @topology_kref: refcount for this port's lifetime in the topology,
-	 * only the DP MST helpers should need to touch this
-	 */
-	struct kref topology_kref;
-
-	/**
-	 * @malloc_kref: refcount for the memory allocation containing this
-	 * structure. See mtk_drm_dp_mst_get_port_malloc() and
-	 * mtk_drm_dp_mst_put_port_malloc().
-	 */
-	struct kref malloc_kref;
-
-	/**
-	 * @topology_ref_history: A history of each topology
-	 * reference/dereference. See CONFIG_DRM_DEBUG_DP_MST_TOPOLOGY_REFS.
-	 */
-//	struct mtk_drm_dp_mst_topology_ref_history topology_ref_history;
-
-	u8 port_num;
-	bool input;
-	bool mcs;
-	bool ddps;
-	u8 pdt;
-	bool ldps;
-	u8 dpcd_rev;
-	u8 num_sdp_streams;
-	u8 num_sdp_stream_sinks;
-	u16 full_pbn;
-	struct list_head next;
-	/**
-	 * @mstb: the branch device connected to this port, if there is one.
-	 * This should be considered protected for reading by
-	 * &mtk_drm_dp_mst_topology_mgr.lock. There are two exceptions to this:
-	 * &mtk_drm_dp_mst_topology_mgr.up_req_work and
-	 * &mtk_drm_dp_mst_topology_mgr.work, which do not grab
-	 * &mtk_drm_dp_mst_topology_mgr.lock during reads but are the only
-	 * updaters of this list and are protected from writing concurrently
-	 * by &mtk_drm_dp_mst_topology_mgr.probe_lock.
-	 */
-	struct mtk_drm_dp_mst_branch *mstb;
-	struct mtk_drm_dp_mst_branch *parent;
-
-	struct mtk_drm_dp_vcpi vcpi;
-	struct mtk_drm_dp_mst_topology_mgr *mgr;
-
-	u8 *cached_edid;
-
-	bool has_audio;
-	bool fec_capable;
-};
-
-/* sideband msg header - not bit struct */
-struct mtk_drm_dp_sideband_msg_hdr {
-	u8 lct;
-	u8 lcr;
-	u8 rad[8];
-	bool broadcast;
-	bool path_msg;
-	u8 msg_len;
-	bool somt;
-	bool eomt;
-	bool seqno;
-};
-
-struct mtk_drm_dp_sideband_msg_rx {
-	u8 chunk[48];
-	u8 msg[256];
-	u8 curchunk_len;
-	u8 curchunk_idx; /* chunk we are parsing now */
-	u8 curchunk_hdrlen;
-	u8 curlen; /* total length of the msg */
-	bool have_somt;
-	bool have_eomt;
-	struct mtk_drm_dp_sideband_msg_hdr initial_hdr;
-};
-
-struct mtk_drm_dp_mst_branch {
-	/**
-	 * @topology_kref: refcount for this branch device's lifetime in the
-	 * topology, only the DP MST helpers should need to touch this
-	 */
-	struct kref topology_kref;
-
-	/**
-	 * @malloc_kref: refcount for the memory allocation containing this
-	 * structure. See mtk_drm_dp_mst_get_mstb_malloc() and
-	 * mtk_drm_dp_mst_put_mstb_malloc().
-	 */
-	struct kref malloc_kref;
-
-	/**
-	 * @topology_ref_history: A history of each topology
-	 * reference/dereference. See CONFIG_DRM_DEBUG_DP_MST_TOPOLOGY_REFS.
-	 */
-//	struct mtk_drm_dp_mst_topology_ref_history topology_ref_history;
-
-	/**
-	 * @destroy_next: linked-list entry used by
-	 * mtk_drm_dp_delayed_destroy_work()
-	 */
-	struct list_head destroy_next;
-
-	u8 rad[8];
-	u8 lct;
-	int num_ports;
-
-	struct list_head ports;
-	struct mtk_drm_dp_mst_port *port_parent;
-	struct mtk_drm_dp_mst_topology_mgr *mgr;
-
-	bool link_address_sent;
-
-	/* global unique identifier to identify branch devices */
-	u8 guid[16];
-};
-
-struct mtk_drm_dp_nak_reply {
-	u8 guid[16];
-	u8 reason;
-	u8 nak_data;
-};
-
-struct mtk_drm_dp_link_address_ack_reply {
-	u8 guid[16];
-	u8 nports;
-	struct mtk_drm_dp_link_addr_reply_port {
-		bool input_port;
-		u8 peer_device_type;
-		u8 port_number;
-		bool mcs;
-		bool ddps;
-		bool legacy_device_plug_status;
-		u8 dpcd_revision;
-		u8 peer_guid[16];
-		u8 num_sdp_streams;
-		u8 num_sdp_stream_sinks;
-	} ports[16];
-};
-
-struct mtk_drm_dp_remote_dpcd_read_ack_reply {
-	u8 port_number;
-	u8 num_bytes;
-	u8 bytes[255];
-};
-
-struct mtk_drm_dp_remote_dpcd_write_ack_reply {
-	u8 port_number;
-};
-
-struct mtk_drm_dp_remote_dpcd_write_nak_reply {
-	u8 port_number;
-	u8 reason;
-	u8 bytes_written_before_failure;
-};
-
-struct mtk_drm_dp_remote_i2c_read_ack_reply {
-	u8 port_number;
-	u8 num_bytes;
-	u8 bytes[255];
-};
-
-struct mtk_drm_dp_remote_i2c_read_nak_reply {
-	u8 port_number;
-	u8 nak_reason;
-	u8 i2c_nak_transaction;
-};
-
-struct mtk_drm_dp_remote_i2c_write_ack_reply {
-	u8 port_number;
-};
-
-struct mtk_drm_dp_query_stream_enc_status_ack_reply {
-	/* Bit[23:16]- Stream Id */
-	u8 stream_id;
-
-	/* Bit[15]- Signed */
-	bool reply_signed;
-
-	/* Bit[10:8]- Stream Output Sink Type */
-	bool unauthorizable_device_present;
-	bool legacy_device_present;
-	bool query_capable_device_present;
-
-	/* Bit[12:11]- Stream Output CP Type */
-	bool hdcp_1x_device_present;
-	bool hdcp_2x_device_present;
-
-	/* Bit[4]- Stream Authentication */
-	bool auth_completed;
-
-	/* Bit[3]- Stream Encryption */
-	bool encryption_enabled;
-
-	/* Bit[2]- Stream Repeater Function Present */
-	bool repeater_present;
-
-	/* Bit[1:0]- Stream State */
-	u8 state;
-};
-
-#define DRM_DP_MAX_SDP_STREAMS 16
-struct mtk_drm_dp_allocate_payload {
-	u8 port_number;
-	u8 number_sdp_streams;
-	u8 vcpi;
-	u16 pbn;
-	u8 sdp_stream_sink[DRM_DP_MAX_SDP_STREAMS];
-};
-
-struct mtk_drm_dp_allocate_payload_ack_reply {
-	u8 port_number;
-	u8 vcpi;
-	u16 allocated_pbn;
-};
-
-struct mtk_drm_dp_connection_status_notify {
-	u8 guid[16];
-	u8 port_number;
-	bool legacy_device_plug_status;
-	bool displayport_device_plug_status;
-	bool message_capability_status;
-	bool input_port;
-	u8 peer_device_type;
-};
-
-struct mtk_drm_dp_remote_dpcd_read {
-	u8 port_number;
-	u32 dpcd_address;
-	u8 num_bytes;
-};
-
-struct mtk_drm_dp_remote_dpcd_write {
-	u8 port_number;
-	u32 dpcd_address;
-	u8 num_bytes;
-	u8 *bytes;
-};
-
-#define DP_REMOTE_I2C_READ_MAX_TRANSACTIONS 4
-struct mtk_drm_dp_remote_i2c_read {
-	u8 num_transactions;
-	u8 port_number;
-	struct mtk_drm_dp_remote_i2c_read_tx {
-		u8 i2c_dev_id;
-		u8 num_bytes;
-		u8 *bytes;
-		u8 no_stop_bit;
-		u8 i2c_transaction_delay;
-	} transactions[DP_REMOTE_I2C_READ_MAX_TRANSACTIONS];
-	u8 read_i2c_device_id;
-	u8 num_bytes_read;
-};
-
-struct mtk_drm_dp_remote_i2c_write {
-	u8 port_number;
-	u8 write_i2c_device_id;
-	u8 num_bytes;
-	u8 *bytes;
-};
-
-struct mtk_drm_dp_query_stream_enc_status {
-	u8 stream_id;
-	u8 client_id[7];	/* 56-bit nonce */
-	u8 stream_event;
-	bool valid_stream_event;
-	u8 stream_behavior;
-	u8 valid_stream_behavior;
-};
-
-/* this covers ENUM_RESOURCES, POWER_DOWN_PHY, POWER_UP_PHY */
-struct mtk_drm_dp_port_number_req {
-	u8 port_number;
-};
-
-struct mtk_drm_dp_enum_path_resources_ack_reply {
-	u8 port_number;
-	bool fec_capable;
-	u16 full_payload_bw_number;
-	u16 avail_payload_bw_number;
-};
-
-/* covers POWER_DOWN_PHY, POWER_UP_PHY */
-struct mtk_drm_dp_port_number_rep {
-	u8 port_number;
-};
-
-struct mtk_drm_dp_query_payload {
-	u8 port_number;
-	u8 vcpi;
-};
-
-struct mtk_drm_dp_resource_status_notify {
-	u8 port_number;
-	u8 guid[16];
-	u16 available_pbn;
-};
-
-struct mtk_drm_dp_query_payload_ack_reply {
-	u8 port_number;
-	u16 allocated_pbn;
-};
-
-struct mtk_drm_dp_sideband_msg_req_body {
-	u8 req_type;
-	union mtk_ack_req {
-		struct mtk_drm_dp_connection_status_notify conn_stat;
-		struct mtk_drm_dp_port_number_req port_num;
-		struct mtk_drm_dp_resource_status_notify resource_stat;
-
-		struct mtk_drm_dp_query_payload query_payload;
-		struct mtk_drm_dp_allocate_payload allocate_payload;
-
-		struct mtk_drm_dp_remote_dpcd_read dpcd_read;
-		struct mtk_drm_dp_remote_dpcd_write dpcd_write;
-
-		struct mtk_drm_dp_remote_i2c_read i2c_read;
-		struct mtk_drm_dp_remote_i2c_write i2c_write;
-
-		struct mtk_drm_dp_query_stream_enc_status enc_status;
-	} u;
-};
-
-struct mtk_drm_dp_sideband_msg_reply_body {
-	u8 reply_type;
-	u8 req_type;
-	union mtk_ack_replies {
-		struct mtk_drm_dp_nak_reply nak;
-		struct mtk_drm_dp_link_address_ack_reply link_addr;
-		struct mtk_drm_dp_port_number_rep port_number;
-
-		struct mtk_drm_dp_enum_path_resources_ack_reply path_resources;
-		struct mtk_drm_dp_allocate_payload_ack_reply allocate_payload;
-		struct mtk_drm_dp_query_payload_ack_reply query_payload;
-
-		struct mtk_drm_dp_remote_dpcd_read_ack_reply remote_dpcd_read_ack;
-		struct mtk_drm_dp_remote_dpcd_write_ack_reply remote_dpcd_write_ack;
-		struct mtk_drm_dp_remote_dpcd_write_nak_reply remote_dpcd_write_nack;
-
-		struct mtk_drm_dp_remote_i2c_read_ack_reply remote_i2c_read_ack;
-		struct mtk_drm_dp_remote_i2c_read_nak_reply remote_i2c_read_nack;
-		struct mtk_drm_dp_remote_i2c_write_ack_reply remote_i2c_write_ack;
-
-		struct mtk_drm_dp_query_stream_enc_status_ack_reply enc_status;
-	} u;
-};
-
-/* msg is queued to be put into a slot */
-#define DRM_DP_SIDEBAND_TX_QUEUED 0
-/* msg has started transmitting on a slot - still on msgq */
-#define DRM_DP_SIDEBAND_TX_START_SEND 1
-/* msg has finished transmitting on a slot - removed from msgq only in slot */
-#define DRM_DP_SIDEBAND_TX_SENT 2
-/* msg has received a response - removed from slot */
-#define DRM_DP_SIDEBAND_TX_RX 3
-#define DRM_DP_SIDEBAND_TX_TIMEOUT 4
-
-struct mtk_drm_dp_sideband_msg_tx {
-	u8 msg[256];
-	u8 chunk[48];
-	u8 cur_offset;
-	u8 cur_len;
-	struct mtk_drm_dp_mst_branch *dst;
-	struct list_head next;
-	int seqno;
-	int state;
-	bool path_msg;
-	struct mtk_drm_dp_sideband_msg_reply_body reply;
-};
-
-struct mtk_drm_dp_pending_up_req {
-	struct mtk_drm_dp_sideband_msg_hdr hdr;
-	struct mtk_drm_dp_sideband_msg_req_body msg;
-	struct list_head next;
-};
-
-/* sideband msg handler */
-struct mtk_drm_dp_mst_topology_mgr;
-struct mtk_drm_dp_mst_topology_cbs {
-	/*
-	 * Checks for any pending MST interrupts, passing them to MST core for
-	 * processing, the same way an HPD IRQ pulse handler would do this.
-	 * If provided MST core calls this callback from a poll-waiting loop
-	 * when waiting for MST down message replies. The driver is expected
-	 * to guard against a race between this callback and the driver's HPD
-	 * IRQ pulse handler.
-	 */
-	void (*poll_hpd_irq)(struct mtk_drm_dp_mst_topology_mgr *mgr);
-};
-
-#define DP_MAX_PAYLOAD (sizeof(unsigned long) * 8)
-
-#define DP_PAYLOAD_LOCAL 1
-#define DP_PAYLOAD_REMOTE 2
-#define DP_PAYLOAD_DELETE_LOCAL 3
-
-struct mtk_drm_dp_payload {
-	int payload_state;
-	int start_slot;
-	int num_slots;
-	int vcpi;
-};
-
-//#define to_dp_mst_topology_state(x) container_of(x, struct mtk_drm_dp_mst_topology_state, base)
-
-struct mtk_drm_dp_vcpi_allocation {
-	struct mtk_drm_dp_mst_port *port;
-	int vcpi;
-	int pbn;
-	struct list_head next;
-};
-
-struct mtk_drm_dp_mst_topology_state {
-	struct list_head vcpis;
-	struct mtk_drm_dp_mst_topology_mgr *mgr;
-	u8 total_avail_slots;
-	u8 start_slot;
-};
-
-//#define to_dp_mst_topology_mgr(x) container_of(x, struct mtk_drm_dp_mst_topology_mgr, base)
-
-/**
- * struct mtk_drm_dp_mst_topology_mgr - DisplayPort MST manager
- *
- * This struct represents the toplevel displayport MST topology manager.
- * There should be one instance of this for every MST capable DP connector
- * on the GPU.
- */
-struct mtk_drm_dp_mst_topology_mgr {
-	const struct mtk_drm_dp_mst_topology_cbs *cbs;
-	u8 dpcd[DP_RECEIVER_CAP_SIZE];
-	u8 sink_count;
-	int pbn_div;
-	int max_dpcd_transaction_bytes;
-	int max_payloads;
-	int max_lane_count;
-	int max_link_rate;
-	int conn_base_id;
-	bool mst_state : 1;
-	bool payload_id_table_cleared : 1;
-	unsigned long payload_mask;
-	unsigned long vcpi_mask;
-	int avail_pbn_int;
-	int avail_pbn_ext;
-
-	struct mtk_drm_dp_sideband_msg_rx up_req_recv;
-	struct mtk_drm_dp_sideband_msg_rx down_rep_recv;
-	struct mtk_drm_dp_mst_branch *mst_primary;
-	struct list_head tx_msg_downq;
-	struct mtk_drm_dp_vcpi **proposed_vcpis;
-	struct mtk_drm_dp_payload *payloads;
-	struct list_head destroy_port_list;
-	struct list_head destroy_branch_device_list;
-	struct list_head up_req_list;
-	struct mtk_drm_dp_mst_topology_state state;
+	enum drm_dp_mst_mode dp_mode;
+	bool video_enable;
 };
 
 struct mtk_dp {
 	struct device *dev;
 	struct drm_device *drm_dev;
 	struct drm_bridge bridge;
-	struct drm_bridge *next_bridge;
 	const struct mtk_dp_data *data;
 	int id;
 	struct drm_dp_aux aux;
-	u8 rx_cap[16];
+	u8 rx_cap[DP_RECEIVER_CAP_SIZE];
 	struct drm_display_mode mode[DP_ENCODER_NUM];
 	struct dp_info info[DP_ENCODER_NUM];
 	struct dp_training_info training_info;
@@ -930,49 +417,34 @@ struct mtk_dp {
 	struct mtk_hdcp_info hdcp_info;
 	struct work_struct hdcp_work;
 	struct work_struct prop_work;
-	struct work_struct mst_main_work;
 	struct delayed_work check_work;
-	struct workqueue_struct *mst_workqueue;
 	struct workqueue_struct *hdcp_workqueue;
 	struct drm_connector_state *connector_state;
 	/* This mutex is used to synchronize HDCP operations in the driver */
 	struct mutex hdcp_mutex;
-	/* This mutex is used to control mst flow in the driver */
-	struct mutex mst_mutex;
-
-	u32 min_clock;
-	u32 max_clock;
-	u32 max_hdisplay;
-	u32 max_vdisplay;
 
 	void __iomem *regs;
 	void __iomem *phyd_regs;
 
 	int disp_state;
-	bool plug_in;
-	bool enabled;
 	bool dp_ready;
-	bool sink_dsc_capable;
-	bool has_fec;
-	bool dsc_enable;
+
 	struct mtk_drm_private *priv;
 	struct dp_phy_parameter phy_params[DP_PHY_LEVEL_COUNT];
 
 	bool swap_enable;
 	bool need_debounce;
 
-#if IS_ENABLED(CONFIG_DRM_MEDIATEK_DP_MST_SUPPORT)
-	int mst_state;
+	bool init_property;
+	struct drm_property *prop_dsc_enable[DP_ENCODER_NUM];
+	struct drm_property *prop_dsc_cfg[DP_ENCODER_NUM];
+	bool dsc_enable[DP_ENCODER_NUM];
+
 	bool mst_enable;
 	bool mst_start;
-	bool mst_fec_en;
 	u8 mst_enable_count;
-	bool mst_dfp_change;
-
 	struct drm_dp_mst_topology_mgr mgr;
-	struct mtk_drm_dp_mst_topology_mgr mtk_mgr;
-	struct mtk_dp_connector *mtk_connector[DP_ENCODER_NUM];
-#endif
+	struct mtk_dp_con *mtk_con[DP_CONNECTOR_NUM];
 
 	/* For audio */
 	bool audio_enable;

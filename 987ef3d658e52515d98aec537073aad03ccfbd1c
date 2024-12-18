@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "543ef16e_36390c9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-18T02:45:05Z",
+      "side": 1,
+      "message": "You\u0027ve attached the wrong hash. This one is commit 765f284f1fe1 (\"drm/mediatek: Fix XRGB setting error in OVL\").\n\nI think you want to use `4225d5d5e779b859a6661130a3444eb4c5db77e5` , i.e., commit 4225d5d5e779 (\"drm/mediatek: Support alpha blending in display driver\").",
+      "range": {
+        "startLine": 40,
+        "startChar": 27,
+        "endLine": 40,
+        "endChar": 67
+      },
+      "revId": "987ef3d658e52515d98aec537073aad03ccfbd1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

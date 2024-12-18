@@ -60,7 +60,7 @@ static int dp_tx_hdcp2x_enable_auth(struct mtk_hdcp_info *hdcp_info, bool enable
 			return ret;
 
 		do {
-			udelay(200);
+			usleep_range(200, 300);
 		} while (mtk_dp_read(mtk_dp, REG_34A4_DP_TRANS_P0 + 1) & BIT(5));
 
 		mtk_dp_update_bits(mtk_dp, REG_3400_DP_TRANS_P0, 0, HDCP_SEL_DP_TRANS_P0_FLDMASK);
@@ -897,7 +897,7 @@ int dp_tx_hdcp2x_check_link(struct mtk_hdcp_info *hdcp_info)
 	if (mtk_dp->hdcp_info.auth_status != AUTH_PASS)
 		goto end;
 
-	if (!mtk_dp->training_info.cable_plug_in || !mtk_dp->enabled)
+	if (!mtk_dp->training_info.cable_plug_in)
 		goto disable;
 
 	ret = drm_dp_dpcd_read(&mtk_dp->aux, DP_HDCP_2_2_REG_RXSTATUS_OFFSET, &rx_status,
@@ -932,7 +932,7 @@ int dp_tx_hdcp2x_check_link(struct mtk_hdcp_info *hdcp_info)
 
 disable:
 	ret = dp_tx_hdcp2x_disable(hdcp_info);
-	if (ret || !mtk_dp->training_info.cable_plug_in || !mtk_dp->enabled) {
+	if (ret || !mtk_dp->training_info.cable_plug_in) {
 		ret = -EAGAIN;
 		mtk_dp_hdcp_update_value(mtk_dp, DRM_MODE_CONTENT_PROTECTION_DESIRED);
 		goto end;

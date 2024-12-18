@@ -99,6 +99,8 @@ struct mtk_dpi {
 	int refcount;
 	bool dsc_enable;
 	struct drm_dsc_config dsc_config;
+	struct drm_property *prop_dsc_enable;
+	struct drm_property *prop_dsc_cfg;
 };
 
 static inline struct mtk_dpi *bridge_to_dpi(struct drm_bridge *b)
@@ -174,6 +176,7 @@ struct mtk_dpi_conf {
 	bool edge_cfg_in_mmsys;
 	bool no_next_bridge;
 	bool dsc_support;
+	u8 num;
 };
 
 static void mtk_dpi_mask(struct mtk_dpi *dpi, u32 offset, u32 val, u32 mask)
@@ -576,18 +579,6 @@ static void mtk_dpi_set_golden_setting(struct mtk_dpi *dpi, u32 hsize, u32 vsize
 		     BUF_BUF_FIFO_UNDERFLOW_DONT_BLOCK);
 }
 
-static struct drm_property *mtk_dpi_find_property(struct mtk_dpi *dpi, u8 *name, int size)
-{
-	struct drm_property *property, *pt;
-
-	list_for_each_entry_safe(property, pt, &dpi->encoder.dev->mode_config.property_list, head) {
-		if (property && !strncmp(property->name, name, size))
-			return property;
-	}
-
-	return NULL;
-}
-
 static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 				    struct drm_display_mode *mode)
 {
@@ -797,26 +788,6 @@ static int mtk_dpi_bridge_attach(struct drm_bridge *bridge,
 				 &dpi->bridge, flags);
 }
 
-static void mtk_dpi_get_dsc_info_from_prop(struct mtk_dpi *dpi)
-{
-	struct drm_property *prope;
-
-	dpi->dsc_enable = false;
-	memset(&dpi->dsc_config, 0x0, sizeof(struct drm_dsc_config));
-
-	prope = mtk_dpi_find_property(dpi, "dp_dsc_enable", strlen("dp_dsc_enable"));
-	if (prope) {
-		dev_info(dpi->dev, "name:%s\n", prope->name);
-		dpi->dsc_enable = prope->values[0];
-	}
-
-	prope = mtk_dpi_find_property(dpi, "dp_dsc_cfg", strlen("dp_dsc_cfg"));
-	if (prope) {
-		dev_info(dpi->dev, "name:%s\n", prope->name);
-		memcpy(&dpi->dsc_config, prope->values, sizeof(struct drm_dsc_config));
-	}
-}
-
 static void mtk_dpi_bridge_mode_set(struct drm_bridge *bridge,
 				    const struct drm_display_mode *mode,
 				const struct drm_display_mode *adjusted_mode)
@@ -834,7 +805,10 @@ static void mtk_dpi_bridge_mode_set(struct drm_bridge *bridge,
 	dpi->channel_swap = MTK_DPI_OUT_CHANNEL_SWAP_RGB;
 	dpi->yc_map = MTK_DPI_OUT_YC_MAP_RGB;
 
-	mtk_dpi_get_dsc_info_from_prop(dpi);
+	dpi->dsc_enable = dpi->prop_dsc_enable->values[0];
+	memcpy(&dpi->dsc_config, dpi->prop_dsc_cfg->values, sizeof(struct drm_dsc_config));
+	dev_info(dpi->dev, "dsc enable:%d\n", dpi->dsc_enable);
+	dev_info(dpi->dev, "dsc version:%d", dpi->dsc_config.dsc_version_minor);
 
 	bridge_state = drm_priv_to_bridge_state(bridge->base.state);
 
@@ -961,6 +935,10 @@ static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 	struct mtk_dpi *dpi = dev_get_drvdata(dev);
 	struct drm_device *drm_dev = data;
 	struct mtk_drm_private *priv = drm_dev->dev_private;
+	struct drm_property *prop;
+	char dsc_enable[] = "dp_dsc_enable";
+	char dsc_cfg[] = "dp_dsc_cfg";
+	char result[20];
 	int ret;
 
 	dev_info(dev, "encoder init\n");
@@ -971,6 +949,25 @@ static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 		dev_info(dev, "Failed to initialize decoder: %d\n", ret);
 		return ret;
 	}
+
+	snprintf(result, sizeof(result), "%s%d", dsc_enable, dpi->conf->num);
+	prop = drm_property_create_bool(dpi->encoder.dev,
+					DRM_MODE_PROP_ATOMIC, result);
+	if (!prop) {
+		dev_info(dev, "failed to create property dp_dsc_enable\n");
+		return ret;
+	}
+	dpi->prop_dsc_enable = prop;
+
+	snprintf(result, sizeof(result), "%s%d", dsc_cfg, dpi->conf->num);
+	prop = drm_property_create(dpi->encoder.dev,
+				   DRM_MODE_PROP_BLOB | DRM_MODE_PROP_IMMUTABLE,
+	result, sizeof(struct drm_dsc_config));
+	if (!prop) {
+		dev_info(dev, "failed to create property dp_dsc_cfg\n");
+		return ret;
+	}
+	dpi->prop_dsc_cfg = prop;
 
 	ret = mtk_find_possible_crtcs(drm_dev, dpi->dev);
 	if (ret < 0)
@@ -1187,6 +1184,7 @@ static const struct mtk_dpi_conf mt8196_dpintf_conf0 = {
 	.yuv422_en_bit = DPINTF_YUV422_EN,
 	.csc_enable_bit = DPINTF_CSC_ENABLE,
 	.dsc_support = true,
+	.num = 0,
 };
 
 static const struct mtk_dpi_conf mt8196_dpintf_conf1 = {
@@ -1203,6 +1201,7 @@ static const struct mtk_dpi_conf mt8196_dpintf_conf1 = {
 	.csc_enable_bit = DPINTF_CSC_ENABLE,
 	.no_next_bridge = true,
 	.dsc_support = true,
+	.num = 1,
 };
 
 static void mt8196_get_clk(struct mtk_dpi *dp_intf)

@@ -42,6 +42,12 @@
 #include <drm/drm_edid.h>
 #include <drm/drm_panel.h>
 
+#include <linux/moduleparam.h>
+static unsigned int doug = 0;
+module_param(doug, uint, 0600);
+MODULE_PARM_DESC(doug, "Testing");
+
+
 /**
  * struct panel_delay - Describes delays for a simple panel.
  */
@@ -2187,9 +2193,19 @@ static void panel_edp_platform_shutdown(struct platform_device *pdev)
 	panel_edp_shutdown(&pdev->dev);
 }
 
+static int doug_suspend(struct device *dev)
+{
+	if (doug) {
+		pr_info("DOUG: sleeping for %d seconds\n", doug);
+		msleep(doug * 1000);
+		pr_info("DOUG: done sleeping for %d seconds\n", doug);
+	}
+	return pm_runtime_force_suspend(dev);
+}
+
 static const struct dev_pm_ops panel_edp_pm_ops = {
 	SET_RUNTIME_PM_OPS(panel_edp_suspend, panel_edp_resume, NULL)
-	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend,
+	SET_SYSTEM_SLEEP_PM_OPS(doug_suspend,
 				pm_runtime_force_resume)
 };
 

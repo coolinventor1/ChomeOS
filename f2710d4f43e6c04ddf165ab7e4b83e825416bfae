@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69e202e7_01a0ecb5",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2024-12-18T09:30:21Z",
+      "side": 1,
+      "message": "OK, remove \"\u0026 0xFF\".",
+      "parentUuid": "9650ad2f_cbc72fa4",
+      "range": {
+        "startLine": 502,
+        "startChar": 34,
+        "endLine": 502,
+        "endChar": 53
+      },
+      "revId": "f2710d4f43e6c04ddf165ab7e4b83e825416bfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70724723_f21d5124",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58db6715_811ad22f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2024-12-18T09:30:21Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "70724723_f21d5124",
+      "revId": "f2710d4f43e6c04ddf165ab7e4b83e825416bfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d825f434_b4ccfe14",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-12-17T10:36:42Z",
       "side": 1,
       "message": "bool",
+      "range": {
+        "startLine": 587,
+        "startChar": 30,
+        "endLine": 587,
+        "endChar": 32
+      },
+      "revId": "f2710d4f43e6c04ddf165ab7e4b83e825416bfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80581c8_fa300ebb",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2024-12-18T09:30:21Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "d825f434_b4ccfe14",
       "range": {
         "startLine": 587,
         "startChar": 30,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e44b6a6e_cc9cbdd9",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2024-12-18T09:30:21Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "2c97bca2_bb11bd36",
+      "range": {
+        "startLine": 589,
+        "startChar": 0,
+        "endLine": 598,
+        "endChar": 31
+      },
+      "revId": "f2710d4f43e6c04ddf165ab7e4b83e825416bfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5491e2b2_b323b5af",
@@ -117,6 +207,30 @@
       "writtenOn": "2024-12-17T10:36:42Z",
       "side": 1,
       "message": "use `true` and `false`",
+      "range": {
+        "startLine": 637,
+        "startChar": 38,
+        "endLine": 637,
+        "endChar": 39
+      },
+      "revId": "f2710d4f43e6c04ddf165ab7e4b83e825416bfae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38aac57c_64c1a180",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2024-12-18T09:30:21Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "5491e2b2_b323b5af",
       "range": {
         "startLine": 637,
         "startChar": 38,

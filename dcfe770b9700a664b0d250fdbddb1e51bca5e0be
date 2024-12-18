@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df1124a_e4a63e43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-18T02:48:03Z",
+      "side": 1,
+      "message": "Wrong hash",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 17,
+        "endChar": 67
+      },
+      "revId": "dcfe770b9700a664b0d250fdbddb1e51bca5e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

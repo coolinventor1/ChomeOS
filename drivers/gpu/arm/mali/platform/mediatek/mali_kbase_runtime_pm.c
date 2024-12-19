@@ -352,20 +352,45 @@ void kbase_pm_domain_term(struct kbase_device *kbdev)
 
 static int kbase_pm_runtime_callback_init(struct kbase_device *kbdev)
 {
-	return 0;
+	int ret = 0;
+
+	pm_runtime_set_active(kbdev->dev);
+	pm_runtime_enable(kbdev->dev);
+
+	if (!pm_runtime_enabled(kbdev->dev)) {
+		dev_warn(kbdev->dev, "pm_runtime not enabled");
+		ret = -EINVAL;
+	} else if (atomic_read(&kbdev->dev->power.usage_count)) {
+		dev_warn(kbdev->dev,
+			 "%s: Device runtime usage count unexpectedly non zero %d",
+			__func__, atomic_read(&kbdev->dev->power.usage_count));
+		ret = -EINVAL;
+	}
+
+	return ret;
 }
 
 static void kbase_pm_runtime_callback_term(struct kbase_device *kbdev)
 {
+	if (atomic_read(&kbdev->dev->power.usage_count))
+		dev_warn(kbdev->dev,
+			 "%s: Device runtime usage count unexpectedly non zero %d",
+			__func__, atomic_read(&kbdev->dev->power.usage_count));
+
+	pm_runtime_disable(kbdev->dev);
 }
 
+static int kbase_pm_callback_power_on(struct kbase_device *kbdev);
 static int kbase_pm_runtime_callback_on(struct kbase_device *kbdev)
 {
+	kbase_pm_callback_power_on(kbdev);
 	return 0;
 }
 
+static void kbase_pm_callback_power_off(struct kbase_device *kbdev);
 static void kbase_pm_runtime_callback_off(struct kbase_device *kbdev)
 {
+	kbase_pm_callback_power_off(kbdev);
 }
 
 static int kbase_pm_callback_power_on(struct kbase_device *kbdev)

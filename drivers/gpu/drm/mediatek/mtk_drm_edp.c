@@ -34,7 +34,7 @@
 #include <video/videomode.h>
 
 #include "mtk_drm_edp_regs.h"
-
+#define EDPTX_DEBUG_INFO		"[eDPTX]"
 #define EDP_VIDEO_UNMUTE		0x22
 #define MTK_SIP_DP_CONTROL \
 	(0x82000523 | 0x40000000)
@@ -117,6 +117,8 @@ struct mtk_edp {
 	/* irq_thread_lock is used to protect irq_thread_handle */
 	spinlock_t irq_thread_lock;
 
+	struct clk *power_clk;
+
 	struct device *dev;
 	struct drm_bridge bridge;
 	struct drm_bridge *next_bridge;
@@ -131,7 +133,9 @@ struct mtk_edp {
 	struct platform_device *phy_dev;
 	struct phy *phy;
 	struct regmap *regs;
+	struct regmap *phy_regs;
 	struct timer_list debounce_timer;
+	void __iomem *pwr_regs;
 
 	/* For eDP attribute */
 	bool use_hpd;
@@ -150,6 +154,9 @@ struct mtk_edp {
 	struct device *codec_dev;
 	/* protect the plugged_cb as it's used in both bridge ops and audio */
 	struct mutex update_plugged_status_lock;
+	/* Kernel suspend and resume event */
+	bool suspend;
+	struct notifier_block nb;
 };
 
 struct mtk_edp_data {
@@ -252,6 +259,14 @@ static struct regmap_config mtk_edp_regmap_config = {
 	.name = "mtk-edp-registers",
 };
 
+static const struct regmap_config mtk_edp_phy_regmap_config = {
+	.reg_bits = 32,
+	.val_bits = 32,
+	.reg_stride = 4,
+	.max_register = SEC_OFFSET + 0x90,
+	.name = "mtk-edp-phy-registers",
+};
+
 enum DPTX_STATE {
 	DPTX_STATE_NO_DEVICE,
 	DPTX_STATE_ACTIVE,
@@ -273,6 +288,9 @@ struct mtk_edp *g_mtk_edp;
 struct notify_dev edptx_notify_data;
 struct class *switch_edp_class;
 static atomic_t device_count;
+
+static int mtk_edp_suspend(struct device *dev);
+static int mtk_edp_resume(struct device *dev);
 
 int edp_notify_uevent_user(struct notify_dev *sdev, int state)
 {
@@ -397,6 +415,20 @@ static void mtk_edp_hpd_sink_event(struct mtk_edp *mtk_edp)
 		drm_info(mtk_edp->drm_dev, "[eDPTX] Read link status failed: %ld\n",
 			 ret);
 		return;
+	}
+}
+
+static void mtk_edp_pm_ctl(struct mtk_edp *mtk_edp, bool enable)
+{
+	/* DISP_EDPTX_PWR_CON */
+	if (enable) {
+		/* Subsys power-on reset */
+		writel(readl(mtk_edp->pwr_regs) | (1 << 0), mtk_edp->pwr_regs);
+		/* Enable subsys clock */
+		writel(readl(mtk_edp->pwr_regs) & ~(1 << 4), mtk_edp->pwr_regs);
+	} else {
+		writel(readl(mtk_edp->pwr_regs) & ~(1 << 0), mtk_edp->pwr_regs);
+		writel(readl(mtk_edp->pwr_regs) |  (1 << 4), mtk_edp->pwr_regs);
 	}
 }
 
@@ -958,6 +990,8 @@ static int mtk_edp_phy_configure(struct mtk_edp *mtk_edp,
 		return ret;
 
 	//mtk_edp_set_calibration_data(mtk_edp);
+	mtk_edp_update_bits(mtk_edp, REG_3FF8_DP_ENC_4P_3,
+			   PHY_STATE_W_1_DP_ENC_4P_3, PHY_STATE_W_1_DP_ENC_4P_3_MASK);
 	mtk_edp_update_bits(mtk_edp, MTK_DP_TOP_PWR_STATE,
 			    DP_PWR_STATE_BANDGAP_TPLL_LANE, DP_PWR_STATE_MASK);
 
@@ -1228,7 +1262,7 @@ static void mtk_edp_initialize_aux_settings(struct mtk_edp *mtk_edp)
 
 //Con Thd = 1.5ms+Vx0.1ms
 	mtk_edp_update_bits(mtk_edp, REG_367C_AUX_TX_4P,
-			    HPD_CONN_THD_AUX_TX_P0_FLDMASK_POS << 8,
+				HPD_CONN_THD_AUX_TX_P0_FLDMASK_POS << 6,
 				HPD_CONN_THD_AUX_TX_P0_FLDMASK);
 
 	//DisCon Thd = 1.5ms+Vx0.1ms
@@ -1351,15 +1385,39 @@ static void mtk_edp_digital_sw_reset(struct mtk_edp *mtk_edp)
 	pr_info("[eDPTX] %s+\n", __func__);
 }
 
-static void mtk_edp_set_lanes(struct mtk_edp *mtk_edp, int lanes)
+static void mtk_edp_phyd_wait_aux_ldo_ready(struct mtk_edp *mtk_edp, unsigned long wait_us)
 {
+	u32 val = 0x0;
+
+	if (mtk_edp->phy_regs) {
+		regmap_read_poll_timeout(mtk_edp->phy_regs, DP_PHY_DIG_GLB_STATUS_0,
+					 val, false, wait_us/100, wait_us);
+	} else {
+		regmap_read_poll_timeout(mtk_edp->regs, DP_PHY_DIG_GLB_STATUS_0,
+					 val, false, wait_us/100, wait_us);
+	}
+}
+
+static void mtk_edp_set_lanes(struct mtk_edp *mtk_edp, u8 lanes)
+{
+	/* Turn off phy power before phy configure */
+	mtk_edp_update_bits(mtk_edp, REG_3F44_DP_ENC_4P_3,
+			   PHY_PWR_STATE_OW_EN_DP_ENC_4P_3, PHY_PWR_STATE_OW_EN_DP_ENC_4P_3_MASK);
+	mtk_edp_update_bits(mtk_edp, REG_3F44_DP_ENC_4P_3,
+			   BIAS_POWER_ON, PHY_PWR_STATE_OW_VALUE_DP_ENC_4P_3_MASK);
+
+	mtk_edp_phyd_wait_aux_ldo_ready(mtk_edp, 100000);
+
+	mtk_edp_update_bits(mtk_edp, REG_3F44_DP_ENC_4P_3,
+			   0, PHY_PWR_STATE_OW_EN_DP_ENC_4P_3_MASK);
+
 	mtk_edp_update_bits(mtk_edp, MTK_DP_TRANS_P0_35F0,
-			    lanes == 0 ? 0 : DP_TRANS_DUMMY_RW_0,
+			   lanes == 0 ? 0 : DP_TRANS_DUMMY_RW_0,
 			   DP_TRANS_DUMMY_RW_0_MASK);
 	mtk_edp_update_bits(mtk_edp, MTK_DP_ENC0_P0_3000,
-			    lanes, LANE_NUM_DP_ENC0_P0_MASK);
+			   lanes, LANE_NUM_DP_ENC0_P0_MASK);
 	mtk_edp_update_bits(mtk_edp, MTK_DP_TRANS_P0_34A4,
-			    lanes << 2, LANE_NUM_DP_TRANS_P0_MASK);
+			   lanes << 2, LANE_NUM_DP_TRANS_P0_MASK);
 }
 
 static void mtk_edp_get_calibration_data(struct mtk_edp *mtk_edp)
@@ -1571,39 +1629,42 @@ static void mtk_edp_aux_panel_poweron(struct mtk_edp *mtk_edp, bool pwron)
 
 static void mtk_edp_power_enable(struct mtk_edp *mtk_edp)
 {
-	pr_info("[eDPTX] %s+\n", __func__);
-
 	mtk_edp_update_bits(mtk_edp, MTK_DP_TOP_RESET_AND_PROBE,
-			    0, SW_RST_B_PHYD);
+			   0, SW_RST_B_PHYD);
 
 	/* Wait for power enable */
 	usleep_range(10, 200);
 
 	mtk_edp_update_bits(mtk_edp, MTK_DP_TOP_RESET_AND_PROBE,
-			    SW_RST_B_PHYD, SW_RST_B_PHYD);
-/*
- *      mtk_edp_update_bits(mtk_edp, MTK_DP_TOP_PWR_STATE,
- *               DP_PWR_STATE_BANDGAP_TPLL, DP_PWR_STATE_MASK);
- *      mtk_edp_write(mtk_edp, MTK_DP_1040,
- *             RG_DPAUX_RX_VALID_DEGLITCH_EN | RG_XTP_GLB_CKDET_EN |
- *             RG_DPAUX_RX_EN);
- *      mtk_edp_update_bits(mtk_edp, MTK_DP_0034, 0, DA_CKM_CKTX0_EN_FORCE_EN);
- */
+			   SW_RST_B_PHYD, SW_RST_B_PHYD);
+	mtk_edp_update_bits(mtk_edp, MTK_DP_TOP_PWR_STATE,
+			   DP_PWR_STATE_BANDGAP_TPLL, DP_PWR_STATE_MASK);
 
-	pr_info("[eDPTX] %s-\n", __func__);
+	if (!mtk_edp->phy_regs) {
+		mtk_edp_write(mtk_edp, MTK_DP_1040, RG_DPAUX_RX_EN |
+					RG_XTP_GLB_CKDET_EN | RG_DPAUX_RX_VALID_DEGLITCH_EN);
+		mtk_edp_update_bits(mtk_edp, MTK_DP_0034, 0, DA_CKM_CKTX0_EN_FORCE_EN);
+	} else {
+		regmap_write(mtk_edp->phy_regs, DP_PHY_DIG_AUX_RX_CTL, RG_DPAUX_RX_EN |
+						RG_XTP_GLB_CKDET_EN | RG_DPAUX_RX_VALID_DEGLITCH_EN);
+	}
 }
 
 static void mtk_edp_power_disable(struct mtk_edp *mtk_edp)
 {
 	mtk_edp_write(mtk_edp, MTK_DP_TOP_PWR_STATE, 0);
 
-	mtk_edp_update_bits(mtk_edp, MTK_DP_0034,
-			    DA_CKM_CKTX0_EN_FORCE_EN, DA_CKM_CKTX0_EN_FORCE_EN);
+	mtk_edp_update_bits(mtk_edp, MTK_DP_0034, 0,
+			    DA_CKM_CKTX0_EN_FORCE_EN);
 
 	/* Disable RX */
-	mtk_edp_write(mtk_edp, MTK_DP_1040, 0);
+	if (!mtk_edp->phy_regs)
+		mtk_edp_write(mtk_edp, MTK_DP_1040, 0);
+	else
+		regmap_write(mtk_edp->phy_regs, DP_PHY_DIG_AUX_RX_CTL, 0);
+
 	mtk_edp_write(mtk_edp, MTK_DP_TOP_MEM_PD,
-		      0x550 | FUSE_SEL | MEM_ISO_EN);
+		     0x550 | FUSE_SEL | MEM_ISO_EN);
 }
 
 static void mtk_edp_initialize_priv_data(struct mtk_edp *mtk_edp)
@@ -1617,6 +1678,7 @@ static void mtk_edp_initialize_priv_data(struct mtk_edp *mtk_edp)
 	mtk_edp->has_fec = false;
 	memset(&mtk_edp->info.vm, 0, sizeof(struct videomode));
 	mtk_edp->audio_enable = false;
+	mtk_edp->train_info.sink_ssc = false;
 	pr_info("[eDPTX] %s-\n", __func__);
 }
 
@@ -1814,7 +1876,6 @@ static int mtk_edp_train_setting(struct mtk_edp *mtk_edp, u8 target_link_rate,
 	dev_info(mtk_edp->dev,
 		 "Link train target_link_rate = 0x%x, target_lane_count = 0x%x\n",
 		target_link_rate, target_lane_count);
-
 	pr_info("[eDPTX] %s-\n", __func__);
 	return 0;
 }
@@ -1955,7 +2016,7 @@ static void mtk_edp_fec_set_capabilities(struct mtk_edp *mtk_edp)
 static int mtk_edp_parse_capabilities(struct mtk_edp *mtk_edp)
 {
 	u8 val;
-	ssize_t ret;
+	ssize_t ret = 0;
 
 	pr_info("[eDPTX] %s+\n", __func__);
 	/*
@@ -1966,7 +2027,7 @@ static int mtk_edp_parse_capabilities(struct mtk_edp *mtk_edp)
 	if (mtk_edp->bridge.type == DRM_MODE_CONNECTOR_eDP &&
 	    mtk_edp->rx_cap[DP_MAX_LINK_RATE] &&
 	    mtk_edp->train_info.sink_ssc)
-		return 0;
+		return ret;
 
 	ret = drm_dp_read_dpcd_caps(&mtk_edp->aux, mtk_edp->rx_cap);
 	if (ret < 0)
@@ -1983,13 +2044,11 @@ static int mtk_edp_parse_capabilities(struct mtk_edp *mtk_edp)
 
 	if (mtk_edp->rx_cap[DP_DPCD_REV] >= DP_DPCD_REV_14)
 		mtk_edp_fec_set_capabilities(mtk_edp);
-
 	ret = drm_dp_dpcd_readb(&mtk_edp->aux, DP_MSTM_CAP, &val);
 	if (ret < 1) {
 		drm_err(mtk_edp->drm_dev, "Read mstm cap failed\n");
 		return ret == 0 ? -EIO : ret;
 	}
-
 	if (val & DP_MST_CAP) {
 		/* Clear DP_DEVICE_SERVICE_IRQ_VECTOR_ESI0 */
 		ret = drm_dp_dpcd_readb(&mtk_edp->aux,
@@ -2008,7 +2067,6 @@ static int mtk_edp_parse_capabilities(struct mtk_edp *mtk_edp)
 				return ret;
 		}
 	}
-
 	pr_info("[eDPTX] %s-\n", __func__);
 
 	return 0;
@@ -2187,7 +2245,6 @@ static void mtk_edp_init_port(struct mtk_edp *mtk_edp)
 
 	if (!val) {
 		pr_info("[eDPTX] edp reg can't access.\n");
-		return;
 	}
 	mtk_edp_set_idle_pattern(mtk_edp, true);
 	mtk_edp_initialize_priv_data(mtk_edp);
@@ -2309,12 +2366,9 @@ static int mtk_edp_wait_hpd_asserted(struct drm_dp_aux *mtk_aux, unsigned long w
 	struct mtk_edp *mtk_edp = container_of(mtk_aux, struct mtk_edp, aux);
 	u32 val;
 	int ret;
-	void *TOP_CLK = ioremap(0x1000c000, 0x4);
 
 	pr_info("[eDPTX] %s+\n", __func__);
 
-	writel(0x8f000000, TOP_CLK + 0x48);
-	writel(0x8000, TOP_CLK + 0x4);
 
 	ret = regmap_read_poll_timeout(mtk_edp->regs, REG_364C_AUX_TX_P0,
 				       val, !!(val & HPD_STATUS_DP_AUX_TX_P0_MASK),
@@ -2342,8 +2396,10 @@ static int mtk_edp_dt_parse(struct mtk_edp *mtk_edp,
 {
 	//struct device_node *endpoint;
 	struct device *dev = &pdev->dev;
-	int ret;
+	int ret = 0;
 	void __iomem *base;
+	void __iomem *phy_base;
+	struct resource *regs;
 	u32 linkrate;
 	u32 lane_count;
 
@@ -2354,6 +2410,28 @@ static int mtk_edp_dt_parse(struct mtk_edp *mtk_edp,
 	mtk_edp->regs = devm_regmap_init_mmio(dev, base, &mtk_edp_regmap_config);
 	if (IS_ERR(mtk_edp->regs))
 		return PTR_ERR(mtk_edp->regs);
+
+	/* eDP PHY ioremap resource */
+	mtk_edp->phy_regs = NULL;
+	phy_base = devm_platform_ioremap_resource(pdev, 1);
+	if (IS_ERR(phy_base)) {
+		dev_info(dev, "%s failed to phy ioremap %ld\n", EDPTX_DEBUG_INFO, PTR_ERR(phy_base));
+		return PTR_ERR(phy_base);
+	}
+	mtk_edp->phy_regs = devm_regmap_init_mmio(dev, phy_base, &mtk_edp_phy_regmap_config);
+	if (IS_ERR(mtk_edp->phy_regs)) {
+		dev_info(dev, "%s failed to phy regmap init %ld\n",
+				EDPTX_DEBUG_INFO, PTR_ERR(mtk_edp->phy_regs));
+		return PTR_ERR(mtk_edp->phy_regs);
+	}
+	mtk_edp->power_clk = devm_clk_get(dev, "power");
+	if (IS_ERR(mtk_edp->power_clk)) {
+		pr_info("%s Failed to get power clock\n", EDPTX_DEBUG_INFO);
+		return PTR_ERR(mtk_edp->power_clk);
+	}
+	if (clk_prepare_enable(mtk_edp->power_clk))
+		dev_info(mtk_edp->dev, "%s Failed to enable power clock: %d\n",
+			EDPTX_DEBUG_INFO, ret);
 /*
  *      endpoint = of_graph_get_endpoint_by_regs(pdev->dev.of_node, 1, -1);
  *      lane_count = of_property_count_elems_of_size(endpoint,
@@ -2376,6 +2454,10 @@ static int mtk_edp_dt_parse(struct mtk_edp *mtk_edp,
 		dev_err(dev, "[eDPTX] Failed to read max linkrate: %d\n", ret);
 		return ret;
 	}
+	regs = platform_get_resource(pdev, IORESOURCE_MEM, 2);
+	mtk_edp->pwr_regs = devm_ioremap(&pdev->dev, regs->start, 0x4);
+	if (IS_ERR(mtk_edp->pwr_regs))
+		dev_err(dev, "[eDPTX] Failed to get pwr_regs: %ld\n", PTR_ERR(mtk_edp->pwr_regs));
 
 	mtk_edp->max_linkrate = drm_dp_link_rate_to_bw_code(linkrate * 100);
 
@@ -2544,19 +2626,11 @@ int mtk_edp_poweron(struct mtk_edp *mtk_edp)
 		return ret;
 	}
 
-	ret = mtk_edp_phy_configure(mtk_edp, 0xA, 4, false, NULL, NULL);
-	if (ret) {
-		dev_err(mtk_edp->dev, "[eDPTX] Failed to configure phy: %d\n", ret);
-		goto err_phy_config;
-	}
 
 	mtk_edp_init_port(mtk_edp);
 	mtk_edp_power_enable(mtk_edp);
 
 	pr_info("[eDPTX] %s-\n", __func__);
-
-err_phy_config:
-		phy_exit(mtk_edp->phy);
 
 	return ret;
 }
@@ -2676,7 +2750,6 @@ static void mtk_edp_bridge_atomic_enable(struct drm_bridge *bridge,
 
 	/* Training */
 	mtk_edp_parse_capabilities(mtk_edp);
-
 	ret = mtk_edp_training(mtk_edp);
 	if (ret) {
 		drm_err(mtk_edp->drm_dev, "[eDPTX] Training failed, %d\n", ret);
@@ -2971,10 +3044,15 @@ static int mtk_edp_register_phy(struct mtk_edp *mtk_edp)
 {
 	struct device *dev = mtk_edp->dev;
 
-	mtk_edp->phy_dev = platform_device_register_data(dev, "mediatek-edp-phy",
-							 PLATFORM_DEVID_AUTO,
-							&mtk_edp->regs,
+	if (mtk_edp->phy_regs) {
+		mtk_edp->phy_dev = platform_device_register_data(dev, "mediatek-edp-phy",
+							PLATFORM_DEVID_AUTO, &mtk_edp->phy_regs,
 							sizeof(struct regmap *));
+	}else {
+		mtk_edp->phy_dev = platform_device_register_data(dev, "mediatek-edp-phy",
+							PLATFORM_DEVID_AUTO, &mtk_edp->regs,
+							sizeof(struct regmap *));
+	}
 	if (IS_ERR(mtk_edp->phy_dev))
 		return dev_err_probe(dev, PTR_ERR(mtk_edp->phy_dev),
 				     "Failed to create device mediatek-dp-phy\n");
@@ -3150,17 +3228,33 @@ static int mtk_dp_edp_link_panel(struct drm_dp_aux *mtk_aux)
 	return 0;
 }
 
+static int mtk_drm_edp_notifier(struct notifier_block *notifier, unsigned long pm_event, void *unused)
+{
+	struct mtk_edp *mtk_edp = container_of(notifier, struct mtk_edp, nb);
+	struct device *dev = mtk_edp->dev;
+
+	pr_info("%s pm_event %lu dev %s usage_count %d\n",
+	       __func__, pm_event, dev_name(dev), atomic_read(&dev->power.usage_count));
+
+	switch (pm_event) {
+	case PM_SUSPEND_PREPARE:
+		mtk_edp_suspend(dev);
+		return NOTIFY_OK;
+	case PM_POST_SUSPEND:
+		mtk_edp_resume(dev);
+		return NOTIFY_OK;
+	}
+	return NOTIFY_DONE;
+}
+
 static int mtk_edp_probe(struct platform_device *pdev)
 {
 	struct mtk_edp *mtk_edp;
 	struct device *dev = &pdev->dev;
 	struct drm_panel *panel = NULL;
 	int ret;
-	void *TOP_CLK = ioremap(0x1000c000, 0x4);
 
 	dev_info(dev, "[eDPTX] %s+\n", __func__);
-	writel(0x8f000000, TOP_CLK + 0x48);
-	writel(0x8000, TOP_CLK + 0x4);
 
 	mtk_edp = devm_kzalloc(dev, sizeof(*mtk_edp), GFP_KERNEL);
 	if (!mtk_edp)
@@ -3173,7 +3267,6 @@ static int mtk_edp_probe(struct platform_device *pdev)
 	ret = mtk_edp_dt_parse(mtk_edp, pdev);
 	if (ret)
 		return dev_err_probe(dev, ret, "[eDPTX] Failed to parse dt\n");
-
 	/*
 	 * Request the interrupt and install service routine only if we are
 	 * on full DisplayPort.
@@ -3288,16 +3381,27 @@ static int mtk_edp_probe(struct platform_device *pdev)
 		if (ret)
 			return dev_err_probe(dev, ret, "[eDPTX] Failed to add bridge\n");
 	}
+	/* unregister pm notifier */
+	mtk_edp->nb.notifier_call = mtk_drm_edp_notifier;
+	if (register_pm_notifier(&mtk_edp->nb))
+		pr_info("[eDPTX] register_pm_notifier failed %d", ret);
 	pm_runtime_enable(dev);
 	pm_runtime_get_sync(dev);
-
-	dev_info(dev, "[eDPTX] %s-\n", __func__);
+	mtk_edp_pm_ctl(mtk_edp, true);
+	dev_info(dev, "[eDPTX] %s power.usage_count %d-\n",
+		__func__, atomic_read(&dev->power.usage_count));
 	return 0;
 }
 
 static void mtk_edp_remove(struct platform_device *pdev)
 {
 	struct mtk_edp *mtk_edp = platform_get_drvdata(pdev);
+	int ret = 0;
+
+	/* unregister pm notifier */
+	ret = unregister_pm_notifier(&mtk_edp->nb);
+	if (ret)
+		pr_info("[eDPTX] unregister_pm_notifier failed %d", ret);
 
 	pm_runtime_put(&pdev->dev);
 	pm_runtime_disable(&pdev->dev);
@@ -3355,11 +3459,26 @@ static int mtk_edp_suspend(struct device *dev)
 	struct mtk_edp *mtk_edp = dev_get_drvdata(dev);
 
 	dev_info(mtk_edp->dev, "[eDPTX] %s+\n", __func__);
+	if (mtk_edp->suspend) {
+		dev_info(mtk_edp->dev, "[eDPTX] %s already suspend\n", __func__);
+		return 0;
+	}
+
+	dev_info(mtk_edp->dev, "[eDPTX] %s usage_count %d +\n", __func__, atomic_read(&dev->power.usage_count));
+
+	if (mtk_edp_plug_state(mtk_edp) && mtk_edp->external_monitor) {
+		drm_dp_dpcd_writeb(&mtk_edp->aux, DP_SET_POWER, DP_SET_POWER_D3);
+		usleep_range(2000, 3000);
+	}
 
 	mtk_edp_power_disable(mtk_edp);
 	if (mtk_edp->use_hpd)
 		mtk_edp_hwirq_enable(mtk_edp, false);
+	clk_disable_unprepare(mtk_edp->power_clk);
+	mtk_edp_pm_ctl(mtk_edp, false);
 	pm_runtime_put_sync(dev);
+	mtk_edp->suspend = true;
+	dev_info(mtk_edp->dev, "[eDPTX] %s usage_count %d -\n", __func__, atomic_read(&dev->power.usage_count));
 
 	return 0;
 }
@@ -3368,11 +3487,28 @@ static int mtk_edp_resume(struct device *dev)
 {
 	struct mtk_edp *mtk_edp = dev_get_drvdata(dev);
 
+	if (!mtk_edp->suspend) {
+		dev_info(mtk_edp->dev, "[eDPTX] %s already resume\n", __func__);
+		return 0;
+	}
+
+	dev_info(mtk_edp->dev, "[eDPTX] %s usage_count %d +\n", __func__, atomic_read(&dev->power.usage_count));
+
 	pm_runtime_get_sync(dev);
+	mtk_edp_pm_ctl(mtk_edp, true);
+	if (clk_prepare_enable(mtk_edp->power_clk))
+		dev_info(mtk_edp->dev, "Failed to enable power clock\n");
 	mtk_edp_init_port(mtk_edp);
 	if (mtk_edp->use_hpd)
 		mtk_edp_hwirq_enable(mtk_edp, true);
 	mtk_edp_power_enable(mtk_edp);
+
+	if (mtk_edp->next_bridge)
+		mtk_edp->train_info.cable_plugged_in = true;
+
+	mtk_edp->suspend = false;
+
+	dev_info(mtk_edp->dev, "[eDPTX] %s usage_count %d -\n", __func__, atomic_read(&dev->power.usage_count));
 
 	return 0;
 }

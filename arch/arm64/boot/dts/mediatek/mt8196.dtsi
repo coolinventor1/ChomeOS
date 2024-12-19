@@ -4855,6 +4855,15 @@
 			status = "disabled";
 		};
 
+		vdisp-ctrl {
+			compatible = "mediatek,mt8196-vdisp-ctrl";
+			mm-hw-ccf-regmap = <&mm_hwv>;
+
+			vdisp: vdisp {
+				regulator-name = "vdisp";
+			};
+		};
+
 		thermal_zones: thermal-zones {
 			soc_max: soc_max {
 				polling-delay = <0>; /* milliseconds */

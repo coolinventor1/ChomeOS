@@ -1,0 +1,337 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "198feee1_c0137a9d",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-20T10:43:55Z",
+      "side": 1,
+      "message": "This `ret` is not checked.",
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba9d28e_2089b620",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-20T10:43:55Z",
+      "side": 1,
+      "message": "Should we handle failures other than `-ETIMEDOUT`?",
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a19b2aee_63eea772",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-20T10:43:55Z",
+      "side": 1,
+      "message": "Can this be changed to `regmap_read_poll_timeout()`?",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 2
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28bf9f93_f31dbded",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-20T10:43:55Z",
+      "side": 1,
+      "message": "Just `if (ret \u0026\u0026 ret !\u003d -ETIMEDOUT)`. I don\u0027t think `ret` could be positive here.",
+      "range": {
+        "startLine": 354,
+        "startChar": 1,
+        "endLine": 354,
+        "endChar": 34
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2364b60_abad7d32",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-20T10:43:55Z",
+      "side": 1,
+      "message": "We can `return ret` directly here and remove the `err:` tag. The tag is referenced once here.",
+      "range": {
+        "startLine": 355,
+        "startChar": 2,
+        "endLine": 355,
+        "endChar": 11
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "845f9120_97c5389b",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-20T10:43:55Z",
+      "side": 1,
+      "message": "Why do we need this delay?",
+      "range": {
+        "startLine": 457,
+        "startChar": 2,
+        "endLine": 457,
+        "endChar": 13
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0deaedab_f656a11c",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-20T10:43:55Z",
+      "side": 1,
+      "message": "Let\u0027s assign `vbat_1 - vbat_2` and `ibat_1 - ibat_2` to variables to remove duplications.",
+      "range": {
+        "startLine": 468,
+        "startChar": 2,
+        "endLine": 471,
+        "endChar": 56
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93651e74_3dc7b34d",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-20T10:43:55Z",
+      "side": 1,
+      "message": "This should be dev_dbg",
+      "range": {
+        "startLine": 706,
+        "startChar": 1,
+        "endLine": 706,
+        "endChar": 9
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c5cd44_c0f3c69c",
+        "filename": "drivers/mfd/mtk-spmi-pmic-debug.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-20T10:43:55Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 80,
+        "startChar": 46,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a91205_e48df791",
+        "filename": "drivers/mfd/mtk-spmi-pmic-debug.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-20T10:43:55Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 87,
+        "startChar": 56,
+        "endLine": 87,
+        "endChar": 59
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1d53ff_65130c17",
+        "filename": "drivers/spmi/spmi-mtk-debug.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-20T10:43:55Z",
+      "side": 1,
+      "message": "I think some of the values could be represented by pairs (like `(addr, len)`) instead of having lots of _1 _2 _3 _4 variables.",
+      "range": {
+        "startLine": 303,
+        "startChar": 17,
+        "endLine": 303,
+        "endChar": 37
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4f3b6d_09218132",
+        "filename": "drivers/spmi/spmi-mtk-debug.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-20T10:43:55Z",
+      "side": 1,
+      "message": "Can we define MACROs for these masks as explanations?",
+      "range": {
+        "startLine": 937,
+        "startChar": 3,
+        "endLine": 960,
+        "endChar": 43
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9459f6de_6ae023d8",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-20T10:43:55Z",
+      "side": 1,
+      "message": "Clean up this comments.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c223eee_242f4bae",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-20T10:43:55Z",
+      "side": 1,
+      "message": "It looks a bit weird to me that enum has duplicated value.",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 6
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81442ae_53f07108",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-20T10:43:55Z",
+      "side": 1,
+      "message": "These functions look very similar. Can we commonize them instead of having 6 similar functions?",
+      "range": {
+        "startLine": 910,
+        "startChar": 12,
+        "endLine": 910,
+        "endChar": 44
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

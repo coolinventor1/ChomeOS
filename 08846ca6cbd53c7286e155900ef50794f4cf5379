@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b7b8f9_580ac3e1",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/Makefile",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T08:43:25Z",
+      "side": 1,
+      "message": "Add another CONFIG for your driver",
+      "revId": "08846ca6cbd53c7286e155900ef50794f4cf5379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0dfbed_e5750ac4",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-impl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T08:43:25Z",
+      "side": 1,
+      "message": "Don\u0027t do this. Write your own driver and reuse the general function by including the proper header.",
+      "revId": "08846ca6cbd53c7286e155900ef50794f4cf5379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0460a92b_86a1fd67",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T08:43:25Z",
+      "side": 1,
+      "message": "What\u0027s this for? You don\u0027t use these for probing. Instead, smmu is probed by arm-smmu-v3 and HACKLY initialize when \"mtk,smmu-v700\" is in the compatible strings of the device tree node.",
+      "revId": "08846ca6cbd53c7286e155900ef50794f4cf5379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d2db4a_6b0f204b",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T08:43:25Z",
+      "side": 1,
+      "message": "Having MTK specific code in non-MTK specific file is weird.",
+      "fixSuggestions": [
+        {
+          "fixId": "c77d47c3_a2768436",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h",
+              "range": {
+                "startLine": 767,
+                "startChar": 0,
+                "endLine": 768,
+                "endChar": 0
+              },
+              "replacement": "struct arm_smmu_device *arm_smmu_v3_impl_mtk_init(struct arm_smmu_device *smmu,\n\t\t\t\t\t      struct iommu_device *iommu);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08846ca6cbd53c7286e155900ef50794f4cf5379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

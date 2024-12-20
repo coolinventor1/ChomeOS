@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0ad234_14889348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-12-20T16:19:22Z",
+      "side": 1,
+      "message": "There\u0027s no reason for this to be WIP. It can land today. Please pick it to chromeos-6.6, normalize it (`chromeos/scripts/kernelconfig olddefconfig`), give it a good subject (`CHROMIUM: config: mediatek: enable UFS configs`), and it can land.\n\nWhen you normalize it you\u0027ll notice it will contain the line:\n```\n-CONFIG_RESET_TI_SYSCON\u003dy\n```\n\nThis is normal. Since `SCSI_UFS_MEDIATEK` does `select RESET_TI_SYSCON` then that config becomes implied by the other config.",
+      "revId": "ee33d303325774aa43fc0c28a7418a9009915a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

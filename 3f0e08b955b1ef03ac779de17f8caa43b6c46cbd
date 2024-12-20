@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be2e2489_348fb95e",
+        "filename": "drivers/remoteproc/mcupm/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2024-12-20T10:54:25Z",
+      "side": 1,
+      "message": "we would fix at the other commit.",
+      "parentUuid": "b6eba758_056f5889",
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4e7c83c_bd0a15f8",
         "filename": "drivers/remoteproc/mcupm/v1/mcupm_driver.c",
         "patchSetId": 7
@@ -71,6 +89,30 @@
       "writtenOn": "2024-12-13T11:21:32Z",
       "side": 1,
       "message": "This is 1... and you may have 2 entries if MCUPM_SYS_PI_SUPPORT is defined?",
+      "range": {
+        "startLine": 71,
+        "startChar": 56,
+        "endLine": 71,
+        "endChar": 73
+      },
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf005aa_3e1e2e24",
+        "filename": "drivers/remoteproc/mcupm/v1/mcupm_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2024-12-20T10:54:25Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "a4e7c83c_bd0a15f8",
       "range": {
         "startLine": 71,
         "startChar": 56,
@@ -115,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f2f946_2c8e8bf4",
+        "filename": "drivers/remoteproc/mcupm/v1/mcupm_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2024-12-20T10:54:25Z",
+      "side": 1,
+      "message": "we would fix at the other commit.",
+      "parentUuid": "46d40d95_e90cd404",
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "08f78a92_855b7084",
@@ -128,6 +188,30 @@
       "writtenOn": "2024-12-13T11:21:32Z",
       "side": 1,
       "message": "nit: -EINVAL",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 19
+      },
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c57a58c_60aaf141",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2024-12-20T10:54:25Z",
+      "side": 1,
+      "message": "we would fix at the other commit.",
+      "parentUuid": "08f78a92_855b7084",
       "range": {
         "startLine": 70,
         "startChar": 10,
@@ -174,6 +258,24 @@
       "writtenOn": "2024-12-13T11:21:32Z",
       "side": 1,
       "message": "nit: no else needed here... but trivial anyway",
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51bf99f0_f0855ae1",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2024-12-20T10:54:25Z",
+      "side": 1,
+      "message": "we would fix at the other commit.",
+      "parentUuid": "7e368e45_261d7431",
       "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

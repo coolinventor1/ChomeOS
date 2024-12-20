@@ -17,6 +17,8 @@
 			initcall_debug=1 \
 			loglevel=9 \
 			nr_cpus=1 \
+			clk_ignore_unused \
+			pd_ignore_unused \
 			rdinit=/linuxrc";
 	};
 };

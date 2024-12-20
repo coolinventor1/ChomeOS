@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7243ce_4297b18c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T08:46:38Z",
+      "side": 1,
+      "message": "I didn\u0027t find where this property is used. Remove it.",
+      "revId": "db06d41a88381a7ced28729fcad21d326ed806d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57843895_cf25ead0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T08:46:38Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "revId": "db06d41a88381a7ced28729fcad21d326ed806d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf09a73_ca2c5b5c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T08:46:38Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "revId": "db06d41a88381a7ced28729fcad21d326ed806d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a1d4ac_86b479c3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T08:46:38Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "revId": "db06d41a88381a7ced28729fcad21d326ed806d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecdce61c_e5465325",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T08:46:38Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "revId": "db06d41a88381a7ced28729fcad21d326ed806d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

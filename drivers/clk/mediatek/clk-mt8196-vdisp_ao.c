@@ -73,7 +73,7 @@ static const struct mtk_gate mm_v_clks[] = {
 	GATE_MM_V_V(CLK_MM_V_DISP_VDISP_AO_CONFIG_DISP, "mm_v_disp_vdisp_ao_config_disp",
 			"mm_v_disp_vdisp_ao_config"),
 	GATE_HWV_MM_V(CLK_MM_V_DISP_DPC, "mm_v_disp_dpc",
-			"ck2_disp_ck", 1),
+			"ck2_disp_ck", 16),
 	GATE_MM_V_V(CLK_MM_V_DISP_DPC_DISP, "mm_v_disp_dpc_disp",
 			"mm_v_disp_dpc"),
 	GATE_MM_AO_V(CLK_MM_V_SMI_SUB_SOMM0, "mm_v_smi_sub_somm0",

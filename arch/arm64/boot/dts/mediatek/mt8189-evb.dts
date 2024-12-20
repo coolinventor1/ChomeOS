@@ -17,7 +17,11 @@
 			initcall_debug=1 \
 			loglevel=9 \
 			nr_cpus=1 \
-			rdinit=/linuxrc";
+			clk_ignore_unused \
+			pd_ignore_unused \
+			root=/dev/ram0 rw \
+			rdinit=/linuxrc \
+			initrd=0x70000000,15M";
 	};
 };
 

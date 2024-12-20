@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0589d6b_ed3cf673",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T07:21:17Z",
+      "side": 1,
+      "message": "Remove the _v1 suffix or at least align ther version (not lvts_raw_to_temp_v1 and lvts_temp_to_raw_v2)",
+      "revId": "f46c0db29507aefbca138680f5dcda0b9fcdc061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae517ec_19f8980e",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T07:21:17Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "revId": "f46c0db29507aefbca138680f5dcda0b9fcdc061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee972ab_6097a2a8",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T07:21:17Z",
+      "side": 1,
+      "message": "I believe this is for debugging. Please remove it in the final version.",
+      "revId": "f46c0db29507aefbca138680f5dcda0b9fcdc061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1b6cacc_5d93fcba",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T07:21:17Z",
+      "side": 1,
+      "message": "I believe this is for testing. Please remove it in the final version.",
+      "revId": "f46c0db29507aefbca138680f5dcda0b9fcdc061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a0fcd7d_8cedac0e",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 2285,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T07:21:17Z",
+      "side": 1,
+      "message": "Some of these won\u0027t be called. Please remove in the final version.",
+      "revId": "f46c0db29507aefbca138680f5dcda0b9fcdc061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89573529_7ae88180",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T07:21:17Z",
+      "side": 1,
+      "message": "I didn\u0027t find any use case other than debugging. Please remove related code in the final version.",
+      "revId": "f46c0db29507aefbca138680f5dcda0b9fcdc061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1b82b4_0b5f4909",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-20T07:21:17Z",
+      "side": 1,
+      "message": "I didn\u0027t find any use case other than debugging. Please remove related code in the final version.",
+      "revId": "f46c0db29507aefbca138680f5dcda0b9fcdc061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

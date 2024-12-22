@@ -117,7 +117,7 @@ static  struct ctl_table kern_panic_table[] = {
 		.data		= &panic_print,
 		.maxlen		= sizeof(unsigned long),
 		.mode		= 0644,
-		.proc_handler	= sysctl_panic_print_handler,
+		.proc_handler	= proc_doulongvec_minmax,
 	},
 	{
 		.procname	= "panic_on_warn",

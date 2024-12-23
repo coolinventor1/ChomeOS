@@ -32,7 +32,6 @@
 #include "mtk_ddp_comp.h"
 #include "mtk_disp_drv.h"
 #include "mtk_drm_drv.h"
-
 #define MT8189_DSI_REG
 
 #ifdef MT8189_DSI_REG
@@ -191,8 +190,8 @@
 #define HSTX_CKLP_EN			BIT(16)
 
 #define DSI_PSCTRL		0x1c
-#define DSI_PS_WC			GENMASK(13, 0)
-#define DSI_PS_SEL			GENMASK(17, 16)
+#define DSI_PS_WC			GENMASK(15, 0)
+#define DSI_PS_SEL			GENMASK(19, 16)
 #define PACKED_PS_16BIT_RGB565		0
 #define PACKED_PS_18BIT_RGB666		1
 #define LOOSELY_PS_24BIT_RGB666		2
@@ -813,12 +812,10 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 		return ret;
 	}
 	bit_per_pixel = ret;
-
 	dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * bit_per_pixel,
 					  dsi->lanes);
-	if(dsi->dsc_enable)
+	if (dsi->dsc_enable) {
 		dsi->vm.hactive = DIV_ROUND_UP_ULL(dsi->vm.hactive, 3);
-	if(dsi->dsc_enable) {
 		dsi->vm.pixelclock = (dsi->vm.hactive + dsi->vm.hfront_porch
 			+ dsi->vm.hback_porch
 			+ dsi->vm.hsync_len) *
@@ -830,7 +827,6 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 		dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * bit_per_pixel,
 					  dsi->lanes);
 	}
-
 	ret = clk_set_rate(dsi->hs_clk, dsi->data_rate);
 	if (ret < 0) {
 		dev_err(dev, "Failed to set data rate: %d\n", ret);
@@ -1018,7 +1014,10 @@ mtk_dsi_bridge_mode_valid(struct drm_bridge *bridge,
 	if (bpp < 0)
 		return MODE_ERROR;
 
-	if (mode->clock * bpp / dsi->lanes > 1500000 * 3)
+	if (mode->hdisplay > 3840 && mode->vdisplay >= 2160)
+		return MODE_ERROR;
+
+	if (mode->clock * bpp / dsi->lanes > 2000000)
 		return MODE_CLOCK_HIGH;
 
 	return MODE_OK;
@@ -1100,19 +1099,20 @@ void mtk_dsi_get_dsc_info(struct device *dev, struct dsc_info *dsc_info)
 {
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
 
-	if (!dsi || !dsi->dsc_config) {
-		pr_err("Invalid dsi or dsc_config is NULL\n");
-	if (dsc_info) {
-		memset(&dsc_info->dsc_config, 0, sizeof(struct drm_dsc_config));
-		dsc_info->compression_enable = false;
-	}
+	if (!dsi || !dsc_info) {
+		pr_err("Invalid dsi or dsc_info is NULL\n");
 		return;
 	}
-	if (dsc_info && dsi->dsc_config->dsc_version_major != 0) {
-		dsc_info->compression_enable = true;
-		dsi->dsc_enable = true;
-		memcpy(&dsc_info->dsc_config, dsi->dsc_config, sizeof(struct drm_dsc_config));
+	if (!dsi->dsc_config || dsi->dsc_config->dsc_version_major == 0) {
+		pr_err("Invalid dsc version or dsc_config is NULL\n");
+		dsc_info->compression_enable = false;
+		dsi->dsc_enable = false;
+		memset(&dsc_info->dsc_config, 0, sizeof(struct drm_dsc_config));
+		return;
 	}
+	dsc_info->compression_enable = true;
+	dsi->dsc_enable = true;
+	memcpy(&dsc_info->dsc_config, dsi->dsc_config, sizeof(struct drm_dsc_config));
 }
 
 static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)

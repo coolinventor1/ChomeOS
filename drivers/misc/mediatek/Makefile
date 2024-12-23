@@ -2,6 +2,7 @@
 
 obj-$(CONFIG_MTK_SLBC) += slbc/
 obj-$(CONFIG_MTK_CM_MGR) += cm_mgr/
+obj-$(CONFIG_MTK_VMM_NOTIFIER) += vmm/
 
 export MTK_PLATFORM := $(subst ",,$(CONFIG_MTK_PLATFORM)")
 obj-$(CONFIG_MTK_TINYSYS_SCMI) += tinysys_scmi/

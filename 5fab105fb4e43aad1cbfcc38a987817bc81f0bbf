@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beec2b55_50ce305f",
+        "filename": "drivers/spi/spi-mtk-nor.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T06:20:50Z",
+      "side": 1,
+      "message": "This miss the point of clock-names. Consider using clk_bulk_get_*().",
+      "revId": "5fab105fb4e43aad1cbfcc38a987817bc81f0bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

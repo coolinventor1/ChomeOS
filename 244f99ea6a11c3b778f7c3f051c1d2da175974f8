@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5a8077_3e0c54a1",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T11:22:48Z",
+      "side": 1,
+      "message": "Move into driver data",
+      "revId": "244f99ea6a11c3b778f7c3f051c1d2da175974f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d4dc10_749ef3ce",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T11:22:48Z",
+      "side": 1,
+      "message": "Use dev_* instead of pr_*",
+      "revId": "244f99ea6a11c3b778f7c3f051c1d2da175974f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

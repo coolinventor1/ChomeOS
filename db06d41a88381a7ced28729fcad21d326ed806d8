@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77090d84_847c19ac",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-12-23T09:19:10Z",
+      "side": 1,
+      "message": "I will remove these.",
+      "parentUuid": "2e7243ce_4297b18c",
+      "revId": "db06d41a88381a7ced28729fcad21d326ed806d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57843895_cf25ead0",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 9
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-20T08:46:38Z",
       "side": 1,
       "message": "What\u0027s this for?",
+      "revId": "db06d41a88381a7ced28729fcad21d326ed806d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6c24d8_a9d2046d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 9
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-12-23T09:19:10Z",
+      "side": 1,
+      "message": "sorry, these are internal property. I will remove them",
+      "parentUuid": "57843895_cf25ead0",
       "revId": "db06d41a88381a7ced28729fcad21d326ed806d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

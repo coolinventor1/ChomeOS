@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8efe0252_2a87c127",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2024-12-23T09:50:45Z",
+      "side": 1,
+      "message": "Thanks you for your review. I will remove this patch in next ToT release",
+      "parentUuid": "e4a92dec_be665eaf",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 20
+      },
+      "revId": "0a3f76121b08c9b0eb7272eaec485f8c7d3168bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4f7cbee_9c04e7e3",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-20T16:25:30Z",
       "side": 1,
       "message": "When normalized, this becomes `\u003dm`.\n\nAlso, does this really need to be in the ToT? We don\u0027t use it in the OS nor in any of our automated tests, right? If that\u0027s correct, anyone doing MTD development should just turn MTD_TESTS on themselves. \n\nThat means we can drop this CL from the ToT entirely, right?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "0a3f76121b08c9b0eb7272eaec485f8c7d3168bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ae3945_163c50a5",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2024-12-23T09:50:45Z",
+      "side": 1,
+      "message": "Thanks you for your review. It does not need CONFIG_MTD_TESTS and CONFIG_MTD/CONFIG_MTD_SPI_NOR are in chromeos/config/chromeos/arm64/common.config.  I will remove this patch in next ToT release.",
+      "parentUuid": "c4f7cbee_9c04e7e3",
       "range": {
         "startLine": 84,
         "startChar": 0,

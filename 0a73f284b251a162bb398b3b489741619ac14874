@@ -16,6 +16,24 @@
       "message": "Let\u0027s also pull down the patch mentioned by seanbot.",
       "revId": "0a73f284b251a162bb398b3b489741619ac14874",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ba7039_0976c171",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-23T06:09:25Z",
+      "side": 1,
+      "message": "Picked as CL:6113299",
+      "parentUuid": "71fb6b2a_f49fc20b",
+      "revId": "0a73f284b251a162bb398b3b489741619ac14874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

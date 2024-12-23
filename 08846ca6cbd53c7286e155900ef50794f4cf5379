@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c47a82c1_abebb0f4",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-impl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T10:24:59Z",
+      "side": 1,
+      "message": "I see. Then I think the only thing I would like to change is the order of the compatible of the dt node. I\u0027ll leave a comment on that patch.",
+      "parentUuid": "ef127e65_f1bc7545",
+      "revId": "08846ca6cbd53c7286e155900ef50794f4cf5379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0460a92b_86a1fd67",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "We have two types of SMMU. Each type\u0027s SMMU has some special setting.\n\nAnd we will use this to get the different platform data at line394 in this file.",
       "parentUuid": "0460a92b_86a1fd67",
+      "revId": "08846ca6cbd53c7286e155900ef50794f4cf5379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7545a68_188a74a3",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T10:24:59Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t notice that.",
+      "parentUuid": "2aa21e90_983f9493",
       "revId": "08846ca6cbd53c7286e155900ef50794f4cf5379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

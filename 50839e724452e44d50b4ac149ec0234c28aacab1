@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4978110_68221976",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-23T03:52:09Z",
+      "side": 1,
+      "message": "By the way, please try to split this to smaller patches if possible. This makes it easier to review.",
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "198feee1_c0137a9d",
         "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
         "patchSetId": 12

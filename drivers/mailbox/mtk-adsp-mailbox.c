@@ -167,6 +167,7 @@ static const struct mtk_adsp_mbox_cfg mt8195_adsp_mbox_cfg = {
 static const struct of_device_id mtk_adsp_mbox_of_match[] = {
 	{ .compatible = "mediatek,mt8186-adsp-mbox", .data = &mt8186_adsp_mbox_cfg },
 	{ .compatible = "mediatek,mt8195-adsp-mbox", .data = &mt8195_adsp_mbox_cfg },
+	{ .compatible = "mediatek,mt8196-adsp-mbox", .data = &mt8186_adsp_mbox_cfg },
 	{},
 };
 MODULE_DEVICE_TABLE(of, mtk_adsp_mbox_of_match);

@@ -1905,7 +1905,7 @@ static void arm_smmu_tlb_inv_context(void *cookie)
 
 	ret = arm_smmu_rpm_get(smmu);
 	if (ret) {
-		dev_info(smmu->dev, "[%s] power_status:%d\n", __func__, ret);
+		dev_dbg(smmu->dev, "[%s] power_status:%d\n", __func__, ret);
 		return;
 	}
 
@@ -2012,7 +2012,7 @@ static void arm_smmu_tlb_inv_range_domain(unsigned long iova, size_t size,
 
 	ret = arm_smmu_rpm_get(smmu_domain->smmu);
 	if (ret) {
-		dev_info(smmu_domain->smmu->dev,
+		dev_dbg(smmu_domain->smmu->dev,
 			"[%s] power_status:%d iova:0x%lx size:0x%zx granule:0x%zx leaf:%d\n",
 			__func__, ret, iova, size, granule, leaf);
 		return;
@@ -2053,7 +2053,7 @@ void arm_smmu_tlb_inv_range_asid(unsigned long iova, size_t size, int asid,
 
 	ret = arm_smmu_rpm_get(smmu_domain->smmu);
 	if (ret) {
-		dev_info(smmu_domain->smmu->dev, "[%s] power_status:%d\n", __func__, ret);
+		dev_dbg(smmu_domain->smmu->dev, "[%s] power_status:%d\n", __func__, ret);
 		return;
 	}
 

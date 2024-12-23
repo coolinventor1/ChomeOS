@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed6a9b8_2eef1181",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 10
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T10:26:53Z",
+      "side": 1,
+      "message": "Reverse the order. So are other smmu nodes.",
+      "revId": "d7fb1ed69c2c0350bfdf99c9060b2cb341df6b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "032838ea_62acd8a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-23T10:50:56Z",
+      "side": 1,
+      "message": "LGTM in general, just one comment for from maintenance perspective",
+      "revId": "9859e5c455c1dad580bf6791fc026072368c9c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff56de82_297fb184",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-23T10:50:56Z",
+      "side": 1,
+      "message": "What does `m` means here? spell it out or add a comment if it has particular meaning, or just use `gce0` and `gce1`.",
+      "revId": "9859e5c455c1dad580bf6791fc026072368c9c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

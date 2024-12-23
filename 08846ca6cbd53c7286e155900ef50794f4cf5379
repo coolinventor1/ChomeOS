@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef127e65_f1bc7545",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-impl.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-12-23T08:46:36Z",
+      "side": 1,
+      "message": "Here it refer to: https://elixir.bootlin.com/linux/v6.13-rc1/source/drivers/iommu/arm/arm-smmu/arm-smmu-impl.c#L217\n\nWe use the SMMU700 IP, we have some special behavoir.",
+      "parentUuid": "ed0dfbed_e5750ac4",
+      "revId": "08846ca6cbd53c7286e155900ef50794f4cf5379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0460a92b_86a1fd67",
         "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
         "patchSetId": 8
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-20T08:43:25Z",
       "side": 1,
       "message": "What\u0027s this for? You don\u0027t use these for probing. Instead, smmu is probed by arm-smmu-v3 and HACKLY initialize when \"mtk,smmu-v700\" is in the compatible strings of the device tree node.",
+      "revId": "08846ca6cbd53c7286e155900ef50794f4cf5379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa21e90_983f9493",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-12-23T08:46:36Z",
+      "side": 1,
+      "message": "We have two types of SMMU. Each type\u0027s SMMU has some special setting.\n\nAnd we will use this to get the different platform data at line394 in this file.",
+      "parentUuid": "0460a92b_86a1fd67",
       "revId": "08846ca6cbd53c7286e155900ef50794f4cf5379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +119,24 @@
           ]
         }
       ],
+      "revId": "08846ca6cbd53c7286e155900ef50794f4cf5379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9061b9d5_fff0f34e",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2024-12-23T08:46:36Z",
+      "side": 1,
+      "message": "Also refer to\nhttps://elixir.bootlin.com/linux/v6.13-rc1/source/drivers/iommu/arm/arm-smmu/arm-smmu.h#L537",
+      "parentUuid": "02d2db4a_6b0f204b",
       "revId": "08846ca6cbd53c7286e155900ef50794f4cf5379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

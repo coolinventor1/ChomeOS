@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config MTK_VMM_NOTIFIER
+	tristate "MediaTek VMM Notifier driver"
+	help
+	  This driver is used for Multimedia Infrastructure in MediaTek
+	  SoCs. The VMM notifier help to notify the status of Multimedia
+	  MCU related mtcmos if one of subsys mtcmos is on, VMM DVFS can
+	  adjust voltage level dynamically according to the status.

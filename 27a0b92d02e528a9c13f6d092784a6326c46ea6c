@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a288560_a08dfc5b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-23T10:58:44Z",
+      "side": 1,
+      "message": "Just `14`, applies to all.",
+      "revId": "27a0b92d02e528a9c13f6d092784a6326c46ea6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae12728a_70008a62",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-23T10:58:44Z",
+      "side": 1,
+      "message": "not used?",
+      "revId": "27a0b92d02e528a9c13f6d092784a6326c46ea6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

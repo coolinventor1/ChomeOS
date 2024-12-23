@@ -164,9 +164,17 @@ static const struct mtk_adsp_mbox_cfg mt8195_adsp_mbox_cfg = {
 	.clr_out	= 0x20,
 };
 
+static const struct mtk_adsp_mbox_cfg mt8196_adsp_mbox_cfg = {
+	.set_in		= 0x00,
+	.set_out	= 0x04,
+	.clr_in		= 0x08,
+	.clr_out	= 0x0C,
+};
+
 static const struct of_device_id mtk_adsp_mbox_of_match[] = {
 	{ .compatible = "mediatek,mt8186-adsp-mbox", .data = &mt8186_adsp_mbox_cfg },
 	{ .compatible = "mediatek,mt8195-adsp-mbox", .data = &mt8195_adsp_mbox_cfg },
+	{ .compatible = "mediatek,mt8196-adsp-mbox", .data = &mt8196_adsp_mbox_cfg },
 	{},
 };
 MODULE_DEVICE_TABLE(of, mtk_adsp_mbox_of_match);

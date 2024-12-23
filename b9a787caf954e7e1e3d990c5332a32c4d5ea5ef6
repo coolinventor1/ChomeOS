@@ -1,0 +1,446 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca515bbd_36517d1c",
+        "filename": "drivers/clk/mediatek/clk-mt8196-adsp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "switch to lower case. Please also check every hex in this patch",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7a038e_51d49c2e",
+        "filename": "drivers/clk/mediatek/clk-mt8196-adsp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_simple_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44080e97_f5712a43",
+        "filename": "drivers/clk/mediatek/clk-mt8196-apifrbus_ao.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_simple_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5cc4092_bf93cf30",
+        "filename": "drivers/clk/mediatek/clk-mt8196-apmixedsys.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add remove_new callback",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea5e7e0_7da75d5e",
+        "filename": "drivers/clk/mediatek/clk-mt8196-apmixedsys_gp2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add remove_new callback",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbb1066a_ea70cd2b",
+        "filename": "drivers/clk/mediatek/clk-mt8196-cam.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_simple_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43304622_4c49d30f",
+        "filename": "drivers/clk/mediatek/clk-mt8196-disp0.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_pdev_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a1f4992_a20c1a15",
+        "filename": "drivers/clk/mediatek/clk-mt8196-disp1.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_pdev_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8146a67_7a7febdc",
+        "filename": "drivers/clk/mediatek/clk-mt8196-img.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_simple_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10eebc62_92133898",
+        "filename": "drivers/clk/mediatek/clk-mt8196-imp_iic_wrap.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_simple_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f9bb60_442a79b5",
+        "filename": "drivers/clk/mediatek/clk-mt8196-mcu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "How about put *_plls in .data and call clk_mt8196_registers_mcu_plls as probe function directly.",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf60ef9_f5351d87",
+        "filename": "drivers/clk/mediatek/clk-mt8196-mcu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add remove_new callback",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42da4635_1cc17aab",
+        "filename": "drivers/clk/mediatek/clk-mt8196-mdpsys.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_simple_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb788aa7_130dd256",
+        "filename": "drivers/clk/mediatek/clk-mt8196-mfg.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "How about put *_plls in .data and call clk_mt8196_register_mfg_plls as probe function directly.",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483e29eb_6173ac05",
+        "filename": "drivers/clk/mediatek/clk-mt8196-mfg.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add remove_new callback",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccea47ab_b269ba79",
+        "filename": "drivers/clk/mediatek/clk-mt8196-ovl0.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_pdev_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6c59c7_87ebba3c",
+        "filename": "drivers/clk/mediatek/clk-mt8196-ovl1.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_pdev_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e18cc5d6_6b380357",
+        "filename": "drivers/clk/mediatek/clk-mt8196-peri_ao.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_simple_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9034015_925763a5",
+        "filename": "drivers/clk/mediatek/clk-mt8196-pextp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_simple_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c454ab4_fb854538",
+        "filename": "drivers/clk/mediatek/clk-mt8196-topckgen.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new callback",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "737936f5_69b7364f",
+        "filename": "drivers/clk/mediatek/clk-mt8196-topckgen2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add remove_new callback",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6ae1ab3_4d546628",
+        "filename": "drivers/clk/mediatek/clk-mt8196-ufs_ao.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_simple_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0773ec3b_0c0b37b3",
+        "filename": "drivers/clk/mediatek/clk-mt8196-vdec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_simple_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03a1a1c_1d85bb0b",
+        "filename": "drivers/clk/mediatek/clk-mt8196-vdisp_ao.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_pdev_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "464df059_5725fa55",
+        "filename": "drivers/clk/mediatek/clk-mt8196-venc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add .remove_new \u003d mtk_clk_simple_remove,",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7901d08_910e19db",
+        "filename": "drivers/clk/mediatek/clk-mt8196-vlpckgen.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-23T07:00:05Z",
+      "side": 1,
+      "message": "add remove_new callback",
+      "revId": "b9a787caf954e7e1e3d990c5332a32c4d5ea5ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

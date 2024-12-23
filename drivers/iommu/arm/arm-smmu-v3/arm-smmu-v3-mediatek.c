@@ -256,8 +256,8 @@ int mtk_smmu_pm_get(uint32_t smmu_type)
 
 	ret = mtk_smmu_atf_call_common(smmu_type, SMMU_SECURE_PM_GET);
 	if (ret) {
-		pr_info("%s, smc call fail. ret:%d, type:%u\n", __func__, ret, smmu_type);
-		return -EINVAL;
+		pr_debug("%s, smc call fail. ret:%d, type:%u\n", __func__, ret, smmu_type);
+		return -ENODEV;
 	}
 	return 0;
 }
@@ -268,7 +268,7 @@ int mtk_smmu_pm_put(uint32_t smmu_type)
 
 	ret = mtk_smmu_atf_call_common(smmu_type, SMMU_SECURE_PM_PUT);
 	if (ret) {
-		pr_info("%s, smc call fail:%d, type:%u\n", __func__, ret, smmu_type);
+		pr_debug("%s, smc call fail:%d, type:%u\n", __func__, ret, smmu_type);
 		return -EINVAL;
 	}
 	return 0;

@@ -5,4 +5,5 @@ source "drivers/misc/mediatek/cm_mgr/Kconfig"
 menu "Tinysys"
 source "drivers/misc/mediatek/sspm/Kconfig"
 source "drivers/misc/mediatek/tinysys_scmi/Kconfig"
+source "drivers/misc/mediatek/vmm/Kconfig"
 endmenu # Tinysys

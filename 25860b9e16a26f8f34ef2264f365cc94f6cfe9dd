@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c69edf06_d22d1ff8",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc-start.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-24T10:24:00Z",
+      "side": 1,
+      "message": "`module_platform_driver(mtk_dvfsrc_run_drv);` instead",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2bfb3f_292accc9",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-24T10:24:00Z",
+      "side": 1,
+      "message": "Move to Line 19",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "966929ad_3fa18efd",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-24T10:24:00Z",
+      "side": 1,
+      "message": "I didn\u0027t find any caller.",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09df9918_fb070375",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-24T10:24:00Z",
+      "side": 1,
+      "message": "I didn\u0027t find any caller.",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e9a0c3_213d86cf",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-24T10:24:00Z",
+      "side": 1,
+      "message": "lower case",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53bcfbc5_e1fa5226",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-24T10:24:00Z",
+      "side": 1,
+      "message": "devm_platform_get_and_ioremap_resource",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa95ec33_8012c08b",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-24T10:24:00Z",
+      "side": 1,
+      "message": "I didn\u0027t find the properties above in device tree. If these are not used, please remove related code",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f37b8c3_8dfa2ab6",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-24T10:24:00Z",
+      "side": 1,
+      "message": "`module_platform_driver(mtk_dvfsrc_driver);` instead",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

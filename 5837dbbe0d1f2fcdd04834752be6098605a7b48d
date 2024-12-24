@@ -16,6 +16,23 @@
       "message": "sound/soc/mediatek/mt8196/mt8196-reg.h is too big. I can\u0027t even open it. Can the size be reduced?",
       "revId": "5837dbbe0d1f2fcdd04834752be6098605a7b48d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a96d7f44_e184a7d5",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-reg.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 4591,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2024-12-24T11:56:45Z",
+      "side": 1,
+      "message": "What are these macros for? It looks like they\u0027re unused in the kernel? Such many unused macros is definitely unacceptable and annoying. Please remove unused macros, or simplify your macros by defining a single macro with arguments given that these macros look regular.",
+      "revId": "5837dbbe0d1f2fcdd04834752be6098605a7b48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

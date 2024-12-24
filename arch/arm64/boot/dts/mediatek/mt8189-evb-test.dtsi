@@ -1,0 +1,310 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright (C) 2024 MediaTek Inc.
+ * Author: Xavier Chang <xavier.chang@mediatek.com>
+ */
+/dts-v1/;
+#include "mt8189.dtsi"
+#include <dt-bindings/pinctrl/mt8189-pinfunc.h>
+/ {
+	/* chosen */
+        chosen: chosen {
+                        bootargs = "console=tty0 console=ttyS0,921600n8 nosoftlockup initcall_debug=1 loglevel=9 nr_cpus=1 rdinit=/linuxrc clk_ignore_unused pd_ignore_unused root=/dev/ram0 rw initrd=0x70000000,15M";
+                        stdout-path = "serial0:921600n8";
+        };
+	usb_p0_vbus: regulator@0 {
+		compatible = "regulator-fixed";
+		regulator-name = "p0_vbus";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		gpio = <&pio 82 0>;
+		enable-active-high;
+	};
+	usb_p1_vbus: regulator@1 {
+		compatible = "regulator-fixed";
+		regulator-name = "p1_vbus";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		gpio = <&pio 84 0>;
+		enable-active-high;
+	};
+	usb_p2_vbus: regulator@2 {
+		compatible = "regulator-fixed";
+		regulator-name = "p2_vbus";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		gpio = <&pio 85 0>;
+		enable-active-high;
+	};
+	usb_p3_vbus: regulator@3 {
+		compatible = "regulator-fixed";
+		regulator-name = "p3_vbus";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		gpio = <&pio 86 0>;
+		enable-active-high;
+	};
+	usb_p4_vbus: regulator@4 {
+		compatible = "regulator-fixed";
+		regulator-name = "p4_vbus";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		gpio = <&pio 87 0>;
+		enable-active-high;
+	};
+};
+&auxadc {
+	status = "okay";
+};
+&uart0 {
+	status = "okay";
+};
+&i2c0{
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c0_pins>;
+	status = "disable";
+};
+&i2c1{
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c1_pins>;
+	status = "disable";
+};
+&i2c2{
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c2_pins>;
+	status = "disable";
+};
+&i2c3{
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c3_pins>;
+	status = "disable";
+};
+&i2c4{
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c4_pins>;
+	status = "disable";
+};
+&i2c5{
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c5_pins>;
+	status = "disable";
+};
+&i2c6{
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c6_pins>;
+	status = "disable";
+};
+&i2c7{
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c7_pins>;
+	status = "disable";
+};
+&i2c8{
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c8_pins>;
+	status = "disable";
+};
+&spi0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi0_pins>;
+	status = "disable";
+};
+&spi1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi1_pins>;
+	status = "disable";
+};
+&spi2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi2_pins>;
+	status = "disable";
+};
+&spi3 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi3_pins>;
+	status = "disable";
+};
+&spi4 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi4_pins>;
+	status = "disable";
+};
+&spi5 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi5_pins>;
+	status = "disable";
+};
+&pcie {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pcie_pins_default>;
+	status = "okay";
+};
+&pciephy {
+	status = "okay";
+};
+&nor_flash {
+	pinctrl-names = "default";
+	pinctrl-0 = <&nor_pins_default>;
+	status = "okay";
+	flash@0 {
+		compatible = "jedec,spi-nor";
+		reg = <0>;
+		spi-max-frequency = <52000000>;
+		spi-rx-bus-width = <2>;
+		spi-tx-bus-width = <2>;
+	};
+};
+&pio{
+	i2c0_pins:i2c0{
+		pins-bus{
+			pinmux = <PINMUX_GPIO52__FUNC_SDA0>,
+					<PINMUX_GPIO51__FUNC_SCL0>;
+			bias-disable;
+		};
+	};
+	i2c1_pins:i2c1{
+		pins-bus{
+			pinmux = <PINMUX_GPIO54__FUNC_SDA1>,
+					<PINMUX_GPIO53__FUNC_SCL1>;
+			bias-disable;
+		};
+	};
+	i2c2_pins:i2c2{
+		pins-bus{
+			pinmux = <PINMUX_GPIO56__FUNC_SDA2>,
+					<PINMUX_GPIO55__FUNC_SCL2>;
+			bias-disable;
+		};
+	};
+	i2c3_pins:i2c3{
+		pins-bus{
+			pinmux = <PINMUX_GPIO58__FUNC_SDA3>,
+					<PINMUX_GPIO57__FUNC_SCL3>;
+			bias-disable;
+		};
+	};
+	i2c4_pins:i2c4{
+		pins-bus{
+			pinmux = <PINMUX_GPIO60__FUNC_SDA4>,
+					<PINMUX_GPIO59__FUNC_SCL4>;
+			bias-disable;
+		};
+	};
+	i2c5_pins:i2c5{
+		pins-bus{
+			pinmux = <PINMUX_GPIO62__FUNC_SDA5>,
+					<PINMUX_GPIO61__FUNC_SCL5>;
+			bias-disable;
+		};
+	};
+	i2c6_pins:i2c6{
+		pins-bus{
+			pinmux = <PINMUX_GPIO64__FUNC_SDA6>,
+					<PINMUX_GPIO63__FUNC_SCL6>;
+			bias-disable;
+		};
+	};
+	i2c7_pins:i2c7{
+		pins-bus{
+			pinmux = <PINMUX_GPIO66__FUNC_SDA7>,
+					<PINMUX_GPIO65__FUNC_SCL7>;
+			bias-disable;
+		};
+	};
+	i2c8_pins:i2c8{
+		pins-bus{
+			pinmux = <PINMUX_GPIO68__FUNC_SDA8>,
+					<PINMUX_GPIO67__FUNC_SCL8>;
+			bias-disable;
+		};
+	};
+	spi0_pins: spi0-default {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO69__FUNC_SPIM0_CSB>,
+				<PINMUX_GPIO70__FUNC_SPIM0_CLK>,
+				<PINMUX_GPIO71__FUNC_SPIM0_MO>,
+				<PINMUX_GPIO72__FUNC_SPIM0_MI>;
+		};
+	};
+	spi1_pins: spi1-default {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO73__FUNC_SPIM1_CSB>,
+				<PINMUX_GPIO74__FUNC_SPIM1_CLK>,
+				<PINMUX_GPIO75__FUNC_SPIM1_MO>,
+				<PINMUX_GPIO76__FUNC_SPIM1_MI>;
+		};
+	};
+	spi2_pins: spi2-default {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO77__FUNC_SPIM2_CSB>,
+				<PINMUX_GPIO78__FUNC_SPIM2_CLK>,
+				<PINMUX_GPIO79__FUNC_SPIM2_MO>,
+				<PINMUX_GPIO80__FUNC_SPIM2_MI>;
+		};
+	};
+	spi3_pins: spi3-default {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO0__FUNC_SPIM3_A_CSB>,
+				<PINMUX_GPIO1__FUNC_SPIM3_A_CLK>,
+				<PINMUX_GPIO2__FUNC_SPIM3_A_MO>,
+				<PINMUX_GPIO3__FUNC_SPIM3_A_MI>;
+		};
+	};
+	spi4_pins: spi4-default {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO4__FUNC_SPIM4_A_CSB>,
+				<PINMUX_GPIO5__FUNC_SPIM4_A_CLK>,
+				<PINMUX_GPIO6__FUNC_SPIM4_A_MO>,
+				<PINMUX_GPIO7__FUNC_SPIM4_A_MI>;
+		};
+	};
+	spi5_pins: spi5-default {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO8__FUNC_SPIM5_A_CSB>,
+				<PINMUX_GPIO9__FUNC_SPIM5_A_CLK>,
+				<PINMUX_GPIO10__FUNC_SPIM5_A_MO>,
+				<PINMUX_GPIO11__FUNC_SPIM5_A_MI>;
+		};
+	};
+	pcie_pins_default: pcie-default {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO48__FUNC_WAKEN>,
+				 <PINMUX_GPIO49__FUNC_PERSTN>,
+				 <PINMUX_GPIO50__FUNC_CLKREQN>;
+		};
+	};
+	nor_pins_default: nor-default-pins {
+		pins-ck-io {
+			pinmux = <PINMUX_GPIO150__FUNC_SPINOR_CK>,
+				 <PINMUX_GPIO152__FUNC_SPINOR_IO0>,
+				 <PINMUX_GPIO153__FUNC_SPINOR_IO1>;
+			drive-strength = <MTK_DRIVE_8mA>;
+			bias-pull-down;
+		};
+		pins-cs {
+			pinmux = <PINMUX_GPIO151__FUNC_SPINOR_CS>;
+			drive-strength = <MTK_DRIVE_8mA>;
+			bias-pull-up;
+		};
+	};
+};
+&xhci0{
+	vbus-supply = <&usb_p0_vbus>;
+	status = "okay";
+};
+&xhci1{
+	vbus-supply = <&usb_p1_vbus>;
+	status = "okay";
+};
+&xhci2{
+	vbus-supply = <&usb_p2_vbus>;
+	status = "okay";
+};
+&xhci3{
+	vbus-supply = <&usb_p3_vbus>;
+	status = "okay";
+};
+&xhci4{
+	vbus-supply = <&usb_p4_vbus>;
+	status = "okay";
+};

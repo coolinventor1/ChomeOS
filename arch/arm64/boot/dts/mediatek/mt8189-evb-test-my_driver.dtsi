@@ -1,0 +1,5 @@
+/ {
+        my_driver_node: my_driver_node {
+                compatible = "mycompany,my_driver";
+        };
+};

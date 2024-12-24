@@ -1,0 +1,492 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873fdc11_73e913b7",
+        "filename": "drivers/mailbox/mtk-mbox-mailbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "Do we need to make sure `mlink-\u003eirq \u003e 0` here?",
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "088a8482_81e0c4ad",
+        "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "Wrong indentation. Same for a few other lines below.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae528f30_7b72c718",
+        "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "These two functions are super similar. Can we introduce a helper to remove code duplication?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 1
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33730a91_281243bd",
+        "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "Remove one blank line here.",
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8438d0_fa2378d3",
+        "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "Clean this up.",
+      "range": {
+        "startLine": 196,
+        "startChar": 1,
+        "endLine": 196,
+        "endChar": 20
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db23461_db5c4d03",
+        "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "Also these.",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 0
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f27894_def4d83c",
+        "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "Remove extra blank lines here.",
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e68af0_3a0cca09",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "I wonder if we can use `memcpy_toio` for this function.",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0432f1_55bbfdf9",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "Wrong comment format (missing spaces). Same for some other one-line comments.",
+      "range": {
+        "startLine": 482,
+        "startChar": 1,
+        "endLine": 482,
+        "endChar": 19
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2f0d1d_c0d0d672",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "Shouldn\u0027t use tab here.",
+      "range": {
+        "startLine": 722,
+        "startChar": 48,
+        "endLine": 722,
+        "endChar": 49
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba3221fd_725e15ff",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "I prefer to use:\n```\nif (!pdev)\n\treturn MBOX_DONE;\n```\nThis saves you lots of indentations in the following lines. Also, do you really want to return `MBOX_DONE` instead of error when `pdev \u003d\u003d NULL`?",
+      "range": {
+        "startLine": 751,
+        "startChar": 1,
+        "endLine": 751,
+        "endChar": 10
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc92fb3_5635d6bf",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "Use `dev_err`",
+      "range": {
+        "startLine": 757,
+        "startChar": 3,
+        "endLine": 757,
+        "endChar": 9
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "021004a4_5ae106e0",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "There are many duplications in this part. Let\u0027s create a function that calls `platform_get_resource_byname`, `devm_ioremap_resource`, and the error handlings, so you don\u0027tneed to copy those functions for 5 times.",
+      "range": {
+        "startLine": 760,
+        "startChar": 0,
+        "endLine": 798,
+        "endChar": 3
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588ed1d0_0ac244ef",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "```\nif (!mbdev || mbox \u003e\u003d mbdec-\u003ecount)\n\treturn;\n```\nSame for below.",
+      "range": {
+        "startLine": 831,
+        "startChar": 1,
+        "endLine": 834,
+        "endChar": 9
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b832e97c_a7c2f1c9",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "I would have put these commas at the ends instead of the beginnings.",
+      "range": {
+        "startLine": 862,
+        "startChar": 2,
+        "endLine": 862,
+        "endChar": 3
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e439742_b9901b22",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "Merge these two `if`\u0027s. Same for other similar functions.",
+      "range": {
+        "startLine": 965,
+        "startChar": 0,
+        "endLine": 967,
+        "endChar": 32
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30c4f7a_e70aeb6a",
+        "filename": "drivers/soc/mediatek/mtk_tinysys_ipi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "What are these numbers? Can they be changed to MACROs?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080e1182_b33dbc4e",
+        "filename": "drivers/soc/mediatek/mtk_tinysys_ipi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "This should be in debug verbosity. Also, please use `dev_*` variant if possible for the whole driver. I think you should include `struct device` pointer to the `mtk_ipi_device`.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 32
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d0276f_a4dbd2e6",
+        "filename": "drivers/soc/mediatek/mtk_tinysys_ipi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "Why do you initialize this?",
+      "range": {
+        "startLine": 325,
+        "startChar": 8,
+        "endLine": 325,
+        "endChar": 12
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb602e28_5c86ba44",
+        "filename": "include/linux/rpmsg/mtk_rpmsg.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "Wrong comment style.",
+      "range": {
+        "startLine": 36,
+        "startChar": 25,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c055460_6fefc4c0",
+        "filename": "include/linux/soc/mediatek/mtk-mbox.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "These documents are pretty detailed. Change them to kernel-doc style (like `struct mtk_ipi_device` above) to make them even nicer?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f4d34db_0913b335",
+        "filename": "include/linux/soc/mediatek/mtk-mbox.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:55:49Z",
+      "side": 1,
+      "message": "Weird indentation.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 22
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

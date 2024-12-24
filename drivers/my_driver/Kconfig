@@ -1,0 +1,9 @@
+menu "My Driver"
+
+config MY_DRIVER
+    bool "My Driver"
+    default y
+    help
+      A simple platform driver example.
+
+endmenu

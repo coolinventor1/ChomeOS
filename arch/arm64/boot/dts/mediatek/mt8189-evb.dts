@@ -23,6 +23,11 @@
 		stdout-path = "serial0:115200n8";
 	};
 
+        my_driver_node {
+                compatible = "mycompany,my_driver";
+                version = "1.0.0";
+        };
+
 	usb_p0_vbus: regulator@0 {
 		compatible = "regulator-fixed";
 		regulator-name = "p0_vbus";

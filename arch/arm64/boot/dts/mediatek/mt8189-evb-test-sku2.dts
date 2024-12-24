@@ -5,6 +5,7 @@
  */
 /dts-v1/;
 #include "mt8189-evb-test.dtsi"
+#include "mt8189-evb-test-my_driver-v2.dtsi"
 
 / {
 	model = "MediaTek MT8189 evaluation board test sku2";

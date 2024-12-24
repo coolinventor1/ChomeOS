@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83915efb_e9355667",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T07:45:58Z",
+      "side": 1,
+      "message": "It seems these functions were moved location and modified. Can we keep them at the same location so we can see the diff on these functions?",
+      "revId": "37a2e606e2b92876b3150fb2146056e5e795a936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+#include "mt8189-evb-test-my_driver.dtsi"
+
+&my_driver_node {
+        version = "2.0.0";
+};

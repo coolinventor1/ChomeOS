@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a52b977d_50a9c7d7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 18
+      },
+      "lineNbr": 2602,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-24T10:26:12Z",
+      "side": 1,
+      "message": "Can\u0027t we use opp table like we do on cci and gpu? Or this is a totally different thing?",
+      "revId": "686b9ffb1a299f0e882853d39b740d2b128484ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48f106d3_e828758a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 18
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-24T10:26:12Z",
+      "side": 1,
+      "message": "Move to crrev.com/c/6073969 if this is only for debug",
+      "revId": "686b9ffb1a299f0e882853d39b740d2b128484ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33d6432a_b3277e5a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 18
+      },
+      "lineNbr": 2658,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-24T10:26:12Z",
+      "side": 1,
+      "message": "Move to crrev.com/c/6073969 if this is only for debug",
+      "revId": "686b9ffb1a299f0e882853d39b740d2b128484ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46c66ec_3e5b7f86",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 18
+      },
+      "lineNbr": 2662,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-24T10:26:12Z",
+      "side": 1,
+      "message": "Move to crrev.com/c/6073969 if this is only for debug",
+      "revId": "686b9ffb1a299f0e882853d39b740d2b128484ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

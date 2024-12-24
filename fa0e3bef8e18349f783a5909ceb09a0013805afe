@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b399f5a0_d1be0a0c",
+        "filename": "drivers/interconnect/mediatek/mtk-emi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T08:51:12Z",
+      "side": 1,
+      "message": "You can use `device_get_match_data` to get the device data.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 20
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95a23f4_3acd5750",
+        "filename": "drivers/interconnect/mediatek/mtk-emi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T08:51:12Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to do `icc_nodes_remove` when it fails here. We can return immediately.",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 12
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c00871_c4791ba5",
+        "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T08:51:12Z",
+      "side": 1,
+      "message": "There are many duplicates of `of_node_put(opp_np)` and a return in this function. Use `goto` to remove duplications.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 19
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c0c680_2950ee41",
+        "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T08:51:12Z",
+      "side": 1,
+      "message": "You need a pair of {} after the `else` if the previous `if` has multiple lines.",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 14
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23ea57b_a763143b",
+        "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T08:51:12Z",
+      "side": 1,
+      "message": "This `ret` is always 0.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 12
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697fd2ae_bf10b1c2",
+        "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T08:51:12Z",
+      "side": 1,
+      "message": "- Does this really happen? I feel like you could also prevent this error from bindings.\n- If this is really needed, put it before `of_device_get_match_data`.",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 2
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae0067e_3d1c06a3",
+        "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T08:51:12Z",
+      "side": 1,
+      "message": "Same as another driver. I don\u0027t think you need to call `icc_nodes_remove` in this case.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 12
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

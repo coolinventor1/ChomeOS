@@ -94,6 +94,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2943d9e3_038013b4",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-24T07:34:47Z",
+      "side": 1,
+      "message": "This is redefined in `drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.h`.\n\nPlease keep only one copy.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b70cbe8a_95ef609a",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-24T07:34:47Z",
+      "side": 1,
+      "message": "This is redefined in `include/linux/remoteproc/mtk_apu.h` in the next CL. Please keep only one definition, preferably the one in the header file.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2bc763b_61f831fc",
         "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
         "patchSetId": 4
@@ -230,6 +276,23 @@
       "writtenOn": "2024-12-19T11:12:43Z",
       "side": 1,
       "message": "Lower log level to debug.",
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80011987_8b51ff64",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-24T07:34:47Z",
+      "side": 1,
+      "message": "```suggestion\nstatic int mt8196_apu_top_probe(struct platform_device *pdev)\n```\n\nShortening it doesn\u0027t make it more readable.",
       "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

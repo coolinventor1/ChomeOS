@@ -45,7 +45,7 @@ static unsigned int watchdog_next_cpu(unsigned int cpu)
 	return next_cpu;
 }
 
-int watchdog_nmi_enable(unsigned int cpu)
+void watchdog_nmi_enable(unsigned int cpu)
 {
 	/*
 	 * The new cpu will be marked online before the first hrtimer interrupt
@@ -58,7 +58,7 @@ int watchdog_nmi_enable(unsigned int cpu)
 	per_cpu(watchdog_touch, cpu) = true;
 	smp_wmb();
 	cpumask_set_cpu(cpu, &watchdog_cpus);
-	return 0;
+	return;
 }
 
 void watchdog_nmi_disable(unsigned int cpu)

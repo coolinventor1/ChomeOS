@@ -6,6 +6,8 @@
 # Rewritten to use lists instead of if-statements.
 #
 
+obj-m 				+= kiwi/
+
 obj-y				+= irqchip/
 obj-y				+= bus/
 

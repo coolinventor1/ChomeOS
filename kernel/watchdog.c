@@ -30,10 +30,10 @@
 static DEFINE_MUTEX(watchdog_mutex);
 
 #if defined(CONFIG_HARDLOCKUP_DETECTOR_CORE) || defined(CONFIG_HAVE_NMI_WATCHDOG)
-# define WATCHDOG_DEFAULT	(SOFT_WATCHDOG_ENABLED | NMI_WATCHDOG_ENABLED)
+//# define WATCHDOG_DEFAULT	(SOFT_WATCHDOG_ENABLED | NMI_WATCHDOG_ENABLED)
 # define NMI_WATCHDOG_DEFAULT	1
 #else
-# define WATCHDOG_DEFAULT	(SOFT_WATCHDOG_ENABLED)
+//# define WATCHDOG_DEFAULT	(SOFT_WATCHDOG_ENABLED)
 # define NMI_WATCHDOG_DEFAULT	0
 #endif
 
@@ -97,10 +97,10 @@ __setup("nmi_watchdog=", hardlockup_panic_setup);
  * softlockup watchdog start and stop. The arch must select the
  * SOFTLOCKUP_DETECTOR Kconfig.
  */
-int __weak watchdog_nmi_enable(unsigned int cpu)
+void __weak watchdog_nmi_enable(unsigned int cpu)
 {
 	hardlockup_detector_perf_enable();
-	return 0;
+	return;
 }
 
 void __weak watchdog_nmi_disable(unsigned int cpu)
@@ -110,7 +110,7 @@ void __weak watchdog_nmi_disable(unsigned int cpu)
 
 #else
 
-int __weak watchdog_nmi_enable(unsigned int cpu) { return 0; }
+void __weak watchdog_nmi_enable(unsigned int cpu) { return ; }
 void __weak watchdog_nmi_disable(unsigned int cpu) { return; }
 
 #endif /* CONFIG_HARDLOCKUP_DETECTOR */
@@ -772,6 +772,48 @@ int proc_watchdog_cpumask(struct ctl_table *table, int write,
 }
 #endif /* CONFIG_SYSCTL */
 
+static void __init lockup_detector_delay_init(struct work_struct *work);
+static bool allow_lockup_detector_init_retry __initdata;
+
+static struct work_struct detector_work __initdata =
+		__WORK_INITIALIZER(detector_work, lockup_detector_delay_init);
+
+static void __init lockup_detector_delay_init(struct work_struct *work)
+{
+			int ret;
+		
+				ret = watchdog_nmi_probe();
+			if (ret) {
+					pr_info("Delayed init of the lockup detector failed: %d\n", ret);
+					pr_info("Perf NMI watchdog permanently disabled\n");
+	nmi_watchdog_available = true;
+	lockup_detector_setup();
+	}
+}
+void __init retry_lockup_detector_init(void)
+{
+					/* Must be called before late init calls */
+						if (!allow_lockup_detector_init_retry)
+							return;
+				
+						schedule_work(&detector_work);
+				}
+
+static int __init lockup_detector_check(void)
+	{
+			/* Prevent any later retry. */
+				allow_lockup_detector_init_retry = false;
+		
+				/* Make sure no work is pending. */
+				flush_work(&detector_work);
+		
+				return 0;
+		
+			}
+late_initcall_sync(lockup_detector_check);
+
+
+
 void __init lockup_detector_init(void)
 {
 	if (tick_nohz_full_enabled())
@@ -782,5 +824,8 @@ void __init lockup_detector_init(void)
 
 	if (!watchdog_nmi_probe())
 		nmi_watchdog_available = true;
+	else
+		allow_lockup_detector_init_retry = true;
+
 	lockup_detector_setup();
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a6b0f6a_ee39ebf7",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_util.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-24T11:45:34Z",
+      "side": 1,
+      "message": "don\u0027t make them err... this is very distracting.\n\nPeople are complaining that \"MTK vcodec spits lots of errors\" but in the end it\u0027s all just:\n```\n2024-11-25T16:29:34.461118Z ERR kernel: [ 1883.911721] mtk-vcodec-dec 36000000.video: [MTK_V4L2] fops_vcodec_open, 266: decoder capability c1d20\n2024-11-25T16:29:34.461153Z ERR kernel: [ 1883.911733] mtk-vcodec-dec 36000000.video: [MTK_V4L2] fops_vcodec_open, 277: [test] 36000000.video decoder [194]\n2024-11-25T16:29:34.461157Z ERR kernel: [ 1883.911794] mtk-vcodec-dec 36000000.video: [MTK_V4L2] fops_vcodec_release, 299: [194] decoder\n```",
+      "revId": "ad9c0f09d5a8fac49a30850cce5dd46da7c78bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

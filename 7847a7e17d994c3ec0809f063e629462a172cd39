@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e959cbab_3a71dc25",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-24T04:58:39Z",
+      "side": 1,
+      "message": "Can we use MACROs for this address and offset? Or it will be fixed after moving to mminfra driver?",
+      "range": {
+        "startLine": 118,
+        "startChar": 21,
+        "endLine": 118,
+        "endChar": 49
+      },
+      "revId": "7847a7e17d994c3ec0809f063e629462a172cd39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

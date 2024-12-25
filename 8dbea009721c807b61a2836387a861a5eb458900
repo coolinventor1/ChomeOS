@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e12f0f_f7c29259",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-25T07:37:23Z",
+      "side": 1,
+      "message": "I am preparing a patch to send upstream, and I expect to send it out in the next couple of days. Could you help review it?",
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "873fdc11_73e913b7",

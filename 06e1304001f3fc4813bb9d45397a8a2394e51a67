@@ -34,6 +34,24 @@
       "parentUuid": "a84c56b3_6b475a0d",
       "revId": "06e1304001f3fc4813bb9d45397a8a2394e51a67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d297c85f_76445b6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2024-12-25T07:23:26Z",
+      "side": 1,
+      "message": "I tried but there is some conflict that is hard to resolve without causing errors.\n\nUnless we need to support amd acp7.0 platforms later on, I think we can just abandon this patch now.",
+      "parentUuid": "7590e304_f25d31a0",
+      "revId": "06e1304001f3fc4813bb9d45397a8a2394e51a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

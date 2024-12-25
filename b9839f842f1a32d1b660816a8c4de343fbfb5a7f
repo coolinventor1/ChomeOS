@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea145984_b352849b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-25T11:20:24Z",
+      "side": 1,
+      "message": "Looks like there\u0027s a FROMLIST version https://lore.kernel.org/all/20241203131302.16022-1-ot_chhao.chang@mediatek.com/? Since the maintainer has alreaedy left some comments. I skip the code review of this patch and wait for the newer version.",
+      "revId": "b9839f842f1a32d1b660816a8c4de343fbfb5a7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -816,7 +816,7 @@ static void __gpufreq_dump_bringup_status(struct platform_device *pdev)
 	}
 
 	/* 0x48000000 */
-	g_mali_base = __gpufreq_of_ioremap("mediatek,mali", 0);
+	g_mali_base = __gpufreq_of_ioremap("mediatek,mt8196-mali", 0);
 	if (!g_mali_base) {
 		GPUFREQ_LOGE("fail to ioremap MALI");
 		return;
@@ -1221,7 +1221,7 @@ static int __gpufreq_init_platform_info(struct platform_device *pdev)
 	of_property_read_u32(of_wrapper, "gpueb-support", &g_gpueb_support);
 
 	/* 0x48000000 */
-	g_mali_base = __gpufreq_of_ioremap("mediatek,mali", 0);
+	g_mali_base = __gpufreq_of_ioremap("mediatek,mt8196-mali", 0);
 	if (!g_mali_base) {
 		GPUFREQ_LOGE("fail to ioremap MALI");
 		goto done;

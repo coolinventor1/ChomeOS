@@ -600,7 +600,7 @@ GED_ERROR check_apo_policy(void)
 	int ret = GED_OK, ret_temp;
 
 	g_ged_apo_support = 0;
-	app_node = of_find_compatible_node(NULL, NULL, "mediatek,mali");
+	app_node = of_find_compatible_node(NULL, NULL, "mediatek,mt8196-mali");
 	if (!app_node) {
 		GED_LOGE("No mali node.");
 		g_ged_apo_support = 0;
@@ -624,7 +624,7 @@ GED_ERROR check_frame_base_optimize(void)
 	int ret = GED_OK, ret_temp;
 
 	g_ged_frame_base_optimize = 0;
-	app_node = of_find_compatible_node(NULL, NULL, "mediatek,mali");
+	app_node = of_find_compatible_node(NULL, NULL, "mediatek,mt8196-mali");
 	if (!app_node) {
 		GED_LOGE("No mali node.");
 		g_ged_frame_base_optimize = 0;

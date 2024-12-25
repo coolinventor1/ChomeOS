@@ -12,6 +12,8 @@
 #include <linux/rpmsg.h>
 #include <linux/spinlock.h>
 
+#define RPMSG_POLL_DEVICE_TIMEOUT_MS 1000
+
 /* mbox slot size definition: 1 slot for 4 bytes */
 #define MBOX_BASE_OFFSET	0x10000
 #define MBOX_BASE_SIZE		0x100

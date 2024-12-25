@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01321ba7_7eb2be86",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-rev0.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2024-12-25T13:15:57Z",
+      "side": 1,
+      "message": "If I remember correctly, this property is deprecated in upstream.",
+      "revId": "490f55ed13bd3237064198b1b20816e8014d2c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

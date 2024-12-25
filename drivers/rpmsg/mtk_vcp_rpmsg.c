@@ -409,9 +409,11 @@ int vcp_ipi_device_register(struct mtk_ipi_device *ipidev, u32 ipi_chan_count,
 	mbdev->ipi_priv = (void *)ipidev;
 	ipidev->table = ipi_chan_table;
 	ipidev->mbdev = mbdev;
+
 	read_poll_timeout_atomic(rpmsg_find_device, dev, dev,
-				 USEC_PER_MSEC, 30 * USEC_PER_MSEC, false,
-				 &pdev->dev, ipidev->chinfo);
+				 USEC_PER_MSEC,
+				 RPMSG_POLL_DEVICE_TIMEOUT_MS * USEC_PER_MSEC,
+				 false, &pdev->dev, ipidev->chinfo);
 	if (!dev) {
 		dev_err(&pdev->dev, "%s find devices failed.\n", __func__);
 		return -ENOENT;

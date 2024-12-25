@@ -33,6 +33,24 @@
       "message": "I noticed that this is already sent to the mailing list and received lots of comments from the maintainer. Please address those comments.",
       "revId": "0076091b8b4cca9a30cca1fadfc4b69a523cc40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "813b9582_130680bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-25T07:07:11Z",
+      "side": 1,
+      "message": "Done. Somehow I left duplicated comments.",
+      "parentUuid": "04e20e2c_02164551",
+      "revId": "0076091b8b4cca9a30cca1fadfc4b69a523cc40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

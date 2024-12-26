@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab0f9c78_e39d8027",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-26T03:19:41Z",
+      "side": 1,
+      "message": "Does `memcpy_toio` work for this driver?",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 29
+      },
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "729ef4a2_017f1d1c",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-26T03:19:41Z",
+      "side": 1,
+      "message": "Just `(0x1 \u003c\u003c pin_recv-\u003epin_index) \u0026 irq_status` is enough.",
+      "range": {
+        "startLine": 187,
+        "startChar": 7,
+        "endLine": 187,
+        "endChar": 55
+      },
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0dd6724_b0ed4969",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-26T03:19:41Z",
+      "side": 1,
+      "message": "Use `irq_temp |\u003d`.\n\nAlso `(0x1 \u003c\u003c pin_recv-\u003epin_index)` appears three times in this function. We can assign this to a variable to remove duplication.",
+      "range": {
+        "startLine": 188,
+        "startChar": 3,
+        "endLine": 188,
+        "endChar": 54
+      },
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7698ae0b_b3db0f62",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-26T03:19:41Z",
+      "side": 1,
+      "message": "Per the comment in the header file, I\u0027d like to see if we can use `dev_*` variants.",
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5b0939_40aff59c",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-26T03:19:41Z",
+      "side": 1,
+      "message": "```\nif (pin-\u003erecv_opt \u003d\u003d MBOX_RECV_MESSAGE || atomic_read(\u0026holder))\n\tcomplete(...);\n```",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 25
+      },
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254b431d_9dcf8e08",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-26T03:19:41Z",
+      "side": 1,
+      "message": "This mutex only gaurds `vcp_mbox_ipi_register` and `vcp_mbox_ipi_unregister`. Is this really needed?",
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c77ba6_ef70cf64",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-26T03:19:41Z",
+      "side": 1,
+      "message": "This depends on the corresponding DT bindings, but I would prefer splitting chan_id, mbox_id, msg_size to different properties instead of putting everything in the same table and parse it in the driver like this.",
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc03abbb_2f8b1c2c",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-26T03:19:41Z",
+      "side": 1,
+      "message": "`pin_recv_table` and `pin_send_table` are not freed on failure.",
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff20b6a_ceaee85c",
+        "filename": "include/linux/rpmsg/mtk_vcp_rpmsg.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-26T03:19:41Z",
+      "side": 1,
+      "message": "I think this should be MACRO instead.",
+      "fixSuggestions": [
+        {
+          "fixId": "78e4a42e_219f874e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/linux/rpmsg/mtk_vcp_rpmsg.h",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "#define SEND_ITEM_NUM\t3\n#define RECV_ITEM_NUM\t4\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93b7ec1d_9bd80dac",
+        "filename": "include/linux/rpmsg/mtk_vcp_rpmsg.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-26T03:19:41Z",
+      "side": 1,
+      "message": "Is it possible to include a `struct device*` in this struct so we can utilize `dev_*` for logging?",
+      "fixSuggestions": [
+        {
+          "fixId": "82399016_7718f98e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/linux/rpmsg/mtk_vcp_rpmsg.h",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "\tstruct device *dev;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

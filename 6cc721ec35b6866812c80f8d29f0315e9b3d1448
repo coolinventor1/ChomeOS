@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b034c740_d5bd12c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-12-26T08:06:57Z",
+      "side": 1,
+      "message": "Yes, this one: b:340915552.",
+      "parentUuid": "eb9b57f2_9c965ad3",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "6cc721ec35b6866812c80f8d29f0315e9b3d1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61eeab99_6854e0c2",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ae3c75_d3212e1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-12-26T08:06:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61eeab99_6854e0c2",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 49
+      },
+      "revId": "6cc721ec35b6866812c80f8d29f0315e9b3d1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "063ade40_4e520972",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-12-06T12:29:40Z",
       "side": 1,
       "message": "b:379039600",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "6cc721ec35b6866812c80f8d29f0315e9b3d1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f8aa7a3_a87259b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-12-26T08:06:57Z",
+      "side": 1,
+      "message": "It\u0027s for SVP, so I use this one: b:353768019.",
+      "parentUuid": "063ade40_4e520972",
       "range": {
         "startLine": 26,
         "startChar": 14,

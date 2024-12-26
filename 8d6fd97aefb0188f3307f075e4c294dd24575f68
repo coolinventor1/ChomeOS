@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0af2fbea_be77bd15",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-26T08:25:32Z",
+      "side": 1,
+      "message": "I have tried with memcp_toio. \nThe time taken by memcpy_toio is approximately a few milliseconds.\nThe time taken by mtk_memcpy_to_vcpis approximately over 100 microseconds.",
+      "parentUuid": "ab0f9c78_e39d8027",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 29
+      },
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "729ef4a2_017f1d1c",
         "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-26T03:19:41Z",
       "side": 1,
       "message": "Just `(0x1 \u003c\u003c pin_recv-\u003epin_index) \u0026 irq_status` is enough.",
+      "range": {
+        "startLine": 187,
+        "startChar": 7,
+        "endLine": 187,
+        "endChar": 55
+      },
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3195ff31_fa5fc815",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-26T08:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "729ef4a2_017f1d1c",
       "range": {
         "startLine": 187,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68d2062_6c32e313",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-26T08:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0dd6724_b0ed4969",
+      "range": {
+        "startLine": 188,
+        "startChar": 3,
+        "endLine": 188,
+        "endChar": 54
+      },
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7698ae0b_b3db0f62",
@@ -83,6 +155,24 @@
       "writtenOn": "2024-12-26T03:19:41Z",
       "side": 1,
       "message": "Per the comment in the header file, I\u0027d like to see if we can use `dev_*` variants.",
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb51868_a45d96a3",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-26T08:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7698ae0b_b3db0f62",
       "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "785d310e_4a80b575",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-26T08:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d5b0939_40aff59c",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 25
+      },
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "254b431d_9dcf8e08",
@@ -123,6 +237,24 @@
       "writtenOn": "2024-12-26T03:19:41Z",
       "side": 1,
       "message": "This mutex only gaurds `vcp_mbox_ipi_register` and `vcp_mbox_ipi_unregister`. Is this really needed?",
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e240aef8_2896a7fc",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-26T08:25:32Z",
+      "side": 1,
+      "message": "You are right. \nThe pin_recv is on stack. No critical variable needs to be protected. \nI remove this mutex.",
+      "parentUuid": "254b431d_9dcf8e08",
       "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -146,6 +278,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f170438_626a2882",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-26T08:25:32Z",
+      "side": 1,
+      "message": "The size must be associated with chan_id, because the size used by each chan_id will be different.\nHow about: for each mbox_id, there is a corresponding table attribute.",
+      "parentUuid": "c8c77ba6_ef70cf64",
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc03abbb_2f8b1c2c",
         "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
         "patchSetId": 5
@@ -157,6 +307,24 @@
       "writtenOn": "2024-12-26T03:19:41Z",
       "side": 1,
       "message": "`pin_recv_table` and `pin_send_table` are not freed on failure.",
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94fba7f1_4b46f4ee",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-26T08:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc03abbb_2f8b1c2c",
       "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -196,6 +364,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2501731e_fe6c5e07",
+        "filename": "include/linux/rpmsg/mtk_vcp_rpmsg.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-26T08:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff20b6a_ceaee85c",
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93b7ec1d_9bd80dac",
@@ -227,6 +413,24 @@
           ]
         }
       ],
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc36f81f_88ca236c",
+        "filename": "include/linux/rpmsg/mtk_vcp_rpmsg.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-26T08:25:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93b7ec1d_9bd80dac",
       "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

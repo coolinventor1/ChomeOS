@@ -16,6 +16,24 @@
       "message": "It seems these functions were moved location and modified. Can we keep them at the same location so we can see the diff on these functions?",
       "revId": "37a2e606e2b92876b3150fb2146056e5e795a936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7be55f5_afee6e89",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-12-26T03:24:04Z",
+      "side": 1,
+      "message": "Because I want to call these APIs without defining them again before I using them.\n\nSince these secure driver files just add in the CL:6073699, I\u0027ll squash this patch into it to avoid the diff of moving functions.",
+      "parentUuid": "83915efb_e9355667",
+      "revId": "37a2e606e2b92876b3150fb2146056e5e795a936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -22,6 +22,30 @@
       },
       "revId": "7847a7e17d994c3ec0809f063e629462a172cd39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6768361e_83f45f9b",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-12-26T03:09:34Z",
+      "side": 1,
+      "message": "Yes, this API should be implemented in a new mtk-mminfra.c which is not existing currently, so I\u0027ll keep the address and the settings of this register for MMINFRA owner.\n\nAfter this API being provided from MMINFRA owner, this API would be drop.",
+      "parentUuid": "e959cbab_3a71dc25",
+      "range": {
+        "startLine": 118,
+        "startChar": 21,
+        "endLine": 118,
+        "endChar": 49
+      },
+      "revId": "7847a7e17d994c3ec0809f063e629462a172cd39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

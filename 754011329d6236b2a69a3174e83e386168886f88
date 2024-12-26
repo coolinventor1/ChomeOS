@@ -16,6 +16,24 @@
       "message": "This might need to be merged to CL:6073692 as the kernel is supposed to be able to build at any commit.",
       "revId": "754011329d6236b2a69a3174e83e386168886f88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25cb4585_a901aca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-12-26T03:14:01Z",
+      "side": 1,
+      "message": "The approach is changed, this patched is replaced by FROMLIST CL:6108930",
+      "parentUuid": "0e511365_2a81f15a",
+      "revId": "754011329d6236b2a69a3174e83e386168886f88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58432e0b_3a5bd635",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-12-26T10:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cd9242a_54f93504",
+      "range": {
+        "startLine": 645,
+        "startChar": 0,
+        "endLine": 647,
+        "endChar": 10
+      },
+      "revId": "40f1100d5e6c8f9e11fec557e2b81eba79326434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "358d3381_9d666064",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "266b8697_787f2ec4",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-12-26T10:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "358d3381_9d666064",
+      "revId": "40f1100d5e6c8f9e11fec557e2b81eba79326434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ed97669_1300b96e",
@@ -54,6 +96,24 @@
       "writtenOn": "2024-12-24T07:35:37Z",
       "side": 1,
       "message": "I think it\u0027s more common to only have on `#if IS_ENABLED(...)`, and add two function definitions for different configs. e.g.,\n```\n#if IS_ENABLED(CONFIG_TEE)\nint cmdq_sec_init_context(struct cmdq_sec_tee_context *tee)\n{\n\ttee-\u003etee_context \u003d tee_client_open_context(NULL, tee_dev_match, NULL, NULL);\n\tif (!tee-\u003etee_context) {\n\t\tpr_err(\"[%s][%d] tee_client_open_context failed!\", __func__, __LINE__);\n\t\treturn -EFAULT;\n\t}\n\n\treturn 0;\n}\n#else\nint cmdq_sec_init_context(struct cmdq_sec_tee_context *tee)\n{\n\treturn -EFAULT;\n}\n#endif\n```",
+      "revId": "40f1100d5e6c8f9e11fec557e2b81eba79326434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9088f964_1d80cdf3",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-tee.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2024-12-26T10:02:35Z",
+      "side": 1,
+      "message": "OK, I\u0027ll do that in mtk-cmdq-sec-tee.h, and make them as `static inline` functions to reduce the csot of function calls when CONFIG_TEE is not enabled.\n\ne.g,\n```\n#if IS_ENABLED(CONFIG_TEE)\n\nint cmdq_sec_init_context(struct cmdq_sec_tee_context *tee);\n\n#else\n\nstatic int cmdq_sec_init_context(struct cmdq_sec_tee_context *tee)\n{\n    return -EFAULT;\n}\n\n#endif\n```",
+      "parentUuid": "7ed97669_1300b96e",
       "revId": "40f1100d5e6c8f9e11fec557e2b81eba79326434",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

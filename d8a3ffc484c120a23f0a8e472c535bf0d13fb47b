@@ -16,6 +16,24 @@
       "message": "This patch is replaced by FROMLIST CL:6108928",
       "revId": "d8a3ffc484c120a23f0a8e472c535bf0d13fb47b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4fe2df_f3fe8704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-26T03:25:56Z",
+      "side": 1,
+      "message": "Ack. Thanks for the update.",
+      "parentUuid": "f0dfb100_20497ea7",
+      "revId": "d8a3ffc484c120a23f0a8e472c535bf0d13fb47b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

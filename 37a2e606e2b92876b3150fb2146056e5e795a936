@@ -34,6 +34,24 @@
       "parentUuid": "83915efb_e9355667",
       "revId": "37a2e606e2b92876b3150fb2146056e5e795a936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deec3b5e_32134110",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-27T04:58:35Z",
+      "side": 1,
+      "message": "The functions still change their location in this CL. I think you can just add a dummy function declaration in the earlier part of the code so other functions can still find the API. This way, it will be easier to review the function change, and also preserve the git history on those lines.\n\nI see another patch[1] doing the same thing, so this should be acceptable.\n[1]: https://lore.kernel.org/all/20210111111914.22211-17-yong.wu@mediatek.com/",
+      "parentUuid": "f7be55f5_afee6e89",
+      "revId": "37a2e606e2b92876b3150fb2146056e5e795a936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

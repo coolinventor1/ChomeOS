@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "187d8d75_1b8293df",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-27T08:03:45Z",
+      "side": 1,
+      "message": "I doubt that it is related to the cache is due to our hardware design.",
+      "parentUuid": "286340e8_ecad6c40",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 29
+      },
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "729ef4a2_017f1d1c",
         "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
         "patchSetId": 5
@@ -350,6 +374,24 @@
       "side": 1,
       "message": "\u003e How about: for each mbox_id, there is a corresponding table attribute.\n\nI\u0027m not sure what you mean on this.\n\nThe current `send-table` property is:\n```\nsend-table \u003d \u003cchan_id_1 mbox_id_1 msg_size_1\u003e, \u003cchan_id_2 mbox_id_2 msg_size_2\u003e;\n```\n\nI think it should be either:\n```\nmtk,send-chan-id \u003d \u003cchan_id_1 chan_id_2\u003e;\nmtk,send-mbox-id \u003d \u003cmbox_id_1 mbox_id_2\u003e;\nmtk,send-msg-id \u003d \u003cmsg_id_1 msg_id_2\u003e;\n```\n\nOr, like the GPU opp table:\n```\nmtk,send-table \u003d \u003c\u0026send_table\u003e;\n\n(...)\n\nsend_table: send-table {\n\tmbox1 {\n\t\tchan_id \u003d \u003cchan_id_1\u003e;\n\t\tmsg_id \u003d \u003cmsg_id_1\u003e;\n\t};\n\t(...)\n};\n```\n\nNote that this is only my preference. We\u0027ll need to get this reviewed by the upstream reviewers for DT bindings.",
       "parentUuid": "6f170438_626a2882",
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24a8171_07ea7ea4",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-27T08:03:45Z",
+      "side": 1,
+      "message": "I think this is good. I modify as below.\n\nmtk,send-table \u003d \u003c\u0026send_table\u003e;\n\n(...)\n\nsend_table: send-table {\n    mbox1 {\n        chan_id \u003d \u003cchan_id_1\u003e;\n        msg_id \u003d \u003cmsg_id_1\u003e;\n    };\n    (...)\n};",
+      "parentUuid": "7d2e10b2_e25513a2",
       "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

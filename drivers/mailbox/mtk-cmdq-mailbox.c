@@ -623,6 +623,7 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 	cmdq_thread_disable(cmdq, thread);
 
 out:
+	pr_err("%s %d drop pkt \n", __func__, __LINE__);
 	spin_unlock_irqrestore(&thread->chan->lock, flags);
 	pm_runtime_mark_last_busy(cmdq->mbox.dev);
 
@@ -638,6 +639,7 @@ wait:
 
 		return -EFAULT;
 	}
+	pr_err("%s %d wait pkt done\n", __func__, __LINE__);
 	pm_runtime_mark_last_busy(cmdq->mbox.dev);
 
 	return 0;

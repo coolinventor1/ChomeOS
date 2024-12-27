@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17278fb0_3979da10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-27T02:52:12Z",
+      "side": 1,
+      "message": "Hi Pin-yen, \nCould you help to review this change?\nThankyou.",
+      "revId": "15d0938c22460f550443e692d44b372e2366c0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

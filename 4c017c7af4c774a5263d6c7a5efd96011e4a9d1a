@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a975e9d2_8e8d6bf5",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-27T11:22:58Z",
+      "side": 1,
+      "message": "Not sure if I get this.\n\nwhen will the loop stop?  When the task is (automatically) removed from the list? \nIs there anything to do post loop-stop?\nWhere/what sets the loop flag to true?",
+      "revId": "4c017c7af4c774a5263d6c7a5efd96011e4a9d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d9563a0_e1c2b24e",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-27T11:22:58Z",
+      "side": 1,
+      "message": "move to the beginning of the function.",
+      "revId": "4c017c7af4c774a5263d6c7a5efd96011e4a9d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

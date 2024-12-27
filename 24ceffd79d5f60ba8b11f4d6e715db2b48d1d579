@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe52447b_c0802a2f",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-27T04:44:35Z",
+      "side": 1,
+      "message": "We can use `dev_*` variant if we use container_of to retrieve `cmdq_sec` from `cmdq_sec_context` and use use the `struct device* dev` in it. I don\u0027t see an easier way to find a `dev` reference for functions only have `cmdq_sec_task` though.",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 8
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424645b7_40ab72b2",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-27T04:44:35Z",
+      "side": 1,
+      "message": "Use space instead.",
+      "range": {
+        "startLine": 275,
+        "startChar": 35,
+        "endLine": 275,
+        "endChar": 36
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdab2dc3_13b9a7b7",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-27T04:44:35Z",
+      "side": 1,
+      "message": "Use `dev_warn`?",
+      "range": {
+        "startLine": 473,
+        "startChar": 2,
+        "endLine": 473,
+        "endChar": 9
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a8e0e8_ad55a2d1",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-27T04:44:35Z",
+      "side": 1,
+      "message": "Remove this space.",
+      "range": {
+        "startLine": 551,
+        "startChar": 14,
+        "endLine": 551,
+        "endChar": 15
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06a29b2_657cdb24",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-27T04:44:35Z",
+      "side": 1,
+      "message": "Use space instead of tab.",
+      "range": {
+        "startLine": 773,
+        "startChar": 24,
+        "endLine": 773,
+        "endChar": 25
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78c17104_59df9bc6",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-tee.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-27T04:44:35Z",
+      "side": 1,
+      "message": "We could do two `container_of` to retrieve `dev` and use `dev_err` here, though I\u0027m not so sure if this really makes sense...",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 8
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

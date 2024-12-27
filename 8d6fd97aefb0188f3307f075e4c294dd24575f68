@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "286340e8_ecad6c40",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-27T03:52:35Z",
+      "side": 1,
+      "message": "Hmm, do you know why there is such a difference. Thanks for the experiment though.",
+      "parentUuid": "0af2fbea_be77bd15",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 29
+      },
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "729ef4a2_017f1d1c",
         "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
         "patchSetId": 5
@@ -259,6 +283,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ee081e_a2d18742",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-27T03:52:35Z",
+      "side": 1,
+      "message": "`pin_recv-\u003epin_buf` is not really on stack though, but I still don\u0027t feel like this mutex is needed.",
+      "parentUuid": "e240aef8_2896a7fc",
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8c77ba6_ef70cf64",
@@ -290,6 +332,24 @@
       "side": 1,
       "message": "The size must be associated with chan_id, because the size used by each chan_id will be different.\nHow about: for each mbox_id, there is a corresponding table attribute.",
       "parentUuid": "c8c77ba6_ef70cf64",
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2e10b2_e25513a2",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-27T03:52:35Z",
+      "side": 1,
+      "message": "\u003e How about: for each mbox_id, there is a corresponding table attribute.\n\nI\u0027m not sure what you mean on this.\n\nThe current `send-table` property is:\n```\nsend-table \u003d \u003cchan_id_1 mbox_id_1 msg_size_1\u003e, \u003cchan_id_2 mbox_id_2 msg_size_2\u003e;\n```\n\nI think it should be either:\n```\nmtk,send-chan-id \u003d \u003cchan_id_1 chan_id_2\u003e;\nmtk,send-mbox-id \u003d \u003cmbox_id_1 mbox_id_2\u003e;\nmtk,send-msg-id \u003d \u003cmsg_id_1 msg_id_2\u003e;\n```\n\nOr, like the GPU opp table:\n```\nmtk,send-table \u003d \u003c\u0026send_table\u003e;\n\n(...)\n\nsend_table: send-table {\n\tmbox1 {\n\t\tchan_id \u003d \u003cchan_id_1\u003e;\n\t\tmsg_id \u003d \u003cmsg_id_1\u003e;\n\t};\n\t(...)\n};\n```\n\nNote that this is only my preference. We\u0027ll need to get this reviewed by the upstream reviewers for DT bindings.",
+      "parentUuid": "6f170438_626a2882",
       "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

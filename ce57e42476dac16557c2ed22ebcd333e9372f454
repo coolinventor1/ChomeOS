@@ -16,6 +16,24 @@
       "message": "please do the squash per message mentions",
       "revId": "ce57e42476dac16557c2ed22ebcd333e9372f454",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a79a1d_821b5297",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2024-12-27T07:17:47Z",
+      "side": 1,
+      "message": "Sorry for the late reply．　Ｉ will squash it today.",
+      "parentUuid": "ec219e0b_762de3bd",
+      "revId": "ce57e42476dac16557c2ed22ebcd333e9372f454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

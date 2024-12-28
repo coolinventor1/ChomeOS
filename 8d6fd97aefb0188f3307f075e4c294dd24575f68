@@ -396,6 +396,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ccf254_3da288c9",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2024-12-28T09:10:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a24a8171_07ea7ea4",
+      "revId": "8d6fd97aefb0188f3307f075e4c294dd24575f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc03abbb_2f8b1c2c",

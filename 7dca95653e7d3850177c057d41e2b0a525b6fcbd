@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2511d34f_ece113b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-30T07:48:45Z",
+      "side": 1,
+      "message": "I didn\u0027t go through all the details, but the driver looks okay to me. This doesn\u0027t mean the maintainers will happilly apply this patch though ;)\n\nNote that this driver seems to depend on other patches like dt-bindings and the devicetree. Those are not included on Gerrit right now.",
+      "revId": "7dca95653e7d3850177c057d41e2b0a525b6fcbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

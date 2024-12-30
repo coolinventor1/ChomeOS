@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4205f4b_8afa91de",
+        "filename": "drivers/mailbox/mailbox.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-12-30T19:33:56Z",
+      "side": 1,
+      "message": "This was obviously wrong 6 months ago when this patch was posted to the list. The kbuild robot reported this as a [problem](https://patchwork.kernel.org/project/linux-mediatek/patch/20240614040133.24967-2-jason-jh.lin@mediatek.com/#25893718). Why did we land this patch with the obviously incorrect return value here? Why hasn\u0027t there been a refreshed version of the patch in 6 months?",
+      "range": {
+        "startLine": 382,
+        "startChar": 3,
+        "endLine": 382,
+        "endChar": 23
+      },
+      "revId": "71e4fcb288df366078213ba4fcf976f12a14d5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

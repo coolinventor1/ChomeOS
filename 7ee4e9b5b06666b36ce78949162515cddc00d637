@@ -16,6 +16,24 @@
       "message": "Reportedly this may have broken audio after suspend: b/383542337#comment32, though this seems unrelated at a quick glance.\n\nBut anyway, sleep-waiting for resource / config to become ready is never a good approach... why can\u0027t just probe defer or set a device link? Why `mvpu_config_init()` is not always called after `mvpu_platdata_init()`, which is in `mvpu_probe()`?\n\nOr take a step back, if all the point is to get MT8196 platform data, then why not just call `of_device_get_match_data()`? Isn\u0027t that the same platform device for mvpu?",
       "revId": "7ee4e9b5b06666b36ce78949162515cddc00d637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ff91c4_ae4df222",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2024-12-30T01:26:44Z",
+      "side": 1,
+      "message": "Thanks for comment.\nAs offline discussion, we\u0027ll refactor the mvpu driver for kernel upstream.\nCurrently we\u0027re proposing the architecture and will resolve this temp solution.",
+      "parentUuid": "fc08fdc9_377efc38",
+      "revId": "7ee4e9b5b06666b36ce78949162515cddc00d637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

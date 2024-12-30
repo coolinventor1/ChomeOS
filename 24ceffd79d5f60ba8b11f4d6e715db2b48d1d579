@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ba1088_241b8239",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-30T10:20:42Z",
+      "side": 1,
+      "message": "Looks good in general, just some minor style nitpick and one error-cleanup issue in probe function",
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe52447b_c0802a2f",
@@ -26,6 +43,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18b826e5_18a5a3fb",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-30T10:20:42Z",
+      "side": 1,
+      "message": "nit: drop",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 12
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6804b4e0_abccda2d",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-30T10:20:42Z",
+      "side": 1,
+      "message": "nit: drop",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 13
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "424645b7_40ab72b2",
         "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
         "patchSetId": 14
@@ -43,6 +106,23 @@
         "endLine": 275,
         "endChar": 36
       },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce163022_91d3c291",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-30T10:20:42Z",
+      "side": 1,
+      "message": "maybe use `else if` to combine with above, or even `else if (!cur_task) { ... }`?\n\nI wonder if there\u0027s situation that both ifs are satisfied at the same time, and in such case `spin_unlock_irqrestore()` gets called twice accidentally.",
       "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -112,6 +192,80 @@
         "endLine": 773,
         "endChar": 25
       },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f3569fa_5ce411b9",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-30T10:20:42Z",
+      "side": 1,
+      "message": "not needed, the devres framework should handle it.",
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb38885_6ff8a5b0",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-30T10:20:42Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this check against `res`?",
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd14e59_9cf0784b",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-30T10:20:42Z",
+      "side": 1,
+      "message": "Doesn\u0027t match to the actual API call",
+      "range": {
+        "startLine": 819,
+        "startChar": 16,
+        "endLine": 819,
+        "endChar": 54
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "361efff7_ab79cd82",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-30T10:20:42Z",
+      "side": 1,
+      "message": "So this is not dev-managed, and IIUC I don\u0027t see this being used on the error paths after the context have been set up in probe function.\n\nNot sure if making `wsm_buffer` dev-managed would be easier for you. Up to you.",
       "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

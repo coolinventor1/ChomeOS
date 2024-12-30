@@ -46,6 +46,30 @@
       },
       "revId": "ce45fbf66154aee8ed59e35db4ae2a6842dc65c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c17a8a9_3012d826",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-12-30T04:25:13Z",
+      "side": 1,
+      "message": "I don\u0027t expect them to be in the compatibles. They probably should be the names of the tables?",
+      "parentUuid": "4fbaac24_0632ba72",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 556,
+        "endChar": 17
+      },
+      "revId": "ce45fbf66154aee8ed59e35db4ae2a6842dc65c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

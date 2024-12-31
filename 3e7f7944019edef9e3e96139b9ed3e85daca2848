@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "645a4e70_fd7a32a3",
+        "filename": "drivers/mfd/mtk-spmi-pmic-debug.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-31T05:56:28Z",
+      "side": 1,
+      "message": "Define a macro for it so we know what\u0027s for",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d94909ff_956fa678",
+        "filename": "drivers/mfd/mtk-spmi-pmic-debug.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-31T05:56:28Z",
+      "side": 1,
+      "message": "same, and consider using `GENMASK()`",
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1977c188_ff6597c9",
         "filename": "drivers/mfd/mtk-spmi-pmic.c",
         "patchSetId": 16
@@ -89,6 +129,74 @@
         "endLine": 497,
         "endChar": 9
       },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54047c19_e5c44c44",
+        "filename": "drivers/regulator/mt6316-regulator.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-31T05:56:28Z",
+      "side": 1,
+      "message": "Not sure what theses `*_buck_phase` are for. It seems only `s6_buck_phase` is used in probe function, but that shouldn\u0027t be a global variable in any case.",
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0977836c_c941b3ec",
+        "filename": "drivers/regulator/mt6316-regulator.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-31T05:56:28Z",
+      "side": 1,
+      "message": "Better to have a comment explaining why this was skipped",
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3236c7_70712da2",
+        "filename": "drivers/regulator/mt6363-regulator.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-31T05:56:28Z",
+      "side": 1,
+      "message": "missing doc for `orig_op_en`, `orig_op_cfg`, `oc_irq_enable_delay_ms` and `oc_work`\n\n`irq` is obvious, but maybe still better to explain that in one line",
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55bef28e_0b5d734e",
+        "filename": "drivers/regulator/mt6363-regulator.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-12-31T05:56:28Z",
+      "side": 1,
+      "message": "why this is not u32? can it be a negative value?",
       "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

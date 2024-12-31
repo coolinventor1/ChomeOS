@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "844bae46_37aafc48",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_aputop_drv.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-31T08:54:32Z",
+      "side": 1,
+      "message": "Please add `MODULE_DEVICE_TABLE()`",
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2479b260_e2e1bceb",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_aputop_drv.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-31T08:54:32Z",
+      "side": 1,
+      "message": "Drop the empty line here.",
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a3af3cf_282f6ee7",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-31T08:54:32Z",
+      "side": 1,
+      "message": "Please add `mediatek,` vendor prefix.",
+      "range": {
+        "startLine": 125,
+        "startChar": 37,
+        "endLine": 125,
+        "endChar": 51
+      },
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8efcc8a_44b40e47",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-31T08:54:32Z",
+      "side": 1,
+      "message": "This is still fragile in the sense that the mailbox device could be removed and the regmap no longer works.\n\nI think a device link should be added to describe that this device is a consumer of the mailbox device.\n\nThis is not needed for the remoteproc device since it actually has the mailbox property, and device links are automatically added for those.",
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a9af85_10950e3a",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-31T08:54:32Z",
+      "side": 1,
+      "message": "This needs a big comment saying that this memory region on MT8196 is shared with the APU remoteproc.",
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "283fe28d_1ff69a88",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-31T08:54:32Z",
+      "side": 1,
+      "message": "This should be called `load_ce_bin` since it actually loads the binary into memory.",
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9b24f1_ae77b143",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-31T08:54:32Z",
+      "side": 1,
+      "message": "This should be called `setup_ce`",
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb3fa481_51795d5a",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-31T08:54:32Z",
+      "side": 1,
+      "message": "Please add meaningful macros for both magic numbers.",
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf12fd1_c718787b",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-31T08:54:32Z",
+      "side": 1,
+      "message": "```suggestion\n\tconst char *fw_path \u003d \"mediatek/mt8196/apusys.img\";\n```\n\nAlso, this is the same path as used in the `remoteproc` driver. Are you sure?",
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e1375c_7a19f936",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-31T08:54:32Z",
+      "side": 1,
+      "message": "The regmap field is only used once, in the probe function. In that case it makes less sense to make a regmap field and keep a reference around. Just do a `writel()`. You can still keep the offset in driver data if you wish.",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 66
+      },
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

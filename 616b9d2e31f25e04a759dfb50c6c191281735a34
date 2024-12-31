@@ -163,6 +163,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfff3a72_4f78f023",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2024-12-31T08:54:32Z",
+      "side": 1,
+      "message": "Other option is to map using `devm_ioremap_wc()`.",
+      "parentUuid": "b2bc763b_61f831fc",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 62
+      },
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b457568_9a0fb793",
         "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
         "patchSetId": 4

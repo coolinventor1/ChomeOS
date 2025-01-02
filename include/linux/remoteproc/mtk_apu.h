@@ -6,6 +6,14 @@
 #ifndef MTK_APU_H
 #define MTK_APU_H
 
+#include <linux/platform_device.h>
+#include <linux/spinlock.h>
+#include <linux/mailbox_client.h>
+#include <linux/regmap.h>
+
+#include <linux/remoteproc/mtk_apu_config.h>
+#include <linux/remoteproc/mtk_apu_ipi.h>
+
 struct apusys_secure_info_t {
 	unsigned int total_sz;
 	unsigned int up_code_buf_ofs;
@@ -42,5 +50,90 @@ struct apusys_secure_info_t {
 	unsigned int ce_bin_ofs;
 	unsigned int ce_bin_sz;
 };
+
+struct mtk_apu {
+	struct rproc *rproc;
+	struct platform_device *pdev;
+	struct device *dev;
+	void *md32_tcm;
+	void *apu_rpc;
+	void *apu_infra_hwsem;
+	void *apu_sec_mem_base;
+	int wdt_irq_number;
+	spinlock_t reg_lock;
+
+	struct apusys_secure_info_t *apusys_sec_info;
+	uint64_t apusys_sec_mem_start;
+	uint64_t apusys_sec_mem_size;
+
+	/* Buffer to place execution area */
+	void *code_buf;
+	dma_addr_t code_da;
+
+	/* hw_logger */
+	struct mtk_apu_hw_logger *hw_logger_data;
+
+	/* mailbox */
+	struct mbox_client cl;
+	struct mbox_chan *ch;
+
+	/* Buffer to place config area */
+	struct mtk_apu_config_v1 *conf_buf;
+	dma_addr_t conf_da;
+
+	/* to synchronize boot status of remote processor */
+	struct mtk_apu_run run;
+
+	/* to prevent multiple ipi_send run concurrently */
+	struct mutex send_lock;
+	struct mutex power_lock;
+	struct mutex forbid_ipi_lock;
+	spinlock_t usage_cnt_lock;
+	struct mtk_apu_ipi_desc ipi_desc[MTK_APU_IPI_MAX];
+	u32 ipi_id;
+	bool ipi_id_ack[MTK_APU_IPI_MAX]; /* per-ipi ack */
+	bool ipi_inbound_locked;
+	bool bypass_pwr_off_chk;
+	wait_queue_head_t ack_wq; /* for waiting for ipi ack */
+	bool forbid_ipi_send; /* Forbid ipi sending request when system want to suspend */
+
+	/* ipi share buffer */
+	dma_addr_t recv_buf_da;
+	struct mtk_share_obj *recv_buf;
+	dma_addr_t send_buf_da;
+	struct mtk_share_obj *send_buf;
+	struct mtk_ipi_task ipi_task;
+
+	struct rproc_subdev *rpmsg_subdev;
+
+	const struct mtk_apu_platdata *platdata;
+
+	/* timesync workqueue */
+	struct work_struct timesync_work;
+	struct workqueue_struct *timesync_workq;
+
+	uint32_t up_code_buf_sz;
+	uint32_t local_pwr_ref_cnt;
+	uint32_t ipi_pwr_ref_cnt[MTK_APU_IPI_MAX];
+
+	/* reserved memory */
+	uint64_t resv_mem_pa;
+	void *resv_mem_va;
+
+	/* delay power off */
+	struct timer_list power_off_timer;
+	uint64_t cur_dtime_ts;
+
+	struct regmap_field *config_regmap_field;
+
+	const struct firmware *fw;
+	struct platform_device *power_pdev;
+
+	bool is_under_lp_scp_recovery_flow;
+};
+
+int mtk_apu_config_setup(struct mtk_apu *apu);
+void mtk_apu_config_remove(struct mtk_apu *apu);
+int mtk_apu_mem_init(struct mtk_apu *apu);
 
 #endif /* MTK_APU_H */

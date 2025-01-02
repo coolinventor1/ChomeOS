@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3923680d_dcd184ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-02T10:41:32Z",
+      "side": 1,
+      "message": "`mt8196-pinfunc.h` is missing in this patch - it\u0027s somewhere in a previous WIP patch in the chain.",
+      "revId": "1ccd616e5063fb50893acc878deae4552e051785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -13,12 +13,12 @@
 #include <linux/remoteproc.h>
 #include <linux/remoteproc/mtk_apu.h>
 #include <linux/remoteproc/mtk_apu_config.h>
-#include <linux/remoteproc/mtk_apu_hw_logger.h>
 #include <linux/timer.h>
 #include <linux/types.h>
 #include <linux/workqueue.h>
 
 #include "mtk_apu_ipi_config.h"
+#include "mtk_apu_hw_logger.h"
 
 #define MBOX_HOST_CONFIG_ADDR (0x48)
 

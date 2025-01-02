@@ -12,8 +12,8 @@
 #include <linux/mailbox/mtk-apu-mailbox.h>
 #include <linux/remoteproc/mtk_apu.h>
 #include <linux/remoteproc/mtk_apu_config.h>
-#include <linux/remoteproc/mtk_apu_hw_logger.h>
 #include "mtk_apu_rproc.h"
+#include "mtk_apu_hw_logger.h"
 
 #define MTK_APU_CONFIG_HEADER_MAGIC	(0xc0de0101)
 #define MTK_APU_CONFIG_HEADER_REV	(0x1)
@@ -94,8 +94,33 @@ int mtk_apu_config_setup(struct mtk_apu *apu)
 	mdla_rv_mem->buf = mdla_buf;
 	mdla_rv_mem->da = mdla_da;
 
+	if (apu->hw_logger_data != NULL) {
+		dma_addr_t hw_log_buf_dma_addr;
+		struct mtk_apu_logger_init_info *st_logger_init_info;
+
+		hw_log_buf_dma_addr = mtk_apu_hw_logger_config_init(apu->hw_logger_data);
+		st_logger_init_info = (struct mtk_apu_logger_init_info *)
+			get_mtk_apu_config_user_ptr(apu->conf_buf, eLOGGER_INIT_INFO);
+
+		if (hw_log_buf_dma_addr) {
+			st_logger_init_info->iova = lower_32_bits(hw_log_buf_dma_addr);
+			st_logger_init_info->iova_h = upper_32_bits(hw_log_buf_dma_addr);
+			st_logger_init_info->lbc_sz = apu->hw_logger_data->hw_log_lbc_size;
+			dev_dbg(dev, "set st_logger_init_info iova = 0x%x, iova_h = 0x%x, lbc_sz = 0x%x\n",
+				st_logger_init_info->iova,
+				st_logger_init_info->iova_h,
+				st_logger_init_info->lbc_sz);
+		} else {
+			dev_err(dev, "hw_log_buf_dma_addr is NULL\n");
+			ret = -ENOMEM;
+			goto free_mdla_buf;
+		}
+	}
+
 	return 0;
 
+free_mdla_buf:
+	dma_free_coherent(apu->dev, MDLA_RESERVE_MEM_SZ, mdla_rv_mem->buf, mdla_rv_mem->da);
 free_apu_conf_buf:
 	dma_free_coherent(apu->dev, CONFIG_SIZE, apu->conf_buf, apu->conf_da);
 

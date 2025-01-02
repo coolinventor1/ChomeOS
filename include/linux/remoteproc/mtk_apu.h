@@ -6,6 +6,14 @@
 #ifndef MTK_APU_H
 #define MTK_APU_H
 
+#include <linux/platform_device.h>
+#include <linux/spinlock.h>
+#include <linux/mailbox_client.h>
+#include <linux/regmap.h>
+
+#include <linux/remoteproc/mtk_apu_config.h>
+#include <linux/remoteproc/mtk_apu_ipi.h>
+
 struct apusys_secure_info_t {
 	unsigned int total_sz;
 	unsigned int up_code_buf_ofs;
@@ -42,5 +50,9 @@ struct apusys_secure_info_t {
 	unsigned int ce_bin_ofs;
 	unsigned int ce_bin_sz;
 };
+
+int mtk_apu_config_setup(struct mtk_apu *apu);
+void mtk_apu_config_remove(struct mtk_apu *apu);
+int mtk_apu_mem_init(struct mtk_apu *apu);
 
 #endif /* MTK_APU_H */

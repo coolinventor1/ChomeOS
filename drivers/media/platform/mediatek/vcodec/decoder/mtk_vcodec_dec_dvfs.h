@@ -184,7 +184,7 @@ void mtk_vdec_dvfs_end_inst(struct mtk_vcodec_dec_ctx *ctx, int hw_id);
 
 void vcodec_pmqos_helper_update(struct mtk_vcodec_dec_ctx *ctx, int hw_idx);
 
-void mtk_vdec_mmpc_update(struct mtk_vcodec_dec_ctx *ctx, int hw_id, bool hw_begin);
+void mtk_vdec_mmpc_update(struct mtk_vcodec_dec_ctx *ctx, int hw_id);
 
 void mtk_vdec_fill_dvfs_params(struct mtk_vcodec_dec_dev *main_dev, uint32_t *data);
 

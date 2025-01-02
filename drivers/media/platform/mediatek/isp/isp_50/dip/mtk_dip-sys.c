@@ -273,6 +273,7 @@ static int mdp_cmdq_sendtask(struct platform_device *pdev, struct img_config *co
 			.cmdq_cb = cmdq_cb,
 			.cb_data = cb_data,
 			.mdp_ctx = NULL,
+			.dl = true,
 	};
 
 	return mdp_cmdq_send(mdp, &task);

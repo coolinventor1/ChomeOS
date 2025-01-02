@@ -1718,8 +1718,8 @@
 			clocks = <&mmsys CLK_MM_MDP_RDMA0>,
 				 <&mmsys CLK_MM_MDP_RSZ1>;
 			iommus = <&iommu M4U_PORT_MDP_RDMA0>;
-			mboxes = <&gce 20 CMDQ_THR_PRIO_LOWEST 0>,
-				 <&gce 21 CMDQ_THR_PRIO_LOWEST 0>;
+			mboxes = <&gce 20 CMDQ_THR_PRIO_LOWEST>,
+				 <&gce 21 CMDQ_THR_PRIO_LOWEST>;
 			mdp3-rsz0 = <&mdp3_rsz0>; /* debug only */
 			mdp3-rsz1 = <&mdp3_rsz1>; /* debug only */
 			mdp3-wrot0 = <&mdp3_wrot0>; /* debug only */

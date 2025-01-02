@@ -22,6 +22,7 @@ struct mdp_cmdq_param {
 	void (*cmdq_cb)(struct cmdq_cb_data data);
 	void *cb_data;
 	void *mdp_ctx;
+	bool dl;
 };
 
 struct mdp_cmdq_cmd {

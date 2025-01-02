@@ -34,6 +34,115 @@
       "parentUuid": "11bf8543_92a9b2ff",
       "revId": "5318d41c15be6cd2e43aed01cf95e4e7036391cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "719eba96_1c292f3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:19:58Z",
+      "side": 1,
+      "message": "Split out the IPI stuff from the mailbox stuff.\n\nIPIs are implemented on top of mailbox or shared memory w/ interrupts. They do not belong together.",
+      "revId": "5318d41c15be6cd2e43aed01cf95e4e7036391cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa590a22_61605cbd",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:19:58Z",
+      "side": 1,
+      "message": "This is not correct kerneldoc format. Also please improve the descriptions.\n```suggestion\n * mtk_memcpy_to_vcp - copy block of data from kernel memory to tinysys-vcp\n * @dest: destination address\n * @src:  source address\n * @size: size of data to copy\n */\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "5318d41c15be6cd2e43aed01cf95e4e7036391cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7067bb_22ab05a3",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:19:58Z",
+      "side": 1,
+      "message": "Use `size_t` for size variables.\n\n```suggestion\nstatic void mtk_memcpy_to_vcp(void __iomem *dest, const void *src, size_t size)\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 76
+      },
+      "revId": "5318d41c15be6cd2e43aed01cf95e4e7036391cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3b7a188_8a8d8925",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:19:58Z",
+      "side": 1,
+      "message": "You cannot just do direct copies to / from `__iomem`. You need to use the proper accessors `readX()`/`writeX()`.\n\nAlso, the kernel already gives you `memcpy_fromio()` and `memcpy_toio()`. Use them.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "revId": "5318d41c15be6cd2e43aed01cf95e4e7036391cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a82b2c2_f35c6cf2",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-02T11:19:58Z",
+      "side": 1,
+      "message": "You cannot just do direct copies to / from `__iomem`. You need to use the proper accessors `readX()`/`writeX()`.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "5318d41c15be6cd2e43aed01cf95e4e7036391cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

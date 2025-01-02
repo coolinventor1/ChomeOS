@@ -16,6 +16,24 @@
       "message": "Why is the whole mailbox thing based on a downstream mtk-mbox implementation, not the upstream mailbox subsystem?",
       "revId": "2f00a559d560d988950fed58c906b3826acb0c54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8185a2_0d87cf2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-02T11:07:45Z",
+      "side": 1,
+      "message": "Please help to review this patch of mailbox:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6109779",
+      "parentUuid": "0798479a_4ef6741f",
+      "revId": "2f00a559d560d988950fed58c906b3826acb0c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

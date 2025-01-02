@@ -182,8 +182,7 @@ void vcodec_dvfs_helper_set_opp(struct mtk_vcodec_dec_ctx *ctx, int hw_id);
 void mtk_vdec_dvfs_begin_inst(struct mtk_vcodec_dec_ctx *ctx, int hw_id);
 void mtk_vdec_dvfs_end_inst(struct mtk_vcodec_dec_ctx *ctx, int hw_id);
 
-void mtk_vdec_pmqos_begin_inst(struct mtk_vcodec_dec_ctx *ctx, int hw_id);
-void mtk_vdec_pmqos_end_inst(struct mtk_vcodec_dec_ctx *ctx, int hw_id);
+void vcodec_pmqos_helper_update(struct mtk_vcodec_dec_ctx *ctx, int hw_idx);
 
 void mtk_vdec_mmpc_update(struct mtk_vcodec_dec_ctx *ctx, int hw_id, bool hw_begin);
 

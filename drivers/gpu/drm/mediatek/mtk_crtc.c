@@ -1701,6 +1701,7 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 				drm_crtc_index(&mtk_crtc->base));
 			goto cmdq_err;
 		} else {
+			cmdq_set_mbox_flush_event(mtk_crtc->cmdq_client.chan, mtk_crtc->cmdq_event);
 			ret = mtk_drm_cmdq_pkt_create(&mtk_crtc->cmdq_client,
 						      &mtk_crtc->cmdq_handle,
 						      PAGE_SIZE);

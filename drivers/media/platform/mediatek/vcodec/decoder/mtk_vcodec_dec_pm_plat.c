@@ -246,6 +246,9 @@ void mtk_vdec_mmpc_update(struct mtk_vcodec_dec_ctx *ctx, int hw_id, bool hw_beg
 {
 	struct mtk_vcodec_dec_dvfs *vdec_dvfs = mtk_vdec_get_dvfs(ctx->dev, hw_id);
 	void __iomem *xpc_addr = vdec_dvfs->sub_dev->reg_base[VDEC_HW_XPC];
+#if VDEC_DUMP_MMPC
+	void __iomem *mmpc_addr = vdec_dvfs->sub_dev->reg_base[VDEC_HW_MMPC];
+#endif
 	struct device *dev = &vdec_dvfs->sub_dev->plat_dev->dev;
 	struct vcodec_pc_bw *larb_bw = vdec_dvfs->vdec_pc_bw;
 	unsigned int read_val, set_ctrl = 0, done_offset = 0, min_freq;
@@ -301,6 +304,21 @@ void mtk_vdec_mmpc_update(struct mtk_vcodec_dec_ctx *ctx, int hw_id, bool hw_beg
 	if (ret)
 		mtk_dvfs_err(dev, "polling mmpc %d BW timeout\n", hw_id);
 
+#if VDEC_DUMP_MMPC
+	mtk_dvfs_err(dev, "++ dump vdec mmpc ++\n");
+	for (i = 0; i < VDEC_HFRP_HW_BW_NUM; i++) {
+		target_addr = mmpc_addr + VDEC_HFRP_HW_BW_0 + 4 * i;
+		read_val = readl(target_addr);
+		mtk_dvfs_err(dev, "[VQOS][VDEC] 0x%lx: BW%d: %d BW%d: %d BW%d: %d\n",
+			     (unsigned long)target_addr,
+			     i * 3 + 2, ((read_val & 0x3ff00000) >> 20),
+			     i * 3 + 1, ((read_val & 0xffc00) >> 10),
+			     i * 3, (read_val & 0x3ff));
+	}
+	read_val = readl(mmpc_addr + VDEC_HFRP_HW_BW_SRT);
+	mtk_dvfs_err(dev, "0x%lx: VDEC_SRT_TOTAL: %d\n",
+		     (unsigned long)mmpc_addr + VDEC_HFRP_HW_BW_SRT, read_val);
+#endif
 }
 EXPORT_SYMBOL_GPL(mtk_vdec_mmpc_update);
 

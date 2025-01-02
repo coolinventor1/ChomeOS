@@ -226,7 +226,7 @@ void mtk_vcodec_dec_unlock_ctx(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
 }
 EXPORT_SYMBOL_GPL(mtk_vcodec_dec_unlock_ctx);
 
-void mtk_vcodec_dec_lock_hardware(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
+void mtk_vcodec_dec_lock_hardware(struct mtk_vcodec_dec_ctx *ctx, int hw_idx, bool update_mmpc)
 {
 	mutex_lock(&ctx->dev->dec_mutex[hw_idx]);
 
@@ -237,11 +237,17 @@ void mtk_vcodec_dec_lock_hardware(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
 	mtk_vcodec_dec_enable_irq(ctx->dev, hw_idx);
 
 	vcodec_dvfs_helper_set_opp(ctx, hw_idx);
+
+	if (update_mmpc)
+		mtk_vdec_mmpc_update(ctx, hw_idx, true);
 }
 EXPORT_SYMBOL_GPL(mtk_vcodec_dec_lock_hardware);
 
-void mtk_vcodec_dec_unlock_hardware(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
+void mtk_vcodec_dec_unlock_hardware(struct mtk_vcodec_dec_ctx *ctx, int hw_idx, bool update_mmpc)
 {
+	if (update_mmpc)
+		mtk_vdec_mmpc_update(ctx, hw_idx, false);
+
 	vcodec_dvfs_helper_set_opp(ctx, hw_idx);
 
 	mtk_vcodec_dec_disable_irq(ctx->dev, hw_idx);

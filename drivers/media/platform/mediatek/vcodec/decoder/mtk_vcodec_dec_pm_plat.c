@@ -144,7 +144,7 @@ static void vcodec_pmqos_get_target_bw(struct mtk_vcodec_dec_dvfs *vdec_dvfs, u6
 		vdec_dvfs->vdec_dvfs_params.min_freq;
 }
 
-static void vcodec_pmqos_helper_update(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
+void vcodec_pmqos_helper_update(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
 {
 	struct mtk_vcodec_dec_dvfs *vdec_dvfs = mtk_vdec_get_dvfs(ctx->dev, hw_idx);
 	struct device *dev = &vdec_dvfs->sub_dev->plat_dev->dev;
@@ -170,6 +170,7 @@ static void vcodec_pmqos_helper_update(struct mtk_vcodec_dec_ctx *ctx, int hw_id
 		icc_count++;
 	}
 }
+EXPORT_SYMBOL_GPL(vcodec_pmqos_helper_update);
 
 static void vcodec_dvfs_helper_update_freq(struct mtk_vcodec_dec_ctx *ctx, int hw_id)
 {
@@ -240,18 +241,6 @@ void mtk_vdec_dvfs_end_inst(struct mtk_vcodec_dec_ctx *ctx, int hw_id)
 	vcodec_dvfs_helper_remove_freq(ctx, hw_id);
 }
 EXPORT_SYMBOL_GPL(mtk_vdec_dvfs_end_inst);
-
-void mtk_vdec_pmqos_begin_inst(struct mtk_vcodec_dec_ctx *ctx, int hw_id)
-{
-	vcodec_pmqos_helper_update(ctx, hw_id);
-}
-EXPORT_SYMBOL_GPL(mtk_vdec_pmqos_begin_inst);
-
-void mtk_vdec_pmqos_end_inst(struct mtk_vcodec_dec_ctx *ctx, int hw_id)
-{
-	vcodec_pmqos_helper_update(ctx, hw_id);
-}
-EXPORT_SYMBOL_GPL(mtk_vdec_pmqos_end_inst);
 
 void mtk_vdec_mmpc_update(struct mtk_vcodec_dec_ctx *ctx, int hw_id, bool hw_begin)
 {

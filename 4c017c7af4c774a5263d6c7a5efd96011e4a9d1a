@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2bc7ab6_b71ff228",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-02T10:27:06Z",
+      "side": 1,
+      "message": "I saw packets that set the loop flag, so I need confirmation that the loops will always stop and that post-processing is handled as expected.",
+      "parentUuid": "a975e9d2_8e8d6bf5",
+      "revId": "4c017c7af4c774a5263d6c7a5efd96011e4a9d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d9563a0_e1c2b24e",
         "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
         "patchSetId": 13
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-27T11:22:58Z",
       "side": 1,
       "message": "move to the beginning of the function.",
+      "revId": "4c017c7af4c774a5263d6c7a5efd96011e4a9d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d5ea2a_7abd0166",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-02T10:27:06Z",
+      "side": 1,
+      "message": "Maybe too trivial for CHROMIUM, but it\u0027d be nice to fix for the version going to upstream.",
+      "parentUuid": "5d9563a0_e1c2b24e",
       "revId": "4c017c7af4c774a5263d6c7a5efd96011e4a9d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

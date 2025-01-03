@@ -141,6 +141,24 @@
       "parentUuid": "d1d5ea2a_7abd0166",
       "revId": "4c017c7af4c774a5263d6c7a5efd96011e4a9d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4592ba0_d4ffa2ac",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-03T05:36:06Z",
+      "side": 1,
+      "message": "I found that we need to get the err from irq_status for the first round of looping thread, so I think keepping it here is better.",
+      "parentUuid": "5ce25a65_de6f4f6c",
+      "revId": "4c017c7af4c774a5263d6c7a5efd96011e4a9d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

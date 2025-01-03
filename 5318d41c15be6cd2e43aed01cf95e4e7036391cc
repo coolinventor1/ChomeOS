@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94e8a6b6_d3bdb9ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-03T06:12:37Z",
+      "side": 1,
+      "message": "This is indeed not based on the mailbox framework, but on rpmsg.\nDoes it have to be based on the mailbox framework?",
+      "parentUuid": "1b201d9b_d24e0137",
+      "revId": "5318d41c15be6cd2e43aed01cf95e4e7036391cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa590a22_61605cbd",
         "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
         "patchSetId": 10
@@ -66,6 +84,30 @@
       "writtenOn": "2025-01-02T11:19:58Z",
       "side": 1,
       "message": "This is not correct kerneldoc format. Also please improve the descriptions.\n```suggestion\n * mtk_memcpy_to_vcp - copy block of data from kernel memory to tinysys-vcp\n * @dest: destination address\n * @src:  source address\n * @size: size of data to copy\n */\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "5318d41c15be6cd2e43aed01cf95e4e7036391cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb96ec6_d750350c",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-03T06:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa590a22_61605cbd",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -99,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56afaef8_9d1384df",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-03T06:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea7067bb_22ab05a3",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 76
+      },
+      "revId": "5318d41c15be6cd2e43aed01cf95e4e7036391cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3b7a188_8a8d8925",
@@ -122,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e95f345_b6a64d37",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-03T06:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3b7a188_8a8d8925",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "revId": "5318d41c15be6cd2e43aed01cf95e4e7036391cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a82b2c2_f35c6cf2",
@@ -135,6 +225,30 @@
       "writtenOn": "2025-01-02T11:19:58Z",
       "side": 1,
       "message": "You cannot just do direct copies to / from `__iomem`. You need to use the proper accessors `readX()`/`writeX()`.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 14
+      },
+      "revId": "5318d41c15be6cd2e43aed01cf95e4e7036391cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d62758d_13f9eb83",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-03T06:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a82b2c2_f35c6cf2",
       "range": {
         "startLine": 52,
         "startChar": 0,

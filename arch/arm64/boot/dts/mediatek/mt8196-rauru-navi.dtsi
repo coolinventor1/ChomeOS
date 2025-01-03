@@ -71,12 +71,12 @@
 
 		trips {
 			trip_point_0: trip-point@0 {
-				temperature = <40000>; /* milli celsius, check https://www.kernel.org/doc/Documentation/devicetree/bindings/thermal/thermal.txt */
+				temperature = <110000>; /* milli celsius, check https://www.kernel.org/doc/Documentation/devicetree/bindings/thermal/thermal.txt */
 				hysteresis = <0>;
 				type = "passive";
 			};
 			trip_point_1: trip-point@1 {
-				temperature = <42000>;
+				temperature = <115000>;
 				hysteresis = <0>;
 				type = "passive";
 			};
@@ -96,11 +96,11 @@
 		cooling-maps {
 			map0 {
 				trip = <&trip_point_0>; /* refer to the label you created in the trip block */
-				cooling-device = <&cpu0 0 0>, <&cpu4 0 0>, <&cpu7 0 0>, <&apusys_rv 0 0>; /* specify the involved cooling devices, and their cooling level range in this trip */
+				cooling-device = <&cpu0 0 0>, <&cpu4 0 0>, <&cpu7 0 0>, <&apu_top_rpmsg 0 0>; /* specify the involved cooling devices, and their cooling level range in this trip */
 			};
 			map1 {
 				trip = <&trip_point_1>;
-				cooling-device = <&cpu0 0 0>, <&cpu4 0 0>, <&cpu7 0 0>, <&apusys_rv 0 10>;
+				cooling-device = <&cpu0 0 0>, <&cpu4 0 0>, <&cpu7 0 0>, <&apu_top_rpmsg 0 10>;
 				//cooling-device = <&cpu0 0 18>, <&cpu4 0 22>, <&cpu7 0 28>, <&apusys_rv 0 10>;
 			};
 			//map2 {

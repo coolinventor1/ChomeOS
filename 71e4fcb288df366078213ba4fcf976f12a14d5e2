@@ -22,6 +22,30 @@
       },
       "revId": "71e4fcb288df366078213ba4fcf976f12a14d5e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c091100_3974e7b0",
+        "filename": "drivers/mailbox/mailbox.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-03T08:40:25Z",
+      "side": 1,
+      "message": "Since the previous issue did not affect any feature in MT8188, I moved to work on MT8196 tasks and put this upstream task later.\nBecause the patch still needs to do some experiments and discussions with the maintainer, and it may take a long time to coordinate it.\n\nRecently, we found a similar issue that crashed the system, so this patch was merged to fix that critical issue.\n\nI\u0027m sorry about this happened.\nI\u0027ll start to fix this kbuild issue and re-send the patch again with this UPSTREAM-TASK\u003db:386306093. I\u0027ll try to convince the maintainer that PM function hook are necessary to MediaTek SoCs.\nOnce the maintainer accepts the patch, I\u0027ll backport this patch again.\n\nThanks for your reviews.",
+      "parentUuid": "f4205f4b_8afa91de",
+      "range": {
+        "startLine": 382,
+        "startChar": 3,
+        "endLine": 382,
+        "endChar": 23
+      },
+      "revId": "71e4fcb288df366078213ba4fcf976f12a14d5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

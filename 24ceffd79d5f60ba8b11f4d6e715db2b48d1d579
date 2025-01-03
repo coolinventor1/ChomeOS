@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c29ffa1_fcf76ee7",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T05:00:10Z",
+      "side": 1,
+      "message": "Close",
+      "parentUuid": "18b826e5_18a5a3fb",
+      "range": {
+        "startLine": 181,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 12
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6804b4e0_abccda2d",
@@ -77,6 +101,30 @@
       "writtenOn": "2024-12-30T10:20:42Z",
       "side": 1,
       "message": "nit: drop",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 13
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "342e2c69_a232af0e",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T05:00:10Z",
+      "side": 1,
+      "message": "Close",
+      "parentUuid": "6804b4e0_abccda2d",
       "range": {
         "startLine": 233,
         "startChar": 0,
@@ -123,6 +171,24 @@
       "writtenOn": "2024-12-30T10:20:42Z",
       "side": 1,
       "message": "maybe use `else if` to combine with above, or even `else if (!cur_task) { ... }`?\n\nI wonder if there\u0027s situation that both ifs are satisfied at the same time, and in such case `spin_unlock_irqrestore()` gets called twice accidentally.",
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ee7707_9db707b1",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T05:00:10Z",
+      "side": 1,
+      "message": "Close",
+      "parentUuid": "ce163022_91d3c291",
       "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -213,6 +279,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4586f86_b91a21c5",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T05:00:10Z",
+      "side": 1,
+      "message": "Close",
+      "parentUuid": "8f3569fa_5ce411b9",
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fb38885_6ff8a5b0",
@@ -226,6 +310,24 @@
       "writtenOn": "2024-12-30T10:20:42Z",
       "side": 1,
       "message": "Shouldn\u0027t this check against `res`?",
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "514b43c1_d90fafca",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T05:00:10Z",
+      "side": 1,
+      "message": "Close",
+      "parentUuid": "5fb38885_6ff8a5b0",
       "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -253,6 +355,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cec0a36_b7a9a42a",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T05:00:10Z",
+      "side": 1,
+      "message": "Close",
+      "parentUuid": "bbd14e59_9cf0784b",
+      "range": {
+        "startLine": 819,
+        "startChar": 16,
+        "endLine": 819,
+        "endChar": 54
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "361efff7_ab79cd82",
@@ -266,6 +392,24 @@
       "writtenOn": "2024-12-30T10:20:42Z",
       "side": 1,
       "message": "So this is not dev-managed, and IIUC I don\u0027t see this being used on the error paths after the context have been set up in probe function.\n\nNot sure if making `wsm_buffer` dev-managed would be easier for you. Up to you.",
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97fd2169_9d253289",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T05:00:10Z",
+      "side": 1,
+      "message": "Close",
+      "parentUuid": "361efff7_ab79cd82",
       "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

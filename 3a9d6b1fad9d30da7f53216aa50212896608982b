@@ -318,6 +318,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c57364e_92b4dc9b",
+        "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-03T11:06:19Z",
+      "side": 1,
+      "message": "Yes, please do it",
+      "parentUuid": "dd059c62_87f44591",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "711a7e2c_8c521548",
         "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.c",
         "patchSetId": 2
@@ -353,6 +371,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c52ab39_c3ccc417",
+        "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-03T11:06:19Z",
+      "side": 1,
+      "message": "But pcm_ptr_bytes is 0 in that case, which means this is no-op.",
+      "parentUuid": "022cce96_4dbd181d",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71e16a6e_d0af70de",
         "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.c",
         "patchSetId": 2
@@ -382,6 +418,24 @@
       "side": 1,
       "message": "pcm_ptr_bytes is unsigned long long",
       "parentUuid": "71e16a6e_d0af70de",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d90b12d_a4f9c4fc",
+        "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-03T11:06:19Z",
+      "side": 1,
+      "message": "Actually, this argument should be ssize_t. Please do the right casting.Or, declare as ssize_t at first.",
+      "parentUuid": "681d1e97_0b13b9b2",
       "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

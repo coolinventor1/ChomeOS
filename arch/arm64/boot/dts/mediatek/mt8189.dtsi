@@ -553,7 +553,7 @@
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
-			mediatek,larb-id = <0>;
+			mediatek,larb-id = <SMI_L0_ID>;
 			mediatek,smi = <&smi_disp_common>;
 		};
 
@@ -564,7 +564,7 @@
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
-			mediatek,larb-id = <1>;
+			mediatek,larb-id = <SMI_L1_ID>;
 			mediatek,smi = <&smi_disp_common>;
 		};
 
@@ -575,18 +575,19 @@
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
-			mediatek,larb-id = <9>;
-			mediatek,smi = <&smi_disp_common>;
+			mediatek,larb-id = <SMI_L9_ID>;
+			mediatek,smi = <&smi_img_2x1_sub_comm>;
 		};
 
 		smi_img_2x1_sub_comm: smi-img-2x1-sub-comm@1502f000 {
-			compatible = "mediatek,mt8189-smi-common",
+			compatible = "mediatek,mt8189-smi-sub-common",
 				     "mediatek,smi-common", "syscon", "mediatek,smi-sub-common";
 			reg = <0 0x1502f000 0 0x1000>;
 			clocks = <&clk26m>,
 				 <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi", "gals0";
+			mediatek,smi = <&smi_disp_common>;
 			mediatek,common-id = <7>;
 		};
 
@@ -597,8 +598,8 @@
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
-			mediatek,larb-id = <11>;
-			mediatek,smi = <&smi_disp_common>;
+			mediatek,larb-id = <SMI_L11_ID>;
+			mediatek,smi = <&smi_img_2x1_sub_comm>;
 		};
 
 		smi_larb4: smi-larb4@1602e000 {
@@ -608,7 +609,7 @@
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
-			mediatek,larb-id = <4>;
+			mediatek,larb-id = <SMI_L4_ID>;
 			mediatek,smi = <&smi_disp_common>;
 		};
 
@@ -619,7 +620,7 @@
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
-			mediatek,larb-id = <7>;
+			mediatek,larb-id = <SMI_L7_ID>;
 			mediatek,smi = <&smi_disp_common>;
 		};
 
@@ -639,8 +640,8 @@
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
-			mediatek,larb-id = <13>;
-			mediatek,smi = <&smi_disp_common>;
+			mediatek,larb-id = <SMI_L13_ID>;
+			mediatek,smi = <&smi_cam_4x1_sub_comm>;
 		};
 
 		smi_larb14: smi-larb14@1a002000 {
@@ -650,28 +651,30 @@
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
-			mediatek,larb-id = <14>;
-			mediatek,smi = <&smi_disp_common>;
+			mediatek,larb-id = <SMI_L14_ID>;
+			mediatek,smi = <&smi_cam_3x1_sub_comm>;
 		};
 
 		smi_cam_3x1_sub_comm: smi-cam-3x1-sub-comm@1a00c000 {
-			compatible = "mediatek,mt8189-smi-common", "mediatek,smi-common",
+			compatible = "mediatek,mt8189-smi-sub-common", "mediatek,smi-common",
 				     "syscon", "mediatek,smi-sub-common";
 			reg = <0 0x1a00c000 0 0x1000>;
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
 			mediatek,common-id = <5>;
+			mediatek,smi = <&smi_disp_common>;
 		};
 
 		smi_cam_4x1_sub_comm: smi-cam-4x1-sub-comm@1a00d000 {
-			compatible = "mediatek,mt8189-smi-common", "mediatek,smi-common",
+			compatible = "mediatek,mt8189-smi-sub-common", "mediatek,smi-common",
 				     "syscon", "mediatek,smi-sub-common";
 			reg = <0 0x1a00d000 0 0x1000>;
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
 			mediatek,common-id = <6>;
+			mediatek,smi = <&smi_disp_common>;
 		};
 
 		smi_larb16: smi-larb16@1a00f000 {
@@ -681,8 +684,8 @@
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
-			mediatek,larb-id = <16>;
-			mediatek,smi = <&smi_disp_common>;
+			mediatek,larb-id = <SMI_L16_ID>;
+			mediatek,smi = <&smi_cam_3x1_sub_comm>;
 		};
 
 		smi_larb17: smi-larb17@1a010000 {
@@ -692,18 +695,19 @@
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
-			mediatek,larb-id = <17>;
-			mediatek,smi = <&smi_disp_common>;
+			mediatek,larb-id = <SMI_L17_ID>;
+			mediatek,smi = <&smi_cam_4x1_sub_comm>;
 		};
 
 		smi_ipe_2x1_sub_comm: smi-ipe-2x1-sub-comm@1b00e000 {
-			compatible = "mediatek,mt8189-smi-common", "mediatek,smi-common",
+			compatible = "mediatek,mt8189-smi-sub-common", "mediatek,smi-common",
 				     "syscon", "mediatek,smi-sub-common";
 			reg = <0 0x1b00e000 0 0x1000>;
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
 			mediatek,common-id = <8>;
+			mediatek,smi = <&smi_disp_common>;
 		};
 
 		smi_larb19: smi-larb19@1b10f000 {
@@ -713,8 +717,8 @@
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
-			mediatek,larb-id = <19>;
-			mediatek,smi = <&smi_disp_common>;
+			mediatek,larb-id = <SMI_L19_ID>;
+			mediatek,smi = <&smi_ipe_2x1_sub_comm>;
 		};
 
 		smi_larb20: smi-larb20@1b00f000 {
@@ -724,8 +728,8 @@
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
-			mediatek,larb-id = <20>;
-			mediatek,smi = <&smi_disp_common>;
+			mediatek,larb-id = <SMI_L20_ID>;
+			mediatek,smi = <&smi_ipe_2x1_sub_comm>;
 		};
 
 		watchdog: watchdog@1c00a000 {
@@ -782,7 +786,7 @@
 		};
 
 		mminfra_smi_3x1_sub_comm: mminfra-smi-3x1-sub-comm@1e809000 {
-			compatible = "mediatek,mt8189-smi-common", "mediatek,smi-common",
+			compatible = "mediatek,mt8189-smi-sub-common", "mediatek,smi-common",
 				     "syscon", "mediatek,smi-sub-common";
 			reg = <0 0x1e809000 0 0x1000>;
 			clocks = <&clk26m>,
@@ -793,12 +797,13 @@
 		};
 
 		mminfra_smi_2x1_sub_comm: mminfra-smi-2x1-sub-comm@1e80a000 {
-			compatible = "mediatek,mt8189-smi-common", "mediatek,smi-common",
+			compatible = "mediatek,mt8189-smi-sub-common", "mediatek,smi-common",
 				     "syscon", "mediatek,smi-sub-common";
 			reg = <0 0x1e80a000 0 0x1000>;
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
+			mediatek,smi = <&smi_disp_common>;
 			mediatek,common-id = <4>;
 		};
 
@@ -945,7 +950,7 @@
 			clocks = <&clk26m>,
 				 <&clk26m>;
 			clock-names = "apb", "smi";
-			mediatek,larb-id = <2>;
+			mediatek,larb-id = <SMI_L2_ID>;
 			mediatek,smi = <&smi_disp_common>;
 		};
 

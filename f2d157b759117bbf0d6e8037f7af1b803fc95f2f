@@ -33,6 +33,24 @@
       "message": "it looks upstreamable?",
       "revId": "f2d157b759117bbf0d6e8037f7af1b803fc95f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "025980bc_8b1e6576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-03T05:41:28Z",
+      "side": 1,
+      "message": "I think sharing the same header for normal and secure mailbox driver is better for mantaince.\nIf the secure mailbox driver is upstreamable, then this patch should be upstreamed.",
+      "parentUuid": "53c868c2_4fde92a8",
+      "revId": "f2d157b759117bbf0d6e8037f7af1b803fc95f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

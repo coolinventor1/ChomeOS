@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "739d8430_c2aa957e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T04:31:42Z",
+      "side": 1,
+      "message": "All my comments are minor and doesn\u0027t impact the functionality itself. The primary goal is to have the patch landed before branch date next week.",
+      "revId": "0d65e353f9f4bfe8002ecfb0dffd40a66ce93578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

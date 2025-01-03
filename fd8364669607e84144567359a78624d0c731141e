@@ -16,6 +16,24 @@
       "message": "Please fix the SoB. Alternatively Fei can rebase and become the uploader and then the issue is sidestepped.",
       "revId": "fd8364669607e84144567359a78624d0c731141e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "251966ab_bccd543a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T03:47:58Z",
+      "side": 1,
+      "message": "CR-1 doesn\u0027t block this from sending CQ, that should be fine.",
+      "parentUuid": "d1e65575_44c76e61",
+      "revId": "fd8364669607e84144567359a78624d0c731141e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

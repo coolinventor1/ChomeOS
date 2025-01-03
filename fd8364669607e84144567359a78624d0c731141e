@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e65575_44c76e61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-03T03:45:34Z",
+      "side": 1,
+      "message": "Please fix the SoB. Alternatively Fei can rebase and become the uploader and then the issue is sidestepped.",
+      "revId": "fd8364669607e84144567359a78624d0c731141e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

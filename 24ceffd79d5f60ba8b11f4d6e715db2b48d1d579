@@ -259,6 +259,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ef17cb_1e5422ff",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T09:30:46Z",
+      "side": 1,
+      "message": "Ah okay I missed the second `spin_lock_irqsave()`. Then it\u0027s fine.",
+      "parentUuid": "5f3e615a_b04d375d",
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdab2dc3_13b9a7b7",

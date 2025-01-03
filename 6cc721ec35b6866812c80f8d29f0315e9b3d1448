@@ -157,6 +157,24 @@
       "message": "The patch itself LGTM, just to fix the commit messages for tracking and bots.\n\nYou can move this to the bottom of ToT, then we can start merging it.\n\nBTW, do we need \n`[PATCH v6 3/8] soc: mediatek: cmdq: Add cmdq_pkt_logic_command to support math operation` and \n`[PATCH v6 4/8] mailbox: mtk-cmdq: Support GCE loop packets in interrupt handler`?\n\nhttps://lore.kernel.org/all/20240525230810.24623-4-jason-jh.lin@mediatek.com/",
       "revId": "6cc721ec35b6866812c80f8d29f0315e9b3d1448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6816c058_b70d55cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-03T05:28:15Z",
+      "side": 1,
+      "message": "Just a notification:\n`[PATCH v6 3/8] soc: mediatek: cmdq: Add cmdq_pkt_logic_command to support math operation` has been upstream\n\nSo this patch is backport from the `[PATCH v6 4/8] mailbox: mtk-cmdq: Support GCE loop packets in interrupt handler`.",
+      "parentUuid": "e012c340_64ded5eb",
+      "revId": "6cc721ec35b6866812c80f8d29f0315e9b3d1448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8474a831_abe044f2",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-03T05:28:15Z",
+      "side": 1,
+      "message": "The pkt with loop flag wil be excuted continuously, so its life cycle is following the mbox channel.\n\nThe loop flag will be set as true before calling mbox_send_message() to the looping mbox channel in `cmdq_sec_irq_notify_start()` and it will be set as false before calling mbox_free_channel() in `cmdq_sec_irq_notify_stop()`.",
+      "parentUuid": "a3c04c90_40433428",
+      "revId": "4c017c7af4c774a5263d6c7a5efd96011e4a9d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d9563a0_e1c2b24e",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Maybe too trivial for CHROMIUM, but it\u0027d be nice to fix for the version going to upstream.",
       "parentUuid": "5d9563a0_e1c2b24e",
+      "revId": "4c017c7af4c774a5263d6c7a5efd96011e4a9d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce25a65_de6f4f6c",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-03T05:28:15Z",
+      "side": 1,
+      "message": "OK, I\u0027ll move this.",
+      "parentUuid": "d1d5ea2a_7abd0166",
       "revId": "4c017c7af4c774a5263d6c7a5efd96011e4a9d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

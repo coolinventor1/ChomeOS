@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c04c90_40433428",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T04:59:46Z",
+      "side": 1,
+      "message": "Close",
+      "parentUuid": "678c548d_562d2189",
+      "revId": "4c017c7af4c774a5263d6c7a5efd96011e4a9d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d9563a0_e1c2b24e",

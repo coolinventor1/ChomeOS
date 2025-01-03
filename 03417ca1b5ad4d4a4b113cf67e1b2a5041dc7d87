@@ -16,6 +16,24 @@
       "message": "nit: How about using for-loop",
       "revId": "03417ca1b5ad4d4a4b113cf67e1b2a5041dc7d87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61aa796a_b8240c3f",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_optee.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T11:44:43Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "3beaae7c_f99aef15",
+      "revId": "03417ca1b5ad4d4a4b113cf67e1b2a5041dc7d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

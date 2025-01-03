@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0a886d4_a04254f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-03T10:44:48Z",
+      "side": 1,
+      "message": "What I\u0027m saying is that the code around `struct mtk_mbox_info` (`mbox_*()` and `vcp_mbox_*()`) should be split out and implemented using the mailbox API (`include/linux/mailbox_controller.h` and `include/linux/mailbox_client.h`) as a proper mailbox driver. What IPI mechanism you build on top, either custom implemented or using rpmsg, doesn\u0027t need to change much.",
+      "parentUuid": "94e8a6b6_d3bdb9ae",
+      "revId": "5318d41c15be6cd2e43aed01cf95e4e7036391cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa590a22_61605cbd",
         "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
         "patchSetId": 10

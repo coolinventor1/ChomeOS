@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6c60dbd_5ceecef4",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T06:25:37Z",
+      "side": 1,
+      "message": "Use `memory-region`?\n\nhttps://www.kernel.org/doc/Documentation/devicetree/bindings/reserved-memory/reserved-memory.yaml",
+      "revId": "debdeab7c06d417179fb8fee4633e59e6fee3167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ae5368d_bd65a640",
         "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
         "patchSetId": 2

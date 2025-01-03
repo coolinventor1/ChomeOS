@@ -241,6 +241,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3e615a_b04d375d",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-03T07:27:25Z",
+      "side": 1,
+      "message": "The above `if (err \u0026\u0026 cur_task)` and `else if (err)` are handing the error task, and after handling the error task, we use `if (list_empty(\u0026sec_thread-\u003ethread.task_busy_list))` to check and reset the secure thread.\n\nThe first if statement has pairs of `spin_unlock_irqrestore()` and `spin_lock_irqsave()`, so even if they get called twice, it is fine.\n\nThe reason they are separately is we can not scope the tee_invoke_cmd() in cmdq_sec_task_submit() with the spin_lock.",
+      "parentUuid": "c0ee7707_9db707b1",
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdab2dc3_13b9a7b7",
@@ -413,6 +431,24 @@
       "side": 1,
       "message": "Close",
       "parentUuid": "8f3569fa_5ce411b9",
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8266cf_a208e6dd",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-03T07:27:25Z",
+      "side": 1,
+      "message": "OK, I\u0027ll remove the `devm_kfree()`.\n\nThe reason for adding this is to make sure the cmdq_sec_init context() success (OPTEE is loaded), then allocating the share memory in the folowing probing process. So I think it\u0027s necessary.",
+      "parentUuid": "c4586f86_b91a21c5",
       "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

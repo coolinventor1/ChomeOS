@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d535c20e_687a6eae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-03T10:45:31Z",
+      "side": 1,
+      "message": "You can check out CL:6083200, which is the mailbox driver for the APU.",
+      "parentUuid": "b0a886d4_a04254f5",
+      "revId": "5318d41c15be6cd2e43aed01cf95e4e7036391cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa590a22_61605cbd",
         "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
         "patchSetId": 10

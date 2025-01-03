@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
+#
+# (C) COPYRIGHT 2023 ARM Limited. All rights reserved.
+#
 # This program is free software and is provided to you under the terms of the
 # GNU General Public License version 2 as published by the Free Software
 # Foundation, and any use by you of this program is subject to the terms
@@ -19,24 +23,32 @@ load(
     "kernel_module",
 )
 
-_midgard_modules = [
-    "mali_kbase.ko",
-]
+filegroup(
+    name = "gpu_kconfig",
+    srcs = glob([
+        "**/*Kconfig",
+    ]),
+    visibility = [
+        "//common:__pkg__",
+        "//common-modules/mali:__subpackages__",
+    ],
+)
+
+_gpu_modules = []
 
 kernel_module(
-    name = "midgard",
+    name = "gpu",
     srcs = glob([
         "**/*.c",
         "**/*.h",
+        "**/*.S",
         "**/*Kbuild",
         "**/*Makefile",
     ]) + [
         "//common:kernel_headers",
         "//common-modules/mali:headers",
-        "//common-modules/mali/drivers/xen/arm:xen",
-        "//common-modules/mali/drivers/gpu/arm/arbitration:arbitration",
     ],
-    outs = _midgard_modules,
+    outs = _gpu_modules,
     kernel_build = "//common:kernel_aarch64",
     visibility = [
         "//common:__pkg__",
@@ -44,16 +56,5 @@ kernel_module(
     ],
     deps = [
         "//common-modules/mali/drivers/base/arm:base",
-    ],
-)
-
-filegroup(
-    name = "midgard_kconfig",
-    srcs = glob([
-        "**/*Kconfig",
-    ]),
-    visibility = [
-        "//common:__pkg__",
-        "//common-modules/mali:__subpackages__",
     ],
 )

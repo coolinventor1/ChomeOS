@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
 /*
  *
- * (C) COPYRIGHT 2018-2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2018-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -24,6 +24,8 @@
 
 #include "device/mali_kbase_device.h"
 #include <csf/mali_kbase_csf_registers.h>
+#include <hw_access/mali_kbase_hw_access_regmap.h>
+#include "uapi/gpu/mali_kbase_gpu_regmap.h"
 
 /*
  * PAGE_KERNEL_RO was only defined on 32bit ARM in 4.19 in:
@@ -53,7 +55,7 @@
 #define MCU_AS_BITMASK (1 << MCU_AS_NR)
 
 /* Number of available Doorbells */
-#define CSF_NUM_DOORBELL ((u8)24)
+#define CSF_NUM_DOORBELL_MAX ((u8)64)
 
 /* Offset to the first HW doorbell page */
 #define CSF_HW_DOORBELL_PAGE_OFFSET ((u32)DOORBELLS_BASE)
@@ -79,7 +81,6 @@
 #define MAX_SUPPORTED_STREAMS_PER_GROUP 32
 
 struct kbase_device;
-
 
 /**
  * struct kbase_csf_mapping - Memory mapping for CSF memory.
@@ -117,59 +118,16 @@ struct kbase_csf_trace_buffers {
  * @features: Bit field of CS features (e.g. which types of jobs
  *            are supported). Bits 7:0 specify the number of work registers(-1).
  *            Bits 11:8 specify the number of scoreboard entries(-1).
- * @input: Address of CSI input page.
- * @output: Address of CSI output page.
+ * @gid: CSG index to which the CSI is assigned.
+ * @sid: CSI index.
  */
 struct kbase_csf_cmd_stream_info {
 	struct kbase_device *kbdev;
 	u32 features;
-	void *input;
-	void *output;
+	u32 gid;
+	u32 sid;
 };
 
-/**
- * kbase_csf_firmware_cs_input() - Set a word in a CS's input page
- *
- * @info: CSI provided by the firmware.
- * @offset: Offset of the word to be written, in bytes.
- * @value: Value to be written.
- */
-void kbase_csf_firmware_cs_input(
-	const struct kbase_csf_cmd_stream_info *info, u32 offset, u32 value);
-
-/**
- * kbase_csf_firmware_cs_input_read() - Read a word in a CS's input page
- *
- * Return: Value of the word read from the CS's input page.
- *
- * @info: CSI provided by the firmware.
- * @offset: Offset of the word to be read, in bytes.
- */
-u32 kbase_csf_firmware_cs_input_read(
-	const struct kbase_csf_cmd_stream_info *const info, const u32 offset);
-
-/**
- * kbase_csf_firmware_cs_input_mask() - Set part of a word in a CS's input page
- *
- * @info: CSI provided by the firmware.
- * @offset: Offset of the word to be modified, in bytes.
- * @value: Value to be written.
- * @mask: Bitmask with the bits to be modified set.
- */
-void kbase_csf_firmware_cs_input_mask(
-	const struct kbase_csf_cmd_stream_info *info, u32 offset,
-	u32 value, u32 mask);
-
-/**
- * kbase_csf_firmware_cs_output() - Read a word in a CS's output page
- *
- * Return: Value of the word read from the CS's output page.
- *
- * @info: CSI provided by the firmware.
- * @offset: Offset of the word to be read, in bytes.
- */
-u32 kbase_csf_firmware_cs_output(
-	const struct kbase_csf_cmd_stream_info *info, u32 offset);
 /**
  * struct kbase_csf_cmd_stream_group_info - CSG interface provided by the
  *                                          firmware.
@@ -178,8 +136,7 @@ u32 kbase_csf_firmware_cs_output(
  *         this interface.
  * @features: Bit mask of features. Reserved bits should be 0, and should
  *            be ignored.
- * @input: Address of global interface input page.
- * @output: Address of global interface output page.
+ * @gid: CSG index.
  * @suspend_size: Size in bytes for normal suspend buffer for the CSG
  * @protm_suspend_size: Size in bytes for protected mode suspend buffer
  *                      for the CSG.
@@ -191,60 +148,13 @@ u32 kbase_csf_firmware_cs_output(
 struct kbase_csf_cmd_stream_group_info {
 	struct kbase_device *kbdev;
 	u32 features;
-	void *input;
-	void *output;
+	u32 gid;
 	u32 suspend_size;
 	u32 protm_suspend_size;
 	u32 stream_num;
 	u32 stream_stride;
 	struct kbase_csf_cmd_stream_info *streams;
 };
-
-/**
- * kbase_csf_firmware_csg_input() - Set a word in a CSG's input page
- *
- * @info: CSG interface provided by the firmware.
- * @offset: Offset of the word to be written, in bytes.
- * @value: Value to be written.
- */
-void kbase_csf_firmware_csg_input(
-	const struct kbase_csf_cmd_stream_group_info *info, u32 offset,
-	u32 value);
-
-/**
- * kbase_csf_firmware_csg_input_read() - Read a word in a CSG's input page
- *
- * Return: Value of the word read from the CSG's input page.
- *
- * @info: CSG interface provided by the firmware.
- * @offset: Offset of the word to be read, in bytes.
- */
-u32 kbase_csf_firmware_csg_input_read(
-	const struct kbase_csf_cmd_stream_group_info *info, u32 offset);
-
-/**
- * kbase_csf_firmware_csg_input_mask() - Set part of a word in a CSG's
- *                                       input page
- *
- * @info: CSG interface provided by the firmware.
- * @offset: Offset of the word to be modified, in bytes.
- * @value: Value to be written.
- * @mask: Bitmask with the bits to be modified set.
- */
-void kbase_csf_firmware_csg_input_mask(
-	const struct kbase_csf_cmd_stream_group_info *info, u32 offset,
-	u32 value, u32 mask);
-
-/**
- * kbase_csf_firmware_csg_output()- Read a word in a CSG's output page
- *
- * Return: Value of the word read from the CSG's output page.
- *
- * @info: CSG interface provided by the firmware.
- * @offset: Offset of the word to be read, in bytes.
- */
-u32 kbase_csf_firmware_csg_output(
-	const struct kbase_csf_cmd_stream_group_info *info, u32 offset);
 
 /**
  * struct kbase_csf_global_iface - Global CSF interface
@@ -257,8 +167,6 @@ u32 kbase_csf_firmware_csg_output(
  *           with a lower minor version for the same major version.
  * @features: Bit mask of features (e.g. whether certain types of job can
  *            be suspended). Reserved bits should be 0, and should be ignored.
- * @input: Address of global interface input page.
- * @output: Address of global interface output page.
  * @group_num: Number of CSGs supported.
  * @group_stride: Stride in bytes in JASID0 virtual address between
  *                CSG capability structures.
@@ -270,59 +178,12 @@ struct kbase_csf_global_iface {
 	struct kbase_device *kbdev;
 	u32 version;
 	u32 features;
-	void *input;
-	void *output;
 	u32 group_num;
 	u32 group_stride;
 	u32 prfcnt_size;
 	u32 instr_features;
 	struct kbase_csf_cmd_stream_group_info *groups;
 };
-
-/**
- * kbase_csf_firmware_global_input() - Set a word in the global input page
- *
- * @iface: CSF interface provided by the firmware.
- * @offset: Offset of the word to be written, in bytes.
- * @value: Value to be written.
- */
-void kbase_csf_firmware_global_input(
-	const struct kbase_csf_global_iface *iface, u32 offset, u32 value);
-
-/**
- * kbase_csf_firmware_global_input_mask() - Set part of a word in the global
- *                                          input page
- *
- * @iface: CSF interface provided by the firmware.
- * @offset: Offset of the word to be modified, in bytes.
- * @value: Value to be written.
- * @mask: Bitmask with the bits to be modified set.
- */
-void kbase_csf_firmware_global_input_mask(
-	const struct kbase_csf_global_iface *iface, u32 offset,
-	u32 value, u32 mask);
-
-/**
- * kbase_csf_firmware_global_input_read() - Read a word in a global input page
- *
- * Return: Value of the word read from the global input page.
- *
- * @info: CSG interface provided by the firmware.
- * @offset: Offset of the word to be read, in bytes.
- */
-u32 kbase_csf_firmware_global_input_read(
-	const struct kbase_csf_global_iface *info, u32 offset);
-
-/**
- * kbase_csf_firmware_global_output() - Read a word in the global output page
- *
- * Return: Value of the word read from the global output page.
- *
- * @iface: CSF interface provided by the firmware.
- * @offset: Offset of the word to be read, in bytes.
- */
-u32 kbase_csf_firmware_global_output(
-	const struct kbase_csf_global_iface *iface, u32 offset);
 
 /**
  * kbase_csf_ring_doorbell() - Ring the doorbell
@@ -344,8 +205,7 @@ void kbase_csf_ring_doorbell(struct kbase_device *kbdev, int doorbell_nr);
  * is not permanently mapped on the CPU address space, therefore it maps it
  * and then unmaps it to access it independently.
  */
-void kbase_csf_read_firmware_memory(struct kbase_device *kbdev,
-	u32 gpu_addr, u32 *value);
+void kbase_csf_read_firmware_memory(struct kbase_device *kbdev, u32 gpu_addr, u32 *value);
 
 /**
  * kbase_csf_update_firmware_memory - Write a value in a GPU address
@@ -359,8 +219,7 @@ void kbase_csf_read_firmware_memory(struct kbase_device *kbdev,
  * is not permanently mapped on the CPU address space, therefore it maps it
  * and then unmaps it to access it independently.
  */
-void kbase_csf_update_firmware_memory(struct kbase_device *kbdev,
-	u32 gpu_addr, u32 value);
+void kbase_csf_update_firmware_memory(struct kbase_device *kbdev, u32 gpu_addr, u32 value);
 
 /**
  * kbase_csf_read_firmware_memory_exe - Read a value in a GPU address in the
@@ -378,8 +237,7 @@ void kbase_csf_update_firmware_memory(struct kbase_device *kbdev,
  * their final execution location during firmware boot using an address based on the
  * final execution location.
  */
-void kbase_csf_read_firmware_memory_exe(struct kbase_device *kbdev,
-	u32 gpu_addr, u32 *value);
+void kbase_csf_read_firmware_memory_exe(struct kbase_device *kbdev, u32 gpu_addr, u32 *value);
 
 /**
  * kbase_csf_update_firmware_memory_exe - Write a value in a GPU address in the
@@ -397,8 +255,7 @@ void kbase_csf_read_firmware_memory_exe(struct kbase_device *kbdev,
  * their final execution location during firmware boot using an address based on the
  * final execution location.
  */
-void kbase_csf_update_firmware_memory_exe(struct kbase_device *kbdev,
-	u32 gpu_addr, u32 value);
+void kbase_csf_update_firmware_memory_exe(struct kbase_device *kbdev, u32 gpu_addr, u32 value);
 
 /**
  * kbase_csf_firmware_early_init() - Early initialization for the firmware.
@@ -526,7 +383,9 @@ int kbase_csf_firmware_ping_wait(struct kbase_device *kbdev, unsigned int wait_t
  * Configures the progress timeout value used by the firmware to decide
  * when to report that a task is not making progress on an endpoint.
  *
- * Return: 0 on success, or negative on failure.
+ * Return: 0 on success,
+ *         -ENODEV on unresponsive MCU,
+ *         or negative error code on other failure.
  */
 int kbase_csf_firmware_set_timeout(struct kbase_device *kbdev, u64 timeout);
 
@@ -538,8 +397,10 @@ int kbase_csf_firmware_set_timeout(struct kbase_device *kbdev, u64 timeout);
  *
  * The function must be called with kbdev->csf.scheduler.interrupt_lock held
  * and it does not wait for the protected mode entry to complete.
+ *
+ * Return: 0 on success, -ENODEV if MCU is unresponsive.
  */
-void kbase_csf_enter_protected_mode(struct kbase_device *kbdev);
+int kbase_csf_enter_protected_mode(struct kbase_device *kbdev);
 
 /**
  * kbase_csf_wait_protected_mode_enter - Wait for the completion of PROTM_ENTER
@@ -560,10 +421,21 @@ static inline bool kbase_csf_firmware_mcu_halted(struct kbase_device *kbdev)
 #if IS_ENABLED(CONFIG_MALI_NO_MALI)
 	return true;
 #else
-	return (kbase_reg_read(kbdev, GPU_CONTROL_REG(MCU_STATUS)) ==
-		MCU_STATUS_HALTED);
+	return (kbase_reg_read32(kbdev, GPU_CONTROL_ENUM(MCU_STATUS)) == MCU_STATUS_VALUE_HALT);
 #endif /* CONFIG_MALI_NO_MALI */
 }
+
+/**
+ * kbase_csf_firmware_mcu_halt_req_complete - Check if the MCU Halt request is complete
+ *
+ * @kbdev: Instance of a GPU platform device that implements a CSF interface.
+ *
+ * This function needs to be called after Halt request has been sent to the FW.
+ *
+ * Return: true if the Halt request is complete, otherwise false.
+ */
+bool kbase_csf_firmware_mcu_halt_req_complete(struct kbase_device *kbdev);
+
 
 /**
  * kbase_csf_firmware_trigger_mcu_halt - Send the Global request to firmware to
@@ -590,12 +462,19 @@ void kbase_csf_firmware_enable_mcu(struct kbase_device *kbdev);
 void kbase_csf_firmware_disable_mcu(struct kbase_device *kbdev);
 
 /**
- * kbase_csf_firmware_disable_mcu_wait - Wait for the MCU to reach disabled
- *                                       status.
+ * kbase_csf_firmware_disable_mcu_wait - Wait for the MCU to reach disabled status.
  *
  * @kbdev: Instance of a GPU platform device that implements a CSF interface.
  */
 void kbase_csf_firmware_disable_mcu_wait(struct kbase_device *kbdev);
+
+/**
+ * kbase_csf_stop_firmware_and_wait - Disable firmware and wait for the MCU to reach
+ *                                    disabled status.
+ *
+ * @kbdev: Instance of a GPU platform device that implements a CSF interface.
+ */
+void kbase_csf_stop_firmware_and_wait(struct kbase_device *kbdev);
 
 #ifdef KBASE_PM_RUNTIME
 /**
@@ -615,7 +494,9 @@ void kbase_csf_firmware_trigger_mcu_sleep(struct kbase_device *kbdev);
  * Return: true if sleep request has completed, otherwise false.
  */
 bool kbase_csf_firmware_is_mcu_in_sleep(struct kbase_device *kbdev);
+
 #endif
+
 
 /**
  * kbase_csf_firmware_trigger_reload() - Trigger the reboot of MCU firmware, for
@@ -641,8 +522,7 @@ void kbase_csf_firmware_reload_completed(struct kbase_device *kbdev);
  * @kbdev: Instance of a GPU platform device that implements a CSF interface.
  * @core_mask: Mask of the enabled shader cores.
  */
-void kbase_csf_firmware_global_reinit(struct kbase_device *kbdev,
-				      u64 core_mask);
+void kbase_csf_firmware_global_reinit(struct kbase_device *kbdev, u64 core_mask);
 
 /**
  * kbase_csf_firmware_global_reinit_complete - Check the Global configuration
@@ -668,8 +548,8 @@ bool kbase_csf_firmware_global_reinit_complete(struct kbase_device *kbdev);
  * @core_mask:                New core mask value if update_core_mask is true,
  *                            otherwise unused.
  */
-void kbase_csf_firmware_update_core_attr(struct kbase_device *kbdev,
-		bool update_core_pwroff_timer, bool update_core_mask, u64 core_mask);
+void kbase_csf_firmware_update_core_attr(struct kbase_device *kbdev, bool update_core_pwroff_timer,
+					 bool update_core_mask, u64 core_mask);
 
 /**
  * kbase_csf_firmware_core_attr_updated - Check the Global configuration
@@ -711,11 +591,11 @@ bool kbase_csf_firmware_core_attr_updated(struct kbase_device *kbdev);
  *
  * Return: Total number of CSs, summed across all groups.
  */
-u32 kbase_csf_firmware_get_glb_iface(
-	struct kbase_device *kbdev, struct basep_cs_group_control *group_data,
-	u32 max_group_num, struct basep_cs_stream_control *stream_data,
-	u32 max_total_stream_num, u32 *glb_version, u32 *features,
-	u32 *group_num, u32 *prfcnt_size, u32 *instr_features);
+u32 kbase_csf_firmware_get_glb_iface(struct kbase_device *kbdev,
+				     struct basep_cs_group_control *group_data, u32 max_group_num,
+				     struct basep_cs_stream_control *stream_data,
+				     u32 max_total_stream_num, u32 *glb_version, u32 *features,
+				     u32 *group_num, u32 *prfcnt_size, u32 *instr_features);
 
 /**
  * kbase_csf_firmware_get_timeline_metadata - Get CSF firmware header timeline
@@ -727,8 +607,8 @@ u32 kbase_csf_firmware_get_glb_iface(
  *
  * Return: The firmware timeline metadata content which match @p name.
  */
-const char *kbase_csf_firmware_get_timeline_metadata(struct kbase_device *kbdev,
-	const char *name, size_t *size);
+const char *kbase_csf_firmware_get_timeline_metadata(struct kbase_device *kbdev, const char *name,
+						     size_t *size);
 
 /**
  * kbase_csf_firmware_mcu_shared_mapping_init - Allocate and map MCU shared memory.
@@ -750,12 +630,10 @@ const char *kbase_csf_firmware_get_timeline_metadata(struct kbase_device *kbdev,
  *
  * Return: 0 if success, or an error code on failure.
  */
-int kbase_csf_firmware_mcu_shared_mapping_init(
-		struct kbase_device *kbdev,
-		unsigned int num_pages,
-		unsigned long cpu_map_properties,
-		unsigned long gpu_map_properties,
-		struct kbase_csf_mapping *csf_mapping);
+int kbase_csf_firmware_mcu_shared_mapping_init(struct kbase_device *kbdev, unsigned int num_pages,
+					       unsigned long cpu_map_properties,
+					       unsigned long gpu_map_properties,
+					       struct kbase_csf_mapping *csf_mapping);
 
 /**
  * kbase_csf_firmware_mcu_shared_mapping_term - Unmap and free MCU shared memory.
@@ -763,8 +641,8 @@ int kbase_csf_firmware_mcu_shared_mapping_init(
  * @kbdev:       Device pointer.
  * @csf_mapping: Metadata of the memory mapping to terminate.
  */
-void kbase_csf_firmware_mcu_shared_mapping_term(
-		struct kbase_device *kbdev, struct kbase_csf_mapping *csf_mapping);
+void kbase_csf_firmware_mcu_shared_mapping_term(struct kbase_device *kbdev,
+						struct kbase_csf_mapping *csf_mapping);
 
 #ifdef CONFIG_MALI_DEBUG
 extern bool fw_debug;
@@ -773,9 +651,9 @@ extern bool fw_debug;
 static inline long kbase_csf_timeout_in_jiffies(const unsigned int msecs)
 {
 #ifdef CONFIG_MALI_DEBUG
-	return (fw_debug ? MAX_SCHEDULE_TIMEOUT : msecs_to_jiffies(msecs));
+	return (fw_debug ? MAX_SCHEDULE_TIMEOUT : (long)msecs_to_jiffies(msecs));
 #else
-	return msecs_to_jiffies(msecs);
+	return (long)msecs_to_jiffies(msecs);
 #endif
 }
 
@@ -788,8 +666,10 @@ static inline long kbase_csf_timeout_in_jiffies(const unsigned int msecs)
  * Program the firmware interface with its configured hysteresis count value
  * and enable the firmware to act on it. The Caller is
  * assumed to hold the kbdev->csf.scheduler.interrupt_lock.
+ *
+ * Return: -ENODEV on unresponsive MCU, 0 otherwise.
  */
-void kbase_csf_firmware_enable_gpu_idle_timer(struct kbase_device *kbdev);
+int kbase_csf_firmware_enable_gpu_idle_timer(struct kbase_device *kbdev);
 
 /**
  * kbase_csf_firmware_disable_gpu_idle_timer() - Disable the idle time
@@ -799,8 +679,10 @@ void kbase_csf_firmware_enable_gpu_idle_timer(struct kbase_device *kbdev);
  *
  * Program the firmware interface to disable the idle hysteresis timer. The
  * Caller is assumed to hold the kbdev->csf.scheduler.interrupt_lock.
+ *
+ * Return: -ENODEV on unresponsive MCU, 0 otherwise.
  */
-void kbase_csf_firmware_disable_gpu_idle_timer(struct kbase_device *kbdev);
+int kbase_csf_firmware_disable_gpu_idle_timer(struct kbase_device *kbdev);
 
 /**
  * kbase_csf_firmware_get_gpu_idle_hysteresis_time - Get the firmware GPU idle
@@ -810,15 +692,15 @@ void kbase_csf_firmware_disable_gpu_idle_timer(struct kbase_device *kbdev);
  *
  * Return: the internally recorded hysteresis (nominal) value.
  */
-u32 kbase_csf_firmware_get_gpu_idle_hysteresis_time(struct kbase_device *kbdev);
+u64 kbase_csf_firmware_get_gpu_idle_hysteresis_time(struct kbase_device *kbdev);
 
 /**
  * kbase_csf_firmware_set_gpu_idle_hysteresis_time - Set the firmware GPU idle
  *                                               detection hysteresis duration
  *
- * @kbdev: Instance of a GPU platform device that implements a CSF interface.
- * @dur:     The duration value (unit: milliseconds) for the configuring
- *           hysteresis field for GPU idle detection
+ * @kbdev:  Instance of a GPU platform device that implements a CSF interface.
+ * @dur_ns: The duration value (unit: nanoseconds) for the configuring
+ *          hysteresis field for GPU idle detection
  *
  * The supplied value will be recorded internally without any change. But the
  * actual field value will be subject to hysteresis source frequency scaling
@@ -830,7 +712,7 @@ u32 kbase_csf_firmware_get_gpu_idle_hysteresis_time(struct kbase_device *kbdev);
  *
  * Return: the actual internally configured hysteresis field value.
  */
-u32 kbase_csf_firmware_set_gpu_idle_hysteresis_time(struct kbase_device *kbdev, u32 dur);
+u32 kbase_csf_firmware_set_gpu_idle_hysteresis_time(struct kbase_device *kbdev, u64 dur_ns);
 
 /**
  * kbase_csf_firmware_get_mcu_core_pwroff_time - Get the MCU shader Core power-off
@@ -841,14 +723,14 @@ u32 kbase_csf_firmware_set_gpu_idle_hysteresis_time(struct kbase_device *kbdev, 
  * Return: the internally recorded MCU shader Core power-off (nominal) timeout value. The unit
  *         of the value is in micro-seconds.
  */
-u32 kbase_csf_firmware_get_mcu_core_pwroff_time(struct kbase_device *kbdev);
+u64 kbase_csf_firmware_get_mcu_core_pwroff_time(struct kbase_device *kbdev);
 
 /**
  * kbase_csf_firmware_set_mcu_core_pwroff_time - Set the MCU shader Core power-off
  *                                               time value
  *
  * @kbdev:   Instance of a GPU platform device that implements a CSF interface.
- * @dur:     The duration value (unit: micro-seconds) for configuring MCU
+ * @dur_ns:  The duration value (unit: nanoseconds) for configuring MCU
  *           core power-off timer, when the shader cores' power
  *           transitions are delegated to the MCU (normal operational
  *           mode)
@@ -867,7 +749,7 @@ u32 kbase_csf_firmware_get_mcu_core_pwroff_time(struct kbase_device *kbdev);
  * Return: the actual internal core power-off timer value in register defined
  *         format.
  */
-u32 kbase_csf_firmware_set_mcu_core_pwroff_time(struct kbase_device *kbdev, u32 dur);
+u32 kbase_csf_firmware_set_mcu_core_pwroff_time(struct kbase_device *kbdev, u64 dur_ns);
 
 /**
  * kbase_csf_firmware_reset_mcu_core_pwroff_time - Reset the MCU shader Core power-off
@@ -898,8 +780,7 @@ u32 kbase_csf_firmware_reset_mcu_core_pwroff_time(struct kbase_device *kbdev);
  */
 static inline u32 kbase_csf_interface_version(u32 major, u32 minor, u32 patch)
 {
-	return ((major << GLB_VERSION_MAJOR_SHIFT) |
-		(minor << GLB_VERSION_MINOR_SHIFT) |
+	return ((major << GLB_VERSION_MAJOR_SHIFT) | (minor << GLB_VERSION_MINOR_SHIFT) |
 		(patch << GLB_VERSION_PATCH_SHIFT));
 }
 
@@ -925,8 +806,43 @@ int kbase_csf_trigger_firmware_config_update(struct kbase_device *kbdev);
  * Request a firmware core dump and wait for for firmware to acknowledge.
  * Firmware will enter infinite loop after the firmware core dump is created.
  *
- * Return: 0 if success, or negative error code on failure.
+ * Return: 0 if success,
+ *         -ENODEV on unresponsive MCU,
+ *         or negative error code on other failure.
  */
 int kbase_csf_firmware_req_core_dump(struct kbase_device *const kbdev);
+
+#ifdef KBASE_PM_RUNTIME
+
+/**
+ * kbase_csf_firmware_soi_update - Update FW Sleep-on-Idle config
+ *
+ * @kbdev: Device pointer
+ *
+ * This function reconfigures the FW Sleep-on-Idle configuration if necessary.
+ */
+void kbase_csf_firmware_soi_update(struct kbase_device *kbdev);
+
+/**
+ * kbase_csf_firmware_glb_idle_timer_update - Update GLB_IDLE timer config
+ *
+ * @kbdev: Device pointer
+ *
+ * This function reconfigures the GLB_IDLE timer configuration if necessary.
+ */
+void kbase_csf_firmware_glb_idle_timer_update(struct kbase_device *kbdev);
+
+/**
+ * kbase_csf_firmware_soi_disable_on_scheduler_suspend - Disable FW Sleep-on-Idle config
+ *                                                       on scheduler suspension
+ *
+ * @kbdev: Device pointer
+ *
+ * Return: 0 on success, otherwise failure
+ */
+int kbase_csf_firmware_soi_disable_on_scheduler_suspend(struct kbase_device *kbdev);
+
+#endif /* KBASE_PM_RUNTIME */
+
 
 #endif

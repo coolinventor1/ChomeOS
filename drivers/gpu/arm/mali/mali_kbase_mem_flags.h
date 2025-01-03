@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
 /*
  *
- * (C) COPYRIGHT 2014-2018, 2020-2021 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2010-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -19,12 +19,23 @@
  *
  */
 
-/*
- * Backend specific configuration
+#ifndef _KBASE_MEM_FLAGS_H_
+#define _KBASE_MEM_FLAGS_H_
+
+#if MALI_USE_CSF
+#include <csf/mali_kbase_csf_mem_flags.h>
+#else
+#include <jm/mali_kbase_jm_mem_flags.h>
+#endif
+
+/* Will be permanently mapped in kernel space.
+ * Flag is only allowed on allocations originating from kbase.
  */
+#define BASEP_MEM_PERMANENT_KERNEL_MAPPING ((base_mem_alloc_flags)1 << 63)
 
-#ifndef _KBASE_BACKEND_CONFIG_H_
-#define _KBASE_BACKEND_CONFIG_H_
+/* Userspace is not allowed to free this memory.
+ * Flag is only allowed on allocations originating from kbase.
+ */
+#define BASEP_MEM_NO_USER_FREE ((base_mem_alloc_flags)1 << 62)
 
-#endif /* _KBASE_BACKEND_CONFIG_H_ */
-
+#endif /* _KBASE_MEM_FLAGS_H_ */

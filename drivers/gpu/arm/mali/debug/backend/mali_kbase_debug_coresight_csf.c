@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
 /*
  *
- * (C) COPYRIGHT 2022 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2022-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -219,10 +219,16 @@ static int execute_op(struct kbase_device *kbdev, struct kbase_debug_coresight_c
 static int coresight_config_enable(struct kbase_device *kbdev,
 				   struct kbase_debug_coresight_csf_config *config)
 {
+	bool glb_init_request_pending;
+	unsigned long flags;
 	int ret = 0;
 	int i;
 
-	if (!config)
+	spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
+	glb_init_request_pending = kbdev->csf.glb_init_request_pending;
+	spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
+
+	if (!config || glb_init_request_pending)
 		return -EINVAL;
 
 	if (config->state == KBASE_DEBUG_CORESIGHT_CSF_ENABLED)
@@ -249,10 +255,16 @@ static int coresight_config_enable(struct kbase_device *kbdev,
 static int coresight_config_disable(struct kbase_device *kbdev,
 				    struct kbase_debug_coresight_csf_config *config)
 {
+	bool glb_init_request_pending;
+	unsigned long flags;
 	int ret = 0;
 	int i;
 
-	if (!config)
+	spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
+	glb_init_request_pending = kbdev->csf.glb_init_request_pending;
+	spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
+
+	if (!config || glb_init_request_pending)
 		return -EINVAL;
 
 	if (config->state == KBASE_DEBUG_CORESIGHT_CSF_DISABLED)
@@ -394,10 +406,9 @@ void kbase_debug_coresight_csf_unregister(void *client_data)
 }
 EXPORT_SYMBOL(kbase_debug_coresight_csf_unregister);
 
-void *
-kbase_debug_coresight_csf_config_create(void *client_data,
-					struct kbase_debug_coresight_csf_sequence *enable_seq,
-					struct kbase_debug_coresight_csf_sequence *disable_seq)
+void *kbase_debug_coresight_csf_config_create(
+	void *client_data, struct kbase_debug_coresight_csf_sequence *enable_seq,
+	struct kbase_debug_coresight_csf_sequence *disable_seq, bool pre_post)
 {
 	struct kbase_debug_coresight_csf_client *client;
 	struct kbase_debug_coresight_csf_config *config;
@@ -431,13 +442,14 @@ kbase_debug_coresight_csf_config_create(void *client_data,
 	}
 
 	config = kzalloc(sizeof(struct kbase_debug_coresight_csf_config), GFP_KERNEL);
-	if (WARN_ON(!client))
+	if (WARN_ON(!config))
 		return NULL;
 
 	config->client = client;
 	config->enable_seq = enable_seq;
 	config->disable_seq = disable_seq;
 	config->error = 0;
+	config->is_pre_post_all = pre_post;
 	config->state = KBASE_DEBUG_CORESIGHT_CSF_DISABLED;
 
 	INIT_LIST_HEAD(&config->link);
@@ -539,11 +551,12 @@ EXPORT_SYMBOL(kbase_debug_coresight_csf_config_enable);
 
 int kbase_debug_coresight_csf_config_disable(void *config_data)
 {
-	struct kbase_debug_coresight_csf_config *config;
+	struct kbase_debug_coresight_csf_config *config, *pre_post_config;
 	struct kbase_debug_coresight_csf_client *client;
 	struct kbase_device *kbdev;
 	struct kbase_debug_coresight_csf_config *config_entry;
 	bool found_in_list = false;
+	bool config_deleted = false;
 	unsigned long flags;
 	int ret = 0;
 
@@ -605,6 +618,32 @@ int kbase_debug_coresight_csf_config_disable(void *config_data)
 			ret = coresight_config_disable(kbdev, config);
 
 		kbase_csf_scheduler_spin_lock(kbdev, &flags);
+
+		if (!ret) {
+			spin_lock(&kbdev->csf.coresight.lock);
+			list_del_init(&config->link);
+			config_deleted = true;
+
+			/* Check if post disable config exists. It has to be explicitly
+			 * executed as the last one.
+			 */
+			if (list_count_nodes(&kbdev->csf.coresight.configs) == 1) {
+				pre_post_config = list_first_entry(
+					&kbdev->csf.coresight.configs,
+					struct kbase_debug_coresight_csf_config, link);
+				if (pre_post_config->is_pre_post_all) {
+					spin_unlock(&kbdev->csf.coresight.lock);
+					kbase_csf_scheduler_spin_unlock(kbdev, flags);
+
+					ret = coresight_config_disable(kbdev, pre_post_config);
+
+					kbase_csf_scheduler_spin_lock(kbdev, &flags);
+					spin_lock(&kbdev->csf.coresight.lock);
+					list_del_init(&pre_post_config->link);
+				}
+			}
+			spin_unlock(&kbdev->csf.coresight.lock);
+		}
 	} else if (kbdev->pm.backend.mcu_state == KBASE_MCU_OFF) {
 		/* MCU is OFF, so the disable sequence was already executed.
 		 *
@@ -618,9 +657,11 @@ int kbase_debug_coresight_csf_config_disable(void *config_data)
 	}
 
 	/* Remove config from next disable sequence */
-	spin_lock(&kbdev->csf.coresight.lock);
-	list_del_init(&config->link);
-	spin_unlock(&kbdev->csf.coresight.lock);
+	if (!config_deleted) {
+		spin_lock(&kbdev->csf.coresight.lock);
+		list_del_init(&config->link);
+		spin_unlock(&kbdev->csf.coresight.lock);
+	}
 
 	kbase_csf_scheduler_spin_unlock(kbdev, flags);
 	kbase_csf_scheduler_unlock(kbdev);
@@ -638,7 +679,22 @@ static void coresight_config_enable_all(struct work_struct *data)
 
 	spin_lock_irqsave(&kbdev->csf.coresight.lock, flags);
 
+	/* Check whether pre_post_config exists and enable it as the first one */
 	list_for_each_entry(config_entry, &kbdev->csf.coresight.configs, link) {
+		if (config_entry->is_pre_post_all) {
+			spin_unlock_irqrestore(&kbdev->csf.coresight.lock, flags);
+			if (coresight_config_enable(kbdev, config_entry))
+				dev_err(kbdev->dev, "enable pre_post_config (0x%pK) failed",
+					config_entry);
+			spin_lock_irqsave(&kbdev->csf.coresight.lock, flags);
+			break;
+		}
+	}
+
+	list_for_each_entry(config_entry, &kbdev->csf.coresight.configs, link) {
+		if (config_entry->is_pre_post_all)
+			continue;
+
 		spin_unlock_irqrestore(&kbdev->csf.coresight.lock, flags);
 		if (coresight_config_enable(kbdev, config_entry))
 			dev_err(kbdev->dev, "enable config (0x%pK) failed", config_entry);
@@ -659,11 +715,18 @@ static void coresight_config_disable_all(struct work_struct *data)
 	struct kbase_device *kbdev =
 		container_of(data, struct kbase_device, csf.coresight.disable_work);
 	struct kbase_debug_coresight_csf_config *config_entry;
+	struct kbase_debug_coresight_csf_config *pre_post_config = NULL;
 	unsigned long flags;
 
 	spin_lock_irqsave(&kbdev->csf.coresight.lock, flags);
 
 	list_for_each_entry(config_entry, &kbdev->csf.coresight.configs, link) {
+		/* If pre_post_config exists, disable it as the last one */
+		if (!pre_post_config && config_entry->is_pre_post_all) {
+			pre_post_config = config_entry;
+			continue;
+		}
+
 		spin_unlock_irqrestore(&kbdev->csf.coresight.lock, flags);
 		if (coresight_config_disable(kbdev, config_entry))
 			dev_err(kbdev->dev, "disable config (0x%pK) failed", config_entry);
@@ -671,6 +734,12 @@ static void coresight_config_disable_all(struct work_struct *data)
 	}
 
 	spin_unlock_irqrestore(&kbdev->csf.coresight.lock, flags);
+
+	if (pre_post_config) {
+		if (coresight_config_disable(kbdev, pre_post_config))
+			dev_err(kbdev->dev, "disable pre_post_config (0x%pK) failed",
+				pre_post_config);
+	}
 
 	spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
 	kbase_pm_update_state(kbdev);
@@ -766,7 +835,8 @@ KBASE_EXPORT_TEST_API(kbase_debug_coresight_csf_state_check);
 bool kbase_debug_coresight_csf_state_wait(struct kbase_device *kbdev,
 					  enum kbase_debug_coresight_csf_state state)
 {
-	const long wait_timeout = kbase_csf_timeout_in_jiffies(kbdev->csf.fw_timeout_ms);
+	const long wait_timeout =
+		kbase_csf_timeout_in_jiffies(kbase_get_timeout_ms(kbdev, CSF_FIRMWARE_TIMEOUT));
 	struct kbase_debug_coresight_csf_config *config_entry, *next_config_entry;
 	unsigned long flags;
 	bool success = true;
@@ -776,7 +846,7 @@ bool kbase_debug_coresight_csf_state_wait(struct kbase_device *kbdev,
 	spin_lock_irqsave(&kbdev->csf.coresight.lock, flags);
 
 	list_for_each_entry_safe(config_entry, next_config_entry, &kbdev->csf.coresight.configs,
-				  link) {
+				 link) {
 		const enum kbase_debug_coresight_csf_state prev_state = config_entry->state;
 		long remaining;
 
@@ -836,13 +906,13 @@ void kbase_debug_coresight_csf_term(struct kbase_device *kbdev)
 	spin_lock_irqsave(&kbdev->csf.coresight.lock, flags);
 
 	list_for_each_entry_safe(config_entry, next_config_entry, &kbdev->csf.coresight.configs,
-				  link) {
+				 link) {
 		list_del_init(&config_entry->link);
 		kfree(config_entry);
 	}
 
 	list_for_each_entry_safe(client_entry, next_client_entry, &kbdev->csf.coresight.clients,
-				  link) {
+				 link) {
 		list_del_init(&client_entry->link);
 		kfree(client_entry);
 	}

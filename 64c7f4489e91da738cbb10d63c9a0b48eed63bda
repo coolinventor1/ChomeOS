@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec8577d2_ab107748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-03T08:09:45Z",
+      "side": 1,
+      "message": "Looks like this is only for logging?",
+      "revId": "64c7f4489e91da738cbb10d63c9a0b48eed63bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d889d7df_a1d72643",
+        "filename": "drivers/misc/mediatek/vmm/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-03T08:09:45Z",
+      "side": 1,
+      "message": "remove this",
+      "revId": "64c7f4489e91da738cbb10d63c9a0b48eed63bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc8383d_87495985",
+        "filename": "drivers/misc/mediatek/vmm/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-03T08:09:45Z",
+      "side": 1,
+      "message": "remove this",
+      "revId": "64c7f4489e91da738cbb10d63c9a0b48eed63bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b3bc75_83fed438",
+        "filename": "drivers/misc/mediatek/vmm/mtk-vmm-notifier-mt8196.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-03T08:09:45Z",
+      "side": 1,
+      "message": "use dev_* instead of pr_*",
+      "revId": "64c7f4489e91da738cbb10d63c9a0b48eed63bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e138f1_2cbb0398",
+        "filename": "drivers/misc/mediatek/vmm/mtk-vmm-notifier-mt8196.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-03T08:09:45Z",
+      "side": 1,
+      "message": "Do we need to define these?",
+      "revId": "64c7f4489e91da738cbb10d63c9a0b48eed63bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "748f3b11_8d633a4c",
+        "filename": "drivers/misc/mediatek/vmm/mtk-vmm-notifier-mt8196.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-03T08:09:45Z",
+      "side": 1,
+      "message": "lower case",
+      "revId": "64c7f4489e91da738cbb10d63c9a0b48eed63bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae38486_4a01817a",
+        "filename": "drivers/misc/mediatek/vmm/mtk-vmm-notifier-mt8196.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-03T08:09:45Z",
+      "side": 1,
+      "message": "Move into driver data",
+      "revId": "64c7f4489e91da738cbb10d63c9a0b48eed63bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "654a6e88_d33f0e90",
+        "filename": "sound/soc/mediatek/common/mtk-afe-fe-dai.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb3d0431_4483d690",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48f50e89_784e310a",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-02T08:13:55Z",
       "side": 1,
       "message": "Why you need to change this?",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6311d6b8_3ebb37c3",
+        "filename": "sound/soc/mediatek/common/mtk-afe-fe-dai.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48f50e89_784e310a",
       "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd0d58ad_488e8203",
+        "filename": "sound/soc/mediatek/common/mtk-afe-fe-dai.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99364c20_eea808d6",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64420206_122b8826",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-01-02T08:13:55Z",
       "side": 1,
       "message": "Why you need to change this?",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5cad0e_dc528223",
+        "filename": "sound/soc/mediatek/common/mtk-afe-fe-dai.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64420206_122b8826",
       "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65a3bd8_f2a5ecf2",
+        "filename": "sound/soc/mediatek/common/mtk-afe-fe-dai.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "remove it",
+      "parentUuid": "aa49ad3e_cf826ede",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e524001f_018e1560",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-01-02T08:13:55Z",
       "side": 1,
       "message": "dev_dbg",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6494a2a3_6ffd8e8a",
+        "filename": "sound/soc/mediatek/common/mtk-afe-fe-dai.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e524001f_018e1560",
       "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4228d94_c85c260c",
+        "filename": "sound/soc/mediatek/common/mtk-afe-fe-dai.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10982d07_d04f00eb",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfa93fb0_058d9d78",
@@ -137,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "327b1c98_5819c72b",
+        "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfa93fb0_058d9d78",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a7640cc_b4fcd0a8",
@@ -150,6 +294,24 @@
       "writtenOn": "2025-01-02T08:13:55Z",
       "side": 1,
       "message": "`hw_ptr \u003d (hw_ptr_upper32 \u003c\u003c 32) + hw_ptr_lower32;` instead",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd059c62_87f44591",
+        "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "we can do like:\nhw_ptr \u003d ((unsigned long long)hw_ptr_upper32 \u003c\u003c 32) + hw_ptr_lower32",
+      "parentUuid": "0a7640cc_b4fcd0a8",
       "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +335,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "022cce96_4dbd181d",
+        "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "line143 has error handle with pcm_ptr_bytes, maybe we need keep it as word_size_align(pcm_ptr_bytes)",
+      "parentUuid": "711a7e2c_8c521548",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71e16a6e_d0af70de",
         "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.c",
         "patchSetId": 2
@@ -190,6 +370,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "681d1e97_0b13b9b2",
+        "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "pcm_ptr_bytes is unsigned long long",
+      "parentUuid": "71e16a6e_d0af70de",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1c0507b_27405146",
         "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.c",
         "patchSetId": 2
@@ -201,6 +399,24 @@
       "writtenOn": "2025-01-02T08:13:55Z",
       "side": 1,
       "message": "Remove dead code",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c52f2bc_1086a150",
+        "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1c0507b_27405146",
       "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -341,6 +557,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbcb041e_f275c2ed",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-cm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "969e17e4_7052bf25",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "077ec827_ce047e2d",
@@ -354,6 +588,24 @@
       "writtenOn": "2025-01-02T08:13:55Z",
       "side": 1,
       "message": "Why not declare as unsigned int at beginning?",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d2054b4_a689a05b",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-cm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "077ec827_ce047e2d",
       "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -375,6 +627,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a66add40_21faf241",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-cm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eecb8f2_fa4bb9ed",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36a7d85a_3e48cda8",
@@ -388,6 +658,24 @@
       "writtenOn": "2025-01-02T08:13:55Z",
       "side": 1,
       "message": "If I understand correctly, you can just check a certain bit in value instead of and-\u003eshift-\u003echeck",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5421227b_02af028a",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-cm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36a7d85a_3e48cda8",
       "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -409,6 +697,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aefab2b_6f6125fd",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c6e2b56_01767702",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93619754_d2eb3e0f",
@@ -422,6 +728,24 @@
       "writtenOn": "2025-01-02T08:13:55Z",
       "side": 1,
       "message": "include clk.h instead",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a349ad22_fd419202",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93619754_d2eb3e0f",
       "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -460,6 +784,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1525fa_a60767aa",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-pcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c68f8db4_24c9b093",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f960a888_9baf94ae",
@@ -494,6 +836,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c99027_cbc6ece6",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-pcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3550,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a781da9c_71cc8553",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9e2c3b1_c729d8e5",
@@ -507,6 +867,24 @@
       "writtenOn": "2025-01-02T08:13:55Z",
       "side": 1,
       "message": "Remove this",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30a5c01_578b7661",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-pcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3628,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9e2c3b1_c729d8e5",
       "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -579,6 +957,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fe9515d_2a8347ba",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-dai-adda.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f30eec9c_5096b7fb",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eda5be7_4420f6fb",
@@ -592,6 +988,24 @@
       "writtenOn": "2025-01-02T08:13:55Z",
       "side": 1,
       "message": "Remove this",
+      "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238aa196_287d0ac9",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-dai-i2s.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3438,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-03T10:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eda5be7_4420f6fb",
       "revId": "3a9d6b1fad9d30da7f53216aa50212896608982b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

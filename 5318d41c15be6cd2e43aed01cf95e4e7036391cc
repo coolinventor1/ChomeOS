@@ -250,6 +250,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffc88731_2e126ae4",
+        "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-03T10:57:50Z",
+      "side": 1,
+      "message": "Please give `__ioread32_copy()` and `__iowrite32_copy()` a try. It is basically what you have now with `readl()`/`writel()`, but slightly more readable. Note that the `count` is now in 32-bit units.",
+      "parentUuid": "9e95f345_b6a64d37",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "revId": "5318d41c15be6cd2e43aed01cf95e4e7036391cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a82b2c2_f35c6cf2",
         "filename": "drivers/rpmsg/mtk_vcp_rpmsg.c",
         "patchSetId": 10

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef76537_ba3186df",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T05:01:38Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "fe52447b_c0802a2f",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 8
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18b826e5_18a5a3fb",
@@ -158,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a58c1d68_855a83c0",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T05:01:38Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "424645b7_40ab72b2",
+      "range": {
+        "startLine": 275,
+        "startChar": 35,
+        "endLine": 275,
+        "endChar": 36
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce163022_91d3c291",
@@ -216,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbeb53fd_eed4dc9d",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T05:01:38Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "cdab2dc3_13b9a7b7",
+      "range": {
+        "startLine": 473,
+        "startChar": 2,
+        "endLine": 473,
+        "endChar": 9
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36a8e0e8_ad55a2d1",
@@ -239,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4bdb73_0d3504f4",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T05:01:38Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "36a8e0e8_ad55a2d1",
+      "range": {
+        "startLine": 551,
+        "startChar": 14,
+        "endLine": 551,
+        "endChar": 15
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a06a29b2_657cdb24",
@@ -252,6 +348,30 @@
       "writtenOn": "2024-12-27T04:44:35Z",
       "side": 1,
       "message": "Use space instead of tab.",
+      "range": {
+        "startLine": 773,
+        "startChar": 24,
+        "endLine": 773,
+        "endChar": 25
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c5916b6_f6b16811",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T05:01:38Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "a06a29b2_657cdb24",
       "range": {
         "startLine": 773,
         "startChar": 24,
@@ -427,6 +547,30 @@
       "writtenOn": "2024-12-27T04:44:35Z",
       "side": 1,
       "message": "We could do two `container_of` to retrieve `dev` and use `dev_err` here, though I\u0027m not so sure if this really makes sense...",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 8
+      },
+      "revId": "24ceffd79d5f60ba8b11f4d6e715db2b48d1d579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecad635f_61ed6365",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-tee.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-03T05:01:38Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "78c17104_59df9bc6",
       "range": {
         "startLine": 37,
         "startChar": 2,

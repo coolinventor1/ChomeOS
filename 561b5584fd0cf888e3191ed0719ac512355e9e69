@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4497ca33_5b0d320d",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7925/mcu.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-03T05:04:32Z",
+      "side": 1,
+      "message": "`u8 *` instead of `char *`",
+      "revId": "561b5584fd0cf888e3191ed0719ac512355e9e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1de5f5_fa6b4ef3",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7925/pci.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-03T05:04:32Z",
+      "side": 1,
+      "message": "How about `if (!wait_event_timeout(...))`? So you don\u0027t have to add another local variable",
+      "revId": "561b5584fd0cf888e3191ed0719ac512355e9e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

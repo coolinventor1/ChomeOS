@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56bbcf62_a06579fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-03T03:55:09Z",
+      "side": 1,
+      "message": "FTR this patch seems like a good candidate for faster upstreaming turnaround.",
+      "revId": "9ad438f7516f746e0be6703508c81def04d34e7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

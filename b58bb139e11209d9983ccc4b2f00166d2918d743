@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dbb3b8f_4e9a797e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2601,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T10:31:39Z",
+      "side": 1,
+      "message": "Please describe how the two blocks are different. Otherwise they should be using the same compatible string.\n\nAnd please don\u0027t use generic compatible strings. If you really need to distinguish the two, please use something like `mediatek,mt8196-dp-intf-0`.",
+      "range": {
+        "startLine": 2599,
+        "startChar": 0,
+        "endLine": 2601,
+        "endChar": 32
+      },
+      "revId": "b58bb139e11209d9983ccc4b2f00166d2918d743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b81287_b7ed353b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T10:31:39Z",
+      "side": 1,
+      "message": "You should not have to list clock parents unless you absolutely must force a particular parent. Reparenting according to the requested clock rate should be automatically handled by the clock driver, either finding a direct divider after you configured the PLL, or automatically configure suitable PLL rate and dividers.\n\nSo remove TVDPLL_D4, TVDPLL_D8, TVDPLL_D16, DPI_26M.\n\nSo you probably should have three clocks matching the upstream binding:\n- \"pixel\" -\u003e `MUX_DP`\n- \"engine\" -\u003e probably `hf_fdp_ck`\n- \"pll\" -\u003e `DPI_CK`\n\nI can\u0027t tell what `hf_fmm_ck` is for.",
+      "range": {
+        "startLine": 2629,
+        "startChar": 0,
+        "endLine": 2644,
+        "endChar": 15
+      },
+      "revId": "b58bb139e11209d9983ccc4b2f00166d2918d743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

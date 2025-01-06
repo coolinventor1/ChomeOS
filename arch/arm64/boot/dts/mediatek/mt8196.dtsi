@@ -709,6 +709,9 @@
 				<0 0x0c2cd450 0 0x400>;
 			reg-names = "therm_sram",
 				"therm_cputcm";
+			mediatek,init-ttj-cpu = <95000>;
+			mediatek,init-ttj-gpu = <95000>;
+			mediatek,init-ttj-npu = <95000>;
 		};
 
 		slbc: slbc@117800 {

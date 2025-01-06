@@ -158,6 +158,9 @@ static int therm_intf_probe(struct platform_device *pdev)
 	struct of_phandle_args args;
 	unsigned int cpu, max_perf_domain = 0;
 	int ret;
+	unsigned int init_ttj_cpu;
+	unsigned int init_ttj_gpu;
+	unsigned int init_ttj_npu;
 
 	if (!pdev->dev.of_node) {
 		dev_info(&pdev->dev, "Only DT based supported\n");
@@ -231,6 +234,24 @@ static int therm_intf_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "failed to create thermal sysfs, ret=%d!\n", ret);
 		return ret;
 	}
+	// get from dts
+	ret = of_property_read_u32(pdev->dev.of_node, "mediatek,init-ttj-cpu", &init_ttj_cpu);
+	if (ret) {
+		dev_err(&pdev->dev, "Failed to get init-ttj-cpu from DT\n");
+		return -EINVAL;
+	}
+	ret = of_property_read_u32(pdev->dev.of_node, "mediatek,init-ttj-gpu", &init_ttj_gpu);
+	if (ret) {
+		dev_err(&pdev->dev, "Failed to get init-ttj-gpu from DT\n");
+		return -EINVAL;
+	}
+	ret = of_property_read_u32(pdev->dev.of_node, "mediatek,init-ttj-npu", &init_ttj_npu);
+	if (ret) {
+		dev_err(&pdev->dev, "Failed to get init-ttj-npu from DT\n");
+		return -EINVAL;
+	}
+	// apply init value to ttj
+	write_ttj(init_ttj_cpu, init_ttj_gpu, init_ttj_npu);
 
 	mutex_init(&tm_data.lock);
 

@@ -955,6 +955,8 @@ static void i2c_unlock_addr(struct i2c_adapter *adap, unsigned short addr,
 struct i2c_client *
 i2c_new_client_device(struct i2c_adapter *adap, struct i2c_board_info const *info)
 {
+	pr_info("caspar###I2C: Registering new device - name=%s, address=0x%x\n",
+    		info->type, info->addr);
 	struct i2c_client *client;
 	bool need_put = false;
 	int status;

@@ -173,12 +173,42 @@ static int i2c_hid_probe_address(struct i2c_hid *ihid)
 	 * short sleep to see if the device came alive on the bus. Certain
 	 * Weida Tech devices also need this.
 	 */
-	ret = i2c_smbus_read_byte(ihid->client);
-	if (ret < 0) {
-		usleep_range(400, 500);
-		ret = i2c_smbus_read_byte(ihid->client);
-	}
-	return ret < 0 ? ret : 0;
+    u8 desc_buffer[30]; // HID 描述符缓冲区，确保足够大
+    u16 desc_addr = 0x20; // HID 描述符起始地址（通常为 0x20）
+
+    pr_info("caspar###I2C-HID: Probing device at address 0x%x\n", ihid->client->addr);
+
+    /*
+     * 验证设备是否响应。
+     */
+    ret = i2c_smbus_read_byte(ihid->client);
+    if (ret < 0) {
+        pr_warn("caspar###I2C-HID: Initial read failed for address 0x%x, retrying...\n",
+                ihid->client->addr);
+        usleep_range(400, 500);
+        ret = i2c_smbus_read_byte(ihid->client);
+        if (ret < 0) {
+            pr_err("caspar###I2C-HID: Probe failed for address 0x%x, error=%d\n",
+                   ihid->client->addr, ret);
+            return ret;
+        }
+    }
+
+    /*
+     * 读取完整的 HID 描述符。
+     */
+    pr_info("caspar###I2C-HID: Device responded at address 0x%x, reading descriptor...\n", ihid->client->addr);
+
+    ret = i2c_smbus_read_i2c_block_data(ihid->client, desc_addr, sizeof(desc_buffer), desc_buffer);
+    if (ret < 0) {
+        pr_err("caspar###I2C-HID: Failed to read HID descriptor at address 0x%x, error=%d\n",
+               ihid->client->addr, ret);
+        return ret;
+    }
+    pr_info("caspar###I2C-HID: HID Descriptor for device at address 0x%x:\n", ihid->client->addr);
+    print_hex_dump(KERN_INFO, "caspar###HID Descriptor: ", DUMP_PREFIX_OFFSET, 16, 1, desc_buffer, sizeof(desc_buffer), false);
+
+    return 0;
 }
 
 static int i2c_hid_xfer(struct i2c_hid *ihid,

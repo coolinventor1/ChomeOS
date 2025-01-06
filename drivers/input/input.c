@@ -2393,6 +2393,10 @@ EXPORT_SYMBOL_GPL(input_device_enabled);
  */
 int input_register_device(struct input_dev *dev)
 {
+    pr_info("caspar###Input: Registering device - name=%s, phys=%s\n",
+            dev->name, dev->phys);
+	pr_info("caspar###Input: ID - bustype=%u, vendor=%u, product=%u, version=%u\n",
+        dev->id.bustype, dev->id.vendor, dev->id.product, dev->id.version);
 	struct input_devres *devres = NULL;
 	struct input_handler *handler;
 	unsigned int packet_size;

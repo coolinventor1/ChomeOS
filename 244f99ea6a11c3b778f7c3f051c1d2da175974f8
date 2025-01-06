@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4aa38258_9ab6ae44",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T09:20:01Z",
+      "side": 1,
+      "message": "The compatible string should be SoC specific, and it implies not only the hardware block itself, but also the integration in the SoC. That is why we normally don\u0027t have generic fallback compatible strings. Again, the device tree describes specific hardware, and any details should be inferred from the compatible string.\n\nThe SoC specific compatible string also serves a dual purpose: if somehow the hardware on one particular chip is found to be _not_ fully compatible with the fallback compatible string, we can simply tie any quirks to the SoC specific compatible string in the driver.\n\nSo your _generic_ driver will have the generic part, plus one table per compatible string describing the integration details that differ between platforms.",
+      "parentUuid": "30e8dc46_acc19995",
+      "revId": "244f99ea6a11c3b778f7c3f051c1d2da175974f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70d4dc10_749ef3ce",
         "filename": "drivers/memory/mediatek/dramc.c",
         "patchSetId": 17

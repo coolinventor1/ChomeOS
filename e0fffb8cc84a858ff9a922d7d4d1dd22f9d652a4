@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b3b3fb_00aec5bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T09:40:01Z",
+      "side": 1,
+      "message": "Looks Ok, but probably squash with the CL that adds `nau8825` before submitting.",
+      "revId": "e0fffb8cc84a858ff9a922d7d4d1dd22f9d652a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

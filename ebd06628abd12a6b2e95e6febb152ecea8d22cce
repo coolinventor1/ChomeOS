@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7450c6a5_748198b4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T06:06:14Z",
+      "side": 1,
+      "message": "I didn\u0027t find any property from `cslog-ranges` to this one is used.",
+      "revId": "ebd06628abd12a6b2e95e6febb152ecea8d22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

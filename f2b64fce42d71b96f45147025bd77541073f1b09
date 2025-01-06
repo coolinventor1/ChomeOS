@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85fb2d9c_843f6eab",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T11:23:49Z",
+      "side": 1,
+      "message": "Are these properties being used?",
+      "revId": "f2b64fce42d71b96f45147025bd77541073f1b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

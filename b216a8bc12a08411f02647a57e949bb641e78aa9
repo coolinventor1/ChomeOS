@@ -16,6 +16,24 @@
       "message": "Where dev is used for?",
       "revId": "b216a8bc12a08411f02647a57e949bb641e78aa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67fd94e6_0b6e303b",
+        "filename": "drivers/dma-buf/heaps/restricted_heap.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-06T06:27:54Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "7750451b_166abaeb",
+      "revId": "b216a8bc12a08411f02647a57e949bb641e78aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

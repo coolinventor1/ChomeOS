@@ -240,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b2aa0f_a369d068",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T06:09:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f9b24f1_ae77b143",
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb3fa481_51795d5a",
@@ -371,6 +389,30 @@
       "side": 1,
       "message": "Sorry, I meant `regmap_write()`.",
       "parentUuid": "afc1aad4_3d861559",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 66
+      },
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fcc04f5_90929c8c",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T06:09:20Z",
+      "side": 1,
+      "message": "Done, thanks a lot.",
+      "parentUuid": "1fbdc117_6e849388",
       "range": {
         "startLine": 373,
         "startChar": 0,

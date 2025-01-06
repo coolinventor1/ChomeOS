@@ -135,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9d527e_b3553977",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T06:09:20Z",
+      "side": 1,
+      "message": "Done. This is for the scenario in our other product, we don\u0027t need this here, thanks!",
+      "parentUuid": "fa7150fd_9b0081b4",
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "469b0279_27775a95",
@@ -301,6 +319,30 @@
       "side": 1,
       "message": "Other option is to map using `devm_ioremap_wc()`.",
       "parentUuid": "b2bc763b_61f831fc",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 62
+      },
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "effbaa9c_9f4ac402",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T06:09:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfff3a72_4f78f023",
       "range": {
         "startLine": 184,
         "startChar": 0,

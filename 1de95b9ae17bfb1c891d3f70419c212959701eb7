@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f706e9d_a344e8e2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T05:10:45Z",
+      "side": 1,
+      "message": "I don\u0027t think these 2 propertie is needed. The function parsing these are eventually not  called.",
+      "revId": "1de95b9ae17bfb1c891d3f70419c212959701eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

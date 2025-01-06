@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650477fa_3dd3d5dc",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T08:11:37Z",
+      "side": 1,
+      "message": "No. Use of_find_compatible_node(). Device node names are supposed to be generic and are therefor likely not unique.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 42
+      },
+      "revId": "b914d77204fa01d7c8ef9a06fe539e24f303edd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -156,6 +156,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f436fc0_c3f48052",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T08:11:37Z",
+      "side": 1,
+      "message": "At least use of_find_compatible_node(). Device node names are supposed to be generic and therefor likely not unique.",
+      "parentUuid": "f735f8f7_300ccdc5",
+      "revId": "d2334826f25d15cbfa7f495197517e8aeb14e002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c9bcff5_80a62a55",
         "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
         "patchSetId": 9

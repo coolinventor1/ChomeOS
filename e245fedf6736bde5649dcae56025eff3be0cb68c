@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0553e855_4abeecdc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T09:36:55Z",
+      "side": 1,
+      "message": "Nothing was moved, only added. Please fix the commit log.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "e245fedf6736bde5649dcae56025eff3be0cb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3efdac5a_55487c7e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-rev0.dts",
+        "patchSetId": 24
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T09:36:55Z",
+      "side": 1,
+      "message": "Please add empty line before child node.",
+      "revId": "e245fedf6736bde5649dcae56025eff3be0cb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cdaf9c6_6eca1cf0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-rev0.dts",
+        "patchSetId": 24
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T09:36:55Z",
+      "side": 1,
+      "message": "Please add empty line before child node.",
+      "revId": "e245fedf6736bde5649dcae56025eff3be0cb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cfab137_9efa924a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-rev0.dts",
+        "patchSetId": 24
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T09:36:55Z",
+      "side": 1,
+      "message": "Please add empty line before child node.",
+      "revId": "e245fedf6736bde5649dcae56025eff3be0cb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb24ef9_6793e835",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T09:36:55Z",
+      "side": 1,
+      "message": "```suggestion\n\trt5682s: audio-codec@1a {\n```",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 22
+      },
+      "revId": "e245fedf6736bde5649dcae56025eff3be0cb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4a0d7b_81094580",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T09:36:55Z",
+      "side": 1,
+      "message": "```suggestion\n\tquad_tas2563: audio-codec@4c {\n```",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 27
+      },
+      "revId": "e245fedf6736bde5649dcae56025eff3be0cb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a64cb52_e97ff0f5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T09:36:55Z",
+      "side": 1,
+      "message": "Please move these two device nodes to `navi.dtsi`. They are not used elsewhere.",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 2
+      },
+      "revId": "e245fedf6736bde5649dcae56025eff3be0cb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

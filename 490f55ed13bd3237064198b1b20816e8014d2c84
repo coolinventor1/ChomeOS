@@ -16,6 +16,24 @@
       "message": "If I remember correctly, this property is deprecated in upstream.",
       "revId": "490f55ed13bd3237064198b1b20816e8014d2c84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e942d9e5_27c934b1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-rev0.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T09:36:55Z",
+      "side": 1,
+      "message": "Yes this should be dropped, and the UCM fixed with the correct stream indexes.\n\nNote that we have already fixed the issue where it fails to allocate buffers due to the limited space being exhausted in CL:6108570.",
+      "parentUuid": "01321ba7_7eb2be86",
+      "revId": "490f55ed13bd3237064198b1b20816e8014d2c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

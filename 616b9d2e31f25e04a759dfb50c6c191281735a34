@@ -153,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3570d47c_1086ae0d",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T07:23:53Z",
+      "side": 1,
+      "message": "Ah, OK. RCU locks are like the hardest to understand, because they are global.",
+      "parentUuid": "aa9d527e_b3553977",
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "469b0279_27775a95",

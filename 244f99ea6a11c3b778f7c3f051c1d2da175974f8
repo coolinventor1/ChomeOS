@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30e8dc46_acc19995",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1397152
+      },
+      "writtenOn": "2025-01-06T09:04:09Z",
+      "side": 1,
+      "message": "@yuanhsinte@chromium.org \n  Sorry, I feel some confusion for platform data and device tree.\n  From the common dramc driver design, all platform specific data should be moved to device tree. \n  The platform data includes DRAMC Base Addr(AO or NAO), frequency meter version, shuffle level, post div value, and so on.\n  For example, MT8196 uses fmeter version 1 to calculate the DRAM freq. The newer IC MT8XXX uses fmeter version 2 to calculate the DRAM freq. So, we only modifies the fmeter version in device tree instead of dramc driver code.\n  This design hopes that dramc.c is very common driver, it can support all Mediatek Dramc driver.\n  Could you please help to comment whether it\u0027s well designed? Or, any suggestions?",
+      "parentUuid": "90f3382e_cfdfc450",
+      "revId": "244f99ea6a11c3b778f7c3f051c1d2da175974f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70d4dc10_749ef3ce",
         "filename": "drivers/memory/mediatek/dramc.c",
         "patchSetId": 17

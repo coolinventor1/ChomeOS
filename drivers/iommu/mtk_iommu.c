@@ -1681,13 +1681,12 @@ static const struct mtk_iommu_plat_data mt8188_data_vpp = {
 
 static const u32 mt8189_larb_region_msk[MT8192_MULTI_REGION_NR_MAX][MTK_LARB_NR_MAX] = {
 	[0] = {~0, ~0, ~0, [22] = BIT(0)},	/* Region0: all ports for larb0/1/2 */
-	[1] = {0},
-	[2] = {[4] = ~0, [7] = ~0},		/* Region2: all ports for larb4/7 */
-	[3] = {[9] = ~0, [11] = ~0,		/* Region3: others */
-	       [13] = ~0, [14] = ~0,
-	       [16] = ~0, [17] = ~0,
-	       [19] = ~0, [20] = ~0,
-	       [21] = ~0},
+	[1] = {[3] = ~0, [4] = ~0},		/* Region1: all ports for larb4(3)/7(4) */
+	[2] = {[5] = ~0, [6] = ~0,		/* Region2: all ports for larb9(5)/11(6) */
+	       [7] = ~0, [8] = ~0,		/* Region2: all ports for larb13(7)/14(8) */
+	       [9] = ~0, [10] = ~0,		/* Region2: all ports for larb16(9)/17(10) */
+	       [11] = ~0, [12] = ~0,		/* Region2: all ports for larb19(11)/20(12) */
+	       [21] = ~0},			/* Region2: larb21 fake GCE larb */
 };
 
 static const struct mtk_iommu_plat_data mt8189_data_infra = {

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb678820_f924f775",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 23
+      },
+      "lineNbr": 3871,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T06:26:47Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "e04f2485a581541783418718a988109d5e6ef775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

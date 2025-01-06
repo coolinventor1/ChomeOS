@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd29603_b64fdab4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T04:55:17Z",
+      "side": 1,
+      "message": "Why can\u0027t this be done on top of the upstream LVTS driver?",
+      "revId": "0a2f7e242f1e94a36c3f28e14b6b78e193b25d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

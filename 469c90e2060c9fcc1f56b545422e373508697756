@@ -355,6 +355,30 @@
       },
       "revId": "469c90e2060c9fcc1f56b545422e373508697756",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fbdc117_6e849388",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-06T04:36:41Z",
+      "side": 1,
+      "message": "Sorry, I meant `regmap_write()`.",
+      "parentUuid": "afc1aad4_3d861559",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 66
+      },
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

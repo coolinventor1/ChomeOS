@@ -193,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3af09c4a_94db9f75",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T03:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2943d9e3_038013b4",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b70cbe8a_95ef609a",
@@ -206,6 +230,30 @@
       "writtenOn": "2024-12-24T07:34:47Z",
       "side": 1,
       "message": "This is redefined in `include/linux/remoteproc/mtk_apu.h` in the next CL. Please keep only one definition, preferably the one in the header file.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "316a06b7_8c83c6dd",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T03:39:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b70cbe8a_95ef609a",
       "range": {
         "startLine": 51,
         "startChar": 0,

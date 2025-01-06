@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33683e17_89131dff",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T05:48:11Z",
+      "side": 1,
+      "message": "Is this being used?",
+      "revId": "0310761bf8c1cc7b1ff716b58c012d87b9d8b46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d5ca2d6_a3a7d1ce",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 2748,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-06T05:48:11Z",
+      "side": 1,
+      "message": "Using sspm-res-ram-start \u003d 0 means no reserved memory is weird.",
+      "revId": "0310761bf8c1cc7b1ff716b58c012d87b9d8b46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

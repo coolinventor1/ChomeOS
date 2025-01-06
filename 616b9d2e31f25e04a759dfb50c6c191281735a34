@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15609b4f_2e43784f",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ccd9319_278006b0",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a421449d_3af2b19f",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f617857b_b8a59ab0",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a421449d_3af2b19f",
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9927b31d_d4ac0a8a",
@@ -54,6 +96,24 @@
       "writtenOn": "2024-12-19T11:12:43Z",
       "side": 1,
       "message": "nit: new line between variable declaration and other statements.",
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65531c62_5376442f",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9927b31d_d4ac0a8a",
       "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +148,24 @@
       "writtenOn": "2024-12-19T11:12:43Z",
       "side": 1,
       "message": "Shouldn\u0027t you return error here?",
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42bb84d3_6c034d45",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:44Z",
+      "side": 1,
+      "message": "Since the devfreq will not affect the functionality of APU, we think it is fine to not return the error to keep the function work well here.",
+      "parentUuid": "469b0279_27775a95",
       "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -202,6 +280,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4865d6_eead4da4",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b457568_9a0fb793",
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f01c6aa_71f498e7",
@@ -215,6 +311,24 @@
       "writtenOn": "2024-12-19T11:12:43Z",
       "side": 1,
       "message": "debug message",
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f74166_f02bb520",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f01c6aa_71f498e7",
       "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -236,6 +350,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf11d452_17557572",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9421e40c_3e4a6e8d",
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2761e4a0_3be1a889",
@@ -249,6 +381,24 @@
       "writtenOn": "2024-12-19T11:12:43Z",
       "side": 1,
       "message": "debug message",
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea705ba_d44fb0b0",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2761e4a0_3be1a889",
       "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -270,6 +420,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce9d0e55_10c67087",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c30762c6_32482bfa",
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff34165b_d90f07b8",
@@ -283,6 +451,24 @@
       "writtenOn": "2024-12-19T11:12:43Z",
       "side": 1,
       "message": "debug message",
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74fd79ca_c03ddcd3",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff34165b_d90f07b8",
       "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -304,6 +490,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bced4946_00ffa911",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6377ef4_c2b0065a",
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80011987_8b51ff64",
@@ -317,6 +521,24 @@
       "writtenOn": "2024-12-24T07:34:47Z",
       "side": 1,
       "message": "```suggestion\nstatic int mt8196_apu_top_probe(struct platform_device *pdev)\n```\n\nShortening it doesn\u0027t make it more readable.",
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "469bdaad_905e526d",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-06T02:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80011987_8b51ff64",
       "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

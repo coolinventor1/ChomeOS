@@ -16,6 +16,24 @@
       "message": "Land this directly to unblock dependent patches for upcoming factory branch-out.\n\nThe component owners should continue upstreaming the patches for each individual headers.",
       "revId": "a6f6ce53f7f9fd7e8926be1cd63ce572334fe839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f021271_f0d20f4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-07T04:26:04Z",
+      "side": 1,
+      "message": "It would probably be cleaner to do one CL per header to be easier to individually revert, since these are all related to different drivers.",
+      "parentUuid": "21179120_f6d34940",
+      "revId": "a6f6ce53f7f9fd7e8926be1cd63ce572334fe839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

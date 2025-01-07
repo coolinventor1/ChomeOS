@@ -34,6 +34,24 @@
       "parentUuid": "3923680d_dcd184ca",
       "revId": "1ccd616e5063fb50893acc878deae4552e051785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ee26c9_4dce8158",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T05:59:58Z",
+      "side": 1,
+      "message": "No need to, I\u0027m working on sending another patch for mt8196-pinfunc.h.\nThis should be fixed silently once we merge that.",
+      "parentUuid": "a46c2b5c_bd39993e",
+      "revId": "1ccd616e5063fb50893acc878deae4552e051785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

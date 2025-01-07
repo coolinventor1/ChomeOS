@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c6d62c_d6954b29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-01-07T19:35:01Z",
+      "side": 1,
+      "message": "\u003e This patch is not fully upstream. Please open a tracking bug here: go/cros-kernel-technical-debt-bug and add a label UPSTREAM-TASK\u003db:XXXX referencing it and add cros-kernel-upstream-debt-review@google.com as reviewer. A member of the review committee will review the CL. Thank you.\n\nPlease fix. File the bug, even if you said it won\u0027t happen.",
+      "parentUuid": "94aeabd7_49878fbe",
+      "revId": "f8b67ae36d3d1034df87caa9e88a40cf146fa473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47fa7530_3e61c8ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-01-07T19:35:01Z",
+      "side": 1,
+      "message": "Split the CL in 2: one for security, one for crypto.",
+      "revId": "f8b67ae36d3d1034df87caa9e88a40cf146fa473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46163ed5_8be4bdc5",
+        "filename": "fs/crypto/policy.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-01-07T19:35:01Z",
+      "side": 1,
+      "message": "Do not use __IS_FLG directly. Add a test macro around S_BLKCRYPTO_PASSTHROUGH.",
+      "revId": "f8b67ae36d3d1034df87caa9e88a40cf146fa473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b6117d4_0e5309a8",
+        "filename": "include/linux/fs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-01-07T19:35:01Z",
+      "side": 1,
+      "message": "I see a big issue here. Since this is not upstream, if/when ext4 will used bit 18, it will wreak havoc on us: external device formatted with ext4 will not be compatible with our kernel.",
+      "revId": "f8b67ae36d3d1034df87caa9e88a40cf146fa473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23a001e3_a20ecd4b",
+        "filename": "include/linux/fscrypt.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-01-07T19:35:01Z",
+      "side": 1,
+      "message": "```suggestion\n\treturn (IS_ENCRYPTED(inode) ||\n\t        (inode-\u003ei_flags \u0026 S_BLKCRYPTO_PASSTHROUGH)) \u0026\u0026\n\t       S_ISREG(inode-\u003ei_mode);\n```\n\nUse a macro around S_BLKCRYPTO_PASSTHROUGH.",
+      "revId": "f8b67ae36d3d1034df87caa9e88a40cf146fa473",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

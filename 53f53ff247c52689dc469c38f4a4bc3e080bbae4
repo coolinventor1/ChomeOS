@@ -22,6 +22,30 @@
       },
       "revId": "53f53ff247c52689dc469c38f4a4bc3e080bbae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00dccb6_e7a810f8",
+        "filename": "include/uapi/linux/mtkisp_imgsys.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1566653
+      },
+      "writtenOn": "2025-01-07T09:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "911287d3_2dd5afce",
+      "range": {
+        "startLine": 16,
+        "startChar": 43,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "53f53ff247c52689dc469c38f4a4bc3e080bbae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

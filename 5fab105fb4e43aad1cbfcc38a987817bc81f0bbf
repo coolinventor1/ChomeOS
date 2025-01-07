@@ -16,6 +16,24 @@
       "message": "This miss the point of clock-names. Consider using clk_bulk_get_*().",
       "revId": "5fab105fb4e43aad1cbfcc38a987817bc81f0bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a51d6bf_4de88dca",
+        "filename": "drivers/spi/spi-mtk-nor.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1546802
+      },
+      "writtenOn": "2025-01-07T09:30:41Z",
+      "side": 1,
+      "message": "Do you mean to use devm_clk_bulk_get to get all NOR Controller\u0027s clocks?",
+      "parentUuid": "beec2b55_50ce305f",
+      "revId": "5fab105fb4e43aad1cbfcc38a987817bc81f0bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,24 @@
       "message": "What does `m` means here? spell it out or add a comment if it has particular meaning, or just use `gce0` and `gce1`.",
       "revId": "9859e5c455c1dad580bf6791fc026072368c9c70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d17441_6035df11",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-07T05:39:28Z",
+      "side": 1,
+      "message": "The `m` means this gce is mainly used by MDP, but it\u0027s not suitable for upstream. I\u0027ll use `gce0` and `gce1` instread of that.",
+      "parentUuid": "ff56de82_297fb184",
+      "revId": "9859e5c455c1dad580bf6791fc026072368c9c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

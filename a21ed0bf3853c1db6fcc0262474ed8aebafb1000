@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46c592a_7c8d9300",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-mt6681.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-07T09:52:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d646d7fd_bd58ddf1",
+      "revId": "a21ed0bf3853c1db6fcc0262474ed8aebafb1000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41707280_7b0fa69e",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-02T08:20:51Z",
       "side": 1,
       "message": "After migrating to mtk_soundcard_common_probe, you might need to check num_codecs first. See https://lore.kernel.org/all/20241126-asoc-mtk-dummy-panic-v1-1-42d53e168d2e@collabora.com/",
+      "revId": "a21ed0bf3853c1db6fcc0262474ed8aebafb1000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3939e31e_41f4c35e",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-mt6681.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-07T09:52:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41707280_7b0fa69e",
       "revId": "a21ed0bf3853c1db6fcc0262474ed8aebafb1000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911287d3_2dd5afce",
+        "filename": "include/uapi/linux/mtkisp_imgsys.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2025-01-07T06:44:23Z",
+      "side": 1,
+      "message": "Do you think we still need to expose V4L2_CID_MTK_IMG_RESIZE_RATIO to userspace? Can this information be inferred from the buffer sizes?\n\nIf we need to keep this control, I think it should be of V4L2_CTRL_TYPE_MENU.\nWe can define the v4l2_ctrl_config.qmenu and remove this enum, example: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.1/drivers/media/test-drivers/vivid/vivid-ctrls.c;l\u003d600",
+      "range": {
+        "startLine": 16,
+        "startChar": 43,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "53f53ff247c52689dc469c38f4a4bc3e080bbae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

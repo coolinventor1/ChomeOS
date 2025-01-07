@@ -70,6 +70,24 @@
       "parentUuid": "deec3b5e_32134110",
       "revId": "37a2e606e2b92876b3150fb2146056e5e795a936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e44f8fa_a530ea09",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-07T06:07:00Z",
+      "side": 1,
+      "message": "Do you mean you plan to squach this patch to CL:6073699 when you do the upstream process? If so then it should be fine. It\u0027s probably nice to make this patch easier to review, but this is probably not required for a downstream patch, especially given the tight timeline we have.",
+      "parentUuid": "abf7383a_66dd27dc",
+      "revId": "37a2e606e2b92876b3150fb2146056e5e795a936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

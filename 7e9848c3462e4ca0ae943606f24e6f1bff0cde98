@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d40bb1b_0eac4c73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2025-01-07T08:12:03Z",
+      "side": 1,
+      "message": "update this",
+      "revId": "7e9848c3462e4ca0ae943606f24e6f1bff0cde98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ac71c1_eea73c8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2025-01-07T08:12:03Z",
+      "side": 1,
+      "message": "Can you validate basic camera functionalities? I\u0027m not sure if this requires a corresponding userspace change.",
+      "revId": "7e9848c3462e4ca0ae943606f24e6f1bff0cde98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1331dc2_bbd79dbe",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-v4l2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2025-01-07T08:12:03Z",
+      "side": 1,
+      "message": "I believe these are visible to user space. Please provide more descriptive strings, similar to this comments in your previous version.",
+      "range": {
+        "startLine": 1211,
+        "startChar": 2,
+        "endLine": 1211,
+        "endChar": 9
+      },
+      "revId": "7e9848c3462e4ca0ae943606f24e6f1bff0cde98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

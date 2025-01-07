@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "546110cf_e25e78b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2025-01-07T16:51:42Z",
+      "side": 1,
+      "message": "Please fix the link to the upstream patch",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "0361fd4f0ed6b0481bd785b692b9ca8d512f5961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a5b4bdca_51933bcf",

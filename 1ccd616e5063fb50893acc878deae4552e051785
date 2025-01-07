@@ -52,6 +52,24 @@
       "parentUuid": "a46c2b5c_bd39993e",
       "revId": "1ccd616e5063fb50893acc878deae4552e051785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "511c8581_ba34b41e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T14:13:33Z",
+      "side": 1,
+      "message": "BTW one note for maintainer\u0027s feedback: https://lore.kernel.org/all/2a773ddb-2836-40cf-a08b-ac47430aeb78@kernel.org/\n\nYou need to move mt8196-pinfunc.h to `arch/arm64/boot/dts/mediatek/` instead in next revision (and fix include path), as maintainer points out that this is not a DT binding.\nIt\u0027s been wrong for all MTK Chromebook projects from the beginning I guess.",
+      "parentUuid": "b1ee26c9_4dce8158",
+      "revId": "1ccd616e5063fb50893acc878deae4552e051785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

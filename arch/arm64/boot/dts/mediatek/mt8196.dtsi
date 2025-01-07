@@ -4224,8 +4224,139 @@
 			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_OVL1_DORMANT>;
 			clocks = <&ovlsys1_config_clk CLK_OVL1_SMI_SMI>;
 			clock-names = "apb";
+			is-real-time-perm;
 			larb-port-real-time-type = <0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1>;
 			smi-user-id = <MTK_SMI_DISP>;
+		};
+
+		smi_larb9: smi-larb9@34001000 {
+			compatible = "mediatek,smi_larb9",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb18: smi-larb18@34006000 {
+			compatible = "mediatek,smi_larb18",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb10: smi-larb10@34120000 {
+			compatible = "mediatek,smi_larb10",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb15: smi-larb15@34140000 {
+			compatible = "mediatek,smi_larb15",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb11: smi-larb11@34230000 {
+			compatible = "mediatek,smi_larb11",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb12: smi-larb12@34320000 {
+			compatible = "mediatek,smi_larb12",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb13: smi-larb13@3a001000 {
+			compatible = "mediatek,smi_larb13",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb14: smi-larb14@3a002000 {
+			compatible = "mediatek,smi_larb14",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb16: smi-larb16@3a010000 {
+			compatible = "mediatek,smi_larb16",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb17: smi-larb17@3a011000 {
+			compatible = "mediatek,smi_larb17",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb19: smi-larb19@3a018000 {
+			compatible = "mediatek,smi_larb19",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb22: smi-larb22@34530000 {
+			compatible = "mediatek,smi_larb22",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb23: smi-larb23@34630000 {
+			compatible = "mediatek,smi_larb23",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb25: smi-larb25@3a016000 {
+			compatible = "mediatek,smi_larb25",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb26: smi-larb26@3a017000 {
+			compatible = "mediatek,smi_larb26",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb27: smi-larb27@3a003000 {
+			compatible = "mediatek,smi_larb27",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb28: smi-larb28@34720000 {
+			compatible = "mediatek,smi_larb28",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb29: smi-larb29@3a004000 {
+			compatible = "mediatek,smi_larb29",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb30: smi-larb30@3c801000 {
+			compatible = "mediatek,smi_larb30",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb38: smi-larb38@34190000 {
+			compatible = "mediatek,smi_larb38",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb39: smi-larb39@34180000 {
+			compatible = "mediatek,smi_larb39",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb40: smi-larb40@34730000 {
+			compatible = "mediatek,smi_larb40",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb43: smi-larb43@3a012000 {
+			compatible = "mediatek,smi_larb43",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb44: smi-larb44@3a013000 {
+			compatible = "mediatek,smi_larb44",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb45: smi-larb45@3a014000 {
+			compatible = "mediatek,smi_larb45",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
+		};
+
+		smi_larb46: smi-larb46@3a015000 {
+			compatible = "mediatek,smi_larb46",
+				"mediatek,mt8196-smi-larb", "mediatek,smi-larb";
 		};
 
 		video_codec: video@36000000 {

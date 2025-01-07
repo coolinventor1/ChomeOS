@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c88ac65_1cbaca87",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T06:44:31Z",
+      "side": 1,
+      "message": "Consider moving to dev_dbg, or drop it",
+      "revId": "174ae15c7e5e8e12e30f8575eb6163d86725d721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84a0cc5_ca366651",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1519,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T06:44:31Z",
+      "side": 1,
+      "message": "dev_info",
+      "revId": "174ae15c7e5e8e12e30f8575eb6163d86725d721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

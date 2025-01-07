@@ -122,6 +122,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d306ba97_cd4fc929",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-07T06:44:31Z",
+      "side": 1,
+      "message": "unused code, and trailing spaces in L1386",
+      "revId": "f46c0db29507aefbca138680f5dcda0b9fcdc061",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ee972ab_6097a2a8",
         "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
         "patchSetId": 14

@@ -52,6 +52,24 @@
       "parentUuid": "f7be55f5_afee6e89",
       "revId": "37a2e606e2b92876b3150fb2146056e5e795a936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf7383a_66dd27dc",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-07T03:37:17Z",
+      "side": 1,
+      "message": "Yes, the position of these functions is moved, but  CL:6073699 is the first patch for adding the mtk-cmdq-sec-mailbox.c.\n\nSo I think there is no need to use a dummy function declaration in the first version.",
+      "parentUuid": "deec3b5e_32134110",
+      "revId": "37a2e606e2b92876b3150fb2146056e5e795a936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

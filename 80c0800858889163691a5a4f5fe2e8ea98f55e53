@@ -34,6 +34,24 @@
       "parentUuid": "3e0a795f_ce53e652",
       "revId": "80c0800858889163691a5a4f5fe2e8ea98f55e53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c73e7e5_93c253ad",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-07T16:18:58Z",
+      "side": 1,
+      "message": "This patch is replaced by CL:6151103 and CL:6151104 currently.\n\nIf MMINFRA owner can move this control into mmuP, then these patches can be dropped.\n\nWaiting for the good news from MMINFRA owner: @yong.wu@mediatek.corp-partner.google.com.",
+      "parentUuid": "756d7dea_57bd9c86",
+      "revId": "80c0800858889163691a5a4f5fe2e8ea98f55e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

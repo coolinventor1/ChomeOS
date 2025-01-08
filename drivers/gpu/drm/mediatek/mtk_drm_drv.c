@@ -996,6 +996,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DSI },
 	{ .compatible = "mediatek,mt8196-disp-mdp-rsz",
 	  .data = (void *)MTK_DISP_MDP_RSZ },
+	{ .compatible = "mediatek,mt8196-disp-postmask",
+	  .data = (void *)MTK_DISP_POSTMASK },
 	{ .compatible = "mediatek,mt8196-vdisp-ao",
 	  .data = (void *)MTK_VDISP_AO },
 	{ }

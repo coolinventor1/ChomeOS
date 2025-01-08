@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e54cb1_58382a65",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-v4l2.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2025-01-08T01:29:00Z",
+      "side": 1,
+      "message": "I feel these are too vague. But I\u0027m fine merging this and leave the discussion to upstream maintainer.",
+      "range": {
+        "startLine": 1219,
+        "startChar": 0,
+        "endLine": 1222,
+        "endChar": 11
+      },
+      "revId": "5c362f96f62ea279c0570747de46ed1fae738f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

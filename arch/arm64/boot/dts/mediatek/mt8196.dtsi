@@ -3554,8 +3554,7 @@
 		};
 
 		ovlsys_config_clk: syscon@32800000 {
-			/* TODO: Fix compatible in driver */
-			compatible = "mediatek,mt8196-ovlsys-config", "mediatek,mt8196-ovlsys_config", "syscon";
+			compatible = "mediatek,mt8196-ovlsys0", "syscon";
 			reg = <0 0x32800000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
 			mboxes = <&gce0 0 CMDQ_THR_PRIO_4>, <&gce0 1 CMDQ_THR_PRIO_4>,
@@ -3811,8 +3810,7 @@
 		};
 
 		ovlsys1_config_clk: syscon@32c00000 {
-			/* TODO: Fix compatible in driver */
-			compatible = "mediatek,mt8196-ovlsys1-config", "mediatek,mt8196-ovlsys1_config", "syscon";
+			compatible = "mediatek,mt8196-ovlsys1", "syscon";
 			reg = <0 0x32c00000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
 			mboxes = <&gce0 2 CMDQ_THR_PRIO_4>, <&gce0 10 CMDQ_THR_PRIO_4>;
@@ -4369,14 +4367,6 @@
 			smi-user-id = <MTK_SMI_VENC2>;
 		};
 
-		cam_main_r1a_clk: syscon@3a000000 {
-			/* TODO: Fix compatible in driver */
-			compatible = "mediatek,mt8196-cam_main-r1a", "mediatek,mt8196-cam_main_r1a", "syscon";
-			reg = <0 0x3a000000 0 0x1000>;
-			mm-hw-ccf-regmap = <&mm_hwv>;
-			#clock-cells = <1>;
-		};
-
 		mdpsys_config_clk: syscon@3e000000 {
 			compatible = "mediatek,mt8196-mdpsys", "syscon";
 			reg = <0 0x3e000000 0 0x1000>;
@@ -4418,8 +4408,7 @@
 		};
 
 		disp_vdisp_ao_config_clk: syscon@3e800000 {
-			/* TODO: Fix compatible in driver */
-			compatible = "mediatek,mt8196-disp-vdisp-ao-config", "mediatek,mt8196-disp_vdisp_ao_config", "syscon";
+			compatible = "mediatek,mt8196-vdisp-ao", "syscon";
 			reg = <0 0x3e800000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
 			#clock-cells = <1>;

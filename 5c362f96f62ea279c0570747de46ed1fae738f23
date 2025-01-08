@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "77921b2e_c4185587",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-08T06:58:03Z",
+      "side": 1,
+      "message": "FWIW we\u0027re waiting for new FW build 15842.95.0 with updated SCP image for validataion. ETA should be tomorrow (one build per week)",
+      "revId": "5c362f96f62ea279c0570747de46ed1fae738f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e9e54cb1_58382a65",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/imgsys/mtk_imgsys-v4l2.c",
         "patchSetId": 6

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6cf288_3deca4c6",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_ipi.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-08T08:23:18Z",
+      "side": 1,
+      "message": "Return a meaningful errno.",
+      "revId": "2963e98127da232800037e2e12c0974df91ebdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb0323c_0328dbfc",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-08T08:23:18Z",
+      "side": 1,
+      "message": "dev_err()",
+      "revId": "2963e98127da232800037e2e12c0974df91ebdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

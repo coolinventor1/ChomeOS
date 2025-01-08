@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0721a2b2_2cd8e824",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 2550,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-08T09:35:03Z",
+      "side": 1,
+      "message": "Alignment.\n```suggestion\n\t\t\tclocks \u003d \u003c\u0026dispsys1_config_clk CLK_MM1_DISP_DSI0_DISP\u003e,\n\t\t\t\t \u003c\u0026dispsys1_config_clk CLK_MM1_MOD1_DISP\u003e,\n\t\t\t\t \u003c\u0026mipi_tx_config0\u003e;\n```",
+      "range": {
+        "startLine": 2548,
+        "startChar": 0,
+        "endLine": 2550,
+        "endChar": 23
+      },
+      "revId": "d36176739ac66e15f01243e5b23fe100b0a3349f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

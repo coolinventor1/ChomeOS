@@ -33,6 +33,24 @@
       "message": "Just `mediatek,mt8196-mipi-tx`",
       "revId": "3a429f2bf20d3db52f577d94493c986eee08b7db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9afb483a_9164b6ef",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 2684,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-08T09:35:03Z",
+      "side": 1,
+      "message": "`mediatek,mt8196-dsi`?",
+      "parentUuid": "c6d954fb_8228559b",
+      "revId": "3a429f2bf20d3db52f577d94493c986eee08b7db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c1cea96_6f40b914",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-01-08T09:57:23Z",
+      "side": 1,
+      "message": "Because there are many display HW engines, there is an HW IRQ merge function. The hardware only reserves a few IRQs for display usage, not for all the display HW IPs. We can only register the IRQ if it is needed for software usage.",
+      "parentUuid": "f9014de8_ae0b223c",
+      "revId": "04a0ffdd7df194ed086dbeefe23a8806439920b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "650df2c9_1218d54c",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "661797b3_425e9707",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 2356,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-01-08T09:57:23Z",
+      "side": 1,
+      "message": "OK, I will fix it",
+      "parentUuid": "650df2c9_1218d54c",
+      "range": {
+        "startLine": 2351,
+        "startChar": 0,
+        "endLine": 2356,
+        "endChar": 55
+      },
+      "revId": "04a0ffdd7df194ed086dbeefe23a8806439920b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35c82552_02ef53c2",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 25
@@ -54,6 +96,30 @@
       "writtenOn": "2025-01-08T09:37:41Z",
       "side": 1,
       "message": "Alignment.\n\n```suggestion\n\t\t\t\tclocks \u003d \u003c\u0026dispsys1_config_clk CLK_MM1_DISP_DLI_ASYNC21_DISP\u003e,\n\t\t\t\t\t \u003c\u0026dispsys1_config_clk CLK_MM1_DISP_DLI_ASYNC22_DISP\u003e,\n\t\t\t\t\t \u003c\u0026dispsys1_config_clk CLK_MM1_DISP_DLI_ASYNC23_DISP\u003e;\n```",
+      "range": {
+        "startLine": 2466,
+        "startChar": 0,
+        "endLine": 2468,
+        "endChar": 58
+      },
+      "revId": "04a0ffdd7df194ed086dbeefe23a8806439920b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f12124d_9d0dee87",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 2468,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-01-08T09:57:23Z",
+      "side": 1,
+      "message": "OK, I will fix it",
+      "parentUuid": "35c82552_02ef53c2",
       "range": {
         "startLine": 2466,
         "startChar": 0,

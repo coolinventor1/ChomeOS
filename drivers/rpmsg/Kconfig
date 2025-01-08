@@ -54,6 +54,7 @@ config RPMSG_MTK_VCP
 	tristate "MediaTek VCP"
 	depends on MTK_VCP_RPROC
 	select RPMSG
+	select RPMSG_MTK_SCP
 	help
 	  Say y here to enable support providing communication channels to
 	  remote processors in MediaTek platforms.

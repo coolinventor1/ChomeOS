@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3231325f_f755da83",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-08T09:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c85cf1_ca620eac",
+      "range": {
+        "startLine": 468,
+        "startChar": 5,
+        "endLine": 468,
+        "endChar": 11
+      },
+      "revId": "debdeab7c06d417179fb8fee4633e59e6fee3167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95087eca_b3975028",
@@ -141,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d560985_fd739e78",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-08T09:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95087eca_b3975028",
+      "range": {
+        "startLine": 537,
+        "startChar": 5,
+        "endLine": 537,
+        "endChar": 31
+      },
+      "revId": "debdeab7c06d417179fb8fee4633e59e6fee3167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db0137a3_2117f33e",
@@ -154,6 +202,30 @@
       "writtenOn": "2025-01-03T06:35:33Z",
       "side": 1,
       "message": "Merge to one if.",
+      "range": {
+        "startLine": 605,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 10
+      },
+      "revId": "debdeab7c06d417179fb8fee4633e59e6fee3167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cdca550_9cba0835",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-08T09:40:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db0137a3_2117f33e",
       "range": {
         "startLine": 605,
         "startChar": 0,
@@ -388,6 +460,30 @@
       "writtenOn": "2025-01-03T07:11:04Z",
       "side": 1,
       "message": "Modify to suspend callback?",
+      "range": {
+        "startLine": 1655,
+        "startChar": 7,
+        "endLine": 1655,
+        "endChar": 52
+      },
+      "revId": "debdeab7c06d417179fb8fee4633e59e6fee3167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de85626f_2388571e",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-08T09:40:29Z",
+      "side": 1,
+      "message": "modify to dev_pm_ops mechanism, done",
+      "parentUuid": "793d5df7_89dd4b8f",
       "range": {
         "startLine": 1655,
         "startChar": 7,

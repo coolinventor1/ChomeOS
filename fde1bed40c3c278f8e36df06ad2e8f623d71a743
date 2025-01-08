@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e87df1_e3f69765",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-08T13:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4d7a533_741fd3fe",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 21
+      },
+      "revId": "fde1bed40c3c278f8e36df06ad2e8f623d71a743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e08c0999_3ff915f2",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-06T07:17:38Z",
       "side": 1,
       "message": "OR-ing return values together is really bad practice.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 12
+      },
+      "revId": "fde1bed40c3c278f8e36df06ad2e8f623d71a743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e45302a_7eee413b",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-08T13:04:05Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "e08c0999_3ff915f2",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "664b88f8_04200a86",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-08T13:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1866b077_36607c66",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 38
+      },
+      "revId": "fde1bed40c3c278f8e36df06ad2e8f623d71a743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62569a94_94c206da",
@@ -87,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fee2338_e51e2692",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-08T13:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62569a94_94c206da",
+      "revId": "fde1bed40c3c278f8e36df06ad2e8f623d71a743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48fc6d5f_e82dc66b",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-01-06T07:17:38Z",
       "side": 1,
       "message": "This is not used anywhere.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 0
+      },
+      "revId": "fde1bed40c3c278f8e36df06ad2e8f623d71a743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff06583_c5040464",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-08T13:04:05Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "48fc6d5f_e82dc66b",
       "range": {
         "startLine": 114,
         "startChar": 0,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4bb9d36_f5667d1f",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-08T13:04:05Z",
+      "side": 1,
+      "message": "Move to platform data",
+      "parentUuid": "7170c156_26eae1b9",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 71
+      },
+      "revId": "fde1bed40c3c278f8e36df06ad2e8f623d71a743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b54c44cc_9174864c",
@@ -150,6 +288,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e39f4556_1cfe8e08",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-08T13:04:05Z",
+      "side": 1,
+      "message": "Remove the api fmeter_v1_init",
+      "parentUuid": "b54c44cc_9174864c",
+      "revId": "fde1bed40c3c278f8e36df06ad2e8f623d71a743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe289779_81fc123b",
@@ -163,6 +319,30 @@
       "writtenOn": "2025-01-06T07:17:38Z",
       "side": 1,
       "message": "Use `dev_err_probe()`, and drop the function name from the message.\n\n```suggestion\n\t\treturn dev_err_probe(\u0026pdev-\u003edev, -EINVAL, \"fmeter_init failed.\\n\");\n```",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 3
+      },
+      "revId": "fde1bed40c3c278f8e36df06ad2e8f623d71a743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "399eca74_6475b0eb",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-08T13:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe289779_81fc123b",
       "range": {
         "startLine": 202,
         "startChar": 0,
@@ -196,6 +376,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f139dae1_326e20de",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-08T13:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a93ac1b_9c973b5a",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 39
+      },
+      "revId": "fde1bed40c3c278f8e36df06ad2e8f623d71a743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "357a56b6_de4e32f5",
@@ -209,6 +413,30 @@
       "writtenOn": "2025-01-06T07:17:38Z",
       "side": 1,
       "message": "This is wrong. `driver_create_file()` creates the entry in the driver\u0027s directory. This attribute is associated with the device.\n\nInstead, with the changes proposed above, you can set `.dev_groups \u003d mtk_dramc_groups` in the driver structure, and it will be added automatically by the core.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 2
+      },
+      "revId": "fde1bed40c3c278f8e36df06ad2e8f623d71a743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e624038c_0cb6dde5",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-08T13:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "357a56b6_de4e32f5",
       "range": {
         "startLine": 209,
         "startChar": 0,
@@ -242,6 +470,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d05fde65_c265e9c5",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-08T13:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "800a564c_a25384f0",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 29
+      },
+      "revId": "fde1bed40c3c278f8e36df06ad2e8f623d71a743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae532d5b_b32ab337",
@@ -255,6 +507,30 @@
       "writtenOn": "2025-01-06T07:17:38Z",
       "side": 1,
       "message": "Make the function static (see below for why it shouldn\u0027t be exported).\n\nMake the function take a `struct device *` argument.\n\nAlso, the cast is not needed, since any pointer can be directly cast to/from `void *`.\n\n```suggestion\nstatic unsigned int mtk_dramc_get_data_rate(struct device *dev)\n{\n\tstruct dramc_dev_t *dramc_dev_ptr \u003d dev_get_drvdata(dev);\n\tstruct fmeter_dev_t *fmeter_dev_ptr;\n```",
+      "range": {
+        "startLine": 479,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 57
+      },
+      "revId": "fde1bed40c3c278f8e36df06ad2e8f623d71a743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ba4150_2e6841a3",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-08T13:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae532d5b_b32ab337",
       "range": {
         "startLine": 479,
         "startChar": 0,
@@ -288,6 +564,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7613ec_e7ba67e2",
+        "filename": "drivers/memory/mediatek/dramc.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-08T13:04:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5966183_280239eb",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 28
+      },
+      "revId": "fde1bed40c3c278f8e36df06ad2e8f623d71a743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ff33d5e_3e7ceea7",
@@ -301,6 +601,24 @@
       "writtenOn": "2025-01-06T07:17:38Z",
       "side": 1,
       "message": "This file is only used from the driver itself, and it is quite short. Please fold it into the driver `.c` file.\n\n`mtk_dramc_get_data_rate()` only other user is a test/debug patch, and a bad case: that driver is calling this to just dump the value to userspace. One can already get the value from this device\u0027s sysfs entry. It should not be duplicated.",
+      "revId": "fde1bed40c3c278f8e36df06ad2e8f623d71a743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c9e71b_a25e277e",
+        "filename": "include/linux/soc/mediatek/dramc.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-08T13:04:05Z",
+      "side": 1,
+      "message": "dramc.h has been removed.",
+      "parentUuid": "9ff33d5e_3e7ceea7",
       "revId": "fde1bed40c3c278f8e36df06ad2e8f623d71a743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

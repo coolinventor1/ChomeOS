@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74bb154_57f38ab3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2025-01-08T12:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a288560_a08dfc5b",
+      "revId": "27a0b92d02e528a9c13f6d092784a6326c46ea6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae12728a_70008a62",

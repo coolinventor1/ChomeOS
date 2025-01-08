@@ -34,6 +34,24 @@
       "parentUuid": "6f566c68_62d48d42",
       "revId": "aacf0c2dc9012c8eccafafad48955758e838baa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b9649fa_68a7b5f6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 18
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-01-08T07:43:14Z",
+      "side": 1,
+      "message": "Could you help share why? why not put vender-specific behind?\n\nI did see the example that arm compatible string is after vender compatible string.\nhttps://elixir.bootlin.com/linux/v6.13-rc1/source/arch/arm64/boot/dts/nvidia/tegra234.dtsi#L3673",
+      "parentUuid": "fb9bd949_1e9075ec",
+      "revId": "aacf0c2dc9012c8eccafafad48955758e838baa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

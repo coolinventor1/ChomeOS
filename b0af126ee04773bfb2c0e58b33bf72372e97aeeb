@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ef839f_74a688d2",
+        "filename": "drivers/spi/spi-mtk-nor.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-08T11:09:48Z",
+      "side": 1,
+      "message": "`clk_bulk_unprepare`",
+      "revId": "b0af126ee04773bfb2c0e58b33bf72372e97aeeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0a97ede_2c848dc7",
+        "filename": "drivers/spi/spi-mtk-nor.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-08T11:09:48Z",
+      "side": 1,
+      "message": "`clk_bulk_prepare`",
+      "revId": "b0af126ee04773bfb2c0e58b33bf72372e97aeeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dbd3891_85f54b73",
+        "filename": "drivers/spi/spi-mtk-nor.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-08T11:09:48Z",
+      "side": 1,
+      "message": "`clk_bulk_disable` and then `clk_bulk_unprepare`",
+      "revId": "b0af126ee04773bfb2c0e58b33bf72372e97aeeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

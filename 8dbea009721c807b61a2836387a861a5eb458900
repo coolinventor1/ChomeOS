@@ -593,6 +593,30 @@
       },
       "revId": "8dbea009721c807b61a2836387a861a5eb458900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f8feb57_d5f67fb3",
+        "filename": "include/linux/soc/mediatek/mtk-mbox.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-08T04:17:36Z",
+      "side": 1,
+      "message": "Please just declare them separately.\n```suggestion\n\tunsigned int mbox         : 4;\n\tunsigned int offset       : 20;\n\tunsigned int recv_opt     : 2;\n\tunsigned int lock         : 2;\n\tunsigned int buf_full_opt : 2;\n\tunsigned int cb_ctx_opt   : 2;\n```",
+      "parentUuid": "4f4d34db_0913b335",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 22
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -52,6 +52,24 @@
       "parentUuid": "5b8185a2_0d87cf2c",
       "revId": "2f00a559d560d988950fed58c906b3826acb0c54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec63d58c_a51ce24f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-08T04:17:36Z",
+      "side": 1,
+      "message": "Seems ok to me. @fshao@chromium.org has final say.",
+      "parentUuid": "1167baeb_726df42c",
+      "revId": "2f00a559d560d988950fed58c906b3826acb0c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

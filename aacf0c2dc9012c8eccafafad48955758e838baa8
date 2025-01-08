@@ -16,6 +16,24 @@
       "message": "Reverse the order of compatible string. So are other smmu nodes.",
       "revId": "aacf0c2dc9012c8eccafafad48955758e838baa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb9bd949_1e9075ec",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 18
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-01-08T06:48:59Z",
+      "side": 1,
+      "message": "sorry, What\u0027s this meaning?\n\nShould we do like this:?\ncompatible \u003d \"mediatek,mt8196-mm-smmu\", \"arm,smmu-v3\";",
+      "parentUuid": "6f566c68_62d48d42",
+      "revId": "aacf0c2dc9012c8eccafafad48955758e838baa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

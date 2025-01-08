@@ -23,6 +23,7 @@ properties:
     oneOf:
       - enum:
           - mediatek,mt8192-disp-postmask
+          - mediatek,mt8196-disp-postmask
       - items:
           - enum:
               - mediatek,mt8186-disp-postmask

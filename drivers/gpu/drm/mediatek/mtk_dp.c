@@ -4868,6 +4868,7 @@ end:
 	mutex_unlock(&mtk_dp->hdcp_mutex);
 }
 
+/*
 static void mtk_dp_hdcp_enable(struct mtk_dp *mtk_dp)
 {
 	if (!mtk_dp->training_info.cable_plug_in || !mtk_dp->dp_ready || !mtk_dp->enabled) {
@@ -4879,6 +4880,7 @@ static void mtk_dp_hdcp_enable(struct mtk_dp *mtk_dp)
 	DP_MSG("[HDCP] dp start HDCP work\n");
 	queue_work(mtk_dp->hdcp_workqueue, &mtk_dp->hdcp_work);
 }
+*/
 
 static void mtk_dp_hdcp_prop_work(struct work_struct *work)
 {
@@ -4948,7 +4950,7 @@ static void mtk_dp_hdcp_atomic_check(struct mtk_dp *mtk_dp, struct drm_connector
 
 	if (enable) {
 		mtk_dp->hdcp_info.content_protection = DRM_MODE_CONTENT_PROTECTION_DESIRED;
-		mtk_dp_hdcp_enable(mtk_dp);
+		//mtk_dp_hdcp_enable(mtk_dp);
 	}
 }
 
@@ -5212,7 +5214,7 @@ static void mtk_dp_encoder_enable(struct drm_encoder *encoder)
 			DRM_MODE_CONTENT_PROTECTION_DESIRED) {
 			mtk_dp->hdcp_info.hdcp_content_type =
 				mtk_dp->connector_state->hdcp_content_type;
-			mtk_dp_hdcp_enable(mtk_dp);
+			//mtk_dp_hdcp_enable(mtk_dp);
 		}
 	}
 }

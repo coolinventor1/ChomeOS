@@ -140,6 +140,10 @@ void msm_devfreq_init(struct msm_gpu *gpu)
 {
 	struct msm_gpu_devfreq *df = &gpu->devfreq;
 	struct msm_drm_private *priv = gpu->dev->dev_private;
+<<<<<<< HEAD   (dccc90 CHROMIUM: arm64: dts: mediatek: mt8188: Fix aal's compatible)
+=======
+	int ret;
+>>>>>>> BRANCH (52f863 Linux 6.1.120)
 
 	/* We need target support to do devfreq */
 	if (!gpu->funcs->gpu_busy)
@@ -156,8 +160,17 @@ void msm_devfreq_init(struct msm_gpu *gpu)
 
 	mutex_init(&df->lock);
 
+<<<<<<< HEAD   (dccc90 CHROMIUM: arm64: dts: mediatek: mt8188: Fix aal's compatible)
 	dev_pm_qos_add_request(&gpu->pdev->dev, &df->boost_freq,
 			       DEV_PM_QOS_MIN_FREQUENCY, 0);
+=======
+	ret = dev_pm_qos_add_request(&gpu->pdev->dev, &df->boost_freq,
+				     DEV_PM_QOS_MIN_FREQUENCY, 0);
+	if (ret < 0) {
+		DRM_DEV_ERROR(&gpu->pdev->dev, "Couldn't initialize QoS\n");
+		return;
+	}
+>>>>>>> BRANCH (52f863 Linux 6.1.120)
 
 	msm_devfreq_profile.initial_freq = gpu->fast_rate;
 

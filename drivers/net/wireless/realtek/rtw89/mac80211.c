@@ -124,8 +124,11 @@ static int rtw89_ops_add_interface(struct ieee80211_hw *hw,
 				     IEEE80211_VIF_SUPPORTS_CQM_RSSI;
 
 	rtwvif->rtwdev = rtwdev;
+<<<<<<< HEAD   (dccc90 CHROMIUM: arm64: dts: mediatek: mt8188: Fix aal's compatible)
 	rtwvif->roc.state = RTW89_ROC_IDLE;
 	rtwvif->offchan = false;
+=======
+>>>>>>> BRANCH (52f863 Linux 6.1.120)
 	if (!rtw89_rtwvif_in_list(rtwdev, rtwvif))
 		list_add_tail(&rtwvif->list, &rtwdev->rtwvifs_list);
 

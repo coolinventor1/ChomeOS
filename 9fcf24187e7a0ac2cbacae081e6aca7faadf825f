@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28deef2e_70b0d743",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2025-01-09T11:26:25Z",
+      "side": 1,
+      "message": "FYI @tzungbi@chromium.org\n\nThis is enabled in v6.6 with git blame pointing to 59f19e8a4901(\"CHROMIUM: config: add initial skeleton\"). IMO re-enabling this in a CL like this one is the best option here.",
+      "revId": "9fcf24187e7a0ac2cbacae081e6aca7faadf825f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

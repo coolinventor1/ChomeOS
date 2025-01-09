@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bde03e2_46ab6d98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359130
+      },
+      "writtenOn": "2025-01-09T11:19:37Z",
+      "side": 1,
+      "message": "Hi David and Ruth,\n\nThanks for the review. Could you help to merge or someone could help check and mergr because HQ/Asus need to this patch to pass test and to be merged into M133 image.\n\nThanks!",
+      "revId": "27c14632cfe866551f940162795c91731f097a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

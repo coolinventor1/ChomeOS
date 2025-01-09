@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e45cfd2f_1446f537",
+        "filename": "drivers/misc/mediatek/vmm/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-09T13:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d889d7df_a1d72643",
+      "revId": "64c7f4489e91da738cbb10d63c9a0b48eed63bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fc8383d_87495985",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-03T08:09:45Z",
       "side": 1,
       "message": "remove this",
+      "revId": "64c7f4489e91da738cbb10d63c9a0b48eed63bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17223342_af4260b7",
+        "filename": "drivers/misc/mediatek/vmm/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-09T13:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fc8383d_87495985",
       "revId": "64c7f4489e91da738cbb10d63c9a0b48eed63bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +135,24 @@
       "writtenOn": "2025-01-03T08:09:45Z",
       "side": 1,
       "message": "lower case",
+      "revId": "64c7f4489e91da738cbb10d63c9a0b48eed63bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22c037a_0f614b69",
+        "filename": "drivers/misc/mediatek/vmm/mtk-vmm-notifier-mt8196.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-09T13:02:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "748f3b11_8d633a4c",
       "revId": "64c7f4489e91da738cbb10d63c9a0b48eed63bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

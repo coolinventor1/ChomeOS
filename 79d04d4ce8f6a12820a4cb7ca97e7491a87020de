@@ -33,6 +33,24 @@
       "message": "I think this is needed.",
       "revId": "79d04d4ce8f6a12820a4cb7ca97e7491a87020de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c623b911_5479eb96",
+        "filename": "drivers/memory/mediatek/mtk-dramc.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1429552
+      },
+      "writtenOn": "2025-01-09T07:48:12Z",
+      "side": 1,
+      "message": "Do you mean that device_remove_filexxx should not be called here?\nthanks~",
+      "parentUuid": "32642db9_dfb34c62",
+      "revId": "79d04d4ce8f6a12820a4cb7ca97e7491a87020de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

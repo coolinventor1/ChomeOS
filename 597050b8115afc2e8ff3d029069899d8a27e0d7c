@@ -33,6 +33,74 @@
       "message": "update 2",
       "revId": "597050b8115afc2e8ff3d029069899d8a27e0d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90296322_a2f6f1db",
+        "filename": "sound/soc/mediatek/common/mtk-afe-fe-dai.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-09T03:38:21Z",
+      "side": 1,
+      "message": "why make it public?",
+      "revId": "597050b8115afc2e8ff3d029069899d8a27e0d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ef1e31_f2d96066",
+        "filename": "sound/soc/mediatek/common/mtk-afe-fe-dai.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-09T03:38:21Z",
+      "side": 1,
+      "message": "why a buffer is needed?",
+      "revId": "597050b8115afc2e8ff3d029069899d8a27e0d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f2b9308_134419be",
+        "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-09T03:38:21Z",
+      "side": 1,
+      "message": "Why all of a sudden all platforms need to consider addresses in 64-bit? Are you sure this doesn\u0027t break existing platforms?",
+      "revId": "597050b8115afc2e8ff3d029069899d8a27e0d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9281bf1_40f32346",
+        "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-09T03:38:21Z",
+      "side": 1,
+      "message": "When upstreaming, you need to make this a separate patch to introduce a common API, and properly describe why this is needed. I don\u0027t know why (only) MT8196 AFE PCM need to copy buffer from userspace?",
+      "revId": "597050b8115afc2e8ff3d029069899d8a27e0d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

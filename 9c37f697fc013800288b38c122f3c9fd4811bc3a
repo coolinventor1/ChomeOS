@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3f754ae_fdba2e50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-09T11:00:16Z",
+      "side": 1,
+      "message": "I think you should apply your clean-ups to ToT (i.e., CL:6073724) instead of uploading to a separate CL here.",
+      "parentUuid": "f7cdb149_9d1131f4",
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fe66a9c_855eb996",
         "filename": "drivers/remoteproc/mtk_vcp_irq.c",
         "patchSetId": 6
@@ -54,6 +72,75 @@
         "startChar": 2,
         "endLine": 21,
         "endChar": 9
+      },
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7d88fe2_ca9c9977",
+        "filename": "drivers/remoteproc/mtk_vcp_loader.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-09T11:00:16Z",
+      "side": 1,
+      "message": "Why this? Use MACRO if you really need one.",
+      "range": {
+        "startLine": 42,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ee527a_5c0b3401",
+        "filename": "drivers/remoteproc/mtk_vcp_loader.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-09T11:00:16Z",
+      "side": 1,
+      "message": "This could totally be a local variable instead.",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "683f0d55_f92a1bf4",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-09T11:00:16Z",
+      "side": 1,
+      "message": "I didn\u0027t go through all these variables, but please prevent from using global variables if possible.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 49
       },
       "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

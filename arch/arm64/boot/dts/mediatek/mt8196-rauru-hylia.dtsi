@@ -63,6 +63,13 @@
 	};
 };
 
+&therm_intf{
+	mediatek,init-ttj-cpu = <115000>;
+	mediatek,init-ttj-gpu = <115000>;
+	mediatek,init-ttj-npu = <115000>;
+};
+
+
 &ap_i2c_ec_hid_kb {
 	status = "disabled";
 };

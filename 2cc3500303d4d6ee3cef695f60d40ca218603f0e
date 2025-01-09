@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fae884f_72546344",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-01-09T08:49:30Z",
+      "side": 1,
+      "message": "There\u0027s no rauru dtsi land yet, we might need to wait till this land with CHROMIUM first. @xavier.chang@mediatek.corp-partner.google.com will each device\u0027s dts handle by MTK or ODM themselve ?",
+      "revId": "2cc3500303d4d6ee3cef695f60d40ca218603f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

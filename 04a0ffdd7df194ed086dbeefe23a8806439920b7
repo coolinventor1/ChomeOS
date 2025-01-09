@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "844ad788_defde242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-01-09T06:16:59Z",
+      "side": 1,
+      "message": "We can choose to use merge or non merge irq flow. Currently we don\u0027t use the irq merge function and run on non-merge irq flow. Because only few numbers of dedicated irqs reserved for display usage (irq no: 450~475) and there are about more than one hundred of display IPs. Not all hw irq are needed and only few irqs are needed in currently drm sw flow. So we only register irq to the corresponding hw engine on demand.",
+      "parentUuid": "3f343de8_20c135ce",
+      "revId": "04a0ffdd7df194ed086dbeefe23a8806439920b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "650df2c9_1218d54c",

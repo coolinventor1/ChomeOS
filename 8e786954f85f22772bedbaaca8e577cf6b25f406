@@ -447,6 +447,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4fed9b1_6b07fc14",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-mt6681.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-09T06:24:44Z",
+      "side": 1,
+      "message": "No, I don\u0027t think so. In fact, soundcard is probed, but some audio routing configuration is missing. Add `audio-routing` property in dts is the proper way to fix this. (You can refer mt8188-geralt.dtsi).\n\nCalling `parse_dai_link_info` here is just a hacky solution. I don\u0027t think mt8196 is so much different from others that you need to do anything special.",
+      "parentUuid": "277492a6_d52cfef8",
+      "revId": "8e786954f85f22772bedbaaca8e577cf6b25f406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fbfa114_e116f997",
         "filename": "sound/soc/mediatek/mt8196/mt8196-mt6681.c",
         "patchSetId": 8

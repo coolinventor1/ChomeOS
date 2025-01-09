@@ -144,6 +144,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d45bd38_e7664dff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-09T07:27:39Z",
+      "side": 1,
+      "message": "Sounds like the merge flow would be inefficient.\n\nFor the non-merge flow, is the routing done in a dedicated block, like MMSYS? We should still try to find a way to model this in the device tree, without tying it to the software. Otherwise the same DT would not work if the software was somehow changed.",
+      "parentUuid": "9aa4d9ea_dff64b7a",
+      "revId": "04a0ffdd7df194ed086dbeefe23a8806439920b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "650df2c9_1218d54c",

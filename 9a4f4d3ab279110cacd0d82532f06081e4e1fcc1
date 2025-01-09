@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b88b7414_af707b57",
+        "filename": "drivers/clk/mediatek/clk-mt8196-mfg.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-09T15:32:18Z",
+      "side": 1,
+      "message": "`mediatek,mt8196-mfgpll-pll-ctrl`\nDo not use \u0027_\u0027 in compatible string when upstream. Use \u0027-\u0027 instead. Also change the other compatible string. If I remember correctly, fshao@ has already added underscoreless version in device tree and add TODO for removing underscore version. Hence, I think this might be fine at this moment.",
+      "revId": "9a4f4d3ab279110cacd0d82532f06081e4e1fcc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

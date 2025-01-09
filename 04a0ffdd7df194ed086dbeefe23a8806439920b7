@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4539233_049a9620",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-01-09T06:36:44Z",
+      "side": 1,
+      "message": "Excluding SW consideration, the DTS describe the hw resource. Our HW did not reserve one irq for each hw ip. So I can only add irq for selected hw. Does it make sense?",
+      "parentUuid": "d79fc05a_c99eebcb",
+      "revId": "04a0ffdd7df194ed086dbeefe23a8806439920b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "650df2c9_1218d54c",

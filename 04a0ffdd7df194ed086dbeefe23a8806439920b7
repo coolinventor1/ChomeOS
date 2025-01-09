@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af7961b_d03a53e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-09T06:40:11Z",
+      "side": 1,
+      "message": "Is the IRQ physically connected to the hardware block? If yes, then describe it.\n\nAsking because in the commented interrupts you removed, `disp0_mutex` and `disp1_mutex` have the same number.",
+      "parentUuid": "f4539233_049a9620",
+      "revId": "04a0ffdd7df194ed086dbeefe23a8806439920b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "650df2c9_1218d54c",

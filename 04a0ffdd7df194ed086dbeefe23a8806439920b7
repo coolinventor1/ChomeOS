@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f343de8_20c135ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-09T04:44:31Z",
+      "side": 1,
+      "message": "Is it an actual interrupt controller that has status, can mask and and clear?\nIf so then an M:N interrupt controller should be modeled.\n\nOr does it simply merge the selected interrupt lines together (like with OR gates)?\nThat is interrupt line sharing and is perfectly fine. It is not special in this regard. OS is perfectly capable of handling this.",
+      "parentUuid": "2c1cea96_6f40b914",
+      "revId": "04a0ffdd7df194ed086dbeefe23a8806439920b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "650df2c9_1218d54c",

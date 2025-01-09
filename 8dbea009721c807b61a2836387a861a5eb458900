@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce96de0_eeaa8e8f",
+        "filename": "drivers/mailbox/mtk-mbox-mailbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "873fdc11_73e913b7",
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "088a8482_81e0c4ad",
@@ -137,6 +155,30 @@
       "writtenOn": "2024-12-24T04:55:49Z",
       "side": 1,
       "message": "Wrong indentation. Same for a few other lines below.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a00fb5_9c6c1bd2",
+        "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "088a8482_81e0c4ad",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -172,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e2d9533_48c03ce0",
+        "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "The trysend and send is the same as structure rpmsg_endpoint_ops in the mtk_rpmsg.c",
+      "parentUuid": "ae528f30_7b72c718",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 1
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33730a91_281243bd",
         "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
         "patchSetId": 10
@@ -183,6 +249,24 @@
       "writtenOn": "2024-12-24T04:55:49Z",
       "side": 1,
       "message": "Remove one blank line here.",
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fcb3283_09632706",
+        "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33730a91_281243bd",
       "revId": "8dbea009721c807b61a2836387a861a5eb458900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -200,6 +284,30 @@
       "writtenOn": "2024-12-24T04:55:49Z",
       "side": 1,
       "message": "Clean this up.",
+      "range": {
+        "startLine": 196,
+        "startChar": 1,
+        "endLine": 196,
+        "endChar": 20
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d6d877_ef6caec5",
+        "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb8438d0_fa2378d3",
       "range": {
         "startLine": 196,
         "startChar": 1,
@@ -233,6 +341,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6d5ff6_3a3dc20d",
+        "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8db23461_db5c4d03",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 0
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33f27894_def4d83c",
@@ -250,6 +382,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77755371_421e6006",
+        "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33f27894_def4d83c",
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7e68af0_3a0cca09",
@@ -263,6 +413,30 @@
       "writtenOn": "2024-12-24T04:55:49Z",
       "side": 1,
       "message": "I wonder if we can use `memcpy_toio` for this function.",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "782f666e_0ce0c9b9",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7e68af0_3a0cca09",
       "range": {
         "startLine": 23,
         "startChar": 5,
@@ -296,6 +470,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad63bbb5_7f4166a8",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e0432f1_55bbfdf9",
+      "range": {
+        "startLine": 482,
+        "startChar": 1,
+        "endLine": 482,
+        "endChar": 19
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da2f0d1d_c0d0d672",
@@ -309,6 +507,30 @@
       "writtenOn": "2024-12-24T04:55:49Z",
       "side": 1,
       "message": "Shouldn\u0027t use tab here.",
+      "range": {
+        "startLine": 722,
+        "startChar": 48,
+        "endLine": 722,
+        "endChar": 49
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edba9ea6_d02eab22",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da2f0d1d_c0d0d672",
       "range": {
         "startLine": 722,
         "startChar": 48,
@@ -344,6 +566,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85a21afc_5c697b31",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "If pdev is null, returning an error doesn\u0027t make much sense. Since this set of mailbox drivers is compatible with many modules, I don\u0027t want to modify the existing mechanism.",
+      "parentUuid": "ba3221fd_725e15ff",
+      "range": {
+        "startLine": 751,
+        "startChar": 1,
+        "endLine": 751,
+        "endChar": 10
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bc92fb3_5635d6bf",
         "filename": "drivers/soc/mediatek/mtk-mbox.c",
         "patchSetId": 10
@@ -355,6 +601,30 @@
       "writtenOn": "2024-12-24T04:55:49Z",
       "side": 1,
       "message": "Use `dev_err`",
+      "range": {
+        "startLine": 757,
+        "startChar": 3,
+        "endLine": 757,
+        "endChar": 9
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe838d4_0fcda4aa",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bc92fb3_5635d6bf",
       "range": {
         "startLine": 757,
         "startChar": 3,
@@ -390,6 +660,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4dfefca1_9a19c344",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Three of them care about the return value, while the other three only need a status report. I think it might be possible not to make any changes.",
+      "parentUuid": "021004a4_5ae106e0",
+      "range": {
+        "startLine": 760,
+        "startChar": 0,
+        "endLine": 798,
+        "endChar": 3
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "588ed1d0_0ac244ef",
         "filename": "drivers/soc/mediatek/mtk-mbox.c",
         "patchSetId": 10
@@ -401,6 +695,30 @@
       "writtenOn": "2024-12-24T04:55:49Z",
       "side": 1,
       "message": "```\nif (!mbdev || mbox \u003e\u003d mbdec-\u003ecount)\n\treturn;\n```\nSame for below.",
+      "range": {
+        "startLine": 831,
+        "startChar": 1,
+        "endLine": 834,
+        "endChar": 9
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33821c9f_dceececf",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "588ed1d0_0ac244ef",
       "range": {
         "startLine": 831,
         "startChar": 1,
@@ -434,6 +752,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37886fd3_af6b9824",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b832e97c_a7c2f1c9",
+      "range": {
+        "startLine": 862,
+        "startChar": 2,
+        "endLine": 862,
+        "endChar": 3
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e439742_b9901b22",
@@ -447,6 +789,30 @@
       "writtenOn": "2024-12-24T04:55:49Z",
       "side": 1,
       "message": "Merge these two `if`\u0027s. Same for other similar functions.",
+      "range": {
+        "startLine": 965,
+        "startChar": 0,
+        "endLine": 967,
+        "endChar": 32
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b37e7ded_104dc2a7",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e439742_b9901b22",
       "range": {
         "startLine": 965,
         "startChar": 0,
@@ -482,6 +848,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12e247cb_7d29b7f4",
+        "filename": "drivers/soc/mediatek/mtk_tinysys_ipi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "I remove this in upstream driver. Could we ignore this?",
+      "parentUuid": "e30c4f7a_e70aeb6a",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "080e1182_b33dbc4e",
         "filename": "drivers/soc/mediatek/mtk_tinysys_ipi.c",
         "patchSetId": 10
@@ -493,6 +883,30 @@
       "writtenOn": "2024-12-24T04:55:49Z",
       "side": 1,
       "message": "This should be in debug verbosity. Also, please use `dev_*` variant if possible for the whole driver. I think you should include `struct device` pointer to the `mtk_ipi_device`.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 32
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f83fa388_e19081eb",
+        "filename": "drivers/soc/mediatek/mtk_tinysys_ipi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "080e1182_b33dbc4e",
       "range": {
         "startLine": 216,
         "startChar": 0,
@@ -526,6 +940,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "607f3659_b97e6f5a",
+        "filename": "drivers/soc/mediatek/mtk_tinysys_ipi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60d0276f_a4dbd2e6",
+      "range": {
+        "startLine": 325,
+        "startChar": 8,
+        "endLine": 325,
+        "endChar": 12
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb602e28_5c86ba44",
@@ -549,6 +987,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a8fd6c_be10d53a",
+        "filename": "include/linux/rpmsg/mtk_rpmsg.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb602e28_5c86ba44",
+      "range": {
+        "startLine": 36,
+        "startChar": 25,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c055460_6fefc4c0",
@@ -562,6 +1024,30 @@
       "writtenOn": "2024-12-24T04:55:49Z",
       "side": 1,
       "message": "These documents are pretty detailed. Change them to kernel-doc style (like `struct mtk_ipi_device` above) to make them even nicer?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 3
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "413776f2_0dcaec9c",
+        "filename": "include/linux/soc/mediatek/mtk-mbox.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c055460_6fefc4c0",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -609,6 +1095,30 @@
       "side": 1,
       "message": "Please just declare them separately.\n```suggestion\n\tunsigned int mbox         : 4;\n\tunsigned int offset       : 20;\n\tunsigned int recv_opt     : 2;\n\tunsigned int lock         : 2;\n\tunsigned int buf_full_opt : 2;\n\tunsigned int cb_ctx_opt   : 2;\n```",
       "parentUuid": "4f4d34db_0913b335",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 22
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f66158_756760a3",
+        "filename": "include/linux/soc/mediatek/mtk-mbox.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-09T15:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f8feb57_d5f67fb3",
       "range": {
         "startLine": 118,
         "startChar": 0,

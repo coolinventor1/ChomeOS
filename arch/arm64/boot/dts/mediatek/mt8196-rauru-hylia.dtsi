@@ -63,6 +63,13 @@
 	};
 };
 
+&therm_intf{
+	init-ttj-cpu = <115000>;
+	init-ttj-gpu = <115000>;
+	init-ttj-npu = <115000>;
+};
+
+
 &ap_i2c_ec_hid_kb {
 	status = "disabled";
 };

@@ -143,6 +143,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "11da591e_ef38f44a",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-cm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-09T06:09:25Z",
+      "side": 1,
+      "message": "There\u0027s no need to go crazy on the data structures.\n\nThe set of registers for CM0, CM1, CM2 look the same. The only difference is the register offset. See next comment.",
+      "parentUuid": "7144494f_aaa2ffc0",
+      "revId": "8e786954f85f22772bedbaaca8e577cf6b25f406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "817a24d8_1a839600",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-cm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-09T06:09:25Z",
+      "side": 1,
+      "message": "Instead of having a big table of register bitmask and shifts, which is 99% the same, just take advantage of the shared layout and offsets of the registers and use the macros here. \n\n```suggestion\n\tint reg \u003d AFE_CM0_CON0 + 0x10 * id;\n\n\t/* update cnt */\n\tmtk_regmap_update_bits(afe-\u003eregmap, AFE_CM0_UPDATE_CNT_MASK, update_val,\n\t\t\t       AFE_CM0_UPDATE_CNT_SFT);\n```\n\nSame goes for every other use of `cm_data`.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 55
+      },
+      "revId": "8e786954f85f22772bedbaaca8e577cf6b25f406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d99bea0b_cea8642e",
         "filename": "sound/soc/mediatek/mt8196/mt8196-afe-cm.c",
         "patchSetId": 8

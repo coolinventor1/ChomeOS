@@ -827,6 +827,8 @@ static PVRSRV_ERROR _CheckPriority(PVRSRV_RGXDEV_INFO *psDevInfo,
 	{
 		DLLIST_NODE *psNode, *psNext;
 
+		OSWRLockAcquireRead(psDevInfo->hCommonCtxtListLock);
+
 		dllist_foreach_node(&psDevInfo->sCommonCtxtListHead, psNode, psNext)
 		{
 			RGX_SERVER_COMMON_CONTEXT *psThisContext =
@@ -839,6 +841,8 @@ static PVRSRV_ERROR _CheckPriority(PVRSRV_RGXDEV_INFO *psDevInfo,
 				return PVRSRV_ERROR_INVALID_PARAMS;
 			}
 		}
+
+		OSWRLockReleaseRead(psDevInfo->hCommonCtxtListLock);
 	}
 
 	return PVRSRV_OK;

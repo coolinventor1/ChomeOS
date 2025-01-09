@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd76fec_2100f725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-09T07:53:03Z",
+      "side": 1,
+      "message": "These do not seem like actual hardware devices. They do not belong in the device tree.",
+      "revId": "f5a233a6805eb5eead7ec9ab9acc69b8d9a2ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

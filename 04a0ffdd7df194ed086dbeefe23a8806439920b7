@@ -162,6 +162,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0701daaa_9aecd6ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-01-09T08:04:59Z",
+      "side": 1,
+      "message": "Yes, the routing config is done in MMSYS block. For the current hw design, it did need sw config irq routing. I don\u0027t see any other better way for this. I will be pleased if you have any suggestion. Thanks:)",
+      "parentUuid": "1d45bd38_e7664dff",
+      "revId": "04a0ffdd7df194ed086dbeefe23a8806439920b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "650df2c9_1218d54c",

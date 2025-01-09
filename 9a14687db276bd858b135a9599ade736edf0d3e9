@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9268b245_b2122929",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 26
+      },
+      "lineNbr": 2324,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-09T04:40:02Z",
+      "side": 1,
+      "message": "Add empty line between child nodes.",
+      "revId": "9a14687db276bd858b135a9599ade736edf0d3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5ac7b2_87661fb7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 26
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-09T04:40:02Z",
+      "side": 1,
+      "message": "No need for `clock-names` if there is only one.",
+      "revId": "9a14687db276bd858b135a9599ade736edf0d3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

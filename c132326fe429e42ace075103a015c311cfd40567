@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f481a383_33e27a7c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 26
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-09T04:40:02Z",
+      "side": 0,
+      "message": "Normally this should be done to the original patch that added the extra line. Since all the WIP dts patches will likely get squashed together, there\u0027s no need.",
+      "revId": "c132326fe429e42ace075103a015c311cfd40567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -561,6 +561,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c409b935_dd99edb7",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-mt6681.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-09T11:10:46Z",
+      "side": 1,
+      "message": "I can add something to `audio-routing` in DT, to make `parse_dai_link_info()` being called in common probe",
+      "parentUuid": "1b630b0d_568a56f5",
+      "revId": "8e786954f85f22772bedbaaca8e577cf6b25f406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fbfa114_e116f997",
         "filename": "sound/soc/mediatek/mt8196/mt8196-mt6681.c",
         "patchSetId": 8

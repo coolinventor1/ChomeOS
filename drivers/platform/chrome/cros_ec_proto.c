@@ -112,10 +112,13 @@ static int cros_ec_xfer_command(struct cros_ec_device *ec_dev, struct cros_ec_co
 	int ret;
 	int (*xfer_fxn)(struct cros_ec_device *ec, struct cros_ec_command *msg);
 
-	if (ec_dev->proto_version > 2)
+	if (ec_dev->proto_version > 2) {
+		dev_err(ec_dev->dev, "%s: Using pkt_xfer", __func__);
 		xfer_fxn = ec_dev->pkt_xfer;
-	else
+	} else {
+		dev_err(ec_dev->dev, "%s: Using cmd_xfer", __func__);
 		xfer_fxn = ec_dev->cmd_xfer;
+	}
 
 	if (!xfer_fxn) {
 		/*
@@ -127,6 +130,7 @@ static int cros_ec_xfer_command(struct cros_ec_device *ec_dev, struct cros_ec_co
 		return -EIO;
 	}
 
+	dev_err(ec_dev->dev, "%s: Sending actual command (0x%02x)", __func__, msg->command);
 	trace_cros_ec_request_start(msg);
 	ret = (*xfer_fxn)(ec_dev, msg);
 	trace_cros_ec_request_done(msg, ret);
@@ -182,8 +186,13 @@ static int cros_ec_send_command(struct cros_ec_device *ec_dev, struct cros_ec_co
 {
 	int ret = cros_ec_xfer_command(ec_dev, msg);
 
-	if (msg->result == EC_RES_IN_PROGRESS)
+	dev_err(ec_dev->dev, "%s: Sent command (0x%02x): ret: %d", __func__, msg->command, ret);
+
+	if (msg->result == EC_RES_IN_PROGRESS) {
+		dev_err(ec_dev->dev, "%s: EC res in progress...", __func__);
 		ret = cros_ec_wait_until_complete(ec_dev, &msg->result);
+		dev_err(ec_dev->dev, "%s: Wait complete done? %d", __func__, ret);
+	}
 
 	return ret;
 }

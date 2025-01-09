@@ -52,6 +52,24 @@
       "parentUuid": "6a51d6bf_4de88dca",
       "revId": "5fab105fb4e43aad1cbfcc38a987817bc81f0bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d35282_fe4aaafb",
+        "filename": "drivers/spi/spi-mtk-nor.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-09T13:07:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fccef44_c9b6e353",
+      "revId": "5fab105fb4e43aad1cbfcc38a987817bc81f0bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

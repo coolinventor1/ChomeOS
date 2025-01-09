@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2902a825_2142c700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2025-01-09T11:27:48Z",
+      "side": 1,
+      "message": "FYI @tzungbi@chromium.org\n\nSame story as crrev/c/6162979",
+      "revId": "bfef30a9f18d8561cae11b23e871a3dd7a387e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

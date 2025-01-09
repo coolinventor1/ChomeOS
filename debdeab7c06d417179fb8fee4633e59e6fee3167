@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1d3c735_a570d8d5",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-09T04:10:04Z",
+      "side": 1,
+      "message": "This is not fixed. Remove those duplications with some helper function.",
+      "parentUuid": "7d560985_fd739e78",
+      "range": {
+        "startLine": 537,
+        "startChar": 5,
+        "endLine": 537,
+        "endChar": 31
+      },
+      "revId": "debdeab7c06d417179fb8fee4633e59e6fee3167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db0137a3_2117f33e",
         "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
         "patchSetId": 2
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "db0137a3_2117f33e",
+      "range": {
+        "startLine": 605,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 10
+      },
+      "revId": "debdeab7c06d417179fb8fee4633e59e6fee3167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1daefb7f_49d59787",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-09T04:10:04Z",
+      "side": 1,
+      "message": "You removed `else if` and changed the behavior. Is it expected?",
+      "parentUuid": "9cdca550_9cba0835",
       "range": {
         "startLine": 605,
         "startChar": 0,

@@ -34,6 +34,24 @@
       "parentUuid": "01321ba7_7eb2be86",
       "revId": "490f55ed13bd3237064198b1b20816e8014d2c84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b241104_589627b8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-rev0.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-09T16:32:27Z",
+      "side": 1,
+      "message": "ChenYu, HsinTe and I had a discussion. We all agree that this has to be removed, so all DAI links will be registered in a fixed order, not that you can arbitrarily update `mediatek,dai-link` and change the registration order to affact the DAI link IDs.\n\nBut upon removing that, audio won\u0027t work without fixing UCM config altogether. So here the thing for you to do:\n\n1. Squash your audio related DT changes into this base CL, especially the ones related to `mediatek,dai-link`.\n2. Move `mediatek,dai-link` to a separate TEST-ONLY CL (so we can drop it easily in near future, but without immediately breaking audio)\n\nTo this point, all headphone, speaker and external display audio should still work normally\n\n3. Find Google audio owner to figure out what those DAI link ID will be if you remove the TEST-ONLY CL in (2), update UCM config accordingly, and then drop that TEST-ONLY CL.\n\n+Baili for viz.",
+      "parentUuid": "e942d9e5_27c934b1",
+      "revId": "490f55ed13bd3237064198b1b20816e8014d2c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

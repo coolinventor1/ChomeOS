@@ -34,6 +34,24 @@
       ],
       "revId": "befe2539e7effcef7c08d47ea97d6ddd2e7883de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c91772_a0477a9f",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_util.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2025-01-10T17:57:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c3f4584_1b475abd",
+      "revId": "befe2539e7effcef7c08d47ea97d6ddd2e7883de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

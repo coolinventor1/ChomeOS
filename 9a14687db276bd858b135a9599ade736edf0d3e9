@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d81321e_74887818",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 26
+      },
+      "lineNbr": 2324,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2025-01-10T17:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9268b245_b2122929",
+      "revId": "9a14687db276bd858b135a9599ade736edf0d3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c5ac7b2_87661fb7",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-09T04:40:02Z",
       "side": 1,
       "message": "No need for `clock-names` if there is only one.",
+      "revId": "9a14687db276bd858b135a9599ade736edf0d3e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b0ea2b_3169ee0c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 26
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2025-01-10T17:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c5ac7b2_87661fb7",
       "revId": "9a14687db276bd858b135a9599ade736edf0d3e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9658cdc_4d961434",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-10T01:36:50Z",
+      "side": 1,
+      "message": "Currently, TOT 6073724 is not to update, need squash mailbox patch、vdec patch、vmm patch、vcp atf patch、vcp dts node patch、vcp config patch synchronously update.",
+      "parentUuid": "53f4dd0a_228d7f74",
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fe66a9c_855eb996",
         "filename": "drivers/remoteproc/mtk_vcp_irq.c",
         "patchSetId": 6

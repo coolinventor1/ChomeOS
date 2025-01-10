@@ -209,7 +209,7 @@ static int parse_ce_bin(struct device *dev, const struct firmware *fw, void *res
 	sec_info_ptr->ce_bin_ofs = 0x100000 + roundup(sizeof(*sec_info_ptr), 16);
 	resv_ce_va = resv_mem_va + sec_info_ptr->ce_bin_ofs;
 
-	while (hdr->magic == PT_MAGIC) {
+	while (hdr->magic == PT_MAGIC && ret) {
 		img = ((const void *) hdr) + hdr->hdr_size;
 		dev_info(dev, "Rhdr->hdr_size= 0x%x\n", hdr->hdr_size);
 		dev_info(dev, "img address is %p\n", img);

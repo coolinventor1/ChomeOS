@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fa79cf_91566e8a",
+        "filename": "drivers/cpufreq/Kconfig.arm",
+        "patchSetId": 8
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-10T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a455ab65_c02a14a0",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c96f727_7776fbe4",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-16T05:06:19Z",
       "side": 1,
       "message": "Move to be the next of ARM_OMAP2PLUS_CPUFREQ",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23099c57_c7ee8dcd",
+        "filename": "drivers/cpufreq/Makefile",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-10T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c96f727_7776fbe4",
       "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "774cda93_7636d911",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-10T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f342fbf0_67808420",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c22a6a8_09ceb14a",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-12-16T05:06:19Z",
       "side": 1,
       "message": "I don\u0027t find where this function being called.",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44dc4b81_bce66442",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-10T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c22a6a8_09ceb14a",
       "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a2d869_2cb31927",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-10T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52a2c049_5ea6ad2c",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a84ef0d_3a1c0477",
@@ -99,6 +189,24 @@
       "writtenOn": "2024-12-16T05:06:19Z",
       "side": 1,
       "message": "Is `platform_get_resource`+`request_mem_region`+`ioremap` equvilent to  `devm_platform_ioremap_resource`? or maybe `devm_platform_ioremap_resource_byname` if you give it a name.",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7dd8ae5_e2fb196c",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-10T10:45:46Z",
+      "side": 1,
+      "message": "The address has overlapping parts and cannot use devm_platform_ioremap_resource_byname repeated mapping",
+      "parentUuid": "5a84ef0d_3a1c0477",
       "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda2f770_8af0ce6f",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-10T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9a560d3_aeb4a0b8",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1680bec2_869fe658",
@@ -137,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b941be_a291ac6c",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-10T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1680bec2_869fe658",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dba811c9_2b265e57",
@@ -150,6 +294,24 @@
       "writtenOn": "2024-12-16T05:06:19Z",
       "side": 1,
       "message": "I didn\u0027t fine this node?",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bcef91a_15bc37b2",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-10T10:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dba811c9_2b265e57",
       "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

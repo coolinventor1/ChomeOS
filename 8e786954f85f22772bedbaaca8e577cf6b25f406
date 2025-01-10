@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "296473c8_edd4f76a",
+        "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-10T14:26:23Z",
+      "side": 1,
+      "message": "Sorry, I mean 0xfffffffff0 instead of 0xFFFFFFFFF0.",
+      "parentUuid": "849c0f06_d93de3a6",
+      "revId": "8e786954f85f22772bedbaaca8e577cf6b25f406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28a024c5_c677893e",
         "filename": "sound/soc/mediatek/mt8196/mt8196-afe-clk.c",
         "patchSetId": 8

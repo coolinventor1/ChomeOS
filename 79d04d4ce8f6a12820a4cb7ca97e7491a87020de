@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2d1ca9_6835e2c1",
+        "filename": "drivers/memory/mediatek/mtk-dramc.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-10T14:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05065ec3_8cd9fe9d",
+      "revId": "79d04d4ce8f6a12820a4cb7ca97e7491a87020de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32642db9_dfb34c62",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Yes, kernel will do that, so you don\u0027t need to do it yourself.",
       "parentUuid": "c623b911_5479eb96",
+      "revId": "79d04d4ce8f6a12820a4cb7ca97e7491a87020de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90aa4967_c467b76d",
+        "filename": "drivers/memory/mediatek/mtk-dramc.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-10T14:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3736d60b_62ceff4e",
       "revId": "79d04d4ce8f6a12820a4cb7ca97e7491a87020de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

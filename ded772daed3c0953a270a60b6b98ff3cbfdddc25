@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d502c5_a7491d69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2025-01-10T18:03:37Z",
+      "side": 1,
+      "message": "Fixed comment on PS:32",
+      "revId": "ded772daed3c0953a270a60b6b98ff3cbfdddc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

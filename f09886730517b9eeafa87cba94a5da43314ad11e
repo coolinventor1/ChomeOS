@@ -16,6 +16,24 @@
       "message": "Please explain what is hwccf.",
       "revId": "f09886730517b9eeafa87cba94a5da43314ad11e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf9a052_ad419389",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-01-10T01:20:05Z",
+      "side": 1,
+      "message": "hwccf refers to using a voting mechanism to control the clock, where different CPUs can vote to determine the clock state without the need for software synchronization.\nWe will replace the hwcff with vote.",
+      "parentUuid": "a4e2b4df_a1dd3a98",
+      "revId": "f09886730517b9eeafa87cba94a5da43314ad11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

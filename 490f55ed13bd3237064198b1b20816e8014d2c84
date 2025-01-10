@@ -52,6 +52,24 @@
       "parentUuid": "e942d9e5_27c934b1",
       "revId": "490f55ed13bd3237064198b1b20816e8014d2c84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cbc2dcb_66108216",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-rev0.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2025-01-10T12:46:22Z",
+      "side": 1,
+      "message": "Agreed. We should separate the parts with `mediatek,dai-link` in a separate CL so that it\u0027s easier to merge the removal with the UCM config changes.\n\nAlso, the same should also be done for the DTS of navi and hylia.",
+      "parentUuid": "6b241104_589627b8",
+      "revId": "490f55ed13bd3237064198b1b20816e8014d2c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

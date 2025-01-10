@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e2c1075_ec2062b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-10T11:15:34Z",
+      "side": 1,
+      "message": "I agree, after that we\u0027ll give +2 and start landing",
+      "parentUuid": "d4db4702_d317f5de",
+      "revId": "3580f29a0aa6ad8fa34e1e60971bed92bb4b7ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b959448_c0e46a2c",
         "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
         "patchSetId": 30

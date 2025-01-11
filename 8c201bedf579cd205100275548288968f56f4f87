@@ -16,6 +16,23 @@
       "message": "please squash",
       "revId": "8c201bedf579cd205100275548288968f56f4f87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "142c8a4c_f9428f42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-11T15:43:34Z",
+      "side": 1,
+      "message": "I took a look and this LGTM, just squash and we can land the SMI part",
+      "revId": "8c201bedf579cd205100275548288968f56f4f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

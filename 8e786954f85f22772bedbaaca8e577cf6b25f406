@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "957ddb2c_6233e590",
+        "filename": "sound/soc/mediatek/common/mtk-afe-platform-driver.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-11T08:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "296473c8_edd4f76a",
+      "revId": "8e786954f85f22772bedbaaca8e577cf6b25f406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28a024c5_c677893e",
@@ -591,6 +609,24 @@
       "side": 1,
       "message": "I can add something to `audio-routing` in DT, to make `parse_dai_link_info()` being called in common probe",
       "parentUuid": "1b630b0d_568a56f5",
+      "revId": "8e786954f85f22772bedbaaca8e577cf6b25f406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4d8678_74ede5a0",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-mt6681.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 3709704
+      },
+      "writtenOn": "2025-01-11T08:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c409b935_dd99edb7",
       "revId": "8e786954f85f22772bedbaaca8e577cf6b25f406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b3af80_514d0f3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 30
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-11T14:15:48Z",
+      "side": 1,
+      "message": "UPSTREAM-TASK\u003db:356073834",
+      "revId": "07abf04e5e64ef7caa2d352448a367b4222ee040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d5c4535_55a3c913",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-11T14:15:48Z",
+      "side": 1,
+      "message": "Don\u0027t want to be too picky given the current status... but at least drop the lines that are appearently unused or for debugging. Then we land this, and you fix DT properties on the fly when upstreaming PMIC driver.",
+      "revId": "07abf04e5e64ef7caa2d352448a367b4222ee040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81641ef5_4af86f15",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6316.dtsi",
+        "patchSetId": 30
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-11T14:15:48Z",
+      "side": 1,
+      "message": "Drop all the -debug nodes. Here and below.\n\nIf you really need them for debugging, move them into a separate TEST-ONLY CL so we can only land the lines for actual regulator description.",
+      "revId": "07abf04e5e64ef7caa2d352448a367b4222ee040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ccf833_58e4e7ab",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 30
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-11T14:15:48Z",
+      "side": 1,
+      "message": "I doubt if they are real HW properties, but given the time we left I don\u0027t want to make it a hard blocker.\n\nBut be sure to handle them properly when upstreaming. PMIF driver is upstreamed and adding incorrect DT properties will very likely be rejected.",
+      "range": {
+        "startLine": 1451,
+        "startChar": 0,
+        "endLine": 1452,
+        "endChar": 28
+      },
+      "revId": "07abf04e5e64ef7caa2d352448a367b4222ee040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -228,6 +228,7 @@ struct mtk_pcie_lane_efuse {
  * @sw_efuse_supported: support software to load eFuse data
  */
 struct mtk_pcie_phy_data {
+	int num_lanes;
 	bool sw_efuse_supported;
 	int (*phy_init)(struct phy *phy);
 };
@@ -433,11 +434,6 @@ static int mtk_pcie_phy_probe(struct platform_device *pdev)
 				     "Failed to create PCIe phy\n");
 
 	pcie_phy->dev = dev;
-	ret = of_property_read_u32(dev->of_node, "num-lanes", &pcie_phy->num_lanes);
-	if (ret) {
-		dev_info(dev, "Failed to get num-lanes, set as 1\n");
-		pcie_phy->num_lanes = 1;
-	}
 
 	/* Some PHY may not have clks, only print warning in that case */
 	pcie_phy->num_clks = devm_clk_bulk_get_all(dev, &pcie_phy->clks);
@@ -447,6 +443,16 @@ static int mtk_pcie_phy_probe(struct platform_device *pdev)
 	pcie_phy->data = of_device_get_match_data(dev);
 	if (!pcie_phy->data)
 		return dev_err_probe(dev, -EINVAL, "Failed to get phy data\n");
+
+	ret = of_property_read_u32(dev->of_node, "num-lanes", &pcie_phy->num_lanes);
+	if (ret) {
+		if (pcie_phy->data->num_lanes) {
+			pcie_phy->num_lanes = pcie_phy->data->num_lanes;
+		} else {
+			dev_info(dev, "Failed to get num-lanes, set as 1\n");
+			pcie_phy->num_lanes = 1;
+		}
+	}
 
 	if (pcie_phy->data->sw_efuse_supported) {
 		/*
@@ -702,6 +708,7 @@ static int mtk_pcie_phy_init_8196(struct phy *phy)
 }
 
 static const struct mtk_pcie_phy_data mt8195_data = {
+	.num_lanes = 2,
 	.sw_efuse_supported = true,
 };
 

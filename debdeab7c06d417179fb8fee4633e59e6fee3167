@@ -213,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad2e68c_abe97f44",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-11T09:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1d3c735_a570d8d5",
+      "range": {
+        "startLine": 537,
+        "startChar": 5,
+        "endLine": 537,
+        "endChar": 31
+      },
+      "revId": "debdeab7c06d417179fb8fee4633e59e6fee3167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db0137a3_2117f33e",
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "You removed `else if` and changed the behavior. Is it expected?",
       "parentUuid": "9cdca550_9cba0835",
+      "range": {
+        "startLine": 605,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 10
+      },
+      "revId": "debdeab7c06d417179fb8fee4633e59e6fee3167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e252191_b7c694f1",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-11T09:25:08Z",
+      "side": 1,
+      "message": "Sorry， rdy and reg value must same to 1 (set rdy bit) or 0 (clr rdy bit).\n\nIt is need wait VCP HW return ack, can to determine VCP Status.\n\nThis is fix done on patchset8",
+      "parentUuid": "1daefb7f_49d59787",
       "range": {
         "startLine": 605,
         "startChar": 0,

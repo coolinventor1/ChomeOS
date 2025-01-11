@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d72250c7_9cd91a4c",
+        "filename": "drivers/remoteproc/mtk_vcp_irq.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-11T09:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fe66a9c_855eb996",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7d88fe2_ca9c9977",
@@ -136,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "025f8dab_05095119",
+        "filename": "drivers/remoteproc/mtk_vcp_loader.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-11T09:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7d88fe2_ca9c9977",
+      "range": {
+        "startLine": 42,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62ee527a_5c0b3401",
@@ -149,6 +197,30 @@
       "writtenOn": "2025-01-09T11:00:16Z",
       "side": 1,
       "message": "This could totally be a local variable instead.",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94991859_4433474b",
+        "filename": "drivers/remoteproc/mtk_vcp_loader.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-11T09:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62ee527a_5c0b3401",
       "range": {
         "startLine": 43,
         "startChar": 20,
@@ -184,6 +256,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c408db0_4a50098c",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-11T09:25:08Z",
+      "side": 1,
+      "message": "I will correct it before UPSTREAM, and the current TOT MERGED may be too late to complete",
+      "parentUuid": "683f0d55_f92a1bf4",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 49
+      },
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c065b754_f0f74161",
         "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
         "patchSetId": 6
@@ -195,6 +291,30 @@
       "writtenOn": "2025-01-09T04:10:04Z",
       "side": 1,
       "message": "```suggestion\n\t\treturn vcp_ready[VCP_ID] \u003d\u003d true \u0026\u0026 vcp_ready[MMUP_ID] \u003d\u003d true;\n```",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 16
+      },
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe00874_ed5b3591",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-11T09:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c065b754_f0f74161",
       "range": {
         "startLine": 238,
         "startChar": 2,
@@ -228,6 +348,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ac2400_70520e58",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-11T09:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46646c28_8d0d683c",
+      "range": {
+        "startLine": 459,
+        "startChar": 12,
+        "endLine": 459,
+        "endChar": 13
+      },
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc7ab9bc_e1450da1",
@@ -241,6 +385,30 @@
       "writtenOn": "2025-01-09T04:10:04Z",
       "side": 1,
       "message": "Wrond indentation. Also, pass an appropriate struct to this function and use `dev_dbg` instead.",
+      "range": {
+        "startLine": 464,
+        "startChar": 6,
+        "endLine": 464,
+        "endChar": 7
+      },
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a52a5b8_b2088306",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-11T09:25:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc7ab9bc_e1450da1",
       "range": {
         "startLine": 464,
         "startChar": 6,

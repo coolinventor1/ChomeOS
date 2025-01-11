@@ -332,6 +332,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7913a90_d8582d64",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-11T11:01:49Z",
+      "side": 1,
+      "message": "\u003e Sorry， bool rdy signal and VLP_AO Reg value BIT(2), so it is can\u0027t merge o one.\n\u003e \n\u003e It is need wait VCP HW return ack, can to determine VCP Status.\n\u003e \n\u003e This is fix done on patchset8",
+      "parentUuid": "9e252191_b7c694f1",
+      "range": {
+        "startLine": 605,
+        "startChar": 0,
+        "endLine": 608,
+        "endChar": 10
+      },
+      "revId": "debdeab7c06d417179fb8fee4633e59e6fee3167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c989a785_28258cd1",

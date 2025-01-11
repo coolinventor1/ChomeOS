@@ -971,7 +971,7 @@ void mtk_dp_fec_ready(struct mtk_dp *mtk_dp, u8 err_cnt_sel)
 	 * 100b: PARITY_BLOCK_ERROR_COUNT           *
 	 * 101b: PARITY_BIT_ERROR_COUNT             *
 	 */
-	if (drm_dp_sink_supports_fec(fec_cap)) {
+	if (drm_dp_sink_supports_fec(*fec_cap)) {
 		data[0] = (err_cnt_sel << 1) | 0x1;     /* FEC Ready */
 		drm_dp_dpcd_write(&mtk_dp->aux, 0x120, data, 0x1);
 		drm_dp_dpcd_read(&mtk_dp->aux, 0x280, data, 0x3);
@@ -3909,8 +3909,10 @@ void mtk_dp_video_enable(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder
 {
 	DP_MSG("Output Video[%d]:%s\n", encoder_id, enable ? "enable" : "disable");
 
-	mtk_dp_set_dp_out(mtk_dp, encoder_id);
-	mtk_dp_verify_clock(mtk_dp, encoder_id);
+	if (enable) {
+		mtk_dp_set_dp_out(mtk_dp, encoder_id);
+		mtk_dp_verify_clock(mtk_dp, encoder_id);
+	}
 }
 
 void mtk_dp_video_config(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id)
@@ -4742,7 +4744,7 @@ static void mtk_dp_encoder_enable(struct drm_encoder *encoder)
 	       mtk_dp->info[DP_ENCODER_ID_0].pattern_gen,
 		   mtk_dp->audio_enable, mtk_dp->info[DP_ENCODER_ID_0].audio_cap);
 
-	mtk_dp_audio_update_plugged_status(mtk_dp, false);
+	mtk_dp_audio_update_plugged_status(mtk_dp, true);
 
 	/* HDCP */
 	if (!IS_ERR(mtk_dp->connector_state)) {

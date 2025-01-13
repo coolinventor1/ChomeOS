@@ -34,6 +34,24 @@
       "parentUuid": "fd6e1607_f7931837",
       "revId": "5ef32c5b4f2897efbb5be2c60f22e0378766b942",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7bc23b_e4682c2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-13T05:54:28Z",
+      "side": 1,
+      "message": "Xavier update my patch with old patchset. You can compare patchset 23 with 24.",
+      "parentUuid": "464ebb9a_b49bc836",
+      "revId": "5ef32c5b4f2897efbb5be2c60f22e0378766b942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

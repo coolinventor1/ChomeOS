@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d334d647_fff7b727",
+        "filename": "drivers/pci/pcie/aer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-01-13T09:26:04Z",
+      "side": 0,
+      "message": "crrev/c/3437705 added these two options also.",
+      "range": {
+        "startLine": 1474,
+        "startChar": 2,
+        "endLine": 1475,
+        "endChar": 31
+      },
+      "revId": "e08afc0410dc89bb1e82ec22345a96a6f912cf51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95205200_c6a83152",
+        "filename": "drivers/thunderbolt/nhi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-01-13T09:26:04Z",
+      "side": 0,
+      "message": "crrev/c/4921915 cherry picked this upstream commit [f2bfa944](https://gitlab.com/linux-kernel/stable/-/commit/f2bfa944080dcbb8eb56259dfd2c07204cbee17e).\n\nThis is not present in linux 5.15 lts branch.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 62
+      },
+      "revId": "e08afc0410dc89bb1e82ec22345a96a6f912cf51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b51532b_deffedd9",
+        "filename": "drivers/usb/host/xhci.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1930,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-01-13T09:26:04Z",
+      "side": 0,
+      "message": "crrev/c/3399807 added it.",
+      "range": {
+        "startLine": 1930,
+        "startChar": 4,
+        "endLine": 1930,
+        "endChar": 26
+      },
+      "revId": "e08afc0410dc89bb1e82ec22345a96a6f912cf51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

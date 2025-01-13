@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccef4e03_c070e0fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T05:04:38Z",
+      "side": 1,
+      "message": "For the multifunction PMICs (MT6363 / MT6373), please take a look at `drivers/regulator/mt6358-regulator.c` to see the immense amount of cleanup we did.",
+      "revId": "5bc2b493b633c6c2e2375d7c3433d2988114d706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca80e12e_1019ed06",
+        "filename": "drivers/regulator/mt6363-regulator.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T05:04:38Z",
+      "side": 1,
+      "message": "BUCK regulators only have one range. Just use `.min_uV` with `.uV_step`.\n\n```suggestion\n#define MT6363_BUCK(_name, min, max, step, _enable_reg, en_bit, \\\n\t\t    _vsel_reg, _vsel_mask, _lp_mode_reg, lp_bit,\\\n\t\t    _modeset_reg, modeset_bit)\t\t\t\\\n[MT6363_ID_##_name] \u003d {\t\t\t\t\t\t\\\n\t.desc \u003d {\t\t\t\t\t\t\\\n\t\t.name \u003d #_name,\t\t\t\t\t\\\n\t\t.of_match \u003d of_match_ptr(#_name),\t\t\\\n\t\t.of_parse_cb \u003d mt6363_of_parse_cb,\t\t\\\n\t\t.regulators_node \u003d \"regulators\",\t\t\\\n\t\t.ops \u003d \u0026mt6363_buck_ops,\t\t\t\\\n\t\t.type \u003d REGULATOR_VOLTAGE,\t\t\t\\\n\t\t.id \u003d MT6363_ID_##_name,\t\t\t\\\n\t\t.owner \u003d THIS_MODULE,\t\t\t\t\\\n\t\t.n_voltages \u003d ((max) - (min)) / (step) + 1,\t\\\n\t\t.min_uV \u003d (min),\t\t\t\t\\\n\t\t.uV_step \u003d (step),\t\\\n```\n\nWe already did this cleanup for existing drivers. Reference: `drivers/regulator/mt6358-regulator.c`",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 47
+      },
+      "revId": "5bc2b493b633c6c2e2375d7c3433d2988114d706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e778691_04086c8e",
+        "filename": "drivers/regulator/mt6363-regulator.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T05:04:38Z",
+      "side": 1,
+      "message": "The comments here apply to the other macros as well.\n\n- Please split the ID and name and make the name lower case\n  - Please see `drivers/regulator/mt6358-regulator.c` for what we did to clean this up upstream.\n  - You could also keep it together but that makes the device tree very ugly with uppercase\n- Please add `enable_time` and move the default value from the `regulator-enable-ramp-delay` property in the dtsi file to here.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "5bc2b493b633c6c2e2375d7c3433d2988114d706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1513cddd_716ae8a2",
+        "filename": "drivers/regulator/mt6363-regulator.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T05:04:38Z",
+      "side": 1,
+      "message": "Combine with the above suggestions for dropping the range from the `BUCK` macro:\n\n```suggestion\n\t.list_voltage \u003d regulator_list_voltage_linear,\n\t.map_voltage \u003d regulator_map_voltage_linear,\n```\n\nWe already did this cleanup for existing drivers. Reference: `drivers/regulator/mt6358-regulator.c`",
+      "range": {
+        "startLine": 529,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 51
+      },
+      "revId": "5bc2b493b633c6c2e2375d7c3433d2988114d706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f62a6628_aa8b2fd8",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T05:04:38Z",
+      "side": 1,
+      "message": "Please add _meaningful_ macros for the values.",
+      "revId": "5bc2b493b633c6c2e2375d7c3433d2988114d706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

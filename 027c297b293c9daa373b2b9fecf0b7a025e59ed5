@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "402a97ec_39448afc",
+        "filename": "drivers/soc/mediatek/mtk_tinysys_ipi.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-13T07:51:57Z",
+      "side": 1,
+      "message": "nit: Multiple indentations of multi-line function arguments are incorrect.",
+      "revId": "027c297b293c9daa373b2b9fecf0b7a025e59ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7fbba6c_4e6abe96",
+        "filename": "drivers/soc/mediatek/mtk_tinysys_ipi.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-13T07:51:57Z",
+      "side": 1,
+      "message": "```suggestion\n\tdev_dbg(\u0026pdev-\u003edev, \"%s (with %d IPI) has registered.\\n\",\n```",
+      "range": {
+        "startLine": 214,
+        "startChar": 1,
+        "endLine": 214,
+        "endChar": 8
+      },
+      "revId": "027c297b293c9daa373b2b9fecf0b7a025e59ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4409f95_ac591575",
+        "filename": "include/linux/soc/mediatek/mtk_tinysys_ipi.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-13T07:51:57Z",
+      "side": 1,
+      "message": "Can we include a `struct device *dev` into this structure, and then replace most of the remaining `pr_*` references in this driver to `dev_*`? You can initilize it at `mtk_ipi_device_register()`.",
+      "revId": "027c297b293c9daa373b2b9fecf0b7a025e59ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

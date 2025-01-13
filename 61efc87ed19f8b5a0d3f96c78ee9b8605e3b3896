@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00de1c14_1cf161b9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6316.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:27:34Z",
+      "side": 1,
+      "message": "Why is this needed? The PMIC _hardware_ has four regulators, whether you use them or not.\n\nIf you don\u0027t need one, you should add a node and set it to disabled.",
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90efc8e_2bd9e816",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6316.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:27:34Z",
+      "side": 1,
+      "message": "`regulator-compatible` is deprecated. DO NOT USE.\n\nInstead, the regulator nodes are matched by node name, so the node names here should be `vbuckN`. Node names do not need to be globally unique, only unique under the same parent.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebabcc81_10bb3aa9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6316.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:27:34Z",
+      "side": 1,
+      "message": "`regulator-compatible` is deprecated. DO NOT USE.\n\nInstead, the regulator nodes are matched by node name, so the node names here should be `vbuckN`. Node names do not need to be globally unique, only unique under the same parent.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 5
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7182ae75_4680018a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6316.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:27:34Z",
+      "side": 1,
+      "message": "Add empty line between child nodes.",
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0ae374_f406df5f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6316.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:27:34Z",
+      "side": 1,
+      "message": "`regulator-compatible` is deprecated. DO NOT USE.\n\nInstead, the regulator nodes are matched by node name, so the node names here should be `vbuckN`. Node names do not need to be globally unique, only unique under the same parent.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 5
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91c6f44_093b7d6e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6316.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:27:34Z",
+      "side": 1,
+      "message": "`regulator-compatible` is deprecated. DO NOT USE.\n\nInstead, the regulator nodes are matched by node name, so the node names here should be `vbuckN`. Node names do not need to be globally unique, only unique under the same parent.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 4
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69b01c3_3989df89",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6363.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:27:34Z",
+      "side": 1,
+      "message": "`regulator-compatible` is deprecated. DO NOT USE.\n\nInstead, the regulator nodes are matched by node name. Please consider changing the default regulator names in the driver to lowercase. Uppercase is ugly.\n\nPlease drop all the min/max voltages here. You are simply putting in the range of the PMIC, which is _NOT_ what this is intended for. The supported range of the PMIC is already implied by the PMIC compatible string and regulator node name. Similarly, `regulator-enable-ramp-delay` should also be moved to the driver.",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 5
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "affcc92d_34d03f11",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6373.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:27:34Z",
+      "side": 1,
+      "message": "`regulator-compatible` is deprecated. DO NOT USE.\n\nInstead, the regulator nodes are matched by node name. Please consider changing the default regulator names in the driver to lowercase. Uppercase is ugly.\n\nPlease drop all the min/max voltages here. You are simply putting in the range of the PMIC, which is _NOT_ what this is intended for. The supported range of the PMIC is already implied by the PMIC compatible string and regulator node name. Similarly, `regulator-enable-ramp-delay` should also be moved to the driver.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 5
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3e2083_e78415a8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:27:34Z",
+      "side": 1,
+      "message": "Please override `regulator-name` with the actual power rail name here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 2
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ef9bb75_85a568a2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:27:34Z",
+      "side": 1,
+      "message": "Deleting the node doesn\u0027t make it disappear. Please set `status \u003d \"disabled\"` instead.",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 27
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "464bda73_4cdd5303",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:27:34Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\treg \u003d \u003c0 0x1c01a000 0 0x0008ff\u003e,\n\t\t\t      \u003c0 0x1c01c000 0 0x000100\u003e,\n\t\t\t      \u003c0 0x1c018000 0 0x0008ff\u003e,\n\t\t\t      \u003c0 0x1c01c800 0 0x000100\u003e;\n```",
+      "range": {
+        "startLine": 1437,
+        "startChar": 0,
+        "endLine": 1440,
+        "endChar": 30
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45bb973a_a278440e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:27:34Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tinterrupts-extended \u003d \u003c\u0026pio 291 IRQ_TYPE_LEVEL_HIGH\u003e,\n\t\t\t\t\t      \u003c\u0026pio 292 IRQ_TYPE_LEVEL_HIGH\u003e,\n\t\t\t\t\t      \u003c\u0026gic GIC_SPI 412 IRQ_TYPE_LEVEL_HIGH 0\u003e,\n\t\t\t\t\t      \u003c\u0026gic GIC_SPI 691 IRQ_TYPE_LEVEL_HIGH 0\u003e,\n\t\t\t\t\t      \u003c\u0026gic GIC_SPI 413 IRQ_TYPE_LEVEL_HIGH 0\u003e,\n\t\t\t\t\t      \u003c\u0026gic GIC_SPI 692 IRQ_TYPE_LEVEL_HIGH 0\u003e;\n```",
+      "range": {
+        "startLine": 1442,
+        "startChar": 1,
+        "endLine": 1447,
+        "endChar": 46
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

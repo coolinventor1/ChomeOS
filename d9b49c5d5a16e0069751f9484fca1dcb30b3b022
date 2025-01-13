@@ -22,6 +22,30 @@
       },
       "revId": "d9b49c5d5a16e0069751f9484fca1dcb30b3b022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ee5654_45acaba8",
+        "filename": "drivers/gpu/drm/img-rogue/1.17/rgxfwutils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4175,
+      "author": {
+        "id": 3444542
+      },
+      "writtenOn": "2025-01-13T09:58:32Z",
+      "side": 1,
+      "message": "I believe this line was added accidentally by `patch` \"fuzzy merge\". It is manually removed in patchset 2 but somehow got into patchset 3 again when resolving another issue. I will try to push another changeset to remove this as Faijur is OoO at the moment. Thanks.",
+      "parentUuid": "43129f7e_777e5997",
+      "range": {
+        "startLine": 4175,
+        "startChar": 2,
+        "endLine": 4175,
+        "endChar": 21
+      },
+      "revId": "d9b49c5d5a16e0069751f9484fca1dcb30b3b022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

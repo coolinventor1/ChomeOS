@@ -143,6 +143,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f90f9db3_c645e400",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T16:40:38Z",
+      "side": 1,
+      "message": "Okay let\u0027s take this into 6.6 for now, and please continue to decouple and migrate the driver for upstreaming purpose.",
+      "parentUuid": "e7e5ef8c_3e7d58d9",
+      "revId": "5318d41c15be6cd2e43aed01cf95e4e7036391cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa590a22_61605cbd",

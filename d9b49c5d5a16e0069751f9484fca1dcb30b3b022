@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43129f7e_777e5997",
+        "filename": "drivers/gpu/drm/img-rogue/1.17/rgxfwutils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4175,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-13T03:55:23Z",
+      "side": 1,
+      "message": "It looks weird to me that there is no `OSWRLockAcquireRead()` in this function.",
+      "range": {
+        "startLine": 4175,
+        "startChar": 2,
+        "endLine": 4175,
+        "endChar": 21
+      },
+      "revId": "d9b49c5d5a16e0069751f9484fca1dcb30b3b022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

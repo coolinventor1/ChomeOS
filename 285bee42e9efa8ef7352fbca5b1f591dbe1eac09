@@ -16,6 +16,23 @@
       "message": "I\u0027m not tracking this project, but the DTS format looks correct.",
       "revId": "285bee42e9efa8ef7352fbca5b1f591dbe1eac09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8849664_cc16472a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T07:24:45Z",
+      "side": 1,
+      "message": "Me either, but should be fine to land.",
+      "revId": "285bee42e9efa8ef7352fbca5b1f591dbe1eac09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

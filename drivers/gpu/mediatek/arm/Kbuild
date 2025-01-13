@@ -18,4 +18,4 @@
 #
 #
 
-obj-y += midgard/
+obj-y += avalon/

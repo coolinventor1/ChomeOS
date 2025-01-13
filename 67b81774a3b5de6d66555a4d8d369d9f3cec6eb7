@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f913b3c_89f1a683",
+        "filename": "drivers/gpu/drm/img-rogue/1.17/ri_server.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-13T03:57:59Z",
+      "side": 1,
+      "message": "How about use `psPMR ? psPMR-\u003euiSerialNum : (IMG_UINT64) -1ULL;` directly here, instead of introducing a function that is only called once?",
+      "range": {
+        "startLine": 1540,
+        "startChar": 12,
+        "endLine": 1540,
+        "endChar": 27
+      },
+      "revId": "67b81774a3b5de6d66555a4d8d369d9f3cec6eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

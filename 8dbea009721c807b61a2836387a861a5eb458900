@@ -471,6 +471,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4c2869_0a93df0b",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-13T05:46:16Z",
+      "side": 1,
+      "message": "I have the",
+      "parentUuid": "782f666e_0ce0c9b9",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e0432f1_55bbfdf9",
@@ -956,6 +980,30 @@
       "side": 1,
       "message": "What upstream driver? Do you mean you will fix this when you upstream the driver, but you want to keep this in downstream?",
       "parentUuid": "12e247cb_7d29b7f4",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb64b946_694c163e",
+        "filename": "drivers/soc/mediatek/mtk_tinysys_ipi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-13T05:46:16Z",
+      "side": 1,
+      "message": "Yes, I just want to keep it in dwonstream.\nAll modules which use mailbox will recode their driver. \nUpstream driver means vcp mailbox driver.",
+      "parentUuid": "ed6e9973_6500233e",
       "range": {
         "startLine": 41,
         "startChar": 0,

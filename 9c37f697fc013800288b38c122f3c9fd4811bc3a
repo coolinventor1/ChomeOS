@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7aeaf8eb_daf22655",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-13T07:23:42Z",
+      "side": 1,
+      "message": "TOT 6073724 will abandon, and will used current 6133181 to merged TOT.\n\nBecause 6133181 is match rpmsg: 6109779, and match already upstream patch: https://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/32959",
+      "parentUuid": "e6f6e868_7f4238fb",
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fe66a9c_855eb996",
         "filename": "drivers/remoteproc/mtk_vcp_irq.c",
         "patchSetId": 6

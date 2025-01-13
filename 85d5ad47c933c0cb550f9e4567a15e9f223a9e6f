@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f9cf93_cb5891e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-01-13T06:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d79f77dc_db33f7d2",
+      "revId": "85d5ad47c933c0cb550f9e4567a15e9f223a9e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7dc5c11_091373d0",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-13T06:13:21Z",
       "side": 1,
       "message": "Please create a new bug for ponyta360 DTS tracking",
+      "revId": "85d5ad47c933c0cb550f9e4567a15e9f223a9e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4937b2d_0eeeb08b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-01-13T06:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7dc5c11_091373d0",
       "revId": "85d5ad47c933c0cb550f9e4567a15e9f223a9e6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

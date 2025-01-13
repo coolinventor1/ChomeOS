@@ -51,6 +51,23 @@
       "message": "edwarddai@chromium.org",
       "revId": "27c14632cfe866551f940162795c91731f097a5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "733d1504_aa038537",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359130
+      },
+      "writtenOn": "2025-01-13T06:32:23Z",
+      "side": 1,
+      "message": "Hi Ruth,\n\nThe merge request is \"Bugs marked with Release Block label\".\nThanks for your support.",
+      "revId": "27c14632cfe866551f940162795c91731f097a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

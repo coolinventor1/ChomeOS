@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1535ca6d_17c52e0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:03:04Z",
+      "side": 1,
+      "message": "Please also override the `regulator-name` property to match the rail name when you add PMIC settings.",
+      "revId": "a0f2df4207a0cc99c92d82189be1d2ada9949f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

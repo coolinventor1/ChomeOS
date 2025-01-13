@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7df0db9_b2a15b62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T16:26:25Z",
+      "side": 1,
+      "message": "`Add MT8196 platform data`",
+      "revId": "275acb6655728c2d25ac43007c26f4ab6637b11b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Upstream insists that we use \"trackpad\" (generic term) instead of \"touchpad\" (trademark).\n```suggestion\n\ttrackpad_pixart: trackpad@2c {\n```",
       "revId": "e3826b6a51219b5cedabd52286471bcbdfbd179a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e751d8d_9f613807",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-ponyta360-sku65536.dts",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-01-13T07:02:58Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "1c9e7c57_81b9f971",
+      "revId": "e3826b6a51219b5cedabd52286471bcbdfbd179a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

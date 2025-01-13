@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96053a7_41471ed6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-13T04:33:18Z",
+      "side": 1,
+      "message": "Just replying to silence code nudger.\n\nKarl, please let us know when you have squashed this in. Alternatively if you can, please just abandon (press the abandon action) this CL once you are done if you can.",
+      "revId": "6f46b14fe5ad660d5bd96ec4f89d2bd772110ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

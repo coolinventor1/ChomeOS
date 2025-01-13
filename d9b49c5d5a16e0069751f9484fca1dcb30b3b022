@@ -70,6 +70,30 @@
       },
       "revId": "d9b49c5d5a16e0069751f9484fca1dcb30b3b022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14374c48_06f5fa35",
+        "filename": "drivers/gpu/drm/img-rogue/1.17/rgxfwutils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4175,
+      "author": {
+        "id": 3444542
+      },
+      "writtenOn": "2025-01-13T14:29:17Z",
+      "side": 1,
+      "message": "I mean 20 Jan **2025** :)",
+      "parentUuid": "edc980e7_0788040b",
+      "range": {
+        "startLine": 4175,
+        "startChar": 2,
+        "endLine": 4175,
+        "endChar": 21
+      },
+      "revId": "d9b49c5d5a16e0069751f9484fca1dcb30b3b022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

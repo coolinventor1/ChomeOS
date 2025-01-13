@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12422d03_965c1b05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-13T13:27:50Z",
+      "side": 1,
+      "message": "Hi @andy.hsu@mediatek.corp-partner.google.com,\n\nThis patch doesn\u0027t look the same as ARM native r51p0-00eac0 codes.\nThere are some code changes under:\ndrivers/gpu/mediatek/arm/midgard/csf/mali_kbase_csf_firmware_core_dump.c\ndrivers/gpu/mediatek/arm/midgard/csf/mali_kbase_csf_scheduler.c\ndrivers/gpu/mediatek/arm/midgard/thirdparty/mali_kbase_mmap.c\n\nPlease move those changes to crrev/c/6155459 (mtk modification). I\u0027ll upload ARM native KMD again for you to rebase.\n\nPlease also move drivers/gpu/mediatek/{Kconfig,Makefile} to crrev/c/6155459. I\u0027ll drop these 2 files in the next patchset.",
+      "revId": "a40e20cd2720e5fa142eab41d2bf9f66ee03f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

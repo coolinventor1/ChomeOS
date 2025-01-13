@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17aa8e8a_a859f2ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T10:15:09Z",
+      "side": 1,
+      "message": "minor nitpick, but okay to not fix it until upstreaming",
+      "revId": "5c9ce611ae2ba1edef35beb9e6acbb4fc8188d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea5e609_25f784c4",
+        "filename": "include/linux/remoteproc/mtk_apu.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T10:15:09Z",
+      "side": 1,
+      "message": "nit: `__MTK_APU_H__`, but minor, can be fixed when upstreaming",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 17
+      },
+      "revId": "5c9ce611ae2ba1edef35beb9e6acbb4fc8188d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

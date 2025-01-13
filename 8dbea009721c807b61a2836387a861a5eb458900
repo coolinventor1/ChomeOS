@@ -236,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da77a96c_cd5d2c86",
+        "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-13T04:15:50Z",
+      "side": 1,
+      "message": "This doesn\u0027t prevent you from using common helpers. You can see `qcom_smd_trysend()` as an example.\n\nThat being said, I don\u0027t think this is a blocker for merging ToT. Marking this as resolved because of this.",
+      "parentUuid": "7e2d9533_48c03ce0",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 1
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33730a91_281243bd",
@@ -588,6 +612,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2554166_a4f05ba9",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-13T04:15:50Z",
+      "side": 1,
+      "message": "Okay, thanks for the explanation for that.",
+      "parentUuid": "85a21afc_5c697b31",
+      "range": {
+        "startLine": 751,
+        "startChar": 1,
+        "endLine": 751,
+        "endChar": 10
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bc92fb3_5635d6bf",
@@ -672,6 +720,30 @@
       "side": 1,
       "message": "Three of them care about the return value, while the other three only need a status report. I think it might be possible not to make any changes.",
       "parentUuid": "021004a4_5ae106e0",
+      "range": {
+        "startLine": 760,
+        "startChar": 0,
+        "endLine": 798,
+        "endChar": 3
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "466a0d59_203cfa27",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-13T04:15:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4dfefca1_9a19c344",
       "range": {
         "startLine": 760,
         "startChar": 0,
@@ -860,6 +932,30 @@
       "side": 1,
       "message": "I remove this in upstream driver. Could we ignore this?",
       "parentUuid": "e30c4f7a_e70aeb6a",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6e9973_6500233e",
+        "filename": "drivers/soc/mediatek/mtk_tinysys_ipi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-13T04:15:50Z",
+      "side": 1,
+      "message": "What upstream driver? Do you mean you will fix this when you upstream the driver, but you want to keep this in downstream?",
+      "parentUuid": "12e247cb_7d29b7f4",
       "range": {
         "startLine": 41,
         "startChar": 0,

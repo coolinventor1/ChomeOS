@@ -495,6 +495,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4300ad22_b5b63538",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-13T06:11:08Z",
+      "side": 1,
+      "message": "I try with writel and readl. It can work well.\nBut it can\u0027t work with __ioread32_copy/__iowrite32_copy",
+      "parentUuid": "2f4c2869_0a93df0b",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "8dbea009721c807b61a2836387a861a5eb458900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e0432f1_55bbfdf9",

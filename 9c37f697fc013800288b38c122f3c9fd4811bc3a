@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6f6e868_7f4238fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-13T04:21:01Z",
+      "side": 1,
+      "message": "What do you mean by \"not to update\"? What are the blockers for those dependent patches? I think we need to update all those patches soon as we\u0027re trying to merge the ToT.",
+      "parentUuid": "c9658cdc_4d961434",
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fe66a9c_855eb996",
         "filename": "drivers/remoteproc/mtk_vcp_irq.c",
         "patchSetId": 6
@@ -268,6 +286,30 @@
       "side": 1,
       "message": "I will correct it before UPSTREAM, and the current TOT MERGED may be too late to complete",
       "parentUuid": "683f0d55_f92a1bf4",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 49
+      },
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02d7a7b3_8ed36907",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-13T04:21:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3c408db0_4a50098c",
       "range": {
         "startLine": 55,
         "startChar": 0,

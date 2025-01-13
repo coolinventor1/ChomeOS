@@ -4,12 +4,12 @@ curr := platform/$(MTK_PLATFORM_VERSION)/mtk_platform_common
 
 mali_kbase-y += $(curr)/mtk_platform_common.o
 
-ifeq ($(CONFIG_MALI_MTK_DEVFREQ_GOVERNOR),y)
+ifeq ($(CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR),y)
     mali_kbase-y += $(curr)/mtk_platform_devfreq_governor.o
-    ifeq ($(CONFIG_MALI_MTK_DEVFREQ_THERMAL),y)
+    ifeq ($(CONFIG_MALI_AVALON_MTK_DEVFREQ_THERMAL),y)
         mali_kbase-y += $(curr)/mtk_platform_devfreq_thermal.o
-    endif ## CONFIG_MALI_MTK_DEVFREQ_THERMAL ##
-endif ## CONFIG_MALI_MTK_DEVFREQ_GOVERNOR ##
+    endif ## CONFIG_MALI_AVALON_MTK_DEVFREQ_THERMAL ##
+endif ## CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR ##
 
 mali_kbase-y += $(curr)/mtk_platform_dvfs.o
 

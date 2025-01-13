@@ -11,7 +11,7 @@
 #include "mtk_platform_common.h"
 #include "mtk_platform_dvfs.h"
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 void mtk_common_ged_dvfs_commit(unsigned long ui32NewFreqID,
 					GED_DVFS_COMMIT_TYPE eCommitType,
 					int *pbCommited)
@@ -45,11 +45,11 @@ void mtk_common_ged_dvfs_dual_commit(unsigned long gpuNewFreqID,
 }
 #endif
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 void mtk_common_update_gpu_utilization(void)
 {
 	unsigned int loading, block, idle;
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_LOADING_MODE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_LOADING_MODE)
 	struct GpuUtilization_Ex util_ex;
 
 	mtk_common_cal_gpu_utilization_ex(&loading, &block, &idle, &util_ex);
@@ -58,7 +58,7 @@ void mtk_common_update_gpu_utilization(void)
 #endif
 }
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_LOADING_MODE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_LOADING_MODE)
 void mtk_common_cal_gpu_utilization_ex(unsigned int *pui32Loading,
 						  unsigned int *pui32Block,
 						  unsigned int *pui32Idle,
@@ -113,7 +113,7 @@ void mtk_common_cal_gpu_utilization(unsigned int *pui32Loading,
 }
 #endif
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 int (*mtk_common_rate_change_notify_fp)(struct kbase_device *kbdev,
 					u32 clk_index, u32 clk_rate_hz) = NULL;
 EXPORT_SYMBOL(mtk_common_rate_change_notify_fp);
@@ -128,7 +128,7 @@ void MTKGPUFreq_change_notify(u32 clk_idx, u32 gpufreq)
 #endif
 #endif
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 int mtk_set_core_mask(u64 core_mask)
 {
 	struct kbase_device *kbdev = (struct kbase_device *)mtk_common_get_kbdev();
@@ -168,18 +168,18 @@ int mtk_dvfs_init(struct kbase_device *kbdev)
 	if (IS_ERR_OR_NULL(kbdev))
 		return -1;
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_LOADING_MODE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_LOADING_MODE)
 	ged_dvfs_cal_gpu_utilization_ex_fp = mtk_common_cal_gpu_utilization_ex;
 	mtk_notify_gpu_freq_change_fp = MTKGPUFreq_change_notify;
 #else
 	ged_dvfs_cal_gpu_utilization_fp = mtk_common_cal_gpu_utilization;
-#endif /* CONFIG_MALI_MTK_DVFS_LOADING_MODE */
+#endif /* CONFIG_MALI_AVALON_MTK_DVFS_LOADING_MODE */
 	ged_dvfs_gpu_freq_commit_fp = mtk_common_ged_dvfs_commit;
 	ged_dvfs_gpu_freq_dual_commit_fp = mtk_common_ged_dvfs_dual_commit;
 	ged_dvfs_set_gpu_core_mask_fp = mtk_set_core_mask;
 	mtk_get_system_timer_fp = mtk_common_get_system_timer;
-#endif /* CONFIG_MALI_MIDGARD_DVFS && CONFIG_MALI_MTK_DVFS_POLICY */
+#endif /* CONFIG_MALI_AVALON_DVFS && CONFIG_MALI_AVALON_MTK_DVFS_POLICY */
 	mtk_set_gpu_idle_fp = NULL;
 	return 0;
 }
@@ -188,17 +188,17 @@ int mtk_dvfs_term(struct kbase_device *kbdev)
 {
 	if (IS_ERR_OR_NULL(kbdev))
 		return -1;
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_LOADING_MODE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_LOADING_MODE)
 	ged_dvfs_cal_gpu_utilization_ex_fp = NULL;
 	mtk_notify_gpu_freq_change_fp = NULL;
 #else
 	ged_dvfs_cal_gpu_utilization_fp = NULL;
-#endif /* CONFIG_MALI_MTK_DVFS_LOADING_MODE */
+#endif /* CONFIG_MALI_AVALON_MTK_DVFS_LOADING_MODE */
 	ged_dvfs_gpu_freq_commit_fp = NULL;
 	ged_dvfs_gpu_freq_dual_commit_fp = NULL;
 	ged_dvfs_set_gpu_core_mask_fp = NULL;
-#endif /* CONFIG_MALI_MIDGARD_DVFS && CONFIG_MALI_MTK_DVFS_POLICY */
+#endif /* CONFIG_MALI_AVALON_DVFS && CONFIG_MALI_AVALON_MTK_DVFS_POLICY */
 	mtk_set_gpu_idle_fp = NULL;
 	return 0;
 }

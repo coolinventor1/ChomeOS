@@ -15,13 +15,13 @@
 #include "ged_base.h"
 #include "ged_type.h"
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 #include "mtk_platform_dvfs.h"
-#endif /* CONFIG_MALI_MTK_DVFS_POLICY */
+#endif /* CONFIG_MALI_AVALON_MTK_DVFS_POLICY */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_GOVERNOR)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR)
 #include "mtk_platform_devfreq_governor.h"
-#endif /* CONFIG_MALI_MTK_DEVFREQ_GOVERNOR */
+#endif /* CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR */
 
 static bool mfg_powered;
 static DEFINE_MUTEX(mfg_pm_lock);
@@ -107,7 +107,7 @@ int mtk_common_gpufreq_dual_commit(int gpu_oppidx, int stack_oppidx)
 
 int mtk_common_ged_dvfs_get_last_commit_idx(void)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	return (int)ged_dvfs_get_last_commit_idx();
 #else
 	return -1;
@@ -116,7 +116,7 @@ int mtk_common_ged_dvfs_get_last_commit_idx(void)
 
 int mtk_common_ged_dvfs_get_last_commit_top_idx(void)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	return (int)ged_dvfs_get_last_commit_top_idx();
 #else
 	return -1;
@@ -125,7 +125,7 @@ int mtk_common_ged_dvfs_get_last_commit_top_idx(void)
 
 int mtk_common_ged_dvfs_get_last_commit_stack_idx(void)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	return (int)ged_dvfs_get_last_commit_stack_idx();
 #else
 	return -1;
@@ -133,7 +133,7 @@ int mtk_common_ged_dvfs_get_last_commit_stack_idx(void)
 }
 unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_idx(void)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	return (unsigned long)ged_dvfs_write_sysram_last_commit_idx();
 #else
 	return -1;
@@ -142,7 +142,7 @@ unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_idx(void)
 
 unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_top_idx(void)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	return (unsigned long)ged_dvfs_write_sysram_last_commit_top_idx();
 #else
 	return -1;
@@ -151,7 +151,7 @@ unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_top_idx(void)
 
 unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_stack_idx(void)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	return (unsigned long)ged_dvfs_write_sysram_last_commit_stack_idx();
 #else
 	return -1;
@@ -160,7 +160,7 @@ unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_stack_idx(void)
 
 unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_dual(void)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 		return (unsigned long)ged_dvfs_write_sysram_last_commit_dual();
 #else
 		return -1;
@@ -169,7 +169,7 @@ unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_dual(void)
 
 unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_idx_test(int commit_idx)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	return (unsigned long)ged_dvfs_write_sysram_last_commit_idx_test(commit_idx);
 #else
 	return -1;
@@ -178,7 +178,7 @@ unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_idx_test(int commit_i
 
 unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_top_idx_test(int commit_idx)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	return (unsigned long)ged_dvfs_write_sysram_last_commit_top_idx_test(commit_idx);
 #else
 	return -1;
@@ -187,7 +187,7 @@ unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_top_idx_test(int comm
 
 unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_stack_idx_test(int commit_idx)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	return (unsigned long)ged_dvfs_write_sysram_last_commit_stack_idx_test(commit_idx);
 #else
 	return -1;
@@ -196,7 +196,7 @@ unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_stack_idx_test(int co
 
 unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_dual_test(int top_idx, int stack_idx)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	return (unsigned long)ged_dvfs_write_sysram_last_commit_dual_test(top_idx, stack_idx);
 #else
 	return -1;
@@ -205,14 +205,14 @@ unsigned long mtk_common_ged_dvfs_write_sysram_last_commit_dual_test(int top_idx
 
 int mtk_common_ged_dvfs_update_step_size(int low_step, int med_step, int high_step)
 {
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	return ged_dvfs_update_step_size(low_step, med_step, high_step);
 #else
 	return -1;
 #endif
 }
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DEBUG_FS)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEBUG_FS)
 static void mtk_register_dump(struct seq_file *file, void *va, u32 pa, size_t size)
 {
 	const int LINE_COUNT_LIMIT = 32; /*512 bytes*/
@@ -376,7 +376,7 @@ void mtk_common_debugfs_init(struct kbase_device *kbdev)
 	mtk_dump_gpu_register_debugfs_init(kbdev);
 	mtk_debug_sleep_mode_debugfs_init(kbdev);
 }
-#endif /* CONFIG_MALI_MTK_DEBUG_FS */
+#endif /* CONFIG_MALI_AVALON_MTK_DEBUG_FS */
 
 int mtk_common_device_init(struct kbase_device *kbdev)
 {
@@ -392,13 +392,13 @@ int mtk_common_device_init(struct kbase_device *kbdev)
 		return -1;
 	}
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_GOVERNOR)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR)
 	mtk_devfreq_governor_init(kbdev);
-#endif /* CONFIG_MALI_MTK_DEVFREQ_GOVERNOR */
+#endif /* CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	mtk_dvfs_init(kbdev);
-#endif /* CONFIG_MALI_MIDGARD_DVFS && CONFIG_MALI_MTK_DVFS_POLICY */
+#endif /* CONFIG_MALI_AVALON_DVFS && CONFIG_MALI_AVALON_MTK_DVFS_POLICY */
 
 	return 0;
 }
@@ -410,13 +410,13 @@ void mtk_common_device_term(struct kbase_device *kbdev)
 		return;
 	}
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DEVFREQ_GOVERNOR)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR)
 	mtk_devfreq_governor_term(kbdev);
-#endif /* CONFIG_MALI_MTK_DEVFREQ_GOVERNOR */
+#endif /* CONFIG_MALI_AVALON_MTK_DEVFREQ_GOVERNOR */
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	mtk_dvfs_term(kbdev);
-#endif /* CONFIG_MALI_MIDGARD_DVFS && CONFIG_MALI_MTK_DVFS_POLICY */
+#endif /* CONFIG_MALI_AVALON_DVFS && CONFIG_MALI_AVALON_MTK_DVFS_POLICY */
 
 	mtk_platform_pm_term(kbdev);
 }

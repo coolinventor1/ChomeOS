@@ -15,11 +15,11 @@
 #include <linux/soc/mediatek/mtk_sip_svc.h>
 #include <device/mali_kbase_device.h>
 #include "ged_dvfs.h"
-#if IS_ENABLED(CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE)
 #include "ged_notify_sw_vsync.h"
 #include "ghpm_wrapper.h"
 #include "gpueb_debug.h"
-#endif /* CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE */
+#endif /* CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE */
 #include "mali_kbase.h"
 #include "mali_kbase_defs.h"
 #include "mali_kbase_config.h"
@@ -46,7 +46,7 @@ static int pm_callback_power_on_nolock(struct kbase_device *kbdev)
 
 	if (!gpufreq_power_ctrl_enable()) {
 		mtk_common_pm_mfg_active();
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 		ged_dvfs_gpu_clock_switch_notify(GED_POWER_ON);
 #endif
 		return 0;
@@ -68,7 +68,7 @@ static int pm_callback_power_on_nolock(struct kbase_device *kbdev)
 	/* set a flag to enable GPU DVFS */
 	mtk_common_pm_mfg_active();
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	ged_dvfs_gpu_clock_switch_notify(GED_POWER_ON);
 #endif
 	return 1;
@@ -85,7 +85,7 @@ static void pm_callback_power_off_nolock(struct kbase_device *kbdev)
 	if (!mtk_common_pm_is_mfg_active())
 		return;
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	ged_dvfs_gpu_clock_switch_notify(GED_POWER_OFF);
 #endif
 
@@ -115,7 +115,7 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 	}
 	spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE)
 	mutex_lock(&kbdev->ghpm_lock);
 
 	/* Stage-1 Vcore-off-allow, ghpm on
@@ -158,7 +158,7 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 	ret = pm_callback_power_on_nolock(kbdev);
 	mtk_notify_gpu_power_change(1);
 	mutex_unlock(&g_mfg_lock);
-#endif /* CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE */
+#endif /* CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE */
 
 	return ret;
 }
@@ -166,9 +166,9 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 static void pm_callback_power_off(struct kbase_device *kbdev)
 {
 	unsigned long flags;
-#if IS_ENABLED(CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE)
 	int ret = 1;
-#endif /* CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE */
+#endif /* CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE */
 
 	struct arm_smccc_res res;
 
@@ -181,7 +181,7 @@ static void pm_callback_power_off(struct kbase_device *kbdev)
 	}
 	spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
 
-#if IS_ENABLED(CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE)
 	mutex_lock(&kbdev->ghpm_lock);
 	ret = check_pm_callback_state(GED_POWER_OFF);
 	if (!ret) {
@@ -221,7 +221,7 @@ static void pm_callback_power_off(struct kbase_device *kbdev)
 	mtk_notify_gpu_power_change(0);
 	pm_callback_power_off_nolock(kbdev);
 	mutex_unlock(&g_mfg_lock);
-#endif /* CONFIG_MALI_MTK_GHPM_STAGE1_ENABLE */
+#endif /* CONFIG_MALI_AVALON_MTK_GHPM_STAGE1_ENABLE */
 
 }
 
@@ -257,7 +257,7 @@ static void pm_callback_runtime_gpu_active(struct kbase_device *kbdev)
 
 	kbdev->pm.runtime_active = true;
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	ged_dvfs_gpu_clock_switch_notify(GED_POWER_ON);
 #endif
 }
@@ -271,7 +271,7 @@ static void pm_callback_runtime_gpu_idle(struct kbase_device *kbdev)
 	mtk_common_ged_dvfs_write_sysram_last_commit_top_idx();
 	mtk_common_ged_dvfs_write_sysram_last_commit_dual();
 
-#if IS_ENABLED(CONFIG_MALI_MTK_DVFS_POLICY)
+#if IS_ENABLED(CONFIG_MALI_AVALON_MTK_DVFS_POLICY)
 	ged_dvfs_gpu_clock_switch_notify(GED_SLEEP);
 #endif
 

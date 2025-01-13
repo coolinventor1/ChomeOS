@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2eccf3f_af145bed",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 30
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T10:09:18Z",
+      "side": 1,
+      "message": "shared-dma-pool",
+      "range": {
+        "startLine": 632,
+        "startChar": 17,
+        "endLine": 632,
+        "endChar": 38
+      },
+      "revId": "3c023de7523fe157604afa388e151bf93c3814c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ec98bb_c7754b3e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 30
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T10:09:18Z",
+      "side": 1,
+      "message": "`-`, fix driver and here.",
+      "range": {
+        "startLine": 2348,
+        "startChar": 39,
+        "endLine": 2348,
+        "endChar": 40
+      },
+      "revId": "3c023de7523fe157604afa388e151bf93c3814c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3829da27_ffb61ea0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 30
+      },
+      "lineNbr": 2454,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T10:09:18Z",
+      "side": 1,
+      "message": "This should not be in soc node. Refer to other OPP tables.",
+      "revId": "3c023de7523fe157604afa388e151bf93c3814c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17dba1cf_f804ff90",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 30
+      },
+      "lineNbr": 2503,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T10:09:18Z",
+      "side": 1,
+      "message": "`mediatek,mt8196-apu-top`",
+      "range": {
+        "startLine": 2503,
+        "startChar": 17,
+        "endLine": 2503,
+        "endChar": 33
+      },
+      "revId": "3c023de7523fe157604afa388e151bf93c3814c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45af3cd2_d52bbc1a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 30
+      },
+      "lineNbr": 4987,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T10:09:18Z",
+      "side": 1,
+      "message": "`-` not `_`, and no space after comma\n\ndriver also need to be fixed",
+      "range": {
+        "startLine": 4987,
+        "startChar": 17,
+        "endLine": 4987,
+        "endChar": 39
+      },
+      "revId": "3c023de7523fe157604afa388e151bf93c3814c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

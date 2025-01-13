@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da117103_1d6637e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 39
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T11:34:50Z",
+      "side": 1,
+      "message": "Title `CHROMIUM: cpufreq: Add cpufreq-hw drivers for MT8196`\n\nAnd update commit message, add a line saying MTK has no plan upstreaming this driver (for some reason like...)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "e496e8264d91845bde8e1f96556660014bf7be20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0332d361_c8767652",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 39
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T11:34:50Z",
+      "side": 1,
+      "message": "UPSTREAM-TASK\u003db:383958462",
+      "revId": "e496e8264d91845bde8e1f96556660014bf7be20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1428cb12_c1db80e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-13T11:34:50Z",
+      "side": 1,
+      "message": "Looks okay except global variable for base... but not a hard blocker for a driver that will not be upstreamed I guess. \n\nJust fix commit message, and we can start landing",
+      "revId": "e496e8264d91845bde8e1f96556660014bf7be20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

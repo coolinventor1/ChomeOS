@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ff890f7_684e9cb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-13T07:33:13Z",
+      "side": 1,
+      "message": "Then, can you integrate this patch into the kernel ToT, and remove CL:6073724? IIUC this will be needed to merge the driver to chromeos-6.6 repo.",
+      "parentUuid": "7aeaf8eb_daf22655",
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fe66a9c_855eb996",
         "filename": "drivers/remoteproc/mtk_vcp_irq.c",
         "patchSetId": 6

@@ -46,6 +46,30 @@
       },
       "revId": "d9b49c5d5a16e0069751f9484fca1dcb30b3b022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc980e7_0788040b",
+        "filename": "drivers/gpu/drm/img-rogue/1.17/rgxfwutils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4175,
+      "author": {
+        "id": 3444542
+      },
+      "writtenOn": "2025-01-13T14:24:53Z",
+      "side": 1,
+      "message": "Sorry, I could not push new change to this. I guess we have to wait for Faijur next week (20 Jan 2024).\n\nSteps followed:\n```\n$ git fetch https://chromium.googlesource.com/chromiumos/third_party/kernel refs/changes/05/6164705/3 \u0026\u0026 git checkout -b PP-171314-change-6164705 FETCH_HEAD\n$ # (make changes, remove line 4175)\n$ git add .\n$ git commit --amend\n$ git push cros HEAD:refs/for/chromeos-5.15\nEnumerating objects: 1743, done.\nCounting objects: 100% (1373/1373), done.\nDelta compression using up to 8 threads\nCompressing objects: 100% (459/459), done.\nWriting objects: 100% (477/477), 84.76 KiB | 7.06 MiB/s, done.\nTotal 477 (delta 459), reused 31 (delta 17), pack-reused 0\nremote: Resolving deltas: 100% (459/459)\nremote: Waiting for private key checker: 2/147 objects left\nremote: Processing changes: refs: 1, done    \nTo https://chromium.googlesource.com/chromiumos/third_party/kernel\n ! [remote rejected]           HEAD -\u003e refs/for/chromeos-5.15 (cannot add patch set to 6164705.)\nerror: failed to push some refs to \u0027https://chromium.googlesource.com/chromiumos/third_party/kernel\u0027\n```",
+      "parentUuid": "d6ee5654_45acaba8",
+      "range": {
+        "startLine": 4175,
+        "startChar": 2,
+        "endLine": 4175,
+        "endChar": 21
+      },
+      "revId": "d9b49c5d5a16e0069751f9484fca1dcb30b3b022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

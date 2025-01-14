@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b96829_8a852be3",
+        "filename": "drivers/soc/mediatek/mtk_tinysys_ipi.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-14T08:47:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "481da430_e8c301ae",
+      "revId": "027c297b293c9daa373b2b9fecf0b7a025e59ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7fbba6c_4e6abe96",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "fix done.",
       "parentUuid": "d7fbba6c_4e6abe96",
+      "range": {
+        "startLine": 214,
+        "startChar": 1,
+        "endLine": 214,
+        "endChar": 8
+      },
+      "revId": "027c297b293c9daa373b2b9fecf0b7a025e59ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87256fd_37e3acce",
+        "filename": "drivers/soc/mediatek/mtk_tinysys_ipi.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-14T08:47:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cd171b63_2390cedc",
       "range": {
         "startLine": 214,
         "startChar": 1,
@@ -132,6 +174,24 @@
       "side": 1,
       "message": "Could you help to review? Thank you.",
       "parentUuid": "b7bd5159_98fc5b01",
+      "revId": "027c297b293c9daa373b2b9fecf0b7a025e59ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db091eb2_ced8a381",
+        "filename": "include/linux/soc/mediatek/mtk_tinysys_ipi.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-14T08:47:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fdea6d99_decf2263",
       "revId": "027c297b293c9daa373b2b9fecf0b7a025e59ed5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7debd7a7_b12fd4ed",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 28
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T06:18:35Z",
+      "side": 1,
+      "message": "FTR this line is subject to change when upstreaming.",
+      "range": {
+        "startLine": 1756,
+        "startChar": 4,
+        "endLine": 1756,
+        "endChar": 5
+      },
+      "revId": "48a755a5920b1805c419da41ee7b8977a6446b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

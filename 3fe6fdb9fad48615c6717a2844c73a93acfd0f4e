@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64186b83_afe496db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T07:28:19Z",
+      "side": 1,
+      "message": "Comments apply to all SPI controllers.",
+      "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de772866_cef235e8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T07:28:19Z",
+      "side": 1,
+      "message": "Pinmux node should have name matching pattern `*-pins`. `default` is redundant since you only provide one set.\n\n```suggestion\n\tspi0_pins: spi0-pins {\n```",
+      "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e421c6fb_3358eabb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T07:28:19Z",
+      "side": 1,
+      "message": "Name should match usage.\n\n```suggestion\n\t\tpins-bus {\n```",
+      "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70dc85d7_45bae253",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T07:28:19Z",
+      "side": 1,
+      "message": "Align beginning of first item on folded lines with first item on first line.\n\n\n```suggestion\n\t\t\tpinmux \u003d \u003cPINMUX_GPIO69__FUNC_SPIM0_CSB\u003e,\n\t\t\t\t \u003cPINMUX_GPIO70__FUNC_SPIM0_CLK\u003e,\n\t\t\t\t \u003cPINMUX_GPIO71__FUNC_SPIM0_MO\u003e,\n\t\t\t\t \u003cPINMUX_GPIO72__FUNC_SPIM0_MI\u003e;\n```",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 35
+      },
+      "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3380278f_e1d51412",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T07:28:19Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tspi0: spi@11010800 {\n```",
+      "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36015f10_af899fe7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T07:28:19Z",
+      "side": 1,
+      "message": "Align beginning of first item on folded lines with first item on first line.\n\n```suggestion\n\t\t\tclocks \u003d \u003c\u0026topckgen_clk CLK_TOP_UNIVPLL_D6_D2\u003e,\n\t\t\t\t \u003c\u0026topckgen_clk CLK_TOP_SPI0_SEL\u003e,\n\t\t\t\t \u003c\u0026pericfg_ao_clk CLK_PERAO_SPI0_B\u003e,\n\t\t\t\t \u003c\u0026pericfg_ao_clk CLK_PERAO_SPI0_H\u003e;\n```",
+      "range": {
+        "startLine": 1410,
+        "startChar": 0,
+        "endLine": 1413,
+        "endChar": 38
+      },
+      "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "101fd2ba_2da3f1e8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T07:28:19Z",
+      "side": 1,
+      "message": "Bogus property. Please remove.",
+      "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

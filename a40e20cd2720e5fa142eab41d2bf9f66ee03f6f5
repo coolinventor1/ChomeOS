@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbde318d_38cda764",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-14T02:50:49Z",
+      "side": 1,
+      "message": "Please split it to a separate commit and address the issue so that it will be remembered during the next uprev (even if it\u0027s likely already fixed in the next release).",
+      "parentUuid": "ff73f76b_79abd4b9",
+      "revId": "a40e20cd2720e5fa142eab41d2bf9f66ee03f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b50e2fa_44b84d6f",
         "filename": "drivers/gpu/mediatek/Kconfig",
         "patchSetId": 13

@@ -43,3 +43,10 @@ Date:		January 2025
 Description:
 		Show the mux state for each typec port.
 		hpd_states entry shows if Hot Plug Detect level is asserted.
+
+What:		/sys/class/chromeos/<ec-device-name>/ap_mode_entry
+Date:		January 2025
+Description:
+		Show if the AP mode entry EC feature is supported.
+		It indicates whether the EC waits for direction from the AP
+		to enter Type-C altmodes or USB4 mode.

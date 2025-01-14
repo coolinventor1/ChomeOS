@@ -176,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b956ebe7_8242fe6b",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-14T06:11:53Z",
+      "side": 1,
+      "message": "You still use tons of global variable. In https://elixir.bootlin.com/linux/v6.13-rc3/source/drivers/cpufreq/mediatek-cpufreq-hw.c , you can see that it define its own structure (`struct mtk_cpufreq_data`) and put everything it need in that structure. This is not the top priority. Just remind that some refinement is needed.",
+      "parentUuid": "89a2d869_2cb31927",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a84ef0d_3a1c0477",

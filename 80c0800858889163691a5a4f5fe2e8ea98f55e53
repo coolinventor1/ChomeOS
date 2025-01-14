@@ -52,6 +52,24 @@
       "parentUuid": "756d7dea_57bd9c86",
       "revId": "80c0800858889163691a5a4f5fe2e8ea98f55e53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ca38ab_38649603",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-14T09:30:01Z",
+      "side": 1,
+      "message": "It tested OK with coreboot patch + mmuP patch priovided by Yong.Wu, so this patch is changed to TEST-ONLY.\n\nIt\u0027ll be dropped after coreboot patch and mmuP patch landing.",
+      "parentUuid": "4c73e7e5_93c253ad",
+      "revId": "80c0800858889163691a5a4f5fe2e8ea98f55e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

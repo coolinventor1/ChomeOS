@@ -20,6 +20,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae0ed83e_6c0343f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-14T17:35:22Z",
+      "side": 1,
+      "message": "But with all the fixes I still fail to pass build test. Yong can you take a look?",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c5586b_3000621d",
+        "filename": "drivers/iommu/Kconfig",
+        "patchSetId": 26
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-14T17:35:22Z",
+      "side": 1,
+      "message": "I guess this should be bool (see ARM_SMMU_V3_SVA config)",
+      "range": {
+        "startLine": 408,
+        "startChar": 1,
+        "endLine": 408,
+        "endChar": 9
+      },
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90b50c45_8a2ad2f3",
         "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-impl.c",
         "patchSetId": 26
@@ -37,6 +77,93 @@
         "endLine": 11,
         "endChar": 15
       },
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee398cf0_aa414655",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-impl.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-14T17:35:22Z",
+      "side": 1,
+      "message": "Update: drop the if, this should only be used with #if for compile time",
+      "parentUuid": "90b50c45_8a2ad2f3",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc0a60e5_d8a6d650",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-14T17:35:22Z",
+      "side": 1,
+      "message": "`ERR_PTR(-EINVAL)`",
+      "range": {
+        "startLine": 402,
+        "startChar": 9,
+        "endLine": 402,
+        "endChar": 16
+      },
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34dfd5c2_6380e243",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-14T17:35:22Z",
+      "side": 1,
+      "message": "`mtk_smmu_v3-\u003ewp_base`",
+      "range": {
+        "startLine": 406,
+        "startChar": 9,
+        "endLine": 406,
+        "endChar": 38
+      },
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c95011f_d2d637bf",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-14T17:35:22Z",
+      "side": 1,
+      "message": "Refer to CONFIG_ARM_SMMU_V3_SVA, should be something like\n```\n#if IS_ENABLED(CONFIG_ARM_SMMU_V3_MEDIATEK)\nstruct arm_smmu_device *arm_smmu_v3_impl_init(struct arm_smmu_device *smmu);\nstruct arm_smmu_device *arm_smmu_v3_impl_mtk_init(struct arm_smmu_device *smmu);\n#else\nstatic struct arm_smmu_device *arm_smmu_v3_impl_init(struct arm_smmu_device *smmu)\n{\n\treturn smmu;\n}\nstatic struct arm_smmu_device *arm_smmu_v3_impl_mtk_init(struct arm_smmu_device *smmu)\n{\n\treturn smmu;\n}\n#endif /* IS_ENABLED(CONFIG_ARM_SMMU_V3_MEDIATEK) */\n```",
       "revId": "929c46c7023be8182fbb78746967f296c1552684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

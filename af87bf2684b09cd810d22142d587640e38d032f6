@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85143da5_1734daf7",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-14T08:12:34Z",
+      "side": 1,
+      "message": "Use MACRO?",
+      "revId": "af87bf2684b09cd810d22142d587640e38d032f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85ca779_e68601ba",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-14T08:12:34Z",
+      "side": 1,
+      "message": "dev_err",
+      "revId": "af87bf2684b09cd810d22142d587640e38d032f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "395fa47f_6c79f0d0",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-14T08:12:34Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "af87bf2684b09cd810d22142d587640e38d032f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

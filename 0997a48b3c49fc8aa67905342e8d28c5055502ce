@@ -261,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86909894_44d26797",
+        "filename": "drivers/mailbox/mtk-mbox-mailbox.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-14T14:13:26Z",
+      "side": 1,
+      "message": "fix it.",
+      "parentUuid": "aca7ef92_8bbc0675",
+      "range": {
+        "startLine": 346,
+        "startChar": 18,
+        "endLine": 346,
+        "endChar": 41
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5382b0a_d8225b2c",
         "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
         "patchSetId": 32

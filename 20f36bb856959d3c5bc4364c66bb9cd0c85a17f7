@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b4c650_8e03a150",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-14T11:00:54Z",
+      "side": 1,
+      "message": "What\u0027s the progress of this change? As mentioned from the upstream, this change is still breaking all previous devices and cannot be merged.",
+      "revId": "20f36bb856959d3c5bc4364c66bb9cd0c85a17f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

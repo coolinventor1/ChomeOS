@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0612ce6_cdea3e3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T06:37:24Z",
+      "side": 1,
+      "message": "Style-wise looks OK, though normally there would be one CL adding the node to the dtsi, and one CL enabling it at the board level.",
+      "revId": "7a80cadd6bbe8e375afef6dcde233826a1cf15d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

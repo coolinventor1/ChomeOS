@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46bb82f3_54ee3ca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T08:17:44Z",
+      "side": 1,
+      "message": "OK for downstream on the premise that MTK is continuing to upstream.",
+      "revId": "72e065cb6396fbb89101905d6e5f0aac42cb324c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

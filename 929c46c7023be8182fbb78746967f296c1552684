@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f07a34_33919dd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-14T16:00:48Z",
+      "side": 1,
+      "message": "```\nERROR: modpost: \"arm_smmu_v3_impl_mtk_init\" [drivers/iommu/arm/arm-smmu-v3/arm_smmu_v3.ko] undefined!\n```\n\nI assume the following causes the failure",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b50c45_8a2ad2f3",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-impl.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-14T16:00:48Z",
+      "side": 1,
+      "message": "IS_REACHABLE",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

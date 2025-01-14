@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77899014_32c91d5d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-14T09:30:53Z",
+      "side": 1,
+      "message": "Copy the comments from CL:6073897\n\u003e Drop all unused properties. Plus, what is scmi-cm, and why that\u0027s a hardware property? That looks like something should be defined in the driver data or platform data.",
+      "revId": "e57598b1f35e11bc89d0f29fc282bf699940b940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b33bb5_2aa9451b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-14T09:30:53Z",
+      "side": 1,
+      "message": "Copy the comments from CL:6073897\n\n\u003eGeneric node names.\n```suggestion\n\t\tsram@1c350000 {\n```",
+      "revId": "e57598b1f35e11bc89d0f29fc282bf699940b940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7806e1ac_d1ac24eb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 2649,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-14T09:30:53Z",
+      "side": 1,
+      "message": "Copy the comments from CL:6073897\n\u003eThere should be nothing special about SRAM.\n\n\n```suggestion\n\t\t\tcompatible \u003d \"mmio-sram\";\n```",
+      "revId": "e57598b1f35e11bc89d0f29fc282bf699940b940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d437385_c227d9be",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 2650,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-14T09:30:53Z",
+      "side": 1,
+      "message": "Copy the comments from CL:6073897\n\u003eIs this the full size?",
+      "revId": "e57598b1f35e11bc89d0f29fc282bf699940b940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0fa496_a1c4b6a1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 2656,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-14T09:30:53Z",
+      "side": 1,
+      "message": "Copy the comments from CL:6073897\n\u003ePrefer generic-ish name. Also, SRAM regions must follow the regex pattern: ^([a-z0-9]*-)?sram(-section)?@[a-f0-9]+$\n```suggestion\n\t\t\tscmi_tx_shmem: mailbox-sram@0 {\n```",
+      "revId": "e57598b1f35e11bc89d0f29fc282bf699940b940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
 /*
  *
- * (C) COPYRIGHT 2018-2023 ARM Limited. All rights reserved.
+ * (C) COPYRIGHT 2018-2024 ARM Limited. All rights reserved.
  *
  * This program is free software and is provided to you under the terms of the
  * GNU General Public License version 2 as published by the Free Software
@@ -72,10 +72,6 @@ enum kbase_hwcnt_accum_state { ACCUM_STATE_ERROR, ACCUM_STATE_DISABLED, ACCUM_ST
  *                          into on transition to a disable state.
  *                           - Must only be read or modified while holding
  *                             accum_lock.
- * @accumulated:            True if the accumulation buffer has been accumulated
- *                          into and not subsequently read from yet, else false.
- *                           - Must only be read or modified while holding
- *                             accum_lock.
  * @ts_last_dump_ns:        Timestamp (ns) of the end time of the most recent
  *                          dump that was requested by the user.
  *                           - Must only be read or modified while holding
@@ -89,7 +85,6 @@ struct kbase_hwcnt_accumulator {
 	bool enable_map_any_enabled;
 	struct kbase_hwcnt_enable_map scratch_map;
 	struct kbase_hwcnt_dump_buffer accum_buf;
-	bool accumulated;
 	u64 ts_last_dump_ns;
 };
 
@@ -223,8 +218,6 @@ static int kbasep_hwcnt_accumulator_init(struct kbase_hwcnt_context *hctx)
 	if (errcode)
 		goto error;
 
-	hctx->accum.accumulated = false;
-
 	hctx->accum.ts_last_dump_ns = hctx->iface->timestamp_ns(hctx->accum.backend);
 
 	return 0;
@@ -240,6 +233,8 @@ error:
  *                                      error states.
  * @hctx:       Non-NULL pointer to hardware counter context.
  * @accumulate: True if we should accumulate before disabling, else false.
+ *              This is an optimization to allow for skipping an accumulation
+ *              when terminating the accumulator.
  */
 static void kbasep_hwcnt_accumulator_disable(struct kbase_hwcnt_context *hctx, bool accumulate)
 {
@@ -276,7 +271,7 @@ static void kbasep_hwcnt_accumulator_disable(struct kbase_hwcnt_context *hctx, b
 		goto disable;
 
 	/* Try and accumulate before disabling */
-	errcode = hctx->iface->dump_request(accum->backend, &dump_time_ns);
+	errcode = hctx->iface->dump_request(accum->backend);
 	if (errcode)
 		goto disable;
 
@@ -285,14 +280,12 @@ static void kbasep_hwcnt_accumulator_disable(struct kbase_hwcnt_context *hctx, b
 		goto disable;
 
 	errcode = hctx->iface->dump_get(accum->backend, &accum->accum_buf, &accum->enable_map,
-					accum->accumulated);
+					accumulate, &dump_time_ns);
 	if (errcode)
 		goto disable;
 
-	accum->accumulated = true;
-
 disable:
-	hctx->iface->dump_disable(accum->backend);
+	hctx->iface->dump_disable(accum->backend, &accum->accum_buf, &accum->enable_map);
 
 	/* Regardless of any errors during the accumulate, put the accumulator
 	 * in the disabled state.
@@ -357,8 +350,6 @@ static int kbasep_hwcnt_accumulator_dump(struct kbase_hwcnt_context *hctx, u64 *
 	int errcode = 0;
 	unsigned long flags;
 	enum kbase_hwcnt_accum_state state;
-	bool dump_requested = false;
-	bool dump_written = false;
 	bool cur_map_any_enabled;
 	struct kbase_hwcnt_enable_map *cur_map;
 	bool new_map_any_enabled = false;
@@ -421,8 +412,7 @@ static int kbasep_hwcnt_accumulator_dump(struct kbase_hwcnt_context *hctx, u64 *
 	/* Initiate the dump if the backend is enabled. */
 	if ((state == ACCUM_STATE_ENABLED) && cur_map_any_enabled) {
 		if (dump_buf) {
-			errcode = hctx->iface->dump_request(accum->backend, &dump_time_ns);
-			dump_requested = true;
+			errcode = hctx->iface->dump_request(accum->backend);
 		} else {
 			dump_time_ns = hctx->iface->timestamp_ns(accum->backend);
 			errcode = hctx->iface->dump_clear(accum->backend);
@@ -434,15 +424,8 @@ static int kbasep_hwcnt_accumulator_dump(struct kbase_hwcnt_context *hctx, u64 *
 		dump_time_ns = hctx->iface->timestamp_ns(accum->backend);
 	}
 
-	/* Copy any accumulation into the dest buffer */
-	if (accum->accumulated && dump_buf) {
-		kbase_hwcnt_dump_buffer_copy(dump_buf, &accum->accum_buf, cur_map);
-		dump_written = true;
-	}
-
 	/* Wait for any requested dumps to complete */
-	if (dump_requested) {
-		WARN_ON(state != ACCUM_STATE_ENABLED);
+	if ((state == ACCUM_STATE_ENABLED) && cur_map_any_enabled && dump_buf) {
 		errcode = hctx->iface->dump_wait(accum->backend);
 		if (errcode)
 			goto error;
@@ -453,8 +436,20 @@ static int kbasep_hwcnt_accumulator_dump(struct kbase_hwcnt_context *hctx, u64 *
 	 */
 	if ((state == ACCUM_STATE_ENABLED) && new_map) {
 		/* Backend is only enabled if there were any enabled counters */
-		if (cur_map_any_enabled)
-			hctx->iface->dump_disable(accum->backend);
+		if (cur_map_any_enabled) {
+			/* In this case we do *not* want to have the buffer updated with extra
+			 * block state, it should instead remain in the backend until the next dump
+			 * happens, hence supplying NULL as the dump_buffer parameter here.
+			 *
+			 * Attempting to take ownership of backend-accumulated block state at this
+			 * point will instead give inaccurate information. For example the dump
+			 * buffer for 'set_counters' operation might be dumping a period that
+			 * should've been entirely in the 'ON' state, but would report it as
+			 * partially in the 'OFF' state. Instead, that 'OFF' state should be
+			 * reported in the _next_ dump.
+			 */
+			hctx->iface->dump_disable(accum->backend, NULL, NULL);
+		}
 
 		/* (Re-)enable the backend if the new map has enabled counters.
 		 * No need to acquire the spinlock, as concurrent enable while
@@ -468,38 +463,59 @@ static int kbasep_hwcnt_accumulator_dump(struct kbase_hwcnt_context *hctx, u64 *
 	}
 
 	/* Copy, accumulate, or zero into the dest buffer to finish */
-	if (dump_buf) {
+	if ((state == ACCUM_STATE_ENABLED) && cur_map_any_enabled) {
 		/* If we dumped, copy or accumulate it into the destination */
-		if (dump_requested) {
-			WARN_ON(state != ACCUM_STATE_ENABLED);
-			errcode = hctx->iface->dump_get(accum->backend, dump_buf, cur_map,
-							dump_written);
-			if (errcode)
-				goto error;
-			dump_written = true;
-		}
-
-		/* If we've not written anything into the dump buffer so far, it
-		 * means there was nothing to write. Zero any enabled counters.
-		 */
-		if (!dump_written)
-			kbase_hwcnt_dump_buffer_zero(dump_buf, cur_map);
+		errcode = hctx->iface->dump_get(accum->backend, &accum->accum_buf, cur_map, true,
+						&dump_time_ns);
+		if (errcode)
+			goto error;
 	}
 
 	/* Write out timestamps */
 	*ts_start_ns = accum->ts_last_dump_ns;
 	*ts_end_ns = dump_time_ns;
 
-	accum->accumulated = false;
 	accum->ts_last_dump_ns = dump_time_ns;
+
+	/* Copy any accumulation into the dest buffer */
+	/* If the caller of the interface provided a dump buffer, then the
+	 * accumulation buffer will have been copied over and we need to prepare
+	 * it for the next invocation of the accumulator dump.
+	 */
+	if (dump_buf) {
+		kbase_hwcnt_dump_buffer_copy(dump_buf, &accum->accum_buf, cur_map);
+		kbase_hwcnt_dump_buffer_zero(&accum->accum_buf, &accum->enable_map);
+	}
+
+	/* If a new enable map is programmed onto the hardware, we need to ensure
+	 * that no counters remain in the accumulation buffer that could erroneously
+	 * be copied over to the caller of the interface during the next invocation,
+	 * using the new enable map as the current enable map.
+	 */
+	if (new_map && !dump_buf)
+		kbase_hwcnt_dump_buffer_zero_strict(&accum->accum_buf);
+
+	/* If the accumulator was not enabled when a dump was requested, then
+	 * we never queried the backend for the state of the blocks during this
+	 * period. This means that, if the accumulator was enabled and disabled,
+	 * the next sample may not have an OFF block state unless we append it
+	 * at the level of the accumulator.
+	 */
+	if (state != ACCUM_STATE_ENABLED)
+		kbase_hwcnt_dump_buffer_block_state_update(&accum->accum_buf, &accum->enable_map,
+							   KBASE_HWCNT_STATE_OFF);
 
 	return 0;
 error:
 	/* An error was only physically possible if the backend was enabled */
 	WARN_ON(state != ACCUM_STATE_ENABLED);
 
-	/* Disable the backend, and transition to the error state */
-	hctx->iface->dump_disable(accum->backend);
+	/* Disable the backend, and transition to the error state. In this case, we can try to save
+	 * the block state into the accumulated buffer, but there's no guarantee we'll have one, so
+	 * this is more of a 'best effort' for error cases. There would be an suitable block
+	 * state recorded on the next dump_enable() anyway.
+	 */
+	hctx->iface->dump_disable(accum->backend, &accum->accum_buf, cur_map);
 	spin_lock_irqsave(&hctx->state_lock, flags);
 
 	accum->state = ACCUM_STATE_ERROR;
@@ -575,6 +591,9 @@ int kbase_hwcnt_accumulator_acquire(struct kbase_hwcnt_context *hctx,
 		return errcode;
 	}
 
+	/* Inform the backend that counter collection has been enabled. */
+	hctx->iface->acquire(hctx->accum.backend);
+
 	spin_lock_irqsave(&hctx->state_lock, flags);
 
 	WARN_ON(hctx->disable_count == 0);
@@ -621,6 +640,9 @@ void kbase_hwcnt_accumulator_release(struct kbase_hwcnt_accumulator *accum)
 	kbasep_hwcnt_context_disable(hctx, false);
 
 	mutex_unlock(&hctx->accum_lock);
+
+	/* Inform the backend that counter collection has been disabled. */
+	hctx->iface->release(hctx->accum.backend);
 
 	kbasep_hwcnt_accumulator_term(hctx);
 

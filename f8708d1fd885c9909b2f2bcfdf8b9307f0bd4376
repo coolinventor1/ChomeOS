@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc229733_6ec240df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2025-01-14T21:28:10Z",
+      "side": 1,
+      "message": "Ran `wifi_matfunc + wifi_perf` on `6.6/MT7922/nissa/yahiko` and `6.6/MT7921LE/brya/marasov` [ ALL PASS ]",
+      "revId": "f8708d1fd885c9909b2f2bcfdf8b9307f0bd4376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

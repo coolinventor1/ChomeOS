@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73760fa_c679b1ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-14T07:54:59Z",
+      "side": 1,
+      "message": "Please fix the commit message. Once fixed it should be good to land.\n\nFTR this will get reverted, since upstream maintainer has already said that the new callback is not needed.",
+      "revId": "ce358f07ac3b0d28e9f5b91a95411928cbcf1419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

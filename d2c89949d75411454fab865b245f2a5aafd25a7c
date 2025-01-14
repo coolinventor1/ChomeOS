@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1afb733_de82812b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 31
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-14T17:25:23Z",
+      "side": 1,
+      "message": "This depends on CL:6073684",
+      "revId": "d2c89949d75411454fab865b245f2a5aafd25a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df44a73c_ddcb3b71",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "198feee1_c0137a9d",
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cba9d28e_2089b620",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06cc0e39_c5f33693",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cba9d28e_2089b620",
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a19b2aee_63eea772",
@@ -65,6 +101,30 @@
       "writtenOn": "2024-12-20T10:43:55Z",
       "side": 1,
       "message": "Can this be changed to `regmap_read_poll_timeout()`?",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 2
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3abec3c6_91fe2ea4",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a19b2aee_63eea772",
       "range": {
         "startLine": 304,
         "startChar": 0,
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2430767_1159eb51",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "28bf9f93_f31dbded",
+      "range": {
+        "startLine": 354,
+        "startChar": 1,
+        "endLine": 354,
+        "endChar": 34
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2364b60_abad7d32",
@@ -111,6 +195,30 @@
       "writtenOn": "2024-12-20T10:43:55Z",
       "side": 1,
       "message": "We can `return ret` directly here and remove the `err:` tag. The tag is referenced once here.",
+      "range": {
+        "startLine": 355,
+        "startChar": 2,
+        "endLine": 355,
+        "endChar": 11
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "744f770c_080557a9",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c2364b60_abad7d32",
       "range": {
         "startLine": 355,
         "startChar": 2,
@@ -146,6 +254,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57ff453c_f738d543",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Ping on this comment.",
+      "parentUuid": "845f9120_97c5389b",
+      "range": {
+        "startLine": 457,
+        "startChar": 2,
+        "endLine": 457,
+        "endChar": 13
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0deaedab_f656a11c",
         "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
         "patchSetId": 12
@@ -157,6 +289,30 @@
       "writtenOn": "2024-12-20T10:43:55Z",
       "side": 1,
       "message": "Let\u0027s assign `vbat_1 - vbat_2` and `ibat_1 - ibat_2` to variables to remove duplications.",
+      "range": {
+        "startLine": 468,
+        "startChar": 2,
+        "endLine": 471,
+        "endChar": 56
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73732b6b_b136ea93",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0deaedab_f656a11c",
       "range": {
         "startLine": 468,
         "startChar": 2,
@@ -180,6 +336,30 @@
       "writtenOn": "2024-12-20T10:43:55Z",
       "side": 1,
       "message": "This should be dev_dbg",
+      "range": {
+        "startLine": 706,
+        "startChar": 1,
+        "endLine": 706,
+        "endChar": 9
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4778d8_5a381c60",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "93651e74_3dc7b34d",
       "range": {
         "startLine": 706,
         "startChar": 1,
@@ -259,6 +439,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd85b90_b43a3fc8",
+        "filename": "drivers/spmi/spmi-mtk-debug.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6a1d53ff_65130c17",
+      "range": {
+        "startLine": 303,
+        "startChar": 17,
+        "endLine": 303,
+        "endChar": 37
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e4f3b6d_09218132",
@@ -272,6 +476,30 @@
       "writtenOn": "2024-12-20T10:43:55Z",
       "side": 1,
       "message": "Can we define MACROs for these masks as explanations?",
+      "range": {
+        "startLine": 937,
+        "startChar": 3,
+        "endLine": 960,
+        "endChar": 43
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15aa563c_17e932a8",
+        "filename": "drivers/spmi/spmi-mtk-debug.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6e4f3b6d_09218132",
       "range": {
         "startLine": 937,
         "startChar": 3,
@@ -305,6 +533,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf4fc3b_1c1db3db",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9459f6de_6ae023d8",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c223eee_242f4bae",
@@ -328,6 +580,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b41d6d2_4116afa6",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9c223eee_242f4bae",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 6
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a81442ae_53f07108",
@@ -341,6 +617,30 @@
       "writtenOn": "2024-12-20T10:43:55Z",
       "side": 1,
       "message": "These functions look very similar. Can we commonize them instead of having 6 similar functions?",
+      "range": {
+        "startLine": 910,
+        "startChar": 12,
+        "endLine": 910,
+        "endChar": 44
+      },
+      "revId": "50839e724452e44d50b4ac149ec0234c28aacab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ce3288_d7b61846",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a81442ae_53f07108",
       "range": {
         "startLine": 910,
         "startChar": 12,

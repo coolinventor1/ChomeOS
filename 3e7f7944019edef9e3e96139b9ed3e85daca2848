@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5df7db46_d0aeb95c",
+        "filename": "drivers/mfd/mtk-spmi-pmic-debug.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "645a4e70_fd7a32a3",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d94909ff_956fa678",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "819bd3af_f06fc561",
+        "filename": "drivers/mfd/mtk-spmi-pmic-debug.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d94909ff_956fa678",
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1977c188_ff6597c9",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-12-31T05:44:10Z",
       "side": 1,
       "message": "Will this `if` happen?",
+      "range": {
+        "startLine": 346,
+        "startChar": 3,
+        "endLine": 347,
+        "endChar": 10
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18088aab_92760d99",
+        "filename": "drivers/mfd/mtk-spmi-pmic.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1977c188_ff6597c9",
       "range": {
         "startLine": 346,
         "startChar": 3,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4110249_c438a9de",
+        "filename": "drivers/mfd/mtk-spmi-pmic.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1c7441cb_fac74c75",
+      "range": {
+        "startLine": 489,
+        "startChar": 2,
+        "endLine": 489,
+        "endChar": 46
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e97d7b1_e0d3919d",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-12-31T05:44:10Z",
       "side": 1,
       "message": "Are you intentionally checking return values from two different functions in the same place?",
+      "range": {
+        "startLine": 490,
+        "startChar": 1,
+        "endLine": 490,
+        "endChar": 10
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8c95fb_21b94ba1",
+        "filename": "drivers/mfd/mtk-spmi-pmic.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8e97d7b1_e0d3919d",
       "range": {
         "startLine": 490,
         "startChar": 1,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce53c16a_cfdd970a",
+        "filename": "drivers/mfd/mtk-spmi-pmic.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e8b90e68_26f4dd9c",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 497,
+        "endChar": 9
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54047c19_e5c44c44",
@@ -146,6 +284,24 @@
       "writtenOn": "2024-12-31T05:56:28Z",
       "side": 1,
       "message": "Not sure what theses `*_buck_phase` are for. It seems only `s6_buck_phase` is used in probe function, but that shouldn\u0027t be a global variable in any case.",
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1371a039_b65476c1",
+        "filename": "drivers/regulator/mt6316-regulator.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "54047c19_e5c44c44",
       "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +323,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1ba724_03e88ade",
+        "filename": "drivers/regulator/mt6316-regulator.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "This is not resolved, though it\u0027s probably not a ToT merging blocker. Closing this comment first.",
+      "parentUuid": "0977836c_c941b3ec",
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a3236c7_70712da2",
@@ -180,6 +354,24 @@
       "writtenOn": "2024-12-31T05:56:28Z",
       "side": 1,
       "message": "missing doc for `orig_op_en`, `orig_op_cfg`, `oc_irq_enable_delay_ms` and `oc_work`\n\n`irq` is obvious, but maybe still better to explain that in one line",
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e02d6f2_5ace859e",
+        "filename": "drivers/regulator/mt6363-regulator.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6a3236c7_70712da2",
       "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -201,6 +393,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc90d13_420531e9",
+        "filename": "drivers/regulator/mt6363-regulator.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "55bef28e_0b5d734e",
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bba873df_2282d40b",
@@ -214,6 +424,30 @@
       "writtenOn": "2024-12-31T05:44:10Z",
       "side": 1,
       "message": "BIT(i)",
+      "range": {
+        "startLine": 446,
+        "startChar": 10,
+        "endLine": 446,
+        "endChar": 18
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4bdc0df_9eed6467",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bba873df_2282d40b",
       "range": {
         "startLine": 446,
         "startChar": 10,
@@ -260,6 +494,30 @@
       "writtenOn": "2024-12-31T05:44:10Z",
       "side": 1,
       "message": "Define a helper function to remove duplication here.",
+      "range": {
+        "startLine": 674,
+        "startChar": 1,
+        "endLine": 685,
+        "endChar": 76
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f45d7f83_14dd79c0",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T11:07:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "034eed8f_42b4dcf7",
       "range": {
         "startLine": 674,
         "startChar": 1,

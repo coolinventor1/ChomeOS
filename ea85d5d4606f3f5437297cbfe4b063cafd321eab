@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a6d44c_139521b3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T06:10:24Z",
+      "side": 1,
+      "message": "Just noticed, do you really need to increase the mbox/sec_mbox index..? I don\u0027t find other usages after the increment.\n\nNot a big issue, but maybe removable in the future upstream work.",
+      "revId": "ea85d5d4606f3f5437297cbfe4b063cafd321eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

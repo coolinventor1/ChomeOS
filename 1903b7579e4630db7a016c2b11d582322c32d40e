@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e879ebc3_0cd6d5e4",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-01-15T09:39:18Z",
+      "side": 0,
+      "message": "ChromeOS change: crrev/c/4601584 (This is a cherry pick of upstream change - [\n7ac07a26](https://gitlab.com/linux-kernel/stable/-/commit/7ac07a26dea79c3892436bce41cce03dcbd3c4c7#3d78819f2a2120d5ec3146966dc603d387dc2bcc_1710_1741) which was introduced in kernel 6.2). Since ChromeOS kernel 6.1 already has the updated code, we can continue using that. The upstream change says that it is required for the code corresponding to upstream lts 6.1 version.",
+      "range": {
+        "startLine": 2211,
+        "startChar": 0,
+        "endLine": 2216,
+        "endChar": 37
+      },
+      "revId": "1903b7579e4630db7a016c2b11d582322c32d40e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

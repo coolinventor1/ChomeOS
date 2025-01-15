@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f55ddb92_8758c48b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 37
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T05:46:00Z",
+      "side": 1,
+      "message": "Might need some explanation why we have a FROMLIST format while saying this is a CHROMIUM\ne.g. this has diverged too far and almost like a new patch on its own, and the patchwork link is just for reference etc.\n\nOtherwise this will be confusing in the future.",
+      "revId": "506c3d0afd51e3672d00759a5da632ada0ff28f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "693e5eac_a38c4fc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 37
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T05:46:00Z",
+      "side": 1,
+      "message": "drop all tags starting from S-o-b, if you need to update the commit message anyway.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "506c3d0afd51e3672d00759a5da632ada0ff28f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

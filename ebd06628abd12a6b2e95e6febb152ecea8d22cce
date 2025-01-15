@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13cbb792_f48d9914",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-15T05:32:46Z",
+      "side": 1,
+      "message": "The hardware design is like this, with reserved space in the middle.",
+      "parentUuid": "72bf3f1b_4d562fd4",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 708,
+        "endChar": 25
+      },
+      "revId": "ebd06628abd12a6b2e95e6febb152ecea8d22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff081a5a_e763dfdb",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-01-06T08:19:31Z",
       "side": 1,
       "message": "This overlaps with the performance controller above. Why? How is that OK?",
+      "revId": "ebd06628abd12a6b2e95e6febb152ecea8d22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f958b2df_7f4b1451",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-15T05:32:46Z",
+      "side": 1,
+      "message": "DVFS and Fast DVFS both require this address segment.",
+      "parentUuid": "ff081a5a_e763dfdb",
       "revId": "ebd06628abd12a6b2e95e6febb152ecea8d22cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0832e331_08c22799",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-15T05:32:46Z",
+      "side": 1,
+      "message": "The address is planned, it is ok",
+      "parentUuid": "1319dc61_f154ef4b",
+      "range": {
+        "startLine": 783,
+        "startChar": 0,
+        "endLine": 786,
+        "endChar": 31
+      },
+      "revId": "ebd06628abd12a6b2e95e6febb152ecea8d22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26813fef_e8ff1094",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-01-06T08:19:31Z",
       "side": 1,
       "message": "Number of items doesn\u0027t match `reg`.\n\nAlso, this seems to say this is SRAM. If so, please describe them separately as nodes with the `mmio-sram` compatible.",
+      "range": {
+        "startLine": 787,
+        "startChar": 0,
+        "endLine": 787,
+        "endChar": 41
+      },
+      "revId": "ebd06628abd12a6b2e95e6febb152ecea8d22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ec7759_30da4584",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-15T05:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26813fef_e8ff1094",
       "range": {
         "startLine": 787,
         "startChar": 0,
@@ -127,6 +217,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2fe59dc_5e8e5738",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-15T05:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f4bd97_0ae020ad",
+      "range": {
+        "startLine": 795,
+        "startChar": 0,
+        "endLine": 796,
+        "endChar": 48
+      },
+      "revId": "ebd06628abd12a6b2e95e6febb152ecea8d22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3798dde_3260b0a2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-15T05:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7450c6a5_748198b4",
+      "revId": "ebd06628abd12a6b2e95e6febb152ecea8d22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d99c482_3ba0c055",
@@ -140,6 +272,30 @@
       "writtenOn": "2025-01-06T08:19:31Z",
       "side": 1,
       "message": "CPU core supplies belong in the respective CPU core device nodes. The supplies drive the CPU cores, not whatever is running DVFS.",
+      "range": {
+        "startLine": 799,
+        "startChar": 0,
+        "endLine": 803,
+        "endChar": 0
+      },
+      "revId": "ebd06628abd12a6b2e95e6febb152ecea8d22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e0a3b2_fe039c78",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 3812943
+      },
+      "writtenOn": "2025-01-15T05:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d99c482_3ba0c055",
       "range": {
         "startLine": 799,
         "startChar": 0,

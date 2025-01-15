@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a24d28d_5f54d3fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1254799
+      },
+      "writtenOn": "2025-01-15T13:47:16Z",
+      "side": 1,
+      "message": "Tested on brya / mithrax - works with AKAI MPK Mini II. Tested on ARM cherry / tomato - does not work, need kernel uprev. This patch is for x86 only.",
+      "revId": "8289189e4b143b7d4bc445937146b4bc71b23dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

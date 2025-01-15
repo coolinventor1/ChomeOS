@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37a59563_7ee80c91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 37
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T05:49:58Z",
+      "side": 1,
+      "message": "... or just change it to `BACKPORT: FROMLIST: ` if that\u0027s the correct status of this patch.",
+      "parentUuid": "f55ddb92_8758c48b",
+      "revId": "506c3d0afd51e3672d00759a5da632ada0ff28f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "693e5eac_a38c4fc6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 37

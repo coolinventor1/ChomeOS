@@ -118,6 +118,30 @@
       },
       "revId": "d9b49c5d5a16e0069751f9484fca1dcb30b3b022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b991cc2_5b2e9164",
+        "filename": "drivers/gpu/drm/img-rogue/1.17/rgxfwutils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4175,
+      "author": {
+        "id": 3444542
+      },
+      "writtenOn": "2025-01-15T16:11:20Z",
+      "side": 1,
+      "message": "New patch raised :\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6168862\n\nI currently don\u0027t see the option to Abandon old changes. I will ask Faijur when he is back.",
+      "parentUuid": "e05c868b_7b299e4c",
+      "range": {
+        "startLine": 4175,
+        "startChar": 2,
+        "endLine": 4175,
+        "endChar": 21
+      },
+      "revId": "d9b49c5d5a16e0069751f9484fca1dcb30b3b022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

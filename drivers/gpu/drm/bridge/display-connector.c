@@ -17,6 +17,12 @@
 #include <drm/drm_bridge.h>
 #include <drm/drm_edid.h>
 
+#define DISPLAY_CONNECTOR_DEBUG_ON
+#ifdef DISPLAY_CONNECTOR_DEBUG_ON
+        #define DISPLAY_CONNECTOR_DEBUG(fmt, args...)        printk("HDMI_TEST <DISPLAY_CONNECTOR> [%d] [%s]"fmt"\n",__LINE__, __func__, ##args)
+#else
+        #define DISPLAY_CONNECTOR_DEBUG(fmt, ...)
+#endif
 struct display_connector {
 	struct drm_bridge	bridge;
 
@@ -45,10 +51,15 @@ display_connector_detect(struct drm_bridge *bridge)
 	struct display_connector *conn = to_display_connector(bridge);
 
 	if (conn->hpd_gpio) {
-		if (gpiod_get_value_cansleep(conn->hpd_gpio))
+		//if (gpiod_get_value_cansleep(conn->hpd_gpio)){
+		if (gpiod_get_value(conn->hpd_gpio)){
+			DISPLAY_CONNECTOR_DEBUG("connector_status_connected");
 			return connector_status_connected;
-		else
+		}
+		else{
+			DISPLAY_CONNECTOR_DEBUG("connector_status_disconnected");
 			return connector_status_disconnected;
+		}
 	}
 
 	if (conn->bridge.ddc && drm_probe_ddc(conn->bridge.ddc))
@@ -85,6 +96,7 @@ static struct edid *display_connector_get_edid(struct drm_bridge *bridge,
 					       struct drm_connector *connector)
 {
 	struct display_connector *conn = to_display_connector(bridge);
+	DISPLAY_CONNECTOR_DEBUG("start get hdmi edid!");
 
 	return drm_get_edid(connector, conn->bridge.ddc);
 }
@@ -185,8 +197,11 @@ static irqreturn_t display_connector_hpd_irq(int irq, void *arg)
 	struct display_connector *conn = arg;
 	struct drm_bridge *bridge = &conn->bridge;
 
+	DISPLAY_CONNECTOR_DEBUG("start!");
+
 	drm_bridge_hpd_notify(bridge, display_connector_detect(bridge));
 
+	DISPLAY_CONNECTOR_DEBUG("end!");
 	return IRQ_HANDLED;
 }
 
@@ -280,6 +295,7 @@ static int display_connector_probe(struct platform_device *pdev)
 	if (type == DRM_MODE_CONNECTOR_DVII ||
 	    type == DRM_MODE_CONNECTOR_HDMIA ||
 	    type == DRM_MODE_CONNECTOR_DisplayPort) {
+		DISPLAY_CONNECTOR_DEBUG("type = %d, start get hdmi hpd gpio!", type);
 		conn->hpd_gpio = devm_gpiod_get_optional(&pdev->dev, "hpd",
 							 GPIOD_IN);
 		if (IS_ERR(conn->hpd_gpio))
@@ -287,6 +303,7 @@ static int display_connector_probe(struct platform_device *pdev)
 					     "Unable to retrieve HPD GPIO\n");
 
 		conn->hpd_irq = gpiod_to_irq(conn->hpd_gpio);
+		DISPLAY_CONNECTOR_DEBUG("hdmi hpd irq = %d!", conn->hpd_irq);
 	} else {
 		conn->hpd_irq = -EINVAL;
 	}

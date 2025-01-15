@@ -119,7 +119,7 @@
 		type = "a";
 		pinctrl-names = "default";
 		pinctrl-0 = <&hdmi_hpd_pins>;
-		hpd-gpios = <&pio 139 GPIO_ACTIVE_HIGH>;
+		hpd-gpios = <&pio 139 GPIO_ACTIVE_LOW>;
 
 		port {
 			hdmi_connector_in: endpoint {

@@ -33,6 +33,16 @@
 #include <crypto/hash.h>
 #include <drm/display/drm_hdcp_helper.h>
 
+#define PWER_DOWN_DISABLE_IRQ
+#define IVDD_SUPPLY
+#define ITE61620_DEBUG_ON
+
+#ifdef ITE61620_DEBUG_ON
+        #define ITE61620_DEBUG(fmt, args...)        printk("HDMI_TEST <ITE61620> [%d] [%s]"fmt"\n",__LINE__, __func__, ##args)
+#else
+        #define ITE61620_DEBUG(fmt, ...)
+#endif
+
 #define EDID_R_BURST_NUM 16
 #define DDC_FIFO_DEPTH 32
 
@@ -435,6 +445,9 @@ struct it61620_hdmi_afe_setting {
 };
 
 struct it61620_platform_data {
+#ifdef IVDD_SUPPLY
+	struct regulator *ivdd;
+#endif
 	struct regulator *pwr18;
 	struct regulator *ovdd;
 	struct gpio_desc *gpiod_hdmi_pwr;
@@ -1697,6 +1710,8 @@ static void it61620_hw_reset(struct it61620 *it61620)
 {
 	struct it61620_platform_data *pdata = &it61620->pdata;
 
+	ITE61620_DEBUG("start!");
+
 	if (!pdata->gpiod_reset)
 		return;
 
@@ -1705,6 +1720,8 @@ static void it61620_hw_reset(struct it61620 *it61620)
 	usleep_range(10000, 20000);
 	gpiod_set_value_cansleep(pdata->gpiod_reset, 0);
 	usleep_range(10000, 20000);
+
+	ITE61620_DEBUG("end!");
 }
 
 static int it61620_enable_devices(struct it61620 *it61620)
@@ -1763,7 +1780,7 @@ static int it61620_reset_init(struct it61620 *it61620)
 	struct device *dev = it61620->dev;
 
 	if (it61620->it61620_i2c->irq) {
-		disable_irq(it61620->it61620_i2c->irq);
+		//disable_irq(it61620->it61620_i2c->irq);
 		dev_dbg(dev, "disable irq %d\n",
 			it61620->it61620_i2c->irq);
 	}
@@ -1780,7 +1797,7 @@ static int it61620_reset_init(struct it61620 *it61620)
 	it61620_hdmi_powerdown(it61620);
 
 	if (it61620->it61620_i2c->irq) {
-		enable_irq(it61620->it61620_i2c->irq);
+		//enable_irq(it61620->it61620_i2c->irq);
 		dev_dbg(dev, "enable irq %d\n",
 			it61620->it61620_i2c->irq);
 	}
@@ -1794,10 +1811,25 @@ static int it61620_poweron(struct it61620 *it61620)
 	struct device *dev = it61620->dev;
 	int err;
 
+	ITE61620_DEBUG("start!");
+
 	if (it61620->powered) {
 		dev_dbg(dev, "Already powered on");
 		return 0;
 	}
+
+#ifdef IVDD_SUPPLY
+	if (pdata->ivdd) {
+		ITE61620_DEBUG("start enable ivdd supply!");
+		err = regulator_enable(pdata->ivdd);
+		if (err) {
+			ITE61620_DEBUG("Failed to enable IVDD: %d", err);
+			dev_err(dev, "Failed to enable IVDD: %d",
+				err);
+			return err;
+		}
+	}
+#endif
 
 	if (pdata->gpiod_hdmi_pwr) {
 		gpiod_set_value_cansleep(pdata->gpiod_hdmi_pwr, 1);
@@ -1829,20 +1861,48 @@ static int it61620_poweron(struct it61620 *it61620)
 	}
 	it61620->powered = true;
 	it61620_reset_init(it61620);
+
+	//add by hermes.wu.ITE 20250313
+	#ifdef PWER_DOWN_DISABLE_IRQ
+	if (it61620->it61620_i2c->irq) {
+		enable_irq(it61620->it61620_i2c->irq);
+		dev_dbg(dev, "enable irq %d\n",
+			it61620->it61620_i2c->irq);
+	}
+	#endif
+
 	dev_dbg(dev, "it61620 poweron end\n");
+
+	ITE61620_DEBUG("end!");
 	return 0;
 }
 
+
+#ifndef ITE61620_DEBUG
 static int it61620_poweroff(struct it61620 *it61620)
 {
 	struct it61620_platform_data *pdata = &it61620->pdata;
 	struct device *dev = it61620->dev;
 	int err;
 
+	ITE61620_DEBUG("start!");
 	if (!it61620->powered) {
 		dev_dbg(dev, "Already powered off");
 		return 0;
 	}
+
+
+
+	//add by hermes.wu.ITE 20250313
+#ifdef PWER_DOWN_DISABLE_IRQ
+	if (it61620->it61620_i2c->irq) {
+		disable_irq(it61620->it61620_i2c->irq);
+		dev_dbg(dev, "disable irq %d\n",
+			it61620->it61620_i2c->irq);
+	}
+#endif
+
+	it61620_int_disable_all(it61620);
 
 	if (pdata->gpiod_reset)
 		gpiod_set_value_cansleep(pdata->gpiod_reset, 1);
@@ -1872,8 +1932,11 @@ static int it61620_poweroff(struct it61620 *it61620)
 	it61620->powered = false;
 	it61620->ext_hpd_value = 0;
 	dev_dbg(dev, "it61620 poweroff\n");
+
+	ITE61620_DEBUG("end!");
 	return 0;
 }
+#endif
 
 static void it61620_hpd_status_change(struct it61620 *it61620)
 {
@@ -2173,6 +2236,8 @@ static irqreturn_t it61620_int_threaded_handler(int unused, void *data)
 	struct it61620 *it61620 = data;
 	struct device *dev = it61620->dev;
 
+	ITE61620_DEBUG("start!");
+
 	pm_runtime_get_sync(dev);
 
 	it61620_mipi_irq_handler(it61620);
@@ -2180,6 +2245,8 @@ static irqreturn_t it61620_int_threaded_handler(int unused, void *data)
 
 	pm_runtime_mark_last_busy(dev);
 	pm_runtime_put_autosuspend(dev);
+
+	ITE61620_DEBUG("end!");
 
 	return IRQ_HANDLED;
 }
@@ -2379,6 +2446,8 @@ static void it61620_hdcp_work(struct work_struct *work)
 	struct it61620 *it61620 = container_of(work, struct it61620,
 					     hdcp_work.work);
 
+	ITE61620_DEBUG("start!");
+
 	it61620_hdmi_reset_hdcp(it61620);
 	if (!it61620_hdmi_start_hdcp(it61620) &&
 	    it61620->hdcp_state == CP_GOING) {
@@ -2556,35 +2625,53 @@ static int it61620_init_pdata(struct it61620 *it61620)
 	struct it61620_platform_data *pdata = &it61620->pdata;
 	struct device *dev = it61620->dev;
 
+	ITE61620_DEBUG("start!");
 	pdata->gpiod_reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
 	if (IS_ERR(pdata->gpiod_reset)) {
+		ITE61620_DEBUG("gpiod_reset not found");
 		dev_err(dev, "gpiod_reset not found\n");
 		return PTR_ERR(pdata->gpiod_reset);
 	}
 
-	/** TODO:wait for mt8189
-	 *pdata->gpiod_hdmi_pwr = devm_gpiod_get(dev, "pwr", GPIOD_OUT_LOW);
-	 *if (IS_ERR(pdata->gpiod_hdmi_pwr)) {
-	 *	dev_err(dev, "gpiod_hdmi_pwr not found\n");
-	 *	return PTR_ERR(pdata->gpiod_hdmi_pwr);
-	 *}
-	 *
-	 *pdata->pwr18 = devm_regulator_get(dev, "pwr18");
-	 *if (IS_ERR(pdata->pwr18)) {
-	 *	dev_err(dev, "pwr18 regulator not found");
-	 *	return PTR_ERR(pdata->pwr18);
-	 *}
-	 *
-	 *pdata->ovdd = devm_regulator_get(dev, "ovdd");
-	 *if (IS_ERR(pdata->ovdd)) {
-	 *	dev_err(dev, "ovdd regulator not found");
-	 *	return PTR_ERR(pdata->ovdd);
-	 *}
-	 */
+#ifdef IVDD_SUPPLY
+	ITE61620_DEBUG("start get supply!");
+	 pdata->ivdd = devm_regulator_get(dev, "ivdd");
+	 if (IS_ERR(pdata->ivdd)) {
+		 ITE61620_DEBUG("ivdd regulator not found!");
+		 dev_err(dev, "ivdd regulator not found");
+		 return PTR_ERR(pdata->ivdd);
+	 }
+
+	 pdata->pwr18 = devm_regulator_get(dev, "pwr18");
+	 if (IS_ERR(pdata->pwr18)) {
+		ITE61620_DEBUG("pwr18 regulator not found!");
+		dev_err(dev, "pwr18 regulator not found");
+		return PTR_ERR(pdata->pwr18);
+	 }
+
+	 pdata->ovdd = devm_regulator_get(dev, "ovdd");
+	 if (IS_ERR(pdata->ovdd)) {
+		ITE61620_DEBUG("ovdd regulator not found!");
+		dev_err(dev, "ovdd regulator not found");
+		return PTR_ERR(pdata->ovdd);
+	 }
+#endif
+	ITE61620_DEBUG("end!");
 
 	return 0;
 }
 
+//add by jiangbin for test 20250312
+#ifdef ITE61620_DEBUG_ON
+static int it61620_pm_bridge_suspend(struct device *dev)
+{
+	return 0;
+}
+static int it61620_pm_bridge_resume(struct device *dev)
+{
+	return 0;
+}
+#else
 static int it61620_pm_bridge_suspend(struct device *dev)
 {
 	struct it61620 *it61620 = dev_get_drvdata(dev);
@@ -2602,6 +2689,7 @@ static int it61620_pm_bridge_resume(struct device *dev)
 
 	return 0;
 }
+#endif
 
 static const struct dev_pm_ops it61620_bridge_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend,
@@ -2822,6 +2910,8 @@ static int it61620_probe(struct i2c_client *client)
 	struct it61620 *it61620;
 	int ret = 0;
 
+	ITE61620_DEBUG("start!");
+
 	it61620 = devm_kzalloc(dev, sizeof(*it61620), GFP_KERNEL);
 	if (!it61620)
 		return -ENOMEM;
@@ -2858,9 +2948,14 @@ static int it61620_probe(struct i2c_client *client)
 	it61620_config_default(it61620);
 	it61620_parse_dt(it61620);
 	if (!client->irq) {
+		ITE61620_DEBUG("Failed to get INTP IRQ");
 		dev_err(dev, "Failed to get INTP IRQ\n");
 		return -ENODEV;
 	}
+
+#ifdef IVDD_SUPPLY
+	it61620_poweron(it61620);
+#endif
 
 	ret = devm_request_threaded_irq(&client->dev, client->irq, NULL,
 					it61620_int_threaded_handler,
@@ -2882,6 +2977,7 @@ static int it61620_probe(struct i2c_client *client)
 	if (it61620->en_audio) {
 		ret = it61620_hdmi_register_audio_driver(dev);
 		if (ret < 0) {
+			ITE61620_DEBUG("Failed to register hdmi audio driver");
 			dev_err(dev,
 				"Failed to register audio driver: %d", ret);
 			return ret;
@@ -2913,6 +3009,9 @@ static int it61620_probe(struct i2c_client *client)
 
 	of_node_put(dsi_node);
 	of_node_put(host_node);
+
+	ITE61620_DEBUG("end!");
+
 	return 0;
 }
 

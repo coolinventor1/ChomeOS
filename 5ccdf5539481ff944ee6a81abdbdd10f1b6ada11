@@ -22,6 +22,30 @@
       },
       "revId": "5ccdf5539481ff944ee6a81abdbdd10f1b6ada11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb94dcce_f641a1dc",
+        "filename": "drivers/gpu/drm/display/drm_dp_mst_topology.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-01-15T04:23:30Z",
+      "side": 1,
+      "message": "\u003e But even after renaming, drivers/gpu/drm/display/drm_dp_mst_topology.c file continues tracking drivers/gpu/drm/drm_dp_mst_topology.c\n\nSorry, I don\u0027t understand what you mean by this. Yes, that file exists in 5.15 stable, but your CL removes it from our 5.15:\n\n`D drivers/gpu/drm/drm_dp_mst_topology.c` \n\nWhat am I missing?",
+      "parentUuid": "fc29093f_8fa5da16",
+      "range": {
+        "startLine": 322,
+        "startChar": 1,
+        "endLine": 323,
+        "endChar": 15
+      },
+      "revId": "5ccdf5539481ff944ee6a81abdbdd10f1b6ada11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

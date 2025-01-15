@@ -4100,28 +4100,30 @@
 			};
 		};
 
-		vmm_vde0: vmm-vde0 {
-			compatible = "mediatek,vmm_notifier_mt8196";
-			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VDE0>,
-					<&hfrpsys MT8196_POWER_DOMAIN_VDE_VCORE0>;
-			#power-domain-cells = <1>;
-			pd-id = <0>;
-		};
+		vmm: vmm {
+			compatible = "mediatek,mtk_vmm_main";
+			mm-hw-ccf-regmap = <&mm_hwv>;
 
-		vmm_vde1: vmm-vde1 {
-			compatible = "mediatek,vmm_notifier_mt8196";
-			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VDE1>,
-					<&hfrpsys MT8196_POWER_DOMAIN_VDE_VCORE0>;
-			#power-domain-cells = <1>;
-			pd-id = <1>;
-		};
+			vmm@vde0 {
+				compatible = "mediatek,mtk_vmm_subsys_vdec";
+				power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VDE0>;
+				pd-id = <0>;
+				user-id = <0>;
+			};
 
-		vmm_vde_vocre: vmm-vde-vcore {
-			compatible = "mediatek,vmm_notifier_mt8196";
-			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VDE_VCORE0>,
-					<&hfrpsys MT8196_POWER_DOMAIN_VDE_VCORE0>;
-			#power-domain-cells = <1>;
-			pd-id = <2>;
+			vmm@vde1 {
+				compatible = "mediatek,mtk_vmm_subsys_vdec";
+				power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VDE1>;
+				pd-id = <1>;
+				user-id = <0>;
+			};
+
+			vmm@vcore {
+				compatible = "mediatek,mtk_vmm_subsys_vdec";
+				power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VDE_VCORE0>;
+				pd-id = <2>;
+				user-id = <0>;
+			};
 		};
 
 		smi_larb5: smi-larb5@3600d000 {

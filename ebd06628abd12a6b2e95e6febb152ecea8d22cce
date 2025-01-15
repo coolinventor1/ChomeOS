@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "904974f8_25989be2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-15T06:41:43Z",
+      "side": 1,
+      "message": "Looking at the datasheet, the I/O range `0x0c220000 ~ 0x0c220fff` corresponds to the non-secure base of `hbvc_top`. This one range should be described in full, not split up however the driver wants it. The device tree describes hardware. If the hardware block takes 0x1000 address space, that is what shall be described.",
+      "parentUuid": "0056a6de_d0ff3ed7",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 708,
+        "endChar": 25
+      },
+      "revId": "ebd06628abd12a6b2e95e6febb152ecea8d22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff081a5a_e763dfdb",

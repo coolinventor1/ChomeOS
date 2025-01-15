@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0056a6de_d0ff3ed7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-15T06:27:30Z",
+      "side": 1,
+      "message": "Sure, but at least for the first two entries, the prefix is the same. On the datasheet they could be part of the same register table with the same base address, just with reserved or unlisted registers in between. Normally these are combined and listed as one larger address space. The offset for the second register is dealt with in the driver.\n\nAgain, it\u0027s not fully clear to me what the hardware actually looks like, since we don\u0027t have datasheets / register tables for this particular part.\n\nUnless the registers between them are used for something completely different, then this would be modeled as a syscon.",
+      "parentUuid": "13cbb792_f48d9914",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 708,
+        "endChar": 25
+      },
+      "revId": "ebd06628abd12a6b2e95e6febb152ecea8d22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff081a5a_e763dfdb",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "DVFS and Fast DVFS both require this address segment.",
       "parentUuid": "ff081a5a_e763dfdb",
+      "revId": "ebd06628abd12a6b2e95e6febb152ecea8d22cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "444edd3f_cdfaa06a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-15T06:27:30Z",
+      "side": 1,
+      "message": "Looking at the driver, this seems like an attempt to reuse the existing `cpufreq-hw` driver without changes, but then shoehorn the new fast DVFS functionality in. The result is a horrible mess.\n\nIt would probably be better to rework the existing cpufreq-hw driver into a sort of library, and make a new driver calling that and supporting fast DVFS, and a binding that encompasses the hardware cleanly.",
+      "parentUuid": "f958b2df_7f4b1451",
       "revId": "ebd06628abd12a6b2e95e6febb152ecea8d22cce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

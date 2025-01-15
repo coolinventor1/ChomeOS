@@ -16,6 +16,24 @@
       "message": "Just replying to silence code nudger.\n\nKarl, please let us know when you have squashed this in. Alternatively if you can, please just abandon (press the abandon action) this CL once you are done if you can.",
       "revId": "6f46b14fe5ad660d5bd96ec4f89d2bd772110ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a025ac88_ee518a4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-01-15T06:28:42Z",
+      "side": 1,
+      "message": "This fix is already included in the latest kernel ToT.\n\nTherefore, should we consider abandoning this change?\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6083911",
+      "parentUuid": "e96053a7_41471ed6",
+      "revId": "6f46b14fe5ad660d5bd96ec4f89d2bd772110ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

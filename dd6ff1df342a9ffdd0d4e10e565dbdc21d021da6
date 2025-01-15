@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c70f5811_2a171e91",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 42
+      },
+      "lineNbr": 3517,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T05:09:39Z",
+      "side": 1,
+      "message": "reg and ranges should come second, after `compatible`\n\nBut this is minor, recommend to fix, but not hard blocker.",
+      "range": {
+        "startLine": 3515,
+        "startChar": 0,
+        "endLine": 3517,
+        "endChar": 41
+      },
+      "revId": "dd6ff1df342a9ffdd0d4e10e565dbdc21d021da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

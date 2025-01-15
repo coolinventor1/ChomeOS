@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "967ed905_9631f25b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 30
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:46:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47b3af80_514d0f3c",
+      "revId": "07abf04e5e64ef7caa2d352448a367b4222ee040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d5c4535_55a3c913",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-11T14:15:48Z",
       "side": 1,
       "message": "Drop all the -debug nodes. Here and below.\n\nIf you really need them for debugging, move them into a separate TEST-ONLY CL so we can only land the lines for actual regulator description.",
+      "revId": "07abf04e5e64ef7caa2d352448a367b4222ee040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f42af8_21e37db2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6316.dtsi",
+        "patchSetId": 30
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:46:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81641ef5_4af86f15",
       "revId": "07abf04e5e64ef7caa2d352448a367b4222ee040",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

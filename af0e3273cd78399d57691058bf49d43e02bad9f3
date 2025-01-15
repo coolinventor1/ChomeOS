@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd9e345_8fe74d26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T10:52:00Z",
+      "side": 1,
+      "message": "This will need https://crrev.com/c/6170764 to break the dependency between SMMU nodes",
+      "revId": "af0e3273cd78399d57691058bf49d43e02bad9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

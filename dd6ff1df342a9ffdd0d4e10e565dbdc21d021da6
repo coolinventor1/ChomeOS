@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bd2a10e5_31cc7a2c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 42
+      },
+      "lineNbr": 3516,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-15T05:32:09Z",
+      "side": 1,
+      "message": "Code style fixes for upstreaming.\n```suggestion\n\t\t\treg \u003d \u003c0 0x36000000 0 0x1000\u003e,\n\t\t\t      \u003c0 0x36098000 0 0x1000\u003e;\n```",
+      "range": {
+        "startLine": 3515,
+        "startChar": 0,
+        "endLine": 3516,
+        "endChar": 28
+      },
+      "revId": "dd6ff1df342a9ffdd0d4e10e565dbdc21d021da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c70f5811_2a171e91",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 42
@@ -19,6 +42,52 @@
         "startChar": 0,
         "endLine": 3517,
         "endChar": 41
+      },
+      "revId": "dd6ff1df342a9ffdd0d4e10e565dbdc21d021da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae6a8b4_72bbf23f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 42
+      },
+      "lineNbr": 3526,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-15T05:32:09Z",
+      "side": 1,
+      "message": "Code style fixes for upstreaming.\n```suggestion\n\t\t\t\tclocks \u003d \u003c\u0026cksys_gp2_clk CLK_CK2_VDEC_SEL\u003e,\n\t\t\t\t\t \u003c\u0026vdec_soc_gcon_base_clk CLK_VDE1_VDEC_CKEN\u003e,\n\t\t\t\t\t \u003c\u0026vdec_soc_gcon_base_clk CLK_VDE1_LAT_CKEN\u003e,\n\t\t\t\t\t \u003c\u0026cksys_gp2_clk CLK_CK2_MAINPLL2_D4\u003e;\n```",
+      "range": {
+        "startLine": 3523,
+        "startChar": 0,
+        "endLine": 3526,
+        "endChar": 42
+      },
+      "revId": "dd6ff1df342a9ffdd0d4e10e565dbdc21d021da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95dfa7a8_c87d714b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 42
+      },
+      "lineNbr": 3540,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-15T05:32:09Z",
+      "side": 1,
+      "message": "Code style fixes for upstreaming.\n```suggestion\n\t\t\t\tclocks \u003d \u003c\u0026cksys_gp2_clk CLK_CK2_VDEC_SEL\u003e,\n\t\t\t\t\t \u003c\u0026vdec_gcon_base_clk CLK_VDE2_LAT_CKEN\u003e,\n\t\t\t\t\t \u003c\u0026vdec_gcon_base_clk CLK_VDE2_VDEC_CKEN\u003e,\n\t\t\t\t\t \u003c\u0026cksys_gp2_clk CLK_CK2_MAINPLL2_D4\u003e;\n```",
+      "range": {
+        "startLine": 3537,
+        "startChar": 0,
+        "endLine": 3540,
+        "endChar": 42
       },
       "revId": "dd6ff1df342a9ffdd0d4e10e565dbdc21d021da6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

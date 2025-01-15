@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df24c7c_4ba93088",
+        "filename": "drivers/mailbox/mtk-mbox-mailbox.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T03:42:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a8f2a648_296969fa",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 22
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e38764d0_9334f0ad",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "fix done",
       "parentUuid": "e38764d0_9334f0ad",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 6
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87758627_cc51443e",
+        "filename": "drivers/mailbox/mtk-mbox-mailbox.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T03:42:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "79be1fce_6a1ae8ea",
       "range": {
         "startLine": 111,
         "startChar": 0,
@@ -142,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7082db3b_234f4bfc",
+        "filename": "drivers/mailbox/mtk-mbox-mailbox.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T03:42:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "031e20bc_889e4190",
+      "range": {
+        "startLine": 309,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 12
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "592f5300_68dba82b",
@@ -179,6 +251,30 @@
       "side": 1,
       "message": "fix done",
       "parentUuid": "592f5300_68dba82b",
+      "range": {
+        "startLine": 313,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 9
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dab5258_06644a58",
+        "filename": "drivers/mailbox/mtk-mbox-mailbox.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T03:42:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "04fab9a3_4c92ba32",
       "range": {
         "startLine": 313,
         "startChar": 1,
@@ -236,6 +332,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72fcd231_7b315ac5",
+        "filename": "drivers/mailbox/mtk-mbox-mailbox.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T03:42:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dc36fe73_27b7c6bf",
+      "range": {
+        "startLine": 332,
+        "startChar": 7,
+        "endLine": 332,
+        "endChar": 35
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aca7ef92_8bbc0675",
@@ -273,6 +393,30 @@
       "side": 1,
       "message": "fix it.",
       "parentUuid": "aca7ef92_8bbc0675",
+      "range": {
+        "startLine": 346,
+        "startChar": 18,
+        "endLine": 346,
+        "endChar": 41
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e491520d_46c912c7",
+        "filename": "drivers/mailbox/mtk-mbox-mailbox.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T03:42:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "86909894_44d26797",
       "range": {
         "startLine": 346,
         "startChar": 18,
@@ -330,6 +474,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87815c6_63230603",
+        "filename": "drivers/rpmsg/mtk_rpmsg_mbox.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T03:42:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "69061afa_54cf8f59",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39cd52d2_ce910e08",
@@ -377,6 +545,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ed3551_d81702bc",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T03:42:27Z",
+      "side": 1,
+      "message": "Ah you\u0027re right.",
+      "parentUuid": "be87f053_77da465c",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48a85dc7_c26d2e8f",
@@ -414,6 +606,30 @@
       "side": 1,
       "message": "fix done.",
       "parentUuid": "48a85dc7_c26d2e8f",
+      "range": {
+        "startLine": 548,
+        "startChar": 7,
+        "endLine": 548,
+        "endChar": 35
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bda026c8_efee42f4",
+        "filename": "drivers/soc/mediatek/mtk-mbox.c",
+        "patchSetId": 32
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T03:42:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c5500988_fd703ca8",
       "range": {
         "startLine": 548,
         "startChar": 7,
@@ -497,6 +713,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee2506a9_53fb9c7f",
+        "filename": "include/linux/soc/mediatek/mtk-mbox.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T03:42:27Z",
+      "side": 1,
+      "message": "How is this supposed to be used? It\u0027s an empty structure and I don\u0027t see any other occurrence of `mtk_mbox_send_record` in the latest rauru ToT.",
+      "parentUuid": "47ca34e7_6cbd1221",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0eb0d6b_9815b68e",
         "filename": "include/linux/soc/mediatek/mtk-mbox.h",
         "patchSetId": 32
@@ -560,6 +800,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e579af46_ff173c6c",
+        "filename": "include/linux/soc/mediatek/mtk-mbox.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T03:42:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7e94d196_82522d4b",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 22
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40d4f5f0_a8ba3790",
@@ -597,6 +861,30 @@
       "side": 1,
       "message": "IPI_SEND_WAIT is used in mcupm and gpueb driver.",
       "parentUuid": "40d4f5f0_a8ba3790",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "301b9694_dce4d559",
+        "filename": "include/linux/soc/mediatek/mtk_tinysys_ipi.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T03:42:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "26f8ac28_c5f611b8",
       "range": {
         "startLine": 13,
         "startChar": 0,

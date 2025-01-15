@@ -1,0 +1,27 @@
+config MTK_GPU_SUPPORT
+	tristate "Support MTK GPU"
+	help
+	  config supports MTK GPU driver
+	  CONFIG_MTK_GPU_SUPPORT defines
+	  The gpu driver would be built-in, as kernel module or not supported
+	  MTK_GPU_VERSION would define the target HW IP
+
+config MTK_GPU_LEGACY
+	bool "Specify Mediatek GPU Legacy Project"
+	help
+	  Set Y to select this config for legacy GPU project,
+	  and set N to disable.
+	  It is additional config to separate platforms.
+	  All legacy GPU project should define this
+
+config MTK_GPUFREQ_V2
+	bool "MTK GPUFREQ Version 2"
+	default n
+	help
+	  Support for gpufreq version 2.
+	  CONFIG_MTK_GPUFREQ_V2 defines
+	  if the gpufreq driver should go to version 2
+
+menu "ARM GPU Configuration"
+source "$(MALI_KCONFIG_EXT_PREFIX)drivers/gpu/mediatek/arm/Kconfig"
+endmenu

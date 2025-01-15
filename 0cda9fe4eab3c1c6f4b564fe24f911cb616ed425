@@ -22,6 +22,30 @@
       },
       "revId": "0cda9fe4eab3c1c6f4b564fe24f911cb616ed425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94224489_6680d576",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 43
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-15T13:46:18Z",
+      "side": 1,
+      "message": "The owner claim they have moved these setting to platform data in another comment, but I didn\u0027t see any change in driver. I think either the change is somehow dropped or the owner might not know what we want they to do.",
+      "parentUuid": "1d2e9e73_54ae630e",
+      "range": {
+        "startLine": 683,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 31
+      },
+      "revId": "0cda9fe4eab3c1c6f4b564fe24f911cb616ed425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

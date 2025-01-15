@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d2e9e73_54ae630e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 43
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T12:43:54Z",
+      "side": 1,
+      "message": "I don\u0027t like this TBH, but I think we\u0027ll just take it given it\u0027s a downstream driver and the proejct schedule...\n\nOr, @wenst@chromium.org do you think it gets any better if we drop this and force the flags to be `1` in the driver?",
+      "range": {
+        "startLine": 683,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 31
+      },
+      "revId": "0cda9fe4eab3c1c6f4b564fe24f911cb616ed425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

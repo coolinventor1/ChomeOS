@@ -46,6 +46,30 @@
       },
       "revId": "5ccdf5539481ff944ee6a81abdbdd10f1b6ada11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4da8dd4b_f0613c69",
+        "filename": "drivers/gpu/drm/display/drm_dp_mst_topology.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-01-15T04:46:48Z",
+      "side": 1,
+      "message": "Discussed on chat. Resolving it.",
+      "parentUuid": "fb94dcce_f641a1dc",
+      "range": {
+        "startLine": 322,
+        "startChar": 1,
+        "endLine": 323,
+        "endChar": 15
+      },
+      "revId": "5ccdf5539481ff944ee6a81abdbdd10f1b6ada11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

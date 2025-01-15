@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f532a04b_85d0a9b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550722
+      },
+      "writtenOn": "2025-01-15T23:57:12Z",
+      "side": 1,
+      "message": "M133 TPM merge approval can be found in b/384385085#comment15",
+      "revId": "dd8645498f1223ac17787bd5fdb08ecc0378a07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

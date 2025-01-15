@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc29093f_8fa5da16",
+        "filename": "drivers/gpu/drm/display/drm_dp_mst_topology.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-01-15T04:19:07Z",
+      "side": 1,
+      "message": "ChromeOS codebase made following changes:\n\ncrrev/c/3470717 - Renamed drivers/gpu/drm/drm_dp_mst_topology.c to drivers/gpu/drm/dp/drm_dp_mst_topology.c\n\ncrrev/c/3723162 - It further renamed drivers/gpu/drm/dp/drm_dp_mst_topology.c to drivers/gpu/drm/display/drm_dp_mst_topology.c\n\nBut even after renaming, drivers/gpu/drm/display/drm_dp_mst_topology.c file continues tracking [drivers/gpu/drm/drm_dp_mst_topology.c](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/log/drivers/gpu/drm/drm_dp_mst_topology.c?h\u003dv5.15.176)",
+      "range": {
+        "startLine": 322,
+        "startChar": 1,
+        "endLine": 323,
+        "endChar": 15
+      },
+      "revId": "5ccdf5539481ff944ee6a81abdbdd10f1b6ada11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

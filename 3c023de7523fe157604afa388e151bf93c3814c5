@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67bd5b68_f0f2a75e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 30
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T10:50:45Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "f2eccf3f_af145bed",
+      "range": {
+        "startLine": 632,
+        "startChar": 17,
+        "endLine": 632,
+        "endChar": 38
+      },
+      "revId": "3c023de7523fe157604afa388e151bf93c3814c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87ec98bb_c7754b3e",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-13T10:09:18Z",
       "side": 1,
       "message": "`-`, fix driver and here.",
+      "range": {
+        "startLine": 2348,
+        "startChar": 39,
+        "endLine": 2348,
+        "endChar": 40
+      },
+      "revId": "3c023de7523fe157604afa388e151bf93c3814c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2665e6fc_b00b1756",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 30
+      },
+      "lineNbr": 2348,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T10:50:45Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "87ec98bb_c7754b3e",
       "range": {
         "startLine": 2348,
         "startChar": 39,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8bcf393_0eb8e052",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 30
+      },
+      "lineNbr": 2454,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T10:50:45Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "3829da27_ffb61ea0",
+      "revId": "3c023de7523fe157604afa388e151bf93c3814c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17dba1cf_f804ff90",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a0f24fe_f7866f88",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 30
+      },
+      "lineNbr": 2503,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T10:50:45Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "17dba1cf_f804ff90",
+      "range": {
+        "startLine": 2503,
+        "startChar": 17,
+        "endLine": 2503,
+        "endChar": 33
+      },
+      "revId": "3c023de7523fe157604afa388e151bf93c3814c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45af3cd2_d52bbc1a",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-01-13T10:09:18Z",
       "side": 1,
       "message": "`-` not `_`, and no space after comma\n\ndriver also need to be fixed",
+      "range": {
+        "startLine": 4987,
+        "startChar": 17,
+        "endLine": 4987,
+        "endChar": 39
+      },
+      "revId": "3c023de7523fe157604afa388e151bf93c3814c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c09352_3fe0791c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 30
+      },
+      "lineNbr": 4987,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T10:50:45Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "45af3cd2_d52bbc1a",
       "range": {
         "startLine": 4987,
         "startChar": 17,

@@ -16,6 +16,24 @@
       "message": "What\u0027s the progress of this change? As mentioned from the upstream, this change is still breaking all previous devices and cannot be merged.",
       "revId": "20f36bb856959d3c5bc4364c66bb9cd0c85a17f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b8760d_21d3b31b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561137
+      },
+      "writtenOn": "2025-01-15T09:44:18Z",
+      "side": 1,
+      "message": "We\u0027ve fixed this issue and will launch version 2 this week.",
+      "parentUuid": "09b4c650_8e03a150",
+      "revId": "20f36bb856959d3c5bc4364c66bb9cd0c85a17f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef45611_cc589a0c",
+        "filename": "drivers/clk/mediatek/Kconfig",
+        "patchSetId": 19
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T09:50:28Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "294031c3_706b79b5",
+      "revId": "9a4f4d3ab279110cacd0d82532f06081e4e1fcc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14db38d1_90beb816",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-10T10:02:25Z",
       "side": 1,
       "message": "Add default value? like the one for COMMON_CLK_MT8195_SCP_ADSP",
+      "revId": "9a4f4d3ab279110cacd0d82532f06081e4e1fcc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc203ff5_ec24627e",
+        "filename": "drivers/clk/mediatek/Kconfig",
+        "patchSetId": 19
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T09:50:28Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "14db38d1_90beb816",
       "revId": "9a4f4d3ab279110cacd0d82532f06081e4e1fcc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

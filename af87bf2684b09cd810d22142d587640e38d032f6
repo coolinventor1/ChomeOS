@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2dec3ea_28e11c53",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T05:28:50Z",
+      "side": 1,
+      "message": "Close as it\u0027s minor. Need to fix when upstreaming.",
+      "parentUuid": "85143da5_1734daf7",
+      "revId": "af87bf2684b09cd810d22142d587640e38d032f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c85ca779_e68601ba",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "773a3496_ab4f6169",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T05:28:50Z",
+      "side": 1,
+      "message": "Nice catch, but just one in the error path... I can bare with it for now in downstream.",
+      "parentUuid": "c85ca779_e68601ba",
+      "revId": "af87bf2684b09cd810d22142d587640e38d032f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "395fa47f_6c79f0d0",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-14T08:12:34Z",
       "side": 1,
       "message": "Remove",
+      "revId": "af87bf2684b09cd810d22142d587640e38d032f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "643cdd47_e85085a1",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T05:28:50Z",
+      "side": 1,
+      "message": "Minor, fix when upstreaming.",
+      "parentUuid": "395fa47f_6c79f0d0",
       "revId": "af87bf2684b09cd810d22142d587640e38d032f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

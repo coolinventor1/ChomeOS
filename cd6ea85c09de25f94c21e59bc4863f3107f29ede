@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1023b0a2_3547bf79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T05:28:50Z",
+      "side": 1,
+      "message": "I resolved all the minor comments for now, as they are not critical to functionalities. But please fix them when upstreaming.\n\nOne remaining concern is that I don\u0027t see a config for VCP, and I don\u0027t know if that would cause CQ to fail.",
+      "revId": "cd6ea85c09de25f94c21e59bc4863f3107f29ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c3d0f4_feef7e25",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/Makefile",
+        "patchSetId": 44
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T05:28:50Z",
+      "side": 1,
+      "message": "I wonder if you need any config to guard this e.g. `CONFIG_VIDEO_MEDIATEK_VCODEC_VCP`.\n\nCan you run build test and see if you get any failures?\nhttps://docs.google.com/document/d/111yprwpoN8-bxrAh_B1c_1JzD4M0O42WCKpiCMKMISs/edit?tab\u003dt.0#bookmark\u003did.iyatt8qmnwon",
+      "revId": "cd6ea85c09de25f94c21e59bc4863f3107f29ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "437629ba_211d8ef1",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T05:28:50Z",
+      "side": 1,
+      "message": "Same, fix when upstrmeaing.",
+      "revId": "cd6ea85c09de25f94c21e59bc4863f3107f29ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b4fb5a_c4292537",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.h",
+        "patchSetId": 44
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T05:28:50Z",
+      "side": 1,
+      "message": "Use /* */\nFix when upstreaming.",
+      "range": {
+        "startLine": 25,
+        "startChar": 25,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "cd6ea85c09de25f94c21e59bc4863f3107f29ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

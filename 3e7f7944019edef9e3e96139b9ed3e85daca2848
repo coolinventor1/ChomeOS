@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6cfb3af_ecd4c1ba",
+        "filename": "drivers/mfd/mtk-spmi-pmic-debug.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "The file will delete.",
+      "parentUuid": "645a4e70_fd7a32a3",
+      "range": {
+        "startLine": 62,
+        "startChar": 16,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d94909ff_956fa678",
@@ -78,6 +102,24 @@
       "writtenOn": "2025-01-15T11:07:54Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "d94909ff_956fa678",
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff230b88_59347148",
+        "filename": "drivers/mfd/mtk-spmi-pmic-debug.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "The file will delete.",
       "parentUuid": "d94909ff_956fa678",
       "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -119,6 +161,30 @@
       "writtenOn": "2025-01-15T11:07:54Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "1977c188_ff6597c9",
+      "range": {
+        "startLine": 346,
+        "startChar": 3,
+        "endLine": 347,
+        "endChar": 10
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7012b417_63cd402f",
+        "filename": "drivers/mfd/mtk-spmi-pmic.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "1977c188_ff6597c9",
       "range": {
         "startLine": 346,
@@ -177,6 +243,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efda6a2d_71e867b1",
+        "filename": "drivers/mfd/mtk-spmi-pmic.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c7441cb_fac74c75",
+      "range": {
+        "startLine": 489,
+        "startChar": 2,
+        "endLine": 489,
+        "endChar": 46
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e97d7b1_e0d3919d",
@@ -213,6 +303,30 @@
       "writtenOn": "2025-01-15T11:07:54Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "8e97d7b1_e0d3919d",
+      "range": {
+        "startLine": 490,
+        "startChar": 1,
+        "endLine": 490,
+        "endChar": 10
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3efdec1_8ba75ef8",
+        "filename": "drivers/mfd/mtk-spmi-pmic.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "8e97d7b1_e0d3919d",
       "range": {
         "startLine": 490,
@@ -271,6 +385,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0feeea92_942e1ef3",
+        "filename": "drivers/mfd/mtk-spmi-pmic.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8b90e68_26f4dd9c",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 497,
+        "endChar": 9
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54047c19_e5c44c44",
@@ -301,6 +439,24 @@
       "writtenOn": "2025-01-15T11:07:54Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "54047c19_e5c44c44",
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f19b26c_892924f9",
+        "filename": "drivers/regulator/mt6316-regulator.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "54047c19_e5c44c44",
       "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -376,6 +532,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c8e3df3_10f8340d",
+        "filename": "drivers/regulator/mt6363-regulator.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a3236c7_70712da2",
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55bef28e_0b5d734e",
@@ -406,6 +580,24 @@
       "writtenOn": "2025-01-15T11:07:54Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "55bef28e_0b5d734e",
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9f40ff_287c7e53",
+        "filename": "drivers/regulator/mt6363-regulator.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "55bef28e_0b5d734e",
       "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -458,6 +650,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb68840_d7280a79",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bba873df_2282d40b",
+      "range": {
+        "startLine": 446,
+        "startChar": 10,
+        "endLine": 446,
+        "endChar": 18
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b74b3d85_3c418218",
@@ -471,6 +687,30 @@
       "writtenOn": "2024-12-31T05:44:10Z",
       "side": 1,
       "message": "Why do we need to rename this?",
+      "range": {
+        "startLine": 520,
+        "startChar": 15,
+        "endLine": 520,
+        "endChar": 22
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84620bb9_9ec706d6",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "Do you mean renaming from flags to flags_m, it seems to adapt the name of \u0026arb-\u003elock_m.",
+      "parentUuid": "b74b3d85_3c418218",
       "range": {
         "startLine": 520,
         "startChar": 15,
@@ -528,6 +768,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cace0d64_3bd6972a",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "034eed8f_42b4dcf7",
+      "range": {
+        "startLine": 674,
+        "startChar": 1,
+        "endLine": 685,
+        "endChar": 76
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca3f2acb_0b190f59",
@@ -541,6 +805,30 @@
       "writtenOn": "2024-12-31T05:44:10Z",
       "side": 1,
       "message": "`CONFIG_MTK_AEE_FEATURE` doesn\u0027t event exist. So this long `if`s are effectly only for logging purpose. Drop unused code.",
+      "range": {
+        "startLine": 720,
+        "startChar": 1,
+        "endLine": 725,
+        "endChar": 2
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b4f194_e54ddd1c",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "CONFIG_MTK_AEE_FEATURE is for AEE mechanism.",
+      "parentUuid": "ca3f2acb_0b190f59",
       "range": {
         "startLine": 720,
         "startChar": 1,
@@ -574,6 +862,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b36fdebc_35cc8aab",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "It provides info to help hw monitor.",
+      "parentUuid": "eeaeef87_2ce6a2c2",
+      "range": {
+        "startLine": 902,
+        "startChar": 12,
+        "endLine": 902,
+        "endChar": 39
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aebd86e8_7c0b081d",
@@ -597,6 +909,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8dd0b91_72dbc052",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aebd86e8_7c0b081d",
+      "range": {
+        "startLine": 1103,
+        "startChar": 0,
+        "endLine": 1115,
+        "endChar": 9
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce89ccab_a7fbdba9",
@@ -610,6 +946,24 @@
       "writtenOn": "2024-12-31T05:44:10Z",
       "side": 1,
       "message": "Store the IRQ names in an array, then you can use a loop to request all the IRQs.",
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c16819_9663d96c",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 3448436
+      },
+      "writtenOn": "2025-01-15T11:40:09Z",
+      "side": 1,
+      "message": "IRQ names can be defined in an array, it still needs to deal with arb-\u003eirq/rcs_irq/spmi_nack_irq..., and three different if/else cases.",
+      "parentUuid": "ce89ccab_a7fbdba9",
       "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

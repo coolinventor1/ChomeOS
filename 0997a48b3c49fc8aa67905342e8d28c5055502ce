@@ -737,6 +737,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "246fac79_d2d5df1c",
+        "filename": "include/linux/soc/mediatek/mtk-mbox.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-15T06:04:27Z",
+      "side": 1,
+      "message": "I check the structure. I need to remove the mtk_mbox_send_record in the mtk_mbox_pin_send. So it can be removed. Thanks for your help.",
+      "parentUuid": "ee2506a9_53fb9c7f",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0eb0d6b_9815b68e",
         "filename": "include/linux/soc/mediatek/mtk-mbox.h",
         "patchSetId": 32

@@ -473,6 +473,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47ca34e7_6cbd1221",
+        "filename": "include/linux/soc/mediatek/mtk-mbox.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-15T02:23:26Z",
+      "side": 1,
+      "message": "The module name is mcupm.",
+      "parentUuid": "0bc2ac18_b0fa954f",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0eb0d6b_9815b68e",
         "filename": "include/linux/soc/mediatek/mtk-mbox.h",
         "patchSetId": 32

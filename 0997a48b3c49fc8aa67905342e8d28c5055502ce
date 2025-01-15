@@ -759,6 +759,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb3857c_b994444a",
+        "filename": "include/linux/soc/mediatek/mtk-mbox.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-15T07:16:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "246fac79_d2d5df1c",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "0997a48b3c49fc8aa67905342e8d28c5055502ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0eb0d6b_9815b68e",

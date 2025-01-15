@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c16f1ab2_b51011be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1526353
+      },
+      "writtenOn": "2025-01-15T16:10:13Z",
+      "side": 1,
+      "message": "should this be `apt`?",
+      "range": {
+        "startLine": 21,
+        "startChar": 29,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "8289189e4b143b7d4bc445937146b4bc71b23dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e35f7e38_8e1d6c48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1526353
+      },
+      "writtenOn": "2025-01-15T16:10:13Z",
+      "side": 1,
+      "message": "nit: sharing should be more or less instant, do you know why there is a pause needed?",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "8289189e4b143b7d4bc445937146b4bc71b23dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9a24d28d_5f54d3fe",
@@ -14,6 +60,23 @@
       "writtenOn": "2025-01-15T13:47:16Z",
       "side": 1,
       "message": "Tested on brya / mithrax - works with AKAI MPK Mini II. Tested on ARM cherry / tomato - does not work, need kernel uprev. This patch is for x86 only.",
+      "revId": "8289189e4b143b7d4bc445937146b4bc71b23dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a949b28_ccfc5954",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526353
+      },
+      "writtenOn": "2025-01-15T16:10:13Z",
+      "side": 1,
+      "message": "thanks for adding this!",
       "revId": "8289189e4b143b7d4bc445937146b4bc71b23dc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

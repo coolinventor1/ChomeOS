@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a89610cf_7a4820b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-01-15T13:12:33Z",
+      "side": 1,
+      "message": "ongoing squash patch 6173724 to 6073724.",
+      "parentUuid": "8ff890f7_684e9cb4",
+      "revId": "9c37f697fc013800288b38c122f3c9fd4811bc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fe66a9c_855eb996",
         "filename": "drivers/remoteproc/mtk_vcp_irq.c",
         "patchSetId": 6

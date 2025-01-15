@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e61e747_b67a55c5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-15T06:00:22Z",
+      "side": 1,
+      "message": "dev_err(), there\u0027s device in mtk_crtc-\u003ebase-\u003edev.\n\nApplies to all log print lines.",
+      "revId": "41bb92574da323416137de10beaae7cdf8f584fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97f82715_c72dac8f",
         "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
         "patchSetId": 37

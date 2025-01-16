@@ -7,8 +7,9 @@
 #include "mt8196-rauru-hylia.dtsi"
 
 / {
-	model = "Google Hylia 0x7FFFFFFF and sku0 board";
-	compatible = "google,hylia-sku2147483647", "google,hylia-sku0",
+	model = "Google Hylia unprovisioned design and sku0 board";
+	compatible = "google,hylia-sku2147483647", "google,hylia-sku2147480063",
+		"google,hylia-sku2147480575", "google,hylia-sku0",
 		"google,hylia", "mediatek,mt8196";
 };
 

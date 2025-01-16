@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15e5efdc_691b1bf2",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-16T07:53:07Z",
+      "side": 1,
+      "message": "OK, then do not add what you remove.",
+      "parentUuid": "6df3bc33_a23d2e28",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "966929ad_3fa18efd",
         "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
         "patchSetId": 18
@@ -194,6 +212,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ec70dbe_2e14758a",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-16T07:53:07Z",
+      "side": 1,
+      "message": "Move debug code to another CL and label as TEST-ONLY",
+      "parentUuid": "eae42069_f2e9ddf8",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "126cf10b_63267fa7",
         "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
         "patchSetId": 18
@@ -223,6 +259,24 @@
       "side": 1,
       "message": "debug info",
       "parentUuid": "126cf10b_63267fa7",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6864a2a7_4a626237",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-16T07:53:07Z",
+      "side": 1,
+      "message": "Move debug code to another CL and label as TEST-ONLY",
+      "parentUuid": "eba15d9b_1be64f9f",
       "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

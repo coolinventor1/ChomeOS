@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08e77c9d_3b68267f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T03:39:26Z",
+      "side": 1,
+      "message": "Many of the previous comments are not addressed. Actually most of the issues are rather minor and acceptable as a downstream CHROMIUM patch, but I would still love to see them fixed before landing as most of them shouldn\u0027t be too hard to fix.",
+      "revId": "bc26cdbb425e371e2696a4b7dfbc79bd18f4316f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6aaa69_7646add0",
+        "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T03:39:26Z",
+      "side": 1,
+      "message": "Use `dev_err` instead. Same for below.",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 9
+      },
+      "revId": "bc26cdbb425e371e2696a4b7dfbc79bd18f4316f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b98c2639_6f566569",
+        "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T03:39:26Z",
+      "side": 1,
+      "message": "Can we use `module_platform_driver` to use OF matching instead of manualy registering the driver like this?",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 0
+      },
+      "revId": "bc26cdbb425e371e2696a4b7dfbc79bd18f4316f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

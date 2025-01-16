@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "725f1142_1ae6b659",
+        "filename": "drivers/interconnect/mediatek/mtk-emi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T03:39:26Z",
+      "side": 1,
+      "message": "\u003e must use this api? or other reason?\n\nThis is okay for landing as a downstream CHROMIUM patch, but it\u0027s required to use existing APIs when you upstream this driver.\n\n\u003e if we use this method, I think we also modfiy compatiable string; otherwise, the driver also will match mtk_dvfsrc driver\n\nI think different drivers should use different compatible strings, so we should modify the compatibles.",
+      "parentUuid": "142453de_9fb2bfd3",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 20
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a95a23f4_3acd5750",
         "filename": "drivers/interconnect/mediatek/mtk-emi.c",
         "patchSetId": 18
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "provider is inited, we can ignore the settings ?",
       "parentUuid": "a95a23f4_3acd5750",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 12
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54fda5b7_720c3ddb",
+        "filename": "drivers/interconnect/mediatek/mtk-emi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T03:39:26Z",
+      "side": 1,
+      "message": "Yes, `icc_provider_init` only initialize the list head. You only need to remove the node after you call `icc_node_create`.",
+      "parentUuid": "1d9e54a2_72052183",
       "range": {
         "startLine": 322,
         "startChar": 0,

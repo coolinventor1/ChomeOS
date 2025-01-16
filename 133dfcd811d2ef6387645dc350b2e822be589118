@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e3f64e_34fb786b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-01-16T08:43:39Z",
+      "side": 1,
+      "message": "At present, it is too late to prepare the second version of the upstream patch to Linux community; \nCurrently updated a version of Patchset 37, May I ask Google to help review first?\nThanks a lot",
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

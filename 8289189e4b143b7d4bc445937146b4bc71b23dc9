@@ -97,6 +97,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5fda8481_8e1c1142",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1526353
+      },
+      "writtenOn": "2025-01-16T16:11:29Z",
+      "side": 1,
+      "message": "polling seems likely. if you wanted to you could check lsusb right after you share the device and it should show up, would verify that its just showing up late to the gui (or jack)",
+      "parentUuid": "40d7f10f_a908fbed",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "8289189e4b143b7d4bc445937146b4bc71b23dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9a24d28d_5f54d3fe",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3

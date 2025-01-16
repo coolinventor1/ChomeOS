@@ -23,6 +23,7 @@
 	#size-cells = <2>;
 
 	aliases {
+		dp-intf0 = &dp_intf0;
 		dvo0 = &disp_dvo0;
 		i2c0 = &i2c0;
 		i2c1 = &i2c1;
@@ -2149,6 +2150,30 @@
 			reg = <0 0x32400000 0 0x1000>;
 			mm-hw-ccf-regmap = <&mm_hwv>;
 			#clock-cells = <1>;
+		};
+
+		dp_intf0: dp-intf@32430000 {
+			compatible = "mediatek,mt8196-dp-intf";
+			reg = <0 0x32430000 0 0x1000>;
+			interrupts = <GIC_SPI 460 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&dispsys1_config_clk CLK_MM1_DISP_DP_INTF0>,
+				<&dispsys1_config_clk CLK_MM1_MOD4>,
+				<&cksys_gp2_clk CLK_CK2_DP0_SEL>,
+				<&cksys_gp2_clk CLK_CK2_TVDPLL1_D4>,
+				<&cksys_gp2_clk CLK_CK2_TVDPLL1_D8>,
+				<&cksys_gp2_clk CLK_CK2_TVDPLL1_D16>,
+				<&apmixedsys_gp2_clk CLK_APMIXED2_TVDPLL1>,
+				<&cksys_clk CLK_CK_TCK_26M_MX9>;
+			clock-names = "hf_fmm_ck",
+					"hf_fdp_ck",
+					"MUX_DP",
+					"TVDPLL_D4",
+					"TVDPLL_D8",
+					"TVDPLL_D16",
+					"DPI_CK",
+					"DPI_26M";
+			phys = <&dp_tx>;
+			phy-names = "dp_tx";
 		};
 
 		disp_dvo0: disp-dvo0@324c0000 {

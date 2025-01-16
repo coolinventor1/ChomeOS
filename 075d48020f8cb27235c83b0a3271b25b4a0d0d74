@@ -46,6 +46,30 @@
       },
       "revId": "075d48020f8cb27235c83b0a3271b25b4a0d0d74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8587951b_dffd1aa8",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T11:10:26Z",
+      "side": 1,
+      "message": "Did you update anything since the previous FROMLIST version? Patchset 37 looks same as patchset 1.",
+      "parentUuid": "ba64e0a2_fc2f31c5",
+      "range": {
+        "startLine": 341,
+        "startChar": 64,
+        "endLine": 341,
+        "endChar": 69
+      },
+      "revId": "075d48020f8cb27235c83b0a3271b25b4a0d0d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a82fe74_a7df28ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T11:10:26Z",
+      "side": 1,
+      "message": "I left some comments here and please focus on these if you have no bandwidth to resolve all the comments from Krzysztof (upsteram reviewer). It would be great if you can address the comments from the upstream as well.",
+      "revId": "65ab887dd922557795b1cbb4bcb056e1530d5de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

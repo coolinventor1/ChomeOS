@@ -16,6 +16,224 @@
       "message": "At present, it is too late to prepare the second version of the upstream patch to Linux community; \nCurrently updated a version of Patchset 37, May I ask Google to help review first?\nThanks a lot",
       "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93618af0_7441854e",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T11:10:26Z",
+      "side": 1,
+      "message": "Remove this.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea35d6cd_d97bc0e8",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T11:10:26Z",
+      "side": 1,
+      "message": "You have locking around this so this seems to work... but I\u0027d still like to see it migrated to runtime PM.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5ed0527_e9e57a78",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T11:10:26Z",
+      "side": 1,
+      "message": "Use `dev_*` variants, same for other `pr_*` in this driver.",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 9
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "971076c8_2e67ceb3",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T11:10:26Z",
+      "side": 1,
+      "message": "You doesn\u0027t check the return value immediately. What if it fails on the first read and succeeds on the second one?",
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7f52e4_32f1d95a",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T11:10:26Z",
+      "side": 1,
+      "message": "`dev_dbg`. Generally, don\u0027t print any non-debug-verbosity logs unless it\u0027s an error",
+      "range": {
+        "startLine": 163,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 11
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd6fb66_46b3bc59",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T11:10:26Z",
+      "side": 1,
+      "message": "These should probably be included `struct mt6685_rtc` or something. Try your best to prevent usage of global variables.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 23
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e35797a_85410518",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T11:10:26Z",
+      "side": 1,
+      "message": "I don\u0027t think you even need a `write_fail` variable here. Return `true` immediately when `latest[i] \u003d\u003d data[i]` here. Then, reaching the following part means the write fails.",
+      "range": {
+        "startLine": 898,
+        "startChar": 3,
+        "endLine": 898,
+        "endChar": 28
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018d8453_b5bb0598",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T11:10:26Z",
+      "side": 1,
+      "message": "Put his out of the loop.",
+      "range": {
+        "startLine": 901,
+        "startChar": 3,
+        "endLine": 927,
+        "endChar": 3
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f3fb5c_ae530454",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T11:10:26Z",
+      "side": 1,
+      "message": "I\u0027ve complained this in another CL, but this config doesn\u0027t seem to exist in CrOS tree. Remove all the usage of this config or let me know if I\u0027m wrong.",
+      "range": {
+        "startLine": 980,
+        "startChar": 15,
+        "endLine": 980,
+        "endChar": 37
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee26a9a9_7cebfc25",
+        "filename": "include/linux/mfd/mt6685/rtc.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-16T11:10:26Z",
+      "side": 1,
+      "message": "If this is always enabled on CrOS, can we remove this definition and all the related ifdef?",
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

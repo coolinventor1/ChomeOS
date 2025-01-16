@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04567f8c_4888306b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 18
+      },
+      "lineNbr": 2602,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-16T02:58:28Z",
+      "side": 1,
+      "message": "different thing, other module will parse or use one of them to request bandwith",
+      "parentUuid": "a52b977d_50a9c7d7",
+      "revId": "686b9ffb1a299f0e882853d39b740d2b128484ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48f106d3_e828758a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 18
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-24T10:26:12Z",
       "side": 1,
       "message": "Move to crrev.com/c/6073969 if this is only for debug",
+      "revId": "686b9ffb1a299f0e882853d39b740d2b128484ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b133126e_8ce7e435",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 18
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-16T02:58:28Z",
+      "side": 1,
+      "message": "source code and dts merge together",
+      "parentUuid": "48f106d3_e828758a",
       "revId": "686b9ffb1a299f0e882853d39b740d2b128484ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7fee8ea_a4cefd38",
+        "filename": "drivers/interconnect/mediatek/mtk-emi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-16T07:10:27Z",
+      "side": 1,
+      "message": "the platform device register in mtk_dvfsrc driver and the of compatible strings is NULL, maybe we can not use the device_get_match_data to get the data?",
+      "parentUuid": "725f1142_1ae6b659",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 20
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a95a23f4_3acd5750",
@@ -157,6 +181,30 @@
       "side": 1,
       "message": "Yes, `icc_provider_init` only initialize the list head. You only need to remove the node after you call `icc_node_create`.",
       "parentUuid": "1d9e54a2_72052183",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 12
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77058c55_76c14dd3",
+        "filename": "drivers/interconnect/mediatek/mtk-emi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-16T07:10:27Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "54fda5b7_720c3ddb",
       "range": {
         "startLine": 322,
         "startChar": 0,

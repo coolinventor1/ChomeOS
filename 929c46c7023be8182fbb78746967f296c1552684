@@ -153,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba7e9ec_d19471a3",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-impl.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-16T13:50:40Z",
+      "side": 1,
+      "message": "Ah never mind, my bad, it\u0027s fine to use it with `if ()`.\n\nIt\u0027s just me prefer the way to decide if we want to code or not with #if directly, rather than leaving it to compiler to optimize the always-true if branch. But you\u0027re right that this will also work.\n\nAnd this is red herring - I believe there are something else that causing build test to fail...",
+      "parentUuid": "b47c4126_3e89898e",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc0a60e5_d8a6d650",

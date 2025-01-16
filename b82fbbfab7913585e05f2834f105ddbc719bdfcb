@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058c37d8_ea0ce175",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-ponyta360-sku65536.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-01-16T03:23:16Z",
+      "side": 1,
+      "message": "I am thinking if we need to create a base (e.q. mt8186-corsola-ponyta360.dtsi), and put the node removal there if all ponyta360 will not have touchscreen.",
+      "revId": "b82fbbfab7913585e05f2834f105ddbc719bdfcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

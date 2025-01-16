@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8e9dcd_0c8d1f93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1254799
+      },
+      "writtenOn": "2025-01-16T12:23:42Z",
+      "side": 1,
+      "message": "Yes! Thank you.",
+      "parentUuid": "c16f1ab2_b51011be",
+      "range": {
+        "startLine": 21,
+        "startChar": 29,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "8289189e4b143b7d4bc445937146b4bc71b23dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e35f7e38_8e1d6c48",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-15T16:10:13Z",
       "side": 1,
       "message": "nit: sharing should be more or less instant, do you know why there is a pause needed?",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "8289189e4b143b7d4bc445937146b4bc71b23dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d7f10f_a908fbed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1254799
+      },
+      "writtenOn": "2025-01-16T12:23:42Z",
+      "side": 1,
+      "message": "I\u0027m not sure why there is a short delay, it may be a polling timeout on the jack bus side or in the gui. It takes a few seconds for the device to appear in the graph window of qjackctl. If it hasn\u0027t shown up by about 5 seconds, then there is likely a problem. I thought the easiest would be to quantify this to indicate there may be a delay of about this long. WDYT?",
+      "parentUuid": "e35f7e38_8e1d6c48",
       "range": {
         "startLine": 27,
         "startChar": 2,
@@ -94,6 +142,24 @@
       "writtenOn": "2025-01-15T19:22:02Z",
       "side": 1,
       "message": "LGTM once maciek\u0027s comments are resolved.\n\nI would also be OK with enabling it on the arm64 kernel just to keep things consistent, but either way is fine.",
+      "revId": "8289189e4b143b7d4bc445937146b4bc71b23dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40255d9_f167ad91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1254799
+      },
+      "writtenOn": "2025-01-16T12:23:42Z",
+      "side": 1,
+      "message": "The patch is simpler and I think low risk so I enabled in arm64 as well.",
+      "parentUuid": "4fac606e_28059383",
       "revId": "8289189e4b143b7d4bc445937146b4bc71b23dc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -22,6 +22,30 @@
       },
       "revId": "075d48020f8cb27235c83b0a3271b25b4a0d0d74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba64e0a2_fc2f31c5",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-01-16T08:44:15Z",
+      "side": 1,
+      "message": "At present, it is too late to prepare the second version of the upstream patch to Linux community;\nCurrently updated a version of Patchset 37, May I ask Google to help review first?\nThanks a lot",
+      "parentUuid": "33a1fe73_8ee764fb",
+      "range": {
+        "startLine": 341,
+        "startChar": 64,
+        "endLine": 341,
+        "endChar": 69
+      },
+      "revId": "075d48020f8cb27235c83b0a3271b25b4a0d0d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

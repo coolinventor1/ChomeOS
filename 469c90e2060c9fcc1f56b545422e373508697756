@@ -246,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf566a8f_e749904c",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-16T08:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71526385_267f1c3b",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 14
+      },
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15d51e60_46e8fe92",
@@ -269,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dbf7939_c8f7cf68",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-16T08:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15d51e60_46e8fe92",
+      "range": {
+        "startLine": 223,
+        "startChar": 3,
+        "endLine": 223,
+        "endChar": 11
+      },
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed17fc87_6c12c98b",
@@ -282,6 +330,30 @@
       "writtenOn": "2025-01-09T02:28:54Z",
       "side": 1,
       "message": "return -1;\n\n...or even better use a proper error code. ;-)",
+      "range": {
+        "startLine": 235,
+        "startChar": 1,
+        "endLine": 235,
+        "endChar": 10
+      },
+      "revId": "469c90e2060c9fcc1f56b545422e373508697756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dcb96bd_3292639f",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-16T08:37:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed17fc87_6c12c98b",
       "range": {
         "startLine": 235,
         "startChar": 1,

@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c1eae90_5df71c8d",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc-start.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-16T02:19:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db956d13_01cab2c2",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b2bfb3f_292accc9",
@@ -134,6 +152,24 @@
       "writtenOn": "2024-12-24T10:24:00Z",
       "side": 1,
       "message": "I didn\u0027t find the properties above in device tree. If these are not used, please remove related code",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae42069_f2e9ddf8",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-16T02:19:07Z",
+      "side": 1,
+      "message": "we will use these properties for debug quick, only add  one properities of them to debug issue of adjust voltage or frequency",
+      "parentUuid": "aa95ec33_8012c08b",
       "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "475c826a_b32235d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-16T07:39:05Z",
+      "side": 1,
+      "message": "Just FYI, there is already a DVFSRC driver and regulator driver for it upstream. When upstreaming you would need to extend the existing one.",
+      "revId": "299540879d46f524112c13ecc5b49885f1de8695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

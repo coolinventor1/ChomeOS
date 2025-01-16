@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12b142e1_28dac651",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 18
+      },
+      "lineNbr": 2633,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-16T07:10:06Z",
+      "side": 1,
+      "message": "We won\u0027t land TEST-ONLY patch. Hence, the driver for this won\u0027t be merged, which means this node should also be moved to TEST-ONLY patch",
+      "parentUuid": "40ba2e18_6dfc40e9",
+      "revId": "686b9ffb1a299f0e882853d39b740d2b128484ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33d6432a_b3277e5a",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 18

@@ -34,6 +34,24 @@
       "parentUuid": "058c37d8_ea0ce175",
       "revId": "b82fbbfab7913585e05f2834f105ddbc719bdfcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f4ec06_79ee5650",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-ponyta360-sku65536.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-01-16T03:46:48Z",
+      "side": 1,
+      "message": "ponyta360 always has touchscreen, but if a new touchscreen is added later, we need to do a lot of repeated things, such as remove nodes, maybe I can adopt this suggestion.",
+      "parentUuid": "058c37d8_ea0ce175",
+      "revId": "b82fbbfab7913585e05f2834f105ddbc719bdfcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

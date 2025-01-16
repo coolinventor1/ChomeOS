@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df3bc33_a23d2e28",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-16T02:25:49Z",
+      "side": 1,
+      "message": "cl: 6073962 already remove the include",
+      "parentUuid": "8b2bfb3f_292accc9",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "966929ad_3fa18efd",
@@ -187,6 +205,24 @@
       "writtenOn": "2024-12-24T10:42:07Z",
       "side": 1,
       "message": "Where is this used?",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba15d9b_1be64f9f",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-16T02:25:49Z",
+      "side": 1,
+      "message": "debug info",
+      "parentUuid": "126cf10b_63267fa7",
       "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

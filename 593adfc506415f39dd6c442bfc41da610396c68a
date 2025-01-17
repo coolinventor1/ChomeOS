@@ -196,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b88bfc1c_71b02356",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-17T12:49:42Z",
+      "side": 1,
+      "message": "By @yuanhsinte@chromium.org: This is still an unresolved issue. But given the tight timeline, leave to @fshao@chromium.org to decide whether to fix it.",
+      "parentUuid": "b956ebe7_8242fe6b",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a84ef0d_3a1c0477",
         "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
         "patchSetId": 8

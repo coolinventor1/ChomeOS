@@ -289,6 +289,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56c3b39a_cd64d117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T09:36:53Z",
+      "side": 1,
+      "message": "Re (1) yes you\u0027re right, I didn\u0027t know how that works.\n\nAnd I feel device_link_add() is the way to go, and I see arm_smmu.c and mtk_iommu.c both use the call. https://www.kernel.org/doc/html/v6.6/driver-api/infrastructure.html#c.device_link_add",
+      "parentUuid": "375353d7_3a6f3ada",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c5586b_3000621d",
         "filename": "drivers/iommu/Kconfig",
         "patchSetId": 26

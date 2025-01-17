@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0de1ded_e7ded12e",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-17T14:17:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15e5efdc_691b1bf2",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "966929ad_3fa18efd",
@@ -120,6 +138,24 @@
       "writtenOn": "2024-12-24T10:24:00Z",
       "side": 1,
       "message": "I didn\u0027t find any caller.",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "812d85c6_5942d915",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-17T14:17:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "966929ad_3fa18efd",
       "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -141,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91426ed8_dcb9b584",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-17T14:17:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09df9918_fb070375",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56e9a0c3_213d86cf",
@@ -158,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a016b8d7_4d1840ee",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-17T14:17:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e9a0c3_213d86cf",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53bcfbc5_e1fa5226",
@@ -171,6 +243,24 @@
       "writtenOn": "2024-12-24T10:24:00Z",
       "side": 1,
       "message": "devm_platform_get_and_ioremap_resource",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32fcabfc_b3c680a4",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-17T14:17:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53bcfbc5_e1fa5226",
       "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

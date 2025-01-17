@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6437a77_5822016c",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-17T14:17:25Z",
+      "side": 1,
+      "message": "I think `level \u003d\u003d oxdead` should be removed or move to TEST-ONLY patch. It looks like for debug or testing",
+      "revId": "b56cf22e1a5430f47bb94db4d314446f89d8614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

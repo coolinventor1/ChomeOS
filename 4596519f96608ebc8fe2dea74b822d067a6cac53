@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdc8b26_bb46a15a",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T11:10:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "708d6d9a_f397835a",
+      "revId": "4596519f96608ebc8fe2dea74b822d067a6cac53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e66a576_a509dc3a",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e16f99a_574651c6",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T11:10:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e66a576_a509dc3a",
+      "revId": "4596519f96608ebc8fe2dea74b822d067a6cac53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70919840_7fc18476",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-17T10:47:28Z",
       "side": 1,
       "message": "Replace `pr_*` with `dev_*`. And most of these should be ERROR log level.",
+      "revId": "4596519f96608ebc8fe2dea74b822d067a6cac53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dddc0c1_b5d8e913",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T11:10:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70919840_7fc18476",
       "revId": "4596519f96608ebc8fe2dea74b822d067a6cac53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

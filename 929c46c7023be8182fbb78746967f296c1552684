@@ -217,6 +217,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c844738_1efe25c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-17T08:10:25Z",
+      "side": 1,
+      "message": "Note that `device_link_add` ensure the order of driver probing but not power.\nIf you really need to ensure apu-smmu is powered on, runtime pm might be the solution.",
+      "parentUuid": "08a76fda_821cc0f9",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c5586b_3000621d",
         "filename": "drivers/iommu/Kconfig",
         "patchSetId": 26

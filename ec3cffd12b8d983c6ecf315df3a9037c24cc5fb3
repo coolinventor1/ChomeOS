@@ -50,6 +50,24 @@
       "message": "`depends on ARCH_MEDIATEK || COMPILE_TEST`",
       "revId": "ec3cffd12b8d983c6ecf315df3a9037c24cc5fb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35872271_df9f0b7c",
+        "filename": "drivers/mailbox/Kconfig",
+        "patchSetId": 40
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T05:18:55Z",
+      "side": 1,
+      "message": "nvm I didn\u0027t see wenst@\u0027s comment",
+      "parentUuid": "05c3375f_89998804",
+      "revId": "ec3cffd12b8d983c6ecf315df3a9037c24cc5fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

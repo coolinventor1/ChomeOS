@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a782ebbd_e1f0a603",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-01-17T07:53:16Z",
+      "side": 1,
+      "message": "1) The interface device_is_bound did was discussed. and maintainer doesn\u0027t allow to export it.\n\n2) We did it here since apu-smmu\u0027s power depend on apu-driver. the smmu has to wait for it.  there is a bug(id: 378841499) for this in mt8196.",
+      "parentUuid": "b76486f5_86a165f7",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c5586b_3000621d",
         "filename": "drivers/iommu/Kconfig",
         "patchSetId": 26

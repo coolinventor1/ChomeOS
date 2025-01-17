@@ -16,6 +16,23 @@
       "message": "I broke the CL chain and uploaded it directly.\n\nLet\u0027s give it another try.",
       "revId": "fc3bd0f2b525d3df2e488e5012902ddc75af1e6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb8ed211_d0a5b370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-17T06:08:40Z",
+      "side": 1,
+      "message": "Rubberstamp for downstream on the premise that this will be rewritten to properly use the mailbox framework, i.e. no `mtk_mbox`, and properly split up.",
+      "revId": "fc3bd0f2b525d3df2e488e5012902ddc75af1e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

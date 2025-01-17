@@ -1,0 +1,169 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68cdc54_3eaf3d35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T17:06:25Z",
+      "side": 1,
+      "message": "Just to point out some more minor styling issues. You can fix them when upstreaming.",
+      "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b52f87_e334e32b",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T17:06:25Z",
+      "side": 1,
+      "message": "These two can become two static inline functions, and directly return regmap_bulk_*()",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 1
+      },
+      "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c802b97_f7479a5b",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T17:06:25Z",
+      "side": 1,
+      "message": "direct return",
+      "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c618edcd_437dd091",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T17:06:25Z",
+      "side": 1,
+      "message": "direct return.",
+      "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e1b189_11858ae0",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T17:06:25Z",
+      "side": 1,
+      "message": "Use direct return for all.",
+      "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69373c69_76d4191c",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T17:06:25Z",
+      "side": 1,
+      "message": "ENODEV",
+      "range": {
+        "startLine": 433,
+        "startChar": 10,
+        "endLine": 433,
+        "endChar": 11
+      },
+      "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3aa29b2_5207b6a1",
+        "filename": "include/linux/mfd/mt6685/rtc.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T17:06:25Z",
+      "side": 1,
+      "message": "Don\u0027t mix spaces and tabs.",
+      "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d1be9f_5619c061",
+        "filename": "include/linux/mfd/mt6685/rtc.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T17:06:25Z",
+      "side": 1,
+      "message": "redundant empty line",
+      "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f8b46e_63aa1649",
+        "filename": "include/linux/mfd/mt6685/rtc.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T17:06:25Z",
+      "side": 1,
+      "message": "Same, use either spaces or tabs.",
+      "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

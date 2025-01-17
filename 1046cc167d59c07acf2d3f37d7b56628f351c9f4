@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3c42b98_187a79ca",
+        "filename": "sound/soc/mediatek/Kconfig",
+        "patchSetId": 28
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T16:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a538db05_c2d0a2d3",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "1046cc167d59c07acf2d3f37d7b56628f351c9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a37853dd_83efabdc",
@@ -72,6 +96,24 @@
       "writtenOn": "2025-01-17T16:04:37Z",
       "side": 1,
       "message": "Unused. Remove.",
+      "revId": "1046cc167d59c07acf2d3f37d7b56628f351c9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "187353a1_937eddbf",
+        "filename": "sound/soc/mediatek/Kconfig",
+        "patchSetId": 28
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T16:38:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a37853dd_83efabdc",
       "revId": "1046cc167d59c07acf2d3f37d7b56628f351c9f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

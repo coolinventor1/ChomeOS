@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "089b89f5_0c5d1300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-17T07:33:33Z",
+      "side": 1,
+      "message": "I still get error: with `arm64-generic`:\n\n```\nchromeos-kernel-6_6-9999: ERROR: modpost: \"device_is_bound\" [drivers/iommu/arm/arm-smmu-v3/arm_smmu_v3.ko] undefined!\nchromeos-kernel-6_6-9999: make[3]: *** [/mnt/host/source/src/third_party/kernel/v6.6/scripts/Makefile.modpost:145: Module.symvers] Error 1\n```",
+      "parentUuid": "bf795b3f_8420c143",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c5586b_3000621d",
         "filename": "drivers/iommu/Kconfig",
         "patchSetId": 26

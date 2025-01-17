@@ -299,7 +299,6 @@
 			<&dispsys_config_clk CLK_MMSYS_1_DISP_DVO_AVT>,
 			<&clk26m>,
 			<&infracfg_ao_clk CLK_IFRAO_CQ_DMA_FPC>,
-			<&infracfg_ao_clk CLK_IFRAO_DEBUGSYS>,
 			<&infracfg_ao_clk CLK_IFRAO_DBG_TRACE>,
 			<&infracfg_ao_clk CLK_IFRAO_CQ_DMA>,
 			<&clk26m>,

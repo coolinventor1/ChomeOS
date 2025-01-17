@@ -243,7 +243,6 @@ static int mtk_smi_larb_config_port_gen2_general(struct device *dev)
 	struct mtk_smi_larb *larb = dev_get_drvdata(dev);
 	u32 reg, flags_general = larb->larb_gen->flags_general;
 	const u8 *larbostd = larb->larb_gen->ostd ? larb->larb_gen->ostd[larb->larbid] : NULL;
-	struct arm_smccc_res res;
 	int i;
 
 	if (BIT(larb->larbid) & larb->larb_gen->larb_direct_to_common_mask)
@@ -261,20 +260,6 @@ static int mtk_smi_larb_config_port_gen2_general(struct device *dev)
 
 	for (i = 0; i < SMI_LARB_PORT_NR_MAX && larbostd && !!larbostd[i]; i++)
 		writel_relaxed(larbostd[i], larb->base + SMI_LARB_OSTDL_PORTx(i));
-
-	/*
-	 * When mmu_en bits are in security world, the bank_sel still is in the
-	 * LARB_NONSEC_CON below. And the mmu_en bits of LARB_NONSEC_CON have no
-	 * effect in this case.
-	 */
-	if (MTK_SMI_CAPS(flags_general, MTK_SMI_FLAG_CFG_PORT_SEC_CTL)) {
-		arm_smccc_smc(MTK_SIP_KERNEL_IOMMU_CONTROL, IOMMU_ATF_CMD_CONFIG_SMI_LARB,
-			      larb->larbid, *larb->mmu, 0, 0, 0, 0, &res);
-		if (res.a0 != 0) {
-			dev_err(dev, "Enable iommu fail, ret %ld\n", res.a0);
-			return -EINVAL;
-		}
-	}
 
 	if (!MTK_SMI_CAPS(larb->larb_gen->flags_general, MTK_SMI_FLAG_CONNECT_SMMUV3)) {
 		for_each_set_bit(i, (unsigned long *)larb->mmu, 32) {

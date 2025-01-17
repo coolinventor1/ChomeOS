@@ -16,6 +16,64 @@
       "message": "32 bit failed.\n\n```\n/mnt/host/source/src/third_party/kernel/v6.6/sound/soc/mediatek/mt8196/mt8196-afe-pcm.c:52:41: error: \n      shift count \u003e\u003d width of type [-Werror,-Wshift-count-overflow]\n   52 |         return (xloops * loops_per_jiffy * HZ) \u003e\u003e 32;\n      |                                                ^  ~~\n```\n\nMaybe just make Kconfig depend on ARM64",
       "revId": "1046cc167d59c07acf2d3f37d7b56628f351c9f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b390a0d_b9382ce0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-17T16:04:37Z",
+      "side": 1,
+      "message": "Or maybe use udelay() instead of mt8196_aud_delay()?",
+      "parentUuid": "b4b339bb_727d9546",
+      "revId": "1046cc167d59c07acf2d3f37d7b56628f351c9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a538db05_c2d0a2d3",
+        "filename": "sound/soc/mediatek/Kconfig",
+        "patchSetId": 28
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-17T16:04:37Z",
+      "side": 1,
+      "message": "Unused. Remove.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "1046cc167d59c07acf2d3f37d7b56628f351c9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37853dd_83efabdc",
+        "filename": "sound/soc/mediatek/Kconfig",
+        "patchSetId": 28
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-17T16:04:37Z",
+      "side": 1,
+      "message": "Unused. Remove.",
+      "revId": "1046cc167d59c07acf2d3f37d7b56628f351c9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

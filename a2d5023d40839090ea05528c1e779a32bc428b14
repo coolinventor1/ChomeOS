@@ -52,6 +52,24 @@
       "parentUuid": "ff117a66_e0457ec2",
       "revId": "a2d5023d40839090ea05528c1e779a32bc428b14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2f78dca_7e7b84db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 48
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-17T08:10:51Z",
+      "side": 1,
+      "message": "Please expand the commit message to include it. And if it is a controller, please add \"controller\" to the end.\n\n```suggestion\nAdd device node for System Level Buffer and Cache, or SLBC.\n```",
+      "parentUuid": "31a54150_e030d6a8",
+      "revId": "a2d5023d40839090ea05528c1e779a32bc428b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

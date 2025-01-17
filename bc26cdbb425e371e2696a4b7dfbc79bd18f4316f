@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc35acb7_24ad602f",
+        "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-17T04:15:45Z",
+      "side": 1,
+      "message": "Re-opening this comment until `mtk-emibus-icc.c` is removed from this patch.",
+      "parentUuid": "64918a37_6144d7cd",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 9
+      },
+      "revId": "bc26cdbb425e371e2696a4b7dfbc79bd18f4316f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b98c2639_6f566569",
         "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
         "patchSetId": 44
@@ -96,6 +120,30 @@
       "writtenOn": "2025-01-16T03:39:26Z",
       "side": 1,
       "message": "Can we use `module_platform_driver` to use OF matching instead of manualy registering the driver like this?",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 0
+      },
+      "revId": "bc26cdbb425e371e2696a4b7dfbc79bd18f4316f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ffe57d_c25a3e24",
+        "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-17T04:15:45Z",
+      "side": 1,
+      "message": "At least `\"mtk-dvfsrc-regulator\"` is using the same approach here and this driver is not probed with the common OF-based approach. I\u0027m not sure if `module_platform_driver` really won\u0027t work, but let\u0027s keep this for now.",
+      "parentUuid": "b98c2639_6f566569",
       "range": {
         "startLine": 327,
         "startChar": 0,

@@ -168,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d6ac3a4_100df91e",
+        "filename": "drivers/interconnect/mediatek/mtk-emi.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-17T04:15:45Z",
+      "side": 1,
+      "message": "Hmm I see. So the device is registered by `platform_device_register_data()` from `mtk-dvfsrc.c` so the existing OF-based approach doesn\u0027t work, and I see other usages like this in the mainline kernel. Thanks for the explanation.",
+      "parentUuid": "3ca0f0ab_8e69b2f0",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 20
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a95a23f4_3acd5750",

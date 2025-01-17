@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d954eb68_015e3770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 54
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-17T12:19:02Z",
+      "side": 1,
+      "message": "LGTM excepts for the global variables.",
+      "revId": "12ea6386ae4ddf7499a3fdeda4aee90ae8a7d4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

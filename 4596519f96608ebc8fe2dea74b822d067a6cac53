@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708d6d9a_f397835a",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-17T10:47:28Z",
+      "side": 1,
+      "message": "Use `get_cpu_device(policy-\u003ecpu)` to get the device and replace with `dev_*`. Apply to all related cases above.",
+      "revId": "4596519f96608ebc8fe2dea74b822d067a6cac53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e66a576_a509dc3a",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-17T10:47:28Z",
+      "side": 1,
+      "message": "pass the device into this function and replace with `dev_*` logging",
+      "revId": "4596519f96608ebc8fe2dea74b822d067a6cac53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70919840_7fc18476",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 52
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-17T10:47:28Z",
+      "side": 1,
+      "message": "Replace `pr_*` with `dev_*`. And most of these should be ERROR log level.",
+      "revId": "4596519f96608ebc8fe2dea74b822d067a6cac53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

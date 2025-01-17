@@ -16,6 +16,52 @@
       "message": "Hi Chen-Yu, please help to review it, thanks.",
       "revId": "6d1e0d36b5a2864153c3dc14024caa14177d7394",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad95afe6_ffdac770",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-ponyta360.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-17T03:32:24Z",
+      "side": 1,
+      "message": "This is unrelated, but node references (`\u0026xxx { ... };`) should be sorted by the reference name, and since you are moving them already, could you move this whole block after the `i2c` blocks?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "6d1e0d36b5a2864153c3dc14024caa14177d7394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b394f46_49d6a877",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-ponyta360.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-17T03:32:24Z",
+      "side": 1,
+      "message": "There is a proper label (`\u0026touchscreen`) for this node in `steelix.dtsi` that you can use to reference it. Use that instead. And it should be after `\u0026mt6366codec`.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "6d1e0d36b5a2864153c3dc14024caa14177d7394",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

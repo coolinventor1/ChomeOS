@@ -235,6 +235,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f7aac1a_69a01a8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-17T08:20:01Z",
+      "side": 1,
+      "message": "Some details about runtime pm:\n1. apu driver must support runtime pm and enable it by `runtime_pm_enable`\n2. add runtime pm flags (maybe DL_FLAG_RPM_ACTIVE?) when calling `device_link_add`",
+      "parentUuid": "1c844738_1efe25c0",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c5586b_3000621d",
         "filename": "drivers/iommu/Kconfig",
         "patchSetId": 26

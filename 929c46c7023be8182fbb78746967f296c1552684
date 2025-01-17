@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0360a3a_b1c81570",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-01-17T07:37:47Z",
+      "side": 1,
+      "message": "oh...I remember this interface which was not allowed to export_symbol...\n\nThe build fail should be caused by : ARM_SMMU_V3_MEDIATEK\u003dm. But currently this is bool.",
+      "parentUuid": "089b89f5_0c5d1300",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c5586b_3000621d",
         "filename": "drivers/iommu/Kconfig",
         "patchSetId": 26

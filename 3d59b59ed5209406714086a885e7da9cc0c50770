@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24170924_7518e86b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-01-17T07:41:09Z",
+      "side": 1,
+      "message": "The file was moved https://gitlab.com/linux-kernel/stable/-/commit/dd11376b9f1b73aca3f8c6eb541486bbb6996f05#1137a6e06d3a7c9b40413f797e3c9b119215be0e; bu this move is in lts 6.1 kernel.",
+      "revId": "3d59b59ed5209406714086a885e7da9cc0c50770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

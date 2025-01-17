@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d04607_8c0638e6",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-01-17T12:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93618af0_7441854e",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea35d6cd_d97bc0e8",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-01-16T11:10:26Z",
       "side": 1,
       "message": "You have locking around this so this seems to work... but I\u0027d still like to see it migrated to runtime PM.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27eea1fe_6337f87a",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-01-17T12:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea35d6cd_d97bc0e8",
       "range": {
         "startLine": 46,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b349f3e0_af07adff",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-01-17T12:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5ed0527_e9e57a78",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 9
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "971076c8_2e67ceb3",
@@ -104,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d375f340_0b99ac85",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-01-17T12:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "971076c8_2e67ceb3",
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b7f52e4_32f1d95a",
@@ -117,6 +207,30 @@
       "writtenOn": "2025-01-16T11:10:26Z",
       "side": 1,
       "message": "`dev_dbg`. Generally, don\u0027t print any non-debug-verbosity logs unless it\u0027s an error",
+      "range": {
+        "startLine": 163,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 11
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d1eb69_a0973ae0",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-01-17T12:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b7f52e4_32f1d95a",
       "range": {
         "startLine": 163,
         "startChar": 1,
@@ -150,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f083d9_5d46bd9d",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-01-17T12:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bd6fb66_46b3bc59",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 23
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e35797a_85410518",
@@ -163,6 +301,30 @@
       "writtenOn": "2025-01-16T11:10:26Z",
       "side": 1,
       "message": "I don\u0027t think you even need a `write_fail` variable here. Return `true` immediately when `latest[i] \u003d\u003d data[i]` here. Then, reaching the following part means the write fails.",
+      "range": {
+        "startLine": 898,
+        "startChar": 3,
+        "endLine": 898,
+        "endChar": 28
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "418e4d00_7582320a",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-01-17T12:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e35797a_85410518",
       "range": {
         "startLine": 898,
         "startChar": 3,
@@ -196,6 +358,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddd060fa_22314b96",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-01-17T12:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "018d8453_b5bb0598",
+      "range": {
+        "startLine": 901,
+        "startChar": 3,
+        "endLine": 927,
+        "endChar": 3
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44f3fb5c_ae530454",
@@ -209,6 +395,30 @@
       "writtenOn": "2025-01-16T11:10:26Z",
       "side": 1,
       "message": "I\u0027ve complained this in another CL, but this config doesn\u0027t seem to exist in CrOS tree. Remove all the usage of this config or let me know if I\u0027m wrong.",
+      "range": {
+        "startLine": 980,
+        "startChar": 15,
+        "endLine": 980,
+        "endChar": 37
+      },
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f1dfe6_074e924c",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 3566123
+      },
+      "writtenOn": "2025-01-17T12:49:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44f3fb5c_ae530454",
       "range": {
         "startLine": 980,
         "startChar": 15,

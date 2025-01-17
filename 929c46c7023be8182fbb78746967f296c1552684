@@ -253,6 +253,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "350ffc71_f2e03333",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-01-17T08:31:52Z",
+      "side": 1,
+      "message": "1) of_device_is_available means the node status, It can not return if the driver is ok.\n\n2) This only requires \"the order of driver probing\", just let the smmu probe after apu driver. \n   apu power actually is controlled in TFA, thus I guess runtime_pm_ won\u0027t work here.\n\n3) device_link_add, I\u0027m not sure if this is ok.\n  \n  For the current build, if ARM_SMMU_V3_MEDIATEK is bool(can not be m), currently it should build pass. right?",
+      "parentUuid": "1c844738_1efe25c0",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c5586b_3000621d",
         "filename": "drivers/iommu/Kconfig",
         "patchSetId": 26

@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9a8e128d_73d65425",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-18T14:50:22Z",
+      "side": 1,
+      "message": "And I sent a fixup for this patch, addressing most of the mentioned issues.\n\nCL:6181536",
+      "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c8b52f87_e334e32b",
         "filename": "drivers/rtc/rtc-mt6685.c",
         "patchSetId": 43
@@ -151,6 +168,23 @@
       "writtenOn": "2025-01-18T14:35:02Z",
       "side": 1,
       "message": "missing `return ret;`",
+      "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5541457_a1036799",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-18T14:50:22Z",
+      "side": 1,
+      "message": "This should guard `SIMPLE_DEV_PM_OPS` below as well.",
       "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

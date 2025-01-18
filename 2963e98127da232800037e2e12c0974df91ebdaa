@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3da9188_c667c5d6",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_ipi.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "Can\u0027t you just pass `struct dev` as parameter?",
+      "parentUuid": "aca123d2_02b3de96",
+      "revId": "2963e98127da232800037e2e12c0974df91ebdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a7e049b_33b78618",
         "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_ipi.c",
         "patchSetId": 28
@@ -155,6 +173,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "07d56cee_93015bd5",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "2963e98127da232800037e2e12c0974df91ebdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce5c01b_732de49b",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_ipi.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "No, you are still using 0xF0000000 instead of GENMASK(31,28)",
+      "parentUuid": "78e67125_b77cc3c7",
       "range": {
         "startLine": 35,
         "startChar": 20,
@@ -587,6 +629,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bdfa6574_34bd4628",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "Why? Can\u0027t you pass `struct dev` as parameter?",
+      "parentUuid": "c7212df6_0921988e",
+      "revId": "2963e98127da232800037e2e12c0974df91ebdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93ef2474_bd3bdd50",
         "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
         "patchSetId": 28
@@ -616,6 +676,24 @@
       "side": 1,
       "message": "remaining API are necessary, cm_mg_mt8196 and cm_mgr_common sync data throungh these API",
       "parentUuid": "93ef2474_bd3bdd50",
+      "revId": "2963e98127da232800037e2e12c0974df91ebdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9782bb03_0d342da5",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "Pass `struct dev` as parameter should fit your need.",
+      "parentUuid": "62d9aeaf_8f61de21",
       "revId": "2963e98127da232800037e2e12c0974df91ebdaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

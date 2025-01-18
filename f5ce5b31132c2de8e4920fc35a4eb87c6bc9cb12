@@ -489,6 +489,24 @@
       "parentUuid": "6df10a57_d6b24bb4",
       "revId": "f5ce5b31132c2de8e4920fc35a4eb87c6bc9cb12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ffda8b_bf0c37e7",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "I don\u0027t understand that either. Why this should be probed earlier when build as module?",
+      "parentUuid": "d47ffd2a_e8c2a8dc",
+      "revId": "f5ce5b31132c2de8e4920fc35a4eb87c6bc9cb12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,283 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e64c6a2a_4c4bd970",
+        "filename": "drivers/misc/mediatek/cm_mgr/Makefile",
+        "patchSetId": 50
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "This should not happen. Remove this if-clause",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a13f4afe_7d5844ce",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_ipi.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "I don\u0027t see the need for export symbol",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1802b1fd_c2cc13ef",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_ipi.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "Why you need to export these function?",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ab41a4_4b73d45c",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_ipi.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "remove extern",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d8d41333_6685fc86",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/cm_mgr/mtk_cm_ipi.h",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "int cm_mgr_to_sspm_command_ipi(unsigned int cmd, unsigned int val);\nvoid cm_ipi_init(void);\nvoid cm_set_ipi_enable(int enable);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "730d09fb_920c1643",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f000cd83_99a70f1f",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "Remove this MACRO. use dev_dbg instead.",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25c3b33a_6daf8fa2",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "Why is this left outside cmmgr_data? And I don\u0027t find where this is being used?",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a3f2b2_ee7fd357",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "For all the function above. I don\u0027t understand why you need a bunch of function to set/get global variable and you even export the symbols. Can\u0027t you just set/get those global variable directly?",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e896d980_e218a86a",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "Remove this function. Store pointer of `struct cm_mgr_hook` in cmmgr_data",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf7f7a0_1afef10b",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "Why these thing can\u0027t be deferred to probe function?",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc41e49a_fb87d5ed",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "For what?",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb23d4a_6635d1e4",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "Where does sspm_ipidev come from????",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f41817_233c0076",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "If something is allocated by devm_*, I think kernel will handle kfree once the device is removed. Don\u0027t do this by yourself.",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54989aa5_702bb197",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "dynamic allocate when probing",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "420b81dd_81100c0f",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-18T15:47:42Z",
+      "side": 1,
+      "message": "Put these global variable in driver data or at least be static. I\u0027m begging you.",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

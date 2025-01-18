@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "804a90db_39064443",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-18T08:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e61e747_b67a55c5",
+      "revId": "41bb92574da323416137de10beaae7cdf8f584fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97f82715_c72dac8f",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-14T16:10:13Z",
       "side": 1,
       "message": "goto err;",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 213,
+        "endChar": 9
+      },
+      "revId": "41bb92574da323416137de10beaae7cdf8f584fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a8800b_7262fc4c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-18T08:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97f82715_c72dac8f",
       "range": {
         "startLine": 213,
         "startChar": 2,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "454ee0dd_986787ad",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-18T08:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5f30be_78a1c75b",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 8
+      },
+      "revId": "41bb92574da323416137de10beaae7cdf8f584fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d6414b6_4bbf4dd9",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-01-14T16:10:13Z",
       "side": 1,
       "message": "goto err;",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 9
+      },
+      "revId": "41bb92574da323416137de10beaae7cdf8f584fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "702e3753_243b7aa5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-18T08:36:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d6414b6_4bbf4dd9",
       "range": {
         "startLine": 223,
         "startChar": 2,

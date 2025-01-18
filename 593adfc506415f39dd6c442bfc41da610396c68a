@@ -212,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1a4487_fb220797",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-18T13:30:33Z",
+      "side": 1,
+      "message": "At least they are static global.. and this driver will not be upstreamed. I think we\u0027ll live with it.",
+      "parentUuid": "b88bfc1c_71b02356",
+      "revId": "593adfc506415f39dd6c442bfc41da610396c68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a84ef0d_3a1c0477",

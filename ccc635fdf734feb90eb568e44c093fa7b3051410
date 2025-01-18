@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1357e0_1bee22b5",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-18T06:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bae714bc_8a5e058a",
+      "revId": "ccc635fdf734feb90eb568e44c093fa7b3051410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bab3468_263b77e4",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb2fd54e_0714aa37",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-18T06:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bab3468_263b77e4",
+      "revId": "ccc635fdf734feb90eb568e44c093fa7b3051410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a91b9d6_08fe8086",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-06T07:06:21Z",
       "side": 1,
       "message": "of_property_read_bool",
+      "revId": "ccc635fdf734feb90eb568e44c093fa7b3051410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba42fe8c_2cc13e4c",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-18T06:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a91b9d6_08fe8086",
       "revId": "ccc635fdf734feb90eb568e44c093fa7b3051410",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

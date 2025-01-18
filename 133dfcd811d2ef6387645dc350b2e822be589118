@@ -444,6 +444,24 @@
       "message": "If this is always enabled on CrOS, can we remove this definition and all the related ifdef?",
       "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed94ff4f_91794e98",
+        "filename": "include/linux/mfd/mt6685/rtc.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-18T06:09:11Z",
+      "side": 1,
+      "message": "Ping. Can we remove this MACRO?",
+      "parentUuid": "ee26a9a9_7cebfc25",
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

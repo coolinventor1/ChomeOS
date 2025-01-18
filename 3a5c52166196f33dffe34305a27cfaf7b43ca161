@@ -138,6 +138,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9362c865_6f4e2e93",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-18T14:35:02Z",
+      "side": 1,
+      "message": "missing `return ret;`",
+      "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d3aa29b2_5207b6a1",

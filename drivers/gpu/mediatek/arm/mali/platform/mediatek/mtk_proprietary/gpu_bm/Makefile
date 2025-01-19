@@ -17,7 +17,7 @@ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/arm/mali/platform/$(M
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_proprietary/ged/include/
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_proprietary/
 
-ccflags-$(CONFIG_MTK_QOS_FRAMEWORK) += -DMTK_QOS_FRAMEWORK
+ccflags-$(CONFIG_MALI_MTK_MTK_QOS_FRAMEWORK) += -DMTK_QOS_FRAMEWORK
 #$(info *GPU BM QoS 2.0 QOS Framework defined)
 
 ifeq ($(CONFIG_MTK_TINYSYS_SSPM_V3),y)

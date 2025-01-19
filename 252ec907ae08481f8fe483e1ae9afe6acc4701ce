@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2431f711_b2a3aa75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T13:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70797efc_f631e82e",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10fa0a2d_e73db835",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-19T11:09:13Z",
       "side": 1,
       "message": "bool",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed4fa444_3fad8281",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T13:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10fa0a2d_e73db835",
       "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ac5d7f_ca38855c",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T13:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a44e511_9c2fe60d",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48324c06_90896ac0",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-01-19T11:09:13Z",
       "side": 1,
       "message": "return false",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12a8f81_0b846d82",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T13:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48324c06_90896ac0",
       "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +171,24 @@
       "writtenOn": "2025-01-19T12:58:30Z",
       "side": 1,
       "message": "NVM. I didn\u0027t notice this is before you get pdev",
+      "parentUuid": "c7386cf9_5cbf1170",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a61951_83c78374",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T13:28:34Z",
+      "side": 1,
+      "message": "I changed it to use the main cpufreq device instead.",
       "parentUuid": "c7386cf9_5cbf1170",
       "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -139,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ade7db_46d018ea",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T13:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a8258e1_da49f234",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0690c24a_43f1c489",
@@ -152,6 +260,24 @@
       "writtenOn": "2025-01-19T11:09:13Z",
       "side": 1,
       "message": "bool",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13b616d_b85dcb21",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T13:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0690c24a_43f1c489",
       "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +299,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "895d1ed2_2439310a",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T13:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1aa981a_530893d3",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "199f115b_7937ce5d",
@@ -186,6 +330,24 @@
       "writtenOn": "2025-01-19T11:09:13Z",
       "side": 1,
       "message": "return true",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2789eaef_90a8c8df",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T13:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "199f115b_7937ce5d",
       "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +369,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c569bb1_2807a2cd",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T13:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77e706c0_5f0b11dc",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51d11abb_d05bd3a7",
@@ -220,6 +400,24 @@
       "writtenOn": "2025-01-19T11:09:13Z",
       "side": 1,
       "message": "static",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f2dca4_54e79d28",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T13:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51d11abb_d05bd3a7",
       "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -241,6 +439,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e9069e_567b3fcd",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T13:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "878b919a_747a2751",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a84e6852_28215636",
@@ -258,6 +474,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85ed2bf_ee5da2e2",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T13:28:34Z",
+      "side": 1,
+      "message": ".get() returns 0 on error.",
+      "parentUuid": "a84e6852_28215636",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca4f624a_a1ae07eb",
@@ -271,6 +505,24 @@
       "writtenOn": "2025-01-19T11:09:13Z",
       "side": 1,
       "message": "This is rare. Isn\u0027t dev_warn() suitable?",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47260ca6_c0731139",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T13:28:34Z",
+      "side": 1,
+      "message": "Not sure about the intention, but I think it\u0027s minor so I\u0027ll leave it as is.",
+      "parentUuid": "ca4f624a_a1ae07eb",
       "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

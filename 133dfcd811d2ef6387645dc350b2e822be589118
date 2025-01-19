@@ -462,6 +462,24 @@
       "parentUuid": "ee26a9a9_7cebfc25",
       "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22ce95c5_39bd3f33",
+        "filename": "include/linux/mfd/mt6685/rtc.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T00:39:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed94ff4f_91794e98",
+      "revId": "133dfcd811d2ef6387645dc350b2e822be589118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -83,6 +83,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b7010efa_49cf3b48",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T00:39:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f141a56_c355875f",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 11
+      },
+      "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1c802b97_f7479a5b",
         "filename": "drivers/rtc/rtc-mt6685.c",
         "patchSetId": 43
@@ -172,6 +196,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f60ce553_00009b38",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T00:39:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9362c865_6f4e2e93",
+      "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5541457_a1036799",
@@ -185,6 +227,24 @@
       "writtenOn": "2025-01-18T14:50:22Z",
       "side": 1,
       "message": "This should guard `SIMPLE_DEV_PM_OPS` below as well.",
+      "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c99f8a_1229732b",
+        "filename": "drivers/rtc/rtc-mt6685.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T00:39:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5541457_a1036799",
       "revId": "3a5c52166196f33dffe34305a27cfaf7b43ca161",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

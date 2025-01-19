@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70797efc_f631e82e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T11:09:13Z",
+      "side": 1,
+      "message": "I think some of dev_info should be dev_dbg, but I can\u0027t tell if they are spam or not.",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10fa0a2d_e73db835",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T11:09:13Z",
+      "side": 1,
+      "message": "bool",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a44e511_9c2fe60d",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T11:09:13Z",
+      "side": 1,
+      "message": "return true",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48324c06_90896ac0",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T11:09:13Z",
+      "side": 1,
+      "message": "return false",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7386cf9_5cbf1170",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T11:09:13Z",
+      "side": 1,
+      "message": "dev_err",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8258e1_da49f234",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T11:09:13Z",
+      "side": 1,
+      "message": "dev_err",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0690c24a_43f1c489",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T11:09:13Z",
+      "side": 1,
+      "message": "bool",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1aa981a_530893d3",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T11:09:13Z",
+      "side": 1,
+      "message": "return false",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "199f115b_7937ce5d",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T11:09:13Z",
+      "side": 1,
+      "message": "return true",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e706c0_5f0b11dc",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T11:09:13Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d11abb_d05bd3a7",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T11:09:13Z",
+      "side": 1,
+      "message": "static",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878b919a_747a2751",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T11:09:13Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca4f624a_a1ae07eb",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T11:09:13Z",
+      "side": 1,
+      "message": "This is rare. Isn\u0027t dev_warn() suitable?",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

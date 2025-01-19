@@ -1,0 +1,27 @@
+ccflags-$(CONFIG_DEBUG_FS) += -DCONFIG_DEBUG_FS
+ccflags-$(CONFIG_PROC_FS) += -DCONFIG_PROC_FS
+ccflags-$(CONFIG_MALI_MIDGARD_DVFS) += -DCONFIG_MALI_MIDGARD_DVFS
+ccflags-$(CONFIG_MALI_FENCE_DEBUG) += -DCONFIG_MALI_FENCE_DEBUG
+ccflags-$(CONFIG_MALI_DEVFREQ) += -DCONFIG_MALI_DEVFREQ
+
+# *** MTK CONFIG ***
+ccflags-y += -DCONFIG_GPU_$(shell echo $(MTK_PLATFORM) | tr a-z A-Z)
+ccflags-$(CONFIG_MTK_GPUFREQ_V2) += -DCONFIG_MTK_GPUFREQ_V2
+ccflags-y += -DMALI_MTK_COMMON
+ccflags-y += -DMALI_MTK_DEBUG_FS
+ccflags-y += -DMALI_MTK_DEVFREQ_ENABLE
+ccflags-y += -DMALI_MTK_DEVFREQ_GOVERNOR
+ccflags-y += -DMALI_MTK_DEVFREQ_THERMAL
+ccflags-y += -DMALI_MTK_GHPM_STAGE1_ENABLE
+ccflags-y += -DMALI_MTK_GPUEB_IRQ
+
+ccflags-y += \
+	-I$(srctree)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_platform_common \
+	-I$(srctree)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_proprietary/ged/include \
+	-I$(srctree)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_proprietary/gpufreq \
+	-I$(srctree)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_proprietary/mt-plat \
+	-I$(srctree)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_proprietary/gpueb/include \
+	-I$(srctree)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_proprietary/qos \
+	-I$(srctree)/drivers/misc/mediatek/tinysys_scmi \
+	-I$(srctree)/drivers/misc/mediatek/trusted_mem/public \
+	-I$(srctree)/drivers/dma-buf/heaps

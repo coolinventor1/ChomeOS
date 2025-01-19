@@ -1,4 +1,4 @@
-config MTK_QOS_FRAMEWORK
+config MALI_MTK_MTK_QOS_FRAMEWORK
 	bool "MTK QoS Framework"
 	help
 	  This kernel config can be used to enable MTK QOS FRAMEWORK

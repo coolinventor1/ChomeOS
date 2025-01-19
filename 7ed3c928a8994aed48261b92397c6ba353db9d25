@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c104fee_1f746cc8",
+        "filename": "include/soc/mediatek/mtk_sip_svc.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-19T01:10:36Z",
+      "side": 1,
+      "message": "there\u0027s an upstreamed `include/linux/soc/mediatek/mtk_sip_svc.h`. Add new macros in there. And update all the include paths.",
+      "revId": "7ed3c928a8994aed48261b92397c6ba353db9d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

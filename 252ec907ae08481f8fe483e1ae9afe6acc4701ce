@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d0f64d1_e9d1c71a",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T12:58:30Z",
+      "side": 1,
+      "message": "NVM. I didn\u0027t notice this is before you get pdev",
+      "parentUuid": "c7386cf9_5cbf1170",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a8258e1_da49f234",
@@ -99,6 +117,24 @@
       "writtenOn": "2025-01-19T11:09:13Z",
       "side": 1,
       "message": "dev_err",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5744cb05_c6853667",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_fdvfs.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T12:58:30Z",
+      "side": 1,
+      "message": "NVM. I didn\u0027t notice you might not have pdev here.",
+      "parentUuid": "9a8258e1_da49f234",
       "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -201,6 +237,23 @@
       "writtenOn": "2025-01-19T11:09:13Z",
       "side": 1,
       "message": "remove",
+      "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84e6852_28215636",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 57
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-19T12:58:30Z",
+      "side": 1,
+      "message": "Wait. A unsigned int function return -1? Also, use errno to be meaningful",
       "revId": "252ec907ae08481f8fe483e1ae9afe6acc4701ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

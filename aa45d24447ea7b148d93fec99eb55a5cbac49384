@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4dd0d0b_1cdcad74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-20T15:14:03Z",
+      "side": 1,
+      "message": "Yu-Che PTAL thanks",
+      "revId": "aa45d24447ea7b148d93fec99eb55a5cbac49384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b64c32_88141657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-20T15:14:03Z",
+      "side": 1,
+      "message": "Yu-Che PTAL",
+      "revId": "aa45d24447ea7b148d93fec99eb55a5cbac49384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

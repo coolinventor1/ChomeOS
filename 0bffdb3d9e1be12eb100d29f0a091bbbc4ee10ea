@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2954b8e9_bb32fc48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-20T12:54:27Z",
+      "side": 1,
+      "message": "We are verifying the modifications of other comments locally, and we will submit it after verification.",
+      "parentUuid": "f651ddbd_dbb4c1e0",
+      "revId": "0bffdb3d9e1be12eb100d29f0a091bbbc4ee10ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e234136f_9df371cb",
         "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
         "patchSetId": 36
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-15T11:07:54Z",
       "side": 1,
       "message": "Can we remove this global variable?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 42
+      },
+      "revId": "0bffdb3d9e1be12eb100d29f0a091bbbc4ee10ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8a8e25_90afa263",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-20T12:54:27Z",
+      "side": 1,
+      "message": "It cannot be removed, this global variable will be inited and used in this file",
+      "parentUuid": "e234136f_9df371cb",
       "range": {
         "startLine": 58,
         "startChar": 0,
@@ -77,6 +119,30 @@
       "writtenOn": "2025-01-15T11:07:54Z",
       "side": 1,
       "message": "If this is for system suspend, could we register pm_ops instead?",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 573,
+        "endChar": 48
+      },
+      "revId": "0bffdb3d9e1be12eb100d29f0a091bbbc4ee10ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cec0ac0_abd1610a",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-20T12:54:27Z",
+      "side": 1,
+      "message": "auxadc_syscore_ops is registered by register_syscore_ops instead of pm_ops",
+      "parentUuid": "9308309b_914eed6d",
       "range": {
         "startLine": 573,
         "startChar": 0,

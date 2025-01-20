@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a0164a_dd896eba",
+        "filename": "include/linux/rpmsg/mtk_rpmsg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-20T15:57:31Z",
+      "side": 0,
+      "message": "Why? If this shouldn\u0027t be here in the first place, squash it into the original CL",
+      "revId": "4e8bb15293f89cc546eb89aa55a16e4dd09b6aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

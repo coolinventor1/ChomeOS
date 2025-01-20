@@ -361,6 +361,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc063a20_ff1feb9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-01-20T07:09:33Z",
+      "side": 1,
+      "message": "- if (!device_is_bound(\u0026parent_pdev-\u003edev)) {\n+ link \u003d device_link_add(dev, \u0026parent_pdev-\u003edev, DL_FLAG_STATELESS);\n+ if (IS_ERR_OR_NULL(link)) {\n\nThis doesn\u0027t works.\n----------------\n[    5.420462] arm-smmu-v3 4c000000.iommu: link return -547583230976.\n[    5.426653] arm-smmu-v3 4c000000.iommu: Get wrapper platform data. wp 0000000017d11758 -io 0x4c1e0000\n[    5.435872] arm-smmu-v3 4c000000.iommu: [smmu_init_wpcfg] start, wp_base:0xffffffc080d69000. type 1\n[    5.444917] SError Interrupt on CPU7, code 0x00000000be000011 -- SError\n-------------------\n\nWe will use a non-elegant way. like:\n-               if (!device_is_bound(\u0026parent_pdev-\u003edev)) {\n+               if (!platform_get_drvdata(parent_pdev)) {\nthen apu driver set a drvdata.",
+      "parentUuid": "de049e29_501e80b4",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c5586b_3000621d",
         "filename": "drivers/iommu/Kconfig",
         "patchSetId": 26

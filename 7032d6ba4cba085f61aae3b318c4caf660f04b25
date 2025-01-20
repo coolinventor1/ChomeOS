@@ -16,6 +16,57 @@
       "message": "Added `depends on ARM || ARM64` in Kconfig",
       "revId": "7032d6ba4cba085f61aae3b318c4caf660f04b25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d568274_27bcaaa9",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-20T23:08:07Z",
+      "side": 1,
+      "message": "Should set `*freq` to the current frequency (`rate` in Hz) before return. Otherwise, it will fail to update the transition table. (ref: https://elixir.bootlin.com/linux/v6.12.6/source/include/linux/devfreq.h#L81)",
+      "revId": "7032d6ba4cba085f61aae3b318c4caf660f04b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8053d4f_f831a162",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-20T23:08:07Z",
+      "side": 1,
+      "message": "Normally this function should set the exact frequency instead of upper limit...\nLeave as a record but mark as resolved given that it may not be fixed properly in a short time.",
+      "revId": "7032d6ba4cba085f61aae3b318c4caf660f04b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d390e64_1c72bc6f",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-20T23:08:07Z",
+      "side": 1,
+      "message": "`simple_ondemand` governor would not work correctly without meaningful `stat`. If it\u0027s impossible to provide `stat` information, please change to use `performance` by default as a quick workaround to use the hardware governor.",
+      "revId": "7032d6ba4cba085f61aae3b318c4caf660f04b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

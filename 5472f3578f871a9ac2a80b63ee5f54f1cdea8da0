@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6aa882a_ba1ae622",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-20T11:17:21Z",
+      "side": 1,
+      "message": "```suggestion\n\tif (of_property_present(dev-\u003eof_node, \"power-domains\"))\n```",
+      "revId": "5472f3578f871a9ac2a80b63ee5f54f1cdea8da0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a53f8ae_73750683",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-20T11:17:21Z",
+      "side": 1,
+      "message": "```suggestion\n\tif (of_property_present(pdev-\u003edev.of_node, \"power-domains\"))\n```",
+      "revId": "5472f3578f871a9ac2a80b63ee5f54f1cdea8da0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

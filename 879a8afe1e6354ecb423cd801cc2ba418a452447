@@ -16,6 +16,24 @@
       "message": "Apply to all nodes here. The property order should be\n\n1. compatible\n2. reg or ranges\n3. common properties (interrupts, clocks, power domains etc.)\n4. properties invented for MTK code\n5. status \u003d \u003cokay|disabled\u003e\n6. subnodes",
       "revId": "879a8afe1e6354ecb423cd801cc2ba418a452447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c10bc4_c2f2199e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 35
+      },
+      "lineNbr": 3850,
+      "author": {
+        "id": 3817660
+      },
+      "writtenOn": "2025-01-20T02:13:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2403eefd_76fdf688",
+      "revId": "879a8afe1e6354ecb423cd801cc2ba418a452447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

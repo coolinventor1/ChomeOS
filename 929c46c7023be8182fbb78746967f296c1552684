@@ -379,6 +379,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e16bc38_dcace828",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-20T09:01:59Z",
+      "side": 1,
+      "message": "From the discussion above, I think the problem is `device_is_bound` should not be called. From the documentation of `device_link_add`, I think it will return NULL when error, so `if (!link) { ... }` should be enough. Can you attach the full error log (maybe in bug)?",
+      "parentUuid": "bc063a20_ff1feb9e",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c5586b_3000621d",
         "filename": "drivers/iommu/Kconfig",
         "patchSetId": 26

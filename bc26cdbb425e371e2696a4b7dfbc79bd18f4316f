@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65731f63_5e3da1de",
+        "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-20T12:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc35acb7_24ad602f",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 9
+      },
+      "revId": "bc26cdbb425e371e2696a4b7dfbc79bd18f4316f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b98c2639_6f566569",

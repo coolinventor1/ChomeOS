@@ -310,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3e185d_15e31ff2",
+        "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-20T12:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3c00871_c4791ba5",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 19
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45c0c680_2950ee41",
@@ -323,6 +347,30 @@
       "writtenOn": "2024-12-24T08:51:12Z",
       "side": 1,
       "message": "You need a pair of {} after the `else` if the previous `if` has multiple lines.",
+      "range": {
+        "startLine": 157,
+        "startChar": 2,
+        "endLine": 157,
+        "endChar": 14
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13aa66df_7fea7068",
+        "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-20T12:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45c0c680_2950ee41",
       "range": {
         "startLine": 157,
         "startChar": 2,
@@ -356,6 +404,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8752fc30_fd1a7cc7",
+        "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-20T12:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c23ea57b_a763143b",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 12
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "697fd2ae_bf10b1c2",
@@ -379,6 +451,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bc95bfa_5904d77e",
+        "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-20T12:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "697fd2ae_bf10b1c2",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 2
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aae0067e_3d1c06a3",
@@ -392,6 +488,30 @@
       "writtenOn": "2024-12-24T08:51:12Z",
       "side": 1,
       "message": "Same as another driver. I don\u0027t think you need to call `icc_nodes_remove` in this case.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 12
+      },
+      "revId": "fa0e3bef8e18349f783a5909ceb09a0013805afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694e12af_b36fddff",
+        "filename": "drivers/interconnect/mediatek/mtk-emibus-icc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-20T12:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aae0067e_3d1c06a3",
       "range": {
         "startLine": 280,
         "startChar": 0,

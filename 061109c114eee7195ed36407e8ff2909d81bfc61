@@ -33,6 +33,24 @@
       "message": "CR+2 to get it landed downstream for now. This requires serious rework to upstream.",
       "revId": "061109c114eee7195ed36407e8ff2909d81bfc61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729b7793_6f8e25d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 54
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-20T09:37:37Z",
+      "side": 1,
+      "message": "So I can\u0027t really tell what the hardware looks like. The register offsets and sizes don\u0027t make sense from a hardware integration point of view.\n\nWhat I think is that there is *one* CPU DVFS hardware block that supports the original hardware driven cpufreq supported by `mediatek,cpufreq-hw-v1`, and then there\u0027s new features such as the hybrid and fast DVFS methods, but that is still within the same hardware block. If that if true, there should only be one device node, not three. Overlapping register ranges are one sign that the description is wrong.",
+      "parentUuid": "63634045_5bb6db0b",
+      "revId": "061109c114eee7195ed36407e8ff2909d81bfc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

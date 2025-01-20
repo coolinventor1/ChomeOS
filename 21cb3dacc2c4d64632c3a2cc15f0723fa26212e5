@@ -22,6 +22,30 @@
       },
       "revId": "21cb3dacc2c4d64632c3a2cc15f0723fa26212e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "284a2465_950bc953",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-20T13:43:03Z",
+      "side": 1,
+      "message": "Please skip reviewing the coding style issue, owners are still working it.",
+      "parentUuid": "1ee72ddf_74f1e4d6",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "21cb3dacc2c4d64632c3a2cc15f0723fa26212e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "965eeb2e_eeb7d6e7",
+        "filename": "drivers/gpu/mediatek/Kconfig",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3817660
+      },
+      "writtenOn": "2025-01-20T02:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b50e2fa_44b84d6f",
+      "revId": "a40e20cd2720e5fa142eab41d2bf9f66ee03f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d273054_2e4958aa",
@@ -120,6 +138,24 @@
       "writtenOn": "2025-01-13T13:48:50Z",
       "side": 1,
       "message": "```suggestion\nobj-y +\u003d arm/\n```",
+      "revId": "a40e20cd2720e5fa142eab41d2bf9f66ee03f6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c4fd72d_2fca30d2",
+        "filename": "drivers/gpu/mediatek/Makefile",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3817660
+      },
+      "writtenOn": "2025-01-20T02:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d273054_2e4958aa",
       "revId": "a40e20cd2720e5fa142eab41d2bf9f66ee03f6f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

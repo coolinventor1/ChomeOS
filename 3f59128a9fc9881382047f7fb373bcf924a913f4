@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2ea811_d67a682d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-20T14:02:39Z",
+      "side": 1,
+      "message": "CHROMIUM:",
+      "revId": "3f59128a9fc9881382047f7fb373bcf924a913f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc7282d_f3fba2cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-20T14:02:39Z",
+      "side": 1,
+      "message": "add UPSTREAM-TASK",
+      "revId": "3f59128a9fc9881382047f7fb373bcf924a913f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

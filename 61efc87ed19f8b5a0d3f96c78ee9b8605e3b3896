@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25d63358_da6b22ef",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6316.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-20T13:30:51Z",
+      "side": 1,
+      "message": "MT6316_6/8/15 buck1\u0026buck2\u0026buck4 is merged, use buck-size to only register buck1\u0026buck3\nMT6316_7 buck1\u0026buck2\u0026buck3\u0026buck4 is merged, use buck-size to only register buck1",
+      "parentUuid": "00de1c14_1cf161b9",
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a90efc8e_2bd9e816",
         "filename": "arch/arm64/boot/dts/mediatek/mt6316.dtsi",
         "patchSetId": 32
@@ -186,6 +204,30 @@
       "writtenOn": "2025-01-13T04:27:34Z",
       "side": 1,
       "message": "Please override `regulator-name` with the actual power rail name here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 2
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a0e3ee_b2d496ac",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-20T13:30:51Z",
+      "side": 1,
+      "message": "The configuration here is to set regulator property for the project. And the regulator name is defined in the pmic dts, it is the actual power rail name.",
+      "parentUuid": "5f3e2083_e78415a8",
       "range": {
         "startLine": 43,
         "startChar": 1,

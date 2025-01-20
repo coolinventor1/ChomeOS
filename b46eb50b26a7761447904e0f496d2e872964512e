@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da73197f_828c5a00",
+        "filename": "drivers/gpu/mediatek/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-20T13:59:20Z",
+      "side": 1,
+      "message": "depends on `MTK_GPU_SUPPORT`",
+      "revId": "b46eb50b26a7761447904e0f496d2e872964512e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14ed06c_9ba1ec9e",
+        "filename": "drivers/gpu/mediatek/arm/midgard/platform/mediatek/mtk_proprietary/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-20T13:59:20Z",
+      "side": 1,
+      "message": "`obj-$(CONFIG_MTK_QOS_FRAMEWORK)`",
+      "revId": "b46eb50b26a7761447904e0f496d2e872964512e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb613589_b66a366f",
+        "filename": "drivers/gpu/mediatek/arm/midgard/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-20T13:59:20Z",
+      "side": 1,
+      "message": "Is this info or debug log? It\u0027s currently spamming the dmesg every 0.5 seconds in latest kernel ToT.",
+      "revId": "b46eb50b26a7761447904e0f496d2e872964512e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed4c541c_1f629d6a",
+        "filename": "drivers/gpu/mediatek/arm/midgard/platform/mediatek/mtk_proprietary/qos/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-20T13:59:20Z",
+      "side": 1,
+      "message": "Why is it duplicated in `drivers/gpu/mediatek/Kconfig` and here?",
+      "revId": "b46eb50b26a7761447904e0f496d2e872964512e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

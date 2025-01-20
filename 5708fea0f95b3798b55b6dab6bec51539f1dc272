@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a703c68_2c88e0e2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_ddp_comp.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-20T04:59:41Z",
+      "side": 1,
+      "message": "Wrong indentation.",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 6
+      },
+      "revId": "5708fea0f95b3798b55b6dab6bec51539f1dc272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3628325b_36d5b00d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-20T04:59:41Z",
+      "side": 1,
+      "message": "Undo this.",
+      "range": {
+        "startLine": 1108,
+        "startChar": 2,
+        "endLine": 1108,
+        "endChar": 3
+      },
+      "revId": "5708fea0f95b3798b55b6dab6bec51539f1dc272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c1462e3_bf1dc0cb",
+        "filename": "drivers/soc/mediatek/mt8196-mmsys.h",
+        "patchSetId": 44
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-20T04:59:41Z",
+      "side": 1,
+      "message": "Wrong indentation style.",
+      "range": {
+        "startLine": 251,
+        "startChar": 1,
+        "endLine": 251,
+        "endChar": 19
+      },
+      "revId": "5708fea0f95b3798b55b6dab6bec51539f1dc272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

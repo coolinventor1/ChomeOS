@@ -3149,6 +3149,7 @@
 			mm-hw-ccf-regmap = <&mm_hwv>;
 			mminfra-hwv-regmap = <&mminfra_hwv>;
 			disp-vcore-supply = <&vdisp>;
+			vde-vcore0-supply = <&vdec_vcore>;
 		};
 
 		dispsys_config_clk: syscon@32000000 {
@@ -3898,30 +3899,6 @@
 				assigned-clock-parents = <&cksys_gp2_clk CLK_CK2_MAINPLL2_D4>;
 				power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VDE1>;
 			};
-		};
-
-		vmm_vde0: vmm-vde0 {
-			compatible = "mediatek,vmm_notifier_mt8196";
-			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VDE0>,
-					<&hfrpsys MT8196_POWER_DOMAIN_VDE_VCORE0>;
-			#power-domain-cells = <1>;
-			pd-id = <0>;
-		};
-
-		vmm_vde1: vmm-vde1 {
-			compatible = "mediatek,vmm_notifier_mt8196";
-			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VDE1>,
-					<&hfrpsys MT8196_POWER_DOMAIN_VDE_VCORE0>;
-			#power-domain-cells = <1>;
-			pd-id = <1>;
-		};
-
-		vmm_vde_vocre: vmm-vde-vcore {
-			compatible = "mediatek,vmm_notifier_mt8196";
-			power-domains = <&hfrpsys MT8196_POWER_DOMAIN_VDE_VCORE0>,
-					<&hfrpsys MT8196_POWER_DOMAIN_VDE_VCORE0>;
-			#power-domain-cells = <1>;
-			pd-id = <2>;
 		};
 
 		smi_larb5: larb@3600d000 {
@@ -4935,6 +4912,16 @@
 
 			vdisp: vdisp {
 				regulator-name = "vdisp";
+			};
+		};
+
+		vmm: vmm {
+			compatible = "mediatek,mt8196-vmm";
+			mm-hw-ccf-regmap = <&mm_hwv>;
+			mediatek,vcp = <&vcp>;
+
+			vdec_vcore: vdec-vcore {
+				regulator-name = "vdec-vcore";
 			};
 		};
 

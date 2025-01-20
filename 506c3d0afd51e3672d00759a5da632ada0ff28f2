@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c779e31e_e6bfaa6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 37
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-20T05:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37a59563_7ee80c91",
+      "revId": "506c3d0afd51e3672d00759a5da632ada0ff28f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "693e5eac_a38c4fc6",
@@ -49,6 +67,30 @@
       "writtenOn": "2025-01-15T05:46:00Z",
       "side": 1,
       "message": "drop all tags starting from S-o-b, if you need to update the commit message anyway.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "506c3d0afd51e3672d00759a5da632ada0ff28f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9d563f_bf246bfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 37
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-20T05:11:57Z",
+      "side": 1,
+      "message": "These tags are carried by cherry-picking from chromeos-6.1, so we can keep these tags after conifrming with Fei.",
+      "parentUuid": "693e5eac_a38c4fc6",
       "range": {
         "startLine": 27,
         "startChar": 0,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a0cd68e_1d8ed369",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-20T16:08:45Z",
+      "side": 1,
+      "message": "Probably owner\u0027s update got overwritten, I see patchset 30 is very different",
+      "revId": "adb128a728e0497aaa6452095633ae2c6e642ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

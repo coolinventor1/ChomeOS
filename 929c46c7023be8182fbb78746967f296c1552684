@@ -397,6 +397,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66aff28f_f3ee7d95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-01-20T10:07:41Z",
+      "side": 1,
+      "message": "From the above log: the \"link \u003d device_link_add()\", I printed the return \"link\",\nit returns \" -547583230976\"(%ld format print)..\n\nThen  the fail: \"SError Interrupt on CPU7, code 0x00000000be000011 -- SError\" since accessing the register while there is no power.",
+      "parentUuid": "4e16bc38_dcace828",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c5586b_3000621d",
         "filename": "drivers/iommu/Kconfig",
         "patchSetId": 26

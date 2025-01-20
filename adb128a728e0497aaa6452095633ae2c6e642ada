@@ -16,6 +16,24 @@
       "message": "Probably owner\u0027s update got overwritten, I see patchset 30 is very different",
       "revId": "adb128a728e0497aaa6452095633ae2c6e642ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6221043_55c7e061",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-20T16:18:22Z",
+      "side": 1,
+      "message": "patchset 30 is still the first version that will break other platforms.\nThe latest patchset is finally bootable on both MT8196 and previous platforms.",
+      "parentUuid": "5a0cd68e_1d8ed369",
+      "revId": "adb128a728e0497aaa6452095633ae2c6e642ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

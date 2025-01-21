@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa5a9d7_0ee70e31",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T11:12:32Z",
+      "side": 1,
+      "message": "nit: return tee_hdcp1x_soft_rst(hdcp_info);",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 10
+      },
+      "revId": "e37a17a1cea4ba49a89f8bdf8426f7f7998a2c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8035564_6157d93a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T11:12:32Z",
+      "side": 1,
+      "message": "Is t his only used by next line? If so, I prefer to use `hdcp_info-\u003ehdcp2_info.cp_irq_cached !\u003d atomic_read(\u0026hdcp_info-\u003ehdcp2_info.cp_irq` directly",
+      "revId": "e37a17a1cea4ba49a89f8bdf8426f7f7998a2c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "120eea7b_6340cebd",
+        "filename": "drivers/gpu/drm/mediatek/tlc_dp_hdcp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T11:12:32Z",
+      "side": 1,
+      "message": "Can you use dev_err? Or, you can\u0027t get device here?",
+      "revId": "e37a17a1cea4ba49a89f8bdf8426f7f7998a2c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b4e99fd_4503fe6c",
+        "filename": "drivers/gpu/drm/mediatek/tlc_dp_hdcp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T11:12:32Z",
+      "side": 1,
+      "message": "bool?",
+      "revId": "e37a17a1cea4ba49a89f8bdf8426f7f7998a2c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

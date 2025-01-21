@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eb6fb714_dfd20cea",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T03:52:46Z",
+      "side": 1,
+      "message": "`*freq` is already refreshed by `devfreq_recommended_opp()`",
+      "parentUuid": "5d568274_27bcaaa9",
+      "revId": "7032d6ba4cba085f61aae3b318c4caf660f04b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b8053d4f_f831a162",
         "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
         "patchSetId": 42
@@ -65,6 +83,24 @@
       "writtenOn": "2025-01-20T23:08:07Z",
       "side": 1,
       "message": "`simple_ondemand` governor would not work correctly without meaningful `stat`. If it\u0027s impossible to provide `stat` information, please change to use `performance` by default as a quick workaround to use the hardware governor.",
+      "revId": "7032d6ba4cba085f61aae3b318c4caf660f04b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee78bfa7_d1dfd5bf",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T03:52:46Z",
+      "side": 1,
+      "message": "Sounds reasonable.",
+      "parentUuid": "2d390e64_1c72bc6f",
       "revId": "7032d6ba4cba085f61aae3b318c4caf660f04b25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

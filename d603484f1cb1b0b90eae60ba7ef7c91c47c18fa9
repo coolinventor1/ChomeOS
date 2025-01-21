@@ -1,0 +1,339 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486f6d5e_8a8b4b0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 56
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "Not sure about whether we want to fix these or not. I heard that we might keep GPU driver as what it is. Hence, Feel free to close them.",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c03f9a21_cdb02120",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "Do not use \u0027_\u0027 in compatible",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f296fd_79d99b0f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "I believe this is a boolean. Just `qos-sysram-support` is enough and move this below `reg`",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a281b0_ba657682",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3093,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "I believe this is a boolean. Just `mediatek,enable` is enough.",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498557dd_ce22112b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3448,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "Reverse the order i.e.compatible \u003d \"mediatek,mali-mt8196\", \"mediatek,mali\";",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a10ad37_03b05996",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3465,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "lowercase",
+      "range": {
+        "startLine": 3460,
+        "startChar": 0,
+        "endLine": 3465,
+        "endChar": 18
+      },
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2fdb58a_381d693e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3472,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "I believe this is a boolean. Just `sleep-mode-enable` is enough and use of_property_read_bool in driver",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b157e8_987671ad",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3478,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "I believe this is a boolean. Just `iter-trace-enable` is enough.",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "effec4a1_f346d919",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3603,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "I believe this is a boolean. Just `gpueb-support` is enough.",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a687131_1ca3c724",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3604,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "I believe this is a boolean. Just `ghpm-support` is enough.",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f658b428_7374923e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3605,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "If this is a boolean. Remove and use `of_property_read_bool` in driver",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd932a0b_25d1f958",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3675,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "Unused?",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af7f355_ae6cb7b6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3749,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "Do not use \u0027_\u0027 in compatible",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e546a539_8a473343",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3750,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "I believe this is a boolean. Just `dcs-policy-support`  is enough.",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c10fa06_ab524638",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3754,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "Do not use \u0027_\u0027 in compatible",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b48d69_bda4ec6d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 4019,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 4014,
+        "startChar": 3,
+        "endLine": 4019,
+        "endChar": 31
+      },
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f373cfa8_913ef0e2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 4023,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "Do not use \u0027_\u0027 in compatible",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80cb2d2_f1bb50f3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 4026,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "I believe this is a boolean. Just `gpueb-support` is enough.",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9601e1f4_b8992e87",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 4027,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T12:22:25Z",
+      "side": 1,
+      "message": "If this is a boolean. Remove and use of_property_read_bool in driver",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

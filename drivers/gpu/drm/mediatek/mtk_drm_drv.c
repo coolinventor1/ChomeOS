@@ -292,6 +292,24 @@ static const unsigned int mt8196_mtk_ddp_disp1_third[] = {
 	DDP_COMPONENT_DSC1,
 };
 
+static enum mtk_ddp_comp_id mt8189_mtk_ddp_main[] = {
+	DDP_COMPONENT_OVL0,
+	DDP_COMPONENT_RDMA0,
+	DDP_COMPONENT_COMP0_OUT_CB4,
+	DDP_COMPONENT_DVO0,
+};
+
+static enum mtk_ddp_comp_id mt8189_mtk_ddp_ext[] = {
+	DDP_COMPONENT_OVL1,
+	DDP_COMPONENT_RDMA1,
+	DDP_COMPONENT_COMP0_OUT_CB5,
+};
+
+static const struct mtk_drm_route mt8189_mtk_ddp_ext_routes[] = {
+	{1, DDP_COMPONENT_DVO1},
+	{1, DDP_COMPONENT_DSI0},
+};
+
 static const struct mtk_mmsys_driver_data mt2701_mmsys_driver_data = {
 	.main_path = mt2701_mtk_ddp_main,
 	.main_len = ARRAY_SIZE(mt2701_mtk_ddp_main),
@@ -466,6 +484,19 @@ static const struct mtk_mmsys_driver_data mt8196_ovlsys1_driver_data = {
 	.secure_heap = "restricted_mtk_cma",
 };
 
+static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
+	.main_path = mt8189_mtk_ddp_main,
+	.main_len = ARRAY_SIZE(mt8189_mtk_ddp_main),
+	.mmsys_dev_num = 1,
+	.ext_path = mt8189_mtk_ddp_ext,
+	.ext_len = ARRAY_SIZE(mt8189_mtk_ddp_ext),
+	.conn_routes = mt8189_mtk_ddp_ext_routes,
+	.num_conn_routes = ARRAY_SIZE(mt8189_mtk_ddp_ext_routes),
+	.max_width = 8191,
+	.min_width = 1,
+	.min_height = 1,
+};
+
 static const struct of_device_id mtk_drm_of_ids[] = {
 	{ .compatible = "mediatek,mt2701-mmsys",
 	  .data = &mt2701_mmsys_driver_data},
@@ -501,6 +532,8 @@ static const struct of_device_id mtk_drm_of_ids[] = {
 	  .data = &mt8196_ovlsys0_driver_data},
 	{ .compatible = "mediatek,mt8196-ovlsys1",
 	  .data = &mt8196_ovlsys1_driver_data},
+	{.compatible = "mediatek,mt8189-mmsys",
+	 .data = &mt8189_mmsys_driver_data},
 	{ }
 };
 MODULE_DEVICE_TABLE(of, mtk_drm_of_ids);
@@ -849,8 +882,10 @@ static int mtk_drm_bind(struct device *dev)
 	private->mtk_drm_bound = true;
 	private->dev = dev;
 
-	if (!mtk_drm_get_all_drm_priv(dev))
+	if (!mtk_drm_get_all_drm_priv(dev)) {
+		dev_err(dev, "%s mtk_drm_get_all_drm_priv fail\n", __func__);
 		return 0;
+	}
 
 	drm = drm_dev_alloc(&mtk_drm_driver, dev);
 	if (IS_ERR(drm)) {
@@ -875,12 +910,16 @@ static int mtk_drm_bind(struct device *dev)
 	}
 
 	ret = mtk_drm_kms_init(drm);
-	if (ret < 0)
+	if (ret < 0) {
+		dev_err(dev, "%s mtk_drm_kms_init fail\n", __func__);
 		goto err_free;
+	}
 
 	ret = drm_dev_register(drm, 0);
-	if (ret < 0)
+	if (ret < 0) {
+		dev_err(dev, "%s drm_dev_register fail\n", __func__);
 		goto err_deinit;
+	}
 
 	drm_fbdev_dma_setup(drm, 32);
 
@@ -986,6 +1025,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DISP_MUTEX },
 	{ .compatible = "mediatek,mt8196-disp-mutex",
 	  .data = (void *)MTK_DISP_MUTEX },
+	{.compatible = "mediatek,mt8189-disp-mutex",
+	 .data = (void *)MTK_DISP_MUTEX},
 	{ .compatible = "mediatek,mt8173-disp-od",
 	  .data = (void *)MTK_DISP_OD },
 	{ .compatible = "mediatek,mt2701-disp-ovl",
@@ -1000,6 +1041,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DISP_OVL },
 	{ .compatible = "mediatek,mt8195-disp-ovl",
 	  .data = (void *)MTK_DISP_OVL },
+	{.compatible = "mediatek,mt8189-disp-ovl",
+	 .data = (void *)MTK_DISP_OVL},
 	{ .compatible = "mediatek,mt8183-disp-ovl-2l",
 	  .data = (void *)MTK_DISP_OVL_2L },
 	{ .compatible = "mediatek,mt8192-disp-ovl-2l",
@@ -1021,6 +1064,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	{ .compatible = "mediatek,mt8183-disp-rdma",
 	  .data = (void *)MTK_DISP_RDMA },
 	{ .compatible = "mediatek,mt8195-disp-rdma",
+	  .data = (void *)MTK_DISP_RDMA },
+	{ .compatible = "mediatek,mt8189-disp-rdma",
 	  .data = (void *)MTK_DISP_RDMA },
 	{ .compatible = "mediatek,mt8196-disp-tdshp",
 	  .data = (void *)MTK_DISP_TDSHP },
@@ -1058,9 +1103,17 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DSI },
 	{ .compatible = "mediatek,mt8188-dsi",
 	  .data = (void *)MTK_DSI },
+	{ .compatible = "mediatek,mt8189-dsi",
+	  .data = (void *)MTK_DSI },
 	{ .compatible = "mediatek,mt8196-dsi",
 	  .data = (void *)MTK_DSI },
+	{ .compatible = "mediatek,mt8189-dp-dvo",
+	  .data = (void *)MTK_DVO },
+	{ .compatible = "mediatek,mt8189-edp-dvo",
+	  .data = (void *)MTK_DVO },
 	{ .compatible = "mediatek,mt8196-edp-dvo",
+	  .data = (void *)MTK_DVO },
+	{ .compatible = "mediatek,mt8678-edp-dvo",
 	  .data = (void *)MTK_DVO },
 	{ .compatible = "mediatek,mt8196-vdisp-ao",
 	  .data = (void *)MTK_VDISP_AO },
@@ -1191,7 +1244,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 			continue;
 
 		if (!of_device_is_available(node)) {
-			dev_dbg(dev, "Skipping disabled component %pOF\n",
+			dev_info(dev, "Skipping disabled component %pOF\n",
 				node);
 			continue;
 		}
@@ -1204,7 +1257,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 			id = of_alias_get_id(node, "mutex");
 			if (id < 0 || id == private->data->mmsys_id) {
 				private->mutex_node = of_node_get(node);
-				dev_dbg(dev, "get mutex for mmsys %d", private->data->mmsys_id);
+				dev_info(dev, "get mutex for mmsys %d", private->data->mmsys_id);
 			}
 			continue;
 		}
@@ -1228,8 +1281,11 @@ static int mtk_drm_probe(struct platform_device *pdev)
 			continue;
 		}
 
-		if (!mtk_drm_find_mmsys_comp(private, comp_id))
+		if (!mtk_drm_find_mmsys_comp(private, comp_id)) {
+			dev_info(dev, "mmsys component %pOF id %u not found\n",
+				 node, comp_id);
 			continue;
+		}
 
 		private->comp_node[comp_id] = of_node_get(node);
 
@@ -1257,6 +1313,8 @@ static int mtk_drm_probe(struct platform_device *pdev)
 			drm_of_component_match_add(dev, &match, component_compare_of,
 						   node);
 		}
+		dev_info(dev, "component type %d id %u %pOF\n",
+			 comp_type, comp_id, node);
 
 		ret = mtk_ddp_comp_init(node, &private->ddp_comp[comp_id], comp_id);
 		if (ret) {

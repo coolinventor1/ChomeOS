@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68104d86_bf0940d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-21T14:45:13Z",
+      "side": 1,
+      "message": "I only did a quick glance so this is more like a rubberstemp to echo Chen-Yu\u0027s review, and I also appreciate the huge effort on revising the drivers.",
+      "revId": "ebb18578be04fbf5391d947fd3d77ae0d4e95e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa69d203_49781bbe",
+        "filename": "drivers/regulator/mt6316-regulator.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-01-21T14:45:13Z",
+      "side": 1,
+      "message": "I believe this also applies to what Chen-Yu mentioned about the single range part. Please fix this in the upstream version. It\u0027s fine for downstream.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 46
+      },
+      "revId": "ebb18578be04fbf5391d947fd3d77ae0d4e95e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

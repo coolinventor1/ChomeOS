@@ -313,6 +313,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be87a4eb_5a0745a2",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T04:57:04Z",
+      "side": 1,
+      "message": "Ok. For downstream, remove EXPORT_SYMBOL_GPL() if they are not called by other driver/module",
+      "parentUuid": "0d6d454f_80577d39",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e896d980_e218a86a",
         "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
         "patchSetId": 50

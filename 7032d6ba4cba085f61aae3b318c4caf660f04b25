@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2be1c033_73812091",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-21T04:11:07Z",
+      "side": 1,
+      "message": "I see. The empty transition table is simply because `simple_ondemand` always set to MAX_FREQ due to empty stat.",
+      "parentUuid": "eb6fb714_dfd20cea",
+      "revId": "7032d6ba4cba085f61aae3b318c4caf660f04b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b8053d4f_f831a162",
         "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
         "patchSetId": 42

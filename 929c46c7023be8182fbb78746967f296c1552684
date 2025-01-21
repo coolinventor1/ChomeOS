@@ -451,6 +451,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c971938_6f662321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T02:03:53Z",
+      "side": 1,
+      "message": "I\u0027m not nitpicking on this. To make CQ+2 really merge the code, we must pass CQ.\n\nYou mean arm_smmu_v3_impl_mtk_init() is called from arm_smmu_device_probe, right?\nBut I mean move the whole device_link_add() related thing to arm-smmu-v3.c\ne.g.\nAdd something like\n```\nstatic int arm_smmu_register(struct platform_driver *drv)\n{\n#if IS_ENABLED(CONFIG_ARM_SMMU_V3_MEDIATEK)\n...\nlink \u003d device_link_add(dev, \u0026parent_pdev-\u003edev, DL_FLAG_STATELESS);\n...\n#endif\nreturn platform_driver_register(drv);\n}\nAnd change\n`module_driver(arm_smmu_driver, platform_driver_register,\n\t      arm_smmu_driver_unregister);`\nto\n`module_driver(arm_smmu_driver, arm_smmu_register,\n\t      arm_smmu_driver_unregister);`\n\nThe point is to call `device_link_add()` before `arm_smmu_device_probe`",
+      "parentUuid": "32e31108_7a6c07a0",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c5586b_3000621d",
         "filename": "drivers/iommu/Kconfig",
         "patchSetId": 26

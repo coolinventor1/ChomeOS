@@ -433,6 +433,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32e31108_7a6c07a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-01-21T01:10:13Z",
+      "side": 1,
+      "message": "This function is already called from arm_smmu_device_probe.\n\nI was told that we should merge these patches in these days. Thus I plan to use \"platform_get_drvdata\" to let this go. How about this?",
+      "parentUuid": "80ab42f2_94c69191",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c5586b_3000621d",
         "filename": "drivers/iommu/Kconfig",
         "patchSetId": 26

@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "746c991e_461167e9",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-21T17:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c063c42c_121e1b5b",
+      "revId": "5472f3578f871a9ac2a80b63ee5f54f1cdea8da0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a53f8ae_73750683",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "OK, I\u0027ll fix this.",
       "parentUuid": "5a53f8ae_73750683",
+      "revId": "5472f3578f871a9ac2a80b63ee5f54f1cdea8da0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac081fcc_8e66ec18",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-21T17:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b28cda1_4f5b6904",
       "revId": "5472f3578f871a9ac2a80b63ee5f54f1cdea8da0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

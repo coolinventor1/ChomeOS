@@ -487,6 +487,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cf84256_a6ebe1ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T03:26:41Z",
+      "side": 1,
+      "message": "device_link_add tells kernel the dependency between devices and make kernel do probe/suspend/resume/poweron/poweroff in correct order but not checking the order of probing. Hence, we need to tell kernel the dependency before probing.\n\nI just realize I misunderstood what you purposed because of markdown rendering. Replace `device_is_bound` with `platform_get_drvdata` is weird, but consider the schedule we have, I think it\u0027s ok for now.",
+      "parentUuid": "2bc4f955_dae52085",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c5586b_3000621d",
         "filename": "drivers/iommu/Kconfig",
         "patchSetId": 26

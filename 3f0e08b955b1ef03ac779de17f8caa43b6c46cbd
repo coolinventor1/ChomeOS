@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b349be3_1be8161b",
+        "filename": "drivers/remoteproc/mcupm/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T04:32:51Z",
+      "side": 1,
+      "message": "Is if-clause needed? I think `obj-$(CONFIG_MTK_TINYSYS_MCUPM_SUPPORT) +\u003d v2/` is enough",
+      "parentUuid": "be2e2489_348fb95e",
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4e7c83c_bd0a15f8",
         "filename": "drivers/remoteproc/mcupm/v1/mcupm_driver.c",
         "patchSetId": 7

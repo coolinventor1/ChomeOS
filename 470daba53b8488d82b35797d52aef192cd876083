@@ -37,6 +37,190 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "558b6c5f_1ac6d759",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T08:36:14Z",
+      "side": 1,
+      "message": "Please use `GENMASK()`.\n\nAlso, if field size / mask is different, it should be included in `struct mtk_dsi_driver_data`. Same for height and width register fields below.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 32
+      },
+      "revId": "470daba53b8488d82b35797d52aef192cd876083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f80f48b_b3e4c3f3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T08:36:14Z",
+      "side": 1,
+      "message": "Shorthand.\n```suggestion\n#define DSI_SIZE_CON(data)\t\t((data)-\u003edsi_size_con ?: 0x38)\n```",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 34
+      },
+      "revId": "470daba53b8488d82b35797d52aef192cd876083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f0fb59e_59697227",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T08:36:14Z",
+      "side": 1,
+      "message": "Shorthand.\n```suggestion\n#define DSI_CMDQ_SIZE(data)\t\t((data)-\u003edsi_cmdq_con ?: 0x60)\n```",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 34
+      },
+      "revId": "470daba53b8488d82b35797d52aef192cd876083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a98c7cf_46db4494",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T08:36:14Z",
+      "side": 1,
+      "message": "Unrelated change. Please drop.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 31
+      },
+      "revId": "470daba53b8488d82b35797d52aef192cd876083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e01e0d_c106623a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T08:36:14Z",
+      "side": 1,
+      "message": "Shorthand.\n\n```suggestion\n#define DSI_HSTX_CKL_WC(data)\t\t((data)-\u003edsi_hstx_ckl_wc ?: 0x64)\n```",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 37
+      },
+      "revId": "470daba53b8488d82b35797d52aef192cd876083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce1afd22_ba172eb2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T08:36:14Z",
+      "side": 1,
+      "message": "Shorthand.\n\n```suggestion\n#define DSI_PHY_TIMECON0(data)\t\t((data)-\u003ereg_phy_base ?: 0x110)\n```",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 35
+      },
+      "revId": "470daba53b8488d82b35797d52aef192cd876083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4b2e27_a345bfc8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T08:36:14Z",
+      "side": 1,
+      "message": "Value changed without making it SoC-specific. This will likely break older platforms.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 30
+      },
+      "revId": "470daba53b8488d82b35797d52aef192cd876083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e205edca_22000ae5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T08:36:14Z",
+      "side": 1,
+      "message": "Shorthand.\n\n```suggestion\n#define DSI_SHADOW_DEBUG(data)\t\t((data)-\u003edsi_shadow_dbg ?: 0xc00)\n```",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 37
+      },
+      "revId": "470daba53b8488d82b35797d52aef192cd876083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6d1b8e3_8096ef3b",
         "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
         "patchSetId": 5

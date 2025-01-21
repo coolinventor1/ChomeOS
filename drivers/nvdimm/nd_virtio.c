@@ -45,6 +45,23 @@ static int virtio_send_pmem_request(struct nd_region *nd_region,
 	unsigned long flags;
 	int err, err1;
 
+<<<<<<< HEAD   (f22dfe Merge "Merge android12-5.10 into chromeos-5.10-arcvm" into c)
+=======
+	/*
+	 * Don't bother to submit the request to the device if the device is
+	 * not activated.
+	 */
+	if (vdev->config->get_status(vdev) & VIRTIO_CONFIG_S_NEEDS_RESET) {
+		dev_info(&vdev->dev, "virtio pmem device needs a reset\n");
+		return -EIO;
+	}
+
+	might_sleep();
+	req_data = kmalloc(sizeof(*req_data), GFP_KERNEL);
+	if (!req_data)
+		return -ENOMEM;
+
+>>>>>>> BRANCH (9329c5 ANDROID: ABI: update symbol list for honor)
 	req_data->done = false;
 	init_waitqueue_head(&req_data->host_acked);
 	init_waitqueue_head(&req_data->wq_buf);

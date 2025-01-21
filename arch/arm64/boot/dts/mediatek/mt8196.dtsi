@@ -4911,7 +4911,7 @@
 		vdisp-ctrl {
 			compatible = "mediatek,mt8196-vdisp-ctrl";
 			mm-hw-ccf-regmap = <&mm_hwv>;
-
+			mediatek,vcp = <&vcp>;
 			vdisp: vdisp {
 				regulator-name = "vdisp";
 			};

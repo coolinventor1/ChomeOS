@@ -5,13 +5,14 @@
 #include <linux/clk.h>
 #include <linux/delay.h>
 #include <linux/mfd/syscon.h>
+#include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/pm_domain.h>
 #include <linux/pm_runtime.h>
 #include <linux/regmap.h>
 #include <linux/regulator/driver.h>
-#if IS_REACHABLE(CONFIG_MTK_TINYSYS_VCP_SUPPORT)
-#include "vcp_status.h"
+#if IS_ENABLED(CONFIG_MTK_VCP_RPROC)
+#include <linux/remoteproc/mtk_vcp_public.h>
 #endif
 
 #define VOTE_DELAY_US			2
@@ -65,7 +66,7 @@ static void vdisp_hwccf_ctrl(struct mtk_vdisp_ctrl *priv, bool enable)
 	priv->need_update = false;
 }
 
-#if IS_REACHABLE(CONFIG_MTK_TINYSYS_VCP_SUPPORT)
+#if IS_ENABLED(CONFIG_MTK_VCP_RPROC)
 static int vdisp_vcp_notifier(struct notifier_block *nb, unsigned long vcp_event, void *unused)
 {
 	struct mtk_vdisp_ctrl *priv = container_of(nb, struct mtk_vdisp_ctrl, vcp_nb);
@@ -144,16 +145,53 @@ static const struct regulator_desc vdisp_desc = {
 
 static int vdisp_vcp_init_thread(void *data)
 {
-#if IS_REACHABLE(CONFIG_MTK_TINYSYS_VCP_SUPPORT)
+#if IS_ENABLED(CONFIG_MTK_VCP_RPROC)
 	struct mtk_vdisp_ctrl *priv = data;
+	int rty = 0, rty_max = 1000;
+	struct device_node *vcp_node;
+	struct platform_device *vcp_pdev;
+	struct mtk_vcp_device *vcp_device;
 
-	while (!is_vcp_ready_ex(MMDVFS_MMUP_FEATURE_ID) ||
-	       !is_vcp_ready_ex(MMDVFS_VCP_FEATURE_ID)) {
+	dev_err(priv->dev, "start request_module mtk-vcp\n");
+	while (request_module("mtk-vcp") != 0) {
+		if (++rty >= rty_max) {
+			dev_err(priv->dev, "Failed to load mtk-vcp module\n");
+			return -ENODEV;
+		}
 		ssleep(1);
 	}
+	dev_err(priv->dev, "mtk-vcp module loaded, retry count=%d\n", rty);
+
+	vcp_node = of_parse_phandle(priv->dev->of_node, "mediatek,vcp", 0);
+	if (!vcp_node) {
+		dev_err(priv->dev, "can't get VCP node\n");
+		return -ENODEV;
+	}
+
+	vcp_pdev = of_find_device_by_node(vcp_node);
+	of_node_put(vcp_node);
+	if (!vcp_pdev) {
+		dev_err(priv->dev, "get VCP pdev failed\n");
+		return -ENODEV;
+	}
+
+	vcp_device = platform_get_drvdata(vcp_pdev);
+	while (!vcp_device) {
+		dev_err(priv->dev, "get vcp device failed\n");
+		return -ENODEV;
+	}
+	dev_err(priv->dev, "get vcp device success!\n");
+
+	while (!vcp_device->data->vcp_is_ready(MMDVFS_MMUP_FEATURE_ID) ||
+	       !vcp_device->data->vcp_is_ready(MMDVFS_VCP_FEATURE_ID))
+		ssleep(1);
+
+	dev_err(priv->dev, "vcp and mmup ready!\n");
 
 	priv->vcp_nb.notifier_call = vdisp_vcp_notifier;
-	vcp_A_register_notify_ex(VDISP_FEATURE_ID, &priv->vcp_nb);
+	vcp_device->data->vcp_register_notify(VDISP_FEATURE_ID, &priv->vcp_nb);
+
+	dev_err(priv->dev, "vcp_register_notify for VDSIP!\n");
 #endif
 
 	return 0;

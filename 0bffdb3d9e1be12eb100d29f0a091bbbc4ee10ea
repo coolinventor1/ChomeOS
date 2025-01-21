@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "655705a8_8804de69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-21T02:31:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2954b8e9_bb32fc48",
+      "revId": "0bffdb3d9e1be12eb100d29f0a091bbbc4ee10ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e234136f_9df371cb",
@@ -83,6 +101,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ddd7f0_434010d8",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-21T02:31:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d8a8e25_90afa263",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 42
+      },
+      "revId": "0bffdb3d9e1be12eb100d29f0a091bbbc4ee10ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97befe9a_98fcd196",
@@ -96,6 +138,30 @@
       "writtenOn": "2025-01-15T11:07:54Z",
       "side": 1,
       "message": "Generally, don\u0027t print logs unless it\u0027s an error. Use `dev_dbg` instead.",
+      "range": {
+        "startLine": 561,
+        "startChar": 1,
+        "endLine": 561,
+        "endChar": 9
+      },
+      "revId": "0bffdb3d9e1be12eb100d29f0a091bbbc4ee10ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3363e9_e7c980c6",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-21T02:31:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97befe9a_98fcd196",
       "range": {
         "startLine": 561,
         "startChar": 1,
@@ -153,6 +219,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "312f7a1e_2a169ace",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-21T02:31:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cec0ac0_abd1610a",
+      "range": {
+        "startLine": 573,
+        "startChar": 0,
+        "endLine": 573,
+        "endChar": 48
+      },
+      "revId": "0bffdb3d9e1be12eb100d29f0a091bbbc4ee10ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a71b52c7_9d200974",
@@ -176,6 +266,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16cfdf22_e6e42e88",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-21T02:31:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a71b52c7_9d200974",
+      "range": {
+        "startLine": 589,
+        "startChar": 2,
+        "endLine": 589,
+        "endChar": 12
+      },
+      "revId": "0bffdb3d9e1be12eb100d29f0a091bbbc4ee10ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db183b5e_1eecd37a",
@@ -189,6 +303,30 @@
       "writtenOn": "2025-01-15T11:07:54Z",
       "side": 1,
       "message": "Use `dev_err` instead. Same for all other `pr_*` usage. Try to find a `struct device` refernece to and use `dev_*` for logging. You might need to incorporate a `struct device *dev` in some existing structure to achieve that.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 9
+      },
+      "revId": "0bffdb3d9e1be12eb100d29f0a091bbbc4ee10ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f4dbaec_b6280592",
+        "filename": "drivers/mfd/mt6685-core.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-21T02:31:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db183b5e_1eecd37a",
       "range": {
         "startLine": 52,
         "startChar": 2,

@@ -863,6 +863,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32112e71_cb33dd4c",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-21T02:31:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3270471_43ba7b07",
+      "range": {
+        "startLine": 720,
+        "startChar": 1,
+        "endLine": 725,
+        "endChar": 2
+      },
+      "revId": "3e7f7944019edef9e3e96139b9ed3e85daca2848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeaeef87_2ce6a2c2",

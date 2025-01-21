@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2153d9_6382cab5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-21T05:23:15Z",
+      "side": 1,
+      "message": "IIRC you don\u0027t need `ports` when there is only one `port` node.",
+      "range": {
+        "startLine": 309,
+        "startChar": 1,
+        "endLine": 315,
+        "endChar": 3
+      },
+      "revId": "339c929c450cc6263871db7fe7a6c52eea745da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

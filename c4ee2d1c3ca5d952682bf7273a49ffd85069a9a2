@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1765386e_0a538924",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 51
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T07:43:16Z",
+      "side": 1,
+      "message": "Related to CL:6181679, add fallback compatible if it is backward compatible.\n\n\n\n```suggestion\n\t\t\tcompatible \u003d \"mediatek,mt8196-disp-postmask\";\n\t\t\t\t     \"mediatek,mt8192-disp-postmask\"\n```",
+      "revId": "c4ee2d1c3ca5d952682bf7273a49ffd85069a9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

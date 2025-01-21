@@ -33,6 +33,24 @@
       "message": "May I know why we need to use this instead of `pm_ops`? If we use `pm_ops` (i.e., the runtime PM framework), we\u0027ll have a `struct device *` in the callback and we can probably remove the `imix_r_dev` global variable.",
       "revId": "880d74cafc10c6c94d589af9606de969187e7ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c4ebab_b445bf50",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-21T13:35:42Z",
+      "side": 1,
+      "message": "pm_ops is a device-level power management operation and syscore_ops is a system-level power management operation. When suspend, pm_ops will be called earlier than syscore_ops. Here is to get system bat status after all devices suspend, it is more suitable to use syscore_ops.",
+      "parentUuid": "a8c4b9f7_719aa1b1",
+      "revId": "880d74cafc10c6c94d589af9606de969187e7ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

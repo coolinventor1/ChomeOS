@@ -505,6 +505,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19f4ef68_f1679980",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-01-21T07:04:43Z",
+      "side": 1,
+      "message": "Thanks the confirm.\n\nFrom this, device_link_add should always be added before platform_driver_register, right? I will check this later.\n\nAnd I have changed this to platform_get_drvdata in this:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6071738/36/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c#562\n\nLet\u0027s try CQ again?",
+      "parentUuid": "8cf84256_a6ebe1ca",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c5586b_3000621d",
         "filename": "drivers/iommu/Kconfig",
         "patchSetId": 26

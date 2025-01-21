@@ -16,6 +16,24 @@
       "message": "Why? If this shouldn\u0027t be here in the first place, squash it into the original CL",
       "revId": "4e8bb15293f89cc546eb89aa55a16e4dd09b6aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8271cbb4_498d3c42",
+        "filename": "include/linux/rpmsg/mtk_rpmsg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-01-21T08:37:20Z",
+      "side": 0,
+      "message": "This patch and patch(\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6073689) will be reverted after the mailbox drivers of vcp/mcupm/sspm/gpueb are fixed. Since the patch(6073689) has already been merged, can we ignore this part for now?",
+      "parentUuid": "36a0164a_dd896eba",
+      "revId": "4e8bb15293f89cc546eb89aa55a16e4dd09b6aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

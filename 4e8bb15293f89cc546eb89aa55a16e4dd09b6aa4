@@ -34,6 +34,24 @@
       "parentUuid": "36a0164a_dd896eba",
       "revId": "4e8bb15293f89cc546eb89aa55a16e4dd09b6aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70f06251_02205743",
+        "filename": "include/linux/rpmsg/mtk_rpmsg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-21T08:55:45Z",
+      "side": 0,
+      "message": "Okay. But the rest of this patch should be merged into crrev.com/c/6109779",
+      "parentUuid": "8271cbb4_498d3c42",
+      "revId": "4e8bb15293f89cc546eb89aa55a16e4dd09b6aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

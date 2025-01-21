@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7444ef9_23d5c3ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-21T05:23:44Z",
+      "side": 1,
+      "message": "```suggestion\nWIP: arm64: dts: mt8196-evb: add dvo and edp node\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "339c929c450cc6263871db7fe7a6c52eea745da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc2153d9_6382cab5",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
         "patchSetId": 5

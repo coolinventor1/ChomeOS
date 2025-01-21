@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a5056b_8b7f8c78",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_ipi.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-21T01:19:44Z",
+      "side": 1,
+      "message": "It needs survey.\nCan it be modified when upstreaming?",
+      "parentUuid": "f3da9188_c667c5d6",
+      "revId": "2963e98127da232800037e2e12c0974df91ebdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a7e049b_33b78618",
@@ -197,6 +215,30 @@
       "side": 1,
       "message": "No, you are still using 0xF0000000 instead of GENMASK(31,28)",
       "parentUuid": "78e67125_b77cc3c7",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 42
+      },
+      "revId": "2963e98127da232800037e2e12c0974df91ebdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21319839_1bb3a305",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_ipi.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-21T01:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ce5c01b_732de49b",
       "range": {
         "startLine": 35,
         "startChar": 20,
@@ -645,6 +687,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad5d41f_746b820b",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-21T01:19:44Z",
+      "side": 1,
+      "message": "It needs survey.\nCan it be modified when upstreaming?",
+      "parentUuid": "bdfa6574_34bd4628",
+      "revId": "2963e98127da232800037e2e12c0974df91ebdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93ef2474_bd3bdd50",
@@ -694,6 +754,24 @@
       "side": 1,
       "message": "Pass `struct dev` as parameter should fit your need.",
       "parentUuid": "62d9aeaf_8f61de21",
+      "revId": "2963e98127da232800037e2e12c0974df91ebdaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ffa09d_23bc0306",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-21T01:19:44Z",
+      "side": 1,
+      "message": "It needs survey.\nCan it be modified when upstreaming?",
+      "parentUuid": "9782bb03_0d342da5",
       "revId": "2963e98127da232800037e2e12c0974df91ebdaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

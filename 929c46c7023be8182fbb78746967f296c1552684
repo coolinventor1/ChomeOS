@@ -469,6 +469,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bc4f955_dae52085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-01-21T02:40:00Z",
+      "side": 1,
+      "message": "Hi Tsin-Te,\nThanks for the sample code. But I still don\u0027t understand this. \nWhy could putting it in the register function(arm_smmu_register) make this work?\n(This could make sure the supplier driver always probe before this smmu driver?)\nalso I guess the register function(arm_smmu_register) can not regonize(EPROBE_DEFER).\n\nAnother thing, Only apu-smmu has this dependence relationship while mm-smmu doesn\u0027t have.",
+      "parentUuid": "7c971938_6f662321",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55c5586b_3000621d",
         "filename": "drivers/iommu/Kconfig",
         "patchSetId": 26

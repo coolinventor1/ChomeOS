@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a7202e_12c1d5be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 52
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2025-01-21T14:30:06Z",
+      "side": 1,
+      "message": "Sorry I drop it. I will re-pick again.",
+      "revId": "8f6e779b4816a8a250e319dec66bfdda59263468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

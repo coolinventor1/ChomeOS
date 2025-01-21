@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00f4e97_f86b3525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-01-21T05:52:58Z",
+      "side": 1,
+      "message": "This ChromeOS commit (cba5f62b1830c1919b47544789bc993e6e617dc6) removed this if block:\n\n```\nif (cb-\u003ecb_done)\n    return;\n```\n\nHence, the mismatch.",
+      "revId": "5ef09979b3ed81f19a1bdb24c9b10fe273e41c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

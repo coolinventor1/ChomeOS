@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c700b046_5cf9ec08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3444542
+      },
+      "writtenOn": "2025-01-21T16:15:44Z",
+      "side": 1,
+      "message": "Rebase \u0026 fixes. Original review: 6058508\nAdded dependency chromium:6110482",
+      "revId": "d0734287211c66ea1808a3ee29c19155501b95af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

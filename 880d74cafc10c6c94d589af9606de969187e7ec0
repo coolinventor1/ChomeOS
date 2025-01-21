@@ -16,6 +16,23 @@
       "message": "Thank you for cleaning up the regulator drivers.",
       "revId": "880d74cafc10c6c94d589af9606de969187e7ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c4b9f7_719aa1b1",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-21T09:31:01Z",
+      "side": 1,
+      "message": "May I know why we need to use this instead of `pm_ops`? If we use `pm_ops` (i.e., the runtime PM framework), we\u0027ll have a `struct device *` in the callback and we can probably remove the `imix_r_dev` global variable.",
+      "revId": "880d74cafc10c6c94d589af9606de969187e7ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

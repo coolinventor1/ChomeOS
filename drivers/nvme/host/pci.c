@@ -2888,6 +2888,18 @@ static int nvme_dev_map(struct nvme_dev *dev)
 	return -ENODEV;
 }
 
+static unsigned long check_vendor_bug(struct pci_dev *pdev)
+{
+	/*
+	 * Host managed NVME power setting for lowest power fails
+	 * on x86 platforms due to PC10 counter not incrementing.
+	 */
+	if (pdev->vendor == 0x1987)
+		return NVME_QUIRK_SIMPLE_SUSPEND;
+
+	return 0;
+}
+
 static unsigned long check_vendor_combination_bug(struct pci_dev *pdev)
 {
 	if (pdev->vendor == 0x144d && pdev->device == 0xa802) {
@@ -2986,6 +2998,7 @@ static struct nvme_dev *nvme_pci_alloc_dev(struct pci_dev *pdev,
 	dev->dev = get_device(&pdev->dev);
 
 	quirks |= check_vendor_combination_bug(pdev);
+	quirks |= check_vendor_bug(pdev);
 	if (!noacpi &&
 	    !(quirks & NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND) &&
 	    acpi_storage_d3(&pdev->dev)) {

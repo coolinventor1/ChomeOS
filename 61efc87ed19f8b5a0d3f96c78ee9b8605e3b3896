@@ -324,6 +324,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f211ee9d_d1466191",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6363.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T07:59:14Z",
+      "side": 1,
+      "message": "You did not remove the voltage range. The voltage range should be specified at the board level according to the intersection of all the connected power consumers\u0027 supported voltages. There is no point in giving a default that is the same as the PMIC\u0027s supported output range. That is already known based on the PMIC compatible and regulator node name.",
+      "parentUuid": "66423191_eb2d1463",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 5
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "affcc92d_34d03f11",
@@ -361,6 +385,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "affcc92d_34d03f11",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 5
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b3cf57a_64c1a79b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6373.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T07:59:14Z",
+      "side": 1,
+      "message": "You did not remove the voltage range. The voltage range should be specified at the board level according to the intersection of all the connected power consumers\u0027 supported voltages. There is no point in giving a default that is the same as the PMIC\u0027s supported output range. That is already known based on the PMIC compatible and regulator node name.",
+      "parentUuid": "7720e159_7af5b939",
       "range": {
         "startLine": 93,
         "startChar": 0,
@@ -432,6 +480,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "e1a0e3ee_b2d496ac",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 2
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b00e4d8_fc4ec31c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T07:59:14Z",
+      "side": 1,
+      "message": "Yes, and I guess the power rail name of the EVB is the same as the name on the PMIC. It will not be on Rauru though.",
+      "parentUuid": "eb1620dd_69a35252",
       "range": {
         "startLine": 43,
         "startChar": 1,

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e1d86a_2ec1721d",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-21T03:47:24Z",
+      "side": 1,
+      "message": "`*freq` is already refreshed with the actual frequency for the recommended OPP.\nAlso, the OPP object needs to be put with `dev_pm_opp_put()`\n\n```suggestion\n\tdev_pm_opp_put(opp);\n\trate \u003d *freq / 1000; /* to KHz */\n```",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 27
+      },
+      "revId": "3b3e947688df7feb4e8a01b3c9f2593d4772d2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

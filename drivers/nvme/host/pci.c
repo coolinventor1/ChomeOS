@@ -2951,6 +2951,17 @@ static unsigned long check_vendor_combination_bug(struct pci_dev *pdev)
 			return NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND;
 	}
 
+#ifdef CONFIG_X86
+	if (pdev->vendor == 0x1987 &&
+	    boot_cpu_data.x86_vendor == X86_VENDOR_INTEL) {
+		/*
+		 * For Phison storage - Without this quirk, the Intel Core SoC
+		 * does not enter package C10 state.
+		 */
+		return NVME_QUIRK_SIMPLE_SUSPEND;
+	}
+#endif
+
 	/*
 	 * NVMe SSD drops off the PCIe bus after system idle
 	 * for 10 hours on a Lenovo N60z board.

@@ -254,4 +254,8 @@
 #define DPI_CONFIG_1T4P		BIT(2)
 #define DPI_CONFIG_1TNP_MASK		GENMASK(3, 0)
 
+#define DP_PATTERN_CTRL0				0x0F00
+#define DP_PATTERN_COLOR_BAR			BIT(6)
+#define DP_PATTERN_EN					BIT(0)
+
 #endif /* __MTK_DPI_REGS_H */

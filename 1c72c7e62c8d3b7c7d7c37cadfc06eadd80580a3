@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a83dc2_36daedbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1539652
+      },
+      "writtenOn": "2025-01-22T11:06:29Z",
+      "side": 1,
+      "message": "gently ping for this commit:\n\nVCP 0.0.12 has been merged to R134-16169, \nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/board-overlays/+/6170485\n\nso we need this CL squash into TOT for venc function, thank you.",
+      "revId": "1c72c7e62c8d3b7c7d7c37cadfc06eadd80580a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

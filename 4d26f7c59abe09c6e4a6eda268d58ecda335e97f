@@ -39,6 +39,30 @@
       },
       "revId": "4d26f7c59abe09c6e4a6eda268d58ecda335e97f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67712b68_61f6236d",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 63
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-22T08:06:57Z",
+      "side": 1,
+      "message": "dvfsrc_parse_required_opp_legacy also remove ?",
+      "parentUuid": "da77d433_2c8aac61",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 1
+      },
+      "revId": "4d26f7c59abe09c6e4a6eda268d58ecda335e97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

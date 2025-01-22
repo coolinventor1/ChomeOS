@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "811d5a02_f335c6a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-01-22T22:59:25Z",
+      "side": 1,
+      "message": "Looks like this need some updating, since `NVME_QUIRK_SIMPLE_SUSPEND` is no longer being used.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "0749c9ed0f77e2b1b4fbc1a9062ee65cb97621b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a81d122_d65b5056",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-01-22T22:59:25Z",
+      "side": 1,
+      "message": "Has the suspend/resume latency impact been measured yet?\n\nIf so, please add the timing values with this change here, so we can see if they violate the CrOS requirements, and (if they do) by how much.",
+      "revId": "0749c9ed0f77e2b1b4fbc1a9062ee65cb97621b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012fdfe4_22fd1f99",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3251,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-01-22T22:59:25Z",
+      "side": 1,
+      "message": "There is no quirk being checked or mentioned here.",
+      "range": {
+        "startLine": 3251,
+        "startChar": 26,
+        "endLine": 3251,
+        "endChar": 44
+      },
+      "revId": "0749c9ed0f77e2b1b4fbc1a9062ee65cb97621b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

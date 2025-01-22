@@ -22,6 +22,29 @@
       },
       "revId": "1fa008396418594ed67394b66ced2fd1ceb60009",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c62f6c_83be8637",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-22T08:07:52Z",
+      "side": 1,
+      "message": "Include `linux/math64.h` and use `div_u64()` instead for division of 64-bit integers. Otherwise build will fail on 32-bit platforms.\n```suggestion\n\tapu-\u003econf_buf-\u003etime_diff \u003d div_u64(timertick * 1000, 13) - apu-\u003econf_buf-\u003etime_offset;\n```",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 81
+      },
+      "revId": "1fa008396418594ed67394b66ced2fd1ceb60009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

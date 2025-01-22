@@ -16,6 +16,24 @@
       "message": "The above 5 properties are unused",
       "revId": "47007ca4b7e2bdba206853d4dc1232061a7f4db8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e434b796_a88b53d9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 20
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-22T00:24:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbb113d2_09172077",
+      "revId": "47007ca4b7e2bdba206853d4dc1232061a7f4db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

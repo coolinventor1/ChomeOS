@@ -16,6 +16,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8725136426117465729) is being automatically retried for the following reasons:\n- Some child builders are now retryable:betty-arc-v-slim-cq, betty-fuzzer-cq, brask-slim-cq, brox-slim-cq, brya-bazel-lite-cq,...\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "f2a45e7307e73a366b48781aa253aec45ff1fd5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff37e181_0b763d8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510928
+      },
+      "writtenOn": "2025-01-22T04:38:50Z",
+      "side": 1,
+      "message": "Hi Niwa san and Alex, PTAL thanks.",
+      "revId": "f2a45e7307e73a366b48781aa253aec45ff1fd5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

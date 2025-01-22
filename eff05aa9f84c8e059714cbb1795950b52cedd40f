@@ -365,6 +365,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4557f2_6d32669e",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-22T06:52:09Z",
+      "side": 1,
+      "message": "I see. The reason is that mtk_cm_mgr_common and mtk_cm_mgr_mt8196 are different module. When sending to upstream, APIs might need to be consolidated and using EXPORT_SYMBOL_NS(), but I\u0027ll accept the current state for downstream now.",
+      "parentUuid": "cf82f25f_9e8d40bd",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e896d980_e218a86a",

@@ -588,11 +588,6 @@ mtk_dvo_bridge_mode_valid(struct drm_bridge *bridge,
 			  const struct drm_display_info *info,
 			  const struct drm_display_mode *mode)
 {
-	struct mtk_dvo *dvo = bridge_to_dvo(bridge);
-
-	if (mode->clock > dvo->conf->max_clock_khz)
-		return MODE_CLOCK_HIGH;
-
 	return MODE_OK;
 }
 

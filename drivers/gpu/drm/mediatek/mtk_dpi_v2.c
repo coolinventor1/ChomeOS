@@ -29,7 +29,8 @@
 
 #include "mtk_ddp_comp.h"
 #include "mtk_disp_drv.h"
-#include "mtk_dpi_regs.h"
+#include "mtk_crtc.h"
+#include "mtk_dpi_regs_v2.h"
 #include "mtk_drm_drv.h"
 
 enum mtk_dpi_out_bit_num {
@@ -96,6 +97,10 @@ struct mtk_dpi {
 	struct pinctrl_state *pins_dpi;
 	u32 output_fmt;
 	int refcount;
+	bool dsc_enable;
+	struct drm_dsc_config dsc_config;
+	struct drm_property *prop_dsc_enable;
+	struct drm_property *prop_dsc_cfg;
 };
 
 static inline struct mtk_dpi *bridge_to_dpi(struct drm_bridge *b)
@@ -170,6 +175,7 @@ struct mtk_dpi_conf {
 	u32 pixels_per_iter;
 	bool edge_cfg_in_mmsys;
 	bool no_next_bridge;
+	bool dsc_support;
 	u8 num;
 	bool use_version_2;
 };
@@ -581,18 +587,25 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 	struct mtk_dpi_sync_param vsync_reven = { 0 };
 	struct videomode vm = { 0 };
 	unsigned long pll_rate;
-	unsigned int factor;
 	unsigned int clksrc = TCK_26M;
+	u16 hblank;
+	u64 htotal;
+	u64 mode_htotal;
 	int ret = 0;
 
-	factor = dpi->conf->cal_factor(mode->clock);
 	drm_display_mode_to_videomode(mode, &vm);
-	pll_rate = vm.pixelclock * factor;
+	if (dpi->dsc_enable) {
+		hblank = mode->htotal - mode->hdisplay;
+		vm.hactive = ((vm.hactive * 8 + (12 * 8 - 1)) / (12 * 8)) * 4;
+		htotal = hblank + vm.hactive;
+		mode_htotal =  mode->htotal;
+		vm.pixelclock = ((mode->clock * 1000) * htotal) / mode_htotal;
 
-	dev_dbg(dpi->dev, "Want PLL %lu Hz, pixel clock %lu Hz\n",
-		pll_rate, vm.pixelclock);
-
-	vm.pixelclock = mode->clock * 1000;
+		dev_dbg(dpi->dev, "DSC compress mode, hactive:%d, pixelclock:%lu\n",
+			 vm.hactive, vm.pixelclock);
+		dpi->color_format = MTK_DPI_COLOR_FORMAT_RGB;
+	} else
+		vm.pixelclock = mode->clock * 1000;
 
 	if (vm.pixelclock < 70000000)
 		clksrc = TVDPLL_D16;
@@ -641,9 +654,12 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 	 * pixels for each iteration: divide the clock by this number and
 	 * adjust the display porches accordingly.
 	 */
-	hsync.sync_width = vm.hsync_len / dpi->conf->pixels_per_iter;
-	hsync.back_porch = vm.hback_porch / dpi->conf->pixels_per_iter;
-	hsync.front_porch = vm.hfront_porch / dpi->conf->pixels_per_iter;
+	hsync.sync_width = ((vm.hsync_len / dpi->conf->pixels_per_iter) == 0) ?
+		1 : (vm.hsync_len / dpi->conf->pixels_per_iter);
+	hsync.back_porch = ((vm.hback_porch / dpi->conf->pixels_per_iter) == 0) ?
+		1 : (vm.hback_porch / dpi->conf->pixels_per_iter);
+	hsync.front_porch = ((vm.hfront_porch / dpi->conf->pixels_per_iter) == 0) ?
+		1 : (vm.hfront_porch / dpi->conf->pixels_per_iter);
 
 	hsync.shift_half_line = false;
 	vsync_lodd.sync_width = vm.vsync_len;
@@ -780,6 +796,15 @@ static void mtk_dpi_bridge_mode_set(struct drm_bridge *bridge,
 		dpi->mode.htotal, dpi->mode.vtotal,
 		dpi->mode.hdisplay, dpi->mode.vdisplay, drm_mode_vrefresh(mode));
 
+	dpi->bit_num = MTK_DPI_OUT_BIT_NUM_8BITS;
+	dpi->channel_swap = MTK_DPI_OUT_CHANNEL_SWAP_RGB;
+	dpi->yc_map = MTK_DPI_OUT_YC_MAP_RGB;
+
+	dpi->dsc_enable = dpi->prop_dsc_enable->values[0];
+	memcpy(&dpi->dsc_config, dpi->prop_dsc_cfg->values, sizeof(struct drm_dsc_config));
+	dev_dbg(dpi->dev, "dsc enable:%d\n", dpi->dsc_enable);
+	dev_dbg(dpi->dev, "dsc version:%d", dpi->dsc_config.dsc_version_minor);
+
 	bridge_state = drm_priv_to_bridge_state(bridge->base.state);
 
 	out_bus_format = bridge_state->output_bus_cfg.format;
@@ -809,15 +834,27 @@ static void mtk_dpi_bridge_disable(struct drm_bridge *bridge)
 		pinctrl_select_state(dpi->pinctrl, dpi->pins_gpio);
 }
 
-static void mtk_dpi_bridge_enable(struct drm_bridge *bridge)
+static void mtk_dpi_bridge_pre_enable(struct drm_bridge *bridge)
 {
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
 
 	if (dpi->pinctrl && dpi->pins_dpi)
 		pinctrl_select_state(dpi->pinctrl, dpi->pins_dpi);
 
+	if (dpi->dsc_enable) {
+		dpi->color_format = MTK_DPI_COLOR_FORMAT_RGB;
+		dev_dbg(dpi->dev, "dsc enable with the output format as RGB\n");
+	}
+
 	mtk_dpi_power_on(dpi);
 	mtk_dpi_set_display_mode(dpi, &dpi->mode);
+}
+
+static void mtk_dpi_bridge_enable(struct drm_bridge *bridge)
+{
+	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
+
+	dev_dbg(dpi->dev, "dpi enabled\n");
 	mtk_dpi_enable(dpi);
 }
 
@@ -840,6 +877,7 @@ static const struct drm_bridge_funcs mtk_dpi_bridge_funcs = {
 	.mode_valid = mtk_dpi_bridge_mode_valid,
 	.disable = mtk_dpi_bridge_disable,
 	.enable = mtk_dpi_bridge_enable,
+	.pre_enable = mtk_dpi_bridge_pre_enable,
 	.atomic_get_output_bus_fmts = mtk_dpi_bridge_atomic_get_output_bus_fmts,
 	.atomic_get_input_bus_fmts = mtk_dpi_bridge_atomic_get_input_bus_fmts,
 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
@@ -874,11 +912,27 @@ unsigned int mtk_dpi_encoder_index_v2(struct device *dev)
 	return encoder_index;
 }
 
+void mtk_dpi_get_dsc_info_v2(struct device *dev, struct dsc_info *dsc_info)
+{
+	struct mtk_dpi *dpi = dev_get_drvdata(dev);
+
+	if (dsc_info) {
+		dsc_info->compression_enable = dpi->dsc_enable;
+		memcpy(&dsc_info->dsc_config, &dpi->dsc_config, sizeof(struct drm_dsc_config));
+	}
+
+	dev_info(dev, "get dsc info, compression_enable:%d\n", dsc_info->compression_enable);
+}
+
 static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 {
 	struct mtk_dpi *dpi = dev_get_drvdata(dev);
 	struct drm_device *drm_dev = data;
 	struct mtk_drm_private *priv = drm_dev->dev_private;
+	struct drm_property *prop;
+	char dsc_enable[] = "dp_dsc_enable";
+	char dsc_cfg[] = "dp_dsc_cfg";
+	char result[20];
 	int ret;
 
 	dev_dbg(dev, "encoder init\n");
@@ -886,9 +940,28 @@ static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 	ret = drm_simple_encoder_init(drm_dev, &dpi->encoder,
 				      DRM_MODE_ENCODER_TMDS);
 	if (ret) {
-		dev_dbg(dev, "Failed to initialize decoder: %d\n", ret);
+		dev_err(dev, "Failed to initialize decoder: %d\n", ret);
 		return ret;
 	}
+
+	snprintf(result, sizeof(result), "%s%d", dsc_enable, dpi->conf->num);
+	prop = drm_property_create_bool(dpi->encoder.dev,
+					DRM_MODE_PROP_ATOMIC, result);
+	if (!prop) {
+		dev_err(dev, "failed to create property dp_dsc_enable\n");
+		return ret;
+	}
+	dpi->prop_dsc_enable = prop;
+
+	snprintf(result, sizeof(result), "%s%d", dsc_cfg, dpi->conf->num);
+	prop = drm_property_create(dpi->encoder.dev,
+				   DRM_MODE_PROP_BLOB | DRM_MODE_PROP_IMMUTABLE,
+	result, sizeof(struct drm_dsc_config));
+	if (!prop) {
+		dev_err(dev, "failed to create property dp_dsc_cfg\n");
+		return ret;
+	}
+	dpi->prop_dsc_cfg = prop;
 
 	ret = mtk_find_possible_crtcs(drm_dev, dpi->dev);
 	if (ret < 0)
@@ -947,6 +1020,7 @@ static const struct mtk_dpi_conf mt8196_dpintf_conf0 = {
 	.channel_swap_shift = DPINTF_CH_SWAP,
 	.yuv422_en_bit = DPINTF_YUV422_EN,
 	.csc_enable_bit = DPINTF_CSC_ENABLE,
+	.dsc_support = true,
 	.num = 0,
 	.use_version_2 = true,
 };
@@ -964,6 +1038,7 @@ static const struct mtk_dpi_conf mt8196_dpintf_conf1 = {
 	.yuv422_en_bit = DPINTF_YUV422_EN,
 	.csc_enable_bit = DPINTF_CSC_ENABLE,
 	.no_next_bridge = true,
+	.dsc_support = true,
 	.num = 1,
 	.use_version_2 = true,
 };

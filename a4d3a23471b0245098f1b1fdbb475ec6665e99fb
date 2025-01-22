@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07960bf_08817221",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2954,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-01-22T17:57:22Z",
+      "side": 1,
+      "message": "Sorry, missed this before.\n\nThis implies it works on non-x86 devices, but the CPU architecture isn\u0027t checked here.\n\nEiher remove this portion of the comment or add a `dmi_match()` check here for , like the others above.\n\nI\u0027m not an expert here, but it looks like this is used elsewhere in the kernel:\n```\nDMI_MATCH(DMI_SYS_VENDOR, \"Google\")\n```",
+      "range": {
+        "startLine": 2954,
+        "startChar": 20,
+        "endLine": 2954,
+        "endChar": 26
+      },
+      "revId": "a4d3a23471b0245098f1b1fdbb475ec6665e99fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

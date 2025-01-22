@@ -372,6 +372,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c5fcd7b_960e7a8d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6363.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-22T03:17:14Z",
+      "side": 1,
+      "message": "The driver already knows the *full* range of the regulator (because the driver has minimum volt setting, step size, and number of steps). There is no way to program the regulator beyond its range if the driver is implemented correctly. Thus it does not make sense to provide the range of the regulator itself. The range is already implied.\n\n`regulator-min-microvolt` and `regulator-max-microvolt` are used to specify additional constraints, commonly those of its consumers.",
+      "parentUuid": "5abf2de9_f0daecdd",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 5
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "affcc92d_34d03f11",

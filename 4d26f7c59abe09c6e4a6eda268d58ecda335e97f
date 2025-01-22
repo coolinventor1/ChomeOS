@@ -54,6 +54,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db25f47_fbe5a8b6",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 63
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-22T08:20:33Z",
+      "side": 1,
+      "message": "Define these MACRO and use ifdef in this file sounds weird to me. I think this should be refined in future. For now, I\u0027ll accept these.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "4d26f7c59abe09c6e4a6eda268d58ecda335e97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da77d433_2c8aac61",
@@ -96,6 +119,99 @@
         "startChar": 0,
         "endLine": 167,
         "endChar": 1
+      },
+      "revId": "4d26f7c59abe09c6e4a6eda268d58ecda335e97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b2c8a3_20de84ae",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 63
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-22T08:20:33Z",
+      "side": 1,
+      "message": "Yes. I don\u0027t see the caller of both of them",
+      "parentUuid": "67712b68_61f6236d",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 1
+      },
+      "revId": "4d26f7c59abe09c6e4a6eda268d58ecda335e97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6e47f6_3fd2b3b5",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 63
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-22T08:20:33Z",
+      "side": 1,
+      "message": "Undefined config. Remove",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 6
+      },
+      "revId": "4d26f7c59abe09c6e4a6eda268d58ecda335e97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0154f9e0_eb1b11e5",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 63
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-22T08:20:33Z",
+      "side": 1,
+      "message": "Move debug code to TEST-ONLY patch",
+      "range": {
+        "startLine": 197,
+        "startChar": 1,
+        "endLine": 208,
+        "endChar": 52
+      },
+      "revId": "4d26f7c59abe09c6e4a6eda268d58ecda335e97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e19d0b_dcb25737",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 63
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-22T08:20:33Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 50
       },
       "revId": "4d26f7c59abe09c6e4a6eda268d58ecda335e97f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

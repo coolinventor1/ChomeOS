@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b3db0b_b88bae33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2025-01-22T23:31:43Z",
+      "side": 1,
+      "message": "I think we might as well check this in, even if we don\u0027t plan to use 6.12 right now, to avoid having to figure this out again in the future.",
+      "revId": "11aa196413030c2acaa987227832e57ca8dd771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "parentUuid": "09b4c650_8e03a150",
       "revId": "20f36bb856959d3c5bc4364c66bb9cd0c85a17f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf517bcd_973633d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3427225
+      },
+      "writtenOn": "2025-01-22T07:34:50Z",
+      "side": 1,
+      "message": "Can we merge it with CHROMIUM patch first? Currently v2 upstream is under review.",
+      "parentUuid": "74b8760d_21d3b31b",
+      "revId": "20f36bb856959d3c5bc4364c66bb9cd0c85a17f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

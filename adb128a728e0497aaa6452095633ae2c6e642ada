@@ -34,6 +34,24 @@
       "parentUuid": "5a0cd68e_1d8ed369",
       "revId": "adb128a728e0497aaa6452095633ae2c6e642ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e09302_fc86c3b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3427225
+      },
+      "writtenOn": "2025-01-22T07:34:50Z",
+      "side": 1,
+      "message": "If you mean it only exists in the chromeos-6.6 repo, I think it is OK.",
+      "parentUuid": "c6221043_55c7e061",
+      "revId": "adb128a728e0497aaa6452095633ae2c6e642ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

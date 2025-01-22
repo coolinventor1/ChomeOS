@@ -39,6 +39,30 @@
       },
       "revId": "ebb18578be04fbf5391d947fd3d77ae0d4e95e74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43661fbb_f08c678d",
+        "filename": "drivers/regulator/mt6316-regulator.c",
+        "patchSetId": 51
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-22T02:12:13Z",
+      "side": 1,
+      "message": "Thank you for your comment, we will check and fix this in the upstream version.",
+      "parentUuid": "aa69d203_49781bbe",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 46
+      },
+      "revId": "ebb18578be04fbf5391d947fd3d77ae0d4e95e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d31fe3aa_668b0730",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 63
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-22T08:09:52Z",
+      "side": 1,
+      "message": "I don\u0027t know, but I did not modify the code",
+      "parentUuid": "2f84ff18_1bb16070",
+      "revId": "4d26f7c59abe09c6e4a6eda268d58ecda335e97f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da77d433_2c8aac61",
         "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
         "patchSetId": 63

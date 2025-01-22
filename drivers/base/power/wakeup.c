@@ -585,6 +585,7 @@ static void wakeup_source_activate(struct wakeup_source *ws)
  */
 static void wakeup_source_report_event(struct wakeup_source *ws, bool hard)
 {
+	pr_info("%s name: %s, dev: %s, hard: %d\n", __func__, ws->name, dev_name(ws->dev), hard);
 	ws->event_count++;
 	/* This is racy, but the counter is approximate anyway. */
 	if (events_check_enabled)
@@ -995,7 +996,9 @@ void pm_system_irq_wakeup(unsigned int irq_number)
 		log_irq_wakeup_reason(irq_number);
 		pr_warn("%s: %d triggered %s\n", __func__, irq_number, name);
 
-		pm_system_wakeup();
+		if (!(strcmp(name, "acpi") == 0)) {
+			pm_system_wakeup();
+		}
 	}
 }
 

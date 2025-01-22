@@ -419,6 +419,7 @@ static const struct mtk_ddp_comp_funcs ddp_dpi = {
 	.start = mtk_dpi_start,
 	.stop = mtk_dpi_stop,
 	.encoder_index = mtk_dpi_encoder_index,
+	.get_dsc_info = mtk_dpi_get_dsc_info,
 };
 
 static const struct mtk_ddp_comp_funcs ddp_dsc = {
@@ -427,6 +428,7 @@ static const struct mtk_ddp_comp_funcs ddp_dsc = {
 	.config = mtk_dsc_config,
 	.start = mtk_dsc_start,
 	.stop = mtk_dsc_stop,
+	.set_dsc_info = mtk_dsc_set_dsc_info,
 };
 
 static const struct mtk_ddp_comp_funcs ddp_dsi = {

@@ -548,6 +548,24 @@
       "parentUuid": "3d45463c_34003179",
       "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c0eab92_09ef7bec",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-22T08:31:02Z",
+      "side": 1,
+      "message": "subsys_initcall will be substituted to module_init when build as module. (See include/linux/module.h)\nHence, module_platform_driver(mtk_dvfsrc_driver) is equivalent to the current code.",
+      "parentUuid": "88c8131a_caf1368f",
+      "revId": "25860b9e16a26f8f34ef2264f365cc94f6cfe9dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

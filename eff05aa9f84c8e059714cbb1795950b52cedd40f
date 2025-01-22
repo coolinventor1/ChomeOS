@@ -347,6 +347,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf82f25f_9e8d40bd",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-22T02:56:36Z",
+      "side": 1,
+      "message": "remove EXPORT_SYSBOL_GPL() will build fail",
+      "parentUuid": "70c1fbb5_19d1aae2",
+      "revId": "eff05aa9f84c8e059714cbb1795950b52cedd40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e896d980_e218a86a",

@@ -16,6 +16,24 @@
       "message": "I think `level \u003d\u003d oxdead` should be removed or move to TEST-ONLY patch. It looks like for debug or testing",
       "revId": "b56cf22e1a5430f47bb94db4d314446f89d8614b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "478cc48b_b0e47b2e",
+        "filename": "drivers/soc/mediatek/mtk-dvfsrc.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-22T04:50:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6437a77_5822016c",
+      "revId": "b56cf22e1a5430f47bb94db4d314446f89d8614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

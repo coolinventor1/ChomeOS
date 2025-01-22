@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3175a3_a260ed0e",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2894,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2025-01-22T17:28:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0768803d_ac4e49f1",
+      "range": {
+        "startLine": 2894,
+        "startChar": 46,
+        "endLine": 2894,
+        "endChar": 50
+      },
+      "revId": "14e75c6071b45897ceae9c714e13ddd43a9c537b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93036e10_212dfecb",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2894,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2025-01-22T17:28:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23d57b6a_9079abea",
+      "range": {
+        "startLine": 2894,
+        "startChar": 11,
+        "endLine": 2894,
+        "endChar": 19
+      },
+      "revId": "14e75c6071b45897ceae9c714e13ddd43a9c537b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c13a161_9f88fa30",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-01-22T17:16:23Z",
       "side": 1,
       "message": "This should just be moved into `check_vendor_combination_bug()`, since just checking VID vs. VID+DID is not unique enough to be worth a new function.",
+      "range": {
+        "startLine": 2897,
+        "startChar": 0,
+        "endLine": 2898,
+        "endChar": 35
+      },
+      "revId": "14e75c6071b45897ceae9c714e13ddd43a9c537b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "032ad324_fc113f5f",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2898,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2025-01-22T17:28:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c13a161_9f88fa30",
       "range": {
         "startLine": 2897,
         "startChar": 0,

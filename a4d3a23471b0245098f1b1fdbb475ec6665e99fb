@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70076cc5_c531151b",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2952,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2025-01-22T22:59:11Z",
+      "side": 1,
+      "message": "If we want to further restrict it I can add a check for ndev-\u003ehmb in addition to the other checks we do now. Please let me know what you think.",
+      "parentUuid": "efc98875_4e15b423",
+      "revId": "a4d3a23471b0245098f1b1fdbb475ec6665e99fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e07960bf_08817221",
         "filename": "drivers/nvme/host/pci.c",
         "patchSetId": 4

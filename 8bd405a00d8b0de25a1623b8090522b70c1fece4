@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ec48e8a_3dde3adc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:54:44Z",
+      "side": 1,
+      "message": "Can we have a `mtk_` prefix for all the functions in this driver?",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb6b8c6_963274d3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:54:44Z",
+      "side": 1,
+      "message": "```suggestion\n\treturn !!(mtk_dp_read(mtk_dp, REG_34A4_DP_TRANS_P0) \u0026 R0_AVAILABLE_DP_TRANS_P0_FLDMASK);\n```",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3cf299f_5134bab0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:54:44Z",
+      "side": 1,
+      "message": "nit: `guard(mutex)(\u0026mtk_dp-\u003ehdcp_mutex)`, and then you don\u0027t need to unlock in the end of this function.",
+      "range": {
+        "startLine": 548,
+        "startChar": 1,
+        "endLine": 548,
+        "endChar": 33
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0577819_4210657d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:54:44Z",
+      "side": 1,
+      "message": "Why not `goto disable`?",
+      "range": {
+        "startLine": 569,
+        "startChar": 7,
+        "endLine": 569,
+        "endChar": 10
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dfec9e5_137f1a7b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:54:44Z",
+      "side": 1,
+      "message": "The flow in this function looks really suspicious. Do you mean to run `dp_tx_hdcp1x_enable` regardless of the DPCD read result?",
+      "range": {
+        "startLine": 580,
+        "startChar": 7,
+        "endLine": 580,
+        "endChar": 26
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d2bcc5_4673ea0f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:54:44Z",
+      "side": 1,
+      "message": "Similar to my previous comment. This function has similar flow and it also looks weird.",
+      "range": {
+        "startLine": 945,
+        "startChar": 7,
+        "endLine": 945,
+        "endChar": 26
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef406a07_952b13fb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 4224,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:54:44Z",
+      "side": 1,
+      "message": "You should not change the HW in `atomic_check`. It\u0027s possible that the userspace doesn\u0027t do anything after the check (though I don\u0027t think ChromeOS does that).\n\nThese should be moved to `atomic_enable` and `atomic_disable` instead.",
+      "range": {
+        "startLine": 4224,
+        "startChar": 2,
+        "endLine": 4224,
+        "endChar": 21
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ac71db_78e958e6",
+        "filename": "drivers/gpu/drm/mediatek/tlc_dp_hdcp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:54:44Z",
+      "side": 1,
+      "message": "Please make a function called `tee_hdcp_disable_encrypt` or rename this to something like `tee_hdcp_update_encrypt`. It\u0027s weird to have a function named \"enable` but actually disables something sometimes.",
+      "range": {
+        "startLine": 245,
+        "startChar": 4,
+        "endLine": 245,
+        "endChar": 27
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

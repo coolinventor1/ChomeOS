@@ -318,6 +318,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eea724c3_711bd39a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3276,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-22T08:02:18Z",
+      "side": 1,
+      "message": "Why isn\u0027t the v2 driver actually called v2 instead?",
+      "parentUuid": "fb5b4cca_3b8bbc9e",
+      "revId": "2972a0a86484107cf3c4e0642a0221406d5c5d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39fae2c8_7a229656",
         "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
         "patchSetId": 5

@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "189a9a7e_dcb6d86a",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2952,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-01-22T20:44:47Z",
+      "side": 1,
+      "message": "Does it really apply to all phison/intel SoC?\n\nSome redrix (brya) has been using kernel 6.6 and DRAM-less Phison NVMe for a while. \nExample: chromeos8-row12-rack1-host48 (REDRIX-CLQY D5B-D8E-F4F-X5F-T5A-J8L) is using a PS5013-E13 SSD:\n```\nssh chromeos8-row12-rack1-host48 lspci -d ::0108 -x\n58:00.0 Non-Volatile memory controller: Phison Electronics Corporation PS5013-E13 PCIe3 NVMe Controller (DRAM-less) (rev 01)\n00: 87 19 13 50 06 04 10 00 01 02 08 01 10 00 00 00\n...\n```\n\nI will check on that machines if `suspend_stress_test` passes.",
+      "revId": "a4d3a23471b0245098f1b1fdbb475ec6665e99fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e07960bf_08817221",
         "filename": "drivers/nvme/host/pci.c",
         "patchSetId": 4
@@ -20,6 +37,23 @@
         "endLine": 2954,
         "endChar": 26
       },
+      "revId": "a4d3a23471b0245098f1b1fdbb475ec6665e99fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d56b6c0c_003ba8e0",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2955,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-01-22T20:44:47Z",
+      "side": 1,
+      "message": "Reword this comment: \n```\nWithout this quirk, the Intel Core SoC does not enter Package C10 State.",
       "revId": "a4d3a23471b0245098f1b1fdbb475ec6665e99fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

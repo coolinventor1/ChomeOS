@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2128ddd_ea8524c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-01-22T16:51:24Z",
+      "side": 1,
+      "message": "Please test on Dedede. Nissa is not on kernel 6.1.",
+      "range": {
+        "startLine": 19,
+        "startChar": 64,
+        "endLine": 19,
+        "endChar": 69
+      },
+      "revId": "ba5e6d6f350ecc9287bdfeb68b78653030ce366d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

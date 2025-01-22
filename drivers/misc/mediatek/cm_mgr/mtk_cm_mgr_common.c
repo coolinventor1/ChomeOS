@@ -89,12 +89,6 @@ int cm_mgr_get_enable(void)
 }
 EXPORT_SYMBOL_GPL(cm_mgr_get_enable);
 
-int get_cm_step_num(void)
-{
-	return cmmgr_data.cm_hint;
-}
-EXPORT_SYMBOL_GPL(get_cm_step_num);
-
 struct icc_path *cm_mgr_get_bw_path(void)
 {
 	return cmmgr_data.cm_mgr_bw_path;
@@ -107,72 +101,11 @@ struct icc_path *cm_mgr_set_bw_path(struct icc_path *bw_path)
 }
 EXPORT_SYMBOL_GPL(cm_mgr_set_bw_path);
 
-int cm_mgr_get_blank_status(void)
-{
-	return cmmgr_data.cm_mgr_blank_status;
-}
-EXPORT_SYMBOL_GPL(cm_mgr_get_blank_status);
-
-int cm_mgr_get_disable_fb(void)
-{
-	return cmmgr_data.cm_mgr_disable_fb;
-}
-EXPORT_SYMBOL_GPL(cm_mgr_get_disable_fb);
-
-void cm_mgr_set_disable_fb(int disable_fb)
-{
-	cmmgr_data.cm_mgr_disable_fb = disable_fb;
-	cmmgr_data.hk.cm_mgr_to_sspm_command(IPI_CM_MGR_DISABLE_FB, cmmgr_data.cm_mgr_disable_fb);
-}
-EXPORT_SYMBOL_GPL(cm_mgr_set_disable_fb);
-
-int debounce_times_perf_down_get(void)
-{
-	return cmmgr_data.debounce_times_perf_down;
-}
-EXPORT_SYMBOL_GPL(debounce_times_perf_down_get);
-
 int debounce_times_perf_force_down_get(void)
 {
 	return cmmgr_data.debounce_times_perf_force_down;
 }
 EXPORT_SYMBOL_GPL(debounce_times_perf_force_down_get);
-
-int debounce_times_perf_down_local_get(void)
-{
-	return cmmgr_data.debounce_times_perf_down_local;
-}
-EXPORT_SYMBOL_GPL(debounce_times_perf_down_local_get);
-
-void debounce_times_perf_down_local_set(int num)
-{
-	cmmgr_data.debounce_times_perf_down_local = num;
-}
-EXPORT_SYMBOL_GPL(debounce_times_perf_down_local_set);
-
-int debounce_times_perf_down_force_local_get(void)
-{
-	return cmmgr_data.debounce_times_perf_down_force_local;
-}
-EXPORT_SYMBOL_GPL(debounce_times_perf_down_force_local_get);
-
-void debounce_times_perf_down_force_local_set(int num)
-{
-	cmmgr_data.debounce_times_perf_down_force_local = num;
-}
-EXPORT_SYMBOL_GPL(debounce_times_perf_down_force_local_set);
-
-int cm_mgr_get_dram_opp_base(void)
-{
-	return cmmgr_data.cm_mgr_dram_opp_base;
-}
-EXPORT_SYMBOL_GPL(cm_mgr_get_dram_opp_base);
-
-void cm_mgr_set_dram_opp_base(int num)
-{
-	cmmgr_data.cm_mgr_dram_opp_base = num;
-}
-EXPORT_SYMBOL_GPL(cm_mgr_set_dram_opp_base);
 
 void cm_mgr_get_sspm_version(void)
 {
@@ -204,12 +137,6 @@ void cm_mgr_set_num_array(int num)
 	cmmgr_data.cm_mgr_num_array = num;
 }
 EXPORT_SYMBOL_GPL(cm_mgr_set_num_array);
-
-void cm_mgr_set_pdev(struct platform_device *pdev)
-{
-	cmmgr_data.cm_mgr_pdev = pdev;
-}
-EXPORT_SYMBOL_GPL(cm_mgr_set_pdev);
 
 void cm_mgr_perf_set_status(int enable)
 {
@@ -623,9 +550,9 @@ int cm_mgr_common_init(struct platform_device *pdev)
 
 	cmmgr_data.dev = &pdev->dev;
 
-#if IS_ENABLED(CONFIG_MTK_CM_IPI)
+#if IS_BUILTIN(CONFIG_MTK_CM_IPI)
 	dev_dbg(&pdev->dev,"CM_IPI_INIT CALL\n");
-	cm_ipi_init();
+	cm_ipi_init(cmmgr_data.dev);
 #endif
 	dev_dbg(&pdev->dev,"CM KERNEL TRACEPOINT\n");
 	for_each_kernel_tracepoint(lookup_tracepoints, NULL);

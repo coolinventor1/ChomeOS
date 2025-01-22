@@ -67,7 +67,14 @@ struct cm_ipi_data {
 	unsigned int arg;
 };
 
+struct cm_ipi_common_data {
+	struct device *dev;
+	int cm_ipi_enable;
+	int scmi_cm_id;
+	struct scmi_tinysys_info_st *tinfo;
+};
+
 int cm_mgr_to_sspm_command_ipi(unsigned int cmd, unsigned int val);
-void cm_ipi_init(void);
+void cm_ipi_init(struct device *dev);
 
 #endif /* __MTK_CM_MGR_IPI_H__ */

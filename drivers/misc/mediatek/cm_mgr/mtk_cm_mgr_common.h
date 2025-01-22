@@ -83,7 +83,6 @@ struct cm_mgr_common_data {
 	struct delayed_work cm_mgr_work;
 	struct icc_path *cm_mgr_bw_path;
 	struct kobject *cm_mgr_kobj;
-	struct platform_device *cm_mgr_pdev;
 };
 
 struct cm_mgr_cp_data {
@@ -132,7 +131,6 @@ struct cm_mgr_cp_data {
 #if !IS_ENABLED(CONFIG_MTK_CM_IPI)
 int cm_mgr_to_sspm_command_common(u32 cmd, int val);
 #endif /* CONFIG_MTK_CM_IPI */
-int get_cm_step_num(void);
 void cm_mgr_update_dram_by_cpu_opp(int cpu_opp);
 int cm_mgr_check_dts_setting(struct platform_device *pdev);
 int cm_mgr_common_init(struct platform_device *pdev);
@@ -140,20 +138,11 @@ int cm_mgr_get_enable(void);
 void cm_mgr_set_pdev(struct platform_device *pdev);
 int cm_mgr_get_num_array(void);
 void cm_mgr_set_num_array(int num);
-int cm_mgr_get_dram_opp_base(void);
-void cm_mgr_set_dram_opp_base(int num);
 void cm_mgr_get_sspm_version(void);
 int cm_mgr_get_num_perf(void);
 void cm_mgr_set_num_perf(int num);
 int debounce_times_perf_down_get(void);
 int debounce_times_perf_force_down_get(void);
-int debounce_times_perf_down_local_get(void);
-void debounce_times_perf_down_local_set(int num);
-int debounce_times_perf_down_force_local_get(void);
-void debounce_times_perf_down_force_local_set(int num);
-int cm_mgr_get_blank_status(void);
-int cm_mgr_get_disable_fb(void);
-void cm_mgr_set_disable_fb(int disable_fb);
 struct icc_path *cm_mgr_get_bw_path(void);
 struct icc_path *cm_mgr_set_bw_path(struct icc_path *bw_path);
 void cm_mgr_perf_set_status(int enable);

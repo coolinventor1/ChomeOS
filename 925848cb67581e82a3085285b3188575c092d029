@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e81891_72c0c765",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v2.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-22T08:07:55Z",
+      "side": 1,
+      "message": "Include `linux/math64.h` and use `div_u64()` instead for division of 64-bit integers. Otherwise build will fail on 32-bit platforms.\n\n```suggestion\n\tc-\u003eeinfos-\u003ec.total_us \u003d div_u64(c-\u003eend_ts - c-\u003estart_ts, 1000);\n```",
+      "revId": "925848cb67581e82a3085285b3188575c092d029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a37cc1_4f2fcc64",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v3.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-22T08:07:55Z",
+      "side": 1,
+      "message": "Include `linux/math64.h` and use `div_u64()` instead for division of 64-bit integers. Otherwise build will fail on 32-bit platforms.\n\n```suggestion\n\tc-\u003eeinfos-\u003ec.total_us \u003d (c-\u003eend_ts - c-\u003estart_ts, 1000);\n```",
+      "revId": "925848cb67581e82a3085285b3188575c092d029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04974e8d_5269f70b",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-22T08:07:55Z",
+      "side": 1,
+      "message": "Include `linux/math64.h` and use `div_u64()` instead for division of 64-bit integers. Otherwise build will fail on 32-bit platforms.\n\n```suggestion\n\tc-\u003eeinfos-\u003ec.total_us \u003d div_u64(c-\u003eend_ts - c-\u003estart_ts, 1000);\n```",
+      "revId": "925848cb67581e82a3085285b3188575c092d029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

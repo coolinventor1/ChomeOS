@@ -539,6 +539,11 @@ static void acpi_pm_notify_handler(acpi_handle handle, u32 val, void *not_used)
 	if (!adev)
 		return;
 
+	if (strcmp(dev_name(&adev->dev), "EGIS0620:00") == 0) {
+		acpi_put_acpi_dev(adev);
+		return;
+	}
+
 	mutex_lock(&acpi_pm_notifier_lock);
 
 	if (adev->wakeup.flags.notifier_present) {
@@ -574,6 +579,10 @@ acpi_status acpi_add_pm_notifier(struct acpi_device *adev, struct device *dev,
 
 	if (!dev && !func)
 		return AE_BAD_PARAMETER;
+	else {
+		if (strcmp(dev_name(&adev->dev), "EGIS0620:00") == 0)
+			return AE_ALREADY_EXISTS;
+	}
 
 	mutex_lock(&acpi_pm_notifier_install_lock);
 

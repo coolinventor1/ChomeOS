@@ -995,7 +995,9 @@ void pm_system_irq_wakeup(unsigned int irq_number)
 		log_irq_wakeup_reason(irq_number);
 		pr_warn("%s: %d triggered %s\n", __func__, irq_number, name);
 
-		pm_system_wakeup();
+		if (!(strcmp(name, "acpi") == 0)) {
+			pm_system_wakeup();
+		}
 	}
 }
 

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55850978_b0b7bff1",
+        "filename": "drivers/nvdimm/nd_virtio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1541210
+      },
+      "writtenOn": "2025-01-22T07:29:39Z",
+      "side": 0,
+      "message": "This was removed in CL:5416875. Is it okay to re-add it?",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 17
+      },
+      "revId": "5c40afd658a7277f0ed3a151bb19393dad76c9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a7090b_edb8e957",
+        "filename": "fs/exec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1541210
+      },
+      "writtenOn": "2025-01-22T07:29:39Z",
+      "side": 0,
+      "message": "Don\u0027t we need to keep this? Looks like it was added by a CHROMIUM: patch CL:3001421",
+      "range": {
+        "startLine": 943,
+        "startChar": 2,
+        "endLine": 943,
+        "endChar": 30
+      },
+      "revId": "5c40afd658a7277f0ed3a151bb19393dad76c9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

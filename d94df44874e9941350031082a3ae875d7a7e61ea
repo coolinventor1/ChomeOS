@@ -16,6 +16,24 @@
       "message": "Causing boot failure on Navi EVT devices b/391354989.",
       "revId": "d94df44874e9941350031082a3ae875d7a7e61ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfae5c57_2f43291a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2025-01-22T08:54:03Z",
+      "side": 1,
+      "message": "Hi giver\nWe will remove it temproarily from ToT. GPU Qos feature is not complete.",
+      "parentUuid": "77f2c6ba_a791d80f",
+      "revId": "d94df44874e9941350031082a3ae875d7a7e61ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

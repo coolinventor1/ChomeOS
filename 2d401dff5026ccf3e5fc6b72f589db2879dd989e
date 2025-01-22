@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c4c196_f9dfbc23",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:37:00Z",
+      "side": 1,
+      "message": "Remove this and all related `#ifdef` if this is not used. Consider adding this back in the future patches.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e77c4f8_549e1b10",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:37:00Z",
+      "side": 1,
+      "message": "It seems this is unused? Remove this.",
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2177815f_94bd47aa",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:37:00Z",
+      "side": 1,
+      "message": "... Can we make this look a bit nicer?",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 29
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4be17e8_071fe456",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:37:00Z",
+      "side": 1,
+      "message": "This should be in debug verbosity. Also, use `#define pr_fmt(fmt)  \"[DP]\" fmt` instead of defining your own Macro. See [1] for more info.\n[1]: https://docs.google.com/document/d/1CDJrpVm8uNwOjDwfYn5YlR6Qjban2dItSt5pT8XOWiM/edit?usp\u003dsharing",
+      "range": {
+        "startLine": 377,
+        "startChar": 1,
+        "endLine": 377,
+        "endChar": 7
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62aafc4d_a1ce0157",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:37:00Z",
+      "side": 1,
+      "message": "nit: Actually I don\u0027t think you need a function for this. They\u0027re rather simple and only called once and they could have been a few lines in `mtk_dp_mst_drv_find_vcpi_slots` instead. Not a CHROMIUM blocker though.",
+      "range": {
+        "startLine": 611,
+        "startChar": 4,
+        "endLine": 611,
+        "endChar": 24
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b13130c_17b3c6f1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:37:00Z",
+      "side": 1,
+      "message": "nit: This is already checked at `mtk_dp_mst_drv_slots()`.",
+      "range": {
+        "startLine": 628,
+        "startChar": 18,
+        "endLine": 628,
+        "endChar": 28
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409e00d0_5d223dda",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:37:00Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed. `atomic_enable` and `atomic_disable` should always be called symmetrically so this count is always `0` or `1`.",
+      "range": {
+        "startLine": 965,
+        "startChar": 0,
+        "endLine": 965,
+        "endChar": 28
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac4546a_167a9202",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:37:00Z",
+      "side": 1,
+      "message": "Generally, don\u0027t print non-debug-verbosity logs unless it\u0027s an error. Same for all other usages in this driver.",
+      "range": {
+        "startLine": 1141,
+        "startChar": 1,
+        "endLine": 1141,
+        "endChar": 8
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9194f44a_115f8012",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 5264,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:37:00Z",
+      "side": 1,
+      "message": "Do you mean `handler`?",
+      "range": {
+        "startLine": 5264,
+        "startChar": 33,
+        "endLine": 5264,
+        "endChar": 38
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95db2695_502a816f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 5271,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:37:00Z",
+      "side": 1,
+      "message": "A infinite loop looks scary to me, and it doesn\u0027t event have any sleep.\n\nWhy does it have to be an infinite loop? Can we have a retry limit and a short delay between each retry?",
+      "range": {
+        "startLine": 5271,
+        "startChar": 1,
+        "endLine": 5271,
+        "endChar": 11
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -84,6 +84,24 @@
       "message": "IRQ_HANDLED",
       "revId": "02a7a97b616c4bd6c1edcd257717a6c815fcd8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208f9183_9d7a0cf2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5492,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T04:37:00Z",
+      "side": 1,
+      "message": "This function returns `true` when there\u0027s no error... Maybe we should make it return and errno on error instead.",
+      "parentUuid": "626b85f2_1370747f",
+      "revId": "02a7a97b616c4bd6c1edcd257717a6c815fcd8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

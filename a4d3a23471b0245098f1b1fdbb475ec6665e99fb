@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc98875_4e15b423",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2952,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2025-01-22T22:50:08Z",
+      "side": 1,
+      "message": "It is better to have this check for all",
+      "parentUuid": "189a9a7e_dcb6d86a",
+      "revId": "a4d3a23471b0245098f1b1fdbb475ec6665e99fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e07960bf_08817221",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae01bba_ffd9486c",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2954,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2025-01-22T22:50:08Z",
+      "side": 1,
+      "message": "I have made changes to restrict this check only to Intel SoCs.",
+      "parentUuid": "e07960bf_08817221",
+      "range": {
+        "startLine": 2954,
+        "startChar": 20,
+        "endLine": 2954,
+        "endChar": 26
+      },
+      "revId": "a4d3a23471b0245098f1b1fdbb475ec6665e99fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d56b6c0c_003ba8e0",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-01-22T20:44:47Z",
       "side": 1,
       "message": "Reword this comment: \n```\nWithout this quirk, the Intel Core SoC does not enter Package C10 State.",
+      "revId": "a4d3a23471b0245098f1b1fdbb475ec6665e99fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38c1c8b_dadc8b6b",
+        "filename": "drivers/nvme/host/pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2955,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2025-01-22T22:50:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d56b6c0c_003ba8e0",
       "revId": "a4d3a23471b0245098f1b1fdbb475ec6665e99fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

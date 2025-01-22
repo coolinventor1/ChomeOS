@@ -51,6 +51,24 @@
       "parentUuid": "a8c4b9f7_719aa1b1",
       "revId": "880d74cafc10c6c94d589af9606de969187e7ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd009ea5_4fb0aa6a",
+        "filename": "drivers/iio/adc/mtk-spmi-pmic-adc.c",
+        "patchSetId": 49
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-22T09:28:05Z",
+      "side": 1,
+      "message": "Ack. Thanks for the explanation!",
+      "parentUuid": "41c4ebab_b445bf50",
+      "revId": "880d74cafc10c6c94d589af9606de969187e7ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba3670f1_6f7a8e0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T13:45:02Z",
+      "side": 1,
+      "message": "FTR this needs to be split into many patches when upstreaming.\n\n- 1 patch per regulator driver.\n- 1 patch per mfd driver change\n- 1 patch for adc\n- 1 patch for spmi\n\nAnd also dt binding patches for each new component",
+      "revId": "cd52c237a10560e407667e6f5929446db1313cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

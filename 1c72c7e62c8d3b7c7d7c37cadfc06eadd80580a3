@@ -34,6 +34,52 @@
       "parentUuid": "85a83dc2_36daedbc",
       "revId": "1c72c7e62c8d3b7c7d7c37cadfc06eadd80580a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277c05ff_cefcb213",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc_vpu_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T05:13:56Z",
+      "side": 1,
+      "message": "You don\u0027t seem to be using any fields other than the ones in the base structure. Maybe you don\u0027t need to change the pointer type, and this whole section doesn\u0027t need to be changed.\n\nUp to you.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "1c72c7e62c8d3b7c7d7c37cadfc06eadd80580a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1eb6d1b_da1623c0",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc_vpu_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T05:13:56Z",
+      "side": 1,
+      "message": "Nit: You could combine this with the other `if` block below?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 49
+      },
+      "revId": "1c72c7e62c8d3b7c7d7c37cadfc06eadd80580a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

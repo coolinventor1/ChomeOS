@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca47dc46_ccc0802e",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 63
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-23T01:33:10Z",
+      "side": 1,
+      "message": "Remove this config since GPU QoS is dropped, this config is not defined now.",
+      "revId": "b8533ba2b57355e27a9aee4e3fc014b509f195b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44729f9d_85747f10",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 63
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-01-23T01:33:10Z",
+      "side": 1,
+      "message": "This config is neither defined nor used anywhere so this line has no effect. Did you accidentally write a wrong config name?",
+      "revId": "b8533ba2b57355e27a9aee4e3fc014b509f195b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -4400,16 +4400,20 @@ static void mtk_dp_hdcp_handle(struct work_struct *data)
 
 	mtk_dp_hdcp_get_info(mtk_dp);
 
+    // this is the start point to enable hdcp2
 	if (mtk_dp->hdcp_info.hdcp2_info.capable) {
 		ret = dp_tx_hdcp2x_enable(&mtk_dp->hdcp_info);
 		if (!ret)
 			check_link_interval = DRM_HDCP2_CHECK_PERIOD_MS;
 	}
+    // ----------------------------------------------------
 
+    // this is the start point to enable hdcp1
 	if (ret && mtk_dp->hdcp_info.hdcp1x_info.capable &&
 	    mtk_dp->hdcp_info.hdcp_content_type != DRM_MODE_HDCP_CONTENT_TYPE1)
 		ret = dp_tx_hdcp1x_enable(&mtk_dp->hdcp_info);
-
+    // ----------------------------------------------------
+    
 	if (!ret) {
 		mtk_dp->hdcp_info.cancel_check = false;
 		schedule_delayed_work(&mtk_dp->check_work, check_link_interval);

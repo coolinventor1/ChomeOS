@@ -180,6 +180,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58819045_c4100759",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.h",
+        "patchSetId": 67
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:20:15Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to guard this unless it will cause mutlitple definition. Apply to all `if !IS_ENABLED(CONFIG_MTK_CM_IPI)`",
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfbc153b_deb8ad63",
         "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
         "patchSetId": 67

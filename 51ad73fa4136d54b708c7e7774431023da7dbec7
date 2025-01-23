@@ -1,0 +1,403 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694ca305_319df90b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6363.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "Generic names for the function nodes.\n\n```suggestion\n\t\tpmic_adc: adc {\n```",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a9cdb1_1179767c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6363.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "Generic names for the function nodes.\n```suggestion\n\t\tefuse {\n```",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93817342_bdbe569c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6363.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "Please explain what `consys` is so we can find a better name for this node.",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f6fd2c_c75aa8d2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6363.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "Generic names for the function nodes.\n\n```suggestion\n\t\tmt6363keys: input {\n```",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9b67f25_b81a2749",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6363.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "Generic names for the function nodes.\n\n```suggestion\n\t\tmt6363_pio: pinctrl {\n```",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47de76b1_04d6b767",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6373.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "Node names should be generic.\n```suggestion\n\tpmic@5 {\n```",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95467344_88a4185f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6373.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "What? Makes no sense. Please use the format\n\n`interrupts-extended \u003d \u003c\u0026interrupt_parent 5 XXX (flags if any)\u003e;`",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe31e20_fbbe0802",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6373.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "Node names should be generic.\n```suggestion\n\t\tmt6373_efuse: efuse {\n```",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e2e85b9_50a5124f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6373.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tnvmem-layout {\n\t\t\t\tcompatible \u003d \"fixed-layout\";\n\t\t\t\t#address-cells \u003d \u003c1\u003e;\n\t\t\t\t#size-cells \u003d \u003c1\u003e;\n\n\t\t\t\tmt6373_thermal_efuse: mt6373_e_data {\n\t\t\t\t\treg \u003d \u003c0x5e 10\u003e;\n\t\t\t\t};\n\t\t\t};\n```",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 5
+      },
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a1bf40_8f7332d1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6373.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "Maybe:\n```suggestion\n\t\tmt6373_consys: clock-controller {\n```\n?\n\nThere\u0027s no driver or binding for this.",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f25d9d1a_e8e09c01",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6373.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tmt6373_pio: pinctrl {\n```",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7855d89_62432652",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6685.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "Node names should be generic. Also should have address matching `reg` property.\n```suggestion\n\tmt6685_mfd: mfd@9 {\n```",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b750ca_08bb1fca",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6685.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "Empty line before child node.",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c51f238_8e1f8f15",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6685.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tmt6685_clkbuf: clock-controller. {\n```",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1939f0e_5be94954",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6685.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "There\u0027s no driver or binding for this. Node names should be lower case if possible.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de7eafb_cc093b33",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6685.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tmt6685_rtc: rtc {\n```",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c84480b_455560a1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6685.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "This should be in the driver, and tied to the compatible string.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 18
+      },
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8984b642_a44f2705",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6685.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "Should have empty line between each child node. Node names should not have underscore. Node name should have address (`@XXX`).\n\nAlso, this layout is deprecated. There should be an intermediate layer. Moreover, the cells are not referenced anywhere. What are they for?\n\n```suggestion\n\t\t\tstatus \u003d \"disabled\";\n\n\t\t\tnvmem-layout {\n\t\t\t\tcompatible \u003d \"fixed-layout\";\n\t\t\t\t#address-cells \u003d \u003c1\u003e;\n\t\t\t\t#size-cells \u003d \u003c1\u003e;\n\n\t\t\t\tfg_init: fg-init@0 {\n\t\t\t\t\treg \u003d \u003c0x0 0x1\u003e;\n\t\t\t\t};\n\n\t\t\t\tfg_soc: fg-soc@1 {\n\t\t\t\t\treg \u003d \u003c0x1 0x1\u003e;\n\t\t\t\t};\n\n\t\t\t\text_32k: ext-32k@2 {\n\t\t\t\t\treg \u003d \u003c0x2 0x1\u003e;\n\t\t\t\t\tbits \u003d \u003c6 1\u003e;\n\t\t\t\t};\n\t\t\t};\n\t\t};\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 5
+      },
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e395c7_e7f587bf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "Size of `0x8ff` doesn\u0027t make sense. What\u0027s the actual size of the hardware block? On previous generations it was `0xe00`. The driver lists register offsets up to `0x988`, so something is definitely wrong here.",
+      "range": {
+        "startLine": 1689,
+        "startChar": 0,
+        "endLine": 1691,
+        "endChar": 35
+      },
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c380a5a1_34c6606d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "Please wrap this line so that it\u0027s not too long. Also, add space between each item.",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b32ed1_039c1dd5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 57
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T14:21:03Z",
+      "side": 1,
+      "message": "This looks like two SPMI controllers, not one. Why aren\u0027t they separate nodes?",
+      "range": {
+        "startLine": 1689,
+        "startChar": 0,
+        "endLine": 1700,
+        "endChar": 101
+      },
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

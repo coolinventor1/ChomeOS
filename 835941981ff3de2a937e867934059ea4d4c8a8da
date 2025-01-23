@@ -46,6 +46,30 @@
       },
       "revId": "835941981ff3de2a937e867934059ea4d4c8a8da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb40ef0_34bdaa66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2025-01-23T18:32:05Z",
+      "side": 1,
+      "message": "Please update the commit message and resolve this comment once you finish testing on dedede, thanks!",
+      "parentUuid": "2c3710cc_1e150b49",
+      "range": {
+        "startLine": 36,
+        "startChar": 64,
+        "endLine": 36,
+        "endChar": 69
+      },
+      "revId": "835941981ff3de2a937e867934059ea4d4c8a8da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

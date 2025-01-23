@@ -138,6 +138,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53bdc9f9_18817e52",
+        "filename": "drivers/remoteproc/mcupm/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-23T02:31:17Z",
+      "side": 1,
+      "message": "removed at patch set 64",
+      "parentUuid": "2b349be3_1be8161b",
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4e7c83c_bd0a15f8",
         "filename": "drivers/remoteproc/mcupm/v1/mcupm_driver.c",
         "patchSetId": 7
@@ -303,6 +321,24 @@
       "side": 1,
       "message": "we would fix at the other commit.",
       "parentUuid": "46d40d95_e90cd404",
+      "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f34577_a6dfc1d4",
+        "filename": "drivers/remoteproc/mcupm/v1/mcupm_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-23T02:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40f2f946_2c8e8bf4",
       "revId": "3f0e08b955b1ef03ac779de17f8caa43b6c46cbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

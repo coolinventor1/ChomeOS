@@ -181,6 +181,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ea9f82_e582243e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3465,
+      "author": {
+        "id": 3817660
+      },
+      "writtenOn": "2025-01-23T01:48:02Z",
+      "side": 1,
+      "message": "Most of these interrupt-names are native naming. We found in code there is comment about \"We recommend using Upper case for the irq names in dts\". Therefore, we tend to not modify it.",
+      "parentUuid": "4a10ad37_03b05996",
+      "range": {
+        "startLine": 3460,
+        "startChar": 0,
+        "endLine": 3465,
+        "endChar": 18
+      },
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2fdb58a_381d693e",
@@ -264,6 +288,24 @@
       "writtenOn": "2025-01-23T01:46:49Z",
       "side": 1,
       "message": "OK. I think we don\u0027t want to touch native Mali KMD as much as we can, so I agree we should not change this.\n\nnit: It would be better if we can have some comment to identify which one is used by native Mali KMD e.g.\n\n```\n/* Common Mali property */\n...\n/* MTK specific property */\n...\n```",
+      "parentUuid": "6df9e990_b6c66d2b",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0580348a_9cf897c6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3478,
+      "author": {
+        "id": 3817660
+      },
+      "writtenOn": "2025-01-23T01:48:02Z",
+      "side": 1,
+      "message": "got it. would revert change back to native in next patch.",
       "parentUuid": "6df9e990_b6c66d2b",
       "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

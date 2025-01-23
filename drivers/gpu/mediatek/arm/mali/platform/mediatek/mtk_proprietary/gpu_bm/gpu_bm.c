@@ -13,6 +13,9 @@
 #include <linux/module.h>
 #include <linux/of.h>
 
+#if IS_ENABLED(CONFIG_MTK_QOS_FRAMEWORK)
+#include <mtk_qos_ipi.h>
+#endif /* CONFIG_MTK_QOS_FRAMEWORK */
 #include <mt-plat/mtk_gpu_utility.h>
 #include <mtk_gpufreq.h>
 #include "gpu_bm.h"
@@ -158,8 +161,48 @@ static DECLARE_DELAYED_WORK(g_setupfw_work, setupfw_work_handler);
 
 static void setupfw_work_handler(struct work_struct *work)
 {
-	/* TODO: implement after MTK_QOS_FRAMEWORK is enabled */
-	(void)(work);
+#if IS_ENABLED(CONFIG_MTK_QOS_FRAMEWORK)
+	struct qos_ipi_data qos_d;
+	int ret = -1;
+
+	qos_d.cmd = QOS_IPI_SETUP_GPU_INFO;
+	qos_d.u.gpu_info.addr = (unsigned int)setupfw_data.phyaddr;
+#if IS_ENABLED(CONFIG_ARM64)
+	qos_d.u.gpu_info.addr_hi = (unsigned int)(setupfw_data.phyaddr >> 32);
+#else
+	qos_d.u.gpu_info.addr_hi = (unsigned int)(setupfw_data.phyaddr);
+#endif /* CONFIG_ARM64 */
+	qos_d.u.gpu_info.size = (unsigned int)setupfw_data.size;
+
+#ifdef MTK_SCMI
+	ret = qos_ipi_to_sspm_scmi_command(qos_d.cmd,
+		qos_d.u.gpu_info.addr,
+		qos_d.u.gpu_info.addr_hi,
+		qos_d.u.gpu_info.size, QOS_IPI_SCMI_SET);
+
+	if (ret)
+		pr_info("%s: sspm_ipi_to_scmi fail (%d)\n", __func__, ret);
+	else
+		pr_info("%s: sspm_ipi_to_scmi success! (%d)\n", __func__, ret);
+
+#else
+	ret = qos_ipi_to_sspm_command(&qos_d, 4);
+
+	if (ret == 1)
+		pr_info("%s: sspm_ipi success! (%d)\n", __func__, ret);
+	else
+		pr_info("%s: sspm_ipi fail (%d)\n", __func__, ret);
+#endif /* MTK_SCMI */
+	gpu_bm_inited = 1;
+	pr_debug("%s: addr:0x%x, addr_hi:0x%x, ret:%d\n",
+		__func__,
+		qos_d.u.gpu_info.addr,
+		qos_d.u.gpu_info.addr_hi,
+		ret);
+
+#else
+	pr_debug("%s: sspm_ipi is not support!\n", __func__);
+#endif /* MTK_QOS_FRAMEWORK */
 }
 
 static void _MTKGPUQoS_setupFW(phys_addr_t phyaddr, size_t size)
@@ -396,9 +439,18 @@ static void bw_v1_gpu_power_change_notify(int power_on)
 		gpu_info_buf->ctx = 0; // ctx
 		return;
 	}
-	gpu_info_buf->ctx = ctx;
+	gpu_info_buf->ctx = task_pid_nr(current);
 
 	MTKGPUQoS_mode(0);
+
+	if (gpu_info_buf) {
+		pr_debug("[GPU] ctx: %u, frame: %u, freq: %u, job: %u, version: %u\n",
+			 gpu_info_buf->ctx,
+			 gpu_info_buf->frame,
+			 gpu_info_buf->freq,
+			 gpu_info_buf->job,
+			 gpu_info_buf->version);
+	}
 }
 
 static void _MTKGPUQoS_init(void)
@@ -409,14 +461,14 @@ static void _MTKGPUQoS_init(void)
 	/* get GPU QoS pre-defined device node from dts */
 	gpu_bm_node = of_find_compatible_node(NULL, NULL, "mediatek,gpu-qos");
 	if (unlikely(!gpu_bm_node))
-		pr_info("@%s: Failed to find gpu_qos node\n", __func__);
+		pr_err("@%s: Failed to find gpu_qos node\n", __func__);
 	else {
 		/* check and get qos mode & value by getting qos-mode & qos-value property */
 		enable_mode = of_property_read_bool(gpu_bm_node, "qos-mode");
 		if (likely(enable_mode)) {
 			of_property_read_u32(gpu_bm_node, "qos-mode", &g_mode);
 			of_property_read_u32(gpu_bm_node, "qos-value", &g_value);
-			pr_info("@%s: g_mode: %d, g_value: %d\n", __func__, g_mode, g_value);
+			pr_err("@%s: g_mode: %d, g_value: %d\n", __func__, g_mode, g_value);
 			if (g_value >= GPU_BW_RATIO_FLOOR && g_value <= GPU_BW_RATIO_CEIL) {
 				if (g_mode == GPU_BW_DEFAULT_MODE)
 					gpu_info_buf->freq = g_value;
@@ -431,7 +483,7 @@ static void _MTKGPUQoS_init(void)
 			of_property_read_u32(gpu_bm_node, "qos-opp-high", &gpu_opp_high);
 			if (!gpu_opp_high)
 				gpu_opp_high = -1;
-			pr_info("@%s: qos-opp-high: %d\n", __func__, gpu_opp_high);
+			pr_err("@%s: qos-opp-high: %d\n", __func__, gpu_opp_high);
 		}
 
 	}

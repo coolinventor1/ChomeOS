@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94412572_f450a87e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T05:33:57Z",
+      "side": 1,
+      "message": "This should be ready to go. Please fix up the few minor comments I left, and change the CL subject prefix from `WIP:` to `CHROMIUM:`.",
+      "revId": "9b395aeedd38277c6bf1f3fa443a704d7d177e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da4c7c84_e88f69b8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T05:33:57Z",
+      "side": 1,
+      "message": "I think this belongs in the other CL, CL:6189064.",
+      "revId": "9b395aeedd38277c6bf1f3fa443a704d7d177e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4c04b6_095aec85",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T05:33:57Z",
+      "side": 1,
+      "message": "Remove extra space.\n\n```suggestion\n\t\twritel(vact_nl, dsi-\u003eregs + DSI_VACT_NL(dsi-\u003edriver_data));\n```",
+      "revId": "9b395aeedd38277c6bf1f3fa443a704d7d177e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e882c88_e942bd6d",
+        "filename": "drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8196.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T05:33:57Z",
+      "side": 1,
+      "message": "Drop this. There is already a similar call below on line 95, and it is in the correct style (`dev_*()` and debug level).",
+      "revId": "9b395aeedd38277c6bf1f3fa443a704d7d177e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "832a3431_2ef7433d",
+        "filename": "drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8196.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T05:33:57Z",
+      "side": 1,
+      "message": "The cast might be redundant.",
+      "range": {
+        "startLine": 120,
+        "startChar": 16,
+        "endLine": 120,
+        "endChar": 21
+      },
+      "revId": "9b395aeedd38277c6bf1f3fa443a704d7d177e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a55f81_436b21f9",
+        "filename": "drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8196.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T05:33:57Z",
+      "side": 1,
+      "message": "FTR the clock rate ops could do better, such as passing properly rounded rate based on dividers, but that is an exercise for another time.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 2
+      },
+      "revId": "9b395aeedd38277c6bf1f3fa443a704d7d177e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c2ba59_55cb16b7",
+        "filename": "drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8196.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T05:33:57Z",
+      "side": 1,
+      "message": "```suggestion\n\t * 3000 ~ 6000 microamp. RG_DSI_HSTX_LDO_REF_SEL is the offset from\n```",
+      "revId": "9b395aeedd38277c6bf1f3fa443a704d7d177e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

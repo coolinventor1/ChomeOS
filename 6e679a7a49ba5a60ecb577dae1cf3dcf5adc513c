@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c9dfbed_6ce16fe7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T15:56:21Z",
+      "side": 1,
+      "message": "Either you are using the HPD pin function that connects to the eDP interface (which is selected by `edp_hpd_pins`), or you are using the GPIO function here. Pick one. The muxing conflicts.",
+      "revId": "6e679a7a49ba5a60ecb577dae1cf3dcf5adc513c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9445855f_1afae8d0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 14
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T15:56:21Z",
+      "side": 1,
+      "message": "Pin 32 should be in a separate pinmux node and referenced in the backlight node, since this is the backlight\u0027s enable pin.",
+      "revId": "6e679a7a49ba5a60ecb577dae1cf3dcf5adc513c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

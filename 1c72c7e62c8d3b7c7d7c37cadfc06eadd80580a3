@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "300856b4_910dbd85",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc_vpu_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1539652
+      },
+      "writtenOn": "2025-01-23T05:52:08Z",
+      "side": 1,
+      "message": "msg-\u003evpu_vsi_addr, is new added member, so we define the new pointer type structure, to store the base structure \u0027init_ack\u0027 for compatible",
+      "parentUuid": "277c05ff_cefcb213",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "1c72c7e62c8d3b7c7d7c37cadfc06eadd80580a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d1eb6d1b_da1623c0",
@@ -72,6 +96,30 @@
       "writtenOn": "2025-01-23T05:13:56Z",
       "side": 1,
       "message": "Nit: You could combine this with the other `if` block below?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 49
+      },
+      "revId": "1c72c7e62c8d3b7c7d7c37cadfc06eadd80580a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a4cc706_19dac360",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc_vpu_if.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1539652
+      },
+      "writtenOn": "2025-01-23T05:52:08Z",
+      "side": 1,
+      "message": "I will submit a new patchest for this",
+      "parentUuid": "d1eb6d1b_da1623c0",
       "range": {
         "startLine": 153,
         "startChar": 0,

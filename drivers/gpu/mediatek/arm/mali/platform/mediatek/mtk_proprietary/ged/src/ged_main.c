@@ -155,6 +155,7 @@ unsigned int g_ged_pre_fence_chk;
 unsigned int g_default_log_level;
 //Bring up flag
 u32 g_is_bringup;
+struct device *g_ged_device;
 
 /******************************************************************************
  * GED File operations
@@ -553,6 +554,11 @@ unsigned int ged_is_fdvfs_support(void)
 }
 EXPORT_SYMBOL(ged_is_fdvfs_support);
 
+struct device *ged_get_device(void)
+{
+	return g_ged_device;
+}
+EXPORT_SYMBOL(ged_get_device);
 
 GED_ERROR check_eb_config(void)
 {
@@ -693,6 +699,8 @@ static int ged_pdrv_probe(struct platform_device *pdev)
 
 	GED_LOGI("@%s: start to probe ged driver\n", __func__);
 
+	g_ged_device = &pdev->dev;
+
 	if (proc_create(GED_DRIVER_DEVICE_NAME, 0644, NULL, &ged_proc_fops)
 		== NULL) {
 		err = GED_ERROR_FAIL;
@@ -703,7 +711,7 @@ static int ged_pdrv_probe(struct platform_device *pdev)
 	g_ged_gpueb_support = false;
 	g_ged_fdvfs_support = false;
 	g_ged_gpu_freq_notify_support = false;
-	g_fastdvfs_margin   = 0;
+	g_fastdvfs_margin = 0;
 	g_ged_pre_fence_chk = 0;
 
 	err = check_eb_config();
@@ -733,7 +741,7 @@ static int ged_pdrv_probe(struct platform_device *pdev)
 		fastdvfs_proc_init();
 		fdvfs_init();
 		GED_LOGI("@%s: fdvfs init done\n", __func__);
-		g_is_bringup = (!g_ged_gpu_freq_notify_support)? 1: 0;
+		g_is_bringup = (!g_ged_gpu_freq_notify_support) ? 1 : 0;
 	} else //Legacy non-gpueb platform
 		g_is_bringup = ged_gpufreq_bringup();
 

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd8cc477_972a86aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-01-23T09:11:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7444ef9_23d5c3ba",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "339c929c450cc6263871db7fe7a6c52eea745da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc2153d9_6382cab5",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-21T05:23:15Z",
       "side": 1,
       "message": "IIRC you don\u0027t need `ports` when there is only one `port` node.",
+      "range": {
+        "startLine": 309,
+        "startChar": 1,
+        "endLine": 315,
+        "endChar": 3
+      },
+      "revId": "339c929c450cc6263871db7fe7a6c52eea745da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce9b541_fe9f3379",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-01-23T09:11:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc2153d9_6382cab5",
       "range": {
         "startLine": 309,
         "startChar": 1,

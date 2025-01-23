@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27baa2de_22b4a2d0",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 3231837
+      },
+      "writtenOn": "2025-01-23T00:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8e6d680_a38f6135",
+      "revId": "4464296cb35e8019f3fec99d9ca99d0515a5cfba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "854175e2_2908fae8",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa0f566a_3bd6108a",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 3231837
+      },
+      "writtenOn": "2025-01-23T00:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "854175e2_2908fae8",
+      "revId": "4464296cb35e8019f3fec99d9ca99d0515a5cfba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e076589_56178d3e",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-20T12:18:40Z",
       "side": 1,
       "message": "Really? If not enable FEATURE_SCP_OC or FEATURE_6989_SCP_OC then BUG(). From the comment in include/asm-generic/bug.h, \"Don\u0027t use BUG() or BUG_ON() unless there\u0027s really no way out\"",
+      "revId": "4464296cb35e8019f3fec99d9ca99d0515a5cfba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0babe256_0230d444",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 54
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 3231837
+      },
+      "writtenOn": "2025-01-23T00:58:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e076589_56178d3e",
       "revId": "4464296cb35e8019f3fec99d9ca99d0515a5cfba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

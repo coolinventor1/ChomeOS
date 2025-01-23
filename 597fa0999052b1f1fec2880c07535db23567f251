@@ -16,6 +16,23 @@
       "message": "Hi Justin. This is the change that we talked about in the MTK sync yesterday. Yunfei said that the change seems fine. The plan is for me to post an upstream patch in parallel (which is being tracked in b/390214569).",
       "revId": "597fa0999052b1f1fec2880c07535db23567f251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "951d71c5_29bfbc31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-01-23T21:06:48Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8724922113793846177) is being automatically retried for the following reasons:\n- Some tests are now retryable:strongbad-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "597fa0999052b1f1fec2880c07535db23567f251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

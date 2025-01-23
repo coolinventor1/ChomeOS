@@ -67,6 +67,11 @@
 	status = "disabled";
 };
 
+&cros_ec_fp {
+	spi-cs-setup-delay-ns = <43>;
+	spi-cs-hold-delay-ns = <43>;
+};
+
 &i2c3 {
 	rt5650: rt5650@1a {
 		compatible = "realtek,rt5650";

@@ -165,9 +165,9 @@
 };
 
 &therm_intf{
-	mediatek,init-ttj-cpu = <115000>;
-	mediatek,init-ttj-gpu = <115000>;
-	mediatek,init-ttj-npu = <115000>;
+	mediatek,init-ttj-cpu = <105000>;
+	mediatek,init-ttj-gpu = <105000>;
+	mediatek,init-ttj-npu = <105000>;
 };
 
 &ap_i2c_tchpad {

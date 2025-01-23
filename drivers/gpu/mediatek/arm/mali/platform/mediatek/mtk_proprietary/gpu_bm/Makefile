@@ -17,10 +17,7 @@ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/arm/mali/platform/$(M
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_proprietary/ged/include/
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/arm/mali/platform/$(MALI_PLATFORM_DIR)/mtk_proprietary/
 
-ifeq ($(CONFIG_MTK_TINYSYS_SSPM_V3),y)
 ccflags-y += -DMTK_SCMI
-#$(info *GPU BM QoS 2.0 SCMI defined)
-endif
 
 obj-y += mtk_gpu_qos.o
 mtk_gpu_qos-y := gpu_bm.o

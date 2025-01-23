@@ -3,26 +3,23 @@
  * Copyright (c) 2021 MediaTek Inc.
  */
 
-#include <linux/module.h>
-#include <linux/init.h>
-#include <linux/of.h>
-#include <linux/of_device.h>
-#include <linux/of_address.h>
+#include "linux/module.h"
+#include "linux/init.h"
+#include "linux/of.h"
+#include "linux/of_device.h"
+#include "linux/of_address.h"
 
-#include <ged_gpu_bm.h>
-#include <ged_base.h>
-#include <ged_type.h>
+#include "ged_gpu_bm.h"
+#include "ged_base.h"
+#include "ged_type.h"
 
 #if defined(MTK_GPU_BM_2)
-#include <gpu_bm.h>
-#if IS_ENABLED(CONFIG_MTK_TINYSYS_SSPM_SUPPORT)
-#include <sspm_reservedmem_define.h>
+#include "gpu_bm.h"
 static bool g_qos_sysram_support;
 static phys_addr_t rec_phys_addr, rec_virt_addr;
 static void __iomem *mtk_sspm_bm_sysram_base_addr;
 static unsigned long long rec_size;
 struct v1_data *gpu_info_ref;
-#endif /* CONFIG_MTK_TINYSYS_SSPM_SUPPORT */
 
 static struct job_status_qos addr;
 static struct v1_data *v1;
@@ -62,10 +59,8 @@ static void __iomem *_gpu_bm_of_ioremap(void)
 		ret = of_address_to_resource(node, 0, &res);
 		if (ret)
 			GED_LOGE("[GPU_QOS]Cannot get physical memory addr");
-#if IS_ENABLED(CONFIG_MTK_TINYSYS_SSPM_SUPPORT)
 		rec_phys_addr = res.start;
 		GED_LOGI("[GPU_QOS] get physical memory addr: %x", (unsigned int)rec_phys_addr);
-#endif /* CONFIG_MTK_TINYSYS_SSPM_SUPPORT */
 	}
 
 	return mapped_addr;
@@ -73,7 +68,6 @@ static void __iomem *_gpu_bm_of_ioremap(void)
 
 static void check_sysram_support(void)
 {
-#if IS_ENABLED(CONFIG_MTK_TINYSYS_SSPM_SUPPORT)
 	struct device_node *gpu_qos_node = NULL;
 	int ret = 0;
 
@@ -87,34 +81,26 @@ static void check_sysram_support(void)
 			GED_LOGI("[GPU_QOS] sysram not support");
 	}
 	GED_LOGI("[GPU_QOS] sysram support: %d", g_qos_sysram_support);
-#endif /* CONFIG_MTK_TINYSYS_SSPM_SUPPORT */
 }
 
 static void get_rec_addr(void)
 {
-#if IS_ENABLED(CONFIG_MTK_TINYSYS_SSPM_SUPPORT)
 	int i;
 	unsigned char *ptr;
 
 	check_sysram_support();
 	if (!g_qos_sysram_support) {
-		/* get physical addr, virtual addr and size from sspm reserved mem */
-		rec_phys_addr = sspm_reserve_mem_get_phys(GPU_MEM_ID);
-		rec_virt_addr = sspm_reserve_mem_get_virt(GPU_MEM_ID);
-		rec_size = sspm_reserve_mem_get_size(GPU_MEM_ID);
-		GED_LOGI("[GPU_QOS] DRAM physical memory addr= %x\n",
-			(unsigned int)rec_phys_addr);
-		GED_LOGI("[GPU_QOS] DRAM virtual memory addr= %x size= %llu\n",
-			(unsigned int)rec_virt_addr, rec_size);
-	} else {
-		/* get sysram address (with gpu-qos and power_model) */
-		mtk_sspm_bm_sysram_base_addr = _gpu_bm_of_ioremap();
-		/* Transfer physical addr to virtual addr */
-		rec_virt_addr = (phys_addr_t)mtk_sspm_bm_sysram_base_addr;
-		rec_size = NR_BM_COUNTER;
-		GED_LOGI("[GPU_QOS] SYSRAM virtual memory addr= %x size= %llu\n",
-			(unsigned int)rec_virt_addr, rec_size);
+		GED_LOGE("[GPU_QOS] sysram not support");
+		return;
 	}
+
+	/* get sysram address (with gpu-qos and power_model) */
+	mtk_sspm_bm_sysram_base_addr = _gpu_bm_of_ioremap();
+	/* Transfer physical addr to virtual addr */
+	rec_virt_addr = (phys_addr_t)mtk_sspm_bm_sysram_base_addr;
+	rec_size = NR_BM_COUNTER;
+	GED_LOGI("[GPU_QOS] SYSRAM virtual memory addr= %x size= %llu\n",
+		(unsigned int)rec_virt_addr, rec_size);
 
 	if (rec_virt_addr) {
 		/* clear */
@@ -125,7 +111,6 @@ static void get_rec_addr(void)
 		gpu_info_ref = (struct v1_data *)(uintptr_t)rec_virt_addr;
 	}
 
-#endif /* CONFIG_MTK_TINYSYS_SSPM_SUPPORT */
 }
 
 int mtk_bandwidth_resource_init(void)
@@ -133,7 +118,6 @@ int mtk_bandwidth_resource_init(void)
 	int err = 0;
 
 	get_rec_addr();
-#if IS_ENABLED(CONFIG_MTK_TINYSYS_SSPM_SUPPORT)
 	if (gpu_info_ref == NULL) {
 		err = -1;
 		pr_info("%s: get sspm reserved memory fail\n", __func__);
@@ -150,8 +134,6 @@ int mtk_bandwidth_resource_init(void)
 	is_gpu_bm_inited = 1;
 
 	return err;
-#endif /* CONFIG_MTK_TINYSYS_SSPM_SUPPORT */
-	return -1;
 }
 EXPORT_SYMBOL(mtk_bandwidth_resource_init);
 

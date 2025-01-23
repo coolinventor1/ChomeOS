@@ -1,0 +1,220 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671ac06c_8269e592",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T15:28:32Z",
+      "side": 1,
+      "message": "TODO:",
+      "revId": "bac7bf61a65aeac97e51ee3ab6cc27cf2d1b895c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea74777_09c98cf5",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T15:28:32Z",
+      "side": 1,
+      "message": "TODO:\nand the correct comment style is `/* */` not `//`",
+      "revId": "bac7bf61a65aeac97e51ee3ab6cc27cf2d1b895c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2596d45_d5a2e181",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T15:28:32Z",
+      "side": 1,
+      "message": "dev_dbg",
+      "revId": "bac7bf61a65aeac97e51ee3ab6cc27cf2d1b895c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04faca12_d2f0ddaa",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T15:28:32Z",
+      "side": 1,
+      "message": "TODO:",
+      "revId": "bac7bf61a65aeac97e51ee3ab6cc27cf2d1b895c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e1e7af_8a8248b8",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T15:28:32Z",
+      "side": 1,
+      "message": "CONFIG_MTK_EMI_LEGACY is not defined. Remove",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 6
+      },
+      "revId": "bac7bf61a65aeac97e51ee3ab6cc27cf2d1b895c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2281090d_46f71b48",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T15:28:32Z",
+      "side": 1,
+      "message": "CONFIG_MTK_EMI_LEGACY is not defined. Remove",
+      "range": {
+        "startLine": 476,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 6
+      },
+      "revId": "bac7bf61a65aeac97e51ee3ab6cc27cf2d1b895c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e952f032_89fc9c77",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T15:28:32Z",
+      "side": 1,
+      "message": "dev_dbg",
+      "revId": "bac7bf61a65aeac97e51ee3ab6cc27cf2d1b895c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e24745a_c0e5c9e8",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T15:28:32Z",
+      "side": 1,
+      "message": "TODO:\n\nbut actually I thnk this should be done before merged",
+      "revId": "bac7bf61a65aeac97e51ee3ab6cc27cf2d1b895c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e9713bc_f5055bfd",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T15:28:32Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "bac7bf61a65aeac97e51ee3ab6cc27cf2d1b895c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ba9a4f_ce594048",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T15:28:32Z",
+      "side": 1,
+      "message": "TODO:\n\nbut actually I thnk this should be done before merged",
+      "revId": "bac7bf61a65aeac97e51ee3ab6cc27cf2d1b895c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d34bb49_6e9943d8",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T15:28:32Z",
+      "side": 1,
+      "message": "dev_dbg",
+      "revId": "bac7bf61a65aeac97e51ee3ab6cc27cf2d1b895c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa30035f_c388a953",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_timesync.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T15:28:32Z",
+      "side": 1,
+      "message": "dev_dbg",
+      "revId": "bac7bf61a65aeac97e51ee3ab6cc27cf2d1b895c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

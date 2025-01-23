@@ -967,6 +967,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31448bd2_fb1cea88",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 56
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-23T02:36:06Z",
+      "side": 1,
+      "message": "removed at patch set 64",
+      "parentUuid": "aadc721b_fa04c353",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 2
+      },
+      "revId": "bb6c0b1797fa7d7bf0391a1e7f5390d0fdf0741d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bd3a466_582fce69",
         "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
         "patchSetId": 56

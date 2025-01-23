@@ -65,7 +65,7 @@
 static int ged_open(struct inode *inode, struct file *filp);
 static int ged_release(struct inode *inode, struct file *filp);
 static unsigned int ged_poll(struct file *file,
-	struct poll_table_struct *ptable);
+			     struct poll_table_struct *ptable);
 static ssize_t ged_read(struct file *filp,
 	char __user *buf, size_t count, loff_t *f_pos);
 static ssize_t ged_write(struct file *filp,
@@ -155,6 +155,7 @@ unsigned int g_ged_pre_fence_chk;
 unsigned int g_default_log_level;
 //Bring up flag
 u32 g_is_bringup;
+struct device *g_ged_device;
 
 /******************************************************************************
  * GED File operations
@@ -163,7 +164,7 @@ static int ged_open(struct inode *inode, struct file *filp)
 {
 	filp->private_data = NULL;
 	GED_LOGD("@%s: %d:%d\n", __func__, MAJOR(inode->i_rdev),
-		MINOR(inode->i_rdev));
+		 MINOR(inode->i_rdev));
 	return 0;
 }
 
@@ -200,7 +201,7 @@ static ssize_t ged_write(struct file *filp,
 }
 
 static long ged_dispatch(struct file *pFile,
-	struct GED_BRIDGE_PACKAGE *psBridgePackageKM)
+			 struct GED_BRIDGE_PACKAGE *psBridgePackageKM)
 {
 	int ret = -EFAULT;
 	void *pvIn = NULL, *pvOut = NULL;
@@ -208,7 +209,7 @@ static long ged_dispatch(struct file *pFile,
 	/* We make sure the both size are GE 0 integer.
 	 */
 	if (psBridgePackageKM->i32InBufferSize > 0 &&
-		psBridgePackageKM->i32OutBufferSize > 0) {
+	    psBridgePackageKM->i32OutBufferSize > 0) {
 		int32_t inputBufferSize =
 				psBridgePackageKM->i32InBufferSize;
 
@@ -285,7 +286,7 @@ static long ged_dispatch(struct file *pFile,
 			ret = ged_bridge_monitor_3D_fence(pvIn, pvOut);
 			break;
 		case GED_BRIDGE_COMMAND_QUERY_INFO:
-			 VALIDATE_ARG(QUERY_INFO, QUERY_INFO);
+			VALIDATE_ARG(QUERY_INFO, QUERY_INFO);
 			ret = ged_bridge_query_info(pvIn, pvOut);
 			break;
 		case GED_BRIDGE_COMMAND_NOTIFY_VSYNC:
@@ -553,6 +554,11 @@ unsigned int ged_is_fdvfs_support(void)
 }
 EXPORT_SYMBOL(ged_is_fdvfs_support);
 
+struct device *ged_get_device(void)
+{
+	return g_ged_device;
+}
+EXPORT_SYMBOL(ged_get_device);
 
 GED_ERROR check_eb_config(void)
 {
@@ -564,7 +570,8 @@ GED_ERROR check_eb_config(void)
 		GED_LOGE("No gpueb node.");
 		g_ged_gpueb_support = false;
 	} else {
-		g_ged_gpueb_support = of_property_read_bool(gpueb_node, "gpueb-support");
+		g_ged_gpueb_support =
+			of_property_read_bool(gpueb_node, "gpueb-support");
 	}
 
 	fdvfs_node = of_find_compatible_node(NULL, NULL, "mediatek,gpu_fdvfs");
@@ -574,12 +581,14 @@ GED_ERROR check_eb_config(void)
 		g_ged_gpu_freq_notify_support = false;
 		g_ged_gpueb_support = false;
 	} else {
-		g_ged_fdvfs_support = of_property_read_bool(fdvfs_node, "fdvfs-policy-support");
-		g_ged_gpu_freq_notify_support = of_property_read_bool(fdvfs_node,
-				"gpu-freq-notify-support");
+		g_ged_fdvfs_support = of_property_read_bool(
+			fdvfs_node, "fdvfs-policy-support");
+		g_ged_gpu_freq_notify_support = of_property_read_bool(
+			fdvfs_node, "gpu-freq-notify-support");
 	}
 
-	GED_LOGI("%s. gpueb_support: %d, fdvfs_support: %d, gpu_freq_notify_support: %d",
+	GED_LOGI(
+		"%s. gpueb_support: %d, fdvfs_support: %d, gpu_freq_notify_support: %d",
 		__func__, g_ged_gpueb_support, g_ged_fdvfs_support,
 		g_ged_gpu_freq_notify_support);
 
@@ -598,14 +607,13 @@ GED_ERROR check_apo_policy(void)
 		GED_LOGE("No mali node.");
 		g_ged_apo_support = 0;
 	} else {
-		ret_temp = of_property_read_u32(app_node, "adaptive-power-policy",
-			&g_ged_apo_support);
+		ret_temp = of_property_read_u32(
+			app_node, "adaptive-power-policy", &g_ged_apo_support);
 		if (unlikely(ret_temp))
 			GED_LOGE("fail to read APO policy (%d)", ret_temp);
 	}
 
-	GED_LOGI("%s. APO policy support: %d",
-		__func__, g_ged_apo_support);
+	GED_LOGI("%s. APO policy support: %d", __func__, g_ged_apo_support);
 
 	return ret;
 }
@@ -622,18 +630,19 @@ GED_ERROR check_frame_base_optimize(void)
 		GED_LOGE("No mali node.");
 		g_ged_frame_base_optimize = 0;
 	} else {
-		ret_temp = of_property_read_u32(app_node, "gpu-frame-base-optimize",
-			&g_ged_frame_base_optimize);
+		ret_temp = of_property_read_u32(app_node,
+						"gpu-frame-base-optimize",
+						&g_ged_frame_base_optimize);
 		if (unlikely(ret_temp))
-			GED_LOGE("fail to read gpu-frame-base-optimize (%d)", ret_temp);
+			GED_LOGE("fail to read gpu-frame-base-optimize (%d)",
+				 ret_temp);
 	}
 
-	GED_LOGE("%s. g_ged_frame_base_optimize: %d",
-		__func__, g_ged_frame_base_optimize);
+	GED_LOGE("%s. g_ged_frame_base_optimize: %d", __func__,
+		 g_ged_frame_base_optimize);
 
 	return ret;
 }
-
 
 /******************************************************************************
  * Module related
@@ -648,7 +657,8 @@ static int ged_segment_id_init(struct platform_device *pdev)
 
 	efuse_cell = nvmem_cell_get(&pdev->dev, "mt6985_efuse_segment_cell");
 	if (IS_ERR(efuse_cell)) {
-		GED_LOGE("fail to get mt6985_efuse_segment_cell (%ld)", PTR_ERR(efuse_cell));
+		GED_LOGE("fail to get mt6985_efuse_segment_cell (%ld)",
+			 PTR_ERR(efuse_cell));
 		//ret = PTR_ERR(efuse_cell);
 		g_ged_segment_id = NO_SEGMENT;
 		goto done;
@@ -678,11 +688,11 @@ static int ged_segment_id_init(struct platform_device *pdev)
 	}
 
 done:
-	GED_LOGI("efuse_id: 0x%x, segment_id: %d", g_ged_efuse_id, g_ged_segment_id);
+	GED_LOGI("efuse_id: 0x%x, segment_id: %d", g_ged_efuse_id,
+		 g_ged_segment_id);
 
 	return ret;
 }
-
 
 /*
  * ged driver probe
@@ -693,8 +703,10 @@ static int ged_pdrv_probe(struct platform_device *pdev)
 
 	GED_LOGI("@%s: start to probe ged driver\n", __func__);
 
-	if (proc_create(GED_DRIVER_DEVICE_NAME, 0644, NULL, &ged_proc_fops)
-		== NULL) {
+	g_ged_device = &pdev->dev;
+
+	if (proc_create(GED_DRIVER_DEVICE_NAME, 0644, NULL, &ged_proc_fops) ==
+	    NULL) {
 		err = GED_ERROR_FAIL;
 		GED_LOGE("Failed to register ged proc entry!\n");
 		goto ERROR;
@@ -703,7 +715,7 @@ static int ged_pdrv_probe(struct platform_device *pdev)
 	g_ged_gpueb_support = false;
 	g_ged_fdvfs_support = false;
 	g_ged_gpu_freq_notify_support = false;
-	g_fastdvfs_margin   = 0;
+	g_fastdvfs_margin = 0;
 	g_ged_pre_fence_chk = 0;
 
 	err = check_eb_config();
@@ -733,7 +745,7 @@ static int ged_pdrv_probe(struct platform_device *pdev)
 		fastdvfs_proc_init();
 		fdvfs_init();
 		GED_LOGI("@%s: fdvfs init done\n", __func__);
-		g_is_bringup = (!g_ged_gpu_freq_notify_support)? 1: 0;
+		g_is_bringup = (!g_ged_gpu_freq_notify_support) ? 1 : 0;
 	} else //Legacy non-gpueb platform
 		g_is_bringup = ged_gpufreq_bringup();
 
@@ -836,26 +848,29 @@ static int ged_pdrv_probe(struct platform_device *pdev)
 #endif /*MTK_GPU_SLC_POLICY */
 
 #ifndef GED_BUFFER_LOG_DISABLE
-	ghLogBuf_GPU = ged_log_buf_alloc(512, 128 * 512,
-		GED_LOG_BUF_TYPE_RINGBUFFER, "GPU_FENCE", NULL);
+	ghLogBuf_GPU = ged_log_buf_alloc(
+		512, 128 * 512, GED_LOG_BUF_TYPE_RINGBUFFER, "GPU_FENCE", NULL);
 	ghLogBuf_HWC_ERR = ged_log_buf_alloc(2048, 2048 * 128,
-		GED_LOG_BUF_TYPE_RINGBUFFER, GED_LOG_BUF_COMMON_HWC_ERR, NULL);
+					     GED_LOG_BUF_TYPE_RINGBUFFER,
+					     GED_LOG_BUF_COMMON_HWC_ERR, NULL);
 	ghLogBuf_HWC = ged_log_buf_alloc(4096, 128 * 4096,
-		GED_LOG_BUF_TYPE_RINGBUFFER, GED_LOG_BUF_COMMON_HWC, NULL);
+					 GED_LOG_BUF_TYPE_RINGBUFFER,
+					 GED_LOG_BUF_COMMON_HWC, NULL);
 	ghLogBuf_FENCE = ged_log_buf_alloc(256, 128 * 256,
-		GED_LOG_BUF_TYPE_RINGBUFFER, GED_LOG_BUF_COMMON_FENCE, NULL);
-	ghLogBuf_ftrace = ged_log_buf_alloc(1024*32, 1024*1024,
-		GED_LOG_BUF_TYPE_RINGBUFFER,
-		"fence_trace", "fence_trace");
+					   GED_LOG_BUF_TYPE_RINGBUFFER,
+					   GED_LOG_BUF_COMMON_FENCE, NULL);
+	ghLogBuf_ftrace = ged_log_buf_alloc(1024 * 32, 1024 * 1024,
+					    GED_LOG_BUF_TYPE_RINGBUFFER,
+					    "fence_trace", "fence_trace");
 
 #ifdef GED_DVFS_DEBUG_BUF
-	ghLogBuf_DVFS =  ged_log_buf_alloc(20*60, 20*60*100
-		, GED_LOG_BUF_TYPE_RINGBUFFER
-		, "DVFS_Log", "ged_dvfs_debug");
+	ghLogBuf_DVFS = ged_log_buf_alloc(20 * 60, 20 * 60 * 100,
+					  GED_LOG_BUF_TYPE_RINGBUFFER,
+					  "DVFS_Log", "ged_dvfs_debug");
 #endif
 
-	gpufreq_ged_log = ged_log_buf_alloc(1024, 64 * 1024,
-			GED_LOG_BUF_TYPE_RINGBUFFER, "gfreq", "gfreq");
+	gpufreq_ged_log = ged_log_buf_alloc(
+		1024, 64 * 1024, GED_LOG_BUF_TYPE_RINGBUFFER, "gfreq", "gfreq");
 #else
 	ghLogBuf_GPU = 0;
 	ghLogBuf_HWC_ERR = 0;

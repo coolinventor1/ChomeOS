@@ -541,6 +541,7 @@
 			scmi_tinysys: protocol@80 {
 				reg = <0x80>;
 				scmi-cm = <9>;
+				scmi-qos = <1>;
 			};
 		};
 	};
@@ -663,6 +664,7 @@
 	ged: ged {
 		compatible = "mediatek,ged";
 		gpufreq-supply = <&gpufreq>;
+		qos-supply = <&qos>;
 	};
 
 	gpu_dcs: gpu-dcs {

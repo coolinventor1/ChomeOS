@@ -16,6 +16,24 @@
       "message": "I don\u0027t think this can be upstreamed. Upstream won\u0027t accept the virtual tempature (soc_max) here.",
       "revId": "7bc4b80a4a67d8ccd56ad0573b524a7fb57fb5b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c242c4a5_d6f36d86",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 3231837
+      },
+      "writtenOn": "2025-01-23T05:35:45Z",
+      "side": 1,
+      "message": "Base on on-line code review meeting last time, we will make \"soc_max\" issue pending. Should we submit this to chromium for now?",
+      "parentUuid": "ddccdfc6_0e844b03",
+      "revId": "7bc4b80a4a67d8ccd56ad0573b524a7fb57fb5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

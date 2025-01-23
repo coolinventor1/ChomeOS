@@ -88,6 +88,17 @@
 	};
 };
 
+&i2c3_pins {
+	pins-bus {
+		pinmux = <PINMUX_GPIO124__FUNC_SDA3>,
+				<PINMUX_GPIO123__FUNC_SCL3>;
+
+		/delete-property/ bias-pull-up;
+		bias-disable;
+		drive-strength = <MTK_DRIVE_4mA>;
+	};
+};
+
 &i2c4 {
 	anx_bridge: anx7625@58 {
 		compatible = "analogix,anx7625";

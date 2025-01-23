@@ -253,6 +253,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e1bd5ec_2cf875ba",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3478,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T01:46:49Z",
+      "side": 1,
+      "message": "OK. I think we don\u0027t want to touch native Mali KMD as much as we can, so I agree we should not change this.\n\nnit: It would be better if we can have some comment to identify which one is used by native Mali KMD e.g.\n\n```\n/* Common Mali property */\n...\n/* MTK specific property */\n...\n```",
+      "parentUuid": "6df9e990_b6c66d2b",
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "effec4a1_f346d919",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 56

@@ -16,6 +16,23 @@
       "message": "rubberstamp",
       "revId": "7c0db9c6cc2267cbd2cf344b12be97aa22ed22f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fb18614_a987b1cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2025-01-23T00:19:29Z",
+      "side": 1,
+      "message": "Seems an infra issue. Some java packages are not found.",
+      "revId": "7c0db9c6cc2267cbd2cf344b12be97aa22ed22f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

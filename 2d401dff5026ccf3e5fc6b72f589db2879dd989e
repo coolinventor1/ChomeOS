@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50294fd3_73fd626b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-23T08:43:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e77c4f8_549e1b10",
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2177815f_94bd47aa",
@@ -64,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b517e09_6a8de227",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-23T08:43:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2177815f_94bd47aa",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 29
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4be17e8_071fe456",
@@ -77,6 +119,30 @@
       "writtenOn": "2025-01-22T04:37:00Z",
       "side": 1,
       "message": "This should be in debug verbosity. Also, use `#define pr_fmt(fmt)  \"[DP]\" fmt` instead of defining your own Macro. See [1] for more info.\n[1]: https://docs.google.com/document/d/1CDJrpVm8uNwOjDwfYn5YlR6Qjban2dItSt5pT8XOWiM/edit?usp\u003dsharing",
+      "range": {
+        "startLine": 377,
+        "startChar": 1,
+        "endLine": 377,
+        "endChar": 7
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b959560_9e313705",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-23T08:43:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4be17e8_071fe456",
       "range": {
         "startLine": 377,
         "startChar": 1,
@@ -169,6 +235,30 @@
       "writtenOn": "2025-01-22T04:37:00Z",
       "side": 1,
       "message": "Generally, don\u0027t print non-debug-verbosity logs unless it\u0027s an error. Same for all other usages in this driver.",
+      "range": {
+        "startLine": 1141,
+        "startChar": 1,
+        "endLine": 1141,
+        "endChar": 8
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0a2697_8777fcc4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-23T08:43:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dac4546a_167a9202",
       "range": {
         "startLine": 1141,
         "startChar": 1,

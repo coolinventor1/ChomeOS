@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "09ab736b_62e256b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-01-23T09:09:53Z",
+      "side": 1,
+      "message": "i will modify this commit message, it should be add eDP driver for mt8196",
+      "parentUuid": "87c9283b_d333d8b3",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "195c7d155539c31acef15cc66fe22cf961cb5b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9074073a_dbf6067f",
         "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
         "patchSetId": 10

@@ -16,6 +16,24 @@
       "message": "When sending upstream, please rewrite the commit message as you did for the OUTPROC block.",
       "revId": "efcbed54e7c947b1b78ae3d6a85e6570751aab39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e069c71_b71ed306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-23T11:16:57Z",
+      "side": 1,
+      "message": "OK, I want to add an unresovlded comment to light up this record.",
+      "parentUuid": "172385ed_f5b24964",
+      "revId": "efcbed54e7c947b1b78ae3d6a85e6570751aab39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

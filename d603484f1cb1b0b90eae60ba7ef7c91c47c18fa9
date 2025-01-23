@@ -231,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d10b3aa_45a03515",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3465,
+      "author": {
+        "id": 3817660
+      },
+      "writtenOn": "2025-01-23T02:42:39Z",
+      "side": 1,
+      "message": "mali driver does get interrupt by lowercase if uppercase does not exist.\nokay. name would be updated in next patchset.",
+      "parentUuid": "647a7d4f_f71da9f2",
+      "range": {
+        "startLine": 3460,
+        "startChar": 0,
+        "endLine": 3465,
+        "endChar": 18
+      },
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2fdb58a_381d693e",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 56

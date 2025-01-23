@@ -34,6 +34,24 @@
       "parentUuid": "ddccdfc6_0e844b03",
       "revId": "7bc4b80a4a67d8ccd56ad0573b524a7fb57fb5b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94cc571_b1b3e6e9",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:42:44Z",
+      "side": 1,
+      "message": "Yes, I left this since I heard that this driver will be FROMLIST before 1/13, which is not the plan now.\n\nAs I mentioned in online code review meeting, I wonder if this driver can be merged into soc_temp_lvts_mt8192.c or not. Although if it\u0027s time consuming, we might have to land this version first.",
+      "parentUuid": "c242c4a5_d6f36d86",
+      "revId": "7bc4b80a4a67d8ccd56ad0573b524a7fb57fb5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

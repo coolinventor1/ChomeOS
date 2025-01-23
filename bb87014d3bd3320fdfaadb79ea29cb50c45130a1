@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c37bf9_2d804bde",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 68
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:58:18Z",
+      "side": 1,
+      "message": "Is there any dependency between these 2 drivers?",
+      "revId": "bb87014d3bd3320fdfaadb79ea29cb50c45130a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

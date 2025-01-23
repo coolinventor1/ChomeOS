@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5159495f_fe67d966",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:16:06Z",
+      "side": 1,
+      "message": "CONFIG_MTK_TINYSYS_SSPM_V2 is not defined. Remove",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 73
+      },
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "328592d9_8a68a2f3",
         "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
         "patchSetId": 67

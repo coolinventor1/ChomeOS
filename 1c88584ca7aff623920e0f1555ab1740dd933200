@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "665a4de9_f1e6ffe8",
+        "filename": "drivers/soc/mediatek/mtk-vdisp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T13:02:15Z",
+      "side": 1,
+      "message": "This whole init thread needs a big comment explaining why the regulator that is registered does nothing until this thread completes successfully:\n\nThe buck is not controllable from the kernel. At boot, the buck is left turned on. Once the VCP coprocessor boots up, it obtains full control of the buck, and the kernel can only signal its\nneed for the buck to be turned on and off through \"hwccf\". Until the VCP is booted up, the hardware won\u0027t  respond to requests.\n\nAlso, the choice to not wait for the VCP before registering the regulaotr at probe time, is the VCP firmware may not be available at initial boot time, and we don\u0027t want to delay initialization of display hardware behind this regulator, which would be usable at boot time since the regulator is on.",
+      "revId": "1c88584ca7aff623920e0f1555ab1740dd933200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ed96677_f2d252d6",
         "filename": "drivers/soc/mediatek/mtk-vdisp.c",
         "patchSetId": 2

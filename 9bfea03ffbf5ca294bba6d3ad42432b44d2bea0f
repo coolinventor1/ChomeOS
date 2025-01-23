@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0710fd36_13df4651",
+        "filename": "kernel/cgroup/cgroup-v1.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2025-01-23T16:13:32Z",
+      "side": 1,
+      "message": "may be we dont need this part and we can remove this part as the code is completely different fromm mainline ? Kan ?",
+      "parentUuid": "2af44382_fbead0ce",
+      "range": {
+        "startLine": 1081,
+        "startChar": 1,
+        "endLine": 1086,
+        "endChar": 2
+      },
+      "revId": "9bfea03ffbf5ca294bba6d3ad42432b44d2bea0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "855478dc_61b14b3d",
         "filename": "kernel/cgroup/cgroup-v1.c",
         "patchSetId": 17
@@ -54,6 +78,30 @@
       "writtenOn": "2025-01-22T19:58:33Z",
       "side": 1,
       "message": "This part is not in the upstream commit. is it from other upsatream patches ?",
+      "range": {
+        "startLine": 1254,
+        "startChar": 0,
+        "endLine": 1258,
+        "endChar": 2
+      },
+      "revId": "9bfea03ffbf5ca294bba6d3ad42432b44d2bea0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a69284a_125c52ee",
+        "filename": "kernel/cgroup/cgroup-v1.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2025-01-23T16:13:32Z",
+      "side": 1,
+      "message": "may be we dont need this part and we can remove this part as the code is completely different fromm mainline ? kan ?",
+      "parentUuid": "ab895a53_0cd9888d",
       "range": {
         "startLine": 1254,
         "startChar": 0,

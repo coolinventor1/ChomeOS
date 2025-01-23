@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3e5ac4_8b323cfd",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-23T06:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9e9d88a_f169f09d",
+      "revId": "925848cb67581e82a3085285b3188575c092d029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9e81891_72c0c765",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-22T08:07:55Z",
       "side": 1,
       "message": "Include `linux/math64.h` and use `div_u64()` instead for division of 64-bit integers. Otherwise build will fail on 32-bit platforms.\n\n```suggestion\n\tc-\u003eeinfos-\u003ec.total_us \u003d div_u64(c-\u003eend_ts - c-\u003estart_ts, 1000);\n```",
+      "revId": "925848cb67581e82a3085285b3188575c092d029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9bf5c8_3dc89dc4",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v2.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-23T06:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9e81891_72c0c765",
       "revId": "925848cb67581e82a3085285b3188575c092d029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc7bc27_4ad18445",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v3.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-23T06:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a37cc1_4f2fcc64",
+      "revId": "925848cb67581e82a3085285b3188575c092d029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04974e8d_5269f70b",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-01-22T08:07:55Z",
       "side": 1,
       "message": "Include `linux/math64.h` and use `div_u64()` instead for division of 64-bit integers. Otherwise build will fail on 32-bit platforms.\n\n```suggestion\n\tc-\u003eeinfos-\u003ec.total_us \u003d div_u64(c-\u003eend_ts - c-\u003estart_ts, 1000);\n```",
+      "revId": "925848cb67581e82a3085285b3188575c092d029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "719f7ffd_db74178a",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-23T06:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04974e8d_5269f70b",
       "revId": "925848cb67581e82a3085285b3188575c092d029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18cc2bcc_f0f55568",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-23T06:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ea16b5b_06d5e2cb",
+      "revId": "925848cb67581e82a3085285b3188575c092d029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffaf6f45_63e9d9ed",
@@ -116,6 +206,24 @@
       "writtenOn": "2025-01-22T09:46:41Z",
       "side": 1,
       "message": "Include `linux/math64.h` and use `div_u64()` instead for division of 64-bit integers. Otherwise build will fail on 32-bit platforms.\n```suggestion\n\tpredict_idle \u003d div_u64(predict_start_ts - c-\u003eend_ts, 1000);\n```",
+      "revId": "925848cb67581e82a3085285b3188575c092d029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "538ac271_365d33df",
+        "filename": "drivers/soc/mediatek/apusys/midware/2.0/cmd/mdw_cmd_v4.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-23T06:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffaf6f45_63e9d9ed",
       "revId": "925848cb67581e82a3085285b3188575c092d029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

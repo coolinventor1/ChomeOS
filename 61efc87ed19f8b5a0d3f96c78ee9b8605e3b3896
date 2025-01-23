@@ -444,6 +444,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae96dbb9_187e110a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6363.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-23T09:28:27Z",
+      "side": 1,
+      "message": "The voltage range has been removed. Please help review, thank you.",
+      "parentUuid": "c47a46aa_eb351d1b",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 5
+      },
+      "revId": "61efc87ed19f8b5a0d3f96c78ee9b8605e3b3896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "affcc92d_34d03f11",

@@ -108,6 +108,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b5a2ea42_0987eced",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6316.dtsi",
+        "patchSetId": 30
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-01-23T09:28:27Z",
+      "side": 1,
+      "message": "All the debug nodes have been removed.",
+      "parentUuid": "b8f42af8_21e37db2",
+      "revId": "07abf04e5e64ef7caa2d352448a367b4222ee040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d8ccf833_58e4e7ab",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 30

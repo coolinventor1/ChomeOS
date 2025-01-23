@@ -34,6 +34,7 @@
 #include "ged_dcs.h"
 #include "ged_async.h"
 #include "ged_clk_rate_trace.h"
+#include "ged_gpu_bm.h"
 
 #if defined(MTK_GPU_BM_2)
 #include <gpu_bm.h>
@@ -3697,8 +3698,11 @@ void ged_dvfs_run(
 		ged_dvfs_cal_gpu_utilization_ex(&gpu_loading,
 			&gpu_block, &gpu_idle, &g_Util_Ex);
 
+		/* apply bandwidth based on the current utilization before DVFS changing */
+		mtk_bandwidth_update(qos_inc_frame_nr(), qos_get_frame_nr());
+
 		ged_log_buf_print(ghLogBuf_DVFS,
-			"[GED_K][FB_DVFS] fallback mode");
+				  "[GED_K][FB_DVFS] fallback mode");
 		spin_unlock_irqrestore(&gsGpuUtilLock, ui32IRQFlags);
 
 		spin_lock_irqsave(&g_sSpinLock, ui32IRQFlags);
@@ -3779,7 +3783,7 @@ void ged_dvfs_sw_vsync_query_data(struct GED_DVFS_UM_QUERY_PACK *psQueryData)
 }
 
 void ged_dvfs_track_latest_record(enum MTK_GPU_DVFS_TYPE *peType,
-	unsigned long *pulFreq)
+				  unsigned long *pulFreq)
 {
 	*peType = g_CommitType;
 	*pulFreq = g_ulCommitFreq;
@@ -3872,8 +3876,8 @@ void ged_dvfs_reset_opp_cost(int oppsize)
 {
 	int i = 0;
 
-	if (ged_kpi_enabled() && g_aOppStat != NULL &&
-		oppsize > 0 && oppsize <= g_real_oppfreq_num) {
+	if (ged_kpi_enabled() && g_aOppStat != NULL && oppsize > 0 &&
+	    oppsize <= g_real_oppfreq_num) {
 		for (i = 0; i < oppsize; i++) {
 			g_aOppStat[i].ui64Active = 0;
 			g_aOppStat[i].ui64Idle = 0;
@@ -3881,16 +3885,16 @@ void ged_dvfs_reset_opp_cost(int oppsize)
 	}
 }
 
-int ged_dvfs_query_opp_cost(struct GED_DVFS_OPP_STAT *psReport,
-		int i32NumOpp, bool bStript, u64 *last_ts)
+int ged_dvfs_query_opp_cost(struct GED_DVFS_OPP_STAT *psReport, int i32NumOpp,
+			    bool bStript, u64 *last_ts)
 {
 	if (ged_kpi_enabled() && g_aOppStat != NULL && psReport &&
-		i32NumOpp > 0 && i32NumOpp <= g_real_oppfreq_num &&
-		gpu_opp_logs_enable == 1) {
+	    i32NumOpp > 0 && i32NumOpp <= g_real_oppfreq_num &&
+	    gpu_opp_logs_enable == 1) {
 		*last_ts = g_last_opp_cost_update_ts_ms;
 
 		memcpy(psReport, g_aOppStat,
-				i32NumOpp * sizeof(struct GED_DVFS_OPP_STAT));
+		       i32NumOpp * sizeof(struct GED_DVFS_OPP_STAT));
 
 		return 0;
 	}
@@ -3930,7 +3934,8 @@ int ged_dvfs_init_opp_cost(void)
 	g_real_minfreq_idx = g_real_oppfreq_num - 1;
 
 	if (g_aOppStat == NULL)
-		g_aOppStat = vmalloc(sizeof(struct GED_DVFS_OPP_STAT) * oppsize);
+		g_aOppStat =
+			vmalloc(sizeof(struct GED_DVFS_OPP_STAT) * oppsize);
 	else
 		ged_dvfs_deinit_opp_cost();
 
@@ -3970,7 +3975,7 @@ GED_ERROR ged_dvfs_probe(int pid)
 		return GED_OK;
 	}
 
-	if (pid == GED_VSYNC_OFFSET_SYNC)	{
+	if (pid == GED_VSYNC_OFFSET_SYNC) {
 		g_ui32EventDebugStatus &= (~GED_EVENT_NOT_SYNC);
 		return GED_OK;
 	}
@@ -3994,7 +3999,7 @@ void ged_dvfs_enable_async_ratio(int enableAsync)
 	unsigned int tmp_sysram_val = 0;
 
 	GED_LOGI("[DVFS_ASYNC] %s async ratio in ged_dvfs",
-			enableAsync ? "enable" : "disable");
+		 enableAsync ? "enable" : "disable");
 	g_async_ratio_support = enableAsync;
 
 	// update sysram value
@@ -4074,6 +4079,7 @@ int ged_dvfs_get_fallback_tuning(void)
 void ged_dvfs_notify_power_off(void)
 {
 	ged_clk_rate_change_notify();
+	atomic_set(&g_gpu_loading_log, 0);
 	if (g_last_commit_type == GED_DVFS_FALLBACK_COMMIT)
 		g_fallback_idle++;
 }
@@ -4153,7 +4159,7 @@ GED_ERROR ged_dvfs_system_init(void)
 
 	/* initial as locked, signal when vsync_sw_notify */
 #ifdef ENABLE_COMMON_DVFS
-	gpu_dvfs_enable = (g_is_bringup == 1)? 0: 1;
+	gpu_dvfs_enable = (g_is_bringup == 1) ? 0 : 1;
 
 	gpu_util_history_init();
 
@@ -4219,7 +4225,7 @@ GED_ERROR ged_dvfs_system_init(void)
 	mtk_loading_base_dvfs_step_fp = ged_loading_base_dvfs_step;
 	mtk_get_loading_base_dvfs_step_fp = ged_get_loading_base_dvfs_step;
 
-	mtk_timer_base_dvfs_margin_fp =	ged_timer_base_dvfs_margin;
+	mtk_timer_base_dvfs_margin_fp = ged_timer_base_dvfs_margin;
 	mtk_get_timer_base_dvfs_margin_fp = ged_get_timer_base_dvfs_margin;
 
 	mtk_dvfs_loading_mode_fp = ged_dvfs_loading_mode;
@@ -4239,51 +4245,63 @@ GED_ERROR ged_dvfs_system_init(void)
 	spin_lock_init(&g_sSpinLock);
 
 	/* find node to support FASTDVFS (reduce mips) feature */
-	reduce_mips_dvfs_node = of_find_compatible_node(NULL, NULL, "mediatek,gpu_reduce_mips");
+	reduce_mips_dvfs_node =
+		of_find_compatible_node(NULL, NULL, "mediatek,gpu_reduce_mips");
 
 	if (unlikely(!reduce_mips_dvfs_node)) {
 		GED_LOGI("Failed to find reduce_mips_dvfs_node");
 	} else {
 		GED_LOGI("Success to find reduce_mips_dvfs_node");
-		of_property_read_u32(reduce_mips_dvfs_node, "reduce-mips-support",
-								&eb_policy_dts_flag);
+		of_property_read_u32(reduce_mips_dvfs_node,
+				     "reduce-mips-support",
+				     &eb_policy_dts_flag);
 	}
 
 	/* get min oppidx (limit min oppidx in gpueb) */
 	if (eb_policy_dts_flag == 1) {
 		get_min_oppidx = ged_get_min_oppidx();
-		GED_LOGI("dts support gpueb dvfs, min_oppidx=%u", get_min_oppidx);
+		GED_LOGI("dts support gpueb dvfs, min_oppidx=%u",
+			 get_min_oppidx);
 		mtk_set_fastdvfs_mode(POLICY_MODE);
 	} else
 		GED_LOGI("dts not support gpueb dvfs");
 
-	dvfs_loading_mode_node = of_find_compatible_node(NULL, NULL, "mediatek,gpu-loading-mode");
+	dvfs_loading_mode_node = of_find_compatible_node(
+		NULL, NULL, "mediatek,gpu-loading-mode");
 	if (unlikely(!dvfs_loading_mode_node)) {
 		GED_LOGI("Failed to find dvfs_loading_mode_node");
 	} else {
-		of_property_read_u32(dvfs_loading_mode_node, "dvfs-loading-mode",
-							&gx_dvfs_loading_mode);
-		of_property_read_u32(dvfs_loading_mode_node, "dvfs-workload-mode",
-							&gx_dvfs_workload_mode);
+		of_property_read_u32(dvfs_loading_mode_node,
+				     "dvfs-loading-mode",
+				     &gx_dvfs_loading_mode);
+		of_property_read_u32(dvfs_loading_mode_node,
+				     "dvfs-workload-mode",
+				     &gx_dvfs_workload_mode);
 	}
-	mtk_gpueb_sysram_write(SYSRAM_GPU_EB_LOADING_MODE, gx_dvfs_loading_mode);
+	mtk_gpueb_sysram_write(SYSRAM_GPU_EB_LOADING_MODE,
+			       gx_dvfs_loading_mode);
 
-	async_dvfs_node = of_find_compatible_node(NULL, NULL, "mediatek,gpu_async_ratio");
+	async_dvfs_node =
+		of_find_compatible_node(NULL, NULL, "mediatek,gpu_async_ratio");
 	if (unlikely(!async_dvfs_node)) {
 		GED_LOGI("Failed to find async_dvfs_node");
 	} else {
 		of_property_read_u32(async_dvfs_node, "async-ratio-support",
-							&g_async_ratio_support);
-		of_property_read_u32(async_dvfs_node, "async-virtual-table-support",
-							&g_async_virtual_table_support);
-		of_property_read_u32(async_dvfs_node, "async-oppnum-low", &g_min_async_oppnum);
-		of_property_read_u32(async_dvfs_node, "async-oppnum-eachmask", &g_oppnum_eachmask);
+				     &g_async_ratio_support);
+		of_property_read_u32(async_dvfs_node,
+				     "async-virtual-table-support",
+				     &g_async_virtual_table_support);
+		of_property_read_u32(async_dvfs_node, "async-oppnum-low",
+				     &g_min_async_oppnum);
+		of_property_read_u32(async_dvfs_node, "async-oppnum-eachmask",
+				     &g_oppnum_eachmask);
 		g_enable_lb_async = g_async_ratio_support;
 	}
 	ged_set_eb_dvfs_init_value();
 	ged_notify_eb_ged_ready();
 	// Find the largest oppidx whose stack freq does not repeat
-	g_async_id_threshold = get_max_oppidx_with_same_stack(ged_get_min_oppidx_real());
+	g_async_id_threshold =
+		get_max_oppidx_with_same_stack(ged_get_min_oppidx_real());
 	if (g_async_id_threshold != ged_get_min_oppidx_real())
 		g_same_stack_in_opp = true;
 
@@ -4298,7 +4316,8 @@ GED_ERROR ged_dvfs_system_init(void)
 
 	g_ged_dvfs_commit_idx = gpufreq_get_opp_num(TARGET_DEFAULT) - 1;
 	g_ged_dvfs_commit_top_idx = gpufreq_get_opp_num(TARGET_GPU) - 1;
-	g_ged_dvfs_commit_dual = (g_ged_dvfs_commit_top_idx << 8) | g_ged_dvfs_commit_idx;
+	g_ged_dvfs_commit_dual = (g_ged_dvfs_commit_top_idx << 8) |
+				 g_ged_dvfs_commit_idx;
 	g_last_def_commit_freq_id = g_ged_dvfs_commit_idx;
 
 	return GED_OK;
@@ -4329,4 +4348,3 @@ module_param(g_gpu_timer_based_emu, uint, 0644);
 
 module_param(gpu_opp_logs_enable, uint, 0644);
 #endif /* ENABLE_COMMON_DVFS */
-

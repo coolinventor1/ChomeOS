@@ -1,0 +1,260 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e47bc4ba_b4fca492",
+        "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
+        "patchSetId": 67
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:13:06Z",
+      "side": 1,
+      "message": "Doesn\u0027t MTK_CM_MGR_MT8196 depend on MTK_CM_MGR instead of MTK_CM_IPI?",
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e6e15e_489ae886",
+        "filename": "drivers/misc/mediatek/cm_mgr/Makefile",
+        "patchSetId": 67
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:13:06Z",
+      "side": 1,
+      "message": "Non-exist config. Remove",
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "328592d9_8a68a2f3",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:13:06Z",
+      "side": 1,
+      "message": "IS_REACHABLE",
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d6de47_8065f579",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:13:06Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to guard this",
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad74067_4fe5d262",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:13:06Z",
+      "side": 1,
+      "message": "CONFIG_MTK_TINYSYS_SSPM_V2 is not defined. Remove",
+      "range": {
+        "startLine": 215,
+        "startChar": 1,
+        "endLine": 267,
+        "endChar": 5
+      },
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255831ab_aac16866",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:13:06Z",
+      "side": 1,
+      "message": "Non-exist config. Remove",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 0
+      },
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f30dda1f_99537b28",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:13:06Z",
+      "side": 1,
+      "message": "Non-exist config. Remove",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 6
+      },
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f594d13e_b9e2862d",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:13:06Z",
+      "side": 1,
+      "message": "CONFIG_MTK_TINYSYS_SSPM_V2 is not defined. Remove",
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfbc153b_deb8ad63",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:13:06Z",
+      "side": 1,
+      "message": "static",
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "223bda14_ab3f9f4a",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:13:06Z",
+      "side": 1,
+      "message": "static",
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25eb06b0_035fda52",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:13:06Z",
+      "side": 1,
+      "message": "uppercase",
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e42604bb_8dce290e",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:13:06Z",
+      "side": 1,
+      "message": "#if IS_REACHABLE(CONFIG_MTK_DVFSRC)",
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3b59ae_a8bc2e45",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:13:06Z",
+      "side": 1,
+      "message": "#if IS_REACHABLE(CONFIG_MTK_DVFSRC)",
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41105859_96f9d96b",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T14:13:06Z",
+      "side": 1,
+      "message": "#if IS_READCHABLE(CONFIG_MTK_CM_IPI)",
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

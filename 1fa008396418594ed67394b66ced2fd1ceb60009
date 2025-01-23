@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbdb55dc_180c5fe2",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-23T06:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52c62f6c_83be8637",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 81
+      },
+      "revId": "1fa008396418594ed67394b66ced2fd1ceb60009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "932fc00b_d2df2b5a",
@@ -64,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b609441_738e134e",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-23T06:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "932fc00b_d2df2b5a",
+      "revId": "1fa008396418594ed67394b66ced2fd1ceb60009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3211c97b_d88f223c",
@@ -77,6 +119,24 @@
       "writtenOn": "2025-01-22T09:45:31Z",
       "side": 1,
       "message": "```suggestion\n\tdev_dbg(dev, \"%s: ipi_buf\u003d%p, ipi_buf_da\u003d%pad\\n\", __func__, ipi_buf, \u0026ipi_buf_da);\n```",
+      "revId": "1fa008396418594ed67394b66ced2fd1ceb60009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "314f3b5c_3e981524",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_ipi.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1565800
+      },
+      "writtenOn": "2025-01-23T06:52:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3211c97b_d88f223c",
       "revId": "1fa008396418594ed67394b66ced2fd1ceb60009",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

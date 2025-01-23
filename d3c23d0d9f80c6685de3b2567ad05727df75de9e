@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52ef5c1_44a76f87",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 3161,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-23T13:20:24Z",
+      "side": 1,
+      "message": "I actually don\u0027t understand why we need this check, and why we need to register pm notifier instead of simply using `pm_ops`. But maybe this is fine for CHROMIUM?\n\nI\u0027d love to hear some explanation from MTK, and also leaving as an unresolved comment to raise attention to the next Google reviewer.",
+      "range": {
+        "startLine": 3161,
+        "startChar": 13,
+        "endLine": 3161,
+        "endChar": 20
+      },
+      "revId": "d3c23d0d9f80c6685de3b2567ad05727df75de9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a64e243_81c18720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-23T15:42:28Z",
+      "side": 1,
+      "message": "Mostly just style fixes and some unused nodes that I have no idea what they are for.\n\nThe SPMI controller node needs to be reworked when upstreamed. It feels like two hardware controllers were combined into one.",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "694ca305_319df90b",

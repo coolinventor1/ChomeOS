@@ -205,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "647a7d4f_f71da9f2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 56
+      },
+      "lineNbr": 3465,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-23T02:02:41Z",
+      "side": 1,
+      "message": "Although Mali driver like uppercase more, upstream dts always uses lowercase. On other boards, mali driver will try get interrupt by uppercase first. If failed, it will try lowercase.\n\nIf this node would not be upstreamed at all (not even native mali part), I\u0027m fine with either one.",
+      "parentUuid": "05ea9f82_e582243e",
+      "range": {
+        "startLine": 3460,
+        "startChar": 0,
+        "endLine": 3465,
+        "endChar": 18
+      },
+      "revId": "d603484f1cb1b0b90eae60ba7ef7c91c47c18fa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2fdb58a_381d693e",

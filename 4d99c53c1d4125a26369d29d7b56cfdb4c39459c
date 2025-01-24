@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04951a90_fd598feb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-24T14:39:15Z",
+      "side": 1,
+      "message": "It\u0027s fine for landing downstream.\n\nFor upstreaming, this likely needs to be split into two patches: one for DRM DSI and one for DSI PHY.",
+      "revId": "4d99c53c1d4125a26369d29d7b56cfdb4c39459c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

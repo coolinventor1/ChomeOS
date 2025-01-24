@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44139c04_1230b2d2",
+        "filename": "drivers/platform/x86/intel/bxtwc_tmu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-01-24T03:47:08Z",
+      "side": 1,
+      "message": "We didn\u0027t really have any related changes in our tree, so I suppose this upstream change is fine, but just in case @lalithkraj@chromium.org for visibility.",
+      "revId": "4042fce5cd5d8aa411f01ca2acf7791e9a600430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

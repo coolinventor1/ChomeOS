@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "042f976b_2ecd2893",
+        "filename": "drivers/gpu/drm/etnaviv/etnaviv_dump.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-01-24T03:47:08Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "f86e3352_1ffa26d1",
+      "revId": "0de57184f29556ab8fa8d20857dd898f7bdeae8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "643fae28_035f6f20",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b53bd758_6648716f",
+        "filename": "drivers/gpu/drm/etnaviv/etnaviv_gpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-01-24T03:47:08Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "643fae28_035f6f20",
+      "revId": "0de57184f29556ab8fa8d20857dd898f7bdeae8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b011205c_0c50166c",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-23T09:31:41Z",
       "side": 0,
       "message": "According to https://patchwork.freedesktop.org/patch/616322/",
+      "revId": "0de57184f29556ab8fa8d20857dd898f7bdeae8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaa57821_daba0d6b",
+        "filename": "drivers/gpu/drm/fsl-dcu/fsl_dcu_drm_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-01-24T03:47:08Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b011205c_0c50166c",
       "revId": "0de57184f29556ab8fa8d20857dd898f7bdeae8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

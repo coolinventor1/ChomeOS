@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664e1968_130957af",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-01-24T03:47:08Z",
+      "side": 0,
+      "message": "@ribalda@chromium.org could you please review the conflict resolution in this file? Thanks!",
+      "revId": "f40e765dee4b58795acc7378cad5b78214f1f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df210a8_882e8a04",
+        "filename": "drivers/platform/x86/intel_bxtwc_tmu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-01-24T03:47:08Z",
+      "side": 0,
+      "message": "@aviuday@google.com for my education, could you explain how we ended up with this file being deleted? Thanks.",
+      "revId": "f40e765dee4b58795acc7378cad5b78214f1f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b80240b_18ed6324",
+        "filename": "drivers/rpmsg/qcom_glink_native.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-01-24T03:47:08Z",
+      "side": 0,
+      "message": "Would it make sense to resolve it to the upstream version, so that we avoid future conflict?\n\nAlso, actually there is a functional difference - current code will not bail out if qcom_glink_tx() returned an error, but there was no intent, while upstream will.\nThis was fixed by upstream in https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/drivers/rpmsg/qcom_glink_native.c?h\u003dv5.10.233\u0026id\u003d52ee4145252756c5271f57a08501f1a93bb1972a, so I think we should follow.\n\nFYI @seanpaul@chromium.org and @swboyd@chromium.org who seem to have touched this code in our tree.",
+      "revId": "f40e765dee4b58795acc7378cad5b78214f1f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

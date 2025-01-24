@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbc211a_9361125c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-24T14:20:46Z",
+      "side": 1,
+      "message": "This one is OK to change to `CHROMIUM` and land. Style issues can be fixed later.",
+      "revId": "034acda65b0a03aed9ab9331697582cf947ab5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caefee43_6ee73833",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 19
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-24T14:20:46Z",
+      "side": 1,
+      "message": "Nit: give a proper name.\n```suggestion\n\t\tpins-hpd {\n```",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 7
+      },
+      "revId": "034acda65b0a03aed9ab9331697582cf947ab5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caccd515_d00841e7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 19
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-24T14:20:46Z",
+      "side": 1,
+      "message": "Nit: proper name\n```suggestion\n\t\tpins-enable {\n```",
+      "revId": "034acda65b0a03aed9ab9331697582cf947ab5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcbc8b95_15b0cb47",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 19
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-24T14:20:46Z",
+      "side": 1,
+      "message": "Nit: alignment of folded line.\n```suggestion\n\t\t\tpinmux \u003d \u003cPINMUX_GPIO26__FUNC_GPIO26\u003e,\n\t\t\t\t \u003cPINMUX_GPIO33__FUNC_GPIO33\u003e;\n```",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 32
+      },
+      "revId": "034acda65b0a03aed9ab9331697582cf947ab5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

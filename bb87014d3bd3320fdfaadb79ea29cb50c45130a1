@@ -16,6 +16,24 @@
       "message": "Is there any dependency between these 2 drivers?",
       "revId": "bb87014d3bd3320fdfaadb79ea29cb50c45130a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca4adf5_1c2c461c",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 68
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3244983
+      },
+      "writtenOn": "2025-01-24T01:22:33Z",
+      "side": 1,
+      "message": "dram frequency will be fixed highest after dvfsrc init, and will not runtime adjust. \ndvfsrc start driver will trigger runtime dvfs by request.",
+      "parentUuid": "f0c37bf9_2d804bde",
+      "revId": "bb87014d3bd3320fdfaadb79ea29cb50c45130a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

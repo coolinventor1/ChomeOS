@@ -2556,6 +2556,9 @@ void mtk_dp_audio_update_plugged_status(struct mtk_dp *mtk_dp, bool video_enable
 
 	mutex_lock(&mtk_dp->update_plugged_status_lock);
 	if (mtk_dp->plugged_cb && mtk_dp->codec_dev) {
+		dev_err(mtk_dp->dev, "video_enable:%d, detect_monitor:%d\n",
+			video_enable,
+			mtk_dp->info[DP_ENCODER_ID_0].audio_cur_cfg.detect_monitor);
 		mtk_dp->plugged_cb(mtk_dp->codec_dev,
 				   video_enable &
 				   mtk_dp->info[DP_ENCODER_ID_0].audio_cur_cfg.detect_monitor);

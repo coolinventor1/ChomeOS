@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aceeadd2_447b6316",
+        "filename": "drivers/media/usb/uvc/uvc_driver.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-24T10:23:19Z",
+      "side": 1,
+      "message": "Unsure about this conflict, matched upstream code",
+      "revId": "4042fce5cd5d8aa411f01ca2acf7791e9a600430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "44139c04_1230b2d2",
         "filename": "drivers/platform/x86/intel/bxtwc_tmu.c",
         "patchSetId": 10

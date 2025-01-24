@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37dc7340_a92124af",
+        "filename": "drivers/gpu/drm/etnaviv/etnaviv_dump.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-24T10:23:19Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "f86e3352_1ffa26d1",
+      "revId": "0de57184f29556ab8fa8d20857dd898f7bdeae8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "643fae28_035f6f20",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ad0943_29833d18",
+        "filename": "drivers/gpu/drm/etnaviv/etnaviv_gpu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-24T10:23:19Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "643fae28_035f6f20",
+      "revId": "0de57184f29556ab8fa8d20857dd898f7bdeae8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b011205c_0c50166c",
@@ -101,6 +137,24 @@
       "writtenOn": "2025-01-24T03:47:08Z",
       "side": 0,
       "message": "Done",
+      "parentUuid": "b011205c_0c50166c",
+      "revId": "0de57184f29556ab8fa8d20857dd898f7bdeae8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a00625b9_8f690c35",
+        "filename": "drivers/gpu/drm/fsl-dcu/fsl_dcu_drm_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-24T10:23:19Z",
+      "side": 0,
+      "message": "Acknowledged",
       "parentUuid": "b011205c_0c50166c",
       "revId": "0de57184f29556ab8fa8d20857dd898f7bdeae8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

@@ -22,6 +22,30 @@
       },
       "revId": "d3c23d0d9f80c6685de3b2567ad05727df75de9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc548f6_b678c081",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 3161,
+      "author": {
+        "id": 1183309
+      },
+      "writtenOn": "2025-01-24T06:31:44Z",
+      "side": 1,
+      "message": "We found the eDP power domain didn\u0027t power off suspending using pm_ops.\nSo PM owner suggests us using pm notifier as workaround.\n\nWe will update this info in commit msg",
+      "parentUuid": "f52ef5c1_44a76f87",
+      "range": {
+        "startLine": 3161,
+        "startChar": 13,
+        "endLine": 3161,
+        "endChar": 20
+      },
+      "revId": "d3c23d0d9f80c6685de3b2567ad05727df75de9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -122,6 +122,24 @@
       "parentUuid": "2b80240b_18ed6324",
       "revId": "f40e765dee4b58795acc7378cad5b78214f1f1ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029b452d_5f71abf8",
+        "filename": "drivers/rpmsg/qcom_glink_native.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-01-24T16:45:05Z",
+      "side": 0,
+      "message": "glink isn\u0027t used on v5.10 because Trogdor isn\u0027t using this kernel and it\u0027s the only qcom chromeOS device. Any resolution you choose is fine. Maybe you can reset the file to match what is on v5.10.y so that it never conflicts again.",
+      "parentUuid": "bbdccf30_0218802d",
+      "revId": "f40e765dee4b58795acc7378cad5b78214f1f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

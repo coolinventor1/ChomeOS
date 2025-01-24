@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcac4605_cc2a10cc",
+        "filename": "drivers/platform/x86/intel_bxtwc_tmu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-24T10:30:07Z",
+      "side": 0,
+      "message": "The files that don\u0027t have conflict resolution markers (\u003c\u003c\u003c\u003c and \u003e\u003e\u003e\u003e) are done by the merge itself.",
+      "parentUuid": "afe3f3dd_a46bee59",
+      "revId": "f40e765dee4b58795acc7378cad5b78214f1f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b80240b_18ed6324",

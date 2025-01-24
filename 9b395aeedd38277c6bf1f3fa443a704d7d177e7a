@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f8946c_582c413e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183309
+      },
+      "writtenOn": "2025-01-24T00:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da4c7c84_e88f69b8",
+      "revId": "9b395aeedd38277c6bf1f3fa443a704d7d177e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d4c04b6_095aec85",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c1b7237_59a785bc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1183309
+      },
+      "writtenOn": "2025-01-24T00:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d4c04b6_095aec85",
+      "revId": "9b395aeedd38277c6bf1f3fa443a704d7d177e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e882c88_e942bd6d",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-01-23T05:33:57Z",
       "side": 1,
       "message": "Drop this. There is already a similar call below on line 95, and it is in the correct style (`dev_*()` and debug level).",
+      "revId": "9b395aeedd38277c6bf1f3fa443a704d7d177e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "133dc225_05f3c530",
+        "filename": "drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8196.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1183309
+      },
+      "writtenOn": "2025-01-24T00:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e882c88_e942bd6d",
       "revId": "9b395aeedd38277c6bf1f3fa443a704d7d177e7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -128,6 +182,24 @@
       "writtenOn": "2025-01-23T05:33:57Z",
       "side": 1,
       "message": "```suggestion\n\t * 3000 ~ 6000 microamp. RG_DSI_HSTX_LDO_REF_SEL is the offset from\n```",
+      "revId": "9b395aeedd38277c6bf1f3fa443a704d7d177e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66e75ac0_eec0eaa4",
+        "filename": "drivers/phy/mediatek/phy-mtk-mipi-dsi-mt8196.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1183309
+      },
+      "writtenOn": "2025-01-24T00:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88c2ba59_55cb16b7",
       "revId": "9b395aeedd38277c6bf1f3fa443a704d7d177e7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

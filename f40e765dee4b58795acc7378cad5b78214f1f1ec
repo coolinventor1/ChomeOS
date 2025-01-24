@@ -140,6 +140,24 @@
       "parentUuid": "bbdccf30_0218802d",
       "revId": "f40e765dee4b58795acc7378cad5b78214f1f1ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a24c6e_30e87723",
+        "filename": "drivers/rpmsg/qcom_glink_native.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-24T17:10:58Z",
+      "side": 0,
+      "message": "It won\u0027t conflict again, it gets saved in rr-cache and the auto-merger uses it to resolve them if they come again.",
+      "parentUuid": "029b452d_5f71abf8",
+      "revId": "f40e765dee4b58795acc7378cad5b78214f1f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

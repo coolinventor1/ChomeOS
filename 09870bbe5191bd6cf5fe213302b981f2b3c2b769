@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a164ccdc_238ee59c",
+        "filename": "drivers/remoteproc/mcupm/include/mcupm_driver.h",
+        "patchSetId": 68
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:35:47Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f25e04_fa309f8e",
+        "filename": "drivers/remoteproc/mcupm/include/mcupm_driver.h",
+        "patchSetId": 68
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:35:47Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ebb075b_23d69889",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:35:47Z",
+      "side": 1,
+      "message": "Undefined. Remove",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0e491f_ed020aee",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:35:47Z",
+      "side": 1,
+      "message": "Remove this line",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90223d2d_bb4b30c1",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:35:47Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdad01bc_02bf6438",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:35:47Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89c97fbf_d5ca1fce",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:35:47Z",
+      "side": 1,
+      "message": "Remove reduntant casting",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d62734_19d73650",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:35:47Z",
+      "side": 1,
+      "message": "Remove reduntant casting",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6f62d7_ee8526b6",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:35:47Z",
+      "side": 1,
+      "message": "Remove reduntant casting",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b20b3717_d3440dfe",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:35:47Z",
+      "side": 1,
+      "message": "Remove reduntant casting",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa978a8_39087b2d",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:35:47Z",
+      "side": 1,
+      "message": "dev_dbg",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31763668_b2b86981",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:35:47Z",
+      "side": 1,
+      "message": "dev_dbg",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

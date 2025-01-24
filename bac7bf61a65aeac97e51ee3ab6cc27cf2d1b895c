@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f8660d7_02cd9f5f",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 66
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T01:35:47Z",
+      "side": 1,
+      "message": "Also use `/* */`instead of `//`",
+      "parentUuid": "04faca12_d2f0ddaa",
+      "revId": "bac7bf61a65aeac97e51ee3ab6cc27cf2d1b895c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41e1e7af_8a8248b8",
         "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
         "patchSetId": 66

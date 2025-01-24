@@ -576,6 +576,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05baea20_014181d3",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 67
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T07:09:49Z",
+      "side": 1,
+      "message": "Is this being removed accidentally?",
+      "parentUuid": "1a5b0919_80c53576",
+      "revId": "b652fdede75c28bfb95287ed1231e74bf6ed7767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41105859_96f9d96b",
         "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
         "patchSetId": 67

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a02577fc_c2886055",
+        "filename": "drivers/misc/mediatek/Kconfig",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-24T13:15:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "010cb2dd_a291ea35",
+      "revId": "50885638d9d1d4fd60eb4c38504bae0f23f412fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e4e210f_2ab8f1e5",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-16T08:44:35Z",
       "side": 1,
       "message": "This Makefile is not included by `drivers/misc/Makefile` until the next patch. Please include it in this one instead.",
+      "revId": "50885638d9d1d4fd60eb4c38504bae0f23f412fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840b81b5_28da3fde",
+        "filename": "drivers/misc/mediatek/Makefile",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-24T13:15:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8e4e210f_2ab8f1e5",
       "revId": "50885638d9d1d4fd60eb4c38504bae0f23f412fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30b910f_d099e125",
+        "filename": "drivers/misc/mediatek/tinysys_scmi/protocol.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-24T13:15:00Z",
+      "side": 1,
+      "message": "This is still not fixed, but we probably have no time for this now.",
+      "parentUuid": "b453e410_014adf8b",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "50885638d9d1d4fd60eb4c38504bae0f23f412fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "182f37e1_9cf1d61a",
@@ -129,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb542bd_84d393ef",
+        "filename": "drivers/misc/mediatek/tinysys_scmi/tinysys-scmi-drv.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-24T13:15:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "182f37e1_9cf1d61a",
+      "range": {
+        "startLine": 156,
+        "startChar": 6,
+        "endLine": 156,
+        "endChar": 7
+      },
+      "revId": "50885638d9d1d4fd60eb4c38504bae0f23f412fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2340fe25_4897e629",
@@ -142,6 +226,30 @@
       "writtenOn": "2024-12-16T08:44:35Z",
       "side": 1,
       "message": "These lines are almost identical to those in `scmi_tinysys_common_get()`. Is ti possible to extract a common function for them?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 55
+      },
+      "revId": "50885638d9d1d4fd60eb4c38504bae0f23f412fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25faa986_888251ec",
+        "filename": "drivers/misc/mediatek/tinysys_scmi/tinysys.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-24T13:15:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2340fe25_4897e629",
       "range": {
         "startLine": 130,
         "startChar": 0,

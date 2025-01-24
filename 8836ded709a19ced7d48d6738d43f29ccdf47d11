@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ede72b_16309f9e",
+        "filename": "drivers/firmware/arm_scmi/Makefile",
+        "patchSetId": 72
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-24T13:15:00Z",
+      "side": 1,
+      "message": "Don\u0027t enable this by defualt.",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6093dd5c_283dcb47",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi-drv.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-24T13:15:00Z",
+      "side": 1,
+      "message": "It seems this file is only for debugging? Do we really want to land this driver?",
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06508eb9_ac8e7046",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi-drv.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-24T13:15:00Z",
+      "side": 1,
+      "message": "Let\u0027s fix the indentation here.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09573d92_c7f9dde2",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi-drv.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-24T13:15:00Z",
+      "side": 1,
+      "message": "I would love to remove these global variables... Not sure if we have time for this now.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 42
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79b0c1a_bd08c2fb",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi-drv.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-24T13:15:00Z",
+      "side": 1,
+      "message": "Debugging entries should go to debugfs, though we probably don\u0027t have enough time to migrate this.",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 14
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "638c060f_1b2ea8b0",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi-drv.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-24T13:15:00Z",
+      "side": 1,
+      "message": "Use `dev_*` variant.",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 11
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670c37bb_c4f09cd6",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi.h",
+        "patchSetId": 72
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-24T13:15:00Z",
+      "side": 1,
+      "message": "One variable a line.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8105dc54_4231893d",
+        "filename": "drivers/firmware/arm_scmi/tinysys.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-24T13:15:00Z",
+      "side": 1,
+      "message": "The whole indentation in this function is chaos.",
+      "range": {
+        "startLine": 93,
+        "startChar": 11,
+        "endLine": 93,
+        "endChar": 19
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f741d133_b023ba95",
+        "filename": "drivers/firmware/arm_scmi/tinysys.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-24T13:15:00Z",
+      "side": 1,
+      "message": "Remove this space.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 4
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a0c0ff_fd438ca8",
+        "filename": "drivers/misc/Kconfig",
+        "patchSetId": 72
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-24T13:15:00Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed after you changed the location.",
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

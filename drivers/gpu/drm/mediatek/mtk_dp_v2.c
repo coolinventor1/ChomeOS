@@ -2538,6 +2538,9 @@ void mtk_dp_audio_update_plugged_status_v2(struct mtk_dp *mtk_dp, bool video_ena
 
 	mutex_lock(&mtk_dp->update_plugged_status_lock);
 	if (mtk_dp->plugged_cb && mtk_dp->codec_dev) {
+		dev_err(mtk_dp->dev, "video_enable:%d, detect_monitor:%d\n",
+			video_enable,
+			mtk_dp->info[DP_ENCODER_ID_0].audio_cur_cfg.detect_monitor);
 		mtk_dp->plugged_cb(mtk_dp->codec_dev,
 				   video_enable &
 				   mtk_dp->info[DP_ENCODER_ID_0].audio_cur_cfg.detect_monitor);
@@ -4759,6 +4762,7 @@ static int mtk_dp_con_get_modes_v2(struct drm_connector *connector)
 	audio_caps->sad_count = drm_edid_to_sad(mtk_con->edid, &sads);
 	kfree(sads);
 	audio_caps->detect_monitor = drm_detect_monitor_audio(mtk_con->edid);
+	dev_err(mtk_dp->dev, "mtk_dp_con_get_modes detect_monitor: %d\n", audio_caps->detect_monitor);
 
 	ret = drm_connector_update_edid_property(&mtk_con->connector, mtk_con->edid);
 	if (ret) {
@@ -5515,6 +5519,7 @@ static int mtk_dp_audio_get_eld_v2(struct device *dev, void *data, uint8_t *buf,
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 	int id;
+	int i;
 
 	if (mtk_dp->mst_enable)
 		id = encoder_id_to_con_id(mtk_dp, DP_ENCODER_ID_0, DRM_DP_MST);
@@ -5527,6 +5532,29 @@ static int mtk_dp_audio_get_eld_v2(struct device *dev, void *data, uint8_t *buf,
 	} else {
 		memcpy(buf, mtk_dp->mtk_con[id]->connector.eld, len);
 	}
+
+	for (i=0;i<(len/16);i++)
+		dev_err(mtk_dp->dev,
+				"audio eld[%d]=%d, audio eld[%d]=%d, audio eld[%d]=%d, audio eld[%d]=%d,"
+				"audio eld[%d]=%d, audio eld[%d]=%d, audio eld[%d]=%d, audio eld[%d]=%d,"
+				"audio eld[%d]=%d, audio eld[%d]=%d, audio eld[%d]=%d, audio eld[%d]=%d,"
+				"audio eld[%d]=%d, audio eld[%d]=%d, audio eld[%d]=%d, audio eld[%d]=%d,\n",
+				i*16, mtk_dp->mtk_con[id]->connector.eld[i*16],
+				i*16+1, mtk_dp->mtk_con[id]->connector.eld[i*16+1],
+				i*16+2, mtk_dp->mtk_con[id]->connector.eld[i*16+2],
+				i*16+3, mtk_dp->mtk_con[id]->connector.eld[i*16+3],
+				i*16+4, mtk_dp->mtk_con[id]->connector.eld[i*16+4],
+				i*16+5, mtk_dp->mtk_con[id]->connector.eld[i*16+5],
+				i*16+6, mtk_dp->mtk_con[id]->connector.eld[i*16+6],
+				i*16+7, mtk_dp->mtk_con[id]->connector.eld[i*16+7],
+				i*16+8, mtk_dp->mtk_con[id]->connector.eld[i*16+8],
+				i*16+9, mtk_dp->mtk_con[id]->connector.eld[i*16+9],
+				i*16+10, mtk_dp->mtk_con[id]->connector.eld[i*16+10],
+				i*16+11, mtk_dp->mtk_con[id]->connector.eld[i*16+11],
+				i*16+12, mtk_dp->mtk_con[id]->connector.eld[i*16+12],
+				i*16+13, mtk_dp->mtk_con[id]->connector.eld[i*16+13],
+				i*16+14, mtk_dp->mtk_con[id]->connector.eld[i*16+14],
+				i*16+15, mtk_dp->mtk_con[id]->connector.eld[i*16+15]);
 
 	return 0;
 }

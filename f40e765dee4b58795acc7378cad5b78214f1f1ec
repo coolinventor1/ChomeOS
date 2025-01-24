@@ -158,6 +158,24 @@
       "parentUuid": "029b452d_5f71abf8",
       "revId": "f40e765dee4b58795acc7378cad5b78214f1f1ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e18df4f_7d50551d",
+        "filename": "drivers/rpmsg/qcom_glink_native.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-01-24T17:37:50Z",
+      "side": 0,
+      "message": "That will resolve the same conflict again, but if there are more changes to this file in the chromeos tree that aren\u0027t in the stable tree then there are potential future conflicts.",
+      "parentUuid": "b6a24c6e_30e87723",
+      "revId": "f40e765dee4b58795acc7378cad5b78214f1f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

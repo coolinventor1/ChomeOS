@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c33637c3_00248d0f",
+        "filename": "drivers/remoteproc/mcupm/include/mcupm_driver.h",
+        "patchSetId": 68
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T14:22:31Z",
+      "side": 1,
+      "message": "Actually I mean remove !define(...) since CONFIG_MTK_GMO_RAM_OPTIMIZE is non-existing config. Sorry for misleading",
+      "parentUuid": "4377fa13_c1355b74",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34f25e04_fa309f8e",
         "filename": "drivers/remoteproc/mcupm/include/mcupm_driver.h",
         "patchSetId": 68
@@ -73,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c4b48fa_3000f1da",
+        "filename": "drivers/remoteproc/mcupm/include/mcupm_driver.h",
+        "patchSetId": 68
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T14:22:31Z",
+      "side": 1,
+      "message": "Actually I mean remove !define(...) since CONFIG_MTK_GMO_RAM_OPTIMIZE is non-existing config. Sorry for misleading",
+      "parentUuid": "f5970a8f_38bc3a32",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ebb075b_23d69889",
         "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
         "patchSetId": 68
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "removed at patch set 70",
       "parentUuid": "2ebb075b_23d69889",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8acb429e_d4e9291c",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T14:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d52b6e5d_91180e9c",
       "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bb81083_c6ae8f20",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T14:22:31Z",
+      "side": 1,
+      "message": "Actually I mean remove !define(...) since CONFIG_MTK_GMO_RAM_OPTIMIZE is non-existing config. Sorry for misleading",
+      "parentUuid": "29fb90cd_87d20c0c",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90223d2d_bb4b30c1",
         "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
         "patchSetId": 68
@@ -172,6 +244,24 @@
       "side": 1,
       "message": "removed at patch set 70",
       "parentUuid": "90223d2d_bb4b30c1",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "344fc495_455a32a2",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T14:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9c4704d_6051e615",
       "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -211,6 +301,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d40e3c_9732082d",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T14:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3864bf4f_f05bb8d0",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89c97fbf_d5ca1fce",
@@ -242,6 +350,24 @@
       "side": 1,
       "message": "removed at patch set 70",
       "parentUuid": "89c97fbf_d5ca1fce",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed695f2c_928c0f82",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T14:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02bcebf1_0f19d17c",
       "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -281,6 +407,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c73218_698d16a6",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T14:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdc6f340_5a4d45e4",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c6f62d7_ee8526b6",
@@ -312,6 +456,24 @@
       "side": 1,
       "message": "removed at patch set 70",
       "parentUuid": "1c6f62d7_ee8526b6",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "931e66f7_92e81e68",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T14:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1256a3f3_5a263c02",
       "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -351,6 +513,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f31bb0_db5a456c",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T14:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41d74c85_a6449536",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3aa978a8_39087b2d",
@@ -386,6 +566,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12bed63d_0bcfa049",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T14:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30669a99_5d49a959",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31763668_b2b86981",
@@ -417,6 +615,24 @@
       "side": 1,
       "message": "fixed at patch set 70",
       "parentUuid": "31763668_b2b86981",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9796b989_228110b4",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-24T14:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8ace27f_1584472b",
       "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

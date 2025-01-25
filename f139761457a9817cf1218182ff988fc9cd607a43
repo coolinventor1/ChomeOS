@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a21e36e_bd355ce5",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 76
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-25T14:11:08Z",
+      "side": 1,
+      "message": "Move debug code to TEST-ONLY patch or remove",
+      "revId": "f139761457a9817cf1218182ff988fc9cd607a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a762753_d9ff858e",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 76
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-25T14:11:08Z",
+      "side": 1,
+      "message": "Move debug code to TEST-ONLY patch or remove",
+      "revId": "f139761457a9817cf1218182ff988fc9cd607a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbff774a_ddafcfa1",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 76
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-25T14:11:08Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "f139761457a9817cf1218182ff988fc9cd607a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0424aa7e_77b9a958",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 76
+      },
+      "lineNbr": 1150,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-25T14:11:08Z",
+      "side": 1,
+      "message": "Remove or move to TEST-ONLY patch.",
+      "range": {
+        "startLine": 1093,
+        "startChar": 0,
+        "endLine": 1150,
+        "endChar": 6
+      },
+      "revId": "f139761457a9817cf1218182ff988fc9cd607a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "832462c2_c443ed0d",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.h",
+        "patchSetId": 76
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-25T14:11:08Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "f139761457a9817cf1218182ff988fc9cd607a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d395ce18_be8948aa",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.h",
+        "patchSetId": 76
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-25T14:11:08Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "f139761457a9817cf1218182ff988fc9cd607a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f7db68_a88033ca",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.h",
+        "patchSetId": 76
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-25T14:11:08Z",
+      "side": 1,
+      "message": "Unused. Remove",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 23
+      },
+      "revId": "f139761457a9817cf1218182ff988fc9cd607a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

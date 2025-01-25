@@ -70,6 +70,24 @@
       "parentUuid": "c94cc571_b1b3e6e9",
       "revId": "7bc4b80a4a67d8ccd56ad0573b524a7fb57fb5b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4095e82e_8c123972",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-25T14:11:08Z",
+      "side": 1,
+      "message": "OK, I\u0027ll leave a note in bug as reminder. For now, I think this patch is ok for downstream after removing debug code and unused code",
+      "parentUuid": "d77f6992_d3e81d9f",
+      "revId": "7bc4b80a4a67d8ccd56ad0573b524a7fb57fb5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

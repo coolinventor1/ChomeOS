@@ -189,6 +189,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccbf4b5a_f8df208c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-25T16:19:34Z",
+      "side": 1,
+      "message": "Please see the feedback from the previous question.",
+      "parentUuid": "03d2bcc5_4673ea0f",
+      "range": {
+        "startLine": 945,
+        "startChar": 7,
+        "endLine": 945,
+        "endChar": 26
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef406a07_952b13fb",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
         "patchSetId": 9

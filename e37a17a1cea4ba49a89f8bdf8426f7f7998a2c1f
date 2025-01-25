@@ -73,6 +73,24 @@
       "message": "bool?",
       "revId": "e37a17a1cea4ba49a89f8bdf8426f7f7998a2c1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99bb0bc_fbef0f57",
+        "filename": "drivers/gpu/drm/mediatek/tlc_dp_hdcp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-25T16:19:34Z",
+      "side": 1,
+      "message": "The interface of tee is of type int, so the parameter passed is of type int.",
+      "parentUuid": "7b4e99fd_4503fe6c",
+      "revId": "e37a17a1cea4ba49a89f8bdf8426f7f7998a2c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

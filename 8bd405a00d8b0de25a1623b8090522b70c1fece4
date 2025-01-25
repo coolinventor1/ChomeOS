@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3976a031_39002fdc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-25T14:17:02Z",
+      "side": 1,
+      "message": "If the ret result of line 565 is 0, it means that the DPCD read is successful and the hdcp update is successful, so it will go to the end",
+      "parentUuid": "c0577819_4210657d",
+      "range": {
+        "startLine": 569,
+        "startChar": 7,
+        "endLine": 569,
+        "endChar": 10
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dfec9e5_137f1a7b",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
         "patchSetId": 9
@@ -106,6 +130,30 @@
       "writtenOn": "2025-01-22T04:54:44Z",
       "side": 1,
       "message": "The flow in this function looks really suspicious. Do you mean to run `dp_tx_hdcp1x_enable` regardless of the DPCD read result?",
+      "range": {
+        "startLine": 580,
+        "startChar": 7,
+        "endLine": 580,
+        "endChar": 26
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc0684f_dd9ff1c6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-25T14:17:02Z",
+      "side": 1,
+      "message": "Even if reading DPCD fails (lines 560 to 56), it will try to do hdcp again (line 562 goes into deadlock condition)",
+      "parentUuid": "1dfec9e5_137f1a7b",
       "range": {
         "startLine": 580,
         "startChar": 7,
@@ -152,6 +200,30 @@
       "writtenOn": "2025-01-22T04:54:44Z",
       "side": 1,
       "message": "You should not change the HW in `atomic_check`. It\u0027s possible that the userspace doesn\u0027t do anything after the check (though I don\u0027t think ChromeOS does that).\n\nThese should be moved to `atomic_enable` and `atomic_disable` instead.",
+      "range": {
+        "startLine": 4224,
+        "startChar": 2,
+        "endLine": 4224,
+        "endChar": 21
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f76a63_6c5b9ffd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 4224,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-25T14:17:02Z",
+      "side": 1,
+      "message": "user space can enable/disable HDCP by these property.",
+      "parentUuid": "ef406a07_952b13fb",
       "range": {
         "startLine": 4224,
         "startChar": 2,

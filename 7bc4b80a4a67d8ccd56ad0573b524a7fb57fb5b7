@@ -52,6 +52,24 @@
       "parentUuid": "c242c4a5_d6f36d86",
       "revId": "7bc4b80a4a67d8ccd56ad0573b524a7fb57fb5b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77f6992_d3e81d9f",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 3231837
+      },
+      "writtenOn": "2025-01-25T12:52:22Z",
+      "side": 1,
+      "message": "I will update the evaluation of combining 8192 and 8196 after CNY holidy. Shall we have this patch merged for now?",
+      "parentUuid": "c94cc571_b1b3e6e9",
+      "revId": "7bc4b80a4a67d8ccd56ad0573b524a7fb57fb5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "912ad4b1_277092d7",
+        "filename": "drivers/misc/mediatek/vmm/mtk-vmm-notifier-mt8196.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-25T06:03:06Z",
+      "side": 1,
+      "message": "The defines are used in several place, ealier to change.",
+      "parentUuid": "6db7fa7f_97b123c7",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 56
+      },
+      "revId": "56a09c913db5209b5b63f18b70a0e651f7feabcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d140837_2e3593e3",
         "filename": "drivers/misc/mediatek/vmm/mtk-vmm-notifier-mt8196.c",
         "patchSetId": 9
@@ -71,6 +95,30 @@
       "writtenOn": "2025-01-09T08:45:32Z",
       "side": 1,
       "message": "Static / global variables already get initialized to zero even without explicit zero initializors as they are placed in the BSS section. This is standard C.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "56a09c913db5209b5b63f18b70a0e651f7feabcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "241e2c2d_f7b2f59f",
+        "filename": "drivers/misc/mediatek/vmm/mtk-vmm-notifier-mt8196.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-25T06:03:06Z",
+      "side": 1,
+      "message": "Fix",
+      "parentUuid": "6d7a0f8c_bf5a2dd9",
       "range": {
         "startLine": 66,
         "startChar": 0,
@@ -130,6 +178,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f7db806_97dce1f6",
+        "filename": "drivers/misc/mediatek/vmm/mtk-vmm-notifier-mt8196.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-25T06:03:06Z",
+      "side": 1,
+      "message": "Fix",
+      "parentUuid": "152b90f0_768f89c0",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 0
+      },
+      "revId": "56a09c913db5209b5b63f18b70a0e651f7feabcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98f1fbda_bb196b28",
         "filename": "drivers/misc/mediatek/vmm/mtk-vmm-notifier-mt8196.c",
         "patchSetId": 9
@@ -141,6 +213,24 @@
       "writtenOn": "2025-01-09T08:03:39Z",
       "side": 1,
       "message": "Actually you are registering the driver. Anyway this is not needed.",
+      "revId": "56a09c913db5209b5b63f18b70a0e651f7feabcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f605326a_30b401c0",
+        "filename": "drivers/misc/mediatek/vmm/mtk-vmm-notifier-mt8196.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-25T06:03:06Z",
+      "side": 1,
+      "message": "Fix",
+      "parentUuid": "98f1fbda_bb196b28",
       "revId": "56a09c913db5209b5b63f18b70a0e651f7feabcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

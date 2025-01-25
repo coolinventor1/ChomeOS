@@ -16,6 +16,24 @@
       "message": "These do not seem like actual hardware devices. They do not belong in the device tree.",
       "revId": "f5a233a6805eb5eead7ec9ab9acc69b8d9a2ee1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8674c69_edd4e8a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-25T05:59:06Z",
+      "side": 1,
+      "message": "Change to regulator.",
+      "parentUuid": "ddd76fec_2100f725",
+      "revId": "f5a233a6805eb5eead7ec9ab9acc69b8d9a2ee1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

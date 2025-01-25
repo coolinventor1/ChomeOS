@@ -421,6 +421,12 @@ static const struct mtk_ddp_comp_funcs ddp_dpi = {
 	.encoder_index = mtk_dpi_encoder_index,
 };
 
+static const struct mtk_ddp_comp_funcs ddp_dpi_v2 = {
+	.start = mtk_dpi_start_v2,
+	.stop = mtk_dpi_stop_v2,
+	.encoder_index = mtk_dpi_encoder_index_v2,
+};
+
 static const struct mtk_ddp_comp_funcs ddp_dsc = {
 	.clk_enable = mtk_ddp_clk_enable,
 	.clk_disable = mtk_ddp_clk_disable,
@@ -777,7 +783,11 @@ int mtk_ddp_comp_init(struct device_node *node, struct mtk_ddp_comp *comp,
 	type = mtk_ddp_matches[comp_id].type;
 
 	comp->id = comp_id;
-	comp->funcs = mtk_ddp_matches[comp_id].funcs;
+
+	if(mtk_dpi_v2 && type == MTK_DPI)
+		comp->funcs = &ddp_dpi_v2;
+	else
+		comp->funcs = mtk_ddp_matches[comp_id].funcs;
 	/* Not all drm components have a DTS device node, such as ovl_adaptor,
 	 * which is the drm bring up sub driver
 	 */

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5505c088_9eb84300",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 78
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-26T11:56:15Z",
+      "side": 1,
+      "message": "Can we add more explanation around this driver? That is, briefly explain what these drivers do. If tinysys-scmi-drv.c is needed, please explain what it does, especially if it\u0027s only for debugging.",
+      "revId": "127f05d0339aa14164c88972a7fb0dd9829016a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "877e7e19_ba4f5a2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 78
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-26T11:56:15Z",
+      "side": 1,
+      "message": "I see you addressed most comments, but some of them are still unfixed and there\u0027s no explanation around them.",
+      "revId": "127f05d0339aa14164c88972a7fb0dd9829016a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b1353b_a29790cf",
+        "filename": "drivers/firmware/arm_scmi/tinysys.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-26T11:56:15Z",
+      "side": 1,
+      "message": "Brackets are not needed here.\n```suggestion\n\t\tif (cmd \u003d\u003d TINYSYS_COMMON_GET)\n\t\t\tmemcpy(rvalue, (t-\u003erx.buf), sizeof(struct scmi_tinysys_status));\n\t\telse\n\t\t\tmemcpy(rvalue, (t-\u003erx.buf), sizeof(struct scmi_tinysys_slbc_ctrl_status));\n```",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 3
+      },
+      "revId": "127f05d0339aa14164c88972a7fb0dd9829016a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

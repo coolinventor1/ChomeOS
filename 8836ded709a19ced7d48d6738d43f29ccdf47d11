@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1ae063d_e5827c3f",
+        "filename": "drivers/firmware/arm_scmi/Makefile",
+        "patchSetId": 72
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-26T11:56:15Z",
+      "side": 1,
+      "message": "Please jest remove this line.",
+      "parentUuid": "46ede72b_16309f9e",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6093dd5c_283dcb47",
         "filename": "drivers/firmware/arm_scmi/tinysys-scmi-drv.c",
         "patchSetId": 72
@@ -101,6 +125,30 @@
       "writtenOn": "2025-01-26T11:53:52Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "06508eb9_ac8e7046",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d27e1c05_8399f04f",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi-drv.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-26T11:56:15Z",
+      "side": 1,
+      "message": "Acknowledged",
       "parentUuid": "06508eb9_ac8e7046",
       "range": {
         "startLine": 12,
@@ -205,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19bd4195_b41bd39c",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi-drv.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-26T11:56:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "638c060f_1b2ea8b0",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 11
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "670c37bb_c4f09cd6",
@@ -241,6 +313,30 @@
       "writtenOn": "2025-01-26T11:53:52Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "670c37bb_c4f09cd6",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "511b48f7_c4617dcc",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi.h",
+        "patchSetId": 72
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-26T11:56:15Z",
+      "side": 1,
+      "message": "Acknowledged",
       "parentUuid": "670c37bb_c4f09cd6",
       "range": {
         "startLine": 19,
@@ -299,6 +395,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca11c95f_ca2f47a3",
+        "filename": "drivers/firmware/arm_scmi/tinysys.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-26T11:56:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8105dc54_4231893d",
+      "range": {
+        "startLine": 93,
+        "startChar": 11,
+        "endLine": 93,
+        "endChar": 19
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f741d133_b023ba95",
@@ -324,6 +444,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dcc4199_40774dbe",
+        "filename": "drivers/firmware/arm_scmi/tinysys.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-26T11:56:15Z",
+      "side": 1,
+      "message": "You changed these spaces to a tab, but this is still wrong.",
+      "parentUuid": "f741d133_b023ba95",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 4
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36a0c0ff_fd438ca8",
         "filename": "drivers/misc/Kconfig",
         "patchSetId": 72
@@ -335,6 +479,24 @@
       "writtenOn": "2025-01-24T13:15:00Z",
       "side": 1,
       "message": "I don\u0027t think this is needed after you changed the location.",
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15015e5a_2fb4ece7",
+        "filename": "drivers/misc/Kconfig",
+        "patchSetId": 72
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-26T11:56:15Z",
+      "side": 1,
+      "message": "This is still not fixed.",
+      "parentUuid": "36a0c0ff_fd438ca8",
       "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

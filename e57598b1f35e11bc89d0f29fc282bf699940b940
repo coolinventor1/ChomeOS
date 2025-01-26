@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb4d3f99_2b9bc27c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-26T17:30:50Z",
+      "side": 1,
+      "message": "I still think this should be moved to platform data, but I\u0027ll aceppt the current state due to the schedule.",
+      "parentUuid": "c6ab4965_a3996735",
+      "revId": "e57598b1f35e11bc89d0f29fc282bf699940b940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21b33bb5_2aa9451b",

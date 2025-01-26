@@ -192,6 +192,24 @@
       "parentUuid": "626b85f2_1370747f",
       "revId": "02a7a97b616c4bd6c1edcd257717a6c815fcd8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05562531_d38a30f9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5492,
+      "author": {
+        "id": 1515602
+      },
+      "writtenOn": "2025-01-26T02:30:52Z",
+      "side": 1,
+      "message": "when there is a error, return IRQ_NONE which means not handled as define.\n/**\n * enum irqreturn - irqreturn type values\n * @IRQ_NONE:\t\tinterrupt was not from this device or was not handled\n * @IRQ_HANDLED:\tinterrupt was handled by this device\n * @IRQ_WAKE_THREAD:\thandler requests to wake the handler thread\n */\nenum irqreturn {\n\tIRQ_NONE\t\t\u003d (0 \u003c\u003c 0),\n\tIRQ_HANDLED\t\t\u003d (1 \u003c\u003c 0),\n\tIRQ_WAKE_THREAD\t\t\u003d (1 \u003c\u003c 1),\n};",
+      "parentUuid": "208f9183_9d7a0cf2",
+      "revId": "02a7a97b616c4bd6c1edcd257717a6c815fcd8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

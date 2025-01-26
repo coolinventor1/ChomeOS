@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd60ca8_7d233e27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 78
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3544216
+      },
+      "writtenOn": "2025-01-26T13:13:10Z",
+      "side": 1,
+      "message": "These founctions of tinysys-scmi.h are implemented in tinysys-scmi-drv.c so it is not just only for debug.",
+      "parentUuid": "5505c088_9eb84300",
+      "revId": "127f05d0339aa14164c88972a7fb0dd9829016a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "877e7e19_ba4f5a2c",

@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ba36aab_ad8249c8",
+        "filename": "drivers/misc/mediatek/Kconfig",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3544216
+      },
+      "writtenOn": "2025-01-26T13:13:10Z",
+      "side": 1,
+      "message": "Complete modification and please help review it.",
+      "parentUuid": "010cb2dd_a291ea35",
+      "revId": "50885638d9d1d4fd60eb4c38504bae0f23f412fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e4e210f_2ab8f1e5",
@@ -66,6 +84,24 @@
       "writtenOn": "2025-01-24T13:15:00Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "8e4e210f_2ab8f1e5",
+      "revId": "50885638d9d1d4fd60eb4c38504bae0f23f412fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1daaf8_d4becee0",
+        "filename": "drivers/misc/mediatek/Makefile",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3544216
+      },
+      "writtenOn": "2025-01-26T13:13:10Z",
+      "side": 1,
+      "message": "tinysys_scmi driver have been moved to drivers/firmware/arm_scmi",
       "parentUuid": "8e4e210f_2ab8f1e5",
       "revId": "50885638d9d1d4fd60eb4c38504bae0f23f412fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -166,6 +202,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc45c88b_15073432",
+        "filename": "drivers/misc/mediatek/tinysys_scmi/protocol.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3544216
+      },
+      "writtenOn": "2025-01-26T13:13:10Z",
+      "side": 1,
+      "message": "These structures will been used by many other modules.\nNot recommended to change.",
+      "parentUuid": "b453e410_014adf8b",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "50885638d9d1d4fd60eb4c38504bae0f23f412fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "182f37e1_9cf1d61a",
@@ -213,6 +273,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4daaeed_4091fa01",
+        "filename": "drivers/misc/mediatek/tinysys_scmi/tinysys-scmi-drv.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 3544216
+      },
+      "writtenOn": "2025-01-26T13:13:10Z",
+      "side": 1,
+      "message": "Complete modification and please help review it.",
+      "parentUuid": "182f37e1_9cf1d61a",
+      "range": {
+        "startLine": 156,
+        "startChar": 6,
+        "endLine": 156,
+        "endChar": 7
+      },
+      "revId": "50885638d9d1d4fd60eb4c38504bae0f23f412fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2340fe25_4897e629",
@@ -249,6 +333,30 @@
       "writtenOn": "2025-01-24T13:15:00Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "2340fe25_4897e629",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 55
+      },
+      "revId": "50885638d9d1d4fd60eb4c38504bae0f23f412fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7bfa9c_b8bdefa3",
+        "filename": "drivers/misc/mediatek/tinysys_scmi/tinysys.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 3544216
+      },
+      "writtenOn": "2025-01-26T13:13:10Z",
+      "side": 1,
+      "message": "Complete modification and please help review it.",
       "parentUuid": "2340fe25_4897e629",
       "range": {
         "startLine": 130,

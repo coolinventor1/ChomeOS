@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9fd9eb7_03df46bc",
+        "filename": "drivers/firmware/arm_scmi/Makefile",
+        "patchSetId": 72
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-26T11:53:52Z",
+      "side": 1,
+      "message": "Remove it instead of comment out",
+      "parentUuid": "46ede72b_16309f9e",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6093dd5c_283dcb47",
         "filename": "drivers/firmware/arm_scmi/tinysys-scmi-drv.c",
         "patchSetId": 72
@@ -54,6 +78,30 @@
       "writtenOn": "2025-01-24T13:15:00Z",
       "side": 1,
       "message": "Let\u0027s fix the indentation here.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87501254_90c91722",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi-drv.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-26T11:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06508eb9_ac8e7046",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -135,6 +183,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8ce0cc7_5de51ab8",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi-drv.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-26T11:53:52Z",
+      "side": 1,
+      "message": "dev_notice? dev_dbg will not print the message by default",
+      "parentUuid": "638c060f_1b2ea8b0",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 11
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "670c37bb_c4f09cd6",
         "filename": "drivers/firmware/arm_scmi/tinysys-scmi.h",
         "patchSetId": 72
@@ -146,6 +218,30 @@
       "writtenOn": "2025-01-24T13:15:00Z",
       "side": 1,
       "message": "One variable a line.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 16
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30484c9_f55faee8",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi.h",
+        "patchSetId": 72
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-26T11:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "670c37bb_c4f09cd6",
       "range": {
         "startLine": 19,
         "startChar": 1,
@@ -169,6 +265,30 @@
       "writtenOn": "2025-01-24T13:15:00Z",
       "side": 1,
       "message": "The whole indentation in this function is chaos.",
+      "range": {
+        "startLine": 93,
+        "startChar": 11,
+        "endLine": 93,
+        "endChar": 19
+      },
+      "revId": "8836ded709a19ced7d48d6738d43f29ccdf47d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9872609_15fcf808",
+        "filename": "drivers/firmware/arm_scmi/tinysys.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-26T11:53:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8105dc54_4231893d",
       "range": {
         "startLine": 93,
         "startChar": 11,

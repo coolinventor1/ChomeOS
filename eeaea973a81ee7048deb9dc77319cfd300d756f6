@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7182376_116affb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 78
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-01-26T11:58:17Z",
+      "side": 1,
+      "message": "Ping for the replies for Hsin-Te\u0027s questions.",
+      "revId": "eeaea973a81ee7048deb9dc77319cfd300d756f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

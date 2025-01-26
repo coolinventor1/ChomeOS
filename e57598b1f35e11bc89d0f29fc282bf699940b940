@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e7b961_cf95e7ec",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-26T10:01:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21b33bb5_2aa9451b",
+      "revId": "e57598b1f35e11bc89d0f29fc282bf699940b940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7806e1ac_d1ac24eb",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-14T09:30:53Z",
       "side": 1,
       "message": "Copy the comments from CL:6073897\n\u003eThere should be nothing special about SRAM.\n\n\n```suggestion\n\t\t\tcompatible \u003d \"mmio-sram\";\n```",
+      "revId": "e57598b1f35e11bc89d0f29fc282bf699940b940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96c9768_1c71a214",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 2649,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-26T10:01:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7806e1ac_d1ac24eb",
       "revId": "e57598b1f35e11bc89d0f29fc282bf699940b940",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +118,24 @@
       "writtenOn": "2025-01-14T09:30:53Z",
       "side": 1,
       "message": "Copy the comments from CL:6073897\n\u003ePrefer generic-ish name. Also, SRAM regions must follow the regex pattern: ^([a-z0-9]*-)?sram(-section)?@[a-f0-9]+$\n```suggestion\n\t\t\tscmi_tx_shmem: mailbox-sram@0 {\n```",
+      "revId": "e57598b1f35e11bc89d0f29fc282bf699940b940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92af491_8b710bf1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 2656,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-26T10:01:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f0fa496_a1c4b6a1",
       "revId": "e57598b1f35e11bc89d0f29fc282bf699940b940",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -34,7 +34,10 @@ mediatek-drm-hdmi-objs := mtk_cec.o \
 obj-$(CONFIG_DRM_MEDIATEK_HDMI) += mediatek-drm-hdmi.o
 
 mtk-dp-objs := mtk_dp.o \
-		mtk_dp_v2.o \
-		mtk_dp_mst.o
+		  mtk_dp_v2.o \
+		  mtk_dp_mst.o \
+		  tlc_dp_hdcp.o \
+		  mtk_dp_hdcp1x.o \
+		  mtk_dp_hdcp2.o
 
 obj-$(CONFIG_DRM_MEDIATEK_DP) += mtk-dp.o

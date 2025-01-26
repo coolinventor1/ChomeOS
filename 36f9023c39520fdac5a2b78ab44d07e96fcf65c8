@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5125daa_f8502405",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-26T08:02:15Z",
+      "side": 1,
+      "message": "This API will return NULL.\n```\nstruct resource *platform_get_resource(struct platform_device *dev,\n\t\t\t\t       unsigned int type, unsigned int num)\n{\n\tint i;\n\n\tfor (i \u003d 0; i \u003c dev-\u003enum_resources; i++) {\n\t\tstruct resource *r \u003d \u0026dev-\u003eresource[i];\n\n\t\tif (type \u003d\u003d resource_type(r) \u0026\u0026 num-- \u003d\u003d 0)\n\t\t\treturn r;\n\t}\n\treturn NULL;\n}\n```\nYou should use `!IS_ERR_OR_NULL()` or `add the NULL handling` to avoid the return NULL case.\n\nThis causes the crash in `regs-\u003estart` at he next line on MT8188.",
+      "range": {
+        "startLine": 2336,
+        "startChar": 6,
+        "endLine": 2336,
+        "endChar": 12
+      },
+      "revId": "36f9023c39520fdac5a2b78ab44d07e96fcf65c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

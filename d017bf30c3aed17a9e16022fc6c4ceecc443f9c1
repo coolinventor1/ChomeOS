@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897ad2a0_509ca302",
+        "filename": "drivers/gpu/drm/mediatek/tlc_dp_hdcp.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-26T14:27:15Z",
+      "side": 1,
+      "message": "All the `tee_client_xxx` APIs should be scope by `#IS_ENABLE(CONFIG_TEE)`.\nOtherwise, it\u0027ll cause build error on the platfrom without `COCNFIG_TEE`.\n\n\nThe same as others `tee_client_xxx` APIs below.",
+      "range": {
+        "startLine": 112,
+        "startChar": 20,
+        "endLine": 112,
+        "endChar": 43
+      },
+      "revId": "d017bf30c3aed17a9e16022fc6c4ceecc443f9c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

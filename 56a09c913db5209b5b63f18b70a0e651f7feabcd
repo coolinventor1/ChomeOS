@@ -84,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b72348e6_26df75a1",
+        "filename": "drivers/misc/mediatek/vmm/mtk-vmm-notifier-mt8196.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-26T09:59:58Z",
+      "side": 1,
+      "message": "Fix",
+      "parentUuid": "5d140837_2e3593e3",
+      "revId": "56a09c913db5209b5b63f18b70a0e651f7feabcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d7a0f8c_bf5a2dd9",
         "filename": "drivers/misc/mediatek/vmm/mtk-vmm-notifier-mt8196.c",
         "patchSetId": 9

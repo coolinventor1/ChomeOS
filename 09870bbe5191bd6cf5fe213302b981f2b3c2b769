@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e96a763_24b01d4f",
+        "filename": "drivers/remoteproc/mcupm/include/mcupm_driver.h",
+        "patchSetId": 68
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-26T05:18:41Z",
+      "side": 1,
+      "message": "This part is for the MET debug tool, which is currently not supported, so we will remove it directly.",
+      "parentUuid": "c33637c3_00248d0f",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34f25e04_fa309f8e",
         "filename": "drivers/remoteproc/mcupm/include/mcupm_driver.h",
         "patchSetId": 68
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "Actually I mean remove !define(...) since CONFIG_MTK_GMO_RAM_OPTIMIZE is non-existing config. Sorry for misleading",
       "parentUuid": "f5970a8f_38bc3a32",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b4fe07_22b9c4b5",
+        "filename": "drivers/remoteproc/mcupm/include/mcupm_driver.h",
+        "patchSetId": 68
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-26T05:18:41Z",
+      "side": 1,
+      "message": "This part is for the MET debug tool, which is currently not supported, so we will remove it directly.",
+      "parentUuid": "4c4b48fa_3000f1da",
       "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -209,6 +245,24 @@
       "side": 1,
       "message": "Actually I mean remove !define(...) since CONFIG_MTK_GMO_RAM_OPTIMIZE is non-existing config. Sorry for misleading",
       "parentUuid": "29fb90cd_87d20c0c",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b34b8e_191c470e",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-01-26T05:18:41Z",
+      "side": 1,
+      "message": "This part is for the MET debug tool, which is currently not supported, so we will remove it directly.",
+      "parentUuid": "1bb81083_c6ae8f20",
       "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

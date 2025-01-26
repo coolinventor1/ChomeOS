@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ecc2d37_97848c71",
+        "filename": "drivers/misc/mediatek/Makefile",
+        "patchSetId": 73
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-26T10:57:06Z",
+      "side": 1,
+      "message": "yes, done",
+      "parentUuid": "51c6a2ae_40254423",
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc48e177_ac893898",
@@ -70,6 +88,30 @@
         "id": 1587329
       },
       "writtenOn": "2025-01-25T14:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc48e177_ac893898",
+      "range": {
+        "startLine": 5,
+        "startChar": 21,
+        "endLine": 5,
+        "endChar": 24
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9fbb09_0e37c8d2",
+        "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
+        "patchSetId": 73
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-26T10:57:06Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "fc48e177_ac893898",
@@ -132,6 +174,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb3d3a0c_bf68662a",
+        "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
+        "patchSetId": 73
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-26T10:57:06Z",
+      "side": 1,
+      "message": "This is used for communication with SSPM. Besides CM-IPI, there are other ways to communicate. Internally, we might use other communication methods, so this config is not set as mandatory. For mt8196, CM-IPI is mandatory and has already been corrected.",
+      "parentUuid": "b23d11dd_aa965023",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c00b8635_91f9c332",
         "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
         "patchSetId": 73
@@ -164,6 +230,30 @@
         "id": 1587329
       },
       "writtenOn": "2025-01-25T14:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c00b8635_91f9c332",
+      "range": {
+        "startLine": 23,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd54824e_7525fb26",
+        "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
+        "patchSetId": 73
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-26T10:57:06Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "c00b8635_91f9c332",
@@ -224,6 +314,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b56393b_de0809ff",
+        "filename": "drivers/misc/mediatek/cm_mgr/Makefile",
+        "patchSetId": 73
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-26T10:57:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc408678_8768819a",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2bef4be_e080af97",
@@ -258,6 +372,30 @@
         "id": 1587329
       },
       "writtenOn": "2025-01-25T14:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2bef4be_e080af97",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61bd4cbb_4d63e405",
+        "filename": "drivers/misc/mediatek/cm_mgr/Makefile",
+        "patchSetId": 73
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-26T10:57:06Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "e2bef4be_e080af97",
@@ -318,6 +456,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "066896b9_5c44bd4d",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_ipi.c",
+        "patchSetId": 73
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-26T10:57:06Z",
+      "side": 1,
+      "message": "yes, done",
+      "parentUuid": "b9e06283_6bb13f7d",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 16
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c9584f8_6d09f397",
@@ -352,6 +514,30 @@
         "id": 1587329
       },
       "writtenOn": "2025-01-25T14:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c9584f8_6d09f397",
+      "range": {
+        "startLine": 213,
+        "startChar": 61,
+        "endLine": 213,
+        "endChar": 76
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d813b8_29b82e08",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 73
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-26T10:57:06Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "0c9584f8_6d09f397",
@@ -412,6 +598,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a19dee_821abc34",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 73
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-26T10:57:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36ccfab1_aec6a37a",
+      "range": {
+        "startLine": 218,
+        "startChar": 3,
+        "endLine": 218,
+        "endChar": 10
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc197f47_9f9bacf4",
@@ -446,6 +656,30 @@
         "id": 1587329
       },
       "writtenOn": "2025-01-25T14:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc197f47_9f9bacf4",
+      "range": {
+        "startLine": 228,
+        "startChar": 12,
+        "endLine": 228,
+        "endChar": 26
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39536bb9_c3cfc28b",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 73
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-26T10:57:06Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "cc197f47_9f9bacf4",
@@ -496,6 +730,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "576fa931_0c8983b6",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 73
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-26T10:57:06Z",
+      "side": 1,
+      "message": "To enhance readability, an indentation was left",
+      "parentUuid": "4ad66785_2efc7a6d",
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46dd2810_03b14b4f",
         "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
         "patchSetId": 73
@@ -530,6 +782,30 @@
       "writtenOn": "2025-01-25T14:46:07Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "46dd2810_03b14b4f",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 455,
+        "endChar": 6
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d97912d_2c4edf60",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.c",
+        "patchSetId": 73
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-26T10:57:06Z",
+      "side": 1,
+      "message": "It can be not necessary, dropped",
       "parentUuid": "46dd2810_03b14b4f",
       "range": {
         "startLine": 455,
@@ -590,6 +866,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae69c3ae_920bfef9",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 73
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-26T10:57:06Z",
+      "side": 1,
+      "message": "after removing \"__weak int cm_mgr_to_sspm_command_common\", this part is no longer needed",
+      "parentUuid": "989494f2_ae52b298",
+      "range": {
+        "startLine": 248,
+        "startChar": 1,
+        "endLine": 248,
+        "endChar": 36
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0df6acdc_1c5c5179",
         "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
         "patchSetId": 73
@@ -635,6 +935,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e3509e_2981d663",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 73
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-26T10:57:06Z",
+      "side": 1,
+      "message": "dropped",
+      "parentUuid": "0df6acdc_1c5c5179",
+      "range": {
+        "startLine": 306,
+        "startChar": 1,
+        "endLine": 306,
+        "endChar": 37
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "652a3aba_6c4702a5",
@@ -663,6 +987,24 @@
         "id": 1587329
       },
       "writtenOn": "2025-01-25T14:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "652a3aba_6c4702a5",
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0343b9_471793e7",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 73
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-26T10:57:06Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "652a3aba_6c4702a5",

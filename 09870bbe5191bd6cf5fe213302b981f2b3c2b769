@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46af8ab8_6fcc03d1",
+        "filename": "drivers/remoteproc/mcupm/include/mcupm_driver.h",
+        "patchSetId": 68
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-26T07:46:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0e96a763_24b01d4f",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34f25e04_fa309f8e",
@@ -139,6 +157,24 @@
       "side": 1,
       "message": "This part is for the MET debug tool, which is currently not supported, so we will remove it directly.",
       "parentUuid": "4c4b48fa_3000f1da",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b326553a_e37377cb",
+        "filename": "drivers/remoteproc/mcupm/include/mcupm_driver.h",
+        "patchSetId": 68
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-26T07:46:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "35b4fe07_22b9c4b5",
       "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -263,6 +299,24 @@
       "side": 1,
       "message": "This part is for the MET debug tool, which is currently not supported, so we will remove it directly.",
       "parentUuid": "1bb81083_c6ae8f20",
+      "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f872d1_7f4a7de4",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-26T07:46:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e8b34b8e_191c470e",
       "revId": "09870bbe5191bd6cf5fe213302b981f2b3c2b769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

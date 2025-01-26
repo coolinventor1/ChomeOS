@@ -292,6 +292,30 @@
       },
       "revId": "f139761457a9817cf1218182ff988fc9cd607a43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2016d8dd_6a5d6128",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts_mt8196.h",
+        "patchSetId": 76
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 3231837
+      },
+      "writtenOn": "2025-01-26T12:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80a739ae_970c0094",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 23
+      },
+      "revId": "f139761457a9817cf1218182ff988fc9cd607a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

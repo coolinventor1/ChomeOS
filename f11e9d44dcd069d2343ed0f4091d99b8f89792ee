@@ -34,6 +34,23 @@
       "parentUuid": "c5bccd77_65ca7492",
       "revId": "f11e9d44dcd069d2343ed0f4091d99b8f89792ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ee708e_97edf9bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2025-01-27T03:26:40Z",
+      "side": 1,
+      "message": "Hsin-Te, just want to check if this is a misclicked abandon?",
+      "revId": "f11e9d44dcd069d2343ed0f4091d99b8f89792ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

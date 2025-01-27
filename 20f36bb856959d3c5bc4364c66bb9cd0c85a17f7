@@ -142,6 +142,24 @@
       "parentUuid": "de5d1e97_c2ce73fb",
       "revId": "20f36bb856959d3c5bc4364c66bb9cd0c85a17f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4807db81_68ac17f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-27T06:38:27Z",
+      "side": 1,
+      "message": "If this is exactly the version you sent to upstream. Please follow https://www.chromium.org/chromium-os/developer-library/guides/kernel/kernel-development/#upstream-backport-fromlist-and-you. Especially, we want to see something like `(am from https://lore.kernel.org/patchwork/patch/1060242/)` in commit message",
+      "parentUuid": "ff69dee6_2b7cc22c",
+      "revId": "20f36bb856959d3c5bc4364c66bb9cd0c85a17f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

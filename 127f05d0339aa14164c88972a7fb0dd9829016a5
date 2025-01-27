@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ffeb31_5dd450c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 78
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3544216
+      },
+      "writtenOn": "2025-01-27T05:22:03Z",
+      "side": 1,
+      "message": "Have checked all and it is fixed.",
+      "parentUuid": "877e7e19_ba4f5a2c",
+      "revId": "127f05d0339aa14164c88972a7fb0dd9829016a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19b1353b_a29790cf",
@@ -66,6 +84,30 @@
       "writtenOn": "2025-01-26T11:56:15Z",
       "side": 1,
       "message": "Brackets are not needed here.\n```suggestion\n\t\tif (cmd \u003d\u003d TINYSYS_COMMON_GET)\n\t\t\tmemcpy(rvalue, (t-\u003erx.buf), sizeof(struct scmi_tinysys_status));\n\t\telse\n\t\t\tmemcpy(rvalue, (t-\u003erx.buf), sizeof(struct scmi_tinysys_slbc_ctrl_status));\n```",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 3
+      },
+      "revId": "127f05d0339aa14164c88972a7fb0dd9829016a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5360d8_39db0abf",
+        "filename": "drivers/firmware/arm_scmi/tinysys.c",
+        "patchSetId": 78
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 3544216
+      },
+      "writtenOn": "2025-01-27T05:22:03Z",
+      "side": 1,
+      "message": "Have removed it and it is fixed.",
+      "parentUuid": "19b1353b_a29790cf",
       "range": {
         "startLine": 132,
         "startChar": 0,

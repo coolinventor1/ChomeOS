@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61fe9775_bc6b0216",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 61
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T07:48:27Z",
+      "side": 1,
+      "message": "So I think this should really be combined with the `vdisp` driver. AFAIK the only difference between them is the `hw-ccf` register offset and bit offset.\n\nHaving two drivers that basically handle the same hardware is not encouraged. Worse yet, they are doing things slightly differently. The `vdisp` driver is in better shape at this point.",
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e178166f_9361ee15",
+        "filename": "drivers/soc/mediatek/mtk-vmm-drv.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T07:48:27Z",
+      "side": 1,
+      "message": "Nit: This can be simplified.. `dev_err_probe()` prints out the actual error code (symbolized) so you don\u0027t need to have different error messages for different codes.\n\n```suggestion\n\tif (IS_ERR(main_drv-\u003ehwccf_regmap))\n\t\treturn dev_err_probe(\u0026pdev-\u003edev, PTR_ERR(main_drv-\u003ehwccf_regmap), \"cannot find hwccf controller.\\n\");\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa86f94d_27786eb9",
+        "filename": "drivers/soc/mediatek/mtk-vmm-drv.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T07:48:27Z",
+      "side": 1,
+      "message": "Why do you need to make a child device? This driver does nothing else. Can you just combine the two drivers?\n\nFor comparison, the `vdisp` driver doesn\u0027t have two levels.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d3d7a6_0e9a9129",
+        "filename": "drivers/soc/mediatek/mtk-vmm-drv.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T07:48:27Z",
+      "side": 1,
+      "message": "This doesn\u0027t make sense. The only child node is the regulator node, and that doesn\u0027t have a compatible string. So this call basically creates a child device that can\u0027t do anything.\n\nPlease remove this.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4eb1555_971f9724",
+        "filename": "drivers/soc/mediatek/mtk-vmm-drv.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T07:48:27Z",
+      "side": 1,
+      "message": "Please make the name match the filename of the `.ko` file built.",
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96dee44a_f905d82e",
+        "filename": "drivers/soc/mediatek/mtk-vmm-subsys.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T07:48:27Z",
+      "side": 1,
+      "message": "Style: should use space not tab before `enable`.\n\n```suggestion\n\tu32 hwccf_ctrl_status \u003d enable ? HW_CCF_BACKUP2_SET_STATUS : HW_CCF_BACKUP2_CLR_STATUS;\n```",
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f22f2d1_2d90d3a6",
+        "filename": "drivers/soc/mediatek/mtk-vmm-subsys.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T07:48:27Z",
+      "side": 1,
+      "message": "Should still write to `hwccf` even if VCP is not up, so when it does come up, the last request is handled correctly.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0219475_a3dfcc96",
+        "filename": "drivers/soc/mediatek/mtk-vmm-subsys.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T07:48:27Z",
+      "side": 1,
+      "message": "Make it 1 or 0.\n\n```suggestion\n\treturn !!(val \u0026 BIT(HW_CCF_AP_VOTER_BIT));\n```",
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ce63ba_7f759245",
+        "filename": "drivers/soc/mediatek/mtk-vmm-subsys.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T07:48:27Z",
+      "side": 1,
+      "message": "```suggestion\n\t.regulator_info \u003d mt8196_vmm_regulators,\n```",
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

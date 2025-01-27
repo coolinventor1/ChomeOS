@@ -270,6 +270,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c7ec3e0_ac5d5b11",
+        "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
+        "patchSetId": 73
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-27T13:06:30Z",
+      "side": 1,
+      "message": "For MT8196, the kernel CMMGR can only work properly if CM-IPI is enabled. The current implementation is sufficient for MT8196. If we need to add back cm_mgr_to_sspm_command_common support, can we do it during upstreaming?",
+      "parentUuid": "078d665b_34dda031",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c00b8635_91f9c332",
         "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
         "patchSetId": 73

@@ -222,6 +222,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ed39b58_fdd888a3",
+        "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
+        "patchSetId": 73
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-01-27T02:08:15Z",
+      "side": 1,
+      "message": "No.\nFor MT8196, CM-IPI is required, so I have set CM-IPI to be mandatory for CMMGR to probe.",
+      "parentUuid": "6beb3318_2e1bf95d",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c00b8635_91f9c332",
         "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
         "patchSetId": 73

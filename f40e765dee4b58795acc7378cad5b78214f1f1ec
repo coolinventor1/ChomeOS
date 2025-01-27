@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee32f1fb_8ee6985e",
+        "filename": "drivers/platform/x86/intel_bxtwc_tmu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-01-27T10:57:29Z",
+      "side": 0,
+      "message": "I see. That said, I\u0027m still curious why. Do we have some documentation on how the automerger does this?\n\nI\u0027ll mark this as resolved since it\u0027s not a problem wtih the CL, though.",
+      "parentUuid": "bcac4605_cc2a10cc",
+      "revId": "f40e765dee4b58795acc7378cad5b78214f1f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b80240b_18ed6324",

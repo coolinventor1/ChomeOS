@@ -16,6 +16,24 @@
       "message": "This is very likely to cause build test failures related to builtin \u0026 module driver dependency.\n\nMake sure build test can pass:\nhttps://docs.google.com/document/d/111yprwpoN8-bxrAh_B1c_1JzD4M0O42WCKpiCMKMISs/edit?tab\u003dt.0#bookmark\u003did.iyatt8qmnwon",
       "revId": "185c4ddcba602b8ddd670e5bbd5c3adf311974f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7adf1c60_71651a47",
+        "filename": "drivers/media/platform/mediatek/vcodec/Kconfig",
+        "patchSetId": 42
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-27T03:57:19Z",
+      "side": 1,
+      "message": "Can build pass with VIDEO_MEDIATEK_VCODEC_TEE: m / n /y",
+      "parentUuid": "035f30c4_4157229b",
+      "revId": "185c4ddcba602b8ddd670e5bbd5c3adf311974f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

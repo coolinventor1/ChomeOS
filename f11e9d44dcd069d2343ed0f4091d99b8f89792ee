@@ -51,6 +51,24 @@
       "message": "Hsin-Te, just want to check if this is a misclicked abandon?",
       "revId": "f11e9d44dcd069d2343ed0f4091d99b8f89792ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b3e30a4_79e2d759",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-27T03:33:40Z",
+      "side": 1,
+      "message": "No. This commit has been merged into CL:6184432 and is removed from tot. I heard that this change is somehow traced by MTK\u0027s tool, so  I just abandon this  and hope it helps.",
+      "parentUuid": "19ee708e_97edf9bf",
+      "revId": "f11e9d44dcd069d2343ed0f4091d99b8f89792ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

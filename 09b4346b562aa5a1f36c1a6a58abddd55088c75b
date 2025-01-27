@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c18647ee_5c481853",
+        "filename": "drivers/firmware/arm_scmi/Kconfig",
+        "patchSetId": 80
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-27T06:17:14Z",
+      "side": 1,
+      "message": "indent",
+      "revId": "09b4346b562aa5a1f36c1a6a58abddd55088c75b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160fed98_3f5377df",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi-drv.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-27T06:17:14Z",
+      "side": 1,
+      "message": "nit: this is also for debug.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "revId": "09b4346b562aa5a1f36c1a6a58abddd55088c75b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8018b32_880b050b",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi-drv.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-27T06:17:14Z",
+      "side": 1,
+      "message": "static?",
+      "revId": "09b4346b562aa5a1f36c1a6a58abddd55088c75b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "910c948d_4006cdca",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi-drv.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-27T06:17:14Z",
+      "side": 1,
+      "message": "dev_dbg",
+      "revId": "09b4346b562aa5a1f36c1a6a58abddd55088c75b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "209e4c9d_c0c75205",
+        "filename": "drivers/firmware/arm_scmi/tinysys-scmi-drv.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-27T06:17:14Z",
+      "side": 1,
+      "message": "should we move this to TEST-ONLY patch?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 6
+      },
+      "revId": "09b4346b562aa5a1f36c1a6a58abddd55088c75b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

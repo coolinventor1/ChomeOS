@@ -294,6 +294,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba54ac3d_eadd3527",
+        "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
+        "patchSetId": 73
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-01-27T19:34:59Z",
+      "side": 1,
+      "message": "We can\u0027t have conflicting options in Kconfig causing another platform to fail or perform poorly if the option is enabled. The Kconfig options need to work under the assumption that the driver will be enabled in a kernel that runs on any ARM platform.",
+      "parentUuid": "5c7ec3e0_ac5d5b11",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c00b8635_91f9c332",
         "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
         "patchSetId": 73

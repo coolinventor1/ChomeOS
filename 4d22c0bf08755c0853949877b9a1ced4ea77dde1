@@ -246,6 +246,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "078d665b_34dda031",
+        "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
+        "patchSetId": 73
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-27T03:02:59Z",
+      "side": 1,
+      "message": "In my opinion, adding `__weak int cm_mgr_to_sspm_command_common` back is more reasonable. I think what Stephen comment about that function is just asking you to remove `__weak`",
+      "parentUuid": "7ed39b58_fdd888a3",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c00b8635_91f9c332",
         "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
         "patchSetId": 73

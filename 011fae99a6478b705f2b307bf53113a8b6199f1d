@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c254ce1d_46888389",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 59
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-27T08:46:58Z",
+      "side": 1,
+      "message": "nit: `port_num \u003d DIV_ROUND_UP(eint-\u003ebase_pin_num[inst], 32);`",
+      "revId": "011fae99a6478b705f2b307bf53113a8b6199f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a71dcf_ad876931",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 59
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-27T08:46:58Z",
+      "side": 1,
+      "message": "goto line 600. kfree something which is not allocated is weird.",
+      "revId": "011fae99a6478b705f2b307bf53113a8b6199f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7cbe459_bda252e3",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 59
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-27T08:46:58Z",
+      "side": 1,
+      "message": "Is one of them supposed to be `eint-\u003ecur_mask`?",
+      "revId": "011fae99a6478b705f2b307bf53113a8b6199f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f63b498d_29002f7d",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 59
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-27T08:46:58Z",
+      "side": 1,
+      "message": "goto line 594",
+      "revId": "011fae99a6478b705f2b307bf53113a8b6199f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

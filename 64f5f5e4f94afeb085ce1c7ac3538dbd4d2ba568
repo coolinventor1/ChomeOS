@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e12094_a40b7dbe",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-27T08:46:58Z",
+      "side": 1,
+      "message": "maybe add __GFP_ZERO in flag is more suitable for your need.",
+      "revId": "64f5f5e4f94afeb085ce1c7ac3538dbd4d2ba568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0419c5b7_0d2381ee",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-27T08:46:58Z",
+      "side": 1,
+      "message": "I think you should goto line 432 instead",
+      "revId": "64f5f5e4f94afeb085ce1c7ac3538dbd4d2ba568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

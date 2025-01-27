@@ -34,6 +34,24 @@
       "parentUuid": "035f30c4_4157229b",
       "revId": "185c4ddcba602b8ddd670e5bbd5c3adf311974f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2482c02_97d42a27",
+        "filename": "drivers/media/platform/mediatek/vcodec/Kconfig",
+        "patchSetId": 42
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-27T03:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7adf1c60_71651a47",
+      "revId": "185c4ddcba602b8ddd670e5bbd5c3adf311974f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

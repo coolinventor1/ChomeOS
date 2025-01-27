@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7697965_c4c47ba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 80
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T06:49:01Z",
+      "side": 1,
+      "message": "All unresolved comments are style issues that can be ignored for downstream, though prefer that they be fixed.",
+      "revId": "b01e213c906df1d7177cad2eacc318eb6e46894b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "275864c5_44cc8026",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 80
+      },
+      "lineNbr": 2455,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T06:49:01Z",
+      "side": 1,
+      "message": "Node name should not have indexing.\n```suggestion\n\t\tsram@1c350000 {\n```",
+      "revId": "b01e213c906df1d7177cad2eacc318eb6e46894b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4ccdb7_7c1d064b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 80
+      },
+      "lineNbr": 2457,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T06:49:01Z",
+      "side": 1,
+      "message": "Just wondering: is the SRAM only 128 bytes? Or is it larger and only a portion is used. Same for the other SRAM block.",
+      "revId": "b01e213c906df1d7177cad2eacc318eb6e46894b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27fa0432_d1135a21",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 80
+      },
+      "lineNbr": 2469,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T06:49:01Z",
+      "side": 1,
+      "message": "Node name should be generic.\n\n```suggestion\n\t\ttinysys_mbox: mailbox@1c351000 {\n```",
+      "revId": "b01e213c906df1d7177cad2eacc318eb6e46894b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffea87e8_49d2db69",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 80
+      },
+      "lineNbr": 2482,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T06:49:01Z",
+      "side": 1,
+      "message": "Node name should not have indexing.\n\n\n\n```suggestion\n\t\tsram@1c360000 {\n```",
+      "revId": "b01e213c906df1d7177cad2eacc318eb6e46894b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

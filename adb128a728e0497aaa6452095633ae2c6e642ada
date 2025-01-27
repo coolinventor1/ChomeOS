@@ -52,6 +52,24 @@
       "parentUuid": "c6221043_55c7e061",
       "revId": "adb128a728e0497aaa6452095633ae2c6e642ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b923c2d_44146bf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561137
+      },
+      "writtenOn": "2025-01-27T06:16:24Z",
+      "side": 1,
+      "message": "The current version is compatible with all ICs without modifying the legacy IC.",
+      "parentUuid": "c6221043_55c7e061",
+      "revId": "adb128a728e0497aaa6452095633ae2c6e642ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

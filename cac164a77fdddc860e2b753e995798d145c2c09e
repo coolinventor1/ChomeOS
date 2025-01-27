@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea2a227_990c6726",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 61
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T08:03:29Z",
+      "side": 1,
+      "message": "CR+2, but if `vmm` driver gets merged with `vdisp` this CL will probably be abandoned.",
+      "revId": "cac164a77fdddc860e2b753e995798d145c2c09e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

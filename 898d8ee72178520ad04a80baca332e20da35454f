@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31893941_5b3ded6f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 81
+      },
+      "lineNbr": 2490,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T09:28:00Z",
+      "side": 1,
+      "message": "The address part (the number after `@`) must match the base address value given in the `reg` property. There will be a warning otherwise.\n\nAfter this is fixed, please change subject tag to `CHROMIUM`.\n\n```suggestion\n\t\t\tscmi_rx_shmem: mailbox-sram@1 {\n```",
+      "revId": "898d8ee72178520ad04a80baca332e20da35454f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

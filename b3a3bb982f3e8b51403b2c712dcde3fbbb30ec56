@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "603d8b5b_5f54888d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 61
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T07:04:18Z",
+      "side": 1,
+      "message": "For upstreaming this needs to be clearer.\n\n1. This is adding a device node, not \"support\", and not \"driver\"\n2. The commit message should not mention driver, since the device tree describes hardware.\n3. The commit message should explain what \"vdisp\" is, and why it is modeled without an address.\n\n```suggestion\nWIP: arm64: dts: mt8196: add vmm device node\n\nvmm is a power control module with an internal regulator that provides\npower to the individual power domains within the multimedia subsystem.\nThe regulator is controlled by the VCP firmware; and the operating\nsystem signals its requirement through a voting hardware block (hwccf).\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 50
+      },
+      "revId": "b3a3bb982f3e8b51403b2c712dcde3fbbb30ec56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625b314f_778e4209",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 61
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T07:04:18Z",
+      "side": 1,
+      "message": "The `hw-ccf` property name needs to be changed a bit when upstreamed.\n\nMight need to think if this \"regulator\" needs to reference a parent power domain.",
+      "revId": "b3a3bb982f3e8b51403b2c712dcde3fbbb30ec56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d5ca4d_0e49aa76",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 61
+      },
+      "lineNbr": 4822,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-27T07:04:18Z",
+      "side": 1,
+      "message": "Add vendor prefix and drop redundant parts of the property name.\n\nPlease also fix the driver to use the new name.\n\n```suggestion\n\t\t\tmediatek,hw-ccf \u003d \u003c\u0026mm_hwv\u003e;\n```",
+      "revId": "b3a3bb982f3e8b51403b2c712dcde3fbbb30ec56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

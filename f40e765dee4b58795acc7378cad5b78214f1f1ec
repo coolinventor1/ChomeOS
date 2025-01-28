@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "207d47ce_4142de9c",
+        "filename": "drivers/platform/x86/intel_bxtwc_tmu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-28T05:25:17Z",
+      "side": 0,
+      "message": "I\u0027m not sure, but i think it\u0027s done for changes that are not present in upstream/LTS but the chromeOS tree.",
+      "parentUuid": "ee32f1fb_8ee6985e",
+      "revId": "f40e765dee4b58795acc7378cad5b78214f1f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b80240b_18ed6324",

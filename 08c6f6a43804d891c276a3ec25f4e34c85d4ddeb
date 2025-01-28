@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90435f20_0bbf7d94",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-28T05:13:08Z",
+      "side": 1,
+      "message": "Although mt8188 support svp, this should split into different commit.",
+      "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e06408a_c8b6410c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-28T05:13:08Z",
+      "side": 1,
+      "message": "Do you accedientally change the dirver data of mt8195?",
+      "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de8f274e_8fbab7b7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-01-28T05:13:08Z",
+      "side": 1,
+      "message": "Do you accedientally change the dirver data of mt8195?",
+      "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52202019_affd3700",
+        "filename": "drivers/platform/x86/intel_bxtwc_tmu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-28T05:28:09Z",
+      "side": 0,
+      "message": "I mean files that are not present in upstream. For example in this CL, there is no such file drivers/platform/x86/intel/bxtwc_tmu.c present upstream.",
+      "parentUuid": "207d47ce_4142de9c",
+      "revId": "f40e765dee4b58795acc7378cad5b78214f1f1ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b80240b_18ed6324",

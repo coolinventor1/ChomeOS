@@ -34,6 +34,24 @@
       "parentUuid": "172385ed_f5b24964",
       "revId": "efcbed54e7c947b1b78ae3d6a85e6570751aab39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84fc9b1f_45827c74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2025-01-28T18:25:35Z",
+      "side": 1,
+      "message": "Close this comment for CQ+2, and forward it to b/379039599.",
+      "parentUuid": "5e069c71_b71ed306",
+      "revId": "efcbed54e7c947b1b78ae3d6a85e6570751aab39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

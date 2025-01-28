@@ -16,6 +16,24 @@
       "message": "Matched Upstream Code",
       "revId": "9a5e11d257e935f24a6acaa220bb4df1448bbee7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31550a5_906ee5bf",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 2985,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-01-28T05:31:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bf9bc5d5_33da00c9",
+      "revId": "9a5e11d257e935f24a6acaa220bb4df1448bbee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

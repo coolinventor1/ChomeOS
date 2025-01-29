@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4209d0e3_de12db8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2025-01-29T03:55:11Z",
+      "side": 1,
+      "message": "INFO - Generating splitconfigs\nERROR - checkconfig failed for config chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config\nERROR - Consider running `./chromeos/scripts/kernelconfig olddefconfig` to normalize.\n\nNOTE: chromeos/config changes should always be in a CL by themselves and never\nsquashed into the same patch as code changes. If code and config changes need\nto land together, consider using Cq-Depend to make a circular dependency.\n*** a/chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config\n--- b/chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config\n***************\n*** 55,63 ****\n  CONFIG_I2C_MT65XX\u003dy\n  CONFIG_IIO_CROS_EC_SENSORS_LID_ANGLE\u003dm\n  CONFIG_LEDS_PWM\u003dy\n- # CONFIG_MALI is not set\n- CONFIG_MALI_EXPERT\u003dy\n- CONFIG_MALI_PLATFORM_NAME\u003d\"mediatek\"\n  CONFIG_MALI_MTK\u003dy\n  CONFIG_MALI_MTK_BASE_MODULES\u003dy\n  CONFIG_MALI_MTK_CSF_SUPPORT\u003dy\n--- 55,60 ----",
+      "revId": "740af219b19c939f16d52062d3538d48fd92f73e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "PTAL\n\nThis fixes the linux-patches-robot patch by bringing in the pre-req patch.\n\nlinux-patches-robot patch:\n[UPSTREAM: drm/i915/dp_mst: Don\u0027t require DSC hblank quirk for a non-DSC compatible mode](https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5944039)",
       "revId": "c5ceec06896acae8874f8fa7d8c5797c702f9b78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae91873_863825ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2025-01-30T01:43:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecdffd36_e5ef81ba",
+      "revId": "c5ceec06896acae8874f8fa7d8c5797c702f9b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

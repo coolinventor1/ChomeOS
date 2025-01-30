@@ -22,6 +22,30 @@
       },
       "revId": "9f76aa28d83de6daafdb15c216625e6c0ebfd2ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa13416_2c272699",
+        "filename": "drivers/gpu/drm/mediatek/tlc_dp_hdcp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-01-30T15:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aabe675e_e78d7dcc",
+      "range": {
+        "startLine": 256,
+        "startChar": 21,
+        "endLine": 256,
+        "endChar": 31
+      },
+      "revId": "9f76aa28d83de6daafdb15c216625e6c0ebfd2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

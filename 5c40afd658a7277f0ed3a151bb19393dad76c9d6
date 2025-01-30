@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c856e2db_23bb6582",
+        "filename": "drivers/nvdimm/nd_virtio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1541210
+      },
+      "writtenOn": "2025-01-30T05:36:32Z",
+      "side": 0,
+      "message": "Since M134 branch is next week and you\u0027re OOO, let me handle this. See CL:6218099.",
+      "parentUuid": "14e6eb46_54bb5831",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 17
+      },
+      "revId": "5c40afd658a7277f0ed3a151bb19393dad76c9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44a7090b_edb8e957",
@@ -85,6 +109,30 @@
       "side": 0,
       "message": "I tried keep this, the arcvm not boot anymore.",
       "parentUuid": "44a7090b_edb8e957",
+      "range": {
+        "startLine": 943,
+        "startChar": 2,
+        "endLine": 943,
+        "endChar": 30
+      },
+      "revId": "5c40afd658a7277f0ed3a151bb19393dad76c9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed9596a_10b6131d",
+        "filename": "fs/exec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1541210
+      },
+      "writtenOn": "2025-01-30T05:36:32Z",
+      "side": 0,
+      "message": "I didn\u0027t reproduce the boot failure (tested on hatch and kukui R134-16173.0.0)",
+      "parentUuid": "d2290fe4_5a5ef80f",
       "range": {
         "startLine": 943,
         "startChar": 2,

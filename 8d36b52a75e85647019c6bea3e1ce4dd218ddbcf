@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8076a25_f869a30b",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-31T06:10:34Z",
+      "side": 1,
+      "message": "Use `%zu` for `size_t` or `sizeof()`, otherwise it will fail to build on 32-bit.\n\n```suggestion\n\t\tdev_err(\u0026fw-\u003epdev-\u003edev, \"ipi data size wrong %d \u003e %zu\\n\", len, sizeof(struct share_obj));\n```",
+      "revId": "8d36b52a75e85647019c6bea3e1ce4dd218ddbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b20a5dd_2d99e969",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c",
+        "patchSetId": 77
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-31T06:10:34Z",
+      "side": 1,
+      "message": "`iova_addr` is type `dma_addr_t`. Please use the correct printk modifier.\n\nAnd also use `%p` for standard pointers.\n\n\n```suggestion\n\tdev_dbg(\u0026fw-\u003epdev-\u003edev, \"vcp address init done \u003d\u003e va: %p size:0x%x iova:%pad.\\n\",\n\t\tfw-\u003evcp-\u003evsi_addr, fw-\u003evcp-\u003esize, \u0026fw-\u003evcp-\u003eiova_addr);\n```",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 61
+      },
+      "revId": "8d36b52a75e85647019c6bea3e1ce4dd218ddbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

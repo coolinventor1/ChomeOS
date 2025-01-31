@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9139315_dfb628da",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2025-01-31T06:50:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c6e40e7_dbb7713d",
+      "range": {
+        "startLine": 206,
+        "startChar": 77,
+        "endLine": 206,
+        "endChar": 85
+      },
+      "revId": "ad101c066369e6d910028e411575e91cb32332a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12c8e202_2a5848ab",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-01-28T05:08:06Z",
       "side": 1,
       "message": "Use `/* */` instead of `//`",
+      "revId": "ad101c066369e6d910028e411575e91cb32332a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e77f77_993db5fa",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2025-01-31T06:50:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12c8e202_2a5848ab",
       "revId": "ad101c066369e6d910028e411575e91cb32332a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

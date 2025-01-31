@@ -16,6 +16,24 @@
       "message": "Use 6 instead of MTK_DRIVE_6mA",
       "revId": "4f1f8d9590177b15f77bda902e3385b412998415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a239af_70af645f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-evb.dts",
+        "patchSetId": 22
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2025-01-31T07:14:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2bff05a_a8584ecc",
+      "revId": "4f1f8d9590177b15f77bda902e3385b412998415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

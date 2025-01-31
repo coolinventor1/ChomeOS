@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19a3acaa_2b96b219",
+        "filename": "net/netfilter/nft_set_rbtree.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1566639
+      },
+      "writtenOn": "2025-01-31T08:37:26Z",
+      "side": 1,
+      "message": "PS2 removed the tstamp, so it\u0027s using the undefined variable, right?",
+      "range": {
+        "startLine": 666,
+        "startChar": 41,
+        "endLine": 666,
+        "endChar": 47
+      },
+      "revId": "51fa2c37c875eda32b4f41d60dc7349780d9b451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

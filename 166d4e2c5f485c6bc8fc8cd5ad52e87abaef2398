@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ae1c30_b6ab0733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 80
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-31T09:40:01Z",
+      "side": 1,
+      "message": "Latest PS should pass CQ tests.",
+      "revId": "166d4e2c5f485c6bc8fc8cd5ad52e87abaef2398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

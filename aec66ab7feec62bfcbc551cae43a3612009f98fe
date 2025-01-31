@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb9d7c9_b45b57bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 72
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-31T11:12:45Z",
+      "side": 1,
+      "message": "Lets just land this as is for now.",
+      "revId": "aec66ab7feec62bfcbc551cae43a3612009f98fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "502dcd55_e479e135",
+        "filename": "drivers/soc/mediatek/mtk-vmm-drv.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-31T11:12:45Z",
+      "side": 1,
+      "message": "This seems to be left over from previous iterartions?\n\nCan be dropped.",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 2
+      },
+      "revId": "aec66ab7feec62bfcbc551cae43a3612009f98fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad4c2dd_e4de01bd",
+        "filename": "drivers/soc/mediatek/mtk-vmm-drv.c",
+        "patchSetId": 72
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-31T11:12:45Z",
+      "side": 1,
+      "message": "Can be simplified to the following. And as long as all compatible strings have `.data`, the error (which returns NULL) can be ignored, since it should never happen.\n\n```suggestion\n\tregulator_init_data \u003d of_device_get_match_data(\u0026pdev-\u003edev);\n```",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 35
+      },
+      "revId": "aec66ab7feec62bfcbc551cae43a3612009f98fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

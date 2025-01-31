@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8761992_395ebe7c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-31T09:26:15Z",
+      "side": 1,
+      "message": "Ok, this can be dropped from this patch.",
+      "parentUuid": "90435f20_0bbf7d94",
+      "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e06408a_c8b6410c",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 68
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37351740_778b799b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-31T09:26:15Z",
+      "side": 1,
+      "message": "mt8195 does support secure flow before mt8188, but I think we can drop this because I don\u0027t think it will work now.",
+      "parentUuid": "5e06408a_c8b6410c",
+      "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de8f274e_8fbab7b7",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 68
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-28T05:13:08Z",
       "side": 1,
       "message": "Do you accedientally change the dirver data of mt8195?",
+      "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4ea6dee_9db6e892",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-31T09:26:15Z",
+      "side": 1,
+      "message": "mt8188 will reuse the driver data of mt8195, but this can be dropped now.",
+      "parentUuid": "de8f274e_8fbab7b7",
       "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

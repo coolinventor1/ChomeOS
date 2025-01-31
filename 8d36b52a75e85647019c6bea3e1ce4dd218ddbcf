@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cb36baf_c52ae9cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 77
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-31T06:13:49Z",
+      "side": 1,
+      "message": "```suggestion\nCHROMIUM: media: mediatek: vcodec: Add VCP backend for decoder\n```",
+      "revId": "8d36b52a75e85647019c6bea3e1ce4dd218ddbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c21ed3_d4ef19ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 77
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-01-31T06:13:49Z",
+      "side": 1,
+      "message": "Please replace with something like:\n\nAdd support for VCP (Video Companion Processor) backend for decoding.\n\nThe VCP is found on MT8196, and replaces the SCP found on earlier platforms for driving the video codec hardware.",
+      "revId": "8d36b52a75e85647019c6bea3e1ce4dd218ddbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8076a25_f869a30b",
         "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c",
         "patchSetId": 77

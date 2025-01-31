@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b8be8819_434c0a08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 61
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-31T00:48:58Z",
+      "side": 1,
+      "message": "We need to discuss internal.",
+      "parentUuid": "61fe9775_bc6b0216",
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e178166f_9361ee15",
         "filename": "drivers/soc/mediatek/mtk-vmm-drv.c",
         "patchSetId": 61
@@ -64,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "953feb8e_6995046e",
+        "filename": "drivers/soc/mediatek/mtk-vmm-drv.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-31T00:48:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa86f94d_27786eb9",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87d3d7a6_0e9a9129",
@@ -77,6 +119,30 @@
       "writtenOn": "2025-01-27T07:48:27Z",
       "side": 1,
       "message": "This doesn\u0027t make sense. The only child node is the regulator node, and that doesn\u0027t have a compatible string. So this call basically creates a child device that can\u0027t do anything.\n\nPlease remove this.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de2b37e_100d014b",
+        "filename": "drivers/soc/mediatek/mtk-vmm-drv.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-31T00:48:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87d3d7a6_0e9a9129",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -104,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55cda19d_e30b697a",
+        "filename": "drivers/soc/mediatek/mtk-vmm-drv.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-31T00:48:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4eb1555_971f9724",
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96dee44a_f905d82e",
@@ -117,6 +201,24 @@
       "writtenOn": "2025-01-27T07:48:27Z",
       "side": 1,
       "message": "Style: should use space not tab before `enable`.\n\n```suggestion\n\tu32 hwccf_ctrl_status \u003d enable ? HW_CCF_BACKUP2_SET_STATUS : HW_CCF_BACKUP2_CLR_STATUS;\n```",
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e30cdc8_71640781",
+        "filename": "drivers/soc/mediatek/mtk-vmm-subsys.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-31T00:48:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96dee44a_f905d82e",
       "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db49eaf2_ee829aee",
+        "filename": "drivers/soc/mediatek/mtk-vmm-subsys.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-31T00:48:58Z",
+      "side": 1,
+      "message": "I add one falg to record whether there are any use to write hwccf, will to set hwccf when vcp is ready.",
+      "parentUuid": "1f22f2d1_2d90d3a6",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0219475_a3dfcc96",
@@ -161,6 +287,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6acfc614_6ea1dd75",
+        "filename": "drivers/soc/mediatek/mtk-vmm-subsys.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-31T00:48:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0219475_a3dfcc96",
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0ce63ba_7f759245",
@@ -174,6 +318,24 @@
       "writtenOn": "2025-01-27T07:48:27Z",
       "side": 1,
       "message": "```suggestion\n\t.regulator_info \u003d mt8196_vmm_regulators,\n```",
+      "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "246898f8_580d851a",
+        "filename": "drivers/soc/mediatek/mtk-vmm-subsys.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-01-31T00:48:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0ce63ba_7f759245",
       "revId": "9721e85a78a75833638c4648922009ee3fda6c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

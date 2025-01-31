@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b29b78ca_56d573be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 61
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2025-01-31T03:00:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "603d8b5b_5f54888d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 50
+      },
+      "revId": "b3a3bb982f3e8b51403b2c712dcde3fbbb30ec56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "625b314f_778e4209",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 61
@@ -54,6 +78,24 @@
       "writtenOn": "2025-01-27T07:04:18Z",
       "side": 1,
       "message": "Add vendor prefix and drop redundant parts of the property name.\n\nPlease also fix the driver to use the new name.\n\n```suggestion\n\t\t\tmediatek,hw-ccf \u003d \u003c\u0026mm_hwv\u003e;\n```",
+      "revId": "b3a3bb982f3e8b51403b2c712dcde3fbbb30ec56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c4133a_187b6778",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 61
+      },
+      "lineNbr": 4822,
+      "author": {
+        "id": 1578573
+      },
+      "writtenOn": "2025-01-31T03:00:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43d5ca4d_0e49aa76",
       "revId": "b3a3bb982f3e8b51403b2c712dcde3fbbb30ec56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f86ef174_794b5b04",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-31T10:08:43Z",
+      "side": 1,
+      "message": "Oh, I recalled the reason for this modification.\n\nThe mboxes property of mmsys device node are different in MT8196 and MT8188/MT8195, so I need to add this secure mbox index to parse the correct secure mbox property.\nLike b:351055007.\n\nSo this modification can not be dropped.",
+      "parentUuid": "c8761992_395ebe7c",
+      "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e06408a_c8b6410c",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 68
@@ -73,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6138b40f_c3f197ec",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-31T10:08:43Z",
+      "side": 1,
+      "message": "I think this can not be dropped.\nThe same reason as above.",
+      "parentUuid": "37351740_778b799b",
+      "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de8f274e_8fbab7b7",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 68
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "mt8188 will reuse the driver data of mt8195, but this can be dropped now.",
       "parentUuid": "de8f274e_8fbab7b7",
+      "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "718d786a_f84e7e21",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-01-31T10:08:43Z",
+      "side": 1,
+      "message": "I think this can not be dropped.\nThe same reason as above.",
+      "parentUuid": "e4ea6dee_9db6e892",
       "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -16,6 +16,24 @@
       "message": "LGTM, please squash to parent CL",
       "revId": "f0edc10b4e7b67bcb0364799aedd0033c8806312",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e8eef7a_29cded12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2025-01-31T00:10:15Z",
+      "side": 1,
+      "message": "Please address this comment.",
+      "parentUuid": "6ade87cb_cda08286",
+      "revId": "f0edc10b4e7b67bcb0364799aedd0033c8806312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

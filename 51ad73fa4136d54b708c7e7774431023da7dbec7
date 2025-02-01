@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7237885d_b794c93b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-02-01T15:10:25Z",
+      "side": 1,
+      "message": "Could these style fixes and unused nodes be not modified in chromium patch? We will fix all in the upstream version.",
+      "parentUuid": "9a64e243_81c18720",
+      "revId": "51ad73fa4136d54b708c7e7774431023da7dbec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "694ca305_319df90b",

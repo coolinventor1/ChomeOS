@@ -268,6 +268,30 @@
       },
       "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa3e47b_706bffde",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-01T08:35:43Z",
+      "side": 1,
+      "message": "Should be `#if IS_ENABLED(CONFIG_ARM_SMMU_V3_MEDIATEK)`, not `#ifdef CONFIG_ARM_SMMU_V3_MEDIATEK`. `CONFIG_ARM_SMMU_V3_MEDIATEK` is always defined if the Kconfig symbol is visible in Kconfig.",
+      "parentUuid": "10ba0810_e40b5288",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 779,
+        "endChar": 6
+      },
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

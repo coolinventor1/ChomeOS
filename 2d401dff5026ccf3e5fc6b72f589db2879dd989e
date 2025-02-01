@@ -292,6 +292,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "859b52a2_b74c73ff",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 5264,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-02-01T14:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9194f44a_115f8012",
+      "range": {
+        "startLine": 5264,
+        "startChar": 33,
+        "endLine": 5264,
+        "endChar": 38
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95db2695_502a816f",
@@ -305,6 +329,30 @@
       "writtenOn": "2025-01-22T04:37:00Z",
       "side": 1,
       "message": "A infinite loop looks scary to me, and it doesn\u0027t event have any sleep.\n\nWhy does it have to be an infinite loop? Can we have a retry limit and a short delay between each retry?",
+      "range": {
+        "startLine": 5271,
+        "startChar": 1,
+        "endLine": 5271,
+        "endChar": 11
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4374af55_9fb557cc",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 5271,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-02-01T14:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95db2695_502a816f",
       "range": {
         "startLine": 5271,
         "startChar": 1,

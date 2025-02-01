@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "456ea50a_2e24e2eb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-02-01T14:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4c4c196_f9dfbc23",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e77c4f8_549e1b10",
@@ -212,6 +236,30 @@
       "writtenOn": "2025-01-22T04:37:00Z",
       "side": 1,
       "message": "I don\u0027t think this is needed. `atomic_enable` and `atomic_disable` should always be called symmetrically so this count is always `0` or `1`.",
+      "range": {
+        "startLine": 965,
+        "startChar": 0,
+        "endLine": 965,
+        "endChar": 28
+      },
+      "revId": "2d401dff5026ccf3e5fc6b72f589db2879dd989e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f5c0b6_b7d0ced9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-02-01T14:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "409e00d0_5d223dda",
       "range": {
         "startLine": 965,
         "startChar": 0,

@@ -557,6 +557,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "310caa6e_749188fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-01T09:36:27Z",
+      "side": 1,
+      "message": "See the reply in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6071738/comment/dfd56f89_d56199f2/",
+      "parentUuid": "07f92f81_ca6e5ee4",
+      "revId": "929c46c7023be8182fbb78746967f296c1552684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55c5586b_3000621d",

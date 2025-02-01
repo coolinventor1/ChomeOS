@@ -16,6 +16,24 @@
       "message": "Use `/* */` instead of `//`",
       "revId": "35e7e6a44c451c45acc96aa4dda4659dfb91e3e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b003395_65520799",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 5180,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-02-01T11:10:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e9101a8_11f9684b",
+      "revId": "35e7e6a44c451c45acc96aa4dda4659dfb91e3e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

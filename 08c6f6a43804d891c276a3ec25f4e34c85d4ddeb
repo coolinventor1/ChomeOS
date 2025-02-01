@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5f6b576_98659b0e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-02-01T05:55:00Z",
+      "side": 1,
+      "message": "E,g.\nIn mt8188.dtsi or mt8195.dtsi, the vdosys0 device node put the secure mbox in index:1.\n```\nvdosys0:{\n    mboxes \u003d \u003c\u0026gce0 0 CMDQ_THR_PRIO_2\u003e, //normal thread\n             \u003c\u0026gce0 8 CMDQ_THR_PRIO_2\u003e; //secure thread\n};\n```\nIn mt8196.dtsi, the ovlsys0_config_clk device node put the secure mbox in index:2 because it has 2 normal threads already.\n```\novlsys0_config_clk:{\n    mboxes \u003d \u003c\u0026gce0 0 CMDQ_THR_PRIO_2\u003e, //normal thread\n             \u003c\u0026gce0 1 CMDQ_THR_PRIO_2\u003e; //normal thread\n             \u003c\u0026gce0 8 CMDQ_THR_PRIO_2\u003e, //secure thread\n             \u003c\u0026gce0 9 CMDQ_THR_PRIO_2\u003e; //secure thread\n};\n```",
+      "parentUuid": "f86ef174_794b5b04",
+      "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e06408a_c8b6410c",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 68

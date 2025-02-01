@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43217fcf_59a32a63",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-02-01T08:59:44Z",
+      "side": 1,
+      "message": "Will fix in the next patch.",
+      "parentUuid": "4aa228eb_5dc060f7",
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9cb2bbca_4dc6ed99",
         "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
         "patchSetId": 41
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-24T03:26:40Z",
       "side": 1,
       "message": "Remove?",
+      "range": {
+        "startLine": 195,
+        "startChar": 1,
+        "endLine": 203,
+        "endChar": 4
+      },
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0faa7077_41729133",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-02-01T08:59:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cb2bbca_4dc6ed99",
       "range": {
         "startLine": 195,
         "startChar": 1,
@@ -106,6 +148,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e1d56cb_ef46311a",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-02-01T08:59:44Z",
+      "side": 1,
+      "message": "Fixed in the next patch",
+      "parentUuid": "63ae0fbd_b3002fed",
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5a188cb_33a07292",
         "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
         "patchSetId": 41
@@ -117,6 +177,24 @@
       "writtenOn": "2025-01-24T03:26:40Z",
       "side": 1,
       "message": "dev_dbg",
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783dbfcd_bc629472",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-02-01T08:59:44Z",
+      "side": 1,
+      "message": "Fixed in the next patch",
+      "parentUuid": "d5a188cb_33a07292",
       "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +218,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58176cee_fcd7a977",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-02-01T08:59:44Z",
+      "side": 1,
+      "message": "Done at the next patch.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6071738/49/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c#453\n\nThen , We squash the two into one patch?",
+      "parentUuid": "565fa562_b367f5f9",
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22847b5b_182bfcaa",
         "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
         "patchSetId": 41
@@ -151,6 +247,24 @@
       "writtenOn": "2025-01-24T03:26:40Z",
       "side": 1,
       "message": "dev_dbg",
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c9e462_f5871dea",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-02-01T08:59:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22847b5b_182bfcaa",
       "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +288,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67c78384_ab9df9f5",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-02-01T08:59:44Z",
+      "side": 1,
+      "message": "Fixed in the next patch",
+      "parentUuid": "1d4794ee_d53ecb9a",
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78fe96a2_ab0bf69a",
         "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
         "patchSetId": 41
@@ -185,6 +317,24 @@
       "writtenOn": "2025-01-24T03:26:40Z",
       "side": 1,
       "message": "dev_dbg",
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4dfc41b_62ad2149",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-02-01T08:59:44Z",
+      "side": 1,
+      "message": "Fixed in the next patch",
+      "parentUuid": "78fe96a2_ab0bf69a",
       "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -208,6 +358,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f2ed51d_296ccda6",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-02-01T08:59:44Z",
+      "side": 1,
+      "message": "Fixed in the next patch",
+      "parentUuid": "966ade36_12cfa638",
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05a27a29_1909f47e",
         "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
         "patchSetId": 41
@@ -219,6 +387,24 @@
       "writtenOn": "2025-01-24T03:26:40Z",
       "side": 1,
       "message": "return IRQ_HANDLED?",
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f40c75d9_f54fc036",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-02-01T08:59:44Z",
+      "side": 1,
+      "message": "No need. Its parent function will handle the return.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6071737/48/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c#1731",
+      "parentUuid": "05a27a29_1909f47e",
       "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

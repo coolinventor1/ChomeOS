@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1afe63_4f848971",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 3445774
+      },
+      "writtenOn": "2025-02-01T05:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f86ef174_794b5b04",
+      "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e06408a_c8b6410c",
@@ -107,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c515ce76_1b69feb9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 3445774
+      },
+      "writtenOn": "2025-02-01T05:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6138b40f_c3f197ec",
+      "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de8f274e_8fbab7b7",
@@ -156,6 +192,24 @@
       "side": 1,
       "message": "I think this can not be dropped.\nThe same reason as above.",
       "parentUuid": "e4ea6dee_9db6e892",
+      "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef854f4_303c9e4f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 68
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 3445774
+      },
+      "writtenOn": "2025-02-01T05:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "718d786a_f84e7e21",
       "revId": "08c6f6a43804d891c276a3ec25f4e34c85d4ddeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

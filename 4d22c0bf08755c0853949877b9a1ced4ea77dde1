@@ -318,6 +318,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccd0d1b4_125fd28a",
+        "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
+        "patchSetId": 73
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-02-01T12:58:41Z",
+      "side": 1,
+      "message": "\"__weak int cm_mgr_to_sspm_command_common\" has been added back. The current situation is that if CONFIG_MTK_CM_IPI is not enabled, it means cm_ipi communication with SSPM is not used, and \"__weak int cm_mgr_to_sspm_command_common\" will be used instead, In this case, \"int cm_mgr_to_sspm_command_common\" can define to replace \"__weak int cm_mgr_to_sspm_command_common\".",
+      "parentUuid": "ba54ac3d_eadd3527",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c00b8635_91f9c332",
         "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
         "patchSetId": 73

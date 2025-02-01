@@ -236,6 +236,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a869baea_4d6e68bc",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-01T09:48:41Z",
+      "side": 1,
+      "message": "It should not be done in that commit since this change is irrelevant to pm",
+      "parentUuid": "58176cee_fcd7a977",
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22847b5b_182bfcaa",
         "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
         "patchSetId": 41
@@ -405,6 +423,24 @@
       "side": 1,
       "message": "No need. Its parent function will handle the return.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6071737/48/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c#1731",
       "parentUuid": "05a27a29_1909f47e",
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97118927_35763874",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-01T09:48:41Z",
+      "side": 1,
+      "message": "So the caller never check the return value? At least remove `//IRQ_HANDLED` or add some explanation. That\u0027s misleading.",
+      "parentUuid": "f40c75d9_f54fc036",
       "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

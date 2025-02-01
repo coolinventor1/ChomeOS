@@ -244,6 +244,30 @@
       },
       "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ba0810_e40b5288",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-02-01T08:14:48Z",
+      "side": 1,
+      "message": "Locally I set CONFIG_ARM_SMMU_V3_MEDIATEK to n or m, all could build pass.\n\nWhat\u0027s the build fail here?",
+      "parentUuid": "7a77dc59_f9038342",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 779,
+        "endChar": 6
+      },
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

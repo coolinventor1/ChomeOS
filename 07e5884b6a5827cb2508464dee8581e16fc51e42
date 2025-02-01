@@ -131,6 +131,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37bf9771_2ccbe1fa",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-01T09:52:34Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6af21026_44160a17",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-01T09:52:34Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63ae0fbd_b3002fed",
         "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
         "patchSetId": 41
@@ -160,6 +194,40 @@
       "side": 1,
       "message": "Fixed in the next patch",
       "parentUuid": "63ae0fbd_b3002fed",
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26981869_0d05cc9a",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-01T09:52:34Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "addb0a6b_820ba047",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-01T09:52:34Z",
+      "side": 1,
+      "message": "Remove",
       "revId": "07e5884b6a5827cb2508464dee8581e16fc51e42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -70,6 +70,30 @@
       },
       "revId": "65731597f40e38014bd94b4ac4798a907298da0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1664197f_bc6da186",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-01T09:34:59Z",
+      "side": 1,
+      "message": "After I try to figure out how others solve this kind of problem, I find some examples of using driver data to determine whether a device is probed or not. Maybe this is a acceptable way even in upstream.\n\nExample: https://elixir.bootlin.com/linux/v6.13/source/drivers/iommu/arm/arm-smmu/arm-smmu.c#L1439",
+      "parentUuid": "ff0bbdca_ca71bac5",
+      "range": {
+        "startLine": 562,
+        "startChar": 7,
+        "endLine": 562,
+        "endChar": 27
+      },
+      "revId": "65731597f40e38014bd94b4ac4798a907298da0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

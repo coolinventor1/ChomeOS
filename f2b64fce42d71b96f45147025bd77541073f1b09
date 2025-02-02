@@ -16,6 +16,24 @@
       "message": "Are these properties being used?",
       "revId": "f2b64fce42d71b96f45147025bd77541073f1b09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f565e436_df8f9516",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-02-02T02:22:40Z",
+      "side": 1,
+      "message": "these properities are used to define the lvsys threshold of main pmic.",
+      "parentUuid": "85fb2d9c_843f6eab",
+      "revId": "f2b64fce42d71b96f45147025bd77541073f1b09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

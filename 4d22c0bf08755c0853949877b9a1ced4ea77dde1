@@ -390,6 +390,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54667c32_b93bce66",
+        "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
+        "patchSetId": 73
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-02T05:01:23Z",
+      "side": 1,
+      "message": "As long as the buildtest will pass, I can accept deferring the removal of config. For the current state, remove `__weak` and make sure you can compile without setting CONFIG_MTK_CM_IPI",
+      "parentUuid": "fba36af9_0fa88dd8",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c00b8635_91f9c332",
         "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
         "patchSetId": 73

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c89930_6d986e76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-02-02T17:22:49Z",
+      "side": 1,
+      "message": "patchset 5: configs copied from CL:6124573/86 + CL:6181748",
+      "revId": "76dab0384e04d518d09646a4089ad10fd45fa51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

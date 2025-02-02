@@ -414,6 +414,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f33884f_6d0fe987",
+        "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
+        "patchSetId": 73
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3833945
+      },
+      "writtenOn": "2025-02-02T11:08:11Z",
+      "side": 1,
+      "message": "For the current state, remove __weak and make sure you can compile without setting CONFIG_MTK_CM_IPI \u003d\u003d\u003d\u003e  done",
+      "parentUuid": "54667c32_b93bce66",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c00b8635_91f9c332",
         "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
         "patchSetId": 73

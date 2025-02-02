@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "796227eb_88f22959",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-02T12:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "152a32ef_a336b277",
+      "revId": "7e9f5286754e747e729ccaebc377aebaa8d4bd42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62ddd5fc_c9e7e65d",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-01-06T09:38:44Z",
       "side": 1,
       "message": "Put short comments like pin names on the same line.\n\n```suggestion\n\t\tenable-gpios \u003d \u003c\u0026pio 174 0\u003e; /* EN_SPKR */\n\t\tbeep-enable-gpios \u003d \u003c\u0026pio 175 0\u003e; /* BEEP_ON */\n```",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 35
+      },
+      "revId": "7e9f5286754e747e729ccaebc377aebaa8d4bd42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e95aec_e73942c5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-02T12:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62ddd5fc_c9e7e65d",
       "range": {
         "startLine": 170,
         "startChar": 0,

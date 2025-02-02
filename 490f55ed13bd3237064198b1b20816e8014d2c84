@@ -70,6 +70,24 @@
       "parentUuid": "6b241104_589627b8",
       "revId": "490f55ed13bd3237064198b1b20816e8014d2c84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78547a92_5a38cc1f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-rev0.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-02T04:21:57Z",
+      "side": 1,
+      "message": "Regarding the mediatek,dai-link attribute removal issue, we are currently experiencing the following difficulties:\n1. There will be a problem that the sound card can not get up, and it is necessary to refer to google\u0027s modified program for mt8188 for integration;\n2. MTK or LCFC is required to modify the ALSA UCM configuration according to the sound card number.\n3. 2.3 The time is urgent;\nSince this attribute does not affect the function, we would like to ask Google to reserve this attribute for merge first, so as not to affect the project progress, and then patch it up for repair after we remove and test it. At the same time, we note that this change is only internal to MT8196 and will not affect common code. What does Google think?",
+      "parentUuid": "7cbc2dcb_66108216",
+      "revId": "490f55ed13bd3237064198b1b20816e8014d2c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

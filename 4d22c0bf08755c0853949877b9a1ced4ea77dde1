@@ -342,6 +342,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e5346dd_32fceb47",
+        "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
+        "patchSetId": 73
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-02T01:54:07Z",
+      "side": 1,
+      "message": "I still don\u0027t see why you need `__weak`. Also, according to the discussion above, ipi support should be platform dependent. Hence, it should be a flag in platform data rather than a config. Please do so when you refactor this driver.",
+      "parentUuid": "ccd0d1b4_125fd28a",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "4d22c0bf08755c0853949877b9a1ced4ea77dde1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c00b8635_91f9c332",
         "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
         "patchSetId": 73

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1779165b_3e3fd5bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 99
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-02T14:31:02Z",
+      "side": 1,
+      "message": "Add `UPSTREAM-TASK`",
+      "revId": "1cfc0fe25dc5d2e8b80ba4870aa03acc1997d123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5df673a_497c242e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 99
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-02T14:31:02Z",
+      "side": 1,
+      "message": "nit: `interrupts-extended \u003d \u003c\u0026pio 10 IRQ_TYPE_EDGE_BOTH\u003e;`",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 39
+      },
+      "revId": "1cfc0fe25dc5d2e8b80ba4870aa03acc1997d123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

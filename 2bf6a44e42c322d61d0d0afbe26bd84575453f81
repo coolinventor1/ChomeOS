@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bcdb304_7615bd65",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.c",
+        "patchSetId": 80
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-02T13:21:08Z",
+      "side": 1,
+      "message": "Missing `;`.\n```suggestion\n\t\treturn mtk_vcodec_fw_scp_init(priv, fw_use);\n```",
+      "revId": "2bf6a44e42c322d61d0d0afbe26bd84575453f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

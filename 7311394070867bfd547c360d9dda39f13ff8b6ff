@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58a2e048_e5d073c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183309
+      },
+      "writtenOn": "2025-02-02T06:21:11Z",
+      "side": 1,
+      "message": "patchset 40 fix the typo in mtk_dsi.c DSI_SHADOW_DEBUG define.\n#define DSI_SHADOW_DEBUG(data)\t\t((data)-\u003edsi_shadow_dbg ? \\\n\t\t\t\t\t(data)-\u003edsi_shadow_dbg : 0x190)",
+      "revId": "7311394070867bfd547c360d9dda39f13ff8b6ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

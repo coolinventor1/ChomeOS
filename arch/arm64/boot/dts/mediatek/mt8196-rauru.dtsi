@@ -602,6 +602,14 @@ ap_i2c_eusb: &i2c6 {
 	sd-uhs-ddr50;
 	vmmc-supply = <&pp2900_sd>;
 	vqmmc-supply = <&pp1800_2900_vmc>;
+
+        bluetooth@2 {
+                compatible = "mediatek,mt7921s-bluetooth";
+                reg = <2>;
+                pinctrl-names = "default";
+                pinctrl-0 = <&bt_pins>;
+                //reset-gpios = <&pio 155 GPIO_ACTIVE_LOW>;
+        };
 };
 
 &main_pmic {
@@ -1000,12 +1008,14 @@ ap_i2c_eusb: &i2c6 {
 		"",
 		"";				/* 270 */
 
-	ap_flash_wp_l: ap-flash-wp-l-pins {
+	bt_pins: bt-kill-pins {
 		bt-kill {
 			pinmux = <PINMUX_GPIO248__FUNC_GPIO248>;
 			output-high;
 		};
+	};
 
+	ap_flash_wp_l: ap-flash-wp-l-pins {
 		pins-bus {
 			pinmux = <PINMUX_GPIO3__FUNC_GPIO3>;
 			bias-disable;

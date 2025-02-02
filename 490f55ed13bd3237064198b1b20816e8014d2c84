@@ -88,6 +88,24 @@
       "parentUuid": "7cbc2dcb_66108216",
       "revId": "490f55ed13bd3237064198b1b20816e8014d2c84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd621cc_28875348",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-rev0.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-02T09:27:49Z",
+      "side": 1,
+      "message": "Please add the following tag to the commit message to override the check, and leave this unresolved so we know there are todo items.\n\n```\nUnresolved-Comment-Reason: postpone \"mediatek,dai-link\" property removal until after branching\n```",
+      "parentUuid": "78547a92_5a38cc1f",
+      "revId": "490f55ed13bd3237064198b1b20816e8014d2c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

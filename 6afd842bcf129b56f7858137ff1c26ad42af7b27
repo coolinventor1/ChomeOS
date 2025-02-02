@@ -16,6 +16,24 @@
       "message": "tas2563: amplifier@4d",
       "revId": "6afd842bcf129b56f7858137ff1c26ad42af7b27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda778cf_fba5f658",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-02T14:18:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4afb76be_9828630a",
+      "revId": "6afd842bcf129b56f7858137ff1c26ad42af7b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

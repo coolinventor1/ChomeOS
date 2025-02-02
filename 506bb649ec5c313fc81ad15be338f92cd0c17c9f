@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93af5945_5accc6b1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 3048,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-02T04:47:36Z",
+      "side": 1,
+      "message": "clolk is a misspelling of clock?",
+      "range": {
+        "startLine": 3048,
+        "startChar": 40,
+        "endLine": 3048,
+        "endChar": 45
+      },
+      "revId": "506bb649ec5c313fc81ad15be338f92cd0c17c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb7f77c_3045409c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 39
+      },
+      "lineNbr": 3048,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-02T04:47:36Z",
+      "side": 1,
+      "message": "Add `mtk_dp-\u003epower_clk \u003d NULL;` in this if clause",
+      "revId": "506bb649ec5c313fc81ad15be338f92cd0c17c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

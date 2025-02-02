@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4ecc10_98542da7",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-02T09:13:02Z",
+      "side": 1,
+      "message": "```suggestion\nerr_eint:\n\tfor (i \u003d 0; i \u003c eint-\u003enbase; i++) {\n\t\tif (eint-\u003ewake_mask[i])\n\t\t\tdevm_kfree(eint-\u003edev, eint-\u003ewake_mask[i]);\n\t\tif (eint-\u003ecur_mask[i])\n\t\t\tdevm_kfree(eint-\u003edev, eint-\u003ecur_mask[i]);\n\t}\n\tdevm_kfree(eint-\u003edev, eint-\u003ecur_mask);\nerr_cur_mask:\n\tdevm_kfree(eint-\u003edev, eint-\u003ewake_mask);\nerr_wake_mask:\n\tif (eint-\u003enbase \u003d\u003d 1)\n\t\tdevm_kfree(eint-\u003edev, eint-\u003epins);\nerr_pins:\n\tdevm_kfree(eint-\u003edev, eint-\u003ebase_pin_num);\n\treturn -ENOMEM;\n}\nEXPORT_SYMBOL_GPL(mtk_eint_do_init);\n```",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 618,
+        "endChar": 3
+      },
+      "revId": "0578475dfd65dbe50ddcabade7a6421850c87755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25bdf227_f84745c3",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-02T09:13:02Z",
+      "side": 1,
+      "message": "```suggestion\nerr_free_eint:\n\tfor (j \u003d 0; j \u003c hw-\u003eeint-\u003enbase; j++) {\n\t\tif (hw-\u003eeint-\u003ebase[j])\n\t\t\tiounmap(hw-\u003eeint-\u003ebase[j]);\n\t}\n\tdevm_kfree(hw-\u003edev, hw-\u003eeint-\u003ebase);\nerr_free_base:\n\tdevm_kfree(hw-\u003edev, hw-\u003eeint);\n\thw-\u003eeint \u003d NULL;\n\treturn ret;\n```",
+      "range": {
+        "startLine": 425,
+        "startChar": 0,
+        "endLine": 437,
+        "endChar": 12
+      },
+      "revId": "0578475dfd65dbe50ddcabade7a6421850c87755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

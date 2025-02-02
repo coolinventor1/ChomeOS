@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd212103_1c92aad0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-02T12:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0553e855_4abeecdc",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "e245fedf6736bde5649dcae56025eff3be0cb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3efdac5a_55487c7e",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-01-06T09:36:55Z",
       "side": 1,
       "message": "Please add empty line before child node.",
+      "revId": "e245fedf6736bde5649dcae56025eff3be0cb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f656702_83143aa0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-rev0.dts",
+        "patchSetId": 24
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-02T12:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3efdac5a_55487c7e",
       "revId": "e245fedf6736bde5649dcae56025eff3be0cb68c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65102fac_0e5d6805",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-rev0.dts",
+        "patchSetId": 24
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-02T12:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cdaf9c6_6eca1cf0",
+      "revId": "e245fedf6736bde5649dcae56025eff3be0cb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cfab137_9efa924a",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20481095_ba8a713d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-rev0.dts",
+        "patchSetId": 24
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-02T12:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cfab137_9efa924a",
+      "revId": "e245fedf6736bde5649dcae56025eff3be0cb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fb24ef9_6793e835",
@@ -88,6 +166,30 @@
       "writtenOn": "2025-01-06T09:36:55Z",
       "side": 1,
       "message": "```suggestion\n\trt5682s: audio-codec@1a {\n```",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 22
+      },
+      "revId": "e245fedf6736bde5649dcae56025eff3be0cb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "211b3fd0_09942cb4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-02T12:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fb24ef9_6793e835",
       "range": {
         "startLine": 391,
         "startChar": 0,
@@ -121,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e7c065_3cf8b1ce",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-02T12:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef4a0d7b_81094580",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 404,
+        "endChar": 27
+      },
+      "revId": "e245fedf6736bde5649dcae56025eff3be0cb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a64cb52_e97ff0f5",
@@ -134,6 +260,30 @@
       "writtenOn": "2025-01-06T09:36:55Z",
       "side": 1,
       "message": "Please move these two device nodes to `navi.dtsi`. They are not used elsewhere.",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 2
+      },
+      "revId": "e245fedf6736bde5649dcae56025eff3be0cb68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68fb90b8_f23a1ee3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 24
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-02T12:19:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a64cb52_e97ff0f5",
       "range": {
         "startLine": 391,
         "startChar": 0,

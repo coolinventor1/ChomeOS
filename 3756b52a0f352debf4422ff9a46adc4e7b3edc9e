@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f030b876_4453aa5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-02T08:51:49Z",
+      "side": 1,
+      "message": "FTR this is an IPI library for VCP, and should have been merged together with the VCP driver in the `remoteproc` directory, not put in the `rpmsg` directory.\n\nThis is resequenced to before the VCP driver, because the driver needs this code.",
+      "revId": "3756b52a0f352debf4422ff9a46adc4e7b3edc9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

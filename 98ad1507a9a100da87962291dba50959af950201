@@ -194,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84030141_04a18e40",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 100
+      },
+      "lineNbr": 3561,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-03T11:32:06Z",
+      "side": 1,
+      "message": "Close and leave another comment at the correct spot.",
+      "parentUuid": "025def40_96bea4a5",
+      "revId": "98ad1507a9a100da87962291dba50959af950201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "870c321b_d99090d3",
@@ -403,6 +421,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4da425_fbccfa6e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 100
+      },
+      "lineNbr": 3682,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-03T11:32:06Z",
+      "side": 1,
+      "message": "Close and leave another comment at the correct spot.",
+      "parentUuid": "a87c1227_2864f714",
+      "range": {
+        "startLine": 3676,
+        "startChar": 0,
+        "endLine": 3682,
+        "endChar": 25
+      },
+      "revId": "98ad1507a9a100da87962291dba50959af950201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d249f1aa_e719bfc3",
@@ -462,6 +504,30 @@
       "writtenOn": "2025-02-03T11:07:20Z",
       "side": 1,
       "message": "Items shall start on the first line. Subsequent items shall align with the first item.\n\nMoreover, if these values are fixed for MT8196, they should be moved to the driver as per-compatible-string data.",
+      "range": {
+        "startLine": 3705,
+        "startChar": 0,
+        "endLine": 3767,
+        "endChar": 34
+      },
+      "revId": "98ad1507a9a100da87962291dba50959af950201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a50834_e7871d06",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 100
+      },
+      "lineNbr": 3767,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-03T11:32:06Z",
+      "side": 1,
+      "message": "Close and leave another comment at the correct spot.",
+      "parentUuid": "2f49efce_4fb41fe3",
       "range": {
         "startLine": 3705,
         "startChar": 0,

@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e033c989_0ee44443",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 104
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-03T11:32:06Z",
+      "side": 1,
+      "message": "Add empty line.",
+      "revId": "82d7827eb649f2c7dd786a9fb5ef24e692d116b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8851d193_f9ed3015",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 104
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-03T11:32:06Z",
+      "side": 1,
+      "message": "Add empty line.",
+      "revId": "82d7827eb649f2c7dd786a9fb5ef24e692d116b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f01e84_80490a7f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 104
+      },
+      "lineNbr": 3827,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-03T11:32:06Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tgpu: gpu@48000000 {\n```",
+      "revId": "82d7827eb649f2c7dd786a9fb5ef24e692d116b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8d1fce_6cd26165",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 104
+      },
+      "lineNbr": 3841,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-03T11:32:06Z",
+      "side": 1,
+      "message": "What about clocks and power domains?",
+      "revId": "82d7827eb649f2c7dd786a9fb5ef24e692d116b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa2bcab4_d6ce7211",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 104
+      },
+      "lineNbr": 3971,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-03T11:32:06Z",
+      "side": 1,
+      "message": "Same thing with the mailboxes...\n\nMake a separate mailbox node.",
+      "range": {
+        "startLine": 3966,
+        "startChar": 0,
+        "endLine": 3971,
+        "endChar": 28
+      },
+      "revId": "82d7827eb649f2c7dd786a9fb5ef24e692d116b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7745eed6_c63b634b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 104
+      },
+      "lineNbr": 4039,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-03T11:32:06Z",
+      "side": 1,
+      "message": "If these values are fixed for MT8196, they should be moved to the driver as per-compatible-string data.",
+      "range": {
+        "startLine": 3983,
+        "startChar": 0,
+        "endLine": 4039,
+        "endChar": 42
+      },
+      "revId": "82d7827eb649f2c7dd786a9fb5ef24e692d116b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d794fb1_a71bdbda",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 104
+      },
+      "lineNbr": 4073,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-03T11:32:06Z",
+      "side": 1,
+      "message": "Missed style fix here.",
+      "range": {
+        "startLine": 4058,
+        "startChar": 0,
+        "endLine": 4073,
+        "endChar": 20
+      },
+      "revId": "82d7827eb649f2c7dd786a9fb5ef24e692d116b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

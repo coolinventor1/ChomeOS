@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "694110e2_17eaa384",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 104
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-03T11:34:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e033c989_0ee44443",
+      "revId": "82d7827eb649f2c7dd786a9fb5ef24e692d116b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8851d193_f9ed3015",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf95052_ea80acc4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 104
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-03T11:34:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8851d193_f9ed3015",
+      "revId": "82d7827eb649f2c7dd786a9fb5ef24e692d116b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4f01e84_80490a7f",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-02-03T11:32:06Z",
       "side": 1,
       "message": "```suggestion\n\t\tgpu: gpu@48000000 {\n```",
+      "revId": "82d7827eb649f2c7dd786a9fb5ef24e692d116b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce67a9f_6d93e83f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 104
+      },
+      "lineNbr": 3827,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-03T11:34:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4f01e84_80490a7f",
       "revId": "82d7827eb649f2c7dd786a9fb5ef24e692d116b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc4d350_9b78eabb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 101
+      },
+      "lineNbr": 3189,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-03T11:24:43Z",
+      "side": 1,
+      "message": "Per offline talk, this is needed for GPU QoS, but the driver isn\u0027t there yet.",
+      "parentUuid": "3d290853_108aa3fe",
+      "range": {
+        "startLine": 3181,
+        "startChar": 0,
+        "endLine": 3189,
+        "endChar": 4
+      },
+      "revId": "189c70b7247905ee510ad7522f70d4cd5b38e3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8220e07_104f6f4b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-03T10:57:20Z",
       "side": 1,
       "message": "Should address be at the same line with `reg \u003d `?\n```suggestion\n\t\t\treg \u003d\t\u003c0 0x48540000 0 0x2000\u003e,\n\t\t\t\t\u003c0 0x4b800704 0 0x4\u003e,\n\t\t\t\t\u003c0 0x13f840 0 0x28\u003e;\n```",
+      "range": {
+        "startLine": 3651,
+        "startChar": 0,
+        "endLine": 3654,
+        "endChar": 24
+      },
+      "revId": "189c70b7247905ee510ad7522f70d4cd5b38e3d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4de02b_880715bc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 101
+      },
+      "lineNbr": 3654,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-03T11:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8220e07_104f6f4b",
       "range": {
         "startLine": 3651,
         "startChar": 0,

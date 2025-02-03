@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2cff1f_94abe7b4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T12:08:08Z",
+      "side": 1,
+      "message": "Move this into the end condition of for loop and move `if(expired) {...}` below the for loop",
+      "range": {
+        "startLine": 434,
+        "startChar": 2,
+        "endLine": 434,
+        "endChar": 46
+      },
+      "revId": "1838243259d51a4bef127e292bdeffa601dce591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022ce683_083edee7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T12:08:08Z",
+      "side": 1,
+      "message": "Can we have some timeout or retry limit?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "revId": "1838243259d51a4bef127e292bdeffa601dce591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7222e15b_465f0e31",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T12:08:08Z",
+      "side": 1,
+      "message": "dev_info?",
+      "revId": "1838243259d51a4bef127e292bdeffa601dce591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31546a71_79cdd036",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T12:08:08Z",
+      "side": 1,
+      "message": "dev_info?",
+      "revId": "1838243259d51a4bef127e292bdeffa601dce591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "373021dc_d34979d4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T12:08:08Z",
+      "side": 1,
+      "message": "dev_info?",
+      "revId": "1838243259d51a4bef127e292bdeffa601dce591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66734b9e_afa229f7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 4033,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T12:08:08Z",
+      "side": 1,
+      "message": "Why you need both `disable` and `enable`? Can both of them be true?",
+      "range": {
+        "startLine": 4032,
+        "startChar": 0,
+        "endLine": 4033,
+        "endChar": 21
+      },
+      "revId": "1838243259d51a4bef127e292bdeffa601dce591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

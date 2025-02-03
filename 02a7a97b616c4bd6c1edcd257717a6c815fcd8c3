@@ -210,6 +210,24 @@
       "parentUuid": "208f9183_9d7a0cf2",
       "revId": "02a7a97b616c4bd6c1edcd257717a6c815fcd8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3728b399_ed665db2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5492,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T09:53:44Z",
+      "side": 1,
+      "message": "Add some explanation when this function will return IRQ_NONE. To me, it looks like only when the device is removed or the link is unstable.",
+      "parentUuid": "05562531_d38a30f9",
+      "revId": "02a7a97b616c4bd6c1edcd257717a6c815fcd8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21b334a8_71795665",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-02-03T01:26:41Z",
+      "side": 1,
+      "message": "Also. this is a error log that show which master access the fault address.\nIt should be dev_err.",
+      "parentUuid": "1466948c_9bec4228",
+      "revId": "1b9be64f26c32a49aee7db4f3e3b08cb2def3f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a7da2ae_cf6fb88c",
         "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
         "patchSetId": 50
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b10f04bd_9a06000b",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-02-03T01:26:41Z",
+      "side": 1,
+      "message": "No. This is a error. Translation fault log indicate which master(SID) cause the fault address access.",
+      "parentUuid": "4a7da2ae_cf6fb88c",
+      "revId": "1b9be64f26c32a49aee7db4f3e3b08cb2def3f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4356c768_10394159",
         "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
         "patchSetId": 50
@@ -65,6 +101,24 @@
       "writtenOn": "2025-02-02T08:54:13Z",
       "side": 1,
       "message": "dev_dbg",
+      "revId": "1b9be64f26c32a49aee7db4f3e3b08cb2def3f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0762185_872c965c",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2025-02-03T01:26:41Z",
+      "side": 1,
+      "message": "This is could be dev_dbg. this is the only one only when this device probe. I guess this is allowed.",
+      "parentUuid": "4356c768_10394159",
       "revId": "1b9be64f26c32a49aee7db4f3e3b08cb2def3f94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

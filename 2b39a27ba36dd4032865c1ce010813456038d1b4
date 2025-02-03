@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "726ba102_25d480e0",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.h",
+        "patchSetId": 102
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T08:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4563beb_b05bcc0e",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 30
+      },
+      "revId": "2b39a27ba36dd4032865c1ce010813456038d1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0e0bec8_3edb9808",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-02-02T13:20:17Z",
       "side": 1,
       "message": "indent",
+      "revId": "2b39a27ba36dd4032865c1ce010813456038d1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1a58cb_f1a72084",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.c",
+        "patchSetId": 102
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T08:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0e0bec8_3edb9808",
       "revId": "2b39a27ba36dd4032865c1ce010813456038d1b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

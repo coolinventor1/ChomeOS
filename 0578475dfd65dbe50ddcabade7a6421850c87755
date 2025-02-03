@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5a9031_3c6e803d",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T08:25:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef4ecc10_98542da7",
+      "range": {
+        "startLine": 590,
+        "startChar": 0,
+        "endLine": 618,
+        "endChar": 3
+      },
+      "revId": "0578475dfd65dbe50ddcabade7a6421850c87755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25bdf227_f84745c3",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-02T09:13:02Z",
       "side": 1,
       "message": "```suggestion\nerr_free_eint:\n\tfor (j \u003d 0; j \u003c hw-\u003eeint-\u003enbase; j++) {\n\t\tif (hw-\u003eeint-\u003ebase[j])\n\t\t\tiounmap(hw-\u003eeint-\u003ebase[j]);\n\t}\n\tdevm_kfree(hw-\u003edev, hw-\u003eeint-\u003ebase);\nerr_free_base:\n\tdevm_kfree(hw-\u003edev, hw-\u003eeint);\n\thw-\u003eeint \u003d NULL;\n\treturn ret;\n```",
+      "range": {
+        "startLine": 425,
+        "startChar": 0,
+        "endLine": 437,
+        "endChar": 12
+      },
+      "revId": "0578475dfd65dbe50ddcabade7a6421850c87755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec1f454_40ec349a",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c",
+        "patchSetId": 75
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T08:25:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25bdf227_f84745c3",
       "range": {
         "startLine": 425,
         "startChar": 0,

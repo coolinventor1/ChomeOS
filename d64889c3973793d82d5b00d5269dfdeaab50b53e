@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51fd0179_e6d346e2",
+        "filename": "drivers/remoteproc/mcupm/include/mcupm_driver.h",
+        "patchSetId": 93
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Remove the unused part of 8196 in patch set 95.",
+      "parentUuid": "d2680876_994768b3",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4be19f5_b7d5a11b",
@@ -65,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ede9bc0_d54cbaeb",
+        "filename": "drivers/remoteproc/mcupm/include/mcupm_driver.h",
+        "patchSetId": 93
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Remove the unused part of 8196 in patch set 95.",
+      "parentUuid": "f4be19f5_b7d5a11b",
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "989bd82c_97b00bab",
@@ -78,6 +120,30 @@
       "writtenOn": "2025-02-02T13:09:51Z",
       "side": 1,
       "message": "Unused. Remove",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 2
+      },
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63770661_257a89e4",
+        "filename": "drivers/remoteproc/mcupm/include/mcupm_driver.h",
+        "patchSetId": 93
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Remove the unused part of 8196 in patch set 95.",
+      "parentUuid": "989bd82c_97b00bab",
       "range": {
         "startLine": 68,
         "startChar": 0,
@@ -111,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9dc3ae_8b80751d",
+        "filename": "drivers/remoteproc/mcupm/include/mcupm_driver.h",
+        "patchSetId": 93
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Remove the unused part of 8196 in patch set 95.",
+      "parentUuid": "724ab2d5_425a853f",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 2
+      },
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81ea4f0f_4a5d7be4",
@@ -124,6 +214,24 @@
       "writtenOn": "2025-02-02T13:09:51Z",
       "side": 1,
       "message": "Remove casting",
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995d8a1a_58f69014",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Removed in patch set 95.",
+      "parentUuid": "81ea4f0f_4a5d7be4",
       "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -145,6 +253,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec42358b_cb3f022b",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Remove the unused part of 8196 in patch set 95.",
+      "parentUuid": "46b145fc_7b4cbe23",
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2edf177b_61edfaa1",
@@ -158,6 +284,24 @@
       "writtenOn": "2025-02-02T13:29:45Z",
       "side": 1,
       "message": "size_t",
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b5543ba_44783556",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Remove the unused part of 8196 in patch set 95.",
+      "parentUuid": "2edf177b_61edfaa1",
       "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -179,6 +323,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9bf198a_60646504",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Remove the unused part of 8196 in patch set 95.",
+      "parentUuid": "9862d410_bd99867b",
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62750645_847c3986",
@@ -192,6 +354,24 @@
       "writtenOn": "2025-02-02T13:09:51Z",
       "side": 1,
       "message": "size should be size_t, so use %zx or %zu instead",
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2338d491_b6b5329d",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Remove the unused part of 8196 in patch set 95.",
+      "parentUuid": "62750645_847c3986",
       "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -219,6 +399,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53eb1807_b7dea1d9",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Remove the unused part of 8196 in patch set 95.",
+      "parentUuid": "2b62127b_2ef293fd",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 43
+      },
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d47cedb_86481f2d",
@@ -236,6 +440,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c39148d_39711710",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Remove the unused part of 8196 in patch set 95.",
+      "parentUuid": "9d47cedb_86481f2d",
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67ea96a0_4dfe19a9",
@@ -249,6 +471,24 @@
       "writtenOn": "2025-02-02T13:29:45Z",
       "side": 1,
       "message": "size_t",
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6336bbe_44e4170f",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Remove the unused part of 8196 in patch set 95.",
+      "parentUuid": "67ea96a0_4dfe19a9",
       "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -276,6 +516,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a05c54_2b8ead0b",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Remove the unused part of 8196 in patch set 95.",
+      "parentUuid": "5430f3b6_3f39389c",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 43
+      },
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa0ee62f_e7a90e5b",
@@ -289,6 +553,24 @@
       "writtenOn": "2025-02-02T13:29:45Z",
       "side": 1,
       "message": "size_t",
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a74bd92_0bd5246b",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_driver.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Remove the unused part of 8196 in patch set 95.",
+      "parentUuid": "fa0ee62f_e7a90e5b",
       "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -310,6 +592,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "607fd602_48e5982f",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Remove the unused part of 8196 in patch set 95.",
+      "parentUuid": "33d8ccdf_a6304dcf",
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffe20893_899072c5",
@@ -323,6 +623,24 @@
       "writtenOn": "2025-02-02T13:29:45Z",
       "side": 1,
       "message": "size_t",
+      "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c5e6a9_9bd190e5",
+        "filename": "drivers/remoteproc/mcupm/v2/mcupm_plt.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3252081
+      },
+      "writtenOn": "2025-02-03T08:02:01Z",
+      "side": 1,
+      "message": "Remove the unused part of 8196 in patch set 95.",
+      "parentUuid": "ffe20893_899072c5",
       "revId": "d64889c3973793d82d5b00d5269dfdeaab50b53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f97e7bbf_5dd3ec7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2025-02-03T23:47:54Z",
+      "side": 1,
+      "message": "Hey Benson and Lukasz, \nwe have an issue with the ucsi driver in the 6.12 kernel. The ucsi_operations definition was updated between our initial definitions in cros_ec_ucsi and the 6.12 kernel. The current version of cros_ec_ucsi in v6.12 doesn\u0027t fully define the API and fails to load. Can you help review this backport of the upstream driver to the 6.12 branch?",
+      "revId": "be8ded52ff08d4676d66710c8cf2e1fb90b1c449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

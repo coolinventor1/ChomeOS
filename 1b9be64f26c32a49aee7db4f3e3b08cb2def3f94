@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e43388d2_53ae9b8e",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T04:28:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "21b334a8_71795665",
+      "revId": "1b9be64f26c32a49aee7db4f3e3b08cb2def3f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a7da2ae_cf6fb88c",
@@ -88,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d63352bd_69a95562",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T04:28:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b10f04bd_9a06000b",
+      "revId": "1b9be64f26c32a49aee7db4f3e3b08cb2def3f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4356c768_10394159",
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "This is could be dev_dbg. this is the only one only when this device probe. I guess this is allowed.",
       "parentUuid": "4356c768_10394159",
+      "revId": "1b9be64f26c32a49aee7db4f3e3b08cb2def3f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2445afb8_05662946",
+        "filename": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3-mediatek.c",
+        "patchSetId": 50
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-03T04:28:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a0762185_872c965c",
       "revId": "1b9be64f26c32a49aee7db4f3e3b08cb2def3f94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

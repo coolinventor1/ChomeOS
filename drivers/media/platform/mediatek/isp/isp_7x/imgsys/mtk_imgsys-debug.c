@@ -20,12 +20,6 @@
 
 static DEFINE_MUTEX(ndd_mutex);
 
-struct ndd_swfrm_info_t {
-	struct mtk_imgsys_dev *imgsys_dev;
-	struct swfrm_info_t *gwfrm_info;
-	struct list_head list;
-} __packed;
-
 LIST_HEAD(ndd_swfrm_list);
 
 #define DEBUGFS_DIR "mtk_imgsys_debug"
@@ -48,10 +42,10 @@ static struct dentry *debugfs_dir, *debugfs_file;
 
 struct ndd_request_t {
 	int fd;
-	int total_frmnum;
+	struct list_head list;
 } __packed;
 
-static struct ndd_request_t ndd_request;
+static LIST_HEAD(user_ndd_request_list);
 
 struct ndd_wpe_info_t {
 	char fp[NDD_FP_SIZE];
@@ -89,11 +83,27 @@ struct ndd_frm_info_t {
 static ssize_t debugfs_write(struct file *file, const char __user *user_buffer,
 			     size_t count, loff_t *ppos)
 {
-	if (count != sizeof(ndd_request))
+	char buffer[64];
+	int ret;
+	struct ndd_request_t *current_request;
+
+	if (count >= sizeof(buffer))
 		return -EINVAL;
 
-	if (copy_from_user(&ndd_request, user_buffer, count))
+	if (copy_from_user(buffer, user_buffer, count))
 		return -EFAULT;
+
+	buffer[count] = '\0';
+
+	current_request = kmalloc(sizeof(*current_request), GFP_KERNEL);
+	if (!current_request)
+		return -ENOMEM;
+
+	ret = sscanf(buffer, "fd=%d", &current_request->fd);
+	if (ret != 1)
+		return -EINVAL;
+
+	list_add_tail(&current_request->list, &user_ndd_request_list);
 
 	*ppos += count;
 
@@ -102,20 +112,28 @@ static ssize_t debugfs_write(struct file *file, const char __user *user_buffer,
 
 static ssize_t debugfs_read(struct file *file, char __user *user_buffer, size_t count, loff_t *ppos)
 {
-	struct ndd_swfrm_info_t *cur_ndd_swfrm = NULL, *temp = NULL;
+	struct ndd_swfrm_info_t *cur_ndd_swfrm = NULL, *swfrm_temp = NULL;
+	struct ndd_request_t *cur_user_ndd_frm = NULL, *req_temp = NULL;
 	struct img_swfrm_info *subfrm_info = NULL;
 	struct imgsys_ndd_frm_dump_info frm_dump_info = { 0 };
+	struct gce_cb_work_pool *work_pool = NULL;
 	ssize_t read_count = 0;
 	size_t buffer_size = count;
 	bool found = false;
 	int frm, ret = 0;
+	u32 gce_cb_work_idx = MAX_WORK_ITEMS;
 
 	mutex_lock(&ndd_mutex);
 
-	list_for_each_entry_safe(cur_ndd_swfrm, temp, &ndd_swfrm_list, list) {
-		if (cur_ndd_swfrm->gwfrm_info &&
-		    cur_ndd_swfrm->gwfrm_info->request_fd == ndd_request.fd) {
-			found = true;
+	list_for_each_entry_safe(cur_ndd_swfrm, swfrm_temp, &ndd_swfrm_list, list) {
+		list_for_each_entry_safe(cur_user_ndd_frm, req_temp, &user_ndd_request_list, list) {
+			if (cur_ndd_swfrm->gwfrm_info &&
+			    cur_ndd_swfrm->gwfrm_info->request_fd == cur_user_ndd_frm->fd) {
+				found = true;
+				break;
+			}
+		}
+		if (found) {
 			for (frm = 0; frm < cur_ndd_swfrm->gwfrm_info->total_frmnum; frm++) {
 				subfrm_info = &cur_ndd_swfrm->gwfrm_info->user_info[frm];
 				memset(&frm_dump_info, 0, sizeof(frm_dump_info));
@@ -141,11 +159,19 @@ static ssize_t debugfs_read(struct file *file, char __user *user_buffer, size_t 
 				buffer_size -= sizeof(struct ndd_frm_info_t);
 			}
 
-			complete(cur_ndd_swfrm->gwfrm_info->ndd_user_complete);
+			work_pool = cur_ndd_swfrm->imgsys_dev->work_pool;
+			do {
+				gce_cb_work_idx = atomic_read(&cur_ndd_swfrm->gce_cb_work_idx);
+			} while (gce_cb_work_idx == MAX_WORK_ITEMS);
+			atomic_set(&work_pool->work_items[gce_cb_work_idx].state, WORK_COMPLETED);
+			wake_up(&work_pool->work_items[gce_cb_work_idx].wait_queue);
 
 			list_del(&cur_ndd_swfrm->list);
 			kfree(cur_ndd_swfrm);
 			cur_ndd_swfrm = NULL;
+			list_del(&cur_user_ndd_frm->list);
+			kfree(cur_user_ndd_frm);
+			cur_user_ndd_frm = NULL;
 			break;
 		}
 	}
@@ -481,6 +507,9 @@ void imgsys_ndd_swfrm_list_add(struct mtk_imgsys_dev *imgsys_dev,
 
 	new_ndd_swfrm->imgsys_dev = imgsys_dev;
 	new_ndd_swfrm->gwfrm_info = gwfrm_info;
+	atomic_set(&new_ndd_swfrm->gce_cb_work_idx, MAX_WORK_ITEMS);
+
+	gwfrm_info->ndd_swfrm_info = (void *)new_ndd_swfrm;
 
 	mutex_lock(&ndd_mutex);
 	list_add_tail(&new_ndd_swfrm->list, &ndd_swfrm_list);

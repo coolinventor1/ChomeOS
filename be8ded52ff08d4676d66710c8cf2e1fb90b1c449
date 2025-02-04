@@ -51,6 +51,24 @@
       "parentUuid": "4fbc0eaa_4892139a",
       "revId": "be8ded52ff08d4676d66710c8cf2e1fb90b1c449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f3c5996_89cfeb08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2025-02-04T20:32:19Z",
+      "side": 1,
+      "message": "Hey Lukasz. This is a good suggestion. I\u0027ll abandon the backport and pull the upstream patches into 6.12",
+      "parentUuid": "e07fcdaa_bc3ff34e",
+      "revId": "be8ded52ff08d4676d66710c8cf2e1fb90b1c449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

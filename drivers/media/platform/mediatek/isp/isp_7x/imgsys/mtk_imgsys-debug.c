@@ -20,12 +20,6 @@
 
 static DEFINE_MUTEX(ndd_mutex);
 
-struct ndd_swfrm_info_t {
-	struct mtk_imgsys_dev *imgsys_dev;
-	struct swfrm_info_t *gwfrm_info;
-	struct list_head list;
-} __packed;
-
 LIST_HEAD(ndd_swfrm_list);
 
 #define DEBUGFS_DIR "mtk_imgsys_debug"
@@ -89,11 +83,21 @@ struct ndd_frm_info_t {
 static ssize_t debugfs_write(struct file *file, const char __user *user_buffer,
 			     size_t count, loff_t *ppos)
 {
-	if (count != sizeof(ndd_request))
+	char buffer[64];
+	int ret;
+
+	if (count >= sizeof(buffer))
 		return -EINVAL;
 
-	if (copy_from_user(&ndd_request, user_buffer, count))
+	if (copy_from_user(buffer, user_buffer, count))
 		return -EFAULT;
+
+	buffer[count] = '\0';
+
+	ret = sscanf(buffer, "fd=%d total_frmnum=%d", &ndd_request.fd, &ndd_request.total_frmnum);
+	if (ret != 2) {
+		return -EINVAL;
+	}
 
 	*ppos += count;
 
@@ -105,10 +109,12 @@ static ssize_t debugfs_read(struct file *file, char __user *user_buffer, size_t 
 	struct ndd_swfrm_info_t *cur_ndd_swfrm = NULL, *temp = NULL;
 	struct img_swfrm_info *subfrm_info = NULL;
 	struct imgsys_ndd_frm_dump_info frm_dump_info = { 0 };
+	struct gce_cb_work_pool *work_pool = NULL;
 	ssize_t read_count = 0;
 	size_t buffer_size = count;
 	bool found = false;
 	int frm, ret = 0;
+	u32 gce_cb_work_idx = MAX_WORK_ITEMS;
 
 	mutex_lock(&ndd_mutex);
 
@@ -141,7 +147,12 @@ static ssize_t debugfs_read(struct file *file, char __user *user_buffer, size_t 
 				buffer_size -= sizeof(struct ndd_frm_info_t);
 			}
 
-			complete(cur_ndd_swfrm->gwfrm_info->ndd_user_complete);
+			work_pool = cur_ndd_swfrm->imgsys_dev->work_pool;
+			do {
+				gce_cb_work_idx = atomic_read(&cur_ndd_swfrm->gce_cb_work_idx);
+			} while (gce_cb_work_idx == MAX_WORK_ITEMS);
+			atomic_set(&work_pool->work_items[gce_cb_work_idx].state, WORK_COMPLETED);
+			wake_up(&work_pool->work_items[gce_cb_work_idx].wait_queue);
 
 			list_del(&cur_ndd_swfrm->list);
 			kfree(cur_ndd_swfrm);
@@ -481,6 +492,9 @@ void imgsys_ndd_swfrm_list_add(struct mtk_imgsys_dev *imgsys_dev,
 
 	new_ndd_swfrm->imgsys_dev = imgsys_dev;
 	new_ndd_swfrm->gwfrm_info = gwfrm_info;
+	atomic_set(&new_ndd_swfrm->gce_cb_work_idx, MAX_WORK_ITEMS);
+
+	gwfrm_info->ndd_swfrm_info = (void *)new_ndd_swfrm;
 
 	mutex_lock(&ndd_mutex);
 	list_add_tail(&new_ndd_swfrm->list, &ndd_swfrm_list);

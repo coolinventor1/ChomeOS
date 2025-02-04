@@ -1717,10 +1717,16 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 	/* Limited by the SCP's queue size */
 	sema_init(&imgsys_dev->sem, SCP_COMPOSING_MAX_NUM);
 
+	ret = gce_cb_work_pool_init(imgsys_dev);
+	if (ret) {
+		dev_info(&pdev->dev, "gce callback work pool init failed(%d)\n", ret);
+		goto err_free_larb_alloc;
+	}
+
 	ret = mtk_imgsys_hw_working_buf_pool_init(imgsys_dev);
 	if (ret) {
 		dev_info(&pdev->dev, "working buffer init failed(%d)\n", ret);
-		goto err_free_larb_alloc;
+		goto err_free_gce_cb_work_pool_alloc;
 	}
 
 	ret = mtk_imgsys_dev_v4l2_init(imgsys_dev);
@@ -1757,6 +1763,8 @@ err_release_deinit_v4l2:
 	mtk_imgsys_dev_v4l2_release(imgsys_dev);
 err_release_working_buf_pool:
 	mtk_imgsys_hw_working_buf_pool_release(imgsys_dev);
+err_free_gce_cb_work_pool_alloc:
+	gce_cb_work_pool_release(imgsys_dev);
 err_free_larb_alloc:
 	devm_kfree(&pdev->dev, imgsys_dev->larbs);
 err_free_dev_alloc:
@@ -1773,6 +1781,7 @@ static int mtk_imgsys_remove(struct platform_device *pdev)
 	platform_driver_unregister(&mtk_imgsys_larb_driver);
 	mtk_imgsys_dev_v4l2_release(imgsys_dev);
 	mtk_imgsys_hw_working_buf_pool_release(imgsys_dev);
+	gce_cb_work_pool_release(imgsys_dev);
 	mutex_destroy(&imgsys_dev->hw_op_lock);
 	imgsys_cmdq_release(imgsys_dev);
 	devm_kfree(&pdev->dev, imgsys_dev->larbs);

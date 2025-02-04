@@ -68,6 +68,13 @@ struct imgsys_ndd_frm_dump_info {
 	char *fp;
 };
 
+struct ndd_swfrm_info_t {
+	struct mtk_imgsys_dev *imgsys_dev;
+	struct swfrm_info_t *gwfrm_info;
+	struct list_head list;
+	atomic_t gce_cb_work_idx;
+} __packed;
+
 void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_comb);
 void imgsys_debug_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
 			       const struct module_ops *imgsys_modules,

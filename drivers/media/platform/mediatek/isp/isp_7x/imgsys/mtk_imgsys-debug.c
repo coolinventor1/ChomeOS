@@ -18,16 +18,6 @@
 #include "mtk_imgsys-engine.h"
 #include "mtk_imgsys-debug.h"
 
-static DEFINE_MUTEX(ndd_mutex);
-
-struct ndd_swfrm_info_t {
-	struct mtk_imgsys_dev *imgsys_dev;
-	struct swfrm_info_t *gwfrm_info;
-	struct list_head list;
-} __packed;
-
-LIST_HEAD(ndd_swfrm_list);
-
 #define DEBUGFS_DIR "mtk_imgsys_debug"
 #define DEBUGFS_FILE "mtk_imgsys_ndd"
 #define FILE_PERMISSIONS 0644
@@ -48,10 +38,18 @@ static struct dentry *debugfs_dir, *debugfs_file;
 
 struct ndd_request_t {
 	int fd;
-	int total_frmnum;
+	struct list_head list;
 } __packed;
 
-static struct ndd_request_t ndd_request;
+struct user_ndd_requests_t {
+	struct list_head ndd_req_list; /* ndd_request_t list */
+	struct mutex lock; /* protect the ndd_req_list list*/
+};
+
+struct ndd_frame_info_t {
+	struct list_head ndd_swfrm_list; /* ndd_swfrm_info_t list */
+	struct mutex lock; /* protect the ndd_swfrm_list list*/
+};
 
 struct ndd_wpe_info_t {
 	char fp[NDD_FP_SIZE];
@@ -86,14 +84,35 @@ struct ndd_frm_info_t {
 	struct ndd_me_info_t	me[ME_ENG_NUM];
 } __packed;
 
+static struct user_ndd_requests_t *ndd_reqs;
+static struct ndd_frame_info_t *ndd_frames;
+
 static ssize_t debugfs_write(struct file *file, const char __user *user_buffer,
 			     size_t count, loff_t *ppos)
 {
-	if (count != sizeof(ndd_request))
+	char buffer[64];
+	int ret;
+	struct ndd_request_t *current_request;
+
+	if (count >= sizeof(buffer))
 		return -EINVAL;
 
-	if (copy_from_user(&ndd_request, user_buffer, count))
+	if (copy_from_user(buffer, user_buffer, count))
 		return -EFAULT;
+
+	buffer[count] = '\0';
+
+	current_request = kmalloc(sizeof(*current_request), GFP_KERNEL);
+	if (!current_request)
+		return -ENOMEM;
+
+	ret = sscanf(buffer, "fd=%d", &current_request->fd);
+	if (ret != 1)
+		return -EINVAL;
+
+	mutex_lock(&ndd_reqs->lock);
+	list_add_tail(&current_request->list, &ndd_reqs->ndd_req_list);
+	mutex_unlock(&ndd_reqs->lock);
 
 	*ppos += count;
 
@@ -102,20 +121,31 @@ static ssize_t debugfs_write(struct file *file, const char __user *user_buffer,
 
 static ssize_t debugfs_read(struct file *file, char __user *user_buffer, size_t count, loff_t *ppos)
 {
-	struct ndd_swfrm_info_t *cur_ndd_swfrm = NULL, *temp = NULL;
+	struct ndd_swfrm_info_t *cur_ndd_swfrm = NULL, *swfrm_temp = NULL;
+	struct ndd_request_t *cur_user_req = NULL, *req_temp = NULL;
 	struct img_swfrm_info *subfrm_info = NULL;
 	struct imgsys_ndd_frm_dump_info frm_dump_info = { 0 };
+	struct gce_cb_work_pool *work_pool = NULL;
 	ssize_t read_count = 0;
 	size_t buffer_size = count;
 	bool found = false;
 	int frm, ret = 0;
+	u32 gce_cb_work_idx = MAX_WORK_ITEMS;
 
-	mutex_lock(&ndd_mutex);
+	mutex_lock(&ndd_frames->lock);
 
-	list_for_each_entry_safe(cur_ndd_swfrm, temp, &ndd_swfrm_list, list) {
-		if (cur_ndd_swfrm->gwfrm_info &&
-		    cur_ndd_swfrm->gwfrm_info->request_fd == ndd_request.fd) {
-			found = true;
+	list_for_each_entry_safe(cur_ndd_swfrm, swfrm_temp, &ndd_frames->ndd_swfrm_list, list) {
+		mutex_lock(&ndd_reqs->lock);
+		list_for_each_entry_safe(cur_user_req, req_temp, &ndd_reqs->ndd_req_list, list) {
+			if (cur_ndd_swfrm->gwfrm_info &&
+			    cur_ndd_swfrm->gwfrm_info->request_fd == cur_user_req->fd) {
+				found = true;
+				break;
+			}
+		}
+		mutex_unlock(&ndd_reqs->lock);
+
+		if (found) {
 			for (frm = 0; frm < cur_ndd_swfrm->gwfrm_info->total_frmnum; frm++) {
 				subfrm_info = &cur_ndd_swfrm->gwfrm_info->user_info[frm];
 				memset(&frm_dump_info, 0, sizeof(frm_dump_info));
@@ -141,11 +171,19 @@ static ssize_t debugfs_read(struct file *file, char __user *user_buffer, size_t 
 				buffer_size -= sizeof(struct ndd_frm_info_t);
 			}
 
-			complete(cur_ndd_swfrm->gwfrm_info->ndd_user_complete);
+			work_pool = cur_ndd_swfrm->imgsys_dev->work_pool;
+			do {
+				gce_cb_work_idx = atomic_read(&cur_ndd_swfrm->gce_cb_work_idx);
+			} while (gce_cb_work_idx == MAX_WORK_ITEMS);
+			atomic_set(&work_pool->work_items[gce_cb_work_idx].state, WORK_COMPLETED);
+			wake_up(&work_pool->work_items[gce_cb_work_idx].wait_queue);
 
 			list_del(&cur_ndd_swfrm->list);
 			kfree(cur_ndd_swfrm);
 			cur_ndd_swfrm = NULL;
+			list_del(&cur_user_req->list);
+			kfree(cur_user_req);
+			cur_user_req = NULL;
 			break;
 		}
 	}
@@ -153,7 +191,7 @@ static ssize_t debugfs_read(struct file *file, char __user *user_buffer, size_t 
 	if (!found)
 		ret = -ENOENT;
 out:
-	mutex_unlock(&ndd_mutex);
+	mutex_unlock(&ndd_frames->lock);
 
 	return ret == 0 ? read_count : ret;
 }
@@ -291,7 +329,17 @@ void imgsys_main_init(struct mtk_imgsys_dev *imgsys_dev)
 		return;
 	}
 
-	mutex_init(&ndd_mutex);
+	ndd_frames = kmalloc(sizeof(*ndd_frames), GFP_KERNEL);
+	if (!ndd_frames)
+		return;
+	INIT_LIST_HEAD(&ndd_frames->ndd_swfrm_list);
+	mutex_init(&ndd_frames->lock);
+
+	ndd_reqs = kmalloc(sizeof(*ndd_reqs), GFP_KERNEL);
+	if (!ndd_reqs)
+		return;
+	INIT_LIST_HEAD(&ndd_reqs->ndd_req_list);
+	mutex_init(&ndd_reqs->lock);
 }
 
 void imgsys_main_set_init(struct mtk_imgsys_dev *imgsys_dev)
@@ -386,6 +434,8 @@ void imgsys_main_set_init(struct mtk_imgsys_dev *imgsys_dev)
 
 void imgsys_main_uninit(struct mtk_imgsys_dev *imgsys_dev)
 {
+	struct ndd_request_t *req, *tmp;
+
 	if (imgsys_main_reg_base) {
 		iounmap(imgsys_main_reg_base);
 		imgsys_main_reg_base = NULL;
@@ -428,6 +478,23 @@ void imgsys_main_uninit(struct mtk_imgsys_dev *imgsys_dev)
 
 	debugfs_remove(debugfs_file);
 	debugfs_remove(debugfs_dir);
+
+	mutex_lock(&ndd_reqs->lock);
+	list_for_each_entry_safe(req, tmp, &ndd_reqs->ndd_req_list, list) {
+		list_del(&req->list);
+		kfree(req);
+	}
+	mutex_unlock(&ndd_reqs->lock);
+	kfree(ndd_reqs);
+
+	mutex_lock(&ndd_frames->lock);
+	list_for_each_entry_safe(req, tmp, &ndd_frames->ndd_swfrm_list, list) {
+		list_del(&req->list);
+		kfree(req);
+	}
+	mutex_unlock(&ndd_frames->lock);
+	kfree(ndd_frames);
+
 }
 
 void imgsys_debug_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
@@ -481,10 +548,13 @@ void imgsys_ndd_swfrm_list_add(struct mtk_imgsys_dev *imgsys_dev,
 
 	new_ndd_swfrm->imgsys_dev = imgsys_dev;
 	new_ndd_swfrm->gwfrm_info = gwfrm_info;
+	atomic_set(&new_ndd_swfrm->gce_cb_work_idx, MAX_WORK_ITEMS);
 
-	mutex_lock(&ndd_mutex);
-	list_add_tail(&new_ndd_swfrm->list, &ndd_swfrm_list);
-	mutex_unlock(&ndd_mutex);
+	gwfrm_info->ndd_swfrm_info = (void *)new_ndd_swfrm;
+
+	mutex_lock(&ndd_frames->lock);
+	list_add_tail(&new_ndd_swfrm->list, &ndd_frames->ndd_swfrm_list);
+	mutex_unlock(&ndd_frames->lock);
 }
 EXPORT_SYMBOL_GPL(imgsys_ndd_swfrm_list_add);
 

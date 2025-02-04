@@ -52,7 +52,16 @@
 #define MTK_IMGSYS_OPP_SET			2
 #define MTK_IMGSYS_CLK_LEVEL_CNT		5
 
+#define MAX_WORK_ITEMS	60
+
 extern unsigned int nodes_num;
+
+enum mtk_imgsys_gce_cb_work_state {
+	WORK_INIT,
+	WORK_ALLOC,
+	WORK_COMPLETED,
+	WORK_FREE
+};
 
 struct mtk_imgsys_dev_format {
 	const struct mtk_imgsys_format *fmt;
@@ -191,6 +200,7 @@ struct mtk_imgsys_dev {
 	atomic_t num_composing;	/* increase after ipi */
 	/* MDP/GCE callback workqueue */
 	struct workqueue_struct *mdpcb_wq;
+	struct gce_cb_work_pool *work_pool;
 	/* for SCP driver  */
 	struct mtk_scp *scp;
 	struct rproc *rproc_handle;
@@ -226,9 +236,19 @@ struct gce_timeout_work {
 
 struct gce_cb_work {
 	struct work_struct work;
+	atomic_t state;
+	u32 work_idx;
 	u32 reqfd;
 	void *req_sbuf_kva;
 	void *pipe;
+	struct list_head list;
+	wait_queue_head_t wait_queue;
+};
+
+struct gce_cb_work_pool {
+	struct gce_cb_work work_items[MAX_WORK_ITEMS];
+	struct list_head free_list;
+	spinlock_t lock; /* protect the free_list */
 };
 
 struct req_frameparam {
@@ -391,6 +411,11 @@ static inline int mtk_imgsys_pipe_get_pipe_from_job_id(int id)
 	return (id >> 16) & 0x0000FFFF;
 }
 
+int gce_cb_work_pool_init(struct mtk_imgsys_dev *imgsys_dev);
+struct gce_cb_work *gce_cb_work_allocate(struct gce_cb_work_pool *pool);
+void gce_cb_work_free(struct gce_cb_work_pool *pool, struct gce_cb_work *gwork);
+void gce_cb_work_pool_release(struct mtk_imgsys_dev *imgsys_dev);
+
 int mtk_imgsys_hw_working_buf_pool_init(struct mtk_imgsys_dev *imgsys_dev);
 void mtk_imgsys_hw_working_buf_pool_release(struct mtk_imgsys_dev *imgsys_dev);
 
@@ -433,7 +458,7 @@ struct swfrm_info_t {
 	struct mtk_imgsys_timeval eqtime;
 	int chan_id;
 	char *hw_ts_log;
-	struct completion *ndd_user_complete;
+	void *ndd_swfrm_info;
 } __attribute((__packed__));
 
 struct buf_va_info_t {

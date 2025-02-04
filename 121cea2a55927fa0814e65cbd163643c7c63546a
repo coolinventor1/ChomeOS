@@ -538,6 +538,24 @@
       "parentUuid": "fdd5eece_207b67f0",
       "revId": "121cea2a55927fa0814e65cbd163643c7c63546a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eac6507_6ddd672d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 44
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-04T15:58:57Z",
+      "side": 1,
+      "message": "I\u0027m wrong. IS_ERR is used for pointer.\n\nIt seems that caller check whether return value \u003e 63 or not. Therefore, I think this can be removed. Just return num_slots should be enough.",
+      "parentUuid": "2f61f11a_0b47c699",
+      "revId": "121cea2a55927fa0814e65cbd163643c7c63546a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

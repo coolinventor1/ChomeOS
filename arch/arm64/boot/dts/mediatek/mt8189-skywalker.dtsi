@@ -248,6 +248,18 @@ ap_i2c_sar: &i2c5 {
 	pinctrl-0 = <&i2c5_pins>;
 
 	status = "okay";
+
+	ap_sar_sensor: proximity@28 {
+		compatible = "semtech,sx9324";
+		reg = <0x28>;
+		interrupts-extended = <&pio 9 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-0 = <&ap_sar_sensor_int>;
+		pinctrl-names = "default";
+		svdd-supply = <&mt6359_vio18_ldo_reg>;
+		vdd-supply = <&mt6359_vio18_ldo_reg>;
+		#io-channel-cells = <1>;
+		status = "disabled";
+	};
 };
 
 ap_i2c_hdmi: &i2c6 {
@@ -603,6 +615,14 @@ ap_i2c_tchpad: &i2c7 {
 		"SPMI_SCL",			/* 180 */
 		"SPMI_SDA",
 		"EMI_RESET_N";
+
+	ap_sar_sensor_int: ap-sar-sensor-int-pins {
+		pins-sar-int-odl {
+			pinmux = <PINMUX_GPIO9__FUNC_GPIO9>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
 
 	uart0_pins: uart0-pins {
 		pins-bus {

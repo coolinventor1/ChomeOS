@@ -33,6 +33,24 @@
       "message": "Why won\u0027t we revert all CHROMIUM patches and replace them with patches from upstream, I mean:\n```\n641807c073e4 (HEAD -\u003e chromeos-6.12) UPSTREAM: usb: typec: cros-ec-ucsi: Mark cros_ucsi_ops static/const\ndea09eb498dd UPSTREAM: usb: typec: cros-ec-ucsi: Add newlines to printk messages\n08fe203738f7 UPSTREAM: usb: typec: ucsi: Implement ChromeOS UCSI driver\n0742e46864e8 UPSTREAM: platform/chrome: Update ChromeOS EC header for UCSI\nceb3fc6d7db5 Revert \"CHROMIUM: usb: typec: Implement UCSI driver for ChromeOS\"\n65655cf14eba Revert \"CHROMIUM: usb: typec: cros_ec_ucsi: Increase timeout\"\n660c3076ff8f Revert \"CHROMIUM: usb: typec: cros_ec_ucsi: Use complete instead of resume\"\n817751b36448 Revert \"CHROMIUM: usb: typec: cros_ec_ucsi: Recover from write timeouts\"\n```\n\nEverything applied cleanly without any conflicts.\n\nFirst 3 upstream patches are from here https://github.com/torvalds/linux/commits/master/drivers/usb/typec/ucsi/cros_ec_ucsi.c\n\nand 4th upstream patch is from here\nhttps://github.com/torvalds/linux/commit/401d07d530bfaf7131d6ab9acd32ff12b9a6ddf1",
       "revId": "be8ded52ff08d4676d66710c8cf2e1fb90b1c449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07fcdaa_bc3ff34e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2025-02-04T17:04:26Z",
+      "side": 1,
+      "message": "I made it resolved mistake",
+      "parentUuid": "4fbc0eaa_4892139a",
+      "revId": "be8ded52ff08d4676d66710c8cf2e1fb90b1c449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

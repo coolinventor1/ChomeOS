@@ -214,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cac7a60a_ef90ee9f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-04T05:25:04Z",
+      "side": 1,
+      "message": "Acknowledged. I would love to see you apply some refactor similar to my suggestion in another comment though.",
+      "parentUuid": "acc0684f_dd9ff1c6",
+      "range": {
+        "startLine": 580,
+        "startChar": 7,
+        "endLine": 580,
+        "endChar": 26
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03d2bcc5_4673ea0f",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
         "patchSetId": 9
@@ -249,6 +273,30 @@
       "side": 1,
       "message": "Please see the feedback from the previous question.",
       "parentUuid": "03d2bcc5_4673ea0f",
+      "range": {
+        "startLine": 945,
+        "startChar": 7,
+        "endLine": 945,
+        "endChar": 26
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fdec163_7d345da4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-04T05:25:04Z",
+      "side": 1,
+      "message": "See my latest change with the refactor suggestion.",
+      "parentUuid": "ccbf4b5a_f8df208c",
       "range": {
         "startLine": 945,
         "startChar": 7,
@@ -296,6 +344,30 @@
       "side": 1,
       "message": "user space can enable/disable HDCP by these property.",
       "parentUuid": "ef406a07_952b13fb",
+      "range": {
+        "startLine": 4224,
+        "startChar": 2,
+        "endLine": 4224,
+        "endChar": 21
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80713b2c_b1ab6bdf",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 4224,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-04T05:25:04Z",
+      "side": 1,
+      "message": "But you shouldn\u0027t update the HW until `atomic_enable` and `atomic_disable`. This is acceptable for CHROMIUM, but you need to fix this when you send this to upstream.",
+      "parentUuid": "c3f76a63_6c5b9ffd",
       "range": {
         "startLine": 4224,
         "startChar": 2,

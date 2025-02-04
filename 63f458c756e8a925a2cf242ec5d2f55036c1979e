@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f613a1c_f3e83fce",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-04T05:25:04Z",
+      "side": 1,
+      "message": "I think this means `LINK_PROTECTED`?\n```suggestion\n\tint tmp \u003d LINK_PROTECTED;\n```",
+      "range": {
+        "startLine": 866,
+        "startChar": 11,
+        "endLine": 866,
+        "endChar": 12
+      },
+      "revId": "63f458c756e8a925a2cf242ec5d2f55036c1979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a3466f_0719fad2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 45
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-04T05:25:04Z",
+      "side": 1,
+      "message": "I did some refactor to this function, though I didn\u0027t test the change.\n\nThe main changes are:\n- Adapt `guard(mutex)`\n- Rename `disable` to `err`.\n- Remove `end` goto tag and only call `goto` on errors.\n\nPlease take a look and verify the change.\n\n```suggestion\n\tguard(mutex)(\u0026mtk_dp-\u003ehdcp_mutex);\n\n\tif (mtk_dp-\u003ehdcp_info.cancel_check || mtk_dp-\u003ehdcp_info.auth_status !\u003d AUTH_PASS)\n\t\treturn 0;\n\n\tif (!mtk_dp-\u003etraining_info.cable_plug_in)\n\t\tgoto err;\n\n\tret \u003d drm_dp_dpcd_read(\u0026mtk_dp-\u003eaux, DP_HDCP_2_2_REG_RXSTATUS_OFFSET, \u0026rx_status,\n\t\t\t       HDCP_2_2_DP_RXSTATUS_LEN);\n\tif (ret !\u003d HDCP_2_2_DP_RXSTATUS_LEN) {\n\t\tdev_dbg(mtk_dp-\u003edev, \"[HDCP2.X] Read bstatus failed, reauth\\n\");\n\t\tgoto err;\n\t}\n\n\tif (HDCP_2_2_DP_RXSTATUS_REAUTH_REQ(rx_status))\n\t\ttmp \u003d REAUTH_REQUEST;\n\telse if (HDCP_2_2_DP_RXSTATUS_LINK_FAILED(rx_status))\n\t\ttmp \u003d LINK_INTEGRITY_FAILURE;\n\telse if (HDCP_2_2_DP_RXSTATUS_READY(rx_status))\n\t\ttmp \u003d TOPOLOGY_CHANGE;\n\n\tif (tmp \u003d\u003d LINK_PROTECTED) {\n\t\tmtk_dp_hdcp_update_value(mtk_dp, DRM_MODE_CONTENT_PROTECTION_ENABLED);\n\t} else if (tmp \u003d\u003d TOPOLOGY_CHANGE) {\n\t\tret \u003d mtk_dp_hdcp2x_authenticate_repeater(hdcp_info);\n\t\tif (ret)\n\t\t\tgoto err;\n\n\t\tmtk_dp_hdcp_update_value(mtk_dp, DRM_MODE_CONTENT_PROTECTION_ENABLED);\n\t} else {\n\t\tdev_err(mtk_dp-\u003edev, \"[HDCP2.X] link failed with:0x%x, retrying auth\\n\", tmp);\n\t}\n\n\treturn 0;\n\nerr:\n\tret \u003d mtk_dp_hdcp2x_disable(hdcp_info);\n\tif (ret || !mtk_dp-\u003etraining_info.cable_plug_in) {\n\t\tmtk_dp_hdcp_update_value(mtk_dp, DRM_MODE_CONTENT_PROTECTION_DESIRED);\n\t\treturn -EAGAIN;\n\t}\n\n\tret \u003d mtk_dp_hdcp2x_enable(hdcp_info);\n\tif (ret)\n\t\tmtk_dp_hdcp_update_value(mtk_dp, DRM_MODE_CONTENT_PROTECTION_DESIRED);\n\n\treturn ret;\n```",
+      "range": {
+        "startLine": 868,
+        "startChar": 0,
+        "endLine": 924,
+        "endChar": 12
+      },
+      "revId": "63f458c756e8a925a2cf242ec5d2f55036c1979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

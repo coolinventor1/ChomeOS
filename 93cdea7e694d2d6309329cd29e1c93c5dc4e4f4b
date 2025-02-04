@@ -16,6 +16,23 @@
       "message": "Rebase \u0026 fixes. Original review: 6058509",
       "revId": "93cdea7e694d2d6309329cd29e1c93c5dc4e4f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f93ed5_403a257e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-04T04:37:46Z",
+      "side": 1,
+      "message": "Friendly ping for review from prahladk@",
+      "revId": "93cdea7e694d2d6309329cd29e1c93c5dc4e4f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

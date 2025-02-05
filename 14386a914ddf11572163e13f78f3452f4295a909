@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f8b3bf_63be1c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-02-05T04:35:09Z",
+      "side": 1,
+      "message": "FWIW, the CL obviously used a wrong BUG ID.",
+      "revId": "14386a914ddf11572163e13f78f3452f4295a909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -633,6 +633,18 @@ static void btmtksdio_interrupt(struct sdio_func *func)
 	schedule_work(&bdev->txrx_work);
 }
 
+void btmtksdio_disable_intr(struct sdio_func *func)
+{
+        struct btmtksdio_dev *bdev = sdio_get_drvdata(func);
+
+        sdio_claim_host(bdev->func);
+        /* Disable interrupt */
+        sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, NULL);
+
+        sdio_release_host(bdev->func);
+}
+EXPORT_SYMBOL_GPL(btmtksdio_disable_intr);
+
 static int btmtksdio_open(struct hci_dev *hdev)
 {
 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);

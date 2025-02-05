@@ -16,6 +16,24 @@
       "message": "FWIW, the CL obviously used a wrong BUG ID.",
       "revId": "14386a914ddf11572163e13f78f3452f4295a909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "274f617d_4263c45b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2025-02-05T15:14:01Z",
+      "side": 1,
+      "message": "Sorry, for posterity the correct bug is b/392112016",
+      "parentUuid": "a7f8b3bf_63be1c00",
+      "revId": "14386a914ddf11572163e13f78f3452f4295a909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

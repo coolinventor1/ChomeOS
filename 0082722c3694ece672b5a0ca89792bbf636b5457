@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbeb8106_ddf9cd2e",
+        "filename": "drivers/hid/wacom_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 3484306
+      },
+      "writtenOn": "2025-02-05T08:56:33Z",
+      "side": 1,
+      "message": "This check is redundant and this code can  shifted to line after 1384 but not sure if we could do that as that break the aligment with upstream",
+      "range": {
+        "startLine": 1389,
+        "startChar": 6,
+        "endLine": 1389,
+        "endChar": 15
+      },
+      "revId": "0082722c3694ece672b5a0ca89792bbf636b5457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

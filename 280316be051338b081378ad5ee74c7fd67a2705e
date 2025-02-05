@@ -16,6 +16,29 @@
       "message": "Remove it in the next release",
       "revId": "280316be051338b081378ad5ee74c7fd67a2705e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b479624d_b0a09baa",
+        "filename": "drivers/gpu/drm/mediatek/tlc_dp_hdcp.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-05T13:27:40Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nPlease remove the trailing whitespace.",
+      "range": {
+        "startLine": 221,
+        "startChar": 16,
+        "endLine": 221,
+        "endChar": 17
+      },
+      "revId": "280316be051338b081378ad5ee74c7fd67a2705e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

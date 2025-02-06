@@ -39,6 +39,48 @@
       },
       "revId": "280316be051338b081378ad5ee74c7fd67a2705e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2501e4df_0c35a4cb",
+        "filename": "drivers/gpu/drm/mediatek/tlc_dp_hdcp.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2025-02-06T02:15:38Z",
+      "side": 1,
+      "message": "Done. \nSorry, it is my mistake. I should check it again before updating patch.",
+      "parentUuid": "b479624d_b0a09baa",
+      "range": {
+        "startLine": 221,
+        "startChar": 16,
+        "endLine": 221,
+        "endChar": 17
+      },
+      "revId": "280316be051338b081378ad5ee74c7fd67a2705e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4d4785_db995146",
+        "filename": "drivers/gpu/drm/mediatek/tlc_dp_hdcp.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1609942
+      },
+      "writtenOn": "2025-02-06T02:15:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe1d3c46_a1d7cedb",
+      "revId": "280316be051338b081378ad5ee74c7fd67a2705e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

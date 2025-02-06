@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55e6e82e_1244afd0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-06T05:17:31Z",
+      "side": 1,
+      "message": "Put this above `uart0_pins`, so they are sorted alphabetically. (Maybe you can use patch set 2?)",
+      "revId": "f4cbb680982a1560874c1010c22594e2efaa0ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02b9fc91_19e8565c",
         "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi",
         "patchSetId": 3

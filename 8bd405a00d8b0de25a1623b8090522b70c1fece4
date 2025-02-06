@@ -236,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73bd569_36d1e61a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp1x.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 3780186
+      },
+      "writtenOn": "2025-02-06T09:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cac7a60a_ef90ee9f",
+      "range": {
+        "startLine": 580,
+        "startChar": 7,
+        "endLine": 580,
+        "endChar": 26
+      },
+      "revId": "8bd405a00d8b0de25a1623b8090522b70c1fece4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03d2bcc5_4673ea0f",

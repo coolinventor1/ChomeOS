@@ -282,6 +282,24 @@
       "parentUuid": "1f88da0c_5bb0c0bf",
       "revId": "02a7a97b616c4bd6c1edcd257717a6c815fcd8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc9445bc_8bb07ac3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5492,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-06T07:13:46Z",
+      "side": 1,
+      "message": "You mean `mtk_dp_mst_hpd_event_handler` should return 0 if succeed?\nYeah, I did notice that `mtk_dp_mst_hpd_event_handler` always return false, but I can\u0027t tell if that\u0027s reasonable. My comment at Feb 3rd is based on the look of `mtk_dp_hpd_event_handler_v2`. Maybe the explanation should be added in the previous CL not this one.",
+      "parentUuid": "00ac09a8_23de4886",
+      "revId": "02a7a97b616c4bd6c1edcd257717a6c815fcd8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

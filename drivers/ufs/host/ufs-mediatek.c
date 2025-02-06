@@ -903,6 +903,8 @@ static int ufs_mtk_init(struct ufs_hba *hba)
 	int err = 0;
 	struct arm_smccc_res res;
 
+	dev_info(dev, "[cloud]2025-0206-14-19 %s: come into ufs init\n", __func__);
+
 	host = devm_kzalloc(dev, sizeof(*host), GFP_KERNEL);
 	if (!host) {
 		err = -ENOMEM;
@@ -935,13 +937,17 @@ static int ufs_mtk_init(struct ufs_hba *hba)
 		ufs_mtk_mphy_ctrl(UFS_MPHY_BACKUP, res);
 
 	/* Enable runtime autosuspend */
-	hba->caps |= UFSHCD_CAP_RPM_AUTOSUSPEND;
+// temp debug-- cloud.zhang
+//	hba->caps |= UFSHCD_CAP_RPM_AUTOSUSPEND;
 
 	/* Enable clock-gating */
 	hba->caps |= UFSHCD_CAP_CLK_GATING;
 
 	/* Enable inline encryption */
-	hba->caps |= UFSHCD_CAP_CRYPTO;
+// temp debug-- cloud.zhang
+//	hba->caps |= UFSHCD_CAP_CRYPTO;
+	dev_info(dev, "[cloud]%s: disable crypto\n", __func__);
+	hba->caps &= ~UFSHCD_CAP_CRYPTO;
 
 	/* Enable WriteBooster */
 	hba->caps |= UFSHCD_CAP_WB_EN;
@@ -1781,8 +1787,9 @@ static int ufs_mtk_remove(struct platform_device *pdev)
 }
 
 #ifdef CONFIG_PM_SLEEP
-static int ufs_mtk_system_suspend(struct device *dev)
+static int __maybe_unused ufs_mtk_system_suspend(struct device *dev)
 {
+#if 0
 	struct ufs_hba *hba = dev_get_drvdata(dev);
 	struct arm_smccc_res res;
 	int ret;
@@ -1795,12 +1802,13 @@ static int ufs_mtk_system_suspend(struct device *dev)
 
 	if (ufs_mtk_is_rtff_mtcmos(hba))
 		ufs_mtk_mtcmos_ctrl(false, res);
-
+#endif
 	return 0;
 }
 
-static int ufs_mtk_system_resume(struct device *dev)
+static int __maybe_unused ufs_mtk_system_resume(struct device *dev)
 {
+#if 0
 	struct ufs_hba *hba = dev_get_drvdata(dev);
 	struct arm_smccc_res res;
 
@@ -1810,12 +1818,15 @@ static int ufs_mtk_system_resume(struct device *dev)
 		ufs_mtk_mtcmos_ctrl(true, res);
 
 	return ufshcd_system_resume(dev);
+#endif
+	return 0;
 }
 #endif
 
 #ifdef CONFIG_PM
 static int ufs_mtk_runtime_suspend(struct device *dev)
 {
+#if 0
 	struct ufs_hba *hba = dev_get_drvdata(dev);
 	struct arm_smccc_res res;
 	int ret = 0;
@@ -1828,12 +1839,13 @@ static int ufs_mtk_runtime_suspend(struct device *dev)
 
 	if (ufs_mtk_is_rtff_mtcmos(hba))
 		ufs_mtk_mtcmos_ctrl(false, res);
-
+#endif
 	return 0;
 }
 
 static int ufs_mtk_runtime_resume(struct device *dev)
 {
+#if 0
 	struct ufs_hba *hba = dev_get_drvdata(dev);
 	struct arm_smccc_res res;
 
@@ -1843,12 +1855,12 @@ static int ufs_mtk_runtime_resume(struct device *dev)
 	ufs_mtk_dev_vreg_set_lpm(hba, false);
 
 	return ufshcd_runtime_resume(dev);
+#endif
+	return 0;
 }
 #endif
 
 static const struct dev_pm_ops ufs_mtk_pm_ops = {
-	SET_SYSTEM_SLEEP_PM_OPS(ufs_mtk_system_suspend,
-				ufs_mtk_system_resume)
 	SET_RUNTIME_PM_OPS(ufs_mtk_runtime_suspend,
 			   ufs_mtk_runtime_resume, NULL)
 	.prepare	 = ufshcd_suspend_prepare,

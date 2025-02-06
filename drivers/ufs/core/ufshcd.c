@@ -9001,7 +9001,9 @@ static int ufshcd_disable_vreg(struct device *dev, struct ufs_vreg *vreg)
 	if (!vreg || !vreg->enabled || vreg->always_on)
 		goto out;
 
-	ret = regulator_disable(vreg->reg);
+	dev_err(dev, "[ufsdeug]%s %d: %s\n",
+			__func__, __LINE__, vreg->name);
+	dump_stack();
 
 	if (!ret) {
 		/* ignore errors on applying disable config */
@@ -9457,6 +9459,7 @@ out:
 	return ret;
 }
 
+#if 0
 static void ufshcd_vreg_set_lpm(struct ufs_hba *hba)
 {
 	bool vcc_off = false;
@@ -9536,6 +9539,7 @@ out:
 	return ret;
 }
 #endif /* CONFIG_PM */
+#endif  /* temp debug */
 
 static void ufshcd_hba_vreg_set_lpm(struct ufs_hba *hba)
 {
@@ -9556,6 +9560,9 @@ static int __ufshcd_wl_suspend(struct ufs_hba *hba, enum ufs_pm_op pm_op)
 	enum ufs_pm_level pm_lvl;
 	enum ufs_dev_pwr_mode req_dev_pwr_mode;
 	enum uic_link_state req_link_state;
+
+	return 0;
+	pr_err("%s %d\n", __func__, __LINE__);
 
 	hba->pm_op_in_progress = true;
 	if (pm_op != UFS_SHUTDOWN_PM) {
@@ -9735,6 +9742,9 @@ static int __ufshcd_wl_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
 	int ret;
 	enum uic_link_state old_link_state = hba->uic_link_state;
 
+	return 0;
+	pr_err("%s %d\n", __func__, __LINE__);
+
 	hba->pm_op_in_progress = true;
 
 	/*
@@ -9828,6 +9838,7 @@ static int ufshcd_wl_runtime_suspend(struct device *dev)
 	ktime_t start = ktime_get();
 
 	hba = shost_priv(sdev->host);
+	pr_err("%s %d\n", __func__, __LINE__);
 
 	ret = __ufshcd_wl_suspend(hba, UFS_RUNTIME_PM);
 	if (ret)
@@ -9848,6 +9859,7 @@ static int ufshcd_wl_runtime_resume(struct device *dev)
 	ktime_t start = ktime_get();
 
 	hba = shost_priv(sdev->host);
+	pr_err("%s %d\n", __func__, __LINE__);
 
 	ret = __ufshcd_wl_resume(hba, UFS_RUNTIME_PM);
 	if (ret)
@@ -9868,6 +9880,8 @@ static int ufshcd_wl_suspend(struct device *dev)
 	struct ufs_hba *hba;
 	int ret = 0;
 	ktime_t start = ktime_get();
+
+	pr_err("%s %d\n", __func__, __LINE__);
 
 	hba = shost_priv(sdev->host);
 	down(&hba->host_sem);
@@ -9900,6 +9914,7 @@ static int ufshcd_wl_resume(struct device *dev)
 	ktime_t start = ktime_get();
 
 	hba = shost_priv(sdev->host);
+	pr_err("%s %d\n", __func__, __LINE__);
 
 	if (pm_runtime_suspended(dev))
 		goto out;
@@ -9930,6 +9945,7 @@ out:
  */
 static int ufshcd_suspend(struct ufs_hba *hba)
 {
+#if 0
 	int ret;
 
 	if (!hba->is_powered)
@@ -9954,6 +9970,9 @@ static int ufshcd_suspend(struct ufs_hba *hba)
 	/* Put the host controller in low power mode if possible */
 	ufshcd_hba_vreg_set_lpm(hba);
 	return ret;
+#endif
+	pr_err("%s %d\n", __func__, __LINE__);
+	return 0;
 }
 
 #ifdef CONFIG_PM
@@ -9968,6 +9987,7 @@ static int ufshcd_suspend(struct ufs_hba *hba)
  */
 static int ufshcd_resume(struct ufs_hba *hba)
 {
+#if 0
 	int ret;
 
 	if (!hba->is_powered)
@@ -9994,6 +10014,10 @@ out:
 	if (ret)
 		ufshcd_update_evt_hist(hba, UFS_EVT_RESUME_ERR, (u32)ret);
 	return ret;
+#endif
+	pr_err("%s %d\n", __func__, __LINE__);
+
+	return 0;
 }
 #endif /* CONFIG_PM */
 
@@ -10012,6 +10036,8 @@ int ufshcd_system_suspend(struct device *dev)
 	struct ufs_hba *hba = dev_get_drvdata(dev);
 	int ret = 0;
 	ktime_t start = ktime_get();
+
+	pr_err("%s %d\n", __func__, __LINE__);
 
 	if (pm_runtime_suspended(hba->dev))
 		goto out;
@@ -10070,6 +10096,8 @@ int ufshcd_runtime_suspend(struct device *dev)
 	int ret;
 	ktime_t start = ktime_get();
 
+	pr_err("%s %d\n", __func__, __LINE__);
+
 	ret = ufshcd_suspend(hba);
 
 	trace_ufshcd_runtime_suspend(dev_name(hba->dev), ret,
@@ -10097,6 +10125,8 @@ int ufshcd_runtime_resume(struct device *dev)
 	int ret;
 	ktime_t start = ktime_get();
 
+	pr_err("%s %d\n", __func__, __LINE__);
+
 	ret = ufshcd_resume(hba);
 
 	trace_ufshcd_runtime_resume(dev_name(hba->dev), ret,
@@ -10111,6 +10141,8 @@ static void ufshcd_wl_shutdown(struct device *dev)
 {
 	struct scsi_device *sdev = to_scsi_device(dev);
 	struct ufs_hba *hba = shost_priv(sdev->host);
+
+	pr_err("%s %d\n", __func__, __LINE__);
 
 	down(&hba->host_sem);
 	hba->shutting_down = true;
@@ -10145,6 +10177,8 @@ static void ufshcd_wl_shutdown(struct device *dev)
  */
 void ufshcd_remove(struct ufs_hba *hba)
 {
+	pr_err("%s %d\n", __func__, __LINE__);
+
 	if (hba->ufs_device_wlun)
 		ufshcd_rpm_get_sync(hba);
 	ufs_hwmon_remove(hba);
@@ -10165,6 +10199,8 @@ EXPORT_SYMBOL_GPL(ufshcd_remove);
 #ifdef CONFIG_PM_SLEEP
 int ufshcd_system_freeze(struct device *dev)
 {
+	pr_err("%s %d\n", __func__, __LINE__);
+
 
 	return ufshcd_system_suspend(dev);
 
@@ -10594,6 +10630,7 @@ static int ufshcd_wl_poweroff(struct device *dev)
 {
 	struct scsi_device *sdev = to_scsi_device(dev);
 	struct ufs_hba *hba = shost_priv(sdev->host);
+	pr_err("%s %d\n", __func__, __LINE__);
 
 	__ufshcd_wl_suspend(hba, UFS_SHUTDOWN_PM);
 	return 0;

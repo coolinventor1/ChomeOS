@@ -34,6 +34,23 @@
       "parentUuid": "f7f44194_96b88da8",
       "revId": "e6b45e6101c892f92ce8a0070a74a769178a696d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92060866_84bd1dc6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 53
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-06T10:07:50Z",
+      "side": 1,
+      "message": "We meed a `goto err` after this line. I missed this in my suggestion.",
+      "revId": "e6b45e6101c892f92ce8a0070a74a769178a696d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

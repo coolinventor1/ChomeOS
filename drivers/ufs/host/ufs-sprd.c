@@ -149,8 +149,12 @@ static int ufs_sprd_common_init(struct ufs_hba *hba)
 	host->hba = hba;
 	ufshcd_set_variant(hba, host);
 
+#if 0
 	hba->caps |= UFSHCD_CAP_CLK_GATING |
 		UFSHCD_CAP_CRYPTO |
+		UFSHCD_CAP_WB_EN;
+#endif
+	hba->caps |= UFSHCD_CAP_CLK_GATING |
 		UFSHCD_CAP_WB_EN;
 	hba->quirks |= UFSHCD_QUIRK_DELAY_BEFORE_DME_CMDS;
 

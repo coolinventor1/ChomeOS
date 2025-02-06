@@ -16,6 +16,23 @@
       "message": "This ChromeOS commit (cba5f62b1830c1919b47544789bc993e6e617dc6) removed this if block:\n\n```\nif (cb-\u003ecb_done)\n    return;\n```\n\nHence, the mismatch.",
       "revId": "5ef09979b3ed81f19a1bdb24c9b10fe273e41c38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a194003d_f4e7f8b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3484306
+      },
+      "writtenOn": "2025-02-06T05:35:39Z",
+      "side": 1,
+      "message": "Marking +1 as the difference marked by by bot is already present in the code , so we are good",
+      "revId": "5ef09979b3ed81f19a1bdb24c9b10fe273e41c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

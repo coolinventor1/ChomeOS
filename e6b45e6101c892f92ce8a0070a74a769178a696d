@@ -16,6 +16,24 @@
       "message": "I think you should handle the situation that max_wait is reached e.g.\n```\nif (max_wait \u003e\u003d 10)\n\treturn -ETIMEOUT;\n```",
       "revId": "e6b45e6101c892f92ce8a0070a74a769178a696d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "799e70af_776bdeda",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 53
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-06T10:00:41Z",
+      "side": 1,
+      "message": "FTR Mediatek said this function can\u0027t return here. This following step is needed even when timeout. Therefore, I think just print some error message here is enough.",
+      "parentUuid": "f7f44194_96b88da8",
+      "revId": "e6b45e6101c892f92ce8a0070a74a769178a696d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

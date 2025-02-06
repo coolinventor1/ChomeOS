@@ -16,6 +16,24 @@
       "message": "Why this line is deleted?",
       "revId": "88d0f7502a2ccc996d1de08f3b8ebffef1a45a32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c60248_902c4516",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 58
+      },
+      "lineNbr": 4320,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-02-06T05:56:37Z",
+      "side": 0,
+      "message": "There is a mutual dependency between DTS nodes: disp_vdisp_ao_config_clk and hfrpsys, which can cause system bootup issue.\nSo we remove the property to break the mutual dependency.",
+      "parentUuid": "c54d17cf_caddf21b",
+      "revId": "88d0f7502a2ccc996d1de08f3b8ebffef1a45a32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

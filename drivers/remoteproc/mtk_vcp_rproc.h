@@ -22,7 +22,7 @@
 #define WAKE_POLL_TIMES 100
 #define USDELAY_RANGE_MIN 1000
 #define USDELAY_RANGE_MAX 2000
-#define SUSPEND_WAIT_TIMEOUT_MS 500
+#define SUSPEND_WAIT_TIMEOUT_MS 200
 
 /* vcp platform define */
 #define SUSPEND_IPI_MAGIC 0x87654321
@@ -82,6 +82,11 @@ struct vcp_work_struct {
 	struct device *dev;
 	u32 flags;
 	u32 id;
+};
+
+struct vcp_pm_notify_data {
+	struct notifier_block nb;
+	struct device *dev;
 };
 
 struct mtk_vcp_of_cluster {

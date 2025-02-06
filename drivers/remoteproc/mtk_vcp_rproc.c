@@ -56,6 +56,7 @@ static size_t vcp_mem_size;
 static size_t vcp_mem_logger_size;
 
 static struct workqueue_struct *vcp_workqueue;
+static struct vcp_pm_notify_data vcp_pm;
 static BLOCKING_NOTIFIER_HEAD(mmup_notifier_list);
 static BLOCKING_NOTIFIER_HEAD(vcp_notifier_list);
 
@@ -839,6 +840,37 @@ static int mtk_vcp_resume(struct device *dev)
 	return 0;
 }
 
+/**
+ * vcp_pm_event() - SYSTEM pm event notification vcp work function
+ * @notifier: vcp register pm notify struct
+ * @pm_event: SYSTEM global pm event
+ * @unused: compatible with different kernel version
+ *
+ * It is handler SYSTEM pm event work function.
+ *
+*/
+static int vcp_pm_event(struct notifier_block *notifier,
+			unsigned long pm_event, void *unused)
+{
+	struct vcp_pm_notify_data *vcp_pm_data;
+	struct device *dev
+
+	vcp_pm_data = container_of(notifier, struct vcp_pm_notify_data, nb);
+	dev = vcp_pm_data->dev;
+
+	switch (pm_event) {
+	case PM_SUSPEND_PREPARE:
+		mtk_vcp_suspend(dev);
+		break;
+	case PM_POST_SUSPEND:
+		mtk_vcp_resume(dev);
+		break;
+	case PM_POST_HIBERNATION:
+		return NOTIFY_DONE;
+	}
+	return NOTIFY_DONE;
+}
+
 static phys_addr_t vcp_get_reserve_mem_phys(enum vcp_reserve_mem_id_t id)
 {
 	if (id >= 0 && id < NUMS_MEM_ID)
@@ -1494,6 +1526,13 @@ static int vcp_device_probe(struct platform_device *pdev)
 	if (ret)
 		return ret;
 
+	vcp_pm.nb.notifier_call = vcp_pm_event;
+	vcp_pm.nb.priority = 0;
+	vcp_pm.dev = dev;
+	ret = register_pm_notifier(&vcp_pm.nb);
+	if (ret)
+		dev_err_probe(dev, ret, "failed to register PM notifier\n");
+
 	return 0;
 }
 
@@ -1551,11 +1590,6 @@ static const struct mtk_vcp_of_data mt8196_of_data = {
 	.vcp_get_mem_size = vcp_get_reserve_mem_size,
 };
 
-static const struct dev_pm_ops mtk_vcp_rproc_pm_ops = {
-	.suspend = mtk_vcp_suspend,
-	.resume = mtk_vcp_resume,
-};
-
 static const struct of_device_id vcp_of_ids[] = {
 	{ .compatible = "mediatek,vcp", .data = &mt8196_of_data},
 	{}
@@ -1570,7 +1604,6 @@ static struct platform_driver mtk_vcp_device = {
 		.name = "mtk-vcp",
 		.owner = THIS_MODULE,
 		.of_match_table = of_match_ptr(vcp_of_ids),
-		.pm = pm_ptr(&mtk_vcp_rproc_pm_ops),
 	},
 };
 

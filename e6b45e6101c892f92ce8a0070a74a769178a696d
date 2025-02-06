@@ -38,6 +38,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e9fdc2d_befd7d89",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
+        "patchSetId": 53
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-06T10:12:03Z",
+      "side": 1,
+      "message": "We no longer need this initialization after the refactor.",
+      "range": {
+        "startLine": 871,
+        "startChar": 8,
+        "endLine": 871,
+        "endChar": 18
+      },
+      "revId": "e6b45e6101c892f92ce8a0070a74a769178a696d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92060866_84bd1dc6",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_hdcp2.c",
         "patchSetId": 53

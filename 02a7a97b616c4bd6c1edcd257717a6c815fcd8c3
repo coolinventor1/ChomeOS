@@ -264,6 +264,24 @@
       "parentUuid": "28ee0bd2_ba23e9f9",
       "revId": "02a7a97b616c4bd6c1edcd257717a6c815fcd8c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ac09a8_23de4886",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5492,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-06T06:58:31Z",
+      "side": 1,
+      "message": "Actually, I meant `mtk_dp_mst_hpd_event_handler` returns `true` when there is no error. Also, it seems it never returns false?",
+      "parentUuid": "1f88da0c_5bb0c0bf",
+      "revId": "02a7a97b616c4bd6c1edcd257717a6c815fcd8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

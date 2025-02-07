@@ -16,6 +16,24 @@
       "message": "bool",
       "revId": "99e39451ef44939141a6f2bcef42363ae73fc663",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "036872c7_589d0efa",
+        "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
+        "patchSetId": 119
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-07T11:12:25Z",
+      "side": 1,
+      "message": "No. This doesn\u0027t help too...",
+      "parentUuid": "756d7296_61c2611c",
+      "revId": "99e39451ef44939141a6f2bcef42363ae73fc663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -34,6 +34,24 @@
       "parentUuid": "eed727f8_e978b720",
       "revId": "17bd55bbabf22e4ddb2521c7ef4e9cff76d83411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda69a32_6789e398",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.h",
+        "patchSetId": 118
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-07T10:39:52Z",
+      "side": 1,
+      "message": "This happens on when CONFIG_MTK_TINYSYS_SCMI\u003dm on tot115",
+      "parentUuid": "efe14cf8_513b8b1b",
+      "revId": "17bd55bbabf22e4ddb2521c7ef4e9cff76d83411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

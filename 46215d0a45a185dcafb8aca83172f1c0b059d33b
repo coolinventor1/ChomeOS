@@ -22,6 +22,30 @@
       },
       "revId": "46215d0a45a185dcafb8aca83172f1c0b059d33b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd1c2a81_d5f069e2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 110
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-07T09:46:46Z",
+      "side": 1,
+      "message": "used first address 0x4d",
+      "parentUuid": "b0fda3ac_49eb46c8",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "46215d0a45a185dcafb8aca83172f1c0b059d33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -94,6 +94,30 @@
       },
       "revId": "46215d0a45a185dcafb8aca83172f1c0b059d33b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b3656b_384cf868",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 110
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-07T10:23:02Z",
+      "side": 1,
+      "message": "Okay, it seems that the dt-binding in chromeos-6.6 is outdating.",
+      "parentUuid": "e238adc8_d7b4a9aa",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "46215d0a45a185dcafb8aca83172f1c0b059d33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

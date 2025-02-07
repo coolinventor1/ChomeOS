@@ -34,6 +34,23 @@
       "parentUuid": "756d7296_61c2611c",
       "revId": "99e39451ef44939141a6f2bcef42363ae73fc663",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1fdf1e6_e96a0b6d",
+        "filename": "drivers/misc/mediatek/cm_mgr/Kconfig",
+        "patchSetId": 119
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-07T11:20:40Z",
+      "side": 1,
+      "message": "Currently, build failure will happen when MTK_CM_MGR\u003dy, MTK_CM_IPI\u003dm, MTK_CM_MGR_MT8196\u003dm.\nAdd `depends on MTK_CM_IPI` here is a workaround",
+      "revId": "99e39451ef44939141a6f2bcef42363ae73fc663",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

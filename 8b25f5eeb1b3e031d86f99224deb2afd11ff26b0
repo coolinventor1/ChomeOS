@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc22ac70_c4381390",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 110
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-07T08:29:43Z",
+      "side": 1,
+      "message": "Is `beep-enable-gpios` being used?",
+      "revId": "8b25f5eeb1b3e031d86f99224deb2afd11ff26b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

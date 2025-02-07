@@ -107,7 +107,6 @@
 #define TOP_MUX_MCU_L3GIC_SHIFT			21
 #define TOP_MUX_MCU_INFRA_SHIFT			22
 #define TOP_MUX_DSP_SHIFT			23
-#define TOP_MUX_MFG_REF_SHIFT			24
 #define TOP_MUX_MFG_EB_SHIFT			26
 #define TOP_MUX_UART_SHIFT			27
 #define TOP_MUX_SPI0_BCLK_SHIFT			28
@@ -581,11 +580,6 @@ static const char * const ck_dsp_parents[] = {
 	"ck_osc_d2",
 	"ck_univpll_d5",
 	"ck_osc"
-};
-
-static const char * const ck_mfg_ref_parents[] = {
-	"ck_tck_26m_mx9_ck",
-	"ck_mainpll_d7_d2"
 };
 
 static const char * const ck_mfg_eb_parents[] = {
@@ -1109,10 +1103,6 @@ static const struct mtk_mux ck_muxes[] = {
 		CLK_CFG_5_CLR, 24, 3,
 		CLK_CFG_UPDATE, TOP_MUX_DSP_SHIFT),
 	/* CLK_CFG_6 */
-	MUX_GATE_FENC_CLR_SET_UPD(CLK_CK_MFG_REF_SEL, "ck_mfg_ref_sel", ck_mfg_ref_parents,
-		CLK_CFG_6, CLK_CFG_6_SET, CLK_CFG_6_CLR,
-		0, 1, 7, CLK_CFG_UPDATE, TOP_MUX_MFG_REF_SHIFT,
-		CLK_FENC_STATUS_MON_0, 7),
 	MUX_CLR_SET_UPD(CLK_CK_MFG_EB_SEL, "ck_mfg_eb_sel",
 		ck_mfg_eb_parents, CLK_CFG_6, CLK_CFG_6_SET,
 		CLK_CFG_6_CLR, 16, 2,

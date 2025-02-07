@@ -13,7 +13,6 @@
 #include <linux/platform_device.h>
 #include <linux/io.h>
 #include <linux/module.h>
-#include <linux/of_address.h>
 #include <linux/of_irq.h>
 
 #include "mtk-eint.h"
@@ -368,70 +367,23 @@ static const struct mtk_eint_xt mtk_eint_xt = {
 int mtk_build_eint(struct mtk_pinctrl *hw, struct platform_device *pdev)
 {
 	struct device_node *np = pdev->dev.of_node;
-	int ret, i, j, count_reg_names;
 
+	pr_err("-------------mtk_build_eint-------------\n");
 	if (!IS_ENABLED(CONFIG_EINT_MTK))
 		return 0;
 
-	if (!hw->soc->eint_hw)
+	if (!of_property_read_bool(np, "interrupt-controller"))
 		return -ENODEV;
 
-	count_reg_names = of_property_count_strings(np, "reg-names");
-	if (count_reg_names < hw->soc->nbase_names)
-		return -EINVAL;
-
-	hw->eint = devm_kmalloc(hw->dev, sizeof(*hw->eint), GFP_KERNEL);
+	hw->eint = devm_kzalloc(hw->dev, sizeof(*hw->eint), GFP_KERNEL);
 	if (!hw->eint)
 		return -ENOMEM;
 
-	hw->eint->nbase = count_reg_names - hw->soc->nbase_names;
-	hw->eint->base = devm_kmalloc_array(&pdev->dev, hw->eint->nbase,
-					    sizeof(*hw->eint->base), GFP_KERNEL | __GFP_ZERO);
-	if (!hw->eint->base) {
-		ret = -ENOMEM;
-		goto err_free_base;
-	}
-
-	for (i = hw->soc->nbase_names, j = 0; i < count_reg_names; i++, j++) {
-		hw->eint->base[j] = of_iomap(np, i);
-		if (IS_ERR(hw->eint->base[j])) {
-			ret = PTR_ERR(hw->eint->base[j]);
-			goto err_free_eint;
-		}
-	}
-
-	if (!of_property_read_bool(np, "interrupt-controller")) {
-		ret = -ENODEV;
-		goto err_free_eint;
-	}
-
-	hw->eint->irq = irq_of_parse_and_map(np, 0);
-	if (!hw->eint->irq) {
-		ret = -EINVAL;
-		goto err_free_eint;
-	}
-
 	hw->eint->dev = &pdev->dev;
-	hw->eint->hw = hw->soc->eint_hw;
 	hw->eint->pctl = hw;
 	hw->eint->gpio_xlate = &mtk_eint_xt;
 
-	ret = mtk_eint_do_init(hw->eint);
-	if (ret)
-		goto err_free_eint;
-
-	return 0;
-
-err_free_eint:
-	for (j = 0; j < hw->eint->nbase; j++) {
-		if (hw->eint->base[j])
-			iounmap(hw->eint->base[j]);
-	}
-	devm_kfree(hw->dev, hw->eint->base);
-err_free_base:
-	devm_kfree(hw->dev, hw->eint);
-	hw->eint = NULL;
-	return ret;
+	return mtk_eint_do_init(hw->eint);
 }
 EXPORT_SYMBOL_GPL(mtk_build_eint);
 

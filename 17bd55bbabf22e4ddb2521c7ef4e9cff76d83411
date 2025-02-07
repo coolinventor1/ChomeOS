@@ -16,6 +16,24 @@
       "message": "This line should be guarded with ISREACHABLE(CONFIG_MTK_CM_IPI) too, or add a fallback",
       "revId": "17bd55bbabf22e4ddb2521c7ef4e9cff76d83411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe14cf8_513b8b1b",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.h",
+        "patchSetId": 118
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-07T10:38:55Z",
+      "side": 1,
+      "message": "No this doesn\u0027t help. The error I met is `ERROR: modpost: \"cm_mgr_get_sspm_version\" [drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_mt8196.ko] undefined!`",
+      "parentUuid": "eed727f8_e978b720",
+      "revId": "17bd55bbabf22e4ddb2521c7ef4e9cff76d83411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

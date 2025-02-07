@@ -22,6 +22,30 @@
       },
       "revId": "3ad69158ed2eaa402be004414f140b7de24e2a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "125c0ed5_b8a2be94",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-mt6681.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-07T07:19:30Z",
+      "side": 1,
+      "message": "The Capture_9 name does not look intuitive, I don\u0027t know which FE HW is used, so the rename is normalized. This FE is only used in Hylia.",
+      "parentUuid": "1a2687cc_d991a2c9",
+      "range": {
+        "startLine": 446,
+        "startChar": 11,
+        "endLine": 446,
+        "endChar": 20
+      },
+      "revId": "3ad69158ed2eaa402be004414f140b7de24e2a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

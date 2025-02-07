@@ -160,6 +160,24 @@
       "parentUuid": "2532d45b_10baa74a",
       "revId": "490f55ed13bd3237064198b1b20816e8014d2c84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cfa2cd7_52d87734",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-rev0.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-07T10:26:47Z",
+      "side": 1,
+      "message": "dai-link removal we have completed the test, machine driver cl:6242736",
+      "parentUuid": "f5594252_f54f24b3",
+      "revId": "490f55ed13bd3237064198b1b20816e8014d2c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

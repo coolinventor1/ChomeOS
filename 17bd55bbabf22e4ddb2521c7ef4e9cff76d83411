@@ -52,6 +52,24 @@
       "parentUuid": "efe14cf8_513b8b1b",
       "revId": "17bd55bbabf22e4ddb2521c7ef4e9cff76d83411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e06348d5_9e3826c7",
+        "filename": "drivers/misc/mediatek/cm_mgr/mtk_cm_mgr_common.h",
+        "patchSetId": 118
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-07T10:51:46Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "eed727f8_e978b720",
+      "revId": "17bd55bbabf22e4ddb2521c7ef4e9cff76d83411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a2687cc_d991a2c9",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-mt6681.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2025-02-07T06:47:56Z",
+      "side": 1,
+      "message": "Why is this node name renamed from Capture_9 to UL_CM0_FE? Was there no original UL_CM0_FE node?\n\nJust asking since most of the other changes look like just changing dai-link positions as mentioned.",
+      "range": {
+        "startLine": 446,
+        "startChar": 11,
+        "endLine": 446,
+        "endChar": 20
+      },
+      "revId": "3ad69158ed2eaa402be004414f140b7de24e2a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

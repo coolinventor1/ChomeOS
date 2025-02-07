@@ -70,6 +70,30 @@
       },
       "revId": "46215d0a45a185dcafb8aca83172f1c0b059d33b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e238adc8_d7b4a9aa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 110
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-07T10:10:00Z",
+      "side": 1,
+      "message": "the other address cannot be removed, because of other address through fw to setting reg, here is TI for our reference.",
+      "parentUuid": "f1bde99e_a4908ea5",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 30
+      },
+      "revId": "46215d0a45a185dcafb8aca83172f1c0b059d33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2103f40b_b3f90add",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-08T06:36:20Z",
+      "side": 1,
+      "message": "No, don\u0027t add more macro to do things like \"if it\u0027s machine A then we do order X else do order Y in the driver\", no duplicated definitions where the DAI link orders are different, that will be hard to maintain.\n\nThe order in the kernel driver is correct and fine. Change the indices in UCM config instead, as I mentioned in the previous CL. It\u0027s userspace that needs to be adjusted to align with the unified order defined in the driver.\n\nBaili would you be able to support the UCM update? In the meantime I\u0027ll take the `mediatek,dai-link` approach, and revert that until the UCM update is ready.",
+      "revId": "3ad69158ed2eaa402be004414f140b7de24e2a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a2687cc_d991a2c9",

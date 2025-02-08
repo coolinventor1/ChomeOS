@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80959db6_83282ef5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2025-02-08T06:45:36Z",
+      "side": 1,
+      "message": "I can support the UCM update. The CLs are usually uploaded by ODM which I then review, but I can upload one myself if needed.",
+      "parentUuid": "2103f40b_b3f90add",
+      "revId": "3ad69158ed2eaa402be004414f140b7de24e2a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a2687cc_d991a2c9",

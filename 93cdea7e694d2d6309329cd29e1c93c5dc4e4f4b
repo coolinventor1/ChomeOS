@@ -50,6 +50,23 @@
       "message": "We need to prioritize submitting this change. Please let me know if you need any assistance from our side.",
       "revId": "93cdea7e694d2d6309329cd29e1c93c5dc4e4f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3138ba37_3f3a9986",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-08T03:44:15Z",
+      "side": 1,
+      "message": "(rubberstamp the two CLs given the urgency and security impact)",
+      "revId": "93cdea7e694d2d6309329cd29e1c93c5dc4e4f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

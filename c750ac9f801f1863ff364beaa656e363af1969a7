@@ -16,6 +16,24 @@
       "message": "IMO, the subject should be something like `arm64: dts: mediatek: Introduce MT8196 Rauru platform based Navi`",
       "revId": "c750ac9f801f1863ff364beaa656e363af1969a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bd2fe0_6835869d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 110
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-08T10:59:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc9b98bb_9fb3ccdb",
+      "revId": "c750ac9f801f1863ff364beaa656e363af1969a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

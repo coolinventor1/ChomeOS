@@ -178,6 +178,24 @@
       "parentUuid": "f5594252_f54f24b3",
       "revId": "490f55ed13bd3237064198b1b20816e8014d2c84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3290d0c0_b56922f7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-rev0.dts",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-08T11:28:53Z",
+      "side": 1,
+      "message": "I commented on that CL. I think we\u0027ll take mediatek,dai-link as-is for now.\nI added a TODO to track.",
+      "parentUuid": "0cfa2cd7_52d87734",
+      "revId": "490f55ed13bd3237064198b1b20816e8014d2c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -590,8 +590,8 @@ static int mtk_dpi_set_display_mode_v2(struct mtk_dpi *dpi,
 	unsigned long pll_rate;
 	unsigned int clksrc = TCK_26M;
 	u16 hblank;
-	u64 htotal;
-	u64 mode_htotal;
+	u32 htotal;
+	u32 mode_htotal;
 	int ret = 0;
 
 	drm_display_mode_to_videomode(mode, &vm);

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aabc23b_542b11e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 99
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-08T11:29:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a113ef7f_9558be25",
+      "revId": "fa5f3050f208884ba158e6e1880bb3bcc9f68823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83a092b2_1d16bec9",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-02T14:38:10Z",
       "side": 1,
       "message": "pins-out",
+      "revId": "fa5f3050f208884ba158e6e1880bb3bcc9f68823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f7f760_89997327",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 99
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-08T11:29:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83a092b2_1d16bec9",
       "revId": "fa5f3050f208884ba158e6e1880bb3bcc9f68823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7ddc82_116e7631",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 99
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-08T11:29:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc3c8a4_89ec6b8b",
+      "revId": "fa5f3050f208884ba158e6e1880bb3bcc9f68823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a6c0d11_6f2520d5",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "653b9703_007752cc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 99
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-08T11:29:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a6c0d11_6f2520d5",
+      "revId": "fa5f3050f208884ba158e6e1880bb3bcc9f68823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47269924_a201eded",
@@ -82,6 +154,24 @@
       "writtenOn": "2025-02-02T14:38:10Z",
       "side": 1,
       "message": "pins-en",
+      "revId": "fa5f3050f208884ba158e6e1880bb3bcc9f68823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4447c72_e9ff485e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 99
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-08T11:29:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47269924_a201eded",
       "revId": "fa5f3050f208884ba158e6e1880bb3bcc9f68823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

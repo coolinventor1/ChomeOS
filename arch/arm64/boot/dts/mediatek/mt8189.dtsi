@@ -36,6 +36,7 @@
 		ovl1 = &disp_ovl1_4l;
 		rdma0 = &disp_rdma0;
 		rdma1 = &disp_rdma1;
+		disp-dvo0 = &disp_dvo0;
 	};
 
 	cpus {
@@ -1134,6 +1135,43 @@
 				reg = <0 0x700>;
 				#phy-cells = <1>;
 			};
+		};
+		disp_dvo0: disp-dvo0@14017000 {
+			compatible = "mediatek,mt8189-edp-dvo";
+			status = "disabled";
+			reg = <0 0x14017000 0 0x1000>;
+			interrupts = <GIC_SPI 325 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&dispsys_config_clk CLK_MMSYS_1_DISP_DVO>,
+						<&topckgen_clk CLK_TOP_EDP_SEL>,
+						<&apmixedsys_clk CLK_APMIXED_TVDPLL2>,
+						<&topckgen_clk CLK_TOP_TCK_26M_MX9>,
+						<&dispsys_config_clk CLK_MMSYS_0_DISP_DVO>,
+						<&topckgen_clk CLK_TOP_TVDPLL2_D2>,
+						<&topckgen_clk CLK_TOP_TVDPLL2_D4>,
+						<&topckgen_clk CLK_TOP_TVDPLL2_D8>,
+						<&topckgen_clk CLK_TOP_TVDPLL2_D16>;
+			clock-names = "engine",
+						"pixel",
+						"pll",
+						"dvo_clk",
+						"hf_fdvo_clk",
+						"TVDPLL2_D2",
+						"TVDPLL2_D4",
+						"TVDPLL2_D8",
+						"TVDPLL2_D16";
+		};
+
+		edp_tx: edp-tx@11b70000 {
+			compatible = "mediatek,mt8189-edp-tx";
+			status = "okay";
+			reg = <0 0x11b70000 0 0x14000>,
+				<0 0x11e10000 0 0x1500>;
+			interrupts = <GIC_SPI 380 IRQ_TYPE_LEVEL_HIGH 0>;
+		};
+
+		panel_edp: panel@1 {
+			compatible = "panel-edp";
+			status = "okay";
 		};
 
 		smi_larb0: smi-larb0@1401c000 {

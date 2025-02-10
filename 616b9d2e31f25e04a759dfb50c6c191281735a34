@@ -208,6 +208,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89a68682_7a0cc82d",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-10T10:05:30Z",
+      "side": 1,
+      "message": "Sure, but this driver has no other function.",
+      "parentUuid": "42bb84d3_6c034d45",
+      "revId": "616b9d2e31f25e04a759dfb50c6c191281735a34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2943d9e3_038013b4",
         "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
         "patchSetId": 4

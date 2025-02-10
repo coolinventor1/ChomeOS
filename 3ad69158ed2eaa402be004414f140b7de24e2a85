@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd713e5c_c74703c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-10T03:19:27Z",
+      "side": 1,
+      "message": "hi Fei Shao,\n1. The position of the machine driver dai-link needs to be reordered; otherwise, deleting the dts dai-link property will cause the sound card creation failure.\nThe reason:\nAccording to the alsa-core mechanism for creating pcm device nodes, sof can specify the sound card number, which conflicts with the machine driver\u0027s default ordering of device nodes.\n\nIn order to be compatible with the current rauru/navi/hylia device nodes, the simplest way is to adjust the position of the machine driver dai-link, that is, to keep it consistent with dts, we can directly remove the dts dai-link attribute, see\nThe macro definition is non-sof support;",
+      "parentUuid": "63a80a34_87110435",
+      "revId": "3ad69158ed2eaa402be004414f140b7de24e2a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a2687cc_d991a2c9",

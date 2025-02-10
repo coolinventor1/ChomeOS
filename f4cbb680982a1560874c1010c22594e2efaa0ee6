@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4326f2dd_23d29641",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-02-10T02:29:24Z",
+      "side": 1,
+      "message": "will fix it on next tot.",
+      "parentUuid": "55e6e82e_1244afd0",
+      "revId": "f4cbb680982a1560874c1010c22594e2efaa0ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02b9fc91_19e8565c",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-02-06T04:25:55Z",
       "side": 1,
       "message": "Use tabs",
+      "range": {
+        "startLine": 629,
+        "startChar": 0,
+        "endLine": 629,
+        "endChar": 24
+      },
+      "revId": "f4cbb680982a1560874c1010c22594e2efaa0ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec095d86_a164ee78",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-02-10T02:29:24Z",
+      "side": 1,
+      "message": "will fix it on next tot.",
+      "parentUuid": "02b9fc91_19e8565c",
       "range": {
         "startLine": 629,
         "startChar": 0,

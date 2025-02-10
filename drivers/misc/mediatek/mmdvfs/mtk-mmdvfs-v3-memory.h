@@ -6,7 +6,7 @@
 #ifndef _MTK_MMDVFS_V3_MEMORY_H_
 #define _MTK_MMDVFS_V3_MEMORY_H_
 
-#if IS_ENABLED(CONFIG_MTK_MMDVFS) && IS_ENABLED(CONFIG_MTK_TINYSYS_VCP_SUPPORT)
+#if IS_ENABLED(CONFIG_MTK_MMDVFS) && IS_ENABLED(CONFIG_MTK_VCP_RPROC)
 void *mmdvfs_get_mmup_base(phys_addr_t *pa);
 void *mmdvfs_get_vcp_base(phys_addr_t *pa);
 bool mmdvfs_get_mmup_sram_enable(void);

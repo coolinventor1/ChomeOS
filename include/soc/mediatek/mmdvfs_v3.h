@@ -82,7 +82,7 @@ enum {
 	USER_NUM
 };
 
-#if IS_ENABLED(CONFIG_MTK_MMDVFS) && IS_ENABLED(CONFIG_MTK_TINYSYS_VCP_SUPPORT)
+#if IS_ENABLED(CONFIG_MTK_MMDVFS) && IS_ENABLED(CONFIG_MTK_VCP_RPROC)
 int mtk_mmdvfs_get_ipi_status(void);
 int mtk_mmdvfs_enable_vcp(const bool enable, const u8 idx);
 int mtk_mmdvfs_enable_ccu(const bool enable, const u8 idx);

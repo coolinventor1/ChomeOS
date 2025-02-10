@@ -392,6 +392,10 @@ static inline char *btintel_pcie_alivectxt_state2str(u32 alive_intr_ctxt)
 	default:
 		return "unknown";
 	}
+<<<<<<< HEAD   (a42d85 CHROMIUM: config: Enable CONFIG_USB_LINK_LAYER_TEST)
+=======
+	return "null";
+>>>>>>> BRANCH (fa10f3 Linux 6.12.2)
 }
 
 /* This function handles the MSI-X interrupt for gp0 cause (bit 0 in

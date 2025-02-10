@@ -22,6 +22,30 @@
       },
       "revId": "98c574aecccd6bf758b2129fca24a9f8ef4ac821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2953942f_f095ee03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3174565
+      },
+      "writtenOn": "2025-02-10T10:19:27Z",
+      "side": 1,
+      "message": "Hi Pin-yen,\n\nThanks for noticing. Added the tag.",
+      "parentUuid": "c2f6c80c_fabf68c7",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "98c574aecccd6bf758b2129fca24a9f8ef4ac821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

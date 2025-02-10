@@ -314,14 +314,14 @@ static int mtk_dp_phy_probe(struct platform_device *pdev)
 	return 0;
 }
 
-struct platform_driver mtk_edp_phy_driver = {
+struct platform_driver mtk_edp_phy_driver_mt8196 = {
 	.probe = mtk_dp_phy_probe,
 	.driver = {
-		.name = "mediatek-edp-phy",
+		.name = "mediatek-edp-phy-mt8196",
 	},
 };
 
-module_platform_driver(mtk_edp_phy_driver);
+module_platform_driver(mtk_edp_phy_driver_mt8196);
 
 MODULE_AUTHOR("Markus Schneider-Pargmann <msp@baylibre.com>");
 MODULE_DESCRIPTION("MediaTek DP PHY Driver");

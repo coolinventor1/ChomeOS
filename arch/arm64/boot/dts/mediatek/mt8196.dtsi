@@ -4347,6 +4347,7 @@
 			mediatek,vcore-check-rg = <0x1c0132b0>;
 			mediatek,vcore-check-offset = <6>;
 			mediatek,mmdebug = <&mmdebug>;
+			mediatek,vcp = <&vcp>;
 			mediatek,mmup-sram;
 		};
 

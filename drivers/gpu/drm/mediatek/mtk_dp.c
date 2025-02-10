@@ -70,6 +70,12 @@ enum {
 	MTK_DP_CAL_MAX,
 };
 
+enum {
+	MTK_EDP_SOC_TYPE_NONE  = 0,
+	MTK_EDP_SOC_TYPE_MT8196,
+	MTK_EDP_SOC_TYPE_MT8189,
+};
+
 struct mtk_dp_train_info {
 	bool sink_ssc;
 	bool cable_plugged_in;
@@ -2988,18 +2994,33 @@ static int mtk_dp_register_phy(struct mtk_dp *mtk_dp)
 {
 	struct device *dev = mtk_dp->dev;
 
-	if (mtk_dp->phy_regs)
-		mtk_dp->phy_dev = platform_device_register_data(dev,
-					"mediatek-edp-phy",
-					PLATFORM_DEVID_AUTO,
-					&mtk_dp->phy_regs,
-					sizeof(struct regmap *));
-	else
-		mtk_dp->phy_dev = platform_device_register_data(dev,
-					"mediatek-dp-phy",
-					PLATFORM_DEVID_AUTO,
-					&mtk_dp->regs,
-					sizeof(struct regmap *));
+	if (mtk_dp->data->edp_ver == MTK_EDP_SOC_TYPE_MT8196) {
+		if (mtk_dp->phy_regs)
+			mtk_dp->phy_dev = platform_device_register_data(dev,
+						"mediatek-edp-phy-mt8196",
+						PLATFORM_DEVID_AUTO,
+						&mtk_dp->phy_regs,
+						sizeof(struct regmap *));
+		else
+			mtk_dp->phy_dev = platform_device_register_data(dev,
+						"mediatek-dp-phy",
+						PLATFORM_DEVID_AUTO,
+						&mtk_dp->regs,
+						sizeof(struct regmap *));
+	} else if (mtk_dp->data->edp_ver == MTK_EDP_SOC_TYPE_MT8189) {
+		if (mtk_dp->phy_regs)
+			mtk_dp->phy_dev = platform_device_register_data(dev,
+						"mediatek-edp-phy-mt8189",
+						PLATFORM_DEVID_AUTO,
+						&mtk_dp->phy_regs,
+						sizeof(struct regmap *));
+		else
+			mtk_dp->phy_dev = platform_device_register_data(dev,
+						"mediatek-dp-phy",
+						PLATFORM_DEVID_AUTO,
+						&mtk_dp->regs,
+						sizeof(struct regmap *));
+	}
 	if (IS_ERR(mtk_dp->phy_dev))
 		return dev_err_probe(dev, PTR_ERR(mtk_dp->phy_dev),
 				     "Failed to create device mediatek-dp-phy\n");
@@ -3293,7 +3314,16 @@ static const struct mtk_dp_data mt8196_edp_data = {
 	.efuse_fmt = mt8195_edp_efuse_fmt,
 	.audio_supported = false,
 	.audio_m_div2_bit = MT8195_AUDIO_M_CODE_MULT_DIV_SEL_DP_ENC0_P0_DIV_2,
-	.edp_ver = 1,
+	.edp_ver = MTK_EDP_SOC_TYPE_MT8196,
+};
+
+static const struct mtk_dp_data mt8189_edp_data = {
+	.bridge_type = DRM_MODE_CONNECTOR_eDP,
+	.smc_cmd = MTK_DP_SIP_ATF_EDP_VIDEO_UNMUTE,
+	.efuse_fmt = mt8195_edp_efuse_fmt,
+	.audio_supported = false,
+	.audio_m_div2_bit = MT8195_AUDIO_M_CODE_MULT_DIV_SEL_DP_ENC0_P0_DIV_2,
+	.edp_ver = MTK_EDP_SOC_TYPE_MT8189,
 };
 
 static const struct of_device_id mtk_dp_of_match[] = {
@@ -3316,6 +3346,10 @@ static const struct of_device_id mtk_dp_of_match[] = {
 	{
 		.compatible = "mediatek,mt8196-edp-tx",
 		.data = &mt8196_edp_data,
+	},
+	{
+		.compatible = "mediatek,mt8189-edp-tx",
+		.data = &mt8189_edp_data,
 	},
 	{},
 };

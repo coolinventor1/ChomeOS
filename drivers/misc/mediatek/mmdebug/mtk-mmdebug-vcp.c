@@ -13,9 +13,11 @@
 #include <linux/workqueue.h>
 #include <soc/mediatek/smi.h>
 
-#include "vcp_helper.h"
-#include "vcp_reg.h"
-#include "vcp_status.h"
+#if IS_ENABLED(CONFIG_MTK_VCP_RPROC)
+#include <linux/remoteproc/mtk_vcp_public.h>
+#include <linux/remoteproc.h>
+#endif
+
 #include "mtk-mmdebug-vcp.h"
 
 const char *kernel_warn_type_str[] = {
@@ -33,6 +35,8 @@ const char *kernel_warn_type_str[] = {
 static int vcp_power;
 static DEFINE_MUTEX(mmdebug_vcp_pwr_mutex);
 static struct mmdebug_ipi_data mmdebug_vcp_ipi_data;
+
+static struct mtk_vcp_device  *vcp_device;
 
 static bool mmdebug_ena;
 static bool mmdebug_init_done;
@@ -58,13 +62,14 @@ static int mtk_mmdebug_enable_vcp(const bool enable)
 {
 	int ret = 0;
 
-	if (is_vcp_suspending_ex())
+	if (vcp_device->data->vcp_is_suspending(vcp_device))
 		return -EBUSY;
 
 	mutex_lock(&mmdebug_vcp_pwr_mutex);
 	if (enable) {
 		if (!vcp_power) {
-			ret = vcp_register_feature_ex(MMDEBUG_FEATURE_ID);
+			ret = vcp_device->data->vcp_register_feature(vcp_device,
+								     MMDEBUG_FEATURE_ID);
 			if (ret)
 				goto enable_vcp_end;
 		}
@@ -75,7 +80,8 @@ static int mtk_mmdebug_enable_vcp(const bool enable)
 			goto enable_vcp_end;
 		}
 		if (vcp_power == 1) {
-			ret = vcp_deregister_feature_ex(MMDEBUG_FEATURE_ID);
+			ret = vcp_device->data->vcp_deregister_feature(vcp_device,
+								       MMDEBUG_FEATURE_ID);
 			if (ret)
 				goto enable_vcp_end;
 		}
@@ -133,17 +139,38 @@ static int mmdebug_vcp_ipi_cb(unsigned int ipi_id, void *prdata, void *data, uns
 
 static int mmdebug_vcp_init_thread(void *data)
 {
-	static struct mtk_ipi_device *vcp_ipi_dev;
 	int retry = 0, ret = 0;
+	struct platform_device *pdev = data;
+	int retry_cnt = 10000;
+	phandle  vcp_phandle;
 
-	while (!is_vcp_ready_ex(MMDVFS_MMUP_FEATURE_ID) ||
-	       !is_vcp_ready_ex(MMDVFS_VCP_FEATURE_ID)) {
+	while (request_module("mtk-vcp")) {
+		if (++retry > retry_cnt) {
+			MMDEBUG_ERR("failed to load mtk-vcp module");
+			return -ENODEV;
+		}
+		ssleep(1);
+	}
+
+	if (of_property_read_u32(pdev->dev.of_node, "mediatek,vcp", &vcp_phandle)) {
+		MMDEBUG_ERR("can't get vcp handle.\n");
+		return -ENODEV;
+	}
+
+	vcp_device = mtk_vcp_get_by_phandle(vcp_phandle);
+	while (!vcp_device) {
+		MMDEBUG_ERR("get vcp device failed\n");
+		return -ENODEV;
+	}
+
+	while (!vcp_device->data->vcp_is_ready(MMDEBUG_FEATURE_ID)) {
 		if (++retry > 100) {
-			MMDEBUG_ERR("vcp and mmup is not ready yet");
+			MMDEBUG_ERR("mmup is not ready yet");
 			return -ETIMEDOUT;
 		}
 		ssleep(1);
 	}
+
 	MMDEBUG_ERR("vcp and mmup is ready to work.");
 
 	retry = 0;
@@ -155,26 +182,9 @@ static int mmdebug_vcp_init_thread(void *data)
 		ssleep(1);
 	}
 
-	retry = 0;
-	while (!is_vcp_ready_ex(MMDEBUG_FEATURE_ID)) {
-		if (++retry > VCP_SYNC_TIMEOUT_MS) {
-			MMDEBUG_ERR("VCP_A_ID:%d not ready", VCP_A_ID);
-			return -ETIMEDOUT;
-		}
-		mdelay(1);
-	}
-
-	retry = 0;
-	while (!(vcp_ipi_dev = vcp_get_ipidev(MMDEBUG_FEATURE_ID))) {
-		if (++retry > 100) {
-			MMDEBUG_ERR("cannot get vcp ipidev");
-			return -ETIMEDOUT;
-		}
-		ssleep(1);
-	}
-
-	ret = mtk_ipi_register(vcp_ipi_dev, IPI_IN_MMDEBUG, mmdebug_vcp_ipi_cb, NULL,
-			       &mmdebug_vcp_ipi_data);
+	ret = vcp_device->ipi_ops->ipi_register(vcp_device->ipi_dev, IPI_IN_MMDEBUG,
+						mmdebug_vcp_ipi_cb, NULL,
+						&mmdebug_vcp_ipi_data);
 	if (ret) {
 		MMDEBUG_ERR("mtk_ipi_register failed:%d ipi_id:%d", ret, IPI_IN_MMDEBUG);
 		return ret;
@@ -194,7 +204,7 @@ static int mmdebug_vcp_probe(struct platform_device *pdev)
 
 	mmdebug_ena = true;
 
-	kthr_vcp = kthread_run(mmdebug_vcp_init_thread, NULL, "mmdebug-vcp");
+	kthr_vcp = kthread_run(mmdebug_vcp_init_thread, pdev, "mmdebug-vcp");
 	if (IS_ERR(kthr_vcp))
 		MMDEBUG_ERR("create kthread mmdebug_vcp_init_thread failed");
 

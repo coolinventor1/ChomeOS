@@ -71,6 +71,19 @@ enum TVDPLL_CLK {
 	TVDPLL_PLL,
 };
 
+enum mtk_dvo_golden_setting_level {
+	MTK_DVO_FHD_60FPS_1920,
+	MTK_DVO_FHD_60FPS_2180,
+	MTK_DVO_FHD_60FPS_2400,
+	MTK_DVO_FHD_60FPS_2520,
+	MTK_DVO_FHD_90FPS,
+	MTK_DVO_FHD_120FPS,
+	MTK_DVO_WQHD_60FPS,
+	MTK_DVO_WQHD_120FPS,
+	MTK_DVO_8K_30FPS,
+	MTK_DVO_GSL_MAX,
+};
+
 struct mtk_dpi {
 	struct drm_encoder encoder;
 	struct drm_bridge bridge;
@@ -103,6 +116,7 @@ struct mtk_dpi {
 	struct drm_dsc_config dsc_config;
 	struct drm_property *prop_dsc_enable;
 	struct drm_property *prop_dsc_cfg;
+	enum mtk_dvo_golden_setting_level gs_level;
 };
 
 static inline struct mtk_dpi *bridge_to_dpi_v2(struct drm_bridge *b)
@@ -136,6 +150,20 @@ struct mtk_dpi_yc_limit {
 	u16 c_bottom;
 };
 
+enum HW_TYPE {
+	HW_TYPE_DPINTF,
+	HW_TYPE_DVO,
+};
+
+struct mtk_dvo_gs_info {
+	u32 st_dvo_buf_sodi_high;
+	u32 st_dvo_buf_sodi_low;
+};
+
+static struct mtk_dvo_gs_info mtk_dvo_gs[MTK_DVO_GSL_MAX] = {
+	[MTK_DVO_FHD_60FPS_1920] = {6880, 511},
+	[MTK_DVO_8K_30FPS] = {5255, 3899},
+};
 /**
  * struct mtk_dpi_conf - Configuration of mediatek dpi.
  * @cal_factor: Callback function to calculate factor value.
@@ -178,6 +206,10 @@ struct mtk_dpi_conf {
 	bool edge_cfg_in_mmsys;
 	bool dsc_support;
 	bool use_version_2;
+	void (*get_clk)(struct mtk_dpi *dp_intf);
+	int (*set_display_mode)(struct mtk_dpi *dpi, struct drm_display_mode *mode);
+	u8 hw_type;
+	u32 out_np_sel;
 };
 
 bool mtk_dpi_v2;
@@ -209,36 +241,60 @@ static void mtk_dpi_disable_v2(struct mtk_dpi *dpi)
 static void mtk_dpi_config_hsync_v2(struct mtk_dpi *dpi,
 				 struct mtk_dpi_sync_param *sync)
 {
-	mtk_dpi_mask_v2(dpi, DPI_TGEN_HWIDTH, sync->sync_width << HPW,
-		     dpi->conf->dimension_mask << HPW);
-	mtk_dpi_mask_v2(dpi, DPI_TGEN_HPORCH, sync->back_porch << HBP,
-		     dpi->conf->dimension_mask << HBP);
-	mtk_dpi_mask_v2(dpi, DPI_TGEN_HPORCH, sync->front_porch << HFP,
-		     dpi->conf->dimension_mask << HFP);
+	if (dpi->conf->hw_type == HW_TYPE_DPINTF) {
+		mtk_dpi_mask_v2(dpi, DPI_TGEN_HWIDTH, sync->sync_width << HPW,
+				dpi->conf->dimension_mask << HPW);
+		mtk_dpi_mask_v2(dpi, DPI_TGEN_HPORCH, sync->back_porch << HBP,
+				dpi->conf->dimension_mask << HBP);
+		mtk_dpi_mask_v2(dpi, DPI_TGEN_HPORCH, sync->front_porch << HFP,
+				dpi->conf->dimension_mask << HFP);
+	} else {
+		mtk_dpi_mask_v2(dpi, dvo_tgen_h0, sync->sync_width << dvo_hsync,
+		     dpi->conf->dimension_mask << dvo_hsync);
+		mtk_dpi_mask_v2(dpi, dvo_tgen_h0, sync->front_porch << dvo_hfp,
+			dpi->conf->dimension_mask << dvo_hfp);
+		mtk_dpi_mask_v2(dpi, dvo_tgen_h1, (sync->back_porch + sync->sync_width) << hsync2act,
+			dpi->conf->dimension_mask << hsync2act);
+	}
 }
 
 static void mtk_dpi_config_vsync_v2(struct mtk_dpi *dpi,
 				 struct mtk_dpi_sync_param *sync,
 				 u32 width_addr, u32 porch_addr)
 {
-	mtk_dpi_mask_v2(dpi, width_addr,
-		     sync->shift_half_line << VSYNC_HALF_LINE_SHIFT,
-		     VSYNC_HALF_LINE_MASK);
-	mtk_dpi_mask_v2(dpi, width_addr,
-		     sync->sync_width << VSYNC_WIDTH_SHIFT,
-		     dpi->conf->dimension_mask << VSYNC_WIDTH_SHIFT);
-	mtk_dpi_mask_v2(dpi, porch_addr,
-		     sync->back_porch << VSYNC_BACK_PORCH_SHIFT,
-		     dpi->conf->dimension_mask << VSYNC_BACK_PORCH_SHIFT);
-	mtk_dpi_mask_v2(dpi, porch_addr,
-		     sync->front_porch << VSYNC_FRONT_PORCH_SHIFT,
-		     dpi->conf->dimension_mask << VSYNC_FRONT_PORCH_SHIFT);
+	if(dpi->conf->hw_type == HW_TYPE_DPINTF) {
+		mtk_dpi_mask_v2(dpi, width_addr,
+				sync->shift_half_line << VSYNC_HALF_LINE_SHIFT,
+				VSYNC_HALF_LINE_MASK);
+		mtk_dpi_mask_v2(dpi, width_addr,
+				sync->sync_width << VSYNC_WIDTH_SHIFT,
+				dpi->conf->dimension_mask << VSYNC_WIDTH_SHIFT);
+		mtk_dpi_mask_v2(dpi, porch_addr,
+				sync->back_porch << VSYNC_BACK_PORCH_SHIFT,
+				dpi->conf->dimension_mask << VSYNC_BACK_PORCH_SHIFT);
+		mtk_dpi_mask_v2(dpi, porch_addr,
+				sync->front_porch << VSYNC_FRONT_PORCH_SHIFT,
+				dpi->conf->dimension_mask << VSYNC_FRONT_PORCH_SHIFT);
+	} else {
+		mtk_dpi_mask_v2(dpi, width_addr,
+				sync->sync_width << vsync,
+				dpi->conf->dimension_mask << vsync);
+		mtk_dpi_mask_v2(dpi, width_addr,
+				sync->front_porch << vfp,
+				dpi->conf->dimension_mask << vfp);
+		mtk_dpi_mask_v2(dpi, porch_addr,
+				(sync->back_porch + sync->sync_width) << vsync2act,
+				dpi->conf->dimension_mask << vsync2act);
+	}
 }
 
 static void mtk_dpi_config_vsync_lodd_v2(struct mtk_dpi *dpi,
 				      struct mtk_dpi_sync_param *sync)
 {
-	mtk_dpi_config_vsync_v2(dpi, sync, DPI_TGEN_VWIDTH, DPI_TGEN_VPORCH);
+	if(dpi->conf->hw_type == HW_TYPE_DPINTF)
+		mtk_dpi_config_vsync_v2(dpi, sync, DPI_TGEN_VWIDTH, DPI_TGEN_VPORCH);
+	else
+		mtk_dpi_config_vsync_v2(dpi, sync, dvo_tgen_v0, dvo_tgen_v1);
 }
 
 static void mtk_dpi_config_vsync_leven_v2(struct mtk_dpi *dpi,
@@ -289,15 +345,35 @@ static void mtk_dpi_config_3d_v2(struct mtk_dpi *dpi, bool en_3d)
 
 static void mtk_dpi_config_interface_v2(struct mtk_dpi *dpi, bool inter)
 {
-	mtk_dpi_mask_v2(dpi, DPI_CON, inter ? INTL_EN : 0, INTL_EN);
+	if(dpi->conf->hw_type == HW_TYPE_DPINTF)
+		mtk_dpi_mask_v2(dpi, DPI_CON, inter ? INTL_EN : 0, INTL_EN);
+	else
+		mtk_dpi_mask_v2(dpi, dvo_con, inter ? dvo_intl_en : 0, dvo_intl_en);
 }
 
 static void mtk_dpi_config_fb_size_v2(struct mtk_dpi *dpi, u32 width, u32 height)
 {
-	mtk_dpi_mask_v2(dpi, DPI_SIZE, width << HSIZE,
-		     dpi->conf->hvsize_mask << HSIZE);
-	mtk_dpi_mask_v2(dpi, DPI_SIZE, height << VSIZE,
-		     dpi->conf->hvsize_mask << VSIZE);
+	if(dpi->conf->hw_type == HW_TYPE_DPINTF) {
+		mtk_dpi_mask_v2(dpi, DPI_SIZE, width << HSIZE,
+				dpi->conf->hvsize_mask << HSIZE);
+		mtk_dpi_mask_v2(dpi, DPI_SIZE, height << VSIZE,
+				dpi->conf->hvsize_mask << VSIZE);
+	} else {
+		mtk_dpi_mask_v2(dpi, dvo_src_size, width << src_hsize,
+				dpi->conf->hvsize_mask << src_hsize);
+		mtk_dpi_mask_v2(dpi, dvo_src_size, height << src_vsize,
+				dpi->conf->hvsize_mask << src_vsize);
+
+		mtk_dpi_mask_v2(dpi, dvo_pic_size, width << pic_hsize,
+				dpi->conf->hvsize_mask << pic_hsize);
+		mtk_dpi_mask_v2(dpi, dvo_pic_size, height << pic_vsize,
+				dpi->conf->hvsize_mask << pic_vsize);
+
+		mtk_dpi_mask_v2(dpi, dvo_tgen_h1, (width/4) << hact,
+				dpi->conf->hvsize_mask << hact);
+		mtk_dpi_mask_v2(dpi, dvo_tgen_v1, height << vact,
+				dpi->conf->hvsize_mask << vact);
+	}
 }
 
 static void mtk_dpi_config_channel_limit_v2(struct mtk_dpi *dpi)
@@ -349,8 +425,13 @@ static void mtk_dpi_config_bit_num_v2(struct mtk_dpi *dpi,
 		val = OUT_BIT_8;
 		break;
 	}
-	mtk_dpi_mask_v2(dpi, DPI_OUTPUT_SETTING, val << OUT_BIT,
-		     OUT_BIT_MASK);
+	if(dpi->conf->hw_type == HW_TYPE_DPINTF) {
+		mtk_dpi_mask_v2(dpi, DPI_OUTPUT_SETTING, val << OUT_BIT,
+				 OUT_BIT_MASK);
+	} else {
+		mtk_dpi_mask_v2(dpi, dvo_output_set, val << dvo_out_bit,
+				 dvo_out_bit_mask);
+	}
 }
 
 static void mtk_dpi_config_yc_map_v2(struct mtk_dpi *dpi,
@@ -411,9 +492,15 @@ static void mtk_dpi_config_channel_swap_v2(struct mtk_dpi *dpi,
 		break;
 	}
 
-	mtk_dpi_mask_v2(dpi, DPI_OUTPUT_SETTING,
-		     val << dpi->conf->channel_swap_shift,
-		     CH_SWAP_MASK << dpi->conf->channel_swap_shift);
+	if(dpi->conf->hw_type == HW_TYPE_DPINTF) {
+		mtk_dpi_mask_v2(dpi, DPI_OUTPUT_SETTING,
+			 val << dpi->conf->channel_swap_shift,
+			 CH_SWAP_MASK << dpi->conf->channel_swap_shift);
+	} else {
+		mtk_dpi_mask_v2(dpi, dvo_output_set,
+			 val << dpi->conf->channel_swap_shift,
+			 dvo_ch_swap_mask << dpi->conf->channel_swap_shift);
+	}
 }
 
 static void mtk_dpi_config_yuv422_enable_v2(struct mtk_dpi *dpi)
@@ -577,7 +664,7 @@ static void mtk_dpi_set_golden_setting_v2(struct mtk_dpi *dpi, u32 hsize, u32 vs
 		     BUF_BUF_FIFO_UNDERFLOW_DONT_BLOCK);
 }
 
-static int mtk_dpi_set_display_mode_v2(struct mtk_dpi *dpi,
+static int mtk_mt8196_dpi_set_display_mode_v2(struct mtk_dpi *dpi,
 				    struct drm_display_mode *mode)
 {
 	struct mtk_dpi_polarities dpi_pol;
@@ -721,6 +808,241 @@ static int mtk_dpi_set_display_mode_v2(struct mtk_dpi *dpi,
 	return 0;
 }
 
+static void mtk_dvo_info_queue_start(struct mtk_dpi *dpi)
+{
+	mtk_dpi_mask_v2(dpi, dvo_tgen_infoq_latency, 0, infoq_start_latency_mask | infoq_end_latency_mask);
+}
+
+static void mtk_dvo_buffer_ctrl(struct mtk_dpi *dpi)
+{
+	mtk_dpi_mask_v2(dpi, dvo_buf_con0, disp_buf_en, disp_buf_en);
+	mtk_dpi_mask_v2(dpi, dvo_buf_con0, fifo_underflow_done_block, fifo_underflow_done_block);
+}
+
+static void mtk_dvo_trailing_blank_setting(struct mtk_dpi *dpi)
+{
+	mtk_dpi_mask_v2(dpi, dvo_tgen_v_last_trailing_blank, 0x20, v_last_trailing_blank_mask);
+	mtk_dpi_mask_v2(dpi, dvo_tgen_output_delay_line, 0x20, ext_tg_dly_line_mask);
+}
+
+static void mtk_dvo_get_gs_level(struct mtk_dpi *dpi)
+{
+	struct drm_display_mode *mode = &dpi->mode;
+	enum mtk_dvo_golden_setting_level *gsl = &dpi->gs_level;
+
+	if (mode->hdisplay == 1920 && mode->vdisplay == 1080)
+		*gsl = MTK_DVO_FHD_60FPS_1920;
+	else
+		*gsl = MTK_DVO_8K_30FPS;
+
+	dev_info(dpi->dev, "[DPI] %s gs_level %d\n",
+		__func__, dpi->gs_level);
+}
+
+static void mtk_dvo_golden_setting(struct mtk_dpi *dpi)
+{
+	struct mtk_dvo_gs_info *gs_info = NULL;
+
+	if (dpi->gs_level >= MTK_DVO_GSL_MAX) {
+		dev_info(dpi->dev, "[DPI] %s invalid gs_level %d\n",
+			__func__, dpi->gs_level);
+		return;
+	}
+
+	gs_info = &mtk_dvo_gs[dpi->gs_level];
+
+	dev_info(dpi->dev, "[DPI] %s gs_level %d sodi %d %d\n",
+		__func__, dpi->gs_level,
+		gs_info->st_dvo_buf_sodi_high,
+		gs_info->st_dvo_buf_sodi_low);
+
+	mtk_dpi_mask_v2(dpi, dvo_buf_sodi_hight, gs_info->st_dvo_buf_sodi_high, 0xfffff);
+	mtk_dpi_mask_v2(dpi, dvo_buf_sodi_low, gs_info->st_dvo_buf_sodi_low, 0xfffff);
+}
+
+static void mtk_dvo_shadow_ctrl(struct mtk_dpi *dpi)
+{
+	mtk_dpi_mask_v2(dpi, dvo_shadow_ctrl, 0, bypass_shadow);
+	mtk_dpi_mask_v2(dpi, dvo_shadow_ctrl, force_commit, force_commit);
+}
+
+static int mtk_mt8189_dpi_set_display_mode_v2(struct mtk_dpi *dpi,
+				    struct drm_display_mode *mode)
+{
+	struct mtk_dpi_polarities dpi_pol;
+	struct mtk_dpi_sync_param hsync;
+	struct mtk_dpi_sync_param vsync_lodd = { 0 };
+	struct mtk_dpi_sync_param vsync_leven = { 0 };
+	struct mtk_dpi_sync_param vsync_rodd = { 0 };
+	struct mtk_dpi_sync_param vsync_reven = { 0 };
+	struct videomode vm = { 0 };
+	unsigned long pll_rate;
+	unsigned int clksrc = TCK_26M;
+	u16 hblank;
+	u64 htotal;
+	u64 mode_htotal;
+	int ret = 0;
+
+	dev_info(dpi->dev, "mtk_mt8189_dpi_set_display_mode\n");
+
+	drm_display_mode_to_videomode(mode, &vm);
+	if (dpi->dsc_enable) {
+		hblank = mode->htotal - mode->hdisplay;
+		vm.hactive = ((vm.hactive * 8 + (12 * 8 - 1)) / (12 * 8)) * 4;
+		htotal = hblank + vm.hactive;
+		mode_htotal =  mode->htotal;
+		vm.pixelclock = ((mode->clock * 1000) * htotal) / mode_htotal;
+
+		dev_info(dpi->dev, "DSC compress mode, hactive:%d, pixelclock:%lu\n",
+			 vm.hactive, vm.pixelclock);
+		dpi->color_format = MTK_DPI_COLOR_FORMAT_RGB;
+	} else {
+		vm.pixelclock = mode->clock * 1000;
+	}
+
+	/* let pll_rate can fix the valid range of tvdpll (1G~2GHz) */
+	if (vm.pixelclock < 70000000)
+		clksrc = TVDPLL_D16;
+	else if (vm.pixelclock < 200000000)
+		clksrc = TVDPLL_D8;
+	else
+		clksrc = TVDPLL_D4;
+
+	pll_rate = vm.pixelclock * (1 << clksrc);
+
+	dev_info(dpi->dev, "pixel:%lu, clksrc:%d, pll_rate/4:%lu\n",
+		 vm.pixelclock, clksrc, pll_rate / 16);
+
+	ret = clk_set_rate(dpi->pclk_src[TVDPLL_PLL], pll_rate / 4);
+	if (ret) {
+		dev_info(dpi->dev, "cannot set pclk_src[TVDPLL_PLL]: err=%d\n",
+			 ret);
+	}
+
+	ret = clk_set_parent(dpi->pclk, dpi->pclk_src[clksrc]);
+	if (ret) {
+		dev_info(dpi->dev, "clk_set_parent dp_intf->pclk: err=%d\n",
+			 ret);
+	}
+
+	dev_info(dpi->dev, "pclk_src[TVDPLL_PLL]:%ld\n",
+		 clk_get_rate(dpi->pclk_src[TVDPLL_PLL]));
+	dev_info(dpi->dev, "pclk_src[clksrc]:%ld\n",
+		 clk_get_rate(dpi->pclk_src[clksrc]));
+	dev_info(dpi->dev, "pclk:%ld\n",
+		 clk_get_rate(dpi->pclk));
+	dev_info(dpi->dev, "hf_fmm_ck:%ld\n",
+		 clk_get_rate(dpi->hf_fmm_ck));
+	dev_info(dpi->dev, "hf_fdp_ck:%ld\n",
+		 clk_get_rate(dpi->hf_fdp_ck));
+
+	vm.pixelclock = clk_get_rate(dpi->pixel_clk);
+
+	dev_info(dpi->dev, "[DPI] Got  PLL %lu Hz, pixel clock %lu Hz\n",
+		pll_rate, vm.pixelclock);
+
+	dpi_pol.ck_pol = MTK_DPI_POLARITY_FALLING;
+	dpi_pol.de_pol = MTK_DPI_POLARITY_RISING;
+	dpi_pol.hsync_pol = vm.flags & DISPLAY_FLAGS_HSYNC_HIGH ?
+			    MTK_DPI_POLARITY_FALLING : MTK_DPI_POLARITY_RISING;
+	dpi_pol.vsync_pol = vm.flags & DISPLAY_FLAGS_VSYNC_HIGH ?
+			    MTK_DPI_POLARITY_FALLING : MTK_DPI_POLARITY_RISING;
+
+	/*
+	 * Depending on the IP version, we may output a different amount of
+	 * pixels for each iteration: divide the clock by this number and
+	 * adjust the display porches accordingly.
+	 */
+	hsync.sync_width = ((vm.hsync_len / dpi->conf->pixels_per_iter) == 0) ?
+		1 : (vm.hsync_len / dpi->conf->pixels_per_iter);
+	hsync.back_porch = ((vm.hback_porch / dpi->conf->pixels_per_iter) == 0) ?
+		1 : (vm.hback_porch / dpi->conf->pixels_per_iter);
+	hsync.front_porch = ((vm.hfront_porch / dpi->conf->pixels_per_iter) == 0) ?
+		1 : (vm.hfront_porch / dpi->conf->pixels_per_iter);
+
+	hsync.shift_half_line = false;
+	vsync_lodd.sync_width = vm.vsync_len;
+	vsync_lodd.back_porch = vm.vback_porch;
+	vsync_lodd.front_porch = vm.vfront_porch;
+	vsync_lodd.shift_half_line = false;
+
+	if (vm.flags & DISPLAY_FLAGS_INTERLACED &&
+	    mode->flags & DRM_MODE_FLAG_3D_MASK) {
+		vsync_leven = vsync_lodd;
+		vsync_rodd = vsync_lodd;
+		vsync_reven = vsync_lodd;
+		vsync_leven.shift_half_line = true;
+		vsync_reven.shift_half_line = true;
+	} else if (vm.flags & DISPLAY_FLAGS_INTERLACED &&
+		   !(mode->flags & DRM_MODE_FLAG_3D_MASK)) {
+		vsync_leven = vsync_lodd;
+		vsync_leven.shift_half_line = true;
+	} else if (!(vm.flags & DISPLAY_FLAGS_INTERLACED) &&
+		   mode->flags & DRM_MODE_FLAG_3D_MASK) {
+		vsync_rodd = vsync_lodd;
+	}
+
+	dev_dbg(dpi->dev, "[DPI] vm.hactive %d-\n", vm.hactive);
+	dev_dbg(dpi->dev, "[DPI] vm.vactive %d-\n", vm.vactive);
+	dev_dbg(dpi->dev, "[DPI] vm.vsync_le %d-\n", vm.vsync_len);
+	dev_dbg(dpi->dev, "[DPI] vm.vback_porch %d-\n", vm.vback_porch);
+	dev_dbg(dpi->dev, "[DPI] vm.vfront_porch %d-\n", vm.vfront_porch);
+	dev_dbg(dpi->dev, "[DPI] vm.hback_porch %d-\n", vm.hback_porch);
+	dev_dbg(dpi->dev, "[DPI] vm.hfront_porch %d-\n", vm.hfront_porch);
+	dev_dbg(dpi->dev, "[DPI] vm.pixelclock %ld-\n", vm.pixelclock);
+
+	dev_dbg(dpi->dev, "[DPI] reg18 %x-\n", readl(dpi->regs +0x18));
+	dev_dbg(dpi->dev, "[DPI] reg20 %x-\n", readl(dpi->regs +0x20));
+	dev_dbg(dpi->dev, "[DPI] reg24 %x-\n", readl(dpi->regs +0x24));
+	dev_dbg(dpi->dev, "[DPI] reg28 %x-\n", readl(dpi->regs +0x28));
+	dev_dbg(dpi->dev, "[DPI] reg50 %x-\n", readl(dpi->regs +0x50));
+	dev_dbg(dpi->dev, "[DPI] reg54 %x-\n", readl(dpi->regs +0x54));
+	dev_dbg(dpi->dev, "[DPI] reg58 %x-\n", readl(dpi->regs +0x58));
+	dev_dbg(dpi->dev, "[DPI] reg5C %x-\n", readl(dpi->regs +0x5C));
+
+	mtk_dpi_sw_reset_v2(dpi, true);
+	mtk_dpi_config_pol_v2(dpi, &dpi_pol);
+	mtk_dpi_config_hsync_v2(dpi, &hsync);
+	mtk_dpi_config_vsync_lodd_v2(dpi, &vsync_lodd);
+	mtk_dpi_config_interface_v2(dpi, !!(vm.flags &
+		DISPLAY_FLAGS_INTERLACED));
+	if (vm.flags & DISPLAY_FLAGS_INTERLACED)
+		mtk_dpi_config_fb_size_v2(dpi, vm.hactive, vm.vactive >> 1);
+	else
+		mtk_dpi_config_fb_size_v2(dpi, vm.hactive, vm.vactive);
+
+	mtk_dpi_mask_v2(dpi, dvo_out_hsize, vm.hactive,
+		dvo_hsize_mask);
+
+	mtk_dpi_config_bit_num_v2(dpi, dpi->bit_num);
+
+	mtk_dvo_info_queue_start(dpi);
+	mtk_dvo_buffer_ctrl(dpi);
+	mtk_dvo_trailing_blank_setting(dpi);
+
+	mtk_dvo_get_gs_level(dpi);
+	mtk_dvo_golden_setting(dpi);
+
+	if (dpi->conf->pixels_per_iter)
+		mtk_dvo_shadow_ctrl(dpi);
+
+	mtk_dpi_mask_v2(dpi, dvo_output_set, dpi->conf->out_np_sel << dvo_out_np_sel,
+		dvo_out_np_sel_mask);
+
+	mtk_dpi_sw_reset_v2(dpi, false);
+
+	dev_dbg(dpi->dev, "[DPI] reg18 %x-\n", readl(dpi->regs +0x18));
+	dev_dbg(dpi->dev, "[DPI] reg20 %x-\n", readl(dpi->regs +0x20));
+	dev_dbg(dpi->dev, "[DPI] reg24 %x-\n", readl(dpi->regs +0x24));
+	dev_dbg(dpi->dev, "[DPI] reg28 %x-\n", readl(dpi->regs +0x28));
+	dev_dbg(dpi->dev, "[DPI] reg50 %x-\n", readl(dpi->regs +0x50));
+	dev_dbg(dpi->dev, "[DPI] reg54 %x-\n", readl(dpi->regs +0x54));
+	dev_dbg(dpi->dev, "[DPI] reg58 %x-\n", readl(dpi->regs +0x58));
+	dev_dbg(dpi->dev, "[DPI] reg5C %x-\n", readl(dpi->regs +0x5C));
+
+	return 0;
+}
+
 static u32 *mtk_dpi_bridge_atomic_get_output_bus_fmts_v2(struct drm_bridge *bridge,
 						      struct drm_bridge_state *bridge_state,
 						      struct drm_crtc_state *crtc_state,
@@ -848,7 +1170,7 @@ static void mtk_dpi_bridge_pre_enable_v2(struct drm_bridge *bridge)
 	}
 
 	mtk_dpi_power_on_v2(dpi);
-	mtk_dpi_set_display_mode_v2(dpi, &dpi->mode);
+	dpi->conf->set_display_mode(dpi, &dpi->mode);
 }
 
 static void mtk_dpi_bridge_enable_v2(struct drm_bridge *bridge)
@@ -1009,22 +1331,6 @@ static const u32 mt8196_output_fmts[] = {
 	MEDIA_BUS_FMT_YUYV8_1X16,
 };
 
-static const struct mtk_dpi_conf mt8196_dpintf_conf = {
-	.cal_factor = mt8196_dpintf_calculate_factor_v2,
-	.max_clock_khz = 600000,
-	.output_fmts = mt8196_output_fmts,
-	.num_output_fmts = ARRAY_SIZE(mt8196_output_fmts),
-	.pixels_per_iter = 4,
-	.input_2pixel = true,
-	.dimension_mask = DPINTF_HPW_MASK,
-	.hvsize_mask = DPINTF_HSIZE_MASK,
-	.channel_swap_shift = DPINTF_CH_SWAP,
-	.yuv422_en_bit = DPINTF_YUV422_EN,
-	.csc_enable_bit = DPINTF_CSC_ENABLE,
-	.dsc_support = true,
-	.use_version_2 = true,
-};
-
 static void mt8196_get_clk_v2(struct mtk_dpi *dp_intf)
 {
 	dev_dbg(dp_intf->dev, "get clk\n");
@@ -1050,6 +1356,74 @@ static void mt8196_get_clk_v2(struct mtk_dpi *dp_intf)
 			IS_ERR(dp_intf->pclk_src[TVDPLL_D16]),
 			IS_ERR(dp_intf->pclk_src[TVDPLL_PLL]));
 }
+
+static void mt8189_get_clk_v2(struct mtk_dpi *dp_intf)
+{
+	dev_info(dp_intf->dev, "get clk\n");
+
+	dp_intf->pclk = devm_clk_get(dp_intf->dev, "mux_dp");
+	dp_intf->pclk_src[TCK_26M] = devm_clk_get(dp_intf->dev, "dpi_26m");
+	dp_intf->pclk_src[TVDPLL_D2] = devm_clk_get(dp_intf->dev, "tvdpll_d2");
+	dp_intf->pclk_src[TVDPLL_D4] = devm_clk_get(dp_intf->dev, "tvdpll_d4");
+	dp_intf->pclk_src[TVDPLL_D8] = devm_clk_get(dp_intf->dev, "tvdpll_d8");
+	dp_intf->pclk_src[TVDPLL_D16] = devm_clk_get(dp_intf->dev, "tvdpll_d16");
+	dp_intf->pclk_src[TVDPLL_PLL] = devm_clk_get(dp_intf->dev, "dpi_ck");
+
+	if (IS_ERR(dp_intf->pclk) ||
+	    IS_ERR(dp_intf->pclk_src[TCK_26M]) ||
+		IS_ERR(dp_intf->pclk_src[TVDPLL_D2]) ||
+		IS_ERR(dp_intf->pclk_src[TVDPLL_D4]) ||
+		IS_ERR(dp_intf->pclk_src[TVDPLL_D8]) ||
+		IS_ERR(dp_intf->pclk_src[TVDPLL_D16]) ||
+		IS_ERR(dp_intf->pclk_src[TVDPLL_PLL]))
+		dev_err(dp_intf->dev, "Failed to get pclk andr src clock, -%d-%d-%d-%d-%d-%d-%d-\n",
+			IS_ERR(dp_intf->pclk),
+			IS_ERR(dp_intf->pclk_src[TCK_26M]),
+			IS_ERR(dp_intf->pclk_src[TVDPLL_D2]),
+			IS_ERR(dp_intf->pclk_src[TVDPLL_D4]),
+			IS_ERR(dp_intf->pclk_src[TVDPLL_D8]),
+			IS_ERR(dp_intf->pclk_src[TVDPLL_D16]),
+			IS_ERR(dp_intf->pclk_src[TVDPLL_PLL]));
+}
+
+static const struct mtk_dpi_conf mt8196_dpintf_conf = {
+	.cal_factor = mt8196_dpintf_calculate_factor_v2,
+	.max_clock_khz = 600000,
+	.output_fmts = mt8196_output_fmts,
+	.num_output_fmts = ARRAY_SIZE(mt8196_output_fmts),
+	.pixels_per_iter = 4,
+	.input_2pixel = true,
+	.dimension_mask = DPINTF_HPW_MASK,
+	.hvsize_mask = DPINTF_HSIZE_MASK,
+	.channel_swap_shift = DPINTF_CH_SWAP,
+	.yuv422_en_bit = DPINTF_YUV422_EN,
+	.csc_enable_bit = DPINTF_CSC_ENABLE,
+	.dsc_support = true,
+	.use_version_2 = true,
+	.set_display_mode = mtk_mt8196_dpi_set_display_mode_v2,
+	.get_clk = mt8196_get_clk_v2,
+	.hw_type = HW_TYPE_DPINTF,
+};
+
+static const struct mtk_dpi_conf mt8189_dpintf_conf = {
+	.cal_factor = mt8196_dpintf_calculate_factor_v2,
+	.max_clock_khz = 600000,
+	.output_fmts = mt8196_output_fmts,
+	.num_output_fmts = ARRAY_SIZE(mt8196_output_fmts),
+	.pixels_per_iter = 4,
+	.input_2pixel = true,
+	.dimension_mask = dvo_hfp_mask,
+	.hvsize_mask = src_hsize_mask,
+	.channel_swap_shift = dvo_ch_swap,
+	.yuv422_en_bit = DPINTF_YUV422_EN,
+	.csc_enable_bit = DPINTF_CSC_ENABLE,
+	.dsc_support = true,
+	.use_version_2 = true,
+	.get_clk = mt8189_get_clk_v2,
+	.set_display_mode = mtk_mt8189_dpi_set_display_mode_v2,
+	.hw_type = HW_TYPE_DVO,
+	.out_np_sel = 0x2,
+};
 
 static int mtk_dpi_probe_v2(struct platform_device *pdev)
 {
@@ -1117,7 +1491,7 @@ static int mtk_dpi_probe_v2(struct platform_device *pdev)
 		return ret;
 	}
 
-	mt8196_get_clk_v2(dpi);
+	dpi->conf->get_clk(dpi);
 
 	mtk_dpi_v2 = dpi->conf->use_version_2;
 
@@ -1149,6 +1523,7 @@ static void mtk_dpi_remove_v2(struct platform_device *pdev)
 
 static const struct of_device_id mtk_dpi_of_ids_v2[] = {
 	{ .compatible = "mediatek,mt8196-dp-intf", .data = &mt8196_dpintf_conf },
+	{ .compatible = "mediatek,mt8189-dp-intf", .data = &mt8189_dpintf_conf },
 	{ /* sentinel */ },
 };
 MODULE_DEVICE_TABLE(of, mtk_dpi_of_ids_v2);

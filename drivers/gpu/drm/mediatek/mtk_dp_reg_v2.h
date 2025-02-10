@@ -46,6 +46,10 @@
 #define DP_PHY_DIG_SW_RST									0x38
 #define DP_PHY_DIG_BIT_RATE									0x3c
 #define DP_PHY_DIG_TX_CTL_0									0x44
+#define dp_phy_dig_glb_da_reg_00							0xA0
+#define dp_phy_dig_glb_da_reg_01							0xA4
+#define dp_phy_dig_glb_da_reg_02							0xA8
+#define dp_phy_dig_glb_da_reg_03							0xAC
 
 #define TPLL_SSC_EN_FLDMASK									0x8
 #define TPLL_SSC_EN_FLDMASK_POS								3
@@ -67,12 +71,73 @@
 #define DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK					0x60
 #define DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK_POS				5
 
+#define dp_phy_lane_tx_2									0x0C
+#define dp_phy_glb_force_ctrl_00							0x30
 #define DRIVING_PARAM_3										0x38
+#define xtp_ln_tx_lctxc0_sw0_pre0_fldmask					0x3f
+#define xtp_ln_tx_lctxc0_sw0_pre0_fldmask_pos				0
+
+#define xtp_ln_tx_lctxc0_sw0_pre1_fldmask					0x3f00
+#define xtp_ln_tx_lctxc0_sw0_pre1_fldmask_pos					8
+
+#define xtp_ln_tx_lctxc0_sw0_pre2_fldmask					0x3f0000
+#define xtp_ln_tx_lctxc0_sw0_pre2_fldmask_pos				16
+
+#define xtp_ln_tx_lctxc0_sw0_pre3_fldmask					0x3f000000
+#define xtp_ln_tx_lctxc0_sw0_pre3_fldmask_pos				24
+
 #define DRIVING_PARAM_4										0x3c
+#define xtp_ln_tx_lctxc0_sw1_pre0_fldmask					0x3f
+#define xtp_ln_tx_lctxc0_sw1_pre0_fldmask_pos				0
+
+#define xtp_ln_tx_lctxc0_sw1_pre1_fldmask					0x3f00
+#define xtp_ln_tx_lctxc0_sw1_pre1_fldmask_pos				8
+
+#define xtp_ln_tx_lctxc0_sw1_pre2_fldmask					0x3f0000
+#define xtp_ln_tx_lctxc0_sw1_pre2_fldmask_pos				16
+
+#define xtp_ln_tx_lctxc0_sw2_pre0_fldmask					0x3f000000
+#define xtp_ln_tx_lctxc0_sw2_pre0_fldmask_pos				24
+
 #define DRIVING_PARAM_5										0x40
+#define xtp_ln_tx_lctxc0_sw2_pre1_fldmask					0x3f
+#define xtp_ln_tx_lctxc0_sw2_pre1_fldmask_pos				0
+
+#define xtp_ln_tx_lctxc0_sw3_pre0_fldmask					0x3f00
+#define xtp_ln_tx_lctxc0_sw3_pre0_fldmask_pos				8
+
 #define DRIVING_PARAM_6										0x44
+#define xtp_ln_tx_lctxcp1_sw0_pre0_fldmask					0x3f
+#define xtp_ln_tx_lctxcp1_sw0_pre0_fldmask_pos				0
+
+#define xtp_ln_tx_lctxcp1_sw0_pre1_fldmask					0x3f00
+#define xtp_ln_tx_lctxcp1_sw0_pre1_fldmask_pos				8
+
+#define xtp_ln_tx_lctxcp1_sw0_pre2_fldmask					0x3f0000
+#define xtp_ln_tx_lctxcp1_sw0_pre2_fldmask_pos				16
+
+#define xtp_ln_tx_lctxcp1_sw0_pre3_fldmask					0x3f000000
+#define xtp_ln_tx_lctxcp1_sw0_pre3_fldmask_pos				24
+
 #define DRIVING_PARAM_7										0x48
+#define xtp_ln_tx_lctxcp1_sw1_pre0_fldmask					0x3f
+#define xtp_ln_tx_lctxcp1_sw1_pre0_fldmask_pos				0
+
+#define xtp_ln_tx_lctxcp1_sw1_pre1_fldmask					0x3f00
+#define xtp_ln_tx_lctxcp1_sw1_pre1_fldmask_pos				8
+
+#define xtp_ln_tx_lctxcp1_sw1_pre2_fldmask					0x3f0000
+#define xtp_ln_tx_lctxcp1_sw1_pre2_fldmask_pos				16
+
+#define xtp_ln_tx_lctxcp1_sw2_pre0_fldmask					0x3f000000
+#define xtp_ln_tx_lctxcp1_sw2_pre0_fldmask_pos				24
+
 #define DRIVING_PARAM_8										0x4c
+#define xtp_ln_tx_lctxcp1_sw2_pre1_fldmask					0x3f
+#define xtp_ln_tx_lctxcp1_sw2_pre1_fldmask_pos				0
+
+#define xtp_ln_tx_lctxcp1_sw3_pre0_fldmask					0x3f00
+#define xtp_ln_tx_lctxcp1_sw3_pre0_fldmask_pos				8
 
 #define DP_TX_TOP_PWR_STATE									0x2000
 #define DP_PWR_STATE_FLDMASK								0x3

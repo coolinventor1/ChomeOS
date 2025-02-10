@@ -77,10 +77,20 @@ struct mtk_ipi_device vcp_ipidev = {
 	.prdata = 0,
 };
 
+static const struct mtk_vcp_ipi_ops mt8196_vcp_ipi_ops = {
+	.ipi_send = vcp_ipi_send,
+	.ipi_send_compl = vcp_ipi_send_compl,
+	.ipi_register = vcp_mbox_ipi_register,
+	.ipi_unregister = vcp_mbox_ipi_unregister,
+};
+
 static const int vcp_reserve_mblock_remap[] = {
 	VCP_RTOS_MEM_ID,
 	VDEC_MEM_ID,
 	VENC_MEM_ID,
+	MMDVFS_VCP_MEM_ID,
+	MMDVFS_MMUP_MEM_ID,
+	MMQOS_MEM_ID,
 	VCP_A_LOGGER_MEM_ID,
 };
 
@@ -101,6 +111,27 @@ static struct vcp_reserve_mblock vcp_reserve_mblock[] = {
 	},
 	{
 		.num = VENC_MEM_ID,
+		.start_phys = 0x0,
+		.start_iova = 0x0,
+		.start_virt = 0x0,
+		.size = 0x0,
+	},
+	{
+		.num = MMDVFS_VCP_MEM_ID,
+		.start_phys = 0x0,
+		.start_iova = 0x0,
+		.start_virt = 0x0,
+		.size = 0x0,
+	},
+	{
+		.num = MMDVFS_MMUP_MEM_ID,
+		.start_phys = 0x0,
+		.start_iova = 0x0,
+		.start_virt = 0x0,
+		.size = 0x0,
+	},
+	{
+		.num = MMQOS_MEM_ID,
 		.start_phys = 0x0,
 		.start_iova = 0x0,
 		.start_virt = 0x0,
@@ -140,6 +171,11 @@ struct vcp_feature_tb feature_table[NUM_FEATURE_ID] = {
 	{
 		.feature    = MMDVFS_VCP_FEATURE_ID,
 		.core_id    = VCP_ID,
+		.enable	    = 0,
+	},
+	{
+		.feature    = MMDEBUG_FEATURE_ID,
+		.core_id    = MMUP_ID,
 		.enable	    = 0,
 	},
 	{
@@ -871,6 +907,11 @@ static u32 vcp_get_reserve_mem_size(enum vcp_reserve_mem_id_t id)
 	return 0;
 }
 
+static void __iomem *vcp_get_internal_sram_virt(struct mtk_vcp_device *vcp)
+{
+	return vcp->vcp_cluster->sram_base;
+}
+
 #if IS_ENABLED(CONFIG_OF_RESERVED_MEM)
 static int vcp_reserve_memory_ioremap(struct mtk_vcp_device *vcp)
 {
@@ -1331,6 +1372,7 @@ static int vcp_add_multi_core(struct platform_device *pdev,
 	vcp->dev = dev;
 	vcp->data = vcp_of_data;
 	vcp->ipi_dev = &vcp_ipidev;
+	vcp->ipi_ops = &mt8196_vcp_ipi_ops;
 	vcp->vcp_cluster = vcp_cluster;
 
 	rproc->auto_boot = true;
@@ -1372,24 +1414,24 @@ static int vcp_add_multi_core(struct platform_device *pdev,
 		goto remove_subdev;
 	}
 
-	ret = vcp_mbox_ipi_register(vcp->ipi_dev, IPI_OUT_C_SLEEP_0,
-				    NULL, NULL, &vcp->vcp_cluster->slp_ipi_ack_data);
+	ret = vcp->ipi_ops->ipi_register(vcp->ipi_dev, IPI_OUT_C_SLEEP_0,
+					 NULL, NULL, &vcp->vcp_cluster->slp_ipi_ack_data);
 	if (ret) {
 		dev_err(dev, "Failed to register IPI_OUT_C_SLEEP_0\n");
 		goto slp_ipi_unregister;
 	}
 
-	ret = vcp_mbox_ipi_register(vcp->ipi_dev, IPI_IN_VCP_READY_0,
-				    (void *)vcp_A_ready_ipi_handler,
-				    vcp, &vcp->vcp_cluster->msg_vcp_ready0);
+	ret = vcp->ipi_ops->ipi_register(vcp->ipi_dev, IPI_IN_VCP_READY_0,
+					 (void *)vcp_A_ready_ipi_handler,
+					 vcp, &vcp->vcp_cluster->msg_vcp_ready0);
 	if (ret) {
 		dev_err(dev, "Failed to register IPI_IN_VCP_READY_0\n");
 		goto vcp0_ready_ipi_unregister;
 	}
 
-	ret = vcp_mbox_ipi_register(vcp->ipi_dev, IPI_IN_VCP_READY_1,
-				   (void *)vcp_A_ready_ipi_handler,
-				   vcp, &vcp->vcp_cluster->msg_vcp_ready1);
+	ret = vcp->ipi_ops->ipi_register(vcp->ipi_dev, IPI_IN_VCP_READY_1,
+					 (void *)vcp_A_ready_ipi_handler,
+					 vcp, &vcp->vcp_cluster->msg_vcp_ready1);
 	if (ret) {
 		dev_err(dev, "Failed to register IPI_IN_VCP_READY_1\n");
 		goto vcp1_ready_ipi_unregister;
@@ -1541,6 +1583,7 @@ static void vcp_device_shutdown(struct platform_device *pdev)
 
 static const struct mtk_vcp_of_data mt8196_of_data = {
 	.vcp_is_ready = is_vcp_ready,
+	.vcp_is_suspending = is_vcp_suspending,
 	.vcp_register_notify = vcp_A_register_notify,
 	.vcp_unregister_notify = vcp_A_unregister_notify,
 	.vcp_register_feature = vcp_A_register_feature,
@@ -1549,6 +1592,7 @@ static const struct mtk_vcp_of_data mt8196_of_data = {
 	.vcp_get_mem_iova = vcp_get_reserve_mem_iova,
 	.vcp_get_mem_virt = vcp_get_reserve_mem_virt,
 	.vcp_get_mem_size = vcp_get_reserve_mem_size,
+	.vcp_get_sram_virt = vcp_get_internal_sram_virt,
 };
 
 static const struct dev_pm_ops mtk_vcp_rproc_pm_ops = {

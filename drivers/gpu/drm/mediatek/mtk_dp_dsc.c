@@ -505,6 +505,8 @@ static const struct of_device_id mtk_dsc_driver_dt_match[] = {
 	  .data = &mt8195_dsc_driver_conf},
 	{ .compatible = "mediatek,mt8196-disp-dsc",
 	  .data = &mt8196_dsc_driver_conf},
+	{ .compatible = "mediatek,mt8189-disp-dsc",
+	  .data = &mt8196_dsc_driver_conf},
 	{},
 };
 

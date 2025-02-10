@@ -11,6 +11,7 @@
 
 #define MAX_OPP		(8)
 #define IPI_TIMEOUT_MS	(200U)
+#define PIN_OUT_SIZE_MMDVFS 2
 
 #define MMDVFS_RST_CLK_NUM	(3)
 

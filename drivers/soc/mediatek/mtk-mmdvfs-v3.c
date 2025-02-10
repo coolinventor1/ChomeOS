@@ -25,13 +25,16 @@
 #include "clk-fmeter.h"
 #include "clk-mtk.h"
 
-#include "vcp_helper.h"
-#include "vcp_reg.h"
-#include "vcp_status.h"
+#if IS_ENABLED(CONFIG_MTK_VCP_RPROC)
+#include <linux/remoteproc.h>
+#include <linux/remoteproc/mtk_vcp_public.h>
+#endif
 
 #include "mtk-mmdebug-vcp.h"
 #include "mtk-mmdvfs-v3.h"
 #include "mtk-mmdvfs-v3-memory.h"
+
+static struct mtk_vcp_device  *vcp_device;
 
 static u8 mmdvfs_clk_num;
 static struct mtk_mmdvfs_clk *mtk_mmdvfs_clks;
@@ -44,17 +47,17 @@ static bool mmdvfs_rst_clk_done;
 static bool mmdvfs_rst_clk_high_rate;
 
 static phys_addr_t mmdvfs_mmup_iova;
-static phys_addr_t mmdvfs_mmup_pa;
 static void *mmdvfs_mmup_va;
 
 static phys_addr_t mmdvfs_vcp_iova;
-static phys_addr_t mmdvfs_vcp_pa;
 static void *mmdvfs_vcp_va;
 
 static bool mmdvfs_mmup_sram;
 static void __iomem *mmdvfs_mmup_sram_va;
 
-static bool mmup_ena;
+/* core number is 2 => mmup_ena is true, core number is 1 => mmup_ena is false. */
+static bool mmup_ena = true;
+
 #define MMDVFS_HFRP_FEATURE_ID (mmup_ena ? MMDVFS_MMUP_FEATURE_ID : MMDVFS_VCP_FEATURE_ID)
 
 static bool mmdvfs_free_run;
@@ -132,16 +135,12 @@ EXPORT_SYMBOL_GPL(mtk_mmdvfs_fmeter_register_notifier);
 
 void *mmdvfs_get_mmup_base(phys_addr_t *pa)
 {
-	if (pa)
-		*pa = mmdvfs_mmup_pa;
 	return mmdvfs_mmup_va;
 }
 EXPORT_SYMBOL_GPL(mmdvfs_get_mmup_base);
 
 void *mmdvfs_get_vcp_base(phys_addr_t *pa)
 {
-	if (pa)
-		*pa = mmdvfs_vcp_pa;
 	return mmdvfs_vcp_va;
 }
 EXPORT_SYMBOL_GPL(mmdvfs_get_vcp_base);
@@ -190,13 +189,14 @@ int mtk_mmdvfs_enable_vcp(const bool enable, const u8 idx)
 		return 0;
 
 	MMDVFS_DBG("+++ vcp_power:%d", vcp_power);
-	if (is_vcp_suspending_ex())
+	if (vcp_device->data->vcp_is_suspending(vcp_device))
 		return -EBUSY;
 
 	mutex_lock(&mmdvfs_vcp_pwr_mutex);
 	if (enable) {
 		if (!vcp_power) {
-			ret = vcp_register_feature_ex(MMDVFS_HFRP_FEATURE_ID);
+			ret = vcp_device->data->vcp_register_feature(vcp_device,
+								     MMDVFS_HFRP_FEATURE_ID);
 			if (ret)
 				goto enable_vcp_end;
 		}
@@ -210,7 +210,8 @@ int mtk_mmdvfs_enable_vcp(const bool enable, const u8 idx)
 		if (vcp_power == 1) {
 			mutex_lock(&mmdvfs_vcp_ipi_mutex);
 			mutex_unlock(&mmdvfs_vcp_ipi_mutex);
-			ret = vcp_deregister_feature_ex(MMDVFS_HFRP_FEATURE_ID);
+			ret = vcp_device->data->vcp_deregister_feature(vcp_device,
+								       MMDVFS_HFRP_FEATURE_ID);
 			if (ret)
 				goto enable_vcp_end;
 		}
@@ -289,8 +290,7 @@ static int mmdvfs_vcp_ipi_send_ex(const u8 func, const u8 idx, const u8 opp, u32
 	struct mmdvfs_ipi_data slot = {func, idx, opp,
 		(vcp ? mmdvfs_vcp_iova : mmdvfs_mmup_iova) >> 32,
 		(u32)(vcp ? mmdvfs_vcp_iova : mmdvfs_mmup_iova)};
-	int gen, ret = 0, retry = 0;
-	static u8 times;
+	int ret = 0, retry = 0;
 	u32 val;
 
 	if (!mmdvfs_is_init_done())
@@ -346,7 +346,8 @@ static int mmdvfs_vcp_ipi_send_ex(const u8 func, const u8 idx, const u8 opp, u32
 	val = readl(MEM_IPI_SYNC_FUNC(vcp));
 	mutex_unlock(&mmdvfs_vcp_ipi_mutex);
 
-	while (!is_vcp_ready_ex(feature_id) || !mmdvfs_vcp_cb_ready || mmdvfs_rst_clk_done) {
+	while (!vcp_device->data->vcp_is_ready(feature_id) || !mmdvfs_vcp_cb_ready ||
+	       mmdvfs_rst_clk_done) {
 		if (!mmdvfs_vcp_cb_ready &&
 		    (func == FUNC_MMDVFS_INIT || func == FUNC_MMDVFSRC_INIT))
 			break;
@@ -365,7 +366,6 @@ static int mmdvfs_vcp_ipi_send_ex(const u8 func, const u8 idx, const u8 opp, u32
 	mutex_lock(&mmdvfs_vcp_ipi_mutex);
 	writel(0, MEM_IPI_SYNC_DATA(vcp));
 	writel(val | (1 << func), MEM_IPI_SYNC_FUNC(vcp));
-	gen = vcp_cmd_ex(feature_id, VCP_GET_GEN, "mmdvfs_task");
 
 	mutex_lock(&mmdvfs_vcp_cb_mutex);
 	if (!mmdvfs_vcp_cb_ready && func != FUNC_MMDVFS_INIT && func != FUNC_MMDVFSRC_INIT) {
@@ -375,12 +375,13 @@ static int mmdvfs_vcp_ipi_send_ex(const u8 func, const u8 idx, const u8 opp, u32
 	}
 	mutex_unlock(&mmdvfs_vcp_cb_mutex);
 
-	vcp_ipi_dev = vcp_get_ipidev(feature_id);
+	vcp_ipi_dev = vcp_device->ipi_dev;
 	if (!vcp_ipi_dev)
 		goto ipi_lock_end;
 
-	ret = mtk_ipi_send(vcp_ipi_dev, vcp ? IPI_OUT_MMDVFS_VCP : IPI_OUT_MMDVFS_MMUP,
-			   IPI_SEND_WAIT, &slot, PIN_OUT_SIZE_MMDVFS, IPI_TIMEOUT_MS);
+	ret = vcp_device->ipi_ops->ipi_send(vcp_ipi_dev,
+					    vcp ? IPI_OUT_MMDVFS_VCP : IPI_OUT_MMDVFS_MMUP,
+					    &slot, PIN_OUT_SIZE_MMDVFS, IPI_TIMEOUT_MS);
 	if (ret != IPI_ACTION_DONE)
 		goto ipi_lock_end;
 
@@ -390,20 +391,15 @@ static int mmdvfs_vcp_ipi_send_ex(const u8 func, const u8 idx, const u8 opp, u32
 			ret = IPI_COMPL_TIMEOUT;
 			break;
 		}
-		if (!is_vcp_ready_ex(feature_id)) {
+		if (!vcp_device->data->vcp_is_ready(feature_id)) {
 			ret = -ETIMEDOUT;
 			break;
 		}
 		udelay(1);
 	}
 
-	if (!ret) {
+	if (!ret)
 		writel(val & ~readl(MEM_IPI_SYNC_DATA(vcp)), MEM_IPI_SYNC_FUNC(vcp));
-	} else if (gen == vcp_cmd_ex(feature_id, VCP_GET_GEN, "mmdvfs_task")) {
-		if (!times)
-			vcp_cmd_ex(feature_id, VCP_SET_HALT, "mmdvfs_task");
-		times += 1;
-	}
 
 ipi_lock_end:
 	val = readl(MEM_IPI_SYNC_FUNC(vcp));
@@ -412,7 +408,7 @@ ipi_lock_end:
 ipi_send_end:
 	if (ret || (log_level & (1 << log_ipi))) {
 		MMDVFS_ERR("ret:%d %d vcp:%d id:%u %d %d %#llx vcp_power:%d unfinish func:%#x",
-			   ret, retry, vcp, feature_id, is_vcp_ready_ex(feature_id),
+			   ret, retry, vcp, feature_id, vcp_device->data->vcp_is_ready(feature_id),
 			   mmdvfs_vcp_cb_ready, *(u64 *)&slot, vcp_power, val);
 		MMDVFS_ERR("rst_clk:%d sync_data:%#x pm_suspend:%llu suspend:%llu ready:%llu",
 			   mmdvfs_rst_clk_done, readl(MEM_IPI_SYNC_DATA(vcp)),
@@ -472,7 +468,7 @@ static int mtk_mmdvfs_set_rate(struct clk_hw *hw, unsigned long rate, unsigned l
 
 	mmdvfs_pwr_opp[clk->pwr_id] = pwr_opp;
 
-	while (!is_vcp_ready_ex(MMDVFS_HFRP_FEATURE_ID) || !mmdvfs_vcp_cb_ready) {
+	while (!vcp_device->data->vcp_is_ready(MMDVFS_HFRP_FEATURE_ID) || !mmdvfs_vcp_cb_ready) {
 		if (++retry > VCP_SYNC_TIMEOUT_MS) {
 			ret = -ETIMEDOUT;
 			goto set_rate_end;
@@ -493,7 +489,7 @@ static int mtk_mmdvfs_set_rate(struct clk_hw *hw, unsigned long rate, unsigned l
 set_rate_end:
 	if (ret || (log_level & (1 << log_clk_ops)))
 		MMDVFS_ERR("ret:%d retry:%d ready(%d %d) %u %u %u %lu opp(%u %u %u) clk:%u",
-			   ret, retry, is_vcp_ready_ex(MMDVFS_HFRP_FEATURE_ID),
+			   ret, retry, vcp_device->data->vcp_is_ready(MMDVFS_HFRP_FEATURE_ID),
 			   mmdvfs_vcp_cb_ready, clk->user_id, clk->clk_id, clk->opp,
 			   rate, opp, pwr_opp, user_opp, img_clk);
 	return ret;
@@ -824,9 +820,9 @@ int mmdvfs_set_ccu_ipi(const char *val, const struct kernel_param *kp)
 		return 0;
 
 	mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_MMDVFS_CCU);
-	while (!is_vcp_ready_ex(MMDVFS_HFRP_FEATURE_ID)) {
+	while (!vcp_device->data->vcp_is_ready(MMDVFS_HFRP_FEATURE_ID)) {
 		if (++retry > VCP_SYNC_TIMEOUT_MS) {
-			MMDVFS_ERR("VCP_A_ID:%d not ready", VCP_ID);
+			MMDVFS_ERR("VCP is not ready");
 			return -ETIMEDOUT;
 		}
 		mdelay(1);
@@ -1438,7 +1434,7 @@ int mmdvfs_set_vcp_test(const char *val, const struct kernel_param *kp)
 	u8 func, idx, mux_idx = MMDVFS_MUX_NUM, vcp;
 	bool ready;
 	s8 level;
-	int ret;
+	int ret, feature_id;
 	int *last = NULL;
 
 	ret = sscanf(val, "%hhu %hhu %d", &func, &idx, &opp);
@@ -1484,7 +1480,8 @@ int mmdvfs_set_vcp_test(const char *val, const struct kernel_param *kp)
 	if (ret)
 		return -EACCES;
 
-	ready = is_vcp_ready_ex(vcp ? MMDVFS_VCP_FEATURE_ID : MMDVFS_MMUP_FEATURE_ID);
+	feature_id = vcp ? MMDVFS_VCP_FEATURE_ID : MMDVFS_MMUP_FEATURE_ID;
+	ready = vcp_device->data->vcp_is_ready(feature_id);
 	if (!ready || !mmdvfs_vcp_cb_ready || mmdvfs_release_step_done || mmdvfs_rst_clk_done) {
 		MMDVFS_ERR("vcp_ready:%d vcp_cb_ready:%d release_step_done:%d rst_clk_done:%d",
 			   ready, mmdvfs_vcp_cb_ready, mmdvfs_release_step_done,
@@ -1749,12 +1746,12 @@ static int mmdvfs_mmup_notifier_callback(struct notifier_block *nb, unsigned lon
 		mmdvfs_vcp_stop = false;
 		mmdvfs_vcp_ipi_send(FUNC_MMDVFSRC_INIT, MAX_OPP, MAX_OPP, NULL);
 		if (mmdvfs_mmup_sram && unlikely(!sram_init)) {
-			mmdvfs_mmup_sram_va = vcp_get_sram_virt_ex() + readl(MEM_SRAM_OFFSET);
+			mmdvfs_mmup_sram_va = vcp_device->data->vcp_get_sram_virt(vcp_device) +
+				readl(MEM_SRAM_OFFSET);
 			sram_init = true;
-			MMDVFS_ERR("sram_init:%d virt:%#lx offset:%#x va:%#lx",
-				   sram_init, (unsigned long)(void *)vcp_get_sram_virt_ex(),
-				   readl(MEM_SRAM_OFFSET),
-				   (unsigned long)(void *)mmdvfs_mmup_sram_va);
+			MMDVFS_ERR("sram_init:%d virt:%#lx offset:%#x va:%#lx", sram_init,
+				   (unsigned long)vcp_device->data->vcp_get_sram_virt(vcp_device),
+				   readl(MEM_SRAM_OFFSET), (unsigned long)mmdvfs_mmup_sram_va);
 		}
 		mutex_lock(&mmdvfs_vcp_cb_mutex);
 		mmdvfs_vcp_cb_ready = true;
@@ -1806,12 +1803,31 @@ static int mmdvfs_force_on_callback(struct notifier_block *nb, unsigned long act
 
 static int mmdvfs_vcp_init_thread(void *data)
 {
-	static struct mtk_ipi_device *vcp_ipi_dev;
-	struct iommu_domain *domain;
-	int i, retry = 0;
+	struct platform_device *pdev = data;
+	int i, retry = 0, retry_cnt = 10000;
+	phandle  vcp_phandle;
 
-	while (!is_vcp_ready_ex(MMDVFS_MMUP_FEATURE_ID) ||
-	       !is_vcp_ready_ex(MMDVFS_VCP_FEATURE_ID)) {
+	while (request_module("mtk-vcp")) {
+		if (++retry > retry_cnt) {
+			MMDVFS_ERR("failed to load mtk-vcp module");
+			return -ENODEV;
+		}
+		ssleep(1);
+	}
+
+	if (of_property_read_u32(pdev->dev.of_node, "mediatek,vcp", &vcp_phandle)) {
+		MMDVFS_ERR("can't get vcp handle.\n");
+		return -ENODEV;
+	}
+
+	vcp_device = mtk_vcp_get_by_phandle(vcp_phandle);
+	while (!vcp_device) {
+		MMDVFS_ERR("get vcp device failed\n");
+		return -ENODEV;
+	}
+
+	while (!vcp_device->data->vcp_is_ready(MMDVFS_MMUP_FEATURE_ID) ||
+	       !vcp_device->data->vcp_is_ready(MMDVFS_VCP_FEATURE_ID)) {
 		if (++retry > 100) {
 			MMDVFS_ERR("vcp and mmup is not ready yet");
 			return -ETIMEDOUT;
@@ -1819,7 +1835,6 @@ static int mmdvfs_vcp_init_thread(void *data)
 		ssleep(1);
 	}
 
-	mmup_ena = is_mmup_enable_ex();
 	retry = 0;
 	while (!mmdebug_is_init_done()) {
 		if (++retry > 100) {
@@ -1838,35 +1853,11 @@ static int mmdvfs_vcp_init_thread(void *data)
 		ssleep(1);
 	}
 
-	retry = 0;
-	while (!is_vcp_ready_ex(MMDVFS_HFRP_FEATURE_ID)) {
-		if (++retry > VCP_SYNC_TIMEOUT_MS) {
-			MMDVFS_ERR("VCP_A_ID:%d not ready", VCP_ID);
-			return -ETIMEDOUT;
-		}
-		mdelay(1);
-	}
+	mmdvfs_mmup_iova = vcp_device->data->vcp_get_mem_iova(MMDVFS_MMUP_MEM_ID);
+	mmdvfs_mmup_va = (void *)vcp_device->data->vcp_get_mem_virt(MMDVFS_MMUP_MEM_ID);
 
-	retry = 0;
-	while (!(vcp_ipi_dev = vcp_get_ipidev(MMDVFS_HFRP_FEATURE_ID))) {
-		if (++retry > 100) {
-			MMDVFS_ERR("cannot get vcp ipidev");
-			return -ETIMEDOUT;
-		}
-		ssleep(1);
-	}
-
-	mmdvfs_mmup_iova = vcp_get_reserve_mem_phys_ex(MMDVFS_MMUP_MEM_ID);
-	mmdvfs_mmup_va = (void *)vcp_get_reserve_mem_virt_ex(MMDVFS_MMUP_MEM_ID);
-	domain = iommu_get_domain_for_dev(&vcp_ipi_dev->mrpdev->pdev->dev);
-	if (domain)
-		mmdvfs_mmup_pa = iommu_iova_to_phys(domain, mmdvfs_mmup_iova);
-
-	mmdvfs_vcp_iova = vcp_get_reserve_mem_phys_ex(MMDVFS_VCP_MEM_ID);
-	mmdvfs_vcp_va = (void *)vcp_get_reserve_mem_virt_ex(MMDVFS_VCP_MEM_ID);
-	domain = iommu_get_domain_for_dev(&vcp_ipi_dev->mrpdev->pdev->dev);
-	if (domain)
-		mmdvfs_vcp_pa = iommu_iova_to_phys(domain, mmdvfs_vcp_iova);
+	mmdvfs_vcp_iova = vcp_device->data->vcp_get_mem_iova(MMDVFS_VCP_MEM_ID);
+	mmdvfs_vcp_va = (void *)vcp_device->data->vcp_get_mem_virt(MMDVFS_VCP_MEM_ID);
 
 	writel_relaxed(mmdvfs_free_run ? 1 : 0, MEM_FREERUN);
 	for (i = 0; i < PWR_MMDVFS_NUM; i++) {
@@ -1892,10 +1883,9 @@ static int mmdvfs_vcp_init_thread(void *data)
 	if (mmdvfs_lp_mode)
 		writel_relaxed(1, MEM_MMDVFS_LP_MODE);
 
-	MMDVFS_DBG("mmup: iova:%pa pa:%pa va:%#lx vcp: iova:%pa pa:%pa va:%#lx init_done:%d",
-		   &mmdvfs_mmup_iova, &mmdvfs_mmup_pa, (unsigned long)mmdvfs_mmup_va,
-		   &mmdvfs_vcp_iova, &mmdvfs_vcp_pa, (unsigned long)mmdvfs_vcp_va,
-		   mmdvfs_init_done);
+	MMDVFS_DBG("mmup: iova:%pa va:%#lx vcp: iova:%pa va:%#lx init_done:%d",
+		   &mmdvfs_mmup_iova, (unsigned long)mmdvfs_mmup_va,
+		   &mmdvfs_vcp_iova, (unsigned long)mmdvfs_vcp_va, mmdvfs_init_done);
 
 	MMDVFS_DBG("log level:%d %d %d", vcp_log_level, vmrc_log_level, vmm_ceil_step);
 
@@ -1908,8 +1898,10 @@ static int mmdvfs_vcp_init_thread(void *data)
 	if (vmm_ceil_step)
 		mtk_mmdvfs_v3_set_vmm_ceil_step(vmm_ceil_step);
 
+	vcp_device->data->vcp_register_feature(vcp_device, MMDVFS_HFRP_FEATURE_ID);
+
 	mmdvfs_mmup_notifier.notifier_call = mmdvfs_mmup_notifier_callback;
-	vcp_A_register_notify_ex(MMDVFS_HFRP_FEATURE_ID, &mmdvfs_mmup_notifier);
+	vcp_device->data->vcp_register_notify(MMDVFS_HFRP_FEATURE_ID, &mmdvfs_mmup_notifier);
 
 	force_on_notifier.notifier_call = mmdvfs_force_on_callback;
 
@@ -2246,7 +2238,7 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 	of_property_read_u32(node, "force-single-clk", &force_single_clk);
 
 	MMDVFS_ERR("prob successfully.");
-	kthr_vcp = kthread_run(mmdvfs_vcp_init_thread, NULL, "mmdvfs-vcp");
+	kthr_vcp = kthread_run(mmdvfs_vcp_init_thread, pdev, "mmdvfs-vcp");
 	if (IS_ERR(kthr_vcp))
 		MMDVFS_ERR("create kthread mmdvfs_vcp_init_thread failed");
 

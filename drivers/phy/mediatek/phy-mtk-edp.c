@@ -317,7 +317,7 @@ static int mtk_dp_phy_probe(struct platform_device *pdev)
 struct platform_driver mtk_edp_phy_driver = {
 	.probe = mtk_dp_phy_probe,
 	.driver = {
-		.name = "mediatek-edp-phy",
+		.name = "mediatek-edp-phy-mt8196",
 	},
 };
 

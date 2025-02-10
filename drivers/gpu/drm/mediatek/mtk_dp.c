@@ -2915,13 +2915,13 @@ static int mtk_dp_register_phy(struct mtk_dp *mtk_dp)
 
 	if (mtk_dp->phy_regs)
 		mtk_dp->phy_dev = platform_device_register_data(dev,
-					"mediatek-edp-phy",
+					"mediatek-edp-phy-mt8189",
 					PLATFORM_DEVID_AUTO,
 					&mtk_dp->phy_regs,
 					sizeof(struct regmap *));
 	else
 		mtk_dp->phy_dev = platform_device_register_data(dev,
-					"mediatek-dp-phy",
+					"mediatek-dp-phy-mt8189",
 					PLATFORM_DEVID_AUTO,
 					&mtk_dp->regs,
 					sizeof(struct regmap *));
@@ -3270,6 +3270,10 @@ static const struct of_device_id mtk_dp_of_match[] = {
 	},
 	{
 		.compatible = "mediatek,mt8196-edp-tx",
+		.data = &mt8196_edp_data,
+	},
+	{
+		.compatible = "mediatek,mt8189-edp-tx",
 		.data = &mt8196_edp_data,
 	},
 	{},

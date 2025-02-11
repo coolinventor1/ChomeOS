@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace61c7b_d9eac728",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533827
+      },
+      "writtenOn": "2025-02-11T16:01:05Z",
+      "side": 1,
+      "message": "+2 % nit",
+      "revId": "b2715d79549bb44e38b58849292b6595177fea00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e47fe1a6_bcdd60f3",
+        "filename": "drivers/gpu/drm/i915/display/intel_quirks.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1533827
+      },
+      "writtenOn": "2025-02-11T16:01:05Z",
+      "side": 1,
+      "message": "nit: you seem to add another quirk id that isn\u0027t referenced in this CL?",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "b2715d79549bb44e38b58849292b6595177fea00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

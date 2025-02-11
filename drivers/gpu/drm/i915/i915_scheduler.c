@@ -506,6 +506,10 @@ int __init i915_scheduler_module_init(void)
 	return 0;
 
 err_priorities:
+<<<<<<< HEAD   (a22aa3 CHROMIUM: Merge 'v5.10.231' into chromeos-5.10)
 	kmem_cache_destroy(slab_priorities);
+=======
+	kmem_cache_destroy(global.slab_dependencies);
+>>>>>>> BRANCH (abc947 Linux 5.10.232)
 	return -ENOMEM;
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5d9168_7606ac1e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru.dtsi",
+        "patchSetId": 114
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-11T05:07:05Z",
+      "side": 1,
+      "message": "FTR there is no `beep-enable-gpios` property in the binding.",
+      "revId": "f854ba26d98a214228e711b445327170f78d1604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

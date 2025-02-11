@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8bfa4c4_f0f8fec0",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-02-11T11:45:20Z",
+      "side": 0,
+      "message": "Reverted commit crrev/c/5899209. This was added in 6.6 and got forked to 6.12, but was causing build failures in this merge.",
+      "revId": "ff3e736ca14ebfbd31f09e83b134fc71ec8886b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86775a39_46bbfdc7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-squirtle-sku0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-02-11T11:45:20Z",
+      "side": 0,
+      "message": "This is deleted as per the reverted commit I mentioned.",
+      "revId": "ff3e736ca14ebfbd31f09e83b134fc71ec8886b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a562f8f3_331e85d6",
+        "filename": "drivers/bluetooth/btintel_pcie.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-02-11T11:45:20Z",
+      "side": 0,
+      "message": "matched upstream",
+      "revId": "ff3e736ca14ebfbd31f09e83b134fc71ec8886b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae59220_bdab50d3",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-dma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-02-11T11:45:20Z",
+      "side": 0,
+      "message": "Matched upstream",
+      "revId": "ff3e736ca14ebfbd31f09e83b134fc71ec8886b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

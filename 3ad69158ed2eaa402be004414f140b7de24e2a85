@@ -198,6 +198,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc057c90_19389193",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-11T09:42:43Z",
+      "side": 1,
+      "message": "\u003e sof-tplg specifies that the first five device nodes 0 to 4 are used.\nThanks for the pointer. I see in https://github.com/thesofproject/sof/blob/main/tools/topology/topology1/sof-mt8196-mt6681.m4 that it is indeed 0 ~ 4. I was wondering why this wasn\u0027t a problem on earlier platforms; I checked their respective topology files and found that they put the SOF PCM streams at later indexes. However I also see `DAI_CONFIG` macros using 0~x indexes, and I don\u0027t know if that is OK.\n\nConsidering that it is tied to the topology, and what we really want is to just get rid of the `mediatek,dai-link` property, I think it would be easier to just reorder the dailinks to fit the topology file. We do want to keep the non-SOF frontends available.\n\nSo can you do reordering so that the `SOF_AFE_*` are at the top (with a comment saying that the SOF topology expects them there), then the frontends, and then the backends? We can not have a partial list based on Kconfig options or macros, as we use a common kernel image across all devices. As mentioned before, changing the user facing interface (even if its just the index) is not good.",
+      "parentUuid": "2bec8503_605fc360",
+      "revId": "3ad69158ed2eaa402be004414f140b7de24e2a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a2687cc_d991a2c9",

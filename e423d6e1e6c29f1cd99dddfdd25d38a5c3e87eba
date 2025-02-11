@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53083353_c34c9616",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-11T04:25:00Z",
+      "side": 1,
+      "message": "FTR the CL on chromeos-6.6 is CL:6083572.",
+      "revId": "e423d6e1e6c29f1cd99dddfdd25d38a5c3e87eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

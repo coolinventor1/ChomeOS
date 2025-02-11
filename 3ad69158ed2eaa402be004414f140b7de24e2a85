@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b073dc4f_047236ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-11T03:13:21Z",
+      "side": 1,
+      "message": "You are essentially changing the user visible numbering based on a Kconfig option. Don\u0027t do that. That screws up everyone switching between kernel options.\n\n\u003e According to the alsa-core mechanism for creating pcm device nodes, sof can specify the sound card number, which conflicts with the machine driver\u0027s default ordering of device nodes.\n\nCan you point to the code in alsa-core that does this?\n\n\u003e n order to be compatible with the current rauru/navi/hylia device nodes, the simplest way is to adjust the position of the machine driver dai-link, that is, to keep it consistent with dts, we can directly remove the dts dai-link attribute\n\nFei and Baili already said they will do the migration. There\u0027s no hard requirement to keep it directly compatible.",
+      "parentUuid": "dd713e5c_c74703c2",
+      "revId": "3ad69158ed2eaa402be004414f140b7de24e2a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a2687cc_d991a2c9",
         "filename": "sound/soc/mediatek/mt8196/mt8196-mt6681.c",
         "patchSetId": 2

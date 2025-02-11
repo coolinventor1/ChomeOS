@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab3314f7_369fc8a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 117
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-11T10:17:45Z",
+      "side": 1,
+      "message": "FYI this is obseleted upstream by:\n```\n970c3a6b7aa3 mfd: cros_ec: Register keyboard backlight subdevice\n3a1d61dc3202 platform/chrome: cros_kbd_led_backlight: Remove OF match\n```",
+      "revId": "dc07f1da262c69e387a85960dca4f90924f7184e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

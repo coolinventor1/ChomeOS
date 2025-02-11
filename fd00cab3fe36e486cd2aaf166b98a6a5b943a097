@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51da7975_40d3d01d",
+        "filename": "drivers/clk/mediatek/clk-mt8196-topckgen.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-11T04:45:59Z",
+      "side": 0,
+      "message": "Per b/391354989#comment37, could you try `MUX_GATE_FENC_CLR_SET_UPD_FLAGS(..., CLK_IS_CRITICAL)` and keep the clock available?",
+      "revId": "fd00cab3fe36e486cd2aaf166b98a6a5b943a097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

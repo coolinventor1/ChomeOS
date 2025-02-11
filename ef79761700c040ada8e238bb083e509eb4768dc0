@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e0c59d5b_15aabae7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 116
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-11T10:20:32Z",
+      "side": 1,
+      "message": "... or I\u0027ll send a fixup for this along with changes to other regulators that need to be aggregated.",
+      "parentUuid": "0bdd4cc6_44ac81d1",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "ef79761700c040ada8e238bb083e509eb4768dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3b13798b_e362b2d8",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
         "patchSetId": 116

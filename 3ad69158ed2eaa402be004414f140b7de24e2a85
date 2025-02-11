@@ -162,6 +162,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bec8503_605fc360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-11T08:04:16Z",
+      "side": 1,
+      "message": "I wonder if increasing the value of SOF_BE_PCM_BASE would help:\nyes, it is currently in use. Offset 16 meets the requirements.\n\nI summarize the current node to use first:\n\nsof-tplg specifies that the first five device nodes 0 to 4 are used. If you want to add non-SOF pcm nodes, you can directly add them in the dai-link of machine-driver. If you do not agree with the current modification, you need to modify the pcm device nodes in sof-tplg.",
+      "parentUuid": "3462fd8e_d5bc4900",
+      "revId": "3ad69158ed2eaa402be004414f140b7de24e2a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a2687cc_d991a2c9",

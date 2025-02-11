@@ -16,6 +16,24 @@
       "message": "@Michael,\n@jiangzp@google.com - Please help to merge this patch.",
       "revId": "9f390648214189620200f9684617003a3e832cf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed4dd2fa_1b58de97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2025-02-11T06:48:03Z",
+      "side": 1,
+      "message": "Is this related to GPIO reset? I tried today and it does not work.",
+      "parentUuid": "5e5d6c6b_aecbcf6c",
+      "revId": "9f390648214189620200f9684617003a3e832cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

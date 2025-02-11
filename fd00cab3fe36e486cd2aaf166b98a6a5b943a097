@@ -16,6 +16,24 @@
       "message": "Per b/391354989#comment37, could you try `MUX_GATE_FENC_CLR_SET_UPD_FLAGS(..., CLK_IS_CRITICAL)` and keep the clock available?",
       "revId": "fd00cab3fe36e486cd2aaf166b98a6a5b943a097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3d2133_946134a3",
+        "filename": "drivers/clk/mediatek/clk-mt8196-topckgen.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-02-11T05:52:57Z",
+      "side": 0,
+      "message": "If we want keep the clock available, it think it\u0027s better using CLK_IGNORE_UNUSED and ccf don\u0027t disable the clock during system bootup.\nIs it ok ?",
+      "parentUuid": "51da7975_40d3d01d",
+      "revId": "fd00cab3fe36e486cd2aaf166b98a6a5b943a097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

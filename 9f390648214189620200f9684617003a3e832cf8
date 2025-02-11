@@ -34,6 +34,24 @@
       "parentUuid": "5e5d6c6b_aecbcf6c",
       "revId": "9f390648214189620200f9684617003a3e832cf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a009647e_24ca440c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426296
+      },
+      "writtenOn": "2025-02-11T06:51:27Z",
+      "side": 1,
+      "message": "No this is not related to GPIO reset.  This fix is related to race condtion when handling HCI_OP_RESET command and is applicable for only PCIe transport based products.",
+      "parentUuid": "ed4dd2fa_1b58de97",
+      "revId": "9f390648214189620200f9684617003a3e832cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

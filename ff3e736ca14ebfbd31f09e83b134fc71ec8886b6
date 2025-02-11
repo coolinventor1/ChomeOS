@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f04a799f_d18c3971",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-02-11T11:46:00Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "b8bfa4c4_f0f8fec0",
+      "revId": "ff3e736ca14ebfbd31f09e83b134fc71ec8886b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86775a39_46bbfdc7",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-11T11:45:20Z",
       "side": 0,
       "message": "This is deleted as per the reverted commit I mentioned.",
+      "revId": "ff3e736ca14ebfbd31f09e83b134fc71ec8886b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8d7d43_ae8b22d9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-squirtle-sku0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-02-11T11:46:00Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "86775a39_46bbfdc7",
       "revId": "ff3e736ca14ebfbd31f09e83b134fc71ec8886b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff2d3b49_8ed3ec80",
+        "filename": "drivers/bluetooth/btintel_pcie.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-02-11T11:46:00Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "a562f8f3_331e85d6",
+      "revId": "ff3e736ca14ebfbd31f09e83b134fc71ec8886b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cae59220_bdab50d3",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-02-11T11:45:20Z",
       "side": 0,
       "message": "Matched upstream",
+      "revId": "ff3e736ca14ebfbd31f09e83b134fc71ec8886b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a519223_c64d8eb7",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-dma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-02-11T11:46:00Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "cae59220_bdab50d3",
       "revId": "ff3e736ca14ebfbd31f09e83b134fc71ec8886b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

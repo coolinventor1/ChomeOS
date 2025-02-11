@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84658652_8249c091",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3282553
+      },
+      "writtenOn": "2025-02-11T04:39:34Z",
+      "side": 1,
+      "message": "Can you point to the code in alsa-core that does this?https://github.com/torvalds/linux/blob/v6.6/sound/soc/soc-core.c#L1362",
+      "parentUuid": "c2bd8db1_de49c077",
+      "revId": "3ad69158ed2eaa402be004414f140b7de24e2a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a2687cc_d991a2c9",

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535b19e6_f09c9dd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-11T04:09:00Z",
+      "side": 1,
+      "message": "style fix",
+      "revId": "1448f3f527a39d287ec38f57704608e85252a762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c74e86_f24c4c73",
+        "filename": "drivers/pmdomain/mediatek/mtk-scpsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-11T04:09:00Z",
+      "side": 1,
+      "message": "```\nu32 done, en, set_sta, ack, shift;\n\nregmap_read(scpd-\u003ehwv_regmap, scpd-\u003edata-\u003ehwv_done_ofs, \u0026done);\nregmap_read(scpd-\u003ehwv_regmap, scpd-\u003edata-\u003ehwv_en_ofs, \u0026en);\nregmap_read(scpd-\u003ehwv_regmap, scpd-\u003edata-\u003ehwv_set_sta_ofs, \u0026set_sta);\nshift \u003d BIT(scpd-\u003edata-\u003ehwv_shift);\n\nif ((done \u0026 shift) \u0026\u0026 (en \u0026 shift) \u0026\u0026 !(set_sta \u0026 shift)) ...\n```",
+      "revId": "1448f3f527a39d287ec38f57704608e85252a762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "750e3289_ab9f635e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 116
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-11T10:28:28Z",
+      "side": 1,
+      "message": "Later on when upstreaming it would make more sense to have the touchscreen and",
+      "revId": "5d1115aca7839c2ac188954b1e914358a8683225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

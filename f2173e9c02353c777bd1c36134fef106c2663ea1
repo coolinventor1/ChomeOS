@@ -16,6 +16,23 @@
       "message": "patchset 7: configs copied from CL:6124573/87 + CL:6181748 + CL:6181469",
       "revId": "f2173e9c02353c777bd1c36134fef106c2663ea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a47b55_97ca6f86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-11T16:35:11Z",
+      "side": 1,
+      "message": "I\u0027d prefer renaming it to `chromiumos-mediatek-mt8196.flavour.config`\n\nAnd I\u0027m thinking about the configs in ToT.. because this is already the final form of the config we need, so landing this means we\u0027ll lose all the history about what configs are enabled along the way.\n\nIMO we can land a base version for -mediatek-mt8196, and then each config CL enables the config for both -mediatek and -mediatek-mt8196, except for Mali config. WDYT?",
+      "revId": "f2173e9c02353c777bd1c36134fef106c2663ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

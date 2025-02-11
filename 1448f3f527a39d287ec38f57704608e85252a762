@@ -51,6 +51,24 @@
       "parentUuid": "47c74e86_f24c4c73",
       "revId": "1448f3f527a39d287ec38f57704608e85252a762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6428950b_e773e289",
+        "filename": "drivers/pmdomain/mediatek/mtk-scpsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-11T07:12:55Z",
+      "side": 1,
+      "message": "Uhh sorry, it should be `mask` but not `shift`...",
+      "parentUuid": "47c74e86_f24c4c73",
+      "revId": "1448f3f527a39d287ec38f57704608e85252a762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -126,6 +126,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3462fd8e_d5bc4900",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-11T06:34:13Z",
+      "side": 1,
+      "message": "I wonder if increasing the value of `SOF_BE_PCM_BASE` would help:\n```\nsound/soc/sof/sof-audio.h:#define SOF_BE_PCM_BASE               16\n```",
+      "parentUuid": "84658652_8249c091",
+      "revId": "3ad69158ed2eaa402be004414f140b7de24e2a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a2687cc_d991a2c9",

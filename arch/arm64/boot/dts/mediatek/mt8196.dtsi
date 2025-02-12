@@ -4366,6 +4366,14 @@
 			clock-names = "mux_dp",
 				      "ck_26m";
 			mediatek,vdisp-ao = <&disp_vdisp_ao_config_clk>;
+			max-link-rate = <0x1e>;
+			max-lane-count = <0x2>;
+			encoder-num = <0x2>;
+			phyd-dig-glb-offset = <0x1000>;
+			phyd-dig-lan0-offset = <0x1100>;
+			phyd-dig-lan1-offset = <0x1200>;
+			phyd-dig-lan2-offset = <0x1300>;
+			phyd-dig-lan3-offset = <0x1400>;
 		};
 
 		edp_tx: edp-tx@3ec40000 {

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c99ad717_d6424c09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-12T08:04:51Z",
+      "side": 1,
+      "message": "Looks OK. Note that you don\u0027t have to reorder all the `SND_SOC_DAILINK_DEFS` entries. They are not numbered.",
+      "revId": "4f39e6340d143b67ee37aca21c9b75c2cc488521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

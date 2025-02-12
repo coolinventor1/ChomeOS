@@ -22,6 +22,8 @@
 
 	aliases {
 		disp-dvo0 = &disp_dvo0;
+		dp-intf0 = &dp_intf0;
+		dsc0 = &disp_dsc_wrap0;
 		gce0 = &gce;
 		gce1 = &gce_m;
 		i2c0 = &i2c0;
@@ -1855,6 +1857,21 @@
 			};
 		};
 
+		dp_tx: dp-tx@11b60000  {
+			compatible = "mediatek,mt8189-dp-tx";
+			reg = <0 0x11b60000 0 0x5000>,
+			      <0 0x11c10000 0 0x1500>,
+			      <0 0x10011018 0 0x4>;
+			power-domains = <&scpsys MT8189_POWER_DOMAIN_DP_TX>,
+					<&scpsys MT8189_POWER_DOMAIN_SSUSB>;
+			power-domain-names = "pd_dp_tx", "pd_dp_phy";
+			interrupts = <GIC_SPI 199 IRQ_TYPE_LEVEL_HIGH 0>;
+			#phy-cells = <0>;
+			clocks = <&topckgen_clk CLK_TOP_DP_SEL>,
+				 <&topckgen_clk CLK_TOP_TCK_26M_MX9>;
+			clock-names = "mux_dp", "ck_26m";
+		};
+
 		u3phy0: xs-phy@11e80000 {
 			compatible = "mediatek,mt8189-xsphy", "mediatek,xsphy";
 			reg = <0 0x11e83000 0 0x200>;
@@ -2449,6 +2466,33 @@
 			mediatek,gce-client-reg = <&gce SUBSYS_1401XXXX 0x5000 0x1000>;
 		};
 
+		dp_intf0: disp-dp-intf@14018000 {
+			compatible = "mediatek,mt8189-dp-intf";
+			reg = <0 0x14018000 0 0x1000>;
+			interrupts = <GIC_SPI 357 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&dispsys_config_clk CLK_MM_DP_INTF>,
+				 <&topckgen_clk CLK_TOP_DP_SEL>,
+				 <&apmixedsys_clk CLK_APMIXED_TVDPLL1>,
+				 <&topckgen_clk CLK_TOP_TCK_26M_MX9>,
+				 <&topckgen_clk CLK_TOP_DP>,
+				 <&topckgen_clk CLK_TOP_TVDPLL1_D2>,
+				 <&topckgen_clk CLK_TOP_TVDPLL1_D4>,
+				 <&topckgen_clk CLK_TOP_TVDPLL1_D8>,
+				 <&topckgen_clk CLK_TOP_TVDPLL1_D16>;
+
+			clock-names = "engine",
+				      "pixel",
+				      "pll",
+				      "dvo_clk",
+				      "hf_fdvo_clk",
+				      "TVDPLL2_D2",
+				      "TVDPLL2_D4",
+				      "TVDPLL2_D8",
+				      "TVDPLL2_D16";
+			phys = <&dp_tx>;
+			phy-names = "dp_tx";
+		};
+
 		disp_wdma0: disp-wdma0@1401a000 {
 			compatible = "mediatek,disp_wdma0", "mediatek,mt8189-disp-wdma";
 			reg = <0 0x1401a000 0 0x1000>;
@@ -2470,7 +2514,6 @@
 			iommus = <&mm_iommu M4U_L1_P6_DISP_WDMA1>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1401XXXX 0xb000 0x1000>;
 		};
-
 	};
 };
 

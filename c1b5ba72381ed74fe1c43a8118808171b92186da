@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c86b3a_56ea2aa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-02-12T06:43:27Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8723168898297341825) is being automatically retried for the following reasons:\n- Some tests are now retryable:cherry-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "c1b5ba72381ed74fe1c43a8118808171b92186da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

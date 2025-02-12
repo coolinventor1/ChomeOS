@@ -52,6 +52,24 @@
       "parentUuid": "8a3d2133_946134a3",
       "revId": "fd00cab3fe36e486cd2aaf166b98a6a5b943a097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e53bdbc5_69f7bff7",
+        "filename": "drivers/clk/mediatek/clk-mt8196-topckgen.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-02-12T02:46:44Z",
+      "side": 0,
+      "message": "disable unused ck_mfg_ref_sel by adding CLK_IGNORE_UNUSED",
+      "parentUuid": "b28319d1_c4877e47",
+      "revId": "fd00cab3fe36e486cd2aaf166b98a6a5b943a097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

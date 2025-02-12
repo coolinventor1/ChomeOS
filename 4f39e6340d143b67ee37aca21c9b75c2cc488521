@@ -16,6 +16,29 @@
       "message": "Looks OK. Note that you don\u0027t have to reorder all the `SND_SOC_DAILINK_DEFS` entries. They are not numbered.",
       "revId": "4f39e6340d143b67ee37aca21c9b75c2cc488521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79abb471_b6d0fda3",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-mt6681.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-12T08:07:54Z",
+      "side": 1,
+      "message": "```suggestion\n\t * The SOF topology expects PCM streams 0~4 to be available\n\t * for the SOF PCM streams. Put the SOF BE definitions here\n\t * so that the PCM device numbers are skipped over.\n\t * (BE dailinks do not have PCM devices created.)\n```",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 33
+      },
+      "revId": "4f39e6340d143b67ee37aca21c9b75c2cc488521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

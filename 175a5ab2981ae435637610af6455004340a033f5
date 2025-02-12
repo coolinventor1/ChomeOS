@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e50f63_23592e9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-12T07:50:45Z",
+      "side": 1,
+      "message": "Tested with ToT #133, works fine and I don\u0027t see async serror with GPU anymore after dropping clk debug driver. Thanks for the fix.",
+      "revId": "175a5ab2981ae435637610af6455004340a033f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -17,8 +17,7 @@
 		compatible = "pwm-backlight";
 		pinctrl-names = "default";
 		pinctrl-0 = <&backlight_en_pins>;
-		/* TODO(treapking): Uncomment after PWM node is ready */
-		/* pwms = <&disp_pwm0 0 500000>; */
+		pwms = <&disp_pwm0 0 500000>;
 		power-supply = <&ppvar_sys>;
 		enable-gpios = <&pio 13 GPIO_ACTIVE_HIGH>;
 		brightness-levels = <0 1023>;
@@ -150,20 +149,30 @@ pp3300_tchscr_x: &mt6359_vcn33_1_bt_ldo_reg {
 	status = "okay";
 };
 
-/*
- * Copied from MT8196. Only updated pinctrl, regulator, and backlight.
- */
-
-/*
-
 &disp_pwm0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&disp_pwm0_pins>;
+	status = "okay";
+};
+
+&disp_dvo0 {
+	status = "okay";
+
+	ports {
+		port {
+			disp_dvo0_out: endpoint {
+				remote-endpoint = <&edp_in>;
+			};
+		};
+	};
 };
 
 &edp_tx {
 	pinctrl-names = "default";
 	pinctrl-0 = <&edp_hpd_pins>;
+	max-lane-count = <4>;
+	max-linkrate-mhz = <5400>;
+	use-aux-bus;
 
 	status = "okay";
 
@@ -203,7 +212,6 @@ pp3300_tchscr_x: &mt6359_vcn33_1_bt_ldo_reg {
 		};
 	};
 };
-*/
 
 &gpu {
 	supply-names = "mali", "sram";

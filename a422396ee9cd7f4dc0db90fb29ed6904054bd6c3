@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0067995e_885c90b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349355
+      },
+      "writtenOn": "2025-02-13T06:21:03Z",
+      "side": 1,
+      "message": "Only some nits",
+      "revId": "a422396ee9cd7f4dc0db90fb29ed6904054bd6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "939f1a98_c4adf31b",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_trace.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1349355
+      },
+      "writtenOn": "2025-02-13T06:21:03Z",
+      "side": 1,
+      "message": "Is this for type uint8_t?",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "a422396ee9cd7f4dc0db90fb29ed6904054bd6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5db81d2_3bf2a901",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_trace.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1349355
+      },
+      "writtenOn": "2025-02-13T06:21:03Z",
+      "side": 1,
+      "message": "Is this for type int?",
+      "range": {
+        "startLine": 38,
+        "startChar": 47,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "a422396ee9cd7f4dc0db90fb29ed6904054bd6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

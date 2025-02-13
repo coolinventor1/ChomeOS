@@ -12,6 +12,7 @@
 
 #define IPI_TIMEOUT_MS	(200U)
 #define VCP_TEST_NUM	(100)
+#define PIN_OUT_SIZE_MMQOS      2
 
 #if IS_ENABLED(CONFIG_MTK_MMQOS_VCP)
 int mmqos_vcp_init_thread(void *data);

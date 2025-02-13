@@ -7,13 +7,15 @@
 #include <linux/delay.h>
 #include <linux/io.h>
 #include <linux/iommu.h>
+#if IS_ENABLED(CONFIG_MTK_VCP_RPROC)
+#include <linux/remoteproc.h>
+#include <linux/remoteproc/mtk_vcp_public.h>
+#endif
 #include <linux/rpmsg.h>
 #include <linux/rpmsg/mtk_rpmsg.h>
 
 #include "mmqos-vcp.h"
 #include "mmqos-test.h"
-#include "vcp_helper.h"
-#include "vcp_status.h"
 
 static phys_addr_t mmqos_memory_iova;
 static phys_addr_t mmqos_memory_pa;
@@ -22,6 +24,8 @@ static bool mmqos_vcp_cb_ready;
 static bool mmqos_vcp_init_done;
 static struct notifier_block vcp_ready_notifier;
 static int vcp_power;
+static struct mtk_vcp_device  *vcp_device;
+
 static DEFINE_MUTEX(mmqos_vcp_pwr_mutex);
 
 static int mmqos_ipi_status;
@@ -48,8 +52,8 @@ int mmqos_vcp_ipi_send(const u8 func, const u8 idx, u32 *data)
 {
 	struct mmqos_ipi_data slot = {
 		func, idx, mmqos_memory_iova >> 32, (u32)mmqos_memory_iova};
-	int gen, ret = 0, retry = 0;
-	static u8 times;
+	struct mtk_ipi_device *vcp_ipi_dev;
+	int ret = 0, retry = 0;
 	u32 val;
 
 	if (!mmqos_is_init_done())
@@ -73,13 +77,13 @@ int mmqos_vcp_ipi_send(const u8 func, const u8 idx, u32 *data)
 	val = readl(MEM_IPI_SYNC_FUNC);
 	mutex_unlock(&mmqos_vcp_ipi_mutex);
 
-	while (!is_vcp_ready_ex(MMQOS_FEATURE_ID) ||
+	while (!vcp_device->data->vcp_is_ready(MMQOS_FEATURE_ID) ||
 	       (!mmqos_vcp_cb_ready && func != FUNC_MMQOS_INIT)) {
 		if (++retry > VCP_SYNC_TIMEOUT_MS) {
 			ret = -ETIMEDOUT;
 			MMQOS_ERR("ret:%d retry:%d ready:%d cb_ready:%d",
 				  ret, retry,
-				  is_vcp_ready_ex(MMQOS_FEATURE_ID),
+				  vcp_device->data->vcp_is_ready(MMQOS_FEATURE_ID),
 				  mmqos_vcp_cb_ready);
 			goto ipi_send_end;
 		}
@@ -87,12 +91,15 @@ int mmqos_vcp_ipi_send(const u8 func, const u8 idx, u32 *data)
 		mdelay(1);
 	}
 
+	vcp_ipi_dev = vcp_device->ipi_dev;
+	if (!vcp_ipi_dev)
+		goto ipi_lock_end;
+
 	mutex_lock(&mmqos_vcp_ipi_mutex);
 	writel(0, MEM_IPI_SYNC_DATA);
 	writel(val | (1 << func), MEM_IPI_SYNC_FUNC);
-	gen = vcp_cmd_ex(MMQOS_FEATURE_ID, VCP_GET_GEN, "mmqos_ipi_task");
-	ret = mtk_ipi_send(vcp_get_ipidev(MMQOS_FEATURE_ID), IPI_OUT_MMQOS, IPI_SEND_WAIT,
-			   &slot, PIN_OUT_SIZE_MMQOS, IPI_TIMEOUT_MS);
+	ret = vcp_device->ipi_ops->ipi_send(vcp_ipi_dev,
+			   IPI_OUT_MMQOS, &slot, PIN_OUT_SIZE_MMQOS, IPI_TIMEOUT_MS);
 	if (ret != IPI_ACTION_DONE)
 		goto ipi_lock_end;
 
@@ -100,32 +107,23 @@ int mmqos_vcp_ipi_send(const u8 func, const u8 idx, u32 *data)
 	while (!(readl(MEM_IPI_SYNC_DATA) & (1 << func))) {
 		if (++retry > VCP_SYNC_TIMEOUT_MS) {
 			ret = IPI_COMPL_TIMEOUT;
-			MMQOS_ERR("ret:%d rty:%d rdy:%d cb_rdy:%d slot:%#llx power:%d func:%#x",
-				  ret, retry, is_vcp_ready_ex(MMQOS_FEATURE_ID), mmqos_vcp_cb_ready,
-				  *(u64 *)&slot, vcp_power, val);
+			MMQOS_ERR("ret:%d rty:%d cb_rdy:%d slot:%#llx power:%d func:%#x",
+				  ret, retry, mmqos_vcp_cb_ready, *(u64 *)&slot, vcp_power, val);
 			break;
 		}
 
-		if (!is_vcp_ready_ex(MMQOS_FEATURE_ID)) {
+		if (!vcp_device->data->vcp_is_ready(MMQOS_FEATURE_ID)) {
 			ret = -ETIMEDOUT;
-			MMQOS_ERR("ret:%d rty:%d rdy:%d cb_rdy:%d slot:%#llx power:%d func:%#x",
-				  ret, retry, is_vcp_ready_ex(MMQOS_FEATURE_ID), mmqos_vcp_cb_ready,
-				  *(u64 *)&slot, vcp_power, val);
+			MMQOS_ERR("ret:%d rty:%d cb_rdy:%d slot:%#llx power:%d func:%#x",
+				  ret, retry, mmqos_vcp_cb_ready, *(u64 *)&slot, vcp_power, val);
 			break;
 		}
 
 		mdelay(1);
 	}
 
-	if (!ret) {
+	if (!ret)
 		writel(val & ~readl(MEM_IPI_SYNC_DATA), MEM_IPI_SYNC_FUNC);
-	} else if (gen == vcp_cmd_ex(MMQOS_FEATURE_ID, VCP_GET_GEN, "mmqos_ipi_task")) {
-		if (!times) {
-			MMQOS_ERR("VCP_SET_HALT");
-			vcp_cmd_ex(MMQOS_FEATURE_ID, VCP_SET_HALT, "mmqos_ipi_task");
-		}
-		times += 1;
-	}
 
 ipi_lock_end:
 	val = readl(MEM_IPI_SYNC_FUNC);
@@ -133,14 +131,12 @@ ipi_lock_end:
 
 ipi_send_end:
 	if (ret)
-		MMQOS_ERR("ret:%d rty:%d rdy:%d cb_rdy:%d slot:%#llx power:%d func:%#x",
-			  ret, retry, is_vcp_ready_ex(MMQOS_FEATURE_ID), mmqos_vcp_cb_ready,
-			  *(u64 *)&slot, vcp_power, val);
+		MMQOS_ERR("ret:%d rty:%d cb_rdy:%d slot:%#llx power:%d func:%#x",
+			  ret, retry, mmqos_vcp_cb_ready, *(u64 *)&slot, vcp_power, val);
 
 	if (log_level & (1 << log_ipi))
-		MMQOS_DBG("ret:%d rty:%d rdy:%d cb_rdy:%d slot:%#llx power:%d func:%#x",
-			  ret, retry, is_vcp_ready_ex(MMQOS_FEATURE_ID), mmqos_vcp_cb_ready,
-			  *(u64 *)&slot, vcp_power, val);
+		MMQOS_DBG("ret:%d rty:%d cb_rdy:%d slot:%#llx power:%d func:%#x",
+ 			  ret, retry, mmqos_vcp_cb_ready, *(u64 *)&slot, vcp_power, val);
 
 	mmqos_ipi_status = ret;
 
@@ -152,13 +148,13 @@ int mtk_mmqos_enable_vcp(const bool enable)
 {
 	int ret = 0;
 
-	if (is_vcp_suspending_ex())
+	if (vcp_device->data->vcp_is_suspending(vcp_device))
 		return -EBUSY;
 
 	mutex_lock(&mmqos_vcp_pwr_mutex);
 	if (enable) {
 		if (!vcp_power) {
-			ret = vcp_register_feature_ex(MMQOS_FEATURE_ID);
+			ret = vcp_device->data->vcp_register_feature(vcp_device, MMQOS_FEATURE_ID);
 			if (ret)
 				goto enable_vcp_end;
 		}
@@ -171,7 +167,7 @@ int mtk_mmqos_enable_vcp(const bool enable)
 		}
 
 		if (vcp_power == 1) {
-			ret = vcp_deregister_feature_ex(MMQOS_FEATURE_ID);
+			ret = vcp_device->data->vcp_deregister_feature(vcp_device, MMQOS_FEATURE_ID);
 			if (ret)
 				goto enable_vcp_end;
 		}
@@ -213,14 +209,35 @@ static int mmqos_vcp_notifier_callback(struct notifier_block *nb, unsigned long 
 
 int mmqos_vcp_init_thread(void *data)
 {
-	static struct mtk_ipi_device *vcp_ipi_dev;
-	struct iommu_domain *domain;
+	struct platform_device *pdev = data;
+	int retry_cnt = 10000;
+	phandle  vcp_phandle;
 	int retry = 0;
 
+	while (request_module("mtk-vcp")) {
+		if (++retry > retry_cnt) {
+			MMQOS_ERR("failed to load mtk-vcp module");
+			return -ENODEV;
+		}
+
+		ssleep(1);
+	}
+
+	if (of_property_read_u32(pdev->dev.of_node, "mediatek,vcp", &vcp_phandle)) {
+		MMQOS_ERR("can't get vcp handle.\n");
+		return -ENODEV;
+	}
+
+	vcp_device = mtk_vcp_get_by_phandle(vcp_phandle);
+	if (!vcp_device) {
+		MMQOS_ERR("get vcp device failed\n");
+		return -ENODEV;
+	}
+
 	retry = 0;
-	while (!is_vcp_ready_ex(MMQOS_FEATURE_ID)) {
+	while (!vcp_device->data->vcp_is_ready(MMQOS_FEATURE_ID)) {
 		if (++retry > VCP_SYNC_TIMEOUT_MS) {
-			MMQOS_ERR("VCP_A_ID:%d not ready", VCP_ID);
+			MMQOS_ERR("VCP not ready");
 			return -ETIMEDOUT;
 		}
 		mdelay(1);
@@ -235,21 +252,8 @@ int mmqos_vcp_init_thread(void *data)
 		ssleep(1);
 	}
 
-	retry = 0;
-	while (!(vcp_ipi_dev = vcp_get_ipidev(MMQOS_FEATURE_ID))) {
-		if (++retry > 100) {
-			MMQOS_ERR("cannot get vcp ipidev");
-			return -ETIMEDOUT;
-		}
-		ssleep(1);
-	}
-
-	mmqos_memory_iova = vcp_get_reserve_mem_phys_ex(MMQOS_MEM_ID);
-	domain = iommu_get_domain_for_dev(&vcp_ipi_dev->mrpdev->pdev->dev);
-	if (domain)
-		mmqos_memory_pa = iommu_iova_to_phys(domain, mmqos_memory_iova);
-
-	mmqos_memory_va = (void *)vcp_get_reserve_mem_virt_ex(MMQOS_MEM_ID);
+	mmqos_memory_iova = vcp_device->data->vcp_get_mem_iova(MMQOS_MEM_ID);
+	mmqos_memory_va = (void *)vcp_device->data->vcp_get_mem_virt(MMQOS_MEM_ID);
 
 	writel_relaxed(mmqos_state, MEM_MMQOS_STATE);
 
@@ -260,7 +264,7 @@ int mmqos_vcp_init_thread(void *data)
 		  (unsigned long)mmqos_memory_va, mmqos_vcp_init_done);
 
 	vcp_ready_notifier.notifier_call = mmqos_vcp_notifier_callback;
-	vcp_A_register_notify_ex(MMQOS_FEATURE_ID, &vcp_ready_notifier);
+	vcp_device->data->vcp_register_notify(MMQOS_FEATURE_ID, &vcp_ready_notifier);
 
 	mtk_mmqos_enable_vcp(false);
 

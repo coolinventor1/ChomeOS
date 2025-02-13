@@ -981,6 +981,7 @@
 		mmpc-total-mmqos-bw = <0x98c>;
 		mmpc-total-pmqos-bw = <0x9ec>;
 		vmmrc-level-hex = <0x5f0>;
+		mediatek,vcp = <&vcp>;
 	};
 
 	soc {

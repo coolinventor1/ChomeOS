@@ -2361,7 +2361,7 @@ int mtk_mmqos_v2_probe(struct platform_device *pdev)
 
 #if IS_ENABLED(CONFIG_MTK_MMQOS_VCP)
 	if (mmqos_state & VCP_ENABLE)
-		kthr_vcp = kthread_run(mmqos_vcp_init_thread, NULL, "mmqos-vcp");
+		kthr_vcp = kthread_run(mmqos_vcp_init_thread, pdev, "mmqos-vcp");
 	else
 		MMQOS_DBG("VCP not enable");
 #endif

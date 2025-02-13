@@ -34,6 +34,24 @@
       "parentUuid": "2b84f5ce_27e0981a",
       "revId": "24b178eec227630a38d0ee260c605fc846c5f22d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9260ec39_22933765",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 123
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-13T04:22:38Z",
+      "side": 0,
+      "message": "Shouldn\u0027t it depends on SCP instead? And in APU context does it matter that MT8196 uses VCP instead of SCP?",
+      "parentUuid": "1c1de5fa_e90353e8",
+      "revId": "24b178eec227630a38d0ee260c605fc846c5f22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

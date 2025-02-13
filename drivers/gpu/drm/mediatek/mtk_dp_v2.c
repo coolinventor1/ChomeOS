@@ -4471,7 +4471,11 @@ static void mtk_dp_encoder_enable_v2(struct drm_encoder *encoder)
 	if (!mtk_con)
 		return;
 
+	mdelay(200);
+
 	mtk_dp = mtk_con->mtk_dp;
+
+	dev_err(mtk_dp->dev, "yuting mdelay(200)\n");
 
 	dev_dbg(mtk_dp->dev, "encoder[%d] enable", mtk_con->encoder_id);
 

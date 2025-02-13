@@ -1967,6 +1967,7 @@ static int mtk_dp_parse_capabilities(struct mtk_dp *mtk_dp)
 		mtk_dp->train_info.channel_eq_pattern = DP_TRAINING_PATTERN_2;
 
 	mtk_dp->train_info.sink_ssc = drm_dp_max_downspread(mtk_dp->rx_cap);
+	mtk_dp->train_info.sink_ssc = false;
 
 	ret = drm_dp_dpcd_readb(&mtk_dp->aux, DP_MSTM_CAP, &val);
 	if (ret < 1) {

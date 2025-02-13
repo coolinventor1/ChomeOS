@@ -62,6 +62,54 @@
       },
       "revId": "a422396ee9cd7f4dc0db90fb29ed6904054bd6c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c359b6_661e5ca9",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_trace.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-02-13T06:25:03Z",
+      "side": 1,
+      "message": "Yes, %u is unsigned int.",
+      "parentUuid": "e5db81d2_3bf2a901",
+      "range": {
+        "startLine": 38,
+        "startChar": 47,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "a422396ee9cd7f4dc0db90fb29ed6904054bd6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6eb815_4823fc8e",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_trace.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-02-13T06:25:03Z",
+      "side": 1,
+      "message": "Yes, uint8_t will be promoted to int, so %d (signed int is acceptable - it will be less than 255).",
+      "parentUuid": "939f1a98_c4adf31b",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "a422396ee9cd7f4dc0db90fb29ed6904054bd6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

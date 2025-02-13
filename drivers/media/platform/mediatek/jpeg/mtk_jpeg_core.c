@@ -737,7 +737,7 @@ static bool mtk_jpeg_check_resolution_change(struct mtk_jpeg_ctx *ctx,
 	q_data = &ctx->out_q;
 	if (q_data->pix_mp.width != param->pic_w ||
 	    q_data->pix_mp.height != param->pic_h) {
-		v4l2_dbg(1, debug, &jpeg->v4l2_dev, "Picture size change\n");
+		v4l2_err(&jpeg->v4l2_dev, "Picture size change\n");
 		return true;
 	}
 
@@ -746,7 +746,7 @@ static bool mtk_jpeg_check_resolution_change(struct mtk_jpeg_ctx *ctx,
 	    mtk_jpeg_find_format(jpeg->variant->formats,
 				 jpeg->variant->num_formats, param->dst_fourcc,
 				 MTK_JPEG_FMT_FLAG_CAPTURE)) {
-		v4l2_dbg(1, debug, &jpeg->v4l2_dev, "format change\n");
+		v4l2_err(&jpeg->v4l2_dev, "format change\n");
 		return true;
 	}
 	return false;
@@ -1720,6 +1720,8 @@ static void mtk_jpegdec_worker(struct work_struct *work)
 		comp_jpeg[i] = jpeg->dec_hw_dev[i];
 	i = 0;
 
+	dev_err(jpeg->dev, "%s ---- %d", __func__, __LINE__);
+
 retry_select:
 	hw_id = mtk_jpegdec_get_hw(ctx);
 	if (hw_id < 0) {
@@ -1747,6 +1749,10 @@ retry_select:
 
 	v4l2_m2m_buf_copy_metadata(src_buf, dst_buf, true);
 	jpeg_src_buf = mtk_jpeg_vb2_to_srcbuf(&src_buf->vb2_buf);
+
+	dev_err(jpeg->dev, "Jpgworker src(%p) index(%d) state(%d), dst(%p) index(%d) state(%d).",
+			src_buf, src_buf->vb2_buf.index, src_buf->vb2_buf.state,
+			dst_buf, dst_buf->vb2_buf.index, dst_buf->vb2_buf.state);
 
 	if (mtk_jpeg_check_resolution_change(ctx,
 					     &jpeg_src_buf->dec_param)) {

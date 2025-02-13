@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29830bf7_7ba35ff9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-02-13T12:49:33Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8723063722998162177) is being automatically retried for the following reasons:\n- Some tests are now retryable:brya-cq.hw.cq-minimal, eve-cq.hw.cq-minimal, trogdor-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "a422396ee9cd7f4dc0db90fb29ed6904054bd6c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "939f1a98_c4adf31b",

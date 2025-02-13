@@ -16,6 +16,24 @@
       "message": "I think we can\u0027t drop SCP. This will break other MTK platforms, and it\u0027s unrealted to APU anyway",
       "revId": "24b178eec227630a38d0ee260c605fc846c5f22d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c1de5fa_e90353e8",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 123
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-13T03:42:55Z",
+      "side": 0,
+      "message": "`MTK_APU_RPROC` selects `MTK_APUSYS_SUPPORT`, which in turn selects `MTK_SCP`.\n\nSo maybe `MTK_SCP` is removed from the defconfig because it is now directly selected?",
+      "parentUuid": "2b84f5ce_27e0981a",
+      "revId": "24b178eec227630a38d0ee260c605fc846c5f22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

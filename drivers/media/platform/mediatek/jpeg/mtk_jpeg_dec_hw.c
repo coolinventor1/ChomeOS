@@ -577,6 +577,58 @@ static void mtk_jpegdec_timeout_work(struct work_struct *work)
 	pm_runtime_put(cjpeg->dev);
 }
 
+
+#if 1
+static void jpeg_dump_buffer(struct mtk_jpeg_ctx *ctx, struct vb2_buffer *src_buf, bool is_input)
+{
+	void *va;
+	struct file *fp;
+	//mm_segment_t old_fs;
+	loff_t pos;
+	int ret, i;
+	int width, height;
+	size_t size;
+	pr_err("jpeg_dump_buffer\n");
+	char fileName[128];
+
+	width = ctx->out_q.pix_mp.width;
+	height = ctx->out_q.pix_mp.height;
+
+	if (is_input){
+		sprintf(fileName, "/lib/firmware/mediatek/input_dump_w(%d)_h(%d)_(%d).yuv", width, height, ctx->dumpTime);
+		fp = filp_open(fileName, O_RDWR|O_CREAT, 0777);
+	}
+	else {
+		sprintf(fileName, "/tmp/output_dump_w(%d)_h(%d)_(%d).jpg", width, height, ctx->dumpTime);
+		fp = filp_open(fileName, O_RDWR|O_CREAT, 0777);
+	}
+	ctx->dumpTime ++;
+	if (IS_ERR(fp)) {
+		ret = PTR_ERR(fp);
+		pr_err("open file failed, err = %d\n", ret);
+		return;
+	}
+
+	//old_fs = get_fs();
+	//set_fs(KERNEL_DS);
+	pos = fp->f_pos;
+	for (i = 0; i < src_buf->num_planes; i++) {
+		va = vb2_plane_vaddr(src_buf, i) +
+			   src_buf->planes[i].data_offset;
+		size = (size_t)(src_buf->planes[i].bytesused);
+		pr_err("jpeg_dump_buffer bytesused:%d, data_offset:%d\n", src_buf->planes[i].bytesused, src_buf->planes[i].data_offset);
+		//vfs_write(fp, va, size, &pos);
+		pr_err("jpeg_dump_buffer va:%p, size:%zu\n", va, size);
+		__kernel_write(fp, va, size, &pos);
+	}
+	fp->f_pos = pos;
+	//set_fs(old_fs);
+	filp_close(fp, NULL);
+	pr_err("jpeg_dump_buffer done\n");
+	//return 0;
+}
+#endif
+
 static irqreturn_t mtk_jpegdec_hw_irq_handler(int irq, void *priv)
 {
 	struct vb2_v4l2_buffer *src_buf, *dst_buf;
@@ -599,11 +651,15 @@ static irqreturn_t mtk_jpegdec_hw_irq_handler(int irq, void *priv)
 
 	irq_status = mtk_jpeg_dec_get_int_status(jpeg->reg_base);
 	dec_irq_ret = mtk_jpeg_dec_enum_result(irq_status);
-	if (dec_irq_ret >= MTK_JPEG_DEC_RESULT_UNDERFLOW)
+	//if (dec_irq_ret >= MTK_JPEG_DEC_RESULT_UNDERFLOW)
 		mtk_jpeg_dec_reset(jpeg->reg_base);
 
-	if (dec_irq_ret != MTK_JPEG_DEC_RESULT_EOF_DONE)
-		dev_warn(jpeg->dev, "Jpg Dec occurs unknown Err.");
+	if (dec_irq_ret != MTK_JPEG_DEC_RESULT_EOF_DONE) {
+		dev_err(jpeg->dev, "Jpg Dec occurs unknown Err(%d).", dec_irq_ret);
+		jpeg_dump_buffer(ctx, &src_buf->vb2_buf, 0);
+	}
+
+	dev_err(jpeg->dev, "JpgDec src(%p) index(%d) state(%d).", src_buf, src_buf->vb2_buf.index, src_buf->vb2_buf.state);
 
 	jpeg_src_buf =
 		container_of(src_buf, struct mtk_jpeg_src_buf, b);

@@ -737,7 +737,7 @@ static bool mtk_jpeg_check_resolution_change(struct mtk_jpeg_ctx *ctx,
 	q_data = &ctx->out_q;
 	if (q_data->pix_mp.width != param->pic_w ||
 	    q_data->pix_mp.height != param->pic_h) {
-		v4l2_dbg(1, debug, &jpeg->v4l2_dev, "Picture size change\n");
+		v4l2_err(&jpeg->v4l2_dev, "Picture size change\n");
 		return true;
 	}
 
@@ -746,7 +746,7 @@ static bool mtk_jpeg_check_resolution_change(struct mtk_jpeg_ctx *ctx,
 	    mtk_jpeg_find_format(jpeg->variant->formats,
 				 jpeg->variant->num_formats, param->dst_fourcc,
 				 MTK_JPEG_FMT_FLAG_CAPTURE)) {
-		v4l2_dbg(1, debug, &jpeg->v4l2_dev, "format change\n");
+		v4l2_err(&jpeg->v4l2_dev, "format change\n");
 		return true;
 	}
 	return false;

@@ -77,6 +77,32 @@
 	post-pwm-on-delay-ms = <10>;
 };
 
+&cros_ec {
+	typec {
+		compatible = "google,cros-ec-ucsi";
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		usb_c0: connector@0 {
+			compatible = "usb-c-connector";
+			reg = <0>;
+			label = "left";
+			power-role = "dual";
+			data-role = "host";
+			try-power-role = "source";
+		};
+
+		usb_c1: connector@1 {
+			compatible = "usb-c-connector";
+			reg = <1>;
+			label = "right";
+			power-role = "dual";
+			data-role = "host";
+			try-power-role = "source";
+		};
+	};
+};
+
 &cros_ec_fp {
 	spi-cs-setup-delay-ns = <43>;
 	spi-cs-hold-delay-ns = <43>;

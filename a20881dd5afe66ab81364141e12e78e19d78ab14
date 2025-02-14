@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c65dd84_62f53096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-14T06:46:51Z",
+      "side": 1,
+      "message": "Can we reuse soc_temp_lvts_mt8192 driver or even lvts_thermal with virtual_temp?",
+      "revId": "a20881dd5afe66ab81364141e12e78e19d78ab14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

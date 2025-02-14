@@ -1,0 +1,398 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b1816c_99367a2f",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "This one is not used.",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995dc310_12f6932d",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "Make sure the struct is zeroed out.\n\n```suggestion\n\tstruct mtk_ipi_info ipi_info \u003d {};\n```\n\nThis compiles into a `memset()` call.",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93e6d5e_dc6fd6c6",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "It would probably make more sense to translate this back to `pin_id`, `slot_idx` and `len`?\n\nAnd this callback could also read out the data instead of passing the I/O region to the user and giving them unguarded access.",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9df988e_e81598f9",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "Probably do a check for `sp-\u003eargs_count \u003d\u003d 0` to match `mbox_cells \u003d \u003c0\u003e` in DT, and return `-EINVAL` if it does not match.",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab29e897_341295f0",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "```suggestion\n\t\treturn -EBUSY;\n```\n\nThe error code returned from the `.send_data` callback does not get passed back to the user. If you want to pass status codes back, you likely need to put it in `struct mtk_ipi_info`.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 23
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc76756d_77e168ff",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "The `mb()` doesn\u0027t actually guarantee the writes have reached the SRAM; a readback will.\n\nAlso, since the whole I/O region is mapped as device memory, writes to the same endpoint are ordered, i.e. the `writel()` below can not overtake the `__iowrite32_copy()` above.\n\nRef: https://youtu.be/i6DayghhA8Q (Uh-oh, It\u0027s I/O Ordering! - Will Deacon, Arm)",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f31fba_7aa6c0b6",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "I believe we talked about having the slot / pin ID available in the `.last_tx_done` callback in `(struct mtk_ipi_info *)chan-\u003eactive_req`.\n\nSo this should probably be able to read back some interrupt status and check that it was received.",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72eee326_bab08121",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "This comment is in the wrong position, and probably not needed anyway.",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b5eddd5_d5ffc9d3",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "```suggestion\n\tret \u003d devm_request_irq(irq, mtk_vcp_mbox_irq,\n\t\t\t       IRQF_NO_SUSPEND,\n\t\t\t       dev_name(dev), mbox-\u003echans);\n```\n\nUse the `devm_` version. The trigger type is not needed; the core will automatically fetch it from DT.\n\nAlso, is `IRQF_NO_SUSPEND` necessary?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 33
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36806ad5_10a78c20",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "None of these are used in the header file.\n\nCompletion isn\u0027t used anywhere. `mailbox_client.h` should be included directly by the mailbox user, not indirectly.\n\nRule of thumb: if something from a header file is used or referenced, that header file should be included directly.",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "331e4db3_664802a4",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "It\u0027s unclear if these were left over from refactoring or are intended for the user to reference.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60dca6fa_3aed7d89",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "```suggestion\n#define IPI_DEV_ILLEGAL\t -1 /* ipi device is not initialized */\n```",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab47639_b3afdc4f",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "```suggestion\n#define IPI_UNAVAILABLE\t -3 /* can\u0027t find this IPI */\n```\n\n\"unavailable\" is probably not the right name? Perhaps \"not found\"?",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f26dbfc_c1fdf8bb",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "```suggestion\n#define IPI_NO_MSGBUF\t\t -4 /* receiver doesn\u0027t have message buffer */\n```",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c725f228_c39dd650",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "```suggestion\n#define IPI_NO_MEMORY\t\t -5 /* message length is larger than defined */\n```",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f881d1c_8e8f6369",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "Please use lower case name for the enum type.\n```suggestion\nenum mtk_ipi_recv_opt {\n\tMBOX_RECV_MESSAGE  \u003d 0,\n\tMBOX_RECV_ACK      \u003d 1,\n};\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 2
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa9f3f3_d19a709b",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "This is currently not used. I assume this status code should be some field in `struct mtk_ipi_info`.\n\nAlso, please use lower case name for the enum type, such as `enum mtk_ipi_status`.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbfec4e5_8b0d447e",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "Use the enum type directly.",
+      "fixSuggestions": [
+        {
+          "fixId": "4f2db7f8_add46fbe",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/linux/mailbox/mtk-vcp-mailbox.h",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 58,
+                "endChar": 0
+              },
+              "replacement": "\tenum MBOX_RECV_OPT recv_opt;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79731c05_90000ddb",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "This is a bad idea, as it exposes the I/O region to other users.\n\nI assume this is for reading the message on RX? Please make the IRQ handler read out the message instead.",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f9155c0_a4594a0c",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-14T05:07:01Z",
+      "side": 1,
+      "message": "Please try to document this structure:\n- what each field is for\n- which party (mailbox driver or user) is expected to fill it in.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

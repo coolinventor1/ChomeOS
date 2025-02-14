@@ -591,8 +591,8 @@ static int mtk_dvo_set_display_mode(struct mtk_dvo *dvo,
 	}
 	pll_rate = vm.pixelclock * factor;
 
-	dev_dbg(dvo->dev, "Want PLL %lu Hz, pixel clock %lu Hz\n",
-			   pll_rate, vm.pixelclock);
+	dev_info(dvo->dev, "Want PLL %lu Hz, pixel clock %lu Hz\n",
+		 pll_rate, vm.pixelclock);
 
 	clk_set_rate(dvo->tvd_clk, pll_rate);
 	pll_rate = clk_get_rate(dvo->tvd_clk);
@@ -608,8 +608,8 @@ static int mtk_dvo_set_display_mode(struct mtk_dvo *dvo,
 
 	vm.pixelclock = clk_get_rate(dvo->pixel_clk);
 
-	dev_dbg(dvo->dev, "Got  PLL %lu Hz, pixel clock %lu Hz\n",
-			   pll_rate, vm.pixelclock);
+	dev_info(dvo->dev, "Got  PLL %lu Hz, pixel clock %lu Hz\n",
+		 pll_rate, vm.pixelclock);
 	/*
 	 * Depending on the IP version, we may output a different amount of
 	 * pixels for each iteration: divide the clock by this number and
@@ -733,9 +733,9 @@ static int mtk_dvo_bridge_atomic_check(struct drm_bridge *bridge,
 		if (dvo->conf->num_output_fmts)
 			out_bus_format = dvo->conf->output_fmts[0];
 
-	dev_dbg(dvo->dev, "input format 0x%04x, output format 0x%04x\n",
-		bridge_state->input_bus_cfg.format,
-		bridge_state->output_bus_cfg.format);
+	dev_info(dvo->dev, "input format 0x%04x, output format 0x%04x\n",
+		 bridge_state->input_bus_cfg.format,
+		 bridge_state->output_bus_cfg.format);
 
 	dvo->output_fmt = out_bus_format;
 	dvo->bit_num = MTK_DVO_OUT_BIT_NUM_8BITS;
@@ -1129,7 +1129,7 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 		if (!dvo->next_bridge)
 			return dev_err_probe(dev, -EPROBE_DEFER, "Failed to find next bridge!\n");
 	}
-	dev_dbg(dev, "Found bridge node: %pOF\n", dvo->next_bridge->of_node);
+	dev_info(dev, "Found bridge node: %pOF\n", dvo->next_bridge->of_node);
 
 	dvo->bridge.funcs = &mtk_dvo_bridge_funcs;
 	dvo->bridge.of_node = dev->of_node;

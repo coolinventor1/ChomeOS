@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ca5b3e_9f56e888",
+        "filename": "drivers/soc/mediatek/mtk-mutex.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-02-14T08:01:29Z",
+      "side": 1,
+      "message": "Use tab",
+      "range": {
+        "startLine": 966,
+        "startChar": 0,
+        "endLine": 987,
+        "endChar": 13
+      },
+      "revId": "57414dba3cbcf8ad951b05f2d74ca625259291c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e29e3f80_9abf362b",
+        "filename": "drivers/soc/mediatek/mtk-mutex.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-02-14T08:01:29Z",
+      "side": 1,
+      "message": "one line",
+      "range": {
+        "startLine": 990,
+        "startChar": 0,
+        "endLine": 991,
+        "endChar": 33
+      },
+      "revId": "57414dba3cbcf8ad951b05f2d74ca625259291c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3774ac18_cbf8238b",
+        "filename": "drivers/soc/mediatek/mtk-mutex.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-02-14T08:01:29Z",
+      "side": 1,
+      "message": "one line",
+      "range": {
+        "startLine": 1010,
+        "startChar": 0,
+        "endLine": 1011,
+        "endChar": 33
+      },
+      "revId": "57414dba3cbcf8ad951b05f2d74ca625259291c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

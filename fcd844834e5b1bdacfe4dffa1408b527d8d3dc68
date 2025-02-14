@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a762659_aabb4c4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 85
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-14T10:45:45Z",
+      "side": 1,
+      "message": "CHROMIUM",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "fcd844834e5b1bdacfe4dffa1408b527d8d3dc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f384e185_6016438e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 85
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-14T10:45:45Z",
+      "side": 1,
+      "message": "Please unset \"Work in Progress\" state so we can land this",
+      "revId": "fcd844834e5b1bdacfe4dffa1408b527d8d3dc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e088668c_626c5b53",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-pcm.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-14T10:45:45Z",
+      "side": 1,
+      "message": "`%u` for unsigned int",
+      "range": {
+        "startLine": 816,
+        "startChar": 57,
+        "endLine": 816,
+        "endChar": 59
+      },
+      "revId": "fcd844834e5b1bdacfe4dffa1408b527d8d3dc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91027b51_3de87cf5",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-pcm.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-14T10:45:45Z",
+      "side": 1,
+      "message": "Prefer dev_dbg()",
+      "range": {
+        "startLine": 816,
+        "startChar": 1,
+        "endLine": 816,
+        "endChar": 9
+      },
+      "revId": "fcd844834e5b1bdacfe4dffa1408b527d8d3dc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25193d2_e114ad69",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-pcm.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-14T10:45:45Z",
+      "side": 1,
+      "message": "`%u` for unsigned int",
+      "range": {
+        "startLine": 842,
+        "startChar": 57,
+        "endLine": 842,
+        "endChar": 59
+      },
+      "revId": "fcd844834e5b1bdacfe4dffa1408b527d8d3dc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ab5142_86d48b4c",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-pcm.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-14T10:45:45Z",
+      "side": 1,
+      "message": "dev_dbg()",
+      "range": {
+        "startLine": 842,
+        "startChar": 1,
+        "endLine": 842,
+        "endChar": 9
+      },
+      "revId": "fcd844834e5b1bdacfe4dffa1408b527d8d3dc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ca1807_1633cb3a",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-pcm.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-14T10:45:45Z",
+      "side": 1,
+      "message": "`%u` for unsigned int",
+      "range": {
+        "startLine": 868,
+        "startChar": 57,
+        "endLine": 868,
+        "endChar": 59
+      },
+      "revId": "fcd844834e5b1bdacfe4dffa1408b527d8d3dc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee08826c_a2e71c42",
+        "filename": "sound/soc/mediatek/mt8196/mt8196-afe-pcm.c",
+        "patchSetId": 85
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-14T10:45:45Z",
+      "side": 1,
+      "message": "dev_dbg()",
+      "range": {
+        "startLine": 868,
+        "startChar": 1,
+        "endLine": 868,
+        "endChar": 9
+      },
+      "revId": "fcd844834e5b1bdacfe4dffa1408b527d8d3dc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

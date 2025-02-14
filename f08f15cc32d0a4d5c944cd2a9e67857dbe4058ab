@@ -247,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b88df99_9848ae60",
+        "filename": "drivers/soc/mediatek/mtk-mutex.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 3445774
+      },
+      "writtenOn": "2025-02-14T07:55:26Z",
+      "side": 1,
+      "message": "Done add offset to align",
+      "parentUuid": "912067aa_fc6d57e3",
+      "range": {
+        "startLine": 1011,
+        "startChar": 0,
+        "endLine": 1061,
+        "endChar": 45
+      },
+      "revId": "f08f15cc32d0a4d5c944cd2a9e67857dbe4058ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1eb32f3_0446ddc3",

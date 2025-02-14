@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b36288b_8596ba04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-02-14T04:00:10Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8722996974272123361) is being automatically retried for the following reasons:\n- Some tests are now retryable:puff-cq.hw.cq-minimal, amd64-generic-cq.hw.bvt-tast-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "4ea8dc5957ca5000bbf954de759eab3c9f827a2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

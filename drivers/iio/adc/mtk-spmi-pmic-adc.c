@@ -395,6 +395,7 @@ static const struct iio_info pmic_adc_info = {
 	.fwnode_xlate = &pmic_adc_fwnode_xlate,
 };
 
+#if 0
 static int auxadc_get_uisoc(void)
 {
 	struct power_supply *psy;
@@ -433,6 +434,7 @@ static int auxadc_get_imp_vbat_ibat(struct pmic_adc_device *adc_dev,
 
 	return 0;
 }
+
 
 static int auxadc_get_rac(struct pmic_adc_device *adc_dev)
 {
@@ -492,6 +494,7 @@ static int auxadc_get_rac(struct pmic_adc_device *adc_dev)
 
 	return ret < 0 ? ret : rac;
 }
+#endif
 
 static int auxadc_init_imix_r(struct pmic_adc_device *adc_dev,
 			      struct device_node *imix_r_node)
@@ -521,6 +524,7 @@ static int auxadc_init_imix_r(struct pmic_adc_device *adc_dev,
 	return 0;
 }
 
+#if 0
 static int auxadc_cali_imix_r(void)
 {
 	struct power_supply *psy;
@@ -563,10 +567,11 @@ static int auxadc_cali_imix_r(void)
 
 	return 0;
 }
+#endif
 
 static int auxadc_suspend_enter(void)
 {
-	auxadc_cali_imix_r();
+	//auxadc_cali_imix_r();
 	return 0;
 }
 

@@ -200,6 +200,29 @@
       },
       "revId": "f08f15cc32d0a4d5c944cd2a9e67857dbe4058ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d127d55_3c091170",
+        "filename": "include/linux/soc/mediatek/mtk-mutex.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-02-14T01:58:05Z",
+      "side": 1,
+      "message": "fix indent",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "f08f15cc32d0a4d5c944cd2a9e67857dbe4058ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

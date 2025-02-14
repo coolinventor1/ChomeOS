@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9853092e_1049ec4d",
+        "filename": "kernel/cgroup/cgroup-v1.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2025-02-14T16:58:41Z",
+      "side": 1,
+      "message": "I suggest to broke this CL into 2, one to cherry-pick the upstream CL and another one for the addition change required for the backport. This is optional.",
+      "parentUuid": "0710fd36_13df4651",
+      "range": {
+        "startLine": 1081,
+        "startChar": 1,
+        "endLine": 1086,
+        "endChar": 2
+      },
+      "revId": "9bfea03ffbf5ca294bba6d3ad42432b44d2bea0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "855478dc_61b14b3d",

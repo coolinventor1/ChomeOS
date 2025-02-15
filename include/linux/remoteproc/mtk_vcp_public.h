@@ -10,7 +10,7 @@
 #include <linux/remoteproc.h>
 #include <linux/rpmsg/mtk_vcp_rpmsg.h>
 
-#define VCP_SYNC_TIMEOUT_MS             (999)
+#define VCP_SYNC_TIMEOUT_MS             (50)
 
 /* vcp notify event */
 enum VCP_NOTIFY_EVENT {

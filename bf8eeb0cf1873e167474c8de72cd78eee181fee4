@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "895e2b1e_b53c4863",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-15T08:50:15Z",
+      "side": 1,
+      "message": "LGTM but just one nit",
+      "revId": "bf8eeb0cf1873e167474c8de72cd78eee181fee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2345c979_1f407d2d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-15T08:50:15Z",
+      "side": 1,
+      "message": "nit: maybe `google,cros-ec-ucsi` to be consistent in style with all the existing `google,cros-ec-*` compatibles?",
+      "range": {
+        "startLine": 82,
+        "startChar": 16,
+        "endLine": 82,
+        "endChar": 35
+      },
+      "revId": "bf8eeb0cf1873e167474c8de72cd78eee181fee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

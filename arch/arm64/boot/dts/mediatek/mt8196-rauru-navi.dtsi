@@ -204,6 +204,13 @@
 	};
 };
 
+pp3300_vfp: &mt6373_vfp {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+	/* enable-active-high; */
+	regulator-always-on;
+};
+
 &backlight {
 	status = "disabled";
 };

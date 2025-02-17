@@ -191,6 +191,7 @@ const u32 *mtk_ovl_adaptor_get_formats(struct device *dev);
 size_t mtk_ovl_adaptor_get_num_formats(struct device *dev);
 enum drm_mode_status mtk_ovl_adaptor_mode_valid(struct device *dev,
 						const struct drm_display_mode *mode);
+unsigned int mtk_ovl_fmt_convert(struct mtk_disp_ovl *ovl, struct mtk_plane_state *state);
 
 void mtk_ovlsys_adaptor_add_comp(struct device *dev, struct mtk_mutex *mutex);
 void mtk_ovlsys_adaptor_remove_comp(struct device *dev, struct mtk_mutex *mutex);

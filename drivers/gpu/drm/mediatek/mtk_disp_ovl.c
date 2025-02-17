@@ -152,21 +152,6 @@ struct mtk_disp_ovl_data {
 	bool supports_clrfmt_ext;
 };
 
-/*
- * struct mtk_disp_ovl - DISP_OVL driver structure
- * @crtc: associated crtc to report vblank events to
- * @data: platform data
- */
-struct mtk_disp_ovl {
-	struct drm_crtc			*crtc;
-	struct clk			*clk;
-	void __iomem			*regs;
-	struct cmdq_client_reg		cmdq_reg;
-	const struct mtk_disp_ovl_data	*data;
-	void				(*vblank_cb)(void *data);
-	void				*vblank_cb_data;
-};
-
 static irqreturn_t mtk_disp_ovl_irq_handler(int irq, void *dev_id)
 {
 	struct mtk_disp_ovl *priv = dev_id;
@@ -399,8 +384,7 @@ void mtk_ovl_layer_off(struct device *dev, unsigned int idx,
 		      DISP_REG_OVL_RDMA_CTRL(idx));
 }
 
-static unsigned int mtk_ovl_fmt_convert(struct mtk_disp_ovl *ovl,
-					struct mtk_plane_state *state)
+unsigned int mtk_ovl_fmt_convert(struct mtk_disp_ovl *ovl, struct mtk_plane_state *state)
 {
 	unsigned int fmt = state->pending.format;
 	unsigned int blend_mode = DRM_MODE_BLEND_COVERAGE;
@@ -464,6 +448,7 @@ static unsigned int mtk_ovl_fmt_convert(struct mtk_disp_ovl *ovl,
 		return OVL_CON_CLRFMT_YUYV | OVL_CON_MTX_YUV_TO_RGB;
 	}
 }
+EXPORT_SYMBOL_GPL(mtk_ovl_fmt_convert);
 
 void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 			  struct mtk_plane_state *state,

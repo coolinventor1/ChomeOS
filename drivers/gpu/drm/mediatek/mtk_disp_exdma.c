@@ -137,12 +137,13 @@ static inline bool is_10bit_rgb(u32 fmt)
 	return false;
 }
 
+/*
 static unsigned int mtk_disp_exdma_fmt_convert(unsigned int fmt, unsigned int blend_mode)
 {
-	/*
-	 * DRM_FORMAT: bit 32->0, OVL_FMT: bit 0->32,
-	 * so DRM_FORMAT_RGB888 = OVL_CON_CLRFMT_BGR888
-	 */
+	//
+	// DRM_FORMAT: bit 32->0, OVL_FMT: bit 0->32,
+	// so DRM_FORMAT_RGB888 = OVL_CON_CLRFMT_BGR888
+	//
 	switch (fmt) {
 	default:
 	case DRM_FORMAT_BGR565:
@@ -187,6 +188,7 @@ static unsigned int mtk_disp_exdma_fmt_convert(unsigned int fmt, unsigned int bl
 		return OVL_CON_CLRFMT_YUYV;
 	}
 }
+*/
 
 static unsigned int exdma_color_convert(unsigned int color_encoding)
 {
@@ -260,6 +262,7 @@ void mtk_disp_exdma_config(struct device *dev, struct mtk_plane_state *state,
 	struct mtk_disp_exdma *priv = dev_get_drvdata(dev);
 	struct mtk_plane_pending_state *pending = &state->pending;
 	const struct drm_format_info *fmt_info = drm_format_info(pending->format);
+	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
 	unsigned int align_width = 0;
 	bool csc_enable = fmt_info->is_yuv ? true : false;
 	unsigned int blend_mode = DRM_MODE_BLEND_PIXEL_NONE;
@@ -306,7 +309,9 @@ void mtk_disp_exdma_config(struct device *dev, struct mtk_plane_state *state,
 	if (state->base.fb && state->base.fb->format->has_alpha)
 		blend_mode = state->base.pixel_blend_mode;
 
-	clrfmt = mtk_disp_exdma_fmt_convert(pending->format, blend_mode);
+	clrfmt = mtk_ovl_fmt_convert(ovl, state);
+	//PL_DBG
+	//clrfmt = mtk_disp_exdma_fmt_convert(pending->format, blend_mode);
 
 	mtk_ddp_write_mask(cmdq_pkt, clrfmt, &priv->cmdq_reg, priv->regs,
 			   DISP_REG_OVL_L0_CLRFMT, clrfmt_mask);

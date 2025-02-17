@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae4b55c_07c999d8",
+        "filename": "drivers/media/virtio/virtio_video_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-02-17T10:06:31Z",
+      "side": 1,
+      "message": "I sort of wonder if we want to do something about this.  The buffers are still owned by corresponding queues, it\u0027s, technically, unsafe to release them.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 24
+      },
+      "revId": "03949f5c8244433c9e61922ef6f4045ff8f9c74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

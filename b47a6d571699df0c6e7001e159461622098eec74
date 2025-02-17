@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea86b78a_66b494cb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-17T12:51:05Z",
+      "side": 1,
+      "message": "IIUC we should define this pinctrl in the touchscreen node directly instead of model it as a regulator. That is, make this part of `touchscreen_pins`.\n\nI think we should update the DT for Chinchou as well.",
+      "range": {
+        "startLine": 894,
+        "startChar": 1,
+        "endLine": 900,
+        "endChar": 0
+      },
+      "revId": "b47a6d571699df0c6e7001e159461622098eec74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

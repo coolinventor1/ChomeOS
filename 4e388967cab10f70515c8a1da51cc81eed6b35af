@@ -46,6 +46,30 @@
       },
       "revId": "4e388967cab10f70515c8a1da51cc81eed6b35af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb8d041_5bdfdc8a",
+        "filename": "drivers/pci/pcie/aer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 3484306
+      },
+      "writtenOn": "2025-02-17T11:29:26Z",
+      "side": 0,
+      "message": "Thats the reason removing runtime suspend and resume from the code and making it similar to upstreamed changes",
+      "parentUuid": "ca50eb24_5ba0f466",
+      "range": {
+        "startLine": 1452,
+        "startChar": 2,
+        "endLine": 1452,
+        "endChar": 17
+      },
+      "revId": "4e388967cab10f70515c8a1da51cc81eed6b35af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

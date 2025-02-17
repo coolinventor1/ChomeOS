@@ -11,6 +11,7 @@
 #include <linux/mutex.h>
 #include <linux/of_device.h>
 #include <linux/rpmsg.h>
+#include <linux/soc/mediatek/mtk_apu_pwr.h>
 #include <linux/thermal.h>
 
 #include "mtk_apu_pwr_ipi.h"
@@ -22,6 +23,7 @@ struct mtk_apu_pwr_rpmsg {
 	struct completion comp;
 	unsigned int curr_freq;
 	enum mtk_apu_pwr_cmd curr_rpmsg_cmd;
+	struct platform_device *power_pdev;
 };
 
 static int mtk_apu_pwr_send_rpmsg(struct device *dev, struct mtk_apu_pwr_rpmsg_data *rpmsg_data,
@@ -138,9 +140,16 @@ static int mtk_apu_get_cur_freq(struct device *dev, unsigned long *freq)
 {
 	int ret;
 	struct mtk_apu_pwr_rpmsg *power_rpmsg = dev_get_drvdata(dev);
+	int32_t pwr_status;
+
+	pwr_status = mtk_apu_get_rpc_pwr_status(power_rpmsg->power_pdev);
+	if ((pwr_status & 0x1) == 0) {
+		dev_info(dev, "%s: power is off\n", __func__);
+		*freq = 0;
+		return 0;
+	}
 
 	ret = mtk_apu_get_remote_freq(dev);
-
 	if (ret) {
 		dev_err(dev, "Failed to get current frequency, ret = %d\n", ret);
 		*freq = 0;
@@ -175,6 +184,7 @@ static int mtk_apu_pwr_tx_probe(struct rpmsg_device *rpdev)
 	struct device *dev = &rpdev->dev;
 	struct mtk_apu_pwr_rpmsg *power_rpmsg;
 	struct devfreq *devfreq;
+	struct device_node *apu_power_np;
 	int ret = 0;
 
 	power_rpmsg = devm_kzalloc(dev, sizeof(struct mtk_apu_pwr_rpmsg), GFP_KERNEL);
@@ -187,6 +197,14 @@ static int mtk_apu_pwr_tx_probe(struct rpmsg_device *rpdev)
 
 	power_rpmsg->dev = dev;
 	dev_set_drvdata(dev, power_rpmsg);
+
+	apu_power_np = of_parse_phandle(dev->parent->of_node, "mediatek,apu-power", 0);
+	if (IS_ERR(apu_power_np))
+		return dev_err_probe(dev, PTR_ERR(apu_power_np),
+			"%s: failed to get mediatek,apu-power phandle\n", __func__);
+
+	power_rpmsg->power_pdev = of_find_device_by_node(apu_power_np);
+	of_node_put(apu_power_np);
 
 	ret = dev_pm_opp_of_add_table(dev);
 	if (ret)
@@ -219,5 +237,6 @@ static struct rpmsg_driver apu_pwr_tx_rpmsg_drv = {
 };
 
 module_rpmsg_driver(apu_pwr_tx_rpmsg_drv);
+MODULE_IMPORT_NS(MTK_APU_PWR);
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("MediaTek apu-tx-ipi rpmsg driver");

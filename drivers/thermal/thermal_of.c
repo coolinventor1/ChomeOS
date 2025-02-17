@@ -331,7 +331,8 @@ static bool thermal_of_should_bind(struct thermal_zone_device *tz,
 		}
 
 		of_node_put(child);
-		break;
+		if (result)
+			break;
 	}
 
 	of_node_put(cm_np);

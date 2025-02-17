@@ -2406,7 +2406,10 @@ static ssize_t uevent_show(struct device *dev, struct device_attribute *attr,
 		return -ENOMEM;
 
 	/* Synchronize with really_probe() */
-	device_lock(dev);
+	if (!device_trylock(dev)) {
+		len = -EBUSY;
+		goto out;
+	}
 	/* let the kset specific function add its keys */
 	retval = kset->uevent_ops->uevent(kset, &dev->kobj, env);
 	device_unlock(dev);

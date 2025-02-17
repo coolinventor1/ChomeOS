@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6355cf1e_3993663d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-17T06:23:02Z",
+      "side": 1,
+      "message": "Please explain in the commit message why it was reverted. I think it was reverted to get clean backports?\n\nIt also needs your Signed-off-by.",
+      "revId": "fd6a36eba4dfe41afd10bb1b6d0c824f11bd7e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

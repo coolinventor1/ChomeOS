@@ -119,7 +119,6 @@ static int virtio_video_init(struct virtio_video *vv)
 err_init:
 	v4l2_device_unregister(&vv->v4l2_dev);
 err:
-	virtio_video_remove(vv->vdev);
 	kfree(input_resp_buf);
 	kfree(output_resp_buf);
 

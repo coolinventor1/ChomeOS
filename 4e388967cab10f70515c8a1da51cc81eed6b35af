@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a7ee4ab_4981bea8",
+        "filename": "drivers/pci/pcie/aer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1452,
+      "author": {
+        "id": 3484306
+      },
+      "writtenOn": "2025-02-17T11:27:38Z",
+      "side": 0,
+      "message": "As Per PCIe Base Spec 5.0, section 5.2, titled \"Link State Power\nManagement\", TLP and DLLP transmission are disabled for a Link in L2/L3\nReady (D3hot), L2 (D3cold with aux power) and L3 (D3cold) states. So if\nthe power will be turned off during suspend process, disable AER service\nand re-enable it during the resume process. This should not affect the\nbasic functionality.\n\nBut During Runtime suspend and resume , Individual devices are put into low-power states when they\u0027re idle, while the rest of the system remains active.\nso PCIe devices might enter lower power states (like D3hot or L1 sub-states), but the PCIe bus is still potentially active. This means that other devices on the bus might be transmitting data, and the bus itself is still operational. and AER can detect the error during runtime supend caused by other devices or the bus",
+      "range": {
+        "startLine": 1452,
+        "startChar": 2,
+        "endLine": 1452,
+        "endChar": 17
+      },
+      "revId": "4e388967cab10f70515c8a1da51cc81eed6b35af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

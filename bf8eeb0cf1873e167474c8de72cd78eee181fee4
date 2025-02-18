@@ -39,6 +39,30 @@
       },
       "revId": "bf8eeb0cf1873e167474c8de72cd78eee181fee4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d34280c_d52d02c4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2025-02-18T21:28:10Z",
+      "side": 1,
+      "message": "Thanks for taking a look, switched to `google,cros-ec-ucsi`",
+      "parentUuid": "2345c979_1f407d2d",
+      "range": {
+        "startLine": 82,
+        "startChar": 16,
+        "endLine": 82,
+        "endChar": 35
+      },
+      "revId": "bf8eeb0cf1873e167474c8de72cd78eee181fee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

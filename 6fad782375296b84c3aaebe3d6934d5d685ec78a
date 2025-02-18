@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e0de24_bb6d6804",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-02-18T22:00:09Z",
+      "side": 1,
+      "message": "Why not just change the compatible string of the node based on phandle?",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 37
+      },
+      "revId": "6fad782375296b84c3aaebe3d6934d5d685ec78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

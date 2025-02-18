@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a70256_c4d11e9a",
+        "filename": "kernel/locking/mutex-debug.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2025-02-18T23:18:10Z",
+      "side": 1,
+      "message": "This can be racy, because we don\u0027t have the lock-\u003ewait_lock here. But unless running this loop to find lock, we can not get the wait_lock. It\u0027s a chicken and egg probrem. \nTo solve this issue, we should add `mutex_waiter::mutex` to point the mutex itself.",
+      "revId": "a2c9be3920157c6ba1bbb7ef3dcf43322980aef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -6009,6 +6009,8 @@ static void mtk_dp_disable_mac_power_v2(struct mtk_dp *mtk_dp)
 #ifdef CONFIG_PM_SLEEP
 static int mtk_dp_suspend_v2(struct device *dev)
 {
+
+	return 0;
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 
 	if (!mtk_dp) {
@@ -6045,6 +6047,8 @@ static int mtk_dp_suspend_v2(struct device *dev)
 
 static int mtk_dp_resume_v2(struct device *dev)
 {
+
+	return 0;
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 
 	if (!mtk_dp) {

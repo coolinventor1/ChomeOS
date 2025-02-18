@@ -51,6 +51,24 @@
       "message": "Verified the value looks good to me on my side: the calculated energy model is greater than the power from `get_real_power`",
       "revId": "e566918c9494751d20e6528833720827129d90c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13fed495_0568b25d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 4416,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-02-18T01:28:46Z",
+      "side": 1,
+      "message": "This value comes from the simulation, and we can use it to estimate the post-silicon value to be approximately 17333. It is important to emphasize that different loading, different temperatures, and different IC qualities will all affect power. Therefore, it is unlikely to estimate an accurate set of power parameters.",
+      "parentUuid": "78fdda1c_bbcd0509",
+      "revId": "e566918c9494751d20e6528833720827129d90c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

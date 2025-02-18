@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aceb4f1_3d98fb4c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6363.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T07:29:24Z",
+      "side": 1,
+      "message": "Add empty line between properties at the current level and child nodes.",
+      "revId": "334b7f8585c9e42a44cf24c4265322557db3d202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1885ce6d_fad0aae7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6363.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T07:29:24Z",
+      "side": 1,
+      "message": "Reindent.",
+      "revId": "334b7f8585c9e42a44cf24c4265322557db3d202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1594dc6e_3553051f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6373.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T07:29:24Z",
+      "side": 1,
+      "message": "Add empty line between properties at the current level and child nodes.",
+      "revId": "334b7f8585c9e42a44cf24c4265322557db3d202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909e8a60_e8f5a9b0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-18T07:29:24Z",
+      "side": 1,
+      "message": "Align the first item on this line with the first item on the previous line.",
+      "revId": "334b7f8585c9e42a44cf24c4265322557db3d202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

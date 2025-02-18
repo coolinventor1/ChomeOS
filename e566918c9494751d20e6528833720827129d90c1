@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "64d7ffd7_d962a6f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-02-18T01:21:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbec911e_8f389344",
+      "revId": "e566918c9494751d20e6528833720827129d90c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "78fdda1c_bbcd0509",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 3

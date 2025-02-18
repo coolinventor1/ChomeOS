@@ -912,7 +912,7 @@ mtk_dsi_bridge_mode_valid(struct drm_bridge *bridge,
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 	int bpp;
-
+pr_info("bincai %s %d\n", __func__, __LINE__);
 	bpp = mipi_dsi_pixel_format_to_bpp(dsi->format);
 	if (bpp < 0)
 		return MODE_ERROR;
@@ -1267,7 +1267,6 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		return dev_err_probe(dev, PTR_ERR(dsi->engine_clk),
 				     "Failed to get engine clock\n");
 
-
 	dsi->digital_clk = devm_clk_get(dev, "digital");
 	if (IS_ERR(dsi->digital_clk))
 		return dev_err_probe(dev, PTR_ERR(dsi->digital_clk),
@@ -1362,6 +1361,16 @@ static const struct mtk_dsi_driver_data mt8188_dsi_driver_data = {
 	.max_linkrate_kbps = 1500000,
 };
 
+static const struct mtk_dsi_driver_data mt8189_dsi_driver_data = {
+	.reg_cmdq_off = 0xd00,
+	.has_shadow_ctl = true,
+	.has_size_ctl = true,
+	.cmdq_long_packet_ctl = true,
+	.support_per_frame_lp = true,
+	.dsi_vm_cmd_con = 0x200,
+	.max_linkrate_kbps = 1500000,
+};
+
 static const struct mtk_dsi_driver_data mt8196_dsi_driver_data = {
 	.reg_cmdq_off = 0x400,
 	.has_shadow_ctl = true,
@@ -1396,6 +1405,7 @@ static const struct of_device_id mtk_dsi_of_match[] = {
 	{ .compatible = "mediatek,mt8186-dsi", .data = &mt8186_dsi_driver_data },
 	{ .compatible = "mediatek,mt8188-dsi", .data = &mt8188_dsi_driver_data },
 	{ .compatible = "mediatek,mt8196-dsi", .data = &mt8196_dsi_driver_data },
+	{ .compatible = "mediatek,mt8189-dsi", .data = &mt8189_dsi_driver_data },
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, mtk_dsi_of_match);

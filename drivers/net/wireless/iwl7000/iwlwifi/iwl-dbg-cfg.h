@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause */
 /*
- * Copyright (C) 2013-2015, 2018-2023 Intel Corporation
+ * Copyright (C) 2013-2015, 2018-2024 Intel Corporation
  * Copyright (C) 2013-2015 Intel Mobile Communications GmbH
  */
 #if !defined(__IWL_DBG_CFG_H__) || defined(DBG_CFG_REINCLUDE)
@@ -95,8 +95,6 @@ struct iwl_dbg_cfg {
 	IWL_DBG_CFG(bool, MVM_FW_BCAST_FILTER_PASS_ALL)
 	IWL_DBG_CFG(bool, MVM_TOF_IS_RESPONDER)
 	IWL_DBG_CFG(bool, MVM_P2P_LOWLATENCY_PS_ENABLE)
-	IWL_DBG_CFG(bool, MVM_HW_CSUM_DISABLE)
-	IWL_DBG_CFG(bool, MVM_PARSE_NVM)
 	IWL_DBG_CFG(bool, MVM_ADWELL_ENABLE)
 	IWL_DBG_CFG(u16, MVM_ADWELL_MAX_BUDGET)
 	IWL_DBG_CFG(u32, MVM_TCM_LOAD_MEDIUM_THRESH)
@@ -153,6 +151,8 @@ struct iwl_dbg_cfg {
 	IWL_DBG_CFG(u8, MVM_FTM_INITIATOR_ALGO)
 	IWL_DBG_CFG(bool, MVM_FTM_INITIATOR_DYNACK)
 	IWL_DBG_CFG(bool, MVM_FTM_LMR_FEEDBACK_TERMINATE)
+	IWL_DBG_CFG(bool, MVM_FTM_TEST_INCORRECT_SAC)
+	IWL_DBG_CFG_NODEF(bool, MVM_FTM_TEST_BAD_SLTF)
 	IWL_DBG_CFG_NODEF(bool, MVM_FTM_INITIATOR_MCSI_ENABLED)
 	IWL_DBG_CFG_NODEF(int, MVM_FTM_INITIATOR_COMMON_CALIB)
 	IWL_DBG_CFG_NODEF(bool, MVM_FTM_INITIATOR_FAST_ALGO_DISABLE)
@@ -170,7 +170,6 @@ struct iwl_dbg_cfg {
 	IWL_DBG_CFG(bool, MVM_TWT_TESTMODE)
 	IWL_DBG_CFG(u32, MVM_AMPDU_CONSEC_DROPS_DELBA)
 	IWL_MVM_MOD_PARAM(int, power_scheme)
-	IWL_MVM_MOD_PARAM(bool, init_dbg)
 	IWL_DBG_CFG(bool, MVM_FTM_INITIATOR_ENABLE_SMOOTH)
 	IWL_DBG_CFG_RANGE(u8, MVM_FTM_INITIATOR_SMOOTH_ALPHA, 0, 100)
 	/* 667200 is 200m RTT */
@@ -191,7 +190,23 @@ struct iwl_dbg_cfg {
 	IWL_DBG_CFG_RANGE(u8, MVM_ADAPTIVE_DWELL_NUM_APS_OVERRIDE, 0, 10)
 	IWL_DBG_CFG_DEF(int, eml_capa_override, -1)
 	IWL_DBG_CFG(bool, MVM_AUTO_EML_ENABLE)
+
+	IWL_DBG_CFG(int, MVM_HIGH_RSSI_THRESH_20MHZ)
+	IWL_DBG_CFG(int, MVM_LOW_RSSI_THRESH_20MHZ)
+	IWL_DBG_CFG(int, MVM_HIGH_RSSI_THRESH_40MHZ)
+	IWL_DBG_CFG(int, MVM_LOW_RSSI_THRESH_40MHZ)
+	IWL_DBG_CFG(int, MVM_HIGH_RSSI_THRESH_80MHZ)
+	IWL_DBG_CFG(int, MVM_LOW_RSSI_THRESH_80MHZ)
+	IWL_DBG_CFG(int, MVM_HIGH_RSSI_THRESH_160MHZ)
+	IWL_DBG_CFG(int, MVM_LOW_RSSI_THRESH_160MHZ)
+	IWL_DBG_CFG(int, MVM_ENTER_ESR_TPT_THRESH)
+
 #endif /* CPTCFG_IWLMVM */
+#if IS_ENABLED(CPTCFG_IWLMLD)
+	IWL_DBG_CFG_NODEF(bool, MLD_RANDOM_NMI_ENABLE)
+	IWL_DBG_CFG_DEF(u8, MLD_RANDOM_NMI_CEIL, U8_MAX)
+	IWL_DBG_CFG_NODEF(u8, MLD_RANDOM_NMI_FLOOR)
+#endif /* CPTCFG_IWLMLD */
 #ifdef CPTCFG_IWLWIFI_DEVICE_TESTMODE
 	IWL_DBG_CFG_NODEF(u32, dnt_out_mode)
 	/* XXX: should be dbgm_ or dbg_mon_ for consistency? */
@@ -199,7 +214,6 @@ struct iwl_dbg_cfg {
 	/* XXX: should be dbg_mon_ for consistency? */
 	IWL_DBG_CFG_NODEF(u32, dbgm_enable_mode)
 	IWL_DBG_CFG_NODEF(u32, dbgm_mem_power)
-	IWL_DBG_CFG_NODEF(u32, dbg_flags)
 	IWL_DBG_CFG_NODEF(u32, dbg_mon_sample_ctl_addr)
 	IWL_DBG_CFG_NODEF(u32, dbg_mon_sample_ctl_val)
 	IWL_DBG_CFG_NODEF(u32, dbg_mon_buff_base_addr_reg_addr)
@@ -277,6 +291,7 @@ struct iwl_dbg_cfg {
 	IWL_DBG_CFG_NODEF(u8, he_chan_width_dis)
 	IWL_DBG_CFG_NODEF(u32, vht_cap_flip)
 	IWL_DBG_CFG_NODEF(u32, mu_edca)
+	IWL_DBG_CFG_NODEF(bool, disable_ht40)
 	IWL_DBG_CFG_BIN(he_mac_cap)
 	IWL_DBG_CFG_BIN(he_phy_cap)
 	IWL_DBG_CFG_BIN(eht_ppe_thres)
@@ -287,7 +302,6 @@ struct iwl_dbg_cfg {
 	IWL_DBG_CFG_BIN(eht_mcs_160)
 	IWL_DBG_CFG_BIN(eht_mcs_320)
 	IWL_DBG_CFG_NODEF(bool, eht_disable_320)
-	IWL_DBG_CFG_NODEF(bool, eht_disable_extra_ltf)
 	IWL_DBG_CFG(u32, FW_DBG_DOMAIN)
 	IWL_DBG_CFG_FN(FW_DBG_PRESET, iwl_dbg_cfg_parse_fw_dbg_preset)
 	IWL_DBG_CFG_NODEF(bool, he_smps_disabled)
@@ -295,6 +309,9 @@ struct iwl_dbg_cfg {
 	IWL_DBG_CFG_NODEF(bool, amsdu_in_ampdu_disabled)
 	IWL_DBG_CFG_NODEF(bool, disable_eml)
 	IWL_DBG_CFG_NODEF(u32, step_analog_params)
+	IWL_DBG_CFG_NODEF(bool, MVM_DISABLE_SPP_AMSDU_ADV)
+	IWL_DBG_CFG_DEF(int, SPP_AMSDU_ACTIVATE, -1)
+	IWL_DBG_CFG_NODEF(bool, HW_CSUM_DISABLE)
 #ifdef CPTCFG_IWLWIFI_DEBUG
 	IWL_MOD_PARAM(u32, debug_level)
 #endif /* CPTCFG_IWLWIFI_DEBUG */
@@ -314,7 +331,7 @@ struct iwl_dbg_cfg {
 #ifndef DBG_CFG_REINCLUDE
 };
 
-extern struct iwl_dbg_cfg current_dbg_config;
+extern const struct iwl_dbg_cfg default_dbg_config;
 void iwl_dbg_cfg_free(struct iwl_dbg_cfg *dbgcfg);
 void iwl_dbg_cfg_load_ini(struct device *dev, struct iwl_dbg_cfg *dbgcfg);
 #endif /* DBG_CFG_REINCLUDE */

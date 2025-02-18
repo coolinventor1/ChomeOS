@@ -196,15 +196,6 @@ static void iwl_xvt_led_disable(struct iwl_xvt *xvt)
 	iwl_write32(xvt->trans, CSR_LED_REG, CSR_LED_REG_TURN_OFF);
 }
 
-static int iwl_xvt_sdio_io_toggle(struct iwl_xvt *xvt,
-				 struct iwl_tm_data *data_in,
-				 struct iwl_tm_data *data_out)
-{
-	struct iwl_tm_sdio_io_toggle *sdio_io_toggle = data_in->data;
-
-	return iwl_trans_test_mode_cmd(xvt->trans, sdio_io_toggle->enable);
-}
-
 /**
  * iwl_xvt_read_sv_drop - read SV drop version
  * @xvt: xvt data
@@ -604,6 +595,10 @@ static int iwl_xvt_start_op_mode(struct iwl_xvt *xvt)
 	/* when fw image is unified, only regular ucode is loaded. */
 	if (iwl_xvt_is_unified_fw(xvt))
 		ucode_type = IWL_UCODE_REGULAR;
+
+	if (xvt->sw_stack_cfg.load_mask == IWL_XVT_LOAD_MASK_INIT)
+		xvt->trans->silent_mode = true;
+
 	err = iwl_xvt_run_fw(xvt, ucode_type);
 	if (err)
 		return err;
@@ -657,6 +652,8 @@ static int _iwl_xvt_modulated_tx_infinite_stop(struct tx_meta_data *xvt_tx)
 void iwl_xvt_stop_op_mode(struct iwl_xvt *xvt)
 {
 	int i, r;
+
+	xvt->trans->silent_mode = false;
 
 	if (xvt->state == IWL_XVT_STATE_UNINITIALIZED)
 		return;
@@ -1035,7 +1032,6 @@ static int iwl_xvt_send_packet(struct iwl_xvt *xvt,
 
 	if (time_remain <= 0) {
 		/* This should really not happen */
-		WARN_ON_ONCE(meta_tx->txq_full);
 		IWL_ERR(xvt, "Error while sending Tx\n");
 		*status = XVT_TX_DRIVER_QUEUE_FULL;
 		err = -EIO;
@@ -1043,7 +1039,6 @@ static int iwl_xvt_send_packet(struct iwl_xvt *xvt,
 	}
 
 	if (xvt->fw_error) {
-		WARN_ON_ONCE(meta_tx->txq_full);
 		IWL_ERR(xvt, "FW Error while sending Tx\n");
 		*status = XVT_TX_DRIVER_ABORTED;
 		err = -ENODEV;
@@ -1251,7 +1246,6 @@ static int iwl_xvt_transmit_packet(struct iwl_xvt *xvt,
 
 	if (time_remain <= 0) {
 		/* This should really not happen */
-		WARN_ON_ONCE(queue_data->txq_full);
 		IWL_ERR(xvt, "Error while sending Tx - queue full\n");
 		*status = XVT_TX_DRIVER_QUEUE_FULL;
 		err = -EIO;
@@ -1259,7 +1253,6 @@ static int iwl_xvt_transmit_packet(struct iwl_xvt *xvt,
 	}
 
 	if (xvt->fw_error) {
-		WARN_ON_ONCE(queue_data->txq_full);
 		IWL_ERR(xvt, "FW Error while sending packet\n");
 		*status = XVT_TX_DRIVER_ABORTED;
 		err = -ENODEV;
@@ -2389,10 +2382,6 @@ int iwl_xvt_user_cmd_execute(struct iwl_testmode *testmode, u32 cmd,
 
 	case IWL_TM_USER_CMD_GET_DEVICE_INFO:
 		ret = iwl_xvt_get_dev_info(xvt, data_in, data_out);
-		break;
-
-	case IWL_TM_USER_CMD_SV_IO_TOGGLE:
-		ret = iwl_xvt_sdio_io_toggle(xvt, data_in, data_out);
 		break;
 
 	/* xVT cases */

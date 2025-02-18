@@ -46,6 +46,30 @@
       },
       "revId": "b47a6d571699df0c6e7001e159461622098eec74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebc1ccd_cb51599b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-18T02:41:09Z",
+      "side": 1,
+      "message": "From the schematics, it seems this pin is an enable pin. Can we keep it always enabled (i.e., always low voltage) by the pinctrl framework?",
+      "parentUuid": "c248f10c_1057b397",
+      "range": {
+        "startLine": 894,
+        "startChar": 1,
+        "endLine": 900,
+        "endChar": 0
+      },
+      "revId": "b47a6d571699df0c6e7001e159461622098eec74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

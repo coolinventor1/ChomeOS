@@ -22,6 +22,30 @@
       },
       "revId": "b47a6d571699df0c6e7001e159461622098eec74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c248f10c_1057b397",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2025-02-18T01:47:04Z",
+      "side": 1,
+      "message": "The hid-driver does not seem to have any extra properties to request report-pins.",
+      "parentUuid": "ea86b78a_66b494cb",
+      "range": {
+        "startLine": 894,
+        "startChar": 1,
+        "endLine": 900,
+        "endChar": 0
+      },
+      "revId": "b47a6d571699df0c6e7001e159461622098eec74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

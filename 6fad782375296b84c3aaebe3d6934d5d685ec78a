@@ -22,6 +22,30 @@
       },
       "revId": "6fad782375296b84c3aaebe3d6934d5d685ec78a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd80df2_00ac9f07",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2025-02-19T00:58:26Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, I\u0027ve update this to just change the compatible string.",
+      "parentUuid": "c9e0de24_bb6d6804",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 37
+      },
+      "revId": "6fad782375296b84c3aaebe3d6934d5d685ec78a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

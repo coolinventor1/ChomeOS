@@ -311,6 +311,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70d6d4fd_92d97293",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T08:08:11Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "36806ad5_10a78c20",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "331e4db3_664802a4",
         "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
         "patchSetId": 1
@@ -322,6 +340,30 @@
       "writtenOn": "2025-02-14T05:07:01Z",
       "side": 1,
       "message": "It\u0027s unclear if these were left over from refactoring or are intended for the user to reference.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0478f8c6_58478481",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T08:08:11Z",
+      "side": 1,
+      "message": "modify.",
+      "parentUuid": "331e4db3_664802a4",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -497,6 +539,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d309d41_ec3b15d8",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T08:08:11Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "0f881d1c_8e8f6369",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 2
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fa9f3f3_d19a709b",
         "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
         "patchSetId": 1
@@ -532,6 +598,30 @@
       "side": 1,
       "message": "done.",
       "parentUuid": "9fa9f3f3_d19a709b",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adcad94d_821768ac",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T08:08:11Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "20f44e9c_52142e13",
       "range": {
         "startLine": 39,
         "startChar": 0,
@@ -614,6 +704,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8dcf68a_95d2a0a3",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T08:08:11Z",
+      "side": 1,
+      "message": "Modify done.",
+      "parentUuid": "221b2263_a2b78976",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f9155c0_a4594a0c",
         "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
         "patchSetId": 1
@@ -625,6 +733,30 @@
       "writtenOn": "2025-02-14T05:07:01Z",
       "side": 1,
       "message": "Please try to document this structure:\n- what each field is for\n- which party (mailbox driver or user) is expected to fill it in.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddad18e8_a7bc5026",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T08:08:11Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "5f9155c0_a4594a0c",
       "range": {
         "startLine": 53,
         "startChar": 0,

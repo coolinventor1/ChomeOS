@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9cecf31_1a43cb48",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-02-19T01:54:45Z",
+      "side": 1,
+      "message": "This is icky. Why isn\u0027t the structure the same on ACPI vs. DT? It would be good to use dev_get_drvdata(dev-\u003eparent) again here regardless so it stays the same as the ACPI case. Does is_of_node() check for NULL?",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 48
+      },
+      "revId": "fd5380c9af3ad460072366cfb837fba2014a197c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04860ff5_6988d578",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-02-19T01:54:45Z",
+      "side": 1,
+      "message": "We\u0027d like to not have of_match_ptr() used very often. Can you add of matching support here regardless of the config?",
+      "revId": "fd5380c9af3ad460072366cfb837fba2014a197c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

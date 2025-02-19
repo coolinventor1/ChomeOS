@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1db27f_89dcc8c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-02-19T21:17:50Z",
+      "side": 1,
+      "message": "@fshao@chromium.org @treapking@chromium.org Do you have any interest in completing this CL or know of someone who is interested? The task would be to upstream the hub driver patch and write the binding for the parade hub.",
+      "revId": "cad8be090cfeff43bf3ce1d64eba9c00c1ffbd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

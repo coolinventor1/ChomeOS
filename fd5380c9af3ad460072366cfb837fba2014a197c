@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0333183_ce08cfed",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-02-19T21:57:11Z",
+      "side": 1,
+      "message": "I think I understand now after reading a bunch of code. TL;DR: The yuck has to stay.\n\nIs the problem that the `devm_of_platform_populate()` in drivers/platform/chrome/cros_ec.c races with feature detection logic in `ec_device_probe()`? If the protocol EC device is described in ACPI then it automatically creates child devices based on the fwnode description, e.g. one for the ucsi node. While if the child device is populated via feature detection logic then there\u0027s an intermediate device in the path for the driver in mfd. All of this is racy because we don\u0027t know when the driver probes for the intermediate EC device, but we avoid the race by bifurcating where devices are populated. This is a total mess!\n\nThe interemdiate mfd device/driver probe logic should be folded into the parent via `cros_ec_register()` so that we can populate devices based on feature flags _and_ associate those devices with nodes in DT. It looks like `struct mfd_cell` has an `of_compatible` field that we can use to set the compatible string to search for so it can hook up the device node properly. Getting there isn\u0027t super easy though because we have to change various drivers to know if they\u0027re populated as a child of the intermediate device or as a child of the protocol device. I suppose we need some sort of function that any driver can call to get the `struct cros_ec_device` so we can have one check for the parent device\u0027s name.\n\n\u003e Yes [2]\n\nOk, so then the check for dev-\u003efwnode can be dropped to simplify.",
+      "parentUuid": "7ea48629_31685c9a",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 48
+      },
+      "revId": "fd5380c9af3ad460072366cfb837fba2014a197c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04860ff5_6988d578",
         "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
         "patchSetId": 3

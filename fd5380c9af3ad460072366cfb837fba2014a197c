@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a60d272c_43689e38",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-02-19T22:28:20Z",
+      "side": 1,
+      "message": "@tzungbi@chromium.org Do you have anything in progress to fix this mess?",
+      "parentUuid": "e0333183_ce08cfed",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 48
+      },
+      "revId": "fd5380c9af3ad460072366cfb837fba2014a197c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04860ff5_6988d578",
         "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
         "patchSetId": 3

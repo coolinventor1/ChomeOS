@@ -33,6 +33,23 @@
       "message": "Removing myself from the reviewer list, I think you maybe added the wrong person?",
       "revId": "cbbd2e0072a833e06c9e523b41c7a21575e1e9fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5696d9bf_ebd03d84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2025-02-19T22:01:29Z",
+      "side": 1,
+      "message": "Yep, looks like the right fix, even if FROMGIT at this point. Thank you for submitting. \n\nI wonder if the problem was always there or got introduced with reverting CrOS-specific suspend-resume handling patches. And in any case checking at an individual command level (get_random) was wrong. \n\nI suspect the same fix shall be applied to all 6.x and likely 5.x kernels, at least those that have TPM_CHIP_FLAG_SUSPENDED from upstream.",
+      "revId": "cbbd2e0072a833e06c9e523b41c7a21575e1e9fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

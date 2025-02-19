@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "841a8818_742b88cc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-02-19T01:51:35Z",
+      "side": 1,
+      "message": "You should go even further and make a label for \u0027typec\u0027 like \u0027cros_ec_typec\u0027 so you don\u0027t have to nest the node and hope that it matches. Otherwise you run the risk of making a new typec node if there isn\u0027t one already defined.",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 6
+      },
+      "revId": "9e88207f51f76584d6ff0010fad75ff0b586abce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "If everything else is the same I think you can probably get away with just adding the other compatible string to the existing cros-ec-typec doc.",
       "revId": "d2d3b659251a9acedeac02cd1f3cf0aeea879b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fac8d5cb_50d6280f",
+        "filename": "Documentation/devicetree/bindings/chrome/google,cros-ec-ucsi.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2025-02-19T20:45:30Z",
+      "side": 1,
+      "message": "Updated to use the existing cros-ec-typec yaml in PS 4. While we are here, I also removed Prashant from the maintaners list.",
+      "parentUuid": "4fab86e2_cc753135",
+      "revId": "d2d3b659251a9acedeac02cd1f3cf0aeea879b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

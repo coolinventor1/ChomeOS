@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e12240e3_73687d00",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T07:59:35Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "92b1816c_99367a2f",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "995dc310_12f6932d",
         "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-14T05:07:01Z",
       "side": 1,
       "message": "Make sure the struct is zeroed out.\n\n```suggestion\n\tstruct mtk_ipi_info ipi_info \u003d {};\n```\n\nThis compiles into a `memset()` call.",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c45539_60f04bbd",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T07:59:35Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "995dc310_12f6932d",
       "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6807f67e_279fa621",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T07:59:35Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "d93e6d5e_dc6fd6c6",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9df988e_e81598f9",
         "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
         "patchSetId": 1
@@ -65,6 +119,24 @@
       "writtenOn": "2025-02-14T05:07:01Z",
       "side": 1,
       "message": "Probably do a check for `sp-\u003eargs_count \u003d\u003d 0` to match `mbox_cells \u003d \u003c0\u003e` in DT, and return `-EINVAL` if it does not match.",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3959ddf_91cc4da2",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T07:59:35Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "f9df988e_e81598f9",
       "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +183,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a005c4a2_70387e1b",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T07:59:35Z",
+      "side": 1,
+      "message": "Remove the mb().",
+      "parentUuid": "fc76756d_77e168ff",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49f31fba_7aa6c0b6",
         "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
         "patchSetId": 1
@@ -128,6 +218,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ffed895_bb1ea8bd",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T07:59:35Z",
+      "side": 1,
+      "message": "When txdone is called, it is actually difficult to determine the status. Regardless of the value, it is hard to be 100% sure whether the firmware has already operated, is currently operating, or has not yet operated.",
+      "parentUuid": "49f31fba_7aa6c0b6",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72eee326_bab08121",
         "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
         "patchSetId": 1
@@ -139,6 +247,24 @@
       "writtenOn": "2025-02-14T05:07:01Z",
       "side": 1,
       "message": "This comment is in the wrong position, and probably not needed anyway.",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9492f872_b1d4a211",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T07:59:35Z",
+      "side": 1,
+      "message": "Remove done.",
+      "parentUuid": "72eee326_bab08121",
       "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +351,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37c397df_30a67e14",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T07:59:35Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "60dca6fa_3aed7d89",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ab47639_b3afdc4f",
         "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
         "patchSetId": 1
@@ -236,6 +380,24 @@
       "writtenOn": "2025-02-14T05:07:01Z",
       "side": 1,
       "message": "```suggestion\n#define IPI_UNAVAILABLE\t -3 /* can\u0027t find this IPI */\n```\n\n\"unavailable\" is probably not the right name? Perhaps \"not found\"?",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4eeb083_d0d4a457",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T07:59:35Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "7ab47639_b3afdc4f",
       "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -259,6 +421,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b43de53f_0cf75748",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T07:59:35Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "5f26dbfc_c1fdf8bb",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c725f228_c39dd650",
         "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
         "patchSetId": 1
@@ -270,6 +450,24 @@
       "writtenOn": "2025-02-14T05:07:01Z",
       "side": 1,
       "message": "```suggestion\n#define IPI_NO_MEMORY\t\t -5 /* message length is larger than defined */\n```",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76100d71_b772cf37",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T07:59:35Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "c725f228_c39dd650",
       "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -310,6 +508,30 @@
       "writtenOn": "2025-02-14T05:07:01Z",
       "side": 1,
       "message": "This is currently not used. I assume this status code should be some field in `struct mtk_ipi_info`.\n\nAlso, please use lower case name for the enum type, such as `enum mtk_ipi_status`.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f44e9c_52142e13",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T07:59:35Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "9fa9f3f3_d19a709b",
       "range": {
         "startLine": 39,
         "startChar": 0,
@@ -368,6 +590,24 @@
       "writtenOn": "2025-02-14T05:07:01Z",
       "side": 1,
       "message": "This is a bad idea, as it exposes the I/O region to other users.\n\nI assume this is for reading the message on RX? Please make the IRQ handler read out the message instead.",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "221b2263_a2b78976",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-19T07:59:35Z",
+      "side": 1,
+      "message": "Just as we talk,",
+      "parentUuid": "79731c05_90000ddb",
       "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

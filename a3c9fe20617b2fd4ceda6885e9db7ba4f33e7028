@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4664cf4_e2cd1260",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "This part is not true. Please remove it.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 42
+      },
+      "revId": "a3c9fe20617b2fd4ceda6885e9db7ba4f33e7028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2879d6c_826fa58c",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem needed?",
+      "revId": "a3c9fe20617b2fd4ceda6885e9db7ba4f33e7028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

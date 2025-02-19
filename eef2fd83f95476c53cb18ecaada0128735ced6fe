@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "461d5b64_b57b1027",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e12240e3_73687d00",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "995dc310_12f6932d",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "done.",
       "parentUuid": "995dc310_12f6932d",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c4f4cd_e1d67b00",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "I don\u0027t see it now that there is a received copy in priv data.",
+      "parentUuid": "e4c45539_60f04bbd",
       "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -108,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb629f4d_9f49ddd3",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "Only the second part of the comment was implemented.",
+      "parentUuid": "6807f67e_279fa621",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9df988e_e81598f9",
         "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
         "patchSetId": 1
@@ -141,6 +195,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dddbdff3_c0e52f3f",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b3959ddf_91cc4da2",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab29e897_341295f0",
@@ -154,6 +226,30 @@
       "writtenOn": "2025-02-14T05:07:01Z",
       "side": 1,
       "message": "```suggestion\n\t\treturn -EBUSY;\n```\n\nThe error code returned from the `.send_data` callback does not get passed back to the user. If you want to pass status codes back, you likely need to put it in `struct mtk_ipi_info`.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 23
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d986cd_962d0d64",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab29e897_341295f0",
       "range": {
         "startLine": 74,
         "startChar": 0,
@@ -199,6 +295,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "907d0a1b_d3a6d44a",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a005c4a2_70387e1b",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49f31fba_7aa6c0b6",
@@ -230,6 +344,24 @@
       "side": 1,
       "message": "When txdone is called, it is actually difficult to determine the status. Regardless of the value, it is hard to be 100% sure whether the firmware has already operated, is currently operating, or has not yet operated.",
       "parentUuid": "49f31fba_7aa6c0b6",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecaccd9c_fe07c594",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "I see. This is slightly worrying though. When the current TX is marked as done, the core is free to send the next queued up message. If the firmware has not finished copying the data, it would get overwritten.",
+      "parentUuid": "2ffed895_bb1ea8bd",
       "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -269,6 +401,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ff46261_044fa3e7",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9492f872_b1d4a211",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b5eddd5_d5ffc9d3",
@@ -282,6 +432,30 @@
       "writtenOn": "2025-02-14T05:07:01Z",
       "side": 1,
       "message": "```suggestion\n\tret \u003d devm_request_irq(irq, mtk_vcp_mbox_irq,\n\t\t\t       IRQF_NO_SUSPEND,\n\t\t\t       dev_name(dev), mbox-\u003echans);\n```\n\nUse the `devm_` version. The trigger type is not needed; the core will automatically fetch it from DT.\n\nAlso, is `IRQF_NO_SUSPEND` necessary?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 33
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac00c82_10a77f57",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b5eddd5_d5ffc9d3",
       "range": {
         "startLine": 135,
         "startChar": 0,
@@ -323,6 +497,24 @@
       "side": 1,
       "message": "done.",
       "parentUuid": "36806ad5_10a78c20",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fceb16a2_11ca4c19",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "70d6d4fd_92d97293",
       "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -409,6 +601,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a32944f2_5e0c7ca8",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "was removed.",
+      "parentUuid": "37c397df_30a67e14",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ab47639_b3afdc4f",
@@ -440,6 +650,24 @@
       "side": 1,
       "message": "done.",
       "parentUuid": "7ab47639_b3afdc4f",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6c0d55_c1db4e3e",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "was removed.",
+      "parentUuid": "e4eeb083_d0d4a457",
       "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -479,6 +707,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "263da89b_41cd361a",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "was removed.",
+      "parentUuid": "b43de53f_0cf75748",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c725f228_c39dd650",
@@ -510,6 +756,24 @@
       "side": 1,
       "message": "done",
       "parentUuid": "c725f228_c39dd650",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec7f59c_1f51afc7",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "was removed.",
+      "parentUuid": "76100d71_b772cf37",
       "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -551,6 +815,30 @@
       "side": 1,
       "message": "done",
       "parentUuid": "0f881d1c_8e8f6369",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 2
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c1f3c7_184aa011",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "was removed.",
+      "parentUuid": "5d309d41_ec3b15d8",
       "range": {
         "startLine": 34,
         "startChar": 0,
@@ -632,6 +920,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e87b433_f0a8cfaf",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "was removed.",
+      "parentUuid": "adcad94d_821768ac",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 2
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbfec4e5_8b0d447e",
@@ -663,6 +975,24 @@
           ]
         }
       ],
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a3e4c9_53629f86",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "invalid now that the enum was removed.",
+      "parentUuid": "cbfec4e5_8b0d447e",
       "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -720,6 +1050,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5943200_b6179dd0",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a8dcf68a_95d2a0a3",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f9155c0_a4594a0c",
@@ -757,6 +1105,30 @@
       "side": 1,
       "message": "done",
       "parentUuid": "5f9155c0_a4594a0c",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 0
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "459e46a4_305f00aa",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-19T09:01:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ddad18e8_a7bc5026",
       "range": {
         "startLine": 53,
         "startChar": 0,

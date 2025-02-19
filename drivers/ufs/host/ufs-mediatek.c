@@ -1791,7 +1791,8 @@ static int ufs_mtk_system_suspend(struct device *dev)
 	if (ret)
 		return ret;
 
-	ufs_mtk_dev_vreg_set_lpm(hba, true);
+	dev_notice(dev, "[UFS-debug]%s - %d\n", __func__, __LINE__);
+	//ufs_mtk_dev_vreg_set_lpm(hba, true);
 
 	if (ufs_mtk_is_rtff_mtcmos(hba))
 		ufs_mtk_mtcmos_ctrl(false, res);
@@ -1804,7 +1805,8 @@ static int ufs_mtk_system_resume(struct device *dev)
 	struct ufs_hba *hba = dev_get_drvdata(dev);
 	struct arm_smccc_res res;
 
-	ufs_mtk_dev_vreg_set_lpm(hba, false);
+	dev_notice(dev, "[UFS-debug]%s - %d\n", __func__, __LINE__);
+	//ufs_mtk_dev_vreg_set_lpm(hba, false);
 
 	if (ufs_mtk_is_rtff_mtcmos(hba))
 		ufs_mtk_mtcmos_ctrl(true, res);
@@ -1824,7 +1826,8 @@ static int ufs_mtk_runtime_suspend(struct device *dev)
 	if (ret)
 		return ret;
 
-	ufs_mtk_dev_vreg_set_lpm(hba, true);
+	dev_notice(dev, "[UFS-debug]%s - %d\n", __func__, __LINE__);
+	//ufs_mtk_dev_vreg_set_lpm(hba, true);
 
 	if (ufs_mtk_is_rtff_mtcmos(hba))
 		ufs_mtk_mtcmos_ctrl(false, res);
@@ -1840,7 +1843,8 @@ static int ufs_mtk_runtime_resume(struct device *dev)
 	if (ufs_mtk_is_rtff_mtcmos(hba))
 		ufs_mtk_mtcmos_ctrl(true, res);
 
-	ufs_mtk_dev_vreg_set_lpm(hba, false);
+	dev_notice(dev, "[UFS-debug]%s - %d\n", __func__, __LINE__);
+	//ufs_mtk_dev_vreg_set_lpm(hba, false);
 
 	return ufshcd_runtime_resume(dev);
 }

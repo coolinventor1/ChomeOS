@@ -1811,7 +1811,7 @@
 
 		u3phy0: xs-phy0@11e80000 {
 			compatible = "mediatek,mt8189-xsphy", "mediatek,xsphy";
-			reg = <0 0x11e83000 0 0x200>;
+			reg = <0 0x11e80000 0 0x200>;
 			#address-cells = <2>;
 			#size-cells = <2>;
 			ranges;

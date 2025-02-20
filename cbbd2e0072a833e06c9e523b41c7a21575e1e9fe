@@ -85,6 +85,23 @@
       "parentUuid": "c85031bb_2165531d",
       "revId": "cbbd2e0072a833e06c9e523b41c7a21575e1e9fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb89b735_4406f2bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3875375
+      },
+      "writtenOn": "2025-02-20T11:43:45Z",
+      "side": 1,
+      "message": "Hi Andrey and Jan,\n\nThanks for reviewing!\n\nDespite your CQ+2s the Code-Owners requirement isn\u0027t met:\nthe per-file \u0027?\u0027 icon shows \u0027No reviewer owns this file\u0027,\nif I understand correctly.\n\nPlease, is this something you can adjust from your end,\nor that I could, from here? (I\u0027m learning the process.)\n\nThanks again.",
+      "revId": "cbbd2e0072a833e06c9e523b41c7a21575e1e9fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

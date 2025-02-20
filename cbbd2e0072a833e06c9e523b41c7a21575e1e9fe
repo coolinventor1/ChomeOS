@@ -67,6 +67,24 @@
       "message": "Jan, are you a good 2nd reviewer based on previous familiarity with the area, or can you suggest somebody else?",
       "revId": "cbbd2e0072a833e06c9e523b41c7a21575e1e9fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75a0d04_a0104880",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2025-02-20T11:21:01Z",
+      "side": 1,
+      "message": "LGTM.",
+      "parentUuid": "c85031bb_2165531d",
+      "revId": "cbbd2e0072a833e06c9e523b41c7a21575e1e9fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

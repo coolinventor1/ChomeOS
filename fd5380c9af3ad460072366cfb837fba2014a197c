@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71b697f7_d211d83b",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-02-20T22:30:42Z",
+      "side": 1,
+      "message": "\u003e No.  Is it already on your plate?  Or, I can take a look of it.\n\nNo it isn\u0027t on my plate. Can you take it up?\n\n\u003e \n\u003e FWIW, cros-keyboard-leds has similar logic in the probe() [3].\n\u003e \n\u003e [3] https://elixir.bootlin.com/linux/v6.13/source/drivers/platform/chrome/cros_kbd_led_backlight.c#L234\n\nThanks.\n\n\u003e Ok, so then the check for dev-\u003efwnode can be dropped to simplify.\n\nLeaving unresolved for this.",
+      "parentUuid": "14edefa4_53fa0290",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 48
+      },
+      "revId": "fd5380c9af3ad460072366cfb837fba2014a197c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04860ff5_6988d578",
         "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
         "patchSetId": 3

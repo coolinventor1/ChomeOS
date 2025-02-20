@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f75f547_69c38cca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3873360
+      },
+      "writtenOn": "2025-02-20T11:45:51Z",
+      "side": 1,
+      "message": "Sure, I thought that FROMLIST should be used when the patch comes from some public mailing list, but I can use it when fixing a patch that came from list, is that correct?",
+      "parentUuid": "8fb7e719_04e1ea96",
+      "revId": "cbfeedbb3129ce795f3dc7c5eb704fee56d8e7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ef7af7b_78418ad8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "And also `UPSTREAM-TASK\u003db:386306093` for tracking purpose.",
       "parentUuid": "7ef7af7b_78418ad8",
+      "revId": "cbfeedbb3129ce795f3dc7c5eb704fee56d8e7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e28be89_0d95ca1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3873360
+      },
+      "writtenOn": "2025-02-20T11:45:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50e946a7_8d11555a",
       "revId": "cbfeedbb3129ce795f3dc7c5eb704fee56d8e7f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

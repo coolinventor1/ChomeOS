@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a8bbc3_8d1f981b",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-20T07:09:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "614fdb34_706b6194",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d93e6d5e_dc6fd6c6",
@@ -192,6 +210,24 @@
       "side": 1,
       "message": "It would probably make more sense to translate this back to pin_id, slot_idx and len? \u003d\u003d\u003e I move this information into mtk_vcp_ipi.c",
       "parentUuid": "eb629f4d_9f49ddd3",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4f081d_b68fa10a",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-20T07:09:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e2e8a892_292dd7c2",
       "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -420,6 +456,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27eb3512_f4d51318",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-20T07:09:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7b1e76e9_66950aef",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72eee326_bab08121",
@@ -610,6 +664,30 @@
       "side": 1,
       "message": "modify.",
       "parentUuid": "331e4db3_664802a4",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "679a51c2_14b76d66",
+        "filename": "include/linux/mailbox/mtk-vcp-mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-20T07:09:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0478f8c6_58478481",
       "range": {
         "startLine": 13,
         "startChar": 0,

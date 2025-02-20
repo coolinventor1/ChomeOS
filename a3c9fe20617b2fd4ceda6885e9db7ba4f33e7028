@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c4d7078_8d524f0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-20T07:09:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "464fd8f1_cab2bc9b",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 42
+      },
+      "revId": "a3c9fe20617b2fd4ceda6885e9db7ba4f33e7028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2879d6c_826fa58c",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "done.",
       "parentUuid": "a2879d6c_826fa58c",
+      "revId": "a3c9fe20617b2fd4ceda6885e9db7ba4f33e7028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4141282_f8dfc9cc",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-20T07:09:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cd855a25_c5850dd3",
       "revId": "a3c9fe20617b2fd4ceda6885e9db7ba4f33e7028",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

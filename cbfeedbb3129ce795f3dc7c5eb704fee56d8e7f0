@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29441d61_c901c5fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-20T11:54:55Z",
+      "side": 1,
+      "message": "Correct, except that following the `FIXUP:` tag it should be the original CL title being fixed (in this case, CL:6109427 as `FROMLIST: mailbox: Add power_get/power_put API to mbox_chan_ops`), so people can link the fixup to its original patch easier.",
+      "parentUuid": "7f75f547_69c38cca",
+      "revId": "cbfeedbb3129ce795f3dc7c5eb704fee56d8e7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ef7af7b_78418ad8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2

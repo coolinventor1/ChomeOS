@@ -39,6 +39,30 @@
       },
       "revId": "f9bae060031d84244bd91d9e0e944899499ad779",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68778411_9aed6d2c",
+        "filename": "drivers/media/virtio/virtio_video_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-02-20T06:17:33Z",
+      "side": 1,
+      "message": "Right, and it was a memory leak. I decided to go ahead and just free them here, with a proper comment, to avoid new bugs being added, e.g. by someone else freeing it using regular kfree().",
+      "parentUuid": "17c47a81_588af05c",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 45
+      },
+      "revId": "f9bae060031d84244bd91d9e0e944899499ad779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

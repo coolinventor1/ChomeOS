@@ -16,6 +16,23 @@
       "message": "@fshao@chromium.org @treapking@chromium.org Do you have any interest in completing this CL or know of someone who is interested? The task would be to upstream the hub driver patch and write the binding for the parade hub.",
       "revId": "cad8be090cfeff43bf3ce1d64eba9c00c1ffbd98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9131ba81_c690580a",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-20T11:02:00Z",
+      "side": 1,
+      "message": "Note that we also need this in `chromiumos-mediatek-mt8196.flavour.config`. I think it\u0027s fine to keep this line in the common MTK splitconfig.\n\nWe forked the splitconfig so that MT8196 can use MTK\u0027s downstream GPU driver and configs without breaking the others.",
+      "revId": "cad8be090cfeff43bf3ce1d64eba9c00c1ffbd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -653,8 +653,13 @@ static void radeon_gem_va_update_vm(struct radeon_device *rdev,
 	if (r)
 		goto error_unlock;
 
+<<<<<<< HEAD   (d4fcea FROMLIST: soc: mediatek: mtk-socinfo: Restructure SoC attrib)
 	if (bo_va->it.start)
 		r = radeon_vm_bo_update(rdev, bo_va, bo_va->bo->tbo.resource);
+=======
+	if (bo_va->it.start && bo_va->bo)
+		r = radeon_vm_bo_update(rdev, bo_va, &bo_va->bo->tbo.mem);
+>>>>>>> BRANCH (f0a533 Linux 5.10.234)
 
 error_unlock:
 	mutex_unlock(&bo_va->vm->mutex);

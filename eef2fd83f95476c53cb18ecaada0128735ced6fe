@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "614fdb34_706b6194",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-20T06:54:00Z",
+      "side": 1,
+      "message": "Yes, I put it into priv data.\nstruct mtk_vcp_mbox_priv {\n\tvoid __iomem *base;\n\tstruct device *dev;\n\tstruct mbox_controller mbox;\n\tconst struct mtk_vcp_mbox_cfg *cfg;\n\tstruct mtk_ipi_info ipi_recv;\n};",
+      "parentUuid": "24c4f4cd_e1d67b00",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d93e6d5e_dc6fd6c6",
         "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
         "patchSetId": 1
@@ -156,6 +174,24 @@
       "side": 1,
       "message": "Only the second part of the comment was implemented.",
       "parentUuid": "6807f67e_279fa621",
+      "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e8a892_292dd7c2",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-20T06:54:00Z",
+      "side": 1,
+      "message": "It would probably make more sense to translate this back to pin_id, slot_idx and len? \u003d\u003d\u003e I move this information into mtk_vcp_ipi.c",
+      "parentUuid": "eb629f4d_9f49ddd3",
       "revId": "eef2fd83f95476c53cb18ecaada0128735ced6fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

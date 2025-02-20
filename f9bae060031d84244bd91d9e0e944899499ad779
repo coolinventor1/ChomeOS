@@ -16,6 +16,29 @@
       "message": "Added some comments to explain why we can\u0027t free those buffers and also patched out a (tiny) memory leak in the success scenario.",
       "revId": "f9bae060031d84244bd91d9e0e944899499ad779",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c47a81_588af05c",
+        "filename": "drivers/media/virtio/virtio_video_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-02-20T06:16:29Z",
+      "side": 1,
+      "message": "In the old code the buffers were released only on error.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 45
+      },
+      "revId": "f9bae060031d84244bd91d9e0e944899499ad779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

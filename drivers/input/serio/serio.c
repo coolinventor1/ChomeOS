@@ -93,9 +93,9 @@ static int serio_bind_driver(struct serio *serio, struct serio_driver *drv)
 
 	if (serio_match_port(drv->id_table, serio)) {
 
-		serio->dev.driver = &drv->driver;
+		WRITE_ONCE(serio->dev.driver, &drv->driver);
 		if (serio_connect_driver(serio, drv)) {
-			serio->dev.driver = NULL;
+			WRITE_ONCE(serio->dev.driver, NULL);
 			return -ENODEV;
 		}
 
@@ -106,7 +106,7 @@ static int serio_bind_driver(struct serio *serio, struct serio_driver *drv)
 				 serio->phys, serio->name,
 				 drv->description, error);
 			serio_disconnect_driver(serio);
-			serio->dev.driver = NULL;
+			WRITE_ONCE(serio->dev.driver, NULL);
 			return error;
 		}
 	}

@@ -3043,7 +3043,7 @@ static int __ipmi_bmc_register(struct ipmi_smi *intf,
 			goto out;
 		}
 
-		bmc->pdev.dev.driver = &ipmidriver.driver;
+		WRITE_ONCE(bmc->pdev.dev.driver, &ipmidriver.driver);
 		bmc->pdev.id = rv;
 		bmc->pdev.dev.release = release_bmc_device;
 		bmc->pdev.dev.type = &bmc_device_type;

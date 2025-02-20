@@ -14,6 +14,10 @@
 		interrupt-controller;
 		#interrupt-cells = <2>;
 
+		mtk-spmi-pmic-debug {
+			compatible = "mediatek,spmi-pmic-debug";
+		};
+
 		pmic_adc: mt6363-auxadc {
 			compatible = "mediatek,mt6363-auxadc";
 			#io-channel-cells = <1>;

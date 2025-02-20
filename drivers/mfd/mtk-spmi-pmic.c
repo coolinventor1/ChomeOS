@@ -132,6 +132,9 @@ static const struct mfd_cell mt6363_devs[] = {
 		.resources = mt6363_regulators_resources,
 		.of_compatible = "mediatek,mt6363-regulator",
 	}, {
+		.name = "mt-pmic",
+		.of_compatible = "mediatek,spmi-pmic-debug",
+	}, {
 		.name = "mtk-pmic-keys",
 		.num_resources = ARRAY_SIZE(mt6363_keys_resources),
 		.resources = mt6363_keys_resources,
@@ -156,6 +159,9 @@ static const struct mfd_cell mt6373_devs[] = {
 		.num_resources = ARRAY_SIZE(mt6373_regulators_resources),
 		.resources = mt6373_regulators_resources,
 		.of_compatible = "mediatek,mt6373-regulator",
+	}, {
+		.name = "second-pmic",
+		.of_compatible = "mediatek,spmi-pmic-debug",
 	}, {
 		.name = "mt6373-auxadc",
 		.of_compatible = "mediatek,mt6373-auxadc",

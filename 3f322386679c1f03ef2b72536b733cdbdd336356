@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "268cbbcb_d11b18bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-20T11:29:26Z",
+      "side": 1,
+      "message": "`CHROMIUM: `",
+      "revId": "3f322386679c1f03ef2b72536b733cdbdd336356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9244b406_67c7abdc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-20T11:29:26Z",
+      "side": 1,
+      "message": "And update the message to be more specific if possbile.",
+      "revId": "3f322386679c1f03ef2b72536b733cdbdd336356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0814d2e_64eed390",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-20T11:29:26Z",
+      "side": 1,
+      "message": "```\nBUG\u003db:...\nTEST\u003d...\nUPSTREAM-TASK\u003db:...\n```",
+      "revId": "3f322386679c1f03ef2b72536b733cdbdd336356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

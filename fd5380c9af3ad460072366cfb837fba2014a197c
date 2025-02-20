@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8d1fa7_67be62ed",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2025-02-20T23:53:32Z",
+      "side": 1,
+      "message": "\u003e Leaving unresolved for this.\n\nfixed in patchset 5, resolving this comment.",
+      "parentUuid": "71b697f7_d211d83b",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 48
+      },
+      "revId": "fd5380c9af3ad460072366cfb837fba2014a197c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04860ff5_6988d578",

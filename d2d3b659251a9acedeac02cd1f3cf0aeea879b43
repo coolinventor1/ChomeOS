@@ -34,6 +34,24 @@
       "parentUuid": "4fab86e2_cc753135",
       "revId": "d2d3b659251a9acedeac02cd1f3cf0aeea879b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b12758_dd0c22c1",
+        "filename": "Documentation/devicetree/bindings/chrome/google,cros-ec-ucsi.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-02-20T22:29:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fac8d5cb_50d6280f",
+      "revId": "d2d3b659251a9acedeac02cd1f3cf0aeea879b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14edefa4_53fa0290",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-02-20T03:27:33Z",
+      "side": 1,
+      "message": "No.  Is it already on your plate?  Or, I can take a look of it.\n\nFWIW, cros-keyboard-leds has similar logic in the probe() [3].\n\n[3] https://elixir.bootlin.com/linux/v6.13/source/drivers/platform/chrome/cros_kbd_led_backlight.c#L234",
+      "parentUuid": "a60d272c_43689e38",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 48
+      },
+      "revId": "fd5380c9af3ad460072366cfb837fba2014a197c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04860ff5_6988d578",
         "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
         "patchSetId": 3

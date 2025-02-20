@@ -87,6 +87,30 @@
       },
       "revId": "f9bae060031d84244bd91d9e0e944899499ad779",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3857ee_126eaaa9",
+        "filename": "drivers/media/virtio/virtio_video_driver.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-02-20T06:21:59Z",
+      "side": 1,
+      "message": "Thanks for being cautious! I double checked that nobody really assigns pointers into those buffers in the code, although sadly in C we can\u0027t really prevent anyone from doing it in the future...",
+      "parentUuid": "e6ec5d41_d808f186",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 45
+      },
+      "revId": "f9bae060031d84244bd91d9e0e944899499ad779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

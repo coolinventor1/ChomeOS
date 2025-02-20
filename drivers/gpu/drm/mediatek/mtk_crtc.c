@@ -861,6 +861,7 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 		if (!cmdq_handle)
 			mtk_crtc->pending_async_planes = false;
 	}
+	mtk_crtc->config_updating = false;
 }
 
 static void mtk_crtc_update_config(struct mtk_crtc *mtk_crtc, bool needs_vblank)

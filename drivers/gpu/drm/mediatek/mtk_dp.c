@@ -2279,6 +2279,10 @@ static int mtk_dp_wait_hpd_asserted(struct drm_dp_aux *mtk_aux, unsigned long wa
 	struct mtk_dp *mtk_dp = container_of(mtk_aux, struct mtk_dp, aux);
 	u32 val;
 	int ret;
+	void *TOP_CLK = ioremap(0x1000c040, 0x4);
+	void *edp_power = ioremap(0x31B50074, 0x4);
+
+	dev_info(mtk_dp->dev, "%s edp top_clk=%x power=%x \n", __func__, readl(TOP_CLK), readl(edp_power));
 
 	if (mtk_dp->data->edp_ver)
 		ret = regmap_read_poll_timeout(mtk_dp->regs, REG_364C_AUX_TX_P0,
@@ -3137,7 +3141,7 @@ static int mtk_dp_suspend(struct device *dev)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 
-	dev_dbg(mtk_dp->dev, "%s usage_count %d\n",
+	dev_info(mtk_dp->dev, "%s usage_count %d\n",
 		__func__, atomic_read(&dev->power.usage_count));
 
 	mtk_dp_power_disable(mtk_dp);
@@ -3152,7 +3156,7 @@ static int mtk_dp_suspend(struct device *dev)
 	if (mtk_dp->pwr_regs)
 		mtk_edp_pm_ctl(mtk_dp, false);
 
-	dev_dbg(mtk_dp->dev, "%s usage_count %d\n", __func__,
+	dev_info(mtk_dp->dev, "%s usage_count %d\n", __func__,
 		 atomic_read(&dev->power.usage_count));
 
 	return 0;
@@ -3161,9 +3165,12 @@ static int mtk_dp_suspend(struct device *dev)
 static int mtk_dp_resume(struct device *dev)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+	void *TOP_CLK = ioremap(0x1000c040, 0x4);
+	void *edp_power = ioremap(0x31B50074, 0x4);
 
-	dev_dbg(mtk_dp->dev, "%s usage_count %d\n", __func__,
+	dev_info(mtk_dp->dev, "%s usage_count %d\n", __func__,
 		 atomic_read(&dev->power.usage_count));
+	dev_info(mtk_dp->dev, "%s before edp top_clk=%x power=%x \n", __func__, readl(TOP_CLK), readl(edp_power));
 
 	/* TODO: clean up it after shutting down eDP power correctly. */
 	pm_runtime_get_sync(dev);
@@ -3174,14 +3181,13 @@ static int mtk_dp_resume(struct device *dev)
 	if (mtk_dp->power_clk)
 		clk_prepare_enable(mtk_dp->power_clk);
 
+	dev_info(mtk_dp->dev, "%s usage_count %d\n", __func__,
+		 atomic_read(&dev->power.usage_count));
 	mtk_dp_init_port(mtk_dp);
 	if (mtk_dp->bridge.type != DRM_MODE_CONNECTOR_eDP)
 		mtk_dp_hwirq_enable(mtk_dp, true);
 	mtk_dp_power_enable(mtk_dp);
-
-	dev_dbg(mtk_dp->dev, "%s usage_count %d\n", __func__,
-		 atomic_read(&dev->power.usage_count));
-
+	dev_info(mtk_dp->dev, "%s before edp top_clk=%x power=%x \n", __func__, readl(TOP_CLK), readl(edp_power));
 	return 0;
 }
 #endif

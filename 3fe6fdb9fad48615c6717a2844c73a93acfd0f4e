@@ -92,6 +92,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9588e42_eadc1580",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-21T10:14:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3380278f_e1d51412",
+      "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36015f10_af899fe7",
@@ -115,6 +133,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6f0517_7d084a01",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-21T10:14:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36015f10_af899fe7",
+      "range": {
+        "startLine": 1410,
+        "startChar": 0,
+        "endLine": 1413,
+        "endChar": 38
+      },
+      "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "101fd2ba_2da3f1e8",
@@ -128,6 +170,24 @@
       "writtenOn": "2025-01-14T07:28:19Z",
       "side": 1,
       "message": "Bogus property. Please remove.",
+      "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7bd7ad_19e19515",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-02-21T10:14:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "101fd2ba_2da3f1e8",
       "revId": "3fe6fdb9fad48615c6717a2844c73a93acfd0f4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f164c1_0419648d",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-02-21T08:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a3c50d3_bf22886b",
+      "revId": "92cd7e1204290bbee78398ab7d9277fb7a437681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "264b559a_6f176d3e",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-21T08:04:31Z",
       "side": 1,
       "message": "Don\u0027t use `pm_sleep_ptr` here.\n\n```suggestion\n\t.irq_set_wake \t\t\u003d rcs_irq_p_set_wake,\n```",
+      "revId": "92cd7e1204290bbee78398ab7d9277fb7a437681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28939e61_ab52c949",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-02-21T08:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "264b559a_6f176d3e",
       "revId": "92cd7e1204290bbee78398ab7d9277fb7a437681",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

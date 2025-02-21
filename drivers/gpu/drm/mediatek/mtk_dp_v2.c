@@ -4366,7 +4366,8 @@ static enum drm_mode_status mtk_dp_check_mode_v2(struct mtk_dp *mtk_dp,
 	}
 
 	if (mtk_dp->data->dsc_support &&
-		drm_dp_sink_supports_fec(mtk_dp->mtk_con[DP_FIRST_CON]->fec_cap)) {
+		drm_dp_sink_supports_fec(mtk_dp->mtk_con[DP_FIRST_CON]->fec_cap) &&
+		drm_dp_sink_supports_dsc(mtk_dp->mtk_con[DP_FIRST_CON]->dsc_dpcd)) {
 		pixel_clock = mtk_dp_dsc_cal_clock_v2(mode);
 		if ((pixel_clock * DP_DSC_BPP / 8) < rate) {
 			*dsc = true;

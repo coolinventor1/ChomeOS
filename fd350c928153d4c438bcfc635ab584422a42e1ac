@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4d1f3f_44548a9d",
+        "filename": "drivers/usb/typec/ucsi/cros_ec_ucsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-02-21T00:31:23Z",
+      "side": 1,
+      "message": "It looks like you can also check for an mfd cell with `mfd_get_cell()` and that would work just as well.",
+      "range": {
+        "startLine": 268,
+        "startChar": 5,
+        "endLine": 268,
+        "endChar": 28
+      },
+      "revId": "fd350c928153d4c438bcfc635ab584422a42e1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

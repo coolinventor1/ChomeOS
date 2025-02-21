@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f25c208c_fd312a62",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-21T04:16:51Z",
+      "side": 1,
+      "message": "Before this, there should be some size check to make sure `slot_ofs` and `slot_ofs + len` doesn\u0027t go beyond `MAX_SLOT_SIZE`?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "e2de6b1870648ba535da6a6a34fbfe9b22da6018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

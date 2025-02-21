@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8937bd7a_27bc3b61",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-21T06:30:49Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "8f392f2b_2ab435a9",
+      "revId": "ed046a9514c7ce76a6e90beac554504d40317c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4366d972_19a4fa1e",
         "filename": "drivers/firmware/mtk-vcp-ipc.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-21T02:45:41Z",
       "side": 1,
       "message": "`iopoll` not used.",
+      "revId": "ed046a9514c7ce76a6e90beac554504d40317c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30163b62_3b80125c",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-21T06:30:49Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "4366d972_19a4fa1e",
       "revId": "ed046a9514c7ce76a6e90beac554504d40317c21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1687e5b8_1546cb67",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-21T06:30:49Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "0b54e14c_e8de5e0b",
+      "revId": "ed046a9514c7ce76a6e90beac554504d40317c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8477a59_af6d5cca",
         "filename": "drivers/firmware/mtk-vcp-ipc.c",
         "patchSetId": 1
@@ -65,6 +119,30 @@
       "writtenOn": "2025-02-21T02:45:41Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Spellchecker: \"privde\" is a possible misspelling of \"provide\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"privde\" is a possible misspelling of \"provide\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 31,
+        "startChar": 33,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "ed046a9514c7ce76a6e90beac554504d40317c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c9250a_e7c3cf4a",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-21T06:30:49Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "a8477a59_af6d5cca",
       "range": {
         "startLine": 31,
         "startChar": 33,
@@ -100,6 +178,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee8b8109_9e3f8f09",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-21T06:30:49Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "a130e818_297f3ee3",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 35
+      },
+      "revId": "ed046a9514c7ce76a6e90beac554504d40317c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "772127e9_e99be724",
         "filename": "drivers/firmware/mtk-vcp-ipc.c",
         "patchSetId": 1
@@ -111,6 +213,30 @@
       "writtenOn": "2025-02-21T02:45:41Z",
       "side": 1,
       "message": "```suggestion\n * Return: Zero for success from mbox_send_message\n *         negative value for error\n```",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "ed046a9514c7ce76a6e90beac554504d40317c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756cf095_5bcd500a",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-21T06:30:49Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "772127e9_e99be724",
       "range": {
         "startLine": 88,
         "startChar": 0,
@@ -140,6 +266,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fce21649_d29c0898",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-21T06:30:49Z",
+      "side": 1,
+      "message": "OK, I will check it.",
+      "parentUuid": "da53a6c8_bfc75af8",
+      "revId": "ed046a9514c7ce76a6e90beac554504d40317c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "752e4924_8969e131",
         "filename": "drivers/firmware/mtk-vcp-ipc.c",
         "patchSetId": 1
@@ -151,6 +295,24 @@
       "writtenOn": "2025-02-21T02:45:41Z",
       "side": 1,
       "message": "u32 can\u0027t be `-ENOENT`.",
+      "revId": "ed046a9514c7ce76a6e90beac554504d40317c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c21de79a_5e67e218",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-21T06:30:49Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "752e4924_8969e131",
       "revId": "ed046a9514c7ce76a6e90beac554504d40317c21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

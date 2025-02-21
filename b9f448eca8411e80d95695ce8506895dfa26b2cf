@@ -22,6 +22,30 @@
       },
       "revId": "b9f448eca8411e80d95695ce8506895dfa26b2cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4196320f_f8483497",
+        "filename": "arch/arm64/boot/dts/mediatek/mt6373.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3225721
+      },
+      "writtenOn": "2025-02-21T06:30:43Z",
+      "side": 0,
+      "message": "After careful consideration, I think not to drop this.",
+      "parentUuid": "471938b0_728a5e50",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 4
+      },
+      "revId": "b9f448eca8411e80d95695ce8506895dfa26b2cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

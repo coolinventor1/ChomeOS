@@ -34,6 +34,24 @@
       "parentUuid": "bc383a58_6cf0d2fb",
       "revId": "6e81f70e0c0b5e3a44f7d7a35effa303000a36a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c20893de_3ed79e38",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-02-22T05:55:28Z",
+      "side": 1,
+      "message": "OK, I\u0027ll send another patch to change the name to `cmdq_sw_ddr_toggle` and move their clk_bulk_enable/clk_bulk_enable out of the function.",
+      "parentUuid": "2c5a1e0f_36a03a77",
+      "revId": "6e81f70e0c0b5e3a44f7d7a35effa303000a36a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

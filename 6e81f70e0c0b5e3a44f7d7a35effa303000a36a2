@@ -52,6 +52,24 @@
       "parentUuid": "2c5a1e0f_36a03a77",
       "revId": "6e81f70e0c0b5e3a44f7d7a35effa303000a36a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26ba086_3e2b21ff",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-02-22T08:40:17Z",
+      "side": 1,
+      "message": "Fixed and also refine ddr_enable part in CL:6294412",
+      "parentUuid": "c20893de_3ed79e38",
+      "revId": "6e81f70e0c0b5e3a44f7d7a35effa303000a36a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

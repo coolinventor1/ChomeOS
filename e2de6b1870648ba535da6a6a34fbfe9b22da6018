@@ -22,6 +22,30 @@
       },
       "revId": "e2de6b1870648ba535da6a6a34fbfe9b22da6018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43fedb08_ffe4dc74",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-22T09:15:28Z",
+      "side": 1,
+      "message": "Yes, I will add this check in mtk_vcp_ipc.c",
+      "parentUuid": "f25c208c_fd312a62",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "e2de6b1870648ba535da6a6a34fbfe9b22da6018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

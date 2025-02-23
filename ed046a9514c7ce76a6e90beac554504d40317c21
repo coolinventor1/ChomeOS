@@ -428,6 +428,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79e546de_00cf47da",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-23T05:25:35Z",
+      "side": 1,
+      "message": "I don\u0027t want synchronous behavior. I think it can get the return value by ipi_info",
+      "parentUuid": "cda2f4e1_e0689cab",
+      "revId": "ed046a9514c7ce76a6e90beac554504d40317c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "752e4924_8969e131",
         "filename": "drivers/firmware/mtk-vcp-ipc.c",
         "patchSetId": 1

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafd5f48_177c70ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2025-02-24T16:16:46Z",
+      "side": 1,
+      "message": "Checked in `https://android.googlesource.com/kernel/common-patches/+/refs/heads/main/android-mainline/` that no new revision of the patch is available.",
+      "revId": "c8ca430420356d4aa299c55eec9ad238746b1ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

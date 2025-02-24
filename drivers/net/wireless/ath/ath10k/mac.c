@@ -7958,6 +7958,7 @@ static void ath10k_reconfig_complete(struct ieee80211_hw *hw,
 				     enum ieee80211_reconfig_type reconfig_type)
 {
 	struct ath10k *ar = hw->priv;
+	int recovery_count;
 
 	if (reconfig_type != IEEE80211_RECONFIG_TYPE_RESTART)
 		return;
@@ -7971,7 +7972,17 @@ static void ath10k_reconfig_complete(struct ieee80211_hw *hw,
 		ath10k_info(ar, "device successfully recovered\n");
 		ar->state = ATH10K_STATE_ON;
 		ieee80211_wake_queues(ar->hw);
-		clear_bit(ATH10K_FLAG_RESTARTING, &ar->dev_flags);
+
+		if (ar->is_reset) {
+			recovery_count = atomic_inc_return(&ar->recovery_count);
+			ath10k_dbg(ar, ATH10K_DBG_BOOT,
+				   "recovery count %d\n", recovery_count);
+			atomic_dec(&ar->reset_count);
+			complete(&ar->reset_complete);
+			ar->is_reset = false;
+			atomic_set(&ar->fail_cont_count, 0);
+			ath10k_dbg(ar, ATH10K_DBG_BOOT, "reset success\n");
+		}
 	}
 
 	mutex_unlock(&ar->conf_mutex);

@@ -2313,12 +2313,68 @@ static int ath10k_init_hw_params(struct ath10k *ar)
 	return 0;
 }
 
+static int ath10k_core_restart_check(struct ath10k *ar)
+{
+        int reset_count, fail_cont_count;
+        long time_left;
+
+        /* Sometimes the recovery will fail and then the next all recovery fail,
+         * this is to avoid infinite recovery since it can not recovery success.
+         */
+        fail_cont_count = atomic_read(&ar->fail_cont_count);
+
+        if (fail_cont_count >= ATH10K_RESET_MAX_FAIL_COUNT_FINAL) {
+		ar->state = ATH10K_STATE_WEDGED;
+		ath10k_err(ar, "consecutive fail %d times, will shutdown driver!",
+			   fail_cont_count);
+		return false;
+	}
+
+        if (fail_cont_count >= ATH10K_RESET_MAX_FAIL_COUNT_FIRST &&
+            time_before(jiffies, ar->reset_fail_timeout)) {
+		ar->state = ATH10K_STATE_WEDGED;
+		ath10k_err(ar, "consecutive fail %d times with timeout, will "
+			   "shutdown driver!", fail_cont_count);
+		return false;
+	}
+
+        reset_count = atomic_inc_return(&ar->reset_count);
+
+        if (reset_count > 1) {
+                /* Sometimes it happened another reset worker before the previous one
+                 * completed, then the second reset worker will destroy the previous one,
+                 * thus below is to avoid that.
+                 */
+                ath10k_warn(ar, "already reseting count %d\n", reset_count);
+
+                reinit_completion(&ar->reset_complete);
+                time_left = wait_for_completion_timeout(&ar->reset_complete,
+                                                        ATH10K_RESET_TIMEOUT_HZ);
+
+                if (time_left) {
+                        ath10k_dbg(ar, ATH10K_DBG_BOOT, "to skip reset\n");
+                        atomic_dec(&ar->reset_count);
+                        return false;
+                }
+
+                ar->reset_fail_timeout = jiffies + ATH10K_RESET_FAIL_TIMEOUT_HZ;
+                /* Record the continuous recovery fail count when recovery failed*/
+                atomic_inc(&ar->fail_cont_count);
+        }
+
+        ar->is_reset = true;
+        atomic_set(&ar->recovery_count, 0);
+
+	return true;
+}
+
 void ath10k_core_start_recovery(struct ath10k *ar)
 {
-	if (test_and_set_bit(ATH10K_FLAG_RESTARTING, &ar->dev_flags)) {
-		ath10k_warn(ar, "already restarting\n");
+	int ret;
+
+	ret = ath10k_core_restart_check(ar);
+	if (!ret)
 		return;
-	}
 
 	queue_work(ar->workqueue, &ar->restart_work);
 }
@@ -3373,6 +3429,7 @@ struct ath10k *ath10k_core_create(size_t priv_size, struct device *dev,
 	init_completion(&ar->bss_survey_done);
 	init_completion(&ar->peer_delete_done);
 	init_completion(&ar->peer_stats_info_complete);
+	init_completion(&ar->reset_complete);
 
 	INIT_DELAYED_WORK(&ar->scan.timeout, ath10k_scan_timeout_work);
 

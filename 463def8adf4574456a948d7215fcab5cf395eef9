@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6ada7e_72978b15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-24T08:56:42Z",
+      "side": 1,
+      "message": "One question while searching for `ufs_mtk_dev_vreg_set_lpm()` usages: is it intended that this is called in `ufs_mtk_resume()` but not `ufs_mtk_suspend()`?",
+      "revId": "463def8adf4574456a948d7215fcab5cf395eef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

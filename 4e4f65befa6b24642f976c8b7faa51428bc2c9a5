@@ -1,0 +1,232 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1f17c48_4c078f8c",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-24T08:38:39Z",
+      "side": 1,
+      "message": "Style recommendation:\nYou can invert this and redeuce the indentation of the following lines.\n```suggestion\n\t\tif (!(BIT(mbox_recv-\u003epin_index) \u0026 ipi_info-\u003eirq_status))\n\t\t\tcontinue;\n\n\t\ttable \u003d \u0026ipidev-\u003etable[mbox_recv-\u003eipi_id];\n```",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 45
+      },
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b49fb5_2751014f",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-24T08:38:39Z",
+      "side": 1,
+      "message": "I don\u0027t think `atomic_t` works this way. Just read it directly?\n\n```suggestion\n\tif (table-\u003erecv_opt \u003d\u003d MBOX_RECV_MESSAGE || atomic_read(\u0026table-\u003eholder))\n```",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 66
+      },
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48c1937_3040c817",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-24T08:38:39Z",
+      "side": 1,
+      "message": "Combined with the caller, this seems like a strange structure: partially update the entry, and have the caller update the other part.\n\nI would make it fill in all fields directly. Also, it doesn\u0027t need to take the full `mtk_ipi_chan_table[]`, just the particular entry it is updating. And `mbox_send` and by extension `mbdev` can be `const`.\n\nAlso, `table-\u003embox` is `u32`, so it can\u0027t actually take `-ENOENT`, even though it works.\n\n```suggestion\nstatic int mtk_fill_in_entry(struct mtk_ipi_chan_table *entry, const u32 ipi_id,\n\t\t\t     const struct mtk_mbox_table *mbdev)\n{\n\tconst struct mtk_mbox_send_table *mbox_send \u003d mbdev-\u003esend_table;\n\tu32 index;\n\n\tfor (index \u003d 0; index \u003c mbdev-\u003esend_count; index++) {\n\t\tif (ipi_id !\u003d mbox_send[index].ipi_id)\n\t\t\tcontinue;\n\n\t\tentry-\u003esend_ofs \u003d mbox_send[index].offset;\n\t\tentry-\u003esend_index \u003d mbox_send[index].pin_index;\n\t\tentry-\u003emsg_size \u003d mbox_send[index].msg_size;\n\t\tentry-\u003embox \u003d mbox_send[index].mbox_id;\n\t\treturn;\n\t}\n\n\tentry-\u003embox \u003d -ENOENT;\n}\n```",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 1
+      },
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4e447f_3df3c278",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-24T08:38:39Z",
+      "side": 1,
+      "message": "It\u0027s unclear how this function is supposed to be used. Is it supposed to be called from the probe function?\n\nBased on line 339, this can only be called once for each `mtk_vcp_ipc` instance.",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b279c009_2d9c1b74",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-24T08:38:39Z",
+      "side": 1,
+      "message": "Missing `vfree()` here.",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0ce3a6_ab2cbc6a",
+        "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-24T08:38:39Z",
+      "side": 1,
+      "message": "```suggestion\n#define IPI_BUSY\t\t -2 /* the ipi has be registered */\n```",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df79292_48b3c18a",
+        "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-24T08:38:39Z",
+      "side": 1,
+      "message": "```suggestion\n#define IPI_MSG_TOO_BIG\t\t -5 /* message length is larger than defined */\n```",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a290f224_4f166403",
+        "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-24T08:38:39Z",
+      "side": 1,
+      "message": "```suggestion\n#define IPI_WAIT_ACK_TIMEOUT\t -7 /* polling or wait for ack ipi timeout */\n```",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697e59b2_1c1feaa0",
+        "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-24T08:38:39Z",
+      "side": 1,
+      "message": "This isn\u0027t used.",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00fc5ae2_b8e91aed",
+        "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-24T08:38:39Z",
+      "side": 1,
+      "message": "This needs to be forward declared like `mtk_ipi_chan_table`.",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16f22f2_2d3f4db9",
+        "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-24T08:38:39Z",
+      "side": 1,
+      "message": "This isn\u0027t used anywhere.",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe277985_b46d6a6e",
+        "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-24T08:38:39Z",
+      "side": 1,
+      "message": "Notes from today\u0027s meeting:\n\nThese can be mapped back to the mailbox API if we rewrite the whole IPC middle layer using the mailbox framework to implement a virtual mailbox controller:\n\n- `mtk_vcp_ipc_device_register()` -\u003e `mbox_controller_register()`\n- `mtk_vcp_ipc_send()` -\u003e `mbox_send_message()`\n- `mtk_vcp_ipc_send_compl()` -\u003e `mbox_send_message()` with `.tx_block` and `.tx_tout` set in `struct mbox_client`\n- `mtk_vcp_mbox_ipc_register()` -\u003e `mbox_request_channel*()`\n  - Or implement custom `mtk_vcp_mbox_request_channel()` with `mbox_bind_client()` like `pcc_mbox_request_channel()`\n- `mtk_vcp_mbox_ipc_unregister()` -\u003e `mbox_free_channel()`",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 75
+      },
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

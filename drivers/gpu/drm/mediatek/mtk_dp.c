@@ -2277,10 +2277,14 @@ static int mtk_dp_wait_hpd_asserted(struct drm_dp_aux *mtk_aux, unsigned long wa
 	u32 val;
 	int ret;
 
-	if (mtk_dp->data->edp_ver)
+	printk("xzq-2280 wait_us=%lu edp_ver=%d\n", wait_us, mtk_dp->data->edp_ver);
+
+	if (mtk_dp->data->edp_ver) {
 		ret = regmap_read_poll_timeout(mtk_dp->regs, REG_364C_AUX_TX_P0,
 					       val, !!(val & HPD_STATUS_DP_AUX_TX_P0_MASK),
 					       wait_us / 100, wait_us);
+		printk("xzq-2286 REG_364C_AUX_TX_P0 value=%d\n", val);
+	}
 	else
 		ret = regmap_read_poll_timeout(mtk_dp->regs, MTK_DP_TRANS_P0_3414,
 				       val, !!(val & HPD_DB_DP_TRANS_P0_MASK),

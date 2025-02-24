@@ -41,6 +41,7 @@
 #include <drm/drm_device.h>
 #include <drm/drm_edid.h>
 #include <drm/drm_panel.h>
+#include <linux/pinctrl/consumer.h>
 
 /**
  * struct panel_delay - Describes delays for a simple panel.
@@ -409,10 +410,11 @@ static int panel_edp_disable(struct drm_panel *panel)
 static int panel_edp_suspend(struct device *dev)
 {
 	struct panel_edp *p = dev_get_drvdata(dev);
+	printk("xzq-413 panel_edp_suspend");
 
 	drm_dp_dpcd_set_powered(p->aux, false);
 	gpiod_set_value_cansleep(p->enable_gpio, 0);
-	regulator_disable(p->supply);
+	// regulator_disable(p->supply);
 	p->unprepared_time = ktime_get_boottime();
 
 	return 0;
@@ -460,6 +462,7 @@ static int panel_edp_prepare_once(struct panel_edp *p)
 
 	panel_edp_wait(p->unprepared_time, p->desc->delay.unprepare);
 
+	printk("xzq-464 supply enable");
 	err = regulator_enable(p->supply);
 	if (err < 0) {
 		dev_err(dev, "failed to enable supply: %d\n", err);
@@ -506,9 +509,14 @@ static int panel_edp_prepare_once(struct panel_edp *p)
 	return 0;
 
 error:
+	printk("xzq-512 supply disable");
 	drm_dp_dpcd_set_powered(p->aux, false);
 	gpiod_set_value_cansleep(p->enable_gpio, 0);
-	regulator_disable(p->supply);
+	if(err != -ETIMEDOUT)
+		regulator_disable(p->supply);
+	else
+		printk("xzq-517 keep power supply");
+
 	p->unprepared_time = ktime_get_boottime();
 
 	return err;
@@ -525,12 +533,57 @@ static int panel_edp_resume(struct device *dev)
 	struct panel_edp *p = dev_get_drvdata(dev);
 	int ret;
 	int try;
+	struct pinctrl *pinctrl;
+	struct pinctrl_state *recovery_state;
+	struct gpio_desc *gpio_desc;
+	int gpio_value;
 
 	for (try = 0; try < MAX_PANEL_PREPARE_TRIES; try++) {
 		ret = panel_edp_prepare_once(p);
 		if (ret != -ETIMEDOUT)
 			break;
 	}
+
+	printk("xzq read gpio done\n"); 
+
+	pinctrl = devm_pinctrl_get(dev);
+	if (IS_ERR(pinctrl)) {
+		dev_err(dev, "xzq Failed to get pinctrl\n");
+		return PTR_ERR(pinctrl);
+	}
+
+	// 切换到 recovery 模式
+	recovery_state = pinctrl_lookup_state(pinctrl, "get_hpd");
+	if (!IS_ERR(recovery_state))
+	pinctrl_select_state(pinctrl, recovery_state);
+
+	gpio_desc = gpiod_get_optional(dev, "test", GPIOD_IN);
+	if (IS_ERR(gpio_desc)) {
+		// 如果返回错误，打印错误信息并返回
+		if (PTR_ERR(gpio_desc) != -ENODATA) {
+			dev_err(dev, "Failed to get GPIO13\n");
+		} else {
+			dev_info(dev, "GPIO13 is not available\n");
+		}
+		return PTR_ERR(gpio_desc);
+	}
+
+	// 获取 GPIO13 的电平
+	gpio_value = gpiod_get_value(gpio_desc);
+	if (gpio_value < 0) {
+		dev_err(dev, "Failed to read GPIO13 value\n");
+	} else {
+		printk("xzq GPIO13 value: %d\n", gpio_value);  // 打印电平值，0表示低电平，1表示高电平
+	}
+	// 释放 GPIO 描述符
+	gpiod_put(gpio_desc);
+
+	// 切换到 recovery 模式
+	recovery_state = pinctrl_lookup_state(pinctrl, "default");
+	if (!IS_ERR(recovery_state))
+	pinctrl_select_state(pinctrl, recovery_state);
+
+	devm_pinctrl_put(pinctrl);
 
 	if (ret == -ETIMEDOUT)
 		dev_err(dev, "Prepare timeout after %d tries\n", try);

@@ -311,8 +311,9 @@
 };
 
 &edp_tx {
-	pinctrl-names = "default";
-	pinctrl-0 = <&edp_hpd_pin>;
+	// pinctrl-names = "default", "get_hpd";
+	// pinctrl-0 = <&edp_hpd_pin>;
+	// pinctrl-1 = <&edp_hpd_in>;
 
 	status = "okay";
 
@@ -339,7 +340,11 @@
 	aux-bus {
 		panel: panel {
 			compatible = "edp-panel";
+			pinctrl-names = "default", "get_hpd";
+			pinctrl-0 = <&edp_hpd_pin>;
+			pinctrl-1 = <&edp_hpd_in>;
 			power-supply = <&mt6373_vcn33_3>;
+			test-gpios = <&pio 13 0>;
 			backlight = <&backlight>;
 
 			status = "okay";
@@ -1023,6 +1028,14 @@
 			pinmux = <PINMUX_GPIO13__FUNC_EDP_TX_HPD>;
 			/* TODO: check this. EVB is using bias-pull-up. */
 			bias-disable;
+		};
+	};
+
+	edp_hpd_in: edp-in-pins {
+		pins-in-hpd {
+			pinmux = <PINMUX_GPIO13__FUNC_GPIO13>;
+			/* TODO: check this. EVB is using bias-pull-up. */
+			input-enable;
 		};
 	};
 

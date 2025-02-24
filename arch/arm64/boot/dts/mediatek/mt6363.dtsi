@@ -9,12 +9,12 @@
 	main_pmic: pmic@4 {
 		compatible = "mediatek,mt6363";
 		reg = <0x4 SPMI_USID>;
-		interrupts = <0x4 IRQ_TYPE_NONE>;
+		interrupts = <4>;
 		#address-cells = <0>;
 		interrupt-controller;
 		#interrupt-cells = <2>;
 
-		pmic_adc: adc {
+		pmic_adc: mt6363-auxadc {
 			compatible = "mediatek,mt6363-auxadc";
 			#io-channel-cells = <1>;
 
@@ -132,25 +132,20 @@
 			};
 		};
 
-		mt6363efuse: efuse {
+		mt6363-efuse {
 			compatible = "mediatek,mt6363-efuse";
-
-			nvmem-layout {
-				compatible = "fixed-layout";
-				#address-cells = <1>;
-				#size-cells = <1>;
-
-				mt6363_thermal_efuse: mt6363_e_data {
-					reg = <0x5e 8>;
-				};
+			#address-cells = <1>;
+			#size-cells = <1>;
+			mt6363_thermal_efuse: mt6363_e_data {
+				reg = <0x5e 8>;
 			};
 		};
 
-		mt6363consys: consys {
+		mt6363-consys {
 			compatible = "mediatek,mt6363-consys";
 		};
 
-		mt6363keys: keys {
+		mt6363keys: mt6363keys {
 			compatible = "mediatek,mt6363-keys";
 			mediatek,long-press-mode = <1>;
 			power-off-time-sec = <0>;
@@ -165,7 +160,7 @@
 			};
 		};
 
-		mt6363_pio: pinctrl {
+		mt6363_pio: mt6363-pinctrl {
 			compatible = "mediatek,mt6363-pinctrl";
 			gpio-controller;
 			#gpio-cells = <2>;

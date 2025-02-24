@@ -1946,6 +1946,11 @@ int ath10k_wmi_cmd_send(struct ath10k *ar, struct sk_buff *skb, u32 cmd_id)
 
 		ret = ath10k_wmi_cmd_send_nowait(ar, skb, cmd_id);
 
+		if (ar->state == ATH10K_STATE_WEDGED) {
+			ret = -ESHUTDOWN;
+			ath10k_err(ar, "drop wmi command %d, hardware is unreliable.", cmd_id);
+		}
+
 		if (ret && test_bit(ATH10K_FLAG_CRASH_FLUSH, &ar->dev_flags))
 			ret = -ESHUTDOWN;
 

@@ -84,6 +84,11 @@
 
 #define ATH10K_MAX_RETRY_COUNT 30
 
+#define ATH10K_RESET_TIMEOUT_HZ			(20 * HZ)
+#define ATH10K_RESET_MAX_FAIL_COUNT_FIRST	3
+#define ATH10K_RESET_MAX_FAIL_COUNT_FINAL	5
+#define ATH10K_RESET_FAIL_TIMEOUT_HZ		(20 * HZ)
+
 struct ath10k;
 
 static inline const char *ath10k_bus_str(enum ath10k_bus bus)
@@ -858,9 +863,6 @@ enum ath10k_dev_flags {
 	/* Per Station statistics service */
 	ATH10K_FLAG_PEER_STATS,
 
-	/* Indicates that ath10k device is during recovery process and not complete */
-	ATH10K_FLAG_RESTARTING,
-
 	/* protected by conf_mutex */
 	ATH10K_FLAG_NAPI_ENABLED,
 };
@@ -1193,6 +1195,15 @@ struct ath10k {
 	struct work_struct restart_work;
 	struct work_struct bundle_tx_work;
 	struct work_struct tx_complete_work;
+
+	struct work_struct reset_work;
+	atomic_t reset_count;
+	atomic_t recovery_count;
+	bool is_reset;
+	struct completion reset_complete;
+	/* continuous recovery fail count */
+	atomic_t fail_cont_count;
+	unsigned long reset_fail_timeout;
 
 	/* cycle count is reported twice for each visited channel during scan.
 	 * access protected by data_lock

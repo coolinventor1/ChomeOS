@@ -16,6 +16,23 @@
       "message": "Patch title updated, please check",
       "revId": "21fd4276b3ca817eb1574ff2f57323796d10f1c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f8f09b_fdedfc36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-24T15:19:55Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll find another reviewer to meet the review enforcement.",
+      "revId": "21fd4276b3ca817eb1574ff2f57323796d10f1c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

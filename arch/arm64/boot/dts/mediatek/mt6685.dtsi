@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+/*
+ * Copyright (c) 2022 MediaTek Inc.
+ */
+#include <dt-bindings/spmi/spmi.h>
+
+&spmi {
+	mt6685_mfd: mfd@9 {
+		compatible = "mediatek,mt6685";
+		reg = <0x9 SPMI_USID>;
+	};
+};

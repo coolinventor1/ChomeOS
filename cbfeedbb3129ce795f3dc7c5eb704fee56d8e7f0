@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c2b722_879fdc84",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3873360
+      },
+      "writtenOn": "2025-02-24T13:43:48Z",
+      "side": 1,
+      "message": "I understand now, thanks for clarifying. I just re-submitted the patch with title: \"FIXUP: FROMLIST: mailbox: Add power_get/power_put API to mbox_chan_ops\"\nplease check.",
+      "parentUuid": "29441d61_c901c5fe",
+      "revId": "cbfeedbb3129ce795f3dc7c5eb704fee56d8e7f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ef7af7b_78418ad8",

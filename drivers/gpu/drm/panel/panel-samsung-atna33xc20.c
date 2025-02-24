@@ -87,13 +87,20 @@ static int atana33xc20_resume(struct device *dev)
 	struct atana33xc20_panel *p = dev_get_drvdata(dev);
 	int hpd_asserted;
 	int ret;
-
+	void *gpio_mode = ioremap(0x1002d450, 0x4);
+	void *gpio_dir = ioremap(0x1002d050, 0x4);
+	void *gpio_in = ioremap(0x1002d250, 0x4);
+	void *gpio_out = ioremap(0x1002d150, 0x4);
 	/* T12 (Power off time) is min 500 ms */
 	atana33xc20_wait(p->powered_off_time, 500);
 
+	dev_warn(dev, "before gpio_mode=%x, gpio_dir=%x, gpio_in=%x, gpio_out=%x\n",
+			readl(gpio_mode), readl(gpio_dir), readl(gpio_in), readl(gpio_out));
 	ret = regulator_enable(p->supply);
 	if (ret)
 		return ret;
+	dev_warn(dev, "after gpio_mode=%x, gpio_dir=%x, gpio_in=%x, gpio_out=%x\n",
+			readl(gpio_mode), readl(gpio_dir), readl(gpio_in), readl(gpio_out));
 	drm_dp_dpcd_set_powered(p->aux, true);
 	p->powered_on_time = ktime_get_boottime();
 
@@ -115,8 +122,11 @@ static int atana33xc20_resume(struct device *dev)
 		}
 	} else if (p->aux->wait_hpd_asserted) {
 		ret = p->aux->wait_hpd_asserted(p->aux, HPD_MAX_US);
-
+		dev_warn(dev, "hpd assert gpio_mode=%x, gpio_dir=%x, gpio_in=%x, gpio_out=%x\n",
+				readl(gpio_mode), readl(gpio_dir), readl(gpio_in), readl(gpio_out));
 		if (ret) {
+			dev_warn(dev, "ng gpio_mode=%x, gpio_dir=%x, gpio_in=%x, gpio_out=%x\n",
+				readl(gpio_mode), readl(gpio_dir), readl(gpio_in), readl(gpio_out));
 			dev_warn(dev, "Controller error waiting for HPD: %d\n", ret);
 			goto error;
 		}

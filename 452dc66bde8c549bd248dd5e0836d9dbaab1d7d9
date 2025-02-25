@@ -33,6 +33,42 @@
       "message": "I might be missing something but I\u0027m not seeing how this flag is being used by the scheduler in this or the other CLs in the chain.",
       "revId": "452dc66bde8c549bd248dd5e0836d9dbaab1d7d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d26dc9_c4498568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-02-25T07:32:02Z",
+      "side": 1,
+      "message": "Not quite sure but I guess no.  The patch is still in android-mainline.  (And also this commit is reimporting from android-mainline.)",
+      "parentUuid": "3c677b7f_3e0333bc",
+      "revId": "452dc66bde8c549bd248dd5e0836d9dbaab1d7d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18834b1b_9141f9ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-02-25T07:32:02Z",
+      "side": 1,
+      "message": "In the following CL, \"BACKPORT: ANDROID: sched: Introduce uclamp latency and boost wrapper\":\n\n`tg-\u003elatency_sensitive`",
+      "parentUuid": "f90648f1_4d1f2326",
+      "revId": "452dc66bde8c549bd248dd5e0836d9dbaab1d7d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

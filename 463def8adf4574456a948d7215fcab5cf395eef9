@@ -33,6 +33,23 @@
       "message": "One question while searching for `ufs_mtk_dev_vreg_set_lpm()` usages: is it intended that this is called in `ufs_mtk_resume()` but not `ufs_mtk_suspend()`?",
       "revId": "463def8adf4574456a948d7215fcab5cf395eef9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed25eec_302d4a12",
+        "filename": "drivers/ufs/host/ufs-mediatek.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 3235237
+      },
+      "writtenOn": "2025-02-25T06:27:58Z",
+      "side": 1,
+      "message": "do not remove lpm flow from system suspend.",
+      "revId": "463def8adf4574456a948d7215fcab5cf395eef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -197,6 +197,7 @@ chromiumos_inode_mark_create(
 	enum chromiumos_inode_security_policy policy)
 {
 	struct chromiumos_inode_mark *inode_mark;
+	unsigned int pflags;
 	int ret;
 	size_t i;
 
@@ -217,8 +218,10 @@ chromiumos_inode_mark_create(
 	for (i = 0; i < CHROMIUMOS_NUMBER_OF_POLICIES; i++)
 		inode_mark->policies[i] = CHROMIUMOS_INODE_POLICY_INHERIT;
 
+	pflags = memalloc_nofs_save();
 	inode_mark->policies[type] = policy;
 	ret = fsnotify_add_inode_mark_locked(&inode_mark->mark, inode, 0);
+	memalloc_nofs_restore(pflags);
 	if (ret)
 		goto out;
 

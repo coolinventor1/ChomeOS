@@ -338,6 +338,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae5577ad_b142c6fc",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-26T09:51:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7a4c668_9cb5ab1d",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0ce3a6_ab2cbc6a",
@@ -405,6 +423,24 @@
       "side": 1,
       "message": "done.",
       "parentUuid": "d49ad7a3_3c731023",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ec7ba5_af20a6e0",
+        "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-26T09:51:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0247650a_c1302227",
       "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

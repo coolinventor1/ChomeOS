@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "630e11dc_6d2152f5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku10.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-26T15:08:42Z",
+      "side": 1,
+      "message": "nit: sort nodes by alphabets i.e. this goes after sound\n\nI know some old dts didn\u0027t follow this, but given this is new it\u0027d be nice to fix it before landing.",
+      "revId": "ca714a47843b417bf8985fe2de9ba865012492c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9a64f5_62eb109b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku10.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-26T15:08:42Z",
+      "side": 1,
+      "message": "nit:alignment",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 5
+      },
+      "revId": "ca714a47843b417bf8985fe2de9ba865012492c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93a9a7e_d885843b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku11.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-26T15:08:42Z",
+      "side": 1,
+      "message": "nit: sort nodes by alphabets i.e. this goes after `sound`",
+      "revId": "ca714a47843b417bf8985fe2de9ba865012492c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a713525_8893ec97",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku11.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-26T15:08:42Z",
+      "side": 1,
+      "message": "nit: alignment",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 5
+      },
+      "revId": "ca714a47843b417bf8985fe2de9ba865012492c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -462,6 +462,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3eab3a9_987adf2e",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-26T08:34:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8de20aa0_40e0cb11",
+      "revId": "ed046a9514c7ce76a6e90beac554504d40317c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "752e4924_8969e131",

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3376e79_1021fab0",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-02-26T08:34:37Z",
+      "side": 1,
+      "message": "This probably means `setup_mbox_table()` should follow common pattern: return 0 on success and error number (`-EINVAL`) on failure.\n\nReturning `bool` makes more sense when a function named \"xxx_is_yyy()\" returns true/false state.",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 11
+      },
+      "revId": "7bda90ac497a48ed85de120f99899a1799b5276d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -22,6 +22,30 @@
       },
       "revId": "0082722c3694ece672b5a0ca89792bbf636b5457",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8ac651_4bcea010",
+        "filename": "drivers/hid/wacom_sys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 3484306
+      },
+      "writtenOn": "2025-02-26T07:48:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fbeb8106_ddf9cd2e",
+      "range": {
+        "startLine": 1389,
+        "startChar": 6,
+        "endLine": 1389,
+        "endChar": 15
+      },
+      "revId": "0082722c3694ece672b5a0ca89792bbf636b5457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

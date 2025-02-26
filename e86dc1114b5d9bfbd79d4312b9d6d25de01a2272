@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a76c3d_78a79ded",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7921/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-02-26T06:22:08Z",
+      "side": 1,
+      "message": "Bit unsure about this resolution, both have been committed by the same person. I have matched the upstream version.",
+      "revId": "e86dc1114b5d9bfbd79d4312b9d6d25de01a2272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -322,6 +322,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7a4c668_9cb5ab1d",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-26T09:49:44Z",
+      "side": 1,
+      "message": "Sorry, I missing it.",
+      "parentUuid": "84fd6b59_1a486d53",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c0ce3a6_ab2cbc6a",
         "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
         "patchSetId": 5

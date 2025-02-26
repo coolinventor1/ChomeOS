@@ -16,6 +16,24 @@
       "message": "Add `UPSTREAM-TASK\u003db:354021544`",
       "revId": "7d865c68eb0cea9bff73e4e8251462be1678a9a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1686390e_88c2da05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-02-26T13:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11ef8bc9_5a2717d5",
+      "revId": "7d865c68eb0cea9bff73e4e8251462be1678a9a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

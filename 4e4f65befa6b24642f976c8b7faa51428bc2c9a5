@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc61296f_8ff60058",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-26T06:54:43Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "a1f17c48_4c078f8c",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 45
+      },
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64b49fb5_2751014f",
         "filename": "drivers/firmware/mtk-vcp-ipc.c",
         "patchSetId": 5
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b39569d_b6f47fb3",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-26T06:54:43Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "64b49fb5_2751014f",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 66
+      },
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e48c1937_3040c817",
         "filename": "drivers/firmware/mtk-vcp-ipc.c",
         "patchSetId": 5
@@ -60,6 +108,30 @@
       "writtenOn": "2025-02-24T08:38:39Z",
       "side": 1,
       "message": "Combined with the caller, this seems like a strange structure: partially update the entry, and have the caller update the other part.\n\nI would make it fill in all fields directly. Also, it doesn\u0027t need to take the full `mtk_ipi_chan_table[]`, just the particular entry it is updating. And `mbox_send` and by extension `mbdev` can be `const`.\n\nAlso, `table-\u003embox` is `u32`, so it can\u0027t actually take `-ENOENT`, even though it works.\n\n```suggestion\nstatic int mtk_fill_in_entry(struct mtk_ipi_chan_table *entry, const u32 ipi_id,\n\t\t\t     const struct mtk_mbox_table *mbdev)\n{\n\tconst struct mtk_mbox_send_table *mbox_send \u003d mbdev-\u003esend_table;\n\tu32 index;\n\n\tfor (index \u003d 0; index \u003c mbdev-\u003esend_count; index++) {\n\t\tif (ipi_id !\u003d mbox_send[index].ipi_id)\n\t\t\tcontinue;\n\n\t\tentry-\u003esend_ofs \u003d mbox_send[index].offset;\n\t\tentry-\u003esend_index \u003d mbox_send[index].pin_index;\n\t\tentry-\u003emsg_size \u003d mbox_send[index].msg_size;\n\t\tentry-\u003embox \u003d mbox_send[index].mbox_id;\n\t\treturn;\n\t}\n\n\tentry-\u003embox \u003d -ENOENT;\n}\n```",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 1
+      },
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fdca0c8_8cccae41",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-26T06:54:43Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "e48c1937_3040c817",
       "range": {
         "startLine": 305,
         "startChar": 0,
@@ -106,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b304cdc_ef7995bb",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-26T06:54:43Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "b279c009_2d9c1b74",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c0ce3a6_ab2cbc6a",
         "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
         "patchSetId": 5
@@ -117,6 +207,24 @@
       "writtenOn": "2025-02-24T08:38:39Z",
       "side": 1,
       "message": "```suggestion\n#define IPI_BUSY\t\t -2 /* the ipi has be registered */\n```",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c6b701_aa906b11",
+        "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-26T06:54:43Z",
+      "side": 1,
+      "message": "This error means the IPI has been registerd. Changing it to BUSY is not very appropriate",
+      "parentUuid": "3c0ce3a6_ab2cbc6a",
       "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +248,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ee9ce48_ba8848c6",
+        "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-26T06:54:43Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "5df79292_48b3c18a",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a290f224_4f166403",
         "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
         "patchSetId": 5
@@ -151,6 +277,24 @@
       "writtenOn": "2025-02-24T08:38:39Z",
       "side": 1,
       "message": "```suggestion\n#define IPI_WAIT_ACK_TIMEOUT\t -7 /* polling or wait for ack ipi timeout */\n```",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1a94b0_9224e900",
+        "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-26T06:54:43Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "a290f224_4f166403",
       "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +318,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72ebe06e_2adac4ee",
+        "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-26T06:54:43Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "697e59b2_1c1feaa0",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00fc5ae2_b8e91aed",
         "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
         "patchSetId": 5
@@ -191,6 +353,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee35d696_2849f0e8",
+        "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-26T06:54:43Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "00fc5ae2_b8e91aed",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f16f22f2_2d3f4db9",
         "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
         "patchSetId": 5
@@ -202,6 +382,24 @@
       "writtenOn": "2025-02-24T08:38:39Z",
       "side": 1,
       "message": "This isn\u0027t used anywhere.",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9917e0a0_d42b78c0",
+        "filename": "include/linux/firmware/mediatek/mtk-vcp-ipc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-26T06:54:43Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "f16f22f2_2d3f4db9",
       "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f6db0ae_a434e7e4",
+        "filename": "drivers/firmware/mtk-vcp-ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1333824
+      },
+      "writtenOn": "2025-02-26T06:55:48Z",
+      "side": 1,
+      "message": "The mtk_vcp_rpoc.c will call this API.",
+      "parentUuid": "9a4e447f_3df3c278",
+      "revId": "4e4f65befa6b24642f976c8b7faa51428bc2c9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b279c009_2d9c1b74",
         "filename": "drivers/firmware/mtk-vcp-ipc.c",
         "patchSetId": 5

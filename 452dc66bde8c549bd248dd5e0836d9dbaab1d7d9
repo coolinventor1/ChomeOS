@@ -123,6 +123,24 @@
       "parentUuid": "672f23cc_72d0ea05",
       "revId": "452dc66bde8c549bd248dd5e0836d9dbaab1d7d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "933b2a27_df9f05db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-02-26T08:27:58Z",
+      "side": 1,
+      "message": "https://crrev.com/c/6301185",
+      "parentUuid": "e6b12393_4fba7d7f",
+      "revId": "452dc66bde8c549bd248dd5e0836d9dbaab1d7d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

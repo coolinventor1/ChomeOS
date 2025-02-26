@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f318fa11_8bb6aaa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-26T15:14:24Z",
+      "side": 1,
+      "message": "So, the always-on is removed because CL:6301328 described the correct dependency...?\n\nI\u0027m confused about the actual fix because you mentioned that \"There is no issue related with the change\" in CL:6301328",
+      "revId": "403c4d2e7b65ee78ace8ffc81bf3364a16a54266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

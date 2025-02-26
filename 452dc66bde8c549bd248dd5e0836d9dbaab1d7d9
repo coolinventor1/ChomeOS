@@ -105,6 +105,24 @@
       "parentUuid": "684b47fd_39058504",
       "revId": "452dc66bde8c549bd248dd5e0836d9dbaab1d7d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b12393_4fba7d7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2025-02-26T03:33:10Z",
+      "side": 1,
+      "message": "From what I can tell, we should be able to apply \"ANDROID: sched/fair: Bias EAS placement for latency\" (commit f30326c55f) in chromeos-6.12. From a quick look, the conflicts seem resolvable.",
+      "parentUuid": "672f23cc_72d0ea05",
+      "revId": "452dc66bde8c549bd248dd5e0836d9dbaab1d7d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

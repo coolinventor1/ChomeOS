@@ -27,6 +27,22 @@
 		default-brightness-level = <576>;
 	};
 
+	gpio_keys: gpio-keys {
+		compatible = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pen_eject>;
+
+		pen_insert: pen-insert-switch {
+			label = "Pen Insert";
+			/* Insert = low, eject = high */
+			gpios = <&pio 11 GPIO_ACTIVE_LOW>;
+			wakeup-event-action = <EV_ACT_DEASSERTED>;
+			wakeup-source;
+			linux,code = <SW_PEN_INSERTED>;
+			linux,input-type = <EV_SW>;
+		};
+	};
+
 	/* system wide semi-regulated power rail from battery or USB */
 	ppvar_sys: regulator-ppvar-sys {
 		compatible = "regulator-fixed";
@@ -911,6 +927,15 @@ ap_i2c_tchpad: &i2c7 {
 		pins-en {
 			pinmux = <PINMUX_GPIO13__FUNC_GPIO13>;
 			output-low;
+		};
+	};
+
+	pen_eject: pen-eject-pins {
+		pins {
+			pinmux = <PINMUX_GPIO11__FUNC_GPIO11>;
+			input-enable;
+			/* External pull-up. */
+			bias-disable;
 		};
 	};
 

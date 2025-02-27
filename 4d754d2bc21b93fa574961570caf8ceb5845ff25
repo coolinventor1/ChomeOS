@@ -22,6 +22,30 @@
       },
       "revId": "4d754d2bc21b93fa574961570caf8ceb5845ff25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19cec119_3fd70bb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1565897
+      },
+      "writtenOn": "2025-02-27T14:46:40Z",
+      "side": 1,
+      "message": "For this modification, we focus on the plug event for the audio. In the SST case, if one device is connected, and its video is enabled and audio capacity is parsed, then we will notify the audio module that the device is connected. In the MST case, with at most two monitor devices, due to only having one audio engine, if one device is connected, and its video is enabled and audio capacity is parsed, then we will notify the audio module that the device is connected.\n\nThe ELD case is the same as the plug event.\n\nOriginally, the plug event was controlled separately in different locations (SST/MST). Now, we handle it in mtk_dp_audio_update_plugged_status_v2.",
+      "parentUuid": "bcce1e44_80bd88df",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "4d754d2bc21b93fa574961570caf8ceb5845ff25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

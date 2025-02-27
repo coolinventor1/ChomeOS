@@ -51,6 +51,24 @@
       "message": "update Dependency at b:394704589",
       "revId": "403c4d2e7b65ee78ace8ffc81bf3364a16a54266",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f1877a_38531456",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-02-27T15:53:18Z",
+      "side": 1,
+      "message": "Acked",
+      "parentUuid": "83052665_88ffcccf",
+      "revId": "403c4d2e7b65ee78ace8ffc81bf3364a16a54266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

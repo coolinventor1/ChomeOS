@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcce1e44_80bd88df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-02-27T10:48:50Z",
+      "side": 1,
+      "message": "Use imperative expression for your commit message. E.g., \"Report the audio plug-in event\". Also, it looks like you fixed the way to retrieve video enable state for MST mode, but this is not even mentioned in the commit message.\n\nPlease explain what the patch does in the commit message.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "4d754d2bc21b93fa574961570caf8ceb5845ff25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

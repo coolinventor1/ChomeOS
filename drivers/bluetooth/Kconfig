@@ -45,12 +45,27 @@ config BT_HCIBTUSB_AUTOSUSPEND
 	  This can be overridden by passing btusb.enable_autosuspend=[y|n]
 	  on the kernel commandline.
 
+<<<<<<< HEAD   (2d44fe FROMGIT: Bluetooth: Always allow SCO packets for user channe)
 config BT_HCIBTUSB_INTERVAL
 	bool "Enable notification of USB polling interval"
 	depends on BT_HCIBTUSB
 	help
 	  Say Y here to enable notification of USB polling interval for
 	  Bluetooth USB devices by default.
+||||||| BASE
+=======
+config BT_HCIBTUSB_AUTO_ISOC_ALT
+	bool "Automatically adjust alternate setting for Isoc endpoints"
+	depends on BT_HCIBTUSB
+	default y if CHROME_PLATFORMS
+	help
+	  Say Y here to automatically adjusting the alternate setting for
+	  HCI_USER_CHANNEL whenever a SCO link is established.
+
+	  When enabled, btusb intercepts the HCI_EV_SYNC_CONN_COMPLETE packets
+	  and configures isoc endpoint alternate setting automatically when
+	  HCI_USER_CHANNEL is in use.
+>>>>>>> CHANGE (6c1470 BACKPORT: FROMGIT: Bluetooth: btusb: Configure altsetting fo)
 
 config BT_HCIBTUSB_BCM
 	bool "Broadcom protocol support"

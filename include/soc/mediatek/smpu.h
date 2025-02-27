@@ -54,8 +54,8 @@ struct smpu_vio_dump_info_t {
 	unsigned int vio_dump_pos;
 };
 
-typedef irqreturn_t (*smpu_isr_hook)(struct smpu_reg_info_t *dump,
-				     unsigned int leng, int vio_type);
+typedef irqreturn_t (*smpu_isr_hook)(void *dev_id,
+				     struct smpu_reg_info_t *dump, unsigned int leng);
 
 struct smpu {
 	const char *name;
@@ -68,16 +68,12 @@ struct smpu {
 	struct smpu_reg_info_t *dump_reg;
 	struct smpu_reg_info_t *clear_reg;
 	struct smpu_reg_info_t *mask_reg;
-	struct smpu_reg_info_t *dump_md_reg;
-	struct smpu_reg_info_t *clear_md_reg;
 
 	struct smpu_vio_dump_info_t *vio_reg_info;
 
 	unsigned int dump_cnt;
 	unsigned int clear_cnt;
 	unsigned int mask_cnt;
-	unsigned int dump_md_cnt;
-	unsigned int clear_md_cnt;
 	unsigned int vio_dump_cnt;
 	void __iomem **mpu_base;
 	/* interrupt id */
@@ -91,8 +87,5 @@ struct smpu {
 	struct bypass_axi_info_t *bypass_axi;
 	unsigned int *gpu_bypass_list;
 	unsigned int bypass_axi_num;
-	/* As SLC B mode enable */
-	bool slc_b_mode;
 };
-extern struct smpu *global_nsmpu, *global_ssmpu;
 

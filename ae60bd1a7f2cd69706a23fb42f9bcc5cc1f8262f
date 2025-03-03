@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19284589_8e6be065",
+        "filename": "net/bluetooth/sco.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-03-03T08:37:27Z",
+      "side": 1,
+      "message": "[4954f17d](https://gitlab.com/linux-kernel/stable/-/commit/4954f17ddefc51d218625dcdfaf422a253dad3fa) added this function but it is not present in the upstream 6.6 kernel or chromeos 6.6 kernel.",
+      "range": {
+        "startLine": 946,
+        "startChar": 8,
+        "endLine": 946,
+        "endChar": 32
+      },
+      "revId": "ae60bd1a7f2cd69706a23fb42f9bcc5cc1f8262f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

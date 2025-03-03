@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f92d9520_976b3fc4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-03-03T21:56:59Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Tag Checker: The subject of this patch does not include a valid tag. Please check: https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md. If you\u0027d like to silence this warning for a work-in-progress change, prefix your subject w...\n\nAnalyzer Description: Checks missing or bad tags for ChromeOS kernel upstream CLs\nOwner: cros-kernel-upstream-debt-review@google.com\n\nThe subject of this patch does not include a valid tag. Please check: https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md. If you\u0027d like to silence this warning for a work-in-progress change, prefix your subject with \"WIP:\" or \"DO-NOT-SUBMIT:\"",
+      "revId": "db0b50b8517d24133da3a355f4e7513f8f0af025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46c9a1d8_41ef7a67",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -32,6 +49,23 @@
       "side": 1,
       "message": "Oh yes, these are not upstream yet, I asked Qualcomm to submit these patches upstream.",
       "parentUuid": "46c9a1d8_41ef7a67",
+      "revId": "db0b50b8517d24133da3a355f4e7513f8f0af025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "927c1a56_a6f1fbf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-03-03T21:56:59Z",
+      "side": 1,
+      "message": "Please also add a bug tag and number, and test.",
       "revId": "db0b50b8517d24133da3a355f4e7513f8f0af025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

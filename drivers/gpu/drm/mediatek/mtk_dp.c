@@ -2276,6 +2276,10 @@ static int mtk_dp_wait_hpd_asserted(struct drm_dp_aux *mtk_aux, unsigned long wa
 	struct mtk_dp *mtk_dp = container_of(mtk_aux, struct mtk_dp, aux);
 	u32 val;
 	int ret;
+	void *TOP_CLK = ioremap(0x1000c040, 0x4);
+	void *edp_power = ioremap(0x31B50074, 0x4);
+
+	dev_info(mtk_dp->dev, "%s edp top_clk=%x power=%x \n", __func__, readl(TOP_CLK), readl(edp_power));
 
 	if (mtk_dp->data->edp_ver)
 		ret = regmap_read_poll_timeout(mtk_dp->regs, REG_364C_AUX_TX_P0,
@@ -3153,8 +3157,9 @@ static int mtk_dp_suspend(struct device *dev)
 static int mtk_dp_resume(struct device *dev)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+	int ret;
 
-	dev_dbg(mtk_dp->dev, "%s usage_count %d\n", __func__,
+	dev_info(mtk_dp->dev, "%s usage_count %d\n", __func__,
 		 atomic_read(&dev->power.usage_count));
 
 	/* TODO: clean up it after shutting down eDP power correctly. */
@@ -3166,12 +3171,19 @@ static int mtk_dp_resume(struct device *dev)
 	if (mtk_dp->power_clk)
 		clk_prepare_enable(mtk_dp->power_clk);
 
+	ret = phy_init(mtk_dp->phy);
+	if (ret) {
+		dev_err(mtk_dp->dev, "Failed to initialize phy: %d\n", ret);
+		return ret;
+	}
 	mtk_dp_init_port(mtk_dp);
 	if (mtk_dp->bridge.type != DRM_MODE_CONNECTOR_eDP)
 		mtk_dp_hwirq_enable(mtk_dp, true);
 	mtk_dp_power_enable(mtk_dp);
-
-	dev_dbg(mtk_dp->dev, "%s usage_count %d\n", __func__,
+	mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,
+					DP_PWR_STATE_BANDGAP_TPLL_LANE,
+					DP_PWR_STATE_MASK);
+	dev_info(mtk_dp->dev, "%s usage_count %d\n", __func__,
 		 atomic_read(&dev->power.usage_count));
 
 	return 0;

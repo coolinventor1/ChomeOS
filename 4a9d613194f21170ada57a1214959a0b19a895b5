@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d3c80b0_bc5c20ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-03-03T15:15:48Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8721420935849459473) is being automatically retried for the following reasons:\n- Some child builders are now retryable:arm64-generic-kernel-v5_15-cq, cq-orchestrator\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "4a9d613194f21170ada57a1214959a0b19a895b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

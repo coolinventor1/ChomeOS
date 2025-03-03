@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4599090_cd42102d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2025-03-03T20:08:13Z",
+      "side": 1,
+      "message": "This is a cherry-pick of a v6.6 config change to v6.12 to ensure we don\u0027t lose any Crostini-related configs if and when we upgrade the guest kernel version.",
+      "revId": "582d0895abf470b48649caa9f0d78cf38801a4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

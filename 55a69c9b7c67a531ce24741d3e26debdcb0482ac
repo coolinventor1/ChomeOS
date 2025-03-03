@@ -22,6 +22,29 @@
       },
       "revId": "55a69c9b7c67a531ce24741d3e26debdcb0482ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f278743b_880efe6d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 20
+      },
+      "lineNbr": 3624,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-03-03T18:36:46Z",
+      "side": 1,
+      "message": "Can this be changed to `srt_qos` for mapping to the driver code?",
+      "range": {
+        "startLine": 3624,
+        "startChar": 25,
+        "endLine": 3624,
+        "endChar": 28
+      },
+      "revId": "55a69c9b7c67a531ce24741d3e26debdcb0482ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

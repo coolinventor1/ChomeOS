@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af4c596_6c652d66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-03-03T08:14:40Z",
+      "side": 1,
+      "message": "I think using one sentence is better:\n```\nDPC is display power controller used for report display vcore level\nand bandwidth.\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 37
+      },
+      "revId": "55a69c9b7c67a531ce24741d3e26debdcb0482ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

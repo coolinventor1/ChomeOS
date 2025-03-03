@@ -70,6 +70,30 @@
       },
       "revId": "4d754d2bc21b93fa574961570caf8ceb5845ff25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5150ed7_0bd98597",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-03T04:04:31Z",
+      "side": 1,
+      "message": "The commit message is still not in an imperative mood; see [1] for more context. Though actually this is not the main issue with this commit message.\n\nThis commit message sayd \"In the SST case, ...\" and \"In the MST case, ...\", but the explanations (\"if one device is connected, ...\") after them are the same. This is confusing to me.\n\nYour last paragraph in your comment (\"Originally, ...\") is pretty clear, and I think you should include that in your commit message.\n\n[1]: https://docs.kernel.org/process/submitting-patches.html#:~:text\u003dDescribe%20your%20changes%20in%20imperative%20mood",
+      "parentUuid": "9f8758c9_8bd5de14",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "4d754d2bc21b93fa574961570caf8ceb5845ff25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

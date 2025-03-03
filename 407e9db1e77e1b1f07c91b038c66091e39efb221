@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77b39240_30f08958",
+        "filename": "mm/kasan/report.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-03-03T05:31:59Z",
+      "side": 1,
+      "message": "[0cce06ba](https://gitlab.com/linux-kernel/stable/-/commit/0cce06ba859a515bd06224085d3addb870608b6d) introduced following:\n- DEFINE_WAIT_OVERRIDE_MAP\n- lock_map_acquire_try\n- LD_LOCK_WAIT_OVERRIDE\n\nThis patch 0cce06ba is not present in either upstream LTS 6.1 kernel or ChromeOS 6.1 kernel. \n\nHowever, the buggy patch being fixed by this current patch is present in upstream LTS 6.1 kernel [74b6d260](https://gitlab.com/linux-kernel/stable/-/commit/74b6d260cb7a62c370e31f4ad1ae3177510d0497) and was pulled in ChromeOS 6.1 via stable merge (v6.1.120).\n\nShould we then wait for upstream folks to first backport the prereq patch and then pull this patch via stable merge?",
+      "range": {
+        "startLine": 335,
+        "startChar": 1,
+        "endLine": 335,
+        "endChar": 21
+      },
+      "revId": "407e9db1e77e1b1f07c91b038c66091e39efb221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

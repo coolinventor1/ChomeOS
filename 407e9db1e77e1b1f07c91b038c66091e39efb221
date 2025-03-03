@@ -22,6 +22,30 @@
       },
       "revId": "407e9db1e77e1b1f07c91b038c66091e39efb221",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14e3a50_ee61a018",
+        "filename": "mm/kasan/report.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-03-03T05:36:20Z",
+      "side": 1,
+      "message": "Hmm but the problem is that this upstream patch [ac7af1f5](https://gitlab.com/linux-kernel/stable/-/commit/ac7af1f57acd1e1d112b36e036584ca4bc4c284a) is not tagged for stable-release.\n\nWill AUTOSEL take care of this change and notify the linux maintainers?",
+      "parentUuid": "77b39240_30f08958",
+      "range": {
+        "startLine": 335,
+        "startChar": 1,
+        "endLine": 335,
+        "endChar": 21
+      },
+      "revId": "407e9db1e77e1b1f07c91b038c66091e39efb221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

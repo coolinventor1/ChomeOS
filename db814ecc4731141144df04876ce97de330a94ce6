@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9740df78_7849f40e",
+        "filename": "drivers/net/ethernet/intel/igc/igc_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 3232717
+      },
+      "writtenOn": "2025-03-03T07:23:00Z",
+      "side": 1,
+      "message": "This field \"type\" was added to upstream kernel via [859b4dfa](https://gitlab.com/linux-kernel/stable/-/commit/859b4dfa4115d11aa1fda7d0628a93a9d61a7c46) which is not present in either upstream LTS 5.4 kernel or ChromeOS 5.4 kernel. We will have to backport this change also.",
+      "range": {
+        "startLine": 963,
+        "startChar": 1,
+        "endLine": 963,
+        "endChar": 13
+      },
+      "revId": "db814ecc4731141144df04876ce97de330a94ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

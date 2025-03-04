@@ -12,6 +12,8 @@
 #include "mtk_vcodec_enc_drv.h"
 #include "mtk_vcodec_enc_dvfs.h"
 
+#define VENC_BASE_MB 256
+
 #define MT8196_VENC_TPUT_CNT 6
 #define MT8196_VENC_LARB_CNT 1
 #define MT8196_VENC_LARB_HW_CNT (MT8196_VENC_LARB_CNT + 1)
@@ -32,26 +34,19 @@ void mtk_venc_dvfs_tbl_init(struct mtk_vcodec_enc_dev *dev)
 		return;
 	}
 
-	venc_dvfs->venc_tput = vzalloc(tput_cnt *
-				       sizeof(struct venc_dvfs_perf));
+	venc_dvfs->venc_tput = vzalloc(tput_cnt * sizeof(struct venc_dvfs_perf));
 	if (!venc_dvfs->venc_tput)
 		return;
 	venc_dvfs->venc_tput_cnt = tput_cnt;
 
-	venc_dvfs->venc_larb_bw = vzalloc(larb_cnt *
-					  sizeof(struct venc_dvfs_larb_bw));
-	if (!venc_dvfs->venc_larb_bw) {
+	venc_dvfs->venc_larb_bw = vzalloc(larb_cnt * sizeof(struct venc_dvfs_larb_bw));
+	if (!venc_dvfs->venc_larb_bw)
 		goto init_failed;
-		return;
-	}
 	venc_dvfs->venc_larb_cnt = larb_cnt;
 
-	venc_dvfs->venc_pc_bw = vzalloc(larb_hw_cnt *
-					sizeof(struct venc_dvfs_pc_bw));
-	if (!venc_dvfs->venc_pc_bw) {
+	venc_dvfs->venc_pc_bw = vzalloc(larb_hw_cnt * sizeof(struct venc_dvfs_pc_bw));
+	if (!venc_dvfs->venc_pc_bw)
 		goto init_failed;
-		return;
-	}
 	venc_dvfs->venc_larb_hw_cnt = larb_hw_cnt;
 
 	venc_dvfs->dvfs_data_filled = false;
@@ -59,7 +54,6 @@ void mtk_venc_dvfs_tbl_init(struct mtk_vcodec_enc_dev *dev)
 
 init_failed:
 	mtk_venc_dvfs_tbl_deinit(dev);
-	return;
 }
 
 void mtk_venc_dvfs_tbl_deinit(struct mtk_vcodec_enc_dev *dev)
@@ -105,10 +99,8 @@ void mtk_venc_fill_dvfs_param(struct mtk_vcodec_enc_dev *dev,
 
 	for (i = 0; i < venc_dvfs->venc_larb_cnt; i++) {
 		venc_dvfs->venc_larb_bw[i].larb_id = dvfs_data[offset];
-		venc_dvfs->venc_larb_bw[i].larb_base_bw_r =
-						dvfs_data[offset + 1];
-		venc_dvfs->venc_larb_bw[i].larb_base_bw_w =
-						dvfs_data[offset + 2];
+		venc_dvfs->venc_larb_bw[i].larb_base_bw_r = dvfs_data[offset + 1];
+		venc_dvfs->venc_larb_bw[i].larb_base_bw_w = dvfs_data[offset + 2];
 		offset += 3;
 	}
 
@@ -127,12 +119,12 @@ static struct venc_dvfs_inst *mtk_venc_get_inst(struct mtk_vcodec_enc_ctx *ctx)
 {
 	struct list_head *item;
 	struct venc_dvfs_inst *inst;
-	struct mtk_vcodec_enc_dev *dev = ctx->dev;
-	struct mtk_vcodec_enc_dvfs *venc_dvfs = &dev->venc_dvfs;
+	struct device *dev = &ctx->dev->plat_dev->dev;
+	struct mtk_vcodec_enc_dvfs *venc_dvfs = &ctx->dev->venc_dvfs;
 
 	list_for_each(item, &venc_dvfs->venc_dvfs_inst_list) {
 		if (!item) {
-			mtk_venc_dvfs_err(dev, "find null in item in list!");
+			dev_err(dev, "%s: no inst in list!\n", __func__);
 			INIT_LIST_HEAD(&venc_dvfs->venc_dvfs_inst_list);
 			return NULL;
 		}
@@ -144,27 +136,25 @@ static struct venc_dvfs_inst *mtk_venc_get_inst(struct mtk_vcodec_enc_ctx *ctx)
 	return NULL;
 }
 
+#define VENC_BASE_OP 30
 static void mtk_venc_get_cfg(struct venc_dvfs_inst *inst,
 			     struct mtk_vcodec_enc_ctx *ctx)
 {
 	int i;
-	struct mtk_vcodec_enc_dev *dev = ctx->dev;
-	struct mtk_vcodec_enc_dvfs *venc_dvfs = &dev->venc_dvfs;
-	u32 mb_per_sec = inst->width * inst->height / 256 * 30;
+	struct device *dev = &ctx->dev->plat_dev->dev;
+	struct mtk_vcodec_enc_dvfs *venc_dvfs = &ctx->dev->venc_dvfs;
+	u32 mb_per_sec = inst->width * inst->height / VENC_BASE_MB * VENC_BASE_OP;
 	unsigned int codec_fmt, mb_thresh;
 
 	for (i = 0; i < venc_dvfs->venc_tput_cnt; i++) {
 		codec_fmt = venc_dvfs->venc_tput[i].codec_fmt;
 		mb_thresh = venc_dvfs->venc_tput[i].mb_thresh;
-		mtk_venc_dvfs_debug(dev, 1, "cfg %d, fmt %x, mb %u",
-				    i, codec_fmt, mb_thresh);
-		mtk_venc_dvfs_debug(dev, 1, "t_fmt %u, t_mb %u",
-				    inst->codec_fmt, mb_per_sec);
-		if (codec_fmt == inst->codec_fmt &&
-		    mb_per_sec <= mb_thresh) {
+		dev_dbg(dev, "%s: cfg %d, fmt %x, mb %u\n", __func__, i, codec_fmt, mb_thresh);
+		dev_dbg(dev, "%s: t_fmt %u, t_mb %u\n", __func__, inst->codec_fmt, mb_per_sec);
+		if (codec_fmt == inst->codec_fmt && mb_per_sec <= mb_thresh) {
 			inst->config = venc_dvfs->venc_tput[i].config;
-			mtk_venc_dvfs_debug(dev, 1, "found cfg[%d] = %d",
-					    i, venc_dvfs->venc_tput[i].config);
+			dev_dbg(dev, "%s: found cfg[%d] = %d\n",
+				__func__, i, venc_dvfs->venc_tput[i].config);
 			return;
 		}
 	}
@@ -176,15 +166,13 @@ static void mtk_venc_get_cfg(struct venc_dvfs_inst *inst,
 static int mtk_venc_add_inst(struct mtk_vcodec_enc_ctx *ctx)
 {
 	struct venc_dvfs_inst *new_inst;
-	struct mtk_vcodec_enc_dev *dev = ctx->dev;
-	struct mtk_vcodec_enc_dvfs *venc_dvfs = &dev->venc_dvfs;
+	struct device *dev = &ctx->dev->plat_dev->dev;
+	struct mtk_vcodec_enc_dvfs *venc_dvfs = &ctx->dev->venc_dvfs;
 	unsigned int fps;
 
-	new_inst = vzalloc(sizeof(struct venc_dvfs_inst));
-	if (!new_inst) {
-		mtk_venc_dvfs_err(dev, "allocate inst mem failed!");
+	new_inst = vzalloc(sizeof(*new_inst));
+	if (!new_inst)
 		return -1;
-	}
 
 	new_inst->id = ctx->id;
 	new_inst->codec_fmt = ctx->q_data[MTK_Q_DATA_DST].fmt->fourcc;
@@ -198,8 +186,8 @@ static int mtk_venc_add_inst(struct mtk_vcodec_enc_ctx *ctx)
 	/* Calculate config */
 	mtk_venc_get_cfg(new_inst, ctx);
 
-	mtk_venc_dvfs_debug(dev, 1, "width %u, height %u, fps %d",
-			    new_inst->width, new_inst->height, new_inst->fps);
+	dev_dbg(dev, "%s: width %u, height %u, fps %d\n",
+		__func__, new_inst->width, new_inst->height, new_inst->fps);
 
 	list_add_tail(&new_inst->list, &venc_dvfs->venc_dvfs_inst_list);
 	return 0;
@@ -220,7 +208,7 @@ static bool mtk_venc_setting_changed(struct venc_dvfs_inst *inst,
 
 bool mtk_venc_need_update(struct mtk_vcodec_enc_ctx *ctx)
 {
-	struct venc_dvfs_inst *inst = 0;
+	struct venc_dvfs_inst *inst = NULL;
 
 	if (!ctx)
 		return false;
@@ -239,7 +227,7 @@ bool mtk_venc_need_update(struct mtk_vcodec_enc_ctx *ctx)
 
 bool mtk_venc_remove_update(struct mtk_vcodec_enc_ctx *ctx)
 {
-	struct venc_dvfs_inst *inst = 0;
+	struct venc_dvfs_inst *inst = NULL;
 
 	if (!ctx)
 		return false;
@@ -264,15 +252,14 @@ static struct venc_dvfs_perf *mtk_venc_find_perf(struct venc_dvfs_inst *inst,
 	for (i = 0 ; i < venc_dvfs->venc_tput_cnt; i++) {
 		codec_fmt = venc_dvfs->venc_tput[i].codec_fmt;
 		config = venc_dvfs->venc_tput[i].config;
-		mtk_venc_dvfs_debug(dev, 1, "%d ,fmt %u, perf fmt %u",
-				    i, inst->codec_fmt, codec_fmt);
+		dev_dbg(&dev->plat_dev->dev, "%s: %d ,fmt %u, perf fmt %u\n",
+			__func__, i, inst->codec_fmt, codec_fmt);
 
-		if (inst->codec_fmt == codec_fmt &&
-		    inst->config == config)
+		if (inst->codec_fmt == codec_fmt && inst->config == config)
 			return &venc_dvfs->venc_tput[i];
 	}
-	mtk_venc_dvfs_err(dev, "fmt %u cfg %d found no tput",
-			  inst->codec_fmt, inst->config);
+	dev_err(&dev->plat_dev->dev, "%s: fmt %u cfg %d found no tput\n",
+		__func__, inst->codec_fmt, inst->config);
 
 	return NULL;
 }
@@ -292,18 +279,16 @@ static u64 mtk_venc_calc_freq(struct venc_dvfs_inst *inst,
 	struct venc_dvfs_perf *perf = NULL;
 
 	perf = mtk_venc_find_perf(inst, dev);
-
 	if (perf) {
-		mb_cnt = inst->width * inst->height / 256;
+		mb_cnt = inst->width * inst->height / VENC_BASE_MB;
 		freq = (u64)(mb_cnt * inst->fps * perf->cy_per_mb);
-		mtk_venc_dvfs_debug(dev, 1, "w:%u, h:%u, fps: %d, mb %u",
-				    inst->width, inst->height,
-				    inst->fps, perf->cy_per_mb);
+		dev_dbg(&dev->plat_dev->dev, "%s: w:%u, h:%u, fps: %d, mb %u\n",
+			__func__, inst->width, inst->height, inst->fps, perf->cy_per_mb);
 	} else {
 		freq = DEFAULT_FREQ;
 	}
 
-	mtk_venc_dvfs_debug(dev, 1, "freq = %llu", freq);
+	dev_dbg(&dev->plat_dev->dev, "%s: freq = %llu\n", __func__, freq);
 	return freq;
 }
 
@@ -316,9 +301,8 @@ static u64 mtk_venc_match_avail_freq(struct mtk_vcodec_enc_dev *dev, u64 freq)
 	match_freq = venc_dvfs->venc_freqs[0];
 
 	for (i = 0; i < MAX_CODEC_FREQ_STEP - 1; i++) {
-		mtk_venc_dvfs_debug(dev, 1, "i %d, freq %lu, in_freq %llu",
-				    i, venc_dvfs->venc_freqs[i], freq);
-
+		dev_dbg(&dev->plat_dev->dev, "%s: i %d, freq %lu, in_freq %llu\n",
+			__func__, i, venc_dvfs->venc_freqs[i], freq);
 		if (venc_dvfs->venc_freqs[i] < freq) {
 			match_freq = venc_dvfs->venc_freqs[i];
 		} else if (venc_dvfs->venc_freqs[i] >= freq) {
@@ -330,7 +314,7 @@ static u64 mtk_venc_match_avail_freq(struct mtk_vcodec_enc_dev *dev, u64 freq)
 			break;
 	}
 
-	mtk_venc_dvfs_debug(dev, 1, "match_freq %lu", match_freq);
+	dev_dbg(&dev->plat_dev->dev, "%s: match_freq %lu\n", __func__, match_freq);
 
 	return match_freq;
 }
@@ -349,7 +333,7 @@ static u32 mtk_venc_get_bw_factor(struct mtk_vcodec_enc_dev *dev)
 	/*get encoder bw factor*/
 	list_for_each(item, &venc_dvfs->venc_dvfs_inst_list) {
 		if (!item) {
-			mtk_venc_dvfs_err(dev, "find null in item in list!");
+			dev_err(&dev->plat_dev->dev, "%s: no inst in list!\n", __func__);
 			INIT_LIST_HEAD(&venc_dvfs->venc_dvfs_inst_list);
 			return 0;
 		}
@@ -357,20 +341,18 @@ static u32 mtk_venc_get_bw_factor(struct mtk_vcodec_enc_dev *dev)
 		for (i = 0 ; i < venc_dvfs->venc_tput_cnt; i++) {
 			config = venc_dvfs->venc_tput[i].config;
 			codec_fmt = venc_dvfs->venc_tput[i].codec_fmt;
-			if (inst->config == config &&
-			    inst->codec_fmt == codec_fmt) {
+			if (inst->config == config && inst->codec_fmt == codec_fmt) {
 				base_freq = venc_dvfs->venc_tput[i].base_freq;
 				bw_factor = venc_dvfs->venc_tput[i].bw_factor;
-				freq_scale = freq_sum * 100 / base_freq;
-				inst_bw_factor = bw_factor * BW_FACTOR_8_BIT
-					* BW_FACTOR_NONAFBC * freq_scale / 100;
-				mtk_venc_dvfs_debug(dev, 1, "%d, %d, %d",
-						    bw_factor,
-						    base_freq,
-						    freq_sum);
-				mtk_venc_dvfs_debug(dev, 1, "%d, %d",
-						    inst_bw_factor,
-						    target_bw_factor);
+				freq_scale = freq_sum * BW_FACTOR_RATIO / base_freq;
+				inst_bw_factor = freq_scale * bw_factor * BW_FACTOR_8_BIT
+					* BW_FACTOR_NONAFBC / BW_FACTOR_RATIO;
+
+				dev_dbg(&dev->plat_dev->dev, "%s: %d, %d, %d\n",
+					__func__, bw_factor, base_freq, freq_sum);
+				dev_dbg(&dev->plat_dev->dev, "%s: %d, %d\n",
+					__func__, inst_bw_factor, target_bw_factor);
+
 				if (inst_bw_factor > target_bw_factor)
 					target_bw_factor = inst_bw_factor;
 			}
@@ -398,7 +380,7 @@ void mtk_venc_update_freq(struct mtk_vcodec_enc_dev *dev)
 
 	list_for_each(item, &venc_dvfs->venc_dvfs_inst_list) {
 		if (!item) {
-			mtk_venc_dvfs_err(dev, "find null in item in list!");
+			dev_err(&dev->plat_dev->dev, "%s: no inst in list!\n", __func__);
 			INIT_LIST_HEAD(&venc_dvfs->venc_dvfs_inst_list);
 			return;
 		}
@@ -407,17 +389,17 @@ void mtk_venc_update_freq(struct mtk_vcodec_enc_dev *dev)
 
 		freq_sum += freq;
 	}
-	mtk_venc_dvfs_debug(dev, 1, "freq_sum = %llu", freq_sum);
+	dev_dbg(&dev->plat_dev->dev, "%s: freq_sum = %llu\n", __func__, freq_sum);
 
 	venc_dvfs->venc_dvfs_params.freq_sum = freq_sum;
 	freq_sum = mtk_venc_match_avail_freq(dev, freq_sum);
 
 	venc_dvfs->venc_dvfs_params.target_freq = freq_sum;
-	mtk_venc_dvfs_debug(dev, 1, "freq = %u",
-			    venc_dvfs->venc_dvfs_params.target_freq);
+	dev_dbg(&dev->plat_dev->dev, "%s: freq = %u\n",
+		__func__, venc_dvfs->venc_dvfs_params.target_freq);
 
 	target_bw_factor = mtk_venc_get_bw_factor(dev);
 	venc_dvfs->venc_dvfs_params.target_bw_factor = target_bw_factor;
-	mtk_venc_dvfs_debug(dev, 1, "bw_factor = %u",
-			    venc_dvfs->venc_dvfs_params.target_bw_factor);
+	dev_dbg(&dev->plat_dev->dev, "%s: bw_factor = %u\n",
+		__func__, venc_dvfs->venc_dvfs_params.target_bw_factor);
 }

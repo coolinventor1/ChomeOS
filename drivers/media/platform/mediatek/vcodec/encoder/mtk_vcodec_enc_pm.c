@@ -146,7 +146,9 @@ void mtk_vcodec_enc_disable_hardware(struct mtk_vcodec_enc_ctx *ctx)
 
 void mtk_vcodec_enc_pm_frame_req(struct mtk_vcodec_enc_ctx *ctx)
 {
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
 	mutex_lock(&ctx->dev->dvfs_mux);
 	mtk_venc_pmqos_begin_frame(ctx);
 	mutex_unlock(&ctx->dev->dvfs_mux);
+#endif
 }

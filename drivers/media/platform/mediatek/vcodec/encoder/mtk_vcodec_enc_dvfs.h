@@ -18,9 +18,10 @@ struct mtk_vcodec_enc_dev;
 #define MAX_CODEC_FREQ_STEP	10
 #define MTK_VENC_PORT_NUM	128
 #define MTK_VENC_LARB_NUM	10
-#define BW_FACTOR_8_BIT 100
-#define BW_FACTOR_DENOMINATOR 1000000
-#define BW_FACTOR_NONAFBC 114
+#define BW_FACTOR_8_BIT		100
+#define BW_FACTOR_DENOMINATOR	1000000
+#define BW_FACTOR_NONAFBC	114
+#define BW_FACTOR_RATIO		100
 
 /* performance point per config */
 struct venc_dvfs_perf {
@@ -86,19 +87,6 @@ struct mtk_vcodec_enc_dvfs {
 	struct icc_path *venc_qos_req[MTK_VENC_PORT_NUM];
 };
 
-#define mtk_venc_dvfs_debug(venc, level, fmt, args...)	\
-do {	\
-	if ((level) == 0)	\
-		dev_err(&((venc)->plat_dev->dev),	\
-			"[mtk_venc_dvfs] %s, %d: " fmt "\n",	\
-			__func__, __LINE__, ##args);	\
-} while (0)
-
-#define mtk_venc_dvfs_err(venc, fmt, args...)	\
-	dev_err(&((venc)->plat_dev->dev),	\
-		"[mtk_venc_dvfs] %s, %d: " fmt "\n",	\
-		__func__, __LINE__, ##args)
-
 void mtk_venc_dvfs_tbl_init(struct mtk_vcodec_enc_dev *dev);
 void mtk_venc_dvfs_tbl_deinit(struct mtk_vcodec_enc_dev *dev);
 
@@ -117,6 +105,5 @@ bool mtk_venc_need_update(struct mtk_vcodec_enc_ctx *ctx);
 void mtk_venc_update_freq(struct mtk_vcodec_enc_dev *dev);
 bool mtk_venc_remove_update(struct mtk_vcodec_enc_ctx *ctx);
 
-void mtk_venc_fill_dvfs_param(struct mtk_vcodec_enc_dev *dev,
-			      unsigned int *data);
+void mtk_venc_fill_dvfs_param(struct mtk_vcodec_enc_dev *dev, unsigned int *data);
 #endif

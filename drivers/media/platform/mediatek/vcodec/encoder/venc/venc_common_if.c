@@ -190,7 +190,9 @@ static int venc_init(struct mtk_vcodec_enc_ctx *ctx)
 	else
 		ctx->drv_handle = inst;
 
+#if IS_ENABLED(CONFIG_MTK_MMDVFS)
 	mtk_venc_fill_dvfs_param(inst->ctx->dev, inst->vsi->data.config_data);
+#endif
 
 	return ret;
 }

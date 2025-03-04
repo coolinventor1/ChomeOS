@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57eff943_193cb191",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530347
+      },
+      "writtenOn": "2025-03-04T08:36:21Z",
+      "side": 1,
+      "message": "Please check if merge-conflict is expected or need to rebase, thanks.",
+      "revId": "7ea6d7fec4b2b7ad218dd9a5814f34c4d3dcb699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

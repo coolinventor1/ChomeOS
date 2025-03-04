@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ca3570_7fa6bf55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-04T06:34:00Z",
+      "side": 1,
+      "message": "Please cherry-pick CL:4372539 and CL:4372540 instead to make it clear that these patches are accepted by mainline.\n\nYou also need to pick CL:4369281 to prevent a potential kernel crash.",
+      "revId": "ae94cf5f77f1bd0cf849a42d45de55cbc91da154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

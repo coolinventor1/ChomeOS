@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ddac42f_1060f35b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2025-03-04T18:15:51Z",
+      "side": 1,
+      "message": "Remove myself from reviwer.",
+      "revId": "9fa98d379368d4cc724c871a551670d26d446207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9195fd0a_a30d9c22",

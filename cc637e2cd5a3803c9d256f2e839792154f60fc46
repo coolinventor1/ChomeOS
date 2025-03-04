@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f3fd60_963d6d34",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1539652
+      },
+      "writtenOn": "2025-03-04T06:25:36Z",
+      "side": 1,
+      "message": "Use dev_* variant instead of pr_* for logging\nplease review the patchset and modify all pr_* log print",
+      "revId": "cc637e2cd5a3803c9d256f2e839792154f60fc46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1b9679_64b71e4d",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1539652
+      },
+      "writtenOn": "2025-03-04T06:25:36Z",
+      "side": 1,
+      "message": "code align",
+      "revId": "cc637e2cd5a3803c9d256f2e839792154f60fc46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

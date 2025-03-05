@@ -229,6 +229,30 @@ static void mtk_vcodec_dec_child_dev_off(struct mtk_vcodec_dec_dev *vdec_dev,
 	}
 }
 
+void mtk_vcodec_dec_enable_dvfs(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
+{
+	mtk_vdec_dvfs_begin_inst(ctx, hw_idx);
+	vcodec_pmqos_helper_update(ctx, hw_idx);
+}
+
+void mtk_vcodec_dec_disable_dvfs(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
+{
+	mtk_vdec_dvfs_end_inst(ctx, hw_idx);
+	vcodec_pmqos_helper_update(ctx, hw_idx);
+}
+
+void mtk_vcodec_dec_lock_ctx(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
+{
+	mutex_lock(&ctx->dev->dec_mutex[hw_idx]);
+}
+EXPORT_SYMBOL_GPL(mtk_vcodec_dec_lock_ctx);
+
+void mtk_vcodec_dec_unlock_ctx(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
+{
+	mutex_unlock(&ctx->dev->dec_mutex[hw_idx]);
+}
+EXPORT_SYMBOL_GPL(mtk_vcodec_dec_unlock_ctx);
+
 void mtk_vcodec_dec_enable_hardware(struct mtk_vcodec_dec_ctx *ctx, int hw_idx)
 {
 	mutex_lock(&ctx->dev->dec_mutex[hw_idx]);

@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92624f94_9d01ccae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 125
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-05T03:24:50Z",
+      "side": 1,
+      "message": "Hi Knox, yes, \"vref \u003d (u64)adj-\u003eclock * 1000 * 1000 / (adj-\u003ehtotal * adj-\u003evtotal);\", but I can compile it without any error.\nDo I need change it?",
+      "parentUuid": "a77e50ce_208a8ee8",
+      "revId": "4a27e9019d0a712bfefc31bed6acb0ced1b2f1c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cd8b350_117421fe",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 125

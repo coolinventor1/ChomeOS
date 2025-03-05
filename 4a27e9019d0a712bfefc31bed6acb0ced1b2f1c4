@@ -16,6 +16,24 @@
       "message": "Seems there\u0027s a real error, xji@analogix.corp-partner.google.com pleaes take a look :\n\n```\n  GEN     modules.builtin\n  GEN     .vmlinux.objs\n  MODPOST Module.symvers\nERROR: modpost: \"__aeabi_uldivmod\" [drivers/gpu/drm/bridge/analogix/anx7625.ko] undefined!\n```",
       "revId": "4a27e9019d0a712bfefc31bed6acb0ced1b2f1c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77e50ce_208a8ee8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 125
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-03-05T02:39:59Z",
+      "side": 1,
+      "message": "Is it something related to 64 bits ?",
+      "parentUuid": "8edb3a0c_2ac68ef5",
+      "revId": "4a27e9019d0a712bfefc31bed6acb0ced1b2f1c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

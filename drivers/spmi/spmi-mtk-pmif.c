@@ -686,11 +686,17 @@ static irqreturn_t spmi_nack_irq_handler(int irq, void *data)
 	unsigned short mt6316INTSTA = 0x240, hwcidaddr_mt6316 = 0x209, VIO18_SWITCH_6363 = 0x53,
 		hwcidaddr_mt6363 = 0x9;
 
-	__pm_stay_awake(arb->pmif_m_Thread_lock);
+	pr_err("[%s-%d]", __func__, __LINE__);
+
+	//__pm_stay_awake(arb->pmif_m_Thread_lock);
 	mutex_lock(&arb->pmif_m_mutex);
 
 	mtk_spmi_readl_datas(arb, 0, &spmi_nack, &spmi_nack_data, &spmi_rcs_nack,
 		&spmi_debug_nack, &spmi_mst_nack);
+
+	pr_err("[%s-%d][pmif_m]spmi_nack: 0x%x, spmi_nack_data: 0x%x, spmi_rcs_nack: 0x%x, spmi_debug_nack: 0x%x, spmi_mst_nack: 0x%x\n",
+				__func__, __LINE__, spmi_nack, spmi_nack_data, spmi_rcs_nack, spmi_debug_nack, spmi_mst_nack);
+
 	if (!IS_ERR(arb->spmimst_base[1])) {
 		mtk_spmi_readl_datas(arb, 1, &spmi_p_nack, &spmi_p_nack_data, &spmi_p_rcs_nack,
 			&spmi_p_debug_nack, &spmi_p_mst_nack);
@@ -723,6 +729,13 @@ static irqreturn_t spmi_nack_irq_handler(int irq, void *data)
 		__func__, spmi_mst_nack, spmi_p_mst_nack);
 	}
 
+	//Read fail check
+	if ((spmi_nack & 0x20) || (spmi_p_nack & 0x20)) {
+		pr_notice("%s spmi transaction fail (Read) irq triggered", __func__);
+		pr_notice("SPMI_REC0 m/p:0x%x/0x%x SPMI_REC1 m/p 0x%x/0x%x\n",
+			spmi_nack, spmi_p_nack, spmi_nack_data, spmi_p_nack_data);
+	}
+
 	/* clear irq*/
 	if ((spmi_nack & 0xF8) || (spmi_rcs_nack & 0xC0000) ||
 		(spmi_debug_nack & 0xF0000) || (spmi_mst_nack & 0xC0000)) {
@@ -749,7 +762,7 @@ static irqreturn_t spmi_nack_irq_handler(int irq, void *data)
 		pr_notice("%s IRQ not cleared\n", __func__);
 
 	mutex_unlock(&arb->pmif_m_mutex);
-	__pm_relax(arb->pmif_m_Thread_lock);
+	//__pm_relax(arb->pmif_m_Thread_lock);
 
 	return IRQ_HANDLED;
 }

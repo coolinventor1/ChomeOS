@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d9ea6e1_9c346562",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-03-05T03:14:37Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Technical debt: This patch is not fully upstream. Please open a tracking bug here: go/cros-kernel-technical-debt-bug and add a label UPSTREAM-TASK\u003db:XXXX referencing it and add cros-kernel-upstream-debt-review@google.com as reviewer. A member of the review...\n\nAnalyzer Description: Identifies the technical debt for ChromeOS kernel upstream CLs\nOwner: cros-kernel-upstream-debt-review@google.com\n\nThis patch is not fully upstream. Please open a tracking bug here: go/cros-kernel-technical-debt-bug and add a label UPSTREAM-TASK\u003db:XXXX referencing it and add cros-kernel-upstream-debt-review@google.com as reviewer. A member of the review committee will review the CL. Thank you.",
+      "revId": "62b66a842bd7e909ab46cd67e95b02e8d7d7e88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ae1c665f_befafab6",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "Of course. Already sent:\nhttps://patchwork.kernel.org/project/linux-usb/patch/20250301081057.1952519-2-akuchynski@chromium.org/",
       "parentUuid": "ae1c665f_befafab6",
+      "revId": "62b66a842bd7e909ab46cd67e95b02e8d7d7e88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e061a835_b186dc79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-03-05T03:14:37Z",
+      "side": 1,
+      "message": "Thanks a lot. Could you please pick it as a FROMLIST version and also address the comment from the technical debt bot?",
+      "parentUuid": "e268f338_19bd4691",
       "revId": "62b66a842bd7e909ab46cd67e95b02e8d7d7e88e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

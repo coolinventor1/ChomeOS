@@ -80,6 +80,6 @@ int mtk_apu_ipi_register(struct mtk_apu *apu, u32 id, ipi_top_handler_t top_hand
 			 ipi_handler_t handler, void *priv);
 void mtk_apu_ipi_unregister(struct mtk_apu *apu, u32 id);
 int mtk_apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len, u32 wait_ms);
-int mtk_apu_power_on_off(struct platform_device *pdev, u32 id, u32 on, u32 off);
+int mtk_apu_power_on_off(struct platform_device *pdev, u32 id, bool turn_on);
 
 #endif /* MTK_APU_IPI_H */

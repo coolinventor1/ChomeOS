@@ -42,7 +42,7 @@ struct mtk_apu_hw_ops {
 	int (*stop)(struct mtk_apu *apu);
 	int (*mtk_apu_memmap_init)(struct mtk_apu *apu);
 	void (*mtk_apu_memmap_remove)(struct mtk_apu *apu);
-	int (*power_on_off)(struct mtk_apu *apu, u32 id, u32 on, u32 off);
+	int (*power_on_off)(struct mtk_apu *apu, u32 id, bool turn_on);
 
 	int (*suspend)(struct mtk_apu *apu);
 	int (*resume)(struct mtk_apu *apu);
@@ -176,5 +176,7 @@ struct regmap *mtk_apu_get_mbox_regmap(struct device_node *node);
 int mtk_apu_config_setup(struct mtk_apu *apu);
 void mtk_apu_config_remove(struct mtk_apu *apu);
 int mtk_apu_mem_init(struct mtk_apu *apu);
+int mtk_apu_timesync_init(struct mtk_apu *apu);
+void mtk_apu_timesync_remove(struct mtk_apu *apu);
 
 #endif /* MTK_APU_RPROC_H */

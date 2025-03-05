@@ -98,7 +98,7 @@ int mtk_apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len, u32 wait_
 	int ret = 0;
 
 	if (apu->platdata->flags.fast_on_off && ipi_attrs[id].direction == IPI_HOST_INITIATE)
-		mtk_apu_power_on_off(apu->pdev, id, 1, 0);
+		mtk_apu_power_on_off(apu->pdev, id, true);
 
 	ktime_get_ts64(&ts);
 
@@ -223,7 +223,7 @@ static void mtk_apu_init_ipi_bottom_handler(void *data, unsigned int len, void *
 	apu->run.signaled = 1;
 	wake_up_interruptible(&apu->run.wq);
 
-	ret = mtk_apu_power_on_off(apu->pdev, MTK_APU_IPI_INIT, 0, 1);
+	ret = mtk_apu_power_on_off(apu->pdev, MTK_APU_IPI_INIT, false);
 	if (ret)
 		dev_err(apu->dev, "%s: call mtk_apu_power_on_off fail(%d)\n", __func__, ret);
 }
@@ -261,7 +261,7 @@ static void mtk_apu_ipi_bottom_handle(struct mtk_apu *apu)
 	wake_up(&apu->ack_wq);
 
 	if (apu->platdata->flags.fast_on_off && ipi_attrs[id].direction == IPI_HOST_INITIATE)
-		mtk_apu_power_on_off(apu->pdev, id, 0, 1);
+		mtk_apu_power_on_off(apu->pdev, id, false);
 }
 
 static void mtk_apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
@@ -338,7 +338,7 @@ static void mtk_apu_unregister_ipi(struct platform_device *pdev, u32 id)
 	mtk_apu_ipi_unregister(apu, id);
 }
 
-int mtk_apu_power_on_off(struct platform_device *pdev, u32 id, u32 on, u32 off)
+int mtk_apu_power_on_off(struct platform_device *pdev, u32 id, bool turn_on)
 {
 	int ret;
 	struct mtk_apu *apu = platform_get_drvdata(pdev);
@@ -363,7 +363,7 @@ int mtk_apu_power_on_off(struct platform_device *pdev, u32 id, u32 on, u32 off)
 
 	ipi = &apu->ipi_desc[id];
 	spin_lock(&apu->usage_cnt_lock);
-	if (off == 1 && ipi_attrs[id].direction == IPI_HOST_INITIATE &&
+	if (turn_on == false && ipi_attrs[id].direction == IPI_HOST_INITIATE &&
 	    (ipi->usage_cnt != 0 && apu->ipi_pwr_ref_cnt[id] <= 1) &&
 	    !(ipi->usage_cnt == 1 && apu->current_ipi_handler_id == id &&
 	    apu->ipi_pwr_ref_cnt[id] == 1)) {
@@ -375,7 +375,7 @@ int mtk_apu_power_on_off(struct platform_device *pdev, u32 id, u32 on, u32 off)
 	}
 	spin_unlock(&apu->usage_cnt_lock);
 
-	ret = hw_ops->power_on_off(apu, id, on, off);
+	ret = hw_ops->power_on_off(apu, id, turn_on);
 
 	return ret;
 }
@@ -413,6 +413,40 @@ static void mtk_apu_ipi_tx_done(struct mbox_client *cl, void *msg, int ret)
 		dev_err(apu->dev, "tx not complete: sent:0x%p, ret:%d\n", msg, ret);
 	else
 		dev_dbg(apu->dev, "tx completed. sent:0x%p, ret:%d\n", msg, ret);
+}
+
+void mtk_apu_ipi_config_remove(struct mtk_apu *apu)
+{
+	dma_free_coherent(apu->dev, MTK_APU_SHARE_BUF_SIZE, apu->recv_buf, apu->recv_buf_da);
+}
+
+int mtk_apu_ipi_config_init(struct mtk_apu *apu)
+{
+	struct device *dev = apu->dev;
+	struct mtk_apu_ipi_config *ipi_config;
+	void *ipi_buf = NULL;
+	dma_addr_t ipi_buf_da = 0;
+
+	ipi_config = get_mtk_apu_config_user_ptr(apu->conf_buf, eAPU_IPI_CONFIG);
+
+	/* initialize shared buffer */
+	ipi_buf = dma_alloc_coherent(dev, MTK_APU_SHARE_BUF_SIZE, &ipi_buf_da, GFP_KERNEL);
+	if (!ipi_buf || !ipi_buf_da) {
+		dev_err(dev, "failed to allocate ipi share memory\n");
+		return -ENOMEM;
+	}
+
+	dev_dbg(dev, "%s: ipi_buf=%p, ipi_buf_da=%pad\n", __func__, ipi_buf, &ipi_buf_da);
+
+	apu->recv_buf = ipi_buf;
+	apu->recv_buf_da = ipi_buf_da;
+	apu->send_buf = ipi_buf + sizeof(struct mtk_share_obj);
+	apu->send_buf_da = ipi_buf_da + sizeof(struct mtk_share_obj);
+
+	ipi_config->in_buf_da = apu->send_buf_da;
+	ipi_config->out_buf_da = apu->recv_buf_da;
+
+	return 0;
 }
 
 int mtk_apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)

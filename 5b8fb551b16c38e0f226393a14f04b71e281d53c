@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd6c37b8_dcd4b34d",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fff2ee5b_620b9a59",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebfc8aa3_7413e437",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-02-10T10:05:30Z",
       "side": 1,
       "message": "```suggestion\n\t\tdev_err(dev, \"%s: invalid length %d; expected %zu\\n\", __func__, len,\n```",
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3302e25a_bad15f08",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebfc8aa3_7413e437",
       "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b96d98_d9725403",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ffe544c_7647b97c",
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f09dd599_7c291289",
@@ -71,6 +131,30 @@
       "writtenOn": "2025-02-10T10:05:30Z",
       "side": 1,
       "message": "I think upstream binding review might request this be changed to lowercase.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da29f8d_7ec51f11",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Maybe we keep it in uppercase for now.",
+      "parentUuid": "f09dd599_7c291289",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea4fab0_b0d01c9f",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1ded403_34f1f88e",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18442683_59680ea0",
@@ -117,6 +225,24 @@
       "writtenOn": "2025-02-10T10:05:30Z",
       "side": 1,
       "message": "Can you remind me why there is a `device_link_add()` here?",
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c7d7d5_530c0266",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Yes, your comment in patchset #11\n\n\"\nThis is still fragile in the sense that the mailbox device could be removed and the regmap no longer works.\n\nI think a device link should be added to describe that this device is a consumer of the mailbox device.\n\nThis is not needed for the remoteproc device since it actually has the mailbox property, and device links are automatically added for those.\n\"",
+      "parentUuid": "18442683_59680ea0",
       "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "168f3547_e42ea042",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dc811aa_88bdec45",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 66
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3c650f9_6bef094e",
@@ -161,6 +311,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e942a8_c4986b5a",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3c650f9_6bef094e",
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a4b3ee1_68376f9c",
@@ -174,6 +342,30 @@
       "writtenOn": "2025-02-10T10:05:30Z",
       "side": 1,
       "message": "```suggestion\n\tif (!data_np)\n\t\treturn dev_err_probe(dev, -EINVAL, \"No reserved memory region found.\\n\");\n```\n\nNote that `dev_err_probe()` is a nice helper that helps shorten code, but can only be used in a driver\u0027s probe function, or other functions that are exclusively called from the probe function.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "908a9ee1_552c3a15",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a4b3ee1_68376f9c",
       "range": {
         "startLine": 127,
         "startChar": 0,
@@ -207,6 +399,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2421cf82_4245f153",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d9f3934_224d5a85",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 65
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da9e3f02_cf0453b9",
@@ -220,6 +436,30 @@
       "writtenOn": "2025-02-10T10:05:30Z",
       "side": 1,
       "message": "Depending on your choice in `get_reserved_mem()`, you should add `__iomem` to `resv_mem_va` and `sec_info_ptr`.",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 50
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bef6499_df9f83d1",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da9e3f02_cf0453b9",
       "range": {
         "startLine": 145,
         "startChar": 0,
@@ -247,6 +487,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2bc228a_5072ecd1",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1502b355_4629b513",
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf1040a0_5d86fb22",
@@ -264,6 +522,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ddad04_1814d578",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bf1040a0_5d86fb22",
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b039020_d0f1c5b4",
@@ -277,6 +553,24 @@
       "writtenOn": "2025-02-10T10:05:30Z",
       "side": 1,
       "message": "Combine the two debug messages.",
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a5c6d2e_b91db90f",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b039020_d0f1c5b4",
       "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -306,6 +600,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b17f2d76_514a7bad",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "This is not dead code. Since PT_ID_CE_BIN is not the first binary in the image, we need to search for it.",
+      "parentUuid": "6480c096_0226ec95",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 40
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b42cc7f7_03327d36",
         "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
         "patchSetId": 18
@@ -317,6 +635,24 @@
       "writtenOn": "2025-02-10T10:05:30Z",
       "side": 1,
       "message": "`__iomem` (or not).",
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d7b17f_ded2083b",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b42cc7f7_03327d36",
       "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -344,6 +680,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5f1ed3_7104fa3f",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "628e1532_08e7d718",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 2
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9069f85a_9b34f590",
@@ -357,6 +717,24 @@
       "writtenOn": "2025-02-10T10:05:30Z",
       "side": 1,
       "message": "Use `dev_err_probe()` here for consistent error message format. Also, the function name likely isn\u0027t needed if you have the device name and a good enough (grep-able) error message.\n\n```suggestion\n\t\tdev_err_probe(dev, ret, \"setup CE bin failed\\n\");\n```",
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfafc629_30fe3d29",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9069f85a_9b34f590",
       "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -384,6 +762,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c18dce2_c9d417d7",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a24d717_2bd85182",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 40
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4643579_a2a25e59",
@@ -397,6 +799,30 @@
       "writtenOn": "2025-02-10T10:05:30Z",
       "side": 1,
       "message": "```suggestion\n\tif (ret)\n\t\treturn dev_err_probe(dev, ret, \"failed to wakeup RPC\\n\");\n```",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 2
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce495bfc_b8fdd037",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4643579_a2a25e59",
       "range": {
         "startLine": 263,
         "startChar": 0,
@@ -432,6 +858,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "463d40c1_18ce5209",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "We don\u0027t need to read back because this behavior releases the hardware semaphore. It will always succeed since it is guaranteed by the hardware.",
+      "parentUuid": "48e6cc74_8c28b9bf",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 74
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86ebaa1b_7c2cadba",
         "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
         "patchSetId": 18
@@ -443,6 +893,30 @@
       "writtenOn": "2025-02-10T10:05:30Z",
       "side": 1,
       "message": "Return type and `readl()` return type mismatch.\n\nIf these just return whether the power or RPC is on, maybe they be renamed to something like `is_rpc_on` and `is_rpc_power_on` and just return `bool`?",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 1
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7691f9_dffe51fe",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-03-05T12:01:46Z",
+      "side": 1,
+      "message": "Since the caller knows how to check the return value, we just return the value read from the register. However, I modified the type to uint32_t.",
+      "parentUuid": "86ebaa1b_7c2cadba",
       "range": {
         "startLine": 317,
         "startChar": 0,

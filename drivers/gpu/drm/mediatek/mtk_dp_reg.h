@@ -67,6 +67,8 @@
 #define RGS_BG_CORE_EN_READY			BIT(0)
 #define RGS_AUX_LDO_EN_READY			BIT(1)
 
+#define DP_PHY_DIG_GLB_PROB_VAL		0x1470
+
 #define MTK_EDP_PWR_DOMAIN		0x0074
 #define EDP_PWR_RST				BIT(0)
 #define EDP_PWR_CLK_DIS				BIT(4)

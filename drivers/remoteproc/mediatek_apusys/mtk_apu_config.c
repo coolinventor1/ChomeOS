@@ -13,8 +13,8 @@
 #include <linux/remoteproc/mtk_apu.h>
 #include <linux/remoteproc/mtk_apu_config.h>
 #include <linux/remoteproc/mtk_apu_hw_logger.h>
+#include <linux/soc/mediatek/apu_mvpu_config.h>
 #include "mtk_apu_rproc.h"
-#include "linux/soc/mediatek/apu_mvpu_config.h"
 
 #define MTK_APU_CONFIG_HEADER_MAGIC	(0xc0de0101)
 #define MTK_APU_CONFIG_HEADER_REV	(0x1)

@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22930b93_3728d01f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku10.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 3727750
+      },
+      "writtenOn": "2025-03-05T01:28:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b13725e_0f2572ad",
+      "range": {
+        "startLine": 3,
+        "startChar": 13,
+        "endLine": 3,
+        "endChar": 17
+      },
+      "revId": "7c03e445d3c8e7c70ff16c096f135ff2875ab5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fd69096_1c166325",
@@ -82,6 +106,30 @@
         "id": 1302705
       },
       "writtenOn": "2025-02-26T15:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fd69096_1c166325",
+      "range": {
+        "startLine": 3,
+        "startChar": 13,
+        "endLine": 3,
+        "endChar": 17
+      },
+      "revId": "7c03e445d3c8e7c70ff16c096f135ff2875ab5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0fcc99_008233c2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku11.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 3727750
+      },
+      "writtenOn": "2025-03-05T01:28:15Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "0fd69096_1c166325",
@@ -142,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c302ae6_fc01fd77",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku8.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3727750
+      },
+      "writtenOn": "2025-03-05T01:28:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a07457c_ed1aea42",
+      "range": {
+        "startLine": 10,
+        "startChar": 22,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "7c03e445d3c8e7c70ff16c096f135ff2875ab5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb858457_6bbd2110",
@@ -176,6 +248,30 @@
         "id": 1302705
       },
       "writtenOn": "2025-02-26T15:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb858457_6bbd2110",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 67
+      },
+      "revId": "7c03e445d3c8e7c70ff16c096f135ff2875ab5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea433a74_b21cb2eb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku8.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3727750
+      },
+      "writtenOn": "2025-03-05T01:28:15Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "cb858457_6bbd2110",
@@ -236,6 +332,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ccca70_cf99f79f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku9.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 3727750
+      },
+      "writtenOn": "2025-03-05T01:28:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "422f2ba3_d979bfdc",
+      "range": {
+        "startLine": 3,
+        "startChar": 13,
+        "endLine": 3,
+        "endChar": 17
+      },
+      "revId": "7c03e445d3c8e7c70ff16c096f135ff2875ab5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f8d0691_67239ba3",
@@ -270,6 +390,30 @@
         "id": 1302705
       },
       "writtenOn": "2025-02-26T15:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f8d0691_67239ba3",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "7c03e445d3c8e7c70ff16c096f135ff2875ab5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79c7a6e_29c3beec",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku9.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3727750
+      },
+      "writtenOn": "2025-03-05T01:28:15Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "4f8d0691_67239ba3",

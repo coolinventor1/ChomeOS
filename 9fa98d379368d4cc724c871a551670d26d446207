@@ -33,6 +33,24 @@
       "message": "Does this printk need a newline?",
       "revId": "9fa98d379368d4cc724c871a551670d26d446207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4035bb62_4ed6d773",
+        "filename": "kernel/hung_task.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2025-03-05T04:52:46Z",
+      "side": 1,
+      "message": "No, other `RCU_LOCKDEP_WARN()`s do not have newline. That message is eventually used in `lockdep_rcu_suspicious()` and used in a part of message.\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/kernel/locking/lockdep.c;drc\u003dde48f4cdf60fdeb94f24a2531592fac0b485ba7a;l\u003d6539",
+      "parentUuid": "9195fd0a_a30d9c22",
+      "revId": "9fa98d379368d4cc724c871a551670d26d446207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

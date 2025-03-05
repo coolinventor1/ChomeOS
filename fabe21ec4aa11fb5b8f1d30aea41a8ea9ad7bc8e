@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b1cebf5_ddb2c21a",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7921/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-03-05T09:08:14Z",
+      "side": 1,
+      "message": "This conflict was auto resolved through rr-cache",
+      "revId": "fabe21ec4aa11fb5b8f1d30aea41a8ea9ad7bc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed6b0196_cb2a6669",
+        "filename": "scripts/kconfig/symbol.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-03-05T09:08:14Z",
+      "side": 1,
+      "message": "https://git.kernel.dk/?p\u003dlinux-block.git;a\u003dcommit;f\u003dscripts/kconfig/symbol.c;hb\u003da409fc1463d664002ea9bf700ae4674df03de111",
+      "revId": "fabe21ec4aa11fb5b8f1d30aea41a8ea9ad7bc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b2e315_d61eedaf",
+        "filename": "sound/soc/intel/avs/apl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-03-05T09:08:14Z",
+      "side": 1,
+      "message": "matched upstream code",
+      "revId": "fabe21ec4aa11fb5b8f1d30aea41a8ea9ad7bc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ccd767_c860ee0f",
+        "filename": "sound/soc/intel/avs/ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-03-05T09:08:14Z",
+      "side": 1,
+      "message": "these functions are defined in sound/soc/intel/avs/core.c and are not used anywhere in this file, it is like this in upstream too.",
+      "revId": "fabe21ec4aa11fb5b8f1d30aea41a8ea9ad7bc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e45e0eee_68d27e7e",
+        "filename": "sound/soc/intel/avs/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-03-05T09:08:14Z",
+      "side": 1,
+      "message": "https://lore.kernel.org/all/20250109122216.3667847-2-cezary.rojewski@intel.com/",
+      "revId": "fabe21ec4aa11fb5b8f1d30aea41a8ea9ad7bc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3cb9dcc_a10d4b18",
+        "filename": "sound/soc/intel/avs/messages.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-03-05T09:08:14Z",
+      "side": 1,
+      "message": "Matched upstream code",
+      "revId": "fabe21ec4aa11fb5b8f1d30aea41a8ea9ad7bc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "898d1693_4162aebc",
+        "filename": "sound/soc/intel/avs/skl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-03-05T09:08:14Z",
+      "side": 1,
+      "message": "Matched upstream code",
+      "revId": "fabe21ec4aa11fb5b8f1d30aea41a8ea9ad7bc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

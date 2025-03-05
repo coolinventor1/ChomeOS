@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0
 
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/mtk-interconnect
+
 obj-$(CONFIG_VIDEO_MEDIATEK_VCODEC) += mtk-vcodec-dec.o \
 				       mtk-vcodec-dec-hw.o
 
@@ -21,6 +23,8 @@ mtk-vcodec-dec-y := vdec/vdec_h264_if.o \
 		mtk_vcodec_dec_stateful.o \
 		mtk_vcodec_dec_stateless.o \
 		mtk_vcodec_dec_pm.o \
+		mtk_vcodec_dec_pm_plat.o \
+		mtk_vcodec_dec_dvfs.o
 
 mtk-vcodec-dec-$(CONFIG_VIDEO_MEDIATEK_VCODEC_TEE) += mtk_vcodec_dec_optee.o
 

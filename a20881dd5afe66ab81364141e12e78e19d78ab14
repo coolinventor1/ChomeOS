@@ -16,6 +16,24 @@
       "message": "Can we reuse soc_temp_lvts_mt8192 driver or even lvts_thermal with virtual_temp?",
       "revId": "a20881dd5afe66ab81364141e12e78e19d78ab14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b37feb_b3a98219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-03-05T01:51:23Z",
+      "side": 1,
+      "message": "After a preliminary evaluation, integrating MT8189 into soc_temp_lvts_mt8192.c is more feasible to complete the initial thermal driver by the end of March. The driver code is more similar, making it more likely to meet the schedule.",
+      "parentUuid": "6c65dd84_62f53096",
+      "revId": "a20881dd5afe66ab81364141e12e78e19d78ab14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

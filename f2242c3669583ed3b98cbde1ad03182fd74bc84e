@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62dcc8d_cd76491d",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 128
+      },
+      "lineNbr": 2455,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-03-06T03:12:45Z",
+      "side": 1,
+      "message": "but vref is still u32, could it be like (u32) div_u64(...) ?",
+      "revId": "f2242c3669583ed3b98cbde1ad03182fd74bc84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e81984_24056b89",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 128
+      },
+      "lineNbr": 2544,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-03-06T03:12:45Z",
+      "side": 1,
+      "message": "If clock is u32 then it should follow above.",
+      "revId": "f2242c3669583ed3b98cbde1ad03182fd74bc84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

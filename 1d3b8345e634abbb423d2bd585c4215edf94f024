@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dcedff8_d7563d55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3484306
+      },
+      "writtenOn": "2025-03-06T06:09:36Z",
+      "side": 1,
+      "message": "Please mark the cyclic dependency with merge gerrit to ensure both will be picked together",
+      "revId": "1d3b8345e634abbb423d2bd585c4215edf94f024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f75dad7a_6603c0eb",

@@ -14,16 +14,9 @@
 struct mtk_vcodec_enc_ctx;
 struct mtk_vcodec_enc_dev;
 
-#define VENC_BW_DEBUG		0
 #define MAX_CODEC_FREQ_STEP	10
 #define MTK_VENC_PORT_NUM	128
-#define MTK_VENC_LARB_NUM	10
-#define BW_FACTOR_8_BIT		100
-#define BW_FACTOR_DENOMINATOR	1000000
-#define BW_FACTOR_NONAFBC	114
-#define BW_FACTOR_RATIO		100
 
-/* performance point per config */
 struct venc_dvfs_perf {
 	unsigned int codec_type;
 	unsigned int codec_fmt;
@@ -48,7 +41,6 @@ struct venc_dvfs_pc_bw {
 	unsigned int reg_offset;
 };
 
-/* dvfs policies  */
 struct venc_dvfs_params {
 	u8 codec_type;
 	u32 freq_sum;
@@ -56,7 +48,6 @@ struct venc_dvfs_params {
 	u32 target_bw_factor;
 };
 
-/* instance info for dvfs */
 struct venc_dvfs_inst {
 	int id;
 	u8 codec_type;
@@ -79,6 +70,7 @@ struct mtk_vcodec_enc_dvfs {
 	unsigned long venc_freqs[MAX_CODEC_FREQ_STEP];
 
 	struct clk *venc_mmdvfs_clk;
+	struct regulator *venc_reg;
 	struct venc_dvfs_params venc_dvfs_params;
 	struct list_head venc_dvfs_inst_list;
 	struct venc_dvfs_larb_bw *venc_larb_bw;

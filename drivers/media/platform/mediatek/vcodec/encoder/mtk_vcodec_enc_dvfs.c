@@ -12,11 +12,17 @@
 #include "mtk_vcodec_enc_drv.h"
 #include "mtk_vcodec_enc_dvfs.h"
 
-#define VENC_BASE_MB 256
+#define BW_FACTOR_8_BIT		100
+#define BW_FACTOR_NONAFBC	114
+#define BW_FACTOR_RATIO		100
 
-#define MT8196_VENC_TPUT_CNT 6
-#define MT8196_VENC_LARB_CNT 1
-#define MT8196_VENC_LARB_HW_CNT (MT8196_VENC_LARB_CNT + 1)
+#define DEFAULT_FREQ		100000000ULL
+#define VENC_BASE_OP		30
+#define VENC_BASE_MB		256
+
+#define MT8196_VENC_TPUT_CNT	6
+#define MT8196_VENC_LARB_CNT	1
+#define MT8196_VENC_LARB_HW_CNT	(MT8196_VENC_LARB_CNT + 1)
 
 void mtk_venc_dvfs_tbl_init(struct mtk_vcodec_enc_dev *dev)
 {
@@ -136,7 +142,6 @@ static struct venc_dvfs_inst *mtk_venc_get_inst(struct mtk_vcodec_enc_ctx *ctx)
 	return NULL;
 }
 
-#define VENC_BASE_OP 30
 static void mtk_venc_get_cfg(struct venc_dvfs_inst *inst,
 			     struct mtk_vcodec_enc_ctx *ctx)
 {
@@ -264,13 +269,6 @@ static struct venc_dvfs_perf *mtk_venc_find_perf(struct venc_dvfs_inst *inst,
 	return NULL;
 }
 
-/**
- * Calculate single instance freqency.
- * inst: target instance
- * dev: device
- * Return: hz
- */
-#define DEFAULT_FREQ 100000000ULL
 static u64 mtk_venc_calc_freq(struct venc_dvfs_inst *inst,
 			      struct mtk_vcodec_enc_dev *dev)
 {

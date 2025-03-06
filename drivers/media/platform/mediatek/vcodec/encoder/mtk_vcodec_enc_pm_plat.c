@@ -13,6 +13,10 @@
 #include "mtk_vcodec_enc_drv.h"
 #include "mtk_vcodec_enc_dvfs.h"
 
+#define VENC_BW_DEBUG			0
+
+#define BW_FACTOR_DENOMINATOR		1000000
+#define MTK_VENC_LARB_NUM		10
 #define VENC_BW_MON_CTRL		0x2c
 #define VENC_BW_SET_DONE		0x74
 #define VENC_HFRP_HW_BW_0		0xa74
@@ -27,16 +31,29 @@
 static void mtk_venc_set_opp(struct mtk_vcodec_enc_dev *dev, unsigned long freq)
 {
 	int ret = 0;
-	struct dev_pm_opp *opp = 0;
+	struct dev_pm_opp *opp;
+	int volt = 0;
 	unsigned long freq_64 = freq;
 	struct mtk_vcodec_enc_dvfs *venc_dvfs = &dev->venc_dvfs;
 
 	opp = dev_pm_opp_find_freq_ceil(&dev->plat_dev->dev, &freq_64);
+	volt = dev_pm_opp_get_voltage(opp);
 	dev_pm_opp_put(opp);
-	dev_dbg(&dev->plat_dev->dev, "%s: freq %lu, find_freq %lu\n", __func__, freq, freq_64);
-	ret = clk_set_rate(venc_dvfs->venc_mmdvfs_clk, freq_64);
-	if (ret)
-		dev_err(&dev->plat_dev->dev, "%s: failed to set rate %lu\n", __func__, freq_64);
+
+	if (venc_dvfs->venc_mmdvfs_clk) {
+		ret = clk_set_rate(venc_dvfs->venc_mmdvfs_clk, freq_64);
+		if (ret)
+			dev_err(&dev->plat_dev->dev, "%s: failed to set rate %lu\n",
+				__func__, freq_64);
+		dev_dbg(&dev->plat_dev->dev, "%s: freq %lu, find_freq %lu\n",
+			__func__, freq, freq_64);
+	} else if (venc_dvfs->venc_reg) {
+		ret = regulator_set_voltage(venc_dvfs->venc_reg, volt, INT_MAX);
+		if (ret)
+			dev_err(&dev->plat_dev->dev, "failed to set voltage %d\n", volt);
+		dev_dbg(&dev->plat_dev->dev, "%s: freq %lu, find_freq %lu\n",
+			__func__, freq, freq_64);
+	}
 }
 
 void mtk_venc_prepare_dvfs(struct mtk_vcodec_enc_dev *dev)
@@ -51,17 +68,27 @@ void mtk_venc_prepare_dvfs(struct mtk_vcodec_enc_dev *dev)
 
 	ret = dev_pm_opp_of_add_table(&dev->plat_dev->dev);
 	if (ret < 0) {
+		venc_dvfs->venc_reg = NULL;
 		dev_err(&dev->plat_dev->dev, "%s: no venc opp table found\n", __func__);
 		return;
 	}
 
-	venc_dvfs->venc_mmdvfs_clk = devm_clk_get(&dev->plat_dev->dev, "mmdvfs_clk");
-	if (IS_ERR_OR_NULL(venc_dvfs->venc_mmdvfs_clk)) {
-		dev_err(&dev->plat_dev->dev, "%s: no venc mmdvfs_clk found\n", __func__);
-		venc_dvfs->venc_mmdvfs_clk = NULL;
-		return;
+	venc_dvfs->venc_reg = devm_regulator_get_optional(&dev->plat_dev->dev,
+							  "mmdvfs-dvfsrc-vcore");
+	if (IS_ERR_OR_NULL(venc_dvfs->venc_reg)) {
+		dev_info(&dev->plat_dev->dev, "%s: no venc regulator found\n", __func__);
+		venc_dvfs->venc_reg = NULL;
+		venc_dvfs->venc_mmdvfs_clk = devm_clk_get(&dev->plat_dev->dev, "mmdvfs_clk");
+		if (IS_ERR_OR_NULL(venc_dvfs->venc_mmdvfs_clk)) {
+			dev_err(&dev->plat_dev->dev, "%s: no venc mmdvfs_clk found\n", __func__);
+			venc_dvfs->venc_mmdvfs_clk = NULL;
+			return;
+		}
+		dev_info(&dev->plat_dev->dev, "%s: get venc mmdvfs_clk successfully\n", __func__);
+	} else {
+		dev_info(&dev->plat_dev->dev, "%s: get venc regulator successfully\n", __func__);
 	}
-	dev_info(&dev->plat_dev->dev, "%s: get venc mmdvfs_clk successfully\n", __func__);
+
 
 	venc_dvfs->venc_freq_cnt = dev_pm_opp_get_opp_count(&dev->plat_dev->dev);
 	while (!IS_ERR(opp = dev_pm_opp_find_freq_ceil(&dev->plat_dev->dev, &freq))) {
@@ -116,7 +143,7 @@ void mtk_venc_dvfs_begin_inst(struct mtk_vcodec_enc_ctx *ctx)
 	struct mtk_vcodec_enc_dev *dev = ctx->dev;
 	struct mtk_vcodec_enc_dvfs *venc_dvfs = &dev->venc_dvfs;
 
-	if (!venc_dvfs->venc_mmdvfs_clk)
+	if (!venc_dvfs->venc_reg && !venc_dvfs->venc_mmdvfs_clk)
 		return;
 
 	if (mtk_venc_need_update(ctx)) {
@@ -132,7 +159,7 @@ void mtk_venc_dvfs_end_inst(struct mtk_vcodec_enc_ctx *ctx)
 	struct mtk_vcodec_enc_dev *dev = ctx->dev;
 	struct mtk_vcodec_enc_dvfs *venc_dvfs = &dev->venc_dvfs;
 
-	if (!venc_dvfs->venc_mmdvfs_clk)
+	if (!venc_dvfs->venc_reg && !venc_dvfs->venc_mmdvfs_clk)
 		return;
 
 	if (mtk_venc_remove_update(ctx)) {
@@ -151,7 +178,7 @@ void mtk_venc_pmqos_begin_inst(struct mtk_vcodec_enc_ctx *ctx)
 	unsigned int r_bw = 0, w_bw = 0, total_r = 0, total_w = 0;
 	unsigned int larb_bw_r, larb_bw_w;
 
-	if (!venc_dvfs->venc_mmdvfs_clk)
+	if (!venc_dvfs->venc_reg && !venc_dvfs->venc_mmdvfs_clk)
 		return;
 
 	for (i = 0; i < venc_dvfs->venc_larb_cnt; i++) {
@@ -180,7 +207,7 @@ void mtk_venc_pmqos_end_inst(struct mtk_vcodec_enc_ctx *ctx)
 	unsigned int r_bw = 0, w_bw = 0;
 	unsigned int larb_bw_r, larb_bw_w;
 
-	if (!venc_dvfs->venc_mmdvfs_clk)
+	if (!venc_dvfs->venc_reg && !venc_dvfs->venc_mmdvfs_clk)
 		return;
 
 	for (i = 0; i < venc_dvfs->venc_larb_cnt; i++) {
@@ -215,7 +242,7 @@ void mtk_venc_pmqos_begin_frame(struct mtk_vcodec_enc_ctx *ctx)
 	unsigned int mmpc_reg_begin = VENC_HFRP_HW_BW_0;
 #endif
 
-	if (!venc_dvfs->venc_mmdvfs_clk)
+	if (!venc_dvfs->venc_reg && !venc_dvfs->venc_mmdvfs_clk)
 		return;
 
 	for (i = 0; i < venc_dvfs->venc_larb_cnt; i++) {

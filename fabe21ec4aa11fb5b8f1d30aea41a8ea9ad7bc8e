@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d29749_17c2bdf5",
+        "filename": "sound/soc/intel/avs/ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-03-06T11:14:17Z",
+      "side": 1,
+      "message": "There is some difference between BASE and BRANCH. I\u0027ve put a comparison of those at https://diff.googleplex.com/#key\u003dpU5UzF8EwDLD . Do we need to apply any fixes to the code in core.c?",
+      "parentUuid": "84ccd767_c860ee0f",
+      "revId": "fabe21ec4aa11fb5b8f1d30aea41a8ea9ad7bc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e45e0eee_68d27e7e",

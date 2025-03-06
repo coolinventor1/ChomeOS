@@ -192,6 +192,7 @@ struct mtk_vcodec_enc_ctx {
  * @enc_capability: used to identify encode capability
  * @dbgfs: debug log related information
  *
+ * @venc_gcon: encoder syscon
  * @dvfs_mux: encoder dvfs lock
  * @venc_dvfs: encoder dvfs parameters
  */
@@ -205,8 +206,6 @@ struct mtk_vcodec_enc_dev {
 	struct mtk_vcodec_enc_ctx *curr_ctx;
 
 	void __iomem *reg_base[NUM_MAX_VCODEC_REG_BASE];
-	void __iomem *venc_gcon;
-	void __iomem *venc_mmpc;
 	const struct mtk_vcodec_enc_pdata *venc_pdata;
 
 	struct mtk_vcodec_fw *fw_handler;
@@ -225,6 +224,7 @@ struct mtk_vcodec_enc_dev {
 	unsigned int enc_capability;
 	struct mtk_vcodec_dbgfs dbgfs;
 
+	void __iomem *venc_gcon;
 	struct mutex dvfs_mux;
 	struct mtk_vcodec_enc_dvfs venc_dvfs;
 };

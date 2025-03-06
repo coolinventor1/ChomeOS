@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "804d9ab9_f611398e",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 128
+      },
+      "lineNbr": 2455,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-06T04:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a62dcc8d_cd76491d",
+      "revId": "f2242c3669583ed3b98cbde1ad03182fd74bc84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1e81984_24056b89",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-06T03:12:45Z",
       "side": 1,
       "message": "If clock is u32 then it should follow above.",
+      "revId": "f2242c3669583ed3b98cbde1ad03182fd74bc84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94072137_89127ad9",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 128
+      },
+      "lineNbr": 2544,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-03-06T04:33:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1e81984_24056b89",
       "revId": "f2242c3669583ed3b98cbde1ad03182fd74bc84e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

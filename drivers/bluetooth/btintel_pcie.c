@@ -2049,6 +2049,15 @@ static int btintel_pcie_setup(struct hci_dev *hdev)
 	return err;
 }
 
+#ifdef CONFIG_DEV_COREDUMP
+static bool btintel_pcie_coredump_enabled(struct hci_dev *hdev)
+{
+	struct btintel_pcie_data *data = hci_get_drvdata(hdev);
+
+	return !data->pdev->dev.coredump_disabled;
+}
+#endif
+
 static int btintel_pcie_setup_hdev(struct btintel_pcie_data *data)
 {
 	int err;
@@ -2073,6 +2082,10 @@ static int btintel_pcie_setup_hdev(struct btintel_pcie_data *data)
 	hdev->hw_error = btintel_hw_error;
 	hdev->set_diag = btintel_set_diag;
 	hdev->set_bdaddr = btintel_set_bdaddr;
+
+#ifdef CONFIG_DEV_COREDUMP
+	hdev->dump.enabled = btintel_pcie_coredump_enabled;
+#endif
 
 	err = hci_register_dev(hdev);
 	if (err < 0) {

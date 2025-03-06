@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4d39d7e_b378773a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 125
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-03-06T01:19:11Z",
+      "side": 1,
+      "message": "We still failing : \n```\n  GEN     modules.builtin\n  GEN     .vmlinux.objs\n  MODPOST Module.symvers\nERROR: modpost: \"__aeabi_uldivmod\" [drivers/gpu/drm/bridge/analogix/anx7625.ko] undefined!\n```\n\nYou might need to use `div_u64` to cover the u64 parts since your vref is defined as u32...",
+      "parentUuid": "5ff07761_1b27c809",
+      "revId": "4a27e9019d0a712bfefc31bed6acb0ced1b2f1c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cd8b350_117421fe",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 125

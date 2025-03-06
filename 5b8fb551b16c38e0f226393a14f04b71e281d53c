@@ -165,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87939823_0fed4f4c",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-06T09:52:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4da29f8d_7ec51f11",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1ded403_34f1f88e",
@@ -243,6 +267,24 @@
       "side": 1,
       "message": "Yes, your comment in patchset #11\n\n\"\nThis is still fragile in the sense that the mailbox device could be removed and the regmap no longer works.\n\nI think a device link should be added to describe that this device is a consumer of the mailbox device.\n\nThis is not needed for the remoteproc device since it actually has the mailbox property, and device links are automatically added for those.\n\"",
       "parentUuid": "18442683_59680ea0",
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131957a3_d6f03e56",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-06T09:52:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "93c7d7d5_530c0266",
       "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -622,6 +664,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2624d9a5_99c4cceb",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-06T09:52:50Z",
+      "side": 1,
+      "message": "Ah, I misread the `break` as `return`. My bad.",
+      "parentUuid": "b17f2d76_514a7bad",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 40
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b42cc7f7_03327d36",
@@ -880,6 +946,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69504580_40c7d7cd",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-06T09:52:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "463d40c1_18ce5209",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 74
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86ebaa1b_7c2cadba",
@@ -917,6 +1007,30 @@
       "side": 1,
       "message": "Since the caller knows how to check the return value, we just return the value read from the register. However, I modified the type to uint32_t.",
       "parentUuid": "86ebaa1b_7c2cadba",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 1
+      },
+      "revId": "5b8fb551b16c38e0f226393a14f04b71e281d53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b90f674_9888a9ac",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-06T09:52:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fd7691f9_dffe51fe",
       "range": {
         "startLine": 317,
         "startChar": 0,

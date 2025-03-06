@@ -478,7 +478,7 @@ ap_i2c_tchpad: &i2c7 {
 
 		i2c_tunnel: i2c-tunnel {
 			compatible = "google,cros-ec-i2c-tunnel";
-			google,remote-bus = <1>;
+			google,remote-bus = <4>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 		};

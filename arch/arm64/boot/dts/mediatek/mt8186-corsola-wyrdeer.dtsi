@@ -44,6 +44,15 @@
 	};
 };
 
+&mipi_tx0 {
+	drive-strength-microamp = <5700>;
+};
+
+&pen_insert {
+	gpios = <&pio 18 GPIO_ACTIVE_LOW>;
+	wakeup-event-action = <EV_ACT_DEASSERTED>;
+};
+
 &pio{
 	pp6000_mipi_disp_150ma_fixed_pins: pp6000-mipi-disp-150ma-fixed-pins {
 		pins1 {
@@ -51,8 +60,4 @@
 			output-low;
 		};
 	};
-};
-
-&mipi_tx0 {
-	drive-strength-microamp = <5700>;
 };

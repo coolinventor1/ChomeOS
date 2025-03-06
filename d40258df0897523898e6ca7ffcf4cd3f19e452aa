@@ -1,0 +1,1175 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378934d4_aa60de1f",
+        "filename": "drivers/interconnect/mediatek/mmqos-global.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "one line",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574fbbbc_05d14299",
+        "filename": "drivers/interconnect/mediatek/mmqos-global.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "You\u0027d better align  \\",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f08db21_9da11a42",
+        "filename": "drivers/interconnect/mediatek/mmqos-global.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "no need {}",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424d8a25_70e9b5f0",
+        "filename": "drivers/interconnect/mediatek/mmqos-global.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "No need line at the end of each file",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aada0eaa_38bebd02",
+        "filename": "drivers/interconnect/mediatek/mmqos-hrt.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "Heade file together, and in order",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd973ae_aa48583b",
+        "filename": "drivers/interconnect/mediatek/mmqos-hrt.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "Operators at the end of each line.",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee99a0fa_9214f4ab",
+        "filename": "drivers/interconnect/mediatek/mmqos-hrt.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "no need",
+      "range": {
+        "startLine": 78,
+        "startChar": 21,
+        "endLine": 78,
+        "endChar": 22
+      },
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8b41bb_8c553b3a",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "align",
+      "range": {
+        "startLine": 56,
+        "startChar": 49,
+        "endLine": 56,
+        "endChar": 50
+      },
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4433c4e_f20b10c0",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "start of this file",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1809eb5_0ebed5b6",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "aline",
+      "range": {
+        "startLine": 144,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 4
+      },
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a448c4e8_d4044088",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "change",
+      "range": {
+        "startLine": 226,
+        "startChar": 1,
+        "endLine": 226,
+        "endChar": 10
+      },
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b534da6_93135175",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "No need return ?",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "593d8abc_9abaaff9",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "336 337 in one line",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8edeed14_ff3941e8",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "347 348 in one line",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd36be86_46089f56",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "can put in one line",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cede2f6_6ae1e31a",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "Looks you can write as below:\nif (bw_value[i] !\u003d old_bw[i])\n return true;",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ed65eae_b75bbd21",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "you can change:\nif (!(mmqos_state \u0026 VMMRC_ENABLE) \u0026\u0026 !(mmqos_state \u0026 MMPC_ENABLE)) \n    return ;\n\t\tif (!mmqos-\u003evmmrc_base)\n\t\t\tmmqos_err(mmqos-\u003edev, \"write vmmrc fail, vmmrc_base is NULL\");\n\t\telse\n\t\t\twritel_relaxed(value, mmqos-\u003evmmrc_base + offset);",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43eb850e_f68d84fb",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be9b207d_395fb807",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "/*    */",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffde0abb_f2fc8f5f",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "too long",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d22386ea_ca9ef172",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "you can write:\nif (!(mmqos_state \u0026 VMMRC_ENABLE))\ncontinue;",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d17a80_bc5ca626",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "align",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2958ee5e_06baace9",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "/*\n *\n */",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b3ed69_f7336699",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "no space, check all.",
+      "range": {
+        "startLine": 935,
+        "startChar": 3,
+        "endLine": 935,
+        "endChar": 6
+      },
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d46bcf2_56057530",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "too long",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c2885e_6f5865cf",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "no need else",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a19e4f5_66bd6f58",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "add one line",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dfd05cd_251f5dca",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "no need two",
+      "range": {
+        "startLine": 1011,
+        "startChar": 68,
+        "endLine": 1011,
+        "endChar": 70
+      },
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afdee462_85c87e27",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1040,
+        "startChar": 60,
+        "endLine": 1040,
+        "endChar": 62
+      },
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66711142_56bdcb49",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "align with bracket",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ef49a2_c8495bfc",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 1197,
+        "startChar": 65,
+        "endLine": 1197,
+        "endChar": 68
+      },
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6821cfe7_92ba3175",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "aligne with bracket",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b5d633_9fd8399c",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d16fcec_256f312e",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "1311 1310 in one line",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7e2c567_ceb3180f",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "can put in one line",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3f30f2_2faedb83",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1528,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "you can rewrite 1528 1529",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ddd1b0e_966e8b82",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a78750_414d55e9",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263d4926_315aaf64",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "align",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2fddb84_d94add24",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1888,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e618652_9eab0b9f",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1891,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023a8274_288609d2",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741dd89b_8f329cb4",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1923,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09f3a65_b1bab16b",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "one line",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88eb04f6_8fdd0d5b",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8157af68_8d7ab62b",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2072,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f570c393_598166cc",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2127,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "you can define at the beginning",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "700d6ea3_e045951b",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2138,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f64565_6f3a693c",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2141,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148b5803_a6ac61cf",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2145,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd641320_9bdfad80",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2149,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a13d903_84cf97bd",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2286,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d7b207_80d742d2",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2343,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc4233f_50fe6edf",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "same",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325f19bc_36ef9103",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2435,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "too long",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31afc880_5fd35df0",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2538,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "-EINVAL ？",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4efda61e_425ccd41",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2546,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "-EINVAL?",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "562d2637_50139262",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "all tab or space",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a985d8e_dbd31ec1",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "align with 26",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 51
+      },
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b1a0b6_569bf172",
+        "filename": "drivers/interconnect/mediatek/mmqos-mtk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "No need",
+      "range": {
+        "startLine": 287,
+        "startChar": 31,
+        "endLine": 287,
+        "endChar": 32
+      },
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56da2d2_28294443",
+        "filename": "drivers/interconnect/mediatek/mmqos-vcp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "/*   */",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5358dbca_fa6d4ef5",
+        "filename": "drivers/interconnect/mediatek/mmqos-vcp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "too long",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4687c2_69107eec",
+        "filename": "drivers/interconnect/mediatek/mmqos-vcp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "if error, you will print two times same log. you already print error log in line 88",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc2af00_4f124ae5",
+        "filename": "drivers/interconnect/mediatek/mmqos-vcp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "maybe this line can put int 181",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb93aab9_8163d675",
+        "filename": "drivers/interconnect/mediatek/mmqos-vcp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-06T07:34:39Z",
+      "side": 1,
+      "message": "too long",
+      "revId": "d40258df0897523898e6ca7ffcf4cd3f19e452aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

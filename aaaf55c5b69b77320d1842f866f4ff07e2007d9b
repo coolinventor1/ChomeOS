@@ -16,6 +16,23 @@
       "message": "The linked bug seems wrong?",
       "revId": "aaaf55c5b69b77320d1842f866f4ff07e2007d9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e89bc268_a7b60348",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi-sku5.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-03-07T08:03:41Z",
+      "side": 1,
+      "message": "2025",
+      "revId": "aaaf55c5b69b77320d1842f866f4ff07e2007d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

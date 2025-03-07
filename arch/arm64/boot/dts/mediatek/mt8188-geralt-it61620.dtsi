@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2022 Google LLC
+ */
+
+/ {
+	connector-hdmi {
+		compatible = "hdmi-connector";
+		label = "hdmi";
+		type = "a";
+		pinctrl-names = "default";
+		pinctrl-0 = <&hdmi_hpd_pins_default>;
+		hpd-gpios = <&pio 43 GPIO_ACTIVE_LOW>;
+		
+		port {
+			hdmi_connecotr_in: endpoint {
+				remote-endpoint = <&it61620_hdmi_out>;
+			};
+		};
+	};
+};
+&pio {
+	hdmi_hpd_pins_default: hdmi-hpd-dpfault-pins {
+		pins-hpd {//pins-reset {
+			pinmux = <PINMUX_GPIO43__FUNC_B_GPIO43>;//mt8189 <PINMUX_GPIO127__FUNC_B_GPIO127>;
+			input-enable;//output-low;
+		};
+	};
+	it61620_pins: it61620-pins {	
+		pins-int {
+			pinmux = <PINMUX_GPIO17__FUNC_B_GPIO17>;//mt8189 <PINMUX_GPIO128__FUNC_B_GPIO128>;
+			input-enable;
+			bias-pull-up;
+		};
+		pins-reset {//pins-hpd {
+			pinmux = <PINMUX_GPIO14__FUNC_B_GPIO14>;//mt8189 <PINMUX_GPIO139__FUNC_B_GPIO139>;
+			//input-enable;
+			bias-pull-up;
+			output-high;//output-low;
+		};
+		//pins-hpd {//pins-reset {
+		//	pinmux = <PINMUX_GPIO43__FUNC_B_GPIO43>;//mt8189 <PINMUX_GPIO127__FUNC_B_GPIO127>;
+			//bias-pull-up;//bias-disable;//bias-pull-down;//bias-disable;
+		//	input-enable;//output-low;
+		//};
+		//pins-pwr {
+			//pinmux = //mt8189 <PINMUX_GPIO135__FUNC_B_GPIO135>;
+			//output-low;
+		//};	
+	};
+};
+
+&i2c5 {
+	clock-frequency = <400000>;
+	itebridge: ite61620@58 {
+		status = "okay";
+		compatible = "ite,it61620";
+		interrupt-parent = <&pio>;
+		//interrupts = <17 IRQ_TYPE_LEVEL_LOW>, <14 IRQ_TYPE_LEVEL_LOW>;
+		interrupts = <17 IRQ_TYPE_LEVEL_LOW>,
+			     <43 IRQ_TYPE_LEVEL_LOW>;
+			     //<14 IRQ_TYPE_LEVEL_LOW>;
+		//interrupt-names = "INT", "HPD";
+		interrupt-names = "intp", "hpd_intp";
+		reg = <0x58>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&it61620_pins>;
+		//reset-gpios = <&pio 43 0>;
+		reset-gpios = <&pio 14 GPIO_ACTIVE_LOW>;
+		//hpd-gpios = <&pio 43 0>;
+		//pwr-gpios = ?
+		//ovdd-supply = ?
+		//pwr18-supply = ?;
+		dsi-lanes = <4>;
+		
+                ports {
+                        #address-cells = <1>;
+                        #size-cells = <0>;
+                        
+                        port@0 {
+                                reg = <0>;
+                                it61620_dsi_in: endpoint {
+                                        remote-endpoint = <&dsi_out>;
+                                };
+                        };
+                        port@1 {
+                                reg = <1>;
+                                it61620_hdmi_out: endpoint {
+                                	remote-endpoint = <&hdmi_connecotr_in>;
+
+                                };
+                        };
+                };
+        };
+};

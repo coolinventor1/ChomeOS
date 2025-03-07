@@ -219,6 +219,10 @@
 	status = "disabled";
 };
 
+&dmic_codec {
+	status = "okay";
+};
+
 &afe {
 	/* Only for ETDM in/out 4 */
 	etdm-out-ch = <2>;
@@ -284,6 +288,13 @@
 
 		codec {
 			sound-dai = <&anx_bridge>;
+		};
+	};
+
+	dai-link-5 {
+		link-name = "AP_DMIC_BE";
+		codec {
+			sound-dai = <&dmic_codec>;
 		};
 	};
 };

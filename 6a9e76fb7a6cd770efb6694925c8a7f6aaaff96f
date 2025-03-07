@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c010758_04168190",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-07T06:53:45Z",
+      "side": 1,
+      "message": "approved for factory building schedule: b/394494941#comment41",
+      "revId": "6a9e76fb7a6cd770efb6694925c8a7f6aaaff96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

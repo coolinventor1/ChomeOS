@@ -321,6 +321,11 @@ static void sym_warn_unmet_dep(struct symbol *sym)
 			       "  Selected by [m]:\n");
 
 	fputs(str_get(&gs), stderr);
+<<<<<<< HEAD   (72ec78 CHROMIUM: arm64: dts: mediatek: mt8188-geralt-ciri: Add sku8)
+||||||| BASE
+=======
+	str_free(&gs);
+>>>>>>> BRANCH (3a8358 Linux 6.1.129)
 	sym_warnings++;
 }
 

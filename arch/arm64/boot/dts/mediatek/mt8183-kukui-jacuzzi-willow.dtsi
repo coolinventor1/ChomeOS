@@ -14,7 +14,11 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&touchscreen_pins>;
 
+<<<<<<< HEAD   (72ec78 CHROMIUM: arm64: dts: mediatek: mt8188-geralt-ciri: Add sku8)
 		interrupt-parent = <&pio>;
+||||||| BASE
+=======
+>>>>>>> BRANCH (3a8358 Linux 6.1.129)
 		interrupts-extended = <&pio 155 IRQ_TYPE_LEVEL_LOW>;
 
 		post-power-on-delay-ms = <70>;

@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "382c35ce_60f054d3",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3922846
+      },
+      "writtenOn": "2025-03-07T03:54:46Z",
+      "side": 1,
+      "message": "不同ic会不会不一样？可以直接写死吗。",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "6df13c4adf3e355842aa82153f472d49e97372e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42bc8e87_13662bd5",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 3922846
+      },
+      "writtenOn": "2025-03-07T03:54:46Z",
+      "side": 1,
+      "message": "返回值是不是修改成NULL?",
+      "range": {
+        "startLine": 85,
+        "startChar": 10,
+        "endLine": 85,
+        "endChar": 11
+      },
+      "revId": "6df13c4adf3e355842aa82153f472d49e97372e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b9b0b1f_87a74240",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 3922846
+      },
+      "writtenOn": "2025-03-07T03:54:46Z",
+      "side": 1,
+      "message": "要换成\u0026\u0026吗",
+      "range": {
+        "startLine": 138,
+        "startChar": 39,
+        "endLine": 138,
+        "endChar": 41
+      },
+      "revId": "6df13c4adf3e355842aa82153f472d49e97372e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "362bb46c_24af0cae",
         "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
         "patchSetId": 26

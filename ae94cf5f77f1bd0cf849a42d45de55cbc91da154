@@ -16,6 +16,24 @@
       "message": "Please cherry-pick CL:4372539 and CL:4372540 instead to make it clear that these patches are accepted by mainline.\n\nYou also need to pick CL:4369281 to prevent a potential kernel crash.",
       "revId": "ae94cf5f77f1bd0cf849a42d45de55cbc91da154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01661d4b_a67dae96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557040
+      },
+      "writtenOn": "2025-03-07T07:54:54Z",
+      "side": 1,
+      "message": "We have tried merging it locally and it is successful. Maybe there will be no conflict as long as we wait for the previous merge.\nWe have seen that CL:4372539 and CL:4372540 require more dependent CLs. In order to avoid causing other impacts to the factory, we hope to apply the least changes so we will only merge these CLs for now.\nAs for \"prevent a potential kernel crash\" you mentioned, is the kernel crash caused by merging these CLs?",
+      "parentUuid": "f1ca3570_7fa6bf55",
+      "revId": "ae94cf5f77f1bd0cf849a42d45de55cbc91da154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

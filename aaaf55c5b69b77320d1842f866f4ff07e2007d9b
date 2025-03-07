@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1c3699_373facd3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-03-07T08:03:12Z",
+      "side": 1,
+      "message": "The linked bug seems wrong?",
+      "revId": "aaaf55c5b69b77320d1842f866f4ff07e2007d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

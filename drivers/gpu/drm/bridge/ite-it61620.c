@@ -1761,7 +1761,7 @@ static int it61620_reset_init(struct it61620 *it61620)
 	struct device *dev = it61620->dev;
 
 	if (it61620->it61620_i2c->irq) {
-		disable_irq(it61620->it61620_i2c->irq);
+		// disable_irq(it61620->it61620_i2c->irq);
 		dev_dbg(dev, "disable irq %d\n",
 			it61620->it61620_i2c->irq);
 	}
@@ -1778,7 +1778,7 @@ static int it61620_reset_init(struct it61620 *it61620)
 	it61620_hdmi_powerdown(it61620);
 
 	if (it61620->it61620_i2c->irq) {
-		enable_irq(it61620->it61620_i2c->irq);
+		// enable_irq(it61620->it61620_i2c->irq);
 		dev_dbg(dev, "enable irq %d\n",
 			it61620->it61620_i2c->irq);
 	}

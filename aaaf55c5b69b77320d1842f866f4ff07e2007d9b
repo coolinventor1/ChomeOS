@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "139b4366_5e9e82b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549192
+      },
+      "writtenOn": "2025-03-07T08:06:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b1c3699_373facd3",
+      "revId": "aaaf55c5b69b77320d1842f866f4ff07e2007d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e89bc268_a7b60348",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-07T08:03:41Z",
       "side": 1,
       "message": "2025",
+      "revId": "aaaf55c5b69b77320d1842f866f4ff07e2007d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd4b8e7c_a4c9b750",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi-sku5.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1549192
+      },
+      "writtenOn": "2025-03-07T08:06:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e89bc268_a7b60348",
       "revId": "aaaf55c5b69b77320d1842f866f4ff07e2007d9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

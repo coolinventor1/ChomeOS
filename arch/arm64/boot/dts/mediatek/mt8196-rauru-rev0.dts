@@ -19,6 +19,10 @@
 	status = "okay";
 };
 
+&dmic_codec {
+	status = "okay";
+};
+
 &afe {
 	/* Only for ETDM in/out 4 */
 	etdm-out-ch = <2>;
@@ -74,6 +78,20 @@
 		link-name = "TDM_DPTX_BE";
 		codec {
 			sound-dai = <&dp_tx>;
+		};
+	};
+
+	dai-link-4 {
+		link-name = "AP_DMIC_BE";
+		codec {
+			sound-dai = <&dmic_codec>;
+		};
+	};
+
+	dai-link-5 {
+		link-name = "AP_DMIC_CH34_BE";
+		codec {
+			sound-dai = <&dmic_codec>;
 		};
 	};
 };

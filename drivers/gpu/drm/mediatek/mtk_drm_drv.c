@@ -742,8 +742,6 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	drm_kms_helper_poll_init(drm);
 	drm_mode_config_reset(drm);
 
-	if (private->dpc_dev)
-		mtk_drm_mmdvfs_init(private->dpc_dev);
 	return 0;
 
 err_component_unbind:
@@ -819,6 +817,7 @@ static int mtk_drm_bind(struct device *dev)
 	struct mtk_drm_private *private = dev_get_drvdata(dev);
 	struct platform_device *pdev;
 	struct drm_device *drm;
+	struct platform_device *pdev_pmqos;
 	int ret, i;
 
 	if (!iommu_present(&platform_bus_type))
@@ -874,6 +873,15 @@ static int mtk_drm_bind(struct device *dev)
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (private->all_drm_private[i])
 			private->all_drm_private[i]->drm = drm;
+
+	pdev_pmqos = platform_device_register_data(dev, "mediatek-disp-pmqos",
+						   PLATFORM_DEVID_AUTO, 0, 0);
+	if (!IS_ERR(pdev_pmqos)) {
+		for (i = 0; i < MAX_MMSYS; i++)
+			if (private->all_drm_private[i])
+				private->all_drm_private[i]->pmqos_dev = &pdev_pmqos->dev;
+		mtk_disp_pmqos_mmdvfs_init(&pdev_pmqos->dev, private->dpc_dev);
+	}
 
 	ret = mtk_drm_kms_init(drm);
 	if (ret < 0)
@@ -1355,6 +1363,7 @@ static struct platform_driver * const mtk_drm_drivers[] = {
 	&mtk_disp_ovl_adaptor_driver,
 	&mtk_disp_ovl_driver,
 	&mtk_disp_ovlsys_adaptor_driver,
+	&mtk_disp_pmqos_driver,
 	&mtk_disp_rdma_driver,
 	&mtk_dpi_driver,
 	&mtk_dpi_driver_v2,

@@ -363,7 +363,7 @@ void mtk_disp_exdma_set_hrt_bw(struct device *dev, unsigned int bw)
 	if (IS_ERR(priv->hrt_qos_req))
 		return;
 
-	mtk_disp_set_module_hrt(priv->hrt_qos_req, dev, bw);
+	mtk_disp_pmqos_set_module_hrt(priv->hrt_qos_req, dev, bw);
 }
 
 void mtk_disp_exdma_set_srt_bw(struct device *dev, unsigned int bw)
@@ -373,7 +373,7 @@ void mtk_disp_exdma_set_srt_bw(struct device *dev, unsigned int bw)
 	if (IS_ERR(priv->qos_req))
 		return;
 
-	mtk_disp_set_module_srt(priv->qos_req, dev, bw);
+	mtk_disp_pmqos_set_module_srt(priv->qos_req, dev, bw);
 }
 
 static int mtk_disp_exdma_bind(struct device *dev, struct device *master,
@@ -383,7 +383,7 @@ static int mtk_disp_exdma_bind(struct device *dev, struct device *master,
 	struct mtk_disp_exdma *priv = dev_get_drvdata(dev);
 
 	priv->hrt_qos_req = of_mtk_icc_get(dev, "hrt_qos");
-	priv->qos_req = of_mtk_icc_get(dev, "qos");
+	priv->qos_req = of_mtk_icc_get(dev, "srt_qos");
 #endif
 	return 0;
 }

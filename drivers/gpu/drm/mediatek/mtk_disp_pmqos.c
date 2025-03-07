@@ -6,239 +6,259 @@
 #include <linux/module.h>
 #include <linux/soc/mediatek/mtk-dpc.h>
 #include "mtk_disp_pmqos.h"
+#include "mtk_drm_drv.h"
 
-/* add for mm qos */
+struct mtk_disp_pmqos {
 #if IS_REACHABLE(CONFIG_MTK_DPC)
-static struct device *dpc;
+	struct device *dpc;
 #endif
-static unsigned long *g_freq_steps;
-static int g_freq_level[MAX_CRTC] = {-1, -1, -1};
-static int step_size = 1;
+	unsigned long *freq_steps;
+	int freq_level[MAX_CRTC];
+	int step_size;
+	unsigned int req_hrt[MAX_CRTC];
+	unsigned int req_srt[MAX_CRTC];
+	unsigned int req_hrt_channel_bw[MAX_CRTC][BW_CHANNEL_NR];
+	unsigned int req_srt_channel_bw[MAX_CRTC][BW_CHANNEL_NR];
+};
 
-void mtk_disp_set_module_srt(struct icc_path *request, struct device *dev, unsigned int bandwidth)
+void mtk_disp_pmqos_set_module_srt(struct icc_path *request, struct device *dev,
+				   unsigned int bandwidth)
 {
 #if IS_REACHABLE(CONFIG_INTERCONNECT_MTK_EXTENSION)
 	mtk_icc_set_bw(request, MBps_to_icc(bandwidth), 0);
-#endif
 	dev_dbg(dev, "Set srt module bw: %d\n", bandwidth);
+#endif
 }
 
-void mtk_disp_set_module_hrt(struct icc_path *request, struct device *dev, unsigned int bandwidth)
+void mtk_disp_pmqos_set_module_hrt(struct icc_path *request, struct device *dev,
+				   unsigned int bandwidth)
 {
 #if IS_REACHABLE(CONFIG_INTERCONNECT_MTK_EXTENSION)
 	mtk_icc_set_bw(request, 0, MBps_to_icc(bandwidth));
-#endif
 	dev_dbg(dev, "Set peak module bw: %d\n", bandwidth);
+#endif
 }
 
-void mtk_disp_set_channel_hrt_bw(struct mtk_crtc *mtk_crtc, unsigned int bw, int i)
+void mtk_disp_pmqos_set_channel_hrt_bw(struct device *dev, int crtc_id, unsigned int bw, int i)
 {
 #if IS_REACHABLE(CONFIG_MTK_DPC)
-	struct drm_crtc *crtc = &mtk_crtc->base;
-	struct mtk_drm_private *priv = crtc->dev->dev_private;
-	unsigned int crtc_idx = drm_crtc_index(crtc);
+	struct mtk_disp_pmqos *priv = dev_get_drvdata(dev);
 	unsigned int total = 0;
 	int j;
 
-	if (!dpc)
+	if (!priv->dpc)
 		return;
 
-	if (priv->req_hrt_channel_bw[crtc_idx][i] == bw)
+	if (priv->req_hrt_channel_bw[crtc_id][i] == bw)
 		return;
 
-	priv->req_hrt_channel_bw[crtc_idx][i] = bw;
+	priv->req_hrt_channel_bw[crtc_id][i] = bw;
 
 	for (j = 0; j < MAX_CRTC; j++)
 		total += priv->req_hrt_channel_bw[j][i];
 
-	dpc_channel_bw_set_by_idx(dpc, DPC_SUBSYS_DISP, CHANNEL_HRT_READ, i, total);
+	dpc_channel_bw_set_by_idx(priv->dpc, DPC_SUBSYS_DISP, CHANNEL_HRT_READ, i, total);
 
-	dev_dbg(crtc->dev->dev, "%s, CRTC%d chan[%d] bw=%u, total=%u\n",
-		__func__, crtc_idx, i, bw, total);
+	dev_dbg(dev, "%s, CRTC%d chan[%d] bw=%u, total=%u\n",
+		__func__, crtc_id, i, bw, total);
 #endif
 }
 
-void mtk_disp_set_channel_srt_bw(struct mtk_crtc *mtk_crtc, unsigned int bw, int i)
+void mtk_disp_pmqos_set_channel_srt_bw(struct device *dev, int crtc_id, unsigned int bw, int i)
 {
 #if IS_REACHABLE(CONFIG_MTK_DPC)
-	struct drm_crtc *crtc = &mtk_crtc->base;
-	struct mtk_drm_private *priv = crtc->dev->dev_private;
-	unsigned int crtc_idx = drm_crtc_index(crtc);
+	struct mtk_disp_pmqos *priv = dev_get_drvdata(dev);
 	unsigned int total = 0;
 	int j;
 
-	if (!dpc)
+	if (!priv->dpc)
 		return;
 
-	priv->req_srt_channel_bw[crtc_idx][i] = bw;
+	priv->req_srt_channel_bw[crtc_id][i] = bw;
 	for (j = 0; j < MAX_CRTC; j++)
 		total += priv->req_srt_channel_bw[j][i];
 
-	dpc_channel_bw_set_by_idx(dpc, DPC_SUBSYS_DISP, CHANNEL_SRT_READ, i, total);
-	dev_dbg(crtc->dev->dev, "%s, CRTC%d chan[%d] srt bw=%u, total=%u\n",
-		__func__, crtc_idx, i, bw, total);
+	dpc_channel_bw_set_by_idx(priv->dpc, DPC_SUBSYS_DISP, CHANNEL_SRT_READ, i, total);
+	dev_dbg(dev, "%s, CRTC%d chan[%d] srt bw=%u, total=%u\n",
+		__func__, crtc_id, i, bw, total);
 #endif
 }
 
-void mtk_disp_clear_channel_srt_bw(struct mtk_crtc *mtk_crtc)
+void mtk_disp_pmqos_clear_channel_srt_bw(struct device *dev, int crtc_id)
 {
-	struct drm_crtc *crtc = &mtk_crtc->base;
-	struct mtk_drm_private *priv = crtc->dev->dev_private;
-	unsigned int crtc_idx = drm_crtc_index(crtc);
+	struct mtk_disp_pmqos *priv = dev_get_drvdata(dev);
 	int i;
 
 	for (i = 0; i < BW_CHANNEL_NR; i++)
-		priv->req_srt_channel_bw[crtc_idx][i] = 0;
+		priv->req_srt_channel_bw[crtc_id][i] = 0;
 }
 
-void mtk_disp_set_srt_bw(struct mtk_crtc *mtk_crtc, unsigned int bw)
+void mtk_disp_pmqos_set_srt_bw(struct device *dev, int crtc_id, unsigned int bw)
 {
 #if IS_REACHABLE(CONFIG_MTK_DPC)
-	struct drm_crtc *crtc = &mtk_crtc->base;
-	struct mtk_drm_private *priv = crtc->dev->dev_private;
-	unsigned int crtc_idx;
+	struct mtk_disp_pmqos *priv = dev_get_drvdata(dev);
 	unsigned int total = 0;
 
-	if (!dpc)
+	if (!priv->dpc)
 		return;
 
-	crtc_idx = drm_crtc_index(crtc);
-
-	if (priv->req_srt[crtc_idx] == bw)
+	if (priv->req_srt[crtc_id] == bw)
 		return;
 
-	priv->req_srt[crtc_idx] = bw;
+	priv->req_srt[crtc_id] = bw;
 	for (int i = 0; i < MAX_CRTC; i++)
 		total += priv->req_srt[i];
 
-	dpc_srt_bw_set(dpc, DPC_SUBSYS_DISP, total);
-	dev_dbg(crtc->dev->dev, "set CRTC %d SRT bw: %uMB, total: %uMB\n", crtc_idx, bw, total);
+	dpc_srt_bw_set(priv->dpc, DPC_SUBSYS_DISP, total);
+	dev_dbg(dev, "set CRTC %d SRT bw: %uMB, total: %uMB\n", crtc_id, bw, total);
 #endif
 }
 
-void mtk_disp_set_hrt_bw(struct mtk_crtc *mtk_crtc, unsigned int bw)
+void mtk_disp_pmqos_set_hrt_bw(struct device *dev, int crtc_id, unsigned int bw)
 {
 #if IS_REACHABLE(CONFIG_MTK_DPC)
-	struct drm_crtc *crtc = &mtk_crtc->base;
-	struct mtk_drm_private *priv = crtc->dev->dev_private;
+	struct mtk_disp_pmqos *priv = dev_get_drvdata(dev);
 	unsigned int total = 0;
-	unsigned int crtc_idx = drm_crtc_index(crtc);
 	int i;
 
-	if (!dpc)
+	if (!priv->dpc)
 		return;
-	if (priv->req_hrt[crtc_idx] == bw)
+	if (priv->req_hrt[crtc_id] == bw)
 		return;
 
-	priv->req_hrt[crtc_idx] = bw;
+	priv->req_hrt[crtc_id] = bw;
 
 	for (i = 0; i < MAX_CRTC; ++i)
 		total += priv->req_hrt[i];
 
-	dpc_hrt_bw_set(dpc, DPC_SUBSYS_DISP, total);
-	dev_dbg(crtc->dev->dev, "set CRTC %d HRT bw: %uMB, total: %uMB\n", crtc_idx, bw, total);
+	dpc_hrt_bw_set(priv->dpc, DPC_SUBSYS_DISP, total);
+	dev_dbg(dev, "set CRTC %d HRT bw: %uMB, total: %uMB\n", crtc_id, bw, total);
 #endif
 }
 
-void mtk_drm_mmdvfs_init(struct device *dev)
+void mtk_disp_pmqos_mmdvfs_init(struct device *dev, struct device *dpc_dev)
 {
 #if IS_REACHABLE(CONFIG_MTK_DPC)
+	struct mtk_disp_pmqos *priv = dev_get_drvdata(dev);
 	int i;
 
-	dpc = dev;
-	step_size = dpc_get_freq_step(dev);
-	if (step_size > 0)
-		g_freq_steps = kcalloc(step_size, sizeof(unsigned long), GFP_KERNEL);
+	priv->dpc = dpc_dev;
+	priv->step_size = dpc_get_freq_step(priv->dpc);
+	if (priv->step_size > 0)
+		priv->freq_steps = kcalloc(priv->step_size, sizeof(unsigned long), GFP_KERNEL);
 
-	if (g_freq_steps)
-		for (i = 0; i < step_size; i++)
-			g_freq_steps[i] = dpc_get_freq_by_idx(dev, i);
+	if (priv->freq_steps)
+		for (i = 0; i < priv->step_size; i++)
+			priv->freq_steps[i] = dpc_get_freq_by_idx(priv->dpc, i);
 #endif
 }
 
-void mtk_drm_set_mmclk(struct drm_crtc *crtc, int level, const char *caller)
+static void mtk_disp_pmqos_set_mmclk(struct device *dev, int crtc_id, int level,
+				     const char *caller)
 {
 #if IS_REACHABLE(CONFIG_MTK_DPC)
+	struct mtk_disp_pmqos *priv = dev_get_drvdata(dev);
 	unsigned long freq;
-	int idx, i;
+	int i;
 	int final_level = -1;
 
-	if (!dpc)
+	if (!priv->dpc)
 		return;
 
-	idx = drm_crtc_index(crtc);
-	dev_dbg(crtc->dev->dev, "%s[%d] g_freq_level[idx=%d]: %d\n",
-		__func__, __LINE__, idx, level);
+	dev_dbg(dev, "%s[%d] freq_level[%d]: %d\n",
+		__func__, __LINE__, crtc_id, level);
 
-	if (level < 0 || level > (step_size - 1))
+	if (level < 0 || level > (priv->step_size - 1))
 		level = -1;
 
-	if (level == g_freq_level[idx])
+	if (level == priv->freq_level[crtc_id])
 		return;
 
-	g_freq_level[idx] = level;
+	priv->freq_level[crtc_id] = level;
 
 	for (i = 0; i < MAX_CRTC; i++)
-		if (g_freq_level[i] > final_level)
-			final_level = g_freq_level[i];
+		if (priv->freq_level[i] > final_level)
+			final_level = priv->freq_level[i];
 
 	if (final_level >= 0) {
-		freq = g_freq_steps[final_level];
+		freq = priv->freq_steps[final_level];
 	} else {
-		freq = g_freq_steps[0];
+		freq = priv->freq_steps[0];
 		final_level = 0;
 	}
 
-	dev_info(crtc->dev->dev, "%s[%d] final_level(freq=%d, %lu)\n",
+	dev_info(dev, "%s[%d] final_level(freq=%d, %lu)\n",
 		 __func__, __LINE__, final_level, freq);
 
-	dpc_dvfs_set(dpc, DPC_SUBSYS_DISP, final_level, true);
+	dpc_dvfs_set(priv->dpc, DPC_SUBSYS_DISP, final_level, true);
 #endif
 }
 
-void mtk_drm_set_mmclk_by_pixclk(struct drm_crtc *crtc, unsigned int pixclk, const char *caller)
+void mtk_disp_pmqos_set_mmclk_by_pixclk(struct device *dev, int crtc_id, unsigned int pixclk,
+					const char *caller)
 {
-	int i;
+	struct mtk_disp_pmqos *priv = dev_get_drvdata(dev);
 	unsigned long freq = pixclk * 1000000;
+	int i;
 
-	if (freq > g_freq_steps[step_size - 1]) {
-		dev_dbg(crtc->dev->dev, "%s:pixleclk (%lu) is to big for mmclk (%lu)\n",
-			caller, freq, g_freq_steps[step_size - 1]);
-		mtk_drm_set_mmclk(crtc, step_size - 1, caller);
+	if (freq > priv->freq_steps[priv->step_size - 1]) {
+		dev_dbg(dev, "%s:pixleclk (%lu) is to big for mmclk (%lu)\n",
+			caller, freq, priv->freq_steps[priv->step_size - 1]);
+		mtk_disp_pmqos_set_mmclk(dev, crtc_id, priv->step_size - 1, caller);
 		return;
 	}
-	if (!freq) {
-		mtk_drm_set_mmclk(crtc, -1, caller);
+	if (freq == 0) {
+		/* reset level for current crtc */
+		mtk_disp_pmqos_set_mmclk(dev, crtc_id, -1, caller);
 		return;
 	}
 
-	for (i = step_size - 2 ; i >= 0; i--) {
-		if (freq > g_freq_steps[i]) {
-			mtk_drm_set_mmclk(crtc, i + 1, caller);
-			break;
+	for (i = priv->step_size - 2 ; i >= 0; i--) {
+		if (freq > priv->freq_steps[i]) {
+			mtk_disp_pmqos_set_mmclk(dev, crtc_id, i + 1, caller);
+			return;
 		}
-		if (i == 0)
-			mtk_drm_set_mmclk(crtc, 0, caller);
+		if (freq == priv->freq_steps[i]) {
+			mtk_disp_pmqos_set_mmclk(dev, crtc_id, i, caller);
+			return;
+		}
 	}
+	mtk_disp_pmqos_set_mmclk(dev, crtc_id, 0, caller);
 }
 
-unsigned long mtk_drm_get_mmclk(struct drm_crtc *crtc, const char *caller)
+static int mtk_disp_pmqos_probe(struct platform_device *pdev)
 {
-	int idx;
-	unsigned long freq;
+	struct mtk_disp_pmqos *priv;
+	struct device *dev = &pdev->dev;
+	int i;
 
-	if (!crtc || !g_freq_steps)
-		return 0;
+	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
+	if (!priv)
+		return -ENOMEM;
 
-	idx = drm_crtc_index(crtc);
+	priv->step_size = 1;
+	for (i = 0; i < MAX_CRTC; i++)
+		priv->freq_level[i] = -1;
 
-	if (g_freq_level[idx] >= 0)
-		freq = g_freq_steps[g_freq_level[idx]];
-	else
-		freq = g_freq_steps[0];
+	platform_set_drvdata(pdev, priv);
 
-	dev_dbg(crtc->dev->dev, "%s[%d]g_freq_level[idx=%d]: %d (freq=%lu)\n",
-		__func__, __LINE__, idx, g_freq_level[idx], freq);
-
-	return freq;
+	return 0;
 }
+
+static int mtk_disp_pmqos_remove(struct platform_device *pdev)
+{
+	return 0;
+}
+
+struct platform_driver mtk_disp_pmqos_driver = {
+	.probe		= mtk_disp_pmqos_probe,
+	.remove		= mtk_disp_pmqos_remove,
+	.driver		= {
+		.name	= "mediatek-disp-pmqos",
+		.owner	= THIS_MODULE,
+	},
+};
+
+MODULE_AUTHOR("Nancy Lin <nancy.lin@mediatek.com>");
+MODULE_DESCRIPTION("MediaTek Display QoS Driver");
+MODULE_LICENSE("GPL");

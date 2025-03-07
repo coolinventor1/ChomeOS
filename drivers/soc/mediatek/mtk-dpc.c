@@ -11,10 +11,19 @@
 #include <linux/soc/mediatek/mtk-dpc.h>
 
 #define DISP_REG_DPC_ENABLE					0x000
+#define DPC_EN								BIT(0)
+#define DISP_DPC_MMQOS_ALWAYS_SCAN_EN					BIT(4)
+#define DPC_VDO_MODE							BIT(16)
 #define DISP_REG_DPC_RESET					0x004
 #define DISP_REG_DPC_DISP_DDRSRC_EMIREQ_CFG			0x068
+#define DDRSRC_DISP_MUX							BIT(0)
+#define EMIREQ_DISP_MUX							BIT(16)
+#define DDRSRC_DISP_SW_CTRL						0xc
+#define EMIREQ_DISP_SW_CTRL						(0xc << 16)
 #define DISP_REG_DPC_MML_DDRSRC_EMIREQ_CFG			0x06c
 #define DISP_REG_DPC_DISP_HRTBW_SRTBW_CFG			0x070
+#define DPC_HRTBW_DISP_KEEP						BIT(0)
+#define DPC_SRTBW_DISP_KEEP						BIT(16)
 #define DISP_REG_DPC_MML_HRTBW_SRTBW_CFG			0x074
 #define DISP_REG_DPC_DISP_HIGH_HRT_BW				0x078
 #define DISP_REG_DPC_DISP_LOW_HRT_BW				0x07c
@@ -26,8 +35,12 @@
 #define DISP_REG_DPC_DISP_VDISP_DVFS_VAL			0x098
 #define DISP_REG_DPC_MML_VDISP_DVFS_VAL				0x09c
 #define DISP_REG_DPC_DISP_INFRA_PLL_OFF_CFG			0x0a0
+#define MAINPLL_OFF_DISP_SW_CTRL_VAL					(0x3 << 3)
+#define MMINFRA_OFF_DISP_SW_CTRL_VAL					(0x3 << 11)
+#define INFRA_OFF_DISP_SW_CTRL_VAL					(0x3 << 19)
 #define DISP_REG_DPC_MML_INFRA_PLL_OFF_CFG			0x0a4
 #define DISP_REG_DPC_DDREN_ACK_SEL				0x0c0
+#define WLA_DDREN_ACK							BIT(0)
 #define DISP_DPC_DISPSYS_DISP_SUBCOM_SRT_READ_AXI_HIGH_BW	0xa10
 #define DISP_DPC_DISPSYS_MDP_SUBCOM_SRT_READ_AXI_HIGH_BW	0xa14
 #define DISP_DPC_DISPSYS_SLB_SRT_READ_AXI_HIGH_BW		0xa18
@@ -75,7 +88,6 @@ struct mtk_dpc {
 	void __iomem		*regs;
 	bool			enabled;
 	u32			ref_cnt[DPC_SUBSYS_CNT];
-	u32			mml_ref_cnt;
 	struct mtk_dpc_dvfs_bw	dvfs_bw;
 	unsigned long		*freq_steps;
 	u32			step_size;
@@ -116,6 +128,11 @@ static struct mtk_dpc_channel_bw_cfg chan_bw_cfg[DPC_CHANNEL_NUM] = {
 	{DISP_DPC_DISPSYS_SLB_HRT_WRITE_AXI_HIGH_BW,		12, 0, 0},
 };
 
+#define DPC_CH_BW_MASK(idx) (GENMASK(9, 0) << chan_bw_cfg[idx].shift)
+#define DPC_CH_BW_OFFSET(idx) (chan_bw_cfg[idx].offset)
+#define DPC_CH_BW_SHIFT(idx) (chan_bw_cfg[idx].shift)
+#define DPC_CONVERT_TO_CH_BW(ch_bw) ((ch_bw) * 100 / DPC_CH_BW_URATE / 16)
+
 static u8 dpc_max_dvfs_level(struct device *dev)
 {
 	struct mtk_dpc *priv = dev_get_drvdata(dev);
@@ -135,10 +152,9 @@ static void dpc_ch_bw_set(struct device *dev, const enum mtk_dpc_subsys subsys,
 	u32 value = 0;
 	u32 ch_bw = bw_in_mb;
 
-	value = readl(priv->regs + chan_bw_cfg[idx].offset) & ~(0x3ff << chan_bw_cfg[idx].shift);
-	value |= (ch_bw * 100 / DPC_CH_BW_URATE / 16) << chan_bw_cfg[idx].shift;
-	writel(value, priv->regs + chan_bw_cfg[idx].offset);
-
+	value = readl(priv->regs + DPC_CH_BW_OFFSET(idx)) & ~DPC_CH_BW_MASK(idx);
+	value |= DPC_CONVERT_TO_CH_BW(ch_bw) << DPC_CH_BW_SHIFT(idx);
+	writel(value, priv->regs + DPC_CH_BW_OFFSET(idx));
 	dev_dbg(dev, "subsys(%u) idx(%u) bw(%u)MB", subsys, idx, ch_bw);
 }
 
@@ -240,7 +256,7 @@ void dpc_dvfs_set(struct device *dev, const enum mtk_dpc_subsys subsys, const u8
 EXPORT_SYMBOL_GPL(dpc_dvfs_set);
 
 void dpc_channel_bw_set_by_idx(struct device *dev, const enum mtk_dpc_subsys subsys,
-			       const enum CHANNEL_TYPE type, const u8 idx, const u32 bw_in_mb)
+			       const enum channel_type type, const u8 idx, const u32 bw_in_mb)
 {
 	struct mtk_dpc *priv = dev_get_drvdata(dev);
 	u32 ch_bw = bw_in_mb;
@@ -291,16 +307,19 @@ static void dpc_disp_group_enable(struct device *dev, bool en)
 	struct mtk_dpc *priv = dev_get_drvdata(dev);
 	u32 value = 0;
 
-	value = en ? 0x000D000D : 0x00010001;
+	value = en ? (DDRSRC_DISP_SW_CTRL | EMIREQ_DISP_SW_CTRL |
+		      DDRSRC_DISP_MUX | EMIREQ_DISP_MUX) :
+		      (DDRSRC_DISP_MUX | EMIREQ_DISP_MUX);
 	writel(value, priv->regs + DISP_REG_DPC_DISP_DDRSRC_EMIREQ_CFG);
 
-	value = en ? 0x00010001 : 0;
+	value = en ? (DPC_HRTBW_DISP_KEEP | DPC_SRTBW_DISP_KEEP) : 0;
 	writel(value, priv->regs + DISP_REG_DPC_DISP_HRTBW_SRTBW_CFG);
 
 	value = en ? 1 : 0;
 	writel(value, priv->regs + DISP_REG_DPC_DISP_VDISP_DVFS_CFG);
 
-	value = en ? 0x181818 : 0;
+	value = en ? (MAINPLL_OFF_DISP_SW_CTRL_VAL | MMINFRA_OFF_DISP_SW_CTRL_VAL |
+		      INFRA_OFF_DISP_SW_CTRL_VAL) : 0;
 	writel(value, priv->regs + DISP_REG_DPC_DISP_INFRA_PLL_OFF_CFG);
 }
 
@@ -340,22 +359,21 @@ static void dpc_enable(struct device *dev, const enum mtk_dpc_subsys subsys)
 
 	dpc_disp_group_enable(dev, true);
 
-	writel(1, priv->regs + DISP_REG_DPC_DDREN_ACK_SEL);
-	writel(0x10011, priv->regs + DISP_REG_DPC_ENABLE);
+	writel(WLA_DDREN_ACK, priv->regs + DISP_REG_DPC_DDREN_ACK_SEL);
+	writel(DPC_EN | DISP_DPC_MMQOS_ALWAYS_SCAN_EN | DPC_VDO_MODE,
+	       priv->regs + DISP_REG_DPC_ENABLE);
 
 	priv->ref_cnt[subsys]++;
 	priv->enabled = true;
 	dev_dbg(dev, "Enable DPC");
 }
 
-int dpc_config(struct device *dev, const enum mtk_dpc_subsys subsys, bool en)
+void dpc_config(struct device *dev, const enum mtk_dpc_subsys subsys, bool en)
 {
 	if (en)
 		dpc_enable(dev, subsys);
 	else
 		dpc_disable(dev, subsys);
-
-	return 0;
 }
 EXPORT_SYMBOL_GPL(dpc_config);
 
@@ -375,7 +393,7 @@ unsigned long dpc_get_freq_by_idx(struct device *dev, u32 index)
 }
 EXPORT_SYMBOL_GPL(dpc_get_freq_by_idx);
 
-static void dpc_mmdvfs_get_avail_freq(struct device *dev)
+static int dpc_mmdvfs_get_avail_freq(struct device *dev)
 {
 	struct mtk_dpc *priv = dev_get_drvdata(dev);
 	int i = 0;
@@ -384,14 +402,28 @@ static void dpc_mmdvfs_get_avail_freq(struct device *dev)
 
 	dev_pm_opp_of_add_table(dev);
 	priv->step_size = dev_pm_opp_get_opp_count(dev);
-	priv->freq_steps = kcalloc(priv->step_size, sizeof(unsigned long), GFP_KERNEL);
+	if (!priv->step_size) {
+		dev_err(dev, "can't find opp table");
+		return -EINVAL;
+	}
+
+	priv->freq_steps = devm_kcalloc(dev, priv->step_size, sizeof(unsigned long), GFP_KERNEL);
+	if (!priv->freq_steps)
+		return -ENOMEM;
+
 	freq = 0;
-	while (!IS_ERR(opp = dev_pm_opp_find_freq_ceil(dev, &freq))) {
+	while (i < priv->step_size) {
+		opp = dev_pm_opp_find_freq_ceil(dev, &freq);
+		if (IS_ERR(opp))
+			return -EINVAL;
+
 		priv->freq_steps[i] = freq;
 		freq++;
 		i++;
 		dev_pm_opp_put(opp);
 	}
+
+	return 0;
 }
 
 static const struct of_device_id mtk_dpc_driver_dt_match[] = {
@@ -421,7 +453,10 @@ static int mtk_dpc_probe(struct platform_device *pdev)
 
 	mutex_init(&priv->dvfs_bw.lock);
 	platform_set_drvdata(pdev, priv);
-	dpc_mmdvfs_get_avail_freq(dev);
+	if (dpc_mmdvfs_get_avail_freq(dev) < 0) {
+		dev_err(dev, "fail to get opp table");
+		return -EINVAL;
+	}
 	pm_runtime_enable(dev);
 
 	return 0;
@@ -429,6 +464,7 @@ static int mtk_dpc_probe(struct platform_device *pdev)
 
 static int mtk_dpc_remove(struct platform_device *pdev)
 {
+	pm_runtime_disable(&pdev->dev);
 	return 0;
 }
 

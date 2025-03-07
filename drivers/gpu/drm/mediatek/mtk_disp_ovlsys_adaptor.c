@@ -173,7 +173,7 @@ static const struct ovlsys_adaptor_comp_match comp_matches[OVLSYS_ADAPTOR_ID_MAX
 	[OVLSYS_ADAPTOR_OUTPROC11] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 11, DDP_COMPONENT_ID_MAX},
 };
 
-static const unsigned int chan_id[OVLSYS_ADAPTOR_ID_MAX] = {
+static const u8 chan_id[OVLSYS_ADAPTOR_ID_MAX] = {
 	[OVLSYS_ADAPTOR_EXDMA2]	  = 0,
 	[OVLSYS_ADAPTOR_EXDMA3]	  = 1,
 	[OVLSYS_ADAPTOR_EXDMA4]	  = 3,

@@ -1162,7 +1162,7 @@ void mtk_dsi_get_dsc_info(struct device *dev, struct dsc_info *dsc_info)
 	memcpy(&dsc_info->dsc_config, dsi->dsc_config, sizeof(dsc_info->dsc_config));
 }
 
-void mtk_dsi_get_hrt_bw_by_datarate(struct device *dev, unsigned long long *bw_base)
+void mtk_dsi_get_hrt_bw_by_datarate(struct device *dev, unsigned int *bw_base)
 {
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
 	int htotal, vtotal, vrefresh;
@@ -1173,8 +1173,8 @@ void mtk_dsi_get_hrt_bw_by_datarate(struct device *dev, unsigned long long *bw_b
 	vtotal = mode.vtotal;
 	vrefresh = drm_mode_vrefresh(&mode);
 
-	*bw_base = div_u64((unsigned long long)vtotal * htotal * vrefresh * 4, 1000000);
-	dev_dbg(dev, "Frame Bw:%llu", *bw_base);
+	*bw_base = (unsigned int)div_u64((unsigned long long)vtotal * htotal * vrefresh * 4,
+					 1000000);
 }
 
 static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)

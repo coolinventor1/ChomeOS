@@ -84,7 +84,7 @@ void mtk_disp_outproc_disable_vblank(struct device *dev);
 void mtk_dpi_start(struct device *dev);
 void mtk_dpi_stop(struct device *dev);
 unsigned int mtk_dpi_encoder_index(struct device *dev);
-void mtk_dpi_get_hrt_bw_by_datarate(struct device *dev, unsigned long long *bw_base);
+void mtk_dpi_get_hrt_bw_by_datarate(struct device *dev, unsigned int *bw_base);
 
 int mtk_dsc_clk_enable(struct device *dev);
 void mtk_dsc_clk_disable(struct device *dev);
@@ -104,11 +104,11 @@ void mtk_dsi_ddp_start(struct device *dev);
 void mtk_dsi_ddp_stop(struct device *dev);
 unsigned int mtk_dsi_encoder_index(struct device *dev);
 void mtk_dsi_get_dsc_info(struct device *dev, struct dsc_info *dsc_info);
-void mtk_dsi_get_hrt_bw_by_datarate(struct device *dev, unsigned long long *bw_base);
+void mtk_dsi_get_hrt_bw_by_datarate(struct device *dev, unsigned int *bw_base);
 
 void mtk_dvo_start(struct device *dev);
 void mtk_dvo_stop(struct device *dev);
-void mtk_dvo_get_hrt_bw_by_datarate(struct device *dev, unsigned long long *bw_base);
+void mtk_dvo_get_hrt_bw_by_datarate(struct device *dev, unsigned int *bw_base);
 
 int mtk_gamma_clk_enable(struct device *dev);
 void mtk_gamma_clk_disable(struct device *dev);

@@ -112,7 +112,7 @@ struct mtk_ddp_comp_funcs {
 	void (*get_dsc_info)(struct device *dev, struct dsc_info *dsc_info);
 	void (*set_dsc_info)(struct device *dev, const struct dsc_info *dsc_info);
 	void (*fifo_sel)(struct device *dev, struct device *mmsys_dev, unsigned int id);
-	void (*get_hrt_bw_by_datarate)(struct device *dev, unsigned long long *base_bw);
+	void (*get_hrt_bw_by_datarate)(struct device *dev, unsigned int *base_bw);
 	void (*get_smi_channel_id)(struct device *dev, unsigned int idx, unsigned int *channel_id);
 	void (*set_hrt_bw)(struct device *dev, unsigned int idx, unsigned int bw);
 	void (*set_srt_bw)(struct device *dev, unsigned int idx, unsigned int bw);
@@ -387,7 +387,7 @@ static inline bool mtk_ddp_comp_fifo_sel(struct mtk_ddp_comp *comp, struct devic
 	return false;
 }
 
-static inline void mtk_ddp_comp_hrt_bw_get(struct mtk_ddp_comp *comp, unsigned long long *bw_base)
+static inline void mtk_ddp_comp_hrt_bw_get(struct mtk_ddp_comp *comp, unsigned int *bw_base)
 {
 	if (comp->funcs && comp->funcs->get_hrt_bw_by_datarate)
 		comp->funcs->get_hrt_bw_by_datarate(comp->dev, bw_base);

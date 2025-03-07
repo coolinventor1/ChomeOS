@@ -751,7 +751,7 @@ void mtk_dvo_stop(struct device *dev)
 	mtk_dvo_power_off(dvo);
 }
 
-void mtk_dvo_get_hrt_bw_by_datarate(struct device *dev, unsigned long long *bw_base)
+void mtk_dvo_get_hrt_bw_by_datarate(struct device *dev, unsigned int *bw_base)
 {
 	struct mtk_dvo *dvo = dev_get_drvdata(dev);
 	int htotal, vtotal, vrefresh;
@@ -760,8 +760,8 @@ void mtk_dvo_get_hrt_bw_by_datarate(struct device *dev, unsigned long long *bw_b
 	vtotal = dvo->mode.vtotal;
 	vrefresh = drm_mode_vrefresh(&dvo->mode);
 
-	*bw_base = div_u64((unsigned long long)vtotal * htotal * vrefresh * 4, 1000000);
-	dev_dbg(dev, "Frame Bw:%llu", *bw_base);
+	*bw_base = (unsigned int)div_u64((unsigned long long)vtotal * htotal * vrefresh * 4,
+					 1000000);
 }
 
 static int mtk_dvo_bind(struct device *dev, struct device *master, void *data)

@@ -13,19 +13,19 @@ enum mtk_dpc_subsys {
 	DPC_SUBSYS_CNT
 };
 
-enum CHANNEL_TYPE {
+enum channel_type {
 	CHANNEL_SRT_READ,
 	CHANNEL_HRT_READ,
 };
 
 int dpc_get_freq_step(struct device *dev);
 unsigned long dpc_get_freq_by_idx(struct device *dev, u32 index);
-int dpc_config(struct device *dev, const enum mtk_dpc_subsys subsys, bool en);
+void dpc_config(struct device *dev, const enum mtk_dpc_subsys subsys, bool en);
 void dpc_hrt_bw_set(struct device *dev, const enum mtk_dpc_subsys subsys, const u32 bw_in_mb);
 void dpc_srt_bw_set(struct device *dev, const enum mtk_dpc_subsys subsys, const u32 bw_in_mb);
 void dpc_dvfs_set(struct device *dev, const enum mtk_dpc_subsys subsys, const u8 level,
 		  bool update_level);
 void dpc_channel_bw_set_by_idx(struct device *dev, const enum mtk_dpc_subsys subsys,
-			       const enum CHANNEL_TYPE type, const u8 idx, const u32 bw_in_mb);
+			       const enum channel_type type, const u8 idx, const u32 bw_in_mb);
 
 #endif

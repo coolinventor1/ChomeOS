@@ -8,7 +8,6 @@
 #include "vdec_drv_if.h"
 #include "vdec_ipi_msg.h"
 #include "vdec_vpu_if.h"
-#include "../common/mtk_vcodec_fw_vcp.h"
 
 static void handle_init_ack_msg(const struct vdec_vpu_ipi_init_ack *msg)
 {
@@ -19,14 +18,8 @@ static void handle_init_ack_msg(const struct vdec_vpu_ipi_init_ack *msg)
 
 	/* mapping VPU address to kernel virtual address */
 	/* the content in vsi is initialized to 0 in VPU */
-	if (vpu->ctx->is_secure_playback)
-		vpu->vsi = mtk_vcodec_dec_get_shm_buffer_va(vpu->ctx->dev, MTK_VDEC_LAT0,
-							    OPTEE_DATA_INDEX);
-	else if (mtk_vcodec_fw_get_type(vpu->ctx->dev->fw_handler) == VCP)
-		vpu->vsi = mtk_vcodec_vcp_get_vsi(vpu->ctx->dev->fw_handler, 1);
-	else
-		vpu->vsi = mtk_vcodec_fw_map_dm_addr(vpu->ctx->dev->fw_handler,
-						     msg->vpu_inst_addr);
+	vpu->vsi = mtk_vcodec_fw_map_dm_addr(vpu->ctx->dev->fw_handler,
+					     msg->vpu_inst_addr);
 	vpu->inst_addr = msg->vpu_inst_addr;
 
 	mtk_vdec_debug(vpu->ctx, "- vpu_inst_addr = 0x%x", vpu->inst_addr);
@@ -157,10 +150,7 @@ error:
 
 static int vcodec_vpu_send_msg(struct vdec_vpu_inst *vpu, void *msg, int len)
 {
-	struct mtk_vdec_optee_data_to_shm *optee_data;
-	int id, hw_id, msgid;
-	void *ack_msg;
-	int err;
+	int err, id, msgid;
 
 	msgid = *(uint32_t *)msg;
 	mtk_vdec_debug(vpu->ctx, "id=%X", msgid);
@@ -170,39 +160,16 @@ static int vcodec_vpu_send_msg(struct vdec_vpu_inst *vpu, void *msg, int len)
 
 	if (vpu->ctx->dev->vdec_pdata->hw_arch == MTK_VDEC_LAT_SINGLE_CORE) {
 		if (msgid == AP_IPIMSG_DEC_CORE ||
-		    msgid == AP_IPIMSG_DEC_CORE_END) {
-			optee_data = &vpu->core_optee_info;
+		    msgid == AP_IPIMSG_DEC_CORE_END)
 			id = vpu->core_id;
-		} else {
-			optee_data = &vpu->lat_optee_info;
+		else
 			id = vpu->id;
-		}
 	} else {
-		optee_data = &vpu->core_optee_info;
 		id = vpu->id;
 	}
 
-	if (!vpu->ctx->is_secure_playback) {
-		err = mtk_vcodec_fw_ipi_send(vpu->ctx->dev->fw_handler, id, msg, len, 2000);
-	} else {
-		hw_id = (id == SCP_IPI_VDEC_LAT) ? MTK_VDEC_LAT0 : MTK_VDEC_CORE;
-
-		mtk_vcodec_dec_optee_set_msg_info(optee_data, msg, len);
-
-		/*
-		 * There is no need to copy the data (VSI) message to shared memory,
-		 * but we still need to set the buffer size to a non-zero value.
-		 */
-		if (msgid == AP_IPIMSG_DEC_CORE || msgid == AP_IPIMSG_DEC_START)
-			mtk_vcodec_dec_optee_set_data_info(optee_data, vpu->ctx->dev, hw_id);
-
-		err = mtk_vcodec_dec_optee_invokd_cmd(vpu->ctx->dev, hw_id, optee_data);
-		vpu->failure = err;
-
-		ack_msg = mtk_vcodec_dec_get_shm_buffer_va(vpu->ctx->dev, hw_id, OPTEE_MSG_INDEX);
-		vpu_dec_ipi_handler(ack_msg, 0, vpu->ctx->dev);
-	}
-
+	err = mtk_vcodec_fw_ipi_send(vpu->ctx->dev->fw_handler, id, msg,
+				     len, 2000);
 	if (err) {
 		mtk_vdec_err(vpu->ctx, "send fail vpu_id=%d msg_id=%X status=%d",
 			     id, msgid, err);
@@ -241,21 +208,14 @@ int vpu_dec_init(struct vdec_vpu_inst *vpu)
 	vpu->handler = vpu_dec_ipi_handler;
 	vpu->ctx->vpu_inst = vpu;
 
-	if (!vpu->ctx->is_secure_playback) {
-		err = mtk_vcodec_fw_ipi_register(vpu->ctx->dev->fw_handler, vpu->id,
-						 vpu->handler, "vdec", vpu->ctx->dev);
-		if (err) {
-			mtk_vdec_err(vpu->ctx, "vpu_ipi_register fail status=%d", err);
-			return err;
-		}
+	err = mtk_vcodec_fw_ipi_register(vpu->ctx->dev->fw_handler, vpu->id,
+					 vpu->handler, "vdec", vpu->ctx->dev);
+	if (err) {
+		mtk_vdec_err(vpu->ctx, "vpu_ipi_register fail status=%d", err);
+		return err;
 	}
 
-	/*
-	 * Using tee interface to communicate with optee os directly for SVP mode,
-	 * fw ipi interface is used for normal playback.
-	 */
-	if (vpu->ctx->dev->vdec_pdata->hw_arch == MTK_VDEC_LAT_SINGLE_CORE &&
-	    !vpu->ctx->is_secure_playback) {
+	if (vpu->ctx->dev->vdec_pdata->hw_arch == MTK_VDEC_LAT_SINGLE_CORE) {
 		err = mtk_vcodec_fw_ipi_register(vpu->ctx->dev->fw_handler,
 						 vpu->core_id, vpu->handler,
 						 "vdec", vpu->ctx->dev);
@@ -269,7 +229,6 @@ int vpu_dec_init(struct vdec_vpu_inst *vpu)
 	msg.msg_id = AP_IPIMSG_DEC_INIT;
 	msg.ap_inst_addr = (unsigned long)vpu;
 	msg.codec_type = vpu->codec_type;
-	msg.shared_iova = vpu->ctx->dev->fw_handler->vcp->iova_addr;
 
 	mtk_vdec_debug(vpu->ctx, "vdec_inst=%p", vpu);
 

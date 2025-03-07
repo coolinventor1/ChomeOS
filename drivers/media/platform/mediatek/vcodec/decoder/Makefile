@@ -22,6 +22,4 @@ mtk-vcodec-dec-y := vdec/vdec_h264_if.o \
 		mtk_vcodec_dec_stateless.o \
 		mtk_vcodec_dec_pm.o \
 
-mtk-vcodec-dec-$(CONFIG_VIDEO_MEDIATEK_VCODEC_TEE) += mtk_vcodec_dec_optee.o
-
 mtk-vcodec-dec-hw-y := mtk_vcodec_dec_hw.o

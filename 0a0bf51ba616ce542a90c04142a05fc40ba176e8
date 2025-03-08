@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62776b81_ed7de90c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2025-03-08T07:35:07Z",
+      "side": 1,
+      "message": "Hello, Google expert, could you please help me review this relationship chain patch? Thank you very much.",
+      "revId": "0a0bf51ba616ce542a90c04142a05fc40ba176e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1045,8 +1045,10 @@ static const struct mtk_mmqos_desc mmqos_desc_mt8196 = {
 		{ HRT_MAX_BWL, HRT_MAX_BWL, HRT_NONE, HRT_NONE, SRT_VENC,
 			HRT_NONE, HRT_CAM, HRT_CAM, SRT_MML },
 	},
-	.report_bw_larbs = {SLAVE_LARB(49),	SLAVE_LARB(48),},
-	.report_bw_real_larbs = {SLAVE_LARB(2),	SLAVE_LARB(3),},
+	.report_bw_larbs = {SLAVE_LARB(49),SLAVE_LARB(48), SLAVE_LARB(4), SLAVE_LARB(5),
+			    SLAVE_LARB(6), SLAVE_LARB(7),},
+	.report_bw_real_larbs = {SLAVE_LARB(2),	SLAVE_LARB(3), SLAVE_LARB(4), SLAVE_LARB(5),
+				 SLAVE_LARB(6), SLAVE_LARB(7),},
 	.disp_virt_larbs = { },
 	.freq_mode = BY_VMMRC,
 };

@@ -979,7 +979,6 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 	u32 chn_srt_r_bw, chn_hrt_r_bw, old_avg_bw, old_peak_bw;
 #endif
 	MMQOS_SYSTRACE_BEGIN("%s %s->%s\n", __func__, src->name, dst->name);
-
 	switch (NODE_TYPE(dst->id)) {
 	case MTK_MMQOS_NODE_COMMON:
 		comm_node = (struct common_node *)dst->data;
@@ -1089,6 +1088,13 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 		comm_port_node->latest_mix_bw = comm_port_node->base->mix_bw;
 #endif
 #ifdef ENABLE_INTERCONNECT_V2
+		mmqos_dbg(mmqos->dev, log_v2_dbg,
+			  "mix,peak,avg:%d, %d,%d->dst:%d,%d,%d node_name:%s\n",
+			  comm_port_node->latest_mix_bw, dst->v2_mix_bw,
+			  comm_port_node->latest_peak_bw, dst->peak_bw,
+			  comm_port_node->latest_avg_bw, dst->avg_bw,
+			  dst->name);
+
 		if (comm_port_node->latest_mix_bw == dst->v2_mix_bw &&
 		    comm_port_node->latest_peak_bw == dst->peak_bw &&
 		    comm_port_node->latest_avg_bw == dst->avg_bw) {
@@ -1109,6 +1115,9 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 					     icc_to_MBps(comm_port_node->latest_peak_bw),
 					     mmqos->qos_bound,
 					     comm_port_node->hrt_type == HRT_MAX_BWL);
+
+		mmqos_dbg(mmqos->dev, log_bw,"enable comm ostdl:%d, report_bw_larbs:%d",
+			  mmqos_state & COMM_OSTDL_ENABLE, larb_node->is_report_bw_larbs);
 
 		if ((mmqos_state & COMM_OSTDL_ENABLE) &&
 		    larb_node->is_report_bw_larbs) {
@@ -1162,6 +1171,7 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 			      mmqos->chn_bw->chn_hrt_w_bw[comm_id][chnn_id]);
 #endif
 		mutex_unlock(&comm_port_node->bw_lock);
+
 		break;
 	case MTK_MMQOS_NODE_LARB:
 		larb_port_node = (struct larb_port_node *)src->data;

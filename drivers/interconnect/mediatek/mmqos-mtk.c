@@ -141,7 +141,7 @@ static void mmqos_update_comm_bw(struct device *dev, u32 comm_port, u32 freq,
 	hard_limit = !!(value & BIT(HARD_LIMIT_BIT));
 	mtk_smi_common_bw_set(dev, comm_port, hard_limit, value);
 
-	mmqos_dbg(dev, log_bw, "comm port=%d bw=%d freq=%d qos_bound=%d value=%#x\n",
+	mmqos_dbg(dev, log_bw, "comm port=%d bw=%d freq=%d qos_bound=%d value=%#x",
 		  comm_port, comm_bw, freq, qos_bound, value);
 }
 
@@ -164,7 +164,7 @@ static void mmqos_update_comm_ostdl(struct device *dev, u32 comm_port,
 	mtk_smi_common_ostdl_set(dev, comm_port, larb_node->is_write, value);
 
 	mmqos_dbg(dev, log_bw,
-		  "%s larb_id=%d comm port=%d is_write=%d bw_ratio=%d avg_bw=%d ostdl=%d\n",
+		  "%s larb_id=%d comm port=%d is_write=%d bw_ratio=%d avg_bw=%d ostdl=%d",
 		  __func__, LARB_ID(larb->id), comm_port, larb_node->is_write,
 		  bw_ratio, larb->avg_bw, value);
 }
@@ -214,7 +214,7 @@ void mtk_mmqos_is_dualpipe_enable(bool is_enable)
 
 	mmqos->dual_pipe_enable = is_enable;
 
-	mmqos_dbg(mmqos->dev, log_bw, "%s: %d\n", __func__, mmqos->dual_pipe_enable);
+	mmqos_dbg(mmqos->dev, log_bw, "pipe_enable:%d", mmqos->dual_pipe_enable);
 }
 EXPORT_SYMBOL_GPL(mtk_mmqos_is_dualpipe_enable);
 
@@ -223,7 +223,7 @@ s32 mtk_mmqos_system_qos_update(unsigned short qos_status)
 	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
 
 	if (IS_ERR_OR_NULL(mmqos)) {
-		mmqos_dbg(mmqos->dev, log_bw, "%s is not ready\n", __func__);
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
 		return 0;
 	}
 
@@ -246,7 +246,7 @@ static unsigned long get_volt_by_freq(struct device *dev, unsigned long freq)
 		opp = dev_pm_opp_find_freq_floor(dev, &freq);
 
 	if (IS_ERR(opp)) {
-		mmqos_dbg(dev, log_bw, "%s failed(%ld) freq=%lu\n", __func__, PTR_ERR(opp), freq);
+		mmqos_dbg(dev, log_bw, "failed(%ld) freq=%lu", PTR_ERR(opp), freq);
 		return 0;
 	}
 
@@ -301,10 +301,10 @@ static void set_total_bw_to_emi(struct common_node *comm_node)
 		} else {
 			if (mmqos_state & VCODEC_BW_BYPASS &&
 				comm_port_node->hrt_type == SRT_VDEC) {
-				mmqos_dbg(mmqos->dev, log_debug, "ignore SRT_VDEC comm port bw\n");
+				mmqos_dbg(mmqos->dev, log_debug, "ignore SRT_VDEC comm port bw");
 			} else if (mmqos_state & VCODEC_BW_BYPASS &&
 				comm_port_node->hrt_type == SRT_VENC) {
-				mmqos_dbg(mmqos->dev, log_debug, "ignore SRT_VENC comm port bw\n");
+				mmqos_dbg(mmqos->dev, log_debug, "ignore SRT_VENC comm port bw");
 			} else {
 				avg_bw += comm_port_node->latest_avg_bw;
 			}
@@ -715,10 +715,9 @@ static void set_comm_icc_bw(struct common_node *comm_node)
 		else
 			smi_clk = 0;
 
-		if (log_level & 1 << log_comm_freq)
-			dev_notice(comm_node->comm_dev,
-				   "comm(%d) max_bw=%u smi_clk=%lu freq_mode=%d\n",
-				   comm_id, max_bw, smi_clk, freq_mode);
+		mmqos_dbg(comm_node->comm_dev, log_comm_freq,
+			  "comm(%d) max_bw=%u smi_clk=%lu freq_mode=%d",
+			  comm_id, max_bw, smi_clk, freq_mode);
 
 		if (comm_node->comm_dev && smi_clk != comm_node->smi_clk) {
 			if (freq_mode == BY_REGULATOR)
@@ -786,7 +785,7 @@ static void record_comm_port_bw(u32 comm_id, u32 port_id, u32 larb_id,
 	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
 	u32 idx;
 
-	mmqos_dbg(mmqos->dev, log_bw, "%s comm%d port%d larb%d %d %d %d %d\n", __func__,
+	mmqos_dbg(mmqos->dev, log_bw, "comm%d port%d larb%d %d %d %d %d",
 		  comm_id, port_id, larb_id,
 		  icc_to_MBps(avg_bw), icc_to_MBps(peak_bw),
 		  icc_to_MBps(l_avg), icc_to_MBps(l_peak));
@@ -849,12 +848,12 @@ void update_channel_bw(const u32 comm_id, const u32 chnn_id,
 
 	if (mmqos_state & DISP_BY_LARB_ENABLE &&
 	    comm_port_node->hrt_type == HRT_DISP) {
-		mmqos_dbg(mmqos->dev, log_bw, "ignore HRT_DISP comm port:%#x\n", src->id);
+		mmqos_dbg(mmqos->dev, log_bw, "ignore HRT_DISP comm port:%#x", src->id);
 
 		return;
 	} else if (!(mmqos_state & DISP_BY_LARB_ENABLE) &&
 		   comm_port_node->hrt_type == HRT_DISP_BY_LARB) {
-		mmqos_dbg(mmqos->dev, log_bw, "ignore HRT_DISP_BY_LARB comm port:%#x\n", src->id);
+		mmqos_dbg(mmqos->dev, log_bw, "ignore HRT_DISP_BY_LARB comm port:%#x", src->id);
 		return;
 	}
 
@@ -914,14 +913,14 @@ void update_channel_bw(const u32 comm_id, const u32 chnn_id,
 	    mmqos->chn_bw->chn_srt_r_bw[comm_id][chnn_id] !=
 	    mmqos->chn_bw->v2_chn_srt_r_bw[comm_id][chnn_id]) {
 		mmqos_dbg(mmqos->dev, log_bw,
-			  "[new]v1_hrt_w_bw:%d  v1_hrt_r_bw:%d v1_srt_w_bw:%d v1_srt_r_bw:%d\n",
+			  "[new]v1_hrt_w_bw:%d  v1_hrt_r_bw:%d v1_srt_w_bw:%d v1_srt_r_bw:%d",
 			  mmqos->chn_bw->chn_hrt_w_bw[comm_id][chnn_id],
 			  mmqos->chn_bw->chn_hrt_r_bw[comm_id][chnn_id],
 			  mmqos->chn_bw->chn_srt_w_bw[comm_id][chnn_id],
 			  mmqos->chn_bw->chn_srt_r_bw[comm_id][chnn_id]);
 
 		mmqos_dbg(mmqos->dev, log_bw,
-			  "[new]v2_hrt_w_bw:%d  v2_hrt_r_bw:%d v2_srt_w_bw:%d v2_srt_r_bw:%d\n",
+			  "[new]v2_hrt_w_bw:%d  v2_hrt_r_bw:%d v2_srt_w_bw:%d v2_srt_r_bw:%d",
 			  mmqos->chn_bw->v2_chn_hrt_w_bw[comm_id][chnn_id],
 			  mmqos->chn_bw->v2_chn_hrt_r_bw[comm_id][chnn_id],
 			  mmqos->chn_bw->v2_chn_srt_w_bw[comm_id][chnn_id],
@@ -939,7 +938,7 @@ void update_channel_bw(const u32 comm_id, const u32 chnn_id,
 		mmqos->chn_bw->v2_chn_srt_r_bw[comm_id][chnn_id];
 
 	mmqos_dbg(mmqos->dev, log_v2_dbg,
-		  "[new] hrt_w_bw:%d  hrt_r_bw:%d srt_w_bw:%d srt_r_bw:%d\n",
+		  "[new] hrt_w_bw:%d  hrt_r_bw:%d srt_w_bw:%d srt_r_bw:%d",
 		  mmqos->chn_bw->chn_hrt_w_bw[comm_id][chnn_id],
 		  mmqos->chn_bw->chn_hrt_r_bw[comm_id][chnn_id],
 		  mmqos->chn_bw->chn_srt_w_bw[comm_id][chnn_id],
@@ -979,7 +978,6 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 	u32 chn_srt_r_bw, chn_hrt_r_bw, old_avg_bw, old_peak_bw;
 #endif
 	MMQOS_SYSTRACE_BEGIN("%s %s->%s\n", __func__, src->name, dst->name);
-
 	switch (NODE_TYPE(dst->id)) {
 	case MTK_MMQOS_NODE_COMMON:
 		comm_node = (struct common_node *)dst->data;
@@ -1020,7 +1018,7 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 		if ((mmqos_state & DISP_BY_LARB_ENABLE) == 0 &&
 		    (src->id == mmqos->disp_virt_larbs[1] ||
 		     src->id == mmqos->disp_virt_larbs[2])) {
-			mmqos_dbg(mmqos->dev, log_bw, "ignore larb%d\n", src->id);
+			mmqos_dbg(mmqos->dev, log_bw, "ignore larb%d", src->id);
 			break;
 		}
 
@@ -1031,7 +1029,7 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 			chnn_id -= 1;
 			if (mmqos_state & DISP_BY_LARB_ENABLE &&
 			    src->id == mmqos->disp_virt_larbs[0])
-				mmqos_dbg(mmqos->dev, log_bw, "ignore larb%d\n", src->id);
+				mmqos_dbg(mmqos->dev, log_bw, "ignore larb%d", src->id);
 			else if (larb_node->is_write) {
 				mmqos->chn_bw->chn_hrt_w_bw[comm_id][chnn_id] -=
 					larb_node->old_peak_bw;
@@ -1065,7 +1063,7 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 				chn_srt_r_bw = mmqos->chn_bw->chn_srt_r_bw[comm_id][chnn_id];
 				chn_hrt_r_bw = mmqos->chn_bw->chn_hrt_r_bw[comm_id][chnn_id]
 				mmqos_dbg(mmqos->dev, log_bw,
-					  "comm=%d chnn=%d larb=%d avg:%d peak:%d s_r:%d h_r:%d\n",
+					  "comm=%d chnn=%d larb=%d avg:%d peak:%d s_r:%d h_r:%d",
 					  comm_id, chnn_id, LARB_ID(src->id),
 					  icc_to_MBps(src->avg_bw), icc_to_MBps(src->peak_bw),
 					  icc_to_MBps(chn_srt_r_bw), icc_to_MBps(chn_hrt_r_bw);
@@ -1076,7 +1074,7 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 		mutex_lock(&comm_port_node->bw_lock);
 #ifdef ENABLE_INTERCONNECT_V1
 		mmqos_dbg(mmqos->dev, log_v2_dbg,
-			  "[mmqos][MTK_MMQOS_NODE_COMMON_PORT] v1_mix:%d v2_mix:%d node_name:%s\n",
+			  "[mmqos][MTK_MMQOS_NODE_COMMON_PORT] v1_mix:%d v2_mix:%d node_name:%s",
 			  comm_port_node->base->mix_bw, dst->v2_mix_bw, dst->name);
 
 		if (comm_port_node->latest_mix_bw == comm_port_node->base->mix_bw &&
@@ -1089,6 +1087,12 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 		comm_port_node->latest_mix_bw = comm_port_node->base->mix_bw;
 #endif
 #ifdef ENABLE_INTERCONNECT_V2
+		mmqos_dbg(mmqos->dev, log_v2_dbg,
+			  "mix,peak,avg:%u,%llu,%u->dst:%u,%u,%u node_name:%s",
+			  comm_port_node->latest_mix_bw, comm_port_node->latest_peak_bw,
+			  comm_port_node->latest_avg_bw, dst->v2_mix_bw, dst->peak_bw,
+			  dst->avg_bw, dst->name);
+
 		if (comm_port_node->latest_mix_bw == dst->v2_mix_bw &&
 		    comm_port_node->latest_peak_bw == dst->peak_bw &&
 		    comm_port_node->latest_avg_bw == dst->avg_bw) {
@@ -1110,18 +1114,22 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 					     mmqos->qos_bound,
 					     comm_port_node->hrt_type == HRT_MAX_BWL);
 
+		mmqos_dbg(mmqos->dev, log_bw, "enable comm ostdl:%d, report_bw_larbs:%d",
+			  mmqos_state & COMM_OSTDL_ENABLE, larb_node->is_report_bw_larbs);
+
 		if ((mmqos_state & COMM_OSTDL_ENABLE) &&
 		    larb_node->is_report_bw_larbs) {
 			if (mmqos_state & VCODEC_BW_BYPASS &&
 			    comm_port_node->hrt_type == SRT_VDEC) {
 				mmqos_dbg(mmqos->dev, log_bw,
-					  "ignore SRT_VDEC comm port:%#x OSTDL\n", dst->id);
+					  "ignore SRT_VDEC comm port:%#x OSTDL", dst->id);
 			} else if (mmqos_state & VCODEC_BW_BYPASS &&
 				 comm_port_node->hrt_type == SRT_VENC) {
 				mmqos_dbg(mmqos->dev, log_bw,
-					  "ignore SRT_VENC comm port:%#x OSTDL\n", dst->id);
+					  "ignore SRT_VENC comm port:%#x OSTDL", dst->id);
 			} else {
-				mmqos_dbg(mmqos->dev, log_bw, "comm=%d port=%d larb=%d avg_bw:%d peak_bw:%d\n",
+				mmqos_dbg(mmqos->dev, log_bw,
+					  "comm=%d port=%d larb=%d avg_bw:%d peak_bw:%d",
 					  comm_id, MASK_8(dst->id), LARB_ID(src->id),
 					  icc_to_MBps(src->avg_bw),
 					  icc_to_MBps(src->peak_bw));
@@ -1138,8 +1146,8 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 
 #ifdef ENABLE_INTERCONNECT_V1
 		mmqos_dbg(mmqos->dev, log_bw,
-			  "%s comm %d port %d chnn %d larb %d %d %d latest %d %llu chn %d %d %d %d\n",
-			  __func__, comm_id, port_id, chnn_id, LARB_ID(src->id),
+			  "comm %d port %d chnn %d larb %d %d %d latest %d %llu chn %d %d %d %d",
+			  comm_id, port_id, chnn_id, LARB_ID(src->id),
 			  icc_to_MBps(src->avg_bw),
 			  icc_to_MBps(src->peak_bw),
 			  icc_to_MBps(comm_port_node->latest_avg_bw),
@@ -1162,6 +1170,7 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 			      mmqos->chn_bw->chn_hrt_w_bw[comm_id][chnn_id]);
 #endif
 		mutex_unlock(&comm_port_node->bw_lock);
+
 		break;
 	case MTK_MMQOS_NODE_LARB:
 		larb_port_node = (struct larb_port_node *)src->data;
@@ -1197,7 +1206,7 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 		}
 
 		mmqos_dbg(mmqos->dev, log_v2_dbg,
-			  "[mmqos][MTK_MMQOS_NODE_LARB] v1_mix:%d v2_mix:%d node_name:%s\n",
+			  "[MTK_MMQOS_NODE_LARB] v1_mix:%d v2_mix:%d node_name:%s",
 			  larb_port_node->base->mix_bw, src->v2_mix_bw, src->name);
 
 		if (larb_port_node->base->mix_bw) {
@@ -1235,7 +1244,7 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 		if (value > mmqos->max_ratio) {
 			if (value > mmqos->max_ratio)
 				mmqos_dbg(larb_node->larb_dev, log_bw,
-					  "larb=%d port=%d avg_bw:%d peak_bw:%d mix_bw:%d ostd=%#x\n",
+					  "larb=%d port=%d avg_bw:%d peak_bw:%d mix_bw:%d ostd=%#x",
 					  MTK_M4U_TO_LARB(src->id), MTK_M4U_TO_PORT(src->id),
 					  icc_to_MBps(larb_port_node->base->icc_node->avg_bw),
 					  icc_to_MBps(larb_port_node->base->icc_node->peak_bw),
@@ -1272,7 +1281,7 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 		}
 
 		mmqos_dbg(larb_node->larb_dev, log_bw,
-			  "larb=%d port=%d avg_bw:%d peak_bw:%d mix_bw:%d ostd=%#x\n",
+			  "larb=%d port=%d avg_bw:%d peak_bw:%d mix_bw:%d ostd=%#x",
 			  MTK_M4U_TO_LARB(src->id), MTK_M4U_TO_PORT(src->id),
 			  icc_to_MBps(larb_port_node->base->icc_node->avg_bw),
 			  icc_to_MBps(larb_port_node->base->icc_node->peak_bw),
@@ -1353,12 +1362,12 @@ static bool mtk_mmqos_path_is_write(struct icc_node *node)
 
 		if (larb_port_node->is_write) {
 			mmqos_dbg(larb_node->larb_dev, log_v2_dbg,
-				  "[port] node_id:0x%x is_write:%d\n",
+				  "[port] node_id:0x%x is_write:%d",
 				  node->id, larb_port_node->is_write);
 			return true;
 		}
 
-		mmqos_dbg(larb_node->larb_dev, log_v2_dbg, "[port] node_id:0x%x is_write:%d\n",
+		mmqos_dbg(larb_node->larb_dev, log_v2_dbg, "[port] node_id:0x%x is_write:%d",
 			  node->id, larb_port_node->is_write);
 		break;
 	case MTK_MMQOS_NODE_LARB:
@@ -1366,12 +1375,12 @@ static bool mtk_mmqos_path_is_write(struct icc_node *node)
 
 		if (larb_node->is_write) {
 			mmqos_dbg(larb_node->larb_dev, log_v2_dbg,
-				  "[larb] node_id:0x%x is_write:%d\n",
+				  "[larb] node_id:0x%x is_write:%d",
 				  node->id, larb_node->is_write);
 			return true;
 		}
 
-		mmqos_dbg(larb_node->larb_dev, log_v2_dbg, "[larb] node_id:0x%x is_write:%d\n",
+		mmqos_dbg(larb_node->larb_dev, log_v2_dbg, "[larb] node_id:0x%x is_write:%d",
 			  node->id, larb_node->is_write);
 		break;
 	default:
@@ -1964,11 +1973,11 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		mmqos->max_disp_ostdl = mmqos_desc->max_disp_ostdl;
 
 	of_property_read_u32(pdev->dev.of_node, "mmqos-state", &mmqos->mmqos_state);
-	mmqos_dbg(mmqos->dev, log_bw, "probe state: %#x\n", mmqos->mmqos_state);
+	mmqos_dbg(mmqos->dev, log_bw, "probe state: %#x", mmqos->mmqos_state);
 
 	of_property_read_u32(pdev->dev.of_node, "mmqos-log-level", &mmqos->log_level);
 	log_level = mmqos->log_level;
-	mmqos_dbg(mmqos->dev, log_bw, "log level: %#x\n", mmqos->log_level);
+	mmqos_dbg(mmqos->dev, log_bw, "log level: %#x", mmqos->log_level);
 
 	mmqos->r_hrt_ostdl = HRT_OSTDL_1_5;
 	mmqos->w_hrt_ostdl = HRT_OSTDL_1_5;
@@ -1995,7 +2004,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		memcpy(mmqos->hrt, &mmqos_desc->hrt_LPDDR4, sizeof(mmqos_desc->hrt_LPDDR4));
 	else
 		memcpy(mmqos->hrt, &mmqos_desc->hrt, sizeof(mmqos_desc->hrt));
-	mmqos_dbg(mmqos->dev, log_bw, "dr type: %d\n", mtk_dramc_get_ddr_type());
+	mmqos_dbg(mmqos->dev, log_bw, "dr type: %d", mtk_dramc_get_ddr_type());
 
 	max_freq = mtk_dramc_get_steps_freq(0);
 	chn_cnt = mtk_emicen_get_ch_cnt();
@@ -2023,17 +2032,17 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	/* create proc file */
 	dir = proc_mkdir("mmqos", NULL);
 	if (IS_ERR_OR_NULL(dir))
-		mmqos_dbg(mmqos->dev, log_bw, "proc_mkdir failed:%ld\n", PTR_ERR(dir));
+		mmqos_dbg(mmqos->dev, log_bw, "proc_mkdir failed:%ld", PTR_ERR(dir));
 
 	proc = proc_create("mmqos_bw", 0444, dir, &mmqos_debug_fops);
 	if (IS_ERR_OR_NULL(proc))
-		mmqos_dbg(mmqos->dev, log_bw, "proc_create failed:%ld\n", PTR_ERR(proc));
+		mmqos_dbg(mmqos->dev, log_bw, "proc_create failed:%ld", PTR_ERR(proc));
 	else
 		mmqos->proc = proc;
 
 	last_proc = proc_create("last_mmqos", 0444, dir, &mmqos_last_debug_fops);
 	if (IS_ERR_OR_NULL(last_proc))
-		mmqos_dbg(mmqos->dev, log_bw, "last proc_create failed:%ld\n", PTR_ERR(last_proc));
+		mmqos_dbg(mmqos->dev, log_bw, "last proc_create failed:%ld", PTR_ERR(last_proc));
 	else
 		mmqos->last_proc = last_proc;
 
@@ -2131,7 +2140,7 @@ int mtk_mmqos_v2_probe(struct platform_device *pdev)
 	if (mmqos_state & VCP_ENABLE)
 		kthr_vcp = kthread_run(mmqos_vcp_init_thread, pdev, "mmqos-vcp");
 	else
-		mmqos_dbg(mmqos->dev, log_bw, "VCP not enable");
+		mmqos_err(mmqos->dev, "VCP not enable");
 #endif
 
 	return probe_ret;

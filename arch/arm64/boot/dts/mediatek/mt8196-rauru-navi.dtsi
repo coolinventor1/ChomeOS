@@ -283,7 +283,7 @@
 &therm_intf {
 	mediatek,init-ttj-cpu = <105000>;
 	mediatek,init-ttj-gpu = <105000>;
-	mediatek,init-ttj-npu = <75000>;
+	mediatek,init-ttj-npu = <105000>;
 };
 
 &thermal_zones {

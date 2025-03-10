@@ -265,6 +265,12 @@ enum dp_video_mute {
 	DP_VIDEO_MUTE = 2,
 };
 
+enum dp_port_enum_2c {
+	DP_PORT_ENUM_C0 = 0,
+	DP_PORT_ENUM_C1 = 1,
+};
+
+
 union dp_rx_audio_chsts {
 	struct{
 		u8 rev : 1;
@@ -3156,7 +3162,7 @@ static void mtk_dp_phy_4lane_disable_v2(struct mtk_dp *mtk_dp)
 	}
 }
 
-void mtk_dp_phy_flip_enable_v2(struct mtk_dp *mtk_dp)
+static	void mtk_dp_phy_flip_enable_v2(struct mtk_dp *mtk_dp)
 {
 	u32 tmp;
 
@@ -3171,7 +3177,7 @@ void mtk_dp_phy_flip_enable_v2(struct mtk_dp *mtk_dp)
 	tmp |= mtk_dp->data->phy_flip_ctrl_bit;
 	writel(tmp, mtk_dp->phy_mux_regs);
 
-	dev_dbg(mtk_dp->dev, "Swap enable\n");
+	dev_info(mtk_dp->dev, "flip Swap enable\n");
 }
 
 void mtk_dp_phy_flip_disable_v2(struct mtk_dp *mtk_dp)
@@ -3189,7 +3195,7 @@ void mtk_dp_phy_flip_disable_v2(struct mtk_dp *mtk_dp)
 	tmp &= ~mtk_dp->data->phy_flip_ctrl_bit;
 	writel(tmp, mtk_dp->phy_mux_regs);
 
-	dev_dbg(mtk_dp->dev, "Swap disable\n");
+	dev_info(mtk_dp->dev, "flip Swap disable\n");
 }
 
 static void mtk_dp_phy_set_param_v2(struct mtk_dp *mtk_dp)
@@ -3227,7 +3233,7 @@ static void mtk_dp_phy_setting_v2(struct mtk_dp *mtk_dp)
 	else
 		mtk_dp_phy_4lane_disable_v2(mtk_dp);
 
-	if (mtk_dp->swap_enable)
+	if (mtk_dp->phy_flip_enable)
 		mtk_dp_phy_flip_enable_v2(mtk_dp);
 	else
 		mtk_dp_phy_flip_disable_v2(mtk_dp);
@@ -4194,10 +4200,30 @@ static void mtk_dp_analog_power_off_v2(struct mtk_dp *mtk_dp)
 	PHY_WRITE_2BYTE(mtk_dp, 0x0038, 0x555);
 }
 
+void mtk_dp_2c_switch(struct mtk_dp *mtk_dp)
+{
+	u32 tmp;
+	tmp = readl(mtk_dp->phy_mux_regs);
+	tmp &= mtk_dp->data->phy_flip_ctrl_bit;
+	tmp = (tmp >> 7);
+	if (tmp ==DP_PORT_ENUM_C0){
+		mtk_dp->phy_flip_enable = false;
+		mtk_dp->swap_enable = false;
+	}else{
+		mtk_dp->phy_flip_enable = true;
+		mtk_dp->swap_enable = false;
+	}
+	dev_info(g_mtk_dp->dev, "[dptx]%s,switch to c%d\n",__func__, tmp);
+
+	dev_info(mtk_dp->dev, "phy_flip_enable:%d, swap_enable:%d\n",mtk_dp->phy_flip_enable,mtk_dp->swap_enable);
+
+}
+
 static void mtk_dp_init_port_v2(struct mtk_dp *mtk_dp)
 {
 	enum dp_encoder_id encoder_id;
 
+	mtk_dp_2c_switch(mtk_dp);
 	mtk_dp_phy_set_idle_pattern_v2(mtk_dp, true);
 	mtk_dp_init_variable_v2(mtk_dp);
 

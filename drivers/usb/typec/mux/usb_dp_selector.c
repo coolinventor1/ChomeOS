@@ -266,17 +266,9 @@ static int uds_mux_set(struct typec_mux_dev *mux,
 	dev_info(uds->dev, "switch to port_num: %d\n", data->port_num);
 
 	if (data->port_num == 0) { //C0
-		//dptx api
-		//port switch C0 by flip setting
-		uds_setbits(uds->selector_reg_address, (1 << 7));
-		//PN no swap
-		mtk_dp_aux_swap_disable_v2(NULL);
-	} else if(data->port_num == 1) { //C1
-		//dptx api
-		//port switch to C0 by non-flip setting
 		uds_setbits(uds->selector_reg_address, (0 << 7));
-		//PN swap
-		mtk_dp_aux_swap_enable_v2(NULL);
+	} else if(data->port_num == 1) { //C1
+		uds_setbits(uds->selector_reg_address, (1 << 7));
 	} else
 		dev_info(uds->dev, " %s Invalid port number specified: %d\n", __func__, data->port_num);
 

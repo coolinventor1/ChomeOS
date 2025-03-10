@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2495783_800a40c1",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-10T05:11:02Z",
+      "side": 1,
+      "message": "depending on if it\u0027s critical, use dev_dbg or dev_err",
+      "range": {
+        "startLine": 394,
+        "startChar": 3,
+        "endLine": 394,
+        "endChar": 11
+      },
+      "revId": "066c56b1027e4f97e51e02d962af7421a5301259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

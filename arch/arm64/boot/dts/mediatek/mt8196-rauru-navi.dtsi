@@ -288,9 +288,9 @@
 
 &thermal_zones {
 	bulk-board-thermal {
-		polling-delay = <1000>;
-		polling-delay-passive = <1000>;
-		thermal-sensors = <&cros_ec 0>;
+		polling-delay = <500>;
+		polling-delay-passive = <500>;
+		thermal-sensors = <&cros_ec 7>;
 		sustainable-power = <3350>; /* estimated sustainable power when saturated */
 
 		trips {

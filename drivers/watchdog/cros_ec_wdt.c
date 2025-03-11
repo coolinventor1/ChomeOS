@@ -41,11 +41,14 @@ static int cros_ec_wdt_send_cmd(struct cros_ec_device *cros_ec,
 	};
 
 	ret = cros_ec_cmd_xfer_status(cros_ec, &buf.msg);
-	if (ret < 0)
+	if (ret < 0) {
+		pr_err("CMD ERROR");
 		return ret;
+	}
 
 	arg->resp = buf.data.resp;
 
+	pr_err("CMD SUCCESS");
 	return 0;
 }
 
@@ -55,11 +58,14 @@ static int cros_ec_wdt_ping(struct watchdog_device *wdd)
 	union cros_ec_wdt_data arg;
 	int ret;
 
+	pr_err("PING 1");
+
 	arg.req.command = EC_HANG_DETECT_CMD_RELOAD;
 	ret = cros_ec_wdt_send_cmd(cros_ec, &arg);
 	if (ret < 0)
 		dev_dbg(wdd->parent, "Failed to ping watchdog (%d)", ret);
 
+	pr_err("PING 2");
 	return ret;
 }
 
@@ -69,12 +75,16 @@ static int cros_ec_wdt_start(struct watchdog_device *wdd)
 	union cros_ec_wdt_data arg;
 	int ret;
 
+	pr_err("START 1");
+
 	/* Prepare watchdog on EC side */
 	arg.req.command = EC_HANG_DETECT_CMD_SET_TIMEOUT;
 	arg.req.reboot_timeout_sec = wdd->timeout;
 	ret = cros_ec_wdt_send_cmd(cros_ec, &arg);
 	if (ret < 0)
 		dev_dbg(wdd->parent, "Failed to start watchdog (%d)", ret);
+
+	pr_err("START 2");
 
 	return ret;
 }
@@ -85,11 +95,14 @@ static int cros_ec_wdt_stop(struct watchdog_device *wdd)
 	union cros_ec_wdt_data arg;
 	int ret;
 
+	pr_err("STOP 1");
+
 	arg.req.command = EC_HANG_DETECT_CMD_CANCEL;
 	ret = cros_ec_wdt_send_cmd(cros_ec, &arg);
 	if (ret < 0)
 		dev_dbg(wdd->parent, "Failed to stop watchdog (%d)", ret);
 
+	pr_err("STOP 2");
 	return ret;
 }
 
@@ -97,6 +110,8 @@ static int cros_ec_wdt_set_timeout(struct watchdog_device *wdd, unsigned int t)
 {
 	unsigned int old_timeout = wdd->timeout;
 	int ret;
+
+	pr_err("TIMEOUT 1");
 
 	wdd->timeout = t;
 	ret = cros_ec_wdt_start(wdd);
@@ -129,14 +144,20 @@ static int cros_ec_wdt_probe(struct platform_device *pdev)
 	union cros_ec_wdt_data arg;
 	int ret = 0;
 
+	pr_err("PROBE 1");
+
 	wdd = devm_kzalloc(&pdev->dev, sizeof(*wdd), GFP_KERNEL);
 	if (!wdd)
 		return -ENOMEM;
+
+	pr_err("PROBE 2");
 
 	arg.req.command = EC_HANG_DETECT_CMD_GET_STATUS;
 	ret = cros_ec_wdt_send_cmd(cros_ec, &arg);
 	if (ret < 0)
 		return dev_err_probe(dev, ret, "Failed to get watchdog bootstatus");
+
+	pr_err("PROBE 3");
 
 	wdd->parent = &pdev->dev;
 	wdd->info = &cros_ec_wdt_ident;
@@ -152,11 +173,14 @@ static int cros_ec_wdt_probe(struct platform_device *pdev)
 	if (ret < 0)
 		return dev_err_probe(dev, ret, "Failed to clear watchdog bootstatus");
 
+	pr_err("PROBE 4");
+
 	watchdog_stop_on_reboot(wdd);
 	watchdog_stop_on_unregister(wdd);
 	watchdog_set_drvdata(wdd, cros_ec);
 	platform_set_drvdata(pdev, wdd);
 
+	pr_err("PROBE 5");
 	return devm_watchdog_register_device(dev, wdd);
 }
 
@@ -164,6 +188,8 @@ static int __maybe_unused cros_ec_wdt_suspend(struct platform_device *pdev, pm_m
 {
 	struct watchdog_device *wdd = platform_get_drvdata(pdev);
 	int ret = 0;
+
+	pr_err("SUSPEND 1");
 
 	if (watchdog_active(wdd))
 		ret = cros_ec_wdt_stop(wdd);
@@ -175,6 +201,8 @@ static int __maybe_unused cros_ec_wdt_resume(struct platform_device *pdev)
 {
 	struct watchdog_device *wdd = platform_get_drvdata(pdev);
 	int ret = 0;
+
+	pr_err("RESUME 1");
 
 	if (watchdog_active(wdd))
 		ret = cros_ec_wdt_start(wdd);

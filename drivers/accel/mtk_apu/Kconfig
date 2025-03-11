@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Mediatek AI accelerators driver
+#
+
+config DRM_ACCEL_MTK_APU
+	tristate "Mediatek AI accelerators"
+	depends on ARM || ARM64
+	select DRM_ACCEL
+	help
+	  Enable Mediatek AI accelerator for centralize control.
+	  Middleware and APU scheduler will control memory,
+	  QoS, and normal/deadline command queue in central layer.
+	  Support multiple, multicore APU command scheduling and
+	  execution in low level driver.

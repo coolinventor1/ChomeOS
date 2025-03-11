@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd761ad1_045128d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-11T03:56:27Z",
+      "side": 1,
+      "message": "It\u0027s upstreamed https://web.git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d1c5e7221bb67\n\nBut I see there are quite a few upstream patches missing which causes the backport conflict. let me take a look and see if we can do this properly.",
+      "parentUuid": "62159909_b1829ca9",
+      "revId": "8dfd541d88230322b40fe52746fdc6d2dbc3b0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "657b830d_4cfe2cb3",

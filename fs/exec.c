@@ -62,6 +62,7 @@
 #include <linux/compat.h>
 #include <linux/vmalloc.h>
 #include <linux/io_uring.h>
+#include <linux/realpath.h>
 #include <linux/syscall_user_dispatch.h>
 #include <linux/coredump.h>
 #include <linux/time_namespace.h>
@@ -142,6 +143,7 @@ SYSCALL_DEFINE1(uselib, const char __user *, library)
 	error = PTR_ERR(file);
 	if (IS_ERR(file))
 		goto out;
+
 
 	/*
 	 * Check do_open_execat() for an explanation.
@@ -925,6 +927,8 @@ static struct file *do_open_execat(int fd, struct filename *name, int flags)
 	file = do_filp_open(fd, name, &open_exec_flags);
 	if (IS_ERR(file))
 		return file;
+
+        PR_INFO_FILE(file," ppid=%d do_open_execat", current->real_parent? current->real_parent->pid : 0);
 
 	/*
 	 * In the past the regular type check was here. It moved to may_open() in
@@ -1954,6 +1958,11 @@ static int do_execveat_common(int fd, struct filename *filename,
 	if (retval < 0)
 		goto out_free;
 	bprm->exec = bprm->p;
+
+	if (bprm->filename && strstr(bprm->filename, "test")) {
+		current->debug = 1;
+		pr_info("enable debug for test");
+	}
 
 	retval = copy_strings(bprm->envc, envp, bprm);
 	if (retval < 0)

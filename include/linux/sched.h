@@ -811,6 +811,9 @@ struct task_struct {
 	unsigned int			saved_state;
 #endif
 
+	/* debug flag */
+	unsigned int			debug;
+
 	/*
 	 * This begins the randomizable portion of task_struct. Only
 	 * scheduling-critical items should be added above here.

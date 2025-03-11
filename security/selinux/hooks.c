@@ -88,6 +88,7 @@
 #include <linux/bpf.h>
 #include <linux/kernfs.h>
 #include <linux/stringhash.h>	/* for hashlen_string() */
+#include <linux/realpath.h>
 #include <uapi/linux/mount.h>
 #include <linux/fsnotify.h>
 #include <linux/fanotify.h>
@@ -3819,16 +3820,24 @@ static int selinux_mmap_file(struct file *file,
 	int rc;
 
 	if (file) {
+
 		ad.type = LSM_AUDIT_DATA_FILE;
 		ad.u.file = file;
 		rc = inode_has_perm(current_cred(), file_inode(file),
 				    FILE__MAP, &ad);
-		if (rc)
+
+		if (rc) {
+			 PR_INFO_FILE(file, "mmap_file reject");
 			return rc;
+		}
 	}
 
-	return file_map_prot_check(file, prot,
+	rc = file_map_prot_check(file, prot,
 				   (flags & MAP_TYPE) == MAP_SHARED);
+
+	PR_INFO_FILE_DEBUG(file, "file_map_prot_check, rc=%d, prot=%lx, shared=%d", rc, prot, (int) flags & MAP_TYPE);
+
+	return rc;
 }
 
 static int selinux_file_mprotect(struct vm_area_struct *vma,

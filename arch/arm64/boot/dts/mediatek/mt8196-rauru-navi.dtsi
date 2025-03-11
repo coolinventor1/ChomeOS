@@ -288,10 +288,10 @@
 
 &thermal_zones {
 	bulk-board-thermal {
-		polling-delay = <1000>;
-		polling-delay-passive = <1000>;
-		thermal-sensors = <&cros_ec 0>;
-		sustainable-power = <3350>; /* estimated sustainable power when saturated */
+		polling-delay = <500>;
+		polling-delay-passive = <500>;
+		thermal-sensors = <&cros_ec 7>;
+		sustainable-power = <3100>; /* estimated sustainable power when saturated */
 
 		trips {
 			bulk_threshold: trip-point@0 {
@@ -300,7 +300,7 @@
 				type = "passive";
 			};
 			bulk_target: trip-point@1 {
-				temperature = <50000>; /* desired temperature */
+				temperature = <51000>; /* desired temperature */
 				hysteresis = <2000>;
 				type = "passive";
 			};

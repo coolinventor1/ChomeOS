@@ -609,10 +609,10 @@ static int btmtk_usb_hci_wmt_sync(struct hci_dev *hdev,
 	/* Submit control IN URB on demand to process the WMT event */
 	err = btmtk_usb_submit_wmt_recv_urb(hdev);
 
-	usb_autopm_put_interface(data->intf);
-
-	if (err < 0)
+	if (err < 0) {
+		usb_autopm_put_interface(data->intf);
 		goto err_free_wc;
+	}
 
 	/* The vendor specific WMT commands are all answered by a vendor
 	 * specific event and will have the Command Status or Command
@@ -625,6 +625,7 @@ static int btmtk_usb_hci_wmt_sync(struct hci_dev *hdev,
 	 */
 	err = wait_on_bit_timeout(&data->flags, BTMTK_TX_WAIT_VND_EVT,
 				  TASK_INTERRUPTIBLE, HCI_INIT_TIMEOUT);
+	usb_autopm_put_interface(data->intf);
 	if (err == -EINTR) {
 		bt_dev_err(hdev, "Execution of wmt command interrupted");
 		clear_bit(BTMTK_TX_WAIT_VND_EVT, &data->flags);

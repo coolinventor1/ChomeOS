@@ -7,6 +7,8 @@
 
 #include <linux/device.h>
 #include <linux/hwmon.h>
+#include <linux/int_log.h>
+#include <linux/math64.h>
 #include <linux/mod_devicetable.h>
 #include <linux/module.h>
 #include <linux/platform_device.h>
@@ -21,6 +23,7 @@ struct cros_ec_hwmon_priv {
 	struct cros_ec_device *cros_ec;
 	const char *temp_sensor_names[EC_TEMP_SENSOR_ENTRIES + EC_TEMP_SENSOR_B_ENTRIES];
 	u8 usable_fans;
+	u8 num_temp_sensor;
 };
 
 static int cros_ec_hwmon_read_fan_speed(struct cros_ec_device *cros_ec, u8 index, u16 *speed)
@@ -52,6 +55,28 @@ static int cros_ec_hwmon_read_temp(struct cros_ec_device *cros_ec, u8 index, u8 
 	return 0;
 }
 
+static u32 loge(u32 x)
+{
+	return ((u64)intlog2(x) * 1488522236) >> 31;
+}
+
+static u32 cros_ec_adc_to_temp(u32 adc_mv)
+{
+	return (u32)(div64_u64((u64)1206900000 << 24, (u64)(((s64)loge(511*adc_mv)-(s64)loge(1551000-adc_mv*470))*298+((s64)4050<<24))) - 273000);
+}
+
+static int cros_ec_hwmon_read_adc_temp(struct cros_ec_device *cros_ec, u8 index, u32 *temp)
+{
+	int32_t tmp;
+	int ret;
+
+	ret = cros_ec_cmd_readadc(cros_ec, index, &tmp);
+	if (ret < 0)
+		return ret;
+	*temp = cros_ec_adc_to_temp((u32)tmp);
+	return 0;
+}
+
 static bool cros_ec_hwmon_is_error_fan(u16 speed)
 {
 	return speed == EC_FAN_SPEED_NOT_PRESENT || speed == EC_FAN_SPEED_STALLED;
@@ -77,6 +102,7 @@ static int cros_ec_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
 	int ret = -EOPNOTSUPP;
 	u16 speed;
 	u8 temp;
+	u32 adc_temp;
 
 	if (type == hwmon_fan) {
 		if (attr == hwmon_fan_input) {
@@ -92,7 +118,9 @@ static int cros_ec_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
 			if (ret == 0)
 				*val = cros_ec_hwmon_is_error_fan(speed);
 		}
-	} else if (type == hwmon_temp) {
+	} else if (type == hwmon_temp && channel < priv->num_temp_sensor) {
+		if (channel >= priv->num_temp_sensor)
+			channel -= priv->num_temp_sensor;
 		if (attr == hwmon_temp_input) {
 			ret = cros_ec_hwmon_read_temp(priv->cros_ec, channel, &temp);
 			if (ret == 0) {
@@ -105,6 +133,19 @@ static int cros_ec_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
 			ret = cros_ec_hwmon_read_temp(priv->cros_ec, channel, &temp);
 			if (ret == 0)
 				*val = cros_ec_hwmon_is_error_temp(temp);
+		}
+	}
+	else if (type == hwmon_temp) {
+		channel -= priv->num_temp_sensor;
+		if (attr == hwmon_temp_input) {
+			ret = cros_ec_hwmon_read_adc_temp(priv->cros_ec, channel, &adc_temp);
+			if (ret < 0)
+				ret = -ENODATA;
+			else
+				*val = adc_temp;
+		} else if (attr == hwmon_temp_fault) {
+			ret = cros_ec_hwmon_read_adc_temp(priv->cros_ec, channel, &adc_temp);
+			*val = (ret < 0);
 		}
 	}
 
@@ -194,12 +235,14 @@ static void cros_ec_hwmon_probe_temp_sensors(struct device *dev, struct cros_ec_
 	size_t candidates, i, sensor_name_size;
 	int ret;
 	u8 temp;
+	int32_t tmp;
 
 	if (thermal_version < 2)
 		candidates = EC_TEMP_SENSOR_ENTRIES;
 	else
 		candidates = ARRAY_SIZE(priv->temp_sensor_names);
 
+	priv->num_temp_sensor = 0;
 	for (i = 0; i < candidates; i++) {
 		if (cros_ec_hwmon_read_temp(priv->cros_ec, i, &temp) < 0)
 			continue;
@@ -217,6 +260,12 @@ static void cros_ec_hwmon_probe_temp_sensors(struct device *dev, struct cros_ec_
 		priv->temp_sensor_names[i] = devm_kasprintf(dev, GFP_KERNEL, "%.*s",
 							    (int)sensor_name_size,
 							    resp.sensor_name);
+		priv->num_temp_sensor++;
+	}
+	for (i = 0; i < 10 && i + priv->num_temp_sensor < candidates; i++) {
+		if (cros_ec_cmd_readadc(priv->cros_ec, i, &tmp) < 0)
+			break;
+		priv->temp_sensor_names[i + priv->num_temp_sensor] = devm_kasprintf(dev, GFP_KERNEL, "adc%zu", i);
 	}
 }
 

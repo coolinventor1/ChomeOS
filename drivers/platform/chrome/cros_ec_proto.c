@@ -1124,3 +1124,20 @@ int cros_ec_cmd_readmem(struct cros_ec_device *ec_dev, u8 offset, u8 size, void 
 			   &params, sizeof(params), dest, size);
 }
 EXPORT_SYMBOL_GPL(cros_ec_cmd_readmem);
+
+int cros_ec_cmd_readadc(struct cros_ec_device *ec_dev, uint8_t channel, int32_t *dest)
+{
+	struct ec_params_adc_read params = {.adc_channel = channel};
+	struct ec_response_adc_read resp;
+	int ret;
+
+	ret = cros_ec_cmd(ec_dev, 0, EC_CMD_ADC_READ,
+			   &params, sizeof(params), &resp, sizeof(resp));
+
+	if (ret >= 0) {
+		*dest = resp.adc_value;
+	}
+
+	return ret;
+}
+EXPORT_SYMBOL_GPL(cros_ec_cmd_readadc);

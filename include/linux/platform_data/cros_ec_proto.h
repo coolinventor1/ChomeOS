@@ -265,6 +265,8 @@ int cros_ec_cmd(struct cros_ec_device *ec_dev, unsigned int version, int command
 
 int cros_ec_cmd_readmem(struct cros_ec_device *ec_dev, u8 offset, u8 size, void *dest);
 
+int cros_ec_cmd_readadc(struct cros_ec_device *ec_dev, uint8_t channel, int32_t *dest);
+
 /**
  * cros_ec_get_time_ns() - Return time in ns.
  *

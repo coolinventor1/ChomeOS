@@ -540,8 +540,11 @@ int mtk_eint_do_init(struct mtk_eint *eint)
 		}
 	} else {
 		eint->pins = hw->soc->eint_pin;
-		for (i = 0; i < eint->hw->ap_num; i++)
+		for (i = 0; i < eint->hw->ap_num; i++) {
+			if (eint->pins[i].instance >= eint->nbase)
+				continue;
 			eint->base_pin_num[eint->pins[i].instance]++;
+		}
 	}
 
 	eint->wake_mask = devm_kmalloc(eint->dev, eint->nbase * sizeof(u32 *), GFP_KERNEL);

@@ -16,6 +16,23 @@
       "message": "Hi Shaofei \u0026\u0026 Knox，\nPlease help confirm whether the task is filled in the following issue link is appropriate, I don\u0027t seem to have permission to access.\nUPSTREAM-TASK\u003db:379036188",
       "revId": "8dfd541d88230322b40fe52746fdc6d2dbc3b0f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b17582_8fd75db0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-03-11T03:43:18Z",
+      "side": 1,
+      "message": "Is it upstreamed on latest kernel already ?",
+      "revId": "8dfd541d88230322b40fe52746fdc6d2dbc3b0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

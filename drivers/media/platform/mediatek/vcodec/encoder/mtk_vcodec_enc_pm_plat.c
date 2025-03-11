@@ -17,7 +17,6 @@
 #define VENC_BW_DEBUG			0
 
 #define BW_FACTOR_DENOMINATOR		1000000
-#define MTK_VENC_LARB_NUM		10
 #define VENC_BW_MON_CTRL		0x2c
 #define VENC_BW_SET_DONE		0x74
 #define VENC_HFRP_HW_BW_0		0xa74
@@ -113,31 +112,32 @@ void mtk_venc_unprepare_dvfs(struct mtk_vcodec_enc_dev *dev)
 
 void mtk_venc_prepare_emi_bw(struct mtk_vcodec_enc_dev *dev)
 {
-	int i, ret;
+	int i, ret, tmp_qos_cnt;
 	struct mtk_vcodec_enc_dvfs *venc_dvfs = &dev->venc_dvfs;
-	const char *path_strs[MTK_VENC_LARB_NUM];
+	const char *path_strs[MTK_VENC_PORT_NUM];
 
 	if (!venc_dvfs->venc_larb_cnt)
 		return;
 
-	for (i = 0; i < MTK_VENC_LARB_NUM; i++)
-		venc_dvfs->venc_qos_req[i] = NULL;
+	tmp_qos_cnt = venc_dvfs->venc_larb_cnt * 2;
 
 	ret = of_property_read_string_array(dev->plat_dev->dev.of_node,
 					    "interconnect-names",
-					    path_strs, venc_dvfs->venc_larb_cnt);
+					    path_strs, tmp_qos_cnt);
 	if (ret < 0) {
 		dev_info(&dev->plat_dev->dev, "%s: cannot get interconnect, skip\n", __func__);
 		return;
-	} else if (ret != venc_dvfs->venc_larb_cnt) {
-		dev_info(&dev->plat_dev->dev, "%s: interconnect count not match %u %d\n",
-			 __func__, venc_dvfs->venc_larb_cnt, ret);
+	} else if (ret != tmp_qos_cnt) {
+		dev_err(&dev->plat_dev->dev, "%s: interconnect count not match %d %d\n",
+			__func__, tmp_qos_cnt, ret);
+		return;
 	}
 
 	for (i = 0; i < venc_dvfs->venc_larb_cnt; i++) {
-		venc_dvfs->venc_qos_req[i] = of_mtk_icc_get(&dev->plat_dev->dev, path_strs[i]);
-		dev_info(&dev->plat_dev->dev, "%s: venc_qos_req %p\n",
-			 __func__, venc_dvfs->venc_qos_req[i]);
+		venc_dvfs->venc_larb_bw[i].larb_qos_req[0] =
+			of_mtk_icc_get(&dev->plat_dev->dev, path_strs[i * 2]);
+		venc_dvfs->venc_larb_bw[i].larb_qos_req[1] =
+			of_mtk_icc_get(&dev->plat_dev->dev, path_strs[i * 2 + 1]);
 	}
 }
 
@@ -173,25 +173,45 @@ void mtk_venc_dvfs_end_inst(struct mtk_vcodec_enc_ctx *ctx)
 	}
 }
 
+static void mtk_venc_pmqos_set_target_bw(struct mtk_vcodec_enc_dvfs *venc_dvfs,
+					 unsigned int i, bool is_end_inst)
+{
+	unsigned int target_bw_r = 0, target_bw_w = 0;
+	unsigned int bw_factor = venc_dvfs->venc_dvfs_params.target_bw_factor;
+	unsigned int larb_bw_r = venc_dvfs->venc_larb_bw[i].larb_base_bw_r;
+	unsigned int larb_bw_w = venc_dvfs->venc_larb_bw[i].larb_base_bw_w;
+
+	target_bw_r = larb_bw_r * bw_factor / BW_FACTOR_DENOMINATOR;
+	target_bw_w = larb_bw_w * bw_factor / BW_FACTOR_DENOMINATOR;
+
+	/* check no more instances */
+	if (is_end_inst && list_empty(&venc_dvfs->venc_dvfs_inst_list)) {
+		target_bw_r = 0;
+		target_bw_w = 0;
+	}
+
+	venc_dvfs->venc_larb_bw[i].target_bw_r = target_bw_r;
+	venc_dvfs->venc_larb_bw[i].target_bw_w = target_bw_w;
+
+	mtk_icc_set_bw(venc_dvfs->venc_larb_bw[i].larb_qos_req[0],
+		       MBps_to_icc(target_bw_r), 0);
+	mtk_icc_set_bw(venc_dvfs->venc_larb_bw[i].larb_qos_req[1],
+		       MBps_to_icc(target_bw_w), 0);
+}
+
 void mtk_venc_pmqos_begin_inst(struct mtk_vcodec_enc_ctx *ctx)
 {
 	int i;
 	struct mtk_vcodec_enc_dvfs *venc_dvfs = &ctx->dev->venc_dvfs;
-	unsigned int bw_factor = venc_dvfs->venc_dvfs_params.target_bw_factor;
 	unsigned int r_bw = 0, w_bw = 0, total_r = 0, total_w = 0;
-	unsigned int larb_bw_r, larb_bw_w;
 
 	if (!venc_dvfs->venc_reg && !venc_dvfs->venc_mmdvfs_clk)
 		return;
 
 	for (i = 0; i < venc_dvfs->venc_larb_cnt; i++) {
-		larb_bw_r = venc_dvfs->venc_larb_bw[i].larb_base_bw_r;
-		larb_bw_w = venc_dvfs->venc_larb_bw[i].larb_base_bw_w;
-		r_bw = larb_bw_r * bw_factor / BW_FACTOR_DENOMINATOR;
-		w_bw = larb_bw_w * bw_factor / BW_FACTOR_DENOMINATOR;
-
-		venc_dvfs->venc_larb_bw[i].target_bw = r_bw + w_bw;
-
+		mtk_venc_pmqos_set_target_bw(venc_dvfs, i, false);
+		r_bw = venc_dvfs->venc_larb_bw[i].target_bw_r;
+		w_bw = venc_dvfs->venc_larb_bw[i].target_bw_w;
 		venc_dvfs->venc_pc_bw[i].target_bw_r = MIN_BW((r_bw * 10 / 7) >> 4, 1023);
 		venc_dvfs->venc_pc_bw[i].target_bw_w = MIN_BW((w_bw * 10 / 7) >> 4, 1023);
 		total_r += r_bw;
@@ -205,28 +225,12 @@ void mtk_venc_pmqos_end_inst(struct mtk_vcodec_enc_ctx *ctx)
 {
 	int i;
 	struct mtk_vcodec_enc_dvfs *venc_dvfs = &ctx->dev->venc_dvfs;
-	unsigned int bw_factor = venc_dvfs->venc_dvfs_params.target_bw_factor;
-	unsigned int target_bw = 0;
-	unsigned int r_bw = 0, w_bw = 0;
-	unsigned int larb_bw_r, larb_bw_w;
 
 	if (!venc_dvfs->venc_reg && !venc_dvfs->venc_mmdvfs_clk)
 		return;
 
 	for (i = 0; i < venc_dvfs->venc_larb_cnt; i++) {
-		larb_bw_r = venc_dvfs->venc_larb_bw[i].larb_base_bw_r;
-		larb_bw_w = venc_dvfs->venc_larb_bw[i].larb_base_bw_w;
-		r_bw = larb_bw_r * bw_factor / BW_FACTOR_DENOMINATOR;
-		w_bw = larb_bw_w * bw_factor / BW_FACTOR_DENOMINATOR;
-
-		venc_dvfs->venc_larb_bw[i].target_bw = r_bw + w_bw;
-
-		/* check no more instances */
-		if (list_empty(&venc_dvfs->venc_dvfs_inst_list))
-			venc_dvfs->venc_larb_bw[i].target_bw = 0;
-
-		target_bw = venc_dvfs->venc_larb_bw[i].target_bw;
-		mtk_icc_set_bw(venc_dvfs->venc_qos_req[i], MBps_to_icc(target_bw), 0);
+		mtk_venc_pmqos_set_target_bw(venc_dvfs, i, true);
 	}
 }
 
@@ -238,8 +242,6 @@ void mtk_venc_pmqos_begin_frame(struct mtk_vcodec_enc_ctx *ctx)
 	void __iomem *venc_pc_ctrl = dev->venc_gcon + VENC_BW_MON_CTRL;
 	void __iomem *venc_pc_state = dev->venc_gcon + VENC_BW_SET_DONE;
 	void __iomem *venc_pc_init;
-	unsigned int tartget_bw;
-
 #if VENC_BW_DEBUG
 	unsigned int mmpc_value;
 	unsigned int mmpc_reg_begin = VENC_HFRP_HW_BW_0;
@@ -249,9 +251,6 @@ void mtk_venc_pmqos_begin_frame(struct mtk_vcodec_enc_ctx *ctx)
 		return;
 
 	for (i = 0; i < venc_dvfs->venc_larb_cnt; i++) {
-		tartget_bw = venc_dvfs->venc_larb_bw[i].target_bw;
-		mtk_icc_set_bw(venc_dvfs->venc_qos_req[i], MBps_to_icc(tartget_bw), 0);
-
 		venc_pc_init = dev->venc_gcon + venc_dvfs->venc_pc_bw[i].reg_offset;
 		dev_dbg(&dev->plat_dev->dev, "%s: pc target bw: w: %d, r: %d, state: %x\n",
 			__func__,

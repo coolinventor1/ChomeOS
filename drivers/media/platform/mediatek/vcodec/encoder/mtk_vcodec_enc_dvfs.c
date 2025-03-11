@@ -14,11 +14,9 @@
 
 #define BW_FACTOR_8_BIT		100
 #define BW_FACTOR_NONAFBC	114
-#define BW_FACTOR_RATIO		100
 
 #define DEFAULT_FREQ		100000000ULL
-#define VENC_BASE_OP		30
-#define VENC_BASE_MB		256
+#define VENC_MB_SIZE		256
 
 #define MT8196_VENC_TPUT_CNT	6
 #define MT8196_VENC_LARB_CNT	1
@@ -148,7 +146,7 @@ static void mtk_venc_get_cfg(struct venc_dvfs_inst *inst,
 	int i;
 	struct device *dev = &ctx->dev->plat_dev->dev;
 	struct mtk_vcodec_enc_dvfs *venc_dvfs = &ctx->dev->venc_dvfs;
-	u32 mb_per_sec = inst->width * inst->height / VENC_BASE_MB * VENC_BASE_OP;
+	unsigned int mb_per_sec = inst->width * inst->height / VENC_MB_SIZE * inst->fps;
 	unsigned int codec_fmt, mb_thresh;
 
 	for (i = 0; i < venc_dvfs->venc_tput_cnt; i++) {
@@ -278,7 +276,7 @@ static u64 mtk_venc_calc_freq(struct venc_dvfs_inst *inst,
 
 	perf = mtk_venc_find_perf(inst, dev);
 	if (perf) {
-		mb_cnt = inst->width * inst->height / VENC_BASE_MB;
+		mb_cnt = inst->width * inst->height / VENC_MB_SIZE;
 		freq = (u64)(mb_cnt * inst->fps * perf->cy_per_mb);
 		dev_dbg(&dev->plat_dev->dev, "%s: w:%u, h:%u, fps: %d, mb %u\n",
 			__func__, inst->width, inst->height, inst->fps, perf->cy_per_mb);
@@ -342,12 +340,11 @@ static u32 mtk_venc_get_bw_factor(struct mtk_vcodec_enc_dev *dev)
 			if (inst->config == config && inst->codec_fmt == codec_fmt) {
 				base_freq = venc_dvfs->venc_tput[i].base_freq;
 				bw_factor = venc_dvfs->venc_tput[i].bw_factor;
-				freq_scale = freq_sum * BW_FACTOR_RATIO / base_freq;
-				inst_bw_factor = freq_scale * bw_factor * BW_FACTOR_8_BIT
-					* BW_FACTOR_NONAFBC / BW_FACTOR_RATIO;
-
-				dev_dbg(&dev->plat_dev->dev, "%s: %d, %d, %d\n",
-					__func__, bw_factor, base_freq, freq_sum);
+				freq_scale = freq_sum / base_freq;
+				inst_bw_factor = bw_factor * freq_scale
+					* BW_FACTOR_8_BIT * BW_FACTOR_NONAFBC;
+				dev_dbg(&dev->plat_dev->dev, "%s: %d, %d, %d, %d\n",
+					__func__, bw_factor, freq_scale, freq_sum, base_freq);
 				dev_dbg(&dev->plat_dev->dev, "%s: %d, %d\n",
 					__func__, inst_bw_factor, target_bw_factor);
 

@@ -31,7 +31,9 @@ struct venc_dvfs_larb_bw {
 	unsigned int larb_id;
 	unsigned int larb_base_bw_r;
 	unsigned int larb_base_bw_w;
-	unsigned int target_bw;
+	unsigned int target_bw_r;
+	unsigned int target_bw_w;
+	struct icc_path *larb_qos_req[2];
 };
 
 struct venc_dvfs_pc_bw {
@@ -76,7 +78,6 @@ struct mtk_vcodec_enc_dvfs {
 	struct venc_dvfs_larb_bw *venc_larb_bw;
 	struct venc_dvfs_pc_bw *venc_pc_bw;
 	struct venc_dvfs_perf *venc_tput;
-	struct icc_path *venc_qos_req[MTK_VENC_PORT_NUM];
 };
 
 void mtk_venc_dvfs_tbl_init(struct mtk_vcodec_enc_dev *dev);

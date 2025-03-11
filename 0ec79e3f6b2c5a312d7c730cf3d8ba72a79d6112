@@ -16,6 +16,23 @@
       "message": "Any known `BUG\u003d`?",
       "revId": "0ec79e3f6b2c5a312d7c730cf3d8ba72a79d6112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb3e7c40_1b8e7018",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-11T09:29:00Z",
+      "side": 1,
+      "message": "Maybe add a helper function for readability e.g.\n\n```\nstatic int mtk_eint_get_pin_instance(struct mtk_eint *eint, u32 idx)\n{\n\tif (idx \u003e\u003d eint-\u003eap_num)\n\t\treturn -EINVAL;\n\tif (eint-\u003epins[idx].instance \u003e\u003d eint-\u003enbase)\n\t\treturn -EINVAL;\n\n\treturn eint-\u003epins[idx].instance;\n}\n```\n\nAnd then replace all `eint-\u003epins.*.instance` usages accordingly and check before using e.g.\n\n```\nfor (i \u003d 0; i \u003c eint-\u003ehw-\u003eap_num; i++) {\n\tinst \u003d mtk_eint_get_pin_instance(eint, i);\n\t\n\tif (inst \u003c 0)\n\t\tcontinue;\n\n\teint-\u003ebase_pin_num[inst]++;\n}\n```",
+      "revId": "0ec79e3f6b2c5a312d7c730cf3d8ba72a79d6112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

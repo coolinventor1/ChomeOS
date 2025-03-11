@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "be039853_6d7af416",
+        "filename": "sound/soc/intel/avs/ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 3523877
+      },
+      "writtenOn": "2025-03-11T05:15:21Z",
+      "side": 1,
+      "message": "We have backported the upstream changes here - https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5471773. \nHowever 6.6 LTS has the changes mentioned in branch.",
+      "parentUuid": "c6d29749_17c2bdf5",
+      "revId": "fabe21ec4aa11fb5b8f1d30aea41a8ea9ad7bc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e45e0eee_68d27e7e",

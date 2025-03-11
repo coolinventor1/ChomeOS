@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42427e3_4173af79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-03-11T03:46:07Z",
+      "side": 1,
+      "message": "```suggestion\nBACKPORT: scsi: ufs: mediatek: Fix vsx/vccqx control logic\n```",
+      "revId": "8dfd541d88230322b40fe52746fdc6d2dbc3b0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731a8c52_11caf4a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-03-11T03:46:07Z",
+      "side": 1,
+      "message": "Is it upstream already ? I don\u0027t see it include in latest kernel.\nOr it\u0027s still pending on upstream.",
+      "revId": "8dfd541d88230322b40fe52746fdc6d2dbc3b0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "657b830d_4cfe2cb3",

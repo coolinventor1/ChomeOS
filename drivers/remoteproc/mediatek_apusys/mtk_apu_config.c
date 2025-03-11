@@ -12,6 +12,7 @@
 #include <linux/mailbox/mtk-apu-mailbox.h>
 #include <linux/remoteproc/mtk_apu.h>
 #include <linux/remoteproc/mtk_apu_config.h>
+#include <linux/soc/mediatek/apu_mvpu_config.h>
 #include "mtk_apu_rproc.h"
 #include "mtk_apu_hw_logger.h"
 
@@ -82,6 +83,13 @@ int mtk_apu_config_setup(struct mtk_apu *apu)
 		goto free_apu_conf_buf;
 	}
 
+	ret = mvpu_config_init(get_mtk_apu_config_user_ptr(apu->conf_buf, eMVPU_PREEMPT_DATA),
+			       apu->dev);
+	if (ret) {
+		dev_info(apu->dev, "mvpu config init failed\n");
+		goto free_apu_conf_buf;
+	}
+
 	mdla_rv_mem = get_mtk_apu_config_user_ptr(apu->conf_buf, eMDLA_MEM_INFO);
 
 	mdla_buf = dma_alloc_coherent(apu->dev, MDLA_RESERVE_MEM_SZ, &mdla_da, GFP_KERNEL);
@@ -133,6 +141,9 @@ void mtk_apu_config_remove(struct mtk_apu *apu)
 
 	mdla_rv_mem = get_mtk_apu_config_user_ptr(apu->conf_buf, eMDLA_MEM_INFO);
 	dma_free_coherent(apu->dev, MDLA_RESERVE_MEM_SZ, mdla_rv_mem->buf, mdla_rv_mem->da);
+
+	mvpu_config_remove(get_mtk_apu_config_user_ptr(apu->conf_buf, eMVPU_PREEMPT_DATA),
+			   apu->dev);
 
 	mtk_apu_ipi_config_remove(apu);
 

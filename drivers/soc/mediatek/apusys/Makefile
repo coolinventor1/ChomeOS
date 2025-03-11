@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0
 
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += mtk_apu_mem.o
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += mtk_apu_mvpu.o
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += power/
 
 APUSYS_PATH="$(srctree)/$(DEVICE_MODULES_REL_DIR)/drivers/soc/mediatek/apusys"
@@ -20,3 +21,17 @@ mtk_apu_mem-objs += apu_mem/apummu/common/apummu_mgt.o
 mtk_apu_mem-objs += apu_mem/apummu/platform/apummu_device.o
 mtk_apu_mem-objs += apu_mem/apummu/platform/apummu_plat.o
 
+# mvpu
+ccflags-y += -I$(srctree)/$(DEVICE_MODULES_REL_DIR)/drivers/soc/mediatek/apusys/mvpu/common/
+ccflags-y += -I$(srctree)/$(DEVICE_MODULES_REL_DIR)/drivers/soc/mediatek/apusys/mvpu/platform/v2/
+ccflags-y += -I$(srctree)/$(DEVICE_MODULES_REL_DIR)/drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/
+mtk_apu_mvpu-objs += mvpu/common/mvpu_driver.o
+mtk_apu_mvpu-objs += mvpu/common/mvpu_plat.o
+mtk_apu_mvpu-objs += mvpu/common/mvpu_sysfs.o
+mtk_apu_mvpu-objs += mvpu/common/mvpu_config.o
+subdir-ccflags-y += -DMVPU_V25_PLAT_DATA
+mtk_apu_mvpu-objs += mvpu/platform/v2/2.5/mvpu25_ipi.o
+mtk_apu_mvpu-objs += mvpu/platform/v2/2.5/mvpu25_sec.o
+mtk_apu_mvpu-objs += mvpu/platform/v2/2.5/mvpu25_platdata.o
+mtk_apu_mvpu-objs += mvpu/platform/v2/2.5/mvpu25_valid.o
+mtk_apu_mvpu-objs += mvpu/platform/v2/2.5/mvpu25_handler.o

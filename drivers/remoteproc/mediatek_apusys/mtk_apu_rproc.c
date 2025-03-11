@@ -540,6 +540,7 @@ int mtk_apu_rproc_init(void)
 
 MODULE_IMPORT_NS(MTK_APU_PWR);
 MODULE_IMPORT_NS(MTK_APU_MDW);
+MODULE_IMPORT_NS(MTK_APU_MVPU);
 
 MODULE_SOFTDEP("pre: mtk-apu-mailbox");
 

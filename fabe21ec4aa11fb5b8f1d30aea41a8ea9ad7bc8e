@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "08bfe03a_5f32966e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-damu.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-03-11T05:19:06Z",
+      "side": 1,
+      "message": "Is this actually a mismerge indeed (as per the robot\u0027s comment)? It looks the same like the lines above already existing in the parent.",
+      "revId": "fabe21ec4aa11fb5b8f1d30aea41a8ea9ad7bc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4b1cebf5_ddb2c21a",
@@ -101,6 +118,24 @@
       "side": 1,
       "message": "We have backported the upstream changes here - https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5471773. \nHowever 6.6 LTS has the changes mentioned in branch.",
       "parentUuid": "c6d29749_17c2bdf5",
+      "revId": "fabe21ec4aa11fb5b8f1d30aea41a8ea9ad7bc8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5392181_6e1cc7ae",
+        "filename": "sound/soc/intel/avs/ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-03-11T05:19:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "be039853_6d7af416",
       "revId": "fabe21ec4aa11fb5b8f1d30aea41a8ea9ad7bc8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -540,8 +540,11 @@ int mtk_eint_do_init(struct mtk_eint *eint)
 		}
 	} else {
 		eint->pins = hw->soc->eint_pin;
-		for (i = 0; i < eint->hw->ap_num; i++)
+		for (i = 0; i < eint->hw->ap_num; i++) {
+			if (eint->pins[i].instance >= eint->nbase)
+				continue;
 			eint->base_pin_num[eint->pins[i].instance]++;
+		}
 	}
 
 	eint->wake_mask = devm_kmalloc(eint->dev, eint->nbase * sizeof(u32 *), GFP_KERNEL);
@@ -575,6 +578,9 @@ int mtk_eint_do_init(struct mtk_eint *eint)
 
 	mtk_eint_hw_init(eint);
 	for (i = 0; i < eint->hw->ap_num; i++) {
+		if (eint->pins[i].instance >= eint->nbase)
+			continue;
+
 		int virq = irq_create_mapping(eint->domain, i);
 
 		irq_set_chip_and_handler(virq, &mtk_eint_irq_chip,

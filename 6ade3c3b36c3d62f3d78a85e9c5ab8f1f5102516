@@ -22,6 +22,29 @@
       },
       "revId": "6ade3c3b36c3d62f3d78a85e9c5ab8f1f5102516",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78c02611_35dea8c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-12T07:11:44Z",
+      "side": 1,
+      "message": "Add `apusys: `",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "6ade3c3b36c3d62f3d78a85e9c5ab8f1f5102516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

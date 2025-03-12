@@ -51,6 +51,24 @@
       "parentUuid": "cb3e7c40_1b8e7018",
       "revId": "0ec79e3f6b2c5a312d7c730cf3d8ba72a79d6112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423d540f_82665104",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-12T09:29:22Z",
+      "side": 1,
+      "message": "Yeah I agree, and you don\u0027t necessarily need to return that -EINVAL in the for loop.\n\nThe idea I want to say is, we add a helper function to validate eint number in a unified place. If it returns a negative number, the caller know it\u0027s invalid and can handle it accordingly (continue or return error etc.)\n\nThis dedup hardcoded `eint-\u003epins[i].instance` usages, and it\u0027s clearer that \"it may return error, so check before using\", which is easier to read/search/review:\n```\ninst \u003d mtk_eint_get_pin_instance(eint, i); // or whatever appropriate name\n\nif (inst \u003c 0) {\n    // handle invalid eint\n]\n   \n// use inst\n```",
+      "parentUuid": "9c818497_f80e70fc",
+      "revId": "0ec79e3f6b2c5a312d7c730cf3d8ba72a79d6112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Copyright (c) 2025 MediaTek Inc.
- * Author: Kyrie Wu <kyrie.wu@mediatek.com>
+ * Author: Echo.Zhang <echo.zhang@mediatek.com>
  */
 
 #include <linux/delay.h>
@@ -69,6 +69,7 @@ int mmqos_vcp_ipi_send(const u8 func, const u8 idx, u32 *data)
 	writel(vcp_mmqos_log, MEM_LOG_FLAG);
 	writel(vcp_smi_log, MEM_SMI_LOG_FLAG);
 	writel(mmqos_state, MEM_MMQOS_STATE);
+
 	switch (func) {
 	case FUNC_MMQOS_INIT:
 		/* trigger mmqos in vcp to create topology */
@@ -80,6 +81,7 @@ int mmqos_vcp_ipi_send(const u8 func, const u8 idx, u32 *data)
 		/* change mmqos_state by adb command, should trigger sync state */
 		break;
 	}
+
 	val = readl(MEM_IPI_SYNC_FUNC);
 	mutex_unlock(&mmqos_vcp_ipi_mutex);
 
@@ -104,8 +106,9 @@ int mmqos_vcp_ipi_send(const u8 func, const u8 idx, u32 *data)
 	mutex_lock(&mmqos_vcp_ipi_mutex);
 	writel(0, MEM_IPI_SYNC_DATA);
 	writel(val | (1 << func), MEM_IPI_SYNC_FUNC);
-	ret = vcp_device->ipi_ops->ipi_send(vcp_ipi_dev,
-			   IPI_OUT_MMQOS, &slot, PIN_OUT_SIZE_MMQOS, IPI_TIMEOUT_MS);
+
+	ret = vcp_device->ipi_ops->ipi_send(vcp_ipi_dev, IPI_OUT_MMQOS, &slot,
+					    PIN_OUT_SIZE_MMQOS, IPI_TIMEOUT_MS);
 	if (ret != IPI_ACTION_DONE)
 		goto ipi_lock_end;
 
@@ -168,7 +171,6 @@ int mtk_mmqos_enable_vcp(const bool enable)
 			if (ret)
 				goto enable_vcp_end;
 		}
-
 		vcp_power += 1;
 	} else {
 		if (!vcp_power) {
@@ -177,7 +179,8 @@ int mtk_mmqos_enable_vcp(const bool enable)
 		}
 
 		if (vcp_power == 1) {
-			ret = vcp_device->data->vcp_deregister_feature(vcp_device, MMQOS_FEATURE_ID);
+			ret = vcp_device->data->vcp_deregister_feature(vcp_device,
+								       MMQOS_FEATURE_ID);
 			if (ret)
 				goto enable_vcp_end;
 		}

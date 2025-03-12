@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2025 MediaTek Inc.
- * Author: Kyrie Wu <kyrie.wu@mediatek.com>
+ * Author: Echo.Zhang <echo.zhang@mediatek.com>
  */
 
 #ifndef __MMQOS_VCP_H__
@@ -11,9 +11,9 @@
 #include "mmqos-mtk.h"
 #include "mmqos-vcp-memory.h"
 
-#define IPI_TIMEOUT_MS	(200U)
-#define VCP_TEST_NUM	(100)
-#define PIN_OUT_SIZE_MMQOS      2
+#define IPI_TIMEOUT_MS        (200U)
+#define VCP_TEST_NUM          (100)
+#define PIN_OUT_SIZE_MMQOS    (2)
 
 #if IS_ENABLED(CONFIG_MTK_MMQOS_VCP)
 int mmqos_vcp_init_thread(void *data);

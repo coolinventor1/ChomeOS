@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2025 MediaTek Inc.
- * Author: Kyrie Wu <kyrie.wu@mediatek.com>
+ * Author: Echo.Zhang <echo.zhang@mediatek.com>
  */
 #ifndef __MMQOS_MTK_H__
 #define __MMQOS_MTK_H__
@@ -23,7 +23,7 @@
 #define MMQOS_MAX_REPORT_LARB_NUM     (13)
 #define MMQOS_MAX_DISP_VIRT_LARB_NUM  (3)
 #define RECORD_NUM                    (10)
-#define TRACE_MSG_LEN                 1024
+#define MMQOS_TRACE_MSG_LEN           (1024)
 
 #define MAX_RECORD_COMM_NUM           (2)
 #define MAX_RECORD_PORT_NUM           (9)
@@ -40,6 +40,7 @@ struct hrt_record {
 	u8 idx;
 	u64 time[RECORD_NUM];
 	u32 avail_hrt[RECORD_NUM];
+	/* Mutex to protect hrt bandwidth-related data */
 	struct mutex lock;
 };
 
@@ -78,6 +79,7 @@ struct common_port_node {
 	struct mmqos_base_node *base;
 	struct common_node *common;
 	struct device *larb_dev;
+	/* Mutex to protect common port bandwidth-related data */
 	struct mutex bw_lock;
 	u32 latest_mix_bw;
 	u64 latest_peak_bw;
@@ -306,8 +308,8 @@ int tracing_mark_write(char *fmt, ...);
 
 static inline struct mtk_mmqos *mtk_mmqos_get_drv_data(void)
 {
-	struct device_node *np;
 	struct platform_device *pdev;
+	struct device_node *np;
 
 	np = of_find_node_by_name(NULL, "interconnect");
 	if (!np) {

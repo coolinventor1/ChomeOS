@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Copyright (c) 2025 MediaTek Inc.
- * Author: Kyrie Wu <kyrie.wu@mediatek.com>
+ * Author: Echo.Zhang <echo.zhang@mediatek.com>
  */
 
 #include <linux/kthread.h>
@@ -14,13 +14,14 @@
 #include "mtk-mmdvfs-debug.h"
 #endif
 
+#include "mmqos-global.h"
 #include "mmqos-mtk.h"
 
 #define CREATE_TRACE_POINTS
 #include "mmqos_hrt_events.h"
-#define MULTIPLY_W_DRAM_WEIGHT(value) ((value) * 6 / 5)
-#define MULTIPLY_RATIO(value) ((value) * 1000)
-#define DIVIDE_RATIO(value) ((value) / 1000)
+#define MULTIPLY_W_DRAM_WEIGHT(value)    ((value) * 6 / 5)
+#define MULTIPLY_RATIO(value)            ((value) * 1000)
+#define DIVIDE_RATIO(value)              ((value) / 1000)
 
 static bool disp_report_bw;
 static u32 mmqos_log_hrt_level;
@@ -38,6 +39,7 @@ static void record_hrt_bw(u32 avail_bw)
 	u32 pre_idx, idx;
 
 	rec = &mmqos->hrt->hrt_rec;
+
 	mutex_lock(&rec->lock);
 	idx = rec->idx;
 	pre_idx = (idx - 1) % RECORD_NUM;
@@ -85,7 +87,7 @@ s32 mtk_mmqos_set_hrt_bw(enum hrt_type type, u32 bw)
 	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
 
 	if (type >= HRT_TYPE_NUM) {
-		pr_notice("%s: wrong type:%d\n", __func__, type);
+		mmqos_err(mmqos->dev, "wrong type:%d\n", type);
 		return -EINVAL;
 	}
 
@@ -94,8 +96,7 @@ s32 mtk_mmqos_set_hrt_bw(enum hrt_type type, u32 bw)
 
 	if (mmqos->hrt->hrt_bw[type] != bw) {
 		mmqos->hrt->hrt_bw[type] = bw;
-		if (mmqos_log_hrt_level & 1 << log_hrt_bw)
-			pr_notice("%s: type=%d bw=%d\n", __func__, type, bw);
+		mmqos_dbg(mmqos->dev, log_hrt_bw, "type=%d bw=%d\n", type, bw);
 		if (hrt_ftrace_ena)
 			trace_mmqos__total_hrt_bw(type, bw);
 	}
@@ -130,7 +131,6 @@ void mtk_mmqos_init_hrt(struct mmqos_hrt *hrt)
 	mutex_init(&hrt->hrt_rec.lock);
 }
 EXPORT_SYMBOL_GPL(mtk_mmqos_init_hrt);
-
 
 module_param(mmqos_log_hrt_level, uint, 0644);
 MODULE_PARM_DESC(mmqos_log_hrt_level, "mmqos hrt log level");

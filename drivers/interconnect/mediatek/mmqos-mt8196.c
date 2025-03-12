@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Copyright (c) 2025 MediaTek Inc.
- * Author: Kyrie Wu <kyrie.wu@mediatek.com>
+ * Author: Echo.Zhang <echo.zhang@mediatek.com>
  */
 
 #include <dt-bindings/interconnect/mtk,mmqos.h>
@@ -1076,6 +1076,7 @@ static struct platform_driver mtk_mmqos_mt8196_driver = {
 		.of_match_table = mtk_mmqos_mt8196_of_ids,
 	},
 };
+
 module_platform_driver(mtk_mmqos_mt8196_driver);
 
 MODULE_LICENSE("GPL");

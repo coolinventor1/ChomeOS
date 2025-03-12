@@ -764,7 +764,7 @@ void drm_atomic_bridge_chain_pre_enable(struct drm_bridge *bridge,
 		return;
 
 	encoder = bridge->encoder;
-
+	dump_stack();
 	list_for_each_entry_reverse(iter, &encoder->bridge_chain, chain_node) {
 		if (iter->pre_enable_prev_first) {
 			next = iter;

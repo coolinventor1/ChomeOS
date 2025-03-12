@@ -303,8 +303,7 @@ static void mtk_dpi_config_channel_limit(struct mtk_dpi *dpi)
 		     C_LIMIT_TOP_MASK);
 }
 
-static void mtk_dpi_config_bit_num(struct mtk_dpi *dpi,
-				   enum mtk_dpi_out_bit_num num)
+static enum mtk_dpi_out_bit_num mtk_dpi_config_mmap_bit_num(enum mtk_dpi_out_bit_num num)
 {
 	u32 val;
 
@@ -325,8 +324,31 @@ static void mtk_dpi_config_bit_num(struct mtk_dpi *dpi,
 		val = OUT_BIT_8;
 		break;
 	}
+
+	return val
+}
+
+static void mtk_dpi_config_bit_num(struct mtk_dpi *dpi,
+				   enum mtk_dpi_out_bit_num num)
+{
+	u32 val;
+
+	val = mtk_dpi_config_mmap_bit_num(num);
+
 	mtk_dpi_mask(dpi, DPI_OUTPUT_SETTING, val << OUT_BIT,
 		     OUT_BIT_MASK);
+}
+
+static void mtk_dpi_get_depth_info_from_prop(struct mtk_dpi *dpi)
+{
+	struct drm_property *prope;
+
+	prope = mtk_dpi_find_property(dpi, "dp_depth", strlen("dp_depth"));
+	if (prope) {
+		dev_info(dpi->dev, "name:%s\n", prope->name);
+		dpi->bit_num = mtk_dpi_config_mmap_bit_num(prope->values[0]);
+		dev_info(dpi->dev, "prope->values[0] = %llu\n", prope->values[0]);
+	}
 }
 
 static void mtk_dpi_config_yc_map(struct mtk_dpi *dpi,
@@ -717,6 +739,8 @@ static void mtk_dpi_bridge_mode_set(struct drm_bridge *bridge,
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
 
 	drm_mode_copy(&dpi->mode, adjusted_mode);
+
+	mtk_dpi_get_depth_info_from_prop(dpi);
 }
 
 static void mtk_dpi_bridge_disable(struct drm_bridge *bridge)

@@ -15,6 +15,7 @@
 #include <drm/drm_print.h>
 #include <drm/drm_probe_helper.h>
 #include <drm/display/drm_hdcp_helper.h>
+#include <drm/display/drm_hdmi_helper.h>
 #include <linux/arm-smccc.h>
 #include <linux/clk.h>
 #include <linux/delay.h>
@@ -558,6 +559,59 @@ static void mtk_dp_set_msa(struct mtk_dp *mtk_dp)
 	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_3178,
 			   vm->vactive,
 			   PGEN_VFDE_ACTIVE_WIDTH_DP_ENC0_P0_MASK);
+}
+
+u8 mtk_dp_color_get_bpp_v2(u8 color_format, u8 color_depth)
+{
+	u8 color_bpp;
+
+	switch (color_depth) {
+	case DP_COLOR_DEPTH_6BIT:
+		if (color_format == DP_PIXELFORMAT_YUV422)
+			color_bpp = 16;
+		else if (color_format == DP_PIXELFORMAT_YUV420)
+			color_bpp = 12;
+		else
+			color_bpp = 18;
+		break;
+	case DP_COLOR_DEPTH_8BIT:
+		if (color_format == DP_PIXELFORMAT_YUV422)
+			color_bpp = 16;
+		else if (color_format == DP_PIXELFORMAT_YUV420)
+			color_bpp = 12;
+		else
+			color_bpp = 24;
+		break;
+	case DP_COLOR_DEPTH_10BIT:
+		if (color_format == DP_PIXELFORMAT_YUV422)
+			color_bpp = 20;
+		else if (color_format == DP_PIXELFORMAT_YUV420)
+			color_bpp = 15;
+		else
+			color_bpp = 30;
+		break;
+	case DP_COLOR_DEPTH_12BIT:
+		if (color_format == DP_PIXELFORMAT_YUV422)
+			color_bpp = 24;
+		else if (color_format == DP_PIXELFORMAT_YUV420)
+			color_bpp = 18;
+		else
+			color_bpp = 36;
+		break;
+	case DP_COLOR_DEPTH_16BIT:
+		if (color_format == DP_PIXELFORMAT_YUV422)
+			color_bpp = 32;
+		else if (color_format == DP_PIXELFORMAT_YUV420)
+			color_bpp = 24;
+		else
+			color_bpp = 48;
+		break;
+	default:
+		color_bpp = 24;
+		break;
+	}
+
+	return color_bpp;
 }
 
 static int mtk_dp_set_color_format(struct mtk_dp *mtk_dp,
@@ -2186,7 +2240,7 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 			memset(&mtk_dp->info.audio_cur_cfg, 0,
 			       sizeof(mtk_dp->info.audio_cur_cfg));
 
-			mtk_dp->enabled = false;
+			// mtk_dp->enabled = false;
 			/* power off aux */
 			mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,
 			       DP_PWR_STATE_BANDGAP_TPLL,
@@ -2207,7 +2261,7 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 			if (ret)
 				drm_err(mtk_dp->drm_dev, "Training failed, %d\n", ret);
 
-			mtk_dp->enabled = true;
+			// mtk_dp->enabled = true;
 		}
 	}
 
@@ -2338,6 +2392,8 @@ static enum drm_connector_status mtk_dp_bdg_detect(struct drm_bridge *bridge)
 	bool enabled = mtk_dp->enabled;
 	u8 sink_count = 0;
 
+	dev_info(mtk_dp->dev, "[dptx] %s\n", __func__);
+
 	if (!mtk_dp->train_info.cable_plugged_in)
 		return ret;
 
@@ -2369,7 +2425,10 @@ static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
 	struct edid *new_edid = NULL;
 	struct mtk_dp_audio_cfg *audio_caps = &mtk_dp->info.audio_cur_cfg;
 
+	dev_info(mtk_dp->dev, "[dptx] %s %d \n", __func__, enabled);
+
 	if (!enabled) {
+		dump_stack();
 		drm_atomic_bridge_chain_pre_enable(bridge, connector->state->state);
 		mtk_dp_aux_panel_poweron(mtk_dp, true);
 	}
@@ -2387,6 +2446,7 @@ static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
 
 	if (!enabled) {
 		mtk_dp_aux_panel_poweron(mtk_dp, false);
+		dump_stack();
 		drm_atomic_bridge_chain_post_disable(bridge, connector->state->state);
 	}
 
@@ -2516,6 +2576,16 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
 		mtk_dp_hwirq_enable(mtk_dp, true);
 	}
 
+	prop = drm_property_create(bridge->encoder->dev,
+				DRM_MODE_PROP_BLOB | DRM_MODE_PROP_IMMUTABLE,
+				"dp_depth", 1);
+
+	if (!prop) {
+		pr_err("create con, failed to create property dp_depth\n");
+		return ERR_PTR(-ENOMEM);
+	}
+	mtk_dp->prop_depth = prop;
+
 	return 0;
 
 err_bridge_attach:
@@ -2552,6 +2622,8 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 			"Can't enable bridge as connector is missing\n");
 		return;
 	}
+
+	dev_info(mtk_dp->dev, "[dptx] %s\n", __func__);
 
 	/* power on aux */
 	mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,
@@ -2607,6 +2679,8 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 					 struct drm_bridge_state *old_state)
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
+
+	dev_info(mtk_dp->dev, "[dptx] %s\n", __func__);
 
 	if (mtk_dp->hdcp_info.hdcp2_info.enable) {
 		if (mtk_dp->hdcp_info.auth_status == AUTH_PASS)
@@ -2757,6 +2831,8 @@ static int mtk_dp_bridge_atomic_check(struct drm_bridge *bridge,
 		return -EINVAL;
 	}
 
+	drm_connector_attach_hdr_output_metadata_property(&mtk_dp->conn);
+
 	drm_display_mode_to_videomode(&crtc_state->adjusted_mode, &mtk_dp->info.vm);
 
 	mtk_dp_hdcp_atomic_check(mtk_dp, conn_state);
@@ -2795,7 +2871,7 @@ static int mtk_dp_audio_hw_params(struct device *dev, void *data,
 				  struct hdmi_codec_params *params)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
-
+	dev_info(mtk_dp->dev, "[dptx] %s\n", __func__);
 	if (!mtk_dp->enabled) {
 		dev_err(mtk_dp->dev, "%s, DP is not ready!\n", __func__);
 		return -ENODEV;
@@ -2829,6 +2905,8 @@ static int mtk_dp_audio_get_eld(struct device *dev, void *data, uint8_t *buf,
 				size_t len)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+
+	dev_info(mtk_dp->dev, "[dptx] %s\n", __func__);
 
 	if (mtk_dp->enabled)
 		memcpy(buf, mtk_dp->conn->eld, len);

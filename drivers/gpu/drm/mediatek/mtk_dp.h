@@ -95,6 +95,8 @@ struct mtk_dp {
 	struct device *codec_dev;
 	/* protect the plugged_cb as it's used in both bridge ops and audio */
 	struct mutex update_plugged_status_lock;
+
+	struct drm_property *prop_depth;
 };
 
 u64 mtk_dp_get_system_time(void);

@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf1f2f7d_4920f218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-12T10:51:41Z",
+      "side": 1,
+      "message": "IIUC, the `eint-\u003epins[XXX].instance` pattern appears multiple times in the code, and looks like they all have chance to be invalid and go out-of-bound, so the same check should be performed for all as well.\n\nThat\u0027s why I want you to add the helper function - it\u0027s just easier to search, and there should always be a check before using its returned eint number.\n\nSee comment below and update them all together.",
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27338666_30d111cf",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-12T10:51:41Z",
+      "side": 1,
+      "message": "here",
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f784ebf3_6027a2a7",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-12T10:51:41Z",
+      "side": 1,
+      "message": "here",
+      "range": {
+        "startLine": 108,
+        "startChar": 32,
+        "endLine": 108,
+        "endChar": 58
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4779260_0af02766",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-12T10:51:41Z",
+      "side": 1,
+      "message": "here",
+      "range": {
+        "startLine": 131,
+        "startChar": 12,
+        "endLine": 131,
+        "endChar": 41
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d7ed08_5141f0a0",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-12T10:51:41Z",
+      "side": 1,
+      "message": "here",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 41
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40c58d4_27e44c1e",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-12T10:51:41Z",
+      "side": 1,
+      "message": "Also check `eint_num`, just to be safe.\n```\nif (eint_num \u003e\u003d eint-\u003ehw-\u003eap_num)\n    return -EINVAL;\n```",
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51a19b99_93b1c00f",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-12T10:51:41Z",
+      "side": 1,
+      "message": "here",
+      "range": {
+        "startLine": 251,
+        "startChar": 21,
+        "endLine": 251,
+        "endChar": 50
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ad7cd5_2e403cd7",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-12T10:51:41Z",
+      "side": 1,
+      "message": "here",
+      "range": {
+        "startLine": 357,
+        "startChar": 21,
+        "endLine": 357,
+        "endChar": 47
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eae9895c_87eebabb",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-12T10:51:41Z",
+      "side": 1,
+      "message": "here",
+      "range": {
+        "startLine": 460,
+        "startChar": 21,
+        "endLine": 460,
+        "endChar": 50
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105eff15_246fec02",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-12T10:51:41Z",
+      "side": 1,
+      "message": "add a inst variable to store value from `mtk_eint_get_pin_instance()` , and replace this.",
+      "range": {
+        "startLine": 555,
+        "startChar": 22,
+        "endLine": 555,
+        "endChar": 44
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -69,6 +69,24 @@
       "parentUuid": "9c818497_f80e70fc",
       "revId": "0ec79e3f6b2c5a312d7c730cf3d8ba72a79d6112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa99c35_1a9ff406",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 3427225
+      },
+      "writtenOn": "2025-03-12T10:12:03Z",
+      "side": 1,
+      "message": "Modified as requested",
+      "parentUuid": "423d540f_82665104",
+      "revId": "0ec79e3f6b2c5a312d7c730cf3d8ba72a79d6112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

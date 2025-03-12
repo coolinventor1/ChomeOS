@@ -1,0 +1,271 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81869c8d_054f480e",
+        "filename": "drivers/misc/mediatek/slbc/mtk_slbc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-12T10:08:33Z",
+      "side": 1,
+      "message": "Never export raw variables. Plus these aren\u0027t shared anywhere. Put them in the mt8196 file as static variables or as instance data.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 39
+      },
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a11fd27_dead10fa",
+        "filename": "drivers/misc/mediatek/slbc/mtk_slbc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-12T10:08:33Z",
+      "side": 1,
+      "message": "This module exports a ton of symbols. Please put them in a separate namespace.\n\nPlease also prefix them with `mtk` or `mt8196` for the mt8196 specific file.",
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42026005_5a9f27d4",
+        "filename": "drivers/misc/mediatek/slbc/mtk_slbc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-12T10:08:33Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tcommon_ops-\u003eslbc_update_mic_num(num);\n```",
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a25c31_11379e6d",
+        "filename": "drivers/misc/mediatek/slbc/mtk_slbc_mt8196.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-12T10:08:33Z",
+      "side": 1,
+      "message": "Please combine these and access to `slbc_uid_str[]` and `slc_ach_uid_str[]` into helper functions, such as:\n\n```\nconst char *get_slbc_uid_str(unsigned int uid)\n{\n\tif (uid \u003e\u003d UID_MAX)\n\t\treturn \"UID_ERROR\";\n\n\treturn slbc_uid_str[uid];\n}\n```\n\nSo that access to the array is checked.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 84
+      },
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0ba57d_abc22e65",
+        "filename": "drivers/misc/mediatek/slbc/mtk_slbc_mt8196.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-12T10:08:33Z",
+      "side": 1,
+      "message": "Please keep it at debug level, and please use `dev_*()`, and get rid of the weird format. And please use proper printk format specifiers. Please do this __ALL__ your printk calls.\n\n```suggestion\n\tdev_dbg(slbc-\u003edev, %s(%d) [LVL_QOS] uid 0x%x ret %d d-\u003eret %d pa %pap emipa %pap size 0x%zx\\n\",\n\t\t__func__, __LINE__, d-\u003euid, ret, d-\u003eret,\n\t\t\u0026d-\u003epaddr, \u0026d-\u003eemi_paddr, d-\u003esize);\n```",
+      "range": {
+        "startLine": 661,
+        "startChar": 0,
+        "endLine": 663,
+        "endChar": 65
+      },
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fafe6ff5_d0acc054",
+        "filename": "drivers/misc/mediatek/slbc/slbc_ipi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-12T10:08:33Z",
+      "side": 1,
+      "message": "Keep the original indentation. The wrapped lines should start at the parentheses.",
+      "fixSuggestions": [
+        {
+          "fixId": "fa371b13_1f2416b9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/slbc/slbc_ipi.h",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "                        unsigned int arg2, unsigned int arg3, unsigned int arg4,\n                        void *ptr);\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/slbc/slbc_ipi.h",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "                                     unsigned int arg2, unsigned int arg3,\n                                     unsigned int arg4, void *ptr)\n"
+            },
+            {
+              "path": "drivers/misc/mediatek/slbc/slbc_ipi.h",
+              "range": {
+                "startLine": 182,
+                "startChar": 0,
+                "endLine": 183,
+                "endChar": 0
+              },
+              "replacement": "                                 struct slbc_gid_data *data)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "832d1bbb_e0734c6b",
+        "filename": "drivers/misc/mediatek/slbc/slbc_ipi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-12T10:08:33Z",
+      "side": 1,
+      "message": "Keep the original indentation. The wrapped lines should start at the parentheses.",
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb65bfb_af37a249",
+        "filename": "drivers/misc/mediatek/slbc/slbc_ops.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-12T10:08:33Z",
+      "side": 1,
+      "message": "```suggestion\n#include \u003clinux/errno.h\u003e\n```",
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86ed753_feb9d4d6",
+        "filename": "drivers/misc/mediatek/slbc/slbc_ops.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-12T10:08:33Z",
+      "side": 1,
+      "message": "Please add empty lines separating each section.",
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4997473_a63a4825",
+        "filename": "drivers/misc/mediatek/slbc/slbc_ops.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-12T10:08:33Z",
+      "side": 1,
+      "message": "size should be `size_t`.",
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be3dafcd_d5ee88d6",
+        "filename": "drivers/misc/mediatek/slbc/slbc_ops.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-12T10:08:33Z",
+      "side": 1,
+      "message": "If `paddr` and `emi_paddr` are supposed to be physical addresses, please use the correct type: `phys_addr_t`.\n\n`vaddr` is not used anywhere.",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f934ce2e_4dfb56d2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/misc/mediatek/slbc/slbc_ops.h",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 133,
+                "endChar": 0
+              },
+              "replacement": "\tvoid *paddr;\n\tvoid *vaddr;\n\tvoid *emi_paddr;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7a1155b904d1b66753f56313f051b5aa26080687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

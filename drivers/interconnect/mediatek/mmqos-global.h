@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2025 MediaTek Inc.
- * Author: Kyrie Wu <kyrie.wu@mediatek.com>
+ * Author: Echo.Zhang <echo.zhang@mediatek.com>
  */
 #ifndef __MMQOS_GLOBAL_H__
 #define __MMQOS_GLOBAL_H__

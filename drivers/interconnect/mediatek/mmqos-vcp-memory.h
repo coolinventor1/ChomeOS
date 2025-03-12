@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /*
  * Copyright (c) 2025 MediaTek Inc.
- * Author: Kyrie Wu <kyrie.wu@mediatek.com>
+ * Author: Echo.Zhang <echo.zhang@mediatek.com>
  */
 
 #ifndef __MMQOS_VCP_MEMORY_H__
@@ -14,6 +14,7 @@ static inline void *mmqos_get_vcp_base(phys_addr_t *pa)
 {
 	if (pa)
 		*pa = 0;
+
 	return NULL;
 }
 #endif

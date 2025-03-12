@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0 OR BSD-2-Clause */
 /*
  * Copyright (c) 2025 MediaTek Inc.
- * Author: Kyrie Wu <kyrie.wu@mediatek.com>
+ * Author: Echo.Zhang <echo.zhang@mediatek.com>
  */
 
 #ifndef __DTS_IOMMU_PORT_MT8196_H__

@@ -11,6 +11,9 @@
 
 #include "mmqos_wrapper.h"
 
+#define COMP_BW_UPDATE(bw_value)   ((bw_value) * 7 / 10)
+#define UT_MAX_REQUEST             (6)
+
 static DEFINE_MUTEX(bw_mutex);
 
 static u32 max_bw_bound;
@@ -30,10 +33,8 @@ static struct device *dev;
 
 static BLOCKING_NOTIFIER_HEAD(hrt_bw_throttle_notifier);
 
-s32 mm_qos_add_request(struct list_head *owner_list,
-		       struct mm_qos_request *req,
-		       u32 smi_master_id,
-		       u32 dst_id)
+s32 mm_qos_add_request(struct list_head *owner_list, struct mm_qos_request *req,
+		       u32 smi_master_id, u32 dst_id)
 {
 	if (!req) {
 		pr_notice("mm_add: Invalid req pointer\n");
@@ -46,32 +47,21 @@ s32 mm_qos_add_request(struct list_head *owner_list,
 	}
 
 	dst_id = dst_id ? dst_id : mmqos_wrapper->icc_dst_id;
-	pr_info("[mmqos]mm_qos_add_request1 dst=%#x\n", dst_id);
+	pr_info("[mmqos]add_request dst=%#x, master_id:%#x\n", dst_id, smi_master_id);
 
 	req->master_id = smi_master_id;
-	pr_info("[mmqos]mm_qos_add_request2\n");
-
 	req->bw_value = 0;
 	req->hrt_value = 0;
-	pr_info("[mmqos]mm_qos_add_request3\n");
 
 	INIT_LIST_HEAD(&req->owner_node);
-	pr_info("[mmqos]mm_qos_add_request4\n");
-
 	list_add_tail(&req->owner_node, owner_list);
-	pr_info("[mmqos]mm_qos_add_request5\n");
 
 	req->icc_path = mtk_icc_get(dev, smi_master_id, dst_id);
 	if (IS_ERR_OR_NULL(req->icc_path)) {
-		pr_notice("get icc path fail: src=%#x dst=%#x\n",
-			  smi_master_id, dst_id);
+		pr_notice("get icc path fail: src=%#x dst=%#x\n", smi_master_id, dst_id);
 		return -EINVAL;
 	}
-
-	pr_info("[mmqos]mm_qos_add_request6\n");
-
 	req->init = true;
-	pr_info("[mmqos]mm_qos_add_request7\n");
 
 	return 0;
 }
@@ -93,17 +83,14 @@ s32 mm_qos_set_request(struct mm_qos_request *req,
 	if (bw_value != MTK_MMQOS_MAX_BW && hrt_value != MTK_MMQOS_MAX_BW &&
 	    (bw_value > max_bw_bound || hrt_value > max_bw_bound)) {
 		pr_notice("mm_set(0x%08x) invalid bw=%d hrt=%d bw_bound=%d\n",
-			  req->master_id, bw_value,
-			  hrt_value, max_bw_bound);
+			  req->master_id, bw_value, hrt_value, max_bw_bound);
 
 		return -EINVAL;
 	}
 
-	if (req->hrt_value == hrt_value &&
-	    req->bw_value == bw_value &&
+	if (req->hrt_value == hrt_value && req->bw_value == bw_value &&
 	    req->comp_type == comp_type) {
 		pr_notice("mm_set no change\n");
-
 		return 0;
 	}
 
@@ -118,8 +105,7 @@ s32 mm_qos_set_request(struct mm_qos_request *req,
 }
 EXPORT_SYMBOL_GPL(mm_qos_set_request);
 
-s32 mm_qos_set_bw_request(struct mm_qos_request *req,
-			  u32 bw_value, s32 comp_type)
+s32 mm_qos_set_bw_request(struct mm_qos_request *req, u32 bw_value, s32 comp_type)
 {
 	return mm_qos_set_request(req, bw_value, req->hrt_value, comp_type);
 }
@@ -130,8 +116,6 @@ s32 mm_qos_set_hrt_request(struct mm_qos_request *req, u32 hrt_value)
 	return mm_qos_set_request(req, req->bw_value, hrt_value, 0);
 }
 EXPORT_SYMBOL_GPL(mm_qos_set_hrt_request);
-
-#define COMP_BW_UPDATE(bw_value) ((bw_value) * 7 / 10)
 
 static inline u32 get_comp_value(u32 bw_value, u32 comp_type)
 {
@@ -272,8 +256,6 @@ static void __exit mtk_mmqos_wrapper_exit(void)
 module_init(mtk_mmqos_wrapper_init);
 module_exit(mtk_mmqos_wrapper_exit);
 
-#define UT_MAX_REQUEST 6
-
 static s32 qos_ut_case;
 static struct list_head ut_req_list;
 static bool ut_req_init;
@@ -355,5 +337,5 @@ static const struct kernel_param_ops qos_ut_case_ops = {
 module_param_cb(qos_ut_case, &qos_ut_case_ops, &qos_ut_case, 0644);
 MODULE_PARM_DESC(qos_ut_case, "force MMQoS UT test case");
 MODULE_DESCRIPTION("MTK MMQoS wrapper driver");
-MODULE_AUTHOR("Kyrie Wu<kyrie.wu@mediatek.com>");
+MODULE_AUTHOR("Echo.Zhang<echo.zhang@mediatek.com>");
 MODULE_LICENSE("GPL");

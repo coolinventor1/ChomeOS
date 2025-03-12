@@ -1,13 +1,13 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2025 MediaTek Inc.
- * Author: Kyrie Wu <kyrie.wu@mediatek.com>
+ * Author: Echo.Zhang <echo.zhang@mediatek.com>
  */
 
 #ifndef __MTK_MMQOS_H__
 #define __MTK_MMQOS_H__
 
-#define MTK_MMQOS_MAX_BW	(0x10000000)
+#define MTK_MMQOS_MAX_BW             (0x10000000)
 
 #define ENABLE_INTERCONNECT_V2
 

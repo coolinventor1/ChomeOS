@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Copyright (c) 2025 MediaTek Inc.
- * Author: Kyrie Wu <Kyrie.wu@mediatek.com>
+ * Author: Echo.Zhang <echo.zhang@mediatek.com>
  */
 #ifndef __MMQOS_MTK_C__
 #define __MMQOS_MTK_C__
@@ -63,7 +63,7 @@
 /* dram bw unit is 64MB/s */
 #define DRAM_BW_UNIT_SHIFT                         (6)
 
-#define APMCU_BW_OFFSET(i)                          (4 * (i))
+#define APMCU_BW_OFFSET(i)                         (4 * (i))
 
 #define MMINFRA_DUMMY                              (0x400)
 #define IS_ON_TABLE                                (true)
@@ -197,8 +197,7 @@ static void mmqos_update_setting(struct mtk_mmqos *mmqos)
 	}
 }
 
-static int update_mm_clk(struct notifier_block *nb,
-			 unsigned long value, void *v)
+static int update_mm_clk(struct notifier_block *nb, unsigned long value, void *v)
 {
 	struct mtk_mmqos *mmqos =
 		container_of(nb, struct mtk_mmqos, nb);
@@ -291,19 +290,17 @@ static void set_total_bw_to_emi(struct common_node *comm_node)
 		mutex_lock(&comm_port_node->bw_lock);
 		total_bw_to_vcp += comm_port_node->latest_avg_bw + comm_port_node->latest_peak_bw;
 
-		if (mmqos_state & DPC_ENABLE &&
-			is_disp_comm_port(comm_port_node->hrt_type)) {
-			if (log_level & 1 << log_debug)
-				mmqos_dbg(mmqos->dev, log_debug, "ignore disp comm port bw");
+		if (mmqos_state & DPC_ENABLE && is_disp_comm_port(comm_port_node->hrt_type)) {
+			mmqos_dbg(mmqos->dev, log_debug, "ignore disp comm port bw");
 		} else if (mmqos_state & MMPC_ENABLE) {
 			if (is_srt_comm_port(comm_port_node->hrt_type))
 				avg_bw += comm_port_node->latest_avg_bw;
 		} else {
 			if (mmqos_state & VCODEC_BW_BYPASS &&
-				comm_port_node->hrt_type == SRT_VDEC) {
+			    comm_port_node->hrt_type == SRT_VDEC) {
 				mmqos_dbg(mmqos->dev, log_debug, "ignore SRT_VDEC comm port bw");
 			} else if (mmqos_state & VCODEC_BW_BYPASS &&
-				comm_port_node->hrt_type == SRT_VENC) {
+				   comm_port_node->hrt_type == SRT_VENC) {
 				mmqos_dbg(mmqos->dev, log_debug, "ignore SRT_VENC comm port bw");
 			} else {
 				avg_bw += comm_port_node->latest_avg_bw;
@@ -583,10 +580,10 @@ void set_channel_bw_reg_value(bool is_on, struct mtk_mmqos *mmqos)
 
 static void set_channel_bw_to_hw(struct mtk_mmqos *mmqos)
 {
-	int i;
-	u32 mmqos_state = mmqos->mmqos_state;
-	u32 apmcu_on_bw_offset = mmqos->apmcu_on_bw_offset;
 	u32 apmcu_off_bw_offset = mmqos->apmcu_off_bw_offset;
+	u32 apmcu_on_bw_offset = mmqos->apmcu_on_bw_offset;
+	u32 mmqos_state = mmqos->mmqos_state;
+	int i;
 
 	start_write_bw();
 
@@ -849,7 +846,6 @@ void update_channel_bw(const u32 comm_id, const u32 chnn_id,
 	if (mmqos_state & DISP_BY_LARB_ENABLE &&
 	    comm_port_node->hrt_type == HRT_DISP) {
 		mmqos_dbg(mmqos->dev, log_bw, "ignore HRT_DISP comm port:%#x", src->id);
-
 		return;
 	} else if (!(mmqos_state & DISP_BY_LARB_ENABLE) &&
 		   comm_port_node->hrt_type == HRT_DISP_BY_LARB) {
@@ -1225,8 +1221,7 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 
 #ifdef ENABLE_INTERCONNECT_V2
 		if (icc_to_MBps(src->v2_mix_bw)) {
-			value = SHIFT_ROUND(icc_to_MBps(src->v2_mix_bw),
-						larb_port_node->bw_ratio);
+			value = SHIFT_ROUND(icc_to_MBps(src->v2_mix_bw), larb_port_node->bw_ratio);
 
 			if (src->peak_bw) {
 				if ((larb_port_node->is_write && w_hrt_ostdl == HRT_OSTDL_1_5) ||
@@ -1715,30 +1710,42 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	}
 
 	mmqos->last_rec = devm_kzalloc(&pdev->dev, sizeof(struct last_record), GFP_KERNEL);
-	if (!mmqos->last_rec)
-		return -ENOMEM;
+	if (!mmqos->last_rec) {
+		ret = -ENOMEM;
+		goto err;
+	}
 
 	mmqos->chn_bw_rec = devm_kzalloc(&pdev->dev, sizeof(struct chn_bw_record), GFP_KERNEL);
-	if (!mmqos->chn_bw_rec)
-		return -ENOMEM;
+	if (!mmqos->chn_bw_rec) {
+		ret = -ENOMEM;
+		goto err;
+	}
 
 	mmqos->comm_port_bw_rec = devm_kzalloc(&pdev->dev, sizeof(struct comm_port_bw_record),
 					       GFP_KERNEL);
-	if (!mmqos->comm_port_bw_rec)
-		return -ENOMEM;
+	if (!mmqos->comm_port_bw_rec) {
+		ret = -ENOMEM;
+		goto err;
+	}
 
 	mmqos->larb_port_bw_rec = devm_kzalloc(&pdev->dev, sizeof(struct larb_port_bw_record),
 					       GFP_KERNEL);
-	if (!mmqos->larb_port_bw_rec)
-		return -ENOMEM;
+	if (!mmqos->larb_port_bw_rec) {
+		ret = -ENOMEM;
+		goto err;
+	}
 
 	mmqos->disp_bw = devm_kzalloc(&pdev->dev, sizeof(struct disp_bw), GFP_KERNEL);
-	if (!mmqos->disp_bw)
-		return -ENOMEM;
+	if (!mmqos->disp_bw) {
+		ret = -ENOMEM;
+		goto err;
+	}
 
 	mmqos->chn_bw = devm_kzalloc(&pdev->dev, sizeof(struct chn_bw), GFP_KERNEL);
-	if (!mmqos->chn_bw)
-		return -ENOMEM;
+	if (!mmqos->chn_bw) {
+		ret = -ENOMEM;
+		goto err;
+	}
 
 	of_for_each_phandle(&it, ret, pdev->dev.of_node, "mediatek,larbs-supply", NULL, 0) {
 		np = of_node_get(it.node);
@@ -1840,10 +1847,10 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 #if IS_ENABLED(CONFIG_MTK_DVFSRC)
 			comm_node->icc_path =
 				of_icc_get(&pdev->dev,
-						mmqos_desc->comm_icc_path_names[MASK_8(node->id)]);
+					   mmqos_desc->comm_icc_path_names[MASK_8(node->id)]);
 			if (IS_ERR_OR_NULL(comm_node->icc_path)) {
 				dev_notice(&pdev->dev, "get icc_path fail:%s\n",
-						mmqos_desc->comm_icc_path_names[MASK_8(node->id)]);
+					   mmqos_desc->comm_icc_path_names[MASK_8(node->id)]);
 				ret = -EINVAL;
 				goto err;
 			}
@@ -1981,7 +1988,6 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 
 	mmqos->r_hrt_ostdl = HRT_OSTDL_1_5;
 	mmqos->w_hrt_ostdl = HRT_OSTDL_1_5;
-
 	of_property_read_u32(pdev->dev.of_node, "r-hrt-ostdl", &mmqos->r_hrt_ostdl);
 	of_property_read_u32(pdev->dev.of_node, "w-hrt-ostdl", &mmqos->w_hrt_ostdl);
 
@@ -1999,8 +2005,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 
 #if IS_ENABLED(CONFIG_MTK_DRAMC) && IS_ENABLED(CONFIG_MTK_EMI)
 	ddr_type = mtk_dramc_get_ddr_type();
-	if (ddr_type == TYPE_LPDDR4 ||
-		ddr_type == TYPE_LPDDR4X || ddr_type == TYPE_LPDDR4P)
+	if (ddr_type == TYPE_LPDDR4 || ddr_type == TYPE_LPDDR4X || ddr_type == TYPE_LPDDR4P)
 		memcpy(mmqos->hrt, &mmqos_desc->hrt_LPDDR4, sizeof(mmqos_desc->hrt_LPDDR4));
 	else
 		memcpy(mmqos->hrt, &mmqos_desc->hrt, sizeof(mmqos_desc->hrt));
@@ -2047,6 +2052,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		mmqos->last_proc = last_proc;
 
 	return 0;
+
 err:
 	list_for_each_entry_safe(node, temp, &mmqos->prov.nodes, node_list) {
 		mtk_icc_node_del(node);
@@ -2058,6 +2064,21 @@ err:
 			devm_kfree(&pdev->dev, larb_imu[i]);
 
 	mtk_icc_provider_del(&mmqos->prov);
+
+	if (mmqos->chn_bw)
+		devm_kfree(&pdev->dev, mmqos->chn_bw);
+	if (mmqos->disp_bw)
+		devm_kfree(&pdev->dev, mmqos->disp_bw);
+	if (mmqos->larb_port_bw_rec)
+		devm_kfree(&pdev->dev, mmqos->larb_port_bw_rec);
+	if (mmqos->comm_port_bw_rec)
+		devm_kfree(&pdev->dev, mmqos->comm_port_bw_rec);
+	if (mmqos->chn_bw_rec)
+		devm_kfree(&pdev->dev, mmqos->chn_bw_rec);
+	if (mmqos->last_rec)
+		devm_kfree(&pdev->dev, mmqos->last_rec);
+	if (mmqos)
+		devm_kfree(&pdev->dev, mmqos);
 
 	return ret;
 }
@@ -2159,6 +2180,21 @@ int mtk_mmqos_remove(struct platform_device *pdev)
 
 	mtk_icc_provider_del(&mmqos->prov);
 
+	if (mmqos->chn_bw)
+		devm_kfree(mmqos->dev, mmqos->chn_bw);
+	if (mmqos->disp_bw)
+		devm_kfree(mmqos->dev, mmqos->disp_bw);
+	if (mmqos->larb_port_bw_rec)
+		devm_kfree(mmqos->dev, mmqos->larb_port_bw_rec);
+	if (mmqos->comm_port_bw_rec)
+		devm_kfree(mmqos->dev, mmqos->comm_port_bw_rec);
+	if (mmqos->chn_bw_rec)
+		devm_kfree(mmqos->dev, mmqos->chn_bw_rec);
+	if (mmqos->last_rec)
+		devm_kfree(mmqos->dev, mmqos->last_rec);
+	if (mmqos)
+		devm_kfree(mmqos->dev, mmqos);
+
 	return 0;
 }
 EXPORT_SYMBOL_GPL(mtk_mmqos_remove);
@@ -2171,7 +2207,7 @@ bool mmqos_systrace_enabled(void)
 noinline int tracing_mark_write(char *fmt, ...)
 {
 #if IS_ENABLED(CONFIG_MTK_FTRACER)
-	char buf[TRACE_MSG_LEN];
+	char buf[MMQOS_TRACE_MSG_LEN];
 	va_list args;
 	int len;
 
@@ -2179,7 +2215,7 @@ noinline int tracing_mark_write(char *fmt, ...)
 	len = vsnprintf(buf, sizeof(buf), fmt, args);
 	va_end(args);
 
-	if (len >= TRACE_MSG_LEN) {
+	if (len >= MMQOS_TRACE_MSG_LEN) {
 		pr_notice("%s trace size %u exceed limit\n", __func__, len);
 		return -EINVAL;
 	}

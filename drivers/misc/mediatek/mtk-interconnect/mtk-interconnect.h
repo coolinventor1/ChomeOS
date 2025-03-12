@@ -32,8 +32,6 @@ enum MMQOS_ICC_PROFILE_LEVEL {
 bool mmqos_icc_systrace_enabled(void);
 int icc_tracing_mark_write(char *fmt, ...);
 
-#define TRACE_MSG_LEN	1024
-
 #define MMQOS_ICC_TRACE_FORCE_BEGIN_TID(tid, fmt, args...) \
 	icc_tracing_mark_write("B|%d|" fmt "\n", tid, ##args)
 

@@ -265,6 +265,7 @@ static int aggregate_requests_v2(struct icc_path *path, u32 avg_bw, u32 peak_bw)
 	}
 
 	path->old_avg_bw = avg_bw;
+
 	if (peak_bw == MTK_MMQOS_MAX_BW)
 		path->old_peak_bw = 1000;
 	else
@@ -980,7 +981,7 @@ bool mmqos_icc_systrace_enabled(void)
 noinline int icc_tracing_mark_write(char *fmt, ...)
 {
 #if IS_ENABLED(CONFIG_MTK_FTRACER)
-	char buf[TRACE_MSG_LEN];
+	char buf[MMQOS_TRACE_MSG_LEN];
 	va_list args;
 	int len;
 
@@ -988,7 +989,7 @@ noinline int icc_tracing_mark_write(char *fmt, ...)
 	len = vsnprintf(buf, sizeof(buf), fmt, args);
 	va_end(args);
 
-	if (len >= TRACE_MSG_LEN) {
+	if (len >= MMQOS_TRACE_MSG_LEN) {
 		pr_notice("%s trace size %u exceed limit\n", __func__, len);
 		return -1;
 	}
@@ -1004,5 +1005,5 @@ module_param(ftrace_ena, uint, 0644);
 MODULE_PARM_DESC(ftrace_ena, "ftrace enable");
 
 MODULE_DESCRIPTION("MTK Interconnect Driver Core");
-MODULE_AUTHOR("Kyrie Wu <kyrie.wu@mediatek.com>");
+MODULE_AUTHOR("Echo.Zhang <echo.zhang@mediatek.com>");
 MODULE_LICENSE("GPL");

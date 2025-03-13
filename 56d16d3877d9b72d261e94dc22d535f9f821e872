@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dfbe9cd_6ae341b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-13T07:11:02Z",
+      "side": 1,
+      "message": "This is missing the SoB from the maintainer and any other tags the maintainer added:\n```\nLink: https://lore.kernel.org/r/20250307054515.23455-1-xueqi.zhang@mediatek.com\nSigned-off-by: Krzysztof Kozlowski \u003ckrzysztof.kozlowski@linaro.org\u003e\n```",
+      "revId": "56d16d3877d9b72d261e94dc22d535f9f821e872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7bfd0cc_0e6885bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-13T07:11:02Z",
+      "side": 1,
+      "message": "This is normally placed directly after the original commit message and tags.\n\nAlso the format is slightly off.\n```suggestion\n(cherry-picked from commit 90a0fbaac4a588a1116a191521c3c837c25582ee\n git://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux-mem-ctrl.git mem-ctrl-next)\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 82
+      },
+      "revId": "56d16d3877d9b72d261e94dc22d535f9f821e872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

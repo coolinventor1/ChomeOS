@@ -39,6 +39,30 @@
       },
       "revId": "56d16d3877d9b72d261e94dc22d535f9f821e872",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1cf45d2_bb19ce35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-03-13T07:20:49Z",
+      "side": 1,
+      "message": "sorry, could you help review this patch?\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6348040",
+      "parentUuid": "c7bfd0cc_0e6885bb",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 82
+      },
+      "revId": "56d16d3877d9b72d261e94dc22d535f9f821e872",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

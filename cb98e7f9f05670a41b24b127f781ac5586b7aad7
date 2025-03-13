@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3704fdb7_cea93f8d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3211,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-13T05:53:30Z",
+      "side": 1,
+      "message": "Does power reg writing in `mtk_edp_pm_ctl()` depend on power clk?\n\nIf yes, in mtk_dp_suspend() you should disable power clk after doing `mtk_edp_pm_ctl()` instead.\n\nIf not then you can ignore this.",
+      "revId": "cb98e7f9f05670a41b24b127f781ac5586b7aad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "452bd879_3bfc668c",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
         "patchSetId": 3

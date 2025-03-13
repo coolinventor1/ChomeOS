@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3a26189_4777e0eb",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 3427225
+      },
+      "writtenOn": "2025-03-13T02:41:01Z",
+      "side": 1,
+      "message": "Invalid eint has been excluded in mtk_eint_do_init.",
+      "parentUuid": "f784ebf3_6027a2a7",
+      "range": {
+        "startLine": 108,
+        "startChar": 32,
+        "endLine": 108,
+        "endChar": 58
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4779260_0af02766",
         "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
         "patchSetId": 3
@@ -218,6 +242,30 @@
       "writtenOn": "2025-03-12T10:51:41Z",
       "side": 1,
       "message": "here",
+      "range": {
+        "startLine": 251,
+        "startChar": 21,
+        "endLine": 251,
+        "endChar": 50
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924b5060_94012c22",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 3427225
+      },
+      "writtenOn": "2025-03-13T02:41:01Z",
+      "side": 1,
+      "message": "Invalid eint has been excluded in mtk_eint_do_init.",
+      "parentUuid": "51a19b99_93b1c00f",
       "range": {
         "startLine": 251,
         "startChar": 21,

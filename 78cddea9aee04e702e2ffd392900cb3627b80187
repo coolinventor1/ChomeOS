@@ -16,6 +16,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8720659694580096641) is being automatically retried for the following reasons:\n- Some child builders are now retryable:host-packages-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "78cddea9aee04e702e2ffd392900cb3627b80187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94f2883_0b50d064",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2025-03-13T23:38:36Z",
+      "side": 1,
+      "message": "There is a mismatch between the FW version that this patch was tested against and the FW version in the Cros linux-firmware tree.\n\nThis patch `Tested-on: WCN6855 hw2.0 PCI WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.30`.\n\nWhere as Cros linux-firmware has `WLAN.HSP.1.1_V3125_3.6510.41`,\naccording to https://chromium-review.googlesource.com/c/chromiumos/third_party/linux-firmware/+/5739281\n\nPerhaps we need Qualcomm to chime in for the clarity.",
+      "revId": "78cddea9aee04e702e2ffd392900cb3627b80187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2505ac2_0b835daf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T01:38:00Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"vaule\" is a possible misspelling of \"value\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"vaule\" is a possible misspelling of \"value\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 23,
+        "startChar": 15,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "53d90523b2d4ae7eac90d88c976d9ee6599d5bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e515e97_4ab871f9",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T01:38:00Z",
+      "side": 1,
+      "message": "Not sure which we want to cast to prevent overflow, dma_addr_t or just u64",
+      "revId": "53d90523b2d4ae7eac90d88c976d9ee6599d5bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95a40e61_1835397d",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T01:38:00Z",
+      "side": 1,
+      "message": "dev_err",
+      "revId": "53d90523b2d4ae7eac90d88c976d9ee6599d5bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "131a27b9_aa0e929f",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T01:38:00Z",
+      "side": 1,
+      "message": "dev_err",
+      "revId": "53d90523b2d4ae7eac90d88c976d9ee6599d5bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8538d355_fada8eb3",
+        "filename": "include/linux/mailbox/mtk-cmdq-sec-mailbox.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T01:38:00Z",
+      "side": 1,
+      "message": "Is 99 just a big enough random number?",
+      "revId": "53d90523b2d4ae7eac90d88c976d9ee6599d5bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Move TODO all together",
       "revId": "5e7fdbab32469003d22c7e15432a5510e091355a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b7c36fe_e2557828",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3149,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-03-13T08:41:12Z",
+      "side": 0,
+      "message": "do you mean that I should remove this TODO?",
+      "parentUuid": "167a768f_2e580512",
+      "revId": "5e7fdbab32469003d22c7e15432a5510e091355a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

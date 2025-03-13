@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7dc3d788_963124b3",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-13T08:25:38Z",
+      "side": 1,
+      "message": "ENXIO stands for `No such device or address`, so I feel it\u0027s an acceptable usage.",
+      "parentUuid": "b3634488_24327cd0",
+      "revId": "b675e0065e6700f9e509c4082a85d15b915a771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a56ce52a_a6897192",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 1

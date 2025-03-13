@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0d6ed5f_ad9f0c7b",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 3427225
+      },
+      "writtenOn": "2025-03-13T02:37:26Z",
+      "side": 1,
+      "message": "Invalid eint has been excluded in mtk_eint_do_init.",
+      "parentUuid": "27338666_30d111cf",
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f784ebf3_6027a2a7",
         "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
         "patchSetId": 3
@@ -83,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8459573_5677acaf",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 3427225
+      },
+      "writtenOn": "2025-03-13T02:37:26Z",
+      "side": 1,
+      "message": "This is passed from irq_handle, and the search has been completed.",
+      "parentUuid": "f4779260_0af02766",
+      "range": {
+        "startLine": 131,
+        "startChar": 12,
+        "endLine": 131,
+        "endChar": 41
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24d7ed08_5141f0a0",
         "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
         "patchSetId": 3
@@ -106,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d499a137_bc7e4875",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 3427225
+      },
+      "writtenOn": "2025-03-13T02:37:26Z",
+      "side": 1,
+      "message": "This is passed from irq_handle, and the search has been completed.",
+      "parentUuid": "24d7ed08_5141f0a0",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 41
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d40c58d4_27e44c1e",
         "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
         "patchSetId": 3
@@ -117,6 +183,24 @@
       "writtenOn": "2025-03-12T10:51:41Z",
       "side": 1,
       "message": "Also check `eint_num`, just to be safe.\n```\nif (eint_num \u003e\u003d eint-\u003ehw-\u003eap_num)\n    return -EINVAL;\n```",
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c001c5e_e5330a0d",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 3427225
+      },
+      "writtenOn": "2025-03-13T02:37:26Z",
+      "side": 1,
+      "message": "eint number will not exceed the range, no need to check it.",
+      "parentUuid": "d40c58d4_27e44c1e",
       "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -169,6 +253,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d20b39ed_c1cd534b",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 3427225
+      },
+      "writtenOn": "2025-03-13T02:37:26Z",
+      "side": 1,
+      "message": "This is passed from irq_handle, and the search has been completed.",
+      "parentUuid": "f2ad7cd5_2e403cd7",
+      "range": {
+        "startLine": 357,
+        "startChar": 21,
+        "endLine": 357,
+        "endChar": 47
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eae9895c_87eebabb",
         "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
         "patchSetId": 3
@@ -192,6 +300,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66c9d901_dd3b2a93",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 3427225
+      },
+      "writtenOn": "2025-03-13T02:37:26Z",
+      "side": 1,
+      "message": "Invalid eint has been excluded in mtk_eint_do_init.",
+      "parentUuid": "eae9895c_87eebabb",
+      "range": {
+        "startLine": 460,
+        "startChar": 21,
+        "endLine": 460,
+        "endChar": 50
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "105eff15_246fec02",
         "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
         "patchSetId": 3
@@ -203,6 +335,30 @@
       "writtenOn": "2025-03-12T10:51:41Z",
       "side": 1,
       "message": "add a inst variable to store value from `mtk_eint_get_pin_instance()` , and replace this.",
+      "range": {
+        "startLine": 555,
+        "startChar": 22,
+        "endLine": 555,
+        "endChar": 44
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306e9de6_2d8d8fab",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 3427225
+      },
+      "writtenOn": "2025-03-13T02:37:26Z",
+      "side": 1,
+      "message": "This code loops through eint_num and does not require the inst variable.",
+      "parentUuid": "105eff15_246fec02",
       "range": {
         "startLine": 555,
         "startChar": 22,

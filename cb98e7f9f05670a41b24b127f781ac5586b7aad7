@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cdd0001_4d62861d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T01:51:40Z",
+      "side": 1,
+      "message": "Are these delays needed?",
+      "revId": "cb98e7f9f05670a41b24b127f781ac5586b7aad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cac603d_2b014198",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T01:51:40Z",
+      "side": 1,
+      "message": "When will retry_times be increased?",
+      "revId": "cb98e7f9f05670a41b24b127f781ac5586b7aad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452bd879_3bfc668c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T01:51:40Z",
+      "side": 1,
+      "message": "What\u0027s this? Is this being used?",
+      "revId": "cb98e7f9f05670a41b24b127f781ac5586b7aad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a33f560_56b974ed",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T01:51:40Z",
+      "side": 1,
+      "message": "These changes are not mentioned in commit message.",
+      "range": {
+        "startLine": 461,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 21
+      },
+      "revId": "cb98e7f9f05670a41b24b127f781ac5586b7aad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

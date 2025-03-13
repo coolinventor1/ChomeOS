@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6134ed58_a596eadc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T06:37:41Z",
+      "side": 1,
+      "message": "Although I don\u0027t see why we need these check, I don\u0027t have strong opinion on this. Note that these properties are likely to be moved into platform data in the future.",
+      "revId": "b675e0065e6700f9e509c4082a85d15b915a771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3634488_24327cd0",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T06:37:41Z",
+      "side": 1,
+      "message": "```suggestion\n\t\treturn -EINVAL;\n```",
+      "revId": "b675e0065e6700f9e509c4082a85d15b915a771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a56ce52a_a6897192",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T06:37:41Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\treturn -EINVAL;\n```",
+      "revId": "b675e0065e6700f9e509c4082a85d15b915a771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c6a00b7_c71382fe",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T06:37:41Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\treturn -EINVAL;\n```",
+      "revId": "b675e0065e6700f9e509c4082a85d15b915a771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

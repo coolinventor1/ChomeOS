@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0961306b_9e5b8f8d",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-03-13T06:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97ced3d1_61dfce8e",
+      "revId": "53d90523b2d4ae7eac90d88c976d9ee6599d5bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95a40e61_1835397d",

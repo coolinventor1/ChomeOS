@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97ced3d1_61dfce8e",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T03:18:46Z",
+      "side": 1,
+      "message": "Sorry, I mean which we want to cast to. Instead of casting to `dma_addr_t`, casting to `u64` might be more suitable",
+      "parentUuid": "114d57c3_1f53d85f",
+      "revId": "53d90523b2d4ae7eac90d88c976d9ee6599d5bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95a40e61_1835397d",
         "filename": "drivers/mailbox/mtk-cmdq-sec-mailbox.c",
         "patchSetId": 2
@@ -184,6 +202,24 @@
       "side": 1,
       "message": "Yes, it just a big enough random number.\nThe maxium number of GCE thread is 32 currently.",
       "parentUuid": "8538d355_fada8eb3",
+      "revId": "53d90523b2d4ae7eac90d88c976d9ee6599d5bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5434877_d256ccf5",
+        "filename": "include/linux/mailbox/mtk-cmdq-sec-mailbox.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T03:18:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0c66d278_8ff26ade",
       "revId": "53d90523b2d4ae7eac90d88c976d9ee6599d5bb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

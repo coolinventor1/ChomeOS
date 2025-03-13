@@ -94,6 +94,30 @@
       },
       "revId": "e2de6b1870648ba535da6a6a34fbfe9b22da6018",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c147e9_1453cac6",
+        "filename": "drivers/mailbox/mtk-vcp-mailbox.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-13T05:14:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe2e278b_ead6fdf2",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 19
+      },
+      "revId": "e2de6b1870648ba535da6a6a34fbfe9b22da6018",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

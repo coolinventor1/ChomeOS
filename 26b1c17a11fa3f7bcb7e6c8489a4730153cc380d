@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "050994c6_0b8bfd17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-03-13T09:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94ef8c44_7f12b259",
+      "revId": "26b1c17a11fa3f7bcb7e6c8489a4730153cc380d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47ec82b1_53afc8ae",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "965fbd67_0fe47b76",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-03-13T09:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47ec82b1_53afc8ae",
+      "range": {
+        "startLine": 1217,
+        "startChar": 1,
+        "endLine": 1227,
+        "endChar": 2
+      },
+      "revId": "26b1c17a11fa3f7bcb7e6c8489a4730153cc380d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e41bbe6_1b306204",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-03-13T09:17:16Z",
       "side": 1,
       "message": "```suggestion\n\t\t/* Reinitialize eDP power control to make eDP happy for mt8196 */\n```",
+      "range": {
+        "startLine": 1230,
+        "startChar": 2,
+        "endLine": 1230,
+        "endChar": 65
+      },
+      "revId": "26b1c17a11fa3f7bcb7e6c8489a4730153cc380d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "195baa75_0f96a9a4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-03-13T09:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e41bbe6_1b306204",
       "range": {
         "startLine": 1230,
         "startChar": 2,

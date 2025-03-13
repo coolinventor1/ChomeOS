@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94ef8c44_7f12b259",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T09:08:43Z",
+      "side": 1,
+      "message": "```suggestion\nBUG\u003db:398102254\nTEST\u003demerge-rauru sys-kernel/chromeos-kernel-6_6\n```",
+      "revId": "26b1c17a11fa3f7bcb7e6c8489a4730153cc380d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

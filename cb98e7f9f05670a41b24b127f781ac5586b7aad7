@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48fe1d5_240f537c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T09:08:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a66de2e3_ff03fa05",
+      "revId": "cb98e7f9f05670a41b24b127f781ac5586b7aad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cac603d_2b014198",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "retry_times will be increased here in\n\n\tif (ret) {\n\t\tdev_err(mtk_dp-\u003edev, \"%s AUX not ready\\n\", __func__);\n\t\t/*Reinitialize eDP power control to make eDP happy for mt8196*/\n\t\tif(mtk_dp-\u003eretry_times \u003d\u003d EDP_REINIT_TIMES) {\n\t\t\tdev_err(mtk_dp-\u003edev, \"eDP status is somthing wrong!!!\\n\");\n\t\t\tmtk_dp-\u003eretry_times \u003d 0;\n\t\t\treturn;\n\t\t}\n\t\tmtk_dp-\u003eretry_times++;\n\t\tif (mtk_dp-\u003epwr_regs)\n\t\t\tmtk_edp_pm_ctl(mtk_dp, true);\n\t\tmtk_dp_poweron(mtk_dp);\n\t}",
       "parentUuid": "3cac603d_2b014198",
+      "revId": "cb98e7f9f05670a41b24b127f781ac5586b7aad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7450b7c_011224eb",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T09:08:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b69b3e2d_d6f2ff2f",
       "revId": "cb98e7f9f05670a41b24b127f781ac5586b7aad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +191,24 @@
       "side": 1,
       "message": "This is not used and will be removed",
       "parentUuid": "452bd879_3bfc668c",
+      "revId": "cb98e7f9f05670a41b24b127f781ac5586b7aad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5fc5776_0fa17d25",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-13T09:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7805d0c3_e379b3ce",
       "revId": "cb98e7f9f05670a41b24b127f781ac5586b7aad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

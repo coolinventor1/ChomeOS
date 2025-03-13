@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d667fd6b_fad7146c",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-13T04:29:17Z",
+      "side": 1,
+      "message": "Oh sorry now I see your assumption. All the checks will be done once only in the initialization to guarantee the subsequent usages to instance are valid. That also works.",
+      "parentUuid": "c0d6ed5f_ad9f0c7b",
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f784ebf3_6027a2a7",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "Invalid eint has been excluded in mtk_eint_do_init.",
       "parentUuid": "f784ebf3_6027a2a7",
+      "range": {
+        "startLine": 108,
+        "startChar": 32,
+        "endLine": 108,
+        "endChar": 58
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f9c58a_112d78a6",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-13T04:29:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c3a26189_4777e0eb",
       "range": {
         "startLine": 108,
         "startChar": 32,
@@ -147,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40dead7b_b861613e",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-13T04:29:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f8459573_5677acaf",
+      "range": {
+        "startLine": 131,
+        "startChar": 12,
+        "endLine": 131,
+        "endChar": 41
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24d7ed08_5141f0a0",
@@ -194,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e265c384_07e2139a",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-13T04:29:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d499a137_bc7e4875",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 41
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d40c58d4_27e44c1e",
@@ -225,6 +315,24 @@
       "side": 1,
       "message": "eint number will not exceed the range, no need to check it.",
       "parentUuid": "d40c58d4_27e44c1e",
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0cebc82_79ba8e16",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-13T04:29:17Z",
+      "side": 1,
+      "message": "Just wanted to be cautious, but it\u0027s also fine without it I guess.",
+      "parentUuid": "1c001c5e_e5330a0d",
       "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -266,6 +374,30 @@
       "side": 1,
       "message": "Invalid eint has been excluded in mtk_eint_do_init.",
       "parentUuid": "51a19b99_93b1c00f",
+      "range": {
+        "startLine": 251,
+        "startChar": 21,
+        "endLine": 251,
+        "endChar": 50
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e20f042b_9d244d7b",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-13T04:29:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "924b5060_94012c22",
       "range": {
         "startLine": 251,
         "startChar": 21,
@@ -323,6 +455,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5f47a6_166494c0",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-13T04:29:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d20b39ed_c1cd534b",
+      "range": {
+        "startLine": 357,
+        "startChar": 21,
+        "endLine": 357,
+        "endChar": 47
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eae9895c_87eebabb",
@@ -370,6 +526,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "539e8a51_b71a5d72",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-13T04:29:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "66c9d901_dd3b2a93",
+      "range": {
+        "startLine": 460,
+        "startChar": 21,
+        "endLine": 460,
+        "endChar": 50
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "105eff15_246fec02",
@@ -407,6 +587,30 @@
       "side": 1,
       "message": "This code loops through eint_num and does not require the inst variable.",
       "parentUuid": "105eff15_246fec02",
+      "range": {
+        "startLine": 555,
+        "startChar": 22,
+        "endLine": 555,
+        "endChar": 44
+      },
+      "revId": "50fea7f1f4e530c8726bb70a65648440e2f8bc09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4622015_cde240bf",
+        "filename": "drivers/pinctrl/mediatek/mtk-eint.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-13T04:29:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "306e9de6_2d8d8fab",
       "range": {
         "startLine": 555,
         "startChar": 22,

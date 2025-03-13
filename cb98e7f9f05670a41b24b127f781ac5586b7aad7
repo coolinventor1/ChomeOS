@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e23fe96_451f0652",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3211,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-13T08:49:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5d2d5906_662c2936",
+      "revId": "cb98e7f9f05670a41b24b127f781ac5586b7aad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "452bd879_3bfc668c",

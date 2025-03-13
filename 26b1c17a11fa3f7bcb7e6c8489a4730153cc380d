@@ -16,6 +16,52 @@
       "message": "```suggestion\nBUG\u003db:398102254\nTEST\u003demerge-rauru sys-kernel/chromeos-kernel-6_6\n```",
       "revId": "26b1c17a11fa3f7bcb7e6c8489a4730153cc380d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ec82b1_53afc8ae",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-13T09:17:16Z",
+      "side": 1,
+      "message": "I think you don\u0027t need braces when there\u0027s only one action in the condtion, even if it\u0027s a multi-line one.\n\nAnyway, the only difference between these two function calls is the register you passed, so you can just do something like:\n```suggestion\n\tstruct regmap* regs \u003d mtk_dp-\u003ephy_regs ? mtk_dp-\u003ephy_regs : mtk_dp-\u003eregs;\n\tret \u003d regmap_read_poll_timeout(regs,\n\t\t\t\t       DP_PHY_DIG_GLB_STATUS_0,\n\t\t\t\t       val, !!(val \u0026 mask),\n\t\t\t\t       wait_us/100, wait_us);\n```",
+      "range": {
+        "startLine": 1217,
+        "startChar": 1,
+        "endLine": 1227,
+        "endChar": 2
+      },
+      "revId": "26b1c17a11fa3f7bcb7e6c8489a4730153cc380d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e41bbe6_1b306204",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-13T09:17:16Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t/* Reinitialize eDP power control to make eDP happy for mt8196 */\n```",
+      "range": {
+        "startLine": 1230,
+        "startChar": 2,
+        "endLine": 1230,
+        "endChar": 65
+      },
+      "revId": "26b1c17a11fa3f7bcb7e6c8489a4730153cc380d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

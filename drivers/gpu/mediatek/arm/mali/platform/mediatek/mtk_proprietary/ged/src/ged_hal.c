@@ -72,7 +72,7 @@ int tokenizer(char *pcSrc, int i32len, int *pi32IndexArray, int i32NumToken)
 static ssize_t opp_logs_show(struct kobject *kobj,
 		struct kobj_attribute *attr, char *buf)
 {
-	int len = 0, i = 0, cur_idx = 0;
+	int len = 0, i = 0, cur_idx = 0, ret;
 	unsigned int ui32FqCount = g_real_oppfreq_num;
 	struct GED_DVFS_OPP_STAT *report = NULL;
 	u64 last_ts = 0;
@@ -84,23 +84,38 @@ static ssize_t opp_logs_show(struct kobject *kobj,
 		ged_dvfs_query_opp_cost(report, ui32FqCount, false, &last_ts) == 0) {
 		cur_idx = gpufreq_get_cur_oppidx(TARGET_DEFAULT);
 		cur_idx = (cur_idx > g_real_minfreq_idx)? g_real_minfreq_idx: cur_idx;
-		len = sprintf(buf, "Last TS: %llu\n", last_ts);
-		len += sprintf(buf + len, "GPU Freq(MHz)  Time(ms)\n");
+
+		ret = snprintf(buf, PAGE_SIZE, "Last TS: %llu\n", last_ts);
+		if (ret >= 0)
+			len += ret;
+
+		ret = snprintf(buf + len, PAGE_SIZE -len, "GPU Freq(MHz)  Time(ms)\n");
+		if (ret >= 0)
+			len += ret;
 
 		for (i = 0; i < ui32FqCount; i++) {
-			if (i == cur_idx)
-				len += sprintf(buf + len, "*");
-			else
-				len += sprintf(buf + len, " ");
+			if (i == cur_idx) {
+				ret = snprintf(buf + len, PAGE_SIZE -len, "*");
+				if (ret >= 0)
+					len += ret;
+			} else {
+				ret = snprintf(buf + len, PAGE_SIZE -len, " ");
+				if (ret >= 0)
+					len += ret;
+			}
 
-			len += sprintf(buf + len, "%4u    ",
+			ret = snprintf(buf + len, PAGE_SIZE -len, "%4u    ",
 					gpufreq_get_freq_by_idx(TARGET_DEFAULT, i) / 1000);
+			if (ret >= 0)
+				len += ret;
 
 			/* truncate to ms */
-			len += sprintf(buf + len, "%llu\n", report[i].ui64Active);
+			ret = snprintf(buf + len, PAGE_SIZE -len, "%llu\n", report[i].ui64Active);
+			if (ret >= 0)
+				len += ret;
 		}
 	} else {
-		len = sprintf(buf, "Not Supported.\n");
+		len = snprintf(buf, PAGE_SIZE, "Not Supported.\n");
 		if (len < 0)
 			GED_LOGE("sprintf failed to write to buffer!\n");
 	}

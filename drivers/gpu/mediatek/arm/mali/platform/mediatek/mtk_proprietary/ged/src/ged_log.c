@@ -293,7 +293,8 @@ static int __ged_log_buf_write(struct GED_LOG_BUF *psGEDLogBuf,
 
 	cnt = (i32Count >= 256) ? 255 : i32Count;
 
-	ged_copy_from_user(buf, pszBuffer, cnt);
+	if (ged_copy_from_user(buf, pszBuffer, cnt))
+		return 0;
 
 	buf[cnt] = 0;
 
@@ -673,6 +674,12 @@ GED_ERROR ged_log_buf_ignore_lines(GED_LOG_BUF_HANDLE hLogBuf, int n)
 {
 	struct GED_LOG_BUF *psGEDLogBuf = ged_log_buf_from_handle(hLogBuf);
 
+	if (!psGEDLogBuf)
+		return GED_ERROR_INVALID_PARAMS;
+
+	spin_lock_irqsave(&psGEDLogBuf->sSpinLock,
+		psGEDLogBuf->ulIRQFlags);
+
 	if (psGEDLogBuf && n > 0) {
 		if (psGEDLogBuf->attrs & GED_LOG_ATTR_QUEUEBUFFER) {
 			if (n >= psGEDLogBuf->i32LineCurrent) {
@@ -682,9 +689,6 @@ GED_ERROR ged_log_buf_ignore_lines(GED_LOG_BUF_HANDLE hLogBuf, int n)
 				int i;
 				int buf_offset;
 				int buf_size;
-
-				spin_lock_irqsave(&psGEDLogBuf->sSpinLock,
-					psGEDLogBuf->ulIRQFlags);
 
 				buf_offset = psGEDLogBuf->psLine[n].offset;
 				buf_size = psGEDLogBuf->i32BufferCurrent
@@ -705,12 +709,12 @@ GED_ERROR ged_log_buf_ignore_lines(GED_LOG_BUF_HANDLE hLogBuf, int n)
 					psGEDLogBuf->pcBuffer[i] =
 					psGEDLogBuf->pcBuffer[buf_offset + i];
 				psGEDLogBuf->i32BufferCurrent = buf_size;
-
-				spin_unlock_irqrestore(&psGEDLogBuf->sSpinLock,
-					psGEDLogBuf->ulIRQFlags);
 			}
 		}
 	}
+
+	spin_unlock_irqrestore(&psGEDLogBuf->sSpinLock,
+		psGEDLogBuf->ulIRQFlags);
 
 	return GED_OK;
 }

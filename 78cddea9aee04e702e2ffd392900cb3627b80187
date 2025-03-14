@@ -51,6 +51,24 @@
       "parentUuid": "e94f2883_0b50d064",
       "revId": "78cddea9aee04e702e2ffd392900cb3627b80187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ebb30f_aea5277b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-03-14T03:26:12Z",
+      "side": 1,
+      "message": "Didn\u0027t mean to mark resolve prematurely.",
+      "parentUuid": "9ee38eca_13d58ad9",
+      "revId": "78cddea9aee04e702e2ffd392900cb3627b80187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

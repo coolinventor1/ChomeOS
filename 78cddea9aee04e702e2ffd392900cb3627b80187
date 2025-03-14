@@ -69,6 +69,24 @@
       "parentUuid": "9ee38eca_13d58ad9",
       "revId": "78cddea9aee04e702e2ffd392900cb3627b80187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff26dadc_5d326130",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2025-03-14T23:03:55Z",
+      "side": 1,
+      "message": "Not a particularly convincing reason, I alway keep an eye on the FW version tagged in the Qualcomm wifi patches so that I can backtrack to the FW if the upsteam patch doesn\u0027t work as expected. Qualcomm usually asks upstream contributors including me to spell out the FW version the patches are test against so as a developer I may pay attention to the FW version too.",
+      "parentUuid": "c0ebb30f_aea5277b",
+      "revId": "78cddea9aee04e702e2ffd392900cb3627b80187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

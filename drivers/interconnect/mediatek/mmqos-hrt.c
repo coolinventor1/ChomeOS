@@ -34,9 +34,15 @@ static int hrt_ftrace_ena;
 
 static void record_hrt_bw(u32 avail_bw)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_mmqos *mmqos = NULL;
 	struct hrt_record *rec;
 	u32 pre_idx, idx;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return;
+	}
 
 	rec = &mmqos->hrt->hrt_rec;
 
@@ -53,11 +59,18 @@ static void record_hrt_bw(u32 avail_bw)
 
 s32 mtk_mmqos_get_avail_hrt_bw(enum hrt_type type)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	struct mmqos_hrt *hrt = mmqos->hrt;
+	struct mtk_mmqos *mmqos = NULL;
+	struct mmqos_hrt *hrt = NULL;
 	u32 i, used_bw = 0;
 	u32 result = 0;
 
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return -ENOENT;
+	}
+
+	hrt = mmqos->hrt;
 	if (!hrt)
 		return -ENOENT;
 
@@ -85,6 +98,11 @@ EXPORT_SYMBOL_GPL(mtk_mmqos_get_avail_hrt_bw);
 s32 mtk_mmqos_set_hrt_bw(enum hrt_type type, u32 bw)
 {
 	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_err(mmqos->dev, "not ready");
+		return -ENOENT;
+	}
 
 	if (type >= HRT_TYPE_NUM) {
 		mmqos_err(mmqos->dev, "wrong type:%d\n", type);
@@ -115,6 +133,11 @@ EXPORT_SYMBOL_GPL(mtk_mmqos_set_hrt_bw);
 s32 mtk_mmqos_get_hrt_ratio(enum hrt_type type)
 {
 	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return 0;
+	}
 
 	if (type >= HRT_TYPE_NUM)
 		return 1000;

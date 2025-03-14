@@ -211,6 +211,10 @@ void mtk_mmqos_is_dualpipe_enable(bool is_enable)
 {
 	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
 
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return;
+	}
 	mmqos->dual_pipe_enable = is_enable;
 
 	mmqos_dbg(mmqos->dev, log_bw, "pipe_enable:%d", mmqos->dual_pipe_enable);
@@ -279,13 +283,20 @@ static bool is_srt_comm_port(u8 hrt_type)
 
 static void set_total_bw_to_emi(struct common_node *comm_node)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
 	u32 avg_bw = 0, peak_bw = 0, total_bw_to_vcp = 0;
 	struct common_port_node *comm_port_node;
-	u32 mmqos_state = mmqos->mmqos_state;
+	struct mtk_mmqos *mmqos = NULL;
 	u64 normalize_peak_bw;
 	u32 comm_id, t_ratio;
+	u32 mmqos_state;
 
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return;
+	}
+
+	mmqos_state = mmqos->mmqos_state;
 	list_for_each_entry(comm_port_node, &comm_node->comm_port_list, list) {
 		mutex_lock(&comm_port_node->bw_lock);
 		total_bw_to_vcp += comm_port_node->latest_avg_bw + comm_port_node->latest_peak_bw;
@@ -338,8 +349,14 @@ static void set_total_bw_to_emi(struct common_node *comm_node)
 
 static u32 get_max_channel_bw_in_common(u32 comm_id)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_mmqos *mmqos = NULL;
 	u32 max_bw = 0, i;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return 0;
+	}
 
 	for (i = 0; i < MMQOS_COMM_CHANNEL_NUM; i++) {
 		max_bw = max_t(u32, max_bw, RATIO_BW(mmqos->chn_bw->chn_hrt_r_bw[comm_id][i]));
@@ -454,11 +471,11 @@ bool is_bw_value_changed(bool is_on, struct mtk_mmqos *mmqos)
 	return false;
 }
 
-void write_register(u32 offset, u32 value)
+void write_register(u32 offset, u32 value, struct mtk_mmqos *mmqos)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	u32 mmqos_state = mmqos->mmqos_state;
+	u32 mmqos_state;
 
+	mmqos_state = mmqos->mmqos_state;
 	if (value != 0)
 		mmqos_dbg(mmqos->dev, log_bw, "offset:0x%x, value:0x%x", offset, value);
 
@@ -471,11 +488,11 @@ void write_register(u32 offset, u32 value)
 		writel_relaxed(value, mmqos->vmmrc_base + offset);
 }
 
-u32 read_register(u32 offset)
+u32 read_register(u32 offset, struct mtk_mmqos *mmqos)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	u32 mmqos_state = mmqos->mmqos_state;
+	u32 mmqos_state;
 
+	mmqos_state = mmqos->mmqos_state;
 	if (!(mmqos_state & VMMRC_ENABLE) && !(mmqos_state & MMPC_ENABLE))
 		return 0;
 
@@ -487,12 +504,14 @@ u32 read_register(u32 offset)
 	return 0;
 }
 
-static void start_write_bw(void)
+static void start_write_bw(struct mtk_mmqos *mmqos)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	u32 apmcu_mask_offset = mmqos->apmcu_mask_offset;
-	u32 mmqos_state = mmqos->mmqos_state;
+	u32 apmcu_mask_offset;
+	u32 mmqos_state;
 	u32 orig = 0;
+
+	apmcu_mask_offset = mmqos->apmcu_mask_offset;
+	mmqos_state = mmqos->mmqos_state;
 
 	/* for hfrp timeout debug */
 	readl_relaxed(mmqos->mminfra_base + MMINFRA_DUMMY);
@@ -503,25 +522,27 @@ static void start_write_bw(void)
 #endif
 
 	if (mmqos_state & MMPC_ENABLE) {
-		write_register(apmcu_mask_offset, 0);
+		write_register(apmcu_mask_offset, 0, mmqos);
 	} else {
-		orig = read_register(apmcu_mask_offset);
-		write_register(apmcu_mask_offset, orig | BIT(mmqos->apmcu_mask_bit));
+		orig = read_register(apmcu_mask_offset, mmqos);
+		write_register(apmcu_mask_offset, orig | BIT(mmqos->apmcu_mask_bit), mmqos);
 	}
 }
 
-static void stop_write_bw(void)
+static void stop_write_bw(struct mtk_mmqos *mmqos)
 {
+	u32 apmcu_mask_offset;
+	u32 mmqos_state;
 	u32 orig = 0;
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	u32 apmcu_mask_offset = mmqos->apmcu_mask_offset;
-	u32 mmqos_state = mmqos->mmqos_state;
+
+	apmcu_mask_offset = mmqos->apmcu_mask_offset;
+	mmqos_state = mmqos->mmqos_state;
 
 	if (mmqos_state & MMPC_ENABLE) {
-		write_register(apmcu_mask_offset, mmqos->mmpc_sw_en_all_on);
+		write_register(apmcu_mask_offset, mmqos->mmpc_sw_en_all_on, mmqos);
 	} else {
-		orig = read_register(apmcu_mask_offset);
-		write_register(apmcu_mask_offset, orig & ~BIT(mmqos->apmcu_mask_bit));
+		orig = read_register(apmcu_mask_offset, mmqos);
+		write_register(apmcu_mask_offset, orig & ~BIT(mmqos->apmcu_mask_bit), mmqos);
 	}
 
 	/* disable vcp */
@@ -585,18 +606,19 @@ static void set_channel_bw_to_hw(struct mtk_mmqos *mmqos)
 	u32 mmqos_state = mmqos->mmqos_state;
 	int i;
 
-	start_write_bw();
+	start_write_bw(mmqos);
 
 	for (i = 0 ; i < MAX_REG_VALUE_NUM; i++)
-		write_register((apmcu_on_bw_offset + APMCU_BW_OFFSET(i)),  mmqos->on_reg_value[i]);
+		write_register((apmcu_on_bw_offset + APMCU_BW_OFFSET(i)),
+				mmqos->on_reg_value[i], mmqos);
 
 	if (mmqos_state & VMMRC_ENABLE) {
 		for (i = 0 ; i < MAX_REG_VALUE_NUM; i++)
 			write_register(apmcu_off_bw_offset + APMCU_BW_OFFSET(i),
-				       mmqos->off_reg_value[i]);
+				       mmqos->off_reg_value[i], mmqos);
 	}
 
-	stop_write_bw();
+	stop_write_bw(mmqos);
 }
 
 static void set_freq_by_vmmrc(const u32 comm_id, struct mtk_mmqos *mmqos)
@@ -683,12 +705,18 @@ static void set_freq_by_vmmrc(const u32 comm_id, struct mtk_mmqos *mmqos)
 
 static void set_comm_icc_bw(struct common_node *comm_node)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_mmqos *mmqos = NULL;
 	unsigned long smi_clk = 0;
 	u32 comm_id, i, j;
 	u32 max_bw = 0;
 
 	MMQOS_SYSTRACE_BEGIN("%s %s\n", __func__, comm_node->base->icc_node->name);
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return;
+	}
 
 	set_total_bw_to_emi(comm_node);
 
@@ -757,7 +785,13 @@ static void update_hrt_bw(struct mtk_mmqos *mmqos)
 
 static void record_last_larb(u32 node_id, u32 avg_bw, u32 peak_bw)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_mmqos *mmqos = NULL;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return;
+	}
 
 	mmqos->last_rec->larb_update_time = sched_clock();
 	mmqos->last_rec->larb_node_id = node_id;
@@ -767,7 +801,13 @@ static void record_last_larb(u32 node_id, u32 avg_bw, u32 peak_bw)
 
 static void record_last_larb_port(u32 node_id, u32 avg_bw, u32 peak_bw)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_mmqos *mmqos = NULL;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return;
+	}
 
 	mmqos->last_rec->larb_port_update_time = sched_clock();
 	mmqos->last_rec->larb_port_node_id = node_id;
@@ -779,8 +819,14 @@ static void record_comm_port_bw(u32 comm_id, u32 port_id, u32 larb_id,
 				u32 avg_bw, u32 peak_bw,
 				u32 l_avg, u32 l_peak)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_mmqos *mmqos = NULL;
 	u32 idx;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return;
+	}
 
 	mmqos_dbg(mmqos->dev, log_bw, "comm%d port%d larb%d %d %d %d %d",
 		  comm_id, port_id, larb_id,
@@ -800,8 +846,14 @@ static void record_comm_port_bw(u32 comm_id, u32 port_id, u32 larb_id,
 static void record_chn_bw(u32 comm_id, u32 chnn_id, u32 srt_r,
 			  u32 srt_w, u32 hrt_r, u32 hrt_w)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_mmqos *mmqos = NULL;
 	u32 idx;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return;
+	}
 
 	idx = mmqos->chn_bw_rec->idx[comm_id][chnn_id];
 	mmqos->chn_bw_rec->time[comm_id][chnn_id][idx] = sched_clock();
@@ -816,8 +868,14 @@ static void record_larb_port_bw_ostdl(u32 larb_id, u32 port_id,
 				      u32 avg_bw, u32 peak_bw,
 				      u32 mix_bw, u8 ostdl)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_mmqos *mmqos = NULL;
 	u32 idx;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return;
+	}
 
 	idx = mmqos->larb_port_bw_rec->idx[larb_id];
 	mmqos->larb_port_bw_rec->time[larb_id][idx] = sched_clock();
@@ -832,10 +890,16 @@ static void record_larb_port_bw_ostdl(u32 larb_id, u32 port_id,
 void update_channel_bw(const u32 comm_id, const u32 chnn_id,
 		       struct icc_node *src)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
 	struct common_port_node *comm_port_node;
-	u32 mmqos_state = mmqos->mmqos_state;
+	struct mtk_mmqos *mmqos = NULL;
 	u32 half_hrt_r = 0;
+	u32 mmqos_state;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_err(mmqos->dev, "not ready");
+		return;
+	}
 
 	comm_port_node = (struct common_port_node *)src->data;
 	if (!comm_port_node) {
@@ -843,6 +907,7 @@ void update_channel_bw(const u32 comm_id, const u32 chnn_id,
 		return;
 	}
 
+	mmqos_state = mmqos->mmqos_state;
 	if (mmqos_state & DISP_BY_LARB_ENABLE &&
 	    comm_port_node->hrt_type == HRT_DISP) {
 		mmqos_dbg(mmqos->dev, log_bw, "ignore HRT_DISP comm port:%#x", src->id);
@@ -944,9 +1009,16 @@ EXPORT_SYMBOL_GPL(update_channel_bw);
 
 static inline bool is_max_bw_to_max_ostdl_policy(struct icc_node *src)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	u32 mmqos_state = mmqos->mmqos_state;
+	struct mtk_mmqos *mmqos = NULL;
+	u32 mmqos_state;
 
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_err(mmqos->dev, "not ready");
+		return false;
+	}
+
+	mmqos_state = mmqos->mmqos_state;
 	if (mmqos_state & FORCE_BW_TO_OSTDL) {
 		mmqos_err(mmqos->dev, "larb=%d port=%d use MTK_MAX_MMQOS_BW",
 			  MTK_M4U_TO_LARB(src->id), MTK_M4U_TO_PORT(src->id));
@@ -1539,8 +1611,14 @@ static void hrt_bw_full_dump(struct seq_file *file, struct mtk_mmqos *mmqos)
 
 static int mmqos_last_dump(struct seq_file *file, void *data)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_mmqos *mmqos = NULL;
 	u64 ts, ns;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return 0;
+	}
 
 	seq_puts(file, "last larb port:\n");
 
@@ -1581,13 +1659,13 @@ static void mmpc_subsys_hw_mode_full_dump(struct seq_file *file, int sid, struct
 	u32 mmpc_hw_bw = mmqos->mmpc_hw_bw;
 
 	seq_printf(file, "\nsid:%d, Total HRT: %u, SRT: %u\n",
-		   sid, read_register(mmpc_hw_bw_hrt + SUBSYS_HW_BW_HRT(sid)),
-		   read_register(mmpc_hw_bw_hrt + SUBSYS_HW_BW_SRT(sid)));
+		   sid, read_register(mmpc_hw_bw_hrt + SUBSYS_HW_BW_HRT(sid), mmqos),
+		   read_register(mmpc_hw_bw_hrt + SUBSYS_HW_BW_SRT(sid), mmqos));
 
 	for (int i = 0; i < MAX_REG_VALUE_NUM; i++) {
 		seq_printf(file, "i:%d, offset:%#x, value:%#x\n",
 			   i, mmpc_hw_bw + SUBSYS_HW_BW_OFFSET(sid, i),
-			   read_register(mmpc_hw_bw + SUBSYS_HW_BW_OFFSET(sid, i)));
+			   read_register(mmpc_hw_bw + SUBSYS_HW_BW_OFFSET(sid, i), mmqos));
 	}
 }
 
@@ -1597,13 +1675,13 @@ static void mmpc_total_bw_full_dump(struct seq_file *file, struct mtk_mmqos *mmq
 	u32 mmpc_total_pmqos_bw = mmqos->mmpc_total_pmqos_bw;
 
 	seq_printf(file, "\nTotal HRT: %u, SRT: %u\n",
-		   read_register(mmpc_total_pmqos_bw),
-		   read_register(mmpc_total_pmqos_bw + TOTAL_SRT_BW));
+		   read_register(mmpc_total_pmqos_bw, mmqos),
+		   read_register(mmpc_total_pmqos_bw + TOTAL_SRT_BW, mmqos));
 
 	for (int i = 0; i < MAX_BW_VALUE_NUM; i++) {
 		seq_printf(file, "i:%d, offset:%#x, value:%u\n",
 			   i, mmpc_total_mmqos_bw + TOTAL_BW(i),
-			   read_register(mmpc_total_mmqos_bw + TOTAL_BW(i)));
+			   read_register(mmpc_total_mmqos_bw + TOTAL_BW(i), mmqos));
 	}
 }
 
@@ -1618,9 +1696,16 @@ static void mmpc_dvfsrc_full_dump(struct seq_file *file, struct mtk_mmqos *mmqos
 static int mmqos_bw_dump(struct seq_file *file, void *data)
 {
 	u32 comm_id = 0, chnn_id = 0, port_id = 0, larb_id = 0;
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	u32 mmqos_state = mmqos->mmqos_state;
+	struct mtk_mmqos *mmqos = NULL;
+	u32 mmqos_state;
 
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return 0;
+	}
+
+	mmqos_state = mmqos->mmqos_state;
 	seq_printf(file, "MMQoS HRT BW Dump: %8s\n",
 		   "avail");
 
@@ -1667,37 +1752,37 @@ static const struct proc_ops mmqos_debug_fops = {
 
 int mtk_mmqos_probe(struct platform_device *pdev)
 {
-	struct mtk_mmqos *mmqos;
+	struct mtk_smi_larb_iommu *larb_imu[MTK_LARB_NR_MAX];
+	struct proc_dir_entry *dir, *proc, *last_proc;
+	const struct mtk_mmqos_desc *mmqos_desc;
+	struct common_port_node *comm_port_node;
+	struct larb_port_node *larb_port_node;
+	const struct mtk_node_desc *node_desc;
+	int i, j, id, num_larbs = 0, ret;
+#if IS_ENABLED(CONFIG_MTK_DRAMC) && IS_ENABLED(CONFIG_MTK_EMI)
+	int ddr_type, max_freq, chn_cnt;
+#endif
+#if IS_ENABLED(CONFIG_MTK_DVFSRC)
+	struct platform_device *comm_pdev;
+#endif
+	struct platform_device *larb_pdev;
+	struct mmqos_base_node *base_node;
 	struct of_phandle_iterator it;
 	struct icc_onecell_data *data;
-	struct icc_node *node, *temp;
-	struct mmqos_base_node *base_node;
 	struct common_node *comm_node;
-	struct common_port_node *comm_port_node;
+	struct icc_node *node, *temp;
 	struct larb_node *larb_node;
-	struct larb_port_node *larb_port_node;
-	struct mtk_smi_larb_iommu *larb_imu[MTK_LARB_NR_MAX];
-#if IS_ENABLED(CONFIG_MTK_DRAMC) && IS_ENABLED(CONFIG_MTK_EMI)
-	int i, j, id, num_larbs = 0, ret, ddr_type, max_freq, chn_cnt;
-#else
-	int i, j, id, num_larbs = 0, ret;
-#endif
-	const struct mtk_mmqos_desc *mmqos_desc;
-	const struct mtk_node_desc *node_desc;
 	struct device *dev_root;
 	struct device *larb_dev;
+	struct mtk_mmqos *mmqos;
 	struct device_node *np;
-#if IS_ENABLED(CONFIG_MTK_DVFSRC)
-	struct platform_device *comm_pdev, *larb_pdev;
-#else
-	struct platform_device *larb_pdev;
-#endif
-	struct proc_dir_entry *dir, *proc, *last_proc;
 	int ai, aj;
 
 	mmqos = devm_kzalloc(&pdev->dev, sizeof(*mmqos), GFP_KERNEL);
-	if (!mmqos)
+	if (!mmqos) {
+		dev_err(&pdev->dev, "alloc mmqos(%lu) fail.\n", sizeof(*mmqos));
 		return -ENOMEM;
+	}
 
 	mmqos->pdev = pdev;
 	mmqos->dev = &pdev->dev;
@@ -1705,18 +1790,25 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	for (i = 0; i < MTK_LARB_NR_MAX; i++) {
 		larb_imu[i] = devm_kzalloc(&pdev->dev, sizeof(struct mtk_smi_larb_iommu),
 					   GFP_KERNEL);
-		if (!larb_imu[i])
+		if (!larb_imu[i]) {
+			mmqos_err(&pdev->dev, "alloc larb_imu[%d](%lu) fail.\n",
+				  i, sizeof(struct mtk_smi_larb_iommu));
+			ret = -ENOMEM;
 			goto err;
+		}
 	}
 
 	mmqos->last_rec = devm_kzalloc(&pdev->dev, sizeof(struct last_record), GFP_KERNEL);
 	if (!mmqos->last_rec) {
+		mmqos_err(&pdev->dev, "alloc last_rec(%lu) fail.\n", sizeof(struct last_record));
 		ret = -ENOMEM;
 		goto err;
 	}
 
 	mmqos->chn_bw_rec = devm_kzalloc(&pdev->dev, sizeof(struct chn_bw_record), GFP_KERNEL);
 	if (!mmqos->chn_bw_rec) {
+		mmqos_err(&pdev->dev, "alloc chn_bw_rec(%lu) fail.\n",
+			  sizeof(struct chn_bw_record));
 		ret = -ENOMEM;
 		goto err;
 	}
@@ -1724,6 +1816,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	mmqos->comm_port_bw_rec = devm_kzalloc(&pdev->dev, sizeof(struct comm_port_bw_record),
 					       GFP_KERNEL);
 	if (!mmqos->comm_port_bw_rec) {
+		mmqos_err(&pdev->dev, "alloc comm_port_bw_record(%lu) fail.\n",
+			  sizeof(struct comm_port_bw_record));
 		ret = -ENOMEM;
 		goto err;
 	}
@@ -1731,18 +1825,22 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	mmqos->larb_port_bw_rec = devm_kzalloc(&pdev->dev, sizeof(struct larb_port_bw_record),
 					       GFP_KERNEL);
 	if (!mmqos->larb_port_bw_rec) {
+		mmqos_err(&pdev->dev, "alloc larb_port_bw_record(%lu) fail.\n",
+			  sizeof(struct larb_port_bw_record));
 		ret = -ENOMEM;
 		goto err;
 	}
 
 	mmqos->disp_bw = devm_kzalloc(&pdev->dev, sizeof(struct disp_bw), GFP_KERNEL);
 	if (!mmqos->disp_bw) {
+		mmqos_err(&pdev->dev, "alloc disp_bw(%lu) fail.\n", sizeof(struct disp_bw));
 		ret = -ENOMEM;
 		goto err;
 	}
 
 	mmqos->chn_bw = devm_kzalloc(&pdev->dev, sizeof(struct chn_bw), GFP_KERNEL);
 	if (!mmqos->chn_bw) {
+		mmqos_err(&pdev->dev, "alloc chn_bw(%lu) fail.\n", sizeof(struct chn_bw));
 		ret = -ENOMEM;
 		goto err;
 	}
@@ -1780,12 +1878,14 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 
 	ret = mtk_icc_provider_add(&mmqos->prov);
 	if (ret) {
-		dev_notice(&pdev->dev, "mtk_icc_provider_add failed:%d\n", ret);
-		return ret;
+		mmqos_err(&pdev->dev, "mtk_icc_provider_add failed:%d\n", ret);
+		ret = -EINVAL;
+		goto err;
 	}
 
 	mmqos_desc = (struct mtk_mmqos_desc *)of_device_get_match_data(&pdev->dev);
 	if (!mmqos_desc) {
+		mmqos_err(&pdev->dev, "match mmqos_desc fail.\n");
 		ret = -EINVAL;
 		goto err;
 	}
@@ -1796,6 +1896,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	data = devm_kzalloc(&pdev->dev, sizeof(*data) + mmqos_desc->num_nodes * sizeof(node),
 			    GFP_KERNEL);
 	if (!data) {
+		mmqos_err(&pdev->dev, "alloc data(%lu) fail.\n",
+			  sizeof(*data) + mmqos_desc->num_nodes * sizeof(node));
 		ret = -ENOMEM;
 		goto err;
 	}
@@ -1804,6 +1906,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		node_desc = &mmqos_desc->nodes[i];
 		node = mtk_icc_node_create(node_desc->id);
 		if (IS_ERR(node)) {
+			mmqos_err(&pdev->dev, "mtk_icc_node_create failed\n");
 			ret = PTR_ERR(node);
 			goto err;
 		}
@@ -1811,13 +1914,16 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		mtk_icc_node_add(node, &mmqos->prov);
 		if (node_desc->link != MMQOS_NO_LINK) {
 			ret = mtk_icc_link_create(node, node_desc->link);
-			if (ret)
+			if (ret) {
+				mmqos_err(&pdev->dev, "mtk_icc_link_create failed:%d\n", ret);
 				goto err;
+			}
 		}
 
 		node->name = node_desc->name;
 		base_node = devm_kzalloc(&pdev->dev, sizeof(*base_node), GFP_KERNEL);
 		if (!base_node) {
+			mmqos_err(&pdev->dev, "alloc base_node(%lu) fail.\n", sizeof(*base_node));
 			ret = -ENOMEM;
 			goto err;
 		}
@@ -1827,6 +1933,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		case MTK_MMQOS_NODE_COMMON:
 			comm_node = devm_kzalloc(&pdev->dev, sizeof(*comm_node), GFP_KERNEL);
 			if (!comm_node) {
+				mmqos_err(&pdev->dev, "alloc comm_node(%lu) fail.\n",
+					  sizeof(*comm_node));
 				ret = -ENOMEM;
 				goto err;
 			}
@@ -1834,8 +1942,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			comm_node->clk = devm_clk_get(&pdev->dev,
 						      mmqos_desc->comm_muxes[MASK_8(node->id)]);
 			if (IS_ERR(comm_node->clk)) {
-				dev_notice(&pdev->dev, "get clk fail:%s\n",
-					   mmqos_desc->comm_muxes[MASK_8(node->id)]);
+				mmqos_err(&pdev->dev, "get clk fail:%s\n",
+					  mmqos_desc->comm_muxes[MASK_8(node->id)]);
 				ret = -EINVAL;
 				goto err;
 			}
@@ -1849,8 +1957,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 				of_icc_get(&pdev->dev,
 					   mmqos_desc->comm_icc_path_names[MASK_8(node->id)]);
 			if (IS_ERR_OR_NULL(comm_node->icc_path)) {
-				dev_notice(&pdev->dev, "get icc_path fail:%s\n",
-					   mmqos_desc->comm_icc_path_names[MASK_8(node->id)]);
+				mmqos_err(&pdev->dev, "get icc_path fail:%s\n",
+					  mmqos_desc->comm_icc_path_names[MASK_8(node->id)]);
 				ret = -EINVAL;
 				goto err;
 			}
@@ -1859,8 +1967,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 				of_icc_get(&pdev->dev,
 					   mmqos_desc->comm_icc_hrt_path_names[MASK_8(node->id)]);
 			if (IS_ERR_OR_NULL(comm_node->icc_hrt_path)) {
-				dev_notice(&pdev->dev, "get icc_hrt_path fail:%s\n",
-					   mmqos_desc->comm_icc_hrt_path_names[MASK_8(node->id)]);
+				mmqos_err(&pdev->dev, "get icc_hrt_path fail:%s\n",
+					  mmqos_desc->comm_icc_hrt_path_names[MASK_8(node->id)]);
 				ret = -EINVAL;
 				goto err;
 			}
@@ -1868,8 +1976,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			np = of_parse_phandle(pdev->dev.of_node, "mediatek,commons-supply",
 					      MASK_8(node->id));
 			if (!of_device_is_available(np)) {
-				dev_notice(&pdev->dev, "get common(%d) dev fail\n",
-					   MASK_8(node->id));
+				mmqos_err(&pdev->dev, "get common(%d) dev fail\n",
+					  MASK_8(node->id));
 				break;
 			}
 
@@ -1877,7 +1985,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			if (comm_pdev)
 				comm_node->comm_dev = &comm_pdev->dev;
 			else
-				dev_notice(&pdev->dev, "comm(%d) pdev is null\n", MASK_8(node->id));
+				mmqos_err(&pdev->dev, "comm(%d) pdev is null\n", MASK_8(node->id));
 
 			comm_node->comm_reg =
 				devm_regulator_get_optional(comm_node->comm_dev,
@@ -1896,6 +2004,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			comm_port_node = devm_kzalloc(&pdev->dev, sizeof(*comm_port_node),
 						      GFP_KERNEL);
 			if (!comm_port_node) {
+				mmqos_err(&pdev->dev, "alloc comm_port_node(%lu) fail.\n",
+					  sizeof(*comm_port_node));
 				ret = -ENOMEM;
 				goto err;
 			}
@@ -1916,6 +2026,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		case MTK_MMQOS_NODE_LARB:
 			larb_node = devm_kzalloc(&pdev->dev, sizeof(*larb_node), GFP_KERNEL);
 			if (!larb_node) {
+				mmqos_err(&pdev->dev, "alloc larb_node(%lu) fail.\n",
+					  sizeof(*larb_node));
 				ret = -ENOMEM;
 				goto err;
 			}
@@ -1951,6 +2063,8 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			larb_port_node = devm_kzalloc(&pdev->dev, sizeof(*larb_port_node),
 						      GFP_KERNEL);
 			if (!larb_port_node) {
+				mmqos_err(&pdev->dev, "alloc larb_port_node(%lu) fail.\n",
+					  sizeof(*larb_port_node));
 				ret = -ENOMEM;
 				goto err;
 			}
@@ -1962,7 +2076,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 			node->data = (void *)larb_port_node;
 			break;
 		default:
-			dev_notice(&pdev->dev, "invalid node id:%#x\n", node->id);
+			mmqos_err(&pdev->dev, "invalid node id:%#x\n", node->id);
 			ret = -EINVAL;
 			goto err;
 		}
@@ -1999,6 +2113,7 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 
 	mmqos->hrt = devm_kzalloc(&pdev->dev, sizeof(struct mmqos_hrt), GFP_KERNEL);
 	if (!mmqos->hrt) {
+		mmqos_err(&pdev->dev, "alloc mmqos_hrt(%lu) fail.\n", sizeof(struct mmqos_hrt));
 		ret = -ENOMEM;
 		goto err;
 	}
@@ -2051,9 +2166,12 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	else
 		mmqos->last_proc = last_proc;
 
+	mmqos_err(&pdev->dev, "mmqos probe done.\n");
+
 	return 0;
 
 err:
+	mmqos_err(&pdev->dev, "mmqos probe fail:%d.\n", ret);
 	list_for_each_entry_safe(node, temp, &mmqos->prov.nodes, node_list) {
 		mtk_icc_node_del(node);
 		mtk_icc_node_destroy(node->id);
@@ -2087,16 +2205,21 @@ EXPORT_SYMBOL_GPL(mtk_mmqos_probe);
 int mtk_mmqos_v2_probe(struct platform_device *pdev)
 {
 	u32 base_tmp, mminfra_base_tmp, range;
+	struct mtk_mmqos *mmqos = NULL;
 #if IS_ENABLED(CONFIG_MTK_MMQOS_VCP)
 	struct task_struct *kthr_vcp;
 #endif
 	int ret, probe_ret;
+	u32 mmqos_state;
 
 	probe_ret = mtk_mmqos_probe(pdev);
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_err(mmqos->dev, "not ready");
+		return 0;
+	}
 
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	u32 mmqos_state = mmqos->mmqos_state;
-
+	mmqos_state = mmqos->mmqos_state;
 	ret = of_property_read_u32(pdev->dev.of_node, "vmmrc-base", &base_tmp);
 	if (ret >= 0) {
 		ret = of_property_read_u32(pdev->dev.of_node, "vmmrc-range", &range);
@@ -2256,12 +2379,13 @@ static void mmpc_ftrace_dump(struct mtk_mmqos *mmqos)
 	u32 reg_value, bw0, bw1, bw2;
 	char *subsys_name;
 	u32 reg_total_srt;
+	u32 reg_value1;
 
 	for (int sid = 0; sid < MAX_SUBSYS_NUM; sid++) {
 		subsys_name = get_subsys_name(sid);
 
 		for (int i = 0; i < MAX_REG_VALUE_NUM; i++) {
-			reg_value = read_register(mmpc_hw_bw + SUBSYS_HW_BW_OFFSET(sid, i));
+			reg_value = read_register(mmpc_hw_bw + SUBSYS_HW_BW_OFFSET(sid, i), mmqos);
 			if (reg_value != 0) {
 				bw0 = get_bw_from_reg(reg_value, 0);
 				bw1 = get_bw_from_reg(reg_value, 1);
@@ -2270,8 +2394,8 @@ static void mmpc_ftrace_dump(struct mtk_mmqos *mmqos)
 			}
 		}
 
-		bw0 = read_register(mmpc_hw_bw_hrt + SUBSYS_HW_BW_HRT(sid));
-		bw1 = read_register(mmpc_hw_bw_hrt + SUBSYS_HW_BW_SRT(sid));
+		bw0 = read_register(mmpc_hw_bw_hrt + SUBSYS_HW_BW_HRT(sid), mmqos);
+		bw1 = read_register(mmpc_hw_bw_hrt + SUBSYS_HW_BW_SRT(sid), mmqos);
 		if (bw0 == 0 && bw1 == 0)
 			continue;
 
@@ -2280,7 +2404,7 @@ static void mmpc_ftrace_dump(struct mtk_mmqos *mmqos)
 	}
 
 	for (int i = 0; i < MAX_BW_VALUE_NUM; i++) {
-		bw0 = read_register(mmpc_total_mmqos_bw + TOTAL_BW(i));
+		bw0 = read_register(mmpc_total_mmqos_bw + TOTAL_BW(i), mmqos);
 		if (bw0 == 0)
 			continue;
 
@@ -2288,18 +2412,27 @@ static void mmpc_ftrace_dump(struct mtk_mmqos *mmqos)
 	}
 
 	reg_total_srt = mmpc_total_pmqos_bw + TOTAL_SRT_BW;
-	trace_mmqos__mmpc_total_dram_bw(read_register(mmpc_total_pmqos_bw) << DRAM_BW_UNIT_SHIFT,
-					read_register(reg_total_srt) << DRAM_BW_UNIT_SHIFT);
+	reg_value = read_register(mmpc_total_pmqos_bw, mmqos);
+	reg_value1 = read_register(reg_total_srt, mmqos);
+	trace_mmqos__mmpc_total_dram_bw(reg_value << DRAM_BW_UNIT_SHIFT,
+					reg_value1 << DRAM_BW_UNIT_SHIFT);
 }
 #endif
 
 static int mmqos_dbg_ftrace_thread(void *data)
 {
 #if IS_ENABLED(CONFIG_MTK_MMQOS_VCP)
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	u32 mmqos_state = mmqos->mmqos_state;
+	struct mtk_mmqos *mmqos = NULL;
+	u32 mmqos_state;
 	int retry = 0;
 
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return 0;
+	}
+
+	mmqos_state = mmqos->mmqos_state;
 	while (!mmqos_is_init_done()) {
 		mmqos_dbg(mmqos->dev, log_bw, "start");
 
@@ -2387,13 +2520,15 @@ static int mmqos_dbg_ftrace_thread(void *data)
 
 static int mmqos_debug_set_ftrace(const char *val, const struct kernel_param *kp)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	u32 mmqos_state = mmqos->mmqos_state;
+	struct mtk_mmqos *mmqos = NULL;
 	static struct task_struct *kthr;
+
+	u32 mmqos_state;
 	u32 ena = 0;
 	int ret;
 
-	if (!mmqos) {
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
 		ftrace_ena = false;
 		return 0;
 	}
@@ -2401,6 +2536,7 @@ static int mmqos_debug_set_ftrace(const char *val, const struct kernel_param *kp
 	mutex_lock(&mmqos->bw_lock);
 	ret = kstrtou32(val, 0, &ena);
 
+	mmqos_state = mmqos->mmqos_state;
 	ftrace_ena = ena;
 	if (mmqos_state & VCP_ENABLE) {
 		if (ena) {
@@ -2425,7 +2561,13 @@ MODULE_PARM_DESC(log_level, "mmqos log level");
 
 void set_mmqos_state(const u32 new_state)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_mmqos *mmqos = NULL;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return;
+	}
 
 	mmqos->mmqos_state = new_state;
 }
@@ -2433,7 +2575,13 @@ EXPORT_SYMBOL_GPL(set_mmqos_state);
 
 int get_mmqos_state(void)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_mmqos *mmqos = NULL;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return 0;
+	}
 
 	return mmqos->mmqos_state;
 }
@@ -2441,11 +2589,18 @@ EXPORT_SYMBOL_GPL(get_mmqos_state);
 
 static int mmqos_set_state(const char *val, const struct kernel_param *kp)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	u32 mmqos_state = mmqos->mmqos_state;
+	struct mtk_mmqos *mmqos = NULL;
+	u32 mmqos_state;
 	u32 state = 0;
 	int ret;
 
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return 0;
+	}
+
+	mmqos_state = mmqos->mmqos_state;
 	ret = kstrtou32(val, 0, &state);
 	if (ret) {
 		mmqos_err(mmqos->dev, "failed:%d state:%#x", ret, state);
@@ -2480,7 +2635,7 @@ u32 larb_port_ostdl;
 
 struct device *get_larb_dev(int larb_id)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_mmqos *mmqos = NULL;
 	struct icc_onecell_data *icc_data;
 	struct larb_node *larb_node;
 	struct icc_node *node;
@@ -2488,6 +2643,12 @@ struct device *get_larb_dev(int larb_id)
 
 	if (larb_id < 0)
 		return NULL;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return NULL;
+	}
 
 	icc_data = (struct icc_onecell_data *)mmqos->prov.data;
 
@@ -2506,10 +2667,16 @@ struct device *get_larb_dev(int larb_id)
 
 int mmqos_set_larb_port_ostdl(const char *val, const struct kernel_param *kp)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_mmqos *mmqos = NULL;
 	int larb_id, port_id, ostdl;
 	struct device *larb_dev;
 	int result;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_err(mmqos->dev, "not ready");
+		return -EINVAL;
+	}
 
 	result = sscanf(val, "%d %d %d", &larb_id, &port_id, &ostdl);
 	if (ostdl <= 0) {

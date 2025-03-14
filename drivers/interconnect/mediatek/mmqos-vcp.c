@@ -26,7 +26,13 @@ static int vcp_smi_log;
 
 void *mmqos_get_vcp_base(phys_addr_t *pa)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_mmqos *mmqos = NULL;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_err(mmqos->dev, "not ready");
+		*pa = NULL;
+	}
 
 	if (pa)
 		*pa = mmqos->mmqos_memory_pa;
@@ -37,8 +43,15 @@ EXPORT_SYMBOL_GPL(mmqos_get_vcp_base);
 
 bool mmqos_is_init_done(void)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	u32 mmqos_state = mmqos->mmqos_state;
+	struct mtk_mmqos *mmqos = NULL;
+	u32 mmqos_state;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_err(mmqos->dev, "not ready");
+		return false;
+	}
+	mmqos_state = mmqos->mmqos_state;
 
 	return (mmqos_state != MMQOS_DISABLE) ? mmqos->mmqos_vcp_init_done : false;
 }
@@ -46,19 +59,28 @@ EXPORT_SYMBOL_GPL(mmqos_is_init_done);
 
 int mmqos_vcp_ipi_send(const u8 func, const u8 idx, u32 *data)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	struct mmqos_ipi_data slot = {
-		func, idx, (mmqos->mmqos_memory_iova) >> 32, (u32)(mmqos->mmqos_memory_iova)};
-	u32 mmqos_state = mmqos->mmqos_state;
+	struct mmqos_ipi_data slot = {func, idx, 0, 0};
 	struct mtk_ipi_device *vcp_ipi_dev;
 	struct mtk_vcp_device  *vcp_device;
+	struct mtk_mmqos *mmqos = NULL;
 	int ret = 0, retry = 0;
+	u32 mmqos_state;
 	u32 val;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_err(mmqos->dev, "not ready");
+		return -ENODEV;
+	}
 
 	if (!mmqos_is_init_done())
 		return -ENODEV;
 
+	slot.ack = (mmqos->mmqos_memory_iova) >> 32;
+	slot.base = (u32)(mmqos->mmqos_memory_iova);
+
 	vcp_device = mmqos->vcp_device;
+	mmqos_state = mmqos->mmqos_state;
 
 	mutex_lock(&mmqos_vcp_ipi_mutex);
 	writel(vcp_mmqos_log, MEM_LOG_FLAG);
@@ -142,9 +164,11 @@ ipi_send_end:
 		mmqos_err(mmqos->dev, "ret:%d rty:%d cb_rdy:%d slot:%#llx power:%d func:%#x",
 			  ret, retry, mmqos->mmqos_vcp_cb_ready, *(u64 *)&slot,
 			  mmqos->vcp_power, val);
-
-	mmqos_dbg(mmqos->dev, log_ipi, "ret:%d rty:%d cb_rdy:%d slot:%#llx power:%d func:%#x",
-		  ret, retry, mmqos->mmqos_vcp_cb_ready, *(u64 *)&slot, mmqos->vcp_power, val);
+	else
+		mmqos_dbg(mmqos->dev, log_ipi,
+			  "ret:%d rty:%d cb_rdy:%d slot:%#llx power:%d func:%#x",
+			  ret, retry, mmqos->mmqos_vcp_cb_ready,
+			  *(u64 *)&slot, mmqos->vcp_power, val);
 
 	mmqos->mmqos_ipi_status = ret;
 
@@ -154,9 +178,15 @@ EXPORT_SYMBOL_GPL(mmqos_vcp_ipi_send);
 
 int mtk_mmqos_enable_vcp(const bool enable)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
 	struct mtk_vcp_device  *vcp_device;
+	struct mtk_mmqos *mmqos = NULL;
 	int ret = 0;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_err(mmqos->dev, "not ready");
+		return -ENODEV;
+	}
 
 	vcp_device = mmqos->vcp_device;
 	if (vcp_device->data->vcp_is_suspending(vcp_device))
@@ -189,9 +219,10 @@ enable_vcp_end:
 	if (ret)
 		mmqos_err(mmqos->dev, "ret:%d enable:%d vcp_power:%d",
 			  ret, enable, mmqos->vcp_power);
+	else
+		mmqos_dbg(mmqos->dev, log_vcp_pwr, "ret:%d enable:%d vcp_power:%d",
+			  ret, enable, mmqos->vcp_power);
 
-	mmqos_dbg(mmqos->dev, log_vcp_pwr, "ret:%d enable:%d vcp_power:%d",
-		  ret, enable, mmqos->vcp_power);
 	mutex_unlock(&mmqos_vcp_pwr_mutex);
 
 	return ret;
@@ -200,7 +231,13 @@ EXPORT_SYMBOL_GPL(mtk_mmqos_enable_vcp);
 
 static int mmqos_vcp_notifier_callback(struct notifier_block *nb, unsigned long action, void *data)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
+	struct mtk_mmqos *mmqos = NULL;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_err(mmqos->dev, "not ready");
+		return 0;
+	}
 
 	switch (action) {
 	case VCP_EVENT_READY:
@@ -221,13 +258,20 @@ static int mmqos_vcp_notifier_callback(struct notifier_block *nb, unsigned long 
 
 int mmqos_vcp_init_thread(void *data)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	u32 mmqos_state = mmqos->mmqos_state;
 	struct platform_device *pdev = data;
+	struct mtk_mmqos *mmqos = NULL;
 	int retry_cnt = 10000;
 	phandle  vcp_phandle;
+	u32 mmqos_state;
 	int retry = 0;
 
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_err(mmqos->dev, "not ready");
+		return -ENODEV;
+	}
+
+	mmqos_state = mmqos->mmqos_state;
 	while (request_module("mtk-vcp")) {
 		if (++retry > retry_cnt) {
 			mmqos_err(mmqos->dev, "failed to load mtk-vcp module");
@@ -301,10 +345,16 @@ int mmqos_get_vcp_mmqos_log(char *buf, const struct kernel_param *kp)
 
 int mmqos_set_vcp_mmqos_log(const char *val, const struct kernel_param *kp)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	u32 mmqos_state = mmqos->mmqos_state;
+	struct mtk_mmqos *mmqos = NULL;
+	u32 mmqos_state;
 	u32 log = 0;
 	int ret;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return 0;
+	}
 
 	if (!mmqos_is_init_done())
 		return 0;
@@ -315,6 +365,7 @@ int mmqos_set_vcp_mmqos_log(const char *val, const struct kernel_param *kp)
 		return ret;
 	}
 
+	mmqos_state = mmqos->mmqos_state;
 	vcp_mmqos_log = log;
 	mtk_mmqos_enable_vcp(true);
 	ret = mmqos_vcp_ipi_send(FUNC_SYNC_STATE, mmqos_state, NULL);
@@ -346,10 +397,16 @@ int mmqos_get_vcp_smi_log(char *buf, const struct kernel_param *kp)
 
 int mmqos_set_vcp_smi_log(const char *val, const struct kernel_param *kp)
 {
-	struct mtk_mmqos *mmqos = mtk_mmqos_get_drv_data();
-	u32 mmqos_state = mmqos->mmqos_state;
+	struct mtk_mmqos *mmqos = NULL;
+	u32 mmqos_state;
 	u32 log = 0;
 	int ret;
+
+	mmqos = mtk_mmqos_get_drv_data();
+	if (IS_ERR_OR_NULL(mmqos)) {
+		mmqos_dbg(mmqos->dev, log_bw, "not ready");
+		return 0;
+	}
 
 	if (!mmqos_is_init_done())
 		return 0;
@@ -360,6 +417,7 @@ int mmqos_set_vcp_smi_log(const char *val, const struct kernel_param *kp)
 		return ret;
 	}
 
+	mmqos_state = mmqos->mmqos_state;
 	vcp_smi_log = log;
 	mtk_mmqos_enable_vcp(true);
 	ret = mmqos_vcp_ipi_send(FUNC_SYNC_STATE, mmqos_state, NULL);

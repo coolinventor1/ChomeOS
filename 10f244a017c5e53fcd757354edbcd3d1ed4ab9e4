@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "182b498c_a491fedb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-14T10:44:47Z",
+      "side": 1,
+      "message": "+Chhao for visibility - my bad, actually your first fix proposal is the better fit..",
+      "revId": "10f244a017c5e53fcd757354edbcd3d1ed4ab9e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -116,6 +116,7 @@ struct mtk_nor {
 	struct spi_controller *ctlr;
 	struct device *dev;
 	void __iomem *base;
+	void __iomem *dir_base;
 	u8 *buffer;
 	dma_addr_t buffer_dma;
 	struct clk_bulk_data clocks[MAX_CLOCK_CNT];
@@ -373,6 +374,7 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 	writel(from, sp->base + MTK_NOR_REG_DMA_FADR);
 	writel(dma_addr, sp->base + MTK_NOR_REG_DMA_DADR);
 	writel(dma_addr + length, sp->base + MTK_NOR_REG_DMA_END_DADR);
+	dev_err(sp->dev, "%s high_dma=%d dma_addr=0x%llx \n",__func__,sp->high_dma,dma_addr);
 
 	if (sp->high_dma) {
 		writel(upper_32_bits(dma_addr),
@@ -424,6 +426,23 @@ static int mtk_nor_read_bounce(struct mtk_nor *sp, const struct spi_mem_op *op)
 
 	return ret;
 }
+
+static int mtk_nor_read_dir(struct mtk_nor *sp, const struct spi_mem_op *op)
+{
+	unsigned int rdlen;
+
+	u8 *buf = op->data.buf.in;
+
+	if (op->data.nbytes & MTK_NOR_DMA_ALIGN_MASK)
+		rdlen = (op->data.nbytes + MTK_NOR_DMA_ALIGN) & ~MTK_NOR_DMA_ALIGN_MASK;
+	else
+		rdlen = op->data.nbytes;
+
+	memcpy(buf, (u8 *)(sp->dir_base + op->addr.val), rdlen);
+
+	return 0;
+}
+
 
 static int mtk_nor_read_dma(struct mtk_nor *sp, const struct spi_mem_op *op)
 {
@@ -621,7 +640,7 @@ static int mtk_nor_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
 		if (op->data.nbytes == 1) {
 			mtk_nor_set_addr(sp, op);
 			return mtk_nor_read_pio(sp, op);
-		} else {
+		} else if(op->data.nbytes > 0x1000000) {
 			ret = mtk_nor_read_dma(sp, op);
 			if (unlikely(ret)) {
 				/* Handle rare bus glitch */
@@ -629,8 +648,10 @@ static int mtk_nor_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
 				mtk_nor_setup_bus(sp, op);
 				return mtk_nor_read_dma(sp, op);
 			}
-
 			return ret;
+		} else {
+			mtk_nor_read_dir(sp, op);
+			return 0;
 		}
 	}
 
@@ -836,11 +857,14 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	struct mtk_nor *sp;
 	struct mtk_nor_caps *caps;
 	void __iomem *base;
+	void __iomem *dir_base;
 	int ret, irq;
 
 	base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(base))
 		return PTR_ERR(base);
+
+	dir_base = ioremap(0x38000000, 0x1000000);
 
 	caps = (struct mtk_nor_caps *)of_device_get_match_data(&pdev->dev);
 
@@ -870,6 +894,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 
 	sp = spi_controller_get_devdata(ctlr);
 	sp->base = base;
+	sp->dir_base = dir_base;
 	sp->has_irq = false;
 	sp->wbuf_en = false;
 	sp->ctlr = ctlr;

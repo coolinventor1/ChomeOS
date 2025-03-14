@@ -16,6 +16,29 @@
       "message": "I think it\u0027s fine to squash this into CL:6331819.",
       "revId": "97117e0a468f6d129ebdef532dd3f0b79ba29ac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17956503_18ebac3d",
+        "filename": "drivers/soc/mediatek/apusys/mvpu/platform/v2/2.5/mvpu25_sec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2183,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-14T03:46:45Z",
+      "side": 1,
+      "message": "Unrelated comment. This does nothing. Maybe this attribute should be made read-only instead?",
+      "range": {
+        "startLine": 2179,
+        "startChar": 0,
+        "endLine": 2183,
+        "endChar": 1
+      },
+      "revId": "97117e0a468f6d129ebdef532dd3f0b79ba29ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,24 @@
       "message": "There is a mismatch between the FW version that this patch was tested against and the FW version in the Cros linux-firmware tree.\n\nThis patch `Tested-on: WCN6855 hw2.0 PCI WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.30`.\n\nWhere as Cros linux-firmware has `WLAN.HSP.1.1_V3125_3.6510.41`,\naccording to https://chromium-review.googlesource.com/c/chromiumos/third_party/linux-firmware/+/5739281\n\nPerhaps we need Qualcomm to chime in for the clarity.",
       "revId": "78cddea9aee04e702e2ffd392900cb3627b80187",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee38eca_13d58ad9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2025-03-14T01:06:29Z",
+      "side": 1,
+      "message": "I think the FW in ChromiumOS is newer than the one tested on, so it should be compatible.\n\nThis cl fixes an issue that is unrelated to firmware operation, so I\u0027m not particularly concerned about it. Do you have a reason to think that we need to ask about using the newer firmware? We\u0027d get this patch on an uprev either way, so I think integrating this patch sooner rather than later makes sense.",
+      "parentUuid": "e94f2883_0b50d064",
+      "revId": "78cddea9aee04e702e2ffd392900cb3627b80187",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

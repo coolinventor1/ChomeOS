@@ -389,7 +389,7 @@ int mtk_ovlsys_adaptor_clk_enable(struct device *dev)
 {
 	struct mtk_disp_ovlsys_adaptor *priv = dev_get_drvdata(dev);
 	struct device *comp;
-	int ret;
+	int ret = 0;
 	int i;
 
 	for (i = 0; i < OVLSYS_ADAPTOR_ID_MAX; i++) {

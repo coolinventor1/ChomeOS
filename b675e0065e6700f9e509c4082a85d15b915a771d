@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "627edce3_dd421663",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-15T18:45:30Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "7dc3d788_963124b3",
+      "revId": "b675e0065e6700f9e509c4082a85d15b915a771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a56ce52a_a6897192",
@@ -88,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa8e892_e1e0fcda",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-15T18:45:30Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "edf0f2f0_c35e8e4d",
+      "revId": "b675e0065e6700f9e509c4082a85d15b915a771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c6a00b7_c71382fe",
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "Would you help us sync solution with Fei Shao? Your suggestion have difference with Fei Shao.",
       "parentUuid": "2c6a00b7_c71382fe",
+      "revId": "b675e0065e6700f9e509c4082a85d15b915a771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2082070_96b9a5ac",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-15T18:45:30Z",
+      "side": 1,
+      "message": "close",
+      "parentUuid": "61037030_1187bdf0",
       "revId": "b675e0065e6700f9e509c4082a85d15b915a771d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

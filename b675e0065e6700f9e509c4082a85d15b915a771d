@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edf0f2f0_c35e8e4d",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-03-15T09:55:33Z",
+      "side": 1,
+      "message": "Would you help us sync solution with Fei Shao? Your suggestion have difference with Fei Shao.",
+      "parentUuid": "a56ce52a_a6897192",
+      "revId": "b675e0065e6700f9e509c4082a85d15b915a771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c6a00b7_c71382fe",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 1
@@ -83,6 +101,24 @@
       "writtenOn": "2025-03-13T06:37:41Z",
       "side": 1,
       "message": "```suggestion\n\t\t\treturn -EINVAL;\n```",
+      "revId": "b675e0065e6700f9e509c4082a85d15b915a771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61037030_1187bdf0",
+        "filename": "drivers/memory/mediatek/smpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-03-15T09:55:33Z",
+      "side": 1,
+      "message": "Would you help us sync solution with Fei Shao? Your suggestion have difference with Fei Shao.",
+      "parentUuid": "2c6a00b7_c71382fe",
       "revId": "b675e0065e6700f9e509c4082a85d15b915a771d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

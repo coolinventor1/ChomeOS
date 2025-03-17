@@ -1,0 +1,416 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be87d74_496c3c0c",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "Nit, I think the cast for the result is not needed.\n\n```suggestion\n\tentry_table \u003d (void *)config + config-\u003eentry_offset;\n```",
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eac14b2_2328f3bf",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "regmap itself has locking. No need to do extra.\n\n\n```suggestion\n\tret \u003d regmap_field_write(apu-\u003econfig_regmap_field, (u32)apu-\u003econf_da);\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 47
+      },
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38254c6_2618dbd3",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "I don\u0027t see why this spinlock is needed. It is not acquired in any other code path.",
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a67f8cc3_4a19c001",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "As there is no return error, it\u0027s not an actual failure. Perhaps lower it to warn or even info?",
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7541a461_7fbf037d",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "This block is related to the HW logger, so I think it should be in the next CL instead.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 2
+      },
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f00025_ab5ad415",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "No need to cast from `void *` to other pointer types.\n\n```suggestion\n\tmdla_rv_mem \u003d get_mtk_apu_config_user_ptr(apu-\u003econf_buf, eMDLA_MEM_INFO);\n```",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 61
+      },
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08478c63_f61aae96",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "Align second line at left parentheses, or just make it one line.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 33
+      },
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6def737e_c498ede9",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_config.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "This should jump to the error path since it needs to clean up the conf_buf and possibly the hw_logger config.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 17
+      },
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60433cf_1fd8fbd2",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8196_plat.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "Make it static, and add `mt8196` prefix.\n```suggestion\nstatic int mt8196_apu_infra_lock(struct mtk_apu *apu, uint32_t op, enum apu_infra_bit_id id)\n```",
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "494b90f0_6eceb1c9",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8196_plat.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "Can you rewrite this with `readl_poll_timeout()`?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 2
+      },
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529a1419_debc9ea6",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8196_plat.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "Add `mt8196` prefix.\n```suggestion\nstatic int mt8196_apu_power_ctrl(struct mtk_apu *apu, uint32_t op)\n```",
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854572e3_af3ec2f9",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8196_plat.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "No need for the parentheses. Member access operators have the highest precedence.\n\nSame applies to all other occurrances of the snippet.\n\n```suggestion\n\tif (!apu-\u003eplatdata-\u003eflags.secure_boot) {\n```",
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d567d962_1cb9e258",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8196_plat.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "Can you make `op` a `bool` instead? (And make it a sensible name.) That would make things easier:\n\n```suggestion\n\tuint32_t smc_id \u003d op ? MTK_APUSYS_KERNEL_OP_APUSYS_PWR_TOP_ON : MTK_APUSYS_KERNEL_OP_APUSYS_PWR_TOP_OFF;\n\n\treturn mtk_apu_rv_smc_call(apu-\u003edev, smc_id, 0);\n```",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 17
+      },
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a17d4e2_7b129937",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8196_plat.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "I don\u0027t see why this needs to have separate `on` and `off` parameters. It is always called with \"1, 0\" to turn on or \"0, 1\" to turn off. Just make it one `bool` parameter so it only has two choices: \"turn on\" or \"turn off\". You can get rid of the extra check.\n\nAlso please split this into two functions: one for \"turn on\", and one for \"turn off\". There\u0027s almost no common code for the two code paths. Merging the two operations into one makes it unnecessarily complicated, and adds one more level of indentation.",
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b7f4a1_038ccfd0",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8196_plat.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "Combined with previous comment, here this should just call the locked \"turn on\" or \"turn off\" helper based on a combined `bool` operation parameter.",
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4f206d_6c5be05f",
+        "filename": "drivers/remoteproc/mediatek_apusys/plat/mt8196_plat.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "Write it in reverse to reduces indentation:\n\n```\nif (ret !\u003d -BUSY)\n\tbreak;\n\t\n... deal with retry ...\n```",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 8
+      },
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c095e0cf_e67088ff",
+        "filename": "include/linux/remoteproc/mtk_apu_config.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "Please include `linux/types.h`",
+      "fixSuggestions": [
+        {
+          "fixId": "48501715_39db462a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/linux/remoteproc/mtk_apu_config.h",
+              "range": {
+                "startLine": 9,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "#include \u003clinux/types.h\u003e\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "328839a8_1fa1eca9",
+        "filename": "include/linux/remoteproc/mtk_apu_config.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "Please use the same type of standard types throughout the file.\n\n```suggestion\n\tuint64_t in_buf_da;\n\tuint64_t out_buf_da;\n```",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c54478_8a9fd54c",
+        "filename": "include/linux/remoteproc/mtk_apu_config.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "```suggestion\n\tconst struct mtk_apu_config_v1_entry_table *entry_tbl;\n```",
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c97dfc26_dbad43d3",
+        "filename": "include/linux/remoteproc/mtk_apu_config.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-17T08:54:45Z",
+      "side": 1,
+      "message": "Explicit cast from `void *` to specific pointer type is not necessary.\n\n```suggestion\n\tentry_tbl \u003d (void *)conf + conf-\u003eentry_offset;\n```",
+      "revId": "5448c543739e0baf81e440c278688adc41e365be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

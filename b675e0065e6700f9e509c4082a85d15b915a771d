@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a94f67a8_0af91e3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3811662
+      },
+      "writtenOn": "2025-03-17T03:46:24Z",
+      "side": 1,
+      "message": "We will move to platform data in the future",
+      "parentUuid": "6134ed58_a596eadc",
+      "revId": "b675e0065e6700f9e509c4082a85d15b915a771d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3634488_24327cd0",
         "filename": "drivers/memory/mediatek/smpu.c",
         "patchSetId": 1

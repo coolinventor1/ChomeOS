@@ -929,7 +929,7 @@ ap_i2c_tchpad: &i2c7 {
 		pins-int {
 			pinmux = <PINMUX_GPIO132__FUNC_GPIO132>;
 			input-enable;
-			bias-pull-up;
+			bias-disable;
 		};
 	};
 
@@ -980,6 +980,7 @@ ap_i2c_tchpad: &i2c7 {
 		pins-int {
 			pinmux = <PINMUX_GPIO129__FUNC_GPIO129>;
 			input-enable;
+			bias-disable;
 		};
 	};
 

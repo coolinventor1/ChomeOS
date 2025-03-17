@@ -34,6 +34,24 @@
       "parentUuid": "6c65dd84_62f53096",
       "revId": "a20881dd5afe66ab81364141e12e78e19d78ab14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2cd900b_76bb88c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3455733
+      },
+      "writtenOn": "2025-03-17T02:22:04Z",
+      "side": 1,
+      "message": "Based on the discussion on March 10th, the initial version of the thermal driver at the end of March will remain as soc_temp_lvts_mt8189.c. MTK plans to upstream the 8189 thermal driver to the Linux community using the lvts_thermal base by the end of September 2025.",
+      "parentUuid": "f3b37feb_b3a98219",
+      "revId": "a20881dd5afe66ab81364141e12e78e19d78ab14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

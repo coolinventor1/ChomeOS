@@ -48,9 +48,9 @@
 #define DRIVER_VERSION		"1.1.1"
 
 /* Number of isochronous URBs. */
-#define UVC_URBS		5
+#define UVC_URBS		32
 /* Maximum number of packets per URB. */
-#define UVC_MAX_PACKETS		32
+#define UVC_MAX_PACKETS		1024
 
 #define UVC_CTRL_CONTROL_TIMEOUT	5000
 #define UVC_CTRL_STREAMING_TIMEOUT	5000
@@ -436,8 +436,9 @@ struct uvc_stats_stream {
  */
 struct uvc_copy_op {
 	struct uvc_buffer *buf;
-	void *dst;
-	const __u8 *src;
+	off_t dst_offset;
+	off_t src_offset;
+	u32 seq;
 	size_t len;
 };
 

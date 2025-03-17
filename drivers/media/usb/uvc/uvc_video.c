@@ -1249,7 +1249,8 @@ static void uvc_video_copy_data_work(struct work_struct *work)
 	for (i = 0; i < uvc_urb->async_operations; i++) {
 		struct uvc_copy_op *op = &uvc_urb->copy_operations[i];
 
-		memcpy(op->dst, op->src, op->len);
+		memcpy(op->buf->mem + op->dst_offset,
+		       uvc_urb->urb->transfer_buffer + op->src_offset, op->len);
 
 		/* Release reference taken on this buffer. */
 		uvc_queue_buffer_release(op->buf);
@@ -1262,7 +1263,7 @@ static void uvc_video_copy_data_work(struct work_struct *work)
 }
 
 static void uvc_video_decode_data(struct uvc_urb *uvc_urb,
-		struct uvc_buffer *buf, const u8 *data, int len)
+		struct uvc_buffer *buf, off_t offset, int len)
 {
 	unsigned int active_op = uvc_urb->async_operations;
 	struct uvc_copy_op *op = &uvc_urb->copy_operations[active_op];
@@ -1277,8 +1278,9 @@ static void uvc_video_decode_data(struct uvc_urb *uvc_urb,
 	kref_get(&buf->ref);
 
 	op->buf = buf;
-	op->src = data;
-	op->dst = buf->mem + buf->bytesused;
+	op->seq = uvc_urb->stream->sequence;
+	op->src_offset = offset;
+	op->dst_offset = buf->bytesused;
 	op->len = min_t(unsigned int, len, maxlen);
 
 	buf->bytesused += op->len;
@@ -1504,8 +1506,9 @@ static void uvc_video_decode_isoc(struct uvc_urb *uvc_urb,
 		uvc_video_decode_meta(stream, meta_buf, mem, ret);
 
 		/* Decode the payload data. */
-		uvc_video_decode_data(uvc_urb, buf, mem + ret,
-			urb->iso_frame_desc[i].actual_length - ret);
+		uvc_video_decode_data(uvc_urb, buf,
+				      urb->iso_frame_desc[i].offset + ret,
+				      urb->iso_frame_desc[i].actual_length - ret);
 
 		/* Process the header again. */
 		uvc_video_decode_end(stream, buf, mem,
@@ -1568,7 +1571,7 @@ static void uvc_video_decode_bulk(struct uvc_urb *uvc_urb,
 
 	/* Prepare video data for processing. */
 	if (!stream->bulk.skip_payload && buf != NULL)
-		uvc_video_decode_data(uvc_urb, buf, mem, len);
+		uvc_video_decode_data(uvc_urb, 0, mem, len);
 
 	/*
 	 * Detect the payload end by a URB smaller than the maximum size (or

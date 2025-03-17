@@ -1,3 +1,6 @@
+ccflags-y += -DDEBUG
+EXTRA_CFLAGS += -DDEBUG
+
 # SPDX-License-Identifier: GPL-2.0-only
 snd-soc-sst-dsp-y := sst-dsp.o
 snd-soc-sst-ipc-y := sst-ipc.o

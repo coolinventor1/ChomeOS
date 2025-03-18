@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25acb6a7_80964797",
+        "filename": "include/linux/sched.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 999,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2025-03-18T04:04:22Z",
+      "side": 1,
+      "message": "Alternatively, it could reuse the `blocked_on`[1] for getting the mutex.  It needs to depend on CONFIG_DEBUG_MUTEXES though.\n\n\n[1]: https://elixir.bootlin.com/linux/v6.14-rc1/source/kernel/locking/mutex-debug.c#L57",
+      "fixSuggestions": [
+        {
+          "fixId": "a814eca5_af80f78e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/linux/sched.h",
+              "range": {
+                "startLine": 998,
+                "startChar": 0,
+                "endLine": 1002,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "da90dd710b7c4f7ca07a16d2db7915de75febbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -401,8 +401,8 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 					 timeout);
 	}
 
-	if (ret < 0)
-		dev_err(sp->dev, "dma read timeout.\n");
+	//if (ret < 0)
+		//dev_err(sp->dev, "dma read timeout.\n");
 
 	return ret;
 }

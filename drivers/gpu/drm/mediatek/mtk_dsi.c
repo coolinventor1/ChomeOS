@@ -33,6 +33,13 @@
 #include "mtk_disp_drv.h"
 #include "mtk_drm_drv.h"
 
+#define MTK_DSI_DEBUG_ON
+#ifdef MTK_DSI_DEBUG_ON
+        #define MTK_DSI_DEBUG(fmt, args...)        printk("HDMI_TEST <MTK_DSI> [%d] [%s]"fmt"\n",__LINE__, __func__, ##args)
+#else
+        #define MTK_DSI_DEBUG(fmt, ...)
+#endif
+
 #define DSI_START		0x00
 
 #define DSI_INTEN		0x08
@@ -879,10 +886,15 @@ static void mtk_dsi_bridge_atomic_enable(struct drm_bridge *bridge,
 					 struct drm_bridge_state *old_bridge_state)
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
-pr_info("bincai %s %d\n", __func__, __LINE__);
-	if (dsi->refcount == 0)
+//pr_info("bincai %s %d\n", __func__, __LINE__);
+	MTK_DSI_DEBUG("start!");
+	if (dsi->refcount == 0){
+		MTK_DSI_DEBUG("no use DSI!");
 		return;
-pr_info("bincai %s %d\n", __func__, __LINE__);
+	}
+
+//pr_info("bincai %s %d\n", __func__, __LINE__);
+	MTK_DSI_DEBUG("end!");
 	mtk_output_dsi_enable(dsi);
 }
 
@@ -912,8 +924,12 @@ mtk_dsi_bridge_mode_valid(struct drm_bridge *bridge,
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 	int bpp;
-pr_info("bincai %s %d\n", __func__, __LINE__);
+//pr_info("bincai %s %d\n", __func__, __LINE__);
+	MTK_DSI_DEBUG("start!");
 	bpp = mipi_dsi_pixel_format_to_bpp(dsi->format);
+
+	MTK_DSI_DEBUG("bpp = %d, hdisplay= %d, vdisplay = %d!", bpp, mode->hdisplay, mode->vdisplay);
+
 	if (bpp < 0)
 		return MODE_ERROR;
 
@@ -922,9 +938,13 @@ pr_info("bincai %s %d\n", __func__, __LINE__);
 	if (mode->vdisplay > 2160)
 		return MODE_BAD_VVALUE;
 
-	if (mode->clock * bpp / dsi->lanes > dsi->driver_data->max_linkrate_kbps)
+	if (mode->clock * bpp / dsi->lanes > dsi->driver_data->max_linkrate_kbps){
+		MTK_DSI_DEBUG("MODE_CLOCK_HIGH!");
 		return MODE_CLOCK_HIGH;
-pr_info("bincai %s %d\n", __func__, __LINE__);
+	}
+
+//pr_info("bincai %s %d\n", __func__, __LINE__);
+	MTK_DSI_DEBUG("end!");
 	return MODE_OK;
 }
 
@@ -1025,11 +1045,13 @@ static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
 	int ret;
 	struct drm_device *drm = data;
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
-pr_info("bincai %s %d\n", __func__, __LINE__);
+//pr_info("bincai %s %d\n", __func__, __LINE__);
+	MTK_DSI_DEBUG("start!");
 	ret = mtk_dsi_encoder_init(drm, dsi);
 	if (ret)
 		return ret;
-pr_info("bincai %s %d\n", __func__, __LINE__);
+//pr_info("bincai %s %d\n", __func__, __LINE__);
+	MTK_DSI_DEBUG("end!");
 	return device_reset_optional(dev);
 }
 
@@ -1062,14 +1084,16 @@ static int mtk_dsi_host_attach(struct mipi_dsi_host *host,
 		return PTR_ERR(dsi->next_bridge);
 
 	drm_bridge_add(&dsi->bridge);
-pr_info("bincai %s %d\n", __func__, __LINE__);
+//pr_info("bincai %s %d\n", __func__, __LINE__);
+	MTK_DSI_DEBUG("start!");
 	ret = component_add(host->dev, &mtk_dsi_component_ops);
 	if (ret) {
 		DRM_ERROR("failed to add dsi_host component: %d\n", ret);
 		drm_bridge_remove(&dsi->bridge);
 		return ret;
 	}
-pr_info("bincai %s %d\n", __func__, __LINE__);
+//pr_info("bincai %s %d\n", __func__, __LINE__);
+	MTK_DSI_DEBUG("end!");
 	return 0;
 }
 
@@ -1256,6 +1280,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	int irq_num;
 	int ret;
 
+	MTK_DSI_DEBUG("start!");
 	dsi = devm_kzalloc(dev, sizeof(*dsi), GFP_KERNEL);
 	if (!dsi)
 		return -ENOMEM;
@@ -1267,7 +1292,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		return dev_err_probe(dev, PTR_ERR(dsi->engine_clk),
 				     "Failed to get engine clock\n");
 
-	pr_info("bincai %s %d\n", __func__, __LINE__);
+	//pr_info("bincai %s %d\n", __func__, __LINE__);
 
 	dsi->digital_clk = devm_clk_get(dev, "digital");
 	if (IS_ERR(dsi->digital_clk))
@@ -1290,7 +1315,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	irq_num = platform_get_irq(pdev, 0);
 	if (irq_num < 0)
 		return irq_num;
-	pr_info("bincai %s %d\n", __func__, __LINE__);
+	//pr_info("bincai %s %d\n", __func__, __LINE__);
 
 	dsi->host.ops = &mtk_dsi_ops;
 	dsi->host.dev = dev;
@@ -1313,7 +1338,9 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	dsi->bridge.of_node = dev->of_node;
 	dsi->bridge.type = DRM_MODE_CONNECTOR_DSI;
 	pm_runtime_enable(dev);
-	pr_info("bincai %s %d\n", __func__, __LINE__);
+	//pr_info("bincai %s %d\n", __func__, __LINE__);
+
+	MTK_DSI_DEBUG("end!");
 	return 0;
 }
 

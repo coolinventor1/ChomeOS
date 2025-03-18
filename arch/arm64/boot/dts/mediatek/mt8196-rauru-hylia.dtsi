@@ -671,3 +671,62 @@
 	};
 };
 
+&cros_ec {
+	#thermal-sensor-cells = <1>;
+	#cooling-cells = <2>;
+};
+
+&thermal_zones {
+	thermistor1-thermal {
+		polling-delay = <1000>;
+		polling-delay-passive = <1000>;
+		thermal-sensors = <&cros_ec 0>;
+
+		trips {
+			thermistor1_trip: trip-point@0 {
+				temperature = <50000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+		};
+	};
+	thermistor2-thermal {
+		polling-delay = <1000>;
+		polling-delay-passive = <1000>;
+		thermal-sensors = <&cros_ec 1>;
+
+		trips {
+			thermistor2_trip: trip-point@0 {
+				temperature = <50000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+		};
+	};
+	thermistor3-thermal {
+		polling-delay = <1000>;
+		polling-delay-passive = <1000>;
+		thermal-sensors = <&cros_ec 2>;
+
+		trips {
+			thermistor3_trip: trip-point@0 {
+				temperature = <50000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+		};
+	};
+	thermistor4-thermal {
+		polling-delay = <1000>;
+		polling-delay-passive = <1000>;
+		thermal-sensors = <&cros_ec 3>;
+
+		trips {
+			thermistor4_trip: trip-point@0 {
+				temperature = <50000>;
+				hysteresis = <2000>;
+				type = "passive";
+			};
+		};
+	};
+};

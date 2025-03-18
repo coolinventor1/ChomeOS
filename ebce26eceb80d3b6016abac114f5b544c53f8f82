@@ -52,6 +52,24 @@
       "parentUuid": "e620d807_ef688ff3",
       "revId": "ebce26eceb80d3b6016abac114f5b544c53f8f82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "390efc25_625b5328",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-18T02:00:15Z",
+      "side": 1,
+      "message": "I meant having the explanation in the commit message, not just here on Gerrit. The comments here don\u0027t go into git history.",
+      "parentUuid": "02f0538b_6e8ae4f1",
+      "revId": "ebce26eceb80d3b6016abac114f5b544c53f8f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -37,7 +37,7 @@ static int rt1015p_sdb_event(struct snd_soc_dapm_widget *w,
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
 		gpiod_set_value_cansleep(rt1015p->sdb, 1);
-		dev_dbg(component->dev, "set sdb to 1");
+		dev_info(component->dev, "set sdb to 1");
 
 		if (!rt1015p->calib_done) {
 			msleep(300);
@@ -46,7 +46,7 @@ static int rt1015p_sdb_event(struct snd_soc_dapm_widget *w,
 		break;
 	case SND_SOC_DAPM_POST_PMD:
 		gpiod_set_value_cansleep(rt1015p->sdb, 0);
-		dev_dbg(component->dev, "set sdb to 0");
+		dev_info(component->dev, "set sdb to 0");
 		break;
 	default:
 		break;
@@ -126,6 +126,7 @@ static int rt1015p_platform_probe(struct platform_device *pdev)
 static const struct of_device_id rt1015p_device_id[] = {
 	{ .compatible = "realtek,rt1015p" },
 	{ .compatible = "realtek,rt1019p" },
+	{ .compatible = "richtek,rt9123" },
 	{}
 };
 MODULE_DEVICE_TABLE(of, rt1015p_device_id);
@@ -135,6 +136,7 @@ MODULE_DEVICE_TABLE(of, rt1015p_device_id);
 static const struct acpi_device_id rt1015p_acpi_match[] = {
 	{ "RTL1015", 0},
 	{ "RTL1019", 0},
+	{ "RT9123", 0},
 	{ },
 };
 MODULE_DEVICE_TABLE(acpi, rt1015p_acpi_match);

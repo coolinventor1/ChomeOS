@@ -135,7 +135,7 @@ int mtk_afe_fe_hw_params(struct snd_pcm_substream *substream,
 	if (afe->request_dram_resource)
 		afe->request_dram_resource(afe->dev);
 
-	dev_dbg(afe->dev,
+	dev_info(afe->dev,
 		"%s(), %s, ch %d, rate %d, fmt %d, dma_addr %pad, dma_area %px, dma_bytes 0x%zx\n",
 		 __func__, memif->data->name,
 		 channels, rate, format,

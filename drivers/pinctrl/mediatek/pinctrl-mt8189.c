@@ -1628,11 +1628,21 @@ static const char * const mt8189_pinctrl_register_base_names[] = {
 	"iocfg_rt_base"
 };
 
+static const struct mtk_eint_hw mt8189_eint_hw = {
+	.port_mask	= 0xf,
+	.ports		= 3,
+	.ap_num		= 210,
+	.db_cnt		= 32,
+	.db_time	= debounce_time_mt6765,
+};
+
 static const struct mtk_pin_soc mt8189_data = {
 	.reg_cal = mt8189_reg_cals,
 	.pins = mtk_pins_mt8189,
 	.npins = ARRAY_SIZE(mtk_pins_mt8189),
 	.ngrps = ARRAY_SIZE(mtk_pins_mt8189),
+	.eint_pin = eint_pins_mt8189,
+	.eint_hw = &mt8189_eint_hw,
 	.nfuncs = 8,
 	.gpio_m = 0,
 	.base_names = mt8189_pinctrl_register_base_names,

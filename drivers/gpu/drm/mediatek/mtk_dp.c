@@ -3252,6 +3252,7 @@ static int mtk_dp_resume(struct device *dev)
 	if (mtk_dp->bridge.type != DRM_MODE_CONNECTOR_eDP)
 		mtk_dp_hwirq_enable(mtk_dp, true);
 	mtk_dp_power_enable(mtk_dp);
+	mtk_dp->retry_times = 0;
 
 	dev_dbg(mtk_dp->dev, "%s usage_count %d\n", __func__,
 		atomic_read(&dev->power.usage_count));

@@ -52,7 +52,7 @@
 
 #define SYSTEM_STSTUS 0x45
 #define INTERFACE_CHANGE_INT 0x44
-#define HPD_STATUS_CHANGE 0x80
+#define HPD_STATUS_CHANGE 0x90
 #define HPD_STATUS 0x80
 
 #define TCPC_SWITCH_0 0xB4
@@ -524,6 +524,10 @@ struct anx7625_data {
 	int hpd_high_cnt;
 	int dp_en;
 	int hdcp_cp;
+	u8  downstream_lanes;
+	u8  downstream_bw_per_lane;
+	u32 downstream_total_bw;
+	u32 support_maxium_pixel_clock;
 	bool hdcp_key_exist;
 	bool hdcp_1_4;
 	bool dsc_en;
@@ -540,6 +544,8 @@ struct anx7625_data {
 	struct workqueue_struct *workqueue;
 	struct delayed_work hdcp_work;
 	struct workqueue_struct *hdcp_workqueue;
+	struct delayed_work lt_check_work;
+	struct workqueue_struct *lt_check_workqueue;
 	/* Lock for hdcp work queue */
 	struct mutex hdcp_state_lock;
 	enum anx7625_hdcp_state hdcp_state;

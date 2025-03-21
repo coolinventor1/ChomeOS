@@ -22,6 +22,30 @@
       },
       "revId": "eaa22df62fa7928bd6a8df2a1f18cf97973712ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12595e90_34d7dede",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-03-21T09:24:47Z",
+      "side": 1,
+      "message": "I add additional description in commit message to explain why MTK_DP_TOP_SWING_EMP is not working.",
+      "parentUuid": "d8078071_7aed451f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "eaa22df62fa7928bd6a8df2a1f18cf97973712ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,265 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40284efd_1bc9789a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-21T11:37:38Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tregmap_update_bits(mtk_dp-\u003ephy_regs,\n\t\t\t\t\t   PHYD_DIG_LAN0_OFFSET + DRIVING_FORCE,\n\t\t\t\t\t   EDP_TX_LN_VOLT_SWING_VAL_FLDMASK |\n\t\t\t\t\t   EDP_TX_LN_PRE_EMPH_VAL_FLDMASK,\n\t\t\t\t\t   swing_val \u003c\u003c 1 |\n\t\t\t\t\t   preemphasis \u003c\u003c 3);\n\n```",
+      "range": {
+        "startLine": 1044,
+        "startChar": 0,
+        "endLine": 1049,
+        "endChar": 22
+      },
+      "revId": "ea76eb5d021b2c29756a27abc3f30afd7b2b7acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577eb76d_ff85432c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-21T11:37:38Z",
+      "side": 1,
+      "message": "use `mtk_dp_update_bits()`",
+      "range": {
+        "startLine": 1079,
+        "startChar": 3,
+        "endLine": 1079,
+        "endChar": 21
+      },
+      "revId": "ea76eb5d021b2c29756a27abc3f30afd7b2b7acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28877d78_6ea624c0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-21T11:37:38Z",
+      "side": 1,
+      "message": "`/* offset: PHYD_OFFSET */` or anything appriopriate.",
+      "fixSuggestions": [
+        {
+          "fixId": "1052c755_77a35d6f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
+              "range": {
+                "startLine": 480,
+                "startChar": 0,
+                "endLine": 480,
+                "endChar": 0
+              },
+              "replacement": "/* offset: PHYD_OFFSET (0x3600) */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea76eb5d021b2c29756a27abc3f30afd7b2b7acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b4a183_a2fdfd8a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-21T11:37:38Z",
+      "side": 1,
+      "message": "`LANE*`?",
+      "fixSuggestions": [
+        {
+          "fixId": "9b853c13_32f3e6ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
+              "range": {
+                "startLine": 480,
+                "startChar": 0,
+                "endLine": 484,
+                "endChar": 0
+              },
+              "replacement": "#define PHYD_DIG_LANE0_OFFSET\t\t0x1000\n#define PHYD_DIG_LANE1_OFFSET\t\t0x1100\n#define PHYD_DIG_LANE2_OFFSET\t\t0x1200\n#define PHYD_DIG_LANE3_OFFSET\t\t0x1300\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea76eb5d021b2c29756a27abc3f30afd7b2b7acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa91d42_cefb2077",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-21T11:37:38Z",
+      "side": 1,
+      "message": "Maybe all these can be merged as one single helper:\n\n```suggestion\n#define PHYD_DIG_DRV_FORCE_LANE(lane)\t\t(0x1030 + 0x100*(lane))\n```\n\nand in driver\n```\nswitch (lane_num) {\ncase 0:\ncase 1:\ncase 2:\ncase 3:\n\tregmap_update_bits(mtk_dp-\u003ephy_regs,\n\t\t\t   PHYD_DIG_DRV_FORCE_LANE(lane_num),\n\t\t\t   EDP_TX_LN_VOLT_SWING_VAL_FLDMASK |\n\t\t\t   EDP_TX_LN_PRE_EMPH_VAL_FLDMASK,\n\t\t\t   swing_val \u003c\u003c 1 |\n\t\t\t   preemphasis \u003c\u003c 3);\n\tbreak;\ndefault:\n\tbreak;\n}\n```",
+      "fixSuggestions": [
+        {
+          "fixId": "4e0dc4c4_60eeed6d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
+              "range": {
+                "startLine": 480,
+                "startChar": 0,
+                "endLine": 485,
+                "endChar": 0
+              },
+              "replacement": "#define DP_PHY_DIG_GLB_STATUS_0\t\t0x146c\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea76eb5d021b2c29756a27abc3f30afd7b2b7acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3146ecf3_6300472e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-21T11:37:38Z",
+      "side": 1,
+      "message": "Unused",
+      "fixSuggestions": [
+        {
+          "fixId": "0c111ab6_74c9ca31",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
+              "range": {
+                "startLine": 484,
+                "startChar": 0,
+                "endLine": 485,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "ea76eb5d021b2c29756a27abc3f30afd7b2b7acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab187cf_8e616985",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-21T11:37:38Z",
+      "side": 1,
+      "message": "unused.",
+      "revId": "ea76eb5d021b2c29756a27abc3f30afd7b2b7acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a280a16e_04b9e1e9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-21T11:37:38Z",
+      "side": 1,
+      "message": "unused",
+      "revId": "ea76eb5d021b2c29756a27abc3f30afd7b2b7acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc8ad7c2_34e40c67",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-21T11:37:38Z",
+      "side": 1,
+      "message": "Please refer to the existing lines and realign tabs for all the newly added lines here.",
+      "range": {
+        "startLine": 491,
+        "startChar": 24,
+        "endLine": 491,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6efa633f_ba79a3b3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dp_reg.h",
+              "range": {
+                "startLine": 491,
+                "startChar": 0,
+                "endLine": 493,
+                "endChar": 0
+              },
+              "replacement": "#define RG_DSI_DEM_EN\t\t\t0x500\n#define DSI_DE_EMPHASIS_ENABLE\tBIT(1)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ea76eb5d021b2c29756a27abc3f30afd7b2b7acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

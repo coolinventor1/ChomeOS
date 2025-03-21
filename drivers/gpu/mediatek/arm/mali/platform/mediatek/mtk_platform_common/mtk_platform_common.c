@@ -16,10 +16,14 @@
 #include "ged_type.h"
 
 #include "mtk_platform_dvfs.h"
+#include "mali_kbase_config_defaults.h"
+#include "csf/ipa_control/mali_kbase_csf_ipa_control.h"
 
 #ifdef MALI_MTK_DEVFREQ_GOVERNOR
 #include "mtk_platform_devfreq_governor.h"
 #endif /* MALI_MTK_DEVFREQ_GOVERNOR */
+
+#define KBASE_PM_TIME_SHIFT 8
 
 static bool mfg_powered;
 static DEFINE_MUTEX(mfg_pm_lock);

@@ -94,6 +94,7 @@
 		regulator-min-microvolt = <1000000>;
 		regulator-max-microvolt = <1000000>;
 		enable-active-high;
+		regulator-enable-ramp-delay = <2000>;
 		gpio = <&pio 135 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&hdmi_pwr_pins>;

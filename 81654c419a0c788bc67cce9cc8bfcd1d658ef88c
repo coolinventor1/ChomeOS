@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88771825_6897dedc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-21T11:40:06Z",
+      "side": 1,
+      "message": "`mediatek: mt8196:`",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "81654c419a0c788bc67cce9cc8bfcd1d658ef88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3606a1e_4020930c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-21T11:40:06Z",
+      "side": 1,
+      "message": "sort headers",
+      "revId": "81654c419a0c788bc67cce9cc8bfcd1d658ef88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a45099f8_0ab8458b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 4071,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-21T11:40:06Z",
+      "side": 1,
+      "message": "All these (including OPP table and mmdvfs nodes) don\u0027t have an IO address, so move them outside of the soc node.",
+      "revId": "81654c419a0c788bc67cce9cc8bfcd1d658ef88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f5db72_0528cb1c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 4247,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-21T11:40:06Z",
+      "side": 1,
+      "message": "just to point out that these two clocks are the same, is that expected?",
+      "range": {
+        "startLine": 4247,
+        "startChar": 21,
+        "endLine": 4247,
+        "endChar": 36
+      },
+      "revId": "81654c419a0c788bc67cce9cc8bfcd1d658ef88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b640b6b1_cf3f4759",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 4270,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-21T11:40:06Z",
+      "side": 1,
+      "message": "nit: maybe also make it 3-item-in-1-row style so it\u0027s easier to map to the above.",
+      "fixSuggestions": [
+        {
+          "fixId": "965a994f_d5325e6d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 4270,
+                "startChar": 0,
+                "endLine": 4277,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tmediatek,mmdvfs-user-names \u003d\n\t\t\t\t\"user-disp\", \"user-mdp\", \"user-mml\", \"user-smi\",\n\t\t\t\t\"user-jpegdec\", \"user-jpegenc\", \"user-venc\", \"user-vfmt\",\n\t\t\t\t\"user-img\", \"user-cam\", \"user-vcore\", \"user-vmm\",\n\t\t\t\t\"user-vdisp\", \"user-vdec\", \"dummy-dis\", \"dummy-mdp\",\n\t\t\t\t\"dummy-mml\", \"dummy-smi\", \"dummy-ven\", \"dummy-vde\",\n\t\t\t\t\"dummy-img\", \"dummy-cam\", \"user-img-smi\", \"user-vcp-smi\";\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+              "range": {
+                "startLine": 4295,
+                "startChar": 0,
+                "endLine": 4298,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclock-names \u003d\n\t\t\t\t\"user-vcore\", \"user-vmm\", \"user-vdisp\", \"user-vdec\",\n\t\t\t\t\"dummy-dis\", \"dummy-mdp\", \"dummy-mml\", \"dummy-smi\", \"dummy-ven\",\n\t\t\t\t\"dummy-vde\", \"dummy-img\", \"dummy-cam\";\n"
+            }
+          ]
+        }
+      ],
+      "revId": "81654c419a0c788bc67cce9cc8bfcd1d658ef88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

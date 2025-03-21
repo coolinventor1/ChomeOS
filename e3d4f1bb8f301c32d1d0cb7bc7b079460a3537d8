@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b758b02e_657c9ebf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-03-21T05:07:57Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8719821947470060961) is being automatically retried for the following reasons:\n- Some tests are now retryable:atlas-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "e3d4f1bb8f301c32d1d0cb7bc7b079460a3537d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

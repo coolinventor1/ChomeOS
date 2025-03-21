@@ -842,7 +842,7 @@ static ssize_t mtk_dp_aux_transfer_v2(struct drm_dp_aux *mtk_aux,
 	return ret;
 }
 
-static void mtk_dp_aux_swap_enable_v2(struct mtk_dp *mtk_dp)
+void mtk_dp_aux_swap_enable_v2(struct mtk_dp *mtk_dp)
 {
 	WRITE_2BYTE_MASK(mtk_dp, REG_360C_AUX_TX_P0,
 			 1 << AUX_SWAP_AUX_TX_P0_FLDMASK_POS,
@@ -852,7 +852,7 @@ static void mtk_dp_aux_swap_enable_v2(struct mtk_dp *mtk_dp)
 			AUX_SWAP_TX_AUX_TX_P0_FLDMASK);
 }
 
-static void mtk_dp_aux_swap_disable_v2(struct mtk_dp *mtk_dp)
+void mtk_dp_aux_swap_disable_v2(struct mtk_dp *mtk_dp)
 {
 	WRITE_2BYTE_MASK(mtk_dp, REG_360C_AUX_TX_P0, 0,
 			 AUX_SWAP_AUX_TX_P0_FLDMASK);
@@ -2885,22 +2885,22 @@ static void mtk_dp_phy_set_rate_param_v2(struct mtk_dp *mtk_dp, enum dp_link_rat
 	switch (val) {
 	case DP_LINK_RATE_RBR:
 		/* Set gear : 0x0 : RBR, 0x1 : HBR, 0x2 : HBR2, 0x3 : HBR3 */
-		PHY_WRITE_4BYTE(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_BIT_RATE, 0x0);
+		PHY_WRITE_4BYTE(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + DP_PHY_DIG_BIT_RATE, 0x0);
 		break;
 
 	case DP_LINK_RATE_HBR:
 		/* Set gear : 0x0 : RBR, 0x1 : HBR, 0x2 : HBR2, 0x3 : HBR3 */
-		PHY_WRITE_4BYTE(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_BIT_RATE, 0x1);
+		PHY_WRITE_4BYTE(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + DP_PHY_DIG_BIT_RATE, 0x1);
 		break;
 
 	case DP_LINK_RATE_HBR2:
 		/* Set gear : 0x0 : RBR, 0x1 : HBR, 0x2 : HBR2, 0x3 : HBR3 */
-		PHY_WRITE_4BYTE(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_BIT_RATE, 0x2);
+		PHY_WRITE_4BYTE(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + DP_PHY_DIG_BIT_RATE, 0x2);
 		break;
 
 	case DP_LINK_RATE_HBR3:
 		/* Set gear : 0x0 : RBR, 0x1 : HBR, 0x2 : HBR2, 0x3 : HBR3 */
-		PHY_WRITE_4BYTE(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_BIT_RATE, 0x3);
+		PHY_WRITE_4BYTE(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + DP_PHY_DIG_BIT_RATE, 0x3);
 		break;
 	default:
 		break;
@@ -2919,10 +2919,10 @@ static void mtk_dp_phy_set_lane_pwr_v2(struct mtk_dp *mtk_dp, enum dp_lane_count
 
 	do {
 		power_bmp |= BIT(power_indx);
-		PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_TX_CTL_0,
+		PHY_WRITE_BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + DP_PHY_DIG_TX_CTL_0,
 				    power_bmp << TX_LN_EN_FLDMASK_POS,
 				TX_LN_EN_FLDMASK);
-		drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] set lane pwr %x\n", (PHY_READ_BYTE(mtk_dp, PHYD_DIG_GLB_OFFSET
+		drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] set lane pwr %x\n", (PHY_READ_BYTE(mtk_dp, mtk_dp->data->phyd_dig_glb_offset
 						+ DP_PHY_DIG_TX_CTL_0) &
 					TX_LN_EN_FLDMASK) >> TX_LN_EN_FLDMASK_POS);
 	} while (--power_indx >= 0);
@@ -2930,17 +2930,17 @@ static void mtk_dp_phy_set_lane_pwr_v2(struct mtk_dp *mtk_dp, enum dp_lane_count
 
 static void mtk_dp_phy_clear_lane_pwr_v2(struct mtk_dp *mtk_dp)
 {
-	u8 power_bmp = (PHY_READ_BYTE(mtk_dp, PHYD_DIG_GLB_OFFSET
-				      + DP_PHY_DIG_TX_CTL_0) &
-				      TX_LN_EN_FLDMASK) >> TX_LN_EN_FLDMASK_POS;
+	u8 power_bmp = (PHY_READ_BYTE(mtk_dp, mtk_dp->data->phyd_dig_glb_offset
+							+ DP_PHY_DIG_TX_CTL_0) &
+						TX_LN_EN_FLDMASK) >> TX_LN_EN_FLDMASK_POS;
 
 	do {
 		power_bmp >>= 1;
-		PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_TX_CTL_0,
+		PHY_WRITE_BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + DP_PHY_DIG_TX_CTL_0,
 				    power_bmp << TX_LN_EN_FLDMASK_POS,
 				    TX_LN_EN_FLDMASK);
 		drm_dbg_kms(mtk_dp->drm_dev,
-			    "[DPTX] clear lane pwr %x\n", (PHY_READ_BYTE(mtk_dp, PHYD_DIG_GLB_OFFSET
+			    "[DPTX] clear lane pwr %x\n", (PHY_READ_BYTE(mtk_dp, mtk_dp->data->phyd_dig_glb_offset
 							     + DP_PHY_DIG_TX_CTL_0) &
 							     TX_LN_EN_FLDMASK) >> TX_LN_EN_FLDMASK_POS);
 	} while (power_bmp > 0);
@@ -2948,9 +2948,9 @@ static void mtk_dp_phy_clear_lane_pwr_v2(struct mtk_dp *mtk_dp)
 
 static void mtk_dp_phy_power_on_v2(struct mtk_dp *mtk_dp)
 {
-	PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_PLL_CTL_0,
+	PHY_WRITE_BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + DP_PHY_DIG_PLL_CTL_0,
 			    0x1 << FORCE_PWR_STATE_EN_FLDMASK_POS, FORCE_PWR_STATE_EN_FLDMASK);
-	PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_PLL_CTL_0,
+	PHY_WRITE_BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + DP_PHY_DIG_PLL_CTL_0,
 			    0x3 << FORCE_PWR_STATE_VAL_FLDMASK_POS, FORCE_PWR_STATE_VAL_FLDMASK);
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] DP PHYD power on\n");
@@ -2960,14 +2960,14 @@ static void mtk_dp_phy_power_down_v2(struct mtk_dp *mtk_dp)
 {
 	mtk_dp_phy_clear_lane_pwr_v2(mtk_dp);
 
-	PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_PLL_CTL_0,
+	PHY_WRITE_BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + DP_PHY_DIG_PLL_CTL_0,
 			    0x1 << FORCE_PWR_STATE_EN_FLDMASK_POS, FORCE_PWR_STATE_EN_FLDMASK);
 	/* power off TPLL and Lane */
-	PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_PLL_CTL_0,
+	PHY_WRITE_BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + DP_PHY_DIG_PLL_CTL_0,
 			    0x1 << FORCE_PWR_STATE_VAL_FLDMASK_POS, FORCE_PWR_STATE_VAL_FLDMASK);
 
-	PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_SW_RST, 0, BIT(1) | BIT(3));
-	PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_SW_RST,
+	PHY_WRITE_BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + DP_PHY_DIG_SW_RST, 0, BIT(1) | BIT(3));
+	PHY_WRITE_BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + DP_PHY_DIG_SW_RST,
 			    BIT(1) | BIT(3), BIT(1) | BIT(3));
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] DP PHYD power down\n");
@@ -2975,64 +2975,64 @@ static void mtk_dp_phy_power_down_v2(struct mtk_dp *mtk_dp)
 
 static void mtk_dp_phy_reset_swing_pre_v2(struct mtk_dp *mtk_dp)
 {
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN0_OFFSET + DRIVING_FORCE,
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + DRIVING_FORCE,
 			     (0x1 << DP_TX_FORCE_VOLT_SWING_EN_FLDMASK_POS),
-			     DP_TX_FORCE_VOLT_SWING_EN_FLDMASK);
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN0_OFFSET + DRIVING_FORCE,
+			 DP_TX_FORCE_VOLT_SWING_EN_FLDMASK);
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + DRIVING_FORCE,
 			     (0x1 << DP_TX_FORCE_PRE_EMPH_EN_FLDMASK_POS),
-			     DP_TX_FORCE_PRE_EMPH_EN_FLDMASK);
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN1_OFFSET + DRIVING_FORCE,
+			 DP_TX_FORCE_PRE_EMPH_EN_FLDMASK);
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan1_offset + DRIVING_FORCE,
 			     (0x1 << DP_TX_FORCE_VOLT_SWING_EN_FLDMASK_POS),
-			     DP_TX_FORCE_VOLT_SWING_EN_FLDMASK);
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN1_OFFSET + DRIVING_FORCE,
+			 DP_TX_FORCE_VOLT_SWING_EN_FLDMASK);
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan1_offset + DRIVING_FORCE,
 			     (0x1 << DP_TX_FORCE_PRE_EMPH_EN_FLDMASK_POS),
-			     DP_TX_FORCE_PRE_EMPH_EN_FLDMASK);
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN2_OFFSET + DRIVING_FORCE,
+			 DP_TX_FORCE_PRE_EMPH_EN_FLDMASK);
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan2_offset + DRIVING_FORCE,
 			     (0x1 << DP_TX_FORCE_VOLT_SWING_EN_FLDMASK_POS),
-			     DP_TX_FORCE_VOLT_SWING_EN_FLDMASK);
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN2_OFFSET + DRIVING_FORCE,
+			 DP_TX_FORCE_VOLT_SWING_EN_FLDMASK);
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan2_offset + DRIVING_FORCE,
 			     (0x1 << DP_TX_FORCE_PRE_EMPH_EN_FLDMASK_POS),
-			     DP_TX_FORCE_PRE_EMPH_EN_FLDMASK);
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN3_OFFSET + DRIVING_FORCE,
+			 DP_TX_FORCE_PRE_EMPH_EN_FLDMASK);
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan3_offset + DRIVING_FORCE,
 			     (0x1 << DP_TX_FORCE_VOLT_SWING_EN_FLDMASK_POS),
-			     DP_TX_FORCE_VOLT_SWING_EN_FLDMASK);
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN3_OFFSET + DRIVING_FORCE,
+			 DP_TX_FORCE_VOLT_SWING_EN_FLDMASK);
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan3_offset + DRIVING_FORCE,
 			     (0x1 << DP_TX_FORCE_PRE_EMPH_EN_FLDMASK_POS),
 			     DP_TX_FORCE_PRE_EMPH_EN_FLDMASK);
 
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN0_OFFSET + DRIVING_FORCE,
-			     0,
-			     DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN0_OFFSET + DRIVING_FORCE,
-			     0,
-			     DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK);
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN1_OFFSET + DRIVING_FORCE,
-			     0,
-			     DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN1_OFFSET + DRIVING_FORCE,
-			     0,
-			     DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK);
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN2_OFFSET + DRIVING_FORCE,
-			     0,
-			     DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN2_OFFSET + DRIVING_FORCE,
-			     0,
-			     DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK);
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN3_OFFSET + DRIVING_FORCE,
-			     0,
-			     DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
-	PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN3_OFFSET + DRIVING_FORCE,
-			     0,
-			     DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK);
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + DRIVING_FORCE,
+			     (0x0 << DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK_POS),
+			 DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + DRIVING_FORCE,
+			     (0x0  << DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK_POS),
+			 DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK);
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan1_offset + DRIVING_FORCE,
+			     (0x0 << DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK_POS),
+			 DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan1_offset + DRIVING_FORCE,
+			     (0x0 << DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK_POS),
+			 DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK);
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan2_offset + DRIVING_FORCE,
+			     (0x0 << DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK_POS),
+			 DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan2_offset + DRIVING_FORCE,
+			     (0x0 << DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK_POS),
+			 DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK);
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan3_offset + DRIVING_FORCE,
+			     (0x0 << DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK_POS),
+			 DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
+	PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan3_offset + DRIVING_FORCE,
+			     (0x0 << DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK_POS),
+			 DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK);
 }
 
 static void mtk_dp_phy_ssc_enable_v2(struct mtk_dp *mtk_dp, bool enable)
 {
 	if (enable)
-		PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_PLL_CTL_1,
+		PHY_WRITE_BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + DP_PHY_DIG_PLL_CTL_1,
 				    0x1 << TPLL_SSC_EN_FLDMASK_POS, TPLL_SSC_EN_FLDMASK);
 	else
-		PHY_WRITE_BYTE_MASK(mtk_dp, PHYD_DIG_GLB_OFFSET + DP_PHY_DIG_PLL_CTL_1,
+		PHY_WRITE_BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + DP_PHY_DIG_PLL_CTL_1,
 				    0x0, TPLL_SSC_EN_FLDMASK);
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] Phy SSC enable = %d\n", enable);
@@ -3065,11 +3065,13 @@ static void mtk_dp_phy_4lane_enable_v2(struct mtk_dp *mtk_dp)
 	value = (BIT(12) | BIT(13));
 
 	tmp = readl(mtk_dp->phy_mux_regs);
-	tmp |= BIT(19);
+	tmp |= mtk_dp->data->phy_4lane_ctrl_bit;
 	writel(tmp, mtk_dp->phy_mux_regs);
 
-	for (i = 1; i <= lane_count; i++)
-		PHY_WRITE_2BYTE_MASK(mtk_dp, 0x0100 * i, value, (BIT(12) | BIT(13)));
+	if (mtk_dp->data->need_phy_lane_enable_set) {
+		for (i = 1; i <= lane_count; i++)
+			PHY_WRITE_2BYTE_MASK(mtk_dp, 0x0100 * i, value, (BIT(12) | BIT(13)));
+	}
 }
 
 static void mtk_dp_phy_4lane_disable_v2(struct mtk_dp *mtk_dp)
@@ -3083,40 +3085,46 @@ static void mtk_dp_phy_4lane_disable_v2(struct mtk_dp *mtk_dp)
 	value = BIT(12);
 
 	tmp = readl(mtk_dp->phy_mux_regs);
-	tmp &= ~BIT(19);
+	tmp &= ~mtk_dp->data->phy_4lane_ctrl_bit;
 	writel(tmp, mtk_dp->phy_mux_regs);
 
-	for (i = 1; i <= lane_count; i++)
-		PHY_WRITE_2BYTE_MASK(mtk_dp, 0x0100 * i, value, (BIT(12) | BIT(13)));
+	if (mtk_dp->data->need_phy_lane_enable_set) {
+		for (i = 1; i <= lane_count; i++)
+			PHY_WRITE_2BYTE_MASK(mtk_dp, 0x0100 * i, value, (BIT(12) | BIT(13)));
+	}
 }
 
-static void mtk_dp_phy_flip_enable_v2(struct mtk_dp *mtk_dp)
+void mtk_dp_phy_flip_enable_v2(struct mtk_dp *mtk_dp)
 {
 	u32 tmp;
 
-	PHY_WRITE_BYTE(mtk_dp, 0x01A0, 0x47);
-	PHY_WRITE_BYTE(mtk_dp, 0x02A0, 0x47);
-	PHY_WRITE_BYTE(mtk_dp, 0x03A0, 0x46);
-	PHY_WRITE_BYTE(mtk_dp, 0x04A0, 0x46);
+	if (mtk_dp->data->need_phy_flip_set) {
+		PHY_WRITE_BYTE(mtk_dp, 0x01A0, 0x47);
+		PHY_WRITE_BYTE(mtk_dp, 0x02A0, 0x47);
+		PHY_WRITE_BYTE(mtk_dp, 0x03A0, 0x46);
+		PHY_WRITE_BYTE(mtk_dp, 0x04A0, 0x46);
+	}
 
 	tmp = readl(mtk_dp->phy_mux_regs);
-	tmp |= BIT(18);
+	tmp |= mtk_dp->data->phy_flip_ctrl_bit;
 	writel(tmp, mtk_dp->phy_mux_regs);
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] Swap enable\n");
 }
 
-static void mtk_dp_phy_flip_disable_v2(struct mtk_dp *mtk_dp)
+void mtk_dp_phy_flip_disable_v2(struct mtk_dp *mtk_dp)
 {
 	u32 tmp;
 
-	PHY_WRITE_BYTE(mtk_dp, 0x01a0, 0x46);
-	PHY_WRITE_BYTE(mtk_dp, 0x02a0, 0x46);
-	PHY_WRITE_BYTE(mtk_dp, 0x03a0, 0x47);
-	PHY_WRITE_BYTE(mtk_dp, 0x04a0, 0x47);
+	if (mtk_dp->data->need_phy_flip_set) {
+		PHY_WRITE_BYTE(mtk_dp, 0x01A0, 0x46);
+		PHY_WRITE_BYTE(mtk_dp, 0x02A0, 0x46);
+		PHY_WRITE_BYTE(mtk_dp, 0x03A0, 0x47);
+		PHY_WRITE_BYTE(mtk_dp, 0x04A0, 0x47);
+	}
 
 	tmp = readl(mtk_dp->phy_mux_regs);
-	tmp &= ~BIT(18);
+	tmp &= ~mtk_dp->data->phy_flip_ctrl_bit;
 	writel(tmp, mtk_dp->phy_mux_regs);
 
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] Swap disable\n");
@@ -3127,8 +3135,8 @@ static void mtk_dp_phy_set_param_v2(struct mtk_dp *mtk_dp)
 	u8 i;
 
 	const u32 phyd_dig_lan_base_addr[4] = {
-		PHYD_DIG_LAN0_OFFSET, PHYD_DIG_LAN1_OFFSET,
-		PHYD_DIG_LAN2_OFFSET, PHYD_DIG_LAN3_OFFSET};
+		mtk_dp->data->phyd_dig_lan0_offset, mtk_dp->data->phyd_dig_lan1_offset,
+		mtk_dp->data->phyd_dig_lan2_offset, mtk_dp->data->phyd_dig_lan3_offset};
 
 	/* 4-1. PLL */
 	PHY_WRITE_BYTE_MASK(mtk_dp, 0x0614, BIT(0), BIT(0));
@@ -3148,6 +3156,9 @@ static void mtk_dp_phy_set_param_v2(struct mtk_dp *mtk_dp)
 
 static void mtk_dp_phy_setting_v2(struct mtk_dp *mtk_dp)
 {
+	if(mtk_dp->data->phy_patch)
+		mtk_dp->data->phy_patch(mtk_dp);
+
 	/* step1: phy init */
 	if (mtk_dp->training_info.max_link_lane_count == DP_4LANE)
 		mtk_dp_phy_4lane_enable_v2(mtk_dp);
@@ -3444,37 +3455,37 @@ static bool mtk_dp_swingt_set_pre_emphasis_v2(struct mtk_dp *mtk_dp,
 
 	switch (lane_num) {
 	case DP_LANE0:
-		PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN0_OFFSET + DRIVING_FORCE,
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + DRIVING_FORCE,
 				     (swing_level << DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK_POS),
-				     DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
-		PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN0_OFFSET + DRIVING_FORCE,
+				 DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + DRIVING_FORCE,
 				     (pre_emphasis_level << DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK_POS),
 				     DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK);
 		break;
 
 	case DP_LANE1:
-		PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN1_OFFSET + DRIVING_FORCE,
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan1_offset + DRIVING_FORCE,
 				     (swing_level << DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK_POS),
-				     DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
-		PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN1_OFFSET + DRIVING_FORCE,
+				 DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan1_offset + DRIVING_FORCE,
 				     (pre_emphasis_level << DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK_POS),
 				     DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK);
 		break;
 
 	case DP_LANE2:
-		PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN2_OFFSET + DRIVING_FORCE,
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan2_offset + DRIVING_FORCE,
 				     (swing_level << DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK_POS),
-				     DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
-		PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN2_OFFSET + DRIVING_FORCE,
+				 DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan2_offset + DRIVING_FORCE,
 				     (pre_emphasis_level << DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK_POS),
 				     DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK);
 		break;
 
 	case DP_LANE3:
-		PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN3_OFFSET + DRIVING_FORCE,
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan3_offset + DRIVING_FORCE,
 				     (swing_level << DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK_POS),
-				     DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
-		PHY_WRITE_4BYTE_MASK(mtk_dp, PHYD_DIG_LAN3_OFFSET + DRIVING_FORCE,
+				 DP_TX_FORCE_VOLT_SWING_VAL_FLDMASK);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan3_offset + DRIVING_FORCE,
 				     (pre_emphasis_level << DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK_POS),
 				     DP_TX_FORCE_PRE_EMPH_VAL_FLDMASK);
 		break;
@@ -3522,7 +3533,7 @@ static void mtk_dp_set_lane_count_v2(struct mtk_dp *mtk_dp, const enum dp_lane_c
 		return;
 	}
 
-	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
+	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++) {
 		reg_offset = DP_REG_OFFSET(encoder_id);
 
 		WRITE_BYTE_MASK(mtk_dp, REG_3000_DP_ENCODER0_P0 + reg_offset,
@@ -3553,7 +3564,7 @@ static void mtk_dp_set_enhanced_frame_mode_v2(struct mtk_dp *mtk_dp, bool enable
 	enum dp_encoder_id encoder_id;
 	u32 reg_offset;
 
-	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
+	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++) {
 		reg_offset = DP_REG_OFFSET(encoder_id);
 
 		if (enable)
@@ -3992,15 +4003,15 @@ static void mtk_dp_init_variable_v2(struct mtk_dp *mtk_dp)
 	enum dp_encoder_id encoder_id;
 
 	mtk_dp->training_info.dp_version = DP_VER_14;
-	mtk_dp->training_info.max_link_rate = DP_SUPPORT_MAX_LINKRATE;
-	mtk_dp->training_info.max_link_lane_count = DP_SUPPORT_MAX_LANECOUNT;
+	mtk_dp->training_info.max_link_rate = mtk_dp->data->support_max_linkrate;
+	mtk_dp->training_info.max_link_lane_count = mtk_dp->data->support_max_lanecount;
 	mtk_dp->training_info.sink_ext_cap_en = false;
 	mtk_dp->training_info.sink_ssc_en = false;
 	mtk_dp->training_info.tps3_support = true;
 	mtk_dp->training_info.tps4_support = true;
 	mtk_dp->training_info.phy_status = HPD_INITIAL_STATE;
 	mtk_dp->training_info.cable_plug_in = false;
-	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
+	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++) {
 		mtk_dp->info[encoder_id].depth = DP_COLOR_DEPTH_8BIT;
 		memset(&mtk_dp->info[encoder_id].dp_output_timing, 0,
 		       sizeof(struct dp_timing_parameter));
@@ -4027,7 +4038,7 @@ static void mtk_dp_initial_setting_v2(struct mtk_dp *mtk_dp)
 
 	mtk_dp_fec_init_setting_v2(mtk_dp);
 
-	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
+	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++) {
 		reg_offset = DP_REG_OFFSET(encoder_id);
 		WRITE_4BYTE_MASK(mtk_dp, REG_31EC_DP_ENCODER0_P0  + reg_offset, BIT(4), BIT(4));
 		WRITE_4BYTE_MASK(mtk_dp, REG_304C_DP_ENCODER0_P0  + reg_offset, 0, BIT(8));
@@ -4125,12 +4136,12 @@ static void mtk_dp_init_port_v2(struct mtk_dp *mtk_dp)
 	mtk_dp_init_variable_v2(mtk_dp);
 
 	mtk_dp_fec_disable_v2(mtk_dp);
-	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++)
+	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++)
 		mtk_dp_dsc_disable_v2(mtk_dp, encoder_id);
 
 	mtk_dp_initial_setting_v2(mtk_dp);
 	mtk_dp_aux_setting_v2(mtk_dp);
-	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++)
+	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++)
 		mtk_dp_digital_setting_v2(mtk_dp, encoder_id);
 
 	mtk_dp_analog_power_on_v2(mtk_dp);
@@ -4165,7 +4176,7 @@ static void mtk_dp_disconnect_release_v2(struct mtk_dp *mtk_dp)
 	mtk_dp_phy_set_idle_pattern_v2(mtk_dp, true);
 	mtk_dp_fec_disable_v2(mtk_dp);
 
-	for (i = 0; i < DP_ENCODER_NUM; i++)
+	for (i = 0; i < mtk_dp->data->encoder_num; i++)
 		mtk_dp_dsc_disable_v2(mtk_dp, i);
 
 	mtk_dp_analog_power_off_v2(mtk_dp);
@@ -5437,7 +5448,7 @@ static int mtk_dp_audio_hw_params_v2(struct device *dev, void *data,
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 	enum dp_encoder_id encoder_id;
 
-	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++) {
+	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++) {
 		mtk_dp->info[encoder_id].audio_cur_cfg.channels = params->cea.channels;
 		mtk_dp->info[encoder_id].audio_cur_cfg.word_length_bits = params->sample_width;
 		mtk_dp->info[encoder_id].audio_cur_cfg.sample_rate = params->sample_rate;
@@ -5453,7 +5464,7 @@ static int mtk_dp_audio_startup_v2(struct device *dev, void *data)
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 	enum dp_encoder_id encoder_id;
 
-	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++)
+	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++)
 		mtk_dp_audio_mute_v2(mtk_dp, encoder_id, false);
 
 	return 0;
@@ -5464,7 +5475,7 @@ static void mtk_dp_audio_shutdown_v2(struct device *dev, void *data)
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 	enum dp_encoder_id encoder_id;
 
-	for (encoder_id = 0; encoder_id < DP_ENCODER_NUM; encoder_id++)
+	for (encoder_id = 0; encoder_id < mtk_dp->data->encoder_num; encoder_id++)
 		mtk_dp_audio_mute_v2(mtk_dp, encoder_id, true);
 }
 
@@ -5765,7 +5776,7 @@ static void mtk_dp_init_property_v2(struct mtk_dp *mtk_dp)
 	if (mtk_dp->init_property)
 		return;
 
-	for (i = 0; i < DP_ENCODER_NUM; i++) {
+	for (i = 0; i < mtk_dp->data->encoder_num; i++) {
 		bridge = devm_drm_of_get_bridge(mtk_dp->dev,
 						mtk_dp->dev->of_node, i, DP_ENCODER_ENDPOINT);
 		if (IS_ERR(bridge)) {
@@ -6026,7 +6037,7 @@ static int mtk_dp_dt_parse_pdata_v2(struct mtk_dp *mtk_dp,
 	return 0;
 }
 
-static void mtk_dp_enable_mac_power_v2(struct mtk_dp *mtk_dp)
+static void mtk_mt8196_dp_mac_power(struct mtk_dp *mtk_dp)
 {
 	writel((readl(mtk_dp->mac_power_regs) & ~BIT(0)), mtk_dp->mac_power_regs);
 	writel((readl(mtk_dp->mac_power_regs) | BIT(4)), mtk_dp->mac_power_regs);
@@ -6065,7 +6076,8 @@ static int mtk_dp_suspend_v2(struct device *dev)
 
 	mtk_dp_disconnect_release_v2(mtk_dp);
 
-	mtk_dp_disable_mac_power_v2(mtk_dp);
+	if (mtk_dp->data->mac_power)
+		mtk_dp->data->mac_power(mtk_dp);
 
 	clk_disable_unprepare(mtk_dp->pclk);
 
@@ -6103,7 +6115,8 @@ static int mtk_dp_resume_v2(struct device *dev)
 		return ret;
 	}
 
-	mtk_dp_enable_mac_power_v2(mtk_dp);
+	if (mtk_dp->data->mac_power)
+		mtk_dp->data->mac_power(mtk_dp);
 
 	mtk_dp_init_port_v2(mtk_dp);
 
@@ -6265,7 +6278,8 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 		return -ENOMEM;
 	}
 
-	mtk_dp_enable_mac_power_v2(mtk_dp);
+	if (mtk_dp->data->mac_power)
+		mtk_dp->data->mac_power(mtk_dp);
 
 	mtk_dp->pclk = devm_clk_get(mtk_dp->dev, "mux_dp");
 	if (IS_ERR(mtk_dp->pclk))
@@ -6321,6 +6335,88 @@ static SIMPLE_DEV_PM_OPS(mtk_dp_pm_ops,
 
 static const struct mtk_dp_efuse_fmt mt8196_dp_efuse_fmt[5] = {0};
 
+void mtk8189_dptx_phy_patch_v2(struct mtk_dp *mtk_dp)
+{
+	int laneoffset = 0x100;
+	int i =0;
+
+	dev_info(mtk_dp->dev, "dptx phy patch.\n");
+	PHY_WRITE_4BYTE(mtk_dp, mtk_dp->data->phyd_ana_glb_offset + dp_phy_glb_force_ctrl_00, 0x00000021);
+	PHY_WRITE_4BYTE(mtk_dp, mtk_dp->data->phyd_ana_lan0_offset + dp_phy_lane_tx_2, 0x0001000E);
+	PHY_WRITE_4BYTE(mtk_dp, mtk_dp->data->phyd_ana_lan1_offset + dp_phy_lane_tx_2, 0x0001000E);
+	PHY_WRITE_4BYTE(mtk_dp, mtk_dp->data->phyd_ana_lan2_offset + dp_phy_lane_tx_2, 0x0001000E);
+	PHY_WRITE_4BYTE(mtk_dp, mtk_dp->data->phyd_ana_lan3_offset + dp_phy_lane_tx_2, 0x0001000E);
+
+	PHY_WRITE_4BYTE(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + dp_phy_dig_glb_da_reg_00, 0x020FFF00);
+	PHY_WRITE_4BYTE(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + dp_phy_dig_glb_da_reg_01, 0x00020202);
+	PHY_WRITE_4BYTE(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + dp_phy_dig_glb_da_reg_02, 0x00A5231A);
+	PHY_WRITE_4BYTE(mtk_dp, mtk_dp->data->phyd_dig_glb_offset + dp_phy_dig_glb_da_reg_03, 0xDDE70305);
+
+	for (i = 0; i<4; i++) {
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_3,
+			(0x10 << xtp_ln_tx_lctxc0_sw0_pre0_fldmask_pos),
+			xtp_ln_tx_lctxc0_sw0_pre0_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_3,
+			(0x14 << xtp_ln_tx_lctxc0_sw0_pre1_fldmask_pos),
+			xtp_ln_tx_lctxc0_sw0_pre1_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_3,
+			(0x18 << xtp_ln_tx_lctxc0_sw0_pre2_fldmask_pos),
+			xtp_ln_tx_lctxc0_sw0_pre2_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_3,
+			(0x20 << xtp_ln_tx_lctxc0_sw0_pre3_fldmask_pos),
+			xtp_ln_tx_lctxc0_sw0_pre3_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_4,
+			(0x18 << xtp_ln_tx_lctxc0_sw1_pre0_fldmask_pos),
+			xtp_ln_tx_lctxc0_sw1_pre0_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_4,
+			(0x1E << xtp_ln_tx_lctxc0_sw1_pre1_fldmask_pos),
+			xtp_ln_tx_lctxc0_sw1_pre1_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_4,
+			(0x24 << xtp_ln_tx_lctxc0_sw1_pre2_fldmask_pos),
+			xtp_ln_tx_lctxc0_sw1_pre2_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_4,
+			(0x20 << xtp_ln_tx_lctxc0_sw2_pre0_fldmask_pos),
+			xtp_ln_tx_lctxc0_sw2_pre0_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_5,
+			(0x28 << xtp_ln_tx_lctxc0_sw2_pre1_fldmask_pos),
+			xtp_ln_tx_lctxc0_sw2_pre1_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_5,
+			(0x30 << xtp_ln_tx_lctxc0_sw3_pre0_fldmask_pos),
+			xtp_ln_tx_lctxc0_sw3_pre0_fldmask);
+
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_6,
+			(0x00 << xtp_ln_tx_lctxcp1_sw0_pre0_fldmask_pos),
+			xtp_ln_tx_lctxcp1_sw0_pre0_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_6,
+			(0x04 << xtp_ln_tx_lctxcp1_sw0_pre1_fldmask_pos),
+			xtp_ln_tx_lctxcp1_sw0_pre1_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_6,
+			(0x08 << xtp_ln_tx_lctxcp1_sw0_pre2_fldmask_pos),
+			xtp_ln_tx_lctxcp1_sw0_pre2_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_6,
+			(0x10 << xtp_ln_tx_lctxcp1_sw0_pre3_fldmask_pos),
+			xtp_ln_tx_lctxcp1_sw0_pre3_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_7,
+			(0x00 << xtp_ln_tx_lctxcp1_sw1_pre0_fldmask_pos),
+			xtp_ln_tx_lctxcp1_sw1_pre0_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_7,
+			(0x06 << xtp_ln_tx_lctxcp1_sw1_pre1_fldmask_pos),
+			xtp_ln_tx_lctxcp1_sw1_pre1_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_7,
+			(0x0C << xtp_ln_tx_lctxcp1_sw1_pre2_fldmask_pos),
+			xtp_ln_tx_lctxcp1_sw1_pre2_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_7,
+			(0x00 << xtp_ln_tx_lctxcp1_sw2_pre0_fldmask_pos),
+			xtp_ln_tx_lctxcp1_sw2_pre0_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_8,
+			(0x08 << xtp_ln_tx_lctxcp1_sw2_pre1_fldmask_pos),
+			xtp_ln_tx_lctxcp1_sw2_pre1_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp, mtk_dp->data->phyd_dig_lan0_offset + (i*laneoffset) + DRIVING_PARAM_8,
+			(0x00 << xtp_ln_tx_lctxcp1_sw3_pre0_fldmask_pos),
+			xtp_ln_tx_lctxcp1_sw3_pre0_fldmask);
+	}
+}
+
 static const struct mtk_dp_data mt8196_dp_data = {
 	.bridge_type = DRM_MODE_CONNECTOR_DisplayPort,
 	.smc_cmd = BIT(5),
@@ -6329,11 +6425,57 @@ static const struct mtk_dp_data mt8196_dp_data = {
 	.audio_m_div2_bit = 0,
 	.dsc_support = true,
 	.mst_support = true,
+	.mac_power = mtk_mt8196_dp_mac_power,
+	.phyd_dig_glb_offset = 0x1000,
+	.phyd_dig_lan0_offset = 0x1100,
+	.phyd_dig_lan1_offset = 0x1200,
+	.phyd_dig_lan2_offset = 0x1300,
+	.phyd_dig_lan3_offset = 0x1400,
+	.phyd_ana_glb_offset = 0x0,
+	.phyd_ana_lan0_offset = 0x100,
+	.phyd_ana_lan1_offset = 0x200,
+	.phyd_ana_lan2_offset = 0x300,
+	.phyd_ana_lan3_offset = 0x400,
+	.support_max_linkrate = DP_LINK_RATE_HBR3,
+	.support_max_lanecount = DP_2LANE,
+	.encoder_num = 0x2,
+	.need_phy_lane_enable_set = true,
+	.need_phy_flip_set = true,
+	.phy_4lane_ctrl_bit = BIT(19),
+	.phy_flip_ctrl_bit = BIT(18),
+};
+
+static const struct mtk_dp_data mt8189_dp_data = {
+	.bridge_type = DRM_MODE_CONNECTOR_DisplayPort,
+	.smc_cmd = BIT(5),
+	.efuse_fmt = mt8196_dp_efuse_fmt,
+	.audio_supported = true,
+	.audio_m_div2_bit = 0,
+	.dsc_support = true,
+	.phy_patch = mtk8189_dptx_phy_patch_v2,
+	.phyd_dig_glb_offset = 0x1400,
+	.phyd_dig_lan0_offset = 0x1000,
+	.phyd_dig_lan1_offset = 0x1100,
+	.phyd_dig_lan2_offset = 0x1200,
+	.phyd_dig_lan3_offset = 0x1300,
+	.phyd_ana_glb_offset = 0x400,
+	.phyd_ana_lan0_offset = 0x0,
+	.phyd_ana_lan1_offset = 0x100,
+	.phyd_ana_lan2_offset = 0x200,
+	.phyd_ana_lan3_offset = 0x300,
+	.support_max_linkrate = DP_LINK_RATE_HBR2,
+	.support_max_lanecount = DP_2LANE,
+	.encoder_num = 0x1,
+	.phy_4lane_ctrl_bit = BIT(8),
+	.phy_flip_ctrl_bit = BIT(7),
 };
 
 static const struct of_device_id mtk_dp_of_match_v2[] = {
 	{ .compatible = "mediatek,mt8196-dp-tx",
 		.data = &mt8196_dp_data,
+	},
+	{ .compatible = "mediatek,mt8189-dp-tx",
+		.data = &mt8189_dp_data,
 	},
 	{ },
 };

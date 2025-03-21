@@ -366,6 +366,26 @@
 		method = "smc";
 	};
 
+	clk_ao: clk-ao {
+		compatible = "simple-bus";
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+
+	clkitg: clkitg {
+		compatible = "simple-bus";
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+
+	clkchk {
+		compatible = "mediatek,mt8189-clkchk";
+	};
+
+	pdchk {
+		compatible = "mediatek,mt8189-pdchk";
+	};
+
 	clocks {
 		clk_null: clk-null {
 			compatible = "fixed-clock";
@@ -778,6 +798,15 @@
 		clock-frequency = <13000000>;
 	};
 
+	wl_info: wl-info@c2bf090 {
+		compatible = "mediatek,wl-info";
+		wl-support = <0>;
+		reg = <0 0x0c2bf090 0 0x10>, /*tcm sram base*/
+			<0 0x0c2c2f10 0 0x1520>; /*tcm wl-base sram*/
+		reg-names = "wl_sram_base",
+			"wl_tbl_base";
+	};
+
 	infra_iommu_m4: infra-iommu@10330000 {
 		compatible = "mediatek,mt8189-iommu-infra";
 		reg = <0 0x10330000 0 0x1000>;
@@ -822,41 +851,35 @@
 			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH 0>;
 		};
 
-		usb_dp_selector: usb-dp-selector@10011018 {
-			compatible = "mediatek,usb_dp_selector";
-			reg = <0 0x10011018 0 0x4>;
-			reg-names = "usb_dp_reg";
-			status = "disabled";
-
-			switches {
-				switch@0 {
-					compatible = "typec-switch";
-					reg = <0>;
-					mode-switch;
-
-					ports {
-						#address-cells = <1>;
-						#size-cells = <0>;
-						port@0 {
-							reg = <0>;
-						};
-					};
-				};
-
-				switch@1 {
-					compatible = "typec-switch";
-					reg = <1>;
-					mode-switch;
-
-					ports {
-						#address-cells = <1>;
-						#size-cells = <0>;
-						port@0 {
-							reg = <0>;
-						};
-					};
-				};
-			};
+		soc_dbg_error_flag: soc-dbg-error-flag@d01a000 {
+			compatible = "mediatek, soc-dbg-error-flag";
+			reg = <0 0x0d01a000 0 0x1000>;
+			interrupts = <GIC_SPI 225 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupt-names = "dbg-error-flag";
+			/* error flag mask description */
+			mcu2sub-emi-m1-parity-mask = <0x1>;
+			mcu2sub-emi-m0-parity-mask = <0x2>;
+			mcu2emi-m1-parity-mask = <0x4>;
+			mcu2emi-m0-parity-mask = <0x8>;
+			mcu2infra-reg-parity-mask = <0x10>;
+			infra-l3-cache2mcu-parity-mask = <0x20>;
+			emi-parity-cen-mask = <0x40>;
+			emi-parity-sub-cen-mask = <0x80>;
+			emi-parity-chan1-mask = <0x100>;
+			emi-parity-chan2-mask = <0x200>;
+			emi-parity-chan3-mask = <0x400>;
+			emi-parity-chan4-mask = <0x800>;
+			dramc-error-flag-ch-a-mask = <0x1000>;
+			dramc-error-flag-ch-b-mask = <0x2000>;
+			dramc-error-flag-ch-c-mask = <0x4000>;
+			dramc-error-flag-ch-d-mask = <0x8000>;
+			ap-tracker-timeout-mask = <0x10000>;
+			infra-tracker-timeout-mask = <0x20000>;
+			infra-lastbus-timeout-mask = <0x1000000>;
+			peri-lastbus-timeout-mask = <0x2000000>;
+			dram-md32-wdt-event-ch-a-mask = <0x8000000>;
+			dram-md32-wdt-event-ch-b-mask = <0x10000000>;
+			dram-md32-wdt-event-ch-c-mask = <0x20000000>;
 		};
 
 		pio: pinctrl@10005000 {
@@ -897,6 +920,55 @@
 			interrupt-controller;
 			interrupts = <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
 			#interrupt-cells = <2>;
+		};
+
+		usb_dp_selector: usb-dp-selector@10011018 {
+			compatible = "mediatek,usb_dp_selector";
+			reg = <0 0x10011018 0 0x4>;
+			reg-names = "usb_dp_reg";
+			status = "disabled";
+
+			switches {
+				switch@0 {
+					compatible = "typec-switch";
+					reg = <0>;
+					mode-switch;
+
+					ports {
+						#address-cells = <1>;
+						#size-cells = <0>;
+						port@0 {
+							reg = <0>;
+						};
+					};
+				};
+
+				switch@1 {
+					compatible = "typec-switch";
+					reg = <1>;
+					mode-switch;
+
+					ports {
+						#address-cells = <1>;
+						#size-cells = <0>;
+						port@0 {
+							reg = <0>;
+						};
+					};
+				};
+			};
+		};
+
+		emicen: emicen@10219000 {
+			compatible = "mediatek,mt8189-emicen";
+			reg = <0 0x10219000 0 0x1000>;
+			mediatek,emi-reg = <&emichn>;
+		};
+
+		emichn: emichn@10235000 {
+			compatible = "mediatek,common-emichn";
+			reg = <0 0x10235000 0 0x1000>,
+				<0 0x10245000 0 0x1000>;
 		};
 
 		uart0: serial@11001000 {
@@ -2805,6 +2877,11 @@
 			assigned-clock-parents = <&topckgen_clk CLK_TOP_UNIVPLL_D4>;
 			power-domains = <&scpsys MT8189_POWER_DOMAIN_VEN0>;
 			mediatek,scp = <&scp>;
+		};
+
+		emiisu {
+			compatible = "mediatek,common-emiisu";
+			ctrl-intf = <1>;
 		};
 	};
 };

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7858a2_c28a79a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3174565
+      },
+      "writtenOn": "2025-03-21T16:56:39Z",
+      "side": 1,
+      "message": "Hi Pin-yen,\n\nDo you need any input from our side to commit this change?\n\nBest regards,\nFaijur",
+      "revId": "5eb18423ad545c8ac904e929b2c4363c4530b721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

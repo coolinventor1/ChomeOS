@@ -1817,6 +1817,12 @@ static int it61620_poweron(struct it61620 *it61620)
 	}
 	it61620->powered = true;
 	it61620_reset_init(it61620);
+
+	if (it61620->it61620_i2c->irq) {
+		enable_irq(it61620->it61620_i2c->irq);
+		dev_dbg(dev, "enable irq %d\n",
+			it61620->it61620_i2c->irq);
+	}
 	dev_dbg(dev, "it61620 poweron end\n");
 	return 0;
 }
@@ -1830,6 +1836,12 @@ static int it61620_poweroff(struct it61620 *it61620)
 	if (!it61620->powered) {
 		dev_dbg(dev, "Already powered off");
 		return 0;
+	}
+
+	if (it61620->it61620_i2c->irq) {
+		disable_irq(it61620->it61620_i2c->irq);
+		dev_dbg(dev, "disable irq %d\n",
+			it61620->it61620_i2c->irq);
 	}
 
 	if (pdata->gpiod_reset)
@@ -1859,7 +1871,9 @@ static int it61620_poweroff(struct it61620 *it61620)
 			return err;
 		}
 	}
+
 	it61620->powered = false;
+
 	dev_dbg(dev, "it61620 poweroff\n");
 	return 0;
 }
@@ -2837,7 +2851,8 @@ static int it61620_probe(struct i2c_client *client)
 
 	ret = devm_request_threaded_irq(&client->dev, client->irq, NULL,
 					it61620_int_threaded_handler,
-					IRQF_TRIGGER_LOW | IRQF_ONESHOT,
+					IRQF_TRIGGER_LOW | IRQF_ONESHOT |
+					IRQF_NO_AUTOEN,
 					"it61620-intp", it61620);
 	if (ret) {
 		dev_err(dev, "Failed to request INTP threaded IRQ: %d\n", ret);

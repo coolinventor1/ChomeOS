@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8078071_7aed451f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-21T09:05:23Z",
+      "side": 1,
+      "message": "In addition to describing what changed (which is obvious from the patch itself), please explain _why_ this change is done, for example why setting through `MTK_DP_TOP_SWING_EMP` is not working.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "eaa22df62fa7928bd6a8df2a1f18cf97973712ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

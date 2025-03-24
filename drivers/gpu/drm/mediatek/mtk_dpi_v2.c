@@ -103,6 +103,7 @@ struct mtk_dpi {
 	struct drm_dsc_config dsc_config;
 	struct drm_property *prop_dsc_enable;
 	struct drm_property *prop_dsc_cfg;
+	struct drm_property *prop_depth;
 };
 
 static inline struct mtk_dpi *bridge_to_dpi_v2(struct drm_bridge *b)
@@ -877,6 +878,63 @@ mtk_dpi_bridge_mode_valid_v2(struct drm_bridge *bridge,
 	return MODE_OK;
 }
 
+static enum mtk_dpi_out_bit_num mtk_dpi_convert_depth_info_from_dp(u8 depth)
+{
+	enum mtk_dpi_out_bit_num dpi_out_bit_num = MTK_DPI_OUT_BIT_NUM_8BITS;
+
+	switch (depth) {
+	case 1:
+		dpi_out_bit_num = MTK_DPI_OUT_BIT_NUM_8BITS;
+		break;
+	case 2:
+		dpi_out_bit_num = MTK_DPI_OUT_BIT_NUM_10BITS;
+		break;
+	case 3:
+		dpi_out_bit_num = MTK_DPI_OUT_BIT_NUM_12BITS;
+		break;
+	case 4:
+		dpi_out_bit_num = MTK_DPI_OUT_BIT_NUM_16BITS;
+		break;
+	default:
+		dpi_out_bit_num = MTK_DPI_OUT_BIT_NUM_8BITS;
+		break;
+	}
+
+	return dpi_out_bit_num;
+}
+
+static int mtk_dpi_bridge_atomic_check_v2(struct drm_bridge *bridge,
+				       struct drm_bridge_state *bridge_state,
+				       struct drm_crtc_state *crtc_state,
+				       struct drm_connector_state *conn_state)
+{
+	struct mtk_dpi *dpi = bridge_to_dpi_v2(bridge);
+	unsigned int out_bus_format;
+
+	out_bus_format = bridge_state->output_bus_cfg.format;
+
+	if (out_bus_format == MEDIA_BUS_FMT_FIXED)
+		if (dpi->conf->num_output_fmts)
+			out_bus_format = dpi->conf->output_fmts[0];
+
+	dev_dbg(dpi->dev, "input format 0x%04x, output format 0x%04x\n",
+		bridge_state->input_bus_cfg.format,
+		bridge_state->output_bus_cfg.format);
+
+	dpi->output_fmt = out_bus_format;
+	dpi->bit_num = MTK_DPI_OUT_BIT_NUM_8BITS;
+	dpi->channel_swap = MTK_DPI_OUT_CHANNEL_SWAP_RGB;
+	dpi->yc_map = MTK_DPI_OUT_YC_MAP_RGB;
+	if (out_bus_format == MEDIA_BUS_FMT_YUYV8_1X16)
+		dpi->color_format = MTK_DPI_COLOR_FORMAT_YCBCR_422;
+	else
+		dpi->color_format = MTK_DPI_COLOR_FORMAT_RGB;
+
+	dpi->bit_num = mtk_dpi_convert_depth_info_from_dp(dpi->prop_depth->values[0]);
+
+	return 0;
+}
+
 static const struct drm_bridge_funcs mtk_dpi_bridge_funcs = {
 	.attach = mtk_dpi_bridge_attach_v2,
 	.mode_set = mtk_dpi_bridge_mode_set_v2,
@@ -884,6 +942,7 @@ static const struct drm_bridge_funcs mtk_dpi_bridge_funcs = {
 	.disable = mtk_dpi_bridge_disable_v2,
 	.enable = mtk_dpi_bridge_enable_v2,
 	.pre_enable = mtk_dpi_bridge_pre_enable_v2,
+	.atomic_check = mtk_dpi_bridge_atomic_check_v2,
 	.atomic_get_output_bus_fmts = mtk_dpi_bridge_atomic_get_output_bus_fmts_v2,
 	.atomic_get_input_bus_fmts = mtk_dpi_bridge_atomic_get_input_bus_fmts_v2,
 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
@@ -938,6 +997,7 @@ static int mtk_dpi_bind_v2(struct device *dev, struct device *master, void *data
 	struct drm_property *prop;
 	char dsc_enable[] = "dp_dsc_enable";
 	char dsc_cfg[] = "dp_dsc_cfg";
+	char dp_depth[] = "dp_depth";
 	char result[20];
 	int ret;
 
@@ -968,6 +1028,17 @@ static int mtk_dpi_bind_v2(struct device *dev, struct device *master, void *data
 		return ret;
 	}
 	dpi->prop_dsc_cfg = prop;
+
+	/* Color depth */
+	snprintf(result, sizeof(result), "%s%d", dp_depth, dpi->num);
+	prop = drm_property_create(dpi->encoder.dev,
+				   DRM_MODE_PROP_BLOB | DRM_MODE_PROP_IMMUTABLE,
+				   result, 1);
+	if (!prop) {
+		dev_err(dev, "failed to create property dp_depth\n");
+		return ret;
+	}
+	dpi->prop_depth = prop;
 
 	ret = mtk_find_possible_crtcs(drm_dev, dpi->dev);
 	if (ret < 0)

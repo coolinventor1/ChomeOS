@@ -432,6 +432,8 @@ struct mtk_dp {
 	struct drm_property *prop_dsc_cfg[DP_ENCODER_NUM];
 	bool dsc_enable[DP_ENCODER_NUM];
 
+	struct drm_property *prop_depth[DP_ENCODER_NUM];
+
 	bool mst_enable;
 	bool mst_start;
 	u8 mst_enable_count;

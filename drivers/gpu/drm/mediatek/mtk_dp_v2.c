@@ -18,6 +18,7 @@
 #include <drm/drm_panel.h>
 #include <drm/drm_print.h>
 #include <drm/drm_probe_helper.h>
+#include <drm/display/drm_hdmi_helper.h>
 
 #include <linux/arm-smccc.h>
 #include <linux/atomic.h>
@@ -4793,11 +4794,76 @@ fail:
 	return num_modes;
 }
 
+void mtk_dp_hdr_sdp_config(struct mtk_dp *mtk_dp, const enum dp_encoder_id encoder_id,
+			     struct hdmi_drm_infoframe *drm_hdr_infoframe, bool enable)
+{
+	u8 SDP_DB[32] = {0};
+	u8 SDP_HB[4] = {0};
+	ssize_t len;
+	unsigned char buf[30]= {0}; /* 26 + 4 */
+
+	if(enable) {
+		len = hdmi_drm_infoframe_pack_only(drm_hdr_infoframe, buf, sizeof(buf));
+
+		if (len < 0) {
+			dev_err(mtk_dp->dev, "Failed, buffer size is smaller than hdr metadata infoframe\n");
+			return ;
+		}
+
+		/* Static metadata is a fixed 26 bytes + 4 byte header. */
+		if (len != 30)
+			return ;
+
+		SDP_HB[0] = 0x00;
+		SDP_HB[1] = DP_SDP_HB1_PKG_DRM_INFO;
+		SDP_HB[2] = 0x1D;
+		SDP_HB[3] = (0x13 << 2);
+
+		SDP_DB[0] = 0x01;
+		SDP_DB[1] = 0x1A;
+
+		memcpy(&SDP_DB[2], &buf[4], 26);
+		mtk_dp_spkg_sdp_v2(mtk_dp, encoder_id, true, DP_SDP_PKG_DRM, SDP_HB, SDP_DB);
+	} else
+		mtk_dp_spkg_sdp_v2(mtk_dp, encoder_id, false, DP_SDP_PKG_DRM, SDP_HB, SDP_DB);
+
+}
+
+void mtk_dp_hdr(struct mtk_dp *mtk_dp, enum dp_encoder_id encoder_id)
+{
+	struct hdmi_drm_infoframe drm_hdr_infoframe;
+	int ret;
+
+	memset(&drm_hdr_infoframe, 0, sizeof(drm_hdr_infoframe));
+
+	if((mtk_dp->training_info.cable_plug_in) &&
+	   (mtk_dp->con_state[encoder_id].hdr_output_metadata) &&
+	   (mtk_dp->mtk_con[encoder_id]->connector.hdr_sink_metadata.hdmi_type1.metadata_type &
+		BIT(HDMI_STATIC_METADATA_TYPE1))) {
+		ret = drm_hdmi_infoframe_set_hdr_metadata(&drm_hdr_infoframe,
+							  &mtk_dp->con_state[encoder_id]);
+		if (ret)
+			dev_err(mtk_dp->dev, "Fail : Couldn't set HDR metadata in infoframe\n");
+
+		mtk_dp_hdr_sdp_config(mtk_dp, encoder_id, &drm_hdr_infoframe, true);
+	} else
+		mtk_dp_hdr_sdp_config(mtk_dp, encoder_id, &drm_hdr_infoframe, false);
+
+}
+
 static int mtk_dp_con_atomic_check_v2(struct drm_connector *connector,
 				      struct drm_atomic_state *state)
 {
 	struct mtk_dp_con *mtk_con = container_of(connector, struct mtk_dp_con, connector);
 	struct drm_connector_state *conn_state;
+	struct mtk_dp *mtk_dp;
+	enum dp_encoder_id encoder_id;
+
+	mtk_dp = mtk_con->mtk_dp;
+	encoder_id = mtk_con->encoder_id;
+
+	/* Check HDR */
+	mtk_dp_hdr(mtk_dp, encoder_id);
 
 	if (mtk_con->encoder) {
 		conn_state = drm_atomic_get_connector_state(state, connector);
@@ -4871,6 +4937,7 @@ static struct mtk_dp_con *mtk_dp_create_connector_v2(struct mtk_dp *mtk_dp)
 		mtk_con->connector.funcs->reset(&mtk_con->connector);
 
 	drm_connector_attach_content_protection_property(&mtk_con->connector, true);
+	drm_connector_attach_hdr_output_metadata_property(&mtk_con->connector);
 
 	ret = drm_connector_register(&mtk_con->connector);
 	if (ret) {
@@ -5007,7 +5074,52 @@ end:
 	return NULL;
 }
 
+static int mtk_dp_bridge_atomic_check_v2(struct drm_bridge *bridge,
+				      struct drm_bridge_state *bridge_state,
+				      struct drm_crtc_state *crtc_state,
+				      struct drm_connector_state *conn_state)
+{
+	struct mtk_dp *mtk_dp = mtk_dp_from_bridge_v2(bridge);
+	struct drm_crtc *crtc = conn_state->crtc;
+	unsigned int input_bus_format;
+	enum dp_encoder_id encoder_id;
+
+	encoder_id = DP_FIRST_CON;
+
+	input_bus_format = bridge_state->input_bus_cfg.format;
+
+	dev_dbg(mtk_dp->dev, "input format 0x%04x, output format 0x%04x\n",
+		bridge_state->input_bus_cfg.format,
+		 bridge_state->output_bus_cfg.format);
+
+	if (input_bus_format == MEDIA_BUS_FMT_YUYV8_1X16)
+		mtk_dp->info[encoder_id].format = DP_PIXELFORMAT_YUV422;
+	else
+		mtk_dp->info[encoder_id].format = DP_PIXELFORMAT_RGB;
+
+	if (!crtc) {
+		drm_err(mtk_dp->drm_dev,
+			"Can't enable bridge as connector state doesn't have a crtc\n");
+		return -EINVAL;
+	}
+
+	/* Check HDR source and sink cap */
+	if((mtk_dp->con_state[encoder_id].hdr_output_metadata) &&
+		(mtk_dp->mtk_con[encoder_id]->connector.display_info.bpc >= DP_COLOR_DEPTH_10BIT) &&
+		(mtk_dp->mtk_con[encoder_id]->connector.hdr_sink_metadata.hdmi_type1.metadata_type &
+		BIT(HDMI_STATIC_METADATA_TYPE1))) {
+		mtk_dp->prop_depth[encoder_id]->values[0] = DP_COLOR_DEPTH_10BIT;
+		mtk_dp->info[encoder_id].depth = DP_COLOR_DEPTH_10BIT;
+	} else {
+		mtk_dp->prop_depth[encoder_id]->values[0] = DP_COLOR_DEPTH_8BIT;
+		mtk_dp->info[encoder_id].depth = DP_COLOR_DEPTH_8BIT;
+	}
+
+	return 0;
+}
+
 static const struct drm_bridge_funcs mtk_dp_bridge_funcs = {
+	.atomic_check = mtk_dp_bridge_atomic_check_v2,
 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
 	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
 	.atomic_get_output_bus_fmts = mtk_dp_bridge_atomic_get_output_bus_fmts_v2,
@@ -5770,6 +5882,7 @@ static void mtk_dp_init_property_v2(struct mtk_dp *mtk_dp)
 	struct drm_property *prop;
 	char dsc_enable[] = "dp_dsc_enable";
 	char dsc_cfg[] = "dp_dsc_cfg";
+	char dp_depth[] = "dp_depth";
 	char result[20];
 	u8 i;
 
@@ -5804,6 +5917,15 @@ static void mtk_dp_init_property_v2(struct mtk_dp *mtk_dp)
 			mtk_dp->prop_dsc_cfg[i] = prop;
 		else
 			dev_err(mtk_dp->dev, "[%d] fail to find property dp_dsc_cfg", i);
+
+		/* color depth */
+		snprintf(result, sizeof(result), "%s%d", dp_depth, i);
+		prop = mtk_dp_find_property_v2(bridge->encoder,
+					       result, strlen(result));
+		if (prop)
+			mtk_dp->prop_depth[i] = prop;
+		else
+			dev_err(mtk_dp->dev, "[%d] fail to find property dp_depth", i);
 	}
 
 	mtk_dp->init_property = true;

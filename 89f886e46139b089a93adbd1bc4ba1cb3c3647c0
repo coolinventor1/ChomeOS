@@ -121,6 +121,30 @@
       },
       "revId": "89f886e46139b089a93adbd1bc4ba1cb3c3647c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95dea260_37a6fa54",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-24T12:54:03Z",
+      "side": 1,
+      "message": "Acknowledged, thanks.",
+      "parentUuid": "24d78249_d0007a01",
+      "range": {
+        "startLine": 62,
+        "startChar": 26,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "89f886e46139b089a93adbd1bc4ba1cb3c3647c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

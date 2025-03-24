@@ -52,6 +52,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c51ba3_23b6290e",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-24T12:25:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "875ba20d_fef3deaf",
+      "range": {
+        "startLine": 58,
+        "startChar": 26,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "revId": "89f886e46139b089a93adbd1bc4ba1cb3c3647c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd1b618a_cdd71d79",
@@ -65,6 +89,30 @@
       "writtenOn": "2025-03-24T05:55:30Z",
       "side": 1,
       "message": "nit: maybe better to also mention `MT21`",
+      "range": {
+        "startLine": 62,
+        "startChar": 26,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "89f886e46139b089a93adbd1bc4ba1cb3c3647c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d78249_d0007a01",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-24T12:25:44Z",
+      "side": 1,
+      "message": "MT21 is MT21C",
+      "parentUuid": "fd1b618a_cdd71d79",
       "range": {
         "startLine": 62,
         "startChar": 26,

@@ -88,6 +88,30 @@
       },
       "revId": "8e1b753a341b28bec153f369b3d7f872150d4a1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881c689f_3109cffb",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-24T12:51:49Z",
+      "side": 1,
+      "message": "Uh sorry, that\u0027s not from me... our AI-suggested fix is bit buggy at this moment and I can\u0027t hide that. Please itnore it.",
+      "parentUuid": "94c12356_91e5131c",
+      "range": {
+        "startLine": 394,
+        "startChar": 24,
+        "endLine": 394,
+        "endChar": 55
+      },
+      "revId": "8e1b753a341b28bec153f369b3d7f872150d4a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd6f648_d54ce772",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-24T05:50:07Z",
+      "side": 1,
+      "message": "To rephrase: `\"Failed to enable 36-bit DMA: %d\\n\", ret`",
+      "range": {
+        "startLine": 394,
+        "startChar": 24,
+        "endLine": 394,
+        "endChar": 55
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "20e8d96e_8eff19f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c",
+              "range": {
+                "startLine": 394,
+                "startChar": 0,
+                "endLine": 395,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tdev_err(\u0026pdev-\u003edev, \"``vcodec 36-bit DMA enable failed``\\n\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8e1b753a341b28bec153f369b3d7f872150d4a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

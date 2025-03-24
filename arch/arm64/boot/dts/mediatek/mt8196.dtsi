@@ -2508,6 +2508,7 @@
 				operating-points-v2 = <&apu_opp_table>;
 				#cooling-cells = <2>;
 				dynamic-power-coefficient = <2932>;
+				mediatek,apu-power = <&apu_top_3>;
 			};
 
 			apu-mdw-rpmsg {

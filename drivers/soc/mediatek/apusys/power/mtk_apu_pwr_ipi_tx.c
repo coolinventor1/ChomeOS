@@ -12,6 +12,7 @@
 #include <linux/of_device.h>
 #include <linux/rpmsg.h>
 #include <linux/thermal.h>
+#include <linux/soc/mediatek/mtk_apu_pwr.h>
 
 #include "mtk_apu_pwr_ipi.h"
 #include "governor.h"
@@ -71,6 +72,7 @@ struct devfreq_governor npueb_governor = {
 
 struct mtk_apu_pwr_rpmsg {
 	struct device *dev;
+	struct platform_device *apu_power_pdev;
 	struct rpmsg_device *rpdev;
 	struct mutex send_lock;
 	struct completion comp;
@@ -212,6 +214,34 @@ static int mtk_apu_get_dev_status(struct device *dev, struct devfreq_dev_status 
 	 *	MediaTek NPU does not support dynamic adjustment of OPP level
 	 *	on the kernel side, so this function is bypassed.
 	 */
+	struct dev_pm_opp *opp;
+	unsigned long freq;
+	struct mtk_apu_pwr_rpmsg *power_rpmsg = dev_get_drvdata(dev);
+	int status;
+	int ret = 0;
+
+	status = mtk_apu_get_rpc_pwr_status(power_rpmsg->apu_power_pdev);
+	if (status < 0) {
+		dev_err(dev, "Failed to get APU power status, ret = %d\n", status);
+		return -EINVAL;
+	}
+	if (!(status & 1)) {
+		stat->total_time = 1;
+		stat->busy_time = 0;
+		stat->current_frequency = 385000000;
+		return 0;
+	}
+
+	ret = mtk_apu_get_cur_freq(dev, &freq);
+	if (ret)
+		return ret;
+	opp = devfreq_recommended_opp(dev, &freq, DEVFREQ_FLAG_LEAST_UPPER_BOUND);
+	if (IS_ERR(opp))
+		return PTR_ERR(opp);
+	dev_pm_opp_put(opp);
+	stat->total_time = 1;
+	stat->busy_time = 1;
+	stat->current_frequency = freq;
 	return 0;
 }
 
@@ -227,6 +257,8 @@ static struct devfreq_dev_profile devfreq_dev_profile = {
 static int mtk_apu_pwr_tx_probe(struct rpmsg_device *rpdev)
 {
 	struct device *dev = &rpdev->dev;
+	struct device_node *np = dev->of_node;
+	struct device_node *apu_power_np;
 	struct mtk_apu_pwr_rpmsg *power_rpmsg;
 	struct devfreq *devfreq;
 	int ret = 0;
@@ -241,6 +273,18 @@ static int mtk_apu_pwr_tx_probe(struct rpmsg_device *rpdev)
 
 	power_rpmsg->dev = dev;
 	dev_set_drvdata(dev, power_rpmsg);
+
+	apu_power_np = of_parse_phandle(np, "mediatek,apu-power", 0);
+	if (!apu_power_np) {
+		dev_err(dev, "failed to get mediatek,apu-power phandle\n");
+		return -ENODEV;
+	}
+
+	power_rpmsg->apu_power_pdev = of_find_device_by_node(apu_power_np);
+	of_node_put(apu_power_np);
+	if (!power_rpmsg->apu_power_pdev)
+		return dev_err_probe(dev, -EPROBE_DEFER,
+				     "failed to find power device for mtk_apu\n");
 
 	ret = dev_pm_opp_of_add_table(dev);
 	if (ret)
@@ -281,3 +325,4 @@ static struct rpmsg_driver apu_pwr_tx_rpmsg_drv = {
 module_rpmsg_driver(apu_pwr_tx_rpmsg_drv);
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("MediaTek apu-tx-ipi rpmsg driver");
+MODULE_IMPORT_NS(MTK_APU_PWR);

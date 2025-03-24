@@ -1,0 +1,318 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "983cdedd_881ab02e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-24T04:27:06Z",
+      "side": 1,
+      "message": "They should be subnodes of `soc`. Also, is this `clocks` property set correctly? It looks like most of the `clk26m` usage are for debugging, and `iommu-infra` nodes from other SoCs don\u0027t have a `clocks` property.",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 3
+      },
+      "revId": "802d6696813a18c54068a42a65483b0f87544d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db123a2_e7f5c749",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-24T04:27:06Z",
+      "side": 1,
+      "message": "Use `-` instead of `_`. Also, this is not described in the bindings.",
+      "range": {
+        "startLine": 481,
+        "startChar": 26,
+        "endLine": 481,
+        "endChar": 35
+      },
+      "revId": "802d6696813a18c54068a42a65483b0f87544d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d4ccfe5_bb41761b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-24T04:27:06Z",
+      "side": 1,
+      "message": "Confrim this clock usage before sending them to the mailing list.",
+      "range": {
+        "startLine": 484,
+        "startChar": 14,
+        "endLine": 484,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b1acafea_f70157e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 484,
+                "startChar": 0,
+                "endLine": 486,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 495,
+                "startChar": 0,
+                "endLine": 497,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 506,
+                "startChar": 0,
+                "endLine": 508,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 517,
+                "startChar": 0,
+                "endLine": 520,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 529,
+                "startChar": 0,
+                "endLine": 531,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 540,
+                "startChar": 0,
+                "endLine": 542,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 551,
+                "startChar": 0,
+                "endLine": 553,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 571,
+                "startChar": 0,
+                "endLine": 573,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 582,
+                "startChar": 0,
+                "endLine": 584,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 593,
+                "startChar": 0,
+                "endLine": 595,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 604,
+                "startChar": 0,
+                "endLine": 606,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 615,
+                "startChar": 0,
+                "endLine": 617,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 626,
+                "startChar": 0,
+                "endLine": 628,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 637,
+                "startChar": 0,
+                "endLine": 639,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 648,
+                "startChar": 0,
+                "endLine": 650,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 659,
+                "startChar": 0,
+                "endLine": 661,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 677,
+                "startChar": 0,
+                "endLine": 679,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 703,
+                "startChar": 0,
+                "endLine": 705,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 713,
+                "startChar": 0,
+                "endLine": 715,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 723,
+                "startChar": 0,
+                "endLine": 725,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 734,
+                "startChar": 0,
+                "endLine": 736,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            },
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 893,
+                "startChar": 0,
+                "endLine": 895,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tclocks \u003d \u003c\u0026clk26m\u003e, \u003c\u0026clk26m\u003e;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "802d6696813a18c54068a42a65483b0f87544d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "493d1294_869aa51a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-03-24T04:27:06Z",
+      "side": 1,
+      "message": "Note that the i2c nodes should be in a separate patch when you upstream them. Also, all the subnodes under `soc` should be sorted by their mmio address.",
+      "revId": "802d6696813a18c54068a42a65483b0f87544d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -295,7 +295,7 @@
 &therm_intf {
 	mediatek,init-ttj-cpu = <105000>;
 	mediatek,init-ttj-gpu = <105000>;
-	mediatek,init-ttj-npu = <75000>;
+	mediatek,init-ttj-npu = <105000>;
 };
 
 &thermal_zones {
@@ -347,6 +347,12 @@
 				cooling-device =
 					<&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
 				contribution = <1024>;
+			};
+			map4 {
+				trip = <&bulk_target>;
+				cooling-device =
+					<&apu_top_rpmsg THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+				contribution = <256>;
 			};
 		};
 	};

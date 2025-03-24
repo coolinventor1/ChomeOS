@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a375ae_635766cf",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-24T12:53:24Z",
+      "side": 1,
+      "message": "MT2110R",
+      "range": {
+        "startLine": 62,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "46eec04e_4a23a534",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t    \"\\tcapture format: MT2110R (10bit raster mode)\\n\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "435d9ff7a8cf201f28d095fc7abe2df5d90b1959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

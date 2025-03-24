@@ -40,6 +40,30 @@
       ],
       "revId": "8e1b753a341b28bec153f369b3d7f872150d4a1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d7cac2_2ec9d94b",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-03-24T12:14:06Z",
+      "side": 1,
+      "message": "Hi Fei,\n\nWhy need to add ``in the error message?",
+      "parentUuid": "abd6f648_d54ce772",
+      "range": {
+        "startLine": 394,
+        "startChar": 24,
+        "endLine": 394,
+        "endChar": 55
+      },
+      "revId": "8e1b753a341b28bec153f369b3d7f872150d4a1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875ba20d_fef3deaf",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-24T05:55:30Z",
+      "side": 1,
+      "message": "nit: maybe better to also mention `MT21`",
+      "range": {
+        "startLine": 58,
+        "startChar": 26,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "307dea05_5e9d04ec",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t    \"\\tcapture format: MT2110T (10bit tile mode)\\n\");\n"
+            },
+            {
+              "path": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c",
+              "range": {
+                "startLine": 62,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t    \"\\tcapture format: MT2110R (10bit raster mode)\\n\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "89f886e46139b089a93adbd1bc4ba1cb3c3647c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd1b618a_cdd71d79",
+        "filename": "drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-24T05:55:30Z",
+      "side": 1,
+      "message": "nit: maybe better to also mention `MT21`",
+      "range": {
+        "startLine": 62,
+        "startChar": 26,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "89f886e46139b089a93adbd1bc4ba1cb3c3647c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

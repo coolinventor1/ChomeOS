@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "620d4416_5a0c20ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-25T16:23:37Z",
+      "side": 1,
+      "message": "Please file merge request if this needs to go into R135 release branch, thanks",
+      "revId": "7aec05094805cbcc31a788dfcc597c26d8c719da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

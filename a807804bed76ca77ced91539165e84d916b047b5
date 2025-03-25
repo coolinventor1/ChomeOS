@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc60611_4e4308c5",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-25T09:35:18Z",
+      "side": 1,
+      "message": "use more descriptive name",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c97ab7b_825865cc",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-25T09:35:18Z",
+      "side": 1,
+      "message": "this doesn\u0027t make sense with a bool variable.\n\nUse an u32 `existed` or just\n`return ((value \u003e\u003e (is_write ? WR_LIMIT_LSB : RD_LIMIT_LSB)) \u0026 MASK_7) \u003e 0;`",
+      "range": {
+        "startLine": 250,
+        "startChar": 8,
+        "endLine": 250,
+        "endChar": 17
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3ea6e73_94dd8b06",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-25T09:35:18Z",
+      "side": 1,
+      "message": "use `|\u003d` and `\u0026\u003d`",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 59
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d5be563_0ae1c79a",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-25T09:35:18Z",
+      "side": 1,
+      "message": "what if port \u003e\u003d SMI_LARB_PORT_NR_MAX?",
+      "range": {
+        "startLine": 319,
+        "startChar": 40,
+        "endLine": 319,
+        "endChar": 44
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "931db40e_7526b96f",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-25T09:35:18Z",
+      "side": 1,
+      "message": "alignment",
+      "range": {
+        "startLine": 746,
+        "startChar": 21,
+        "endLine": 746,
+        "endChar": 22
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d21baf56_ffc59927",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-25T09:35:18Z",
+      "side": 1,
+      "message": "nit: maybe 10 items in one row so it\u0027s easier to count the total number. You can also add space-padding for better alignment.",
+      "range": {
+        "startLine": 747,
+        "startChar": 9,
+        "endLine": 747,
+        "endChar": 50
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10bd7930_3ae3d104",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-25T09:35:18Z",
+      "side": 1,
+      "message": "nit: I prefer something like\n\n```\n... \u003d {\n\t{\n\t\t{SMI_L1_ARB, 0x1b},\n\t\t{SMI_M4U_TH, 0xce810c85},\n\t\t{SMI_FIFO_TH1, 0x43214c8},\n\t\t{SMI_READ_FIFO_TH, 0x191f},\n\t},\n};\n```\n\nFor readability, but up to you.",
+      "range": {
+        "startLine": 986,
+        "startChar": 91,
+        "endLine": 987,
+        "endChar": 103
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b869667_8aea5b6d",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1243,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-25T09:35:18Z",
+      "side": 1,
+      "message": "```suggestion\n\tif (init) {\n\t\tfor (i \u003d 0; i \u003c SMI_COMMON_INIT_REGS_NR \u0026\u0026 init[i].offset; i++)\n\t\t\twritel_relaxed(init[i].value, common-\u003ebase + init[i].offset);\n\t} else { /* TODO for mt8195/mt8188 */\n\t\twritel(bus_sel, common-\u003ebase + SMI_BUS_SEL);\n\t}\n```",
+      "range": {
+        "startLine": 1242,
+        "startChar": 0,
+        "endLine": 1243,
+        "endChar": 63
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

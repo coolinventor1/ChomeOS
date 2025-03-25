@@ -126,6 +126,7 @@ static int rt1015p_platform_probe(struct platform_device *pdev)
 static const struct of_device_id rt1015p_device_id[] = {
 	{ .compatible = "realtek,rt1015p" },
 	{ .compatible = "realtek,rt1019p" },
+	{ .compatible = "richtek,rt9123" },
 	{}
 };
 MODULE_DEVICE_TABLE(of, rt1015p_device_id);
@@ -135,6 +136,7 @@ MODULE_DEVICE_TABLE(of, rt1015p_device_id);
 static const struct acpi_device_id rt1015p_acpi_match[] = {
 	{ "RTL1015", 0},
 	{ "RTL1019", 0},
+	{ "RT9123", 0},
 	{ },
 };
 MODULE_DEVICE_TABLE(acpi, rt1015p_acpi_match);

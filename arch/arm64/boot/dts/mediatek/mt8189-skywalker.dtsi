@@ -608,7 +608,7 @@ ap_i2c_tchpad: &i2c7 {
 
 &pcie {
 	pinctrl-names = "default";
-	pinctrl-0 = <&pcie_pins>;
+	pinctrl-0 = <&pcie_pins>, <&wifi_pins>;
 
 	status = "okay";
 };
@@ -824,6 +824,13 @@ ap_i2c_tchpad: &i2c7 {
 			pinmux = <PINMUX_GPIO9__FUNC_GPIO9>;
 			input-enable;
 			bias-pull-up;
+		};
+	};
+
+	bt_pins: bt-pins {
+		pin-bt-kill {
+			pinmux = <PINMUX_GPIO145__FUNC_GPIO145>;
+			output-high;
 		};
 	};
 
@@ -1082,6 +1089,13 @@ ap_i2c_tchpad: &i2c7 {
 			bias-disable;
 		};
 	};
+
+	wifi_pins: wifi-pins {
+		pins-wifi-kill {
+			pinmux = <PINMUX_GPIO146__FUNC_GPIO146>;
+			output-high;
+		};
+	};
 };
 
 
@@ -1105,5 +1119,8 @@ ap_i2c_tchpad: &i2c7 {
 };
 
 &xhci4 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&bt_pins>;
+
 	status = "okay";
 };

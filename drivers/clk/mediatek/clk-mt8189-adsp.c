@@ -297,9 +297,6 @@ static const struct of_device_id of_match_clk_mt8189_adsp[] = {
 		.compatible = "mediatek,mt8189-audiosys",
 		.data = &afe_mcd,
 	}, {
-		.compatible = "mediatek,mt8189-vadsys",
-		.data = &vad_mcd,
-	}, {
 		/* sentinel */
 	}
 };

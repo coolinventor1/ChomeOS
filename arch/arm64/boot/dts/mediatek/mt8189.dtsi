@@ -756,6 +756,19 @@
 		reg = <0 0x40000000 0 0xC0000000>;
 	};
 
+	reserved-memory {
+		/*TODO: add reserved memory node here*/
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		afe_dma_mem_reserved: snd-dma-mem-region@60000000 {
+			compatible = "shared-dma-pool";
+			reg = <0 0x60000000 0 0x300000>;
+			no-map;
+		};
+	};
+
 	timer: timer {
 		compatible = "arm,armv8-timer";
 		interrupt-parent = <&gic>;
@@ -894,6 +907,97 @@
 			clocks = <&clk26m>, <&pericfg_ao_clk CLK_PERAO_UART0>;
 			clock-names = "baud", "bus";
 			uart-line = <0>;
+		};
+
+		afe: mt8189-afe-pcm@11050000 {
+			compatible = "mediatek,mt8189-afe-pcm";
+			reg = <0 0x11050000 0 0x10000>;
+			interrupts = <GIC_SPI 392 IRQ_TYPE_LEVEL_HIGH 0>;
+			topckgen = <&topckgen_clk>;
+			apmixedsys = <&apmixedsys_clk>;
+			/*power-domains = <&scpsys MT8189_POWER_DOMAIN_AUDIO>;*/
+			memory-region = <&afe_dma_mem_reserved>;
+			infracfg = <&infracfg_ao_clk>;
+			clocks = <&afe_clk CLK_AFE_AUDIO_HOPPING>,
+				<&afe_clk CLK_AFE_AUDIO_F26M>,
+				<&afe_clk CLK_AFE_DL0_DAC>,
+				<&afe_clk CLK_AFE_DL0_DAC_HIRES>,
+				<&afe_clk CLK_AFE_DL0_PREDIS>,
+				<&afe_clk CLK_AFE_UL0_ADC>,
+				<&afe_clk CLK_AFE_UL0_ADC_HIRES>,
+				<&afe_clk CLK_AFE_APLL1>,
+				<&afe_clk CLK_AFE_APLL2>,
+				<&afe_clk CLK_AFE_APLL_TUNER1>,
+				<&afe_clk CLK_AFE_APLL_TUNER2>,
+				<&topckgen_clk CLK_TOP_AUD_INTBUS_SEL>,
+				<&topckgen_clk CLK_TOP_MAINPLL_D4_D4>,
+				<&topckgen_clk CLK_TOP_AUD_1_SEL>,
+				<&topckgen_clk CLK_TOP_APLL1>,
+				<&topckgen_clk CLK_TOP_AUD_2_SEL>,
+				<&topckgen_clk CLK_TOP_APLL2>,
+				<&topckgen_clk CLK_TOP_AUD_ENGEN1_SEL>,
+				<&topckgen_clk CLK_TOP_APLL1_D4>,
+				<&topckgen_clk CLK_TOP_AUD_ENGEN2_SEL>,
+				<&topckgen_clk CLK_TOP_APLL2_D4>,
+				<&topckgen_clk CLK_TOP_AUDIO_H_SEL>,
+				<&topckgen_clk CLK_TOP_APLL1_D2>,
+				<&topckgen_clk CLK_TOP_APLL2_D2>,
+				<&topckgen_clk CLK_TOP_APLL_I2SIN0_MCK_SEL>,
+				<&topckgen_clk CLK_TOP_APLL_I2SIN1_MCK_SEL>,
+				<&topckgen_clk CLK_TOP_APLL_FMI2S_MCK_SEL>,
+				<&topckgen_clk CLK_TOP_APLL_TDMOUT_MCK_SEL>,
+				<&topckgen_clk CLK_TOP_APLL12_CK_DIV_I2SIN0>,
+				<&topckgen_clk CLK_TOP_APLL12_CK_DIV_I2SIN1>,
+				<&topckgen_clk CLK_TOP_APLL12_CK_DIV_FMI2S>,
+				<&topckgen_clk CLK_TOP_APLL12_CK_DIV_TDMOUT_M>,
+				<&topckgen_clk CLK_TOP_TCK_26M_MX9>,
+				<&pericfg_ao_clk CLK_PERAO_AUDIO0>,
+				<&pericfg_ao_clk CLK_PERAO_AUDIO1>,
+				<&pericfg_ao_clk CLK_PERAO_AUDIO2>;
+
+			clock-names = "aud_hopping_clk",
+				"aud_f26m_clk",
+				"aud_dl0_dac_clk",
+				"aud_dl0_dac_hires_clk",
+				"aud_dl0_dac_predis_clk",
+				"aud_ul0_adc_clk",
+				"aud_ul0_adc_hires_clk",
+				"aud_apll1_clk",
+				"aud_apll2_clk",
+				"aud_apll_tuner1_clk",
+				"aud_apll_tuner2_clk",
+				"top_mux_audio_int",
+				"top_mainpll_d4_d4",
+				"top_mux_aud_1",
+				"top_apll1_ck",
+				"top_mux_aud_2",
+				"top_apll2_ck",
+				"top_mux_aud_eng1",
+				"top_apll1_d4",
+				"top_mux_aud_eng2",
+				"top_apll2_d4",
+				"top_mux_audio_h",
+				"top_apll1_d2",
+				"top_apll2_d2",
+				"top_i2sin0_m_sel",
+				"top_i2sin1_m_sel",
+				"top_fmi2s_m_sel",
+				"top_tdmout_m_sel",
+				"top_apll12_div_i2sin0",
+				"top_apll12_div_i2sin1",
+				"top_apll12_div_fmi2s",
+				"top_apll12_div_tdmout_m",
+				"top_clk26m_clk",
+				"aud_slv_ck_peri",
+				"aud_mst_ck_peri",
+				"aud_intbus_ck_peri";
+		};
+
+		sound: sound {
+			compatible = "mediatek,mt8189-mt6359p-sound";
+			mediatek,platform = <&afe>;
+			mediatek,ipm = <1>; /* 0: old version; 1: IPM2.0 */
+			status = "okay";
 		};
 
 		disp_pwm0: pwm@1100e000 {

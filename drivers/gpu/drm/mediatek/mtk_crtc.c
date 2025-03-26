@@ -623,6 +623,10 @@ static void mtk_crtc_post_update_hrt_state(struct mtk_crtc *mtk_crtc)
 	struct mtk_crtc_state *state = to_mtk_crtc_state(mtk_crtc->base.state);
 	int i;
 
+	/* Can not change bw if there are pending planes */
+	if (mtk_crtc->pending_planes || mtk_crtc->pending_async_planes)
+		return;
+
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i];
 		struct mtk_plane_state *plane_state;
@@ -719,7 +723,10 @@ static int ddp_cmdq_done_kthread(void *data)
 		wait_event_interruptible(mtk_crtc->cb_blocking_queue,
 					 atomic_read(&mtk_crtc->cmdq_done));
 		atomic_set(&mtk_crtc->cmdq_done, 0);
+
+		mutex_lock(&mtk_crtc->hw_lock);
 		mtk_crtc_post_update_hrt_state(mtk_crtc);
+		mutex_unlock(&mtk_crtc->hw_lock);
 	}
 	return 0;
 }

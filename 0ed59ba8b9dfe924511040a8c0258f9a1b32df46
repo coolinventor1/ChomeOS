@@ -16,6 +16,142 @@
       "message": "There\u0027s lots of unrelated code reformat in this CL. Please move them to a separate change.",
       "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43419b31_afe325fe",
+        "filename": "drivers/gpu/mediatek/Kconfig",
+        "patchSetId": 24
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-03-27T10:08:59Z",
+      "side": 1,
+      "message": "Rename to `MTK_GPU_QOS_FRAMEWORK` to avoid confusion.",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63386998_a07bde74",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_common.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-03-27T10:08:59Z",
+      "side": 1,
+      "message": "It\u0027s better to always use `qos-\u003edev` instead of additional global variable/function to get the device.",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f087dd7_91b3340a",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_common.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-03-27T10:08:59Z",
+      "side": 1,
+      "message": "`mediatek,enable` is a bool istead of u32 in the DT.",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a51303_ec5bbbdd",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_common.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-03-27T10:08:59Z",
+      "side": 1,
+      "message": "`qos-soc` is already set to the matched driver data above. (And you probably don\u0027t need to pass the hardcoded soc parameter to this function.)",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0fdf9f_1b0ff738",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_common.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-03-27T10:08:59Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you catch the error in `qos_ipi_init`?",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a8be1d_2569fdf1",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_scmi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-03-27T10:08:59Z",
+      "side": 1,
+      "message": "Move the global variables to the into the `qos` structure.",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e122f5_1205ad1a",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_scmi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-03-27T10:08:59Z",
+      "side": 1,
+      "message": "Use the enum type instead of `unsigned int` if applicable (e.g. it looks like both `cmd` and `p4` should be enum).",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7300130e_a5963394",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_scmi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-03-27T10:08:59Z",
+      "side": 1,
+      "message": "You should catch the error in `qos_sspm_enable` (`qos_ipi_to_sspm_scmi_command`) if it may fail (though unlikely).",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

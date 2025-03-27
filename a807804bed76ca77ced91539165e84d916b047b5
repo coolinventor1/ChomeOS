@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14cf16ad_023aef4d",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-03-27T07:41:06Z",
+      "side": 1,
+      "message": "Would it be better to use pointer to array to avoid lots of manual address calculation `common_bwl \u003d common-\u003ecommon_bwl + common-\u003ecommid * SMI_COMMON_LARB_NR_MAX;`?",
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c97ab7b_825865cc",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 15

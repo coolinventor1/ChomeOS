@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
 /*
- * Copyright (C) 2024 Intel Corporation
+ * Copyright (C) 2024-2025 Intel Corporation
  */
 #include "mlo.h"
 
@@ -49,7 +49,8 @@ static void iwl_mld_print_emlsr_blocked(struct iwl_mld *mld, u32 mask)
 	HOW(EQUAL_BAND)			\
 	HOW(BANDWIDTH)			\
 	HOW(LOW_RSSI)			\
-	HOW(LINK_USAGE)
+	HOW(LINK_USAGE)			\
+	HOW(BT_COEX)
 
 static const char *
 iwl_mld_get_emlsr_exit_string(enum iwl_mld_emlsr_exit exit)
@@ -667,7 +668,8 @@ iwl_mld_emlsr_disallowed_with_link(struct iwl_mld *mld,
 	if (WARN_ON_ONCE(!conf))
 		return false;
 
-	/* TODO: handle BT Coex (task=EMLSR, task=coex) */
+	if (link->chandef->chan->band == NL80211_BAND_2GHZ && mld->bt_is_active)
+		ret |= IWL_MLD_EMLSR_EXIT_BT_COEX;
 
 	if (link->signal <
 	    iwl_mld_get_emlsr_rssi_thresh(mld, link->chandef, false))
@@ -688,7 +690,8 @@ iwl_mld_emlsr_disallowed_with_link(struct iwl_mld *mld,
 }
 
 static u8
-iwl_mld_set_link_sel_data(struct ieee80211_vif *vif,
+iwl_mld_set_link_sel_data(struct iwl_mld *mld,
+			  struct ieee80211_vif *vif,
 			  struct iwl_mld_link_sel_data *data,
 			  unsigned long usable_links,
 			  u8 *best_link_idx)
@@ -713,7 +716,7 @@ iwl_mld_set_link_sel_data(struct ieee80211_vif *vif,
 		data[n_data].link_id = link_id;
 		data[n_data].chandef = &link_conf->chanreq.oper;
 		data[n_data].signal = MBM_TO_DBM(link_conf->bss->signal);
-		data[n_data].grade = iwl_mld_get_link_grade(link_conf);
+		data[n_data].grade = iwl_mld_get_link_grade(mld, link_conf);
 
 		if (n_data == 0 || data[n_data].grade > max_grade) {
 			max_grade = data[n_data].grade;
@@ -773,7 +776,8 @@ iwl_mld_valid_emlsr_pair(struct ieee80211_vif *vif,
  * Returns 0 if EMLSR is not allowed with these 2 links.
  */
 static
-unsigned int iwl_mld_get_emlsr_grade(struct ieee80211_vif *vif,
+unsigned int iwl_mld_get_emlsr_grade(struct iwl_mld *mld,
+				     struct ieee80211_vif *vif,
 				     struct iwl_mld_link_sel_data *a,
 				     struct iwl_mld_link_sel_data *b,
 				     u8 *primary_id)
@@ -798,13 +802,9 @@ unsigned int iwl_mld_get_emlsr_grade(struct ieee80211_vif *vif,
 	if (WARN_ON_ONCE(!primary_conf))
 		return 0;
 
-	/*
-	 * With EMLSR we can use the secondary channel whenever the primary is
-	 * loaded with other traffic. Scale the secondary grade accordingly.
-	 */
-	/* TODO: task=statistics fetch load */
-	primary_load = SCALE_FACTOR / 2;
+	primary_load = iwl_mld_get_chan_load(mld, primary_conf);
 
+	/* The more the primary link is loaded, the more worthwhile EMLSR becomes */
 	return a->grade + ((b->grade * primary_load) / SCALE_FACTOR);
 }
 
@@ -821,17 +821,14 @@ static void _iwl_mld_select_links(struct iwl_mld *mld,
 
 	lockdep_assert_wiphy(mld->wiphy);
 
-	/* Link selection only works for EMLSR right now */
-	if (!iwl_mld_vif_has_emlsr(vif))
-		return;
-
-	if (!IWL_MLD_AUTO_EML_ENABLE)
+	if (!mld_vif->authorized || hweight16(usable_links) <= 1)
 		return;
 
 	/* The logic below is simple and not suited for more than 2 links */
 	WARN_ON_ONCE(max_active_links > 2);
 
-	n_data = iwl_mld_set_link_sel_data(vif, data, usable_links, &best_idx);
+	n_data = iwl_mld_set_link_sel_data(mld, vif, data, usable_links,
+					   &best_idx);
 
 	if (WARN(!n_data, "Couldn't find a valid grade for any link!\n"))
 		return;
@@ -842,8 +839,8 @@ static void _iwl_mld_select_links(struct iwl_mld *mld,
 	new_active = BIT(best_link->link_id);
 	max_grade = best_link->grade;
 
-	/* Only one link available (or only one maximum link) */
-	if (max_active_links == 1 || n_data == 1)
+	if (max_active_links == 1 || n_data == 1 ||
+	    !iwl_mld_vif_has_emlsr(vif) || !IWL_MLD_AUTO_EML_ENABLE)
 		goto set_active;
 
 	/* Try to find the best link combination */
@@ -851,7 +848,7 @@ static void _iwl_mld_select_links(struct iwl_mld *mld,
 		for (u8 b = a + 1; b < n_data; b++) {
 			u8 best_in_pair;
 			u16 emlsr_grade =
-				iwl_mld_get_emlsr_grade(vif,
+				iwl_mld_get_emlsr_grade(mld, vif,
 							&data[a], &data[b],
 							&best_in_pair);
 
@@ -897,5 +894,70 @@ void iwl_mld_select_links(struct iwl_mld *mld)
 	ieee80211_iterate_active_interfaces_mtx(mld->hw,
 						IEEE80211_IFACE_ITER_NORMAL,
 						iwl_mld_vif_iter_select_links,
+						NULL);
+}
+
+void iwl_mld_emlsr_check_equal_bw(struct iwl_mld *mld,
+				  struct ieee80211_vif *vif,
+				  struct ieee80211_bss_conf *link)
+{
+	u8 other_link_id = iwl_mld_get_other_link(vif, link->link_id);
+	struct ieee80211_bss_conf *other_link =
+		link_conf_dereference_check(vif, other_link_id);
+
+	if (!ieee80211_vif_link_active(vif, link->link_id) ||
+	    !iwl_mld_emlsr_active(vif) ||
+	    WARN_ON(link->link_id == other_link_id || !other_link))
+		return;
+
+	if (link->chanreq.oper.width != other_link->chanreq.oper.width)
+		iwl_mld_exit_emlsr(mld, vif, IWL_MLD_EMLSR_EXIT_BANDWIDTH,
+				   iwl_mld_get_primary_link(vif));
+}
+
+static void iwl_mld_emlsr_check_bt_iter(void *_data, u8 *mac,
+					struct ieee80211_vif *vif)
+{
+	struct iwl_mld_vif *mld_vif = iwl_mld_vif_from_mac80211(vif);
+	struct iwl_mld *mld = mld_vif->mld;
+	struct ieee80211_bss_conf *link;
+	unsigned int link_id;
+
+	if (!mld->bt_is_active) {
+		/* We can now do EMLSR with 2.4 GHz, BT is no longer active */
+		if (!iwl_mld_emlsr_active(vif))
+			goto try_emlsr;
+		return;
+	}
+
+	/* BT is turned ON but we are not in EMLSR, nothing to do */
+	if (!iwl_mld_emlsr_active(vif))
+		return;
+
+	/* In EMLSR and BT is turned ON */
+
+	for_each_vif_active_link(vif, link, link_id) {
+		if (WARN_ON(!link->chanreq.oper.chan))
+			continue;
+
+		if (link->chanreq.oper.chan->band == NL80211_BAND_2GHZ) {
+			iwl_mld_exit_emlsr(mld, vif, IWL_MLD_EMLSR_EXIT_BT_COEX,
+					   iwl_mld_get_primary_link(vif));
+
+			/* There might be another link pair to do EMLSR with */
+			goto try_emlsr;
+		}
+	}
+	return;
+try_emlsr:
+	if (iwl_mld_vif_has_emlsr(vif) && !mld_vif->emlsr.blocked_reasons)
+		iwl_mld_int_mlo_scan(mld, vif);
+}
+
+void iwl_mld_emlsr_check_bt(struct iwl_mld *mld)
+{
+	ieee80211_iterate_active_interfaces_mtx(mld->hw,
+						IEEE80211_IFACE_ITER_NORMAL,
+						iwl_mld_emlsr_check_bt_iter,
 						NULL);
 }

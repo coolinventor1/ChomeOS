@@ -175,14 +175,6 @@ static void iwl_mld_hw_set_security(struct iwl_mld *mld)
 			      NL80211_EXT_FEATURE_BEACON_PROTECTION);
 }
 
-static void iwl_mld_hw_set_regulatory(struct iwl_mld *mld)
-{
-	struct wiphy *wiphy = mld->wiphy;
-
-	wiphy->regulatory_flags |= REGULATORY_WIPHY_SELF_MANAGED;
-	wiphy->regulatory_flags |= REGULATORY_ENABLE_RELAX_NO_IR;
-}
-
 static void iwl_mld_hw_set_antennas(struct iwl_mld *mld)
 {
 	struct wiphy *wiphy = mld->wiphy;
@@ -397,7 +389,11 @@ static void iwl_mac_hw_set_misc(struct iwl_mld *mld)
 	hw->sta_data_size = sizeof(struct iwl_mld_sta);
 	hw->txq_data_size = sizeof(struct iwl_mld_txq);
 
-	hw->max_rx_aggregation_subframes = IEEE80211_MAX_AMPDU_BUF_EHT;
+	/* TODO: Remove this division when IEEE80211_MAX_AMPDU_BUF_EHT size
+	 * is supported.
+	 * Note: ensure that IWL_DEFAULT_QUEUE_SIZE_EHT is updated accordingly.
+	 */
+	hw->max_rx_aggregation_subframes = IEEE80211_MAX_AMPDU_BUF_EHT / 2;
 
 #ifdef CPTCFG_IWLWIFI_SUPPORT_DEBUG_OVERRIDES
 	if (mld->trans->dbg_cfg.rx_agg_subframes)
@@ -440,7 +436,6 @@ int iwl_mld_register_hw(struct iwl_mld *mld)
 	iwl_mld_hw_set_addresses(mld);
 	iwl_mld_hw_set_channels(mld);
 	iwl_mld_hw_set_security(mld);
-	iwl_mld_hw_set_regulatory(mld);
 	iwl_mld_hw_set_pm(mld);
 	iwl_mld_hw_set_antennas(mld);
 	iwl_mac_hw_set_radiotap(mld);
@@ -993,11 +988,13 @@ iwl_mld_chandef_get_primary_80(struct cfg80211_chan_def *chandef)
 	return (control_start - data_start) / 80;
 }
 
-static bool iwl_mld_can_activate_link(struct ieee80211_vif *vif,
+static bool iwl_mld_can_activate_link(struct iwl_mld *mld,
+				      struct ieee80211_vif *vif,
 				      struct ieee80211_bss_conf *link)
 {
 	struct iwl_mld_vif *mld_vif = iwl_mld_vif_from_mac80211(vif);
 	struct iwl_mld_sta *mld_sta;
+	struct iwl_mld_link_sta *link_sta;
 
 	/* In association, we activate the assoc link before adding the STA. */
 	if (!mld_vif->ap_sta || !vif->cfg.assoc)
@@ -1009,7 +1006,10 @@ static bool iwl_mld_can_activate_link(struct ieee80211_vif *vif,
 	 * STA was added to the FW. It'll be activated in
 	 * iwl_mld_update_link_stas
 	 */
-	return rcu_access_pointer(mld_sta->link[link->link_id]);
+	link_sta = wiphy_dereference(mld->wiphy, mld_sta->link[link->link_id]);
+
+	/* In restart we can have a link_sta that doesn't exist in FW yet */
+	return link_sta && link_sta->in_fw;
 }
 
 static
@@ -1083,7 +1083,7 @@ int iwl_mld_assign_vif_chanctx(struct ieee80211_hw *hw,
 	 */
 
 	/* Now activate the link */
-	if (iwl_mld_can_activate_link(vif, link)) {
+	if (iwl_mld_can_activate_link(mld, vif, link)) {
 		ret = iwl_mld_activate_link(mld, link);
 		if (ret)
 			goto err;
@@ -1151,7 +1151,7 @@ void iwl_mld_unassign_vif_chanctx(struct ieee80211_hw *hw,
 static
 int iwl_mld_mac80211_set_rts_threshold(struct ieee80211_hw *hw, u32 value)
 {
-	return -EOPNOTSUPP;
+	return 0;
 }
 
 static void
@@ -1240,7 +1240,11 @@ iwl_mld_mac80211_link_info_changed_sta(struct iwl_mld *mld,
 	if (changes & (BSS_CHANGED_CQM | BSS_CHANGED_BEACON_INFO))
 		iwl_mld_enable_beacon_filter(mld, link_conf, false);
 
-	/* TODO: BSS_CHANGED_BANDWIDTH (task=EMLSR) */
+	if (changes & BSS_CHANGED_BANDWIDTH)
+		iwl_mld_emlsr_check_equal_bw(mld, vif, link_conf);
+
+	if (changes & BSS_CHANGED_P2P_PS)
+		iwl_mld_mac_fw_action(mld, vif, FW_CTXT_ACTION_MODIFY);
 }
 
 static int iwl_mld_update_mu_groups(struct iwl_mld *mld,
@@ -1328,6 +1332,24 @@ static void iwl_mld_set_twt_testmode(struct iwl_mld *mld)
 }
 #endif
 
+static void
+iwl_mld_smps_workaround(struct iwl_mld *mld, struct ieee80211_vif *vif,
+			bool enable_ps)
+{
+	struct iwl_mld_vif *mld_vif = iwl_mld_vif_from_mac80211(vif);
+
+	/* Send the device-level power commands since the
+	 * firmware checks the POWER_TABLE_CMD's POWER_SAVE_EN bit to
+	 * determine SMPS mode.
+	 */
+	if (mld_vif->ps_disabled == !enable_ps)
+		return;
+
+	mld_vif->ps_disabled = !enable_ps;
+
+	iwl_mld_update_device_power(mld, false);
+}
+
 static
 void iwl_mld_mac80211_vif_cfg_changed(struct ieee80211_hw *hw,
 				      struct ieee80211_vif *vif,
@@ -1364,8 +1386,10 @@ void iwl_mld_mac80211_vif_cfg_changed(struct ieee80211_hw *hw,
 		}
 	}
 
-	if (changes & BSS_CHANGED_PS)
+	if (changes & BSS_CHANGED_PS) {
+		iwl_mld_smps_workaround(mld, vif, vif->cfg.ps);
 		iwl_mld_update_mac_power(mld, vif, false);
+	}
 
 	/* TODO: task=MLO BSS_CHANGED_MLD_VALID_LINKS/CHANGED_MLD_TTLM */
 }
@@ -1715,6 +1739,8 @@ static int iwl_mld_move_sta_state_up(struct iwl_mld *mld,
 		return ret;
 	} else if (old_state == IEEE80211_STA_ASSOC &&
 		   new_state == IEEE80211_STA_AUTHORIZED) {
+		ret = 0;
+
 		if (!sta->tdls) {
 			mld_vif->authorized = true;
 
@@ -1737,6 +1763,8 @@ static int iwl_mld_move_sta_state_up(struct iwl_mld *mld,
 						    FW_CTXT_ACTION_MODIFY);
 			if (ret)
 				return ret;
+
+			iwl_mld_smps_workaround(mld, vif, vif->cfg.ps);
 		}
 
 		/* MFP is set by default before the station is authorized.
@@ -1778,6 +1806,12 @@ static int iwl_mld_move_sta_state_down(struct iwl_mld *mld,
 			wiphy_work_cancel(mld->wiphy, &mld_vif->emlsr.unblock_tpt_wk);
 
 			iwl_mld_reset_cca_40mhz_workaround(mld, vif);
+
+			/* vif->cfg.ps night still be false, but we no longer
+			 * want to consider this vif when deciding the
+			 * device-level power save
+			 */
+			iwl_mld_smps_workaround(mld, vif, true);
 		}
 
 		/* once we move into assoc state, need to update the FW to
@@ -2595,6 +2629,24 @@ static void iwl_mld_prep_add_interface(struct ieee80211_hw *hw,
 						NULL);
 }
 
+static int iwl_mld_set_hw_timestamp(struct ieee80211_hw *hw,
+				    struct ieee80211_vif *vif,
+				    struct cfg80211_set_hw_timestamp *hwts)
+{
+	struct iwl_mld *mld = IWL_MAC80211_GET_MLD(hw);
+	u32 protocols = 0;
+
+	/* HW timestamping is only supported for a specific station */
+	if (!hwts->macaddr)
+		return -EOPNOTSUPP;
+
+	if (hwts->enable)
+		protocols =
+			IWL_TIME_SYNC_PROTOCOL_TM | IWL_TIME_SYNC_PROTOCOL_FTM;
+
+	return iwl_mld_time_sync_config(mld, hwts->macaddr, protocols);
+}
+
 const struct ieee80211_ops iwl_mld_hw_ops = {
 	.tx = iwl_mld_mac80211_tx,
 	.start = iwl_mld_mac80211_start,
@@ -2662,4 +2714,5 @@ const struct ieee80211_ops iwl_mld_hw_ops = {
 	.leave_ibss = iwl_mld_mac80211_leave_ibss,
 	.tx_last_beacon = iwl_mld_mac80211_tx_last_beacon,
 	.prep_add_interface = iwl_mld_prep_add_interface,
+	.set_hw_timestamp = iwl_mld_set_hw_timestamp,
 };

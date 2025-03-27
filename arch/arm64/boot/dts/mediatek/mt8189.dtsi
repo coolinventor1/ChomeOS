@@ -1386,6 +1386,15 @@
 			mediatek,disable-extrst;
 		};
 
+		scp: scp@1c400000 {
+			compatible = "mediatek,mt8189-scp";
+			reg = <0 0x1c400000 0 0x60000>,
+			      <0 0x1cb20000 0 0xe0000>;
+			reg-names = "sram", "cfg";
+			interrupts = <GIC_SPI 516 IRQ_TYPE_LEVEL_HIGH 0>;
+			status = "disabled";
+		};
+
 		smi_disp_common: smi-disp-comm@1e801000 {
 			compatible = "mediatek,mt8189-smi-common",
 				     "mediatek,smi-common", "syscon";

@@ -60,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2c04f7e_72c76208",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T05:39:24Z",
+      "side": 1,
+      "message": "Add suffix `_count` to make enhance the intention.\n\n```suggestion\nstatic int `vcp_power_count`;\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c46db1e_f700a585",
         "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
         "patchSetId": 17
@@ -71,6 +94,30 @@
       "writtenOn": "2025-03-27T05:31:13Z",
       "side": 1,
       "message": "Do we really need this counter, or we can just perform enable and disable?",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a828ba5_aa72ee59",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T05:39:24Z",
+      "side": 1,
+      "message": "Sorry I missed that this is a triggered by the work queue.",
+      "parentUuid": "0c46db1e_f700a585",
       "range": {
         "startLine": 68,
         "startChar": 7,
@@ -157,6 +204,24 @@
       "writtenOn": "2025-03-27T05:31:13Z",
       "side": 1,
       "message": "What if in line 174 and the enable path is called multiple times, and the `vcp_power` is greater than 1, does this disable call really deregistered the vcp feature?",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b82d11_9aa8ba66",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T05:39:24Z",
+      "side": 1,
+      "message": "Sorry I missed that this is a triggered by the work queue.",
+      "parentUuid": "8514195e_8bbb3146",
       "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

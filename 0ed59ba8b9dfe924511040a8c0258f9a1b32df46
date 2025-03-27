@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323989a7_72b5c6da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-03-27T06:55:45Z",
+      "side": 1,
+      "message": "There\u0027s lots of unrelated code reformat in this CL. Please move them to a separate change.",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

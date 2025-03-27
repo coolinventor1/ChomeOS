@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91dc2d44_8982ebd0",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T07:24:45Z",
+      "side": 1,
+      "message": "No need to set value for i;",
+      "fixSuggestions": [
+        {
+          "fixId": "356f5bba_327db924",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "\tint i;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a474021_2de9adeb",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T07:24:45Z",
+      "side": 1,
+      "message": "```suggestion\n\tu64 freq_candidate \u003d vdec_dvfs-\u003evdec_freqs[0];\n\tint i;\n\n\tfor (i \u003d 0; i \u003c VDEC_OPP_NUM; i++) {\n\t\tif (vdec_dvfs-\u003evdec_freqs[i] \u003e\u003d freq)\n\t\t\treturn vdec_dvfs-\u003evdec_freqs[i];\n\t\telse\n\t\t\tfreq_candidate \u003d vdec_dvfs-\u003evdec_freqs[i];\n\n\t\tif (vdec_dvfs-\u003evdec_freqs[i] \u003d\u003d 0)\n\t\t\tbreak;\n\t}\n\n\treturn freq_candidate;\n```\n\nAlso, I think the return type is wrong and should be `u64`?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f873591c_e6fcc02b",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T07:24:45Z",
+      "side": 1,
+      "message": "Can we add parentheses to enchance readibility of the computation order (and also check if any possible overflow)?",
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00b97ac_93681c6a",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T07:24:45Z",
+      "side": 1,
+      "message": "Do not nest the code.\n```suggestion\n\tif (ctx-\u003etype !\u003d MTK_INST_DECODER) {\n\t\tmtk_dvfs_err(dev, \"not supported codec type: %d\", ctx-\u003etype);\n\t\treturn NULL;\n\t}\n\n\t// The iterate list logic\n\t// ...\n```",
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb5b0da_99e6f5aa",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T07:24:45Z",
+      "side": 1,
+      "message": "Can we use `list_for_each_entry`?",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 53
+      },
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b767981_80f4b66b",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T07:24:45Z",
+      "side": 1,
+      "message": "Remove this return and let it fallthrough.",
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430836cf_1cbd7838",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T07:24:45Z",
+      "side": 1,
+      "message": "Remove this return and let it fallthrough.",
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577ac8f6_898fb091",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T07:24:45Z",
+      "side": 1,
+      "message": "Make `inter_item` a const.",
+      "range": {
+        "startLine": 167,
+        "startChar": 13,
+        "endLine": 167,
+        "endChar": 23
+      },
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c542b1fd_72823c95",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T07:24:45Z",
+      "side": 1,
+      "message": "Could `freq_sum` is already overflow at line 312? Is it needed to perform this check before adding?\n\n\n\n```suggestion\n\t\tif (freq_sum + inst-\u003efreq_value \u003e dvfs_params-\u003enormal_max_freq) {\n\t\t\tfreq_sum \u003d dvfs_params-\u003enormal_max_freq;\n\t\t\tbreak;\n\t\t} else {\n\t\t\tfreq_sum +\u003d inst-\u003efreq_value;\n\t\t}\n```",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 3
+      },
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9fccaca_b722f35f",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-03-27T10:26:28Z",
+      "side": 1,
+      "message": "This should be add before it\u0027s used (in `CHROMIUM: mediatek: decoder: add mmdvfs interface to support decoder`).",
+      "revId": "ea171429bfbdcf0d7fd25b38c1935aa618b8619a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21dfc444_907265f0",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-03-27T10:26:28Z",
+      "side": 1,
+      "message": "You should update the caller in the same commit; otherwise, it will break the build.",
+      "revId": "ea171429bfbdcf0d7fd25b38c1935aa618b8619a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

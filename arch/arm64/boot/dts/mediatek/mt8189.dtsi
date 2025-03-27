@@ -1957,6 +1957,17 @@
 			#clock-cells = <1>;
 		};
 
+		scp: scp@1c400000 {
+			compatible = "mediatek,mt8189-scp";
+			reg = <0 0x1c400000 0 0x60000>,
+			      <0 0x1cb20000 0 0xe0000>;
+			reg-names = "sram", "cfg";
+			interrupts = <GIC_SPI 516 IRQ_TYPE_LEVEL_HIGH 0>;
+			status = "disabled";
+			clocks = <&vlp_cksys_clk CLK_VLP_CK_SCP_SEL>;
+			clock-names = "scp_sel";
+		};
+
 		scp_iic_clk: syscon@1c80a000 {
 			compatible = "mediatek,mt8189-scp-i2c-clk", "syscon";
 			reg = <0 0x1c80a000 0 0x1000>;

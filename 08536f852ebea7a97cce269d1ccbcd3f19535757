@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c52091_763b389f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-27T05:24:50Z",
+      "side": 1,
+      "message": "(only a quick glimpse yet)",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa67c373_7e04cfb3",
+        "filename": "drivers/misc/mediatek/mmdebug/Kconfig",
+        "patchSetId": 17
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-27T05:24:50Z",
+      "side": 1,
+      "message": "Add `default n` and `depends on` to all dependenies (mmdvfs and so on)",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3c7291_3bd5f480",
+        "filename": "drivers/misc/mediatek/mmdebug/Makefile",
+        "patchSetId": 17
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-27T05:24:50Z",
+      "side": 1,
+      "message": "just `-I$(src)`\n\nhttps://docs.kernel.org/kbuild/makefiles.html\n```\n$(src) is the directory where the Makefile is located. Always use $(src) when referring to files located in the src tree.\n```",
+      "range": {
+        "startLine": 3,
+        "startChar": 13,
+        "endLine": 3,
+        "endChar": 56
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e7460d_ceb57773",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-27T05:24:50Z",
+      "side": 1,
+      "message": "false",
+      "range": {
+        "startLine": 31,
+        "startChar": 55,
+        "endLine": 31,
+        "endChar": 56
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -3487,7 +3487,6 @@
 				      "dpi_ck",
 				      "dpi_26m";
 			num = <1>;
-			no-next-bridge;
 			phys = <&dp_tx>;
 			phy-names = "dp_tx";
 			status = "disabled";

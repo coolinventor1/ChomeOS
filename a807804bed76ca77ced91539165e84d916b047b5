@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23903011_ae69a6f9",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-27T09:09:19Z",
+      "side": 1,
+      "message": "Or just use GENMASK directly",
+      "parentUuid": "6dc60611_4e4308c5",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14cf16ad_023aef4d",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 15
@@ -37,6 +61,24 @@
       "writtenOn": "2025-03-27T07:41:06Z",
       "side": 1,
       "message": "Would it be better to use pointer to array to avoid lots of manual address calculation `common_bwl \u003d common-\u003ecommon_bwl + common-\u003ecommid * SMI_COMMON_LARB_NR_MAX;`?",
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0515543e_00c45e92",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-27T09:09:19Z",
+      "side": 1,
+      "message": "Or just `u32 common_bwl[SMI_COMMON_LARB_NR_MAX];` if my understanding in another comment is correct.",
+      "parentUuid": "14cf16ad_023aef4d",
       "revId": "a807804bed76ca77ced91539165e84d916b047b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -112,6 +154,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14c02f39_0be19e5c",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-27T09:09:19Z",
+      "side": 1,
+      "message": "Looks like the caller will check whether `port` is valid or not",
+      "parentUuid": "8d5be563_0ae1c79a",
+      "range": {
+        "startLine": 319,
+        "startChar": 40,
+        "endLine": 319,
+        "endChar": 44
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c7cf51e_94ed65ee",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-27T09:09:19Z",
+      "side": 1,
+      "message": "```suggestion\n\tswitch (larb-\u003elarb_port_real_time_type[port]) {\n\tcase ALWAYS_HRT:\n\tcase HRT_SRT_SWITCH:\n\t\treturn true;\n\tcase ALWAYS_SRT:\n\tcase NON_APMCU:\n\t\treturn false;\n```",
+      "range": {
+        "startLine": 319,
+        "startChar": 1,
+        "endLine": 327,
+        "endChar": 15
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d30531c_8994e92d",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-27T09:09:19Z",
+      "side": 1,
+      "message": "Is this change needed?",
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "931db40e_7526b96f",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 15
@@ -174,6 +280,29 @@
         "startChar": 91,
         "endLine": 987,
         "endChar": 103
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e276b8e_59c014ff",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-27T09:09:19Z",
+      "side": 1,
+      "message": "Do you really need that big chunk? If I understand correctly, each common larb will only access the range [common-\u003ecommon_bwl + common-\u003ecommid * SMI_COMMON_LARB_NR_MAX, common-\u003ecommon_bwl + (common-\u003ecommid + 1) * SMI_COMMON_LARB_NR_MAX). If so, you only need to allocate an array of size SMI_COMMON_LARB_NR_MAX per device",
+      "range": {
+        "startLine": 1197,
+        "startChar": 1,
+        "endLine": 1198,
+        "endChar": 58
       },
       "revId": "a807804bed76ca77ced91539165e84d916b047b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

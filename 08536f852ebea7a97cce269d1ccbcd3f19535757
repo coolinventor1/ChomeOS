@@ -60,6 +60,109 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c46db1e_f700a585",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T05:31:13Z",
+      "side": 1,
+      "message": "Do we really need this counter, or we can just perform enable and disable?",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11df6bbd_7e798a00",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T05:31:13Z",
+      "side": 1,
+      "message": "Define it as a macro, and also use a meaningful name something like `REQUEST_MODULE_RETRY_COUNT`.",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae8332e3_67915eed",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T05:31:13Z",
+      "side": 1,
+      "message": "Define it as a macro with a meaningful name.",
+      "range": {
+        "startLine": 166,
+        "startChar": 16,
+        "endLine": 166,
+        "endChar": 19
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "837e70e8_8c4b51e4",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T05:31:13Z",
+      "side": 1,
+      "message": "Define it as a macro with a meaningful name.",
+      "range": {
+        "startLine": 175,
+        "startChar": 16,
+        "endLine": 175,
+        "endChar": 19
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8514195e_8bbb3146",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-27T05:31:13Z",
+      "side": 1,
+      "message": "What if in line 174 and the enable path is called multiple times, and the `vcp_power` is greater than 1, does this disable call really deregistered the vcp feature?",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41e7460d_ceb57773",
         "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.h",
         "patchSetId": 17

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8979c6bc_1932996a",
+        "filename": "drivers/mailbox/mtk-cmdq-sec-tee.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-27T13:11:45Z",
+      "side": 1,
+      "message": "nit: drop",
+      "range": {
+        "startLine": 36,
+        "startChar": 30,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "717b2a4d1e24fe0e3c02da49f483bd30466d83d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

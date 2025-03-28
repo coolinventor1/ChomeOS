@@ -117,6 +117,11 @@ static const struct mtk_imgsys_dev_format traw_yuvo_fmts[] = {
 		.align = 1,
 		.scan_align = 1,
 	},
+	{
+		.fmt = &mtk_imgsys_format_aply8,
+		.align = 1,
+		.scan_align = 1,
+	},
 };
 
 static const struct mtk_imgsys_dev_format traw_pdc_fmts[] = {

@@ -54,29 +54,24 @@ static int ucsi_displayport_enter(struct typec_altmode *alt, u32 *vdo)
 	u8 cur = 0;
 	int ret;
 
-	mutex_lock(&dp->con->lock);
-
 	if (!dp->override && dp->initialized) {
 		const struct typec_altmode *p = typec_altmode_get_partner(alt);
 
 		dev_warn(&p->dev,
 			 "firmware doesn't support alternate mode overriding\n");
-		ret = -EOPNOTSUPP;
-		goto err_unlock;
+		return -EOPNOTSUPP;
 	}
 
 	command = UCSI_GET_CURRENT_CAM | UCSI_CONNECTOR_NUMBER(dp->con->num);
 	ret = ucsi_send_command(ucsi, command, &cur, sizeof(cur));
 	if (ret < 0) {
 		if (ucsi->version > 0x0100)
-			goto err_unlock;
+			return ret;
 		cur = 0xff;
 	}
 
-	if (cur != 0xff) {
-		ret = dp->con->port_altmode[cur] == alt ? 0 : -EBUSY;
-		goto err_unlock;
-	}
+	if (cur != 0xff)
+		return dp->con->port_altmode[cur] == alt ? 0 : -EBUSY;
 
 	/*
 	 * We can't send the New CAM command yet to the PPM as it needs the
@@ -85,10 +80,8 @@ static int ucsi_displayport_enter(struct typec_altmode *alt, u32 *vdo)
 	 */
 
 	svdm_version = typec_altmode_get_svdm_version(alt);
-	if (svdm_version < 0) {
-		ret = svdm_version;
-		goto err_unlock;
-	}
+	if (svdm_version < 0)
+		return svdm_version;
 
 	dp->header = VDO(USB_TYPEC_DP_SID, 1, svdm_version, CMD_ENTER_MODE);
 	dp->header |= VDO_OPOS(USB_TYPEC_DP_MODE);
@@ -98,11 +91,8 @@ static int ucsi_displayport_enter(struct typec_altmode *alt, u32 *vdo)
 	dp->vdo_size = 1;
 
 	schedule_work(&dp->work);
-	ret = 0;
-err_unlock:
-	mutex_unlock(&dp->con->lock);
 
-	return ret;
+	return 0;
 }
 
 static int ucsi_displayport_exit(struct typec_altmode *alt)
@@ -112,27 +102,22 @@ static int ucsi_displayport_exit(struct typec_altmode *alt)
 	u64 command;
 	int ret = 0;
 
-	mutex_lock(&dp->con->lock);
-
 	if (!dp->override) {
 		const struct typec_altmode *p = typec_altmode_get_partner(alt);
 
 		dev_warn(&p->dev,
 			 "firmware doesn't support alternate mode overriding\n");
-		ret = -EOPNOTSUPP;
-		goto out_unlock;
+		return -EOPNOTSUPP;
 	}
 
 	command = UCSI_CMD_SET_NEW_CAM(dp->con->num, 0, dp->offset, 0);
 	ret = ucsi_send_command(dp->con->ucsi, command, NULL, 0);
 	if (ret < 0)
-		goto out_unlock;
+		return ret;
 
 	svdm_version = typec_altmode_get_svdm_version(alt);
-	if (svdm_version < 0) {
-		ret = svdm_version;
-		goto out_unlock;
-	}
+	if (svdm_version < 0)
+		return svdm_version;
 
 	dp->header = VDO(USB_TYPEC_DP_SID, 1, svdm_version, CMD_EXIT_MODE);
 	dp->header |= VDO_OPOS(USB_TYPEC_DP_MODE);
@@ -143,10 +128,7 @@ static int ucsi_displayport_exit(struct typec_altmode *alt)
 
 	schedule_work(&dp->work);
 
-out_unlock:
-	mutex_unlock(&dp->con->lock);
-
-	return ret;
+	return 0;
 }
 
 /*
@@ -202,22 +184,17 @@ static int ucsi_displayport_vdm(struct typec_altmode *alt,
 	int cmd = PD_VDO_CMD(header);
 	int svdm_version;
 
-	mutex_lock(&dp->con->lock);
-
 	if (!dp->override && dp->initialized) {
 		const struct typec_altmode *p = typec_altmode_get_partner(alt);
 
 		dev_warn(&p->dev,
 			 "firmware doesn't support alternate mode overriding\n");
-		mutex_unlock(&dp->con->lock);
 		return -EOPNOTSUPP;
 	}
 
 	svdm_version = typec_altmode_get_svdm_version(alt);
-	if (svdm_version < 0) {
-		mutex_unlock(&dp->con->lock);
+	if (svdm_version < 0)
 		return svdm_version;
-	}
 
 	switch (cmd_type) {
 	case CMDT_INIT:
@@ -259,8 +236,6 @@ static int ucsi_displayport_vdm(struct typec_altmode *alt,
 		break;
 	}
 
-	mutex_unlock(&dp->con->lock);
-
 	return 0;
 }
 
@@ -275,6 +250,11 @@ static void ucsi_displayport_work(struct work_struct *work)
 	struct ucsi_dp *dp = container_of(work, struct ucsi_dp, work);
 	int ret;
 
+	mutex_lock(&dp->con->lock);
+	if (dp->con->partner == NULL) {
+		mutex_unlock(&dp->con->lock);
+		return;
+	}
 	ret = typec_altmode_vdm(dp->alt, dp->header,
 				dp->vdo_data, dp->vdo_size);
 	if (ret)
@@ -283,6 +263,7 @@ static void ucsi_displayport_work(struct work_struct *work)
 	dp->vdo_data = NULL;
 	dp->vdo_size = 0;
 	dp->header = 0;
+	mutex_unlock(&dp->con->lock);
 }
 
 void ucsi_displayport_remove_partner(struct typec_altmode *alt)

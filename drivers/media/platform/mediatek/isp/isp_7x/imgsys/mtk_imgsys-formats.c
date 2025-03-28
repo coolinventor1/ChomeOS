@@ -6,7 +6,6 @@
  */
 
 #include <linux/mtkisp_imgsys.h>
-
 #include "mtk_header_desc.h"
 #include "mtk_imgsys-formats.h"
 
@@ -113,20 +112,19 @@ const struct mtk_imgsys_format mtk_imgsys_format_sgrbg10 = {
 };
 
 const struct mtk_imgsys_format mtk_imgsys_format_metai = {
-	.format = V4L2_META_FMT_MTISP_DESC,
+	.format = V4L2_META_FMT_MTISP_TUN_PARAMS,
 	.num_planes = 1,
-	.buffer_size = 219352,
+	.buffer_size = SIZE_OF_TUNING_META,
 };
 
 const struct mtk_imgsys_format mtk_imgsys_format_stt = {
-	/* TODO: It should be a different format? */
-	.format = V4L2_META_FMT_MTISP_DESC,
+	.format = V4L2_META_FMT_MTISP_STAT_PARAMS,
 	.num_planes = 1,
-	.buffer_size = 738624,
+	.buffer_size = SIZE_OF_STATISTICS_META,
 };
 
 const struct mtk_imgsys_format mtk_imgsys_format_ctrlmeta = {
-	.format = V4L2_META_FMT_MTISP_PARAMS,
+	.format = V4L2_META_FMT_MTISP_CTL_PARAMS,
 	.num_planes = 1,
-	.buffer_size = 28672,
+	.buffer_size = SIZE_OF_CTRL_META,
 };

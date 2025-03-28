@@ -24,6 +24,7 @@ enum mtk_venc_plat {
 	MTK_VENC_MT8188 = 8188,
 	MTK_VENC_MT8192 = 8192,
 	MTK_VENC_MT8195 = 8195,
+	MTK_VENC_MT8196 = 8196,
 };
 
 /**
@@ -40,6 +41,7 @@ enum mtk_venc_plat {
  * @core_id: stand for h264 or vp8 encode index
  * @uses_34bit: whether the encoder uses 34-bit iova
  * @uses_common_fw_iface: whether the encoder uses common driver interface
+ * @set_dma_bit_mask: whether the encoder need set extra DMA bit mask
  */
 struct mtk_vcodec_enc_pdata {
 	enum mtk_venc_plat venc_plat;
@@ -53,6 +55,7 @@ struct mtk_vcodec_enc_pdata {
 	u8 core_id;
 	bool uses_34bit;
 	bool uses_common_fw_iface;
+	bool set_dma_bit_mask;
 };
 
 /*

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf3a0d1_66017bc5",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T08:14:27Z",
+      "side": 1,
+      "message": "Not directly related but curious, why you set core_id is here in a IPI handler, but not next to `vcp-\u003evcp_cluster-\u003evcp_ready_notify_wk[core_id].dev \u003d dev;` in `vcp_add_multi_core()`, since core_id never changes",
+      "revId": "fcc9ff44fb5f99b1b8a7cd7e10f2383332aabb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

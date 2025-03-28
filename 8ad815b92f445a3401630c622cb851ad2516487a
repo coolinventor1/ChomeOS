@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af707569_7466cc4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T07:55:03Z",
+      "side": 1,
+      "message": "vcp_get_sram_virt, without `_ex`",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "8ad815b92f445a3401630c622cb851ad2516487a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e7cd88_dfd1ce3a",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T07:55:03Z",
+      "side": 1,
+      "message": "Feels like this should be dropped and use `enum vcp_reserve_mem_id_t` in `include/linux/remoteproc/mtk_vcp_public.h` instead, and ...",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 2
+      },
+      "revId": "8ad815b92f445a3401630c622cb851ad2516487a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3d7c0e_ea72090a",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T07:55:03Z",
+      "side": 1,
+      "message": "... here you can use `NUMS_MEM_ID` from `enum vcp_reserve_mem_id_t`",
+      "range": {
+        "startLine": 94,
+        "startChar": 51,
+        "endLine": 94,
+        "endChar": 53
+      },
+      "revId": "8ad815b92f445a3401630c622cb851ad2516487a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a3e3089_34642618",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-03-28T07:55:03Z",
+      "side": 1,
+      "message": "Currently this driver only supports MT8196 so it\u0027s not an issue, but eventually this should be retrieved from platform-specific data so the driver can support multiple platforms.\n\nAnd same for `fw_name` above.",
+      "range": {
+        "startLine": 1364,
+        "startChar": 16,
+        "endLine": 1364,
+        "endChar": 36
+      },
+      "revId": "8ad815b92f445a3401630c622cb851ad2516487a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

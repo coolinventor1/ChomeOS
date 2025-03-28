@@ -23,6 +23,7 @@ properties:
       - mediatek,mt8188-vcodec-enc
       - mediatek,mt8192-vcodec-enc
       - mediatek,mt8195-vcodec-enc
+      - mediatek,mt8196-vcodec-enc
 
   reg:
     maxItems: 1
@@ -79,6 +80,17 @@ required:
   - assigned-clock-parents
 
 allOf:
+  - if:
+      properties:
+        compatible:
+          contains:
+            enum:
+              - mediatek,mt8196-vcodec-enc
+
+    then:
+      required:
+        - mediatek,vcp
+
   - if:
       properties:
         compatible:

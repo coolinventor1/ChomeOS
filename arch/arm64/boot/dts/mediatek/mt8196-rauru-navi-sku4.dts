@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2024 Google LLC
+ */
+
+/dts-v1/;
+#include "mt8196-rauru-navi.dtsi"
+
+/ {
+	model = "Google Navi sku4 board/sku9 board";
+	compatible = "google,navi-sku4", "google,navi-sku9", "google,navi", "mediatek,mt8196";
+};
+
+&edp_tx {
+	swing-level = <3>;
+};

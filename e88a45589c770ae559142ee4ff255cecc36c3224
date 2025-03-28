@@ -85,6 +85,29 @@
       },
       "revId": "e88a45589c770ae559142ee4ff255cecc36c3224",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd4f950_ea15f745",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-28T12:08:41Z",
+      "side": 1,
+      "message": "Some of them seem not to be hardware description. Please move those into platform data",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 969,
+        "endChar": 28
+      },
+      "revId": "e88a45589c770ae559142ee4ff255cecc36c3224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

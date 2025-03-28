@@ -23,11 +23,10 @@ static void handle_enc_init_msg(struct venc_vpu_inst *vpu, const void *data)
 	if (mtk_vcodec_fw_get_type(fw) == VCP) {
 		pa_start = (__u64)mtk_vcodec_vcp_get_vsi_iova(fw);
 		vsi_offset = ((msg->vpu_vsi_addr & IPI_VSI_OFFSET_MASK) -
-			(pa_start & IPI_VSI_OFFSET_MASK));
-		vpu->vsi = mtk_vcodec_vcp_get_vsi(fw, 0) + vsi_offset;
-	} else {
-		vpu->vsi = mtk_vcodec_fw_map_dm_addr(fw, vpu->inst_addr);
-	}
+			      (pa_start & IPI_VSI_OFFSET_MASK));
+		vpu->vsi = (void *)((__u64)mtk_vcodec_vcp_get_vsi(fw, 0) + vsi_offset);
+	} else
+		vpu->vsi = mtk_vcodec_fw_map_dm_addr(fw, msg->vpu_vsi_addr);
 
 	/* Firmware version field value is unspecified on MT8173. */
 	if (mtk_vcodec_fw_get_type(fw) == VPU)
@@ -76,7 +75,7 @@ static bool vpu_enc_check_ap_inst(struct mtk_vcodec_enc_dev *enc_dev, struct ven
 static void vpu_enc_ipi_handler(void *data, unsigned int len, void *priv)
 {
 	struct mtk_vcodec_enc_dev *enc_dev;
-	const struct venc_vpu_ipi_msg_common *msg = data;
+	const struct venc_vpu_ipi_msg_common *msg = (struct venc_vpu_ipi_msg_common *)data;
 	struct venc_vpu_inst *vpu;
 
 	enc_dev = (struct mtk_vcodec_enc_dev *)priv;
@@ -148,6 +147,7 @@ int vpu_enc_init(struct venc_vpu_inst *vpu)
 	int status;
 	size_t msg_size;
 	struct venc_ap_ipi_msg_init_comm out;
+	struct mtk_vcodec_fw *fw = vpu->ctx->dev->fw_handler;
 
 	init_waitqueue_head(&vpu->wq_hd);
 	vpu->signaled = 0;
@@ -166,10 +166,11 @@ int vpu_enc_init(struct venc_vpu_inst *vpu)
 	memset(&out, 0, sizeof(out));
 	out.base.msg_id = AP_IPIMSG_ENC_INIT;
 	out.base.venc_inst = (unsigned long)vpu;
+	out.codec_type = vpu->ctx->q_data[MTK_Q_DATA_DST].fmt->fourcc;
 	if (MTK_ENC_DRV_IS_COMM(vpu->ctx)) {
-		out.codec_type = vpu->ctx->q_data[MTK_Q_DATA_DST].fmt->fourcc;
-		out.shared_iova =
-			mtk_vcodec_vcp_get_vsi_iova(vpu->ctx->dev->fw_handler);
+		if (mtk_vcodec_fw_get_type(fw) == VCP)
+			out.shared_iova =
+				mtk_vcodec_vcp_get_vsi_iova(fw);
 		msg_size = sizeof(struct venc_ap_ipi_msg_init_comm);
 	} else {
 		msg_size = sizeof(struct venc_ap_ipi_msg_init);

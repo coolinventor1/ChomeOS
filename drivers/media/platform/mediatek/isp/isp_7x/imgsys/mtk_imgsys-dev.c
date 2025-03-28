@@ -14,6 +14,7 @@
 #include <linux/hashtable.h>
 #include <media/videobuf2-dma-contig.h>
 #include <media/v4l2-event.h>
+#include "linux/mtkisp_imgsys.h"
 #include "mtk_imgsys-dev.h"
 #include "mtk_imgsys-formats.h"
 #include "mtk_imgsys-vnode_id.h"
@@ -241,6 +242,9 @@ void mtk_imgsys_pipe_try_fmt(struct mtk_imgsys_video_device *node,
 
 		plane->sizeimage = plane->bytesperline *
 			mtk_imgsys_get_height(fmt->fmt.pix_mp.height, dfmt, i);
+
+		if(fmt->fmt.pix_mp.pixelformat == V4L2_PIX_FMT_MTISP_APLY8)
+			plane->sizeimage += dfmt->fmt->ext_data;
 	}
 }
 

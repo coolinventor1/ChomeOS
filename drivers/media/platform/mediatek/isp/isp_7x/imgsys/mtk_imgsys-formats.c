@@ -111,6 +111,15 @@ const struct mtk_imgsys_format mtk_imgsys_format_sgrbg10 = {
 	.vertical_sub_sampling = { 1 },
 };
 
+const struct mtk_imgsys_format mtk_imgsys_format_aply8 = {
+	.format = V4L2_PIX_FMT_MTISP_APLY8,
+	.num_planes = 1,
+	.pixels_per_group = 1,
+	.bytes_per_group = { 1 },
+	.vertical_sub_sampling = { 1 },
+	.ext_data = SIZE_OF_APL_DATA,
+};
+
 const struct mtk_imgsys_format mtk_imgsys_format_metai = {
 	.format = V4L2_META_FMT_MTISP_TUN_PARAMS,
 	.num_planes = 1,

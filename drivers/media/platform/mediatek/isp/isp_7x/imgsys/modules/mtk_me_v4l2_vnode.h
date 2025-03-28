@@ -52,12 +52,11 @@ static const struct mtk_imgsys_dev_format melmi_fmts[] = {
 	},
 };
 
-/* TODO: Replace with a different format */
 static const struct mtk_imgsys_dev_format mel1i_fmts[] = {
 	{
-		.fmt = &mtk_imgsys_format_grey,
-		.align = 576,
-		.scan_align = 432,
+		.fmt = &mtk_imgsys_format_aply8,
+		.align = 1,
+		.scan_align = 1,
 	},
 };
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f27ec80b_72f9633f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3980036
+      },
+      "writtenOn": "2025-03-30T21:06:23Z",
+      "side": 1,
+      "message": "Comment removed by: Joey Scarr; Reason: spam",
+      "revId": "9662aefa64f4a39ae2f97688b124f4a892a8b705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

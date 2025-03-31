@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5a5c5af_7c3b6a62",
+        "filename": "drivers/misc/mediatek/mmdebug/Kconfig",
+        "patchSetId": 17
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:02:25Z",
+      "side": 1,
+      "message": "`default n` shouldn\u0027t be needed since it\u0027s the default.",
+      "parentUuid": "fa67c373_7e04cfb3",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d3c7291_3bd5f480",
         "filename": "drivers/misc/mediatek/mmdebug/Makefile",
         "patchSetId": 17
@@ -86,6 +104,29 @@
         "startLine": 3,
         "startChar": 13,
         "endLine": 3,
+        "endChar": 56
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c30cce8b_b64b0024",
+        "filename": "drivers/misc/mediatek/mmdebug/Makefile",
+        "patchSetId": 17
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:02:25Z",
+      "side": 1,
+      "message": "Ugh, no. Simply do not use include paths.\n\nIf something needs to be shared, then either the drivers should be grouped together under the same folder and use relative include file paths, reuse common APIs, or put the shared bits in global headers under `src/include/linux/*`.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 6,
         "endChar": 56
       },
       "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
@@ -285,6 +326,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb018db2_8a5452e5",
+        "filename": "drivers/misc/mediatek/mmdvfs/Makefile",
+        "patchSetId": 17
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:02:25Z",
+      "side": 1,
+      "message": "No include paths.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 47
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a326bbc_9909c8b0",
         "filename": "drivers/misc/mediatek/mmdvfs/mtk-mmdvfs-debug.c",
         "patchSetId": 17
@@ -331,6 +395,52 @@
           ]
         }
       ],
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dbe42c8_cc6703d1",
+        "filename": "drivers/misc/mediatek/mmdvfs/mtk-mmdvfs-debug.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:02:25Z",
+      "side": 1,
+      "message": "```suggestion\nmodule_platform_driver(mmdvfs_debug_drv);\n```",
+      "range": {
+        "startLine": 988,
+        "startChar": 0,
+        "endLine": 1005,
+        "endChar": 31
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "187d90d9_94dc6b6d",
+        "filename": "drivers/misc/mediatek/mmdvfs/mtk-mmdvfs-debug.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:02:25Z",
+      "side": 1,
+      "message": "No `inline`.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 42
+      },
       "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -464,6 +574,29 @@
         "startChar": 1,
         "endLine": 169,
         "endChar": 48
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba6eeca_80e02ee3",
+        "filename": "drivers/soc/mediatek/Makefile",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T06:02:25Z",
+      "side": 1,
+      "message": "No include path flags.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 55
       },
       "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

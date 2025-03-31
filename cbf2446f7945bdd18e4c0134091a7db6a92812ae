@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6b19a0e_172c4a52",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1539652
+      },
+      "writtenOn": "2025-03-31T07:45:46Z",
+      "side": 1,
+      "message": "OK, we will submit a new patch for this",
+      "parentUuid": "981cb7ef_6aff4e30",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 0
+      },
+      "revId": "cbf2446f7945bdd18e4c0134091a7db6a92812ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26887f43_ecf094aa",
         "filename": "drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-31T07:35:25Z",
       "side": 1,
       "message": "Can we add the DMA bit mask (or how many bits) to `struct mtk_vcodec_enc_pdata` instead?",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 73
+      },
+      "revId": "cbf2446f7945bdd18e4c0134091a7db6a92812ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f23b8e66_2575d491",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1539652
+      },
+      "writtenOn": "2025-03-31T07:45:46Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "26887f43_ecf094aa",
       "range": {
         "startLine": 265,
         "startChar": 0,

@@ -1279,6 +1279,10 @@ void mt7921_mac_reset_work(struct work_struct *work)
 	struct mt76_connac_pm *pm = &dev->pm;
 	int i;
 
+	if(atomic_read(&dev->mt76.bus_hung) == 1) {
+		return;
+	}
+
 	dev_err(dev->mt76.dev, "chip reset\n");
 	dev->hw_full_reset = true;
 	ieee80211_stop_queues(hw);
@@ -1327,6 +1331,10 @@ void mt7921_reset(struct mt76_dev *mdev)
 	if (pm->suspended)
 		return;
 
+	if (atomic_read(&dev->mt76.bus_hung) == 1) {
+		return;
+	}
+
 	queue_work(dev->mt76.wq, &dev->reset_work);
 }
 EXPORT_SYMBOL_GPL(mt7921_reset);
@@ -1370,6 +1378,10 @@ void mt7921_mac_work(struct work_struct *work)
 					       mac_work.work);
 	phy = mphy->priv;
 
+	if (atomic_read(&mphy->dev->bus_hung) == 1) {
+		return;
+	}
+
 	mt7921_mutex_acquire(phy->dev);
 
 	mt76_update_survey(mphy);
@@ -1394,6 +1406,10 @@ void mt7921_pm_wake_work(struct work_struct *work)
 	dev = (struct mt7921_dev *)container_of(work, struct mt7921_dev,
 						pm.wake_work);
 	mphy = dev->phy.mt76;
+
+	if (atomic_read(&dev->mt76.bus_hung) == 1) {
+		return;
+	}
 
 	if (!mt7921_mcu_drv_pmctrl(dev)) {
 		struct mt76_dev *mdev = &dev->mt76;
@@ -1426,6 +1442,10 @@ void mt7921_pm_power_save_work(struct work_struct *work)
 	dev = (struct mt7921_dev *)container_of(work, struct mt7921_dev,
 						pm.ps_work.work);
 	mphy = dev->phy.mt76;
+
+	if(atomic_read(&dev->mt76.bus_hung) == 1) {
+		return;
+	}
 
 	delta = dev->pm.idle_timeout;
 	if (test_bit(MT76_HW_SCANNING, &mphy->state) ||

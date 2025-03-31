@@ -410,6 +410,13 @@ int mt7921_mcu_set_rxfilter(struct mt7921_dev *dev, u32 fif,
 
 static inline void mt7921_irq_enable(struct mt7921_dev *dev, u32 mask)
 {
+	struct mt76_phy *mphy = &dev->mt76.phy;
+	struct mt76_dev *mdev = mphy->dev;
+
+	if (atomic_read(&mdev->bus_hung) == 1) {
+		return;
+	}
+
 	mt76_set_irq_mask(&dev->mt76, 0, 0, mask);
 
 	tasklet_schedule(&dev->irq_tasklet);

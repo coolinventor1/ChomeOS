@@ -12,6 +12,9 @@
 #include "mcu.h"
 #include "../trace.h"
 
+extern int mtk_pcie_probe_port(int port);
+extern int mtk_pcie_remove_port(int port);
+
 static const struct pci_device_id mt7921_pci_device_table[] = {
 	{ PCI_DEVICE(PCI_VENDOR_ID_MEDIATEK, 0x7961) },
 	{ PCI_DEVICE(PCI_VENDOR_ID_MEDIATEK, 0x7922) },
@@ -38,6 +41,9 @@ mt7921_rx_poll_complete(struct mt76_dev *mdev, enum mt76_rxq_id q)
 static irqreturn_t mt7921_irq_handler(int irq, void *dev_instance)
 {
 	struct mt7921_dev *dev = dev_instance;
+
+	if (test_bit(MT76_REMOVED, &dev->mt76.phy.state))
+		return IRQ_NONE;
 
 	mt76_wr(dev, MT_WFDMA0_HOST_INT_ENA, 0);
 
@@ -223,6 +229,8 @@ static u32 mt7921_rmw(struct mt76_dev *mdev, u32 offset, u32 mask, u32 val)
 	return dev->bus_ops->rmw(mdev, addr, mask, val);
 }
 
+static u16 domain_id;
+
 static int mt7921_pci_probe(struct pci_dev *pdev,
 			    const struct pci_device_id *id)
 {
@@ -259,6 +267,10 @@ static int mt7921_pci_probe(struct pci_dev *pdev,
 	struct mt76_dev *mdev;
 	u8 features;
 	int ret;
+	struct pci_bus *bus = NULL;
+
+	bus = pdev->bus;
+	domain_id = pci_domain_nr(bus);
 
 	ret = pcim_enable_device(pdev);
 	if (ret)
@@ -332,6 +344,8 @@ static int mt7921_pci_probe(struct pci_dev *pdev,
 		    (mt7921_l1_rr(dev, MT_HW_REV) & 0xff);
 	dev_info(mdev->dev, "ASIC revision: %04x\n", mdev->rev);
 
+	atomic_set(&mdev->bus_hung, 0);
+
 	mt76_wr(dev, MT_WFDMA0_HOST_INT_ENA, 0);
 
 	mt76_wr(dev, MT_PCIE_MAC_INT_ENABLE, 0xff);
@@ -367,6 +381,9 @@ static void mt7921_pci_remove(struct pci_dev *pdev)
 	struct mt7921_dev *dev = container_of(mdev, struct mt7921_dev, mt76);
 
 	mt7921e_unregister_device(dev);
+
+	set_bit(MT76_REMOVED, &mdev->phy.state);
+
 	devm_free_irq(&pdev->dev, pdev->irq, dev);
 	mt76_free_device(&dev->mt76);
 	pci_free_irq_vectors(pdev);
@@ -513,6 +530,38 @@ static void mt7921_pci_shutdown(struct pci_dev *pdev)
 	mt7921_pci_remove(pdev);
 }
 
+static void mt7921e_card_reset(struct work_struct *work)
+{
+	mtk_pcie_remove_port(domain_id);
+	mtk_pcie_probe_port(domain_id);
+}
+
+static DECLARE_WORK(mt7921e_card_reset_work, mt7921e_card_reset);
+
+static pci_ers_result_t mt7921_io_error_detected(struct pci_dev *pdev, pci_channel_state_t state)
+{
+	struct mt76_dev *mdev = pci_get_drvdata(pdev);
+	struct mt7921_dev *dev = container_of(mdev, struct mt7921_dev, mt76);
+
+	if (atomic_read(&mdev->bus_hung)== 1){
+		return PCI_ERS_RESULT_NEED_RESET;
+	}
+
+	atomic_set(&mdev->bus_hung, 1);
+
+	set_bit(MT76_REMOVED, &mdev->phy.state);
+
+	tasklet_kill(&dev->irq_tasklet);
+
+	schedule_work(&mt7921e_card_reset_work);
+
+	return PCI_ERS_RESULT_NEED_RESET;
+}
+
+static const struct pci_error_handlers mt7921_err_handler = {
+	.error_detected = mt7921_io_error_detected,
+};
+
 struct pci_driver mt7921_pci_driver = {
 	.name		= KBUILD_MODNAME,
 	.id_table	= mt7921_pci_device_table,
@@ -523,6 +572,7 @@ struct pci_driver mt7921_pci_driver = {
 	.resume		= mt7921_pci_resume,
 #endif /* CONFIG_PM */
 	.shutdown	= mt7921_pci_shutdown,
+	.err_handler = &mt7921_err_handler,
 };
 
 module_pci_driver(mt7921_pci_driver);

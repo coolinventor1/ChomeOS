@@ -83,6 +83,11 @@ int mt7921e_mcu_drv_pmctrl(struct mt7921_dev *dev)
 	struct mt76_phy *mphy = &dev->mt76.phy;
 	struct mt76_connac_pm *pm = &dev->pm;
 	int err;
+	struct mt76_dev *mdev = mphy->dev;
+
+	if (atomic_read(&mdev->bus_hung) == 1) {
+		return -EIO;
+	}
 
 	err = __mt7921e_mcu_drv_pmctrl(dev);
 	if (err < 0)
@@ -103,6 +108,11 @@ int mt7921e_mcu_fw_pmctrl(struct mt7921_dev *dev)
 	struct mt76_phy *mphy = &dev->mt76.phy;
 	struct mt76_connac_pm *pm = &dev->pm;
 	int i;
+	struct mt76_dev *mdev = mphy->dev;
+
+	if (atomic_read(&mdev->bus_hung) == 1) {
+		return -EIO;
+	}
 
 	for (i = 0; i < MT7921_DRV_OWN_RETRY_COUNT; i++) {
 		mt76_wr(dev, MT_CONN_ON_LPCTL, PCIE_LPCR_HOST_SET_OWN);

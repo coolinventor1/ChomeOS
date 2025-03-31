@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ece42eb_488e415c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1510123
+      },
+      "writtenOn": "2025-03-31T08:41:22Z",
+      "side": 1,
+      "message": "It will become keep updating comp hrt every time, even no hrt change.",
+      "revId": "4e05f5095b18a9af733d3b97127dd4e3c4f3d560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

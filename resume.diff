@@ -1,0 +1,42 @@
+diff --git a/drivers/usb/core/driver.c b/drivers/usb/core/driver.c
+index 1dc0c0413043..4ba25ac74298 100644
+--- a/drivers/usb/core/driver.c
++++ b/drivers/usb/core/driver.c
+@@ -1510,7 +1510,7 @@ static int usb_resume_both(struct usb_device *udev, pm_message_t msg)
+ 		goto done;
+ 	}
+ 	udev->can_submit = 1;
+-
++	    
+ 	/* Resume the device */
+ 	if (udev->state == USB_STATE_SUSPENDED || udev->reset_resume)
+ 		status = usb_resume_device(udev, msg);
+@@ -1601,6 +1601,8 @@ int usb_resume(struct device *dev, pm_message_t msg)
+ {
+ 	struct usb_device	*udev = to_usb_device(dev);
+ 	int			status;
++	int         ret;
++	struct usb_device *parent_dev;
+ 
+ 	/* For all calls, take the device back to full power and
+ 	 * tell the PM core in case it was autosuspended previously.
+@@ -1609,6 +1611,19 @@ int usb_resume(struct device *dev, pm_message_t msg)
+ 	 * (This can't be done in usb_resume_interface()
+ 	 * above because it doesn't own the right set of locks.)
+ 	 */
++	parent_dev = udev->parent;
++
++	dev_err(dev, "%s: @debug parent dev %p resumed\n", __func__, parent_dev);
++	
++	if(parent_dev){
++		if(parent_dev->state == USB_STATE_SUSPENDED || parent_dev->reset_resume){
++			dev_err(dev, "%s: Calling parent dev resuming\n", __func__);
++			ret = usb_resume(&parent_dev->dev, msg);
++			if(!ret)
++				dev_err(dev, "%s: Success parent dev resumed\n", __func__);
++		}
++	}
++
+ 	status = usb_resume_both(udev, msg);
+ 	if (status == 0) {
+ 		pm_runtime_disable(dev);

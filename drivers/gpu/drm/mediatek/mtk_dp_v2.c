@@ -4605,7 +4605,7 @@ static enum drm_connector_status mtk_dp_con_detect_v2
 	struct mtk_dp *mtk_dp;
 	struct mtk_dp_con *mtk_con;
 	enum drm_connector_status ret = connector_status_disconnected;
-	enum drm_dp_mst_mode dp_mode;
+	//enum drm_dp_mst_mode dp_mode;
 
 	mtk_con = container_of(connector, struct mtk_dp_con, connector);
 	mtk_dp = mtk_con->mtk_dp;
@@ -4613,6 +4613,8 @@ static enum drm_connector_status mtk_dp_con_detect_v2
 	if (!mtk_dp->training_info.cable_plug_in)
 		goto end;
 
+	/* Temporarily disable the MST feature */
+	/*
 	if (mtk_dp->data->mst_support) {
 		dp_mode = drm_dp_read_mst_cap(&mtk_dp->aux, mtk_dp->rx_cap);
 		if (dp_mode == DRM_DP_MST) {
@@ -4631,6 +4633,7 @@ static enum drm_connector_status mtk_dp_con_detect_v2
 			mtk_dp->mst_enable = false;
 		}
 	}
+	*/
 
 	if (mtk_dp->training_info.sink_count)
 		ret = connector_status_connected;

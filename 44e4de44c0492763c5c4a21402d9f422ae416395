@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3960e43_06e90b85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T08:11:20Z",
+      "side": 1,
+      "message": "This needs to explain in detail what \"common driver encode process\" is. The layout of the new data structures (new struct encapsulating the old one) don\u0027t line up with the word \"common\".\n\nFrom what I can tell, this is a new firmware interface that is \"common\" to all supported codecs (even though it is just H.264 right now). The commit message should say that instead. It should also mention *clearly* that the new firmware interface extends some of the existing messages, and the existing message structure is still used.\n\nAlso you don\u0027t need to explain the other change details such as \"boolean variable\".",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "44e4de44c0492763c5c4a21402d9f422ae416395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a11911b_526d9933",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T08:11:20Z",
+      "side": 1,
+      "message": "Please try to use better names, even if they are longer.\n\n`uses_common_fw_iface` is probably better.",
+      "revId": "44e4de44c0492763c5c4a21402d9f422ae416395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b662dac_9907fc4f",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc_ipi_msg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-03-31T08:11:20Z",
+      "side": 1,
+      "message": "Does this supplement or replace `venc_inst`?",
+      "revId": "44e4de44c0492763c5c4a21402d9f422ae416395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

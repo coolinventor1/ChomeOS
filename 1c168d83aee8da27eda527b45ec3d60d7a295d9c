@@ -78,6 +78,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad30349c_a6ad90be",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-31T10:32:54Z",
+      "side": 1,
+      "message": "where do you want to add parentheses?\n\nI agree that MTK needs to confirm that overflow won\u0027t happen",
+      "parentUuid": "f873591c_e6fcc02b",
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f00b97ac_93681c6a",
         "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
         "patchSetId": 40
@@ -152,6 +170,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75085785_2586de46",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-31T10:32:54Z",
+      "side": 1,
+      "message": "```suggestion\nint mtk_vcodec_dvfs_tbl_init(struct mtk_vcodec_dec_dvfs *vdec_dvfs)\n```",
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "577ac8f6_898fb091",
         "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
         "patchSetId": 40
@@ -175,6 +210,126 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "964cf189_946b12d7",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-31T10:32:54Z",
+      "side": 1,
+      "message": "```suggestion\n\tint larb_num \u003d 0;\n```",
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7db162b_5a8e926e",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-31T10:32:54Z",
+      "side": 1,
+      "message": "Check `larb_num` is not error",
+      "fixSuggestions": [
+        {
+          "fixId": "9774223e_408c5098",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 189,
+                "endChar": 0
+              },
+              "replacement": "\tif (larb_num \u003c 0 || !larb_num || larb_num \u003e VDEC_LARB_NUM) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56900466_61f36a6c",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-31T10:32:54Z",
+      "side": 1,
+      "message": "```suggestion\n\t\treturn -EINVAL;\n```",
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0c735b_ac3b6852",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-31T10:32:54Z",
+      "side": 1,
+      "message": "```suggestion\n\t\treturn ret;\n```",
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2007272b_168c2de9",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-31T10:32:54Z",
+      "side": 1,
+      "message": "```suggestion\n\t\treturn -EINVAL;\n```",
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6170d35f_6a2967aa",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-31T10:32:54Z",
+      "side": 1,
+      "message": "```suggestion\n\treturn 0;\n```",
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c542b1fd_72823c95",
         "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
         "patchSetId": 40
@@ -191,6 +346,141 @@
         "startChar": 0,
         "endLine": 317,
         "endChar": 3
+      },
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21851c8b_3fb8c450",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-31T10:32:54Z",
+      "side": 1,
+      "message": "Let freq be unsigned long at beginning and you don\u0027t need freq_64\n```suggestion\nstatic void set_vdec_opp(struct mtk_vcodec_dec_dvfs *vdec_dvfs, unsigned long freq)\n```",
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3866db67_899127db",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-31T10:32:54Z",
+      "side": 1,
+      "message": "What\u0027s the difference between this function and `mtk_vdec_pmqos_begin_inst`",
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fcd16da_cd1e45ba",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-31T10:32:54Z",
+      "side": 1,
+      "message": "Remove or split this into TEST-ONLY patch",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 6
+      },
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9331aadf_52fffb52",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-31T10:32:54Z",
+      "side": 1,
+      "message": "Define as MACRO",
+      "fixSuggestions": [
+        {
+          "fixId": "1db3cf0d_3115ad96",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "#define VDEC_MMPC_POLL_DELAY_US 5\n#define VDEC_MMPC_POLL_TIMEOUT 10000\n\n"
+            },
+            {
+              "path": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 265,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+              "range": {
+                "startLine": 310,
+                "startChar": 0,
+                "endLine": 311,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t !(read_val \u0026 done_offset), VDEC_MMPC_POLL_DELAY_US,\n\t\t\t\t VDEC_MMPC_POLL_TIMEOUT);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "310b6af3_5fcc9857",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm_plat.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-03-31T10:32:54Z",
+      "side": 1,
+      "message": "Remove or split this into TEST-ONLY patch",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 6
       },
       "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

@@ -38,6 +38,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f291aed_c601e78b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2025-03-31T11:48:49Z",
+      "side": 1,
+      "message": "Is this vid:pid just a placeholder? \n\nOEMs can chose among different camera modules and they will have different vid:pids.\n\nI could not find a way to set the compatible string based on port... or maybe I am wrong?",
+      "fixSuggestions": [
+        {
+          "fixId": "549dcc50_d38a81b2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+              "range": {
+                "startLine": 357,
+                "startChar": 0,
+                "endLine": 358,
+                "endChar": 0
+              },
+              "replacement": "\t\tcompatible \u003d \"usb4f2,b842\"; /* TODO: Placeholder, update with actual vid:pid */\n"
+            }
+          ]
+        }
+      ],
+      "revId": "cad8be090cfeff43bf3ce1d64eba9c00c1ffbd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9131ba81_c690580a",
         "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
         "patchSetId": 1

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f614ddf9_73b6ae23",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 46
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2025-03-31T02:28:02Z",
+      "side": 1,
+      "message": "@yidilin@google.com\n\nI just found this patch when reviewing Skywalker\u0027s display patch (CL:6371374). However, this kernel patch is for MT8196. Why do we NOT have the corresponding change in coreboot/src/soc/mediatek/common/dp/dptx_hal_common.c?",
+      "revId": "044955e3eece16d9c50e1a693c197e4193399d72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

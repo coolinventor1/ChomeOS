@@ -16,6 +16,24 @@
       "message": "It will become keep updating comp hrt every time, even no hrt change.",
       "revId": "4e05f5095b18a9af733d3b97127dd4e3c4f3d560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce84389c_8ad0eafe",
+        "filename": "drivers/gpu/drm/mediatek/mtk_crtc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-03-31T10:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ece42eb_488e415c",
+      "revId": "4e05f5095b18a9af733d3b97127dd4e3c4f3d560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

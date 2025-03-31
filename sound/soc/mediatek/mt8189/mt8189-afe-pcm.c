@@ -62,7 +62,7 @@ static int mt8189_fe_startup(struct snd_pcm_substream *substream,
 	struct mtk_base_afe_memif *memif = &afe->memif[memif_num];
 	const struct snd_pcm_hardware *mtk_afe_hardware = afe->mtk_afe_hardware;
 	int ret;
-	dev_dbg(afe->dev, "%s(), memif_num: %d.\n", __func__, memif_num);
+	dev_info(afe->dev, "%s(), memif_num: %d.\n", __func__, memif_num);
 
 	memif->substream = substream;
 
@@ -103,7 +103,7 @@ void mt8189_fe_shutdown(struct snd_pcm_substream *substream,
 	int memif_num = cpu_dai->id;
 	struct mtk_base_afe_memif *memif = &afe->memif[memif_num];
 	int irq_id = memif->irq_usage;
-	dev_dbg(afe->dev, "%s(), memif_num: %d.\n", __func__, memif_num);
+	dev_info(afe->dev, "%s(), memif_num: %d.\n", __func__, memif_num);
 
 	memif->substream = NULL;
 	afe_priv->irq_cnt[memif_num] = 0;
@@ -2728,6 +2728,40 @@ static const struct mtk_base_memif_data memif_data[MT8189_MEMIF_NUM] = {
 		.msb_reg = -1,
 		.msb_shift = -1,
 	},
+
+	[MT8189_MEMIF_HDMI] = {
+		.name = "HDMI",
+		.id = MT8189_MEMIF_HDMI,
+		.reg_ofs_base = AFE_HDMI_OUT_BASE,
+		.reg_ofs_cur = AFE_HDMI_OUT_CUR,
+		.reg_ofs_end = AFE_HDMI_OUT_END,
+		.reg_ofs_base_msb = AFE_HDMI_OUT_BASE_MSB,
+		.reg_ofs_cur_msb = AFE_HDMI_OUT_CUR_MSB,
+		.reg_ofs_end_msb = AFE_HDMI_OUT_END_MSB,
+		.fs_reg = -1,
+		.fs_shift = -1,
+		.fs_maskbit = -1,
+		.mono_reg = -1,
+		.mono_shift = -1,
+		.enable_reg = AFE_HDMI_OUT_CON0,
+		.enable_shift = HDMI_OUT_ON_SFT,
+		.hd_reg = AFE_HDMI_OUT_CON0,
+		.hd_mask = HDMI_OUT_HD_MODE_MASK,
+		.hd_shift = HDMI_OUT_HD_MODE_SFT,
+		.hd_align_reg = AFE_HDMI_OUT_CON0,
+		.hd_align_mshift = HDMI_OUT_HALIGN_SFT,
+		.hd_msb_shift = -1,
+		.agent_disable_reg = -1,
+		.agent_disable_shift = -1,
+		.msb_reg = -1,
+		.msb_shift = -1,
+		.pbuf_reg = AFE_HDMI_OUT_CON0,
+		.pbuf_mask = HDMI_OUT_PBUF_SIZE_MASK,
+		.pbuf_shift = HDMI_OUT_PBUF_SIZE_SFT,
+		.minlen_reg = AFE_HDMI_OUT_CON0,
+		.minlen_mask = HDMI_OUT_MINLEN_MASK,
+		.minlen_shift = HDMI_OUT_MINLEN_SFT,
+	},
 };
 
 static const struct mtk_base_irq_data irq_data[MT8189_IRQ_NUM] = {
@@ -3163,6 +3197,23 @@ static const struct mtk_base_irq_data irq_data[MT8189_IRQ_NUM] = {
 		.irq_scp_en_reg = AFE_IRQ_MCU_SCP_EN,
 		.irq_scp_en_shift = IRQ26_MCU_SCP_EN_SFT,
 	},
+
+	//HDMI
+	[MT8189_IRQ_31] = {
+		.id = MT8189_CUS_IRQ_TDM,
+		.irq_cnt_reg = AFE_CUSTOM_IRQ0_MCU_CFG1,
+		.irq_cnt_shift = AFE_CUSTOM_IRQ0_MCU_CNT_SFT,
+		.irq_cnt_maskbit = AFE_CUSTOM_IRQ0_MCU_CNT_MASK,
+		.irq_fs_reg = -1,
+		.irq_fs_shift = -1,
+		.irq_fs_maskbit = -1,
+		.irq_en_reg = AFE_CUSTOM_IRQ0_MCU_CFG0,
+		.irq_en_shift = AFE_CUSTOM_IRQ0_MCU_ON_SFT,
+		.irq_clr_reg = AFE_CUSTOM_IRQ0_MCU_CFG1,
+		.irq_clr_shift = AFE_CUSTOM_IRQ0_CLR_CFG_SFT,
+		.irq_ap_en_reg = AFE_CUSTOM_IRQ_MCU_EN,
+		.irq_scp_en_reg = AFE_CUSTOM_IRQ_MCU_SCP_EN,
+	},
 };
 
 static const int memif_irq_usage[MT8189_MEMIF_NUM] = {
@@ -3197,6 +3248,7 @@ static const int memif_irq_usage[MT8189_MEMIF_NUM] = {
 	[MT8189_MEMIF_VUL_CM1] = MT8189_IRQ_0,
 	[MT8189_MEMIF_ETDM_IN0] = MT8189_IRQ_0,
 	[MT8189_MEMIF_ETDM_IN1] = MT8189_IRQ_0,
+	[MT8189_MEMIF_HDMI] = MT8189_IRQ_31
 };
 
 static bool mt8189_is_volatile_reg(struct device *dev, unsigned int reg)
@@ -3371,6 +3423,10 @@ static bool mt8189_is_volatile_reg(struct device *dev, unsigned int reg)
 	case AFE_ETDM_IN0_CUR:
 	case AFE_ETDM_IN1_CUR_MSB:
 	case AFE_ETDM_IN1_CUR:
+	case AFE_HDMI_OUT_CUR_MSB:
+	case AFE_HDMI_OUT_CUR:
+	case AFE_HDMI_OUT_END:
+	case AFE_HDMI_OUT_MON0:
 	case AFE_PROT_SIDEBAND0_MON:
 	case AFE_PROT_SIDEBAND1_MON:
 	case AFE_PROT_SIDEBAND2_MON:
@@ -3425,6 +3481,7 @@ static bool mt8189_is_volatile_reg(struct device *dev, unsigned int reg)
 	case AFE_GAIN3_CUR_L:
 	case AFE_GAIN3_CUR_R:
 	case AFE_IRQ_MCU_EN:
+	case AFE_CUSTOM_IRQ_MCU_EN:
 	case AFE_IRQ_MCU_DSP_EN:
 	case AFE_IRQ_MCU_DSP2_EN:
 	case AFE_DL5_CON0:
@@ -3464,6 +3521,7 @@ static bool mt8189_is_volatile_reg(struct device *dev, unsigned int reg)
 	case AFE_IRQ24_MCU_CFG0:
 	case AFE_IRQ25_MCU_CFG0:
 	case AFE_IRQ26_MCU_CFG0:
+	case AFE_CUSTOM_IRQ0_MCU_CFG0:
 	case AFE_IRQ0_MCU_CFG1:
 	case AFE_IRQ1_MCU_CFG1:
 	case AFE_IRQ2_MCU_CFG1:
@@ -3491,6 +3549,7 @@ static bool mt8189_is_volatile_reg(struct device *dev, unsigned int reg)
 	case AFE_IRQ24_MCU_CFG1:
 	case AFE_IRQ25_MCU_CFG1:
 	case AFE_IRQ26_MCU_CFG1:
+	case AFE_CUSTOM_IRQ0_MCU_CFG1:
 	/* for vow using */
 	case AFE_IRQ_MCU_SCP_EN:
 	case AFE_VUL_CM0_BASE_MSB:
@@ -3524,28 +3583,35 @@ static irqreturn_t mt8189_afe_irq_handler(int irq_id, void *dev)
 	unsigned int status = 0;
 	unsigned int status_mcu;
 	unsigned int mcu_en = 0;
+	unsigned int cus_status = 0;
+	unsigned int cus_status_mcu;
+	unsigned int cus_mcu_en = 0;
 	unsigned int tmp_reg = 0;
-	int ret;
+	int ret, cus_ret;
 	int i;
 	struct timespec64 ts64;
 	unsigned long long t1, t2;
 	/* one interrupt period = 5ms */
 	unsigned long long timeout_limit = 5000000;
 
-	/* get common irq that is sent to MCU */
+	/* get irq that is sent to MCU */
 	regmap_read(afe->regmap, AFE_IRQ_MCU_EN, &mcu_en);
+	regmap_read(afe->regmap, AFE_CUSTOM_IRQ_MCU_EN, &cus_mcu_en);
 
 	ret = regmap_read(afe->regmap, AFE_IRQ_MCU_STATUS, &status);
+	cus_ret = regmap_read(afe->regmap, AFE_CUSTOM_IRQ_MCU_STATUS, &cus_status);
 	/* only care IRQ which is sent to MCU */
 	status_mcu = status & mcu_en & AFE_IRQ_STATUS_BITS;
-
-	if (ret || (status_mcu == 0)) {
+	cus_status_mcu = cus_status & cus_mcu_en & AFE_IRQ_STATUS_BITS;
+	if ((ret || (status_mcu == 0)) &&
+	    (cus_ret || (cus_status_mcu == 0))) {
 		dev_info(afe->dev, "%s(), irq status err, ret %d, status 0x%x, mcu_en 0x%x\n",
 			 __func__, ret, status, mcu_en);
+		dev_info(afe->dev, "%s(), irq status err, ret %d, cus_status_mcu 0x%x, cus_mcu_en 0x%x\n",
+			 __func__, ret, cus_status_mcu, cus_mcu_en);
 
 		goto err_irq;
 	}
-
 
 	ktime_get_ts64(&ts64);
 	t1 = timespec64_to_ns(&ts64);
@@ -3560,10 +3626,13 @@ static irqreturn_t mt8189_afe_irq_handler(int irq_id, void *dev)
 			continue;
 		irq = &afe->irqs[memif->irq_usage];
 
-
-		if (status_mcu & (0x1 << irq->irq_data->id))
-			snd_pcm_period_elapsed(memif->substream);
-
+		if (i == MT8189_MEMIF_HDMI) {
+			if (cus_status_mcu & (0x1 << irq->irq_data->id))
+				snd_pcm_period_elapsed(memif->substream);
+		} else {
+			if (status_mcu & (0x1 << irq->irq_data->id))
+				snd_pcm_period_elapsed(memif->substream);
+		}
 	}
 
 	ktime_get_ts64(&ts64);
@@ -3571,11 +3640,12 @@ static irqreturn_t mt8189_afe_irq_handler(int irq_id, void *dev)
 	t2 = t2 - t1; /* in ns (10^9) */
 
 	if (t2 > timeout_limit) {
-		dev_info(afe->dev, "%s(), mcu_en 0x%x, timeout %llu, limit %llu, ret %d\n",
-			__func__, mcu_en,
+		dev_info(afe->dev, "%s(), mcu_en 0x%x, cus_mcu_en 0x%x, timeout %llu, limit %llu, ret %d\n",
+			__func__, mcu_en, cus_mcu_en,
 			t2, timeout_limit, ret);
 	}
 
+#if 0
 err_irq:
 
 	/* clear irq */
@@ -3587,6 +3657,22 @@ err_irq:
 					tmp_reg^(AFE_IRQ_CLR_CFG_MASK_SFT | AFE_IRQ_MISS_FLAG_CLR_CFG_MASK_SFT));
 		}
 	}
+#else
+
+err_irq:
+	/* clear irq */
+	for (i = 0; i < MT8189_IRQ_NUM; ++i) {
+		/* cus_status_mcu only bit0 is used for TDM */
+		if ((status_mcu & (0x1 << i)) || (cus_status_mcu & 0x1)) {
+			regmap_read(afe->regmap, irq_data[i].irq_clr_reg, &tmp_reg);
+			regmap_update_bits(afe->regmap, irq_data[i].irq_clr_reg,
+					   AFE_IRQ_CLR_CFG_MASK_SFT |
+					   AFE_IRQ_MISS_FLAG_CLR_CFG_MASK_SFT,
+					   tmp_reg ^ (AFE_IRQ_CLR_CFG_MASK_SFT |
+					   AFE_IRQ_MISS_FLAG_CLR_CFG_MASK_SFT));
+		}
+	}
+#endif
 
 	return IRQ_HANDLED;
 }
@@ -3820,7 +3906,6 @@ static int mt8189_afe_component_probe(struct snd_soc_component *component)
 		card = sndcard->snd_card;
 
 		mtk_afe_add_sub_dai_control(component);
-		mt8189_add_misc_control(component);
 
 		bin_attr_afe_dump.private = (void *)afe;
 		ret = snd_card_add_dev_attr(card, &afe_bin_attr_group);
@@ -3892,6 +3977,10 @@ static ssize_t mt8189_debug_read_reg(char *buffer, int size, struct mtk_base_afe
 	regmap_read(afe_priv->topckgen, CLK_AUDDIV_2, &value);
 	n += scnprintf(buffer + n, size - n,
 		       "[0x%x]	 CLK_AUDDIV_2 = 0x%x\n", CLK_AUDDIV_2, value);
+
+	regmap_read(afe_priv->topckgen, CLK_AUDDIV_5, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x]	 CLK_AUDDIV_5 = 0x%x\n", CLK_AUDDIV_5, value);
 
 	regmap_read(afe_priv->apmixed, AP_PLL_CON3, &value);
 	n += scnprintf(buffer + n, size - n,
@@ -7608,6 +7697,43 @@ static ssize_t mt8189_debug_read_reg(char *buffer, int size, struct mtk_base_afe
 	n += scnprintf(buffer + n, size - n,
 		       "[0x%x] AFE_DL25_CON0 = 0x%x\n",
 		       AFE_DL25_CON0, value);
+
+	/*DL_TDMOUT*/
+	regmap_read(afe->regmap, AFE_HDMI_OUT_BASE_MSB, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_BASE_MSB = 0x%x\n",
+		       AFE_HDMI_OUT_BASE_MSB, value);
+	regmap_read(afe->regmap, AFE_HDMI_OUT_BASE, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_BASE = 0x%x\n",
+		       AFE_HDMI_OUT_BASE, value);
+	regmap_read(afe->regmap, AFE_HDMI_OUT_CUR_MSB, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_CUR_MSB = 0x%x\n",
+		       AFE_HDMI_OUT_CUR_MSB, value);
+	regmap_read(afe->regmap, AFE_HDMI_OUT_CUR, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_CUR = 0x%x\n",
+		       AFE_HDMI_OUT_CUR, value);
+	regmap_read(afe->regmap, AFE_HDMI_OUT_END_MSB, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_END_MSB = 0x%x\n",
+		       AFE_HDMI_OUT_END_MSB, value);
+	regmap_read(afe->regmap, AFE_HDMI_OUT_END, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_END = 0x%x\n",
+		       AFE_HDMI_OUT_END, value);
+	regmap_read(afe->regmap, AFE_HDMI_OUT_CON0, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_CON0 = 0x%x\n",
+		       AFE_HDMI_OUT_CON0, value);
+	regmap_read(afe->regmap, AFE_HDMI_OUT_MON0, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_MON0 = 0x%x\n",
+		       AFE_HDMI_OUT_MON0, value);
+/****************************************************************/
+
+
 	regmap_read(afe->regmap, AFE_VUL0_BASE_MSB, &value);
 	n += scnprintf(buffer + n, size - n,
 		       "[0x%x] AFE_VUL0_BASE_MSB = 0x%x\n",

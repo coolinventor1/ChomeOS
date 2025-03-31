@@ -864,6 +864,13 @@ ap_i2c_tchpad: &i2c7 {
 		};
 	};
 
+	bt_pins: bt-pins {
+		pin-bt-kill {
+			pinmux = <PINMUX_GPIO145__FUNC_GPIO145>;
+			output-high;
+		};
+	};
+
 	uart0_pins: uart0-pins {
 		pins-bus {
 			pinmux = <PINMUX_GPIO31__FUNC_UTXD0>,
@@ -1361,7 +1368,8 @@ ap_i2c_tchpad: &i2c7 {
 		};
 	};
 	/* AUDIO GPIO standardization end */
-};
+
+ };
 
 &afe{
 	pinctrl-names = "aud-gpio-i2sin0-off",
@@ -1436,6 +1444,15 @@ ap_i2c_tchpad: &i2c7 {
 			sound-dai = <&nau8825>;
 		};
 	};
+
+	dai-link-3 {
+		link-name = "TDM_DPTX_BE";
+
+		codec {
+			sound-dai = <&dp_tx>;
+		};
+	};
+	
 };
 
 

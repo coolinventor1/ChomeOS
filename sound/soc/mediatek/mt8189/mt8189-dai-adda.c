@@ -106,23 +106,6 @@ struct mtk_afe_adda_priv {
 	int ul_rate;
 };
 
-static struct mtk_afe_adda_priv *get_adda_priv_by_name(struct mtk_base_afe *afe,
-		const char *name)
-{
-	struct mt8189_afe_private *afe_priv = afe->platform_priv;
-	int dai_id;
-
-	if (strncmp(name, "aud_dl0_dac_hires_clk", 21) == 0 ||
-	    strncmp(name, "aud_ul0_adc_hires_clk", 21) == 0)
-		dai_id = MT8189_DAI_ADDA;
-	else if (strncmp(name, "aud_dl1_dac_hires_clk", 21) == 0)
-		dai_id = MT8189_DAI_ADDA_CH34;
-	else
-		return NULL;
-
-	return afe_priv->dai_priv[dai_id];
-}
-
 static unsigned int adda_dl_rate_transform(struct mtk_base_afe *afe,
 		unsigned int rate)
 {
@@ -427,10 +410,10 @@ static int mtk_adda_ul_src_dmic(struct mtk_base_afe *afe, int id)
 	regmap_update_bits(afe->regmap, reg1,
 			   ADDA_UL_POSTIVEGAIN_MASK_SFT,
 			   0x0 << ADDA_UL_POSTIVEGAIN_SFT);
-	/* gain_mode = 0x10: Add 0.5 gain at CIC output */
+	/* gain_mode = 0x02: Add 0.5 gain at CIC output */
 	regmap_update_bits(afe->regmap, reg1,
 			   GAIN_MODE_MASK_SFT,
-			   0x0 << GAIN_MODE_SFT);
+			   0x02 << GAIN_MODE_SFT);
 	return 0;
 }
 
@@ -1086,54 +1069,7 @@ static const struct snd_soc_dapm_widget mtk_dai_adda_widgets[] = {
 	SND_SOC_DAPM_INPUT("ADDA_DUMMY_IN"),
 	SND_SOC_DAPM_MUX("ADDA_In_Mux",
 			 SND_SOC_NOPM, 0, 0, &adda_in_mux_control),
-
-	/* clock */
-	SND_SOC_DAPM_CLOCK_SUPPLY("top_mux_audio_h"),
-
-	SND_SOC_DAPM_CLOCK_SUPPLY("aud_dl0_dac_clk"),
-	SND_SOC_DAPM_CLOCK_SUPPLY("aud_dl0_dac_hires_clk"),
-	SND_SOC_DAPM_CLOCK_SUPPLY("aud_dl0_dac_predis_clk"),
-
-	SND_SOC_DAPM_CLOCK_SUPPLY("aud_ul0_adc_clk"),
-	SND_SOC_DAPM_CLOCK_SUPPLY("aud_ul0_adc_hires_clk"),
 };
-
-#define HIRES_THRESHOLD 48000
-static int mtk_afe_dac_hires_connect(struct snd_soc_dapm_widget *source,
-				     struct snd_soc_dapm_widget *sink)
-{
-	struct snd_soc_dapm_widget *w = source;
-	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
-	struct mtk_afe_adda_priv *adda_priv;
-
-	adda_priv = get_adda_priv_by_name(afe, w->name);
-
-	if (!adda_priv) {
-		AUDIO_AEE("adda_priv == NULL");
-		return 0;
-	}
-
-	return (adda_priv->dl_rate > HIRES_THRESHOLD) ? 1 : 0;
-}
-
-static int mtk_afe_adc_hires_connect(struct snd_soc_dapm_widget *source,
-				     struct snd_soc_dapm_widget *sink)
-{
-	struct snd_soc_dapm_widget *w = source;
-	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
-	struct mtk_afe_adda_priv *adda_priv;
-
-	adda_priv = get_adda_priv_by_name(afe, w->name);
-
-	if (!adda_priv) {
-		AUDIO_AEE("adda_priv == NULL");
-		return 0;
-	}
-
-	return (adda_priv->ul_rate > HIRES_THRESHOLD) ? 1 : 0;
-}
 
 static const struct snd_soc_dapm_route mtk_dai_adda_routes[] = {
 	/* playback */
@@ -1170,11 +1106,6 @@ static const struct snd_soc_dapm_route mtk_dai_adda_routes[] = {
 
 	{"ADDA_DL_CH1", "DL24_CH1", "DL24"},
 	{"ADDA_DL_CH2", "DL24_CH2", "DL24"},
-
-	//{"ADDA_DL_CH1", "HW_SRC_2_OUT_CH1", "Hostless_HW_SRC_2_IN_DL"},
-	//{"ADDA_DL_CH2", "HW_SRC_2_OUT_CH2", "Hostless_HW_SRC_2_IN_DL"},
-	//{"ADDA_DL_CH3", "HW_SRC_2_OUT_CH1", "Hostless_HW_SRC_2_IN_DL"},
-	//{"ADDA_DL_CH4", "HW_SRC_2_OUT_CH2", "Hostless_HW_SRC_2_IN_DL"},
 
 	{"ADDA Playback", NULL, "ADDA_DL_CH1"},
 	{"ADDA Playback", NULL, "ADDA_DL_CH2"},
@@ -1252,22 +1183,6 @@ static const struct snd_soc_dapm_route mtk_dai_adda_routes[] = {
 	{"ADDA_In_Mux", "Dummy_Widget", "ADDA_DUMMY_IN"},
 	{"ADDA_Out_Mux", "Dummy_Widget", "ADDA Playback"},
 	{"ADDA_DUMMY_OUT", NULL, "ADDA_Out_Mux"},
-
-	/* clk */
-	{"ADDA Playback", NULL, "aud_dl0_dac_clk"},
-	{"ADDA Playback", NULL, "aud_dl0_dac_predis_clk"},
-	{"ADDA Playback", NULL, "aud_dl0_dac_hires_clk",
-	 mtk_afe_dac_hires_connect},
-
-	{"ADDA Capture Enable", NULL, "aud_ul0_adc_clk"},
-	{"ADDA Capture Enable", NULL, "aud_ul0_adc_hires_clk",
-	 mtk_afe_adc_hires_connect},
-
-	/* hires source from apll1 */
-	{"top_mux_audio_h", NULL, APLL2_W_NAME},
-
-	{"aud_dl0_dac_hires_clk", NULL, "top_mux_audio_h"},
-	{"aud_ul0_adc_hires_clk", NULL, "top_mux_audio_h"},
 };
 
 /* dai ops */

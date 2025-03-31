@@ -33,6 +33,8 @@
 #include "mtk_dpi_regs_v2.h"
 #include "mtk_drm_drv.h"
 
+#define DEBUG
+
 enum mtk_dpi_out_bit_num {
 	MTK_DPI_OUT_BIT_NUM_8BITS,
 	MTK_DPI_OUT_BIT_NUM_10BITS,

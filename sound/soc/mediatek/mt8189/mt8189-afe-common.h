@@ -201,6 +201,7 @@ enum {
 	MT8189_IRQ_24,
 	MT8189_IRQ_25,
 	MT8189_IRQ_26,
+	MT8189_IRQ_31, // DPTX 27
 	MT8189_IRQ_NUM,
 };
 /* update irq ID (= enum) from AFE_IRQ_MCU_STATUS */
@@ -296,7 +297,6 @@ int mt8189_dai_adda_register(struct mtk_base_afe *afe);
 int mt8189_dai_i2s_register(struct mtk_base_afe *afe);
 int mt8189_dai_pcm_register(struct mtk_base_afe *afe);
 int mt8189_dai_tdm_register(struct mtk_base_afe *afe);
-int mt8189_add_misc_control(struct snd_soc_component *component);
 unsigned int mt8189_general_rate_transform(struct device *dev,
 		unsigned int rate);
 unsigned int mt8189_rate_transform(struct device *dev,

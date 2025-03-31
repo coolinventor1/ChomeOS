@@ -172,21 +172,16 @@ enum {
 enum {
 	CLK_HOPPING = 0,
 	CLK_F26M,
-	CLK_DL0_DAC_CLK,
-	CLK_DL0_DAC_HIRES_CLK,
-	CLK_DL0_DAC_PREDIS_CLK,
-	CLK_UL0_ADC_CLK,
-	CLK_UL0_ADC_HIRES_CLK,
 	CLK_APLL1,
 	CLK_APLL2,
 	CLK_APLL1_TUNER,
-	CLK_APLL2_TUNER,/*10*/
+	CLK_APLL2_TUNER,
 	CLK_MUX_AUDIOINTBUS,
 	CLK_TOP_MAINPLL_D4_D4,
 	/* apll related mux */
 	CLK_TOP_MUX_AUD_1,
 	CLK_TOP_APLL1_CK,
-	CLK_TOP_MUX_AUD_2,/*15*/
+	CLK_TOP_MUX_AUD_2,
 	CLK_TOP_APLL2_CK,
 	CLK_TOP_MUX_AUD_ENG1,
 	CLK_TOP_APLL1_D4,
@@ -197,15 +192,16 @@ enum {
 	CLK_TOP_APLL2_D2,
 	CLK_TOP_I2SIN0_M_SEL,
 	CLK_TOP_I2SIN1_M_SEL,
-	CLK_TOP_FMI2S_M_SEL,/*25*/
+	CLK_TOP_FMI2S_M_SEL,
 	CLK_TOP_TDMOUT_M_SEL,
 	CLK_TOP_APLL12_DIV_I2SIN0,
 	CLK_TOP_APLL12_DIV_I2SIN1,
 	CLK_TOP_APLL12_DIV_FMI2S,
 	CLK_TOP_APLL12_DIV_TDMOUT_M,
+	CLK_TOP_APLL12_DIV_TDMOUT_B,
 	CLK_CLK26M,
 	CLK_PERAO_AUDIO_SLV_CK_PERI,
-	CLK_PERAO_AUDIO_MST_CK_PERI,/*30*/
+	CLK_PERAO_AUDIO_MST_CK_PERI,
 	CLK_PERAO_INTBUS_CK_PERI,
 	CLK_NUM
 };
@@ -232,7 +228,6 @@ int mt8189_get_apll_by_name(struct mtk_base_afe *afe, const char *name);
 
 extern void aud_intbus_mux_sel(unsigned int aud_idx);
 
-/* these will be replaced by using CCF */
 int mt8189_mck_enable(struct mtk_base_afe *afe, int mck_id, int rate);
 int mt8189_mck_disable(struct mtk_base_afe *afe, int mck_id);
 

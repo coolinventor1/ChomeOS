@@ -20,11 +20,6 @@ static DEFINE_MUTEX(mutex_request_dram);
 static const char *aud_clks[CLK_NUM] = {
 	[CLK_HOPPING] = "aud_hopping_clk",
 	[CLK_F26M] = "aud_f26m_clk",
-	[CLK_DL0_DAC_CLK] = "aud_dl0_dac_clk",
-	[CLK_DL0_DAC_HIRES_CLK] = "aud_dl0_dac_hires_clk",
-	[CLK_DL0_DAC_PREDIS_CLK] = "aud_dl0_dac_predis_clk",
-	[CLK_UL0_ADC_CLK] = "aud_ul0_adc_clk",
-	[CLK_UL0_ADC_HIRES_CLK] = "aud_ul0_adc_hires_clk",
 	[CLK_APLL1] = "aud_apll1_clk",
 	[CLK_APLL2] = "aud_apll2_clk",
 	[CLK_APLL1_TUNER] = "aud_apll_tuner1_clk",
@@ -50,6 +45,7 @@ static const char *aud_clks[CLK_NUM] = {
 	[CLK_TOP_APLL12_DIV_I2SIN1] = "top_apll12_div_i2sin1",
 	[CLK_TOP_APLL12_DIV_FMI2S] = "top_apll12_div_fmi2s",
 	[CLK_TOP_APLL12_DIV_TDMOUT_M] = "top_apll12_div_tdmout_m",
+	[CLK_TOP_APLL12_DIV_TDMOUT_B] = "top_apll12_div_tdmout_b",
 	[CLK_CLK26M] = "top_clk26m_clk",
 	[CLK_PERAO_AUDIO_SLV_CK_PERI] = "aud_slv_ck_peri",
 	[CLK_PERAO_AUDIO_MST_CK_PERI] = "aud_mst_ck_peri",
@@ -651,64 +647,22 @@ static const struct mt8189_mck_div mck_div[MT8189_MCK_NUM] = {
 	[MT8189_I2SIN0_MCK] = {
 		.m_sel_id = CLK_TOP_I2SIN0_M_SEL,
 		.div_clk_id = CLK_TOP_APLL12_DIV_I2SIN0,
-		.div_pdn_reg = CLK_AUDDIV_0,
-		.div_pdn_mask_sft = APLL12_DIV_I2SIN0_PDN_MASK_SFT,
-		.div_reg = CLK_AUDDIV_2,
-		.div_mask_sft = APLL12_CK_DIV_I2SIN0_MASK_SFT,
-		.div_mask = APLL12_CK_DIV_I2SIN0_MASK,
-		.div_sft = APLL12_CK_DIV_I2SIN0_SFT,
-		.div_apll_sel_reg = CLK_AUDDIV_0,
-		.div_apll_sel_mask_sft = APLL_I2SIN0_MCK_SEL_MASK_SFT,
-		.div_apll_sel_sft = APLL_I2SIN0_MCK_SEL_SFT,
-		.div_inv_reg = CLK_AUDDIV_1,
-		.div_inv_mask_sft = APLL12_DIV_I2SIN0_INV_SFT,
 	},
 	[MT8189_I2SIN1_MCK] = {
 		.m_sel_id = CLK_TOP_I2SIN1_M_SEL,
 		.div_clk_id = CLK_TOP_APLL12_DIV_I2SIN1,
-		.div_pdn_reg = CLK_AUDDIV_0,
-		.div_pdn_mask_sft = APLL12_DIV_I2SIN1_PDN_MASK_SFT,
-		.div_reg = CLK_AUDDIV_2,
-		.div_mask_sft = APLL12_CK_DIV_I2SIN1_MASK_SFT,
-		.div_mask = APLL12_CK_DIV_I2SIN1_MASK,
-		.div_sft = APLL12_CK_DIV_I2SIN1_SFT,
-		.div_apll_sel_reg = CLK_AUDDIV_0,
-		.div_apll_sel_mask_sft = APLL_I2SIN1_MCK_SEL_MASK_SFT,
-		.div_apll_sel_sft = APLL_I2SIN1_MCK_SEL_SFT,
-		.div_inv_reg = CLK_AUDDIV_1,
-		.div_inv_mask_sft = APLL12_DIV_I2SIN1_INV_SFT,
 	},
-#if 0
 	[MT8189_FMI2S_MCK] = {
 		.m_sel_id = CLK_TOP_FMI2S_M_SEL,
 		.div_clk_id = CLK_TOP_APLL12_DIV_FMI2S,
-		.div_pdn_reg = CLK_AUDDIV_0,
-		.div_pdn_mask_sft = APLL12_DIV_FMI2S_PDN_MASK_SFT,
-		.div_reg = CLK_AUDDIV_5,
-		.div_mask_sft = APLL12_CK_DIV_FMI2S_MASK_SFT,
-		.div_mask = APLL12_CK_DIV_FMI2S_MASK,
-		.div_sft = APLL12_CK_DIV_FMI2S_SFT,
-		.div_apll_sel_reg = CLK_AUDDIV_0,
-		.div_apll_sel_mask_sft = APLL_FMI2S_MCK_SEL_MASK_SFT,
-		.div_apll_sel_sft = APLL_FMI2S_MCK_SEL_SFT,
-		.div_inv_reg = CLK_AUDDIV_1,
-		.div_inv_mask_sft = APLL12_DIV_FMI2S_INV_SFT,
 	},
-#endif
 	[MT8189_TDMOUT_MCK] = {
 		.m_sel_id = CLK_TOP_TDMOUT_M_SEL,
 		.div_clk_id = CLK_TOP_APLL12_DIV_TDMOUT_M,
-		.div_pdn_reg = CLK_AUDDIV_0,
-		.div_pdn_mask_sft = APLL12_DIV_TDMOUT_M_PDN_MASK_SFT,
-		.div_reg = CLK_AUDDIV_5,
-		.div_mask_sft = APLL12_CK_DIV_TDMOUT_M_MASK_SFT,
-		.div_mask = APLL12_CK_DIV_TDMOUT_M_MASK,
-		.div_sft = APLL12_CK_DIV_TDMOUT_M_SFT,
-		.div_apll_sel_reg = CLK_AUDDIV_0,
-		.div_apll_sel_mask_sft = APLL_TDMOUT_MCK_SEL_MASK_SFT,
-		.div_apll_sel_sft = APLL_TDMOUT_MCK_SEL_SFT,
-		.div_inv_reg = CLK_AUDDIV_1,
-		.div_inv_mask_sft = APLL12_DIV_TDMOUT_M_INV_SFT,
+	},
+	[MT8189_TDMOUT_BCK] = {
+		.m_sel_id = -1,
+		.div_clk_id = CLK_TOP_APLL12_DIV_TDMOUT_B,
 	},
 };
 
@@ -753,28 +707,6 @@ int mt8189_mck_enable(struct mtk_base_afe *afe, int mck_id, int rate)
 		return -EINVAL;
 	}
 
-	ret = clk_prepare_enable(afe_priv->clk[div_clk_id]);
-	if (ret) {
-		dev_info(afe->dev, "%s(), clk_prepare_enable %s fail %d\n",
-			__func__, aud_clks[div_clk_id], ret);
-		return ret;
-	}
-	ret = clk_set_rate(afe_priv->clk[div_clk_id], rate);
-	if (ret) {
-		dev_info(afe->dev, "%s(), clk_set_rate %s, rate %d, fail %d\n",
-			__func__, aud_clks[div_clk_id],
-			rate, ret);
-		return ret;
-	}
-
-
-	/* enable div, set rate */
-	div_clk_id = mck_div[mck_id].div_msb_clk_id;
-
-	if (div_clk_id < 0) {
-		dev_info(afe->dev, "%s(), invalid div_clk_id %d\n", __func__, div_clk_id);
-		return -EINVAL;
-	}
 	ret = clk_prepare_enable(afe_priv->clk[div_clk_id]);
 	if (ret) {
 		dev_info(afe->dev, "%s(), clk_prepare_enable %s fail %d\n",

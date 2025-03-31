@@ -12,6 +12,8 @@
 #include "mt8189-afe-common.h"
 #include "mt8189-interconnection.h"
 
+#define SKIP_SB_AUDIO
+
 struct mtk_afe_tdm_priv {
 	int bck_id;
 	int bck_rate;
@@ -306,8 +308,8 @@ static int mtk_tdm_bck_en_event(struct snd_soc_dapm_widget *w,
 	int dai_id = get_tdm_id_by_name(w->name);
 	struct mtk_afe_tdm_priv *tdm_priv = afe_priv->dai_priv[dai_id];
 
-	dev_info(cmpnt->dev, "%s(), name %s, event 0x%x, dai_id %d\n",
-		 __func__, w->name, event, dai_id);
+	dev_info(cmpnt->dev, "%s(), name %s, event 0x%x, dai_id %d, bck: %d\n",
+		 __func__, w->name, event, dai_id, tdm_priv->bck_rate);
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
@@ -333,8 +335,8 @@ static int mtk_tdm_mck_en_event(struct snd_soc_dapm_widget *w,
 	int dai_id = get_tdm_id_by_name(w->name);
 	struct mtk_afe_tdm_priv *tdm_priv = afe_priv->dai_priv[dai_id];
 
-	dev_info(cmpnt->dev, "%s(), name %s, event 0x%x, dai_id %d\n",
-		 __func__, w->name, event, dai_id);
+	dev_info(cmpnt->dev, "%s(), name %s, event 0x%x, dai_id %d, mclk %d\n",
+		 __func__, w->name, event, dai_id, tdm_priv->mclk_rate);
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:

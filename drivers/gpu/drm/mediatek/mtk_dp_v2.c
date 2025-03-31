@@ -69,6 +69,8 @@
 #include "mtk_dp_hdcp2.h"
 #include "mtk_dp_mst.h"
 
+#define DEBUG
+
 #define AUX_CMD_I2C_R				0x05
 #define AUX_CMD_I2C_R_MOT0			0x01
 #define AUX_CMD_NATIVE_R			0x09

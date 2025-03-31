@@ -4520,6 +4520,7 @@ static bool mt8196_is_volatile_reg(struct device *dev, unsigned int reg)
 	case AFE_GASRC3_NEW_IP_VERSION:
 	/* these reg would change in adsp */
 	case AFE_IRQ_MCU_EN:
+	case AFE_CUSTOM_IRQ_MCU_EN:
 	case AFE_IRQ_MCU_DSP_EN:
 	case AFE_IRQ_MCU_DSP2_EN:
 	case AFE_DL5_CON0:
@@ -4559,6 +4560,7 @@ static bool mt8196_is_volatile_reg(struct device *dev, unsigned int reg)
 	case AFE_IRQ24_MCU_CFG0:
 	case AFE_IRQ25_MCU_CFG0:
 	case AFE_IRQ26_MCU_CFG0:
+	case AFE_CUSTOM_IRQ0_MCU_CFG0:
 	case AFE_IRQ0_MCU_CFG1:
 	case AFE_IRQ1_MCU_CFG1:
 	case AFE_IRQ2_MCU_CFG1:
@@ -4586,6 +4588,7 @@ static bool mt8196_is_volatile_reg(struct device *dev, unsigned int reg)
 	case AFE_IRQ24_MCU_CFG1:
 	case AFE_IRQ25_MCU_CFG1:
 	case AFE_IRQ26_MCU_CFG1:
+	case AFE_CUSTOM_IRQ0_MCU_CFG1:
 	/* for vow using */
 	case AFE_IRQ_MCU_SCP_EN:
 	case AFE_VUL_CM0_BASE_MSB:

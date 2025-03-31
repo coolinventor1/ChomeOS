@@ -105,6 +105,7 @@ snd_pcm_uframes_t mtk_afe_pcm_pointer(struct snd_soc_component *component,
 	ret = regmap_read(regmap, memif_data->reg_ofs_cur, &hw_ptr_lower32);
 	if (ret || hw_ptr_lower32 == 0) {
 		dev_err(dev, "%s hw_ptr_lower32 err\n", __func__);
+		dev_err(dev, "reg: 0x%x, ret: %d, hw_ptr_lower32: 0x%x",memif_data->reg_ofs_cur, ret, hw_ptr_lower32);
 		goto POINTER_RETURN_FRAMES;
 	}
 

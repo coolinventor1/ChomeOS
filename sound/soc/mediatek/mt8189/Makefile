@@ -13,7 +13,6 @@ snd-soc-mt8189-afe-objs += \
 	mt8189-afe-control.o \
 	mt8189-dai-i2s.o \
 	mt8189-dai-pcm.o \
-	mt8189-misc-control.o \
 	mt8189-afe-cm.o \
 	mt8189-dai-tdm.o
 

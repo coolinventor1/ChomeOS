@@ -853,7 +853,7 @@
 			interrupts = <GIC_SPI 392 IRQ_TYPE_LEVEL_HIGH 0>;
 			topckgen = <&topckgen_clk>;
 			apmixedsys = <&apmixedsys_clk>;
-			/*power-domains = <&scpsys MT8189_POWER_DOMAIN_AUDIO>;*/
+			power-domains = <&scpsys MT8189_POWER_DOMAIN_AUDIO>;
 			memory-region = <&afe_dma_mem_reserved>;
 			infracfg = <&infracfg_ao_clk>;
 			clocks = <&afe_clk CLK_AFE_AUDIO_HOPPING>,
@@ -888,6 +888,7 @@
 				<&topckgen_clk CLK_TOP_APLL12_CK_DIV_I2SIN1>,
 				<&topckgen_clk CLK_TOP_APLL12_CK_DIV_FMI2S>,
 				<&topckgen_clk CLK_TOP_APLL12_CK_DIV_TDMOUT_M>,
+				<&topckgen_clk CLK_TOP_APLL12_CK_DIV_TDMOUT_B>,
 				<&topckgen_clk CLK_TOP_TCK_26M_MX9>,
 				<&pericfg_ao_clk CLK_PERAO_AUDIO0>,
 				<&pericfg_ao_clk CLK_PERAO_AUDIO1>,
@@ -925,6 +926,7 @@
 				"top_apll12_div_i2sin1",
 				"top_apll12_div_fmi2s",
 				"top_apll12_div_tdmout_m",
+				"top_apll12_div_tdmout_b",
 				"top_clk26m_clk",
 				"aud_slv_ck_peri",
 				"aud_mst_ck_peri",

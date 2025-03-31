@@ -1151,6 +1151,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e01108a_6c36ae91",
+        "filename": "include/linux/soc/mediatek/mtk_mmdvfs.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-03-31T02:39:47Z",
+      "side": 1,
+      "message": "In the else branch, these functions are supposedly not working as expected, so the return value should be errors, not success or ok code.\n\nPlease fix all the return code to error in else branch in other files.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "21cde1f8_7986f94c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/linux/soc/mediatek/mtk_mmdvfs.h",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "{ return -EINVAL; }\n"
+            },
+            {
+              "path": "include/linux/soc/mediatek/mtk_mmdvfs.h",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "{ return -EINVAL; }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7ac9b47_3fc5011e",
         "filename": "include/soc/mediatek/mmdvfs_v3.h",
         "patchSetId": 17

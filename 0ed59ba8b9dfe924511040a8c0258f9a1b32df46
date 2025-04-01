@@ -263,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a5a4d7_a6543f17",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_scmi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-01T08:54:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e122f5_1205ad1a",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7300130e_a5963394",

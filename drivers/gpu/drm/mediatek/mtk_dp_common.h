@@ -265,6 +265,16 @@ struct mtk_dp_data {
 	u16 audio_m_div2_bit;
 	bool dsc_support;
 	bool mst_support;
+<<<<<<< HEAD   (3133ea CHROMIUM: soc: mediatek: mtk-socinfo: Fill MT8196 marketing )
+||||||| BASE
+	u16 max_hdisplay;
+	u16 max_vdisplay;
+=======
+	u16 max_hdisplay;
+	u16 max_vdisplay;
+	u16 min_hdisplay;
+	u16 min_vdisplay;
+>>>>>>> CHANGE (d9cf1e CHROMIUM: drm/mediatek: Remove the low timing (below 800x600)
 };
 
 struct dp_timing_parameter {

@@ -730,6 +730,11 @@ static enum drm_mode_status mtk_dp_mst_drv_check_mode(struct mtk_dp *mtk_dp,
 								struct drm_display_mode *mode,
 								int bpp, bool *dsc)
 {
+	/* This is for temporarily removing the timing. */
+	if (mode->hdisplay < mtk_dp->data->min_hdisplay ||
+	    mode->vdisplay < mtk_dp->data->min_vdisplay)
+		return MODE_BAD;
+
 	struct drm_dp_mst_topology_state *mst_state;
 	int slots = 0;
 	int need_pbn = 0;

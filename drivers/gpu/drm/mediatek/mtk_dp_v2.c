@@ -4382,6 +4382,11 @@ void mtk_dp_hdcp_atomic_check(struct mtk_dp *mtk_dp, enum dp_encoder_id id,
 static enum drm_mode_status mtk_dp_check_mode_v2(struct mtk_dp *mtk_dp,
 						 struct drm_display_mode *mode, int bpp, bool *dsc)
 {
+   	/* This is for temporarily removing the timing. */
+	if (mode->hdisplay < mtk_dp->data->min_hdisplay ||
+	    mode->vdisplay < mtk_dp->data->min_vdisplay)
+		return MODE_BAD;
+
 	u32 rate;
 	int pixel_clock;
 	u8 color_bpp;
@@ -6283,6 +6288,8 @@ static const struct mtk_dp_data mt8196_dp_data = {
 	.audio_m_div2_bit = 0,
 	.dsc_support = true,
 	.mst_support = true,
+	.min_hdisplay = 800,
+	.min_vdisplay = 600,
 };
 
 static const struct of_device_id mtk_dp_of_match_v2[] = {

@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f6d3557_b4ca7d20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-04-01T23:44:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ad45e6a3_2a7393b3",
+      "revId": "cad8be090cfeff43bf3ce1d64eba9c00c1ffbd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f291aed_c601e78b",
@@ -67,6 +85,42 @@
           ]
         }
       ],
+      "revId": "cad8be090cfeff43bf3ce1d64eba9c00c1ffbd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f78b70c_c238ee29",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-04-01T23:44:19Z",
+      "side": 1,
+      "message": "It\u0027s not a placeholder. On the board I have it matches this vid:pid. The kernel doesn\u0027t currently check that the compatible string matches the USB device found at the port, but in the future it could. If we want to probe the device here we should probably use the [work](https://lore.kernel.org/all/20231128084236.157152-1-wenst@chromium.org/) from @wenst@chromium.org to support discoverable devices in DT.",
+      "parentUuid": "1f291aed_c601e78b",
+      "revId": "cad8be090cfeff43bf3ce1d64eba9c00c1ffbd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ff0e51_be175eac",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-04-01T23:44:19Z",
+      "side": 1,
+      "message": "It\u0027s not a placeholder. On the board I have it matches this vid:pid. The kernel doesn\u0027t currently check that the compatible string matches the USB device found at the port, but in the future it could. We put this here so that some USB device is known to be at port1, causing the connect_type to be set as \u0027fixed\u0027 so that we know the device isn\u0027t removable. If we want to probe the device here we should probably use the [work](https://lore.kernel.org/all/20231128084236.157152-1-wenst@chromium.org/) from @wenst@chromium.org to support discoverable devices in DT.",
+      "parentUuid": "1f291aed_c601e78b",
       "revId": "cad8be090cfeff43bf3ce1d64eba9c00c1ffbd98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

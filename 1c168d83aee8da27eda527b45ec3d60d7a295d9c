@@ -96,6 +96,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d251a1c6_08b4c791",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-04-01T02:21:54Z",
+      "side": 1,
+      "message": "I understand there is a operand order, my intention is to improve the readability, so I am talking about something like `((inst-\u003ewidth * inst-\u003eheight) / 256) * perf...`. By doing so, it can also help us review whether there is some possible overflows occur.",
+      "parentUuid": "ad30349c_a6ad90be",
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f00b97ac_93681c6a",
         "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
         "patchSetId": 40

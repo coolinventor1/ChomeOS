@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a614586_a5c99aea",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-01T08:29:22Z",
+      "side": 1,
+      "message": "So why calling mmdvfs_get_version is needed here? Do you just what to identify if mmdvfs is enabled or not? If so,\n\n1. if this doesn\u0027t depend on mmdvfs driver, I think adding a flag in platform data is a better approach.\n2. If this does depend on mmdvfs driver, please add proper dependency to make sure mmdvfs is probed at this moment.",
+      "parentUuid": "98cf1430_2b337b7e",
+      "revId": "c3998aa3060f9190d45820b793cf1c5fc33cb71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44350997_f5d79bc7",
         "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
         "patchSetId": 11
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "jpeg_reg is set in mtk_jpegenc_prepare_dvfs. It is not valid if it didn\u0027t config in dtsi even through CONFIG_MTK_MMDVFS is enabled. Add a judgement is necessary.",
       "parentUuid": "44350997_f5d79bc7",
+      "revId": "c3998aa3060f9190d45820b793cf1c5fc33cb71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5466b9fe_e4754940",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-01T08:29:22Z",
+      "side": 1,
+      "message": "I mean you check the value of `jpeg-\u003efreq_cnt` in `mtk_jpegenc_dvfs_begin` but not in this function. Does that mean the value of `jpeg-\u003efreq_cnt` is always valid here?",
+      "parentUuid": "b801d500_abe848c9",
       "revId": "c3998aa3060f9190d45820b793cf1c5fc33cb71b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

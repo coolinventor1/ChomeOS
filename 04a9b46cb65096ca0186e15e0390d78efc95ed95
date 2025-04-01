@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad6c607_6b6522ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-04-01T06:12:47Z",
+      "side": 1,
+      "message": "Hi Pin-yen, Knox, please help to review this patch.",
+      "revId": "04a9b46cb65096ca0186e15e0390d78efc95ed95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

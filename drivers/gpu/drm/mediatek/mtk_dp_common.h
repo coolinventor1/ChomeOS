@@ -285,6 +285,16 @@ struct mtk_dp_data {
 	u16 audio_m_div2_bit;
 	bool dsc_support;
 	bool mst_support;
+<<<<<<< HEAD   (dfea6e CHROMIUM: drm/mediatek: Temporarily Disable Mst feature)
+||||||| BASE
+	u16 max_hdisplay;
+	u16 max_vdisplay;
+=======
+	u16 max_hdisplay;
+	u16 max_vdisplay;
+	u16 min_hdisplay;
+	u16 min_vdisplay;
+>>>>>>> CHANGE (d9cf1e CHROMIUM: drm/mediatek: Remove the low timing (below 800x600)
 };
 
 struct dp_timing_parameter {

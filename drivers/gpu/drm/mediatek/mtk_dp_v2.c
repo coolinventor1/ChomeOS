@@ -4441,6 +4441,11 @@ static enum drm_mode_status mtk_dp_check_mode_v2(struct mtk_dp *mtk_dp,
 
 	enum drm_mode_status ret = MODE_CLOCK_HIGH;
 
+	/* This is for temporarily removing the timing. */
+	if (mode->hdisplay < mtk_dp->data->min_hdisplay ||
+	    mode->vdisplay < mtk_dp->data->min_vdisplay)
+		return MODE_BAD;
+
 	*dsc = false;
 
 	rate = drm_dp_bw_code_to_link_rate(mtk_dp->training_info.link_rate) *
@@ -6328,6 +6333,16 @@ static const struct mtk_dp_data mt8196_dp_data = {
 	.audio_m_div2_bit = 0,
 	.dsc_support = true,
 	.mst_support = false,   /* Temporarily disable the MST feature */
+<<<<<<< HEAD   (dfea6e CHROMIUM: drm/mediatek: Temporarily Disable Mst feature)
+||||||| BASE
+	.max_hdisplay = 3840,
+	.max_vdisplay = 2160,
+=======
+	.max_hdisplay = 3840,
+	.max_vdisplay = 2160,
+	.min_hdisplay = 800,
+	.min_vdisplay = 600,
+>>>>>>> CHANGE (d9cf1e CHROMIUM: drm/mediatek: Remove the low timing (below 800x600)
 };
 
 static const struct of_device_id mtk_dp_of_match_v2[] = {

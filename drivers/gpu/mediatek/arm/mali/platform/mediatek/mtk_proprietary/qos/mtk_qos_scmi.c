@@ -16,11 +16,6 @@
 	if (cmd == CMD)    \
 	return TO_STRING(CMD)
 
-static int scmi_qos_id;
-static struct scmi_tinysys_info_st *_tinfo;
-static DEFINE_MUTEX(qos_ipi_mutex);
-static int qos_sspm_ready;
-
 static const char *to_string(unsigned int cmd)
 {
 	CHECK_COMMAND(QOS_IPI_QOS_ENABLE);
@@ -37,22 +32,33 @@ static void qos_sspm_enable(void)
 	qos_ipi_to_sspm_scmi_command(qos_ipi_d.cmd, 0, 0, 0, 0);
 }
 
+#if 1
+static int scmi_qos_id;
+static struct scmi_tinysys_info_st *_tinfo;
+static DEFINE_MUTEX(qos_ipi_mutex);
+static int qos_sspm_ready;
+
 int qos_ipi_to_sspm_scmi_command(unsigned int cmd, unsigned int p1,
 				 unsigned int p2, unsigned int p3,
 				 unsigned int p4)
 {
 	int ret, ackdata = 0;
+	struct mtk_qos *qos = qos_get_handle();
 	struct scmi_tinysys_status rvalue = { 0 };
+
+	if (unlikely(!qos)) {
+		return -1;
+	}
 
 	mutex_lock(&qos_ipi_mutex);
 
 	if (cmd >= NR_QOS_IPI) {
-		dev_err(qos_get_device(), "qos ipi cmd get error %d\n", cmd);
+		dev_err(qos->dev, "qos ipi cmd get error %d\n", cmd);
 		goto error;
 	}
 
 	if (qos_sspm_ready != 1) {
-		dev_err(qos_get_device(), "qos ipi not ready, skip cmd=%d\n",
+		dev_err(qos->dev, "qos ipi not ready, skip cmd=%d\n",
 			cmd);
 		goto error;
 	}
@@ -62,11 +68,11 @@ int qos_ipi_to_sspm_scmi_command(unsigned int cmd, unsigned int p1,
 		ret = scmi_tinysys_common_set(_tinfo->ph, scmi_qos_id, cmd, p1,
 					      p2, p3, p4);
 		if (ret) {
-			dev_err(qos_get_device(),
+			dev_err(qos->dev,
 				"qos ipi cmd %d send fail ret %d\n", cmd, ret);
 			goto error;
 		}
-		dev_info(qos_get_device(),
+		dev_info(qos->dev,
 			 "qos send ipi to sspm cmd %d (%s) success\n", cmd,
 			 to_string(cmd));
 		ackdata = rvalue.r1;
@@ -75,18 +81,18 @@ int qos_ipi_to_sspm_scmi_command(unsigned int cmd, unsigned int p1,
 		ret = scmi_tinysys_common_get(_tinfo->ph, scmi_qos_id, cmd,
 					      &rvalue);
 		if (ret) {
-			dev_err(qos_get_device(),
+			dev_err(qos->dev,
 				"qos ipi cmd %d ack fail ret %d return_val %d %d\n",
 				cmd, ret, rvalue.r1, rvalue.r2);
 			goto error;
 		}
 		ackdata = rvalue.r1;
-		dev_dbg(qos_get_device(),
+		dev_dbg(qos->dev,
 			"QOS_IPI_SCMI_GET, ackdata %d, %d, %d, ret %d\n",
 			rvalue.r1, rvalue.r2, rvalue.r3, ret);
 
 		if (!ackdata) {
-			dev_err(qos_get_device(),
+			dev_err(qos->dev,
 				"qos ipi cmd %d ack fail, ackdata=%d\n", cmd,
 				ackdata);
 			goto error;
@@ -99,8 +105,78 @@ error:
 	mutex_unlock(&qos_ipi_mutex);
 	return -1;
 }
+#else
+int qos_ipi_to_sspm_scmi_command(unsigned int cmd, unsigned int p1,
+				 unsigned int p2, unsigned int p3,
+				 unsigned int p4)
+{
+	int ret, ackdata = 0;
+	struct mtk_qos *qos = qos_get_handle();
+	struct scmi_tinysys_status rvalue = { 0 };
+
+	if (unlikely(!qos)) {
+		return -1;
+	}
+
+	mutex_lock(&qos->qos_ipi_mutex);
+
+	if (cmd >= NR_QOS_IPI) {
+		dev_err(qos->dev, "qos ipi cmd get error %d\n", cmd);
+		goto error;
+	}
+
+	if (qos->qos_sspm_ready != 1) {
+		dev_err(qos->dev, "qos ipi not ready, skip cmd=%d\n",
+			cmd);
+		goto error;
+	}
+
+	switch (p4) {
+	case QOS_IPI_SCMI_SET:
+		ret = scmi_tinysys_common_set(qos->tinfo->ph, qos->scmi_qos_id, cmd, p1,
+					      p2, p3, p4);
+		if (ret) {
+			dev_err(qos->dev,
+				"qos ipi cmd %d send fail ret %d\n", cmd, ret);
+			goto error;
+		}
+		dev_info(qos->dev,
+			 "qos send ipi to sspm cmd %d (%s) success\n", cmd,
+			 to_string(cmd));
+		ackdata = rvalue.r1;
+		break;
+	case QOS_IPI_SCMI_GET:
+		ret = scmi_tinysys_common_get(qos->tinfo->ph, qos->scmi_qos_id, cmd,
+					      &rvalue);
+		if (ret) {
+			dev_err(qos->dev,
+				"qos ipi cmd %d ack fail ret %d return_val %d %d\n",
+				cmd, ret, rvalue.r1, rvalue.r2);
+			goto error;
+		}
+		ackdata = rvalue.r1;
+		dev_dbg(qos->dev,
+			"QOS_IPI_SCMI_GET, ackdata %d, %d, %d, ret %d\n",
+			rvalue.r1, rvalue.r2, rvalue.r3, ret);
+
+		if (!ackdata) {
+			dev_err(qos->dev,
+				"qos ipi cmd %d ack fail, ackdata=%d\n", cmd,
+				ackdata);
+			goto error;
+		}
+		break;
+	}
+	mutex_unlock(&qos->qos_ipi_mutex);
+	return ackdata;
+error:
+	mutex_unlock(&qos->qos_ipi_mutex);
+	return -1;
+}
+#endif
 EXPORT_SYMBOL_GPL(qos_ipi_to_sspm_scmi_command);
 
+#if 1
 void qos_ipi_init(struct mtk_qos *qos)
 {
 	unsigned int ret;
@@ -122,8 +198,39 @@ void qos_ipi_init(struct mtk_qos *qos)
 	if (ret)
 		dev_err(qos->dev, "qos event notify fail ...");
 
+	mutex_init(&qos->qos_ipi_mutex);
+
 	qos_sspm_ready = 1;
 	qos_sspm_enable();
 	dev_info(qos->dev, "%s ready!\n", __func__);
 }
+#else
+void qos_ipi_init(struct mtk_qos *qos)
+{
+	unsigned int ret;
+
+	if (!qos || !qos->dev)
+		return;
+
+	qos->tinfo = get_scmi_tinysys_info();
+
+	ret = of_property_read_u32(qos->tinfo->sdev->dev.of_node, "scmi-qos",
+				   &qos->scmi_qos_id);
+	if (ret) {
+		dev_err(qos->dev, "get scmi-qos fail, ret %d", ret);
+		qos->qos_sspm_ready = -2;
+		return;
+	}
+
+	ret = scmi_tinysys_event_notify(qos->scmi_qos_id, 1);
+	if (ret)
+		dev_err(qos->dev, "qos event notify fail ...");
+
+	mutex_init(&qos->qos_ipi_mutex);
+
+	qos->qos_sspm_ready = 1;
+	qos_sspm_enable();
+	dev_info(qos->dev, "%s ready", __func__);
+}
+#endif
 EXPORT_SYMBOL_GPL(qos_ipi_init);

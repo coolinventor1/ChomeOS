@@ -10,22 +10,33 @@
 #include "mtk_qos_common.h"
 #include "mtk_qos_ipi.h"
 
-static struct device *qos_device;
+//static struct device *qos_device;
+static struct platform_device *qos_pdev;
 
+#if 0
 struct device *qos_get_device(void)
 {
 	return qos_device;
 }
+#endif
+
+struct mtk_qos *qos_get_handle(void)
+{
+	return platform_get_drvdata(qos_pdev);
+}
 
 int mtk_qos_probe(struct platform_device *pdev, const struct mtk_qos_soc *soc)
 {
+	int ret;
 	struct resource *res;
 	struct mtk_qos *qos;
 	struct device_node *node = pdev->dev.of_node;
 	unsigned int qos_enable;
-	int ret;
 
-	qos_device = &pdev->dev;
+	if (!pdev)
+		return -EINVAL;
+
+	qos_pdev = pdev;
 
 	qos = devm_kzalloc(&pdev->dev, sizeof(*qos), GFP_KERNEL);
 	if (!qos)
@@ -57,7 +68,7 @@ int mtk_qos_probe(struct platform_device *pdev, const struct mtk_qos_soc *soc)
 		qos_ipi_init(qos);
 
 	platform_set_drvdata(pdev, qos);
-	dev_info(&pdev->dev, "mtkqos:%s done (qos_enable=%d)\n", __func__,
+	dev_info(&pdev->dev, "mtkqos:%s done (qos_enable: %d)", __func__,
 		 qos_enable);
 	return 0;
 }

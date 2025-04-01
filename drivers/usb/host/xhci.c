@@ -2201,13 +2201,14 @@ static int xhci_configure_endpoint_result(struct xhci_hcd *xhci,
 	switch (*cmd_status) {
 	case COMP_COMMAND_ABORTED:
 	case COMP_COMMAND_RING_STOPPED:
-		xhci_warn(xhci, "Timeout while waiting for configure endpoint command\n");
+		xhci_warn(xhci, "LSKH Timeout while waiting for configure endpoint command\n");
 		ret = -ETIME;
 		break;
 	case COMP_RESOURCE_ERROR:
 		dev_warn(&udev->dev,
 			 "Not enough host controller resources for new device state.\n");
 		ret = -ENOMEM;
+                xhci_warn(xhci, "LSKH Not enough host controller resources for new device state.\n");
 		/* FIXME: can we allocate more resources for the HC? */
 		break;
 	case COMP_BANDWIDTH_ERROR:
@@ -2216,6 +2217,7 @@ static int xhci_configure_endpoint_result(struct xhci_hcd *xhci,
 			 "Not enough bandwidth for new device state.\n");
 		ret = -ENOSPC;
 		/* FIXME: can we go back to the old state? */
+                xhci_warn(xhci, "LSKH Not enough bandwidth for new device state.\n");
 		break;
 	case COMP_TRB_ERROR:
 		/* the HCD set up something wrong */
@@ -2223,21 +2225,25 @@ static int xhci_configure_endpoint_result(struct xhci_hcd *xhci,
 				"add flag = 1, "
 				"and endpoint is not disabled.\n");
 		ret = -EINVAL;
+                xhci_warn(xhci, "LSKH ERROR: Endpoint drop flag = 0, add flag = 1, and endpoint is not disabled.\n");
 		break;
 	case COMP_INCOMPATIBLE_DEVICE_ERROR:
 		dev_warn(&udev->dev,
 			 "ERROR: Incompatible device for endpoint configure command.\n");
 		ret = -ENODEV;
+                xhci_warn(xhci, "LSKH ERROR: Incompatible device for endpoint configure command.\n");
 		break;
 	case COMP_SUCCESS:
 		xhci_dbg_trace(xhci, trace_xhci_dbg_context_change,
 				"Successful Endpoint Configure command");
 		ret = 0;
+                xhci_warn(xhci, "LSKH Successful Endpoint Configure command.\n");
 		break;
 	default:
 		xhci_err(xhci, "ERROR: unexpected command completion code 0x%x.\n",
 				*cmd_status);
 		ret = -EINVAL;
+                xhci_warn(xhci, "LSKH ERROR: unexpected command completion code 0x%x.\n", *cmd_status);
 		break;
 	}
 	return ret;
@@ -2358,6 +2364,8 @@ static int xhci_reserve_host_resources(struct xhci_hcd *xhci,
 	xhci_dbg_trace(xhci, trace_xhci_dbg_quirks,
 			"Adding %u ep ctxs, %u now active.", added_eps,
 			xhci->num_active_eps);
+	xhci_warn(xhci, "LSKH Adding %u ep ctxs, %u now active limit %u.", added_eps,
+			xhci->num_active_eps, xhci->limit_active_eps);
 	return 0;
 }
 
@@ -3849,6 +3857,10 @@ void xhci_free_device_endpoint_resources(struct xhci_hcd *xhci,
 				"%u now active.",
 				num_dropped_eps, drop_flags,
 				xhci->num_active_eps);
+		xhci_warn(xhci, "LSKH Dropped %u ep ctxs, flags = 0x%x, "
+				"%u now active.",
+				num_dropped_eps, drop_flags,
+				xhci->num_active_eps);
 }
 
 /*
@@ -4058,6 +4070,7 @@ static void xhci_free_dev(struct usb_hcd *hcd, struct usb_device *udev)
 	slot_ctx = xhci_get_slot_ctx(xhci, virt_dev->out_ctx);
 	trace_xhci_free_dev(slot_ctx);
 
+
 	/* Stop any wayward timer functions (which may grab the lock) */
 	for (i = 0; i < 31; i++)
 		virt_dev->eps[i].ep_state &= ~EP_STOP_CMD_PENDING;
@@ -4167,6 +4180,13 @@ int xhci_alloc_dev(struct usb_hcd *hcd, struct usb_device *udev)
 
 	wait_for_completion(command->completion);
 	slot_id = command->slot_id;
+
+	if (slot_id && command->status == COMP_SUCCESS) {
+		xhci_err(xhci, "LSKH Assigning device slot ID %d\n", slot_id);
+		xhci_err(xhci, "LSKH Max number of devices this xHCI host supports is %u.\n",
+				HCS_MAX_SLOTS(
+					readl(&xhci->cap_regs->hcs_params1)));
+        }
 
 	if (!slot_id || command->status != COMP_SUCCESS) {
 		xhci_err(xhci, "Error while assigning device slot ID\n");

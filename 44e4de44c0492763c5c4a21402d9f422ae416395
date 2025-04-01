@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b88feabf_dbfac9a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1539652
+      },
+      "writtenOn": "2025-04-01T03:50:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "304895d6_10e992ef",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "44e4de44c0492763c5c4a21402d9f422ae416395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a11911b_526d9933",
@@ -83,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9189475f_5b1bf663",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1539652
+      },
+      "writtenOn": "2025-04-01T03:50:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b944ffa8_b6bed9c5",
+      "revId": "44e4de44c0492763c5c4a21402d9f422ae416395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b662dac_9907fc4f",
@@ -114,6 +156,24 @@
       "side": 1,
       "message": "supplement, we want to share more data between kernel and FW(codec_type and shared_iova member), so we define this structural, and for backward compatible purpose, we define the structural contain \u0027venc_ap_ipi_msg_init\u0027.",
       "parentUuid": "4b662dac_9907fc4f",
+      "revId": "44e4de44c0492763c5c4a21402d9f422ae416395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417a38c4_b753c6f7",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc_ipi_msg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1539652
+      },
+      "writtenOn": "2025-04-01T03:50:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d509ae8_753d2aa4",
       "revId": "44e4de44c0492763c5c4a21402d9f422ae416395",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

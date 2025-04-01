@@ -114,6 +114,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "413647e6_e5dbaa3c",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1524179
+      },
+      "writtenOn": "2025-04-01T02:43:24Z",
+      "side": 1,
+      "message": "Oh, and I forget to also mention that does rounding matters in this expression? `/ 256` could have rounding, so please confirm it, and it is better to have a comment here to show that why having this computation order (to clarify for the overflow and rounding).",
+      "parentUuid": "d251a1c6_08b4c791",
+      "revId": "1c168d83aee8da27eda527b45ec3d60d7a295d9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f00b97ac_93681c6a",
         "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_dvfs.c",
         "patchSetId": 40

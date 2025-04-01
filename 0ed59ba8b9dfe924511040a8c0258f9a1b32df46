@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12299c0e_8a5e8410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-01T08:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "323989a7_72b5c6da",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43419b31_afe325fe",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-27T10:08:59Z",
       "side": 1,
       "message": "Rename to `MTK_GPU_QOS_FRAMEWORK` to avoid confusion.",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd49de4d_41639a4f",
+        "filename": "drivers/gpu/mediatek/Kconfig",
+        "patchSetId": 24
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-01T08:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43419b31_afe325fe",
       "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea00f22d_bb82ee30",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_common.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-01T08:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63386998_a07bde74",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f087dd7_91b3340a",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-03-27T10:08:59Z",
       "side": 1,
       "message": "`mediatek,enable` is a bool istead of u32 in the DT.",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea98f6ef_1dbf7650",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_common.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-01T08:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f087dd7_91b3340a",
       "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "709d11ae_04ce8172",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_common.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-01T08:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97a51303_ec5bbbdd",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d0fdf9f_1b0ff738",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5674293f_1ea3592e",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_common.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-01T08:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d0fdf9f_1b0ff738",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34a8be1d_2569fdf1",
@@ -116,6 +224,24 @@
       "writtenOn": "2025-03-27T10:08:59Z",
       "side": 1,
       "message": "Move the global variables to the into the `qos` structure.",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f02ff5_7ae2dbc5",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_scmi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-01T08:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34a8be1d_2569fdf1",
       "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +276,24 @@
       "writtenOn": "2025-03-27T10:08:59Z",
       "side": 1,
       "message": "You should catch the error in `qos_sspm_enable` (`qos_ipi_to_sspm_scmi_command`) if it may fail (though unlikely).",
+      "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00067c91_dc345e63",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_scmi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-01T08:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7300130e_a5963394",
       "revId": "0ed59ba8b9dfe924511040a8c0258f9a1b32df46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

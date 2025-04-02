@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b03625a_263bf469",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-02T06:46:21Z",
+      "side": 1,
+      "message": "I like this. Thank you for cleaning this part up.",
+      "revId": "bde44373d7fa4a6e05be11e86eadc8c9ab0d9f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c25122_d529e556",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-02T06:46:21Z",
+      "side": 1,
+      "message": "The extra `enum` doesn\u0027t add much value. Just use a `u16`.\n\nAnd name the field `soc_model_num` or `venc_model_num`.",
+      "revId": "bde44373d7fa4a6e05be11e86eadc8c9ab0d9f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

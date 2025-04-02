@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c641548d_8108e041",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2025-04-02T00:39:06Z",
+      "side": 1,
+      "message": "Hey Benson and Eric, can you take a look at this update to notify the power_supply of non-PD chargers from the UCSI driver? It resolves an issue we are seeing with user space not quickly recognizing low power chargers. \n\nI\u0027ll group this with the other downstream UCSI psy patches and send upstream for review later this week.",
+      "revId": "3ec1b34acd2e5b77223b228d5c47d537919de76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

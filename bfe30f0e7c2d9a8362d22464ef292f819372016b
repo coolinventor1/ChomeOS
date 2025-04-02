@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf31c78_71f1cafa",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-02T07:47:25Z",
+      "side": 1,
+      "message": "Also drop these and just use the raw number. As mentioned, this adds little extra value.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "bfe30f0e7c2d9a8362d22464ef292f819372016b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

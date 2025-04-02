@@ -16,6 +16,41 @@
       "message": "Hey Benson and Eric, can you take a look at this update to notify the power_supply of non-PD chargers from the UCSI driver? It resolves an issue we are seeing with user space not quickly recognizing low power chargers. \n\nI\u0027ll group this with the other downstream UCSI psy patches and send upstream for review later this week.",
       "revId": "3ec1b34acd2e5b77223b228d5c47d537919de76e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b558db00_5b6309b7",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2025-04-02T03:01:04Z",
+      "side": 1,
+      "message": "Do we have to inform the change here as well?",
+      "fixSuggestions": [
+        {
+          "fixId": "e71cd186_c4ecfaab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/usb/typec/ucsi/ucsi.c",
+              "range": {
+                "startLine": 1026,
+                "startChar": 0,
+                "endLine": 1026,
+                "endChar": 0
+              },
+              "replacement": "\t\tucsi_port_psy_changed(con);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ec1b34acd2e5b77223b228d5c47d537919de76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

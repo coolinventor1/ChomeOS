@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b207bb17_ca5e492a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-02T03:48:39Z",
+      "side": 1,
+      "message": "In that case we would need to add support for USB devices.\n\nHowever, having separate device nodes for each new component is going to be somewhat painful since this is not just an end device, but part of a graph with multiple connections. Not only would there be a lot of duplication in the DT, but the code would also have to go in and fix the graph endpoints.",
+      "parentUuid": "d8ff0e51_be175eac",
+      "revId": "cad8be090cfeff43bf3ce1d64eba9c00c1ffbd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9131ba81_c690580a",
         "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
         "patchSetId": 1

@@ -85,6 +85,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ecd70fb_64e9781c",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-02T09:06:44Z",
+      "side": 1,
+      "message": "Exported symbols should have proper kerneldoc with all arguments explained.",
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f73636_2325c7e0",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-02T09:06:44Z",
+      "side": 1,
+      "message": "Exported symbols should have proper kerneldoc with all arguments explained.",
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c97ab7b_825865cc",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 15
@@ -102,6 +136,23 @@
         "endLine": 250,
         "endChar": 17
       },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309ad860_22b165f4",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-02T09:06:44Z",
+      "side": 1,
+      "message": "Exported symbols should have proper kerneldoc. Of note, `ostdl` should be explained in detail.",
       "revId": "a807804bed76ca77ced91539165e84d916b047b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +276,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49b28d17_34fb10f8",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-02T09:06:44Z",
+      "side": 1,
+      "message": "Exported symbols should have proper kerneldoc. Of note, `hrt` should be explained in detail.",
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d30531c_8994e92d",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 15
@@ -334,6 +402,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c262750b_323762e6",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-02T09:06:44Z",
+      "side": 1,
+      "message": "```suggestion\n\tcommon-\u003ecommon_bwl \u003d devm_kcalloc(dev, MTK_COMMON_NR_MAX * SMI_COMMON_LARB_NR_MAX,\n\t\t\t\t\t  sizeof(*common-\u003ecommon_bwl), GFP_KERNEL);\n```",
+      "range": {
+        "startLine": 1197,
+        "startChar": 0,
+        "endLine": 1198,
+        "endChar": 58
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b869667_8aea5b6d",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 15
@@ -350,6 +441,29 @@
         "startChar": 0,
         "endLine": 1243,
         "endChar": 63
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24a1e29_8a14ed7c",
+        "filename": "include/soc/mediatek/smi.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-02T09:06:44Z",
+      "side": 1,
+      "message": "Instead of inventing yet more custom APIs, can this driver be moved to the interconnect subsystem and use that instead?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
       },
       "revId": "a807804bed76ca77ced91539165e84d916b047b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

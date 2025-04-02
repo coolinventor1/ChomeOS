@@ -217,6 +217,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c60d54c_38935768",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2025-04-02T06:50:27Z",
+      "side": 1,
+      "message": "\u003e Do we even have to describe the camera though? It\u0027s connected directly to the USB host, has no required external resources, and is thus perfectly enumerable. Am I missing something\n\nEnumeration is not issue. We kneed to annotate some metadata about the camera. Specifically we need to to know if the camera is facing the user or the world. Some context: https://lore.kernel.org/linux-devicetree/20241212-usb-orientation-v1-1-0b69adf05f37@chromium.org/",
+      "parentUuid": "3de71c31_11d0fff4",
+      "revId": "cad8be090cfeff43bf3ce1d64eba9c00c1ffbd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9131ba81_c690580a",
         "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
         "patchSetId": 1

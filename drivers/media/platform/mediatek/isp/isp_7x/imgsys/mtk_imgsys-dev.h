@@ -140,16 +140,6 @@ struct mtk_imgsys_video_device {
 	spinlock_t buf_list_lock;
 };
 
-struct sensor_info {
-	u16 full_wd;
-	u16 full_ht;
-};
-
-struct init_info {
-	struct sensor_info sensor;
-	u32 sec_tag;
-};
-
 struct mtk_imgsys_pipe {
 	struct mtk_imgsys_dev *imgsys_dev;
 	struct mtk_imgsys_video_device *nodes;
@@ -174,7 +164,6 @@ struct mtk_imgsys_pipe {
 	//spinlock_t job_lock; /* protect the pipe job list */
 	//struct mutex job_lock;
 	const struct mtk_imgsys_pipe_desc *desc;
-	struct init_info init_info;
 };
 
 typedef void (*debug_dump)(struct mtk_imgsys_dev *imgsys_dev,

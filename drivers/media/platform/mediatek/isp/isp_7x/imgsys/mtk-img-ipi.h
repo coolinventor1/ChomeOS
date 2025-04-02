@@ -67,10 +67,6 @@ struct img_init_info {
 	u32    g_wbuf_fd;
 	u64	g_wbuf;
 	u32	g_wbuf_sz;
-	u32	sec_tag;
-	u16	full_wd;
-	u16	full_ht;
-	u32	smvr_mode;
 } __packed;
 
 struct img_swfrm_info {

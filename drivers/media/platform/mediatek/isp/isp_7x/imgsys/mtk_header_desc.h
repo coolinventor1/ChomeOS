@@ -9,7 +9,6 @@
 
 #include <linux/videodev2.h>
 
-#define COMPACT_USE
 struct v4l2_ext_plane {
 	union {
 		struct {
@@ -60,7 +59,6 @@ struct frameparams {
 	__u8  resizeratio;
 };
 
-#define TMAX (16)
 struct header_desc_norm {
 	__u32 fparams_tnum;
 	struct frameparams fparams;

@@ -18,7 +18,7 @@
 #define SCP_COMPOSING_MAX_NUM		30
 #define IMGSYS_WORKING_BUF_NUM		32
 
-#define FRAME_STATE_INIT		0
+#define FRAME_STATE_INIT			0
 #define FRAME_STATE_HW_TIMEOUT		1
 
 struct mtk_imgsys_hw_working_buf {

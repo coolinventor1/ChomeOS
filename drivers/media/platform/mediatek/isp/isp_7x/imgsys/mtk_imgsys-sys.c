@@ -527,10 +527,6 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 	info.reg_range = resource_size(imgsys_dev->imgsys_resource);
 
 	imgsys_scp_get_reserve_mem_info(&info);
-	info.sec_tag = imgsys_dev->imgsys_pipe[0].init_info.sec_tag;
-	info.full_wd = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_wd;
-	info.full_ht = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_ht;
-	info.smvr_mode = 0;
 
 	imgsys_scp_init(imgsys_dev, imgsys_scp_handler);
 

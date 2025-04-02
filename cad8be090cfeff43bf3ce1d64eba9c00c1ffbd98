@@ -235,6 +235,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c21d640_582a9be9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-02T07:17:32Z",
+      "side": 1,
+      "message": "The USB reference binding (https://www.devicetree.org/open-firmware/bindings/usb/usb-1_0.ps) also lists compatible strings for USB classes (and subclasses) instead of VID:PID: `usb,class\u003cdevice-class\u003e` or `usb,class\u003cdevice-class\u003e.\u003cdevice-subclass\u003e`.\n\nLooking at the UVC driver, that might not be enough, and we would need an interface sub-node with the compatible `usbif,class\u003cinterface-class \u003d 0x0e\u003e` to match UVC.",
+      "parentUuid": "3c60d54c_38935768",
+      "revId": "cad8be090cfeff43bf3ce1d64eba9c00c1ffbd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9131ba81_c690580a",
         "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
         "patchSetId": 1

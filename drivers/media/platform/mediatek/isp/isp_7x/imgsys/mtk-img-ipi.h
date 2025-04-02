@@ -105,7 +105,7 @@ struct img_sw_addr {
 
 #define TMAX (16)
 struct img_ipi_frameparam {
-	u8		dmas_enable[IMG_MAX_HW_DMAS][TMAX];
+	u8		dmas_enable[IMG_MAX_HW_DMAS];
 	struct header_desc_norm	dmas[IMG_MAX_HW_DMAS];
 	struct header_desc_norm	tuning_meta;
 	struct header_desc_norm	ctrl_meta;

@@ -63,13 +63,13 @@ struct frameparams {
 #define TMAX (16)
 struct header_desc_norm {
 	__u32 fparams_tnum;
-	struct frameparams fparams[TMAX];
+	struct frameparams fparams;
 };
 
 #define IMG_MAX_HW_DMAS     72
 
 struct singlenode_desc_norm {
-	__u8 dmas_enable[IMG_MAX_HW_DMAS][TMAX];
+	__u8 dmas_enable[IMG_MAX_HW_DMAS];
 	struct header_desc_norm	dmas[IMG_MAX_HW_DMAS];
 	struct header_desc_norm	tuning_meta;
 	struct header_desc_norm	ctrl_meta;

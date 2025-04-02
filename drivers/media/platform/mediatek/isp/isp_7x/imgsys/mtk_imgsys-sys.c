@@ -591,7 +591,7 @@ static void imgsys_fill_img_buf(struct mtk_imgsys_dev_buffer *dev_buf,
 				struct header_desc_norm *desc_norm,
 				struct mtk_imgsys_request *req)
 {
-	struct frameparams *buf_info = &desc_norm->fparams[0];
+	struct frameparams *buf_info = &desc_norm->fparams;
 	int i;
 
 	desc_norm->fparams_tnum = 1;
@@ -621,7 +621,7 @@ static void imgsys_fill_meta_buf(struct mtk_imgsys_dev_buffer *dev_buf,
 				 struct header_desc_norm *desc_norm,
 				 struct mtk_imgsys_request *req)
 {
-	struct frameparams *buf_info = &desc_norm->fparams[0];
+	struct frameparams *buf_info = &desc_norm->fparams;
 
 	memset(&buf_info->buf, 0, sizeof(buf_info->buf));
 
@@ -649,7 +649,7 @@ static void imgsys_fill_buf_info(int idx, struct mtk_imgsys_dev_buffer *dev_buf,
 	if (idx < 0 || idx >= IMG_MAX_HW_DMAS)
 		return;
 
-	sd_norm->dmas_enable[idx][0] = 1;
+	sd_norm->dmas_enable[idx] = 1;
 
 	switch (idx) {
 	case MTK_IMGSYS_VIDEO_NODE_ID_TUNING_OUT:

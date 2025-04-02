@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3383bef3_08ae5166",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-04-02T03:51:31Z",
+      "side": 1,
+      "message": "If the device is wired down then it doesn\u0027t use the graph binding. I don\u0027t know of any use case we have to handle devices that aren\u0027t soldered to the board, where we would need to use the DT graph to handle such a connection.",
+      "parentUuid": "b207bb17_ca5e492a",
+      "revId": "cad8be090cfeff43bf3ce1d64eba9c00c1ffbd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9131ba81_c690580a",
         "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
         "patchSetId": 1

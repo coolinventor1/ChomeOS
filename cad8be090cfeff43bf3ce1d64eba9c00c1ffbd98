@@ -199,6 +199,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3de71c31_11d0fff4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-02T04:11:53Z",
+      "side": 1,
+      "message": "Ah, I misunderstood the problem. So the USB hub itself is not subject to second sourcing, just the camera.\n\nDo we even have to describe the camera though? It\u0027s connected directly to the USB host, has no required external resources, and is thus perfectly enumerable. Am I missing something?\n\n\u003e I wonder if the compatible string could be something different like \"usb-camera\"\n\nSomething to argue about with the DT maintainers ...",
+      "parentUuid": "4df0e318_742644c6",
+      "revId": "cad8be090cfeff43bf3ce1d64eba9c00c1ffbd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9131ba81_c690580a",
         "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
         "patchSetId": 1

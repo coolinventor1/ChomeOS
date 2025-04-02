@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29316db7_a8aaae57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-02T06:42:11Z",
+      "side": 1,
+      "message": "```suggestion\nThe existing encoder firmware interface implied just one type of codec:\nH.264. Future encoders may support additional codecs; however adding\nentire sets of interfaces for them is not scalable.\n\nInstead, a new \"common\" firmware interface is defined for non codec\nspecific messages. The new messages encaspulate the old ones for\nbackward compatibility.\n\nThis patch adds support for these new messages.\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 69
+      },
+      "revId": "bbf0f6c1239e195819944a036d94e8171d39c395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

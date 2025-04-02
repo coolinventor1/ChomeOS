@@ -181,6 +181,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4df0e318_742644c6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-04-02T04:08:06Z",
+      "side": 1,
+      "message": "Sure! I wonder if the compatible string could be something different like \"usb-camera\" or something like that and then the vid:pid doesn\u0027t need to be listed. But maybe for security reasons we would want to know which set of camera modules we are expecting to see at this port.",
+      "parentUuid": "6db2960a_96c55643",
+      "revId": "cad8be090cfeff43bf3ce1d64eba9c00c1ffbd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9131ba81_c690580a",
         "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
         "patchSetId": 1

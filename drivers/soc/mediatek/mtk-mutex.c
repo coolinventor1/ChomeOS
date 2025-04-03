@@ -190,6 +190,7 @@
 #define MT8189_MUTEX_MOD_DISP_WDMA1		26
 #define MT8189_MUTEX_MOD_DISP_PWM0		27
 #define MT8189_MUTEX_MOD_DISP_PWM1		28
+#define MT8189_MUTEX_MOD_ALL			0xff
 
 #define MT8189_MUTEX_SOF_SINGLE_MODE		0
 #define MT8189_MUTEX_SOF_DSI0			1
@@ -660,6 +661,8 @@ static const u8 mt8189_mutex_mod[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_DSI0] = MT8189_MUTEX_MOD_DISP_DSI0,
 	[DDP_COMPONENT_WDMA0] = MT8189_MUTEX_MOD_DISP_WDMA0,
 	[DDP_COMPONENT_PWM0] = MT8189_MUTEX_MOD_DISP_PWM0,
+	[DDP_COMPONENT_COMP0_OUT_CB4] = MT8189_MUTEX_MOD_ALL,
+	[DDP_COMPONENT_COMP0_OUT_CB5] = MT8189_MUTEX_MOD_ALL,
 	[MT8189_MUTEX_MOD_DISP_PWM1] = MT8189_MUTEX_MOD_DISP_PWM1,
 };
 
@@ -1000,6 +1003,7 @@ static const struct mtk_mutex_data mt8189_mutex_driver_data = {
 	.mutex_sof = mt8189_mutex_sof,
 	.mutex_mod_reg = MT8189_DISP_MUTEX0_MOD0,
 	.mutex_sof_reg = MT8189_DISP_MUTEX0_SOF,
+	.need_sof_mod = true,
 };
 
 static const struct mtk_mutex_data mt8192_mutex_driver_data = {

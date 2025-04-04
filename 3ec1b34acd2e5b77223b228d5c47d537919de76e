@@ -51,6 +51,24 @@
       ],
       "revId": "3ec1b34acd2e5b77223b228d5c47d537919de76e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470444bb_ee65e3a9",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2025-04-04T18:29:29Z",
+      "side": 1,
+      "message": "I concur with Eric. If a Default USB powered charger (ie, an A-to-C cable) is attached or detached, we should still change states.",
+      "parentUuid": "b558db00_5b6309b7",
+      "revId": "3ec1b34acd2e5b77223b228d5c47d537919de76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

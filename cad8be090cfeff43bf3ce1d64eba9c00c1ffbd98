@@ -253,6 +253,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abe20bd2_3c1aa541",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2025-04-04T13:53:26Z",
+      "side": 1,
+      "message": "I have been playing around with this, and I believe that the current implementation actually works fine for me: https://lore.kernel.org/linux-media/20250403-uvc-orientation-v1-5-1a0cc595a62d@chromium.org/\n\nEven if the `compatible` does not match the device, the DT properties can be read from the driver.\n\nBased on the feedback to the patch I we might have to add `orientation \u003d \u003c0\u003e` to `camera@1`",
+      "parentUuid": "8c21d640_582a9be9",
+      "revId": "cad8be090cfeff43bf3ce1d64eba9c00c1ffbd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9131ba81_c690580a",
         "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
         "patchSetId": 1

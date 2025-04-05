@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ddcc965_a56ec6d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-04-05T05:22:18Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8718460612719136625) is being automatically retried for the following reasons:\n- Some tests are now retryable:volteer-cq.hw.cq-medium\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "4236bd5698dfd4edc961179cf6bdb30091ca7626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

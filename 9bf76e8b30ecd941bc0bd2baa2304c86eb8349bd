@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3402929a_e1e0690d",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek-mt8196.flavour.config",
+        "patchSetId": 27
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-07T08:27:20Z",
+      "side": 1,
+      "message": "Not needed if `MTK_GPU_QOS_FRAMEWORK` already default to `y`.",
+      "fixSuggestions": [
+        {
+          "fixId": "7f474138_408048fa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "chromeos/config/chromeos/arm64/chromiumos-mediatek-mt8196.flavour.config",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 128,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "9bf76e8b30ecd941bc0bd2baa2304c86eb8349bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

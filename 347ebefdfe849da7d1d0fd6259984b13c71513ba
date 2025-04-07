@@ -1,0 +1,139 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec46d3f_65b85909",
+        "filename": "drivers/gpu/drm/i915/i915_request.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-07T07:25:15Z",
+      "side": 1,
+      "message": "nit: Is there any reason to define a macro for 0?",
+      "revId": "347ebefdfe849da7d1d0fd6259984b13c71513ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917e8ba2_cfc49d27",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-07T07:25:15Z",
+      "side": 1,
+      "message": "nit: We may want to define it as BIT(0), since it\u0027s used as a bit mask.",
+      "revId": "347ebefdfe849da7d1d0fd6259984b13c71513ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4bc4623_da16da73",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-07T07:25:15Z",
+      "side": 1,
+      "message": "Why not static inline? (For the added compile time safety.)",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "adc0592f_12e509f6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/i915/i915_request.h",
+              "range": {
+                "startLine": 348,
+                "startChar": 0,
+                "endLine": 353,
+                "endChar": 0
+              },
+              "replacement": "static inline void i915_request_lock(struct i915_request *rq)\n{\n\tspin_lock(\u0026rq-\u003e__lock);\n\t__i915_lock_acquire(rq);\n}\n"
+            },
+            {
+              "path": "drivers/gpu/drm/i915/i915_request.h",
+              "range": {
+                "startLine": 354,
+                "startChar": 0,
+                "endLine": 359,
+                "endChar": 0
+              },
+              "replacement": "static inline void i915_request_unlock(struct i915_request *rq)\n{\n\t__i915_lock_release(rq);\n\tspin_unlock(\u0026rq-\u003e__lock);\n}\n"
+            },
+            {
+              "path": "drivers/gpu/drm/i915/i915_request.h",
+              "range": {
+                "startLine": 360,
+                "startChar": 0,
+                "endLine": 365,
+                "endChar": 0
+              },
+              "replacement": "static inline void i915_request_lock_irqsave(struct i915_request *rq,\n\t\t\t\t\t      unsigned long *f)\n{\n\tspin_lock_irqsave(\u0026rq-\u003e__lock, f);\n\t__i915_lock_acquire(rq);\n}\n"
+            },
+            {
+              "path": "drivers/gpu/drm/i915/i915_request.h",
+              "range": {
+                "startLine": 366,
+                "startChar": 0,
+                "endLine": 374,
+                "endChar": 0
+              },
+              "replacement": "static inline int i915_request_trylock_irqsave(struct i915_request *rq,\n\t\t\t\t\t       unsigned long *f)\n{\n\tint locked \u003d spin_trylock_irqsave(\u0026rq-\u003e__lock, f);\n\tif (locked)\n\t\t__i915_lock_acquire(rq);\n\treturn locked;\n}\n"
+            },
+            {
+              "path": "drivers/gpu/drm/i915/i915_request.h",
+              "range": {
+                "startLine": 375,
+                "startChar": 0,
+                "endLine": 380,
+                "endChar": 0
+              },
+              "replacement": "static inline void i915_request_unlock_irqrestore(struct i915_request *rq,\n\t\t\t\t\t\t  unsigned long f)\n{\n\t__i915_lock_release(rq);\n\tspin_unlock_irqrestore(\u0026rq-\u003e__lock, f);\n}\n"
+            },
+            {
+              "path": "drivers/gpu/drm/i915/i915_request.h",
+              "range": {
+                "startLine": 381,
+                "startChar": 0,
+                "endLine": 386,
+                "endChar": 0
+              },
+              "replacement": "static inline void i915_request_lock_irq(struct i915_request *rq)\n{\n\tspin_lock_irq(\u0026rq-\u003e__lock);\n\t__i915_lock_acquire(rq);\n}\n"
+            },
+            {
+              "path": "drivers/gpu/drm/i915/i915_request.h",
+              "range": {
+                "startLine": 387,
+                "startChar": 0,
+                "endLine": 392,
+                "endChar": 0
+              },
+              "replacement": "static inline void i915_request_unlock_irq(struct i915_request *rq)\n{\n\t__i915_lock_release(rq);\n\tspin_unlock_irq(\u0026rq-\u003e__lock);\n}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "347ebefdfe849da7d1d0fd6259984b13c71513ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

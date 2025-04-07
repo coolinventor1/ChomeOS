@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb833c4e_ce84daca",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-07T07:25:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4c288b88_c1da36d7",
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb04a80d_0dfed082",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "If we assume that nested locking was a pure mistake - then yes, this can become just a spin_lock().",
       "parentUuid": "891b359c_81c4d371",
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64f4eea_1c3bd516",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-07T07:25:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "72a515df_5a8ce73c",
       "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -268,6 +304,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84a36339_6b5ce114",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-07T07:25:15Z",
+      "side": 1,
+      "message": "I see, hmm. Maybe we could at least add WARN_ON_ONCE(req-\u003elock_flags \u0026 I915_LOCK_FLAGS_REQ_RECURSION) to i915_request_nested_lock() to catch such cases if they exist?",
+      "parentUuid": "de99d12a_e2c70853",
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c25b6312_e247568f",
         "filename": "drivers/gpu/drm/i915/i915_request.h",
         "patchSetId": 9
@@ -297,6 +351,24 @@
       "side": 1,
       "message": "I don\u0027t know.",
       "parentUuid": "c25b6312_e247568f",
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c47de0c_da49d447",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-07T07:25:15Z",
+      "side": 1,
+      "message": "Discussed with Sergey offline and let\u0027s just focus on the specific cases we\u0027ve observed and not breaking other cases, without necessarily fixing some other potentially broken cases that may still exist.",
+      "parentUuid": "8fccbdaa_f98b3a3d",
       "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -16,6 +16,24 @@
       "message": "Needs SoC-specific compatible string.\n\n```suggestion\n\t\t\tcompatible \u003d \"mediatek,mt8189-efuse\", \"mediatek,efuse\";\n```",
       "revId": "99eb54c0bafe8a8b3b5049f3db14c812a7d3b3e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4afbcb23_9fa0a8d1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-07T13:02:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e7bcbe8_9e104f70",
+      "revId": "99eb54c0bafe8a8b3b5049f3db14c812a7d3b3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

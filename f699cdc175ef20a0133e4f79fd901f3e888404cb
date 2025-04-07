@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72a515df_5a8ce73c",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-07T03:11:55Z",
+      "side": 1,
+      "message": "If we assume that nested locking was a pure mistake - then yes, this can become just a spin_lock().",
+      "parentUuid": "891b359c_81c4d371",
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "feb3c268_9dff7a7e",
         "filename": "drivers/gpu/drm/i915/i915_request.h",
         "patchSetId": 9

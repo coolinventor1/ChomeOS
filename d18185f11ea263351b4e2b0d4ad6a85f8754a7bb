@@ -16,6 +16,24 @@
       "message": "```suggestion\nCHROMIUM: arm64: dts: mediatek: mt8196: add dvfs and mmqos config for jpeg codecs\n```",
       "revId": "d18185f11ea263351b4e2b0d4ad6a85f8754a7bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fc1af1_bde591f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-04-07T10:13:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d72041fd_2cb583b7",
+      "revId": "d18185f11ea263351b4e2b0d4ad6a85f8754a7bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

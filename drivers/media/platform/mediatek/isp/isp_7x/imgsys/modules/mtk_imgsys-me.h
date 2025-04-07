@@ -33,8 +33,8 @@ void imgsys_me_uninit(struct mtk_imgsys_dev *imgsys_dev);
 
 /**
  * imgsys_me_debug_dump - Dump debug information for the motion engine.
- * @imgsys_dev: Pointer to the mtk_imgsys_dev structure representing the ISP Pass 2
- * image processing device.
+ * @imgsys_dev: Pointer to the mtk_imgsys_dev structure representing the ISP image
+ * processing device.
  * @engine    : The ID of the motion engine to dump debug information for.
  *
  * This function retrieves and prints debug information related to the motion engine
@@ -45,14 +45,14 @@ void imgsys_me_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int engine
 
 /**
  * imgsys_me_ndd_dump - Dump the frame information for debugging.
- * @imgsys_dev: Pointer to the mtk_imgsys_dev structure representing the ISP Pass 2
- * image processing device.
+ * @imgsys_dev: Pointer to the mtk_imgsys_dev structure representing the ISP image
+ * processing device.
  * @frm_dump_info: Pointer to the imgsys_ndd_frm_dump_info structure containing
  * frame dump information.
  *
  * This function dumps the NDD (Normal Data Dump) frame information for debugging
- * purposes. It provides insights into the frame data processed by the ISP Pass 2
- * image processing device, which can help in identifying issues related to frame
+ * purposes. It provides insights into the frame data processed by the ISP image
+ * processing device, which can help in identifying issues related to frame
  * handling.
  */
 void imgsys_me_ndd_dump(struct mtk_imgsys_dev *imgsys_dev,

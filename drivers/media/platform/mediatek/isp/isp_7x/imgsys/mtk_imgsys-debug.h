@@ -16,11 +16,11 @@
 #define NDD_FP_SIZE 256 /* NDD file path size */
 
 /**
- * enum IMGSYS_DL_PATH_E
+ * enum imgsys_direct_link_path
  *
  * Definition about supported direct link path
  */
-enum IMGSYS_DL_PATH_E {
+enum imgsys_direct_link_path {
 	IMGSYS_DL_WPEE_TRAW = 0,
 	IMGSYS_DL_WPEE_DIP = 1,
 	IMGSYS_DL_TRAW_DIP = 4,

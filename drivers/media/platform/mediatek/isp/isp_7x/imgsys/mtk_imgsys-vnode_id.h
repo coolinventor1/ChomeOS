@@ -8,8 +8,12 @@
 #ifndef _MTK_IMGSYS_VNODE_ID_H_
 #define _MTK_IMGSYS_VNODE_ID_H_
 
-/*
- * TODO: register module pipeline desc in module order
+/**
+ * enum imgsys_video_nodes_id - Enumeration of video node IDs for image system
+ * 
+ * This enumeration defines the unique identifiers for various video nodes
+ * used in the image processing system. Each ID corresponds to a specific
+ * video node that can be utilized for different functionalities.
  */
 enum imgsys_video_nodes_id {
 	/* IMGSYS_MODULE_TRAW */

@@ -17,8 +17,16 @@
 #include "modules/mtk_wpe_v4l2_vnode.h"
 #include "modules/mtk_me_v4l2_vnode.h"
 
-/*
- * TODO: register module pipeline desc in module order
+/**
+ * enum mtk_imgsys_module_id - Enumeration of image system module IDs
+ * @IMGSYS_MODULE_TRAW: Module for TRAW processing.
+ * @IMGSYS_MODULE_DIP: Module for DIP processing.
+ * @IMGSYS_MODULE_PQDIP: Module for PQDIP processing.
+ * @IMGSYS_MODULE_ME: Module for Motion Estimation (ME).
+ * @IMGSYS_MODULE_WPE: Module for WPE processing.
+ * @IMGSYS_MODULE_ADL: Module for ADL processing.
+ * @IMGSYS_MODULE_MAIN: Main module for image system.
+ * @IMGSYS_MODULE_NUM: Total number of image system modules.
  */
 enum mtk_imgsys_module_id {
 	IMGSYS_MODULE_TRAW = 0,

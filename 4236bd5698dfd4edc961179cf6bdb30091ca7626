@@ -63,6 +63,30 @@
       },
       "revId": "4236bd5698dfd4edc961179cf6bdb30091ca7626",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c05cc4_65e8702e",
+        "filename": "drivers/gpu/drm/i915/i915_request.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-07T01:26:14Z",
+      "side": 1,
+      "message": "I can do it like this (a sketch):\n\n```\nstatic inline void i915_request_nested_lock(struct i915_request *req)\n{\n        if (req-\u003elock_owner \u003d\u003d current)\n                return;\n\n        spin_lock_nested(\u0026req-\u003elock, SINGLE_DEPTH_NESTING);\n}\n\nstatic inline void i915_request_nested_unlock(struct i915_request *req)\n{\n        if (req-\u003elock_owner !\u003d current)\n                spin_unlock(\u0026req-\u003elock);\n}\n```\n\nBasically both lock and unlock now depend on the -\u003elock_owner value: if we already own the lock then don\u0027t double lock and unlock only if we were not the owner before.\n\nThis introduces a hard rule that i915_lock_acquire(0 should() never be called after i915_request_nested_lock(). If make sure that we always use these in leaf functions (nested locking) then we are probably okay.\n\nI kind of like the bool flag a little better, maybe... let me look more at it.",
+      "parentUuid": "aa3c13b4_7f826e6d",
+      "range": {
+        "startLine": 418,
+        "startChar": 6,
+        "endLine": 418,
+        "endChar": 15
+      },
+      "revId": "4236bd5698dfd4edc961179cf6bdb30091ca7626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

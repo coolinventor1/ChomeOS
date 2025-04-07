@@ -111,6 +111,30 @@
       },
       "revId": "4236bd5698dfd4edc961179cf6bdb30091ca7626",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f41857e_744e8bce",
+        "filename": "drivers/gpu/drm/i915/i915_request.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1307765
+      },
+      "writtenOn": "2025-04-07T01:30:13Z",
+      "side": 1,
+      "message": "just meant adding the bool to the struct instead of returning and feeding it back in... i.e. is there any case that (a) you\u0027d ignore the return val from nested_lock or (b) provide a different arbitrary value to nested_unlock ?",
+      "parentUuid": "5d6712ab_6af46759",
+      "range": {
+        "startLine": 418,
+        "startChar": 6,
+        "endLine": 418,
+        "endChar": 15
+      },
+      "revId": "4236bd5698dfd4edc961179cf6bdb30091ca7626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

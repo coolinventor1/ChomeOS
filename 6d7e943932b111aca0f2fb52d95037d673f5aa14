@@ -1,0 +1,240 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b8e6a5_34980f66",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/ged/src/ged_gpu_bm.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-07T08:26:15Z",
+      "side": 1,
+      "message": "Use `\u003c\u003e` for linux headers.",
+      "fixSuggestions": [
+        {
+          "fixId": "df7311a4_4d08d7e5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/ged/src/ged_gpu_bm.c",
+              "range": {
+                "startLine": 6,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "#include \u003clinux/of.h\u003e\n#include \u003clinux/of_address.h\u003e\n#include \u003clinux/device.h\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b3728eb_c2f3672b",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-07T08:26:15Z",
+      "side": 1,
+      "message": "Use `\u003c\u003e` for linux header",
+      "fixSuggestions": [
+        {
+          "fixId": "3e745e23_79d70822",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+              "range": {
+                "startLine": 6,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": "#include \u003clinux/debugfs.h\u003e\n#include \u003clinux/device.h\u003e\n#include \u003clinux/io.h\u003e\n#include \u003clinux/module.h\u003e\n#include \u003clinux/of.h\u003e\n#include \u003clinux/proc_fs.h\u003e\n#include \u003clinux/seq_file.h\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7252e7a3_9e5a5eaf",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-07T08:26:15Z",
+      "side": 1,
+      "message": "Unlock the mutex and perhaps print an error in case none of the if statements are selected and improve coverage.",
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9235848_18cebb31",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-07T08:26:15Z",
+      "side": 1,
+      "message": "Check the return value of `of_property_read_u32`.",
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3680f91d_91987caa",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-07T08:26:15Z",
+      "side": 1,
+      "message": "`g_mode` and `g_value` are unsigned.",
+      "fixSuggestions": [
+        {
+          "fixId": "5c9775dc_b72672e1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+              "range": {
+                "startLine": 437,
+                "startChar": 0,
+                "endLine": 438,
+                "endChar": 0
+              },
+              "replacement": "\t\t\t\t\"@%s: g_mode: %u, g_value: %u\\n\", __func__,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b6aa05_f595cf49",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-07T08:26:15Z",
+      "side": 1,
+      "message": "`gpu_opp_high` is signed int.",
+      "fixSuggestions": [
+        {
+          "fixId": "b2079c0d_64a47c20",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+              "range": {
+                "startLine": 451,
+                "startChar": 0,
+                "endLine": 452,
+                "endChar": 0
+              },
+              "replacement": "\t\t\tof_property_read_s32(gpu_bm_node, \"qos-opp-high\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0dbd7b_3bb00a2a",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_scmi.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-07T08:26:15Z",
+      "side": 1,
+      "message": "`static inline` is more common.",
+      "fixSuggestions": [
+        {
+          "fixId": "2e37fe56_9865ff16",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_scmi.c",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "static inline const char *to_string(enum QOS_IPI_COMMAND cmd)\n"
+            },
+            {
+              "path": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_scmi.c",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "static inline int enable_gpu_qos(void)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfe95559_f2191106",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_scmi.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-07T08:26:15Z",
+      "side": 1,
+      "message": "Use error code (or propagate the return value from `scmi_tinysys_common_*`).",
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

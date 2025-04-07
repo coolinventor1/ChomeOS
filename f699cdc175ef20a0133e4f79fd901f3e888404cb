@@ -320,6 +320,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6af435b_3955346b",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-07T07:34:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "84a36339_6b5ce114",
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c25b6312_e247568f",

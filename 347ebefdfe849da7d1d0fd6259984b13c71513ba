@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77ca8f94_323c07dd",
+        "filename": "drivers/gpu/drm/i915/i915_request.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-07T07:34:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fec46d3f_65b85909",
+      "revId": "347ebefdfe849da7d1d0fd6259984b13c71513ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "917e8ba2_cfc49d27",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-07T07:25:15Z",
       "side": 1,
       "message": "nit: We may want to define it as BIT(0), since it\u0027s used as a bit mask.",
+      "revId": "347ebefdfe849da7d1d0fd6259984b13c71513ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa65f97_12eff30c",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-07T07:34:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "917e8ba2_cfc49d27",
       "revId": "347ebefdfe849da7d1d0fd6259984b13c71513ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

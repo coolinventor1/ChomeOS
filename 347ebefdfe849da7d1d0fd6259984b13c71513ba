@@ -218,6 +218,30 @@
       },
       "revId": "347ebefdfe849da7d1d0fd6259984b13c71513ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92369402_1185090e",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-07T07:36:25Z",
+      "side": 1,
+      "message": "Yes, right, I was thinking about `spin_lock_irqsave()` and friends. spin_lock() is a function, which then uses macros for RET_IP.",
+      "parentUuid": "77ebe69a_16068f9f",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 391,
+        "endChar": 12
+      },
+      "revId": "347ebefdfe849da7d1d0fd6259984b13c71513ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

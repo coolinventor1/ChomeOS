@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca991cf_d77a4ddd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307765
+      },
+      "writtenOn": "2025-04-07T03:02:38Z",
+      "side": 1,
+      "message": "Nicer.",
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb3c268_9dff7a7e",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1307765
+      },
+      "writtenOn": "2025-04-07T03:02:38Z",
+      "side": 1,
+      "message": "nit: flags \u003d CLEARED?",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 52
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "95d86100_ae49c8c7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/i915/i915_request.h",
+              "range": {
+                "startLine": 339,
+                "startChar": 0,
+                "endLine": 340,
+                "endChar": 0
+              },
+              "replacement": "\t\treq-\u003elock_flags \u003d I915_LOCK_FLAGS_CLEARED;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

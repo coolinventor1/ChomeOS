@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d19ac0b_89df4d13",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-07T03:08:30Z",
+      "side": 1,
+      "message": "I want to touch as few lines as possible. Assuming that maybe someday we\u0027ll want to cherrypick some patches from upstream.",
+      "parentUuid": "34f6bb41_8c016f1d",
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb04a80d_0dfed082",
         "filename": "drivers/gpu/drm/i915/i915_request.h",
         "patchSetId": 9
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-07T03:03:52Z",
       "side": 1,
       "message": "Given that this is basically an implementation of a recursive spinlock (and as per the chat, it looks like the _nested variant was probably used by mistake), do we still need to use it?",
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891b359c_81c4d371",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-07T03:08:30Z",
+      "side": 1,
+      "message": "Well... I don\u0027t know for sure if intel folks really meant NESTED locking here or not. Maybe there can be some locking inversions sometimes that lockdep complaints about.",
+      "parentUuid": "cb04a80d_0dfed082",
       "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09f5cde2_27896a60",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-07T03:08:30Z",
+      "side": 1,
+      "message": "Guaranteed - I don\u0027t know. In this patch it seems that one level is enough.",
+      "parentUuid": "619f726c_b6cf1354",
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c25b6312_e247568f",
         "filename": "drivers/gpu/drm/i915/i915_request.h",
         "patchSetId": 9
@@ -171,6 +225,24 @@
       "writtenOn": "2025-04-07T03:03:52Z",
       "side": 1,
       "message": "With all that locking mess in this driver, do we have any guarantee that this wouldn\u0027t require some nested locking as well?",
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fccbdaa_f98b3a3d",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-07T03:08:30Z",
+      "side": 1,
+      "message": "I don\u0027t know.",
+      "parentUuid": "c25b6312_e247568f",
       "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

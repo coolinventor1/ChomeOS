@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ea1aef_e95aefe6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 2564,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-07T06:09:00Z",
+      "side": 1,
+      "message": "`vdec: video-codec`?",
+      "range": {
+        "startLine": 2564,
+        "startChar": 2,
+        "endLine": 2564,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0600b80a_b4234f24",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+              "range": {
+                "startLine": 2564,
+                "startChar": 0,
+                "endLine": 2565,
+                "endChar": 0
+              },
+              "replacement": "\t\tvdec: video-codec@16000000 {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "659bd18482e88a75e7826b4d9aeba1f52599cbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

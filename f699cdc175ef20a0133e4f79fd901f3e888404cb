@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c288b88_c1da36d7",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-07T03:24:43Z",
+      "side": 1,
+      "message": "There are definitely more places where request lock is taken, I decided to cover only those that I saw in the crashes.",
+      "parentUuid": "6d19ac0b_89df4d13",
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb04a80d_0dfed082",
         "filename": "drivers/gpu/drm/i915/i915_request.h",
         "patchSetId": 9

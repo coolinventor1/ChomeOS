@@ -112,11 +112,10 @@ queues_setting[MTK_IMGSYS_VIDEO_NODE_ID_TOTAL_NUM] = {
 	},
 };
 
-static const struct mtk_imgsys_pipe_desc
-pipe_settings_isp7[MTK_IMGSYS_PIPE_ID_TOTAL_NUM] = {
+static const struct mtk_imgsys_pipe_desc pipe_settings_isp7[] = {
 	{
-		.name = MTK_DIP_DEV_DIP_PREVIEW_NAME,
-		.id = MTK_IMGSYS_PIPE_ID_PREVIEW,
+		.name = MTK_IMGSYS_MEDIA_MODEL_NAME,
+		.id = 0,
 		.queue_descs = queues_setting,
 		.total_queues = ARRAY_SIZE(queues_setting),
 	},

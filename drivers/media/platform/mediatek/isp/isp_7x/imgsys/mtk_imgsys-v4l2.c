@@ -1029,7 +1029,7 @@ static int mtk_imgsys_dev_media_register(struct device *dev,
 	int ret;
 
 	media_dev->dev = dev;
-	strscpy(media_dev->model, MTK_DIP_DEV_DIP_MEDIA_MODEL_NAME, sizeof(media_dev->model));
+	strscpy(media_dev->model, MTK_IMGSYS_MEDIA_MODEL_NAME, sizeof(media_dev->model));
 	snprintf(media_dev->bus_info, sizeof(media_dev->bus_info),
 		 "platform:%s", dev_name(dev));
 	media_dev->hw_revision = 0;

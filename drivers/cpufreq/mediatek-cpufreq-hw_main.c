@@ -162,6 +162,11 @@ static unsigned int mtk_cpufreq_hw_get(unsigned int cpu)
 {
 	struct cpufreq_mtk *c;
 	unsigned int index;
+	struct cpufreq_policy *policy;
+
+	policy = cpufreq_cpu_get(cpu);
+	if (policy && policy->cur != 0)
+		return policy->cur;
 
 	c = mtk_freq_domain_map[cpu];
 

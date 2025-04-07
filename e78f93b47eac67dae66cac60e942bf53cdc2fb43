@@ -34,6 +34,24 @@
       "parentUuid": "d673e62f_4fe5bee1",
       "revId": "e78f93b47eac67dae66cac60e942bf53cdc2fb43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec04b7cb_ed1b6b35",
+        "filename": "drivers/gpu/drm/i915/i915_request.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2025-04-07T03:18:27Z",
+      "side": 0,
+      "message": "\u003e by renaming the field?\n\nAh, missed that part. Hmm, do we want to touch many lines of the driver code?",
+      "parentUuid": "6bd5c1f2_62359522",
+      "revId": "e78f93b47eac67dae66cac60e942bf53cdc2fb43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

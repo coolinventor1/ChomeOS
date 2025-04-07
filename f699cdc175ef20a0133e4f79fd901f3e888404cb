@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34f6bb41_8c016f1d",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-07T03:03:52Z",
+      "side": 1,
+      "message": "Could we rename req-\u003elock to _lock and fold the spin_lock*() calls into this function, so that we basically guarantee that these always go in pairs?\n(and so that I don\u0027t need to grep the entire i915 code base for any other locking attempts of this spinlock to review this CL)",
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb04a80d_0dfed082",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-07T03:03:52Z",
+      "side": 1,
+      "message": "Given that this is basically an implementation of a recursive spinlock (and as per the chat, it looks like the _nested variant was probably used by mistake), do we still need to use it?",
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "feb3c268_9dff7a7e",
         "filename": "drivers/gpu/drm/i915/i915_request.h",
         "patchSetId": 9
@@ -55,6 +89,40 @@
           ]
         }
       ],
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619f726c_b6cf1354",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-07T03:03:52Z",
+      "side": 1,
+      "message": "Is it guaranteed that there would be only 1 level of recursion?",
+      "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c25b6312_e247568f",
+        "filename": "drivers/gpu/drm/i915/i915_request.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-07T03:03:52Z",
+      "side": 1,
+      "message": "With all that locking mess in this driver, do we have any guarantee that this wouldn\u0027t require some nested locking as well?",
       "revId": "f699cdc175ef20a0133e4f79fd901f3e888404cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d673e62f_4fe5bee1",
+        "filename": "drivers/gpu/drm/i915/i915_request.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-04-07T03:03:52Z",
+      "side": 0,
+      "message": "Similarly to -\u003elock, could we ensure that we wouldn\u0027t end up with some stray calls to the dma_fence API directly, e.g. by renaming the field?",
+      "revId": "e78f93b47eac67dae66cac60e942bf53cdc2fb43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

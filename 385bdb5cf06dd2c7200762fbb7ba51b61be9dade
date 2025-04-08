@@ -16,6 +16,24 @@
       "message": "The current implementation doesn\u0027t really look like `reading back the written target frequency`.",
       "revId": "385bdb5cf06dd2c7200762fbb7ba51b61be9dade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f644353_832aa943",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-04-08T12:42:55Z",
+      "side": 1,
+      "message": "In the function scaling_cur_freq, it use policy-\u003ecur.\n\nstatic ssize_t show_scaling_cur_freq(struct cpufreq_policy *policy, char *buf)\n{\n\tssize_t ret;\n\tunsigned int freq;\n\t\n\tfreq \u003d arch_freq_get_on_cpu(policy-\u003ecpu);\n\tif (freq)\n\t\tret \u003d sprintf(buf, \"%u\\n\", freq);\n\telse if (cpufreq_driver-\u003esetpolicy \u0026\u0026 cpufreq_driver-\u003eget)\n\t\tret \u003d sprintf(buf, \"%u\\n\", cpufreq_driver-\u003eget(policy-\u003ecpu));\n\telse\n\t\tret \u003d sprintf(buf, \"%u\\n\", policy-\u003ecur);\n\treturn ret;\n}",
+      "parentUuid": "ce17e2e4_8fb1eac1",
+      "revId": "385bdb5cf06dd2c7200762fbb7ba51b61be9dade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

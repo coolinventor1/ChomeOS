@@ -2091,7 +2091,8 @@
 			compatible = "mediatek,mt8189-dp-tx";
 			reg = <0 0x11b60000 0 0x5000>,
 			      <0 0x11c10000 0 0x1500>,
-			      <0 0x10011018 0 0x4>;
+			      <0 0x10011018 0 0x4>,
+			      <0 0x1c001e80 0 0x4>;
 			power-domains = <&scpsys MT8189_POWER_DOMAIN_DP_TX>,
 					<&scpsys MT8189_POWER_DOMAIN_SSUSB>;
 			power-domain-names = "pd_dp_tx", "pd_dp_phy";

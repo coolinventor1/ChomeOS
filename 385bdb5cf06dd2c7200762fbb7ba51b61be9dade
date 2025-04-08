@@ -52,6 +52,24 @@
       "parentUuid": "8f644353_832aa943",
       "revId": "385bdb5cf06dd2c7200762fbb7ba51b61be9dade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e27f9a_f21a648a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-04-08T13:08:06Z",
+      "side": 1,
+      "message": "Thank you for the reminder, I have made the modifications.",
+      "parentUuid": "c4ec82af_fbe10af6",
+      "revId": "385bdb5cf06dd2c7200762fbb7ba51b61be9dade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

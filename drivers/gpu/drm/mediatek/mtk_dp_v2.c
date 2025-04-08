@@ -6363,6 +6363,186 @@ static SIMPLE_DEV_PM_OPS(mtk_dp_pm_ops,
 
 static const struct mtk_dp_efuse_fmt mt8196_dp_efuse_fmt[5] = {0};
 
+void mtk8189_dptx_phy_patch_v2(struct mtk_dp *mtk_dp)
+{
+	int laneoffset = 0x100;
+	int i =0;
+
+	dev_info(mtk_dp->dev, "dptx phy patch.\n");
+	PHY_WRITE_4BYTE(mtk_dp,
+			mtk_dp->data->phyd_ana_glb_offset
+			+ dp_phy_glb_force_ctrl_00, 0x00000021);
+	PHY_WRITE_4BYTE(mtk_dp,
+			mtk_dp->data->phyd_ana_lan0_offset
+					+ dp_phy_lane_tx_2, 0x0001000e);
+	PHY_WRITE_4BYTE(mtk_dp,
+			mtk_dp->data->phyd_ana_lan1_offset
+			+ dp_phy_lane_tx_2, 0x0001000e);
+	PHY_WRITE_4BYTE(mtk_dp,
+			mtk_dp->data->phyd_ana_lan2_offset
+			+ dp_phy_lane_tx_2, 0x0001000e);
+	PHY_WRITE_4BYTE(mtk_dp,
+			mtk_dp->data->phyd_ana_lan3_offset
+			+ dp_phy_lane_tx_2, 0x0001000e);
+
+	PHY_WRITE_4BYTE(mtk_dp,
+			mtk_dp->data->phyd_dig_glb_offset
+			 + dp_phy_dig_glb_da_reg_00, 0x020fff00);
+	PHY_WRITE_4BYTE(mtk_dp,
+			mtk_dp->data->phyd_dig_glb_offset
+			+ dp_phy_dig_glb_da_reg_01, 0x00020202);
+	PHY_WRITE_4BYTE(mtk_dp,
+			mtk_dp->data->phyd_dig_glb_offset
+			+ dp_phy_dig_glb_da_reg_02, 0x00a5231a);
+	PHY_WRITE_4BYTE(mtk_dp,
+			mtk_dp->data->phyd_dig_glb_offset
+			+ dp_phy_dig_glb_da_reg_03, 0xdde70305);
+
+	for (i = 0; i<4; i++) {
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				      + (i*laneoffset)
+				      + DRIVING_PARAM_3,
+				      (0x10 <<
+				      xtp_ln_tx_lctxc0_sw0_pre0_fldmask_pos),
+				      xtp_ln_tx_lctxc0_sw0_pre0_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				      + (i*laneoffset)
+				      + DRIVING_PARAM_3,
+				      (0x14 <<
+				      xtp_ln_tx_lctxc0_sw0_pre1_fldmask_pos),
+				      xtp_ln_tx_lctxc0_sw0_pre1_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				      + (i*laneoffset)
+				      + DRIVING_PARAM_3,
+				      (0x18 <<
+				      xtp_ln_tx_lctxc0_sw0_pre2_fldmask_pos),
+				      xtp_ln_tx_lctxc0_sw0_pre2_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				      + (i*laneoffset)
+				      + DRIVING_PARAM_3,
+				      (0x20 <<
+				      xtp_ln_tx_lctxc0_sw0_pre3_fldmask_pos),
+				      xtp_ln_tx_lctxc0_sw0_pre3_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				      + (i*laneoffset)
+				      + DRIVING_PARAM_4,
+				      (0x18 <<
+				      xtp_ln_tx_lctxc0_sw1_pre0_fldmask_pos),
+				      xtp_ln_tx_lctxc0_sw1_pre0_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				      + (i*laneoffset)
+				      + DRIVING_PARAM_4,
+				      (0x1e <<
+				      xtp_ln_tx_lctxc0_sw1_pre1_fldmask_pos),
+				      xtp_ln_tx_lctxc0_sw1_pre1_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				      + (i*laneoffset)
+				      + DRIVING_PARAM_4,
+				      (0x24 <<
+				      xtp_ln_tx_lctxc0_sw1_pre2_fldmask_pos),
+				      xtp_ln_tx_lctxc0_sw1_pre2_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				     + (i*laneoffset)
+				     + DRIVING_PARAM_4,
+				      (0x20 <<
+				      xtp_ln_tx_lctxc0_sw2_pre0_fldmask_pos),
+				      xtp_ln_tx_lctxc0_sw2_pre0_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				      + (i*laneoffset)
+				      + DRIVING_PARAM_5,
+				      (0x28 <<
+				      xtp_ln_tx_lctxc0_sw2_pre1_fldmask_pos),
+				      xtp_ln_tx_lctxc0_sw2_pre1_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				      + (i*laneoffset)
+				      + DRIVING_PARAM_5,
+				      (0x30 <<
+				      xtp_ln_tx_lctxc0_sw3_pre0_fldmask_pos),
+				      xtp_ln_tx_lctxc0_sw3_pre0_fldmask);
+
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				      + (i*laneoffset)
+				      + DRIVING_PARAM_6,
+				      (0x00 <<
+				      xtp_ln_tx_lctxcp1_sw0_pre0_fldmask_pos),
+				      xtp_ln_tx_lctxcp1_sw0_pre0_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				      + (i*laneoffset)
+				      + DRIVING_PARAM_6,
+				      (0x04 <<
+				      xtp_ln_tx_lctxcp1_sw0_pre1_fldmask_pos),
+				      xtp_ln_tx_lctxcp1_sw0_pre1_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				      + (i*laneoffset)
+				      + DRIVING_PARAM_6,
+				      (0x08 <<
+				      xtp_ln_tx_lctxcp1_sw0_pre2_fldmask_pos),
+				      xtp_ln_tx_lctxcp1_sw0_pre2_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				     + (i*laneoffset)
+				     + DRIVING_PARAM_6,
+				     (0x10 <<
+				     xtp_ln_tx_lctxcp1_sw0_pre3_fldmask_pos),
+				     xtp_ln_tx_lctxcp1_sw0_pre3_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				      + (i*laneoffset)
+				      + DRIVING_PARAM_7,
+				      (0x00 <<
+				      xtp_ln_tx_lctxcp1_sw1_pre0_fldmask_pos),
+				      xtp_ln_tx_lctxcp1_sw1_pre0_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				     + (i*laneoffset)
+				     + DRIVING_PARAM_7,
+				     (0x06 <<
+				     xtp_ln_tx_lctxcp1_sw1_pre1_fldmask_pos),
+				     xtp_ln_tx_lctxcp1_sw1_pre1_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				     + (i*laneoffset)
+				     + DRIVING_PARAM_7,
+				     (0x0C <<
+				     xtp_ln_tx_lctxcp1_sw1_pre2_fldmask_pos),
+				     xtp_ln_tx_lctxcp1_sw1_pre2_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				      + (i*laneoffset)
+				      + DRIVING_PARAM_7,
+				      (0x00 <<
+				      xtp_ln_tx_lctxcp1_sw2_pre0_fldmask_pos),
+				      xtp_ln_tx_lctxcp1_sw2_pre0_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				     + (i*laneoffset)
+				     + DRIVING_PARAM_8,
+				     (0x08 <<
+				     xtp_ln_tx_lctxcp1_sw2_pre1_fldmask_pos),
+				     xtp_ln_tx_lctxcp1_sw2_pre1_fldmask);
+		PHY_WRITE_4BYTE_MASK(mtk_dp,
+				     mtk_dp->data->phyd_dig_lan0_offset
+				     + (i*laneoffset)
+				     + DRIVING_PARAM_8,
+				     (0x00 <<
+				     xtp_ln_tx_lctxcp1_sw3_pre0_fldmask_pos),
+				     xtp_ln_tx_lctxcp1_sw3_pre0_fldmask);
+	}
+}
+
 static const struct mtk_dp_data mt8196_dp_data = {
 	.bridge_type = DRM_MODE_CONNECTOR_DisplayPort,
 	.smc_cmd = BIT(5),
@@ -6395,9 +6575,42 @@ static const struct mtk_dp_data mt8196_dp_data = {
 	.phy_flip_ctrl_bit = BIT(18),
 };
 
+static const struct mtk_dp_data mt8189_dp_data = {
+	.bridge_type = DRM_MODE_CONNECTOR_DisplayPort,
+	.smc_cmd = BIT(5),
+	.efuse_fmt = mt8196_dp_efuse_fmt,
+	.audio_supported = true,
+	.audio_m_div2_bit = 0,
+	.dsc_support = true,
+	.mst_support = false,   /* Temporarily disable the MST feature */
+	.max_hdisplay = 3840,
+	.max_vdisplay = 2160,
+	.min_hdisplay = 800,
+	.min_vdisplay = 600,
+	.phy_patch = mtk8189_dptx_phy_patch_v2,
+	.phyd_dig_glb_offset = 0x1400,
+	.phyd_dig_lan0_offset = 0x1000,
+	.phyd_dig_lan1_offset = 0x1100,
+	.phyd_dig_lan2_offset = 0x1200,
+	.phyd_dig_lan3_offset = 0x1300,
+	.phyd_ana_glb_offset = 0x400,
+	.phyd_ana_lan0_offset = 0x0,
+	.phyd_ana_lan1_offset = 0x100,
+	.phyd_ana_lan2_offset = 0x200,
+	.phyd_ana_lan3_offset = 0x300,
+	.support_max_linkrate = DP_LINK_RATE_HBR2,
+	.support_max_lanecount = DP_2LANE,
+	.encoder_num = 0x1,
+	.phy_4lane_ctrl_bit = BIT(8),
+	.phy_flip_ctrl_bit = BIT(7),
+};
+
 static const struct of_device_id mtk_dp_of_match_v2[] = {
 	{ .compatible = "mediatek,mt8196-dp-tx",
 		.data = &mt8196_dp_data,
+	},
+	{ .compatible = "mediatek,mt8189-dp-tx",
+		.data = &mt8189_dp_data,
 	},
 	{ },
 };

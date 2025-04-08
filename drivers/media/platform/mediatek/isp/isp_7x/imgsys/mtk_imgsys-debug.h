@@ -70,7 +70,7 @@ struct imgsys_ndd_frm_dump_info {
 
 struct ndd_swfrm_info_t {
 	struct mtk_imgsys_dev *imgsys_dev;
-	struct swfrm_info_t *gwfrm_info;
+	struct swfrm_info *gwfrm_info;
 	struct list_head list;
 	atomic_t gce_cb_work_idx;
 } __packed;
@@ -83,7 +83,7 @@ void imgsys_debug_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
 void imgsys_ndd_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
 			     struct imgsys_ndd_frm_dump_info *frm_dump_info);
 void imgsys_ndd_swfrm_list_add(struct mtk_imgsys_dev *imgsys_dev,
-			       struct swfrm_info_t *gwfrm_info);
+			       struct swfrm_info *gwfrm_info);
 void imgsys_main_init(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_main_set_init(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_main_uninit(struct mtk_imgsys_dev *imgsys_dev);

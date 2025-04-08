@@ -138,7 +138,7 @@ void imgsys_cmdq_streamoff(struct mtk_imgsys_dev *imgsys_dev)
 	is_stream_off = 1;
 }
 
-static void imgsys_cmdq_cmd_dump(struct swfrm_info_t *frm_info, u32 frm_idx)
+static void imgsys_cmdq_cmd_dump(struct swfrm_info *frm_info, u32 frm_idx)
 {
 	struct gce_recorder *cmd_buf = NULL;
 	struct command *cmd = NULL;
@@ -204,7 +204,6 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 	struct mtk_imgsys_cb_param *cb_param = NULL;
 	struct mtk_imgsys_dev *imgsys_dev = NULL;
 	u32 cb_frm_cnt;
-	bool last_task_in_req;
 
 	cb_param = container_of(work, struct mtk_imgsys_cb_param, cmdq_cb_work);
 	imgsys_dev = cb_param->imgsys_dev;
@@ -258,15 +257,10 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 	    (cb_param->frm_info->total_taskcnt == cb_frm_cnt || cb_param->is_earlycb)) {
 		struct imgsys_cb_data user_cb_data;
 
-		if (cb_param->frm_info->total_taskcnt == cb_frm_cnt)
-			last_task_in_req = 1;
-		else
-			last_task_in_req = 0;
-
 		user_cb_data.cmdq_data.sta = cb_param->err;
 		user_cb_data.cmdq_data.pkt = NULL;
 		user_cb_data.data = (void *)cb_param->frm_info;
-		cb_param->user_cmdq_cb(user_cb_data, cb_param->frm_idx, last_task_in_req);
+		cb_param->user_cmdq_cb(user_cb_data);
 	}
 
 	imgsys_destroy_pkt(&cb_param->pkt);
@@ -344,7 +338,7 @@ static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg)
 	queue_work(imgsys_cmdq_wq, &cb_param->cmdq_cb_work);
 }
 
-static int imgsys_cmdq_parser(struct swfrm_info_t *frm_info, struct cmdq_pkt *pkt,
+static int imgsys_cmdq_parser(struct swfrm_info *frm_info, struct cmdq_pkt *pkt,
 			      struct command *cmd, u32 hw_comb, u32 cmd_num,
 			      dma_addr_t dma_pa, u32 *num, u32 thd_idx)
 {
@@ -477,14 +471,12 @@ static int imgsys_cmdq_parser(struct swfrm_info_t *frm_info, struct cmdq_pkt *pk
 }
 
 int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
-			 struct swfrm_info_t *frm_info,
-			 void (*cmdq_cb)(struct imgsys_cb_data data,
-					 u32 subfidx, bool last_task_in_req),
+			 struct swfrm_info *frm_info,
+			 void (*cmdq_cb)(struct imgsys_cb_data data),
 			 void (*cmdq_err_cb)(struct imgsys_cb_data data,
 					     u32 fail_subfidx, bool hw_hang))
 {
 	struct cmdq_client *clt = NULL;
-	//struct cmdq_pkt *pkt = NULL;
 	struct gce_recorder *cmd_buf = NULL;
 	struct command *cmd = NULL;
 	struct mtk_imgsys_cb_param *cb_param = NULL;
@@ -505,7 +497,7 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 	u32 task_cnt = 0;
 	size_t pkt_ofst[MAX_FRAME_IN_TASK] = {0};
 
-	/* is_stream_off = 0; */
+
 	frm_num = frm_info->total_frmnum;
 	frm_info->cb_frmcnt = 0;
 	frm_info->total_taskcnt = 0;
@@ -626,7 +618,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 			    frm_info->user_info[frm_idx].is_earlycb ||
 			    frm_idx + 1 == frm_num) {
 				task_num++;
-				//cb_param->pkt = pkt;
 				cb_param->frm_info = frm_info;
 				cb_param->frm_idx = frm_idx;
 				cb_param->frm_num = frm_num;
@@ -662,7 +653,7 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 					cb_param->task_num = 0;
 				}
 
-				dev_dbg(imgsys_dev->dev,
+				dev_info(imgsys_dev->dev,
 					"%s: cb(%p) gid(%d) in block(%d/%d) for frm(%d/%d) lst(%d/%d/%d) task(%d/%d/%d) ofst(%zx/%zx/%zx/%zx/%zx)\n",
 					__func__, cb_param, cb_param->group_id,
 					cb_param->blk_idx,  cb_param->blk_num,

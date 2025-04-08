@@ -261,7 +261,7 @@ struct mtk_imgsys_request {
 	struct work_struct composer_work;
 	struct work_struct runner_work;
 	struct mtk_imgsys_hw_working_buf *working_buf;
-	struct swfrm_info_t *swfrm_info;
+	struct swfrm_info *swfrm_info;
 	atomic_t buf_count;
 	int request_fd;
 };
@@ -412,9 +412,9 @@ struct mtk_imgsys_timeval {
 	__kernel_suseconds_t	tv_usec;	/* microseconds */
 };
 
-struct swfrm_info_t {
-	u32 req_sbuf_goft;
-	void *req_sbuf_kva;
+struct swfrm_info {
+	u32 req_sbuf_goft;	// gce offset
+	void *req_sbuf_kva;	//gcp va
 	int swfrminfo_ridx;
 	int request_fd;
 	int request_no;
@@ -424,8 +424,7 @@ struct swfrm_info_t {
 	int fps;
 	int cb_frmcnt;
 	int total_taskcnt;
-	int exp_totalcb_cnt;
-	int handle;
+	int handle;		// pipe job id
 	u64 req_vaddr;
 	int sync_id;
 	int total_frmnum;
@@ -434,15 +433,10 @@ struct swfrm_info_t {
 	int earlycb_sidx;
 	u8 is_lastfrm;
 	s8 group_id;
-	s8 batchnum;
-	s8 is_sent;	/*check the frame is sent to gce or not*/
 	void *req;		/*mtk_dip_request*/
 	void *pipe;
 	u32 fail_uinfo_idx;
 	s8 hw_hang;
-	struct mtk_imgsys_timeval eqtime;
-	int chan_id;
-	char *hw_ts_log;
 	void *ndd_swfrm_info;
 } __attribute((__packed__));
 

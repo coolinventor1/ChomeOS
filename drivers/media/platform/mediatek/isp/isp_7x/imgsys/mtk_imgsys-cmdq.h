@@ -21,12 +21,11 @@ struct imgsys_cb_data {
 
 struct mtk_imgsys_cb_param {
 	struct work_struct cmdq_cb_work;
-	//struct cmdq_pkt *pkt;
 	struct cmdq_pkt pkt;
-	struct swfrm_info_t *frm_info;
+	struct swfrm_info *frm_info;
 	struct mtk_imgsys_dev *imgsys_dev;
 	struct cmdq_client *clt;
-	void (*user_cmdq_cb)(struct imgsys_cb_data data, u32 subfidx, bool last_task_in_req);
+	void (*user_cmdq_cb)(struct imgsys_cb_data data);
 	void (*user_cmdq_err_cb)(struct imgsys_cb_data data, u32 fail_subfidx, bool hw_hang);
 	s32 err;
 	u32 frm_idx;
@@ -69,7 +68,7 @@ struct imgsys_event_info {
 	int req_no;
 	int frm_no;
 	u64 ts;
-	struct swfrm_info_t *frm_info;
+	struct swfrm_info *frm_info;
 	struct cmdq_pkt *pkt;
 	struct mtk_imgsys_cb_param *cb_param;
 };
@@ -116,9 +115,8 @@ void imgsys_cmdq_release(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_cmdq_streamon(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_cmdq_streamoff(struct mtk_imgsys_dev *imgsys_dev);
 int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
-			 struct swfrm_info_t *frm_info,
-			 void (*cmdq_cb)(struct imgsys_cb_data data,
-					 u32 uinfo_idx, bool last_task_in_req),
+			 struct swfrm_info *frm_info,
+			 void (*cmdq_cb)(struct imgsys_cb_data data),
 			 void (*cmdq_err_cb)(struct imgsys_cb_data data,
 					     u32 fail_uinfo_idx, bool hw_hang));
 

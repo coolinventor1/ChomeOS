@@ -34,7 +34,7 @@ module_param(imgsys_quick_onoff_en, int, 0644);
 static void cmdq_cb_done_worker(struct work_struct *work)
 {
 	struct mtk_imgsys_pipe *pipe;
-	struct swfrm_info_t *gwfrm_info = NULL;
+	struct swfrm_info *gwfrm_info = NULL;
 	struct gce_cb_work *gwork;
 	struct img_sw_buffer swbuf_data = {0};
 
@@ -248,13 +248,12 @@ out:
 	media_request_put(&req->req);
 }
 
-static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
-			       unsigned int subfidx, bool last_task_in_req)
+static void imgsys_mdp_cb_func(struct imgsys_cb_data data)
 {
 	struct mtk_imgsys_pipe *pipe;
 	struct mtk_imgsys_request *req;
 	struct mtk_imgsys_dev *imgsys_dev;
-	struct swfrm_info_t *swfrminfo_cb;
+	struct swfrm_info *swfrminfo_cb;
 	struct gce_cb_work *gwork;
 	struct ndd_swfrm_info_t *ndd_swfrm;
 
@@ -305,11 +304,10 @@ static void imgsys_runner_func(struct work_struct *work)
 {
 	struct mtk_imgsys_request *req = mtk_imgsys_runner_work_to_req(work);
 	struct mtk_imgsys_dev *imgsys_dev = req->imgsys_pipe->imgsys_dev;
-	struct swfrm_info_t *frm_info;
+	struct swfrm_info *frm_info;
 	int ret;
 
 	frm_info = req->swfrm_info;
-	frm_info->is_sent = true;
 
 	ret = imgsys_cmdq_sendtask(imgsys_dev, frm_info, imgsys_mdp_cb_func, NULL);
 	if (ret)
@@ -317,6 +315,7 @@ static void imgsys_runner_func(struct work_struct *work)
 			 "%s: imgsys_cmdq_sendtask fail(%d)\n", __func__, ret);
 }
 
+/* processing IPI_IMGSYS_FRAME_ID, share data is struct img_sw_buffer*/
 static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 {
 	struct share_buf *scp_msg = (struct share_buf *)data;
@@ -326,7 +325,7 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 	struct mtk_imgsys_request *req;
 	struct mtk_imgsys_dev *imgsys_dev = (struct mtk_imgsys_dev *)priv;
 	struct img_sw_buffer *swbuf_data;
-	struct swfrm_info_t *swfrm_info;
+	struct swfrm_info *swfrm_info;
 	int i = 0;
 	void *gce_virt;
 	int total_framenum = 0;
@@ -353,7 +352,7 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 		return;
 	}
 
-	swfrm_info = (struct swfrm_info_t *)(gce_virt + (swbuf_data->offset));
+	swfrm_info = (struct swfrm_info *)(gce_virt + (swbuf_data->offset));
 	if ((int)swbuf_data->offset < 0 ||
 	    swbuf_data->offset > imgsys_scp_get_reserve_mem_size(IMG_MEM_G_ID)) {
 		pr_info("%s: invalid swbuf_data->offset(%d), max(%llu)\n",
@@ -387,21 +386,18 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 			__func__, req->request_fd);
 	}
 
-	swfrm_info->is_sent = false;
 	swfrm_info->req = (void *)req;
 	swfrm_info->pipe = (void *)pipe;
 	swfrm_info->cb_frmcnt = 0;
 	swfrm_info->total_taskcnt = 0;
-	swfrm_info->chan_id = 0;
 	swfrm_info->hw_hang = -1;
 	total_framenum = swfrm_info->total_frmnum;
 
 	if (total_framenum < 0 || total_framenum > TMAX) {
 		dev_info(imgsys_dev->dev,
-			 "%s:unexpected total_framenum (%d -> %d), batchnum(%d) MAX (%d/%d)\n",
+			 "%s:unexpected total_framenum (%d -> %d), MAX (%d/%d)\n",
 			 __func__, swfrm_info->total_frmnum,
 			 total_framenum,
-			 swfrm_info->batchnum,
 			 TMAX, TMAX);
 		return;
 	}
@@ -750,9 +746,7 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 	if (down_interruptible(&imgsys_dev->sem))
 		return;
 
-	ipi_param.usage = IMG_IPI_FRAME;
 	ipi_param.req_addr_va = (u64)req;
-	ipi_param.smvr_mode = false;
 	ipi_param.frm_param.handle = req->id;
 	ipi_param.frm_param.offset = 0;
 	ipi_param.frm_param.scp_addr = req->working_buf->scp_daddr;

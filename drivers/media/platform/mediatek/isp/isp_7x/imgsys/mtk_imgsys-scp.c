@@ -195,6 +195,11 @@ int imgsys_scp_alloc_reserve_mem(struct mtk_imgsys_dev *imgsys_dev)
 			dev_err(imgsys_dev->dev, "failed to map scp iova\n");
 			return -ENOMEM;
 		}
+        dev_info(imgsys_dev->dev,"%s:[SCP](%d) phys:0x%p, virt:0x%p, dma:0x%p, size:0x%x\n",
+		__func__, id, (void *)imgsys_scp_get_reserve_mem_phys(id),
+		imgsys_scp_get_reserve_mem_virt(id),
+		(void *)imgsys_scp_get_reserve_mem_dma(id),
+		imgsys_scp_get_reserve_mem_size(id));
 	}
 
 	return 0;
@@ -217,7 +222,7 @@ int imgsys_scp_free_reserve_mem(struct mtk_imgsys_dev *imgsys_dev)
 		reserve_memblock[id].start_dma = 0x0;
 		reserve_memblock[id].start_virt = NULL;
 		reserve_memblock[id].start_phys = 0x0;
-        dev_dbg(imgsys_dev->dev,"%s:[SCP](%d) phys:0x%p, virt:0x%p, dma:0x%p, size:0x%x\n",
+        dev_info(imgsys_dev->dev,"%s:[SCP](%d) phys:0x%p, virt:0x%p, dma:0x%p, size:0x%x\n",
 		__func__, id, (void *)imgsys_scp_get_reserve_mem_phys(id),
 		imgsys_scp_get_reserve_mem_virt(id),
 		(void *)imgsys_scp_get_reserve_mem_dma(id),

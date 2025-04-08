@@ -14,14 +14,8 @@
 #define HEADER_VER 19481
 
 /* ISP-MDP generic input information */
-#define MTK_V4L2_BATCH_MODE_SUPPORT	1
 
 #define IMG_MAX_HW_DMAS		72
-
-#define IMG_IPI_INIT    1
-#define IMG_IPI_DEINIT  2
-#define IMG_IPI_FRAME   3
-#define IMG_IPI_DEBUG   4
 
 #define IMG_MAX_HW	12
 #define WPE_ENG_NUM	3
@@ -81,7 +75,6 @@ struct img_swfrm_info {
 	int subfrm_idx;
 	void *g_swbuf;
 	void *bw_swbuf;
-	u64 pixel_bw;
 	u64 ndd_cq_ofst[IMG_MAX_HW];
 	u64 ndd_wpe_psp_ofst[WPE_ENG_NUM];
 	char ndd_wpe_fp[64];
@@ -92,11 +85,6 @@ struct img_sw_addr {
 	u64	va;	/* Used by APMCU access */
 	u32	pa;	/* Used by CM4 access */
 	u32	offset; /* Used by User Daemon access */
-#ifdef MTK_V4L2_BATCH_MODE_SUPPORT
-	// Batch mode {
-	u32	fd; /* Used by User Daemon access */
-	// } Batch mode
-#endif
 } __packed;
 
 #define TMAX (16)
@@ -110,22 +98,12 @@ struct img_ipi_frameparam {
 struct img_sw_buffer {
 	u64	handle;		/* Used by APMCU access */
 	u32	scp_addr;	/* Used by CM4 access */
-	u32	fd;		/* Used by User Daemon access */
 	u32	offset;		/* Used by User Daemon access */
 } __packed;
 
 struct img_ipi_param {
-	u8	usage;
-	u8	smvr_mode;
 	struct img_sw_buffer frm_param;
-#ifdef MTK_V4L2_BATCH_MODE_SUPPORT
-	// V3 batch mode added {
-	u8	is_batch_mode;
-	u8	num_frames;
 	u64	req_addr_va;
-	u64	frm_param_offset;
-	// } V3 batch mode added
-#endif
 } __packed;
 
 #endif  /* __MTK_IMG_IPI_H__ */

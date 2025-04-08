@@ -538,7 +538,7 @@ void imgsys_debug_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
 EXPORT_SYMBOL_GPL(imgsys_debug_dump_routine);
 
 void imgsys_ndd_swfrm_list_add(struct mtk_imgsys_dev *imgsys_dev,
-			       struct swfrm_info_t *gwfrm_info)
+			       struct swfrm_info *gwfrm_info)
 {
 	struct ndd_swfrm_info_t *new_ndd_swfrm;
 

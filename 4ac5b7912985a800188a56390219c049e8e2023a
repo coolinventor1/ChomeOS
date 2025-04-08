@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a08e8ae_e4ea45db",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-08T09:12:45Z",
+      "side": 1,
+      "message": "```suggestion\n#define MTK_BLANKING_RATIO\t\t\t\t1\n```",
+      "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b7f2950_3c47b8a7",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-08T09:12:45Z",
+      "side": 1,
+      "message": "```suggestion\n#define TWAIT_SLEEP\t\t\t\t\t1\n```",
+      "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d8226c_6d9adeea",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo_regs.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-08T09:12:45Z",
+      "side": 1,
+      "message": "```suggestion\n#define DVO_BUF_DVFS_LOW\t\t0x23c\n```",
+      "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4121ef34_79972332",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo_regs.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-08T09:12:45Z",
+      "side": 1,
+      "message": "```suggestion\n#define DVO_BUF_ULTRA_LOW\t\t0x24c\n```",
+      "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c25f6e_3e9ffeea",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo_regs.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-08T09:12:45Z",
+      "side": 1,
+      "message": "```suggestion\n#define DVO_DISP_BUF_MASK\t\tGENMASK(31,0)\n```",
+      "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "parentUuid": "ce17e2e4_8fb1eac1",
       "revId": "385bdb5cf06dd2c7200762fbb7ba51b61be9dade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ec82af_fbe10af6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-08T12:47:11Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s correct. I mean, perhaps you can change the words as the value doesn\u0027t actually come from reading back from the hardware.\nBesides, add a line break to wrap the commit message to fit in 72 columns.",
+      "parentUuid": "8f644353_832aa943",
+      "revId": "385bdb5cf06dd2c7200762fbb7ba51b61be9dade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

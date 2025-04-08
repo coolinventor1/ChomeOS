@@ -901,7 +901,7 @@ static struct media_request *mtk_imgsys_request_alloc(struct media_device *mdev)
 	struct mtk_imgsys_request *req;
 	struct mtk_imgsys_pipe *pipe;
 
-	pipe = &mtk_imgsys_mdev_to_dev(mdev)->imgsys_pipe[0];
+	pipe = &mtk_imgsys_mdev_to_dev(mdev)->imgsys_pipe;
 	req = vzalloc(sizeof(*req));
 	if (!req)
 		return NULL;
@@ -939,7 +939,7 @@ static int mtk_imgsys_vb2_request_validate(struct media_request *req)
 	int buf_count = 0;
 	int i;
 
-	for (i = 0; i < imgsys_dev->imgsys_pipe[0].desc->total_queues; i++)
+	for (i = 0; i < imgsys_dev->imgsys_pipe.desc->total_queues; i++)
 		buf_map[i] = NULL;
 
 	list_for_each_entry(obj, &req->objects, list) {
@@ -1410,7 +1410,6 @@ static int mtk_imgsys_dev_v4l2_init(struct mtk_imgsys_dev *imgsys_dev)
 {
 	struct media_device *media_dev = &imgsys_dev->mdev;
 	struct v4l2_device *v4l2_dev = &imgsys_dev->v4l2_dev;
-	int i;
 	int ret;
 
 	ret = mtk_imgsys_dev_media_register(imgsys_dev->dev, media_dev);
@@ -1432,17 +1431,14 @@ static int mtk_imgsys_dev_v4l2_init(struct mtk_imgsys_dev *imgsys_dev)
 		goto err_release_media_device;
 	}
 
-	for (i = 0; i < MTK_IMGSYS_PIPE_ID_TOTAL_NUM; i++) {
-		ret = mtk_imgsys_pipe_init(imgsys_dev,
-					   &imgsys_dev->imgsys_pipe[i],
-					&imgsys_dev->cust_pipes[i]);
-		if (ret) {
-			dev_info(imgsys_dev->dev,
-				 "%s: Pipe id(%d) init failed(%d)\n",
-				 imgsys_dev->imgsys_pipe[i].desc->name,
-				 i, ret);
-			goto err_release_pipe;
-		}
+	ret = mtk_imgsys_pipe_init(imgsys_dev,
+					&imgsys_dev->imgsys_pipe,
+				imgsys_dev->cust_pipes);
+	if (ret) {
+		dev_info(imgsys_dev->dev,
+				"%s: init failed(%d)\n",
+				imgsys_dev->imgsys_pipe.desc->name, ret);
+		goto err_release_pipe;
 	}
 
 	ret = v4l2_device_register_subdev_nodes(&imgsys_dev->v4l2_dev);
@@ -1455,8 +1451,7 @@ static int mtk_imgsys_dev_v4l2_init(struct mtk_imgsys_dev *imgsys_dev)
 	return 0;
 
 err_release_pipe:
-	for (i--; i >= 0; i--)
-		mtk_imgsys_pipe_release(&imgsys_dev->imgsys_pipe[i]);
+		mtk_imgsys_pipe_release(&imgsys_dev->imgsys_pipe);
 
 	v4l2_device_unregister(v4l2_dev);
 
@@ -1468,10 +1463,8 @@ err_release_media_device:
 
 void mtk_imgsys_dev_v4l2_release(struct mtk_imgsys_dev *imgsys_dev)
 {
-	int i;
 
-	for (i = 0; i < MTK_IMGSYS_PIPE_ID_TOTAL_NUM; i++)
-		mtk_imgsys_pipe_release(&imgsys_dev->imgsys_pipe[i]);
+	mtk_imgsys_pipe_release(&imgsys_dev->imgsys_pipe);
 
 	v4l2_device_unregister(&imgsys_dev->v4l2_dev);
 	media_device_unregister(&imgsys_dev->mdev);

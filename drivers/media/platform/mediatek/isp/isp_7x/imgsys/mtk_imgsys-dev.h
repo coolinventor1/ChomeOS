@@ -172,7 +172,7 @@ struct mtk_imgsys_dev {
 	struct resource *imgsys_resource;
 	struct media_device mdev;
 	struct v4l2_device v4l2_dev;
-	struct mtk_imgsys_pipe imgsys_pipe[MTK_IMGSYS_PIPE_ID_TOTAL_NUM];
+	struct mtk_imgsys_pipe imgsys_pipe;
 	struct clk_bulk_data *clks;
 	int num_clks;
 	int num_mods;
@@ -321,10 +321,7 @@ int mtk_imgsys_hw_streamon(struct mtk_imgsys_pipe *pipe);
 static inline struct mtk_imgsys_pipe*
 mtk_imgsys_dev_get_pipe(struct mtk_imgsys_dev *imgsys_dev, unsigned int pipe_id)
 {
-	if (pipe_id >= MTK_IMGSYS_PIPE_ID_TOTAL_NUM)
-		return NULL;
-
-	return &imgsys_dev->imgsys_pipe[pipe_id];
+	return &imgsys_dev->imgsys_pipe;
 }
 
 static inline struct mtk_imgsys_video_device*

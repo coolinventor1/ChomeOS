@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a6737e8_6410d43b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-08T09:09:25Z",
+      "side": 1,
+      "message": "Can we rename this? It\u0027s slightly misleading",
+      "revId": "5e00ff0301b3a910e08ac5b8b66cfc08faaa35b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a0904c6_a8c8e4d2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-08T09:09:25Z",
+      "side": 1,
+      "message": "Is DIV_ROUND_UP what you need?",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 709,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "89a6c862_33152772",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+              "range": {
+                "startLine": 706,
+                "startChar": 0,
+                "endLine": 710,
+                "endChar": 0
+              },
+              "replacement": "\trw_times \u003d DIV_ROUND_UP(ps_wc * height, in_width);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5e00ff0301b3a910e08ac5b8b66cfc08faaa35b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e6f932_525fb337",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-08T09:09:25Z",
+      "side": 1,
+      "message": "nit: maybe you can use `min` in linux/minmax.h",
+      "fixSuggestions": [
+        {
+          "fixId": "3738c466_9f291e70",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": "#include \u003clinux/minmax.h\u003e\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+              "range": {
+                "startLine": 761,
+                "startChar": 0,
+                "endLine": 762,
+                "endChar": 0
+              },
+              "replacement": "\t\ttmp \u003d min(tmp, buf_con - 1);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5e00ff0301b3a910e08ac5b8b66cfc08faaa35b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f27254b_05843bc3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-08T09:09:25Z",
+      "side": 1,
+      "message": "```suggestion\n\tmtk_dsi_mask(dsi, DSI_BUF_CON1, GENMASK(14.0), tmp);\n```",
+      "revId": "5e00ff0301b3a910e08ac5b8b66cfc08faaa35b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7498ef_d3b4bde1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-08T09:09:25Z",
+      "side": 1,
+      "message": "```suggestion\n\twritel((sodi_hi \u0026 GENMASK(19.0), dsi-\u003eregs + DSI_BUF_SODI_HIGH);\n```",
+      "revId": "5e00ff0301b3a910e08ac5b8b66cfc08faaa35b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

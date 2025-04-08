@@ -16,6 +16,23 @@
       "message": "Please ensure you\u0027ve finished the upstream task before close the bug.",
       "revId": "c3356ef44b5011ccdb27ccee4ef0cf7b78fdfa0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2e27f8_6eb4adea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-08T09:25:59Z",
+      "side": 1,
+      "message": "Is this urgent? Is it possible to send this to the mailing list first before merging it?",
+      "revId": "c3356ef44b5011ccdb27ccee4ef0cf7b78fdfa0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "851aad02_6da20733",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-04-08T01:30:35Z",
+      "side": 1,
+      "message": "the calling\u0027s purpose is the point 2, it needs to confirm mmdvfs driver probed before enalbing mmdvfs.\nthe function of mmdvfs_get_version will return a flag that the mmdvfs driver is probed successful. It defined at line 846 in drivers/soc/mediatek/mtk-mmdvfs-v3.c.",
+      "parentUuid": "2a614586_a5c99aea",
+      "revId": "c3998aa3060f9190d45820b793cf1c5fc33cb71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44350997_f5d79bc7",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "I mean you check the value of `jpeg-\u003efreq_cnt` in `mtk_jpegenc_dvfs_begin` but not in this function. Does that mean the value of `jpeg-\u003efreq_cnt` is always valid here?",
       "parentUuid": "b801d500_abe848c9",
+      "revId": "c3998aa3060f9190d45820b793cf1c5fc33cb71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a56e49_ddcf47e2",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-04-08T01:30:35Z",
+      "side": 1,
+      "message": "the jpeg-\u003ejpeg_reg is used to set vcore voltage, and it always set to a default value in MT8196. The code in if (jpeg-\u003ejpeg_reg) { ... } will not be execute.",
+      "parentUuid": "5466b9fe_e4754940",
       "revId": "c3998aa3060f9190d45820b793cf1c5fc33cb71b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

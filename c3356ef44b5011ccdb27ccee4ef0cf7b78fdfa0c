@@ -33,6 +33,24 @@
       "message": "Is this urgent? Is it possible to send this to the mailing list first before merging it?",
       "revId": "c3356ef44b5011ccdb27ccee4ef0cf7b78fdfa0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c5bd01_588c094b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-04-08T09:29:22Z",
+      "side": 1,
+      "message": "It may be urgent. We need to merge CL this week to use the CPFE version for testing. \nOf course, I will send the PATCH to the mail list and update it to the UPSTREAM-TASK. Thank you.",
+      "parentUuid": "8f2e27f8_6eb4adea",
+      "revId": "c3356ef44b5011ccdb27ccee4ef0cf7b78fdfa0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

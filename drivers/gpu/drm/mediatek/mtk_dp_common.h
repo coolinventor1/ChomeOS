@@ -443,6 +443,8 @@ struct mtk_dp_data {
 	void (*set_param)(struct mtk_dp *mtk_dp);
 	u32 phyd_dig_glb_offset;
 	u32 phyd_dig_lan_offset[4];
+	u32 phyd_ana_glb_offset;
+	u32 phyd_ana_lan_offset[4];
 	u8 max_link_rate;
 	u8 max_lane_count;
 	u8 encoder_num;

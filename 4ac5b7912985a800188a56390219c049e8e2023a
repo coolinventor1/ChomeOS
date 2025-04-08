@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af41cb4c_de04287a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-08T09:14:22Z",
+      "side": 1,
+      "message": "This is even unused. Remove",
+      "parentUuid": "9a08e8ae_e4ea45db",
+      "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b7f2950_3c47b8a7",
         "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
         "patchSetId": 26
@@ -31,6 +49,59 @@
       "writtenOn": "2025-04-08T09:12:45Z",
       "side": 1,
       "message": "```suggestion\n#define TWAIT_SLEEP\t\t\t\t\t1\n```",
+      "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f08150_1704787a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-08T09:14:22Z",
+      "side": 1,
+      "message": "This is even unused. Remove",
+      "parentUuid": "9b7f2950_3c47b8a7",
+      "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a899e5b3_c0276e99",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-08T09:14:22Z",
+      "side": 1,
+      "message": "Remove dead code",
+      "fixSuggestions": [
+        {
+          "fixId": "c14de267_6d33ab51",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+              "range": {
+                "startLine": 324,
+                "startChar": 0,
+                "endLine": 325,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
       "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

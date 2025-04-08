@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "960733e3_63ff4716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-04-08T09:14:02Z",
+      "side": 1,
+      "message": "Please ensure you\u0027ve finished the upstream task before close the bug.",
+      "revId": "c3356ef44b5011ccdb27ccee4ef0cf7b78fdfa0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

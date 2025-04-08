@@ -3119,6 +3119,70 @@ static void mtk_mt8196_dp_phy_set_param_v2(struct mtk_dp *mtk_dp)
 	}
 }
 
+void mtk_mt8189_dp_phy_set_param_v2(struct mtk_dp *mtk_dp)
+{
+	int i;
+
+	PHY_WRITE_4BYTE(mtk_dp,
+			mtk_dp->data->phyd_ana_glb_offset
+			+ dp_phy_glb_force_ctrl_00, 0x00000021);
+
+	for (i = 0; i < 4; i++) {
+		PHY_WRITE_4BYTE(mtk_dp,
+				mtk_dp->data->phyd_ana_lan_offset[i]
+				+ dp_phy_lane_tx_2, 0x0001000e);
+	}
+
+	PHY_WRITE_4BYTE(mtk_dp,
+			mtk_dp->data->phyd_dig_glb_offset
+			 + dp_phy_dig_glb_da_reg_00, 0x020fff00);
+	PHY_WRITE_4BYTE(mtk_dp,
+			mtk_dp->data->phyd_dig_glb_offset
+			+ dp_phy_dig_glb_da_reg_01, 0x00020202);
+	PHY_WRITE_4BYTE(mtk_dp,
+			mtk_dp->data->phyd_dig_glb_offset
+			+ dp_phy_dig_glb_da_reg_02, 0x00a5231a);
+	PHY_WRITE_4BYTE(mtk_dp,
+			mtk_dp->data->phyd_dig_glb_offset
+			+ dp_phy_dig_glb_da_reg_03, 0xdde70305);
+
+	for (i = 0; i < 4; i++) {
+		PHY_WRITE_4BYTE(mtk_dp,
+				mtk_dp->data->phyd_dig_lan_offset[i] + DRIVING_PARAM_3,
+				0x20181410);
+		PHY_WRITE_4BYTE(mtk_dp,
+				mtk_dp->data->phyd_dig_lan_offset[i] + DRIVING_PARAM_4,
+				0x20241e18);
+		PHY_WRITE_4BYTE(mtk_dp,
+				mtk_dp->data->phyd_dig_lan_offset[i] + DRIVING_PARAM_5,
+				0x3028);
+		PHY_WRITE_4BYTE(mtk_dp,
+				mtk_dp->data->phyd_dig_lan_offset[i] + DRIVING_PARAM_6,
+				0x10080400);
+		PHY_WRITE_4BYTE(mtk_dp,
+				mtk_dp->data->phyd_dig_lan_offset[i] + DRIVING_PARAM_7,
+				0xc0600);
+		PHY_WRITE_4BYTE(mtk_dp,
+				mtk_dp->data->phyd_dig_lan_offset[i] + DRIVING_PARAM_8,
+				0x8);
+	}
+}
+
+void mtk_dp_set_2c_switch(struct mtk_dp *mtk_dp)
+{
+	u32 target_port;
+
+	target_port = readl(mtk_dp->phy_mux_regs);
+	target_port &= mtk_dp->data->phy_flip_ctrl_bit;
+	target_port = (target_port >> 7);
+
+	mtk_dp->phy_flip_enable = (target_port != 0);
+
+	drm_dbg_kms(mtk_dp->drm_dev, "to c%d, phy_flip_enable:%d, swap_enable:%d\n",
+		    target_port, mtk_dp->phy_flip_enable,mtk_dp->swap_enable);
+
+}
+
 static void mtk_dp_phy_setting_v2(struct mtk_dp *mtk_dp)
 {
 	if(mtk_dp->data->phy_patch)
@@ -3137,9 +3201,6 @@ static void mtk_dp_phy_setting_v2(struct mtk_dp *mtk_dp)
 
 	if (mtk_dp->data->set_param)
 		mtk_dp->data->set_param(mtk_dp);
-
-	if (mtk_dp->data->phy_patch)
-		mtk_dp->data->phy_patch(mtk_dp);
 
 	/* step2: phy power ON */
 	mtk_dp_phy_power_on_v2(mtk_dp);
@@ -4470,7 +4531,8 @@ static int mtk_dp_bridge_atomic_check_v2(struct drm_bridge *bridge,
 		mtk_dp_dsc_check_prepare_v2(mtk_dp, id);
 		mtk_dp->prop_dsc_enable[id]->values[0] = 1;
 	} else {
-		mtk_dp->prop_dsc_enable[id]->values[0] = 0;
+		if (mtk_dp->prop_dsc_enable[id])
+			mtk_dp->prop_dsc_enable[id]->values[0] = 0;
 	}
 
 	drm_dbg_kms(mtk_dp->drm_dev,
@@ -6383,9 +6445,36 @@ static const struct mtk_dp_data mt8196_dp_data = {
 	.phy_flip_ctrl_bit = BIT(18),
 };
 
+static const struct mtk_dp_data mt8189_dp_data = {
+	.bridge_type = DRM_MODE_CONNECTOR_DisplayPort,
+	.smc_cmd = BIT(5),
+	.efuse_fmt = mt8196_dp_efuse_fmt,
+	.audio_supported = true,
+	.audio_m_div2_bit = 0,
+	.dsc_support = false,
+	.mst_support = false,   /* Temporarily disable the MST feature */
+	.max_hdisplay = 3840,
+	.max_vdisplay = 2160,
+	.min_hdisplay = 800,
+	.min_vdisplay = 600,
+	.set_param = mtk_mt8189_dp_phy_set_param_v2,
+	.phyd_dig_glb_offset = 0x1400,
+	.phyd_dig_lan_offset = {0x1000, 0x1100, 0x1200, 0x1300},
+	.phyd_ana_glb_offset = 0x400,
+	.phyd_ana_lan_offset = {0x0, 0x100, 0x200, 0x300},
+	.max_link_rate = DP_LINK_RATE_HBR2,
+	.max_lane_count = DP_2LANE,
+	.encoder_num = 1,
+	.phy_4lane_ctrl_bit = BIT(8),
+	.phy_flip_ctrl_bit = BIT(7),
+};
+
 static const struct of_device_id mtk_dp_of_match_v2[] = {
 	{ .compatible = "mediatek,mt8196-dp-tx",
 		.data = &mt8196_dp_data,
+	},
+	{ .compatible = "mediatek,mt8189-dp-tx",
+		.data = &mt8189_dp_data,
 	},
 	{ },
 };

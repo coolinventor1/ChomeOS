@@ -33,6 +33,23 @@
       "message": "R136 owner has approved",
       "revId": "fec718feeae203939b1d2fe31e20218cb38c06e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7980c871_2b958fe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2025-04-08T01:09:29Z",
+      "side": 1,
+      "message": "R136 approved - b/399055364#comment23",
+      "revId": "fec718feeae203939b1d2fe31e20218cb38c06e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

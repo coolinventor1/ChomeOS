@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63a7e60c_3928ef57",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-08T05:45:35Z",
+      "side": 1,
+      "message": "So even mmdvfs will be probed after this check, you still want to set clk instead of waiting for mmdvfs, right?\n\nHere are still 2 bugs.\n1. you check if mmdvfs is probed twice in this function (before and after set clk), there\u0027s a race condition between these checks and the probing of mmdvfs. If mmdvfs is probed between these 2 checks, only disable one will be executed.\n\n2. Using mmdvfs_get_version to check whether mmdvfs is probed or not is concerning to me. The implementation now will cause null pointer dereference if you call mmdvfs_get_version before the probe function of mmdvfs.",
+      "parentUuid": "851aad02_6da20733",
+      "revId": "c3998aa3060f9190d45820b793cf1c5fc33cb71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44350997_f5d79bc7",
         "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
         "patchSetId": 11

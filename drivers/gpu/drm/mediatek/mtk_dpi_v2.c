@@ -137,6 +137,11 @@ struct mtk_dpi_yc_limit {
 	u16 c_bottom;
 };
 
+enum HW_TYPE {
+	HW_TYPE_DPINTF,
+	HW_TYPE_DVO,
+};
+
 /**
  * struct mtk_dpi_conf - Configuration of mediatek dpi.
  * @cal_factor: Callback function to calculate factor value.
@@ -180,6 +185,9 @@ struct mtk_dpi_conf {
 	bool dsc_support;
 	bool use_version_2;
 	bool pol_positive_default;
+	void (*get_clk)(struct mtk_dpi *dp_intf);
+	int (*set_display_mode)(struct mtk_dpi *dpi, struct drm_display_mode *mode);
+	u8 hw_type;
 };
 
 bool mtk_dpi_v2;
@@ -580,7 +588,7 @@ static void mtk_dpi_set_golden_setting_v2(struct mtk_dpi *dpi, u32 hsize, u32 vs
 		     BUF_BUF_FIFO_UNDERFLOW_DONT_BLOCK);
 }
 
-static int mtk_dpi_set_display_mode_v2(struct mtk_dpi *dpi,
+static int mtk_mt8196_dpi_set_display_mode_v2(struct mtk_dpi *dpi,
 				    struct drm_display_mode *mode)
 {
 	struct mtk_dpi_polarities dpi_pol;
@@ -852,7 +860,7 @@ static void mtk_dpi_bridge_pre_enable_v2(struct drm_bridge *bridge)
 	}
 
 	mtk_dpi_power_on_v2(dpi);
-	mtk_dpi_set_display_mode_v2(dpi, &dpi->mode);
+	dpi->conf->set_display_mode(dpi, &dpi->mode);
 
 	/* TODO: Remove temporary solutions and follow API specifications */
 	mtk_dpi_enable_v2(dpi);
@@ -1019,23 +1027,6 @@ static const u32 mt8196_output_fmts[] = {
 	MEDIA_BUS_FMT_YUYV8_1X16,
 };
 
-static const struct mtk_dpi_conf mt8196_dpintf_conf = {
-	.cal_factor = mt8196_dpintf_calculate_factor_v2,
-	.max_clock_khz = 600000,
-	.output_fmts = mt8196_output_fmts,
-	.num_output_fmts = ARRAY_SIZE(mt8196_output_fmts),
-	.pixels_per_iter = 4,
-	.input_2pixel = true,
-	.dimension_mask = DPINTF_HPW_MASK,
-	.hvsize_mask = DPINTF_HSIZE_MASK,
-	.channel_swap_shift = DPINTF_CH_SWAP,
-	.yuv422_en_bit = DPINTF_YUV422_EN,
-	.csc_enable_bit = DPINTF_CSC_ENABLE,
-	.dsc_support = true,
-	.use_version_2 = true,
-	.pol_positive_default = true,
-};
-
 static void mt8196_get_clk_v2(struct mtk_dpi *dp_intf)
 {
 	drm_dbg_kms(dp_intf->bridge.dev, "[DPTX] get clk\n");
@@ -1061,6 +1052,25 @@ static void mt8196_get_clk_v2(struct mtk_dpi *dp_intf)
 			IS_ERR(dp_intf->pclk_src[TVDPLL_D16]),
 			IS_ERR(dp_intf->pclk_src[TVDPLL_PLL]));
 }
+
+static const struct mtk_dpi_conf mt8196_dpintf_conf = {
+	.cal_factor = mt8196_dpintf_calculate_factor_v2,
+	.max_clock_khz = 600000,
+	.output_fmts = mt8196_output_fmts,
+	.num_output_fmts = ARRAY_SIZE(mt8196_output_fmts),
+	.pixels_per_iter = 4,
+	.input_2pixel = true,
+	.dimension_mask = DPINTF_HPW_MASK,
+	.hvsize_mask = DPINTF_HSIZE_MASK,
+	.channel_swap_shift = DPINTF_CH_SWAP,
+	.yuv422_en_bit = DPINTF_YUV422_EN,
+	.csc_enable_bit = DPINTF_CSC_ENABLE,
+	.dsc_support = true,
+	.use_version_2 = true,
+	.set_display_mode = mtk_mt8196_dpi_set_display_mode_v2,
+	.get_clk = mt8196_get_clk_v2,
+	.hw_type = HW_TYPE_DPINTF,
+};
 
 static int mtk_dpi_probe_v2(struct platform_device *pdev)
 {
@@ -1128,7 +1138,7 @@ static int mtk_dpi_probe_v2(struct platform_device *pdev)
 		return ret;
 	}
 
-	mt8196_get_clk_v2(dpi);
+	dpi->conf->get_clk(dpi);
 
 	mtk_dpi_v2 = dpi->conf->use_version_2;
 

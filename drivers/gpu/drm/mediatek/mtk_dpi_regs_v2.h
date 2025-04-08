@@ -257,4 +257,60 @@
 #define DP_PATTERN_CTRL0				0x0f00
 #define DP_PATTERN_COLOR_BAR			BIT(6)
 #define DP_PATTERN_EN					BIT(0)
+
+#define dvo_interrupt_en			0x08
+#define dvo_interrupt_ext_tg_vde_end_en		BIT(16)
+
+#define dvo_con					0x10
+#define dvo_intl_en				BIT(0)
+
+#define dvo_output_set				0x18
+#define dvo_out_np_sel				0
+#define dvo_out_np_sel_mask			(0x3 << 0)
+#define dvo_out_bit				2
+#define dvo_out_bit_mask			(0x3 << 2)
+#define dvo_ch_swap				5
+#define dvo_ch_swap_mask			(0x7 << 5)
+
+#define dvo_src_size				0x20
+#define dvo_src_hsize				0
+#define dvo_src_hsize_mask			GENMASK(15, 0)
+#define dvo_src_vsize				16
+
+#define dvo_pic_size				0x24
+#define dvo_pic_hsize				0
+#define dvo_pic_vsize				16
+
+#define dvo_out_hsize				0x28
+#define dvo_hsize_mask				GENMASK(15, 0)
+
+#define dvo_tgen_h0				0x50
+#define dvo_hfp					0
+#define dvo_hfp_mask				GENMASK(15, 0)
+#define dvo_hsync				16
+
+#define dvo_tgen_h1				0x54
+#define dvo_hsync2act				0
+#define dvo_hact				16
+
+#define dvo_tgen_v0				0x58
+#define dvo_vfp					0
+#define dvo_vsync				16
+
+#define dvo_tgen_v1				0x5c
+#define dvo_vsync2act				0
+#define dvo_vact				16
+
+#define dvo_tgen_infoq_latency			0x80
+#define dvo_infoq_start_latency_mask		GENMASK(15, 0)
+#define dvo_infoq_end_latency_mask		GENMASK(31, 16)
+
+#define dvo_shadow_ctrl				0x190
+#define dvo_force_commit			BIT(0)
+#define dvo_bypass_shadow			BIT(1)
+
+#define dvo_buf_con0				0x220
+#define dvo_disp_buf_en				BIT(0)
+#define dvo_fifo_underflow_done_block		BIT(4)
+
 #endif /* __MTK_DPI_REGS_H */

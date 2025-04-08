@@ -3054,8 +3054,8 @@
 			interrupts = <GIC_SPI 483 IRQ_TYPE_LEVEL_HIGH 0>;
 			#mbox-cells = <2>;
 			iommus = <&mm_smmu 199>;
-			mboxes = <&gce0 15 CMDQ_THR_PRIO_1>;
-			mediatek,gce-events = <CMDQ_SYNC_SECURE_THR_EOF>;
+			//mboxes = <&gce0 15 CMDQ_THR_PRIO_1>;
+			//mediatek,gce-events = <CMDQ_SYNC_SECURE_THR_EOF>;
 		};
 
 		gce1: gce@30140000 {
@@ -3063,6 +3063,9 @@
 			reg = <0 0x30140000 0 0x80000>;
 			interrupts = <GIC_SPI 482 IRQ_TYPE_LEVEL_HIGH 0>;
 			#mbox-cells = <2>;
+			mediatek,gce-events = <CMDQ_SYNC_SECURE_THR_EOF>;
+			mboxes = <&gce1 16 CMDQ_THR_PRIO_6>,
+				 <&gce1 17 CMDQ_THR_PRIO_6>;
 			iommus = <&mm_smmu 183>;
 		};
 

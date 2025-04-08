@@ -439,6 +439,8 @@ static int cmdq_sec_irq_notify_start(struct cmdq_sec *cmdq)
 	dma_addr_t dma_addr;
 	u64 *inst = NULL;
 
+	return 0;
+
 	if (cmdq->notify_chan) {
 		dev_warn(&cmdq->dev, "%s: already started\n", __func__);
 		return 0;
@@ -734,6 +736,13 @@ static int cmdq_sec_probe(struct platform_device *pdev)
 	struct cmdq_sec_context *context;
 	struct iwc_cmdq_message_t *iwc_msg;
 
+	struct mbox_client cmdq_client16, cmdq_client17;
+	struct mbox_chan *cmdq_chan16 = NULL, *cmdq_chan17 = NULL;
+	struct cmdq_pkt pkt16, pkt17;
+	void *thread16_base, *thread17_base;
+	dma_addr_t dma_addr;
+	u64 *inst = NULL;
+
 	/*
 	 * Check TEE context is ready at the begining,
 	 * to avoid cmdq_sec structure leaking if probe defer.
@@ -837,6 +846,79 @@ static int cmdq_sec_probe(struct platform_device *pdev)
 	cmdq->timeout_wq = create_singlethread_workqueue("mtk_cmdq_sec_timeout_wq");
 
 	platform_set_drvdata(pdev, cmdq);
+
+	dev_err(cmdq->pdata->mbox->dev, "%s !!! GCE1 test+ !!!\n", __func__);
+
+	thread16_base = cmdq->base + CMDQ_THR_BASE + CMDQ_THR_SIZE * 16;
+	thread17_base = cmdq->base + CMDQ_THR_BASE + CMDQ_THR_SIZE * 17;
+
+	dev_err(cmdq->pdata->mbox->dev, "%s !!! thread_id:(16, 17) CMDQ_THR_WAIT_TOKEN:(0x%x, 0x%x)!!!\n",
+		__func__, readl(thread16_base + 0x30), readl(thread17_base + 0x30));
+	cmdq_client16.dev = cmdq->pdata->mbox->dev;
+	cmdq_client16.tx_block = false;
+	cmdq_client16.knows_txdone = true;
+	cmdq_client16.rx_callback = NULL;
+	cmdq_chan16 = mbox_request_channel(&cmdq_client16, 0);
+	if (!IS_ERR(cmdq_chan16)) {
+		pkt16.va_base = kzalloc(1024, GFP_KERNEL);
+		pkt16.buf_size = 1024;
+		pkt16.cl = (void *)&cmdq_client16;
+		dma_addr = dma_map_single(cmdq_client16.dev, pkt16.va_base, pkt16.buf_size,
+					DMA_TO_DEVICE);
+		if (dma_mapping_error(cmdq_client16.dev, dma_addr)) {
+			dev_err(cmdq_client16.dev, "dma map failed\n");
+			kfree(pkt16.va_base);
+		}
+		pkt16.pa_base = dma_addr;
+	}
+
+	cmdq_client17.dev = cmdq->pdata->mbox->dev;
+	cmdq_client17.tx_block = false;
+	cmdq_client17.knows_txdone = true;
+	cmdq_client17.rx_callback = NULL;
+	cmdq_chan17 = mbox_request_channel(&cmdq_client17, 1);
+	if (!IS_ERR(cmdq_chan17)) {
+		pkt17.va_base = kzalloc(1024, GFP_KERNEL);
+		pkt17.buf_size = 1024;
+		pkt17.cl = (void *)&cmdq_client17;
+		dma_addr = dma_map_single(cmdq_client17.dev, pkt17.va_base, pkt17.buf_size, DMA_TO_DEVICE);
+		if (dma_mapping_error(cmdq_client17.dev, dma_addr)) {
+			dev_err(cmdq_client17.dev, "dma map failed\n");
+			kfree(pkt16.va_base);
+		}
+		pkt17.pa_base = dma_addr;
+	}
+	dev_err(cmdq->pdata->mbox->dev, "%s !!! thread_id:(16, 17) pkt.pa_base:(0x%llx, 0x%llx)!!!\n",
+		__func__, pkt16.pa_base, pkt17.pa_base);
+
+	dev_err(cmdq->pdata->mbox->dev, "%s !!! GCE1 test:%d thread16 start to wait event:1021!!!\n", __func__, __LINE__);
+	inst = (u64 *)pkt16.va_base;
+	*inst = CMDQ_WFE_CMD(1021);
+	inst++;
+	*inst = CMDQ_EOC_CMD;
+	pkt16.cmd_buf_size += CMDQ_INST_SIZE * 2;
+	dma_sync_single_for_device(cmdq_client16.dev, pkt16.pa_base, pkt16.cmd_buf_size, DMA_TO_DEVICE);
+	mbox_send_message(cmdq_chan16, &pkt16);
+	mbox_client_txdone(cmdq_chan16, 0);
+	mdelay(20);
+	dev_err(cmdq->pdata->mbox->dev, "%s !!! thread_id:(16, 17) CMDQ_THR_WAIT_TOKEN:(0x%x, 0x%x)!!!\n",
+		__func__, readl(thread16_base + 0x30), readl(thread17_base + 0x30));
+
+	dev_err(cmdq->pdata->mbox->dev, "%s !!! GCE1 test:%d thread17 start to wait event:1022!!!\n", __func__, __LINE__);
+	inst = (u64 *)pkt17.va_base;
+	*inst = CMDQ_WFE_CMD(1022);
+	inst++;
+	*inst = CMDQ_EOC_CMD;
+	pkt17.cmd_buf_size += CMDQ_INST_SIZE * 2;
+	dma_sync_single_for_device(cmdq_client17.dev, pkt17.pa_base,
+				   pkt17.cmd_buf_size, DMA_TO_DEVICE);
+	mbox_send_message(cmdq_chan17, &pkt17);
+	mbox_client_txdone(cmdq_chan17, 0);
+	mdelay(20);
+	dev_err(cmdq->pdata->mbox->dev, "%s !!! thread_id:(16, 17) CMDQ_THR_WAIT_TOKEN:(0x%x, 0x%x)!!!\n",
+		__func__, readl(thread16_base + 0x30), readl(thread17_base + 0x30));
+
+	dev_err(cmdq_client17.dev, "%s !!! GCE1 test- !!!\n", __func__);
 
 	return 0;
 

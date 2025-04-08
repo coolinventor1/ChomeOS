@@ -13,6 +13,7 @@
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/mailbox_client.h>
 #include <linux/mailbox_controller.h>
 #include <linux/mailbox/mtk-cmdq-mailbox.h>
 #include <linux/mailbox/mtk-cmdq-sec-mailbox.h>
@@ -201,7 +202,7 @@ static void cmdq_init(struct cmdq *cmdq)
 	cmdq_vm_toggle(cmdq, true);
 	cmdq_gctl_value_toggle(cmdq, true);
 
-	writel(CMDQ_THR_ACTIVE_SLOT_CYCLES, cmdq->base + CMDQ_THR_SLOT_CYCLES);
+	//writel(CMDQ_THR_ACTIVE_SLOT_CYCLES, cmdq->base + CMDQ_THR_SLOT_CYCLES);
 	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
 		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
 	clk_bulk_disable(cmdq->pdata->gce_num, cmdq->clocks);
@@ -695,6 +696,7 @@ static int cmdq_probe(struct platform_device *pdev)
 	static struct gce_sec_plat sec_plat = {0};
 	u32 hwid = 0;
 
+	dev_err(dev, "%s +++\n", __func__);
 	cmdq = devm_kzalloc(dev, sizeof(*cmdq), GFP_KERNEL);
 	if (!cmdq)
 		return -ENOMEM;
@@ -828,6 +830,7 @@ static int cmdq_probe(struct platform_device *pdev)
 		}
 	}
 
+	dev_err(dev, "%s hwid:%d ---\n", __func__, hwid);
 	return 0;
 }
 

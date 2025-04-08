@@ -14,6 +14,60 @@
 #include <linux/thermal.h>
 
 #include "mtk_apu_pwr_ipi.h"
+#include "governor.h"
+
+#define DEVFREQ_GOV_NPUEB "npueb"
+
+static int npueb_governor_get_target_freq(struct devfreq *df,
+					  unsigned long *freq)
+{
+	int ret;
+
+	ret = devfreq_update_stats(df);
+	if (ret)
+		return ret;
+
+	*freq = DEVFREQ_MAX_FREQ;
+
+	return 0;
+}
+
+static int npueb_governor_event_handler(struct devfreq *devfreq,
+					unsigned int event, void *data)
+{
+	switch (event) {
+	case DEVFREQ_GOV_START:
+		devfreq_monitor_start(devfreq);
+		break;
+
+	case DEVFREQ_GOV_STOP:
+		devfreq_monitor_stop(devfreq);
+		break;
+
+	case DEVFREQ_GOV_UPDATE_INTERVAL:
+		devfreq_update_interval(devfreq, (unsigned int *)data);
+		break;
+
+	case DEVFREQ_GOV_SUSPEND:
+		devfreq_monitor_suspend(devfreq);
+		break;
+
+	case DEVFREQ_GOV_RESUME:
+		devfreq_monitor_resume(devfreq);
+		break;
+
+	default:
+		break;
+	}
+
+	return 0;
+}
+
+struct devfreq_governor npueb_governor = {
+	.name = DEVFREQ_GOV_NPUEB,
+	.get_target_freq = npueb_governor_get_target_freq,
+	.event_handler = npueb_governor_event_handler,
+};
 
 struct mtk_apu_pwr_rpmsg {
 	struct device *dev;
@@ -163,7 +217,7 @@ static int mtk_apu_get_dev_status(struct device *dev, struct devfreq_dev_status 
 
 static struct devfreq_dev_profile devfreq_dev_profile = {
 	.initial_freq = 1800000000,
-	.polling_ms = 0,
+	.polling_ms = 1000,
 	.target = mtk_apu_freq_target,
 	.get_dev_status = mtk_apu_get_dev_status,
 	.get_cur_freq = mtk_apu_get_cur_freq,
@@ -192,8 +246,14 @@ static int mtk_apu_pwr_tx_probe(struct rpmsg_device *rpdev)
 	if (ret)
 		dev_err(dev, "%s: failed to add opp table (%d)\n", __func__, ret);
 
-	devfreq = devm_devfreq_add_device(dev, &devfreq_dev_profile, DEVFREQ_GOV_PERFORMANCE,
-					  NULL);
+	ret = devfreq_add_governor(&npueb_governor);
+	if (ret) {
+		dev_err(dev, "%s: failed to add npueb devfreq governor (%d)\n", __func__, ret);
+		return ret;
+	}
+
+	devfreq = devm_devfreq_add_device(dev, &devfreq_dev_profile,
+					  DEVFREQ_GOV_NPUEB, NULL);
 	if (IS_ERR(devfreq))
 		dev_err(dev, "%s: failed to register devfreq (%ld)\n", __func__, PTR_ERR(devfreq));
 	else

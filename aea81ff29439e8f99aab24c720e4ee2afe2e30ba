@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c03d05_ae73322a",
+        "filename": "mm/mmap.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2025-04-08T22:33:11Z",
+      "side": 1,
+      "message": "Can we land everything else in this CL besides this hunk to this file?",
+      "revId": "aea81ff29439e8f99aab24c720e4ee2afe2e30ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

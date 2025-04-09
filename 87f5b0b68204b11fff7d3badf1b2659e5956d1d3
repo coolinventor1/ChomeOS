@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6ed630_72d0bac7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-09T05:06:23Z",
+      "side": 1,
+      "message": "Also, it is bad practice to mix `devm_` managed resources and cleanup paths, because `devm_` cleanup happens after the probe or remove functions return, so if anything the `devm_` functions register depend on resources or state that was cleared in the cleanup path, things can break.",
+      "revId": "87f5b0b68204b11fff7d3badf1b2659e5956d1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd84a8f7_7dcef4f2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3120,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-09T05:06:23Z",
+      "side": 1,
+      "message": "This should jump a different label and only undo anything above. You can\u0027t unregister something that just failed to get registered.",
+      "revId": "87f5b0b68204b11fff7d3badf1b2659e5956d1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6839ebc1_7e8ee278",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3170,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-09T05:06:23Z",
+      "side": 1,
+      "message": "The error path is supposed to undo everything done up to this point in reverse order. So you should have multiple labels to jump to.\n\nFor example, at this point you should jump to a label that also disables power.",
+      "revId": "87f5b0b68204b11fff7d3badf1b2659e5956d1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc14768b_d440707b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3188,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-09T05:06:23Z",
+      "side": 1,
+      "message": "Things are generally unwound / undone in reverse order. Based on the code above, these should happen last.\n\nYou also need to disable the clk.",
+      "range": {
+        "startLine": 3187,
+        "startChar": 0,
+        "endLine": 3188,
+        "endChar": 31
+      },
+      "revId": "87f5b0b68204b11fff7d3badf1b2659e5956d1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84fb2f37_1a2b5932",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3196,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-09T05:06:23Z",
+      "side": 1,
+      "message": "It would make more sense to have individual *specific* error messages at each failure point instead.",
+      "revId": "87f5b0b68204b11fff7d3badf1b2659e5956d1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

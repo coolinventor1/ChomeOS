@@ -61,7 +61,6 @@
 #define APMCU_BW_OFFSET(i)                         (4 * (i))
 
 #define MMINFRA_DUMMY                              (0x400)
-#define IS_ON_TABLE                                (true)
 #define MAX_SUBSYS_NUM                             (6)
 
 #define SUBSYS_HW_BW(sid)                          (0x20 * (sid))
@@ -603,16 +602,16 @@ static void set_freq_by_vmmrc(const u32 comm_id, struct mtk_mmqos *mmqos)
 		bool is_srt = true;
 		bool is_write = true;
 
-		store_bw_value(comm_id, i, is_srt, !is_write, IS_ON_TABLE,
+		store_bw_value(comm_id, i, is_srt, !is_write, true,
 			       chn_bw->chn_srt_r_bw[comm_id][i], mmqos);
 
-		store_bw_value(comm_id, i, is_srt, is_write, IS_ON_TABLE,
+		store_bw_value(comm_id, i, is_srt, is_write, true,
 			       chn_bw->chn_srt_w_bw[comm_id][i], mmqos);
 
-		store_bw_value(comm_id, i, !is_srt, !is_write, IS_ON_TABLE,
+		store_bw_value(comm_id, i, !is_srt, !is_write, true,
 			       chn_bw->chn_hrt_r_bw[comm_id][i], mmqos);
 
-		store_bw_value(comm_id, i, !is_srt, is_write, IS_ON_TABLE,
+		store_bw_value(comm_id, i, !is_srt, is_write, true,
 			       chn_bw->chn_hrt_w_bw[comm_id][i], mmqos);
 
 		if (mmqos_state & VMMRC_ENABLE) {
@@ -629,29 +628,29 @@ static void set_freq_by_vmmrc(const u32 comm_id, struct mtk_mmqos *mmqos)
 				chn_bw->chn_hrt_w_bw[comm_id][i] -
 					disp_bw->disp_hrt_w_bw[comm_id][i];
 
-			store_bw_value(comm_id, i, is_srt, !is_write, !IS_ON_TABLE,
+			store_bw_value(comm_id, i, is_srt, !is_write, false,
 				       change_to_unit(off_s_r_bw, mmqos), mmqos);
 
-			store_bw_value(comm_id, i, is_srt, is_write, !IS_ON_TABLE,
+			store_bw_value(comm_id, i, is_srt, is_write, false,
 				       change_to_unit(off_s_w_bw, mmqos), mmqos);
 
-			store_bw_value(comm_id, i, !is_srt, !is_write, !IS_ON_TABLE,
+			store_bw_value(comm_id, i, !is_srt, !is_write, false,
 				       change_to_unit(off_h_r_bw, mmqos), mmqos);
 
-			store_bw_value(comm_id, i, !is_srt, is_write, !IS_ON_TABLE,
+			store_bw_value(comm_id, i, !is_srt, is_write, false,
 				       change_to_unit(off_h_w_bw, mmqos), mmqos);
 
 		}
 	}
 
-	if (is_bw_value_changed(IS_ON_TABLE, mmqos), mmqos) {
-		set_channel_bw_reg_value(IS_ON_TABLE, mmqos);
+	if (is_bw_value_changed(true, mmqos), mmqos) {
+		set_channel_bw_reg_value(true, mmqos);
 		is_reg_value_changed = true;
 	}
 
 	if (mmqos_state & VMMRC_ENABLE) {
-		if (is_bw_value_changed(!IS_ON_TABLE, mmqos), mmqos) {
-			set_channel_bw_reg_value(!IS_ON_TABLE, mmqos);
+		if (is_bw_value_changed(false, mmqos), mmqos) {
+			set_channel_bw_reg_value(false, mmqos);
 			is_reg_value_changed = true;
 		}
 	}

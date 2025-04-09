@@ -33,6 +33,8 @@
 		i2c6 = &i2c6;
 		i2c7 = &i2c7;
 		i2c8 = &i2c8;
+		mmc0 = &mmc0;
+		mmc1 = &mmc1;
 		ovl0 = &disp_ovl0_4l;
 		ovl1 = &disp_ovl1_4l;
 		rdma0 = &disp_rdma0;
@@ -527,6 +529,39 @@
 				(ASSERT_SET | DEASSERT_SET | STATUS_NONE)
 				>;
 		};
+	};
+
+	mmc0: mmc@11230000 {
+		compatible = "mediatek,mt8189-mmc", "mediatek,mt8196-mmc";
+		reg = <0 0x11230000 0 0x10000>,
+			<0 0x11e70000 0 0x1000>;
+		interrupts = <GIC_SPI 387 IRQ_TYPE_LEVEL_HIGH 0>;
+		clocks = <&topckgen_clk CLK_TOP_MSDC50_0_SEL>,
+			<&topckgen_clk CLK_TOP_MSDC50_0_HCLK_SEL>,
+			<&pericfg_ao_clk CLK_PERAO_MSDC0>,
+			<&pericfg_ao_clk CLK_PERAO_MSDC0_H>,
+			<&topckgen_clk CLK_TOP_MSDC50_0_SEL>,
+			<&pericfg_ao_clk CLK_PERAO_MSDC0_SLV_H>,
+			<&pericfg_ao_clk CLK_PERAO_MSDC0_MST_F>;
+		clock-names = "source", "bus_clk", "source_cg", "hclk",
+			      "crypto", "pclk_cg", "axi_cg";
+		status = "disabled";
+	};
+
+	mmc1: mmc@11240000 {
+		compatible = "mediatek,mt8189-mmc", "mediatek,mt8196-mmc";
+		reg = <0 0x11240000 0 0x1000>,
+		      <0 0x11d80000 0 0x1000>;
+		interrupts = <GIC_SPI 388 IRQ_TYPE_LEVEL_HIGH 0>;
+		clocks = <&topckgen_clk CLK_TOP_MSDC30_1_SEL>,
+			<&topckgen_clk CLK_TOP_MSDC30_1_HCLK_SEL>,
+			<&pericfg_ao_clk CLK_PERAO_MSDC1>,
+			<&pericfg_ao_clk CLK_PERAO_MSDC1_H>,
+			<&pericfg_ao_clk CLK_PERAO_MSDC1_SLV_H>,
+			<&pericfg_ao_clk CLK_PERAO_MSDC1_MST_F>;
+		clock-names = "source", "bus_clk", "source_cg", "hclk",
+			      "pclk_cg", "axi_cg";
+		status = "disabled";
 	};
 
 	afe_clk: syscon@11050000 {

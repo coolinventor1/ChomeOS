@@ -4459,7 +4459,7 @@ static void mtk_dp_encoder_mode_set_v2(struct drm_encoder *encoder,
 
 	drm_mode_copy(&mtk_dp->mode[encoder_id], adjusted);
 
-	drm_dbg_kms(mtk_dp->drm_dev,
+	dbg_err(mtk_dp->drm_dev,
 		    "[DPTX] encoder[%d] SST dump timing info, clock:%d, "
 		    "hdisplay:%d, hsync_start:%d, hsync_end:%d, "
 		    "htotal:%d, hskew:%d, vdisplay:%d, "
@@ -6328,7 +6328,7 @@ static const struct mtk_dp_data mt8196_dp_data = {
 	.audio_supported = true,
 	.audio_m_div2_bit = 0,
 	.dsc_support = true,
-	.mst_support = false,   /* Temporarily disable the MST feature */
+	.mst_support = false,   /* Set false to disable mst */
 };
 
 static const struct of_device_id mtk_dp_of_match_v2[] = {

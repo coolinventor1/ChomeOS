@@ -155,7 +155,7 @@ static void imgsys_cmdq_cmd_dump(struct swfrm_info *frm_info, u32 frm_idx)
 	}
 
 	cmd = (struct command *)((unsigned long)(frm_info->user_info[frm_idx].g_swbuf) +
-		(unsigned long)(cmd_buf->cmd_offset));
+		(unsigned long)(cmd_buf->cmd_offset)); // [OOO] strange, add 2 cmd_offset?
 
 	for (cmd_idx = 0; cmd_idx < cmd_num; cmd_idx++) {
 		switch (cmd[cmd_idx].opcode) {
@@ -234,12 +234,11 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 			__func__, cb_param, is_stream_off);
 
 	dev_dbg(imgsys_dev->dev,
-		"%s: req fd/no(%d/%d) frame no(%d) cb(%p)frm_info(%p) is_blk_last(%d) is_frm_last(%d) isECB(%d) isGPLast(%d) isGPECB(%d) for frm(%d/%d)\n",
+		"%s: req fd/no(%d/%d) frame no(%d) cb(%p)frm_info(%p) is_blk_last(%d) is_frm_last(%d) isECB(%d) isGPECB(%d) for frm(%d/%d)\n",
 		__func__, cb_param->frm_info->request_fd,
 		cb_param->frm_info->request_no, cb_param->frm_info->frame_no,
 		cb_param, cb_param->frm_info, cb_param->is_blk_last,
 		cb_param->is_frm_last, cb_param->is_earlycb,
-		cb_param->frm_info->user_info[cb_param->frm_idx].is_lastingroup,
 		cb_param->frm_info->user_info[cb_param->frm_idx].is_earlycb,
 		cb_param->frm_idx, cb_param->frm_num);
 
@@ -255,7 +254,7 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 
 	if (cb_param->is_blk_last && cb_param->user_cmdq_cb &&
 	    (cb_param->frm_info->total_taskcnt == cb_frm_cnt || cb_param->is_earlycb)) {
-		struct imgsys_cb_data user_cb_data;
+		struct imgsys_cmdq_cb_data user_cb_data;
 
 		user_cb_data.cmdq_data.sta = cb_param->err;
 		user_cb_data.cmdq_data.pkt = NULL;
@@ -325,7 +324,7 @@ static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg)
 		imgsys_cmdq_cmd_dump(cb_param->frm_info, real_frm_idx);
 
 		if (cb_param->user_cmdq_err_cb) {
-			struct imgsys_cb_data user_cb_data;
+			struct imgsys_cmdq_cb_data user_cb_data;
 
 			user_cb_data.cmdq_data.pkt = NULL;
 			user_cb_data.cmdq_data.sta = cb_param->err;
@@ -472,8 +471,8 @@ static int imgsys_cmdq_parser(struct swfrm_info *frm_info, struct cmdq_pkt *pkt,
 
 int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 			 struct swfrm_info *frm_info,
-			 void (*cmdq_cb)(struct imgsys_cb_data data),
-			 void (*cmdq_err_cb)(struct imgsys_cb_data data,
+			 void (*cmdq_cb)(struct imgsys_cmdq_cb_data data),
+			 void (*cmdq_err_cb)(struct imgsys_cmdq_cb_data data,
 					     u32 fail_subfidx, bool hw_hang))
 {
 	struct cmdq_client *clt = NULL;
@@ -517,7 +516,7 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 
 		cmd_num = cmd_buf->curr_length / sizeof(struct command);
 		cmd = (struct command *)((unsigned long)frm_info->user_info[frm_idx].g_swbuf +
-			(unsigned long)cmd_buf->cmd_offset);
+			(unsigned long)cmd_buf->cmd_offset); // [OOO] strange, add 2 cmd_offset?
 		hw_comb = frm_info->user_info[frm_idx].hw_comb;
 
 		if (is_pack == 0) {
@@ -614,7 +613,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 			pkt_ofst[task_cnt] = cb_param->pkt.cmd_buf_size - CMDQ_INST_SIZE;
 			task_cnt++;
 			if (frm_info->user_info[frm_idx].is_time_shared ||
-			    frm_info->user_info[frm_idx].is_sec_frm ||
 			    frm_info->user_info[frm_idx].is_earlycb ||
 			    frm_idx + 1 == frm_num) {
 				task_num++;

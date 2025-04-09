@@ -248,7 +248,7 @@ out:
 	media_request_put(&req->req);
 }
 
-static void imgsys_mdp_cb_func(struct imgsys_cb_data data)
+static void imgsys_cmdq_cb_func(struct imgsys_cmdq_cb_data data)
 {
 	struct mtk_imgsys_pipe *pipe;
 	struct mtk_imgsys_request *req;
@@ -309,7 +309,7 @@ static void imgsys_runner_func(struct work_struct *work)
 
 	frm_info = req->swfrm_info;
 
-	ret = imgsys_cmdq_sendtask(imgsys_dev, frm_info, imgsys_mdp_cb_func, NULL);
+	ret = imgsys_cmdq_sendtask(imgsys_dev, frm_info, imgsys_cmdq_cb_func, NULL);
 	if (ret)
 		dev_info(imgsys_dev->dev,
 			 "%s: imgsys_cmdq_sendtask fail(%d)\n", __func__, ret);
@@ -404,7 +404,6 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 
 	for (i = 0 ; i < total_framenum ; i++) {
 		swfrm_info->user_info[i].g_swbuf = gce_virt + (swfrm_info->user_info[i].sw_goft);
-		swfrm_info->user_info[i].bw_swbuf = gce_virt + (swfrm_info->user_info[i].sw_bwoft);
 	}
 
 	req->swfrm_info = swfrm_info;
@@ -516,11 +515,8 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 
 	/* IMGSYS HW INIT */
 	memset(&info, 0, sizeof(info));
-	info.drv_data = (u64)&imgsys_dev;
 	info.header_version = HEADER_VER;
 	info.frameparam_size = sizeof(struct img_ipi_frameparam);
-	info.reg_phys_addr = imgsys_dev->imgsys_resource->start;
-	info.reg_range = resource_size(imgsys_dev->imgsys_resource);
 
 	imgsys_scp_get_reserve_mem_info(&info);
 

@@ -41,44 +41,25 @@ struct module_init_info {
 } __packed;
 
 struct img_init_info {
-	u32	header_version;
-	u32	isp_version;
-	u32	dip_save_file;
-	u32	param_pack_size;
-	u32	dip_param_size;
-	u32	frameparam_size;
-	u32	reg_phys_addr;
-	u32	reg_range;
-	u64	hw_buf_fd;
-	u64	hw_buf;
-	u32	hw_buf_size;
-	u32	reg_table_size;
-	u32	sub_frm_size;
-	u32	cq_size;
-	u64	drv_data;
-	/*new add, need refine*/
+	u32	header_version;	// [OOO] set by kernel, use by scp, checking
+	u32	isp_version; //[OOO] set by scp, no use, isp 7
+	u32	frameparam_size; // [OOO] set by kernel, use by scp, checking
 	struct module_init_info module_info[IMG_MODULE_MAX];
-	u32    g_wbuf_fd;
-	u64	g_wbuf;
-	u32	g_wbuf_sz;
+	u64	g_wbuf;	// [OOO] set by kernel, use by scp
+	u32	g_wbuf_sz;	// [OOO] set by kernel, use by scp
 } __packed;
 
 struct img_swfrm_info {
-	u32 hw_comb;
-	int sw_ridx;
-	u8 is_time_shared;
-	u8 is_sec_frm;
-	u8 is_earlycb;
-	u8 is_lastingroup;
-	u64 sw_goft;
-	u64 sw_bwoft;
-	int subfrm_idx;
-	void *g_swbuf;
-	void *bw_swbuf;
-	u64 ndd_cq_ofst[IMG_MAX_HW];
-	u64 ndd_wpe_psp_ofst[WPE_ENG_NUM];
-	char ndd_wpe_fp[64];
-	char ndd_fp[256];
+	u32 hw_comb; // [OOO] set by scp, by ctrlmeta->common.dl_table , used by kernel
+	int sw_ridx; // [OOO] set by scp, use by scp
+	u8 is_time_shared; // [OOO] is vss , used by kernel
+	u8 is_earlycb;	// [OOO] can it be removed? , used by kernel
+	u64 sw_goft;	// [OOO] set by scp, gce cmd buffer offset
+	void *g_swbuf;	// [OOO] no use by scp, used by kernel
+	u64 ndd_cq_ofst[IMG_MAX_HW]; // [OOO] set by scp, used by kernel
+	u64 ndd_wpe_psp_ofst[WPE_ENG_NUM]; // [OOO] set by scp, used by kernel
+	char ndd_wpe_fp[64]; // [OOO] set by scp, used by kernel
+	char ndd_fp[256];	// [OOO] set by scp, form ctrlmeta, ctrlmeta->common.needDump should be true, used by kernel
 } __packed;
 
 struct img_sw_addr {

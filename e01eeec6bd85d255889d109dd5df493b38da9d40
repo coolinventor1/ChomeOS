@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3f97cb_f1f7723c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-09T11:12:22Z",
+      "side": 1,
+      "message": "Is this expected to happen?  It seems that the encoder pointer is not NULL but `mtk_dp-\u003emtk_con[i]-\u003eencoder_id \u003d\u003d encoder_id` failed in the helper function.\n\n`-\u003eencoder_id` is `enum dp_encoder_id` and the only validated values are 0 and 1. So I assume you might want to dump the encoder IDs in every connector if `encoder_id_to_con_id()` fails and find out why...?",
+      "revId": "e01eeec6bd85d255889d109dd5df493b38da9d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad73477a_7e03a493",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_mst.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-09T11:12:22Z",
+      "side": 1,
+      "message": "Add a helper function for this approach e.g.\n`bool mtk_dp_con_mode_is(enum drm_dp_mst_mode mst_mode, int con_id);`\n\n(not sure if you always want to check `-\u003evideo_enable` in all similar usages though)",
+      "range": {
+        "startLine": 874,
+        "startChar": 6,
+        "endLine": 876,
+        "endChar": 49
+      },
+      "revId": "e01eeec6bd85d255889d109dd5df493b38da9d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

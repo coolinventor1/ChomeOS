@@ -67,33 +67,38 @@ struct devfreq_governor mtk_devfreq_governor_gpueb = {
 static int mtk_devfreq_governor_target(struct device *dev, unsigned long *freq, u32 flags)
 {
 	struct kbase_device *kbdev = (struct kbase_device *)mtk_common_get_kbdev();
-	struct devfreq *devfreq = kbdev->devfreq;
 	int opp_idx = -1;
 	unsigned long freq_khz = 0;
 
 	freq_khz = *freq / 1000;
 
-	if (IS_ERR_OR_NULL(kbdev) || devfreq == NULL || devfreq->governor == NULL) {
-		dev_err(kbdev->dev, "@%s: Invalid input parameter\n", __func__);
+	if (IS_ERR_OR_NULL(kbdev)) {
+		dev_err(kbdev->dev, "@%s: Invalid input parameter", __func__);
 		return 0;
 	}
 
 #if defined(CONFIG_MTK_GPUFREQ_V2)
-	if (!strcmp(devfreq->governor->name, MTK_GPU_DEVFREQ_GOVERNOR_GPUEB)) {
-		gpufreq_fix_target_oppidx(TARGET_STACK, -1);
-		gpufreq_set_limit(TARGET_STACK, LIMIT_THERMAL_AP, freq_khz, GPUPPM_KEEP_IDX);
-		opp_idx = gpufreq_get_cur_oppidx(TARGET_STACK);
-	} else {
+	if (!kbdev->devfreq) {
 		opp_idx = gpufreq_get_oppidx_by_freq(TARGET_STACK, freq_khz);
 		gpufreq_set_limit(TARGET_STACK, LIMIT_THERMAL_AP, freq_khz, GPUPPM_KEEP_IDX);
 		gpufreq_fix_target_oppidx(TARGET_STACK, opp_idx);
+	} else {
+		if (!strcmp(kbdev->devfreq->governor->name, MTK_GPU_DEVFREQ_GOVERNOR_GPUEB)) {
+			gpufreq_fix_target_oppidx(TARGET_STACK, -1);
+			gpufreq_set_limit(TARGET_STACK, LIMIT_THERMAL_AP, freq_khz, GPUPPM_KEEP_IDX);
+			opp_idx = gpufreq_get_cur_oppidx(TARGET_STACK);
+		} else {
+			opp_idx = gpufreq_get_oppidx_by_freq(TARGET_STACK, freq_khz);
+			gpufreq_set_limit(TARGET_STACK, LIMIT_THERMAL_AP, freq_khz, GPUPPM_KEEP_IDX);
+			gpufreq_fix_target_oppidx(TARGET_STACK, opp_idx);
+		}
+
+		dev_dbg(kbdev->dev, "@%s: governor=%s, freq=%lu, current_nominal_freq=%lu, opp_idx=%d\n",
+				__func__, kbdev->devfreq->governor->name, *freq, kbdev->current_nominal_freq, opp_idx);
 	}
 
 	*freq = KHZ_TO_HZ(gpufreq_get_freq_by_idx(TARGET_STACK, opp_idx));
 	kbdev->current_nominal_freq = *freq;
-
-	dev_dbg(kbdev->dev, "@%s: governor=%s, freq=%lu, current_nominal_freq=%lu, opp_idx=%d\n",
-		__func__, devfreq->governor->name, *freq, kbdev->current_nominal_freq, opp_idx);
 #endif /* CONFIG_MTK_GPUFREQ_V2 */
 
 	return 0;

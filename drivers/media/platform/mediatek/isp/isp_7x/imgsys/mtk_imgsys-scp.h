@@ -61,8 +61,6 @@ enum img_mem_id {
 	DIP_MEM_T_ID,		/* DIP module TDR buffer */
 	PQDIP_MEM_C_ID,		/* Picture Quality image processing (PQDIP) CQ buffer */
 	PQDIP_MEM_T_ID,		/* PQDIP TDR buffer */
-	ADL_MEM_C_ID,		/* ADL Module CQ buffer */
-	ADL_MEM_T_ID,		/* ADL Module TDR buffer */
 	IMG_MEM_G_ID,		/* GCE command buffer */
 	IMG_MEM_ID_COUNT,	/* Total number of memory IDs */
 };

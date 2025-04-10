@@ -108,26 +108,6 @@ struct mtk_scp_reserve_memblock reserve_memblock[] = {
 		.size = 0x170000,   /*1MB + 500KB*/
 		.dma_dir = DMA_TO_DEVICE,
 	},
-#if 1
-	{
-		/*ADL CQ buffer for TRAW HW usage*/
-		.id = ADL_MEM_C_ID,
-		.start_phys = 0x0,
-		.start_virt = NULL,
-		.start_dma  = 0x0,
-		.size = 0x100000,   /*1MB*/
-		.dma_dir = DMA_TO_DEVICE,
-	},
-	{
-		/*ADL TDR buffer for tile driver usage*/
-		.id = ADL_MEM_T_ID,
-		.start_phys = 0x0,
-		.start_virt = NULL,
-		.start_dma  = 0x0,
-		.size = 0x200000,   /*2MB*/
-		.dma_dir = DMA_TO_DEVICE,
-	},
-#endif
 	{
 		/*GCE command buffer for GCE HW usage*/
 		.id = IMG_MEM_G_ID,
@@ -256,23 +236,7 @@ int imgsys_scp_get_reserve_mem_info(struct img_init_info *info)
 	info->module_info[IMG_MODULE_WPE].t_wbuf_sz =
 				imgsys_scp_get_reserve_mem_size(WPE_MEM_T_ID);
 	info->module_info[IMG_MODULE_WPE].t_wbuf_fd = 0;
-#if 0
-	/* ADL */
-	info->module_info[IMG_MODULE_ADL].c_wbuf =
-				imgsys_scp_get_reserve_mem_phys(ADL_MEM_C_ID);
-	info->module_info[IMG_MODULE_ADL].c_wbuf_dma =
-				imgsys_scp_get_reserve_mem_dma(ADL_MEM_C_ID);
-	info->module_info[IMG_MODULE_ADL].c_wbuf_sz =
-				imgsys_scp_get_reserve_mem_size(ADL_MEM_C_ID);
-	info->module_info[IMG_MODULE_ADL].c_wbuf_fd = 0;
-	info->module_info[IMG_MODULE_ADL].t_wbuf =
-				imgsys_scp_get_reserve_mem_phys(ADL_MEM_T_ID);
-	info->module_info[IMG_MODULE_ADL].t_wbuf_dma =
-				imgsys_scp_get_reserve_mem_dma(ADL_MEM_T_ID);
-	info->module_info[IMG_MODULE_ADL].t_wbuf_sz =
-				imgsys_scp_get_reserve_mem_size(ADL_MEM_T_ID);
- 	info->module_info[IMG_MODULE_ADL].t_wbuf_fd = 0;
-#endif
+
 	/* TRAW */
 	info->module_info[IMG_MODULE_TRAW].c_wbuf =
 				imgsys_scp_get_reserve_mem_phys(TRAW_MEM_C_ID);

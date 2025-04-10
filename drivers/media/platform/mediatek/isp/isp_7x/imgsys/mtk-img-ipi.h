@@ -22,11 +22,10 @@
 
 enum img_module_id {
   IMG_MODULE_WPE = 0,
-  IMG_MODULE_ADL = 1,
-  IMG_MODULE_TRAW = 2,
-  IMG_MODULE_DIP = 3,
-  IMG_MODULE_PQDIP = 4,
-  IMG_MODULE_MAX = 5,
+  IMG_MODULE_TRAW = 1,
+  IMG_MODULE_DIP = 2,
+  IMG_MODULE_PQDIP = 3,
+  IMG_MODULE_MAX = 4,
 };
 
 struct module_init_info {

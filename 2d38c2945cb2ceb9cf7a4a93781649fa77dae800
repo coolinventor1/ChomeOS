@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1696f62_70d3a711",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-10T11:42:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88ec49cd_c2f6f0c8",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 37
+      },
+      "revId": "2d38c2945cb2ceb9cf7a4a93781649fa77dae800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe0839af_cdab5f71",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-01-14T07:35:06Z",
       "side": 1,
       "message": "Use raw numbers.\n\n```suggestion\n\t\t\tdrive-strength \u003d \u003c8\u003e;\n```",
+      "revId": "2d38c2945cb2ceb9cf7a4a93781649fa77dae800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "663f4c41_0a305d8e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-10T11:42:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe0839af_cdab5f71",
       "revId": "2d38c2945cb2ceb9cf7a4a93781649fa77dae800",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7146c2a_2350a235",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-10T11:42:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2df277c0_bd014888",
+      "revId": "2d38c2945cb2ceb9cf7a4a93781649fa77dae800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5af774af_c70c65cb",
@@ -71,6 +131,30 @@
       "writtenOn": "2025-01-14T07:35:06Z",
       "side": 1,
       "message": "Should fit on one line.\n\n```suggestion\n\t\tcompatible \u003d \"mediatek,mt8186-nor\", \"mediatek,mt8189-nor\";\n```",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 27
+      },
+      "revId": "2d38c2945cb2ceb9cf7a4a93781649fa77dae800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5eb7b1b_203b0c74",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-10T11:42:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5af774af_c70c65cb",
       "range": {
         "startLine": 446,
         "startChar": 0,

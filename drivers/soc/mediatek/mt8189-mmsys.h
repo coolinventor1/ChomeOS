@@ -10,6 +10,9 @@
 
 #define MT8189_MMSYS_SW0_RST_B				0x190
 
+#define MT8189_MMSYS_GCE_EVENT_SEL			0x308
+#define MT8189_EVENT_GCE_EN					(BIT(0) | BIT(1))
+
 #define MT8189_DISP_OVL0_OUT0_MOUT_EN 0xc10
 	#define MT8189_MOUT_DISP_OVL0_TO_DISP_RSZ0 BIT(0)
 	#define MT8189_MOUT_DISP_OVL0_TO_DISP_RDMA0 BIT(1)
@@ -309,6 +312,10 @@ static const struct mtk_mmsys_routes mmsys_mt8189_routing_table[] = {
 		MT8189_COMP_OUT_CROSSBAR5_MOUT_EN, MT8189_COMP_OUT_CROSSBAR_MOUT_MASK,
 		MT8189_MOUT_COMP_OUT_CROSSBAR5_TO_DP_INTF0
 	},
+};
+
+static const struct mtk_mmsys_default mmsys_mt8189_disp0_default_table[] = {
+	{MT8189_MMSYS_GCE_EVENT_SEL, MT8189_EVENT_GCE_EN, GENMASK(1, 0)},
 };
 
 #endif /* __SOC_MEDIATEK_MT8189_MMSYS_H */

@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "930edda1_261159fd",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/ged/src/ged_gpu_bm.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-10T03:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2b8e6a5_34980f66",
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b3728eb_c2f3672b",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2596eb_15440d3e",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-10T03:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b3728eb_c2f3672b",
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7252e7a3_9e5a5eaf",
@@ -88,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce8c3ece_d56f1de4",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-10T03:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7252e7a3_9e5a5eaf",
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9235848_18cebb31",
@@ -101,6 +155,24 @@
       "writtenOn": "2025-04-07T08:26:15Z",
       "side": 1,
       "message": "Check the return value of `of_property_read_u32`.",
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "479607b3_ec5382a1",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-10T03:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9235848_18cebb31",
       "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0670276f_d889e3bf",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-10T03:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3680f91d_91987caa",
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00b6aa05_f595cf49",
@@ -171,6 +261,24 @@
           ]
         }
       ],
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb1f34b_951eb0f7",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-10T03:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00b6aa05_f595cf49",
       "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -220,6 +328,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a44e86e_73666740",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_scmi.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-10T03:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a0dbd7b_3bb00a2a",
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfe95559_f2191106",
@@ -233,6 +359,24 @@
       "writtenOn": "2025-04-07T08:26:15Z",
       "side": 1,
       "message": "Use error code (or propagate the return value from `scmi_tinysys_common_*`).",
+      "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3929345_d0d9c37d",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/mtk_qos_scmi.c",
+        "patchSetId": 60
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-10T03:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfe95559_f2191106",
       "revId": "6d7e943932b111aca0f2fb52d95037d673f5aa14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

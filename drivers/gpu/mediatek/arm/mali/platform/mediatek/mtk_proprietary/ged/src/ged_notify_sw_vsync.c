@@ -1454,6 +1454,7 @@ static void ged_dvfs_update_power_state_time(
 void ged_dvfs_gpu_clock_switch_notify(enum ged_gpu_power_state power_state)
 {
 	enum gpu_dvfs_policy_state policy_state;
+	int bCommitted;
 
 	policy_state = ged_get_policy_state();
 
@@ -1497,6 +1498,9 @@ void ged_dvfs_gpu_clock_switch_notify(enum ged_gpu_power_state power_state)
 		}
 	} else if (power_state == GED_POWER_OFF ||
 			power_state == GED_SLEEP) {
+
+		ged_gpufreq_commit(gpufreq_get_opp_num(TARGET_STACK) - 1, GED_DVFS_FRAME_BASE_COMMIT, &bCommitted);
+
 		g_ns_gpu_off_ts = ged_get_time();
 		g_bGPUClock = false;
 		if (g_ged_frame_base_optimize &&

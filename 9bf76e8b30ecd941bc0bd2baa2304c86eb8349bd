@@ -34,6 +34,24 @@
       ],
       "revId": "9bf76e8b30ecd941bc0bd2baa2304c86eb8349bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7754342_74baa519",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek-mt8196.flavour.config",
+        "patchSetId": 27
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-10T01:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3402929a_e1e0690d",
+      "revId": "9bf76e8b30ecd941bc0bd2baa2304c86eb8349bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -3709,6 +3709,7 @@ void ged_dvfs_run(
 
 		spin_unlock_irqrestore(&g_sSpinLock, ui32IRQFlags);
 
+
 #ifdef GED_DVFS_UM_CAL
 		if (phase == GED_DVFS_TIMER_BACKUP)
 #endif /* GED_DVFS_UM_CAL */
@@ -3723,7 +3724,7 @@ void ged_dvfs_run(
 			prev_policy_state = ged_get_prev_policy_state();
 
 			// commit new frequency
-			if (freq_change_flag || policy_state != prev_policy_state) {
+			if (freq_change_flag || policy_state != prev_policy_state || eCommitType == GED_DVFS_SET_BOTTOM_COMMIT) {
 				// correct eCommitType in case fallback is triggered in LB
 				if (policy_state == POLICY_STATE_LB ||
 						policy_state == POLICY_STATE_FORCE_LB)
@@ -3741,10 +3742,14 @@ void ged_dvfs_run(
 						eCommitType,
 						g_ui32FreqIDFromPolicy >= g_async_opp_diff ?
 						g_ui32FreqIDFromPolicy - g_async_opp_diff : 0);
-				else
+				else {
 					ged_dvfs_gpu_freq_commit(g_ui32FreqIDFromPolicy,
 						ged_get_freq_by_idx(g_ui32FreqIDFromPolicy),
 						eCommitType);
+
+					ged_log_buf_print(ghLogBuf_DVFS,
+						"[GED_K] commit new frequency g_ui32FreqIDFromPolicy: %u", g_ui32FreqIDFromPolicy);
+				}
 
 			}
 		}

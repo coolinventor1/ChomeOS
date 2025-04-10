@@ -7,19 +7,21 @@
 #define __MTK_IMG_IPI_H__
 
 #include <linux/types.h>
-
 #include "mtk_header_desc.h"
 
-/* updated in W1948.1 */
 #define HEADER_VER 19481
-
-/* ISP-MDP generic input information */
-
 #define IMG_MAX_HW_DMAS		72
-
 #define IMG_MAX_HW	12
 #define WPE_ENG_NUM	3
 
+/**
+ * enum img_module_id - Enumeration of image processing module IDs
+ * @IMG_MODULE_WPE: ID for the WPE (Warp Engine) module
+ * @IMG_MODULE_TRAW: ID for the TRAW (Tile Raw) module
+ * @IMG_MODULE_DIP: ID for the DIP (Digital Image Processing) module
+ * @IMG_MODULE_PQDIP: ID for the PQDIP (Picture Quality Digital Image Processing) module
+ * @IMG_MODULE_MAX: Maximum ID value, used for boundary checking
+ */
 enum img_module_id {
   IMG_MODULE_WPE = 0,
   IMG_MODULE_TRAW = 1,
@@ -32,11 +34,9 @@ struct module_init_info {
 	u64	c_wbuf;
 	u64	c_wbuf_dma;
 	u32	c_wbuf_sz;
-	u32	c_wbuf_fd;
 	u64	t_wbuf;
 	u64	t_wbuf_dma;
 	u32	t_wbuf_sz;
-	u32	t_wbuf_fd;
 } __packed;
 
 struct img_init_info {

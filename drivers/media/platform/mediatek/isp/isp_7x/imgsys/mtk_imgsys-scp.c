@@ -228,14 +228,12 @@ int imgsys_scp_get_reserve_mem_info(struct img_init_info *info)
 				imgsys_scp_get_reserve_mem_dma(WPE_MEM_C_ID);
 	info->module_info[IMG_MODULE_WPE].c_wbuf_sz =
 				imgsys_scp_get_reserve_mem_size(WPE_MEM_C_ID);
-	info->module_info[IMG_MODULE_WPE].c_wbuf_fd = 0;
 	info->module_info[IMG_MODULE_WPE].t_wbuf =
 				imgsys_scp_get_reserve_mem_phys(WPE_MEM_T_ID);
 	info->module_info[IMG_MODULE_WPE].t_wbuf_dma =
 				imgsys_scp_get_reserve_mem_dma(WPE_MEM_T_ID);
 	info->module_info[IMG_MODULE_WPE].t_wbuf_sz =
 				imgsys_scp_get_reserve_mem_size(WPE_MEM_T_ID);
-	info->module_info[IMG_MODULE_WPE].t_wbuf_fd = 0;
 
 	/* TRAW */
 	info->module_info[IMG_MODULE_TRAW].c_wbuf =
@@ -244,14 +242,12 @@ int imgsys_scp_get_reserve_mem_info(struct img_init_info *info)
 				imgsys_scp_get_reserve_mem_dma(TRAW_MEM_C_ID);
 	info->module_info[IMG_MODULE_TRAW].c_wbuf_sz =
 				imgsys_scp_get_reserve_mem_size(TRAW_MEM_C_ID);
-	info->module_info[IMG_MODULE_TRAW].c_wbuf_fd = 0;
 	info->module_info[IMG_MODULE_TRAW].t_wbuf =
 				imgsys_scp_get_reserve_mem_phys(TRAW_MEM_T_ID);
 	info->module_info[IMG_MODULE_TRAW].t_wbuf_dma =
 				imgsys_scp_get_reserve_mem_dma(TRAW_MEM_T_ID);
 	info->module_info[IMG_MODULE_TRAW].t_wbuf_sz =
 				imgsys_scp_get_reserve_mem_size(TRAW_MEM_T_ID);
-	info->module_info[IMG_MODULE_TRAW].t_wbuf_fd = 0;
 
 	/* DIP */
 	info->module_info[IMG_MODULE_DIP].c_wbuf =
@@ -260,14 +256,12 @@ int imgsys_scp_get_reserve_mem_info(struct img_init_info *info)
 				imgsys_scp_get_reserve_mem_dma(DIP_MEM_C_ID);
 	info->module_info[IMG_MODULE_DIP].c_wbuf_sz =
 				imgsys_scp_get_reserve_mem_size(DIP_MEM_C_ID);
-	info->module_info[IMG_MODULE_DIP].c_wbuf_fd = 0;
 	info->module_info[IMG_MODULE_DIP].t_wbuf =
 				imgsys_scp_get_reserve_mem_phys(DIP_MEM_T_ID);
 	info->module_info[IMG_MODULE_DIP].t_wbuf_dma =
 				imgsys_scp_get_reserve_mem_dma(DIP_MEM_T_ID);
 	info->module_info[IMG_MODULE_DIP].t_wbuf_sz =
 				imgsys_scp_get_reserve_mem_size(DIP_MEM_T_ID);
-	info->module_info[IMG_MODULE_DIP].t_wbuf_fd = 0;
 
 	/* PQDIP */
 	info->module_info[IMG_MODULE_PQDIP].c_wbuf =
@@ -276,14 +270,12 @@ int imgsys_scp_get_reserve_mem_info(struct img_init_info *info)
 				imgsys_scp_get_reserve_mem_dma(PQDIP_MEM_C_ID);
 	info->module_info[IMG_MODULE_PQDIP].c_wbuf_sz =
 				imgsys_scp_get_reserve_mem_size(PQDIP_MEM_C_ID);
-	info->module_info[IMG_MODULE_PQDIP].c_wbuf_fd = 0;
 	info->module_info[IMG_MODULE_PQDIP].t_wbuf =
 				imgsys_scp_get_reserve_mem_phys(PQDIP_MEM_T_ID);
 	info->module_info[IMG_MODULE_PQDIP].t_wbuf_dma =
 				imgsys_scp_get_reserve_mem_dma(PQDIP_MEM_T_ID);
 	info->module_info[IMG_MODULE_PQDIP].t_wbuf_sz =
 				imgsys_scp_get_reserve_mem_size(PQDIP_MEM_T_ID);
-	info->module_info[IMG_MODULE_PQDIP].t_wbuf_fd = 0;
 
 	/* GCE command */
 	info->g_wbuf = imgsys_scp_get_reserve_mem_phys(IMG_MEM_G_ID);

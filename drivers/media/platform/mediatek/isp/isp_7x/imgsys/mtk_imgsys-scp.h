@@ -27,10 +27,10 @@
 struct object_info {
 	union {
 		struct send {
-			u32 ipi: 5;  // IPI ID
-			u32 ack: 1;  // Acknowledgment flag
-			u32 req: 10; // Media request ID
-			u32 seq: 16; // Sequence number
+			u32 ipi: 5;  /* IPI ID */
+			u32 ack: 1;  /* Acknowledgment flag */
+			u32 req: 10; /* Media request ID */
+			u32 seq: 16; /* Sequence number */
 		} __packed send;
 		u32 cmd; // Combined command representation
 	};
@@ -65,35 +65,20 @@ enum img_mem_id {
 	IMG_MEM_ID_COUNT,	/* Total number of memory IDs */
 };
 
-/*
- * enum imgsys_ipi_id - the id of inter-processor interrupt
+/**
+ * enum imgsys_ipi_id - Enumeration of IPI (Inter-Processor Interrupt) IDs for image system
+ * @IPI_IMGSYS_INIT_ID: ID for initializing the image system
+ * @IPI_IMGSYS_FRAME_ID: ID for processing a frame
+ * @IPI_IMGSYS_DEQUE_DONE_ID: ID for indicating frame dequeuing is done
+ * @IPI_IMGSYS_DEINIT_ID: ID for deinitializing the image system
+ * @IPI_MAX_ID: Maximum ID value, used for boundary checking
  */
 enum imgsys_ipi_id {
-	IPI_INIT_ID = 0,
-	IPI_ISP_CMD_ID,
-	IPI_ISP_FRAME_ID,
-	IPI_DIP_INIT_ID,
-	IPI_IMGSYS_INIT_ID = IPI_DIP_INIT_ID,
-	IPI_DIP_FRAME_ID,
-	IPI_IMGSYS_FRAME_ID = IPI_DIP_FRAME_ID,
-	IPI_DIP_HW_TIMEOUT_ID,
-	IPI_IMGSYS_HW_TIMEOUT_ID = IPI_DIP_HW_TIMEOUT_ID,
-	IPI_IMGSYS_SW_TIMEOUT_ID,
-	IPI_DIP_DEQUE_DUMP_ID,
-	IPI_IMGSYS_DEQUE_DONE_ID,
-	IPI_IMGSYS_DEINIT_ID,
-	IPI_IMGSYS_IOVA_FDS_ADD_ID,
-	IPI_IMGSYS_IOVA_FDS_DEL_ID,
-	IPI_IMGSYS_UVA_FDS_ADD_ID,
-	IPI_IMGSYS_UVA_FDS_DEL_ID,
-	IPI_IMGSYS_SET_CONTROL_ID,
-	IPI_IMGSYS_GET_CONTROL_ID,
-	IPI_IMGSYS_CLEAR_HWTOKEN_ID,
-	IPI_FD_CMD_ID,
-	IPI_FD_FRAME_ID,
-	IPI_RSC_INIT_ID,
-	IPI_RSC_FRAME_ID,
-	IPI_MAX_ID,
+    IPI_IMGSYS_INIT_ID = 0,       /* ID for initializing the image system */
+    IPI_IMGSYS_FRAME_ID,          /* ID for processing a frame */
+    IPI_IMGSYS_DEQUE_DONE_ID,     /* ID for indicating frame dequeuing is done */
+    IPI_IMGSYS_DEINIT_ID,         /* ID for deinitializing the image system */
+    IPI_MAX_ID,                   /* Maximum ID value, used for boundary checking */
 };
 
 

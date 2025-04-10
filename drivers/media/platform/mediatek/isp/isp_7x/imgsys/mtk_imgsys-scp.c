@@ -330,7 +330,7 @@ int imgsys_scp_send(struct mtk_imgsys_dev *imgsys_dev,
 	dev_dbg(imgsys_dev->dev, "%s id:%d len %d\n",
 		__func__, id, len);
 
-	if (id < IPI_INIT_ID || id >= IPI_MAX_ID ||
+	if (id < IPI_IMGSYS_INIT_ID || id >= IPI_MAX_ID ||
 	    len > sizeof(send_obj.share_data) || !buf) {
 		dev_info(imgsys_dev->dev,
 			 "%s failed to send scp message (Invalid arg.), len/sz(%d/%zu)\n",

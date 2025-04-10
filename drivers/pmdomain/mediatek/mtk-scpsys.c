@@ -2532,7 +2532,7 @@ static const struct scp_domain_data scp_domain_mt8189_spm_data[] = {
 		},
 		.clk_id = {CLK_VDEC},
 		.subsys_clk_prefix = "vdec",
-		.caps = MTK_SCPD_IS_PWR_CON_ON,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_KEEP_DEFAULT_OFF,
 	},
 	[MT8189_POWER_DOMAIN_VEN0] = {
 		.name = "ven0",
@@ -2545,7 +2545,7 @@ static const struct scp_domain_data scp_domain_mt8189_spm_data[] = {
 			BUS_PROT_IGN(MT8189_BP_IFR_TYPE, 0x0C24, 0x0C28, 0x0C20, 0x0C2C,
 				MT8189_TOP_AXI_PROT_EN_MMSYS_STA_1_VEN0),
 		},
-		.caps = MTK_SCPD_IS_PWR_CON_ON | MT8189_DEFAULT_CAP,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_KEEP_DEFAULT_OFF | MT8189_DEFAULT_CAP,
 	},
 	[MT8189_POWER_DOMAIN_CAM_MAIN] = {
 		.name = "cam-main",
@@ -2583,7 +2583,7 @@ static const struct scp_domain_data scp_domain_mt8189_spm_data[] = {
 			BUS_PROT_IGN(MT8189_BP_IFR_TYPE, 0x0C14, 0x0C18, 0x0C10, 0x0C1C,
 				MT8189_TOP_AXI_PROT_EN_MMSYS_STA_0_MDP0),
 		},
-		.caps = MTK_SCPD_IS_PWR_CON_ON | MT8189_DEFAULT_CAP,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_KEEP_DEFAULT_OFF | MT8189_DEFAULT_CAP,
 	},
 	[MT8189_POWER_DOMAIN_DISP] = {
 		.name = "disp",
@@ -2654,13 +2654,12 @@ static const struct scp_domain_data scp_domain_mt8189_spm_data[] = {
 			BUS_PROT_IGN(MT8189_BP_IFR_TYPE, 0x0C84, 0x0C88, 0x0C80, 0x0C8C,
 				MT8189_TOP_AXI_PROT_EN_PERISYS_STA_0_SSUSB),
 		},
-		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_ACTIVE_WAKEUP |
-				MTK_SCPD_KEEP_DEFAULT_OFF | MT8189_DEFAULT_CAP,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_ACTIVE_WAKEUP | MT8189_DEFAULT_CAP,
 	},
 	[MT8189_POWER_DOMAIN_MFG0] = {
 		.name = "mfg0",
 		.ctl_offs = 0xEB4,
-		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_KEEP_DEFAULT_OFF | MT8189_DEFAULT_CAP,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MT8189_DEFAULT_CAP,
 	},
 	[MT8189_POWER_DOMAIN_MFG1] = {
 		.name = "mfg1",
@@ -2677,29 +2676,29 @@ static const struct scp_domain_data scp_domain_mt8189_spm_data[] = {
 			BUS_PROT_IGN(MT8189_EMICFG_AO_MEM_TYPE, 0x0084, 0x0088, 0x0080, 0x008C,
 				MT8189_AXI_PROT_EN_MFG1),
 		},
-		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_KEEP_DEFAULT_OFF | MT8189_DEFAULT_CAP,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MT8189_DEFAULT_CAP,
 	},
 	[MT8189_POWER_DOMAIN_MFG2] = {
 		.name = "mfg2",
 		.ctl_offs = 0xEBC,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_KEEP_DEFAULT_OFF | MT8189_DEFAULT_CAP,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MT8189_DEFAULT_CAP,
 	},
 	[MT8189_POWER_DOMAIN_MFG3] = {
 		.name = "mfg3",
 		.ctl_offs = 0xEC0,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_KEEP_DEFAULT_OFF | MT8189_DEFAULT_CAP,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MT8189_DEFAULT_CAP,
 	},
 	[MT8189_POWER_DOMAIN_EDP_TX_DORMANT] = {
 		.name = "edp-tx-dormant",
 		.ctl_offs = 0xF70,
 		.sram_slp_bits = GENMASK(9, 9),
 		.sram_slp_ack_bits = 0,
-		.caps = MTK_SCPD_SRAM_ISO | MTK_SCPD_SRAM_SLP | MTK_SCPD_IS_PWR_CON_ON
-				| MTK_SCPD_KEEP_DEFAULT_OFF | MT8189_DEFAULT_CAP,
+		.caps = MTK_SCPD_SRAM_ISO | MTK_SCPD_SRAM_SLP | MTK_SCPD_IS_PWR_CON_ON |
+			MT8189_DEFAULT_CAP,
 	},
 	[MT8189_POWER_DOMAIN_PCIE] = {
 		.name = "pcie",

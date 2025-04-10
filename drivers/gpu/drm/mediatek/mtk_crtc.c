@@ -271,7 +271,7 @@ void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 
 	mutex_lock(&mtk_crtc->hw_lock);
 	mtk_crtc->sec_on = false;
-	dev_dbg(crtc->dev->dev, "crtc-%d disable secure plane!\n", drm_crtc_index(crtc));
+	dev_err(crtc->dev->dev, "crtc-%d disable secure plane!\n", drm_crtc_index(crtc));
 	mutex_unlock(&mtk_crtc->hw_lock);
 #endif
 }
@@ -331,6 +331,7 @@ static void mtk_crtc_plane_switch_sec_state(struct drm_crtc *crtc,
 
 	mutex_lock(&mtk_crtc->hw_lock);
 	mtk_crtc->sec_on = true;
+	dev_err(crtc->dev->dev, "crtc-%d enable secure plane!\n", drm_crtc_index(crtc));
 	mutex_unlock(&mtk_crtc->hw_lock);
 #endif
 }
@@ -1174,7 +1175,7 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 	int mmsys_cnt = 0;
 	struct mtk_drm_private *priv;
 
-	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	pr_err("%s %d\n", __func__, crtc->base.id);
 
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (mtk_crtc->exist[i])
@@ -1245,7 +1246,7 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 	int i, ret;
 	int mmsys_cnt = 0;
 
-	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	pr_err("%s %d\n", __func__, crtc->base.id);
 	if (!mtk_crtc->enabled)
 		return;
 

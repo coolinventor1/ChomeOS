@@ -539,6 +539,8 @@ static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 	unsigned long flags;
 	u32 idx = CMDQ_THR_IDX(thread, cmdq);
 
+	dev_err(chan->mbox->dev, "cmdq_mbox_shutdown thread idx=%d\n", idx);
+
 	WARN_ON(pm_runtime_get_sync(cmdq->mbox.dev) < 0);
 
 	if (CMDQ_IS_SECURE_THREAD(idx, cmdq)) {

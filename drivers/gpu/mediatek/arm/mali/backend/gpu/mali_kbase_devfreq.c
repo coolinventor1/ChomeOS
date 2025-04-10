@@ -675,7 +675,7 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 	mtk_devfreq_governor_update_profile(dp);
 
 	kbdev->devfreq = devfreq_add_device(kbdev->dev, dp,
-				MTK_GPU_DEVFREQ_GOVERNOR_GPUEB, NULL);
+				"performance", NULL);
 #else
 	kbdev->devfreq = devfreq_add_device(kbdev->dev, dp, "simple_ondemand", NULL);
 #endif /* MALI_MTK_DEVFREQ_GOVERNOR */

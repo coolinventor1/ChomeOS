@@ -17,3 +17,4 @@ obj-$(CONFIG_MTK_VDISP) += mtk-vdisp.o
 obj-$(CONFIG_MTK_VMM) += mtk-vmm-drv.o
 obj-$(CONFIG_MTK_MMDVFS) += mtk-mmdvfs-v3.o
 ccflags-y += -I$(srctree)/drivers/clk/mediatek/
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/mmdebug

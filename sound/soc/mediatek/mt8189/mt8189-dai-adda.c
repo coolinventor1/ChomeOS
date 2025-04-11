@@ -2,7 +2,7 @@
 /*
  *  MediaTek ALSA SoC Audio DAI ADDA Control
  *
- *  Copyright (c) 2024 MediaTek Inc.
+ *  Copyright (c) 2025 MediaTek Inc.
  *  Author: Darren Ye <darren.ye@mediatek.com>
  */
 
@@ -10,7 +10,6 @@
 #include <linux/delay.h>
 #include "mt8189-afe-clk.h"
 #include "mt8189-afe-common.h"
-#include "mt8189-afe-gpio.h"
 #include "mt8189-interconnection.h"
 
 //#define MTKAIF4 //for  mt6338
@@ -105,23 +104,6 @@ struct mtk_afe_adda_priv {
 	int dl_rate;
 	int ul_rate;
 };
-
-static struct mtk_afe_adda_priv *get_adda_priv_by_name(struct mtk_base_afe *afe,
-		const char *name)
-{
-	struct mt8189_afe_private *afe_priv = afe->platform_priv;
-	int dai_id;
-
-	if (strncmp(name, "aud_dl0_dac_hires_clk", 21) == 0 ||
-	    strncmp(name, "aud_ul0_adc_hires_clk", 21) == 0)
-		dai_id = MT8189_DAI_ADDA;
-	else if (strncmp(name, "aud_dl1_dac_hires_clk", 21) == 0)
-		dai_id = MT8189_DAI_ADDA_CH34;
-	else
-		return NULL;
-
-	return afe_priv->dai_priv[dai_id];
-}
 
 static unsigned int adda_dl_rate_transform(struct mtk_base_afe *afe,
 		unsigned int rate)
@@ -427,10 +409,10 @@ static int mtk_adda_ul_src_dmic(struct mtk_base_afe *afe, int id)
 	regmap_update_bits(afe->regmap, reg1,
 			   ADDA_UL_POSTIVEGAIN_MASK_SFT,
 			   0x0 << ADDA_UL_POSTIVEGAIN_SFT);
-	/* gain_mode = 0x10: Add 0.5 gain at CIC output */
+	/* gain_mode = 0x02: Add 0.5 gain at CIC output */
 	regmap_update_bits(afe->regmap, reg1,
 			   GAIN_MODE_MASK_SFT,
-			   0x0 << GAIN_MODE_SFT);
+			   0x02 << GAIN_MODE_SFT);
 	return 0;
 }
 
@@ -448,7 +430,7 @@ static int mtk_adda_ul_event(struct snd_soc_dapm_widget *w,
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
-		mt8189_afe_gpio_request(afe, true, MT8189_DAI_ADDA, 1);
+		// mt8189_afe_gpio_request(afe, true, MT8189_DAI_ADDA, 1);
 
 		/* update setting to dmic */
 		if (mtkaif_dmic) {
@@ -466,7 +448,7 @@ static int mtk_adda_ul_event(struct snd_soc_dapm_widget *w,
 	case SND_SOC_DAPM_POST_PMD:
 		/* should delayed 1/fs(smallest is 8k) = 125us before afe off */
 		udelay(125);
-		mt8189_afe_gpio_request(afe, false, MT8189_DAI_ADDA, 1);
+		// mt8189_afe_gpio_request(afe, false, MT8189_DAI_ADDA, 1);
 
 		/* reset dmic */
 		afe_priv->mtkaif_dmic = 0;
@@ -490,15 +472,15 @@ static int mtk_adda_ul_ap_dmic_event(struct snd_soc_dapm_widget *w,
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
-		mt8189_afe_gpio_request(afe, true, MT8189_DAI_ADDA, 1);
+		// mt8189_afe_gpio_request(afe, true, MT8189_DAI_ADDA, 1);
 		//mtk_adda_ul_src_dmic(afe, MT8189_DAI_AP_DMIC);
-		mt8189_afe_gpio_request(afe, true, MT8189_DAI_AP_DMIC, 1);
+		// mt8189_afe_gpio_request(afe, true, MT8189_DAI_AP_DMIC, 1);
 		break;
 	case SND_SOC_DAPM_POST_PMD:
 		/* should delayed 1/fs(smallest is 8k) = 125us before afe off */
 		udelay(125);
-		mt8189_afe_gpio_request(afe, false, MT8189_DAI_ADDA, 1);
-		mt8189_afe_gpio_request(afe, false, MT8189_DAI_AP_DMIC, 1);
+		// mt8189_afe_gpio_request(afe, false, MT8189_DAI_ADDA, 1);
+		// mt8189_afe_gpio_request(afe, false, MT8189_DAI_AP_DMIC, 1);
 
 		break;
 	default:
@@ -525,13 +507,13 @@ static int mtk_adda_ch34_ul_ap_dmic_event(struct snd_soc_dapm_widget *w,
 	case SND_SOC_DAPM_PRE_PMU:
 		//mt8189_afe_gpio_request(afe, true, MT8189_DAI_ADDA_CH34, 1);
 		//mtk_adda_ul_src_dmic(afe, MT6985_DAI_AP_DMIC_CH34);
-		mt8189_afe_gpio_request(afe, true, MT8189_DAI_AP_DMIC_CH34, 1);
+		// mt8189_afe_gpio_request(afe, true, MT8189_DAI_AP_DMIC_CH34, 1);
 		break;
 	case SND_SOC_DAPM_POST_PMD:
 		/* should delayed 1/fs(smallest is 8k) = 125us before afe off */
 		udelay(125);
 		//mt8189_afe_gpio_request(afe, false, MT8189_DAI_ADDA_CH34, 1);
-		mt8189_afe_gpio_request(afe, false, MT8189_DAI_AP_DMIC_CH34, 1);
+		// mt8189_afe_gpio_request(afe, false, MT8189_DAI_AP_DMIC_CH34, 1);
 		break;
 	default:
 		break;
@@ -567,12 +549,10 @@ static int mtk_adda_pad_top_event(struct snd_soc_dapm_widget *w,
 static bool is_adda_mtkaif_need_phase_delay(struct mt8189_afe_private *afe_priv)
 {
 	if (afe_priv->mtkaif_chosen_phase[0] < 0) {
-		AUDIO_AEE("adda mtkaif miso0 calib fail");
 		return false;
 	}
 
 	if (afe_priv->mtkaif_chosen_phase[1] < 0) {
-		AUDIO_AEE("adda mtkaif miso1 calib fail");
 		return false;
 	}
 
@@ -628,7 +608,6 @@ static int mtk_adda_mtkaif_cfg_event(struct snd_soc_dapm_widget *w,
 			break;
 		} else if (strcmp(w->name, "ADDA6_MTKAIF_CFG") == 0 &&
 			   afe_priv->mtkaif_chosen_phase[2] < 0) {
-			AUDIO_AEE("adda6 mtkaif calib fail");
 			dev_info(afe->dev,
 				 "%s(), check adda6 mtkaif_chosen_phase[2]:%d\n",
 				 __func__,
@@ -711,12 +690,12 @@ static int mtk_adda_dl_event(struct snd_soc_dapm_widget *w,
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
-		mt8189_afe_gpio_request(afe, true, MT8189_DAI_ADDA, 0);
+		// mt8189_afe_gpio_request(afe, true, MT8189_DAI_ADDA, 0);
 		break;
 	case SND_SOC_DAPM_POST_PMD:
 		/* should delayed 1/fs(smallest is 8k) = 125us before afe off */
 		udelay(125);
-		mt8189_afe_gpio_request(afe, false, MT8189_DAI_ADDA, 0);
+		// mt8189_afe_gpio_request(afe, false, MT8189_DAI_ADDA, 0);
 		break;
 	default:
 		break;
@@ -1086,54 +1065,7 @@ static const struct snd_soc_dapm_widget mtk_dai_adda_widgets[] = {
 	SND_SOC_DAPM_INPUT("ADDA_DUMMY_IN"),
 	SND_SOC_DAPM_MUX("ADDA_In_Mux",
 			 SND_SOC_NOPM, 0, 0, &adda_in_mux_control),
-
-	/* clock */
-	SND_SOC_DAPM_CLOCK_SUPPLY("top_mux_audio_h"),
-
-	SND_SOC_DAPM_CLOCK_SUPPLY("aud_dl0_dac_clk"),
-	SND_SOC_DAPM_CLOCK_SUPPLY("aud_dl0_dac_hires_clk"),
-	SND_SOC_DAPM_CLOCK_SUPPLY("aud_dl0_dac_predis_clk"),
-
-	SND_SOC_DAPM_CLOCK_SUPPLY("aud_ul0_adc_clk"),
-	SND_SOC_DAPM_CLOCK_SUPPLY("aud_ul0_adc_hires_clk"),
 };
-
-#define HIRES_THRESHOLD 48000
-static int mtk_afe_dac_hires_connect(struct snd_soc_dapm_widget *source,
-				     struct snd_soc_dapm_widget *sink)
-{
-	struct snd_soc_dapm_widget *w = source;
-	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
-	struct mtk_afe_adda_priv *adda_priv;
-
-	adda_priv = get_adda_priv_by_name(afe, w->name);
-
-	if (!adda_priv) {
-		AUDIO_AEE("adda_priv == NULL");
-		return 0;
-	}
-
-	return (adda_priv->dl_rate > HIRES_THRESHOLD) ? 1 : 0;
-}
-
-static int mtk_afe_adc_hires_connect(struct snd_soc_dapm_widget *source,
-				     struct snd_soc_dapm_widget *sink)
-{
-	struct snd_soc_dapm_widget *w = source;
-	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
-	struct mtk_afe_adda_priv *adda_priv;
-
-	adda_priv = get_adda_priv_by_name(afe, w->name);
-
-	if (!adda_priv) {
-		AUDIO_AEE("adda_priv == NULL");
-		return 0;
-	}
-
-	return (adda_priv->ul_rate > HIRES_THRESHOLD) ? 1 : 0;
-}
 
 static const struct snd_soc_dapm_route mtk_dai_adda_routes[] = {
 	/* playback */
@@ -1170,11 +1102,6 @@ static const struct snd_soc_dapm_route mtk_dai_adda_routes[] = {
 
 	{"ADDA_DL_CH1", "DL24_CH1", "DL24"},
 	{"ADDA_DL_CH2", "DL24_CH2", "DL24"},
-
-	//{"ADDA_DL_CH1", "HW_SRC_2_OUT_CH1", "Hostless_HW_SRC_2_IN_DL"},
-	//{"ADDA_DL_CH2", "HW_SRC_2_OUT_CH2", "Hostless_HW_SRC_2_IN_DL"},
-	//{"ADDA_DL_CH3", "HW_SRC_2_OUT_CH1", "Hostless_HW_SRC_2_IN_DL"},
-	//{"ADDA_DL_CH4", "HW_SRC_2_OUT_CH2", "Hostless_HW_SRC_2_IN_DL"},
 
 	{"ADDA Playback", NULL, "ADDA_DL_CH1"},
 	{"ADDA Playback", NULL, "ADDA_DL_CH2"},
@@ -1252,22 +1179,6 @@ static const struct snd_soc_dapm_route mtk_dai_adda_routes[] = {
 	{"ADDA_In_Mux", "Dummy_Widget", "ADDA_DUMMY_IN"},
 	{"ADDA_Out_Mux", "Dummy_Widget", "ADDA Playback"},
 	{"ADDA_DUMMY_OUT", NULL, "ADDA_Out_Mux"},
-
-	/* clk */
-	{"ADDA Playback", NULL, "aud_dl0_dac_clk"},
-	{"ADDA Playback", NULL, "aud_dl0_dac_predis_clk"},
-	{"ADDA Playback", NULL, "aud_dl0_dac_hires_clk",
-	 mtk_afe_dac_hires_connect},
-
-	{"ADDA Capture Enable", NULL, "aud_ul0_adc_clk"},
-	{"ADDA Capture Enable", NULL, "aud_ul0_adc_hires_clk",
-	 mtk_afe_adc_hires_connect},
-
-	/* hires source from apll1 */
-	{"top_mux_audio_h", NULL, APLL2_W_NAME},
-
-	{"aud_dl0_dac_hires_clk", NULL, "top_mux_audio_h"},
-	{"aud_ul0_adc_hires_clk", NULL, "top_mux_audio_h"},
 };
 
 /* dai ops */
@@ -1291,7 +1202,6 @@ static int mtk_dai_adda_hw_params(struct snd_pcm_substream *substream,
 		 rate);
 
 	if (!adda_priv) {
-		AUDIO_AEE("adda_priv == NULL");
 		return -EINVAL;
 	}
 
@@ -1604,13 +1514,37 @@ static struct snd_soc_dai_driver mtk_dai_adda_driver[] = {
 	},
 };
 
+static int init_adda_priv_data(struct mtk_base_afe *afe)
+{
+	struct mt8189_afe_private *afe_priv = afe->platform_priv;
+	struct mtk_afe_adda_priv *adda_priv;
+	static const int adda_dai_list[] = {
+		MT8189_DAI_ADDA,
+		MT8189_DAI_ADDA_CH34,
+	};
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(adda_dai_list); i++) {
+		adda_priv = devm_kzalloc(afe->dev,
+					 sizeof(struct mtk_afe_adda_priv),
+					 GFP_KERNEL);
+		if (!adda_priv)
+			return -ENOMEM;
+
+		afe_priv->dai_priv[adda_dai_list[i]] = adda_priv;
+	}
+
+	/* ap dmic priv share with adda */
+	afe_priv->dai_priv[MT8189_DAI_AP_DMIC] =
+		afe_priv->dai_priv[MT8189_DAI_ADDA];
+	afe_priv->dai_priv[MT8189_DAI_AP_DMIC_CH34] =
+		afe_priv->dai_priv[MT8189_DAI_ADDA_CH34];
+
+	return 0;
+}
 int mt8189_dai_adda_register(struct mtk_base_afe *afe)
 {
 	struct mtk_base_afe_dai *dai;
-	struct mt8189_afe_private *afe_priv = afe->platform_priv;
-	int ret;
-
-	dev_info(afe->dev, "%s() successfully start\n", __func__);
 
 	dai = devm_kzalloc(afe->dev, sizeof(*dai), GFP_KERNEL);
 	if (!dai)
@@ -1628,31 +1562,6 @@ int mt8189_dai_adda_register(struct mtk_base_afe *afe)
 	dai->dapm_routes = mtk_dai_adda_routes;
 	dai->num_dapm_routes = ARRAY_SIZE(mtk_dai_adda_routes);
 
-	/* set dai priv */
-	ret = mt8189_dai_set_priv(afe, MT8189_DAI_ADDA,
-				  sizeof(struct mtk_afe_adda_priv), NULL);
-	if (ret)
-		return ret;
-
-	ret = mt8189_dai_set_priv(afe, MT8189_DAI_ADDA_CH34,
-				  sizeof(struct mtk_afe_adda_priv), NULL);
-	if (ret)
-		return ret;
-	/* get ap mic type */
-	ret = of_property_read_u32(afe->dev->of_node, "mediatek,ap-dmic",
-				   &afe_priv->ap_dmic);
-	if (ret) {
-		dev_info(afe->dev, "%s() failed to read ap_dmic, default not support\n",
-			 __func__);
-		afe_priv->ap_dmic = 0;
-	}
-
-	/* ap dmic priv share with adda */
-	afe_priv->dai_priv[MT8189_DAI_AP_DMIC] =
-		afe_priv->dai_priv[MT8189_DAI_ADDA];
-	afe_priv->dai_priv[MT8189_DAI_AP_DMIC_CH34] =
-		afe_priv->dai_priv[MT8189_DAI_ADDA_CH34];
-
-	return 0;
+	return init_adda_priv_data(afe);
 }
 

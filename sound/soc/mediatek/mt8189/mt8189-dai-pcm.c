@@ -2,14 +2,13 @@
 /*
  *  MediaTek ALSA SoC Audio DAI I2S Control
  *
- *  Copyright (c) 2024 MediaTek Inc.
+ *  Copyright (c) 2025 MediaTek Inc.
  *  Author: Darren Ye <darren.ye@mediatek.com>
  */
 
 #include <linux/regmap.h>
 #include <sound/pcm_params.h>
 #include "mt8189-afe-common.h"
-#include "mt8189-afe-gpio.h"
 #include "mt8189-interconnection.h"
 
 enum AUD_TX_LCH_RPT {
@@ -133,10 +132,10 @@ static int mtk_pcm_en_event(struct snd_soc_dapm_widget *w,
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
-		mt8189_afe_gpio_request(afe, true, MT8189_DAI_PCM_0, 0);
+		// mt8189_afe_gpio_request(afe, true, MT8189_DAI_PCM_0, 0);
 		break;
 	case SND_SOC_DAPM_POST_PMD:
-		mt8189_afe_gpio_request(afe, false, MT8189_DAI_PCM_0, 0);
+		// mt8189_afe_gpio_request(afe, false, MT8189_DAI_PCM_0, 0);
 		break;
 	default:
 		break;
@@ -188,6 +187,25 @@ static const struct snd_soc_dapm_route mtk_dai_pcm_routes[] = {
 	{"PCM_0_PB_CH4", "DL_24CH_CH1", "DL_24CH"},
 };
 
+static unsigned int pcm_rate_transform(struct device *dev,
+				       unsigned int rate)
+{
+	switch (rate) {
+	case 8000:
+		return MTK_AFE_PCM_RATE_8K;
+	case 16000:
+		return MTK_AFE_PCM_RATE_16K;
+	case 32000:
+		return MTK_AFE_PCM_RATE_32K;
+	case 48000:
+		return MTK_AFE_PCM_RATE_48K;
+	default:
+		dev_info(dev, "rate %u invalid, use %d\n",
+			 rate, MTK_AFE_PCM_RATE_48K);
+		return MTK_AFE_PCM_RATE_48K;
+	}
+}
+
 /* dai ops */
 static int mtk_dai_pcm_hw_params(struct snd_pcm_substream *substream,
 				 struct snd_pcm_hw_params *params,
@@ -195,7 +213,7 @@ static int mtk_dai_pcm_hw_params(struct snd_pcm_substream *substream,
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	unsigned int rate = params_rate(params);
-	unsigned int rate_reg = mt8189_rate_transform(afe->dev, rate, dai->id);
+	unsigned int rate_reg = pcm_rate_transform(afe->dev, rate);
 	unsigned int pcm_con0 = 0;
 	unsigned int pcm_con1 = 0;
 
@@ -205,14 +223,8 @@ static int mtk_dai_pcm_hw_params(struct snd_pcm_substream *substream,
 		 substream->stream,
 		 rate,
 		 rate_reg,
-		 //dai->playback_widget->active,
 		 dai->stream[SNDRV_PCM_STREAM_PLAYBACK].active,
-		 //dai->capture_widget->active);
 		 dai->stream[SNDRV_PCM_STREAM_CAPTURE].active);
-
-	//if (dai->playback_widget->active || dai->capture_widget->active)
-	//if (dai->stream[SNDRV_PCM_STREAM_PLAYBACK].active || dai->stream[SNDRV_PCM_STREAM_CAPTURE].active)
-	//	return 0;
 
 	switch (dai->id) {
 	case MT8189_DAI_PCM_0:
@@ -227,7 +239,7 @@ static int mtk_dai_pcm_hw_params(struct snd_pcm_substream *substream,
 		/* no pcm0 on IPM2.0 only for lpbk debug */
 		pcm_con0 |= AUD_PCM_CLOCK_MASTER_MODE << PCM0_SLAVE_SFT;
 		pcm_con0 |= rate_reg << PCM0_MODE_SFT;
-		//pcm_con0 |= AUD_PCM_FMT_PCM_MODE_B << PCM0_FMT_SFT;
+		/* pcm_con0 |= AUD_PCM_FMT_PCM_MODE_B << PCM0_FMT_SFT; */
 		pcm_con0 |= AUD_PCM_FMT_I2S << PCM0_FMT_SFT;
 
 		regmap_update_bits(afe->regmap, AFE_PCM0_INTF_CON0,
@@ -285,8 +297,6 @@ static struct snd_soc_dai_driver mtk_dai_pcm_driver[] = {
 int mt8189_dai_pcm_register(struct mtk_base_afe *afe)
 {
 	struct mtk_base_afe_dai *dai;
-
-	dev_info(afe->dev, "%s() successfully start\n", __func__);
 
 	dai = devm_kzalloc(afe->dev, sizeof(*dai), GFP_KERNEL);
 	if (!dai)

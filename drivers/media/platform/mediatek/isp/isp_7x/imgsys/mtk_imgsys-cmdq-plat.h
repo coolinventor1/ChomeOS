@@ -11,8 +11,6 @@
 
 #include "mtk_imgsys-cmdq.h"
 
-#define IMGSYS_DVFS_ENABLE     (1)
-
 /* Record info definitions */
 #define GCE_REC_MAX_FRAME_BLOCK     (40)
 #define GCE_REC_MAX_TILE_BLOCK      (40)
@@ -22,34 +20,9 @@
 #define IMGSYS_REG_START	0x15000000
 #define IMGSYS_REG_END		0x1570FFFF
 
-#define IMGSYS_CMD_MAX_SZ_N	0x9000
-#define IMGSYS_CMD_MAX_SZ_V	0x50000
-
 #define IMGSYS_NOR_THD 10
-#define IMGSYS_MAX_FPS 60
 
-#define IMGSYS_VSS_FREQ_FLOOR	660000000
-#define IMGSYS_SMVR_FREQ_FLOOR	393000000
-
-#define IMGSYS_CMDQ_HW_EVENT_BEGIN	0
-#define IMGSYS_CMDQ_HW_EVENT_END	(IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_START - 1)
-#define IMGSYS_CMDQ_SW_EVENT_BEGIN	IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_POOL_START
-#define IMGSYS_CMDQ_SW_EVENT_END	IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_END
-
-#define IMGSYS_CMDQ_GPR_EVENT_BEGIN	999
-#define IMGSYS_CMDQ_GPR_EVENT_END	1008
 #define IMGSYS_CMDQ_SYNC_POOL_NUM	60
-
-#define WPE_SMI_PORT_NUM	8
-#define ME_SMI_PORT_NUM	2
-#define PQ_DIP_SMI_PORT_NUM	6
-#define TRAW_SMI_PORT_NUM	18
-#define LTRAW_SMI_PORT_NUM	7
-#define XTRAW_SMI_PORT_NUM	16
-#define DIP_SMI_PORT_NUM	39
-#define DIP0_SMI_PORT_NUM	20
-#define DIP1_SMI_PORT_NUM	19
-#define ADL_SMI_PORT_NUM	2
 
 enum mtk_imgsys_event {
 	/* HW event */
@@ -144,7 +117,6 @@ enum mtk_imgsys_event {
 	IMGSYS_CMDQ_EVENT_IMG_WPE_LITE_CQ_THR_DONE_P2_8,
 	IMGSYS_CMDQ_EVENT_IMG_WPE_LITE_CQ_THR_DONE_P2_9,
 	IMGSYS_CMDQ_EVENT_IMG_IMGSYS_IPE_ME_DONE,
-	IMGSYS_CMDQ_EVENT_IMG_ADL_TILE_DONE_EVENT,
 	/* SW event */
 	IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_START,
 	IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_WPE_EIS = IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_START,
@@ -236,8 +208,6 @@ enum mtk_imgsys_event {
 	IMGSYS_CMDQ_SYNC_TOKEN_CAMSYS_POOL_10,
 	IMGSYS_CMDQ_SYNC_TOKEN_TZMP_ISP_WAIT,
 	IMGSYS_CMDQ_SYNC_TOKEN_TZMP_ISP_SET,
-	IMGSYS_CMDQ_SYNC_TOKEN_TZMP_ADL_WAIT,
-	IMGSYS_CMDQ_SYNC_TOKEN_TZMP_ADL_SET,
 	IMGSYS_CMDQ_EVENT_MAX
 };
 
@@ -343,8 +313,6 @@ static struct imgsys_event_table imgsys_event[] = {
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_LITE_CQ_THR_DONE_P2_9, "wpe_lite_cq_thread9_frame_done"},
 	/*ME done*/
 	{IMGSYS_CMDQ_EVENT_IMG_IMGSYS_IPE_ME_DONE, "me_done"},
-	/*ADL done*/
-	{IMGSYS_CMDQ_EVENT_IMG_ADL_TILE_DONE_EVENT, "adl_tile_done"},
 	/* SW event */
 	{IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_WPE_EIS, "wpe_eis_sync_token"},
 	{IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_WPE_TNR, "wpe_tnr_sync_token"},
@@ -421,7 +389,6 @@ static struct imgsys_event_table imgsys_event[] = {
 	{IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_POOL_58, "sw_sync_token_pool_58"},
 	{IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_POOL_59, "sw_sync_token_pool_59"},
 	{IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_POOL_60, "sw_sync_token_pool_60"},
-
 	{IMGSYS_CMDQ_SYNC_TOKEN_CAMSYS_POOL_1, "sw_sync_token_camsys_pool_1"},
 	{IMGSYS_CMDQ_SYNC_TOKEN_CAMSYS_POOL_2, "sw_sync_token_camsys_pool_2"},
 	{IMGSYS_CMDQ_SYNC_TOKEN_CAMSYS_POOL_3, "sw_sync_token_camsys_pool_3"},
@@ -434,8 +401,6 @@ static struct imgsys_event_table imgsys_event[] = {
 	{IMGSYS_CMDQ_SYNC_TOKEN_CAMSYS_POOL_10, "sw_sync_token_camsys_pool_10"},
 	{IMGSYS_CMDQ_SYNC_TOKEN_TZMP_ISP_WAIT, "sw_sync_token_tzmp_isp_wait"},
 	{IMGSYS_CMDQ_SYNC_TOKEN_TZMP_ISP_SET, "sw_sync_token_tzmp_isp_set"},
-	{IMGSYS_CMDQ_SYNC_TOKEN_TZMP_ADL_WAIT, "sw_sync_token_tzmp_adl_wait"},
-	{IMGSYS_CMDQ_SYNC_TOKEN_TZMP_ADL_SET, "sw_sync_token_tzmp_adl_set"},
 	{IMGSYS_CMDQ_EVENT_MAX, "imgsys_event_max"},
 };
 

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f08df9d_0d3874ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-11T06:32:43Z",
+      "side": 1,
+      "message": "This is weird. And also not portable to other systems (such as an EVB with DPI output).\n\nThe timing signal phases look like:\n\u003e |\u003c- sync -\u003e|\u003c- back porch -\u003e|\u003c- active -\u003e|\u003c- front porch -\u003e|\u003c- sync..\n\nIt should be three distinct phases. If you say the back porch is starting before the hsync, maybe the front porch or back porch timings programmed into the hardware need to have the sync width added? It\u0027s not the first hardware to behave like this.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 59
+      },
+      "revId": "cde8d5f7ca3069641b71e227794dc8eb2f43e36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

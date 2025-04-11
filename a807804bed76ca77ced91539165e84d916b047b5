@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee1b6f1_1b617a10",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-04-11T08:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23903011_ae69a6f9",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14cf16ad_023aef4d",
@@ -83,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14a8d1e9_47a869db",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-04-11T08:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0515543e_00c45e92",
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ecd70fb_64e9781c",
@@ -100,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "731d1982_2a1ac1e1",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-04-11T08:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ecd70fb_64e9781c",
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35f73636_2325c7e0",
@@ -113,6 +173,24 @@
       "writtenOn": "2025-04-02T09:06:44Z",
       "side": 1,
       "message": "Exported symbols should have proper kerneldoc with all arguments explained.",
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ceaccc5_eee7690a",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-04-11T08:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35f73636_2325c7e0",
       "revId": "a807804bed76ca77ced91539165e84d916b047b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +218,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafd1997_ca88a69a",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-04-11T08:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c97ab7b_825865cc",
+      "range": {
+        "startLine": 250,
+        "startChar": 8,
+        "endLine": 250,
+        "endChar": 17
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "309ad860_22b165f4",
@@ -157,6 +259,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "683c9576_02fadf62",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-04-11T08:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "309ad860_22b165f4",
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3ea6e73_94dd8b06",
@@ -170,6 +290,30 @@
       "writtenOn": "2025-03-25T09:35:18Z",
       "side": 1,
       "message": "use `|\u003d` and `\u0026\u003d`",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 59
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca6ce52_7902732c",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-04-11T08:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3ea6e73_94dd8b06",
       "range": {
         "startLine": 292,
         "startChar": 0,
@@ -274,6 +418,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "559aaa6e_6cf540f8",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-04-11T08:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c7cf51e_94ed65ee",
+      "range": {
+        "startLine": 319,
+        "startChar": 1,
+        "endLine": 327,
+        "endChar": 15
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49b28d17_34fb10f8",
@@ -287,6 +455,24 @@
       "writtenOn": "2025-04-02T09:06:44Z",
       "side": 1,
       "message": "Exported symbols should have proper kerneldoc. Of note, `hrt` should be explained in detail.",
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c309a567_e0f7ddec",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-04-11T08:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b28d17_34fb10f8",
       "revId": "a807804bed76ca77ced91539165e84d916b047b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -310,6 +496,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae0993fe_2e962379",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-04-11T08:41:31Z",
+      "side": 1,
+      "message": "Yes,in function mtk_smi_larb_bw_set, we change its value.\n\n\tlarbostd \u003d larb-\u003elarb_gen-\u003eostd[larb-\u003elarbid];\n\tlarbostd[port] \u003d val;",
+      "parentUuid": "0d30531c_8994e92d",
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "931db40e_7526b96f",
         "filename": "drivers/memory/mtk-smi.c",
         "patchSetId": 15
@@ -321,6 +525,30 @@
       "writtenOn": "2025-03-25T09:35:18Z",
       "side": 1,
       "message": "alignment",
+      "range": {
+        "startLine": 746,
+        "startChar": 21,
+        "endLine": 746,
+        "endChar": 22
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a59b3b93_4c5df4c7",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-04-11T08:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "931db40e_7526b96f",
       "range": {
         "startLine": 746,
         "startChar": 21,
@@ -423,6 +651,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f073d62_f90d2d21",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-04-11T08:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c262750b_323762e6",
+      "range": {
+        "startLine": 1197,
+        "startChar": 0,
+        "endLine": 1198,
+        "endChar": 58
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e851711_85ee2de0",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-04-11T08:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e276b8e_59c014ff",
+      "range": {
+        "startLine": 1197,
+        "startChar": 1,
+        "endLine": 1198,
+        "endChar": 58
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b869667_8aea5b6d",
@@ -436,6 +712,30 @@
       "writtenOn": "2025-03-25T09:35:18Z",
       "side": 1,
       "message": "```suggestion\n\tif (init) {\n\t\tfor (i \u003d 0; i \u003c SMI_COMMON_INIT_REGS_NR \u0026\u0026 init[i].offset; i++)\n\t\t\twritel_relaxed(init[i].value, common-\u003ebase + init[i].offset);\n\t} else { /* TODO for mt8195/mt8188 */\n\t\twritel(bus_sel, common-\u003ebase + SMI_BUS_SEL);\n\t}\n```",
+      "range": {
+        "startLine": 1242,
+        "startChar": 0,
+        "endLine": 1243,
+        "endChar": 63
+      },
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a1518a_86ee68f0",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 1243,
+      "author": {
+        "id": 3349160
+      },
+      "writtenOn": "2025-04-11T08:41:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b869667_8aea5b6d",
       "range": {
         "startLine": 1242,
         "startChar": 0,

@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70cf78bd_617f2c6c",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-11T03:45:59Z",
+      "side": 1,
+      "message": "1. Doesn\u0027t that change the flow when mmdvfs is not probed? Originally, You will call clk_set_rate no matter mmdvfs is probed or not, but you will only do that when mmdvfs is probed in the new flow.\n\n2. mmdvfs_get_version returns mmdvfs_dev-\u003emmdvfs_mux_version. Before mmdvfs is probed, mmdvfs_dev is NULL and accessing mmdvfs_dev-\u003emmdvfs_mux_version will cause NULL pointer dereference.",
+      "parentUuid": "4498098f_342e4891",
+      "revId": "c3998aa3060f9190d45820b793cf1c5fc33cb71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44350997_f5d79bc7",
         "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
         "patchSetId": 11

@@ -512,6 +512,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ea45ab_1a45c811",
+        "filename": "drivers/memory/mtk-smi.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-11T08:56:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ae0993fe_2e962379",
+      "revId": "a807804bed76ca77ced91539165e84d916b047b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "931db40e_7526b96f",

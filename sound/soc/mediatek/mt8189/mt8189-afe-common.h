@@ -2,7 +2,7 @@
 /*
  * mt8189-afe-common.h  --  Mediatek 8189 audio driver definitions
  *
- *  Copyright (c) 2024 MediaTek Inc.
+ *  Copyright (c) 2025 MediaTek Inc.
  *  Author: Darren Ye <darren.ye@mediatek.com>
  */
 
@@ -13,10 +13,6 @@
 #include <linux/regmap.h>
 #include "mt8189-reg.h"
 #include "mtk-base-afe.h"
-#include "mt8189-afe-cm.h"
-
-#define SKIP_SMCC_SB
-#define AUDIO_AEE(message) WARN_ON(true)
 
 enum {
 	MTK_AFE_RATE_8K,
@@ -82,7 +78,7 @@ enum {
 };
 
 enum {
-	MT8189_MEMIF_DL0,		// 0
+	MT8189_MEMIF_DL0,
 	MT8189_MEMIF_DL1,
 	MT8189_MEMIF_DL2,
 	MT8189_MEMIF_DL3,
@@ -94,7 +90,7 @@ enum {
 	MT8189_MEMIF_DL23,
 	MT8189_MEMIF_DL24,
 	MT8189_MEMIF_DL25,
-	MT8189_MEMIF_DL_24CH,	// 12
+	MT8189_MEMIF_DL_24CH,
 	MT8189_MEMIF_VUL0,
 	MT8189_MEMIF_VUL1,
 	MT8189_MEMIF_VUL2,
@@ -109,55 +105,24 @@ enum {
 	MT8189_MEMIF_VUL24,
 	MT8189_MEMIF_VUL25,
 	MT8189_MEMIF_VUL_CM0,
-	MT8189_MEMIF_VUL_CM1,	// 27
-	MT8189_MEMIF_ETDM_IN0,	//28
-	MT8189_MEMIF_ETDM_IN1,	// 29
-	MT8189_MEMIF_HDMI,		// 30
+	MT8189_MEMIF_VUL_CM1,
+	MT8189_MEMIF_ETDM_IN0,
+	MT8189_MEMIF_ETDM_IN1,
+	MT8189_MEMIF_HDMI,
 	MT8189_MEMIF_NUM,
 	MT8189_DAI_ADDA = MT8189_MEMIF_NUM,
 	MT8189_DAI_ADDA_CH34,
 	MT8189_DAI_ADDA_CH56,
-	MT8189_DAI_AP_DMIC,			// 34
-	MT8189_DAI_AP_DMIC_CH34,	// 35
-	MT8189_DAI_CONNSYS_I2S,
-	MT8189_DAI_I2S_IN0,			// 37
-	MT8189_DAI_I2S_IN1,			// 38
-	MT8189_DAI_I2S_OUT0,		// 39
-	MT8189_DAI_I2S_OUT1,		// 40
+	MT8189_DAI_AP_DMIC,
+	MT8189_DAI_AP_DMIC_CH34,
+	MT8189_DAI_I2S_IN0,
+	MT8189_DAI_I2S_IN1,
+	MT8189_DAI_I2S_OUT0,
+	MT8189_DAI_I2S_OUT1,
 	MT8189_DAI_I2S_OUT4,
-	MT8189_DAI_FM_I2S_MASTER,
-	MT8189_DAI_HW_GAIN_0,
-	MT8189_DAI_HW_GAIN_1,
-	MT8189_DAI_HW_GAIN_2,
-	MT8189_DAI_HW_GAIN_3,
-	MT8189_DAI_SRC_0,
-	MT8189_DAI_SRC_1,
-	MT8189_DAI_SRC_2,
-	MT8189_DAI_SRC_3,
-	MT8189_DAI_SRC_4,
-	MT8189_DAI_PCM_0,		// 52
+	MT8189_DAI_PCM_0,
 	MT8189_DAI_TDM,
-	MT8189_DAI_TDM_DPTX,		// 54
-	MT8189_DAI_HOSTLESS_LPBK,
-	MT8189_DAI_HOSTLESS_FM,
-	MT8189_DAI_HOSTLESS_HW_GAIN_AAUDIO,
-	MT8189_DAI_HOSTLESS_SRC_AAUDIO,
-	MT8189_DAI_HOSTLESS_BT,
-	MT8189_DAI_HOSTLESS_SPK_INIT,
-	MT8189_DAI_HOSTLESS_IMPEDANCE,
-	MT8189_DAI_HOSTLESS_SRC_0,
-	MT8189_DAI_HOSTLESS_SRC_1,
-	MT8189_DAI_HOSTLESS_SRC_2,
-	MT8189_DAI_HOSTLESS_HW_SRC_0_OUT,
-	MT8189_DAI_HOSTLESS_HW_SRC_0_IN,
-	MT8189_DAI_HOSTLESS_HW_SRC_1_OUT,
-	MT8189_DAI_HOSTLESS_HW_SRC_1_IN,
-	MT8189_DAI_HOSTLESS_HW_SRC_2_OUT,
-	MT8189_DAI_HOSTLESS_HW_SRC_2_IN,
-	MT8189_DAI_HOSTLESS_UL1,
-	MT8189_DAI_HOSTLESS_UL2,
-	MT8189_DAI_HOSTLESS_UL3,
-	MT8189_DAI_HOSTLESS_UL4,
+	MT8189_DAI_TDM_DPTX,
 	MT8189_DAI_NUM,
 };
 
@@ -201,6 +166,7 @@ enum {
 	MT8189_IRQ_24,
 	MT8189_IRQ_25,
 	MT8189_IRQ_26,
+	MT8189_IRQ_31, // DPTX 27
 	MT8189_IRQ_NUM,
 };
 /* update irq ID (= enum) from AFE_IRQ_MCU_STATUS */
@@ -217,6 +183,12 @@ enum {
 	MT8189_TDMOUT_MCK,
 	MT8189_TDMOUT_BCK,
 	MT8189_MCK_NUM,
+};
+
+enum {
+	CM0,
+	CM1,
+	CM_NUM,
 };
 
 struct snd_pcm_substream;
@@ -296,12 +268,5 @@ int mt8189_dai_adda_register(struct mtk_base_afe *afe);
 int mt8189_dai_i2s_register(struct mtk_base_afe *afe);
 int mt8189_dai_pcm_register(struct mtk_base_afe *afe);
 int mt8189_dai_tdm_register(struct mtk_base_afe *afe);
-int mt8189_add_misc_control(struct snd_soc_component *component);
-unsigned int mt8189_general_rate_transform(struct device *dev,
-		unsigned int rate);
-unsigned int mt8189_rate_transform(struct device *dev,
-				   unsigned int rate, int aud_blk);
-int mt8189_dai_set_priv(struct mtk_base_afe *afe, int id,
-			int priv_size, const void *priv_data);
 
 #endif

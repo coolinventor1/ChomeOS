@@ -477,9 +477,25 @@
 			#clock-cells = <1>;
 		};
 
+		devapc_infra: devapc@10207000 {
+			compatible = "mediatek,mt8189-devapc";
+			reg = <0 0x10207000 0 0x1000>,
+			      <0 0x10030000 0 0x1000>; /* infra ao/pd */
+			vio-idx-num = <105>;
+			interrupts = <GIC_SPI 226 IRQ_TYPE_LEVEL_HIGH 0>;/* infra irq */
+		};
+
 		emicfg_ao_mem_clk: syscon@10270000 {
 			compatible = "mediatek,mt8189-emicfg-ao-mem", "syscon";
 			reg = <0 0x10270000 0 0x1000>;
+		};
+
+		devapc_infra1: devapc@10274000 {
+			compatible = "mediatek,mt8189-devapc";
+			reg = <0 0x10274000 0 0x1000>,
+			      <0 0x10034000 0 0x1000>; /* infra1 ao/pd */
+			vio-idx-num = <132>;
+			interrupts = <GIC_SPI 226 IRQ_TYPE_LEVEL_HIGH 0>;/* infra irq */
 		};
 
 		lvts: lvts@10315000 {
@@ -625,6 +641,14 @@
 			clock-names = "main";
 			#io-channel-cells = <1>;
 			status = "disabled";
+		};
+
+		devapc_peri: devapc@11020000 {
+			compatible = "mediatek,mt8189-devapc";
+			reg = <0 0x11020000 0 0x1000>,
+			      <0 0x1103c000 0 0x1000>; /* peri ao/pd */
+			vio-idx-num = <62>;
+			interrupts = <GIC_SPI 96 IRQ_TYPE_EDGE_RISING 0>; /* peri irq */
 		};
 
 		pericfg_ao_clk: syscon@11036000 {
@@ -2089,6 +2113,14 @@
 			#clock-cells = <1>;
 		};
 
+		devapc_vlp: devapc@1c01c000 {
+			compatible = "mediatek,mt8189-devapc";
+			reg = <0 0x1c01c000 0 0x1000>,
+			      <0 0x1c018000 0 0x1000>; /* vlp ao/pd */
+			vio-idx-num = <62>;
+			interrupts = <GIC_SPI 542 IRQ_TYPE_LEVEL_HIGH 0>; /* vlp irq */
+		};
+
 		scp: scp@1c400000 {
 			compatible = "mediatek,mt8189-scp";
 			reg = <0 0x1c400000 0 0x60000>,
@@ -2150,6 +2182,15 @@
 			compatible = "mediatek,mt8189-vadsys", "syscon";
 			reg = <0 0x1e010000 0 0x1000>;
 			#clock-cells = <1>;
+		};
+
+		devapc_adsp: devapc@1e019000 {
+			compatible = "mediatek,mt8189-devapc";
+			reg = <0 0x1e019000 0 0x1000>,
+			      <0 0x1e340000 0 0x1000>; /* adsp ao/pd */
+			vio-idx-num = <44>;
+			interrupts = <GIC_SPI 409 IRQ_TYPE_LEVEL_HIGH 0>; /* adsp irq */
+			status = "disabled";
 		};
 
 		mminfra_config_clk: syscon@1e800000 {
@@ -2225,6 +2266,14 @@
 			mediatek,smi = <&smi_disp_common>;
 			mediatek,common-id = <4>;
 			power-domains = <&scpsys MT8189_POWER_DOMAIN_MM_INFRA>;
+		};
+
+		devapc_mminfra: devapc@1e826000 {
+			compatible = "mediatek,mt8189-devapc";
+			reg = <0 0x1e826000 0 0x1000>,
+			      <0 0x1e820000 0 0x1000>; /* mminfra ao/pd */
+			vio-idx-num = <304>;
+			interrupts = <GIC_SPI 291 IRQ_TYPE_LEVEL_HIGH 0>; /* mminfra irq */
 		};
 
 		gce: gce@1e980000 {

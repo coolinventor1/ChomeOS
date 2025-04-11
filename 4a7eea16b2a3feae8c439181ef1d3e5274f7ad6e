@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84deeb82_99a881f1",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-04-11T07:09:00Z",
+      "side": 1,
+      "message": "I found resv_mem_va is remap via devm_memremap\nHence \u0027devm_ioummap\u0027here seems unnecessary.",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 32
+      },
+      "revId": "4a7eea16b2a3feae8c439181ef1d3e5274f7ad6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

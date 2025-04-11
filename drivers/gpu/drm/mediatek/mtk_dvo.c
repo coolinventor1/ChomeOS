@@ -545,7 +545,18 @@ static int mtk_dvo_bridge_attach(struct drm_bridge *bridge,
 {
 	struct mtk_dvo *dvo = bridge_to_dvo(bridge);
 	int ret = 0;
+	struct device *dev = dvo->dev;
 	dev_info(dvo->dev, "[eDPTX] %s %d\n", __func__, __LINE__);
+
+	dvo->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 0, 0);
+	if (IS_ERR(dvo->next_bridge)) {
+		dev_info(dev, "[eDPTX] Found bridge node: %pOF failed!!!!!!!!\n", dev->of_node);
+		return  dev_err_probe(dev, PTR_ERR(dvo->next_bridge),
+				     "Failed to get bridge\n");
+	}
+	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
+
+	dev_dbg(dev, "Found bridge node: %pOF\n", dvo->next_bridge->of_node);
 
 	ret = drm_bridge_attach(bridge->encoder, dvo->next_bridge,
 				&dvo->bridge, 1);
@@ -787,16 +798,6 @@ static int mtk_dvo_probe(struct platform_device *pdev)
 	if (dvo->irq < 0)
 		return dvo->irq;
 	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
-
-	dvo->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 0, 0);
-	if (IS_ERR(dvo->next_bridge)) {
-		dev_info(dev, "[eDPTX] Found bridge node: %pOF faile!!!!!!!!\n", dev->of_node);
-		return  dev_err_probe(dev, PTR_ERR(dvo->next_bridge),
-				     "Failed to get bridge\n");
-	}
-	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);
-
-	dev_dbg(dev, "Found bridge node: %pOF\n", dvo->next_bridge->of_node);
 
 	platform_set_drvdata(pdev, dvo);
 	dev_info(dev, "[eDPTX] %s %d\n", __func__, __LINE__);

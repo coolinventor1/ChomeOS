@@ -1373,12 +1373,12 @@ static struct platform_driver * const mtk_drm_drivers[] = {
 	&mtk_dpi_driver_v2,
 	&mtk_drm_platform_driver,
 	&mtk_dsi_driver,
-	&mtk_dvo_driver,
 	&mtk_ethdr_driver,
 	&mtk_mdp_rdma_driver,
 	&mtk_padding_driver,
 	&mtk_edp_phy_driver,
 	&mtk_dsc_driver,
+	&mtk_dvo_driver,
 };
 
 static int __init mtk_drm_init(void)

@@ -2616,7 +2616,7 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
 		dev_err(mtk_dp->dev, "Driver does not provide a connector!");
 		return -EINVAL;
 	}
-
+	pr_info("edptx: attach bridge\n");
 	mtk_dp->aux.drm_dev = bridge->dev;
 	ret = drm_dp_aux_register(&mtk_dp->aux);
 	if (ret) {
@@ -3024,6 +3024,7 @@ static int mtk_dp_edp_link_panel(struct drm_dp_aux *mtk_aux)
 	struct device *dev = mtk_aux->dev;
 	int ret;
 
+	pr_info("[edptx] %s %d\n", __func__, __LINE__);
 	mtk_dp->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 1, 0);
 
 	/* Power off the DP and AUX: either detection is done, or no panel present */
@@ -3051,7 +3052,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
 	struct mtk_dp *mtk_dp;
 	struct device *dev = &pdev->dev;
 	int ret;
-
+	pr_info("[edptx] %s %d\n", __func__, __LINE__);
 	mtk_dp = devm_kzalloc(dev, sizeof(*mtk_dp), GFP_KERNEL);
 	if (!mtk_dp)
 		return -ENOMEM;
@@ -3159,6 +3160,8 @@ static int mtk_dp_probe(struct platform_device *pdev)
 				   DP_PWR_STATE_MASK);
 
 		ret = devm_of_dp_aux_populate_bus(&mtk_dp->aux, mtk_dp_edp_link_panel);
+		pr_info("[edptx] %s %d\n", __func__, __LINE__);
+
 		if (ret) {
 			/* -ENODEV this means that the panel is not on the aux-bus */
 			if (ret == -ENODEV) {
@@ -3180,6 +3183,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
 		if (ret)
 			return dev_err_probe(dev, ret, "Failed to add bridge\n");
 	}
+	pr_info("[edptx] %s %d\n", __func__, __LINE__);
 
 	dev_dbg(dev, "%s power.usage_count %d\n",
 		__func__, atomic_read(&dev->power.usage_count));

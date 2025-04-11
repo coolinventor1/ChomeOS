@@ -242,6 +242,8 @@ static const struct v4l2_frmsize_stepwise stepwise_fhd = {
 	.step_height = 16
 };
 
+static void mtk_vcodec_get_pic_info(struct mtk_vcodec_dec_ctx *ctx);
+
 static void mtk_vdec_stateless_cap_to_disp(struct mtk_vcodec_dec_ctx *ctx, int error,
 					   struct vb2_v4l2_buffer *vb2_v4l2_src)
 {
@@ -361,6 +363,7 @@ static void mtk_vdec_worker(struct work_struct *work)
 	src_buf_req = vb2_src->req_obj.req;
 	if (src_buf_req) {
 		v4l2_ctrl_request_setup(src_buf_req, &ctx->ctrl_hdl);
+		mtk_vcodec_get_pic_info(ctx);
 	} else {
 		mtk_v4l2_vdec_err(ctx, "vb2 buffer media request is NULL");
 		v4l2_m2m_buf_done(vb2_v4l2_src, VB2_BUF_STATE_ERROR);
@@ -629,7 +632,6 @@ static int mtk_vdec_s_ctrl(struct v4l2_ctrl *ctrl)
 			break;
 		}
 	}
-	mtk_vcodec_get_pic_info(ctx);
 
 	return ret;
 }

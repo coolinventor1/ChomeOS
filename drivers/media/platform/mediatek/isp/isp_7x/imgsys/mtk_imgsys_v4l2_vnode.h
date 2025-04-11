@@ -24,7 +24,6 @@
  * @IMGSYS_MODULE_PQDIP: Module for PQDIP processing.
  * @IMGSYS_MODULE_ME: Module for Motion Estimation (ME).
  * @IMGSYS_MODULE_WPE: Module for WPE processing.
- * @IMGSYS_MODULE_ADL: Module for ADL processing.
  * @IMGSYS_MODULE_MAIN: Main module for image system.
  * @IMGSYS_MODULE_NUM: Total number of image system modules.
  */
@@ -34,7 +33,6 @@ enum mtk_imgsys_module_id {
 	IMGSYS_MODULE_PQDIP,
 	IMGSYS_MODULE_ME,
 	IMGSYS_MODULE_WPE,
-	IMGSYS_MODULE_ADL,
 	IMGSYS_MODULE_MAIN,
 	IMGSYS_MODULE_NUM,
 };
@@ -59,10 +57,6 @@ static const struct mtk_imgsys_mod_pipe_desc module_pipe_isp7[] = {
 	[IMGSYS_MODULE_WPE] = {
 		.vnode_desc = wpe_setting,
 		.node_num = ARRAY_SIZE(wpe_setting),
-	},
-	[IMGSYS_MODULE_ADL] = {
-		.vnode_desc = NULL,
-		.node_num = 0,
 	},
 	[IMGSYS_MODULE_MAIN] = {
 		.vnode_desc = NULL,

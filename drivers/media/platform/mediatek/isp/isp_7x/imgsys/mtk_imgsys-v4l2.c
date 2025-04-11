@@ -26,7 +26,6 @@
 #include "modules/mtk_imgsys-traw.h"
 #include "modules/mtk_imgsys-pqdip.h"
 #include "modules/mtk_imgsys-wpe.h"
-#include "modules/mtk_imgsys-adl.h"
 #include "modules/mtk_imgsys-me.h"
 
 #include "mtk_imgsys-cmdq.h"
@@ -1837,15 +1836,6 @@ static struct clk_bulk_data imgsys_isp7_clks[] = {
 		.id = "IMGSYS_CG_IMG_WPE2",
 	},
 	{
-		.id = "IMGSYS_CG_IMG_ADL_LARB",
-	},
-	{
-		.id = "IMGSYS_CG_IMG_ADL_TOP0",
-	},
-	{
-		.id = "IMGSYS_CG_IMG_ADL_TOP1",
-	},
-	{
 		.id = "IMGSYS_CG_IMG_GALS",
 	},
 	{
@@ -1917,14 +1907,6 @@ static const struct module_ops imgsys_isp7_modules[] = {
 		.dump = imgsys_wpe_debug_dump,
 		.ndddump = imgsys_wpe_ndd_dump,
 		.uninit = imgsys_wpe_uninit,
-	},
-	[IMGSYS_MOD_ADL] = {
-		.module_id = IMGSYS_MOD_ADL,
-		.init = imgsys_adl_init,
-		.set = imgsys_adl_set,
-		.dump = imgsys_adl_debug_dump,
-		.ndddump = NULL,
-		.uninit = imgsys_adl_uninit,
 	},
 	/*pure sw usage for timeout debug dump*/
 	[IMGSYS_MOD_IMGMAIN] = {

@@ -201,9 +201,8 @@ static const struct file_operations debugfs_fops = {
 	.read = debugfs_read,
 };
 
-#define DL_CHECK_ENG_NUM 11
+#define DL_CHECK_ENG_NUM 9
 #define WPE_HW_SET    3
-#define ADL_HW_SET    2
 #define SW_RST   (0x000C)
 
 static struct imgsys_dbg_engine_t dbg_engine_name_list[DL_CHECK_ENG_NUM] = {
@@ -216,8 +215,6 @@ static struct imgsys_dbg_engine_t dbg_engine_name_list[DL_CHECK_ENG_NUM] = {
 	{IMGSYS_ENG_DIP, "DIP"},
 	{IMGSYS_ENG_PQDIP_A, "PQDIPA"},
 	{IMGSYS_ENG_PQDIP_B, "PQDIPB"},
-	{IMGSYS_ENG_ADL_A, "ADLA"},
-	{IMGSYS_ENG_ADL_B, "ADLB"},
 };
 
 static void __iomem *imgsys_main_reg_base;
@@ -231,8 +228,6 @@ static void __iomem *adlb_reg_base;
 
 void imgsys_main_init(struct mtk_imgsys_dev *imgsys_dev)
 {
-	struct resource adl;
-
 	imgsys_main_reg_base = of_iomap(imgsys_dev->dev->of_node, REG_MAP_E_TOP);
 	if (!imgsys_main_reg_base) {
 		dev_info(imgsys_dev->dev, "%s Unable to ioremap imgsys_top registers\n",
@@ -287,35 +282,6 @@ void imgsys_main_init(struct mtk_imgsys_dev *imgsys_dev)
 		return;
 	}
 
-	if (of_address_to_resource(imgsys_dev->dev->of_node, REG_MAP_E_ADL_A, &adl)) {
-		dev_info(imgsys_dev->dev, "%s: of_address_to_resource fail\n", __func__);
-		return;
-	}
-
-	if (adl.start) {
-		adla_reg_base = of_iomap(imgsys_dev->dev->of_node, REG_MAP_E_ADL_A);
-		if (!adla_reg_base) {
-			dev_info(imgsys_dev->dev, "%s Unable to ioremap adl a registers\n",
-				 __func__);
-			dev_info(imgsys_dev->dev, "%s of_iomap fail, devnode(%s).\n",
-				 __func__, imgsys_dev->dev->of_node->name);
-			return;
-		}
-
-		adlb_reg_base = of_iomap(imgsys_dev->dev->of_node, REG_MAP_E_ADL_B);
-		if (!adlb_reg_base) {
-			dev_info(imgsys_dev->dev, "%s Unable to ioremap adl b registers\n",
-				 __func__);
-			dev_info(imgsys_dev->dev, "%s of_iomap fail, devnode(%s).\n",
-				 __func__, imgsys_dev->dev->of_node->name);
-			return;
-		}
-	} else {
-		adla_reg_base = NULL;
-		adlb_reg_base = NULL;
-		dev_info(imgsys_dev->dev, "%s Do not have ADL hardware.\n", __func__);
-	}
-
 	debugfs_dir = debugfs_create_dir(DEBUGFS_DIR, NULL);
 	if (!debugfs_dir) {
 		dev_err(imgsys_dev->dev, "%s Failed to create debugfs dir\n", __func__);
@@ -345,11 +311,8 @@ void imgsys_main_init(struct mtk_imgsys_dev *imgsys_dev)
 void imgsys_main_set_init(struct mtk_imgsys_dev *imgsys_dev)
 {
 	void __iomem *wpe_reg_base = NULL;
-	void __iomem *adl_reg_base = NULL;
 	void __iomem *wpe_ctrl = NULL;
 	unsigned int hw_idx = 0;
-	u32 count;
-	u32 value;
 	int i, num;
 
 	num = imgsys_dev->larbs_num;
@@ -372,35 +335,6 @@ void imgsys_main_set_init(struct mtk_imgsys_dev *imgsys_dev)
 		iowrite32(0xFFFFFFFF, wpe_ctrl);
 		/* Clear HW Reset */
 		iowrite32(0x0, wpe_ctrl);
-	}
-
-	if (adla_reg_base || adlb_reg_base) {
-		/* Reset ADL A */
-		for (hw_idx = 0; hw_idx < ADL_HW_SET; hw_idx++) {
-			if (hw_idx == 0)
-				adl_reg_base = adla_reg_base;
-			else if (hw_idx == 1)
-				adl_reg_base = adlb_reg_base;
-
-			if (!adl_reg_base)
-				continue;
-
-			value = ioread32(adl_reg_base + 0x300);
-			value |= ((0x1 << 8) | (0x1 << 9));
-			iowrite32(value, (adl_reg_base + 0x300));
-
-			count = 0;
-			while (count < 1000000) {
-				value = ioread32(adl_reg_base + 0x300);
-				if ((value & 0x3) == 0x3)
-					break;
-				count++;
-			}
-
-			value = ioread32(adl_reg_base + 0x300);
-			value &= ~((0x1 << 8) | (0x1 << 9));
-			iowrite32(value, adl_reg_base + 0x300);
-		}
 	}
 
 	iowrite32(0x00CF00FF, imgsys_main_reg_base + SW_RST);
@@ -502,7 +436,7 @@ void imgsys_debug_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
 			       int imgsys_module_num, unsigned int hw_comb)
 {
 	bool module_on[IMGSYS_MOD_MAX] = {
-		false, false, false, false, false, false, false};
+		false, false, false, false, false, false};
 	int i = 0;
 
 	dev_info(imgsys_dev->dev,
@@ -523,8 +457,6 @@ void imgsys_debug_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
 		module_on[IMGSYS_MOD_PQDIP] = true;
 	if ((hw_comb & IMGSYS_ENG_ME))
 		module_on[IMGSYS_MOD_ME] = true;
-	if ((hw_comb & IMGSYS_ENG_ADL_A) || (hw_comb & IMGSYS_ENG_ADL_B))
-		module_on[IMGSYS_MOD_ADL] = true;
 
 	/* in case module driver did not set imgsys_modules in module order */
 	dev_info(imgsys_dev->dev,
@@ -577,10 +509,6 @@ void imgsys_ndd_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
 		case IMGSYS_ENG_WPE_LITE:
 			module_copy_ofst = (NDD_FP_SIZE + WPE_NDD_SIZE);
 			mid = IMGSYS_MOD_WPE;
-			break;
-		case IMGSYS_ENG_ADL_A:
-		case IMGSYS_ENG_ADL_B:
-			module_copy_ofst = 0;
 			break;
 		case IMGSYS_ENG_TRAW:
 		case IMGSYS_ENG_LTR:
@@ -1398,19 +1326,6 @@ void imgsys_dl_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int hw_com
 		snprintf(logbuf_outport, log_length, "%s", "PQDIPB");
 		imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
 					logbuf_path, logbuf_inport, logbuf_outport, dl_path);
-		break;
-	case (IMGSYS_ENG_ADL_A | IMGSYS_ENG_XTR):
-	case (IMGSYS_ENG_ADL_A | IMGSYS_ENG_ADL_B | IMGSYS_ENG_XTR):
-		/**
-		 * dl_path = IMGSYS_DL_ADLA_XTRAW;
-		 * snprintf(logbuf_inport, log_length, "%s", "ADL");
-		 * snprintf(logbuf_outport, log_length, "%s", "XTRAW");
-		 * imgsys_dl_checksum_dump(imgsys_dev, hw_comb,
-		 *  logbuf_path, logbuf_inport, logbuf_outport, dl_path);
-		 */
-		dev_info(imgsys_dev->dev,
-			 "%s: we dont have checksum for ADL DL XTRAW\n",
-			 __func__);
 		break;
 	case (IMGSYS_ENG_ME):
 		imgsys_cg_debug_dump(imgsys_dev);

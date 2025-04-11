@@ -182,6 +182,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "486ed4f6_a4f34fcc",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-11T07:44:08Z",
+      "side": 1,
+      "message": "I\u0027m saying that you should calling mmdvfs_get_version only once in the whole driver. What I recommend is using a flag to store the return value of mmdvfs_get_version per `mtk_mmdvfs_enable_vcp(true,...)/mtk_mmdvfs_enable_vcp(false,...)` pair.\n\nFor example, here can be changed to\n```\nbool mmdfvs_enable_flag \u003d mmdvfs_get_version();\nif (mmdfvs_enable_flag)\n\tmtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_JPEGENC);\nclk_set_rate(jpeg-\u003ejpeg_mmdvfs_clk, active_freq);\nif (mmdfvs_enable_flag)\n\tmtk_mmdvfs_enable_vcp(false, VCP_PWR_USR_JPEGENC);\n```",
+      "parentUuid": "64eeed53_41343a7c",
+      "revId": "c3998aa3060f9190d45820b793cf1c5fc33cb71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44350997_f5d79bc7",
         "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
         "patchSetId": 11

@@ -28,6 +28,9 @@
 #include <soc/mediatek/smi.h>
 
 #include "clk-mtk.h"
+#if IS_ENABLED(CONFIG_MTK_MMDEBUG)
+#include "mtk-mmdebug-vcp.h"
+#endif
 #include "mtk-mmdvfs-v3.h"
 #include "mtk-mmdvfs-v3-memory.h"
 
@@ -1843,7 +1846,16 @@ static int mmdvfs_vcp_init_thread(void *data)
 		}
 		ssleep(1);
 	}
-
+#if IS_ENABLED(CONFIG_MTK_MMDEBUG)
+	retry = 0;
+	while (!mmdebug_is_init_done()) {
+		if (++retry > 100) {
+			mtk_mmdvfs_err(pdev, "mmdebug is not ready yet");
+			return -ETIMEDOUT;
+		}
+		ssleep(1);
+	}
+#endif
 	retry = 0;
 	while (mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_MMDVFS_INIT)) {
 		if (++retry > MMDVFS_VCP_MAX_COUNT) {

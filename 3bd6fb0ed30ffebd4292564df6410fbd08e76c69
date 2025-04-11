@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea32bb64_0539e8cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1171324
+      },
+      "writtenOn": "2025-04-11T16:26:26Z",
+      "side": 1,
+      "message": "I think we discussed this number should be 0/1 only on the other commit: https://chrome-internal-review.googlesource.com/c/chromeos/cros-signing/+/8105931\n\nWhich way do we want this to be?",
+      "range": {
+        "startLine": 9,
+        "startChar": 51,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "3bd6fb0ed30ffebd4292564df6410fbd08e76c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

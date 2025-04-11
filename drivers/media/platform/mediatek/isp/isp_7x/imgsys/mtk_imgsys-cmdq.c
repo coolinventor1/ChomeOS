@@ -186,9 +186,6 @@ static void imgsys_cmdq_cmd_dump(struct swfrm_info *frm_info, u32 frm_idx)
 				cmd[cmd_idx].u.event, imgsys_event[cmd[cmd_idx].u.event].event,
 				cmd[cmd_idx].u.action);
 			break;
-		case IMGSYS_CMD_TIME:
-			pr_info("%s: Get cmdq TIME stamp\n", __func__);
-			break;
 		case IMGSYS_CMD_STOP:
 			pr_info("%s: End Of Cmd!\n", __func__);
 			break;

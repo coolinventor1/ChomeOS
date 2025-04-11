@@ -24,37 +24,6 @@ struct mmdebug_ipi_data {
 	u32 base;
 };
 
-struct mmdebug_dev {
-	struct platform_device *pdev;
-
-	bool mmdebug_init_done;
-	bool mmdebug_ena;
-	struct mtk_vcp_device  *vcp_device;
-	struct mmdebug_ipi_data mmdebug_vcp_ipi_data;
-	int vcp_power_count;
-
-	struct workqueue_struct *mmdebug_workq;
-	struct work_struct mmdebug_work;
-
-	struct raw_notifier_head mmdebug_status_dump_notifier_list;
-};
-
-static inline struct mmdebug_dev *get_mmdebug_dev(void)
-{
-	struct platform_device *pdev;
-	struct device_node *node;
-
-	node = of_find_compatible_node(NULL, NULL, "mediatek,mmdebug-vcp");
-	if (!node)
-		return NULL;
-
-	pdev = of_find_device_by_node(node);
-	if (!pdev)
-		return NULL;
-
-	return platform_get_drvdata(pdev);
-}
-
 #if IS_ENABLED(CONFIG_MTK_MMDEBUG)
 bool mmdebug_is_init_done(void);
 int mtk_mmdebug_status_dump_register_notifier(struct notifier_block *nb);

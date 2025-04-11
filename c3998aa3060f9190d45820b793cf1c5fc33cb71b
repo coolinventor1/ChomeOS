@@ -90,6 +90,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4498098f_342e4891",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-04-11T01:45:56Z",
+      "side": 1,
+      "message": "For point 1, I think the sw flow needs to change as follow:\nif (mmdvfs_get_version()) {\n    mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_JPEGENC);\n    clk_set_rate(jpeg-\u003ejpeg_mmdvfs_clk, active_freq);\n    mtk_mmdvfs_enable_vcp(false, VCP_PWR_USR_JPEGENC);\n}\nIs that right?\n\nFor point 2, this function gets a global variable, so there is no null pointer reference problem even if mmdvfs has no probed.",
+      "parentUuid": "63a7e60c_3928ef57",
+      "revId": "c3998aa3060f9190d45820b793cf1c5fc33cb71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44350997_f5d79bc7",

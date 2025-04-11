@@ -38,10 +38,10 @@
 /* 1 unit = 2 group data = 2 * 1T4P = 8P */
 #define MTK_DISP_BUF_SRAM_UNIT_SIZE			8
 #define MTK_DISP_LINE_BUF_DVO_US			40
-#define MTK_BLANKING_RATIO				(5 / 4)
+#define MTK_BLANKING_RATIO				1
 #define MTK_DVO_EDP_MAX_CLK				297
 #define MTK_DVO_MAX_HACTIVE				3840
-#define TWAIT_SLEEP					(6 / 5)
+#define TWAIT_SLEEP					1
 #define TWAKE_UP					5
 #define PREULTRA_HIGH_US				26
 #define PREULTRA_LOW_US					25
@@ -321,7 +321,6 @@ static void mtk_dvo_sodi_setting(struct mtk_dvo *dvo, struct drm_display_mode *m
 
 	data_rate = (u64)mode->hdisplay * mode->vdisplay *
 				((u64)mode->clock * 1000 / ((u64)mode->htotal * mode->vtotal));
-	/* consume_rate = data_rate *  MTK_BLANKING_RATIO * 30 /(8 * 32 * 1000000) */
 	consume_rate = div64_u64_rem(((data_rate * 30 * 5) / 4),
 					(u64)(8 * 32 * 1000000), &consume_rate_rem);
 	total_bit = (u64)MTK_DVO_EDP_MAX_CLK * MTK_DVO_OUTPUT_MODE * 30 *

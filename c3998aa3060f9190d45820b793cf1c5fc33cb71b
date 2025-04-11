@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e32f73a_51ec3dee",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-11T03:50:43Z",
+      "side": 1,
+      "message": "For the point 1, a better way to solve it is storing the return value of mmdvfs_get_version in a local variable and checking it instead of calling mmdvfs_get_version second time.",
+      "parentUuid": "70cf78bd_617f2c6c",
+      "revId": "c3998aa3060f9190d45820b793cf1c5fc33cb71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44350997_f5d79bc7",
         "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
         "patchSetId": 11

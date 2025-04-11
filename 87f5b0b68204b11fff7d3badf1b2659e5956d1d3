@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d28d132_ea37b122",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-11T11:49:13Z",
+      "side": 1,
+      "message": "CHROMIUM\n```suggestion\nCHROMIUM: drm/mediatek: Refine mtk_dp driver probe error handling.\n```",
+      "revId": "87f5b0b68204b11fff7d3badf1b2659e5956d1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d6ed630_72d0bac7",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

@@ -45,22 +45,13 @@ struct mtk_imgsys_cb_param {
 };
 
 enum mtk_imgsys_cmd {
-	IMGSYS_CMD_LOAD = 0,
-	IMGSYS_CMD_MOVE,
 	IMGSYS_CMD_READ,
 	IMGSYS_CMD_WRITE,
 	IMGSYS_CMD_POLL,
 	IMGSYS_CMD_WAIT,
 	IMGSYS_CMD_UPDATE,
 	IMGSYS_CMD_ACQUIRE,
-	IMGSYS_CMD_TIME,
 	IMGSYS_CMD_STOP
-};
-
-enum mtk_imgsys_task_pri {
-	IMGSYS_PRI_HIGH   = 95,
-	IMGSYS_PRI_MEDIUM = 85,
-	IMGSYS_PRI_LOW    = 50
 };
 
 struct imgsys_event_info {
@@ -88,7 +79,7 @@ struct command {
 	enum mtk_imgsys_cmd opcode;
 
 	union {
-		/* For load, move, read */
+		/* For read */
 		struct {
 			u32 mask;
 			u64 target;

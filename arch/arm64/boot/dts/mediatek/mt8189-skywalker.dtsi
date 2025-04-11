@@ -1494,8 +1494,14 @@ ap_i2c_tchpad: &i2c7 {
 	model = "mt8189_rt9123_8825";
 	status = "okay";
 
-	audio-routing = "I2SOUT0", "I2SIN0_GPIO",
-			"I2SOUT1", "I2SIN1_GPIO";
+	audio-routing = "I2SOUT1", "ETDMOUT_SPK_PIN",
+			"I2SOUT0", "ETDMIN_HP_PIN",
+			"I2SOUT0", "ETDMOUT_HP_PIN",
+			"I2SIN0", "ETDMIN_HP_PIN",
+			"I2SIN0", "ETDMOUT_HP_PIN",
+			"PCM 0 Playback", "ETDMOUT_HDMI_PIN",
+			"AP DMIC Capture", "AP_DMIC0_PIN",
+			"AP DMIC CH34 Capture", "AP_DMIC1_PIN";
 
 	dai-link-0 {
 		link-name = "I2SOUT1_BE";
@@ -1521,6 +1527,14 @@ ap_i2c_tchpad: &i2c7 {
 
 		codec {
 			sound-dai = <&nau8825>;
+		};
+	};
+
+	dai-link-3 {
+		link-name = "TDM_DPTX_BE";
+
+		codec {
+			sound-dai = <&dp_tx>;
 		};
 	};
 };

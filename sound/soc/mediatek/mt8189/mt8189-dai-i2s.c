@@ -2,7 +2,7 @@
 /*
  *  MediaTek ALSA SoC Audio DAI I2S Control
  *
- *  Copyright (c) 2024 MediaTek Inc.
+ *  Copyright (c) 2025 MediaTek Inc.
  *  Author: Darren Ye <darren.ye@mediatek.com>
  */
 
@@ -11,7 +11,6 @@
 #include <sound/pcm_params.h>
 #include "mt8189-afe-clk.h"
 #include "mt8189-afe-common.h"
-#include "mt8189-afe-gpio.h"
 #include "mt8189-interconnection.h"
 #define FM_SRC_CAIL
 enum {
@@ -392,12 +391,6 @@ enum {
 	I2S_IN_PAD_IO_MUX = 1,
 };
 
-static unsigned int get_i2s_wlen(snd_pcm_format_t format)
-{
-	return snd_pcm_format_physical_width(format) <= 16 ?
-	       I2S_WLEN_16_BIT : I2S_WLEN_32_BIT;
-}
-
 #define MTK_AFE_I2SIN0_KCONTROL_NAME "I2SIN0_HD_Mux"
 #define MTK_AFE_I2SIN1_KCONTROL_NAME "I2SIN1_HD_Mux"
 #define MTK_AFE_I2SOUT0_KCONTROL_NAME "I2SOUT0_HD_Mux"
@@ -500,10 +493,8 @@ static int mt8189_i2s_hd_get(struct snd_kcontrol *kcontrol,
 
 	i2s_priv = get_i2s_priv_by_name(afe, kcontrol->id.name);
 
-	if (!i2s_priv) {
-		AUDIO_AEE("i2s_priv == NULL");
+	if (!i2s_priv)
 		return -EINVAL;
-	}
 
 	ucontrol->value.integer.value[0] = i2s_priv->low_jitter_en;
 
@@ -529,10 +520,8 @@ static int mt8189_i2s_hd_set(struct snd_kcontrol *kcontrol,
 
 	i2s_priv = get_i2s_priv_by_name(afe, kcontrol->id.name);
 
-	if (!i2s_priv) {
-		AUDIO_AEE("i2s_priv == NULL");
+	if (!i2s_priv)
 		return -EINVAL;
-	}
 
 	i2s_priv->low_jitter_en = hd_en;
 
@@ -757,53 +746,6 @@ enum {
 	SUPPLY_SEQ_I2S_EN,
 };
 
-static int mtk_i2s_en_event(struct snd_soc_dapm_widget *w,
-			    struct snd_kcontrol *kcontrol,
-			    int event)
-{
-	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
-	struct mtk_afe_i2s_priv *i2s_priv;
-
-	i2s_priv = get_i2s_priv_by_name(afe, w->name);
-
-	if (!i2s_priv) {
-		AUDIO_AEE("i2s_priv == NULL");
-		return -EINVAL;
-	}
-
-	dev_info(cmpnt->dev, "%s(), name %s, event 0x%x\n",
-		 __func__, w->name, event);
-
-	switch (event) {
-	case SND_SOC_DAPM_PRE_PMU:
-		mt8189_afe_gpio_request(afe, true, i2s_priv->id, 0);
-		break;
-	case SND_SOC_DAPM_POST_PMD:
-		mt8189_afe_gpio_request(afe, false, i2s_priv->id, 0);
-		break;
-	default:
-		break;
-	}
-	switch (i2s_priv->id) {
-	case MT8189_DAI_I2S_IN0:
-		/* set etdm sync */
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON0,
-				   REG_SYNC_MODE_MASK_SFT, 0x1 << REG_SYNC_MODE_SFT);
-		break;
-	case MT8189_DAI_I2S_IN1:
-		/* set etdm sync */
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON0,
-				   REG_SYNC_MODE_MASK_SFT, 0x1 << REG_SYNC_MODE_SFT);
-		break;
-
-	default:
-		break;
-	}
-
-	return 0;
-}
-
 static int mtk_i2s_hd_en_event(struct snd_soc_dapm_widget *w,
 			       struct snd_kcontrol *kcontrol,
 			       int event)
@@ -859,10 +801,8 @@ static int mtk_mclk_en_event(struct snd_soc_dapm_widget *w,
 
 	i2s_priv = get_i2s_priv_by_name(afe, w->name);
 
-	if (!i2s_priv) {
-		AUDIO_AEE("i2s_priv == NULL");
+	if (!i2s_priv)
 		return -EINVAL;
-	}
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
@@ -880,8 +820,6 @@ static int mtk_mclk_en_event(struct snd_soc_dapm_widget *w,
 }
 
 static const struct snd_soc_dapm_widget mtk_dai_i2s_widgets[] = {
-	SND_SOC_DAPM_INPUT("CONNSYS"),
-
 	SND_SOC_DAPM_MIXER("I2SOUT0_CH1", SND_SOC_NOPM, 0, 0,
 			   mtk_i2sout0_ch1_mix,
 			   ARRAY_SIZE(mtk_i2sout0_ch1_mix)),
@@ -921,15 +859,6 @@ static const struct snd_soc_dapm_widget mtk_dai_i2s_widgets[] = {
 			   mtk_i2sout4_ch8_mix,
 			   ARRAY_SIZE(mtk_i2sout4_ch8_mix)),
 
-	/* i2s gpio*/
-	SND_SOC_DAPM_SUPPLY_S("I2SIN0_GPIO", SUPPLY_SEQ_I2S_EN,
-			      SND_SOC_NOPM, 0, 0,
-			      mtk_i2s_en_event,
-			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-	SND_SOC_DAPM_SUPPLY_S("I2SIN1_GPIO", SUPPLY_SEQ_I2S_EN,
-			      SND_SOC_NOPM, 0, 0,
-			      mtk_i2s_en_event,
-			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
 	/* i2s en*/
 	SND_SOC_DAPM_SUPPLY_S("I2SIN0_EN", SUPPLY_SEQ_I2S_EN,
 			      ETDM_IN0_CON0, REG_ETDM_IN_EN_SFT, 0,
@@ -1027,10 +956,8 @@ static int mtk_afe_i2s_share_connect(struct snd_soc_dapm_widget *source,
 
 	i2s_priv = get_i2s_priv_by_name(afe, sink->name);
 
-	if (!i2s_priv) {
-		AUDIO_AEE("i2s_priv == NULL");
+	if (!i2s_priv)
 		return 0;
-	}
 
 	/* dev_dbg(afe->dev, "%s(), sink %s (id %d), share %d, source %s (id %d), ret = %d\n",
 	 *	 __func__,
@@ -1060,10 +987,8 @@ static int mtk_afe_i2s_hd_connect(struct snd_soc_dapm_widget *source,
 
 	i2s_priv = get_i2s_priv_by_name(afe, sink->name);
 
-	if (!i2s_priv) {
-		AUDIO_AEE("i2s_priv == NULL");
+	if (!i2s_priv)
 		return 0;
-	}
 
 	i2s_num = get_i2s_id_by_name(afe, source->name);
 	if (get_i2s_id_by_name(afe, sink->name) == i2s_num)
@@ -1093,10 +1018,8 @@ static int mtk_afe_i2s_apll_connect(struct snd_soc_dapm_widget *source,
 
 	i2s_priv = get_i2s_priv_by_name(afe, w->name);
 
-	if (!i2s_priv) {
-		AUDIO_AEE("i2s_priv == NULL");
+	if (!i2s_priv)
 		return 0;
-	}
 
 	/* which apll */
 	cur_apll = mt8189_get_apll_by_name(afe, source->name);
@@ -1117,10 +1040,8 @@ static int mtk_afe_i2s_mclk_connect(struct snd_soc_dapm_widget *source,
 
 	i2s_priv = get_i2s_priv_by_name(afe, sink->name);
 
-	if (!i2s_priv) {
-		AUDIO_AEE("i2s_priv == NULL");
+	if (!i2s_priv)
 		return 0;
-	}
 
 	if (get_i2s_id_by_name(afe, sink->name) ==
 	    get_i2s_id_by_name(afe, source->name))
@@ -1147,10 +1068,8 @@ static int mtk_afe_mclk_apll_connect(struct snd_soc_dapm_widget *source,
 
 	i2s_priv = get_i2s_priv_by_name(afe, w->name);
 
-	if (!i2s_priv) {
-		AUDIO_AEE("i2s_priv == NULL");
+	if (!i2s_priv)
 		return 0;
-	}
 
 	/* which apll */
 	cur_apll = mt8189_get_apll_by_name(afe, source->name);
@@ -1159,10 +1078,7 @@ static int mtk_afe_mclk_apll_connect(struct snd_soc_dapm_widget *source,
 }
 
 static const struct snd_soc_dapm_route mtk_dai_i2s_routes[] = {
-	{"Connsys I2S", NULL, "CONNSYS"},
-
 	/* I2SIN0 */
-	{"I2SIN0", NULL, "I2SIN0_GPIO"},
 	{"I2SIN0", NULL, "I2SIN0_EN"},
 	{"I2SIN0", NULL, "I2SIN1_EN", mtk_afe_i2s_share_connect},
 	{"I2SIN0", NULL, "I2SOUT0_EN", mtk_afe_i2s_share_connect},
@@ -1186,7 +1102,6 @@ static const struct snd_soc_dapm_route mtk_dai_i2s_routes[] = {
 	{I2SIN0_MCLK_EN_W_NAME, NULL, APLL2_W_NAME, mtk_afe_mclk_apll_connect},
 
 	/* i2sin1 */
-	{"I2SIN1", NULL, "I2SIN1_GPIO"},
 	{"I2SIN1", NULL, "I2SIN0_EN", mtk_afe_i2s_share_connect},
 	{"I2SIN1", NULL, "I2SIN1_EN"},
 	{"I2SIN1", NULL, "I2SOUT0_EN", mtk_afe_i2s_share_connect},
@@ -1234,7 +1149,6 @@ static const struct snd_soc_dapm_route mtk_dai_i2s_routes[] = {
 	{"I2SOUT0", NULL, "I2SOUT0_CH1"},
 	{"I2SOUT0", NULL, "I2SOUT0_CH2"},
 
-	{"I2SOUT0", NULL, "I2SIN0_GPIO"},
 	{"I2SOUT0", NULL, "I2SIN0_EN", mtk_afe_i2s_share_connect},
 	{"I2SOUT0", NULL, "I2SIN1_EN", mtk_afe_i2s_share_connect},
 	{"I2SOUT0", NULL, "I2SOUT0_EN"},
@@ -1282,7 +1196,6 @@ static const struct snd_soc_dapm_route mtk_dai_i2s_routes[] = {
 	{"I2SOUT1", NULL, "I2SOUT1_CH1"},
 	{"I2SOUT1", NULL, "I2SOUT1_CH2"},
 
-	{"I2SOUT1", NULL, "I2SIN1_GPIO"},
 	{"I2SOUT1", NULL, "I2SIN0_EN", mtk_afe_i2s_share_connect},
 	{"I2SOUT1", NULL, "I2SIN1_EN", mtk_afe_i2s_share_connect},
 	{"I2SOUT1", NULL, "I2SOUT0_EN", mtk_afe_i2s_share_connect},
@@ -1383,556 +1296,6 @@ static const struct snd_soc_dapm_route mtk_dai_i2s_routes[] = {
 	{"I2S_DUMMY_OUT", NULL, "I2S_OUT4_Mux"},
 };
 
-/* dai ops */
-#define SRC_REG
-static int mtk_dai_connsys_i2s_hw_params(struct snd_pcm_substream *substream,
-		struct snd_pcm_hw_params *params,
-		struct snd_soc_dai *dai)
-{
-	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-	unsigned int rate = params_rate(params);
-	unsigned int rate_reg = mt8189_rate_transform(afe->dev,
-				rate, dai->id);
-	unsigned int i2s_con = 0;
-
-	dev_info(afe->dev, "%s(), id %d, stream %d, rate %d\n",
-		 __func__,
-		 dai->id,
-		 substream->stream,
-		 rate);
-
-	/* non-inverse, i2s mode, slave, 16bits, from connsys */
-	i2s_con |= I2S_FMT_I2S << I2S_FMT_SFT;
-	i2s_con |= 1 << I2S_SRC_SFT;
-	i2s_con |= get_i2s_wlen(SNDRV_PCM_FORMAT_S16_LE) << I2S_WLEN_SFT;
-	i2s_con |= 0 << I2SIN_PAD_SEL_SFT;
-	regmap_write(afe->regmap, AFE_CONNSYS_I2S_CON, i2s_con);
-
-	/* use asrc */
-	regmap_update_bits(afe->regmap,
-			   AFE_CONNSYS_I2S_CON,
-			   I2S_BYPSRC_MASK_SFT,
-			   0x0 << I2S_BYPSRC_SFT);
-
-	/* slave mode, set i2s for asrc */
-	regmap_update_bits(afe->regmap,
-			   AFE_CONNSYS_I2S_CON,
-			   I2S_MODE_MASK_SFT,
-			   rate_reg << I2S_MODE_SFT);
-#ifdef SRC_REG
-#if !defined(FM_SRC_CAIL)
-	if (rate == 44100)
-		regmap_write(afe->regmap, AFE_ASRC_NEW_CON3, 0x001B9000);
-	else if (rate == 32000)
-		regmap_write(afe->regmap, AFE_ASRC_NEW_CON3, 0x140000);
-	else
-		regmap_write(afe->regmap, AFE_ASRC_NEW_CON3, 0x001E0000);
-
-	/* Calibration setting */
-	regmap_write(afe->regmap, AFE_ASRC_NEW_CON4, 0x00140000);
-	regmap_write(afe->regmap, AFE_ASRC_NEW_CON13, 0x00036000);
-	regmap_write(afe->regmap, AFE_ASRC_NEW_CON14, 0x0002FC00);
-	regmap_write(afe->regmap, AFE_ASRC_NEW_CON7, 0x00007EF4);
-	regmap_write(afe->regmap, AFE_ASRC_NEW_CON6, 0x00FF5986);
-#else
-	if (rate == 44100)
-		regmap_write(afe->regmap, AFE_ASRC_NEW_CON2, 0x001b9000);
-	else if (rate == 32000)
-		regmap_write(afe->regmap, AFE_ASRC_NEW_CON2, 0x140000);
-	else
-		regmap_write(afe->regmap, AFE_ASRC_NEW_CON2, 0x000f0000);
-
-	/* Calibration setting */
-	regmap_write(afe->regmap, AFE_ASRC_NEW_CON3, 0x000a0000);
-	regmap_write(afe->regmap, AFE_ASRC_NEW_CON13, 0x001b000);
-	regmap_write(afe->regmap, AFE_ASRC_NEW_CON14, 0x0017c00);
-	regmap_write(afe->regmap, AFE_ASRC_NEW_CON7, 0x00001fbd);
-	regmap_write(afe->regmap, AFE_ASRC_NEW_CON5, 0xa000000);
-
-#if !defined(FM_SRC_CAIL)
-	regmap_update_bits(afe->regmap,
-			   AFE_ASRC_NEW_CON0,
-			   CHSET0_IFS_SEL_MASK_SFT,
-			   0x3 << CHSET0_IFS_SEL_SFT);
-	regmap_update_bits(afe->regmap,
-			   AFE_ASRC_NEW_CON0,
-			   CHSET0_OFS_SEL_MASK_SFT,
-			   0x2 << CHSET0_OFS_SEL_SFT);
-#else
-	regmap_update_bits(afe->regmap,
-			   AFE_ASRC_NEW_CON0,
-			   CHSET0_IFS_SEL_MASK_SFT,
-			   0x2 << CHSET0_IFS_SEL_SFT);
-	regmap_update_bits(afe->regmap,
-			   AFE_ASRC_NEW_CON0,
-			   CHSET0_OFS_SEL_MASK_SFT,
-			   0x1 << CHSET0_OFS_SEL_SFT);
-#endif
-	regmap_write(afe->regmap, AFE_ASRC_NEW_CON6, 0x7f888e);
-#endif
-
-	/* 0:Stereo 1:Mono */
-	regmap_update_bits(afe->regmap,
-			   AFE_ASRC_NEW_CON0,
-			   CHSET0_IS_MONO_MASK_SFT,
-			   0x0 << CHSET0_IS_MONO_SFT);
-#endif
-
-	return 0;
-}
-
-static int mtk_dai_connsys_i2s_trigger(struct snd_pcm_substream *substream,
-				       int cmd, struct snd_soc_dai *dai)
-{
-	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-	struct mt8189_afe_private *afe_priv = afe->platform_priv;
-
-	dev_info(afe->dev, "%s(), cmd %d, stream %d\n",
-		 __func__,
-		 cmd,
-		 substream->stream);
-
-	switch (cmd) {
-	case SNDRV_PCM_TRIGGER_START:
-	case SNDRV_PCM_TRIGGER_RESUME:
-		/* i2s enable */
-		regmap_update_bits(afe->regmap,
-				   AFE_CONNSYS_I2S_CON,
-				   I2S_EN_MASK_SFT,
-				   0x1 << I2S_EN_SFT);
-#ifdef SRC_REG
-
-		/* calibrator enable */
-		regmap_update_bits(afe->regmap,
-				   AFE_ASRC_NEW_CON6,
-				   CALI_EN_MASK_SFT,
-				   0x1 << CALI_EN_SFT);
-
-		/* asrc enable */
-		regmap_update_bits(afe->regmap,
-				   AFE_ASRC_NEW_CON0,
-				   CHSET_STR_CLR_MASK_SFT,
-				   0x1 << CHSET_STR_CLR_SFT);
-		regmap_update_bits(afe->regmap,
-				   AFE_ASRC_NEW_CON0,
-				   ASM_ON_MASK_SFT,
-				   0x1 << ASM_ON_SFT);
-#endif
-		afe_priv->dai_on[dai->id] = true;
-		return 0;
-	case SNDRV_PCM_TRIGGER_STOP:
-	case SNDRV_PCM_TRIGGER_SUSPEND:
-#ifdef SRC_REG
-		regmap_update_bits(afe->regmap,
-				   AFE_ASRC_NEW_CON0,
-				   ASM_ON_MASK_SFT,
-				   0 << ASM_ON_SFT);
-		regmap_update_bits(afe->regmap,
-				   AFE_ASRC_NEW_CON6,
-				   CALI_EN_MASK_SFT,
-				   0 << CALI_EN_SFT);
-#endif
-		/* i2s disable */
-		regmap_update_bits(afe->regmap,
-				   AFE_CONNSYS_I2S_CON,
-				   I2S_EN_MASK_SFT,
-				   0x0 << I2S_EN_SFT);
-
-		/* bypass asrc */
-		regmap_update_bits(afe->regmap,
-				   AFE_CONNSYS_I2S_CON,
-				   I2S_BYPSRC_MASK_SFT,
-				   0x1 << I2S_BYPSRC_SFT);
-
-		afe_priv->dai_on[dai->id] = false;
-		return 0;
-	default:
-		return -EINVAL;
-	}
-	return 0;
-}
-
-static const struct snd_soc_dai_ops mtk_dai_connsys_i2s_ops = {
-	.hw_params = mtk_dai_connsys_i2s_hw_params,
-	.trigger = mtk_dai_connsys_i2s_trigger,
-};
-
-/* etdm dai ops */
-static int mtk_dai_etdm_hw_params(struct snd_pcm_substream *substream,
-				  struct snd_pcm_hw_params *params,
-				  struct snd_soc_dai *dai)
-{
-	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-	struct mt8189_afe_private *afe_priv = afe->platform_priv;
-	int i2s_id = dai->id;
-	struct mtk_afe_i2s_priv *i2s_priv = afe_priv->dai_priv[i2s_id];
-	unsigned int rate = params_rate(params);
-	unsigned int channels = params_channels(params);
-	snd_pcm_format_t format = params_format(params);
-
-	dev_info(afe->dev, "%s(), %s(%d), stream %d, rate %d channels %d format %d\n",
-		 __func__, dai->name, i2s_id, substream->stream, rate, channels, format);
-
-	i2s_priv->rate = rate;
-
-	/* ETDM_IN Supports even channel only */
-	if ((channels % 2) != 0)
-		dev_info(afe->dev, "%s(), channels(%d) not even\n", __func__, channels);
-
-	switch (i2s_id) {
-	case MT8189_DAI_I2S_IN0:
-		/* ---etdm in --- */
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON1,
-				   REG_INITIAL_COUNT_MASK_SFT,
-				   0x5 << REG_INITIAL_COUNT_SFT);
-		/* 3: pad top 5: no pad top */
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON1,
-				   REG_INITIAL_POINT_MASK_SFT,
-				   0x5 << REG_INITIAL_POINT_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON1,
-				   REG_LRCK_RESET_MASK_SFT,
-				   0x1 << REG_LRCK_RESET_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON2,
-				   REG_CLOCK_SOURCE_SEL_MASK_SFT,
-				   ETDM_CLK_SOURCE_APLL << REG_CLOCK_SOURCE_SEL_SFT);
-		/* 0: manual 1: auto */
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON2,
-				   REG_CK_EN_SEL_AUTO_MASK_SFT,
-				   0x1 << REG_CK_EN_SEL_AUTO_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON3,
-				   REG_FS_TIMING_SEL_MASK_SFT,
-				   get_etdm_rate(rate) << REG_FS_TIMING_SEL_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON4,
-				   REG_RELATCH_1X_EN_SEL_MASK_SFT,
-				   get_etdm_inconn_rate(rate) << REG_RELATCH_1X_EN_SEL_SFT);
-
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON8,
-				   REG_ETDM_USE_AFIFO_MASK_SFT,
-				   0x0 << REG_ETDM_USE_AFIFO_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON8,
-				   REG_AFIFO_MODE_MASK_SFT,
-				   0x0 << REG_AFIFO_MODE_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON9,
-				   REG_ALMOST_END_CH_COUNT_MASK_SFT,
-				   0x0 << REG_ALMOST_END_CH_COUNT_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON9,
-				   REG_ALMOST_END_BIT_COUNT_MASK_SFT,
-				   0x0 << REG_ALMOST_END_BIT_COUNT_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON9,
-				   REG_OUT2LATCH_TIME_MASK_SFT,
-				   0x6 << REG_OUT2LATCH_TIME_SFT);
-
-		/* 5:  TDM Mode */
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON0,
-				   REG_FMT_MASK_SFT, 0x0 << REG_FMT_SFT);
-
-		/* APLL */
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON0,
-				   REG_RELATCH_1X_EN_DOMAIN_SEL_MASK_SFT,
-				   ETDM_RELATCH_SEL_APLL
-				   << REG_RELATCH_1X_EN_DOMAIN_SEL_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON0,
-				   REG_BIT_LENGTH_MASK_SFT,
-				   get_etdm_lrck_width(format) << REG_BIT_LENGTH_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN0_CON0,
-				   REG_WORD_LENGTH_MASK_SFT,
-				   get_etdm_wlen(format) << REG_WORD_LENGTH_SFT);
-
-		/* ---etdm cowork --- */
-		regmap_update_bits(afe->regmap, ETDM_0_3_COWORK_CON0,
-				   ETDM_IN0_SLAVE_SEL_MASK_SFT,
-				   ETDM_SLAVE_SEL_ETDMOUT0_MASTER
-				   << ETDM_IN0_SLAVE_SEL_SFT);
-		break;
-	case MT8189_DAI_I2S_IN1:
-		/* ---etdm in --- */
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON1,
-				   REG_INITIAL_COUNT_MASK_SFT,
-				   0x5 << REG_INITIAL_COUNT_SFT);
-		/* 3: pad top 5: no pad top */
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON1,
-				   REG_INITIAL_POINT_MASK_SFT,
-				   0x5 << REG_INITIAL_POINT_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON1,
-				   REG_LRCK_RESET_MASK_SFT,
-				   0x1 << REG_LRCK_RESET_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON2,
-				   REG_CLOCK_SOURCE_SEL_MASK_SFT,
-				   ETDM_CLK_SOURCE_APLL << REG_CLOCK_SOURCE_SEL_SFT);
-		/* 0: manual 1: auto */
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON2,
-				   REG_CK_EN_SEL_AUTO_MASK_SFT,
-				   0x1 << REG_CK_EN_SEL_AUTO_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON3,
-				   REG_FS_TIMING_SEL_MASK_SFT,
-				   get_etdm_rate(rate) << REG_FS_TIMING_SEL_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON4,
-				   REG_RELATCH_1X_EN_SEL_MASK_SFT,
-				   get_etdm_inconn_rate(rate) << REG_RELATCH_1X_EN_SEL_SFT);
-
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON8,
-				   REG_ETDM_USE_AFIFO_MASK_SFT,
-				   0x0 << REG_ETDM_USE_AFIFO_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON8,
-				   REG_AFIFO_MODE_MASK_SFT,
-				   0x0 << REG_AFIFO_MODE_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON9,
-				   REG_ALMOST_END_CH_COUNT_MASK_SFT,
-				   0x0 << REG_ALMOST_END_CH_COUNT_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON9,
-				   REG_ALMOST_END_BIT_COUNT_MASK_SFT,
-				   0x0 << REG_ALMOST_END_BIT_COUNT_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON9,
-				   REG_OUT2LATCH_TIME_MASK_SFT,
-				   0x6 << REG_OUT2LATCH_TIME_SFT);
-
-		/* 5:  TDM Mode */
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON0,
-				   REG_FMT_MASK_SFT, 0x0 << REG_FMT_SFT);
-
-		/* APLL */
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON0,
-				   REG_RELATCH_1X_EN_DOMAIN_SEL_MASK_SFT,
-				   ETDM_RELATCH_SEL_APLL
-				   << REG_RELATCH_1X_EN_DOMAIN_SEL_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON0,
-				   REG_BIT_LENGTH_MASK_SFT,
-				   get_etdm_lrck_width(format) << REG_BIT_LENGTH_SFT);
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON0,
-				   REG_WORD_LENGTH_MASK_SFT,
-				   get_etdm_wlen(format) << REG_WORD_LENGTH_SFT);
-
-#if 0
-		/* ---slave mode --- */
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON0,
-					REG_SLAVE_MODE_MASK_SFT,
-					i2s_priv->slave_mode << REG_SLAVE_MODE_SFT);
-#endif
-
-		/* ---etdm cowork --- */
-		regmap_update_bits(afe->regmap, ETDM_0_3_COWORK_CON1,
-				   ETDM_IN1_SLAVE_SEL_MASK_SFT,
-				   ETDM_SLAVE_SEL_ETDMOUT1_MASTER
-				   << ETDM_IN1_SLAVE_SEL_SFT);
-		break;
-	case MT8189_DAI_I2S_OUT0:
-		/* ---etdm out --- */
-		regmap_update_bits(afe->regmap, ETDM_OUT0_CON1,
-				   OUT_REG_INITIAL_COUNT_MASK_SFT,
-				   0x5 << OUT_REG_INITIAL_COUNT_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT0_CON1,
-				   OUT_REG_INITIAL_POINT_MASK_SFT,
-				   0x6 << OUT_REG_INITIAL_POINT_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT0_CON1,
-				   OUT_REG_LRCK_RESET_MASK_SFT,
-				   0x1 << OUT_REG_LRCK_RESET_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT0_CON4,
-				   OUT_REG_FS_TIMING_SEL_MASK_SFT,
-				   get_etdm_rate(rate) << OUT_REG_FS_TIMING_SEL_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT0_CON4,
-				   OUT_REG_CLOCK_SOURCE_SEL_MASK_SFT,
-				   ETDM_CLK_SOURCE_APLL << OUT_REG_CLOCK_SOURCE_SEL_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT0_CON4,
-				   OUT_REG_RELATCH_EN_SEL_MASK_SFT,
-				   get_etdm_inconn_rate(rate) << OUT_REG_RELATCH_EN_SEL_SFT);
-		/* 5:  TDM Mode */
-		regmap_update_bits(afe->regmap, ETDM_OUT0_CON0,
-				   OUT_REG_FMT_MASK_SFT, 0x0 << OUT_REG_FMT_SFT);
-
-		/* APLL */
-		regmap_update_bits(afe->regmap, ETDM_OUT0_CON0,
-				   OUT_REG_RELATCH_DOMAIN_SEL_MASK_SFT,
-				   ETDM_RELATCH_SEL_APLL
-				   << OUT_REG_RELATCH_DOMAIN_SEL_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT0_CON0,
-				   OUT_REG_BIT_LENGTH_MASK_SFT,
-				   get_etdm_lrck_width(format) << OUT_REG_BIT_LENGTH_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT0_CON0,
-				   OUT_REG_WORD_LENGTH_MASK_SFT,
-				   get_etdm_wlen(format) << OUT_REG_WORD_LENGTH_SFT);
-
-		/* ---etdm cowork --- */
-		regmap_update_bits(afe->regmap, ETDM_0_3_COWORK_CON0,
-			   ETDM_OUT0_SLAVE_SEL_MASK_SFT,
-			   ETDM_SLAVE_SEL_ETDMIN0_MASTER
-			   << ETDM_OUT0_SLAVE_SEL_SFT);
-		break;
-	case MT8189_DAI_I2S_OUT1:
-		/* ---etdm out --- */
-		regmap_update_bits(afe->regmap, ETDM_OUT1_CON1,
-				   OUT_REG_INITIAL_COUNT_MASK_SFT,
-				   0x5 << OUT_REG_INITIAL_COUNT_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT1_CON1,
-				   OUT_REG_INITIAL_POINT_MASK_SFT,
-				   0x6 << OUT_REG_INITIAL_POINT_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT1_CON1,
-				   OUT_REG_LRCK_RESET_MASK_SFT,
-				   0x1 << OUT_REG_LRCK_RESET_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT1_CON4,
-				   OUT_REG_FS_TIMING_SEL_MASK_SFT,
-				   get_etdm_rate(rate) << OUT_REG_FS_TIMING_SEL_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT1_CON4,
-				   OUT_REG_CLOCK_SOURCE_SEL_MASK_SFT,
-				   ETDM_CLK_SOURCE_APLL << OUT_REG_CLOCK_SOURCE_SEL_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT1_CON4,
-				   OUT_REG_RELATCH_EN_SEL_MASK_SFT,
-				   get_etdm_inconn_rate(rate) << OUT_REG_RELATCH_EN_SEL_SFT);
-		/* 5:  TDM Mode */
-		regmap_update_bits(afe->regmap, ETDM_OUT1_CON0,
-				   OUT_REG_FMT_MASK_SFT, 0x0 << OUT_REG_FMT_SFT);
-
-		/* APLL */
-		regmap_update_bits(afe->regmap, ETDM_OUT1_CON0,
-				   OUT_REG_RELATCH_DOMAIN_SEL_MASK_SFT,
-				   ETDM_RELATCH_SEL_APLL
-				   << OUT_REG_RELATCH_DOMAIN_SEL_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT1_CON0,
-				   OUT_REG_BIT_LENGTH_MASK_SFT,
-				   get_etdm_lrck_width(format) << OUT_REG_BIT_LENGTH_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT1_CON0,
-				   OUT_REG_WORD_LENGTH_MASK_SFT,
-				   get_etdm_wlen(format) << OUT_REG_WORD_LENGTH_SFT);
-
-		/* ---etdm cowork --- */
-		regmap_update_bits(afe->regmap, ETDM_0_3_COWORK_CON0,
-			   ETDM_OUT1_SLAVE_SEL_MASK_SFT,
-			   ETDM_SLAVE_SEL_ETDMIN1_MASTER
-			   << ETDM_OUT1_SLAVE_SEL_SFT);
-		break;
-	case MT8189_DAI_I2S_OUT4:
-		/* ---etdm out --- */
-		regmap_update_bits(afe->regmap, ETDM_OUT4_CON1,
-				   OUT_REG_INITIAL_COUNT_MASK_SFT,
-				   0x5 << OUT_REG_INITIAL_COUNT_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT4_CON1,
-				   OUT_REG_INITIAL_POINT_MASK_SFT,
-				   0x6 << OUT_REG_INITIAL_POINT_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT4_CON1,
-				   OUT_REG_LRCK_RESET_MASK_SFT,
-				   0x1 << OUT_REG_LRCK_RESET_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT4_CON4,
-				   OUT_REG_FS_TIMING_SEL_MASK_SFT,
-				   get_etdm_rate(rate) << OUT_REG_FS_TIMING_SEL_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT4_CON4,
-				   OUT_REG_CLOCK_SOURCE_SEL_MASK_SFT,
-				   ETDM_CLK_SOURCE_APLL << OUT_REG_CLOCK_SOURCE_SEL_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT4_CON4,
-				   OUT_REG_RELATCH_EN_SEL_MASK_SFT,
-				   get_etdm_inconn_rate(rate) << OUT_REG_RELATCH_EN_SEL_SFT);
-		/* 5:  TDM Mode */
-		regmap_update_bits(afe->regmap, ETDM_OUT4_CON0,
-				   OUT_REG_FMT_MASK_SFT, 0x0 << OUT_REG_FMT_SFT);
-
-		/* APLL */
-		regmap_update_bits(afe->regmap, ETDM_OUT4_CON0,
-				   OUT_REG_RELATCH_DOMAIN_SEL_MASK_SFT,
-				   ETDM_RELATCH_SEL_APLL
-				   << OUT_REG_RELATCH_DOMAIN_SEL_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT4_CON0,
-				   OUT_REG_BIT_LENGTH_MASK_SFT,
-				   get_etdm_lrck_width(format) << OUT_REG_BIT_LENGTH_SFT);
-		regmap_update_bits(afe->regmap, ETDM_OUT4_CON0,
-				   OUT_REG_WORD_LENGTH_MASK_SFT,
-				   get_etdm_wlen(format) << OUT_REG_WORD_LENGTH_SFT);
-
-		/* ---etdm cowork, mark since no ETDM_IN4 --- */
-		/* regmap_update_bits(afe->regmap, ETDM_4_7_COWORK_CON0,
-			   ETDM_OUT4_SLAVE_SEL_MASK_SFT,
-			   ETDM_SLAVE_SEL_ETDMIN4_MASTER
-			   << ETDM_OUT4_SLAVE_SEL_SFT); */
-		break;
-	default:
-		break;
-	}
-
-	return 0;
-}
-
-static int mtk_dai_etdm_trigger(struct snd_pcm_substream *substream,
-				int cmd, struct snd_soc_dai *dai)
-{
-	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-
-	dev_info(afe->dev, "%s(), %s(%d): cmd %d\n", __func__, dai->name, dai->id, cmd);
-
-	switch (cmd) {
-	case SNDRV_PCM_TRIGGER_START:
-	case SNDRV_PCM_TRIGGER_RESUME:
-		/* enable etdm in/out */
-		switch (dai->id) {
-		case MT8189_DAI_I2S_IN0:
-			regmap_update_bits(afe->regmap, ETDM_IN0_CON0,
-					   REG_ETDM_IN_EN_MASK_SFT,
-					   0x1 << REG_ETDM_IN_EN_SFT);
-			break;           
-		case MT8189_DAI_I2S_IN1:
-			regmap_update_bits(afe->regmap, ETDM_IN1_CON0,
-					   REG_ETDM_IN_EN_MASK_SFT,
-					   0x1 << REG_ETDM_IN_EN_SFT);
-			break;
-		case MT8189_DAI_I2S_OUT0:
-			regmap_update_bits(afe->regmap, ETDM_OUT0_CON0,
-					   OUT_REG_ETDM_OUT_EN_MASK_SFT,
-					   0x1 << OUT_REG_ETDM_OUT_EN_SFT);
-			break;
-		case MT8189_DAI_I2S_OUT1:
-			regmap_update_bits(afe->regmap, ETDM_OUT1_CON0,
-					   OUT_REG_ETDM_OUT_EN_MASK_SFT,
-					   0x1 << OUT_REG_ETDM_OUT_EN_SFT);
-			break;
-		case MT8189_DAI_I2S_OUT4:
-			regmap_update_bits(afe->regmap, ETDM_OUT4_CON0,
-					   OUT_REG_ETDM_OUT_EN_MASK_SFT,
-					   0x1 << OUT_REG_ETDM_OUT_EN_SFT);
-			break;
-		default:
-			return -EINVAL;
-		}
-		break;
-	case SNDRV_PCM_TRIGGER_STOP:
-	case SNDRV_PCM_TRIGGER_SUSPEND:
-		/* disable etdm in/out */
-		switch (dai->id) {
-		case MT8189_DAI_I2S_IN0:
-			regmap_update_bits(afe->regmap, ETDM_IN0_CON0,
-					   REG_ETDM_IN_EN_MASK_SFT,
-					   0x0 << REG_ETDM_IN_EN_SFT);
-			break;           
-		case MT8189_DAI_I2S_IN1:
-			regmap_update_bits(afe->regmap, ETDM_IN1_CON0,
-					   REG_ETDM_IN_EN_MASK_SFT,
-					   0x0 << REG_ETDM_IN_EN_SFT);
-			break;
-		case MT8189_DAI_I2S_OUT0:
-			regmap_update_bits(afe->regmap, ETDM_OUT0_CON0,
-					   OUT_REG_ETDM_OUT_EN_MASK_SFT,
-					   0x0 << OUT_REG_ETDM_OUT_EN_SFT);
-			break;
-		case MT8189_DAI_I2S_OUT1:
-			regmap_update_bits(afe->regmap, ETDM_OUT1_CON0,
-					   OUT_REG_ETDM_OUT_EN_MASK_SFT,
-					   0x0 << OUT_REG_ETDM_OUT_EN_SFT);
-			break;
-		case MT8189_DAI_I2S_OUT4:
-			regmap_update_bits(afe->regmap, ETDM_OUT4_CON0,
-					   OUT_REG_ETDM_OUT_EN_MASK_SFT,
-					   0x0 << OUT_REG_ETDM_OUT_EN_SFT);
-			break;
-		default:
-			return -EINVAL;
-		}
-		break;
-	default:
-		return -EINVAL;
-	}
-	return 0;
-}
-
-static const struct snd_soc_dai_ops __maybe_unused mtk_dai_etdm_ops = {
-	.hw_params = mtk_dai_etdm_hw_params,
-	.trigger = mtk_dai_etdm_trigger,
-};
-
 /* i2s dai ops*/
 static int mtk_dai_i2s_config(struct mtk_base_afe *afe,
 			      struct snd_pcm_hw_params *params,
@@ -1953,10 +1316,8 @@ static int mtk_dai_i2s_config(struct mtk_base_afe *afe,
 
 	if (i2s_priv)
 		i2s_priv->rate = rate;
-	else {
-		AUDIO_AEE("i2s_priv == NULL");
+	else
 		return -EINVAL;
-	}
 
 	switch (i2s_id) {
 	case MT8189_DAI_I2S_IN0:
@@ -2080,13 +1441,6 @@ static int mtk_dai_i2s_config(struct mtk_base_afe *afe,
 		regmap_update_bits(afe->regmap, ETDM_IN1_CON0,
 				   REG_WORD_LENGTH_MASK_SFT,
 				   get_etdm_wlen(format) << REG_WORD_LENGTH_SFT);
-
-#if 0
-		/* ---slave mode --- */
-		regmap_update_bits(afe->regmap, ETDM_IN1_CON0,
-					REG_SLAVE_MODE_MASK_SFT,
-					i2s_priv->slave_mode << REG_SLAVE_MODE_SFT);
-#endif
 
 		/* ---etdm cowork --- */
 		regmap_update_bits(afe->regmap, ETDM_0_3_COWORK_CON1,
@@ -2213,12 +1567,6 @@ static int mtk_dai_i2s_config(struct mtk_base_afe *afe,
 		regmap_update_bits(afe->regmap, ETDM_OUT4_CON0,
 				   OUT_REG_WORD_LENGTH_MASK_SFT,
 				   get_etdm_wlen(format) << OUT_REG_WORD_LENGTH_SFT);
-
-		/* ---etdm cowork, mark since no ETDM_IN4 --- */
-		/* regmap_update_bits(afe->regmap, ETDM_4_7_COWORK_CON0,
-			   ETDM_OUT4_SLAVE_SEL_MASK_SFT,
-			   ETDM_SLAVE_SEL_ETDMIN4_MASTER
-			   << ETDM_OUT4_SLAVE_SEL_SFT); */
 		break;
 	default:
 		dev_info(afe->dev, "%s(), id %d not support\n",
@@ -2251,30 +1599,22 @@ static int mtk_dai_i2s_set_sysclk(struct snd_soc_dai *dai,
 	int apll;
 	int apll_rate;
 
-	if (!i2s_priv) {
-		AUDIO_AEE("i2s_priv == NULL");
+	if (!i2s_priv)
 		return -EINVAL;
-	}
 
-	if (dir != SND_SOC_CLOCK_OUT) {
-		AUDIO_AEE("dir != SND_SOC_CLOCK_OUT");
+	if (dir != SND_SOC_CLOCK_OUT)
 		return -EINVAL;
-	}
 
 	dev_info(afe->dev, "%s(), freq %d\n", __func__, freq);
 
 	apll = mt8189_get_apll_by_rate(afe, freq);
 	apll_rate = mt8189_get_apll_rate(afe, apll);
 
-	if (freq > apll_rate) {
-		AUDIO_AEE("freq > apll rate");
+	if (freq > apll_rate)
 		return -EINVAL;
-	}
 
-	if (apll_rate % freq != 0) {
-		AUDIO_AEE("APLL cannot generate freq Hz");
+	if (apll_rate % freq != 0)
 		return -EINVAL;
-	}
 
 	i2s_priv->mclk_rate = freq;
 	i2s_priv->mclk_apll = apll;
@@ -2283,10 +1623,8 @@ static int mtk_dai_i2s_set_sysclk(struct snd_soc_dai *dai,
 		struct mtk_afe_i2s_priv *share_i2s_priv;
 
 		share_i2s_priv = afe_priv->dai_priv[i2s_priv->share_i2s_id];
-		if (!share_i2s_priv) {
-			AUDIO_AEE("share_i2s_priv == NULL");
+		if (!share_i2s_priv)
 			return -EINVAL;
-		}
 
 		share_i2s_priv->mclk_rate = i2s_priv->mclk_rate;
 		share_i2s_priv->mclk_apll = i2s_priv->mclk_apll;
@@ -2298,40 +1636,16 @@ static int mtk_dai_i2s_set_sysclk(struct snd_soc_dai *dai,
 static const struct snd_soc_dai_ops mtk_dai_i2s_ops = {
 	.hw_params = mtk_dai_i2s_hw_params,
 	.set_sysclk = mtk_dai_i2s_set_sysclk,
-	.trigger = mtk_dai_etdm_trigger,
 };
 
 /* dai driver */
-#define MTK_CONNSYS_I2S_RATES (SNDRV_PCM_RATE_44100 | SNDRV_PCM_RATE_48000)
-
 #define MTK_ETDM_RATES (SNDRV_PCM_RATE_8000_192000)
 #define MTK_ETDM_FORMATS (SNDRV_PCM_FMTBIT_S8 |\
 			  SNDRV_PCM_FMTBIT_S16_LE |\
 			  SNDRV_PCM_FMTBIT_S24_LE |\
 			  SNDRV_PCM_FMTBIT_S32_LE)
 
-#define MTK_I2S_RATES (SNDRV_PCM_RATE_8000_48000 |\
-		       SNDRV_PCM_RATE_88200 |\
-		       SNDRV_PCM_RATE_96000 |\
-		       SNDRV_PCM_RATE_176400 |\
-		       SNDRV_PCM_RATE_192000)
-#define MTK_I2S_FORMATS (SNDRV_PCM_FMTBIT_S16_LE |\
-			 SNDRV_PCM_FMTBIT_S24_LE |\
-			 SNDRV_PCM_FMTBIT_S32_LE)
-
 static struct snd_soc_dai_driver mtk_dai_i2s_driver[] = {
-	{
-		.name = "CONNSYS_I2S",
-		.id = MT8189_DAI_CONNSYS_I2S,
-		.capture = {
-			.stream_name = "Connsys I2S",
-			.channels_min = 1,
-			.channels_max = 2,
-			.rates = MTK_CONNSYS_I2S_RATES,
-			.formats = MTK_I2S_FORMATS,
-		},
-		.ops = &mtk_dai_connsys_i2s_ops,
-	},
 	{
 		.name = "I2SIN0",
 		.id = MT8189_DAI_I2S_IN0,
@@ -2421,14 +1735,12 @@ static const struct mtk_afe_i2s_priv mt8189_i2s_priv[DAI_I2S_NUM] = {
 		.id = MT8189_DAI_I2S_OUT0,
 		.mclk_id = MT8189_I2SIN0_MCK,
 		.share_property_name = "i2sout0-share",
-		//.share_i2s_id = MT8189_DAI_I2S_IN0,
 		.share_i2s_id = -1,
 	},
 	[DAI_I2SOUT1] = {
 		.id = MT8189_DAI_I2S_OUT1,
 		.mclk_id = MT8189_I2SIN1_MCK,
 		.share_property_name = "i2sout1-share",
-		//.share_i2s_id = MT8189_DAI_I2S_IN1,
 		.share_i2s_id = -1,
 	},
 	[DAI_I2SOUT4] = {
@@ -2438,50 +1750,6 @@ static const struct mtk_afe_i2s_priv mt8189_i2s_priv[DAI_I2S_NUM] = {
 		.share_i2s_id = -1,
 	},
 };
-
-#if 0
-static int etdm_parse_dt(struct mtk_base_afe *afe)
-{
-	int ret;
-	struct mt8189_afe_private *afe_priv = afe->platform_priv;
-	struct mtk_afe_i2s_priv *i2sout4_priv = afe_priv->dai_priv[MT8189_DAI_I2S_OUT4];
-	struct mtk_afe_i2s_priv *i2sin1_priv = afe_priv->dai_priv[MT8189_DAI_I2S_IN1];
-	unsigned int ch_num_out;
-	unsigned int sync_out;
-	unsigned int slave_mode_in;
-
-	/* get etdm ch */
-	ret = of_property_read_u32(afe->dev->of_node, "mediatek,etdm-out-ch", &ch_num_out);
-	if (ret) {
-		dev_info(afe->dev, "%s() failed to read mediatek,etdm-out-ch\n", __func__);
-		return -EINVAL;
-	}
-	i2sout4_priv->ch_num = ch_num_out;
-	dev_info(afe->dev, "%s() mediatek,etdm-out-ch: %d\n", __func__, ch_num_out);
-
-	/* get etdm sync */
-	ret = of_property_read_u32(afe->dev->of_node, "mediatek,etdm-out-sync", &sync_out);
-	if (ret) {
-		dev_info(afe->dev, "%s() failed to read mediatek,etdm-out-sync\n", __func__);
-		return -EINVAL;
-	}
-	i2sout4_priv->sync = sync_out;
-	dev_info(afe->dev, "%s() mediatek,etdm-out-sync: %d\n", __func__, sync_out);
-
-
-	/* get etdm slave mode */
-	ret = of_property_read_u32(afe->dev->of_node, "mediatek,etdm-in-slave-mode", &slave_mode_in);
-	if (ret) {
-		i2sin1_priv->slave_mode = 0;
-		dev_info(afe->dev, "%s() failed to read mediatek,etdm-in-slave-mode, default setting master\n", __func__);
-	} else {
-		i2sin1_priv->slave_mode = slave_mode_in;
-		dev_info(afe->dev, "%s() mediatek,etdm-in-slave-mode: %d\n", __func__, slave_mode_in);
-	}
-
-	return 0;
-}
-#endif
 
 int mt8189_dai_i2s_get_share(struct mtk_base_afe *afe)
 {
@@ -2503,17 +1771,30 @@ int mt8189_dai_i2s_get_share(struct mtk_base_afe *afe)
 	return 0;
 }
 
-int mt8189_dai_i2s_set_priv(struct mtk_base_afe *afe)
+static int init_i2s_priv_data(struct mtk_base_afe *afe)
 {
+	struct mt8189_afe_private *afe_priv = afe->platform_priv;
+	struct mtk_afe_i2s_priv *i2s_priv;
+	int size;
+	int id;
 	int i;
-	int ret;
 
 	for (i = 0; i < DAI_I2S_NUM; i++) {
-		ret = mt8189_dai_set_priv(afe, mt8189_i2s_priv[i].id,
-					  sizeof(struct mtk_afe_i2s_priv),
-					  &mt8189_i2s_priv[i]);
-		if (ret)
-			return ret;
+		if (&mt8189_i2s_priv[i]) {
+			id = mt8189_i2s_priv[i].id;
+			size = sizeof(struct mtk_afe_i2s_priv);
+
+			if (id >= MT8189_DAI_NUM || id < 0)
+				return -EINVAL;
+
+			i2s_priv = devm_kzalloc(afe->dev, size, GFP_KERNEL);
+			if (!i2s_priv)
+				return -ENOMEM;
+
+			memcpy(i2s_priv, &mt8189_i2s_priv[i], size);
+
+			afe_priv->dai_priv[id] = i2s_priv;
+		}
 	}
 
 	return 0;
@@ -2523,8 +1804,6 @@ int mt8189_dai_i2s_register(struct mtk_base_afe *afe)
 {
 	struct mtk_base_afe_dai *dai;
 	int ret;
-
-	dev_info(afe->dev, "%s() successfully start\n", __func__);
 
 	dai = devm_kzalloc(afe->dev, sizeof(*dai), GFP_KERNEL);
 	if (!dai)
@@ -2543,7 +1822,7 @@ int mt8189_dai_i2s_register(struct mtk_base_afe *afe)
 	dai->num_dapm_routes = ARRAY_SIZE(mtk_dai_i2s_routes);
 
 	/* set all dai i2s private data */
-	ret = mt8189_dai_i2s_set_priv(afe);
+	ret = init_i2s_priv_data(afe);
 	if (ret)
 		return ret;
 
@@ -2551,15 +1830,6 @@ int mt8189_dai_i2s_register(struct mtk_base_afe *afe)
 	ret = mt8189_dai_i2s_get_share(afe);
 	if (ret)
 		return ret;
-
-#if 0
-	/* for customer to change ch_num & sync & ipmode from dts */
-	ret = etdm_parse_dt(afe);
-	if (ret) {
-		dev_info(afe->dev, "%s() fail to parse dts: %d\n", __func__, ret);
-		return ret;
-	}
-#endif
 
 	return 0;
 }

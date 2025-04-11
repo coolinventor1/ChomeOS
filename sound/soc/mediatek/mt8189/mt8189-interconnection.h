@@ -2,7 +2,7 @@
 /*
  * Mediatek MT8189 audio driver interconnection definition
  *
- * Copyright (c) 2024 MediaTek Inc.
+ * Copyright (c) 2025 MediaTek Inc.
  * Author: Darren Ye <darren.ye@mediatek.com>
  */
 

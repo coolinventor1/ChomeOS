@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0540586c_8ebce968",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-11T12:40:45Z",
+      "side": 1,
+      "message": "Seems like it\u0027s squashed into CL:6420087, so maybe we can skip this",
+      "revId": "e01eeec6bd85d255889d109dd5df493b38da9d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad73477a_7e03a493",

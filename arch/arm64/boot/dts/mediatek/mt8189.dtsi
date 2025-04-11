@@ -893,16 +893,11 @@
 			interrupts = <GIC_SPI 392 IRQ_TYPE_LEVEL_HIGH 0>;
 			topckgen = <&topckgen_clk>;
 			apmixedsys = <&apmixedsys_clk>;
-			/*power-domains = <&scpsys MT8189_POWER_DOMAIN_AUDIO>;*/
+			power-domains = <&scpsys MT8189_POWER_DOMAIN_AUDIO>;
 			memory-region = <&afe_dma_mem_reserved>;
 			infracfg = <&infracfg_ao_clk>;
 			clocks = <&afe_clk CLK_AFE_AUDIO_HOPPING>,
 				<&afe_clk CLK_AFE_AUDIO_F26M>,
-				<&afe_clk CLK_AFE_DL0_DAC>,
-				<&afe_clk CLK_AFE_DL0_DAC_HIRES>,
-				<&afe_clk CLK_AFE_DL0_PREDIS>,
-				<&afe_clk CLK_AFE_UL0_ADC>,
-				<&afe_clk CLK_AFE_UL0_ADC_HIRES>,
 				<&afe_clk CLK_AFE_APLL1>,
 				<&afe_clk CLK_AFE_APLL2>,
 				<&afe_clk CLK_AFE_APLL_TUNER1>,
@@ -928,6 +923,7 @@
 				<&topckgen_clk CLK_TOP_APLL12_CK_DIV_I2SIN1>,
 				<&topckgen_clk CLK_TOP_APLL12_CK_DIV_FMI2S>,
 				<&topckgen_clk CLK_TOP_APLL12_CK_DIV_TDMOUT_M>,
+				<&topckgen_clk CLK_TOP_APLL12_CK_DIV_TDMOUT_B>,
 				<&topckgen_clk CLK_TOP_TCK_26M_MX9>,
 				<&pericfg_ao_clk CLK_PERAO_AUDIO0>,
 				<&pericfg_ao_clk CLK_PERAO_AUDIO1>,
@@ -935,11 +931,6 @@
 
 			clock-names = "aud_hopping_clk",
 				"aud_f26m_clk",
-				"aud_dl0_dac_clk",
-				"aud_dl0_dac_hires_clk",
-				"aud_dl0_dac_predis_clk",
-				"aud_ul0_adc_clk",
-				"aud_ul0_adc_hires_clk",
 				"aud_apll1_clk",
 				"aud_apll2_clk",
 				"aud_apll_tuner1_clk",
@@ -965,6 +956,7 @@
 				"top_apll12_div_i2sin1",
 				"top_apll12_div_fmi2s",
 				"top_apll12_div_tdmout_m",
+				"top_apll12_div_tdmout_b",
 				"top_clk26m_clk",
 				"aud_slv_ck_peri",
 				"aud_mst_ck_peri",
@@ -974,7 +966,6 @@
 		sound: sound {
 			compatible = "mediatek,mt8189-mt6359p-sound";
 			mediatek,platform = <&afe>;
-			mediatek,ipm = <1>; /* 0: old version; 1: IPM2.0 */
 			status = "okay";
 		};
 

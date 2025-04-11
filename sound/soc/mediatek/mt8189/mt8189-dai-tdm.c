@@ -2,7 +2,7 @@
 /*
  *  MediaTek ALSA SoC Audio DAI TDM Control
  *
- *  Copyright (c) 2024 MediaTek Inc.
+ *  Copyright (c) 2025 MediaTek Inc.
  *  Author: Darren Ye <darren.ye@mediatek.com>
  */
 
@@ -115,8 +115,7 @@ static unsigned int get_dptx_ch_enable_mask(unsigned int ch)
 	case 8:
 		return DPTX_CH_EN_MASK_8CH;
 	default:
-		pr_info("%s(), invalid channel num, default use 2ch\n",
-			__func__);
+		pr_info("invalid channel num, default use 2ch\n");
 		return DPTX_CH_EN_MASK_2CH;
 	}
 }
@@ -306,8 +305,8 @@ static int mtk_tdm_bck_en_event(struct snd_soc_dapm_widget *w,
 	int dai_id = get_tdm_id_by_name(w->name);
 	struct mtk_afe_tdm_priv *tdm_priv = afe_priv->dai_priv[dai_id];
 
-	dev_info(cmpnt->dev, "%s(), name %s, event 0x%x, dai_id %d\n",
-		 __func__, w->name, event, dai_id);
+	dev_info(cmpnt->dev, "name %s, event 0x%x, dai_id %d, bck: %d\n",
+		 w->name, event, dai_id, tdm_priv->bck_rate);
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
@@ -333,8 +332,8 @@ static int mtk_tdm_mck_en_event(struct snd_soc_dapm_widget *w,
 	int dai_id = get_tdm_id_by_name(w->name);
 	struct mtk_afe_tdm_priv *tdm_priv = afe_priv->dai_priv[dai_id];
 
-	dev_info(cmpnt->dev, "%s(), name %s, event 0x%x, dai_id %d\n",
-		 __func__, w->name, event, dai_id);
+	dev_info(cmpnt->dev, "name %s, event 0x%x, dai_id %d, mclk %d\n",
+		 w->name, event, dai_id, tdm_priv->mclk_rate);
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
@@ -372,9 +371,6 @@ static const struct snd_soc_dapm_widget mtk_dai_tdm_widgets[] = {
 			 &hdmi_out_mux_control),
 	SND_SOC_DAPM_MUX("DPTX_OUT_MUX", SND_SOC_NOPM, 0, 0,
 			 &dptx_out_mux_control),
-#if !defined(SKIP_SB_AUDIO)
-	SND_SOC_DAPM_CLOCK_SUPPLY("aud_tdmout_b_ck_peri"),
-#endif
 
 	SND_SOC_DAPM_SUPPLY_S("TDM_BCK", SUPPLY_SEQ_TDM_BCK_EN,
 			      SND_SOC_NOPM, 0, 0,
@@ -510,15 +506,9 @@ static const struct snd_soc_dapm_route mtk_dai_tdm_routes[] = {
 	{"DPTX_OUT_MUX", "Connect", "HDMI_CH7_MUX"},
 
 	{"TDM", NULL, "HDMI_OUT_MUX"},
-#if !defined(SKIP_SB_AUDIO)
-	{"TDM", NULL, "aud_tdmout_b_ck_peri"},
-#endif
 	{"TDM", NULL, "TDM_BCK"},
 
 	{"TDM_DPTX", NULL, "DPTX_OUT_MUX"},
-#if !defined(SKIP_SB_AUDIO)
-	{"TDM_DPTX", NULL, "aud_tdmout_b_ck_peri"},
-#endif
 	{"TDM_DPTX", NULL, "TDM_DPTX_BCK"},
 
 	{"TDM_BCK", NULL, "TDM_MCK"},
@@ -543,15 +533,11 @@ static int mtk_dai_tdm_cal_mclk(struct mtk_base_afe *afe,
 	apll = mt8189_get_apll_by_rate(afe, freq);
 	apll_rate = mt8189_get_apll_rate(afe, apll);
 
-	if (freq > apll_rate) {
-		AUDIO_AEE("freq > apll rate");
+	if (freq > apll_rate)
 		return -EINVAL;
-	}
 
-	if (apll_rate % freq != 0) {
-		AUDIO_AEE("APLL cannot generate freq Hz");
+	if (apll_rate % freq != 0)
 		return -EINVAL;
-	}
 
 	tdm_priv->mclk_rate = freq;
 	tdm_priv->mclk_apll = apll;
@@ -566,11 +552,15 @@ static int mtk_dai_tdm_hw_params(struct snd_pcm_substream *substream,
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8189_afe_private *afe_priv = afe->platform_priv;
 	int tdm_id = dai->id;
-	struct mtk_afe_tdm_priv *tdm_priv = afe_priv->dai_priv[tdm_id];
+	struct mtk_afe_tdm_priv *tdm_priv;
 	unsigned int rate = params_rate(params);
 	unsigned int channels = params_channels(params);
 	snd_pcm_format_t format = params_format(params);
 	unsigned int tdm_con = 0;
+	if (tdm_id >= MT8189_DAI_NUM || tdm_id < 0)
+		return -EINVAL;
+
+	tdm_priv = afe_priv->dai_priv[tdm_id];
 
 	/* calculate mclk_rate, if not set explicitly */
 	if (!tdm_priv->mclk_rate) {
@@ -586,13 +576,12 @@ static int mtk_dai_tdm_hw_params(struct snd_pcm_substream *substream,
 			     snd_pcm_format_physical_width(format);
 
 	if (tdm_priv->bck_rate > tdm_priv->mclk_rate)
-		AUDIO_AEE("bck_rate > mclk_rate rate");
+		return -EINVAL;
 
 	if (tdm_priv->mclk_rate % tdm_priv->bck_rate != 0)
-		AUDIO_AEE("bck cannot generate");
+		return -EINVAL;
 
-	dev_info(afe->dev, "%s(), id %d, rate %d, channels %d, format %d, mclk_rate %d, bck_rate %d\n",
-		 __func__,
+	dev_info(afe->dev, "id %d, rate %d, channels %d, format %d, mclk_rate %d, bck_rate %d\n",
 		 tdm_id, rate, channels, format,
 		 tdm_priv->mclk_rate, tdm_priv->bck_rate);
 
@@ -716,17 +705,18 @@ static int mtk_dai_tdm_set_sysclk(struct snd_soc_dai *dai,
 {
 	struct mtk_base_afe *afe = dev_get_drvdata(dai->dev);
 	struct mt8189_afe_private *afe_priv = afe->platform_priv;
-	struct mtk_afe_tdm_priv *tdm_priv = afe_priv->dai_priv[dai->id];
+	struct mtk_afe_tdm_priv *tdm_priv;
 
-	if (!tdm_priv) {
-		AUDIO_AEE("tdm_priv == NULL");
+	if (dai->id >= MT8189_DAI_NUM || dai->id < 0)
 		return -EINVAL;
-	}
 
-	if (dir != SND_SOC_CLOCK_OUT) {
-		AUDIO_AEE("dir != SND_SOC_CLOCK_OUT");
+	 tdm_priv = afe_priv->dai_priv[dai->id];
+
+	if (!tdm_priv)
 		return -EINVAL;
-	}
+
+	if (dir != SND_SOC_CLOCK_OUT)
+		return -EINVAL;
 
 	dev_info(afe->dev, "%s(), freq %d\n", __func__, freq);
 
@@ -778,7 +768,7 @@ static struct snd_soc_dai_driver mtk_dai_tdm_driver[] = {
 };
 
 static struct mtk_afe_tdm_priv *init_tdm_priv_data(struct mtk_base_afe *afe,
-		int id)
+						   int id)
 {
 	struct mtk_afe_tdm_priv *tdm_priv;
 
@@ -803,8 +793,6 @@ int mt8189_dai_tdm_register(struct mtk_base_afe *afe)
 	struct mt8189_afe_private *afe_priv = afe->platform_priv;
 	struct mtk_afe_tdm_priv *tdm_priv, *tdm_dptx_priv;
 	struct mtk_base_afe_dai *dai;
-
-	dev_info(afe->dev, "%s() successfully start\n", __func__);
 
 	dai = devm_kzalloc(afe->dev, sizeof(*dai), GFP_KERNEL);
 	if (!dai)

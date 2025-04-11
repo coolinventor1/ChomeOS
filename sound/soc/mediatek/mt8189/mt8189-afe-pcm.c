@@ -2,7 +2,7 @@
 /*
  *  Mediatek ALSA SoC AFE platform driver for 8189
  *
- *  Copyright (c) 2024 MediaTek Inc.
+ *  Copyright (c) 2025 MediaTek Inc.
  *  Author: Darren Ye <darren.ye@mediatek.com>
  */
 
@@ -15,16 +15,13 @@
 #include <sound/soc.h>
 #include <linux/regmap.h>
 #include <linux/of_device.h>
-#include <linux/arm-smccc.h> /* for Kernel Native SMC API */
 #include <linux/of_reserved_mem.h>
-#include <linux/soc/mediatek/mtk_sip_svc.h> /* for SMC ID table */
 
 #include "mtk-afe-debug.h"
 #include "mt8189-afe-common.h"
 #include "mtk-afe-platform-driver.h"
 #include "mtk-afe-fe-dai.h"
 #include "mt8189-afe-clk.h"
-#include "mt8189-afe-gpio.h"
 #include "mt8189-interconnection.h"
 
 /* skip interconn debug read reg for dram size constrict */
@@ -51,6 +48,118 @@ static const struct snd_pcm_hardware mt8189_afe_hardware = {
 	.fifo_size = 0,
 };
 
+unsigned int mt8189_rate_transform(struct device *dev, unsigned int rate)
+{
+	switch (rate) {
+	case 8000:
+		return MTK_AFE_IPM2P0_RATE_8K;
+	case 11025:
+		return MTK_AFE_IPM2P0_RATE_11K;
+	case 12000:
+		return MTK_AFE_IPM2P0_RATE_12K;
+	case 16000:
+		return MTK_AFE_IPM2P0_RATE_16K;
+	case 22050:
+		return MTK_AFE_IPM2P0_RATE_22K;
+	case 24000:
+		return MTK_AFE_IPM2P0_RATE_24K;
+	case 32000:
+		return MTK_AFE_IPM2P0_RATE_32K;
+	case 44100:
+		return MTK_AFE_IPM2P0_RATE_44K;
+	case 48000:
+		return MTK_AFE_IPM2P0_RATE_48K;
+	case 88200:
+		return MTK_AFE_IPM2P0_RATE_88K;
+	case 96000:
+		return MTK_AFE_IPM2P0_RATE_96K;
+	case 176400:
+		return MTK_AFE_IPM2P0_RATE_176K;
+	case 192000:
+		return MTK_AFE_IPM2P0_RATE_192K;
+	/* not support 260K */
+	case 352800:
+		return MTK_AFE_IPM2P0_RATE_352K;
+	case 384000:
+		return MTK_AFE_IPM2P0_RATE_384K;
+	default:
+		dev_info(dev, "rate %u invalid, use %d!!!\n",
+			 rate, MTK_AFE_IPM2P0_RATE_48K);
+		return MTK_AFE_IPM2P0_RATE_48K;
+	}
+}
+
+void mt8189_set_cm_rate(struct mtk_base_afe *afe, int id, unsigned int rate)
+{
+	struct mt8189_afe_private *afe_priv = afe->platform_priv;
+
+	afe_priv->cm_rate[id] = rate;
+}
+
+static int mt8189_convert_cm_ch(unsigned int ch)
+{
+	return ch - 1;
+}
+
+static unsigned int calculate_cm_update(int rate, int ch)
+{
+	unsigned int update_val;
+
+	update_val = 26000000 / rate / (ch / 2);
+	update_val = update_val * 10 / 7;
+	if (update_val > 100)
+		update_val = 100;
+	if (update_val < 7)
+		update_val = 7;
+
+	return update_val;
+}
+
+static int mt8189_set_cm(struct mtk_base_afe *afe, int id,
+	       bool update, bool swap, unsigned int ch)
+{
+	unsigned int rate = 0;
+	unsigned int update_val = 0;
+	int reg;
+	struct mt8189_afe_private *afe_priv = afe->platform_priv;
+
+	dev_info(afe->dev, "%s()-0, CM%d, rate %d, update %d, swap %d, ch %d\n",
+		__func__, id, rate, update, swap, ch);
+
+	rate = afe_priv->cm_rate[id];
+	update_val = update ? calculate_cm_update(rate, (int)ch) : 0x64;
+
+	reg = AFE_CM0_CON0 + 0x10 * id;
+	/* update cnt */
+	mtk_regmap_update_bits(afe->regmap, reg, AFE_CM_UPDATE_CNT_MASK,
+							update_val, AFE_CM_UPDATE_CNT_SFT);
+
+	/* rate */
+	mtk_regmap_update_bits(afe->regmap, reg, AFE_CM_1X_EN_SEL_FS_MASK,
+							rate, AFE_CM_1X_EN_SEL_FS_SFT);
+
+	/* ch num */
+	ch = mt8189_convert_cm_ch(ch);
+	mtk_regmap_update_bits(afe->regmap, reg, AFE_CM_CH_NUM_MASK,
+							ch, AFE_CM_CH_NUM_SFT);
+
+	/* swap */
+	mtk_regmap_update_bits(afe->regmap, reg, AFE_CM_BYTE_SWAP_MASK,
+							swap, AFE_CM_BYTE_SWAP_SFT);
+
+	return 0;
+}
+
+static int mt8189_enable_cm_bypass(struct mtk_base_afe *afe, int id, bool en)
+{
+	int reg = AFE_CM0_CON0 + 0x10 * id;
+
+	mtk_regmap_update_bits(afe->regmap, reg, AFE_CM_BYPASS_MODE_MASK,
+							en, AFE_CM_BYPASS_MODE_SFT);
+
+	return 0;
+}
+
 static int mt8189_fe_startup(struct snd_pcm_substream *substream,
 			     struct snd_soc_dai *dai)
 {
@@ -62,7 +171,7 @@ static int mt8189_fe_startup(struct snd_pcm_substream *substream,
 	struct mtk_base_afe_memif *memif = &afe->memif[memif_num];
 	const struct snd_pcm_hardware *mtk_afe_hardware = afe->mtk_afe_hardware;
 	int ret;
-	dev_dbg(afe->dev, "%s(), memif_num: %d.\n", __func__, memif_num);
+	dev_info(afe->dev, "%s(), memif_num: %d.\n", __func__, memif_num);
 
 	memif->substream = substream;
 
@@ -103,7 +212,7 @@ void mt8189_fe_shutdown(struct snd_pcm_substream *substream,
 	int memif_num = cpu_dai->id;
 	struct mtk_base_afe_memif *memif = &afe->memif[memif_num];
 	int irq_id = memif->irq_usage;
-	dev_dbg(afe->dev, "%s(), memif_num: %d.\n", __func__, memif_num);
+	dev_info(afe->dev, "%s(), memif_num: %d.\n", __func__, memif_num);
 
 	memif->substream = NULL;
 	afe_priv->irq_cnt[memif_num] = 0;
@@ -199,8 +308,8 @@ int mt8189_fe_trigger(struct snd_pcm_substream *substream, int cmd,
 		ret = mtk_memif_set_disable(afe, id);
 		if (ret) {
 			dev_info(afe->dev,
-				"%s(), error, id %d, memif enable, ret %d\n",
-				__func__, id, ret);
+				"error, id %d, memif enable, ret %d\n",
+				id, ret);
 		}
 
 		/* disable interrupt */
@@ -239,7 +348,7 @@ static int mt8189_memif_fs(struct snd_pcm_substream *substream,
 	if (!afe)
 		return -EINVAL;
 
-	rate_reg = mt8189_rate_transform(afe->dev, rate, id);
+	rate_reg = mt8189_rate_transform(afe->dev, rate);
 
 	switch (id) {
 	case MT8189_MEMIF_VUL8:
@@ -263,7 +372,7 @@ static int mt8189_memif_fs(struct snd_pcm_substream *substream,
 static int mt8189_get_dai_fs(struct mtk_base_afe *afe,
 			     int dai_id, unsigned int rate)
 {
-	return mt8189_rate_transform(afe->dev, rate, dai_id);
+	return mt8189_rate_transform(afe->dev, rate);
 }
 
 static int mt8189_irq_fs(struct snd_pcm_substream *substream, unsigned int rate)
@@ -276,7 +385,7 @@ static int mt8189_irq_fs(struct snd_pcm_substream *substream, unsigned int rate)
 	if (!component)
 		return -EINVAL;
 	afe = snd_soc_component_get_drvdata(component);
-	return mt8189_general_rate_transform(afe->dev, rate);
+	return mt8189_rate_transform(afe->dev, rate);
 }
 
 int mt8189_get_memif_pbuf_size(struct snd_pcm_substream *substream)
@@ -770,9 +879,6 @@ static const struct snd_kcontrol_new memif_ul0_ch1_mix[] = {
 	/* AP DMIC */
 	SOC_DAPM_SINGLE_AUTODISABLE("AP_DMIC_UL_CH1", AFE_CONN018_0,
 				    I_DMIC0_CH1, 1, 0),
-	/* FM */
-	SOC_DAPM_SINGLE_AUTODISABLE("CONNSYS_I2S_CH1", AFE_CONN018_0,
-				    I_CONNSYS_I2S_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL0_CH1", AFE_CONN018_1,
 				    I_DL0_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL1_CH1", AFE_CONN018_1,
@@ -816,9 +922,6 @@ static const struct snd_kcontrol_new memif_ul0_ch2_mix[] = {
 	/* AP DMIC */
 	SOC_DAPM_SINGLE_AUTODISABLE("AP_DMIC_UL_CH2", AFE_CONN019_0,
 				    I_DMIC0_CH2, 1, 0),
-	/* FM */
-	SOC_DAPM_SINGLE_AUTODISABLE("CONNSYS_I2S_CH2", AFE_CONN019_0,
-				    I_CONNSYS_I2S_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL0_CH2", AFE_CONN019_1,
 				    I_DL0_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL1_CH2", AFE_CONN019_1,
@@ -854,8 +957,6 @@ static const struct snd_kcontrol_new memif_ul0_ch2_mix[] = {
 static const struct snd_kcontrol_new memif_ul1_ch1_mix[] = {
 	SOC_DAPM_SINGLE_AUTODISABLE("ADDA_UL_CH1", AFE_CONN020_0,
 				    I_ADDA_UL_CH1, 1, 0),
-	SOC_DAPM_SINGLE_AUTODISABLE("CONNSYS_I2S_CH1", AFE_CONN020_0,
-				    I_CONNSYS_I2S_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL0_CH1", AFE_CONN020_1,
 				    I_DL0_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL1_CH1", AFE_CONN020_1,
@@ -889,8 +990,6 @@ static const struct snd_kcontrol_new memif_ul1_ch1_mix[] = {
 static const struct snd_kcontrol_new memif_ul1_ch2_mix[] = {
 	SOC_DAPM_SINGLE_AUTODISABLE("ADDA_UL_CH2", AFE_CONN021_0,
 				    I_ADDA_UL_CH2, 1, 0),
-	SOC_DAPM_SINGLE_AUTODISABLE("CONNSYS_I2S_CH2", AFE_CONN021_0,
-				    I_CONNSYS_I2S_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL0_CH2", AFE_CONN021_1,
 				    I_DL0_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL1_CH2", AFE_CONN021_1,
@@ -1076,8 +1175,6 @@ static const struct snd_kcontrol_new memif_ul6_ch1_mix[] = {
 					I_ADDA_UL_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("AP_DMIC_UL_CH1", AFE_CONN030_0,
 				    I_DMIC0_CH1, 1, 0),
-	SOC_DAPM_SINGLE_AUTODISABLE("CONNSYS_I2S_CH1", AFE_CONN030_0,
-				    I_CONNSYS_I2S_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL0_CH1", AFE_CONN030_1,
 				    I_DL1_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL2_CH1", AFE_CONN030_1,
@@ -1093,8 +1190,6 @@ static const struct snd_kcontrol_new memif_ul6_ch2_mix[] = {
 				    I_ADDA_UL_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("AP_DMIC_UL_CH2", AFE_CONN031_0,
 				    I_DMIC0_CH2, 1, 0),
-	SOC_DAPM_SINGLE_AUTODISABLE("CONNSYS_I2S_CH2", AFE_CONN031_0,
-				    I_CONNSYS_I2S_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL0_CH2", AFE_CONN031_1,
 				    I_DL1_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL2_CH2", AFE_CONN031_1,
@@ -1112,8 +1207,6 @@ static const struct snd_kcontrol_new memif_ul7_ch1_mix[] = {
 				    I_ADDA_UL_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("AP_DMIC_UL_CH3", AFE_CONN032_0,
 				    I_DMIC1_CH1, 1, 0),
-	SOC_DAPM_SINGLE_AUTODISABLE("CONNSYS_I2S_CH1", AFE_CONN032_0,
-				    I_CONNSYS_I2S_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL0_CH1", AFE_CONN032_1,
 				    I_DL1_CH1, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL2_CH1", AFE_CONN032_1,
@@ -1131,8 +1224,6 @@ static const struct snd_kcontrol_new memif_ul7_ch2_mix[] = {
 				    I_ADDA_UL_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("AP_DMIC_UL_CH4", AFE_CONN033_0,
 				    I_DMIC1_CH2, 1, 0),
-	SOC_DAPM_SINGLE_AUTODISABLE("CONNSYS_I2S_CH2", AFE_CONN033_0,
-				    I_CONNSYS_I2S_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL0_CH2", AFE_CONN033_1,
 				    I_DL1_CH2, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("DL2_CH2", AFE_CONN033_1,
@@ -1646,11 +1737,16 @@ static const struct snd_soc_dapm_widget mt8189_memif_widgets[] = {
 			SND_SOC_DAPM_PRE_PMU |
 			SND_SOC_DAPM_PRE_PMD),
 
-	//SND_SOC_DAPM_INPUT("UL1_VIRTUAL_INPUT"),
 	SND_SOC_DAPM_INPUT("UL2_VIRTUAL_INPUT"),
-	//SND_SOC_DAPM_INPUT("UL4_VIRTUAL_INPUT"),
 
-	//SND_SOC_DAPM_OUTPUT("DL6_VIRTUAL_OUTPUT"),
+	/* dynamic pinctrl */
+	SND_SOC_DAPM_PINCTRL("ETDMIN_SPK_PIN", "aud-gpio-i2sin1-on", "aud-gpio-i2sin1-off"),
+	SND_SOC_DAPM_PINCTRL("ETDMOUT_SPK_PIN", "aud-gpio-i2sout1-on", "aud-gpio-i2sout1-off"),
+	SND_SOC_DAPM_PINCTRL("ETDMIN_HP_PIN", "aud-gpio-i2sin0-on", "aud-gpio-i2sin0-off"),
+	SND_SOC_DAPM_PINCTRL("ETDMOUT_HP_PIN", "aud-gpio-i2sout0-on", "aud-gpio-i2sout0-off"),
+	SND_SOC_DAPM_PINCTRL("ETDMOUT_HDMI_PIN", "aud-gpio-pcm-on", "aud-gpio-pcm-off"),
+	SND_SOC_DAPM_PINCTRL("AP_DMIC0_PIN", "aud-gpio-ap-dmic-on", "aud-gpio-ap-dmic-off"),
+	SND_SOC_DAPM_PINCTRL("AP_DMIC1_PIN", "aud-gpio-ap-dmic1-on", "aud-gpio-ap-dmic1-off"),
 };
 
 static const struct snd_soc_dapm_route mt8189_memif_routes[] = {
@@ -1666,15 +1762,8 @@ static const struct snd_soc_dapm_route mt8189_memif_routes[] = {
 	{"UL0_CH2", "ADDA_UL_CH3", "ADDA_CH34_UL_Mux"},
 	{"UL0_CH2", "ADDA_UL_CH4", "ADDA_CH34_UL_Mux"},
 
-	//{"UL0_CH1", "AP_DMIC_UL_CH1", "ADDA_UL_Mux"},
-	//{"UL0_CH2", "AP_DMIC_UL_CH2", "ADDA_UL_Mux"},
-
 	{"UL0_CH1", "AP_DMIC_UL_CH1", "AP DMIC Capture"},
 	{"UL0_CH2", "AP_DMIC_UL_CH2", "AP DMIC Capture"},
-
-	/* FM */
-	{"UL0_CH1", "CONNSYS_I2S_CH1", "Connsys I2S"},
-	{"UL0_CH2", "CONNSYS_I2S_CH2", "Connsys I2S"},
 
 	{"UL0_CH1", "I2SIN0_CH1", "I2SIN0"},
 	{"UL0_CH2", "I2SIN0_CH2", "I2SIN0"},
@@ -1697,8 +1786,6 @@ static const struct snd_soc_dapm_route mt8189_memif_routes[] = {
 
 	{"UL1_CH1", "PCM_0_CAP_CH1", "PCM 0 Capture"},
 	{"UL1_CH2", "PCM_0_CAP_CH1", "PCM 0 Capture"},
-	{"UL1_CH1", "CONNSYS_I2S_CH1", "Connsys I2S"},
-	{"UL1_CH2", "CONNSYS_I2S_CH2", "Connsys I2S"},
 
 	{"UL2", NULL, "UL2_CH1"},
 	{"UL2", NULL, "UL2_CH2"},
@@ -1741,8 +1828,6 @@ static const struct snd_soc_dapm_route mt8189_memif_routes[] = {
 	{"UL6", NULL, "UL6_CH2"},
 	{"UL6_CH1", "ADDA_UL_CH1", "ADDA Capture"},
 	{"UL6_CH2", "ADDA_UL_CH2", "ADDA Capture"},
-	{"UL6_CH1", "CONNSYS_I2S_CH1", "Connsys I2S"},
-	{"UL6_CH2", "CONNSYS_I2S_CH2", "Connsys I2S"},
 	{"UL6_CH1", "I2SIN0_CH1", "I2SIN0"},
 	{"UL6_CH2", "I2SIN0_CH2", "I2SIN0"},
 	{"UL6_CH1", "AP_DMIC_UL_CH1", "AP DMIC Capture"},
@@ -1754,8 +1839,6 @@ static const struct snd_soc_dapm_route mt8189_memif_routes[] = {
 	{"UL7_CH1", "ADDA_UL_CH2", "ADDA Capture"},
 	{"UL7_CH2", "ADDA_UL_CH1", "ADDA Capture"},
 	{"UL7_CH2", "ADDA_UL_CH2", "ADDA Capture"},
-	{"UL7_CH1", "CONNSYS_I2S_CH1", "Connsys I2S"},
-	{"UL7_CH2", "CONNSYS_I2S_CH2", "Connsys I2S"},
 	{"UL7_CH1", "I2SIN0_CH1", "I2SIN0"},
 	{"UL7_CH2", "I2SIN0_CH2", "I2SIN0"},
 	{"UL7_CH1", "AP_DMIC_UL_CH3", "AP DMIC CH34 Capture"},
@@ -2728,6 +2811,40 @@ static const struct mtk_base_memif_data memif_data[MT8189_MEMIF_NUM] = {
 		.msb_reg = -1,
 		.msb_shift = -1,
 	},
+
+	[MT8189_MEMIF_HDMI] = {
+		.name = "HDMI",
+		.id = MT8189_MEMIF_HDMI,
+		.reg_ofs_base = AFE_HDMI_OUT_BASE,
+		.reg_ofs_cur = AFE_HDMI_OUT_CUR,
+		.reg_ofs_end = AFE_HDMI_OUT_END,
+		.reg_ofs_base_msb = AFE_HDMI_OUT_BASE_MSB,
+		.reg_ofs_cur_msb = AFE_HDMI_OUT_CUR_MSB,
+		.reg_ofs_end_msb = AFE_HDMI_OUT_END_MSB,
+		.fs_reg = -1,
+		.fs_shift = -1,
+		.fs_maskbit = -1,
+		.mono_reg = -1,
+		.mono_shift = -1,
+		.enable_reg = AFE_HDMI_OUT_CON0,
+		.enable_shift = HDMI_OUT_ON_SFT,
+		.hd_reg = AFE_HDMI_OUT_CON0,
+		.hd_mask = HDMI_OUT_HD_MODE_MASK,
+		.hd_shift = HDMI_OUT_HD_MODE_SFT,
+		.hd_align_reg = AFE_HDMI_OUT_CON0,
+		.hd_align_mshift = HDMI_OUT_HALIGN_SFT,
+		.hd_msb_shift = -1,
+		.agent_disable_reg = -1,
+		.agent_disable_shift = -1,
+		.msb_reg = -1,
+		.msb_shift = -1,
+		.pbuf_reg = AFE_HDMI_OUT_CON0,
+		.pbuf_mask = HDMI_OUT_PBUF_SIZE_MASK,
+		.pbuf_shift = HDMI_OUT_PBUF_SIZE_SFT,
+		.minlen_reg = AFE_HDMI_OUT_CON0,
+		.minlen_mask = HDMI_OUT_MINLEN_MASK,
+		.minlen_shift = HDMI_OUT_MINLEN_SFT,
+	},
 };
 
 static const struct mtk_base_irq_data irq_data[MT8189_IRQ_NUM] = {
@@ -3163,6 +3280,23 @@ static const struct mtk_base_irq_data irq_data[MT8189_IRQ_NUM] = {
 		.irq_scp_en_reg = AFE_IRQ_MCU_SCP_EN,
 		.irq_scp_en_shift = IRQ26_MCU_SCP_EN_SFT,
 	},
+
+	//HDMI
+	[MT8189_IRQ_31] = {
+		.id = MT8189_CUS_IRQ_TDM,
+		.irq_cnt_reg = AFE_CUSTOM_IRQ0_MCU_CFG1,
+		.irq_cnt_shift = AFE_CUSTOM_IRQ0_MCU_CNT_SFT,
+		.irq_cnt_maskbit = AFE_CUSTOM_IRQ0_MCU_CNT_MASK,
+		.irq_fs_reg = -1,
+		.irq_fs_shift = -1,
+		.irq_fs_maskbit = -1,
+		.irq_en_reg = AFE_CUSTOM_IRQ0_MCU_CFG0,
+		.irq_en_shift = AFE_CUSTOM_IRQ0_MCU_ON_SFT,
+		.irq_clr_reg = AFE_CUSTOM_IRQ0_MCU_CFG1,
+		.irq_clr_shift = AFE_CUSTOM_IRQ0_CLR_CFG_SFT,
+		.irq_ap_en_reg = AFE_CUSTOM_IRQ_MCU_EN,
+		.irq_scp_en_reg = AFE_CUSTOM_IRQ_MCU_SCP_EN,
+	},
 };
 
 static const int memif_irq_usage[MT8189_MEMIF_NUM] = {
@@ -3197,6 +3331,7 @@ static const int memif_irq_usage[MT8189_MEMIF_NUM] = {
 	[MT8189_MEMIF_VUL_CM1] = MT8189_IRQ_0,
 	[MT8189_MEMIF_ETDM_IN0] = MT8189_IRQ_0,
 	[MT8189_MEMIF_ETDM_IN1] = MT8189_IRQ_0,
+	[MT8189_MEMIF_HDMI] = MT8189_IRQ_31
 };
 
 static bool mt8189_is_volatile_reg(struct device *dev, unsigned int reg)
@@ -3371,6 +3506,10 @@ static bool mt8189_is_volatile_reg(struct device *dev, unsigned int reg)
 	case AFE_ETDM_IN0_CUR:
 	case AFE_ETDM_IN1_CUR_MSB:
 	case AFE_ETDM_IN1_CUR:
+	case AFE_HDMI_OUT_CUR_MSB:
+	case AFE_HDMI_OUT_CUR:
+	case AFE_HDMI_OUT_END:
+	case AFE_HDMI_OUT_MON0:
 	case AFE_PROT_SIDEBAND0_MON:
 	case AFE_PROT_SIDEBAND1_MON:
 	case AFE_PROT_SIDEBAND2_MON:
@@ -3425,6 +3564,7 @@ static bool mt8189_is_volatile_reg(struct device *dev, unsigned int reg)
 	case AFE_GAIN3_CUR_L:
 	case AFE_GAIN3_CUR_R:
 	case AFE_IRQ_MCU_EN:
+	case AFE_CUSTOM_IRQ_MCU_EN:
 	case AFE_IRQ_MCU_DSP_EN:
 	case AFE_IRQ_MCU_DSP2_EN:
 	case AFE_DL5_CON0:
@@ -3464,6 +3604,7 @@ static bool mt8189_is_volatile_reg(struct device *dev, unsigned int reg)
 	case AFE_IRQ24_MCU_CFG0:
 	case AFE_IRQ25_MCU_CFG0:
 	case AFE_IRQ26_MCU_CFG0:
+	case AFE_CUSTOM_IRQ0_MCU_CFG0:
 	case AFE_IRQ0_MCU_CFG1:
 	case AFE_IRQ1_MCU_CFG1:
 	case AFE_IRQ2_MCU_CFG1:
@@ -3491,6 +3632,7 @@ static bool mt8189_is_volatile_reg(struct device *dev, unsigned int reg)
 	case AFE_IRQ24_MCU_CFG1:
 	case AFE_IRQ25_MCU_CFG1:
 	case AFE_IRQ26_MCU_CFG1:
+	case AFE_CUSTOM_IRQ0_MCU_CFG1:
 	/* for vow using */
 	case AFE_IRQ_MCU_SCP_EN:
 	case AFE_VUL_CM0_BASE_MSB:
@@ -3524,28 +3666,35 @@ static irqreturn_t mt8189_afe_irq_handler(int irq_id, void *dev)
 	unsigned int status = 0;
 	unsigned int status_mcu;
 	unsigned int mcu_en = 0;
+	unsigned int cus_status = 0;
+	unsigned int cus_status_mcu;
+	unsigned int cus_mcu_en = 0;
 	unsigned int tmp_reg = 0;
-	int ret;
+	int ret, cus_ret;
 	int i;
 	struct timespec64 ts64;
 	unsigned long long t1, t2;
 	/* one interrupt period = 5ms */
 	unsigned long long timeout_limit = 5000000;
 
-	/* get common irq that is sent to MCU */
+	/* get irq that is sent to MCU */
 	regmap_read(afe->regmap, AFE_IRQ_MCU_EN, &mcu_en);
+	regmap_read(afe->regmap, AFE_CUSTOM_IRQ_MCU_EN, &cus_mcu_en);
 
 	ret = regmap_read(afe->regmap, AFE_IRQ_MCU_STATUS, &status);
+	cus_ret = regmap_read(afe->regmap, AFE_CUSTOM_IRQ_MCU_STATUS, &cus_status);
 	/* only care IRQ which is sent to MCU */
 	status_mcu = status & mcu_en & AFE_IRQ_STATUS_BITS;
-
-	if (ret || (status_mcu == 0)) {
+	cus_status_mcu = cus_status & cus_mcu_en & AFE_IRQ_STATUS_BITS;
+	if ((ret || (status_mcu == 0)) &&
+	    (cus_ret || (cus_status_mcu == 0))) {
 		dev_info(afe->dev, "%s(), irq status err, ret %d, status 0x%x, mcu_en 0x%x\n",
 			 __func__, ret, status, mcu_en);
+		dev_info(afe->dev, "%s(), irq status err, ret %d, cus_status_mcu 0x%x, cus_mcu_en 0x%x\n",
+			 __func__, ret, cus_status_mcu, cus_mcu_en);
 
 		goto err_irq;
 	}
-
 
 	ktime_get_ts64(&ts64);
 	t1 = timespec64_to_ns(&ts64);
@@ -3560,10 +3709,13 @@ static irqreturn_t mt8189_afe_irq_handler(int irq_id, void *dev)
 			continue;
 		irq = &afe->irqs[memif->irq_usage];
 
-
-		if (status_mcu & (0x1 << irq->irq_data->id))
-			snd_pcm_period_elapsed(memif->substream);
-
+		if (i == MT8189_MEMIF_HDMI) {
+			if (cus_status_mcu & (0x1 << irq->irq_data->id))
+				snd_pcm_period_elapsed(memif->substream);
+		} else {
+			if (status_mcu & (0x1 << irq->irq_data->id))
+				snd_pcm_period_elapsed(memif->substream);
+		}
 	}
 
 	ktime_get_ts64(&ts64);
@@ -3571,20 +3723,22 @@ static irqreturn_t mt8189_afe_irq_handler(int irq_id, void *dev)
 	t2 = t2 - t1; /* in ns (10^9) */
 
 	if (t2 > timeout_limit) {
-		dev_info(afe->dev, "%s(), mcu_en 0x%x, timeout %llu, limit %llu, ret %d\n",
-			__func__, mcu_en,
+		dev_info(afe->dev, "%s(), mcu_en 0x%x, cus_mcu_en 0x%x, timeout %llu, limit %llu, ret %d\n",
+			__func__, mcu_en, cus_mcu_en,
 			t2, timeout_limit, ret);
 	}
 
 err_irq:
-
 	/* clear irq */
-	for (i = 0; i < MT8189_IRQ_NUM && i < 32; i++) {
-		if (status_mcu & (0x1 << i)){
+	for (i = 0; i < MT8189_IRQ_NUM; ++i) {
+		/* cus_status_mcu only bit0 is used for TDM */
+		if ((status_mcu & (0x1 << i)) || (cus_status_mcu & 0x1)) {
 			regmap_read(afe->regmap, irq_data[i].irq_clr_reg, &tmp_reg);
 			regmap_update_bits(afe->regmap, irq_data[i].irq_clr_reg,
-					AFE_IRQ_CLR_CFG_MASK_SFT | AFE_IRQ_MISS_FLAG_CLR_CFG_MASK_SFT,
-					tmp_reg^(AFE_IRQ_CLR_CFG_MASK_SFT | AFE_IRQ_MISS_FLAG_CLR_CFG_MASK_SFT));
+					   AFE_IRQ_CLR_CFG_MASK_SFT |
+					   AFE_IRQ_MISS_FLAG_CLR_CFG_MASK_SFT,
+					   tmp_reg ^ (AFE_IRQ_CLR_CFG_MASK_SFT |
+					   AFE_IRQ_MISS_FLAG_CLR_CFG_MASK_SFT));
 		}
 	}
 
@@ -3820,7 +3974,6 @@ static int mt8189_afe_component_probe(struct snd_soc_component *component)
 		card = sndcard->snd_card;
 
 		mtk_afe_add_sub_dai_control(component);
-		mt8189_add_misc_control(component);
 
 		bin_attr_afe_dump.private = (void *)afe;
 		ret = snd_card_add_dev_attr(card, &afe_bin_attr_group);
@@ -3892,6 +4045,10 @@ static ssize_t mt8189_debug_read_reg(char *buffer, int size, struct mtk_base_afe
 	regmap_read(afe_priv->topckgen, CLK_AUDDIV_2, &value);
 	n += scnprintf(buffer + n, size - n,
 		       "[0x%x]	 CLK_AUDDIV_2 = 0x%x\n", CLK_AUDDIV_2, value);
+
+	regmap_read(afe_priv->topckgen, CLK_AUDDIV_5, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x]	 CLK_AUDDIV_5 = 0x%x\n", CLK_AUDDIV_5, value);
 
 	regmap_read(afe_priv->apmixed, AP_PLL_CON3, &value);
 	n += scnprintf(buffer + n, size - n,
@@ -7608,6 +7765,43 @@ static ssize_t mt8189_debug_read_reg(char *buffer, int size, struct mtk_base_afe
 	n += scnprintf(buffer + n, size - n,
 		       "[0x%x] AFE_DL25_CON0 = 0x%x\n",
 		       AFE_DL25_CON0, value);
+
+	/*DL_TDMOUT*/
+	regmap_read(afe->regmap, AFE_HDMI_OUT_BASE_MSB, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_BASE_MSB = 0x%x\n",
+		       AFE_HDMI_OUT_BASE_MSB, value);
+	regmap_read(afe->regmap, AFE_HDMI_OUT_BASE, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_BASE = 0x%x\n",
+		       AFE_HDMI_OUT_BASE, value);
+	regmap_read(afe->regmap, AFE_HDMI_OUT_CUR_MSB, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_CUR_MSB = 0x%x\n",
+		       AFE_HDMI_OUT_CUR_MSB, value);
+	regmap_read(afe->regmap, AFE_HDMI_OUT_CUR, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_CUR = 0x%x\n",
+		       AFE_HDMI_OUT_CUR, value);
+	regmap_read(afe->regmap, AFE_HDMI_OUT_END_MSB, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_END_MSB = 0x%x\n",
+		       AFE_HDMI_OUT_END_MSB, value);
+	regmap_read(afe->regmap, AFE_HDMI_OUT_END, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_END = 0x%x\n",
+		       AFE_HDMI_OUT_END, value);
+	regmap_read(afe->regmap, AFE_HDMI_OUT_CON0, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_CON0 = 0x%x\n",
+		       AFE_HDMI_OUT_CON0, value);
+	regmap_read(afe->regmap, AFE_HDMI_OUT_MON0, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "[0x%x] AFE_HDMI_OUT_MON0 = 0x%x\n",
+		       AFE_HDMI_OUT_MON0, value);
+/****************************************************************/
+
+
 	regmap_read(afe->regmap, AFE_VUL0_BASE_MSB, &value);
 	n += scnprintf(buffer + n, size - n,
 		       "[0x%x] AFE_VUL0_BASE_MSB = 0x%x\n",
@@ -8697,9 +8891,6 @@ static int mt8189_afe_pcm_dev_probe(struct platform_device *pdev)
 	struct mt8189_afe_private *afe_priv;
 	struct resource *res;
 	struct device *dev;
-#if !defined(SKIP_SMCC_SB)
-	struct arm_smccc_res smccc_res;
-#endif
 
 	dev_info(&pdev->dev, "%s\n", __func__);
 
@@ -8771,18 +8962,16 @@ static int mt8189_afe_pcm_dev_probe(struct platform_device *pdev)
 	regcache_cache_only(afe->regmap, true);
 	regcache_mark_dirty(afe->regmap);
 
-	dev_info(dev, "init gpio\n");
-
 	/* init gpio */
-	ret = mt8189_afe_gpio_init(afe);
-	if (ret)
-		dev_info(dev, "init gpio error\n");
+//	ret = mt8189_afe_gpio_init(afe);
+//	if (ret)
+//		dev_info(dev, "init gpio error\n");
 
-	dev_info(dev, "init gpio completed.\n");
+//	dev_info(dev, "init gpio completed.\n");
 
 	/* init memif */
 	/* IPM2.0 no need banding */
-	//afe->is_memif_bit_banding = 0;
+	// afe->is_memif_bit_banding = 0;
 	afe->memif_32bit_supported = 1;
 	afe->memif_size = MT8189_MEMIF_NUM;
 	afe->memif = devm_kcalloc(dev, afe->memif_size, sizeof(*afe->memif),
@@ -8826,12 +9015,6 @@ static int mt8189_afe_pcm_dev_probe(struct platform_device *pdev)
 	ret = enable_irq_wake(irq_id);
 	if (ret < 0)
 		dev_info(dev, "enable_irq_wake %d err: %d\n", irq_id, ret);
-
-#if !defined(SKIP_SMCC_SB)
-	/* init arm_smccc_smc call */
-	arm_smccc_smc(MTK_SIP_AUDIO_CONTROL, MTK_AUDIO_SMC_OP_INIT,
-		      0, 0, 0, 0, 0, 0, &smccc_res);
-#endif
 
 	/* init sub_dais */
 	INIT_LIST_HEAD(&afe->sub_dais);

@@ -2,7 +2,7 @@
 /*
  *  mt8189-mt6359p.c  --  mt8189 mt6359p ALSA SoC machine driver
  *
- *  Copyright (c) 2024 MediaTek Inc.
+ *  Copyright (c) 2025 MediaTek Inc.
  *  Author: Darren Ye <darren.ye@mediatek.com>
  */
 
@@ -18,7 +18,6 @@
 #include "mtk-soc-card.h"
 #include "mt8189-afe-common.h"
 #include "mt8189-afe-clk.h"
-#include "mt8189-afe-gpio.h"
 
 #include "../../codecs/nau8825.h"
 #include "../../codecs/rt5682s.h"
@@ -155,6 +154,20 @@ static int mt8189_dptx_hw_params(struct snd_pcm_substream *substream,
 static const struct snd_soc_ops mt8189_dptx_ops = {
 	.hw_params = mt8189_dptx_hw_params,
 };
+
+static int mt8189_dptx_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
+				       struct snd_pcm_hw_params *params)
+{
+	dev_info(rtd->dev, "%s(), fix format to 32bit\n", __func__);
+
+	/* fix BE i2s format to 32bit, clean param mask first */
+	snd_mask_reset_range(hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT),
+			     0, (__force unsigned int)SNDRV_PCM_FORMAT_LAST);
+
+	params_set_format(params, SNDRV_PCM_FORMAT_S32_LE);
+
+	return 0;
+}
 
 /* FE */
 SND_SOC_DAILINK_DEFS(playback0,
@@ -656,7 +669,7 @@ static struct snd_soc_dai_link mt8189_mt6359p_dai_links[] = {
 		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
 			| SND_SOC_DAIFMT_GATED,
 		.ops = &mt8189_dptx_ops,
-		//.be_hw_params_fixup = mt8189_dptx_hw_params_fixup,
+		.be_hw_params_fixup = mt8189_dptx_hw_params_fixup,
 		.no_pcm = 1,
 		.dpcm_playback = 1,
 		.ignore_suspend = 1,
@@ -664,9 +677,10 @@ static struct snd_soc_dai_link mt8189_mt6359p_dai_links[] = {
 	},
 	{
 		.name = "PCM_0_BE",
+		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
+			| SND_SOC_DAIFMT_GATED,
 		.no_pcm = 1,
 		.dpcm_playback = 1,
-		.dpcm_capture = 1,
 		.ignore_suspend = 1,
 		SND_SOC_DAILINK_REG(pcm0),
 	},
@@ -869,7 +883,7 @@ static int mt8189_rt5650_i2s_hw_params(struct snd_pcm_substream *substream,
 
 	dev_info(card->dev, "%s set mclk rate: %d\n", __func__, rate * 512);
 
-	ret = snd_soc_dai_set_sysclk(codec_dai, RT5682S_SCLK_S_MCLK,
+	ret = snd_soc_dai_set_sysclk(codec_dai, RT5682S_SCLK_S_PLL1,
 				     rate * 512, SND_SOC_CLOCK_IN);
 	if (ret) {
 		dev_err(card->dev, "failed to set sysclk\n");
@@ -901,7 +915,7 @@ static int mt8189_mt6359p_soc_card_probe(struct mtk_soc_card_data *soc_card_data
 			if (dai_link->num_codecs &&
 			    strcmp(dai_link->codecs->dai_name, "snd-soc-dummy-dai"))
 				dai_link->init = mt8189_dptx_codec_init;
-		} else if (strcmp(dai_link->name, "I2SOUT3_BE") == 0) {
+		} else if (strcmp(dai_link->name, "PCM_0_BE") == 0) {
 			if (dai_link->num_codecs &&
 			    strcmp(dai_link->codecs->dai_name, "snd-soc-dummy-dai"))
 				dai_link->init = mt8189_hdmi_codec_init;

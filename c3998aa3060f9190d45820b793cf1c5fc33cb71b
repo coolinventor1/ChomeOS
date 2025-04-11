@@ -162,6 +162,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64eeed53_41343a7c",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-04-11T06:17:02Z",
+      "side": 1,
+      "message": "For the point 1, a better way to solve it is storing the return value of mmdvfs_get_version in a local variable and checking it instead of calling mmdvfs_get_version second time.\n\nHi Hsin,\nFor the above opinion, I have below disagreement:\n1. using mmdfvs_enable_flag to store the return value of mmdvfs_get_version in jpeg open or probe function.\n2. doing jpeg decoding or encoding, mmdvfs set success by mmdfvs_enable_flag;\n3. ... mmdvfs driver removed ... , mmdfvs_enable_flag needs to set to false, but it doesn\u0027t update.\n4. continue to do jpeg decoding or encoding, it may cause unknown errors due to 3.\nTo sum up, I think call mmdvfs_get_version is reasonable before calling clk_set_rate .",
+      "parentUuid": "eb2201ec_6969d28f",
+      "revId": "c3998aa3060f9190d45820b793cf1c5fc33cb71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44350997_f5d79bc7",

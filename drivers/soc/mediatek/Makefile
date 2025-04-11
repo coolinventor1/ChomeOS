@@ -21,3 +21,4 @@ ccflags-y += -I$(srctree)/drivers/remoteproc/vcp
 ccflags-y += -I$(srctree)/drivers/remoteproc/vcp/include
 ccflags-y += -I$(srctree)/drivers/clk/mediatek/
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/mmdvfs/
+ccflags-y += -I$(srctree)/drivers/misc/mediatek/mmdebug

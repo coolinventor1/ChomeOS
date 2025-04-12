@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac9c66c_e37296fa",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_hw.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-04-12T03:24:39Z",
+      "side": 1,
+      "message": "the patch is refactored, and it defined here is correct.\n\nThanks.",
+      "parentUuid": "b9fccaca_b722f35f",
+      "revId": "ea171429bfbdcf0d7fd25b38c1935aa618b8619a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21dfc444_907265f0",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-27T10:26:28Z",
       "side": 1,
       "message": "You should update the caller in the same commit; otherwise, it will break the build.",
+      "revId": "ea171429bfbdcf0d7fd25b38c1935aa618b8619a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f566e2_7d66af00",
+        "filename": "drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_pm.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-04-12T03:24:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21dfc444_907265f0",
       "revId": "ea171429bfbdcf0d7fd25b38c1935aa618b8619a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

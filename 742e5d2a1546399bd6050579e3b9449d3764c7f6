@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da99c62_50114a16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-13T08:33:16Z",
+      "side": 1,
+      "message": "b/405324559#comment30 should have mentioned this patch though... but release owners approved another patch in the release branch, so I think we should be able to ship this also.\n\n@Knox what do you think?",
+      "revId": "742e5d2a1546399bd6050579e3b9449d3764c7f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

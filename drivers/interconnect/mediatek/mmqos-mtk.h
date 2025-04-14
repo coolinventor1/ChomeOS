@@ -54,6 +54,22 @@ struct mmqos_hrt {
 	struct hrt_record hrt_rec;
 };
 
+struct mmqos_mmpc {
+	u32 mmpc_hw_bw;
+	u32 mmpc_hw_bw_hrt;
+	u32 mmpc_total_mmqos_bw;
+	u32 mmpc_total_pmqos_bw;
+	u32 mmpc_sw_en_all_on;
+};
+
+struct mmqos_vmmrc {
+	u32 vmmrc_level_hex;
+	u32 vmmrc_mask;
+	u32 vmmrc_on_table;
+	u32 vmmrc_mask_bit;
+	u32 vmmrc_off_table;
+};
+
 struct mmqos_base_node {
 	struct icc_node *icc_node;
 	u32	mix_bw;
@@ -139,6 +155,9 @@ struct mtk_mmqos_desc {
 	const u32 report_bw_real_larbs[MMQOS_MAX_REPORT_LARB_NUM];
 	const u32 disp_virt_larbs[MMQOS_MAX_DISP_VIRT_LARB_NUM];
 	const u32 freq_mode;
+	const struct mmqos_mmpc mmpc_setting;
+	const struct mmqos_vmmrc vmmrc_setting;
+	const u32 mmqos_log_level;
 };
 
 struct last_record {

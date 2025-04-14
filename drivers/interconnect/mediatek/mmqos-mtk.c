@@ -80,13 +80,16 @@
 #define HARD_LIMIT_BIT                             (13)
 #define CLK_MHZ                                    (1000000)
 
+static u32 freq_mode = BY_REGULATOR;
+static u32 mmqos_state;
+static u32 ftrace_ena;
+u32 log_level;
+
 enum mmqos_rw_type {
 	path_no_type = 0,
 	path_write,
 	path_read,
 };
-
-static u32 ftrace_ena;
 
 struct larb_port_node {
 	struct mmqos_base_node *base;
@@ -97,10 +100,6 @@ struct larb_port_node {
 	bool is_max_ostd;
 	bool is_write;
 };
-
-u32 freq_mode = BY_REGULATOR;
-u32 log_level;
-u32 mmqos_state;
 
 enum hrt_ostdl_policy {
 	HRT_OSTDL_1_5 = 0,
@@ -237,20 +236,13 @@ static bool is_srt_comm_port(u8 hrt_type)
 	return false;
 }
 
-static void set_total_bw_to_emi(struct common_node *comm_node)
+static void set_total_bw_to_emi(struct common_node *comm_node, struct mtk_mmqos *mmqos)
 {
 	u32 avg_bw = 0, peak_bw = 0, total_bw_to_vcp = 0;
 	struct common_port_node *comm_port_node;
-	struct mtk_mmqos *mmqos = NULL;
 	u64 normalize_peak_bw;
 	u32 comm_id, t_ratio;
 	u32 mmqos_state;
-
-	mmqos = mtk_mmqos_get_drv_data();
-	if (IS_ERR_OR_NULL(mmqos)) {
-		mmqos_dbg(mmqos->dev, LOG_BW, "not ready");
-		return;
-	}
 
 	mmqos_state = mmqos->mmqos_state;
 	list_for_each_entry(comm_port_node, &comm_node->comm_port_list, list) {
@@ -303,16 +295,9 @@ static void set_total_bw_to_emi(struct common_node *comm_node)
 	MMQOS_SYSTRACE_END();
 }
 
-static u32 get_max_channel_bw_in_common(u32 comm_id)
+static u32 get_max_channel_bw_in_common(u32 comm_id, struct mtk_mmqos *mmqos)
 {
-	struct mtk_mmqos *mmqos = NULL;
 	u32 max_bw = 0, i;
-
-	mmqos = mtk_mmqos_get_drv_data();
-	if (IS_ERR_OR_NULL(mmqos)) {
-		mmqos_err(mmqos->dev, "not ready");
-		return 0;
-	}
 
 	for (i = 0; i < MMQOS_COMM_CHANNEL_NUM; i++) {
 		max_bw = max_t(u32, max_bw, RATIO_BW(mmqos->chn_bw->chn_hrt_r_bw[comm_id][i]));
@@ -324,15 +309,15 @@ static u32 get_max_channel_bw_in_common(u32 comm_id)
 	return max_bw;
 }
 
-static u32 get_max_channel_bw(u32 comm_id, u32 freq_mode)
+static u32 get_max_channel_bw(u32 comm_id, u32 freq_mode, struct mtk_mmqos *mmqos)
 {
 	u32 max_bw = 0, comm_bw, i;
 
 	if (freq_mode == BY_REGULATOR)
-		return get_max_channel_bw_in_common(comm_id);
+		return get_max_channel_bw_in_common(comm_id, mmqos);
 
 	for (i = 0; i < MMQOS_MAX_COMM_NUM; i++) {
-		comm_bw = get_max_channel_bw_in_common(i);
+		comm_bw = get_max_channel_bw_in_common(i, mmqos);
 		max_bw = max_t(u32, max_bw, comm_bw);
 	}
 
@@ -659,22 +644,15 @@ static void set_freq_by_vmmrc(const u32 comm_id, struct mtk_mmqos *mmqos)
 		set_channel_bw_to_hw(mmqos);
 }
 
-static void set_comm_icc_bw(struct common_node *comm_node)
+static void set_comm_icc_bw(struct common_node *comm_node, struct mtk_mmqos *mmqos)
 {
-	struct mtk_mmqos *mmqos = NULL;
 	unsigned long smi_clk = 0;
 	u32 comm_id, i, j;
 	u32 max_bw = 0;
 
 	MMQOS_SYSTRACE_BEGIN("%s %s\n", __func__, comm_node->base->icc_node->name);
 
-	mmqos = mtk_mmqos_get_drv_data();
-	if (IS_ERR_OR_NULL(mmqos)) {
-		mmqos_err(mmqos->dev, "not ready");
-		return;
-	}
-
-	set_total_bw_to_emi(comm_node);
+	set_total_bw_to_emi(comm_node, mmqos);
 
 	comm_id = MASK_8(comm_node->base->icc_node->id);
 
@@ -690,7 +668,7 @@ static void set_comm_icc_bw(struct common_node *comm_node)
 		}
 
 	if (freq_mode == BY_REGULATOR || freq_mode == BY_MMDVFS) {
-		max_bw = get_max_channel_bw(comm_id, freq_mode);
+		max_bw = get_max_channel_bw(comm_id, freq_mode, mmqos);
 		if (max_bw)
 			smi_clk = SHIFT_ROUND(max_bw, 4) * 1000;
 		else
@@ -960,7 +938,7 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 			break;
 
 		if (mmqos_state & DVFSRC_ENABLE) {
-			set_comm_icc_bw(comm_node);
+			set_comm_icc_bw(comm_node, mmqos);
 			update_hrt_bw(mmqos);
 		}
 		break;
@@ -982,8 +960,6 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 		}
 
 		record_last_larb(src->id, src->avg_bw, src->peak_bw, mmqos);
-
-
 
 		mutex_lock(&comm_port_node->bw_lock);
 #ifdef ENABLE_INTERCONNECT_V2
@@ -1116,7 +1092,6 @@ static int mtk_mmqos_set(struct icc_node *src, struct icc_node *dst)
 					mtk_smi_set_hrt_perm(larb_node->larb_dev,
 							     MTK_M4U_TO_PORT(src->id), false);
 			}
-
 			mtk_smi_larb_bw_set(larb_node->larb_dev, MTK_M4U_TO_PORT(src->id), value);
 		}
 
@@ -1546,7 +1521,6 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	struct device *larb_dev;
 	struct mtk_mmqos *mmqos;
 	struct device_node *np;
-	int ai, aj;
 
 	mmqos = devm_kzalloc(&pdev->dev, sizeof(*mmqos), GFP_KERNEL);
 	if (!mmqos) {
@@ -1563,57 +1537,35 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 		if (!larb_imu[i]) {
 			mmqos_err(&pdev->dev, "alloc larb_imu[%d](%lu) fail.\n",
 				  i, sizeof(struct mtk_smi_larb_iommu));
-			ret = -ENOMEM;
-			goto err;
+			return -ENOMEM;
 		}
 	}
 
-	mmqos->last_rec = devm_kzalloc(&pdev->dev, sizeof(struct last_record), GFP_KERNEL);
-	if (!mmqos->last_rec) {
-		mmqos_err(&pdev->dev, "alloc last_rec(%lu) fail.\n", sizeof(struct last_record));
-		ret = -ENOMEM;
-		goto err;
-	}
+	mmqos->last_rec = kzalloc(sizeof(struct last_record), GFP_KERNEL);
+	if (!mmqos->last_rec)
+		return -ENOMEM;
 
 	mmqos->chn_bw_rec = devm_kzalloc(&pdev->dev, sizeof(struct chn_bw_record), GFP_KERNEL);
-	if (!mmqos->chn_bw_rec) {
-		mmqos_err(&pdev->dev, "alloc chn_bw_rec(%lu) fail.\n",
-			  sizeof(struct chn_bw_record));
-		ret = -ENOMEM;
-		goto err;
-	}
+	if (!mmqos->chn_bw_rec)
+		return -ENOMEM;
 
-	mmqos->comm_port_bw_rec = devm_kzalloc(&pdev->dev, sizeof(struct comm_port_bw_record),
-					       GFP_KERNEL);
-	if (!mmqos->comm_port_bw_rec) {
-		mmqos_err(&pdev->dev, "alloc comm_port_bw_record(%lu) fail.\n",
-			  sizeof(struct comm_port_bw_record));
-		ret = -ENOMEM;
-		goto err;
-	}
+	mmqos->comm_port_bw_rec = devm_kzalloc(&pdev->dev,
+					       sizeof(struct comm_port_bw_record), GFP_KERNEL);
+	if (!mmqos->comm_port_bw_rec)
+		return -ENOMEM;
 
-	mmqos->larb_port_bw_rec = devm_kzalloc(&pdev->dev, sizeof(struct larb_port_bw_record),
-					       GFP_KERNEL);
-	if (!mmqos->larb_port_bw_rec) {
-		mmqos_err(&pdev->dev, "alloc larb_port_bw_record(%lu) fail.\n",
-			  sizeof(struct larb_port_bw_record));
-		ret = -ENOMEM;
-		goto err;
-	}
+	mmqos->larb_port_bw_rec = devm_kzalloc(&pdev->dev,
+					       sizeof(struct larb_port_bw_record), GFP_KERNEL);
+	if (!mmqos->larb_port_bw_rec)
+		return -ENOMEM;
 
 	mmqos->disp_bw = devm_kzalloc(&pdev->dev, sizeof(struct disp_bw), GFP_KERNEL);
-	if (!mmqos->disp_bw) {
-		mmqos_err(&pdev->dev, "alloc disp_bw(%lu) fail.\n", sizeof(struct disp_bw));
-		ret = -ENOMEM;
-		goto err;
-	}
+	if (!mmqos->disp_bw)
+		return -ENOMEM;
 
 	mmqos->chn_bw = devm_kzalloc(&pdev->dev, sizeof(struct chn_bw), GFP_KERNEL);
-	if (!mmqos->chn_bw) {
-		mmqos_err(&pdev->dev, "alloc chn_bw(%lu) fail.\n", sizeof(struct chn_bw));
-		ret = -ENOMEM;
-		goto err;
-	}
+	if (!mmqos->chn_bw)
+		return -ENOMEM;
 
 	of_for_each_phandle(&it, ret, pdev->dev.of_node, "mediatek,larbs-supply", NULL, 0) {
 		np = of_node_get(it.node);
@@ -1780,11 +1732,13 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 				goto err;
 			}
 
-			ai = MASK_8((node->id >> 8));
-			aj = MASK_8(node->id);
-			comm_port_node->channel = mmqos_desc->comm_port_channels[ai][aj];
+			comm_port_node->channel =
+				mmqos_desc->comm_port_channels[
+				MASK_8((node->id >> 8))][MASK_8(node->id)];
 			comm_port_node->channel_v2 = node_desc->channel;
-			comm_port_node->hrt_type = mmqos_desc->comm_port_hrt_types[ai][aj];
+			comm_port_node->hrt_type =
+				mmqos_desc->comm_port_hrt_types[
+				MASK_8((node->id >> 8))][MASK_8(node->id)];
 			mutex_init(&comm_port_node->bw_lock);
 			comm_port_node->common = node->links[0]->data;
 			INIT_LIST_HEAD(&comm_port_node->list);
@@ -1863,10 +1817,10 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 	else
 		mmqos->max_disp_ostdl = mmqos_desc->max_disp_ostdl;
 
-	of_property_read_u32(pdev->dev.of_node, "mmqos-state", &mmqos->mmqos_state);
+	mmqos->mmqos_state = mmqos_desc->mmqos_state;
 	mmqos_dbg(mmqos->dev, LOG_BW, "probe state: %#x", mmqos->mmqos_state);
 
-	of_property_read_u32(pdev->dev.of_node, "mmqos-log-level", &mmqos->log_level);
+	mmqos->log_level = mmqos_desc->mmqos_log_level;
 	log_level = mmqos->log_level;
 	mmqos_dbg(mmqos->dev, LOG_BW, "log level: %#x", mmqos->log_level);
 
@@ -1893,16 +1847,14 @@ int mtk_mmqos_probe(struct platform_device *pdev)
 
 	/* init mutex_lock for hrt */
 	mutex_init(&mmqos->hrt->hrt_rec.lock);
+	mutex_init(&mmqos->bw_lock);
 
 	mmqos->nb.notifier_call = update_mm_clk;
 
 	platform_set_drvdata(pdev, mmqos);
-
 	for (i = 0; i < MTK_LARB_NR_MAX; i++)
 		if (larb_imu[i])
 			devm_kfree(&pdev->dev, larb_imu[i]);
-
-	mutex_init(&mmqos->bw_lock);
 
 	/* create proc file */
 	dir = proc_mkdir("mmqos", NULL);
@@ -1938,82 +1890,99 @@ EXPORT_SYMBOL_GPL(mtk_mmqos_probe);
 
 int mtk_mmqos_v2_probe(struct platform_device *pdev)
 {
-	u32 base_tmp, mminfra_base_tmp, range;
+	const struct mtk_mmqos_desc *mmqos_desc = NULL;
 	struct mtk_mmqos *mmqos = NULL;
 #if IS_ENABLED(CONFIG_MTK_MMQOS_VCP)
 	struct task_struct *kthr_vcp;
 #endif
-	int ret, probe_ret;
+	struct resource *res;
+	int probe_ret;
 	u32 mmqos_state;
 
 	probe_ret = mtk_mmqos_probe(pdev);
 	mmqos = mtk_mmqos_get_drv_data();
 	if (IS_ERR_OR_NULL(mmqos)) {
-		mmqos_err(mmqos->dev, "not ready");
-		return 0;
+		mmqos_err(&pdev->dev, "not ready");
+		return -EPROBE_DEFER;
 	}
 
 	mmqos_state = mmqos->mmqos_state;
-	ret = of_property_read_u32(pdev->dev.of_node, "vmmrc-base", &base_tmp);
-	if (ret >= 0) {
-		ret = of_property_read_u32(pdev->dev.of_node, "vmmrc-range", &range);
-		if (ret < 0)
-			range = 0x40000;
 
-		mmqos->vmmrc_base = ioremap(base_tmp, range);
-		of_property_read_u32(pdev->dev.of_node, "vmmrc-mask", &mmqos->apmcu_mask_offset);
-		of_property_read_u32(pdev->dev.of_node, "vmmrc-on-table",
-				     &mmqos->apmcu_on_bw_offset);
+	if(freq_mode != BY_VMMRC) {
+		dev_info(mmqos->dev, "[mmqos dbg]freq_mode no vmmrc.\n");
+		mmqos->vmmrc_base = NULL;
+		return -probe_ret;
+	}
+
+	mmqos_desc = (struct mtk_mmqos_desc *)of_device_get_match_data(&pdev->dev);
+	if (!mmqos_desc) {
+		mmqos_err(mmqos->dev, "match mmqos_desc fail.\n");
+		return -EINVAL;
+	}
+
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	    if (!res)
+		return -EINVAL;
+
+	mmqos->vmmrc_base = devm_platform_ioremap_resource(pdev, 0);
+	if (IS_ERR(mmqos->vmmrc_base)) {
+		dev_info(mmqos->dev, "[mmqos dbg]vmmrc_base ioremap not success.\n");
+		mmqos->vmmrc_base = NULL;
+	} else {
+		mmqos->apmcu_mask_offset = mmqos_desc->vmmrc_setting.vmmrc_mask;
+		mmqos->apmcu_on_bw_offset = mmqos_desc->vmmrc_setting.vmmrc_on_table;
 
 		if (mmqos_state & VMMRC_ENABLE) {
-			of_property_read_u32(pdev->dev.of_node, "vmmrc-mask-bit",
-					     &mmqos->apmcu_mask_bit);
-			of_property_read_u32(pdev->dev.of_node, "vmmrc-off-table",
-					     &mmqos->apmcu_off_bw_offset);
-			of_property_read_u32(pdev->dev.of_node, "mminfra-base", &mminfra_base_tmp);
+			mmqos->apmcu_mask_bit = mmqos_desc->vmmrc_setting.vmmrc_mask_bit;
+			mmqos->apmcu_off_bw_offset = mmqos_desc->vmmrc_setting.vmmrc_off_table;
 
-			mmqos->mminfra_base = ioremap(mminfra_base_tmp, 0x1000);
+			res = platform_get_resource(pdev, IORESOURCE_MEM, 1);
+			if (!res)
+				return -ENOMEM;
+
+			mmqos->mminfra_base = devm_platform_ioremap_resource(pdev, 1);
+			if (IS_ERR(mmqos->mminfra_base)) {
+				mmqos_err(&pdev->dev, "mminfra_base ioremap fail.\n");
+				return PTR_ERR(mmqos->mminfra_base);
+			}
+
 			mmqos_dbg(mmqos->dev, LOG_BW,
-				  "vmmrc base=%#x, r=%#x, m=%#x, b=%#x, on=%#x, off=%#x, ifr=%#x",
-				  base_tmp, range, mmqos->apmcu_mask_offset,  mmqos->apmcu_mask_bit,
-				  mmqos->apmcu_on_bw_offset, mmqos->apmcu_off_bw_offset,
-				  mminfra_base_tmp);
+				  "vmmrc m=%#x, b=%#x, on=%#x, off=%#x",
+				  mmqos->apmcu_mask_offset,  mmqos->apmcu_mask_bit,
+				  mmqos->apmcu_on_bw_offset, mmqos->apmcu_off_bw_offset);
 
 		} else if (mmqos_state & MMPC_ENABLE) {
-			of_property_read_u32(pdev->dev.of_node, "mmpc-sw-en-all-on",
-					     &mmqos->mmpc_sw_en_all_on);
-			of_property_read_u32(pdev->dev.of_node, "mmpc-hw-bw",
-					     &mmqos->mmpc_hw_bw);
-			of_property_read_u32(pdev->dev.of_node, "mmpc-hw-bw-hrt",
-					     &mmqos->mmpc_hw_bw_hrt);
-			of_property_read_u32(pdev->dev.of_node, "mmpc-total-mmqos-bw",
-					     &mmqos->mmpc_total_mmqos_bw);
-			of_property_read_u32(pdev->dev.of_node, "mmpc-total-pmqos-bw",
-					     &mmqos->mmpc_total_pmqos_bw);
-			of_property_read_u32(pdev->dev.of_node, "vmmrc-level-hex",
-					     &mmqos->vmmrc_level_hex);
-			of_property_read_u32(pdev->dev.of_node, "mminfra-base",
-					     &mminfra_base_tmp);
-			mmqos->mminfra_base = ioremap(mminfra_base_tmp, 0x1000);
+			mmqos->mmpc_sw_en_all_on = mmqos_desc->mmpc_setting.mmpc_sw_en_all_on;
+			mmqos->mmpc_hw_bw = mmqos_desc->mmpc_setting.mmpc_hw_bw;
+			mmqos->mmpc_hw_bw_hrt = mmqos_desc->mmpc_setting.mmpc_hw_bw_hrt;
+			mmqos->mmpc_total_mmqos_bw = mmqos_desc->mmpc_setting.mmpc_total_mmqos_bw;
+			mmqos->mmpc_total_pmqos_bw = mmqos_desc->mmpc_setting.mmpc_total_pmqos_bw;
+			mmqos->vmmrc_level_hex = mmqos_desc->vmmrc_setting.vmmrc_level_hex;
+
+			res = platform_get_resource(pdev, IORESOURCE_MEM, 1);
+			if (!res)
+				return -ENOMEM;
+
+			mmqos->mminfra_base = devm_platform_ioremap_resource(pdev, 1);
+			if (IS_ERR(mmqos->mminfra_base)) {
+				mmqos_err(&pdev->dev, "mminfra_base ioremap fail.\n");
+				return PTR_ERR(mmqos->mminfra_base);
+			}
 
 			mmqos_dbg(mmqos->dev, LOG_BW,
-				  "vmmrc base=%#x, range=%#x, mask=%#x, en=%#x, tbl=%#x, ifr=%#x",
-				  base_tmp, range, mmqos->apmcu_mask_offset,
+				  "vmmrc mask=%#x, en=%#x, tbl=%#x",
+				  mmqos->apmcu_mask_offset,
 				  mmqos->mmpc_sw_en_all_on,
-				  mmqos->apmcu_on_bw_offset, mminfra_base_tmp);
+				  mmqos->apmcu_on_bw_offset);
 			mmqos_dbg(mmqos->dev, LOG_BW,
 				  "mmpc bw:%#x, hrt:%#x, mqosbw:%#x, pqosbw:%#x, level:%#x",
 				  mmqos->mmpc_hw_bw, mmqos->mmpc_hw_bw_hrt,
 				  mmqos->mmpc_total_mmqos_bw, mmqos->mmpc_total_pmqos_bw,
 				  mmqos->vmmrc_level_hex);
 		} else {
-			mmqos_dbg(mmqos->dev, LOG_BW, "no VMMRC_ENABLE & MMPC_ENABLE");
+			dev_info(mmqos->dev, "no VMMRC_ENABLE & MMPC_ENABLE");
 		}
-	} else {
-		mmqos_dbg(mmqos->dev, LOG_BW, "no vmmrc related property");
-		mmqos->vmmrc_base = NULL;
 	}
-
 #if IS_ENABLED(CONFIG_MTK_MMQOS_VCP)
 	if (mmqos_state & VCP_ENABLE)
 		kthr_vcp = kthread_run(mmqos_vcp_init_thread, pdev, "mmqos-vcp");
@@ -2317,7 +2286,7 @@ static int mmqos_set_state(const char *val, const struct kernel_param *kp)
 	mmqos = mtk_mmqos_get_drv_data();
 	if (IS_ERR_OR_NULL(mmqos)) {
 		mmqos_dbg(mmqos->dev, LOG_BW, "not ready");
-		return 0;
+		return -EINVAL;
 	}
 
 	mmqos_state = mmqos->mmqos_state;

@@ -1037,9 +1037,9 @@ static const struct mtk_mmqos_desc mmqos_desc_mt8196 = {
 	.max_ratio = 64,
 	.hrt = {
 		.hrt_bw = {12808, 0, 0},
-		.hrt_total_bw = 68264, /* Todo: Use DRAMC API 8533*4(channel)*2(io width)*/
+		.hrt_total_bw = 68264,
 		.md_speech_bw = { 12808, 12183},
-		.hrt_ratio = {1000, 850, 850, 850}, /* MD, CAM, DISP, MML */
+		.hrt_ratio = {1000, 850, 850, 850},
 		.blocking = true,
 		.emi_ratio = 630,
 	},
@@ -1049,6 +1049,7 @@ static const struct mtk_mmqos_desc mmqos_desc_mt8196 = {
 		{ HRT_MAX_BWL, HRT_MAX_BWL, HRT_NONE, HRT_NONE, SRT_VENC,
 			HRT_NONE, HRT_CAM, HRT_CAM, SRT_MML },
 	},
+	.mmqos_state = 0x3c2f,
 	.report_bw_larbs = {SLAVE_LARB(4), SLAVE_LARB(5), SLAVE_LARB(6), SLAVE_LARB(7),
 			    SLAVE_LARB(48), SLAVE_LARB(49),
 			    SLAVE_LARB(50), SLAVE_LARB(51), SLAVE_LARB(52), SLAVE_LARB(53),},
@@ -1057,6 +1058,19 @@ static const struct mtk_mmqos_desc mmqos_desc_mt8196 = {
 				 SLAVE_LARB(4), SLAVE_LARB(5), SLAVE_LARB(6), SLAVE_LARB(7),},
 	.disp_virt_larbs = { },
 	.freq_mode = BY_VMMRC,
+	.mmpc_setting = {
+			 .mmpc_hw_bw = 0x9f4,
+			 .mmpc_hw_bw_hrt = 0xab4,
+			 .mmpc_total_mmqos_bw = 0x98c,
+			 .mmpc_total_pmqos_bw = 0x9ec,
+			 .mmpc_sw_en_all_on = 0x3ffffff,
+	},
+	.vmmrc_setting = {
+			 .vmmrc_level_hex = 0x5f0,
+			 .vmmrc_mask = 0x84c,
+			 .vmmrc_on_table = 0x89c,
+	},
+	.mmqos_log_level = 0,
 };
 
 static const struct of_device_id mtk_mmqos_mt8196_of_ids[] = {

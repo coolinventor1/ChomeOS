@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bda0d09_44321c2f",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-14T06:51:22Z",
+      "side": 1,
+      "message": "I saw this function is being used in `drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c` to check whether mmdvfs is probed or not. However, if mmdvfs is not probed, accessing `mmdvfs_dev-\u003emmdvfs_mux_version` will cause NULL pointer dereference. Please fix that and rename the function to make the usage be clear.",
+      "revId": "99aff67b7bde1df34440e60f2bd6e5293e4644bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

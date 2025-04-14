@@ -385,6 +385,22 @@ struct mtk_dp_bridge {
 	enum dp_encoder_id encoder_id;
 };
 
+struct mtk_dp_typec_port_data {
+	bool dp_connected;
+	struct typec_mux_dev *typec_mux;
+	struct mtk_dp *mtk_dp;
+	u8 port_num;
+};
+
+struct dp_typec_selector {
+	struct device *dev;
+	struct typec_switch_dev *sw;
+	struct typec_mux_dev *mux;
+	struct mutex lock;
+	struct mtk_dp_typec_port_data *typec_ports;
+	int num_typec_switches;
+};
+
 struct mtk_dp {
 	struct device *dev;
 	struct drm_device *drm_dev;
@@ -434,6 +450,7 @@ struct mtk_dp {
 	struct dp_phy_parameter phy_params[DP_PHY_LEVEL_COUNT];
 
 	bool swap_enable;
+	bool phy_flip_enable;
 	bool need_debounce;
 
 	bool init_property;
@@ -457,5 +474,9 @@ struct mtk_dp {
 	struct device *vdisp_ao_dev;
 	/* protect the plugged_cb as it's used in both bridge ops and audio */
 	struct mutex update_plugged_status_lock;
+
+	struct dp_typec_selector *d_t_selector;
+	bool enable_2c_feature;
+	struct completion mux_completion;
 };
 #endif

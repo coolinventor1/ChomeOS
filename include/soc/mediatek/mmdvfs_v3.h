@@ -45,7 +45,7 @@ enum {
 enum {
 	VMM_USR_CAM,
 	VMM_USR_IMG,
-	VMM_USR_VDE = 1,
+	VMM_USR_VDE = VMM_USR_IMG,
 	VMM_USR_NUM
 };
 

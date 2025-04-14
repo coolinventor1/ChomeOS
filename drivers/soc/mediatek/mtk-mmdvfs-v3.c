@@ -42,6 +42,8 @@ static DEFINE_MUTEX(mmdvfs_vcp_cb_mutex);
 static DEFINE_MUTEX(mmdvfs_vcp_ipi_mutex);
 static DEFINE_MUTEX(mmdvfs_vmm_pwr_mutex);
 
+#define MMDVFS_IPI_SYNC_MAX_COUNT 1000000
+
 int mmdvfs_log_level;
 module_param(mmdvfs_log_level, uint, 0644);
 MODULE_PARM_DESC(mmdvfs_log_level, "mmdvfs log level");
@@ -153,22 +155,6 @@ enable_vcp_end:
 }
 EXPORT_SYMBOL_GPL(mtk_mmdvfs_enable_vcp);
 
-/* boot type definitions */
-enum boot_mode_t {
-	NORMAL_BOOT			= 0,
-	META_BOOT			= 1,
-	RECOVERY_BOOT			= 2,
-	SW_REBOOT			= 3,
-	FACTORY_BOOT			= 4,
-	ADVMETA_BOOT			= 5,
-	ATE_FACTORY_BOOT		= 6,
-	ALARM_BOOT			= 7,
-	KERNEL_POWER_OFF_CHARGING_BOOT	= 8,
-	LOW_POWER_OFF_CHARGING_BOOT	= 9,
-	DONGLE_BOOT			= 10,
-	UNKNOWN_BOOT			= 11,
-};
-
 static int mmdvfs_vcp_ipi_send_ex(struct mtk_mmdvfs_dev *mmdvfs_dev, const u8 func, const u8 idx,
 				  const u8 opp, u32 *data, const bool vcp)
 {
@@ -190,9 +176,9 @@ static int mmdvfs_vcp_ipi_send_ex(struct mtk_mmdvfs_dev *mmdvfs_dev, const u8 fu
 	case FUNC_VMM_CEIL_ENABLE:
 		val = readl(MEM_VMM_CEIL_ENABLE);
 		if (opp)
-			writel(val | 1 << idx, MEM_VMM_CEIL_ENABLE);
+			writel(val | BIT(idx), MEM_VMM_CEIL_ENABLE);
 		else
-			writel(val & ~(1 << idx), MEM_VMM_CEIL_ENABLE);
+			writel(val & ~BIT(idx), MEM_VMM_CEIL_ENABLE);
 		break;
 	case FUNC_VCORE_CEIL_LEVEL:
 		if (!data || *data >= PWR_MMDVFS_NUM) {
@@ -200,8 +186,8 @@ static int mmdvfs_vcp_ipi_send_ex(struct mtk_mmdvfs_dev *mmdvfs_dev, const u8 fu
 			goto ipi_lock_end;
 		}
 		val = readl(MEM_CEIL_LEVEL(*data));
-		val &= ~(0xf << (idx * 4)); //clear pre ceil level
-		val |= opp << (idx * 4); //set cur ceil level
+		val &= ~GENMASK(idx * 4 + 3, idx * 4); /* clear pre ceil level */
+		val |= opp << (idx * 4); /* set cur ceil level */
 		writel(val, MEM_CEIL_LEVEL(*data));
 		break;
 	case FUNC_VMM_GENPD_NOTIFY:
@@ -254,7 +240,7 @@ static int mmdvfs_vcp_ipi_send_ex(struct mtk_mmdvfs_dev *mmdvfs_dev, const u8 fu
 
 	mutex_lock(&mmdvfs_vcp_ipi_mutex);
 	writel(0, MEM_IPI_SYNC_DATA(vcp));
-	writel(val | (1 << func), MEM_IPI_SYNC_FUNC(vcp));
+	writel(val | BIT(func), MEM_IPI_SYNC_FUNC(vcp));
 
 	mutex_lock(&mmdvfs_vcp_cb_mutex);
 	if (!mmdvfs_dev->mmdvfs_vcp_cb_ready && func != FUNC_MMDVFS_INIT &&
@@ -277,7 +263,7 @@ static int mmdvfs_vcp_ipi_send_ex(struct mtk_mmdvfs_dev *mmdvfs_dev, const u8 fu
 
 	retry = 0;
 	while (!(readl(MEM_IPI_SYNC_DATA(vcp)) & (1 << func))) {
-		if (++retry > 1000000) {
+		if (++retry > MMDVFS_IPI_SYNC_MAX_COUNT) {
 			ret = IPI_COMPL_TIMEOUT;
 			break;
 		}
@@ -404,7 +390,7 @@ static unsigned long mtk_mmdvfs_recalc_rate(struct clk_hw *hw, unsigned long par
 	struct mtk_mmdvfs_dev *mmdvfs_dev = mtk_mmdvfs_get_drv_data();
 	struct mtk_mmdvfs_clk *clk = container_of(hw, typeof(*clk), clk_hw);
 
-	if (clk->opp == MAX_OPP)
+	if (clk->opp >= clk->freq_num)
 		return 0;
 
 	if (mmdvfs_log_level & (1 << log_clk_ops))
@@ -2244,13 +2230,15 @@ static int mmdvfs_user_probe(struct platform_device *pdev)
 static const struct of_device_id of_match_mmdvfs_mux[] = {
 	{
 		.compatible = "mediatek,mtk-mmdvfs-mux",
-	}, {}
+	},
+	{}
 };
 
 static const struct of_device_id of_match_mmdvfs_user[] = {
 	{
 		.compatible = "mediatek,mtk-mmdvfs-user",
-	}, {}
+	},
+	{}
 };
 
 static struct platform_driver mmdvfs_mux_drv = {

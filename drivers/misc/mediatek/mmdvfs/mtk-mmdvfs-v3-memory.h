@@ -44,12 +44,12 @@ static inline bool mmdvfs_is_init_done(void) { return false; }
 #define MEM_IPI_SYNC_DATA(vcp)	(((vcp) && MEM_VCP_BASE ? MEM_VCP_BASE : MEM_BASE) + 0x10)
 #define MEM_VMRC_LOG_FLAG	(MEM_BASE + 0x14)
 
-#define MEM_GENPD_ENABLE_USR(x)	(MEM_BASE + 0x18 + 0x4 * (x)) // CAM, VDE
-#define MEM_AGING_CNT_USR(x)	(MEM_BASE + 0x20 + 0x4 * (x)) // CAM, IMG
-#define MEM_FRESH_CNT_USR(x)	(MEM_BASE + 0x28 + 0x4 * (x)) // CAM, IMG
-#define MEM_FORCE_OPP_PWR(x)	(MEM_BASE + 0x30 + 0x4 * (x)) // POWER_NUM
-#define MEM_VOTE_OPP_PWR(x)	(MEM_BASE + 0x40 + 0x4 * (x)) // POWER_NUM
-#define MEM_VOTE_OPP_USR(x)	(MEM_BASE + 0x50 + 0x4 * (x)) // USER_NUM(14)
+#define MEM_GENPD_ENABLE_USR(x)	(MEM_BASE + 0x18 + 0x4 * (x))
+#define MEM_AGING_CNT_USR(x)	(MEM_BASE + 0x20 + 0x4 * (x))
+#define MEM_FRESH_CNT_USR(x)	(MEM_BASE + 0x28 + 0x4 * (x))
+#define MEM_FORCE_OPP_PWR(x)	(MEM_BASE + 0x30 + 0x4 * (x))
+#define MEM_VOTE_OPP_PWR(x)	(MEM_BASE + 0x40 + 0x4 * (x))
+#define MEM_VOTE_OPP_USR(x)	(MEM_BASE + 0x50 + 0x4 * (x))
 
 #define MEM_MMDVFS_LP_MODE	(MEM_BASE + 0x88)
 #define MEM_VMM_CEIL_ENABLE	(MEM_BASE + 0x8C)
@@ -59,15 +59,14 @@ static inline bool mmdvfs_is_init_done(void) { return false; }
 #define MEM_VMM_EFUSE_LOW	(MEM_BASE + 0x98)
 #define MEM_VMM_EFUSE_HIGH	(MEM_BASE + 0x9C)
 
-#define MEM_VMM_OPP_VOLT(x)	(MEM_BASE + 0xA0 + 0x4 * (x)) // VMM_OPP_NUM(8)
-#define MEM_VDISP_AVS_STEP(x)	(MEM_BASE + 0xC0 + 0x4 * (x)) // OPP_LEVEL(8)
+#define MEM_VMM_OPP_VOLT(x)	(MEM_BASE + 0xA0 + 0x4 * (x))
+#define MEM_VDISP_AVS_STEP(x)	(MEM_BASE + 0xC0 + 0x4 * (x))
 #define MEM_PROFILE_TIMES	(MEM_BASE + 0xE0)
 
 #define MEM_VCP_EXC_SEC		(MEM_BASE + 0xE4)
 #define MEM_VCP_EXC_USEC	(MEM_BASE + 0xE8)
 #define MEM_VCP_EXC_VAL		(MEM_BASE + 0xEC)
 
-// USER_NUM(32)
 #define MEM_USR_OPP_SEC(x, vcp) \
 	(((vcp) && MEM_VCP_BASE ? MEM_VCP_BASE : MEM_BASE) + 0xF0 + 0x4 * (x))
 #define MEM_USR_OPP_USEC(x, vcp) \
@@ -77,22 +76,22 @@ static inline bool mmdvfs_is_init_done(void) { return false; }
 #define MEM_USR_FREQ(x, vcp) \
 	(((vcp) && MEM_VCP_BASE ? MEM_VCP_BASE : MEM_BASE) + 0x270 + 0x4 * (x))
 
-#define MEM_MUX_OPP_SEC(x)	(MEM_BASE + 0x2F0 + 0x4 * (x)) // MUX_NUM(16)
-#define MEM_MUX_OPP_USEC(x)	(MEM_BASE + 0x330 + 0x4 * (x)) // MUX_NUM(16)
-#define MEM_MUX_OPP(x)		(MEM_BASE + 0x370 + 0x4 * (x)) // MUX_NUM(16)
-#define MEM_MUX_MIN(x)		(MEM_BASE + 0x3B0 + 0x4 * (x)) // MUX_NUM(16)
-#define MEM_FORCE_CLK(x)	(MEM_BASE + 0x3F0 + 0x4 * (x)) // MUX_NUM(16)
+#define MEM_MUX_OPP_SEC(x)	(MEM_BASE + 0x2F0 + 0x4 * (x))
+#define MEM_MUX_OPP_USEC(x)	(MEM_BASE + 0x330 + 0x4 * (x))
+#define MEM_MUX_OPP(x)		(MEM_BASE + 0x370 + 0x4 * (x))
+#define MEM_MUX_MIN(x)		(MEM_BASE + 0x3B0 + 0x4 * (x))
+#define MEM_FORCE_CLK(x)	(MEM_BASE + 0x3F0 + 0x4 * (x))
 
-#define MEM_PWR_OPP_SEC(x)	(MEM_BASE + 0x430 + 0x4 * (x)) // POWER_NUM(4)
-#define MEM_PWR_OPP_USEC(x)	(MEM_BASE + 0x440 + 0x4 * (x)) // POWER_NUM(4)
-#define MEM_PWR_OPP(x)		(MEM_BASE + 0x450 + 0x4 * (x)) // POWER_NUM(4)
-#define MEM_PWR_CUR_GEAR(x)	(MEM_BASE + 0x460 + 0x4 * (x)) // POWER_NUM(4)
-#define MEM_FORCE_VOL(x)	(MEM_BASE + 0x470 + 0x4 * (x)) // POWER_NUM(4)
+#define MEM_PWR_OPP_SEC(x)	(MEM_BASE + 0x430 + 0x4 * (x))
+#define MEM_PWR_OPP_USEC(x)	(MEM_BASE + 0x440 + 0x4 * (x))
+#define MEM_PWR_OPP(x)		(MEM_BASE + 0x450 + 0x4 * (x))
+#define MEM_PWR_CUR_GEAR(x)	(MEM_BASE + 0x460 + 0x4 * (x))
+#define MEM_FORCE_VOL(x)	(MEM_BASE + 0x470 + 0x4 * (x))
 
 #define MEM_VMM_BUCK_ON		(MEM_BASE + 0x480)
 
 #define MEM_PWR_TOTAL_TIME(x, y) \
-	(MEM_BASE + 0x484 + 0x40 * (x) + 0x8 * (y)) // POWER_NUM(4), OPP(8) (u64)
+	(MEM_BASE + 0x484 + 0x40 * (x) + 0x8 * (y))
 
 #define MEM_MUX_CB_MUX_OPP	(MEM_BASE + 0x584)
 #define MEM_MUX_CB_SEC		(MEM_BASE + 0x588)
@@ -100,13 +99,12 @@ static inline bool mmdvfs_is_init_done(void) { return false; }
 #define MEM_MUX_CB_END_SEC	(MEM_BASE + 0x590)
 #define MEM_MUX_CB_END_USEC	(MEM_BASE + 0x594)
 
-#define MEM_CEIL_LEVEL(x)		(MEM_BASE + 0x598 + 0x4 * (x)) // POWER_NUM(3)
+#define MEM_CEIL_LEVEL(x)		(MEM_BASE + 0x598 + 0x4 * (x))
 /* next start: 0x5A4 */
 
 #define MEM_REC_CNT_MAX		16
 
-// POWER_NUM(3), CAM_ALONE
-// x: POWER_NUM, y: CNT
+/* POWER_NUM(3), CAM_ALONE,x: POWER_NUM, y: CNT */
 #define MEM_REC_PWR_ALN_OBJ		3
 #define MEM_REC_PWR_ALN_CNT(x)		(MEM_BASE + 0x7DC + 0xC4 * (x))
 #define MEM_REC_PWR_ALN_SEC(x, y) \
@@ -171,7 +169,7 @@ enum {
 };
 
 /* USR : SRAM_OBJ_CNT * SRAM_USR_NUM * SRAM_REC_CNT = 48  */
-#define SRAM_REC_CNT_USR(x)	(SRAM_BASE + 4 * (0 + (x))) // SRAM_USR_NUM(2)
+#define SRAM_REC_CNT_USR(x)	(SRAM_BASE + 4 * (0 + (x)))
 #define SRAM_USR_SEC(x, y) \
 	(SRAM_BASE + 4 * (2 + SRAM_OBJ_CNT * ((x) + (y) * SRAM_USR_NUM) + 0))
 #define SRAM_USR_USEC(x, y) \
@@ -234,11 +232,9 @@ enum {
 #define SRAM_VDISP_USEC(y)	(SRAM_BASE + 4 * (375 + SRAM_OBJ_CNT * (y) + 1))
 #define SRAM_VDISP_VAL(y)	(SRAM_BASE + 4 * (375 + SRAM_OBJ_CNT * (y) + 2))
 
-#define SRAM_MUX_MIN(x)		(SRAM_BASE + 4 * (399 + (x))) // SRAM_MUX_CNT
-#define SRAM_PWR_GEAR(x)	(SRAM_BASE + 4 * (415 + (x))) // SRAM_PWR_CNT
+#define SRAM_MUX_MIN(x)		(SRAM_BASE + 4 * (399 + (x)))
+#define SRAM_PWR_GEAR(x)	(SRAM_BASE + 4 * (415 + (x)))
 #define SRAM_VMM_CEIL		(SRAM_BASE + 4 * (418))
-
-// next : 419
 
 /* mbrain : u64(2) * SRAM_PWR_CNT * OPP_NUM(8) = 64 */
 #define SRAM_PWR_TOTAL(x, y)	(SRAM_BASE + 4 * (570 + 2 * ((y) + (x) * 8)))

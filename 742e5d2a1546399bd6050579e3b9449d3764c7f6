@@ -16,6 +16,24 @@
       "message": "b/405324559#comment30 should have mentioned this patch though... but release owners approved another patch in the release branch, so I think we should be able to ship this also.\n\n@Knox what do you think?",
       "revId": "742e5d2a1546399bd6050579e3b9449d3764c7f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73aa2d6e_1f5ef3d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-04-14T00:47:03Z",
+      "side": 1,
+      "message": "Thanks for notice and yes, I think we could land this if there\u0027s no other concern.\nAnd agree with your comment in the bug, due to the scope is limited, it should be good to have only.\nWe may land this and it doesn\u0027t matter whether it has been included in the first wave release or not.",
+      "parentUuid": "7da99c62_50114a16",
+      "revId": "742e5d2a1546399bd6050579e3b9449d3764c7f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

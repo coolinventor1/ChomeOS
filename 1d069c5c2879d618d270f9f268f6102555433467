@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41eeb125_17ca61a4",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1617,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T10:17:02Z",
+      "side": 1,
+      "message": "check and return directly if `support_smmu` is false.",
+      "revId": "1d069c5c2879d618d270f9f268f6102555433467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b4dd85_4a257452",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T10:17:02Z",
+      "side": 1,
+      "message": "This works, but directly reading/writing to a reg space base looks weird. This should be base + offset format e.g. `jpeg-\u003esmmu_info.smmu_base + JPEG_ENC_SMMU_SID` (I made up the name), where `JPEG_ENC_SMMU_SID` is 0x0.\n\nPlease define the macro properly according to the spec.",
+      "range": {
+        "startLine": 1618,
+        "startChar": 13,
+        "endLine": 1618,
+        "endChar": 38
+      },
+      "revId": "1d069c5c2879d618d270f9f268f6102555433467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17a54f25_1c5f4161",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T10:17:02Z",
+      "side": 1,
+      "message": "reuse defined macros.",
+      "range": {
+        "startLine": 1619,
+        "startChar": 0,
+        "endLine": 1621,
+        "endChar": 55
+      },
+      "revId": "1d069c5c2879d618d270f9f268f6102555433467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d976e14_4de57f7b",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T10:17:02Z",
+      "side": 1,
+      "message": "Pass `struct mtk_jpeg_dev *jpeg` to `mtk_jpeg_enc_set_smmu_sid()` as well, and check the `-\u003esupport_smmu` inside.\n\nDon\u0027t rely on users to always check the flag before calling `mtk_jpeg_enc_set_smmu_sid()`.\n\nSame for jpeg dec.",
+      "revId": "1d069c5c2879d618d270f9f268f6102555433467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54cad510_131fbcfd",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T10:17:02Z",
+      "side": 1,
+      "message": "drop",
+      "revId": "1d069c5c2879d618d270f9f268f6102555433467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "544d8263_15ef1cbb",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T10:17:02Z",
+      "side": 1,
+      "message": "drop",
+      "revId": "1d069c5c2879d618d270f9f268f6102555433467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df20118_c586b09f",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T10:17:02Z",
+      "side": 1,
+      "message": "just `support_smmu`",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 23
+      },
+      "revId": "1d069c5c2879d618d270f9f268f6102555433467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1ce9d22_2a733c31",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T10:17:02Z",
+      "side": 1,
+      "message": "You don\u0027t need a new struct here.\n\nJust add another `void __iomem *smmu_base;` (or simply append to `*reg_base`), and reuse defined macros for sid, shift and mask accordingly.\n\nsame for jpeg dec.",
+      "revId": "1d069c5c2879d618d270f9f268f6102555433467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cbf87ab_a9dab9a3",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T10:17:02Z",
+      "side": 1,
+      "message": "Give the SMMU register space a name (e.g. `smmu_base`) in DT, and use `devm_platform_ioremap_resource_byname()`.",
+      "revId": "1d069c5c2879d618d270f9f268f6102555433467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "307fd849_52e81e69",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T10:17:02Z",
+      "side": 1,
+      "message": "Drop all these and reuse what you\u0027ve defined:\n\n```\n#define JPG_REG_GUSER_ID_MASK\t\t\t\t0x7\n#define JPG_REG_GUSER_ID_DEC_SID\t\t\t0x4\n#define JPG_REG_GUSER_ID_ENC_SID\t\t\t0x5\n#define JPG_REG_DEC_GUSER_ID_SHIFT\t\t\t8\n#define JPG_REG_ENC_GUSER_ID_SHIFT\t\t\t4\n```",
+      "range": {
+        "startLine": 645,
+        "startChar": 0,
+        "endLine": 647,
+        "endChar": 27
+      },
+      "revId": "1d069c5c2879d618d270f9f268f6102555433467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d94d83b_44de7ac5",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T10:17:02Z",
+      "side": 1,
+      "message": "Check and only move forward if `support_smmu` is true.",
+      "revId": "1d069c5c2879d618d270f9f268f6102555433467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

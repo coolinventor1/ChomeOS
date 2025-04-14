@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93081e69_5890bd3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T11:42:01Z",
+      "side": 1,
+      "message": "Thanks. Next time please leave the `Change-Id: ...` line unchanged in commit message, so the system can keep track of the patchset records.",
+      "parentUuid": "86f90b0a_8f94e5ee",
+      "revId": "e88a45589c770ae559142ee4ff255cecc36c3224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "163a2d64_af067bb4",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 27

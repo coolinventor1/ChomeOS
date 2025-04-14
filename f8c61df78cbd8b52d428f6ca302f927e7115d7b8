@@ -16,6 +16,24 @@
       "message": "To be clear: this has to be force shutdown and can\u0027t (no need to?) do a graceful flush?",
       "revId": "f8c61df78cbd8b52d428f6ca302f927e7115d7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005667d6_32b000ee",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-04-14T09:24:04Z",
+      "side": 1,
+      "message": "Our `cmdq_mbox_flush()` doesn\u0027t cover the secure thread cases, so I use shutdown to cover all of them.",
+      "parentUuid": "66552d6e_f3fc9560",
+      "revId": "f8c61df78cbd8b52d428f6ca302f927e7115d7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

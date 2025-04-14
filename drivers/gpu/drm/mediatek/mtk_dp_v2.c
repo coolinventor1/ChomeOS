@@ -59,6 +59,8 @@
 #include <linux/vmalloc.h>
 #include <linux/workqueue.h>
 #include <linux/jiffies.h>
+#include <linux/init.h>
+#include <linux/completion.h>
 
 #include <sound/hdmi-codec.h>
 #include <uapi/drm/mediatek_drm.h>
@@ -101,6 +103,9 @@
 #define MAX_PHYD_REG_RANG			0x1500
 #define MST_HPD_EVENT_HANDLE_TIMES		200
 #define MTK_DP_SIP_ATF_VIDEO_UNMUTE		BIT(5)
+struct completion mux_completion;
+bool mux_completion_initialized;
+bool first_ac_on = true;
 
 enum aux_reply_cmd {
 	AUX_REPLY_ACK = 0x00,
@@ -262,6 +267,11 @@ enum dp_version {
 enum dp_video_mute {
 	DP_VIDEO_UNMUTE = 1,
 	DP_VIDEO_MUTE = 2,
+};
+
+enum dp_port_enum_2c {
+	DP_PORT_ENUM_C0,
+	DP_PORT_ENUM_C1,
 };
 
 union dp_rx_audio_chsts {
@@ -3140,10 +3150,30 @@ static void mtk_dp_phy_set_param_v2(struct mtk_dp *mtk_dp)
 	}
 }
 
+void mtk_dp_set_2c_switch(struct mtk_dp *mtk_dp)
+{
+	u32 tmp;
+
+	tmp = readl(mtk_dp->phy_mux_regs);
+	tmp &= mtk_dp->data->phy_flip_ctrl_bit;
+	tmp = (tmp >> 7);
+	if (tmp == DP_PORT_ENUM_C0)
+		mtk_dp->phy_flip_enable = false;
+	else
+		mtk_dp->phy_flip_enable = true;
+
+	drm_dbg_kms(mtk_dp->drm_dev, "to c%d, phy_flip_enable:%d, swap_enable:%d\n",
+		    tmp, mtk_dp->phy_flip_enable,mtk_dp->swap_enable);
+
+}
+
 static void mtk_dp_phy_setting_v2(struct mtk_dp *mtk_dp)
 {
-	if(mtk_dp->data->phy_patch)
-		mtk_dp->data->phy_patch(mtk_dp);
+	if (mtk_dp->data->set_2c_switch)
+		mtk_dp->data->set_2c_switch(mtk_dp);
+
+	drm_dbg_kms(mtk_dp->drm_dev, "phy_flip_enable:%d, aux_swap:%d\n",
+		    mtk_dp->phy_flip_enable, mtk_dp->swap_enable);
 
 	/* step1: phy init */
 	if (mtk_dp->training_info.max_link_lane_count == DP_4LANE)
@@ -3151,12 +3181,16 @@ static void mtk_dp_phy_setting_v2(struct mtk_dp *mtk_dp)
 	else
 		mtk_dp_phy_4lane_disable_v2(mtk_dp);
 
-	if (mtk_dp->swap_enable)
+	if (mtk_dp->phy_flip_enable)
 		mtk_dp_phy_flip_enable_v2(mtk_dp);
 	else
 		mtk_dp_phy_flip_disable_v2(mtk_dp);
 
 	mtk_dp_phy_set_param_v2(mtk_dp);
+
+	if (mtk_dp->data->phy_patch)
+		mtk_dp->data->phy_patch(mtk_dp);
+
 	/* step2: phy power ON */
 	mtk_dp_phy_power_on_v2(mtk_dp);
 }
@@ -5855,6 +5889,22 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 			}
 		} else {
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] HPD_CON\n");
+
+			if (mtk_dp->data->enable_2c_feature) {
+				if (!first_ac_on) {
+					drm_dbg_kms(mtk_dp->drm_dev,
+						    "[DPTX] Wait mux_set to complete\n");
+
+					/* wait mux_set done */
+					wait_for_completion(&mux_completion);
+
+					drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] mux_set completed\n");
+				} else {
+					first_ac_on = false;
+					drm_dbg_kms(mtk_dp->drm_dev,
+						    "[DPTX] first on, don't wait\n");
+				}
+			}
 			mtk_dp_init_property_v2(mtk_dp);
 			mtk_dp_initial_setting_v2(mtk_dp);
 			mtk_dp_analog_power_on_v2(mtk_dp);
@@ -6329,6 +6379,13 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 
 	atomic_set(&mtk_dp->refcount, 0);
 
+	if (mtk_dp->data->enable_2c_feature) {
+		/* initial completion */
+		init_completion(&mux_completion);
+		mux_completion_initialized = true;
+		dev_info(mtk_dp->dev, "[DPTX] 2c_feature enabled\n");
+	}
+
 	return ret;
 }
 
@@ -6604,6 +6661,8 @@ static const struct mtk_dp_data mt8189_dp_data = {
 	.encoder_num = 0x1,
 	.phy_4lane_ctrl_bit = BIT(8),
 	.phy_flip_ctrl_bit = BIT(7),
+	.enable_2c_feature = true,
+	.set_2c_switch = mtk_dp_set_2c_switch,
 };
 
 static const struct of_device_id mtk_dp_of_match_v2[] = {

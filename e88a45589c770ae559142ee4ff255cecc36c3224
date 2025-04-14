@@ -67,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86f90b0a_8f94e5ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-14T10:03:35Z",
+      "side": 1,
+      "message": "Done, move to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6450602",
+      "parentUuid": "81f8ad09_921925a0",
+      "revId": "e88a45589c770ae559142ee4ff255cecc36c3224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "163a2d64_af067bb4",
         "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
         "patchSetId": 27
@@ -78,6 +96,30 @@
       "writtenOn": "2025-03-28T08:19:38Z",
       "side": 1,
       "message": "the generic properties goes first after `compatible` property, and `mediatek,*` properties come after them.",
+      "range": {
+        "startLine": 951,
+        "startChar": 0,
+        "endLine": 957,
+        "endChar": 46
+      },
+      "revId": "e88a45589c770ae559142ee4ff255cecc36c3224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6187c4b_5b5feb6a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-14T10:03:35Z",
+      "side": 1,
+      "message": "Done, move to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6450602",
+      "parentUuid": "163a2d64_af067bb4",
       "range": {
         "startLine": 951,
         "startChar": 0,
@@ -126,6 +168,54 @@
       "message": "Some of them seem not to be hardware description. Please move those into platform data",
       "range": {
         "startLine": 948,
+        "startChar": 0,
+        "endLine": 969,
+        "endChar": 28
+      },
+      "revId": "e88a45589c770ae559142ee4ff255cecc36c3224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa891fe_3c078baa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-14T10:03:35Z",
+      "side": 1,
+      "message": "Done, move to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6450602",
+      "parentUuid": "bcd4f950_ea15f745",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 969,
+        "endChar": 28
+      },
+      "revId": "e88a45589c770ae559142ee4ff255cecc36c3224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b8a2dc_d8c2a9d7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 27
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-14T10:03:35Z",
+      "side": 1,
+      "message": "Done, move to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6450602",
+      "parentUuid": "8464ad6d_629ae9f0",
+      "range": {
+        "startLine": 959,
         "startChar": 0,
         "endLine": 969,
         "endChar": 28

@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6cf0f8_2dbcb53d",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+        "patchSetId": 90
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-14T10:31:46Z",
+      "side": 1,
+      "message": "Use while loop instead of goto.",
+      "revId": "c34270f1cb8f8de564e68f37dddcdb507c82977e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c76d380_3de00e3b",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/qos-mt8196.c",
+        "patchSetId": 90
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-14T10:31:46Z",
+      "side": 1,
+      "message": "Use `\u003c\u003e` for linux headers (also fix the include in other files).",
+      "fixSuggestions": [
+        {
+          "fixId": "728be67c_5003c1ed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/qos-mt8196.c",
+              "range": {
+                "startLine": 6,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "#include \u003clinux/module.h\u003e\n#include \u003clinux/of_device.h\u003e\n#include \u003clinux/platform_device.h\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c34270f1cb8f8de564e68f37dddcdb507c82977e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc20a99_a26c171f",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/qos-mt8196.c",
+        "patchSetId": 90
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-14T10:31:46Z",
+      "side": 1,
+      "message": "Remove indent here and `MODULE_LICENSE` below.",
+      "fixSuggestions": [
+        {
+          "fixId": "98eaad84_c3ccd0ab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/qos-mt8196.c",
+              "range": {
+                "startLine": 212,
+                "startChar": 0,
+                "endLine": 213,
+                "endChar": 0
+              },
+              "replacement": "static void __exit mt8196_qos_exit(void)\n"
+            },
+            {
+              "path": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/qos-mt8196.c",
+              "range": {
+                "startLine": 218,
+                "startChar": 0,
+                "endLine": 219,
+                "endChar": 0
+              },
+              "replacement": "MODULE_LICENSE(\"GPL\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c34270f1cb8f8de564e68f37dddcdb507c82977e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

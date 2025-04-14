@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ddb77a1_e13f2da5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-04-14T01:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af41cb4c_de04287a",
+      "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b7f2950_3c47b8a7",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "This is even unused. Remove",
       "parentUuid": "9b7f2950_3c47b8a7",
+      "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "246fea08_a4d973dd",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-04-14T01:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7f08150_1704787a",
       "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7ba9b6_87473d02",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-04-14T01:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a899e5b3_c0276e99",
+      "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75d8226c_6d9adeea",
@@ -119,6 +173,24 @@
       "writtenOn": "2025-04-08T09:12:45Z",
       "side": 1,
       "message": "```suggestion\n#define DVO_BUF_DVFS_LOW\t\t0x23c\n```",
+      "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c372d260_28bb2080",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo_regs.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-04-14T01:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d8226c_6d9adeea",
       "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30522a0e_00947253",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo_regs.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-04-14T01:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4121ef34_79972332",
+      "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29c25f6e_3e9ffeea",
@@ -153,6 +243,24 @@
       "writtenOn": "2025-04-08T09:12:45Z",
       "side": 1,
       "message": "```suggestion\n#define DVO_DISP_BUF_MASK\t\tGENMASK(31,0)\n```",
+      "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10804c50_d9ef1ae5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dvo_regs.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-04-14T01:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29c25f6e_3e9ffeea",
       "revId": "4ac5b7912985a800188a56390219c049e8e2023a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

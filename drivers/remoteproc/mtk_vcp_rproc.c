@@ -436,10 +436,8 @@ static void vcp_A_notify_ws(struct work_struct *ws)
 static void vcp_A_set_ready(struct mtk_vcp_device *vcp,
 			    enum vcp_core_id core_id)
 {
-	if (core_id < VCP_CORE_TOTAL) {
-		vcp->vcp_cluster->vcp_ready_notify_wk[core_id].flags = core_id;
+	if (core_id < VCP_CORE_TOTAL)
 		vcp_schedule_work(&vcp->vcp_cluster->vcp_ready_notify_wk[core_id]);
-	}
 }
 
 /*
@@ -1305,11 +1303,22 @@ static int vcp_multi_core_init(struct platform_device *pdev,
 			       struct mtk_vcp_of_cluster *vcp_cluster,
 			       enum vcp_core_id core_id)
 {
-	int ret = 0;
+	int ret;
 
-	of_property_read_u32(pdev->dev.of_node, "twohart", &vcp_cluster->twohart[core_id]);
-	if (!vcp_cluster->twohart[core_id])
-		dev_info(&pdev->dev, "%s, twohart not found\n", __func__);
+	ret = of_property_read_u32(pdev->dev.of_node, "twohart",
+				   &vcp_cluster->twohart[core_id]);
+	if (ret) {
+		dev_err(&pdev->dev, "failed to twohart property\n");
+		return ret;
+	}
+	ret = of_property_read_u32(pdev->dev.of_node, "sram-offset",
+				   &vcp_cluster->sram_offset[core_id]);
+	if (ret) {
+		dev_err(&pdev->dev, "failed to sram-offset property\n");
+		return ret;
+	}
+
+	vcp_cluster->vcp_ready_notify_wk[core_id].flags = core_id;
 
 	return ret;
 }

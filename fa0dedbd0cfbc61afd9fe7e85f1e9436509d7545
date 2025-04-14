@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b385f4_68cf5c62",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 4691,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T09:57:15Z",
+      "side": 1,
+      "message": "since now you have 2 register spaces, please add `reg-name` property.",
+      "revId": "fa0dedbd0cfbc61afd9fe7e85f1e9436509d7545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e449c7_fc9d09aa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 4692,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T09:57:15Z",
+      "side": 1,
+      "message": "I don\u0027t have the jpeg register spec, but I guess the range should be larger than 0x4... please use the entire smmu base space here, even though it\u0027s not used (for now).",
+      "range": {
+        "startLine": 4692,
+        "startChar": 24,
+        "endLine": 4692,
+        "endChar": 27
+      },
+      "revId": "fa0dedbd0cfbc61afd9fe7e85f1e9436509d7545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe8abe60_03818f68",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 4692,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T09:57:15Z",
+      "side": 1,
+      "message": "nit: Fix indent. You need 6 spaces instead of 4.",
+      "range": {
+        "startLine": 4692,
+        "startChar": 4,
+        "endLine": 4692,
+        "endChar": 8
+      },
+      "revId": "fa0dedbd0cfbc61afd9fe7e85f1e9436509d7545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

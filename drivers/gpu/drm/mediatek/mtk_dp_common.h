@@ -401,6 +401,7 @@ struct mtk_dp {
 	struct dp_phy_parameter phy_params[DP_PHY_LEVEL_COUNT];
 
 	bool swap_enable;
+	bool phy_flip_enable;
 	bool need_debounce;
 
 	bool init_property;
@@ -458,5 +459,7 @@ struct mtk_dp_data {
 	bool need_phy_flip_set;
 	u32 phy_4lane_ctrl_bit;
 	u32 phy_flip_ctrl_bit;
+	bool enable_2c_feature;
+	void (*set_2c_switch)(struct mtk_dp *mtk_dp);
 };
 #endif

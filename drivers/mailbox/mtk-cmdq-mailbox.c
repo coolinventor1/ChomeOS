@@ -402,20 +402,21 @@ static int cmdq_suspend(struct device *dev)
 	struct cmdq *cmdq = dev_get_drvdata(dev);
 	struct cmdq_thread *thread;
 	int i;
-	bool task_running = false;
 
 	cmdq->suspended = true;
 
 	for (i = 0; i < cmdq->pdata->thread_nr; i++) {
 		thread = &cmdq->thread[i];
 		if (!list_empty(&thread->task_busy_list)) {
-			task_running = true;
-			break;
+			dev_warn(dev, "%s: thread-%d exist running task(s), force shutdown!\n",
+				 __func__, i);
+			/*
+			 * Force shutdown the mbox channel to clear running tasks in the thread
+			 * and reset GCE threads to avoid issues after cmdq_resume.
+			 */
+			cmdq->mbox.ops->shutdown(thread->chan);
 		}
 	}
-
-	if (task_running)
-		dev_warn(dev, "exist running task(s) in suspend\n");
 
 	return pm_runtime_force_suspend(dev);
 }

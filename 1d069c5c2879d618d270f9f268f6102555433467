@@ -210,6 +210,24 @@
       "message": "Check and only move forward if `support_smmu` is true.",
       "revId": "1d069c5c2879d618d270f9f268f6102555433467",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d91ad88_20e97bd2",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-14T10:36:04Z",
+      "side": 1,
+      "message": "... and same for jpegdec. Most of the comments apply to both enc and dec.",
+      "parentUuid": "3d94d83b_44de7ac5",
+      "revId": "1d069c5c2879d618d270f9f268f6102555433467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

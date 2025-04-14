@@ -76,4 +76,14 @@ config TYPEC_MUX_WCD939X_USBSS
 	  common USB Type-C connector.
 	  If compiled as a module, the module will be named wcd939x-usbss.
 
+config TYPEC_MUX_USB_DP_SELECTOR
+	tristate "driver for DP and USB select"
+	depends on DRM || DRM=n
+	help
+	  Say Y or M if your USB IP needs to use internal mux to support DPOC
+	  functionality. It can support TypeC forward and reverse insertion,
+	  as well as USB and DP selection. This is for 2C feature of DPTX.
+	  need internal this internal to be notified, then switch to target
+	  port.
+
 endmenu

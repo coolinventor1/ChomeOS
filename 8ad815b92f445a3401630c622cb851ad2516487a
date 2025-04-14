@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd09e122_6dcedc23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-04-14T11:27:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af707569_7466cc4f",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "8ad815b92f445a3401630c622cb851ad2516487a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04e7cd88_dfd1ce3a",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-28T07:55:03Z",
       "side": 1,
       "message": "Feels like this should be dropped and use `enum vcp_reserve_mem_id_t` in `include/linux/remoteproc/mtk_vcp_public.h` instead, and ...",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 2
+      },
+      "revId": "8ad815b92f445a3401630c622cb851ad2516487a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7929296f_feaa9f05",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-04-14T11:27:54Z",
+      "side": 1,
+      "message": "unused, delete it.",
+      "parentUuid": "04e7cd88_dfd1ce3a",
       "range": {
         "startLine": 85,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6beac608_489766d6",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-04-14T11:27:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb3d7c0e_ea72090a",
+      "range": {
+        "startLine": 94,
+        "startChar": 51,
+        "endLine": 94,
+        "endChar": 53
+      },
+      "revId": "8ad815b92f445a3401630c622cb851ad2516487a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a3e3089_34642618",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-03-28T07:55:03Z",
       "side": 1,
       "message": "Currently this driver only supports MT8196 so it\u0027s not an issue, but eventually this should be retrieved from platform-specific data so the driver can support multiple platforms.\n\nAnd same for `fw_name` above.",
+      "range": {
+        "startLine": 1364,
+        "startChar": 16,
+        "endLine": 1364,
+        "endChar": 36
+      },
+      "revId": "8ad815b92f445a3401630c622cb851ad2516487a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a2fe86_b7f38051",
+        "filename": "drivers/remoteproc/mtk_vcp_rproc.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 3380574
+      },
+      "writtenOn": "2025-04-14T11:27:54Z",
+      "side": 1,
+      "message": "upstream patch will fix it, this patch No update for now。\n\nupstream patch v0 base(review on going):https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6450501\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nstatic const struct mtk_vcp_of_data mt8196_of_data \u003d {\n\t.ops \u003d {\n\t\t.vcp_is_ready \u003d is_vcp_ready,\n\t\t.vcp_is_suspending \u003d is_vcp_suspending,\n\t\t.vcp_register_notify \u003d vcp_A_register_notify,\n\t\t.vcp_unregister_notify \u003d vcp_A_unregister_notify,\n\t\t.vcp_register_feature \u003d vcp_A_register_feature,\n\t\t.vcp_deregister_feature \u003d vcp_A_deregister_feature,\n\t\t.vcp_get_mem_phys \u003d vcp_get_reserve_mem_phys,\n\t\t.vcp_get_mem_iova \u003d vcp_get_reserve_mem_iova,\n\t\t.vcp_get_mem_virt \u003d vcp_get_reserve_mem_virt,\n\t\t.vcp_get_mem_size \u003d vcp_get_reserve_mem_size,\n\t\t.vcp_get_sram_virt \u003d vcp_get_internal_sram_virt,\n\t},\n\t.platdata \u003d {\n\t\t.auto_boot \u003d true,\n\t\t.sysfs_read_only \u003d true,\n\t\t.rtos_static_iova \u003d 0x180600000,\n\t\t.ipc_data \u003d \u0026ipc_table,\n\t\t.ipi_ops \u003d \u0026mt8196_vcp_ipi_ops,\n\t\t.fw_name \u003d \"mediatek/mt8196/vcp.img\",\n\t},\n};\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nstatic int vcp_add_multi_core(struct platform_device *pdev,\n\t\t\t      struct mtk_vcp_of_cluster *vcp_cluster)\n{\n\tstruct device *dev \u003d \u0026pdev-\u003edev;\n\tstruct device_node *np \u003d dev_of_node(dev);\n\tstruct device_node *child;\n\tstruct platform_device *cpdev;\n\tstruct mtk_vcp_device *vcp;\n\tstruct rproc *rproc;\n\tconst struct mtk_vcp_of_data *vcp_of_data;\n\tint ret;\n\n\tvcp_of_data \u003d of_device_get_match_data(dev);\n\trproc \u003d devm_rproc_alloc(dev, np-\u003ename, \u0026mtk_vcp_ops,\n\t\t\t\t vcp_of_data-\u003eplatdata.fw_name,\n\t\t\t\t sizeof(struct mtk_vcp_device));\n\tif (!rproc)\n\t\treturn dev_err_probe(dev, -ENOMEM, \"unable to allocate remoteproc\\n\");\n\n\tvcp  \u003d rproc-\u003epriv;\n\tvcp-\u003erproc \u003d rproc;\n\tvcp-\u003epdev \u003d pdev;\n\tvcp-\u003edev \u003d dev;\n\tvcp-\u003eops \u003d \u0026vcp_of_data-\u003eops;\n\tvcp-\u003eplatdata \u003d \u0026vcp_of_data-\u003eplatdata;\n\tvcp-\u003eipi_dev \u003d \u0026vcp_ipidev;\n\tvcp-\u003eipi_ops \u003d vcp_of_data-\u003eplatdata.ipi_ops;\n\tvcp-\u003evcp_cluster \u003d vcp_cluster;\n\n\trproc-\u003eauto_boot \u003d vcp_of_data-\u003eplatdata.auto_boot;\n\trproc-\u003esysfs_read_only \u003d vcp_of_data-\u003eplatdata.sysfs_read_only;",
+      "parentUuid": "5a3e3089_34642618",
       "range": {
         "startLine": 1364,
         "startChar": 16,

@@ -45,6 +45,9 @@ int __read_mostly sysctl_hung_task_check_count = PID_MAX_LIMIT;
 unsigned long __read_mostly sysctl_hung_task_timeout_secs = CONFIG_DEFAULT_HUNG_TASK_TIMEOUT;
 EXPORT_SYMBOL_GPL(sysctl_hung_task_timeout_secs);
 
+unsigned long __read_mostly sysctl_hung_iowait_timeout_secs = CONFIG_DEFAULT_HUNG_IOWAIT_TIMEOUT;
+EXPORT_SYMBOL_GPL(sysctl_hung_iowait_timeout_secs);
+
 /*
  * Zero (default value) means use sysctl_hung_task_timeout_secs:
  */
@@ -121,7 +124,8 @@ static void debug_show_blocker(struct task_struct *task)
 #define debug_show_blocker(t)	do {} while (0)
 #endif
 
-static void check_hung_task(struct task_struct *t, unsigned long timeout)
+static void check_hung_task(struct task_struct *t, unsigned long timeout,
+			    unsigned long iowait_timeout)
 {
 	unsigned long switch_count = t->nvcsw + t->nivcsw;
 
@@ -147,6 +151,12 @@ static void check_hung_task(struct task_struct *t, unsigned long timeout)
 	}
 	if (time_is_after_jiffies(t->last_switch_time + timeout * HZ))
 		return;
+
+	if (iowait_timeout && t->in_iowait) {
+		if (time_is_after_jiffies(t->last_switch_time +
+					  iowait_timeout * HZ))
+			return;
+	}
 
 	trace_sched_process_hang(t);
 
@@ -210,7 +220,8 @@ static bool rcu_lock_break(struct task_struct *g, struct task_struct *t)
  * a really long time (120 seconds). If that happens, print out
  * a warning.
  */
-static void check_hung_uninterruptible_tasks(unsigned long timeout)
+static void check_hung_uninterruptible_tasks(unsigned long timeout,
+					     unsigned long iowait_timeout)
 {
 	int max_count = sysctl_hung_task_check_count;
 	unsigned long last_break = jiffies;
@@ -235,7 +246,7 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
 		}
 		/* use "==" to skip the TASK_KILLABLE tasks waiting on NFS */
 		if (READ_ONCE(t->__state) == TASK_UNINTERRUPTIBLE)
-			check_hung_task(t, timeout);
+			check_hung_task(t, timeout, iowait_timeout);
 	}
  unlock:
 	rcu_read_unlock();
@@ -319,6 +330,7 @@ static int watchdog(void *dummy)
 
 	for ( ; ; ) {
 		unsigned long timeout = sysctl_hung_task_timeout_secs;
+		unsigned long iowait_timeout = sysctl_hung_iowait_timeout_secs;
 		unsigned long interval = sysctl_hung_task_check_interval_secs;
 		long t;
 
@@ -329,7 +341,8 @@ static int watchdog(void *dummy)
 		if (t <= 0) {
 			if (!atomic_xchg(&reset_hung_task, 0) &&
 			    !hung_detector_suspended)
-				check_hung_uninterruptible_tasks(timeout);
+				check_hung_uninterruptible_tasks(timeout,
+								 iowait_timeout);
 			hung_last_checked = jiffies;
 			continue;
 		}

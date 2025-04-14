@@ -1161,6 +1161,15 @@ config DEFAULT_HUNG_TASK_TIMEOUT
 	  A timeout of 0 disables the check.  The default is two minutes.
 	  Keeping the default should be fine in most cases.
 
+config DEFAULT_HUNG_IOWAIT_TIMEOUT
+	int "Default timeout for IO-wait hung task detection (in seconds)"
+	depends on DETECT_HUNG_TASK
+	default 420
+	help
+	  This option controls the default timeout (in seconds) used
+	  to determine when a task has been blocked on IO-wait too long
+	  and should be considered hung.
+
 config BOOTPARAM_HUNG_TASK_PANIC
 	bool "Panic (Reboot) On Hung Tasks"
 	depends on DETECT_HUNG_TASK

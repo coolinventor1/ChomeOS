@@ -4615,7 +4615,8 @@ static enum drm_connector_status mtk_dp_con_detect_v2
 	mtk_con = container_of(connector, struct mtk_dp_con, connector);
 	mtk_dp = mtk_con->mtk_dp;
 
-	if (!mtk_dp->training_info.cable_plug_in)
+	if (!mtk_dp->training_info.cable_plug_in ||
+	    !mtk_dp->dp_ready)
 		goto end;
 
 	if (mtk_dp->data->mst_support) {
@@ -5813,6 +5814,7 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 	unsigned long flags;
 	u16 phy_status;
 	int i;
+	int timeout_cnt = 20;
 
 	if (mtk_dp->need_debounce && mtk_dp->training_info.cable_plug_in) {
 		msleep(HPD_DEBOUNCE);
@@ -5836,6 +5838,26 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] HPD_DISCON\n");
 			mtk_dp_hotplug_uevent_v2(mtk_dp);
 			mtk_dp_disconnect_release_v2(mtk_dp);
+
+			for (i = 0; i < DP_ENCODER_NUM; i++) {
+				timeout_cnt = 20;
+
+				while (timeout_cnt-- >= 0) {
+					if (mtk_dp->mtk_con[i] && mtk_dp->mtk_con[i]->encoder &&
+					    mtk_dp->mtk_con[i]->encoder->crtc &&
+					    mtk_dp->mtk_con[i]->encoder->crtc->state->enable) {
+						msleep(100);
+					} else {
+						dev_err(mtk_dp->dev,
+							"connector [%d] crtc is closed when HPD is low\n", i);
+						break;
+					}
+				}
+
+				if (timeout_cnt < 0)
+					dev_err(mtk_dp->dev,
+						"connector [%d] crtc is not closed when HPD is low\n", i);
+			}
 		} else {
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] HPD_CON\n");
 			mtk_dp_init_property_v2(mtk_dp);

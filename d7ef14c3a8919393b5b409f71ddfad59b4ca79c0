@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a8354f_2cd98f82",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 51
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-15T07:29:51Z",
+      "side": 1,
+      "message": "Is this needed? It looks like the driver doesn\u0027t read this property?",
+      "revId": "d7ef14c3a8919393b5b409f71ddfad59b4ca79c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -31,7 +31,7 @@ const char *kernel_warn_type_str[] = {
 	"MMDEBUG-RPOFILE_TIMEOUT",
 };
 
-static int vcp_power;
+static int vcp_power_count;
 static DEFINE_MUTEX(mmdebug_vcp_pwr_mutex);
 static struct mmdebug_ipi_data mmdebug_vcp_ipi_data;
 
@@ -39,6 +39,9 @@ static struct mtk_vcp_device  *vcp_device;
 
 static bool mmdebug_ena;
 static bool mmdebug_init_done;
+
+#define REQUEST_MAX_RETRY_COUNT 10000
+#define REQUEST_VCP_MAX_RETRY_COUNT 100
 
 struct workqueue_struct *mmdebug_workq;
 struct work_struct mmdebug_work;
@@ -65,30 +68,30 @@ static int mtk_mmdebug_enable_vcp(struct device *dev, const bool enable)
 
 	mutex_lock(&mmdebug_vcp_pwr_mutex);
 	if (enable) {
-		if (!vcp_power) {
+		if (!vcp_power_count) {
 			ret = vcp_device->data->vcp_register_feature(vcp_device,
 								     MMDEBUG_FEATURE_ID);
 			if (ret)
 				goto enable_vcp_end;
 		}
-		vcp_power += 1;
+		vcp_power_count += 1;
 	} else {
-		if (!vcp_power) {
+		if (!vcp_power_count) {
 			ret = -EINVAL;
 			goto enable_vcp_end;
 		}
-		if (vcp_power == 1) {
+		if (vcp_power_count == 1) {
 			ret = vcp_device->data->vcp_deregister_feature(vcp_device,
 								       MMDEBUG_FEATURE_ID);
 			if (ret)
 				goto enable_vcp_end;
 		}
-		vcp_power -= 1;
+		vcp_power_count -= 1;
 	}
 
 enable_vcp_end:
 	if (ret)
-		MMDEBUG_ERR(dev, "ret:%d enable:%d vcp_power:%d", ret, enable, vcp_power);
+		MMDEBUG_ERR(dev, "ret:%d enable:%d vcp_power:%d", ret, enable, vcp_power_count);
 	mutex_unlock(&mmdebug_vcp_pwr_mutex);
 
 	return ret;
@@ -138,13 +141,12 @@ static int mmdebug_vcp_ipi_cb(unsigned int ipi_id, void *prdata, void *data, uns
 
 static int mmdebug_vcp_init_thread(void *data)
 {
-	int retry = 0, ret = 0;
 	struct platform_device *pdev = data;
-	int retry_cnt = 10000;
+	int retry = 0, ret = 0;
 	phandle  vcp_phandle;
 
 	while (request_module("mtk-vcp")) {
-		if (++retry > retry_cnt) {
+		if (++retry > REQUEST_MAX_RETRY_COUNT) {
 			MMDEBUG_ERR(&pdev->dev, "failed to load mtk-vcp module");
 			return -ENODEV;
 		}
@@ -163,7 +165,7 @@ static int mmdebug_vcp_init_thread(void *data)
 	}
 
 	while (!vcp_device->data->vcp_is_ready(MMDEBUG_FEATURE_ID)) {
-		if (++retry > 100) {
+		if (++retry > REQUEST_VCP_MAX_RETRY_COUNT) {
 			MMDEBUG_ERR(&pdev->dev, "mmup is not ready yet");
 			return -ETIMEDOUT;
 		}
@@ -172,7 +174,7 @@ static int mmdebug_vcp_init_thread(void *data)
 
 	retry = 0;
 	while (mtk_mmdebug_enable_vcp(&pdev->dev, true)) {
-		if (++retry > 100) {
+		if (++retry > REQUEST_VCP_MAX_RETRY_COUNT) {
 			MMDEBUG_ERR(&pdev->dev, "vcp is not powered on yet");
 			return -ETIMEDOUT;
 		}

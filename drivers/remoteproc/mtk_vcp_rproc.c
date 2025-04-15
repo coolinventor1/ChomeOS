@@ -82,16 +82,7 @@ static const struct mtk_vcp_ipi_ops mt8196_vcp_ipi_ops = {
 	.ipi_unregister = vcp_mbox_ipi_unregister,
 };
 
-static const int vcp_reserve_mblock_remap[] = {
-	VCP_RTOS_MEM_ID,
-	VDEC_MEM_ID,
-	VENC_MEM_ID,
-	MMDVFS_VCP_MEM_ID,
-	MMDVFS_MMUP_MEM_ID,
-	MMQOS_MEM_ID,
-};
-
-static struct vcp_reserve_mblock vcp_reserve_mblock[] = {
+static struct vcp_reserve_mblock vcp_reserve_mblock[NUMS_MEM_ID] = {
 	{
 		.num = VCP_RTOS_MEM_ID,
 		.start_phys = 0x0,

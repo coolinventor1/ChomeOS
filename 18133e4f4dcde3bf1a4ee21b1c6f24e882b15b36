@@ -1,0 +1,86 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f378d89_6df3adb9",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-15T04:04:09Z",
+      "side": 1,
+      "message": "Just to make sure if the `static` is really need? Is it intended to only retry for 2 times across all calls here?\nBesides, move both variable declaration to the top of the function.",
+      "revId": "18133e4f4dcde3bf1a4ee21b1c6f24e882b15b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff4a5ff_8d438651",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+        "patchSetId": 93
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-15T04:04:09Z",
+      "side": 1,
+      "message": "nit: `unlock` may be better than `return`",
+      "fixSuggestions": [
+        {
+          "fixId": "a88595ec_880658ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+              "range": {
+                "startLine": 271,
+                "startChar": 0,
+                "endLine": 272,
+                "endChar": 0
+              },
+              "replacement": "\t\tgoto unlock;\n"
+            },
+            {
+              "path": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+              "range": {
+                "startLine": 333,
+                "startChar": 0,
+                "endLine": 334,
+                "endChar": 0
+              },
+              "replacement": "\t\tgoto unlock;\n"
+            },
+            {
+              "path": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+              "range": {
+                "startLine": 343,
+                "startChar": 0,
+                "endLine": 344,
+                "endChar": 0
+              },
+              "replacement": "\t\tgoto unlock;\n"
+            },
+            {
+              "path": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+              "range": {
+                "startLine": 348,
+                "startChar": 0,
+                "endLine": 349,
+                "endChar": 0
+              },
+              "replacement": "unlock:\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18133e4f4dcde3bf1a4ee21b1c6f24e882b15b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -32,11 +32,10 @@
 #define mtk_mmdebug_err(dev, fmt, args...)                                              \
 	dev_err(dev, "[mmdebug err]%s %d: " fmt "\n", __func__, __LINE__, ##args)
 
-#define mtk_mmdebug_dbg(dev, level, fmt, args...)                    \
+#define mtk_mmdebug_dbg(dev, fmt, args...)                    \
 do {                                                                      \
-	if (level)                                                        \
-		dev_err(dev, "[mmdebug dbg]%s %d: " fmt "\n", \
-			 __func__, __LINE__, ##args);                     \
+	dev_dbg(dev, "[mmdebug dbg]%s %d: " fmt "\n", \
+		 __func__, __LINE__, ##args);                     \
 } while (0)
 
 #define MMDVFS_DBG_VER1	BIT(0)
@@ -144,7 +143,7 @@ static int mmdvfs_debug_set_force_step(const char *val, const struct kernel_para
 	if (!mmdvfs_is_init_done())
 		return -ENODEV;
 
-	mtk_mmdebug_dbg(mmdebug_dev->dev, 4, "idx:%x mmdebug_dev->debug_version:%d opp:%d",
+	mtk_mmdebug_dbg(mmdebug_dev->dev, "idx:%x mmdebug_dev->debug_version:%d opp:%d",
 			idx, mmdebug_dev->debug_version, opp);
 	if (mmdebug_dev->debug_version & MMDVFS_DBG_VER3)
 		mtk_mmdvfs_v3_set_force_step(mmdvfs_dev, idx, opp, true);
@@ -174,7 +173,7 @@ static int mmdvfs_debug_set_vote_step(const char *val, const struct kernel_param
 	if (!mmdvfs_is_init_done())
 		return -ENODEV;
 
-	mtk_mmdebug_dbg(mmdebug_dev->dev, 4, "idx:%x debug_version:%d",
+	mtk_mmdebug_dbg(mmdebug_dev->dev, "idx:%x debug_version:%d",
 			idx, mmdebug_dev->debug_version);
 	if (mmdebug_dev->debug_version & MMDVFS_DBG_VER3)
 		mtk_mmdvfs_v3_set_vote_step(idx, opp, true);
@@ -653,11 +652,11 @@ static int mmdvfs_v3_dbg_ftrace_thread(void *data)
 		return 0;
 	}
 
-	mtk_mmdebug_dbg(mmdebug_dev->dev, 1, "mmdvfs_v3 init & MEM_BASE ready");
+	mtk_mmdebug_dbg(mmdebug_dev->dev, "mmdvfs_v3 init & MEM_BASE ready");
 	mmdebug_dev->ftrace_v3_ena = true;
 	while (!kthread_should_stop()) {
 		mdelay(1);
-		if (!mmdvfs_get_version()) {
+		if (!mmdvfs_is_mux_version()) {
 			/* mmdvfs v3.0 */
 			for (i = 0; i <= PWR_MMDVFS_VMM; i++)
 				ftrace_pwr_opp_v3(i, readl(MEM_VOTE_OPP_PWR(i)));
@@ -702,7 +701,7 @@ static int mmdvfs_v3_dbg_ftrace_thread(void *data)
 	}
 
 	mmdebug_dev->ftrace_v3_ena = false;
-	mtk_mmdebug_dbg(mmdebug_dev->dev, 1, "kthread mmdvfs-dbg-ftrace-v3 end");
+	mtk_mmdebug_dbg(mmdebug_dev->dev, "kthread mmdvfs-dbg-ftrace-v3 end");
 
 	return 0;
 }
@@ -716,7 +715,7 @@ static int mmdvfs_debug_set_ftrace(const char *val, const struct kernel_param *k
 
 	ret = sscanf(val, "%u %u", &ver, &ena);
 	if (ret != 2) {
-		mtk_mmdebug_dbg(mmdebug_dev->dev, 5, "failed:%d ver:%u ena:%u", ret, ver, ena);
+		mtk_mmdebug_dbg(mmdebug_dev->dev, "failed:%d ver:%u ena:%u", ret, ver, ena);
 		return -EINVAL;
 	}
 
@@ -730,7 +729,7 @@ static int mmdvfs_debug_set_ftrace(const char *val, const struct kernel_param *k
 
 	if (ena) {
 		if (mmdebug_dev->ftrace_v3_ena) {
-			mtk_mmdebug_dbg(mmdebug_dev->dev, 5, "kthread ftrace already created");
+			mtk_mmdebug_dbg(mmdebug_dev->dev, "kthread ftrace already created");
 		} else {
 			kthr_v3 = kthread_run(mmdvfs_v3_dbg_ftrace_thread, mmdebug_dev,
 					      "mmdvfs-dbg-ftrace-v3");
@@ -743,7 +742,7 @@ static int mmdvfs_debug_set_ftrace(const char *val, const struct kernel_param *k
 		if (mmdebug_dev->ftrace_v3_ena) {
 			ret = kthread_stop(kthr_v3);
 			if (!ret) {
-				mtk_mmdebug_dbg(mmdebug_dev->dev, 5, "stop trace kthread");
+				mtk_mmdebug_dbg(mmdebug_dev->dev, "stop trace kthread");
 				mmdebug_dev->ftrace_v3_ena = false;
 			}
 		}
@@ -783,7 +782,7 @@ static int mmdvfs_debug_parse_ver3(struct mtk_mmdebug_dev *mmdebug_dev)
 
 	ret = of_property_count_strings(mmdvfs_clk_node, MMDVFS_CLK_NAMES);
 	if (ret <= 0) {
-		mtk_mmdebug_dbg(dev, 5, "%s invalid:%d", MMDVFS_CLK_NAMES, ret);
+		mtk_mmdebug_dbg(dev, "%s invalid:%d", MMDVFS_CLK_NAMES, ret);
 		return ret;
 	}
 	mmdvfs_clk_num = ret;
@@ -850,7 +849,7 @@ static int mmdvfs_debug_parse_clk(struct mtk_mmdebug_dev *mmdebug_dev)
 		return 0;
 	}
 	mmdebug_dev->clk_count = ret;
-	mtk_mmdebug_dbg(dev, 5, "count_u32 clk-offsets clk_count:%d", mmdebug_dev->clk_count);
+	mtk_mmdebug_dbg(dev, "count_u32 clk-offsets clk_count:%d", mmdebug_dev->clk_count);
 
 	if (!mmdebug_dev->clk_count)
 		return 0;
@@ -985,23 +984,7 @@ static struct platform_driver mmdvfs_debug_drv = {
 	},
 };
 
-static int __init mmdvfs_debug_init(void)
-{
-	int ret;
+module_platform_driver(mmdvfs_debug_drv);
 
-	ret = platform_driver_register(&mmdvfs_debug_drv);
-	if (ret)
-		pr_err("failed:%d", ret);
-
-	return ret;
-}
-
-static void __exit mmdvfs_debug_exit(void)
-{
-	platform_driver_unregister(&mmdvfs_debug_drv);
-}
-
-module_init(mmdvfs_debug_init);
-module_exit(mmdvfs_debug_exit);
 MODULE_DESCRIPTION("MMDVFS Debug Driver");
 MODULE_LICENSE("GPL");

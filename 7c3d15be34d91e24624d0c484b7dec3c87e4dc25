@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99f3160_00b14b13",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5860,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-04-15T08:42:38Z",
+      "side": 1,
+      "message": "Currently, `msleep(100)` is put into the while loop, so this may check the DP_ENCODER_0 until to timeout, then check the DP_ENCODER_1.\n\nI think you may want to check both encoders then do `msleep(100)`.\n```\nbool wait_done[DP_ENCODER_NUM] \u003d {false};\n\n/* Wait until crtc of current encoder is disabled */\nwhile (timeout_cnt-- \u003e\u003d 0) {\n\tfor (i \u003d 0; i \u003c DP_ENCODER_NUM; i++) {\n\t\tif (wait_done[i])\n\t\t\tcontinue;\n\n\t\tif (mtk_dp-\u003emtk_con[i] \u0026\u0026 mtk_dp-\u003emtk_con[i]-\u003eencoder \u0026\u0026\n\t\t    mtk_dp-\u003emtk_con[i]-\u003eencoder-\u003ecrtc \u0026\u0026\n\t\t    mtk_dp-\u003emtk_con[i]-\u003eencoder-\u003ecrtc-\u003estate-\u003eenable)\n\t\t\tcontinue;\n\n\t\twait_done[i] \u003d true;\n\t\tdev_dbg(mtk_dp-\u003edev,\n\t\t\t\"[DPTX] connector[%d] crtc is disabled in HPD low\\n\", i);\n\t}\n\n\tmsleep(100);\n}\n\nif (timeout_cnt \u003c 0)\n\tfor (i \u003d 0; i \u003c DP_ENCODER_NUM; i++) {\n\t\tif (wait_done[i])\n\t\t\tcontinue;\n\n\t\tdev_err(mtk_dp-\u003edev,\n\t\t\t\"[DPTX] connector[%d] crtc is not disabled in HPD low\\n\", i);\n\t}\n```",
+      "range": {
+        "startLine": 5842,
+        "startChar": 3,
+        "endLine": 5860,
+        "endChar": 4
+      },
+      "revId": "7c3d15be34d91e24624d0c484b7dec3c87e4dc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

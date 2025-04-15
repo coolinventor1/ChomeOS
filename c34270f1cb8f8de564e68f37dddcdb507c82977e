@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61933c9f_23a3cd03",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/gpu_bm/gpu_bm.c",
+        "patchSetId": 90
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-15T03:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d6cf0f8_2dbcb53d",
+      "revId": "c34270f1cb8f8de564e68f37dddcdb507c82977e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c76d380_3de00e3b",
@@ -49,6 +67,24 @@
           ]
         }
       ],
+      "revId": "c34270f1cb8f8de564e68f37dddcdb507c82977e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d74a139_5b5ed948",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/qos-mt8196.c",
+        "patchSetId": 90
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-15T03:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c76d380_3de00e3b",
       "revId": "c34270f1cb8f8de564e68f37dddcdb507c82977e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +130,24 @@
           ]
         }
       ],
+      "revId": "c34270f1cb8f8de564e68f37dddcdb507c82977e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58330d21_766fdf7e",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/qos-mt8196.c",
+        "patchSetId": 90
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-15T03:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cc20a99_a26c171f",
       "revId": "c34270f1cb8f8de564e68f37dddcdb507c82977e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

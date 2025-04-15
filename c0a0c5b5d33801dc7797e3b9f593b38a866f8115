@@ -87,6 +87,24 @@
       "parentUuid": "c426044e_b0da44c8",
       "revId": "c0a0c5b5d33801dc7797e3b9f593b38a866f8115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b88bfb_58956380",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/qos/Makefile",
+        "patchSetId": 91
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-15T06:25:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db0794dc_a9305dad",
+      "revId": "c0a0c5b5d33801dc7797e3b9f593b38a866f8115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

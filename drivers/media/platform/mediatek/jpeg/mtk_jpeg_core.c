@@ -1632,7 +1632,7 @@ static void mtk_jpegenc_dvfs_begin(struct mtk_jpegenc_comp_dev *jpeg)
 		if (ret)
 			dev_err(jpeg->dev, "Failed to set voltage %d\n", volt);
 	} else if (jpeg->jpeg_mmdvfs_clk) {
-		mmdfvs_enable_flag = mmdvfs_get_version();
+		mmdfvs_enable_flag = mmdvfs_is_mux_version();
 		if (mmdfvs_enable_flag)
 			mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_JPEGENC);
 
@@ -1662,7 +1662,7 @@ static void jpeg_drv_hybrid_dec_start_dvfs(struct mtk_jpegdec_comp_dev *jpeg)
 		if (ret)
 			dev_err(jpeg->dev, "Failed to set voltage %d", volt);
 	} else if (jpeg->jpeg_mmdvfs_clk) {
-		mmdfvs_enable_flag = mmdvfs_get_version();
+		mmdfvs_enable_flag = mmdvfs_is_mux_version();
 		if (mmdfvs_enable_flag)
 			mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_JPEGDEC);
 		ret = clk_set_rate(jpeg->jpeg_mmdvfs_clk,

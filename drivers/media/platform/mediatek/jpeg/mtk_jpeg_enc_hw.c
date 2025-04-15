@@ -302,7 +302,7 @@ static void mtk_jpegenc_dvfs_end(struct mtk_jpegenc_comp_dev *jpeg)
 			dev_err(jpeg->dev, "Failed to set voltage %d\n", volt);
 
 	} else if (jpeg->jpeg_mmdvfs_clk) {
-		mmdfvs_enable_flag = mmdvfs_get_version();
+		mmdfvs_enable_flag = mmdvfs_is_mux_version();
 		if (mmdfvs_enable_flag)
 			mtk_mmdvfs_enable_vcp(true, VCP_PWR_USR_JPEGENC);
 

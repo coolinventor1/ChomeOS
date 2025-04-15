@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "134d23da_933ee640",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2025-04-15T11:33:48Z",
+      "side": 1,
+      "message": "This patch is replaced by CL:6458397 for the b:409142215.",
+      "revId": "f8c61df78cbd8b52d428f6ca302f927e7115d7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "66552d6e_f3fc9560",
         "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
         "patchSetId": 2

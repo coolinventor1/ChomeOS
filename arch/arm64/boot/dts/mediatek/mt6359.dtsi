@@ -17,6 +17,10 @@
 		mt6359codec: mt6359codec {
 		};
 
+		mt63xx_debug {
+			compatible = "mediatek,mt63xx-debug";
+		};
+
 		regulators {
 			mt6359_vs1_buck_reg: buck_vs1 {
 				regulator-name = "vs1";

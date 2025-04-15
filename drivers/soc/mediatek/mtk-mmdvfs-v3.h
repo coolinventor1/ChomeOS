@@ -20,26 +20,12 @@ extern int mmdvfs_log_level;
 
 #define mtk_mmdvfs_debug(plat_dev, level, fmt, args...)                   \
 do {                                                                      \
-	if (level < mmdvfs_log_level)                                                    \
+	if (mmdvfs_log_level & (1 << (level)))                      \
 		dev_dbg(&(plat_dev)->dev, "[mmdvfs dbg]%s %d: " fmt "\n", \
 			 __func__, __LINE__, ##args);                     \
 } while (0)
 
-/* vcp/.../mmdvfs_private.h */
-enum {
-	LOG_DEBUG_ON,
-	LOG_IPI,
-	LOG_CLOCK,
-	LOG_HOPPING,
-	LOG_POWER,
-	LOG_MUX,
-	LOG_IRQ,
-	LOG_LEVEL,
-	LOG_PROFILE,
-	LOG_NUM
-};
-
-enum {
+enum ipi_func_id {
 	FUNC_MMDVFS_INIT,
 	FUNC_CLKMUX_ENABLE,
 	FUNC_VMM_BUCK_ENABLE,
@@ -67,6 +53,7 @@ enum {
 
 	FUNC_NUM
 };
+
 
 struct mmdvfs_ipi_data {
 	u8 func;

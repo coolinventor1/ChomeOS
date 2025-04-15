@@ -18,7 +18,7 @@ typedef int (*rc_enable)(const bool enable, const bool wdt);
 
 struct mtk_mux_user;
 
-enum {
+enum VCP_PWR_USR {
 	VCP_PWR_USR_MMDVFS_INIT,
 	VCP_PWR_USR_MMDVFS_GENPD,
 	VCP_PWR_USR_MMDVFS_FORCE,
@@ -107,54 +107,51 @@ struct mmdvfs_mux {
 };
 
 #if IS_ENABLED(CONFIG_MTK_MMDVFS) && IS_ENABLED(CONFIG_MTK_VCP_RPROC)
-int mtk_mmdvfs_enable_vcp(const bool enable, const u8 idx);
-
+int mtk_mmdvfs_enable_vcp(const bool enable, enum VCP_PWR_USR idx);
 int mtk_mmdvfs_force_vcore_notify(const u32 val);
 int mtk_mmdvfs_genpd_notify(const u8 idx, const bool enable);
 int mtk_mmdvfs_set_avs(const u8 idx, const u32 aging, const u32 fresh);
 int mtk_mmdvfs_camsv_dc_enable(const u8 idx, const bool enable);
-
 int mtk_mmdvfs_v3_set_vote_step(const u16 pwr_idx, const s16 opp, const bool cmd);
-
 void mmdvfs_set_lp_mode(bool lp_mode);
 void mmdvfs_rc_enable_set_fp(rc_enable fp);
-
 int mmdvfs_set_lp_mode_by_vcp(const bool enable);
-int mmdvfs_get_version(void);
-
+bool mmdvfs_is_mux_version(void);
 int mmdvfs_force_step_by_vcp(const u8 pwr_idx, const s8 opp);
 int mmdvfs_force_voltage_by_vcp(const u8 pwr_idx, const s8 opp);
 int mmdvfs_force_rc_clock_by_vcp(const u8 pwr_idx, const s8 opp);
 int mmdvfs_force_single_clock_by_vcp(const u8 mux_idx, const s8 opp);
 int mmdvfs_vote_step_by_vcp(const u8 pwr_idx, const s8 opp);
-
 int mmdvfs_mux_set_opp(const char *name, unsigned long rate);
-#else
-static inline int mtk_mmdvfs_enable_vcp(const bool enable, const u8 idx) { return 0; }
+void mmdvfs_vcp_cb_mutex_lock(void);
+void mmdvfs_vcp_cb_mutex_unlock(void);
+bool mmdvfs_vcp_cb_ready_get(void);
 
+#else
+static inline int mtk_mmdvfs_enable_vcp(const bool enable, enum VCP_PWR_USR idx) { return 0; }
 static inline int mtk_mmdvfs_force_vcore_notify(const u32 val) { return 0; }
 static inline int mtk_mmdvfs_genpd_notify(const u8 idx, const bool enable) { return 0; }
 static inline int mtk_mmdvfs_set_avs(const u8 idx, const u32 aging, const u32 fresh) { return 0; }
 static inline int mtk_mmdvfs_camsv_dc_enable(const u8 idx, const bool enable) { return 0; }
-
 static inline
 int mtk_mmdvfs_v3_set_vote_step(const u16 pwr_idx, const s16 opp, const bool cmd) { return 0; }
-
 #if IS_ENABLED(CONFIG_MTK_MMDVFS)
 void mmdvfs_set_lp_mode(bool lp_mode);
 #else
 static inline void mmdvfs_set_lp_mode(bool lp_mode) { return; }
 #endif
 static inline void mmdvfs_rc_enable_set_fp(rc_enable fp) { return; }
-
 static inline int mmdvfs_set_lp_mode_by_vcp(const bool enable) { return 0; }
-static inline int mmdvfs_get_version(void) { return 0; }
+static inline bool mmdvfs_is_mux_version(void) { return false; }
 static inline int mmdvfs_force_step_by_vcp(const u8 pwr_idx, const s8 opp) { return 0; }
 static inline int mmdvfs_force_voltage_by_vcp(const u8 pwr_idx, const s8 opp) { return 0; }
 static inline int mmdvfs_force_rc_clock_by_vcp(const u8 pwr_idx, const s8 opp) { return 0; }
 static inline int mmdvfs_force_single_clock_by_vcp(const u8 mux_idx, const s8 opp) { return 0; }
 static inline int mmdvfs_vote_step_by_vcp(const u8 pwr_idx, const s8 opp) { return 0; }
 static inline int mmdvfs_mux_set_opp(const char *name, unsigned long rate) { return 0; }
+static inline void mmdvfs_vcp_cb_mutex_lock(void) { return; }
+static inline void mmdvfs_vcp_cb_mutex_unlock(void) { return; }
+static inline bool mmdvfs_vcp_cb_ready_get(void) { return false; }
 #endif
 
 static inline struct mtk_mmdvfs_dev *mtk_mmdvfs_get_drv_data(void)

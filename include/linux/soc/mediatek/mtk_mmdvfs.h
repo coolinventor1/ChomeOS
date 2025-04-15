@@ -50,9 +50,9 @@ static inline int register_mmdvfs_notifier(struct notifier_block *nb)
 static inline int unregister_mmdvfs_notifier(struct notifier_block *nb)
 { return -EINVAL; }
 static inline int mmdvfs_set_force_step(int new_force_step)
-{ return 0; }
+{ return -EINVAL; }
 static inline int mmdvfs_set_vote_step(int new_force_step)
-{ return 0; }
+{ return -EINVAL; }
 static inline void mmdvfs_debug_record_opp_set_fp(record_opp fp) {}
 static inline void mtk_mmdvfs_aov_enable(bool enable) {}
 #endif /* CONFIG_MTK_MMDVFS */

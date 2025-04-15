@@ -7,27 +7,15 @@
 #define _MTK_MMDVFS_V3_MEMORY_H_
 
 #if IS_ENABLED(CONFIG_MTK_MMDVFS) && IS_ENABLED(CONFIG_MTK_VCP_RPROC)
-void *mmdvfs_get_mmup_base(phys_addr_t *pa);
-void *mmdvfs_get_vcp_base(phys_addr_t *pa);
+void *mmdvfs_get_mmup_base(void);
+void *mmdvfs_get_vcp_base(void);
 bool mmdvfs_get_mmup_sram_enable(void);
 void __iomem *mmdvfs_get_mmup_sram(void);
 bool mmdvfs_get_mmup_enable(void);
 bool mmdvfs_is_init_done(void);
 #else
-static inline void *mmdvfs_get_mmup_base(phys_addr_t *pa)
-{
-	if (pa)
-		*pa = 0;
-	return NULL;
-}
-
-static inline void *mmdvfs_get_vcp_base(phys_addr_t *pa)
-{
-	if (pa)
-		*pa = 0;
-	return NULL;
-}
-
+static inline void *mmdvfs_get_mmup_base(void){ return NULL; }
+static inline void *mmdvfs_get_vcp_base(void){ return NULL; }
 static inline bool mmdvfs_get_mmup_sram_enable(void) { return false; }
 static inline void __iomem *mmdvfs_get_mmup_sram(void) { return NULL; }
 static inline bool mmdvfs_get_mmup_enable(void) { return false; }
@@ -35,8 +23,8 @@ static inline bool mmdvfs_is_init_done(void) { return false; }
 #endif
 
 #define MEM_BASE \
-	(mmdvfs_get_mmup_enable() ? mmdvfs_get_mmup_base(NULL) : mmdvfs_get_vcp_base(NULL))
-#define MEM_VCP_BASE		mmdvfs_get_vcp_base(NULL)
+	(mmdvfs_get_mmup_enable() ? mmdvfs_get_mmup_base() : mmdvfs_get_vcp_base())
+#define MEM_VCP_BASE		mmdvfs_get_vcp_base()
 #define MEM_LOG_FLAG		(MEM_BASE + 0x0)
 #define MEM_FREERUN		(MEM_BASE + 0x4)
 #define MEM_VSRAM_VOL		(MEM_BASE + 0x8)

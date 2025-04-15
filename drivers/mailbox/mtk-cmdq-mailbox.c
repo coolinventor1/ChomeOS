@@ -402,20 +402,16 @@ static int cmdq_suspend(struct device *dev)
 	struct cmdq *cmdq = dev_get_drvdata(dev);
 	struct cmdq_thread *thread;
 	int i;
-	bool task_running = false;
 
 	cmdq->suspended = true;
 
 	for (i = 0; i < cmdq->pdata->thread_nr; i++) {
 		thread = &cmdq->thread[i];
 		if (!list_empty(&thread->task_busy_list)) {
-			task_running = true;
+			dev_warn(dev, "thread-%d: exist running task(s) in suspend\n", i);
 			break;
 		}
 	}
-
-	if (task_running)
-		dev_warn(dev, "exist running task(s) in suspend\n");
 
 	return pm_runtime_force_suspend(dev);
 }

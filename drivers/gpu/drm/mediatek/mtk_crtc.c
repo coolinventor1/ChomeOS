@@ -206,7 +206,7 @@ void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 				     "crtc-%d is already disabled!\n", drm_crtc_index(crtc));
 		return;
 	}
-
+	pr_err("%s %d +++\n", __func__, __LINE__);
 	/* This will be freed in ddp_cmdq_cb(), it doesn't need to be freed in this function */
 	cmdq_handle = kzalloc(sizeof(*cmdq_handle), GFP_KERNEL);
 	if (!cmdq_handle){
@@ -268,11 +268,13 @@ void mtk_crtc_disable_secure_state(struct drm_crtc *crtc)
 	wait_event_timeout(mtk_crtc->sec_cb_blocking_queue,
 			   !mtk_crtc->sec_cmdq_working,
 			   msecs_to_jiffies(500));
+	dev_err(crtc->dev->dev, "crtc-%d: sec_cb_blocking_queue wait done\n", drm_crtc_index(crtc));
 
 	mutex_lock(&mtk_crtc->hw_lock);
 	mtk_crtc->sec_on = false;
-	dev_dbg(crtc->dev->dev, "crtc-%d disable secure plane!\n", drm_crtc_index(crtc));
+	dev_err(crtc->dev->dev, "crtc-%d disable secure plane!\n", drm_crtc_index(crtc));
 	mutex_unlock(&mtk_crtc->hw_lock);
+	pr_err("%s %d ---\n", __func__, __LINE__);
 #endif
 }
 
@@ -525,11 +527,13 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 	unsigned long flags;
 	bool is_secure = (data->pkt && data->pkt->sec_data);
 
+	pr_err("%s %d +++\n", __func__, __LINE__);
 	if (data->sta < 0) {
 		if (is_secure) {
 			mtk_drm_cmdq_pkt_destroy(data->pkt);
 			kfree(data->pkt);
 		}
+		pr_err("%s %d ---\n", __func__, __LINE__);
 		return;
 	}
 
@@ -580,8 +584,9 @@ ddp_cmdq_cb_out:
 	spin_unlock_irqrestore(&mtk_crtc->config_lock, flags);
 
 	if (mtk_crtc->sec_cmdq_working) {
-		mtk_crtc->sec_cmdq_working = false;
 		wake_up(&mtk_crtc->sec_cb_blocking_queue);
+		mtk_crtc->sec_cmdq_working = false;
+		pr_err("%s %d: wake_up sec_cmdq_working!\n", __func__, __LINE__);
 	}
 
 	if (is_secure) {
@@ -589,8 +594,10 @@ ddp_cmdq_cb_out:
 		kfree(data->pkt);
 	}
 
-	mtk_crtc->cmdq_vblank_cnt = 0;
 	wake_up(&mtk_crtc->cb_blocking_queue);
+	mtk_crtc->cmdq_vblank_cnt = 0;
+	pr_err("%s %d: wake_up cb_blocking_queue!\n", __func__, __LINE__);
+	pr_err("%s %d ---\n", __func__, __LINE__);
 }
 #endif
 
@@ -1174,7 +1181,7 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 	int mmsys_cnt = 0;
 	struct mtk_drm_private *priv;
 
-	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	pr_err("%s %d +++\n", __func__, crtc->base.id);
 
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (mtk_crtc->exist[i])
@@ -1235,6 +1242,8 @@ static void mtk_crtc_atomic_enable(struct drm_crtc *crtc,
 	mtk_crtc->enabled = true;
 
 	drm_vblank_work_init(&mtk_crtc->crc_work, crtc, mtk_crtc_crc_work);
+
+	pr_err("%s %d ---\n", __func__, crtc->base.id);
 }
 
 static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
@@ -1245,11 +1254,12 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 	int i, ret;
 	int mmsys_cnt = 0;
 
-	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	pr_err("%s %d +++\n", __func__, crtc->base.id);
 	if (!mtk_crtc->enabled)
 		return;
 
 	mtk_crtc_disable_secure_state(crtc);
+	pr_err("%s %d: mtk_crtc_disable_secure() done\n", __func__, __LINE__);
 
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (mtk_crtc->exist[i])
@@ -1265,8 +1275,10 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 		plane_state->pending.config = true;
 	}
 	mtk_crtc->pending_planes = true;
-
+	pr_err("%s %d: mtk_crtc->cmdq_vblank_cnt:%d\n" ,__func__, __LINE__, mtk_crtc->cmdq_vblank_cnt);
 	mtk_crtc_update_config(mtk_crtc, false);
+	pr_err("%s %d: mtk_crtc_update_config() send disable cmd to cmdq! mtk_crtc->cmdq_vblank_cnt:%d\n",
+		__func__, __LINE__, mtk_crtc->cmdq_vblank_cnt);
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	/* Wait for planes to be disabled by cmdq */
 	if (mtk_crtc->cmdq_client.chan)
@@ -1274,10 +1286,12 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 				   mtk_crtc->cmdq_vblank_cnt == 0,
 				   msecs_to_jiffies(500));
 #endif
+	pr_err("%s %d: cb_blocking_queue wait done!\n", __func__, __LINE__);
 	/* Wait for planes to be disabled */
 	drm_crtc_wait_one_vblank(crtc);
 
 	drm_crtc_vblank_off(crtc);
+	pr_err("%s %d: vblank off!\n", __func__, __LINE__);
 	mtk_crtc_ddp_hw_fini(mtk_crtc);
 
 	if (mmsys_cnt == 1) {
@@ -1296,6 +1310,8 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
 	}
 
 	mtk_crtc->enabled = false;
+
+	pr_err("%s %d ---\n", __func__, crtc->base.id);
 }
 
 static void mtk_crtc_atomic_begin(struct drm_crtc *crtc,

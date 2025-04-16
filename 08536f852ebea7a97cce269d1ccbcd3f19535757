@@ -146,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "387b208c_04ff81a2",
+        "filename": "drivers/misc/mediatek/mmdebug/Makefile",
+        "patchSetId": 17
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "done, and move to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6450004",
+      "parentUuid": "6d3c7291_3bd5f480",
+      "range": {
+        "startLine": 3,
+        "startChar": 13,
+        "endLine": 3,
+        "endChar": 56
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c30cce8b_b64b0024",
@@ -171,6 +195,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34e270bb_c619342a",
+        "filename": "drivers/misc/mediatek/mmdebug/Makefile",
+        "patchSetId": 17
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "move to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6450004",
+      "parentUuid": "c30cce8b_b64b0024",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 56
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2c04f7e_72c76208",
         "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
         "patchSetId": 17
@@ -182,6 +230,30 @@
       "writtenOn": "2025-03-27T05:39:24Z",
       "side": 1,
       "message": "Add suffix `_count` to make enhance the intention.\n\n```suggestion\nstatic int `vcp_power_count`;\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e7567d_cc82bf22",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2c04f7e_72c76208",
       "range": {
         "startLine": 34,
         "startChar": 11,
@@ -256,6 +328,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "565196c3_6204ca77",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "done, and move to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6450004",
+      "parentUuid": "11df6bbd_7e798a00",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae8332e3_67915eed",
@@ -279,6 +369,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cba4c5b_1fc221e2",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "done, and move to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6450004",
+      "parentUuid": "ae8332e3_67915eed",
+      "range": {
+        "startLine": 166,
+        "startChar": 16,
+        "endLine": 166,
+        "endChar": 19
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "837e70e8_8c4b51e4",
@@ -292,6 +406,30 @@
       "writtenOn": "2025-03-27T05:31:13Z",
       "side": 1,
       "message": "Define it as a macro with a meaningful name.",
+      "range": {
+        "startLine": 175,
+        "startChar": 16,
+        "endLine": 175,
+        "endChar": 19
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41622838_3a6b65d7",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "done, and move to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6450004",
+      "parentUuid": "837e70e8_8c4b51e4",
       "range": {
         "startLine": 175,
         "startChar": 16,
@@ -360,6 +498,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a6ad8d_54a3a683",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "done, and move to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6450004",
+      "parentUuid": "41e7460d_ceb57773",
+      "range": {
+        "startLine": 31,
+        "startChar": 55,
+        "endLine": 31,
+        "endChar": 56
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb018db2_8a5452e5",
@@ -385,6 +547,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "491ec633_a3226398",
+        "filename": "drivers/misc/mediatek/mmdvfs/Makefile",
+        "patchSetId": 17
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "move to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6450004",
+      "parentUuid": "eb018db2_8a5452e5",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 47
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a326bbc_9909c8b0",
         "filename": "drivers/misc/mediatek/mmdvfs/mtk-mmdvfs-debug.c",
         "patchSetId": 17
@@ -396,6 +582,24 @@
       "writtenOn": "2025-03-28T08:40:38Z",
       "side": 1,
       "message": "Why you need level here?",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4cbd08_cdf4e57e",
+        "filename": "drivers/misc/mediatek/mmdvfs/mtk-mmdvfs-debug.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a326bbc_9909c8b0",
       "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -435,6 +639,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d9bade_7ffc080d",
+        "filename": "drivers/misc/mediatek/mmdvfs/mtk-mmdvfs-debug.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50e981c7_24b38a6e",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dbe42c8_cc6703d1",
@@ -458,6 +680,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de9b03c_ecc9f19d",
+        "filename": "drivers/misc/mediatek/mmdvfs/mtk-mmdvfs-debug.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "move to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6450004 and fixed",
+      "parentUuid": "6dbe42c8_cc6703d1",
+      "range": {
+        "startLine": 988,
+        "startChar": 0,
+        "endLine": 1005,
+        "endChar": 31
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "187d90d9_94dc6b6d",
@@ -471,6 +717,30 @@
       "writtenOn": "2025-03-31T06:02:25Z",
       "side": 1,
       "message": "No `inline`.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 42
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff424d67_9e59b36e",
+        "filename": "drivers/misc/mediatek/mmdvfs/mtk-mmdvfs-debug.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "move to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/6450004, and fixed",
+      "parentUuid": "187d90d9_94dc6b6d",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -592,6 +862,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a23c55_9899bb9a",
+        "filename": "drivers/misc/mediatek/mmdvfs/mtk-mmdvfs-v3-memory.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "904445d0_78c2d45b",
+      "range": {
+        "startLine": 47,
+        "startChar": 62,
+        "endLine": 47,
+        "endChar": 73
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "017139c2_d5c96cba",
@@ -605,6 +899,30 @@
       "writtenOn": "2025-03-28T08:40:38Z",
       "side": 1,
       "message": "Why are they commented out?",
+      "range": {
+        "startLine": 168,
+        "startChar": 1,
+        "endLine": 169,
+        "endChar": 48
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d69c7f3_3be44711",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 17
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "017139c2_d5c96cba",
       "range": {
         "startLine": 168,
         "startChar": 1,
@@ -866,6 +1184,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a021a5d0_7bc843ee",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb8415b5_13f31b30",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 12
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bdaa58a_13cd3949",
@@ -911,6 +1253,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00de248f_effba2dc",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bdaa58a_13cd3949",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "658a4f81_08255f5d",
@@ -924,6 +1284,30 @@
       "writtenOn": "2025-03-28T08:40:38Z",
       "side": 1,
       "message": "The type of idx should be enum",
+      "range": {
+        "startLine": 103,
+        "startChar": 45,
+        "endLine": 103,
+        "endChar": 57
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebb0caf_52c74965",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "658a4f81_08255f5d",
       "range": {
         "startLine": 103,
         "startChar": 45,
@@ -998,6 +1382,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fd0bd4b_ff9c00c2",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f832793d_1f931f06",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 2
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7eff1e07_5ad1e118",
@@ -1011,6 +1419,30 @@
       "writtenOn": "2025-03-28T08:40:38Z",
       "side": 1,
       "message": "The type of func should be enum",
+      "range": {
+        "startLine": 172,
+        "startChar": 69,
+        "endLine": 172,
+        "endChar": 83
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b0d727_9a3a0c94",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eff1e07_5ad1e118",
       "range": {
         "startLine": 172,
         "startChar": 69,
@@ -1038,6 +1470,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78d7048_174344f0",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92d231b0_804597bf",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bc23a2e_48c35d33",
@@ -1051,6 +1501,24 @@
       "writtenOn": "2025-03-28T08:40:38Z",
       "side": 1,
       "message": "```suggestion\n\t\t\twritel(val \u0026 ~BIT(idx), MEM_VMM_CEIL_ENABLE);\n```",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28275b52_83ed210e",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bc23a2e_48c35d33",
       "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1072,6 +1540,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c757e6fb_31245e0f",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dd6c692_3fb6ab7f",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f0a06b1_eb520657",
@@ -1085,6 +1571,24 @@
       "writtenOn": "2025-03-28T08:40:38Z",
       "side": 1,
       "message": "```suggestion\n\t\tval |\u003d opp \u003c\u003c (idx * 4); /* set cur ceil level */\n```",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a77438bf_23ab3a4d",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f0a06b1_eb520657",
       "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1106,6 +1610,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4ae69b_0a8d551b",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd20fd56_eed248fa",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b512504_8e96a2a2",
@@ -1119,6 +1641,30 @@
       "writtenOn": "2025-03-28T08:40:38Z",
       "side": 1,
       "message": "Use MACRO instead",
+      "range": {
+        "startLine": 280,
+        "startChar": 16,
+        "endLine": 280,
+        "endChar": 23
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd68a90_2dd90525",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b512504_8e96a2a2",
       "range": {
         "startLine": 280,
         "startChar": 16,
@@ -1169,6 +1715,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11f3177_c25953a6",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1306bb0_3e0543a2",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f40ed07_1af1b26f",
@@ -1182,6 +1746,24 @@
       "writtenOn": "2025-03-28T08:40:38Z",
       "side": 1,
       "message": "kstrtobool",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "591ffb31_dcb7b778",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f40ed07_1af1b26f",
       "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1231,6 +1813,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee1bab3_c07f6e4e",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d43a9e0_94520abc",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "598cf1c1_c0653396",
@@ -1268,6 +1868,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0adb9930_f928483b",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "if no mux_pdev, means mmdvfs probe fail, not PROBE_DEFER",
+      "parentUuid": "598cf1c1_c0653396",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "535c2b3a_1dc2364f",
         "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
         "patchSetId": 17
@@ -1279,6 +1897,30 @@
       "writtenOn": "2025-03-28T08:40:38Z",
       "side": 1,
       "message": "Maybe use devm_clk_bulk_get instead?",
+      "range": {
+        "startLine": 2220,
+        "startChar": 0,
+        "endLine": 2239,
+        "endChar": 2
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee008e3_49c9dd44",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "535c2b3a_1dc2364f",
       "range": {
         "startLine": 2220,
         "startChar": 0,
@@ -1306,6 +1948,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "026d2c01_85a674e7",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 2247,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77a46db6_cc97632c",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbbaf494_49466bf6",
@@ -1319,6 +1979,24 @@
       "writtenOn": "2025-03-28T08:40:38Z",
       "side": 1,
       "message": "```suggestion\n\t},\n\t{}\n```",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0398e8_e7617372",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 2253,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbbaf494_49466bf6",
       "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1340,6 +2018,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf2fb97_3323148c",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "445da651_1c01081c",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9629910b_75033fb2",
@@ -1353,6 +2049,30 @@
       "writtenOn": "2025-03-28T08:40:38Z",
       "side": 1,
       "message": "Where are these being used?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a4447e9_4c05b1eb",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9629910b_75033fb2",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -1414,6 +2134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "094f6200_fb981f90",
+        "filename": "include/linux/soc/mediatek/mtk_mmdvfs.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e01108a_6c36ae91",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7ac9b47_3fc5011e",
@@ -1427,6 +2171,30 @@
       "writtenOn": "2025-03-28T08:40:38Z",
       "side": 1,
       "message": "```suggestion\n\tVMM_USR_IMG,\n\tVMM_USR_VDE \u003d VMM_USR_IMG,\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a008faf_dfb18e2e",
+        "filename": "include/soc/mediatek/mmdvfs_v3.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-16T10:00:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7ac9b47_3fc5011e",
       "range": {
         "startLine": 47,
         "startChar": 1,

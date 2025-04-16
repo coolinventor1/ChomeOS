@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9c9662_003ebafb",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-16T10:08:20Z",
+      "side": 1,
+      "message": "Need `cpufreq_cpu_put(policy);` after use.\n\n```\nunsigned int freq;\n\n...\n\npolicy \u003d cpufreq_cpu_get(cpu);\nif (policy) {\n    freq \u003d policy-\u003ecur;\n    cpufreq_cpu_put(policy);\n    \n    if (freq)\n        return freq;\n}\n\n```",
+      "revId": "7a8632bbd0499a825d1a82446251b759bbc8a386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

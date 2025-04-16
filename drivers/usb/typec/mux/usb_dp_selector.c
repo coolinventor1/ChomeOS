@@ -124,7 +124,7 @@ static int uds_mux_set(struct typec_mux_dev *mux,
 		state->alt->mode == USB_TYPEC_DP_MODE);
 
 	if (data->dp_connected) {
-		dev_info(uds->dev, "mux_set dp_connected: c0=%d, c1=%d\n",
+		dev_info(uds->dev, "[DPTX] mux_set dp_connected: c0=%d, c1=%d\n",
 		uds->typec_ports[0].dp_connected, uds->typec_ports[1].dp_connected);
 		uds_typec_ports_update(uds);
 	}

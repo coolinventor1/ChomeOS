@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef8f9eee_05e9ea08",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 5844,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-16T02:57:39Z",
+      "side": 1,
+      "message": "Use jiffies and time_before()\n\n```\n#include \u003clinux/jiffies.h\u003e\n\n...\n\nunsigned long timeout \u003d jiffies + msecs_to_jiffies(2000);\n\n...\n\nwhile (time_before(jiffies, timeout)) {\n    ....\n}\n```",
+      "revId": "745d450889385006b5a7210674c426a200bcb5a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75113071_6847d875",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 5859,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-16T02:57:39Z",
+      "side": 1,
+      "message": "You didn\u0027t do early exit, so this will always loop for a full timeout.\n\n\nmaybe try something like (I didn\u0027t compile and hopefully no silly bug):\n\n```\nunsigned long timeout \u003d jiffies + msecs_to_jiffies(2000);\nbool crtc_disabled[DP_ENCODER_NUM] \u003d { false };\nbool all_disabled;\n\n/* Wait until crtc of current encoders are disabled */\nwhile (time_before(jiffies, timeout)) {\n        all_disabled \u003d true;\n\n        for (i \u003d 0; i \u003c DP_ENCODER_NUM; i++) {\n                if (crtc_disabled[i])\n                        continue;\n\n                if (mtk_dp-\u003emtk_con[i] \u0026\u0026 mtk_dp-\u003emtk_con[i]-\u003eencoder \u0026\u0026\n                    mtk_dp-\u003emtk_con[i]-\u003eencoder-\u003ecrtc \u0026\u0026\n                    mtk_dp-\u003emtk_con[i]-\u003eencoder-\u003ecrtc-\u003estate-\u003eenable) {\n                        all_disabled \u003d false;\n                        continue;\n                }\n\n                crtc_disabled[i] \u003d true;\n                drm_dbg_kms(mtk_dp-\u003edrm_dev,\n                            \"[DPTX] con[%d] crtc is disabled in HPD low\\n\", i);\n        }\n\n        if (all_disabled)\n                break;\n\n        msleep(100);\n}\n\nif (!all_disabled)\n        for (i \u003d 0; i \u003c DP_ENCODER_NUM; i++) {\n                if (!crtc_disabled[i])\n                        dev_err(mtk_dp-\u003edev,\n                                \"[DPTX] con[%d] crtc is not disabled in HPD low\\n\",\n                                i);\n        }\n\n```",
+      "range": {
+        "startLine": 5845,
+        "startChar": 0,
+        "endLine": 5859,
+        "endChar": 16
+      },
+      "revId": "745d450889385006b5a7210674c426a200bcb5a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ccfd00a_f9a4e809",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-16T09:28:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f3d7c10_c25fd7b2",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 28
+      },
+      "revId": "b7d5ca74c0ea8dbc83f7fb8b2ad71134a0e71229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f492f33_a1ebfa3c",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-14T06:39:26Z",
       "side": 1,
       "message": "Line alignment.\n```suggestion\n\t\t\treg-names \u003d \"gpio_base\",\n\t\t\t\t    \"iocfg_lm_base\",\n\t\t\t\t    \"iocfg_rb0_base\",\n\t\t\t\t    \"iocfg_rb1_base\",\n\t\t\t\t    \"iocfg_bm0_base\",\n\t\t\t\t    \"iocfg_bm1_base\",\n\t\t\t\t    \"iocfg_bm2_base\",\n\t\t\t\t    \"iocfg_lt0_base\",\n\t\t\t\t    \"iocfg_lt1_base\",\n\t\t\t\t    \"iocfg_rt_base\";\n```",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 21
+      },
+      "revId": "b7d5ca74c0ea8dbc83f7fb8b2ad71134a0e71229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92bd4946_25c6ea15",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-16T09:28:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f492f33_a1ebfa3c",
       "range": {
         "startLine": 396,
         "startChar": 0,

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc675c5d_c0c200ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-16T08:16:28Z",
+      "side": 1,
+      "message": "Minor nits but not that critical to block landing.",
+      "revId": "0843f46eaf775212ec6d444ccf9deeb18564423c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e944cb04_87cfc67f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-16T08:16:28Z",
+      "side": 1,
+      "message": "nit: sort header.",
+      "revId": "0843f46eaf775212ec6d444ccf9deeb18564423c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec9bcd88_b568d767",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 4625,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-16T08:16:28Z",
+      "side": 1,
+      "message": "nit: can fit in one line.",
+      "revId": "0843f46eaf775212ec6d444ccf9deeb18564423c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "745d9d19_b17f47cd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 4691,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-04-16T09:26:45Z",
+      "side": 1,
+      "message": "Same as previous ptach, smmu register base used by two hw,jpeg decoder and encoder, it need to remmaped twice but devm_platform_ioremap_resource_byname() can not meet the request.",
+      "parentUuid": "37b385f4_68cf5c62",
+      "revId": "fa0dedbd0cfbc61afd9fe7e85f1e9436509d7545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53e449c7_fc9d09aa",
@@ -54,6 +72,54 @@
       "writtenOn": "2025-04-14T09:57:15Z",
       "side": 1,
       "message": "nit: Fix indent. You need 6 spaces instead of 4.",
+      "range": {
+        "startLine": 4692,
+        "startChar": 4,
+        "endLine": 4692,
+        "endChar": 8
+      },
+      "revId": "fa0dedbd0cfbc61afd9fe7e85f1e9436509d7545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e76b55_4aca7dd4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 4692,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-04-16T09:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53e449c7_fc9d09aa",
+      "range": {
+        "startLine": 4692,
+        "startChar": 24,
+        "endLine": 4692,
+        "endChar": 27
+      },
+      "revId": "fa0dedbd0cfbc61afd9fe7e85f1e9436509d7545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be0d83ae_67abae19",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 4692,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-04-16T09:26:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe8abe60_03818f68",
       "range": {
         "startLine": 4692,
         "startChar": 4,

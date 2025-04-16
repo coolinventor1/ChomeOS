@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9becb725_c692f0b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-16T09:16:10Z",
+      "side": 1,
+      "message": "```\nCHROMIUM: media: mediatek: vcodec: Fix deadlock during stateless decoding\n\nBoth vdec_if_decode() and mtk_vcodec_get_pic_info() requires decoder\u0027s lock\nwhile processing.\n\nOn the other hand, vdec_if_decode() also implicitly depends on\nmtk_vcodec_get_pic_info() and can sometimes cause deadlock.\n\nThe following describes the chain - the former functions either directly\ncall the latter one, or wait for the latter to be completed:\n\n  vdec_if_decode()\n  vdec_msg_queue_wait_lat_buf_full()\n  vdec_msg_queue_core_work()\n  v4l2_ctrl_request_complete()\n  v4l2_ctrl_request_setup()\n  mtk_vdec_s_ctrl()\n  mtk_vcodec_get_pic_info()\n\nFix the deadlock by only calling mtk_vcodec_get_pic_info() in init and free state.\n```",
+      "revId": "e674cc246136806d0748b28401109d664818ce02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9616dff0_abdca73b",

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9616dff0_abdca73b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2025-04-16T06:56:36Z",
+      "side": 1,
+      "message": "Hi yilong\n\nplease simplify your commit message.",
+      "revId": "e674cc246136806d0748b28401109d664818ce02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

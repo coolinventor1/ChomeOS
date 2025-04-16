@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd97551c_07018945",
+        "filename": "drivers/devfreq/governor_mtkeb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-16T09:31:47Z",
+      "side": 1,
+      "message": "Please briefly describe this governor w.r.t. it targets the maximum frequency (like performance) and also monitors and updates df stats (like simple_ondemand).",
+      "revId": "aa72497aaad4eb77ac2e94480d08c7cba64a959b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

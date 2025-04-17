@@ -53,7 +53,7 @@ enum mtk_imgsys_ndd_eng {
 	IMGSYS_NDD_ENG_MAX_NUM	= 12
 };
 
-struct imgsys_dbg_engine_t {
+struct imgsys_debug_engine {
 	enum mtk_imgsys_engine eng_e;
 	char eng_name[8];
 };

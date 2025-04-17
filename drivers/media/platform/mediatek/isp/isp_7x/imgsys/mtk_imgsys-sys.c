@@ -22,11 +22,14 @@
 #include "mtk_imgsys-scp.h"
 #include "mtk_header_desc.h"
 #include "mtk_imgsys-dev.h"
-#include "mtk_imgsys-hw.h"
+#include "mtk_imgsys-work_buf.h"
 #include "mtk_imgsys-vnode_id.h"
 #include "mtk_imgsys-cmdq.h"
 #include "mtk_imgsys-module.h"
 #include "mtk_imgsys-debug.h"
+
+#define FRAME_STATE_INIT			0
+#define FRAME_STATE_HW_TIMEOUT		1
 
 static int imgsys_quick_onoff_en;
 module_param(imgsys_quick_onoff_en, int, 0644);
@@ -70,7 +73,7 @@ int gce_cb_work_pool_init(struct mtk_imgsys_dev *imgsys_dev)
 	spin_lock_init(&work_pool->lock);
 	INIT_LIST_HEAD(&work_pool->free_list);
 
-	for (i = 0; i < MAX_WORK_ITEMS; i++) {
+	for (i = 0; i < GCE_CB_MAX_WORK_ITEMS; i++) {
 		INIT_WORK(&work_pool->work_items[i].work, cmdq_cb_done_worker);
 		atomic_set(&work_pool->work_items[i].state, WORK_INIT);
 		work_pool->work_items[i].work_idx = i;
@@ -462,22 +465,6 @@ static void module_uninit(struct kref *kref)
 			imgsys_dev->modules[i].uninit(imgsys_dev);
 }
 
-void mtk_imgsys_mod_put(struct mtk_imgsys_dev *imgsys_dev)
-{
-	struct kref *kref;
-
-	kref = &imgsys_dev->init_kref;
-	kref_put(kref, module_uninit);
-}
-
-void mtk_imgsys_mod_get(struct mtk_imgsys_dev *imgsys_dev)
-{
-	struct kref *kref;
-
-	kref = &imgsys_dev->init_kref;
-	kref_get(kref);
-}
-
 static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 {
 	int ret, i;
@@ -563,7 +550,7 @@ static void mtk_imgsys_hw_disconnect(struct mtk_imgsys_dev *imgsys_dev)
 	if (!imgsys_quick_onoff_en)
 		pm_runtime_put_sync(imgsys_dev->dev);
 
-	mtk_imgsys_mod_put(imgsys_dev);
+	kref_put(&imgsys_dev->init_kref, module_uninit);
 
 	user_cnt = atomic_read(&imgsys_dev->imgsys_user_cnt);
 	if (user_cnt != 0)
@@ -636,7 +623,7 @@ static void imgsys_fill_img_buf(struct mtk_imgsys_dev_buffer *dev_buf,
 	struct frameparams *buf_info = &desc_norm->fparams;
 	int i;
 
-	desc_norm->fparams_tnum = 1;
+	desc_norm->fparams_num = 1;
 
 	buf_info->buf.num_planes = dev_buf->fmt.fmt.pix_mp.num_planes;
 	buf_info->fmt.width = dev_buf->fmt.fmt.pix_mp.width;
@@ -667,7 +654,7 @@ static void imgsys_fill_meta_buf(struct mtk_imgsys_dev_buffer *dev_buf,
 
 	memset(&buf_info->buf, 0, sizeof(buf_info->buf));
 
-	desc_norm->fparams_tnum = 1;
+	desc_norm->fparams_num = 1;
 
 	buf_info->buf.num_planes = 1;
 

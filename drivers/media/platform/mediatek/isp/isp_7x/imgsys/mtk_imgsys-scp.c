@@ -12,18 +12,19 @@
 #define SCP_TIMEOUT_MS          4000U
 
 /**
- * struct mtk_scp_reserve_memblock - Represents a memory block reserved by the kernel
- *                                 for usage by the SCP (System Control Processor).
+ * struct mtk_scp_reserve_memblock - Represents a memory block reserved by the
+ * kernel for usage by the SCP (System Control Processor).
  *
- * @id:         Unique identifier for the memory block. This ID is used to reference
- *              and manage the memory block within the system.
- * @start_phys: Physical address the starting point of the allocated buffer.
- * @start_virt: Kernel virtual address of the starting point of the allocated buffer.
+ * @id:         Unique identifier for the memory block. This ID is used to
+ *              reference and manage the memory block within the system.
+ * @start_phys: Physical address the starting point of the buffer.
+ * @start_virt: Kernel virtual address of the starting point of the buffer.
  * @start_dma:  DMA (Direct Memory Access) address of the starting point of the
- *              allocated buffer.
+ *              buffer.
  * @size:       Size of the allocated buffer, in bytes.
- * @dma_dir:	Direction of DMA data transfer, indicating whether the data is being
- *				transferred to the device, from the device, or bidirectionally.
+ * @dma_dir:	Direction of DMA data transfer, indicating whether the data is
+ *				being transferred to the device, from the device, or
+ *				bidirectionally.
  */
 struct mtk_scp_reserve_memblock {
 	unsigned int id;
@@ -34,7 +35,7 @@ struct mtk_scp_reserve_memblock {
 	enum dma_data_direction dma_dir;
 };
 
-/* Array of reserved memory blocks for various hardware components within the image system. */
+/* Array of reserved memory blocks for various hardware components */
 struct mtk_scp_reserve_memblock reserve_memblock[] = {
 	{
 		/*WPE CQ buffer for WPE HW usage*/
@@ -177,11 +178,12 @@ int imgsys_scp_alloc_reserve_mem(struct mtk_imgsys_dev *imgsys_dev)
 			dev_err(imgsys_dev->dev, "failed to map scp iova\n");
 			return -ENOMEM;
 		}
-        dev_info(imgsys_dev->dev,"%s:[SCP](%d) phys:0x%p, virt:0x%p, dma:0x%p, size:0x%x\n",
-		__func__, id, (void *)imgsys_scp_get_reserve_mem_phys(id),
-		imgsys_scp_get_reserve_mem_virt(id),
-		(void *)imgsys_scp_get_reserve_mem_dma(id),
-		imgsys_scp_get_reserve_mem_size(id));
+		dev_info(imgsys_dev->dev,
+			"%s:[SCP](%d) phys:0x%p, virt:0x%p, dma:0x%p, size:0x%x\n",
+			__func__, id, (void *)imgsys_scp_get_reserve_mem_phys(id),
+			imgsys_scp_get_reserve_mem_virt(id),
+			(void *)imgsys_scp_get_reserve_mem_dma(id),
+			imgsys_scp_get_reserve_mem_size(id));
 	}
 
 	return 0;
@@ -204,11 +206,13 @@ int imgsys_scp_free_reserve_mem(struct mtk_imgsys_dev *imgsys_dev)
 		reserve_memblock[id].start_dma = 0x0;
 		reserve_memblock[id].start_virt = NULL;
 		reserve_memblock[id].start_phys = 0x0;
-        dev_info(imgsys_dev->dev,"%s:[SCP](%d) phys:0x%p, virt:0x%p, dma:0x%p, size:0x%x\n",
-		__func__, id, (void *)imgsys_scp_get_reserve_mem_phys(id),
-		imgsys_scp_get_reserve_mem_virt(id),
-		(void *)imgsys_scp_get_reserve_mem_dma(id),
-		imgsys_scp_get_reserve_mem_size(id));
+
+		dev_info(imgsys_dev->dev,
+			"%s:[SCP](%d) phys:0x%p, virt:0x%p, dma:0x%p, size:0x%x\n",
+			__func__, id, (void *)imgsys_scp_get_reserve_mem_phys(id),
+			imgsys_scp_get_reserve_mem_virt(id),
+			(void *)imgsys_scp_get_reserve_mem_dma(id),
+			imgsys_scp_get_reserve_mem_size(id));
 	}
 
 	return 0;
@@ -284,7 +288,8 @@ int imgsys_scp_get_reserve_mem_info(struct img_init_info *info)
 	return 0;
 }
 
-int imgsys_scp_init(struct mtk_imgsys_dev *imgsys_dev, scp_ipi_handler_t imgsys_scp_handler)
+int imgsys_scp_init(struct mtk_imgsys_dev *imgsys_dev,
+					scp_ipi_handler_t imgsys_scp_handler)
 {
 	int ret = 0;
 
@@ -300,8 +305,6 @@ int imgsys_scp_init(struct mtk_imgsys_dev *imgsys_dev, scp_ipi_handler_t imgsys_
 		dev_err(imgsys_dev->dev, "%s failed to register IPI cmd\n", __func__);
 		return ret;
 	}
-
-	dev_info(imgsys_dev->dev, "%s success to register IPI cmd of SCP_IPI_IMGSYS_CMD\n", __func__);
 
 	return ret;
 }
@@ -342,7 +345,8 @@ int imgsys_scp_send(struct mtk_imgsys_dev *imgsys_dev,
 	ret = scp_ipi_send(imgsys_dev->scp, SCP_IPI_IMGSYS_CMD, (void *)&send_obj,
 			   sizeof(send_obj), wait ? msecs_to_jiffies(SCP_TIMEOUT_MS) : 0);
 	if (ret)
-		dev_err(imgsys_dev->dev, "%s: send SCP(%d) failed %d\n", __func__, id, ret);
+		dev_err(imgsys_dev->dev,
+			"%s: send SCP(%d) failed %d\n", __func__, id, ret);
 
 	return 0;
 }

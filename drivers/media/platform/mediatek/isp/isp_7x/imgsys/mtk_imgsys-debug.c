@@ -130,7 +130,7 @@ static ssize_t debugfs_read(struct file *file, char __user *user_buffer, size_t 
 	size_t buffer_size = count;
 	bool found = false;
 	int frm, ret = 0;
-	u32 gce_cb_work_idx = MAX_WORK_ITEMS;
+	u32 gce_cb_work_idx = GCE_CB_MAX_WORK_ITEMS;
 
 	mutex_lock(&ndd_frames->lock);
 
@@ -174,7 +174,7 @@ static ssize_t debugfs_read(struct file *file, char __user *user_buffer, size_t 
 			work_pool = cur_ndd_swfrm->imgsys_dev->work_pool;
 			do {
 				gce_cb_work_idx = atomic_read(&cur_ndd_swfrm->gce_cb_work_idx);
-			} while (gce_cb_work_idx == MAX_WORK_ITEMS);
+			} while (gce_cb_work_idx == GCE_CB_MAX_WORK_ITEMS);
 			atomic_set(&work_pool->work_items[gce_cb_work_idx].state, WORK_COMPLETED);
 			wake_up(&work_pool->work_items[gce_cb_work_idx].wait_queue);
 
@@ -205,7 +205,7 @@ static const struct file_operations debugfs_fops = {
 #define WPE_HW_SET    3
 #define SW_RST   (0x000C)
 
-static struct imgsys_dbg_engine_t dbg_engine_name_list[DL_CHECK_ENG_NUM] = {
+static struct imgsys_debug_engine dbg_engine_name_list[DL_CHECK_ENG_NUM] = {
 	{IMGSYS_ENG_WPE_EIS, "WPE_EIS"},
 	{IMGSYS_ENG_WPE_TNR, "WPE_TNR"},
 	{IMGSYS_ENG_WPE_LITE, "WPE_LITE"},
@@ -480,7 +480,7 @@ void imgsys_ndd_swfrm_list_add(struct mtk_imgsys_dev *imgsys_dev,
 
 	new_ndd_swfrm->imgsys_dev = imgsys_dev;
 	new_ndd_swfrm->gwfrm_info = gwfrm_info;
-	atomic_set(&new_ndd_swfrm->gce_cb_work_idx, MAX_WORK_ITEMS);
+	atomic_set(&new_ndd_swfrm->gce_cb_work_idx, GCE_CB_MAX_WORK_ITEMS);
 
 	gwfrm_info->ndd_swfrm_info = (void *)new_ndd_swfrm;
 

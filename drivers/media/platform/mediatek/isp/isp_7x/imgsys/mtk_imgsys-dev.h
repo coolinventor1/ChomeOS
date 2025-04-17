@@ -25,14 +25,9 @@
 #include <media/videobuf2-v4l2.h>
 
 #include "mtk_header_desc.h"
-#include "mtk_imgsys-hw.h"
+#include "mtk_imgsys-work_buf.h"
 #include "mtk_imgsys-module.h"
 #include "mtk-img-ipi.h"
-
-#define MTK_IMGSYS_PIPE_ID_PREVIEW		0
-#define MTK_IMGSYS_PIPE_ID_CAPTURE		1
-#define MTK_IMGSYS_PIPE_ID_REPROCESS		2
-#define MTK_IMGSYS_PIPE_ID_TOTAL_NUM		1
 
 #define MTK_DIP_OUTPUT_MIN_WIDTH		1U
 #define MTK_DIP_OUTPUT_MIN_HEIGHT		1U
@@ -45,12 +40,7 @@
 
 #define MTK_IMGSYS_MEDIA_MODEL_NAME	"MTK-ISP-DIP-V4L2"
 
-#define MTK_IMGSYS_OPP_SET			2
-#define MTK_IMGSYS_CLK_LEVEL_CNT		5
-
-#define MAX_WORK_ITEMS				60
-
-extern unsigned int nodes_num;
+#define GCE_CB_MAX_WORK_ITEMS			60
 
 enum mtk_imgsys_gce_cb_work_state {
 	WORK_INIT,
@@ -59,6 +49,16 @@ enum mtk_imgsys_gce_cb_work_state {
 	WORK_FREE
 };
 
+/**
+ * struct mtk_imgsys_dev_format - Device format for MediaTek Image System
+ * @fmt: Pointer to the image system format structure
+ * @align: Alignment requirement
+ * @scan_align: Scan alignment requirement
+ *
+ * This structure defines the format used by the MediaTek Image System device.
+ * It includes a pointer to the format structure, and alignment and scan
+ * alignment requirements.
+ */
 struct mtk_imgsys_dev_format {
 	const struct mtk_imgsys_format *fmt;
 	u32 align;
@@ -84,6 +84,17 @@ struct mtk_imgsys_dev_buffer {
 	struct list_head list;
 };
 
+/**
+ * struct mtk_imgsys_pipe_desc - Description of an image processing pipeline
+ * @name: Name of the pipeline
+ * @id: Identifier for the pipeline
+ * @queue_descs: Pointer to an array of video device descriptors
+ * @total_queues: Total number of queues in the pipeline
+ *
+ * This structure describes an image processing pipeline within the MediaTek
+ * image system. It includes the name and identifier of the pipeline, and
+ * an array of video device descriptors along with the total number of queues.
+ */
 struct mtk_imgsys_pipe_desc {
 	char *name;
 	int id;
@@ -91,6 +102,27 @@ struct mtk_imgsys_pipe_desc {
 	int total_queues;
 };
 
+/**
+ * struct mtk_imgsys_video_device_desc - Description of a video device
+ * @id: Identifier for the video device
+ * @name: Name of the video device
+ * @buf_type: Buffer type used by the video device
+ * @cap: Capabilities of the video device
+ * @smem_alloc: Using the smem_dev as alloc device or not
+ * @supports_ctrls: Flag indicating if the device supports controls
+ * @fmts: Pointer to an array of supported formats
+ * @num_fmts: Number of supported formats
+ * @description: Description of the video device
+ * @default_width: Default width of the video frames
+ * @default_height: Default height of the video frames
+ * @dma_port: DMA port used by the video device
+ * @frmsizeenum: Pointer to an array of frame size enumerations
+ * @flags: Additional flags for the video device
+ *
+ * This structure describes a video device within the MediaTek image system.
+ * It includes various properties such as the identifier, name, buffer type,
+ * capabilities, supported formats, and other relevant details.
+ */
 struct mtk_imgsys_video_device_desc {
 	int id;
 	char *name;
@@ -210,15 +242,6 @@ struct mtk_imgsys_dev {
 	struct kref init_kref;
 };
 
-struct gce_timeout_work {
-	struct work_struct work;
-	struct mtk_imgsys_request *req;
-	void *req_sbuf_kva;
-	void *pipe;
-	u32 fail_uinfo_idx;
-	s8 hw_hang;
-};
-
 struct gce_cb_work {
 	struct work_struct work;
 	atomic_t state;
@@ -231,7 +254,7 @@ struct gce_cb_work {
 };
 
 struct gce_cb_work_pool {
-	struct gce_cb_work work_items[MAX_WORK_ITEMS];
+	struct gce_cb_work work_items[GCE_CB_MAX_WORK_ITEMS];
 	struct list_head free_list;
 	spinlock_t lock; /* protect the free_list */
 };
@@ -265,6 +288,38 @@ struct mtk_imgsys_request {
 	atomic_t buf_count;
 	int request_fd;
 };
+
+struct mtk_imgsys_timeval {
+	__kernel_old_time_t	tv_sec;		/* seconds */
+	__kernel_suseconds_t	tv_usec;	/* microseconds */
+};
+
+struct swfrm_info {
+	u32 req_sbuf_goft;	// gce offset
+	void *req_sbuf_kva;	//gcp va
+	int swfrminfo_ridx;
+	int request_fd;
+	int request_no;
+	int frame_no;
+	u64 frm_owner;
+	int fps;
+	int cb_frmcnt; // [OOO] no practical effect
+	int total_taskcnt;
+	int handle;		// pipe job id
+	u64 req_vaddr;
+	int sync_id;
+	int total_frmnum;
+	struct img_swfrm_info user_info[TMAX];
+	u8 is_earlycb;
+	int earlycb_sidx;
+	u8 is_lastfrm;
+	s8 group_id;
+	void *req;		/*mtk_dip_request*/
+	void *pipe;
+	u32 fail_uinfo_idx;
+	s8 hw_hang;
+	void *ndd_swfrm_info;
+} __attribute((__packed__));
 
 void mtk_imgsys_dev_v4l2_release(struct mtk_imgsys_dev *imgsys_dev);
 
@@ -373,15 +428,6 @@ mtk_imgsys_runner_work_to_req(struct work_struct *runner_work)
 	return container_of(runner_work, struct mtk_imgsys_request, runner_work);
 }
 
-static inline struct mtk_imgsys_request *
-mtk_imgsys_hw_timeout_work_to_req(struct work_struct *gcetimeout_work)
-{
-	struct gce_timeout_work *gwork  = container_of(gcetimeout_work,
-		struct gce_timeout_work, work);
-
-	return gwork->req;
-}
-
 static inline int mtk_imgsys_buf_is_meta(u32 type)
 {
 	return type == V4L2_BUF_TYPE_META_CAPTURE ||
@@ -400,50 +446,5 @@ void gce_cb_work_pool_release(struct mtk_imgsys_dev *imgsys_dev);
 
 int mtk_imgsys_hw_working_buf_pool_init(struct mtk_imgsys_dev *imgsys_dev);
 void mtk_imgsys_hw_working_buf_pool_release(struct mtk_imgsys_dev *imgsys_dev);
-
-void mtk_imgsys_mod_get(struct mtk_imgsys_dev *imgsys_dev);
-void mtk_imgsys_mod_put(struct mtk_imgsys_dev *imgsys_dev);
-
-struct mtk_imgsys_timeval {
-	__kernel_old_time_t	tv_sec;		/* seconds */
-	__kernel_suseconds_t	tv_usec;	/* microseconds */
-};
-
-struct swfrm_info {
-	u32 req_sbuf_goft;	// gce offset
-	void *req_sbuf_kva;	//gcp va
-	int swfrminfo_ridx;
-	int request_fd;
-	int request_no;
-	int frame_no;
-	u64 frm_owner;
-	u8 is_sec_req;
-	int fps;
-	int cb_frmcnt;
-	int total_taskcnt;
-	int handle;		// pipe job id
-	u64 req_vaddr;
-	int sync_id;
-	int total_frmnum;
-	struct img_swfrm_info user_info[TMAX];
-	u8 is_earlycb;
-	int earlycb_sidx;
-	u8 is_lastfrm;
-	s8 group_id;
-	void *req;		/*mtk_dip_request*/
-	void *pipe;
-	u32 fail_uinfo_idx;
-	s8 hw_hang;
-	void *ndd_swfrm_info;
-} __attribute((__packed__));
-
-struct buf_va_info_t {
-	int buf_fd;
-	unsigned long kva;
-	void *dma_buf_putkva;
-	struct dma_buf_attachment *attach;
-	struct sg_table *sgt;
-	dma_addr_t dma_addr;
-};
 
 #endif /* _MTK_IMGSYS_DEV_H_ */

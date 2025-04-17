@@ -10,21 +10,6 @@
 #define _MTK_IMGSYS_ENGINE_H_
 
 /**
- * enum mtk_imgsys_module
- *
- * Definition about supported hw modules
- */
-enum mtk_imgsys_module {
-	IMGSYS_MOD_IMGMAIN = 0, /*pure sw, debug dump usage*/
-	IMGSYS_MOD_WPE,
-	IMGSYS_MOD_TRAW,
-	IMGSYS_MOD_DIP,
-	IMGSYS_MOD_PQDIP,
-	IMGSYS_MOD_ME,
-	IMGSYS_MOD_MAX,
-};
-
-/**
  * enum mtk_imgsys_engine
  *
  * Definition about supported hw engines
@@ -69,5 +54,18 @@ enum IMGSYS_REG_MAP_E {
 	REG_MAP_E_DIP_TOP_NR
 };
 
+/**
+ * struct mtk_imgsys_init_array - Array structure for initializing registers
+ * @ofset: Offset of the register
+ * @val: Value to be written to the register
+ *
+ * This structure represents an array element used for initializing registers
+ * in the MediaTek Image System. Each element contains the offset of the register
+ * and the value to be written to that register.
+ */
+struct mtk_imgsys_init_array {
+	unsigned int    ofset;
+	unsigned int    val;
+};
 #endif /* _MTK_IMGSYS_ENGINE_H_ */
 

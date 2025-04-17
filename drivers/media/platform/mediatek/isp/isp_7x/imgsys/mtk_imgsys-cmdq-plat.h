@@ -11,19 +11,28 @@
 
 #include "mtk_imgsys-cmdq.h"
 
-/* Record info definitions */
-#define GCE_REC_MAX_FRAME_BLOCK     (40)
-#define GCE_REC_MAX_TILE_BLOCK      (40)
-#define GCE_REC_MAX_LABEL_COUNT     (2048)
+/* Maximum number of frame blocks for GCE recording */
+#define GCE_REC_MAX_FRAME_BLOCK	40
 
-#define IMGSYS_ENG_MAX 10
+/* Maximum number of tile blocks for GCE recording */
+#define GCE_REC_MAX_TILE_BLOCK	40
+
+/* Maximum number of label counts for GCE recording */
+#define GCE_REC_MAX_LABEL_COUNT	2048
+
+/* Maximum number of image system engines */
+#define IMGSYS_ENG_MAX	10
+
+/* Start address of the image system register */
 #define IMGSYS_REG_START	0x15000000
-#define IMGSYS_REG_END		0x1570FFFF
 
-#define IMGSYS_NOR_THD 10
+/* End address of the image system register */
+#define IMGSYS_REG_END	0x1570FFFF
 
-#define IMGSYS_CMDQ_SYNC_POOL_NUM	60
+/* Number of normal camera's thread */
+#define IMGSYS_NOR_THD	10
 
+/* Enumeration for Image System (IMGSYS) events */
 enum mtk_imgsys_event {
 	/* HW event */
 	IMGSYS_CMDQ_EVENT_IMG_TRAW0_CQ_THR_DONE_TRAW0_0 = 0,
@@ -211,8 +220,15 @@ enum mtk_imgsys_event {
 	IMGSYS_CMDQ_EVENT_MAX
 };
 
+/* Structure to represent an IMGSYS event */
+struct imgsys_event_table {
+	u16 event;
+	char dts_name[256];
+};
+
+/* Event table for Image System (IMGSYS) */
 static struct imgsys_event_table imgsys_event[] = {
-	/*TRAW frame done*/
+	/* TRAW frame done events */
 	{IMGSYS_CMDQ_EVENT_IMG_TRAW0_CQ_THR_DONE_TRAW0_0, "traw_cq_thread0_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_TRAW0_CQ_THR_DONE_TRAW0_1, "traw_cq_thread1_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_TRAW0_CQ_THR_DONE_TRAW0_2, "traw_cq_thread2_frame_done"},
@@ -223,7 +239,7 @@ static struct imgsys_event_table imgsys_event[] = {
 	{IMGSYS_CMDQ_EVENT_IMG_TRAW0_CQ_THR_DONE_TRAW0_7, "traw_cq_thread7_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_TRAW0_CQ_THR_DONE_TRAW0_8, "traw_cq_thread8_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_TRAW0_CQ_THR_DONE_TRAW0_9, "traw_cq_thread9_frame_done"},
-	/*LTRAW frame done*/
+	/* LTRAW frame done events */
 	{IMGSYS_CMDQ_EVENT_IMG_TRAW1_CQ_THR_DONE_TRAW0_0, "ltraw_cq_thread0_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_TRAW1_CQ_THR_DONE_TRAW0_1, "ltraw_cq_thread1_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_TRAW1_CQ_THR_DONE_TRAW0_2, "ltraw_cq_thread2_frame_done"},
@@ -234,7 +250,7 @@ static struct imgsys_event_table imgsys_event[] = {
 	{IMGSYS_CMDQ_EVENT_IMG_TRAW1_CQ_THR_DONE_TRAW0_7, "ltraw_cq_thread7_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_TRAW1_CQ_THR_DONE_TRAW0_8, "ltraw_cq_thread8_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_TRAW1_CQ_THR_DONE_TRAW0_9, "ltraw_cq_thread9_frame_done"},
-	/*XTRAW frame done*/
+	/* XTRAW frame done events */
 	{IMGSYS_CMDQ_EVENT_IMG_XTRAW_CQ_THR_DONE_TRAW0_0, "xtraw_cq_thread0_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_XTRAW_CQ_THR_DONE_TRAW0_1, "xtraw_cq_thread1_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_XTRAW_CQ_THR_DONE_TRAW0_2, "xtraw_cq_thread2_frame_done"},
@@ -245,7 +261,7 @@ static struct imgsys_event_table imgsys_event[] = {
 	{IMGSYS_CMDQ_EVENT_IMG_XTRAW_CQ_THR_DONE_TRAW0_7, "xtraw_cq_thread7_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_XTRAW_CQ_THR_DONE_TRAW0_8, "xtraw_cq_thread8_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_XTRAW_CQ_THR_DONE_TRAW0_9, "xtraw_cq_thread9_frame_done"},
-	/*DIP frame done*/
+	/* DIP frame done events */
 	{IMGSYS_CMDQ_EVENT_IMG_DIP_CQ_THR_DONE_P2_0, "dip_cq_thread0_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_DIP_CQ_THR_DONE_P2_1, "dip_cq_thread1_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_DIP_CQ_THR_DONE_P2_2, "dip_cq_thread2_frame_done"},
@@ -256,7 +272,7 @@ static struct imgsys_event_table imgsys_event[] = {
 	{IMGSYS_CMDQ_EVENT_IMG_DIP_CQ_THR_DONE_P2_7, "dip_cq_thread7_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_DIP_CQ_THR_DONE_P2_8, "dip_cq_thread8_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_DIP_CQ_THR_DONE_P2_9, "dip_cq_thread9_frame_done"},
-	/*PQ_DIP_A frame done*/
+	/* PQ_DIP_A frame done events */
 	{IMGSYS_CMDQ_EVENT_IMG_PQDIP_A_CQ_THR_DONE_P2_0, "pqa_cq_thread0_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_PQDIP_A_CQ_THR_DONE_P2_1, "pqa_cq_thread1_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_PQDIP_A_CQ_THR_DONE_P2_2, "pqa_cq_thread2_frame_done"},
@@ -267,7 +283,7 @@ static struct imgsys_event_table imgsys_event[] = {
 	{IMGSYS_CMDQ_EVENT_IMG_PQDIP_A_CQ_THR_DONE_P2_7, "pqa_cq_thread7_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_PQDIP_A_CQ_THR_DONE_P2_8, "pqa_cq_thread8_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_PQDIP_A_CQ_THR_DONE_P2_9, "pqa_cq_thread9_frame_done"},
-	/*PQ_DIP_B frame done*/
+	/* PQ_DIP_B frame done events */
 	{IMGSYS_CMDQ_EVENT_IMG_PQDIP_B_CQ_THR_DONE_P2_0, "pqb_cq_thread0_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_PQDIP_B_CQ_THR_DONE_P2_1, "pqb_cq_thread1_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_PQDIP_B_CQ_THR_DONE_P2_2, "pqb_cq_thread2_frame_done"},
@@ -278,7 +294,7 @@ static struct imgsys_event_table imgsys_event[] = {
 	{IMGSYS_CMDQ_EVENT_IMG_PQDIP_B_CQ_THR_DONE_P2_7, "pqb_cq_thread7_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_PQDIP_B_CQ_THR_DONE_P2_8, "pqb_cq_thread8_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_PQDIP_B_CQ_THR_DONE_P2_9, "pqb_cq_thread9_frame_done"},
-	/*WPE_EIS frame done*/
+	/* WPE_EIS frame done events */
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_EIS_CQ_THR_DONE_P2_0, "wpe_eis_cq_thread0_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_EIS_CQ_THR_DONE_P2_1, "wpe_eis_cq_thread1_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_EIS_CQ_THR_DONE_P2_2, "wpe_eis_cq_thread2_frame_done"},
@@ -289,7 +305,7 @@ static struct imgsys_event_table imgsys_event[] = {
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_EIS_CQ_THR_DONE_P2_7, "wpe_eis_cq_thread7_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_EIS_CQ_THR_DONE_P2_8, "wpe_eis_cq_thread8_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_EIS_CQ_THR_DONE_P2_9, "wpe_eis_cq_thread9_frame_done"},
-	/*WPE_TNR frame done*/
+	/* WPE_TNR frame done events */
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_TNR_CQ_THR_DONE_P2_0, "wpe_tnr_cq_thread0_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_TNR_CQ_THR_DONE_P2_1, "wpe_tnr_cq_thread1_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_TNR_CQ_THR_DONE_P2_2, "wpe_tnr_cq_thread2_frame_done"},
@@ -300,7 +316,7 @@ static struct imgsys_event_table imgsys_event[] = {
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_TNR_CQ_THR_DONE_P2_7, "wpe_tnr_cq_thread7_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_TNR_CQ_THR_DONE_P2_8, "wpe_tnr_cq_thread8_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_TNR_CQ_THR_DONE_P2_9, "wpe_tnr_cq_thread9_frame_done"},
-	/*WPE_LITE frame done*/
+	/* WPE_LITE frame done events */
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_LITE_CQ_THR_DONE_P2_0, "wpe_lite_cq_thread0_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_LITE_CQ_THR_DONE_P2_1, "wpe_lite_cq_thread1_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_LITE_CQ_THR_DONE_P2_2, "wpe_lite_cq_thread2_frame_done"},
@@ -311,9 +327,9 @@ static struct imgsys_event_table imgsys_event[] = {
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_LITE_CQ_THR_DONE_P2_7, "wpe_lite_cq_thread7_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_LITE_CQ_THR_DONE_P2_8, "wpe_lite_cq_thread8_frame_done"},
 	{IMGSYS_CMDQ_EVENT_IMG_WPE_LITE_CQ_THR_DONE_P2_9, "wpe_lite_cq_thread9_frame_done"},
-	/*ME done*/
+	/* ME done events */
 	{IMGSYS_CMDQ_EVENT_IMG_IMGSYS_IPE_ME_DONE, "me_done"},
-	/* SW event */
+	/* SW events */
 	{IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_WPE_EIS, "wpe_eis_sync_token"},
 	{IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_WPE_TNR, "wpe_tnr_sync_token"},
 	{IMGSYS_CMDQ_SYNC_TOKEN_IMGSYS_WPE_LITE, "wpe_lite_sync_token"},
@@ -404,59 +420,63 @@ static struct imgsys_event_table imgsys_event[] = {
 	{IMGSYS_CMDQ_EVENT_MAX, "imgsys_event_max"},
 };
 
+/* Structure to record block information */
 struct block_record {
-	u32            label_min;
-	u32            label_max;
-	u32            label_count;
-	u32            cmd_offset;
-	u32            cmd_length;
+	u32 label_min;   /* Minimum label value */
+	u32 label_max;   /* Maximum label value */
+	u32 label_count; /* Count of labels */
+	u32 cmd_offset;  /* Offset of the command */
+	u32 cmd_length;  /* Length of the command */
 };
 
-enum GCE_REC_BLOCK_ENUM {
-	GCE_REC_NONE_BLOCK = -1,
-	GCE_REC_FRAME_BLOCK = 0,
-	GCE_REC_TILE_BLOCK
+/* Enumeration for GCE recording block types */
+enum gce_rec_block_enum {
+	GCE_REC_NONE_BLOCK = -1, /* No block */
+	GCE_REC_FRAME_BLOCK = 0, /* Frame block */
+	GCE_REC_TILE_BLOCK       /* Tile block */
 };
 
-enum GCE_REC_MODE_ENUM {
-	GCE_REC_APPEND_MODE = 0,
-	GCE_REC_REPLACE_MODE
+/* Enumeration for GCE recording modes */
+enum gce_rec_mode_enum {
+	GCE_REC_APPEND_MODE = 0, /* Append mode */
+	GCE_REC_REPLACE_MODE     /* Replace mode */
 };
 
+/* Structure to record GCE commands and related information */
 struct gce_recorder {
-	u32            header_code;
-	u32            cmd_offset;
-	u32            check_pre;
-	u32            *p_output;
-	u32            check_post;
-	u32            *p_buffer;
-	u32            max_length;
-	u32            curr_length;
+	u32 header_code;                /* Header guard word */
+	u32 cmd_offset;                 /* Command offset */
+	u32 check_pre;                  /* Pre-check guard word */
+	u32 *p_output;                  /* Output buffer pointer */
+	u32 check_post;                 /* Post-check guard word */
+	u32 *p_buffer;                  /* Buffer pointer */
+	u32 max_length;                 /* Maximum length of the buffer */
+	u32 curr_length;                /* Current length of the buffer */
 
-	struct block_record  frame_record[GCE_REC_MAX_FRAME_BLOCK];
-	u32            frame_block;
-	u32            curr_frame;
+	struct block_record frame_record[GCE_REC_MAX_FRAME_BLOCK]; /* Frame block records */
+	u32 frame_block;                /* Number of frame blocks */
+	u32 curr_frame;                 /* Current frame block index */
 
-	struct block_record  tile_record[GCE_REC_MAX_TILE_BLOCK];
-	u32            tile_block;
-	u32            curr_tile;
+	struct block_record tile_record[GCE_REC_MAX_TILE_BLOCK];   /* Tile block records */
+	u32 tile_block;                 /* Number of tile blocks */
+	u32 curr_tile;                  /* Current tile block index */
 
-	enum GCE_REC_BLOCK_ENUM  curr_block;
-	enum GCE_REC_MODE_ENUM   curr_mode;
+	enum gce_rec_block_enum curr_block;  /* Current block type */
+	enum gce_rec_mode_enum curr_mode;    /* Current recording mode */
 
-	u32            orig_index;
-	u32            *p_orig_out;
-	u32            curr_label;
+	u32 orig_index;                 /* Original index */
+	u32 *p_orig_out;                /* Original output buffer pointer */
+	u32 curr_label;                 /* Current label index */
 
-	enum GCE_REC_BLOCK_ENUM  label_block;
+	enum gce_rec_block_enum label_block; /* Current label block type */
 
-	u32            frame_label[GCE_REC_MAX_LABEL_COUNT];
-	u32            frame_count;
+	u32 frame_label[GCE_REC_MAX_LABEL_COUNT]; /* Frame labels */
+	u32 frame_count;                /* Number of frame labels */
 
-	u32            tile_label[GCE_REC_MAX_LABEL_COUNT];
-	u32            tile_count;
+	u32 tile_label[GCE_REC_MAX_LABEL_COUNT];  /* Tile labels */
+	u32 tile_count;                 /* Number of tile labels */
 
-	u32            footer_code;
+	u32 footer_code;                /* Footer guard word */
 };
 #endif /* _MTK_IMGSYS_CMDQ_PLAT_H_ */
 

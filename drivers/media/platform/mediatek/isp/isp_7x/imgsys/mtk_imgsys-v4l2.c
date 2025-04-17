@@ -30,7 +30,7 @@
 
 #include "mtk_imgsys-cmdq.h"
 #include "mtk_imgsys-dev.h"
-#include "mtk_imgsys-hw.h"
+#include "mtk_imgsys-work_buf.h"
 #include "mtk_imgsys-vnode_id.h"
 #include "mtk_imgsys-of.h"
 #include "mtk_imgsys-module.h"
@@ -1707,7 +1707,7 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 	atomic_set(&imgsys_dev->num_composing, 0);
 	mutex_init(&imgsys_dev->hw_op_lock);
 	/* Limited by the SCP's queue size */
-	sema_init(&imgsys_dev->sem, SCP_COMPOSING_MAX_NUM);
+	sema_init(&imgsys_dev->sem, GCE_CB_MAX_WORK_ITEMS);
 
 	ret = gce_cb_work_pool_init(imgsys_dev);
 	if (ret) {
@@ -1737,7 +1737,7 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 		goto err_release_deinit_v4l2;
 	}
 
-	imgsys_cmdq_init(imgsys_dev, 1);
+	imgsys_cmdq_init(imgsys_dev);
 
 	pm_runtime_set_autosuspend_delay(&pdev->dev, 3000);
 	pm_runtime_use_autosuspend(&pdev->dev);

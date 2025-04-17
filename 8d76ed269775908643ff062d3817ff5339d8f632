@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c25d346a_1924fd7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T10:30:27Z",
+      "side": 1,
+      "message": "If this is only for testing/debugging and won\u0027t be merged, please replace CHROMIUM with TEST-ONLY and you can ignore the comment I left",
+      "revId": "8d76ed269775908643ff062d3817ff5339d8f632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5378cb1_af28b6f1",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T10:30:27Z",
+      "side": 1,
+      "message": "I don\u0027t see any user outside of this file. No need to export the symbol. Same for other function",
+      "revId": "8d76ed269775908643ff062d3817ff5339d8f632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee7db6a_4acd99ed",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T10:30:27Z",
+      "side": 1,
+      "message": "Move into probe function and you don\u0027t need `ut_req_init`",
+      "revId": "8d76ed269775908643ff062d3817ff5339d8f632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075b189e_c73042cf",
+        "filename": "drivers/misc/mediatek/mmqos/mmqos_wrapper.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T10:30:27Z",
+      "side": 1,
+      "message": "Use enum and give these constants a meaningful name",
+      "revId": "8d76ed269775908643ff062d3817ff5339d8f632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

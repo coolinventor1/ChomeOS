@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a63b2e7_e40c2e32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-17T09:11:26Z",
+      "side": 1,
+      "message": "I mean you need to link to a separate issue tracking the upstream status.\n\nI created one bug to save some time, so update again with the following\n\n```suggestion\nBUG\u003db:406437707\nTEST\u003demerge-rauru sys-kernel/chromeos-kernel-6_6\nUPSTREAM-TASK\u003db:411322101\n```",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "0e935ee07a6b49f65af57965ff0033024a8c581e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

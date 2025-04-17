@@ -14,7 +14,6 @@
 
 #include "mtk_imgsys-scp.h"
 #include "../mtk_imgsys-engine.h"
-#include "../mtk_imgsys-hw.h"
 #include "mtk_imgsys-dip.h"
 
 static const struct mtk_imgsys_init_array mtk_imgsys_dip_init_ary[] = {

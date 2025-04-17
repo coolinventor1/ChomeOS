@@ -37,6 +37,15 @@ enum mtk_imgsys_module_id {
 	IMGSYS_MODULE_NUM,
 };
 
+/**
+ * struct mtk_imgsys_mod_pipe_desc - Pipe description for image system modules
+ * @vnode_desc: Pointer to the node descriptor array
+ * @node_num: Number of nodes in the descriptor array
+ *
+ * This structure defines the pipe description for each module in the MediaTek
+ * image system. It includes a pointer to the node descriptor array and the
+ * number of nodes in that array.
+ */
 static const struct mtk_imgsys_mod_pipe_desc module_pipe_isp7[] = {
 	[IMGSYS_MODULE_TRAW] = {
 		.vnode_desc = traw_setting,
@@ -64,18 +73,24 @@ static const struct mtk_imgsys_mod_pipe_desc module_pipe_isp7[] = {
 	}
 };
 
+/* Tuning formats for MediaTek Image System */
 static const struct mtk_imgsys_dev_format tuning_fmts[] = {
 	{
 		.fmt = &mtk_imgsys_format_metai,
 	},
 };
 
+/* Control metadata formats for MediaTek Image System */
 static const struct mtk_imgsys_dev_format ctrlmeta_fmts[] = {
 	{
 		.fmt = &mtk_imgsys_format_ctrlmeta,
 	},
 };
 
+/**
+ * queues_setting - Array to store video device descriptions for each module
+ * and meta in imgsys
+ */
 static struct mtk_imgsys_video_device_desc
 queues_setting[MTK_IMGSYS_VIDEO_NODE_ID_TOTAL_NUM] = {
 	[MTK_IMGSYS_VIDEO_NODE_ID_TUNING_OUT] = {
@@ -106,6 +121,9 @@ queues_setting[MTK_IMGSYS_VIDEO_NODE_ID_TOTAL_NUM] = {
 	},
 };
 
+/**
+ * pipe_settings_isp7 - Array to store pipeline configurations for ISP7 in imgsys
+ */
 static const struct mtk_imgsys_pipe_desc pipe_settings_isp7[] = {
 	{
 		.name = MTK_IMGSYS_MEDIA_MODEL_NAME,

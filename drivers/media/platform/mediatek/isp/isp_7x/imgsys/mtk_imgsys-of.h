@@ -15,7 +15,7 @@
 #include "mtk_imgsys-module.h"
 
 /**
- * struct mtk_imgsys_mod_pipe_desc - Description of a module's video node pipeline
+ * struct mtk_imgsys_mod_pipe_desc - Description of a module's pipeline
  * @vnode_desc: Pointer to an array of video device descriptors for the module.
  * @node_num: Number of video nodes associated with this module.
  */

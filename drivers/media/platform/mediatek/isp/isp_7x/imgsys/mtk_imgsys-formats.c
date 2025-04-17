@@ -6,7 +6,7 @@
  */
 
 #include <linux/mtkisp_imgsys.h>
-#include "mtk_header_desc.h"
+#include <linux/videodev2.h>
 #include "mtk_imgsys-formats.h"
 
 const struct mtk_imgsys_format mtk_imgsys_format_nv12 = {

@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ab8cd7_cead8926",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp-stub.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T08:35:31Z",
+      "side": 1,
+      "message": "I don\u0027t think this file is needed. Remove.",
+      "revId": "d1ac07a0b265ddba7b8a973af7e2a6b9feaa2e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105ef260_bfc3910b",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T08:35:31Z",
+      "side": 1,
+      "message": "```suggestion\n\tif (!vcp_device) {\n```",
+      "revId": "d1ac07a0b265ddba7b8a973af7e2a6b9feaa2e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012f9fb2_1d6a0215",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T08:35:31Z",
+      "side": 1,
+      "message": "I wonder if we can leverage runtime PM here if you just want to ensure vcp is powered on.",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 2
+      },
+      "revId": "d1ac07a0b265ddba7b8a973af7e2a6b9feaa2e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504c1659_df047552",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T08:35:31Z",
+      "side": 1,
+      "message": "```suggestion\nmodule_platform_driver(mmdebug_vcp_drv)\n```",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 30
+      },
+      "revId": "d1ac07a0b265ddba7b8a973af7e2a6b9feaa2e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

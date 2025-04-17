@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa49ca7_58dfbbbd",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T08:35:31Z",
+      "side": 1,
+      "message": "I don\u0027t see why we need this.",
+      "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "165ead91_484ab0b6",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T08:35:31Z",
+      "side": 1,
+      "message": "This mutex is used in `mtk_mmdebug_enable_vcp`, but I don\u0027t see any possible way to let 2 processes/threads call mtk_mmdebug_enable_vcp simultaneously. Hence, I think this is not needed.",
+      "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36e5e5b_31e9accb",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T08:35:31Z",
+      "side": 1,
+      "message": "Can we move this into driver data or dynamic allocate this?",
+      "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e0fef5_10f41808",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T08:35:31Z",
+      "side": 1,
+      "message": "Move this into driver data",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a551b45f_80b506fb",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T08:35:31Z",
+      "side": 1,
+      "message": "Move this into driver data",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e5610a0_8cf830fa",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T08:35:31Z",
+      "side": 1,
+      "message": "Why this function returns true when this driver is not probed. It looks like the caller wants to check whether mmdebug is ready by calling this function. Does returning true when this driver is not probed yet result in false positive.",
+      "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5951c48_efd43642",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1845,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-17T08:35:31Z",
+      "side": 1,
+      "message": "```suggestion\n#if IS_ENABLED(CONFIG_MTK_MMDEBUG)\n\twhile (!mmdebug_is_init_done()) {\n\t\tif (++retry \u003e 100) {\n\t\t\tmtk_mmdvfs_err(pdev, \"mmdebug is not ready yet\");\n\t\t\treturn -ETIMEDOUT;\n\t\t}\n\t\tssleep(1);\n\t}\n#endif\n\tretry \u003d 0;\n```",
+      "range": {
+        "startLine": 1837,
+        "startChar": 0,
+        "endLine": 1845,
+        "endChar": 11
+      },
+      "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

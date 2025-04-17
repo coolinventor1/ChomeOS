@@ -212,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1386de2d_c3625c9b",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-17T03:46:32Z",
+      "side": 1,
+      "message": "For the race condition or syscon usage?\n\nFor core 0, the smmu register is at `0x380d0000`. The decoder id field is [10:8]. The encoder id field is [6:4].\n\nNow if the JPEG encoder and decoder drivers probe simultaneously, and reach `mtk_jpeg_{enc,dec}_set_smmu_sid()` at the same time, both drivers could read the register in its initial unconfigured state, update their respective fields in their local copy, and write back their updated copy. So the register would be left with one field correctly configured and the other field in its initial state. Hence it is not a good idea to share MMIO regions without synchronization.\n\nWe could move the SMMU register region to a separate device node with the syscon compatible:\n```\njpeg_smmu0: syscon@380d0000 {\n    compatible \u003d \"syscon\";\n    reg \u003d \u003c0 0x380d0000 0 0x1000\u003e;\n};\n\njpgdec0: jpeg-decoder@38040000 {\n    ...\n    mediatek,smmu-config \u003d \u003c\u0026jpeg_smmu0\u003e;\n};\n```\n\nYou will have to come up with better names and probably a device specific compatible string for this new node, since I don\u0027t actually know what this is.\n\nAnd then use `syscon_regmap_lookup_by_phandle(jpeg_core_node, \"mediatek,smmu-config\")` to get the regmap, and use `regmap_update_bits()` to update the field.",
+      "parentUuid": "d56956c4_751aa051",
+      "range": {
+        "startLine": 1721,
+        "startChar": 0,
+        "endLine": 1727,
+        "endChar": 40
+      },
+      "revId": "1d069c5c2879d618d270f9f268f6102555433467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54cad510_131fbcfd",

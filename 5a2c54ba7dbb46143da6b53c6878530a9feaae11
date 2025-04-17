@@ -16,6 +16,24 @@
       "message": "No need to add `CONFIG_INTERCONNECT_MTK_EXTENSION` and `CONFIG_INTERCONNECT_MTK_MMQOS_COMMON` these 2 lines.\nThey\u0027re selected by `CONFIG_INTERCONNECT_MTK_MMQOS_MT8196`.",
       "revId": "5a2c54ba7dbb46143da6b53c6878530a9feaae11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e74088_8e714df9",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek-mt8196.flavour.config",
+        "patchSetId": 28
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-17T07:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12be2f7b_f794f21d",
+      "revId": "5a2c54ba7dbb46143da6b53c6878530a9feaae11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

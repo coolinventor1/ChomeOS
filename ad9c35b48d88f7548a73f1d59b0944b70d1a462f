@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f472f073_a8922eea",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-18T03:58:51Z",
+      "side": 1,
+      "message": "You can replace this with just a call to `regmap_update_bits()`:\n\n```suggestion\n\tregmap_update_bits(jpeg-\u003esmmu_regmap, JPEG_ENC_SMMU_SID,\n\t\t\t   JPG_REG_GUSER_ID_MASK \u003c\u003c JPG_REG_ENC_GUSER_ID_SHIFT,\n\t\t\t   JPG_REG_GUSER_ID_ENC_SID \u003c\u003c JPG_REG_ENC_GUSER_ID_SHIFT);\n```",
+      "range": {
+        "startLine": 1623,
+        "startChar": 0,
+        "endLine": 1628,
+        "endChar": 57
+      },
+      "revId": "ad9c35b48d88f7548a73f1d59b0944b70d1a462f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d93b370_e755545a",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-18T03:58:51Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 1730,
+        "startChar": 0,
+        "endLine": 1735,
+        "endChar": 57
+      },
+      "revId": "ad9c35b48d88f7548a73f1d59b0944b70d1a462f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

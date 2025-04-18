@@ -16,6 +16,41 @@
       "message": "Hi Knox, Fei shao, Pin-yen, I want to remove HDCP Key probe function, it is useless, driver already check HDCP key in anx7625_hdcp_key_load(). Please help to review.",
       "revId": "384d382e805d09d307897da4c0ace3a5b31ac34f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5a3b34_f3a3f466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-18T05:48:24Z",
+      "side": 1,
+      "message": "Pin-yen for a second look",
+      "revId": "384d382e805d09d307897da4c0ace3a5b31ac34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34118080_d821f588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-18T05:48:24Z",
+      "side": 1,
+      "message": "Sure, LGTM",
+      "parentUuid": "8c033b60_fbfd8c6a",
+      "revId": "384d382e805d09d307897da4c0ace3a5b31ac34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

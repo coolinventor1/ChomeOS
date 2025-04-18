@@ -16,6 +16,23 @@
       "message": "AFAICT decoder state returns to free/init state after each frame is decoded?\n\nLater on when upstreaming this change, you might want to check Gstreamer decode process and see if it works correctly.",
       "revId": "98e2d2b63e227817d427b7667b6101fe1cff78e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38275e87_23bc3d69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-04-18T06:02:11Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8717284088373288673) is being automatically retried for the following reasons:\n- Some tests are now retryable:eve-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "98e2d2b63e227817d427b7667b6101fe1cff78e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

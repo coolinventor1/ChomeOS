@@ -405,8 +405,6 @@ static void bw_v1_gpu_power_change_notify(int power_on)
 		return;
 
 	if (!power_on) {
-		gpu_info_buf->ctx = 0; /* turn off gpu qos */
-
 		dev_dbg(ged_dev,
 			"@%s: ctx: %u, frame: %u, freq: %u, job: %u, version: %u\n",
 			__func__, gpu_info_buf->ctx, gpu_info_buf->frame,
@@ -482,6 +480,8 @@ static void _MTKGPUQoS_init(void)
 			dev_info(ged_dev, "@%s: qos-opp-high: %d", __func__,
 				 gpu_opp_high);
 		}
+
+		MTKGPUQoS_mode_ratio(GPU_BW_SPORT_MODE);
 	}
 }
 

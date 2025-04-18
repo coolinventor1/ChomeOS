@@ -309,10 +309,17 @@ static void mtk_cpufreq_register_em(struct cpufreq_policy *policy)
 	struct em_data_callback em_cb = EM_DATA_CB(mtk_cpufreq_get_cpu_power);
 	struct cpufreq_mtk *c = policy->driver_data;
 
-	if (!c->nr_opp) {
+	if (!c || !c->nr_opp) {
 		dev_err(get_cpu_device(policy->cpu),
-			 "%s: %d: CPU%d: Get opp failed\n", __func__, __LINE__,
-			 policy->cpu);
+			"%s: %d: CPU%d: Get opp failed\n", __func__, __LINE__,
+			policy->cpu);
+		return;
+	}
+
+	if (!em_cb.get_cost) {
+		dev_err(get_cpu_device(policy->cpu),
+			"%s: %d: CPU%d: Invalid energy model callback\n", __func__, __LINE__,
+			policy->cpu);
 		return;
 	}
 

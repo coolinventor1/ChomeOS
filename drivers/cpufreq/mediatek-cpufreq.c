@@ -573,7 +573,7 @@ static void mtk_cpu_dvfs_info_release(struct mtk_cpu_dvfs_info *info)
 static int mtk_cpufreq_init(struct cpufreq_policy *policy)
 {
 	struct mtk_cpu_dvfs_info *info;
-	struct cpufreq_frequency_table *freq_table;
+	struct cpufreq_frequency_table *freq_table = NULL;
 	int ret;
 
 	info = mtk_cpu_dvfs_info_lookup(policy->cpu);
@@ -589,6 +589,12 @@ static int mtk_cpufreq_init(struct cpufreq_policy *policy)
 			"failed to init cpufreq table for cpu%d: %d\n",
 			policy->cpu, ret);
 		return ret;
+	}
+
+	if (!freq_table) {
+		dev_err(info->cpu_dev, "cpufreq table for cpu%d is NULL\n",
+			policy->cpu);
+		return -EINVAL;
 	}
 
 	cpumask_copy(policy->cpus, &info->cpus);

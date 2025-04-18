@@ -1107,15 +1107,17 @@ static void svs_set_bank_freq_pct_v3(struct svs_platform *svsp, struct svs_bank 
 			 * freq_pct[0] +
 			 * freq_pct[turn_pt - 7] ~ freq_pct[turn_pt - 1]
 			 */
-			freq_pct30 = svsb->freq_pct[0];
-			shift_byte++;
-			j = turn_pt - 7;
-			for (i = j; i < turn_pt; i++) {
-				b_sft = BITS8 * (shift_byte % REG_BYTES);
-				freq_pct = (shift_byte < REG_BYTES) ?
-					   &freq_pct30 : &freq_pct74;
-				*freq_pct |= (svsb->freq_pct[i] << b_sft);
+			if (turn_pt >= 7) {
+				freq_pct30 = svsb->freq_pct[0];
 				shift_byte++;
+				j = turn_pt - 7;
+				for (i = j; i < turn_pt; i++) {
+					b_sft = BITS8 * (shift_byte % REG_BYTES);
+					freq_pct = (shift_byte < REG_BYTES) ?
+						   &freq_pct30 : &freq_pct74;
+					*freq_pct |= (svsb->freq_pct[i] << b_sft);
+					shift_byte++;
+				}
 			}
 		} else if (bdata->type == SVSB_TYPE_LOW) {
 			/* freq_pct[turn_pt] ~ freq_pct[opp_count - 1] */
@@ -1989,11 +1991,11 @@ static bool svs_mt8183_efuse_parsing(struct svs_platform *svsp,
 		if (ft_pgm <= 1)
 			svsb->volt_flags |= SVSB_INIT01_VOLT_IGNORE;
 
-		svsb->mtdes = svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_MTDES], 8);
-		svsb->bdes = svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_BDES], 8);
-		svsb->mdes = svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_MDES], 8);
-		svsb->dcbdet = svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_DCBDET], 8);
-		svsb->dcmdet = svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_DCMDET], 8);
+		svsb->mtdes = (u16)svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_MTDES], 8);
+		svsb->bdes = (u16)svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_BDES], 8);
+		svsb->mdes = (u16)svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_MDES], 8);
+		svsb->dcbdet = (u16)svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_DCBDET], 8);
+		svsb->dcmdet = (u16)svs_get_fuse_val(svsp->efuse, &dfmap[BDEV_DCMDET], 8);
 
 		switch (bdata->sw_id) {
 		case SVSB_SWID_CPU_LITTLE:

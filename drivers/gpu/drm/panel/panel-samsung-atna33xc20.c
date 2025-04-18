@@ -87,7 +87,7 @@ static int atana33xc20_resume(struct device *dev)
 	struct atana33xc20_panel *p = dev_get_drvdata(dev);
 	int hpd_asserted;
 	int ret;
-
+	pr_info("edptx %s %d\n", __func__, __LINE__);
 	/* T12 (Power off time) is min 500 ms */
 	atana33xc20_wait(p->powered_off_time, 500);
 
@@ -286,7 +286,7 @@ static int atana33xc20_probe(struct dp_aux_ep_device *aux_ep)
 	struct atana33xc20_panel *panel;
 	struct device *dev = &aux_ep->dev;
 	int ret;
-
+	pr_info("edptx %s %d\n", __func__, __LINE__);
 	panel = devm_kzalloc(dev, sizeof(*panel), GFP_KERNEL);
 	if (!panel)
 		return -ENOMEM;

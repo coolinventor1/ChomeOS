@@ -457,7 +457,7 @@ static int panel_edp_prepare_once(struct panel_edp *p)
 	int err;
 	int hpd_asserted;
 	unsigned long hpd_wait_us;
-
+	pr_info("edptx %s %d\n", __func__, __LINE__);
 	panel_edp_wait(p->unprepared_time, p->desc->delay.unprepare);
 
 	err = regulator_enable(p->supply);
@@ -500,7 +500,7 @@ static int panel_edp_prepare_once(struct panel_edp *p)
 			goto error;
 		}
 	}
-
+	msleep(10);
 	p->prepared_time = ktime_get_boottime();
 
 	return 0;
@@ -789,7 +789,7 @@ static int generic_edp_panel_probe(struct device *dev, struct panel_edp *panel)
 	u32 reliable_ms = 0;
 	u32 absent_ms = 0;
 	int ret;
-
+	pr_info("edptx %s %d\n", __func__, __LINE__);
 	desc = devm_kzalloc(dev, sizeof(*desc), GFP_KERNEL);
 	if (!desc)
 		return -ENOMEM;
@@ -814,7 +814,7 @@ static int generic_edp_panel_probe(struct device *dev, struct panel_edp *panel)
 		panel_edp_set_conservative_timings(panel, desc);
 		goto exit;
 	}
-
+	pr_info("edptx %s %d\n", __func__, __LINE__);
 	base_block = drm_edid_read_base_block(panel->ddc);
 	if (base_block) {
 		panel_id = drm_edid_get_panel_id(base_block);

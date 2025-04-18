@@ -2010,7 +2010,8 @@ static int mtk_dp_parse_capabilities(struct mtk_dp *mtk_dp)
 {
 	u8 val;
 	ssize_t ret;
-
+	dump_stack();
+	pr_info("edptx %s %d\n", __func__, __LINE__);
 	/*
 	 * If we're eDP and capabilities were already parsed we can skip
 	 * reading again because eDP panels aren't hotpluggable hence the
@@ -2342,7 +2343,7 @@ static int mtk_dp_wait_hpd_asserted(struct drm_dp_aux *mtk_aux, unsigned long wa
 	struct mtk_dp *mtk_dp = container_of(mtk_aux, struct mtk_dp, aux);
 	u32 val;
 	int ret;
-
+	pr_info("edptx %s %d\n", __func__, __LINE__);
 	if (mtk_dp->data->edp_ver)
 		ret = regmap_read_poll_timeout(mtk_dp->regs, REG_364C_AUX_TX_P0,
 					       val, !!(val & HPD_STATUS_DP_AUX_TX_P0_MASK),
@@ -2484,10 +2485,11 @@ static const struct drm_edid *mtk_dp_edid_read(struct drm_bridge *bridge,
 	if (!enabled) {
 		drm_atomic_bridge_chain_pre_enable(bridge, connector->state->state);
 		mtk_dp_aux_panel_poweron(mtk_dp, true);
+		pr_info("edptx %s %d\n", __func__, __LINE__);
 	}
 
 	drm_edid = drm_edid_read_ddc(connector, &mtk_dp->aux.ddc);
-
+	pr_info("edptx %s %d\n", __func__, __LINE__);
 	/*
 	 * Parse capability here to let atomic_get_input_bus_fmts and
 	 * mode_valid use the capability to calculate sink bitrates.
@@ -2517,6 +2519,7 @@ static const struct drm_edid *mtk_dp_edid_read(struct drm_bridge *bridge,
 	}
 
 	if (!enabled) {
+		pr_info("edptx %s %d\n", __func__, __LINE__);
 		mtk_dp_aux_panel_poweron(mtk_dp, false);
 		drm_atomic_bridge_chain_post_disable(bridge, connector->state->state);
 	}
@@ -2571,6 +2574,7 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 					     to_access, &msg->reply);
 
 		if (ret) {
+			dump_stack();
 			dev_info(mtk_dp->dev,
 				 "Failed to do AUX transfer: %d\n", ret);
 			goto err;
@@ -2611,6 +2615,7 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	int ret;
+	static bool flag = false;
 
 	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
 		dev_err(mtk_dp->dev, "Driver does not provide a connector!");
@@ -2622,6 +2627,11 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
 	if (ret) {
 		dev_err(mtk_dp->dev,
 			"failed to register DP AUX channel: %d\n", ret);
+		if (flag == false) {
+			for(int i = 0; i < 0xfff; i += 4)
+				pr_info("edptx ng case: %x=%x\n", i, mtk_dp_read(mtk_dp, 0x3000 + i));
+		}
+		flag = true;
 		return ret;
 	}
 
@@ -2674,7 +2684,8 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	int ret;
-
+	for(int i = 0; i < 0xfff; i += 4)
+		pr_info("edptx ok case: %x=%x\n", i, mtk_dp_read(mtk_dp, 0x3000 + i));
 	mtk_dp->conn = drm_atomic_get_new_connector_for_encoder(old_state->base.state,
 								bridge->encoder);
 	if (!mtk_dp->conn) {

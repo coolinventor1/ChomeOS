@@ -22,6 +22,23 @@
       },
       "revId": "01cbeda74849a7188bfcfe8222cbcaef896ace19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105b8b87_470075c1",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 4705,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-18T09:52:13Z",
+      "side": 1,
+      "message": "Move this after `power-domains`. Custom properties goes after the common ones.",
+      "revId": "01cbeda74849a7188bfcfe8222cbcaef896ace19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

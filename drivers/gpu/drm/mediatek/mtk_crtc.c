@@ -1866,7 +1866,7 @@ void mtk_crtc_create_crc_cmdq(struct device *dev, struct mtk_crtc_crc *crc)
 	for (i = 0; i < crc->cnt; i++) {
 		crc_pa = crc->pa + i * sizeof(*crc->va);
 
-		if (cmdq_addr_need_offset(crc->cmdq_client.chan, crc_pa))
+		if (cmdq_is_mminfra_gce(crc->cmdq_client.chan, crc_pa))
 			crc_pa += cmdq_get_offset_pa(crc->cmdq_client.chan);
 
 		/* put crc to spr1 register */

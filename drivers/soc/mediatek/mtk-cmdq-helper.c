@@ -203,7 +203,21 @@ static int cmdq_pkt_mask(struct cmdq_pkt *pkt, u32 mask)
 	return cmdq_pkt_append_command(pkt, inst);
 }
 
-int cmdq_pkt_write(struct cmdq_pkt *pkt, u8 subsys, u16 offset, u32 value)
+int cmdq_pkt_write_pa(struct cmdq_pkt *pkt, u8 subsys /*unused*/, u32 pa_base,
+		      u16 offset, u32 value)
+{
+	int err;
+
+	err = cmdq_pkt_assign(pkt, CMDQ_THR_SPR_IDX0, CMDQ_ADDR_HIGH(pa_base));
+	if (err < 0)
+		return err;
+
+	return cmdq_pkt_write_s_value(pkt, CMDQ_THR_SPR_IDX0, CMDQ_ADDR_LOW(offset), value);
+}
+EXPORT_SYMBOL(cmdq_pkt_write_pa);
+
+int cmdq_pkt_write_subsys(struct cmdq_pkt *pkt, u8 subsys, u32 pa_base /*unused*/,
+			  u16 offset, u32 value)
 {
 	struct cmdq_instruction inst = {
 		.op = CMDQ_CODE_WRITE,
@@ -213,10 +227,24 @@ int cmdq_pkt_write(struct cmdq_pkt *pkt, u8 subsys, u16 offset, u32 value)
 	};
 	return cmdq_pkt_append_command(pkt, inst);
 }
-EXPORT_SYMBOL(cmdq_pkt_write);
+EXPORT_SYMBOL(cmdq_pkt_write_subsys);
 
-int cmdq_pkt_write_mask(struct cmdq_pkt *pkt, u8 subsys,
-			u16 offset, u32 value, u32 mask)
+int cmdq_pkt_write_mask_pa(struct cmdq_pkt *pkt, u8 subsys /*unused*/, u32 pa_base,
+			   u16 offset, u32 value, u32 mask)
+{
+	int err;
+
+	err = cmdq_pkt_assign(pkt, CMDQ_THR_SPR_IDX0, CMDQ_ADDR_HIGH(pa_base));
+	if (err < 0)
+		return err;
+
+	return cmdq_pkt_write_s_mask_value(pkt, CMDQ_THR_SPR_IDX0,
+					   CMDQ_ADDR_LOW(offset), value, mask);
+}
+EXPORT_SYMBOL(cmdq_pkt_write_mask_pa);
+
+int cmdq_pkt_write_mask_subsys(struct cmdq_pkt *pkt, u8 subsys, u32 pa_base /*unused*/,
+			       u16 offset, u32 value, u32 mask)
 {
 	u16 offset_mask = offset;
 	int err;
@@ -228,9 +256,9 @@ int cmdq_pkt_write_mask(struct cmdq_pkt *pkt, u8 subsys,
 
 		offset_mask |= CMDQ_WRITE_ENABLE_MASK;
 	}
-	return cmdq_pkt_write(pkt, subsys, offset_mask, value);
+	return cmdq_pkt_write_subsys(pkt, subsys, pa_base, offset_mask, value);
 }
-EXPORT_SYMBOL(cmdq_pkt_write_mask);
+EXPORT_SYMBOL(cmdq_pkt_write_mask_subsys);
 
 int cmdq_pkt_read_s(struct cmdq_pkt *pkt, u16 high_addr_reg_idx, u16 addr_low,
 		    u16 reg_idx)
@@ -319,16 +347,13 @@ int cmdq_pkt_mem_move(struct cmdq_pkt *pkt, dma_addr_t src_addr, dma_addr_t dst_
 	const u16 value_reg_idx = CMDQ_THR_SPR_IDX1;
 	int ret;
 
-	if (!cl) {
-		pr_err("%s %d: pkt->cl is NULL!\n", __func__, __LINE__);
-		return -EINVAL;
+	if (cl) {
+		if (cmdq_is_mminfra_gce(cl->chan, src_addr))
+			src_addr += cmdq_get_offset_pa(cl->chan);
+
+		if (cmdq_is_mminfra_gce(cl->chan, dst_addr))
+			dst_addr += cmdq_get_offset_pa(cl->chan);
 	}
-
-	if (cmdq_addr_need_offset(cl->chan, src_addr))
-		src_addr += cmdq_get_offset_pa(cl->chan);
-
-	if (cmdq_addr_need_offset(cl->chan, dst_addr))
-		dst_addr += cmdq_get_offset_pa(cl->chan);
 
 	/* read the value of src_addr into high_addr_reg_idx */
 	ret = cmdq_pkt_assign(pkt, high_addr_reg_idx, CMDQ_ADDR_HIGH(src_addr));
@@ -445,12 +470,7 @@ int cmdq_pkt_poll_addr(struct cmdq_pkt *pkt, dma_addr_t addr, u32 value, u32 mas
 	u8 use_mask = 0;
 	int ret;
 
-	if (!cl) {
-		pr_err("%s %d: pkt->cl is NULL!\n", __func__, __LINE__);
-		return -EINVAL;
-	}
-
-	if (cmdq_addr_need_offset(cl->chan, addr))
+	if (cl && cmdq_is_mminfra_gce(cl->chan, addr))
 		addr += cmdq_get_offset_pa(cl->chan);
 
 	/*
@@ -536,12 +556,7 @@ int cmdq_pkt_jump_abs(struct cmdq_pkt *pkt, dma_addr_t addr, u8 shift_pa)
 		.offset = CMDQ_JUMP_ABSOLUTE
 	};
 
-	if (!cl) {
-		pr_err("%s %d: pkt->cl is NULL!\n", __func__, __LINE__);
-		return -EINVAL;
-	}
-
-	if (cmdq_addr_need_offset(cl->chan, addr))
+	if (cl && cmdq_is_mminfra_gce(cl->chan, addr))
 		addr += cmdq_get_offset_pa(cl->chan);
 
 	inst.value = addr >> shift_pa;
@@ -693,11 +708,9 @@ int cmdq_sec_pkt_write(struct cmdq_pkt *pkt, u8 subsys, u32 pa_base, u16 offset,
 		       u32 base, u32 base_offset)
 {
 	if (subsys != CMDQ_SUBSYS_INVALID)
-		cmdq_pkt_write(pkt, subsys, offset, base);
-	else {
-		cmdq_pkt_assign(pkt, CMDQ_THR_SPR_IDX0, CMDQ_ADDR_HIGH(pa_base));
-		cmdq_pkt_write_s_value(pkt, CMDQ_THR_SPR_IDX0, CMDQ_ADDR_LOW(offset), base);
-	}
+		cmdq_pkt_write_subsys(pkt, subsys, pa_base, offset, base);
+	else
+		cmdq_pkt_write_pa(pkt, subsys, pa_base, offset, base);
 
 	return cmdq_sec_append_metadata(pkt, type, base, base_offset);
 }

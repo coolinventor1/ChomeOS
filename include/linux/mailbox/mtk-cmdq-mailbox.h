@@ -114,7 +114,31 @@ struct cmdq_task {
 };
 
 u8 cmdq_get_shift_pa(struct mbox_chan *chan);
+
+/**
+ * cmdq_get_offset_pa() - get the offset address of MMINFRA substraction
+ * @chan: mailbox channel
+ *
+ * Since the MMINFRA will make a static subtraction on the address of DRAM
+ * transaction, callers should use this function to get the offset address to
+ * adjust the DRAM address.
+ *
+ * This address offset substraction is tied to the MMINFRA hardware and cannot
+ * be changed.
+ */
 dma_addr_t cmdq_get_offset_pa(struct mbox_chan *chan);
-bool cmdq_addr_need_offset(struct mbox_chan *chan, dma_addr_t addr);
+
+/**
+ * cmdq_is_mminfra_gce() - check if the GCE is located in MMINFRA
+ * @chan: mailbox channel
+ * @addr: the address to be checked
+ *
+ * The MMINFRA GCE will recognize an address greater than DRAM iostart as a
+ * DRAM transaction.
+ *
+ * In order for callers to append mminfra_offset to the DRAM address,
+ * this function is provided to check if the GCE is located in MMINFRA.
+ */
+bool cmdq_is_mminfra_gce(struct mbox_chan *chan, dma_addr_t addr);
 
 #endif /* __MTK_CMDQ_MAILBOX_H__ */

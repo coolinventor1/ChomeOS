@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8188aec8_a2ed9b11",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 3325,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-18T04:00:12Z",
+      "side": 1,
+      "message": "The nodes should be in the order of their addresses. Move them to after the `jpeg-encoder`, since you can\u0027t interleave them with the individual jpeg cores..",
+      "range": {
+        "startLine": 3316,
+        "startChar": 0,
+        "endLine": 3325,
+        "endChar": 0
+      },
+      "revId": "01cbeda74849a7188bfcfe8222cbcaef896ace19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

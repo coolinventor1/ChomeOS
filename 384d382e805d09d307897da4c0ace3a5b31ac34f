@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c033b60_fbfd8c6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2025-04-18T04:18:36Z",
+      "side": 1,
+      "message": "Hi Knox, Fei shao, Pin-yen, I want to remove HDCP Key probe function, it is useless, driver already check HDCP key in anx7625_hdcp_key_load(). Please help to review.",
+      "revId": "384d382e805d09d307897da4c0ace3a5b31ac34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

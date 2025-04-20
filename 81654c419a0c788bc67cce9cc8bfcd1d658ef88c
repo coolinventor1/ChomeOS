@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a3cc41_57698275",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 4071,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T03:47:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a45099f8_0ab8458b",
+      "revId": "81654c419a0c788bc67cce9cc8bfcd1d658ef88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61f5db72_0528cb1c",
@@ -137,6 +155,30 @@
       "side": 1,
       "message": "\u003c\u0026cksys_gp2_clk CLK_CK2_MDP_SEL\u003e,  -\u003emux-mdp\n\u003c\u0026cksys_gp2_clk CLK_CK2_MDP_SEL\u003e, -\u003emux-mml,\nthe 2 both use MDP_SEL.",
       "parentUuid": "61f5db72_0528cb1c",
+      "range": {
+        "startLine": 4247,
+        "startChar": 21,
+        "endLine": 4247,
+        "endChar": 36
+      },
+      "revId": "81654c419a0c788bc67cce9cc8bfcd1d658ef88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b07080_49844951",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 15
+      },
+      "lineNbr": 4247,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T03:47:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92dc5296_72515369",
       "range": {
         "startLine": 4247,
         "startChar": 21,

@@ -96,6 +96,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7de1bd6_9d4a5ffa",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T07:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2135bcd5_ebe28a06",
+      "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dba78145_dc8b2b81",
@@ -109,6 +127,24 @@
       "writtenOn": "2025-04-17T02:18:41Z",
       "side": 1,
       "message": "I don\u0027t think these static functions need this check since the callers of them will do this. Even if mmdvfs_dev might be NULL here, you should access `mmdvfs_dev-\u003emtk_mmdvfs_clks` only after this check.",
+      "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8bda67c_05ca0990",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T07:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dba78145_dc8b2b81",
       "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -130,6 +166,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c084c6_a75da227",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 2271,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T07:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b5f2485_ed4f4657",
+      "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0245ea0a_cf70c189",
@@ -143,6 +197,24 @@
       "writtenOn": "2025-04-17T02:18:41Z",
       "side": 1,
       "message": "indention\n```suggestion\n\t\treturn -ENOMEM;\n```",
+      "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60e4206_5d353322",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 2317,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T07:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0245ea0a_cf70c189",
       "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eccbbdaf_54421607",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T10:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faa49ca7_58dfbbbd",
+      "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "165ead91_484ab0b6",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "371d43e6_069ffb94",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T10:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "165ead91_484ab0b6",
+      "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e36e5e5b_31e9accb",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-04-17T08:35:31Z",
       "side": 1,
       "message": "Can we move this into driver data or dynamic allocate this?",
+      "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82cb5a6_d4ef33bf",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T10:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e36e5e5b_31e9accb",
       "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7121d1a_a9d857a9",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T10:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e0fef5_10f41808",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a551b45f_80b506fb",
@@ -88,6 +166,30 @@
       "writtenOn": "2025-04-17T08:35:31Z",
       "side": 1,
       "message": "Move this into driver data",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ce519e_a54b041d",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T10:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a551b45f_80b506fb",
       "range": {
         "startLine": 46,
         "startChar": 1,
@@ -128,6 +230,30 @@
       "writtenOn": "2025-04-17T08:35:31Z",
       "side": 1,
       "message": "```suggestion\n#if IS_ENABLED(CONFIG_MTK_MMDEBUG)\n\twhile (!mmdebug_is_init_done()) {\n\t\tif (++retry \u003e 100) {\n\t\t\tmtk_mmdvfs_err(pdev, \"mmdebug is not ready yet\");\n\t\t\treturn -ETIMEDOUT;\n\t\t}\n\t\tssleep(1);\n\t}\n#endif\n\tretry \u003d 0;\n```",
+      "range": {
+        "startLine": 1837,
+        "startChar": 0,
+        "endLine": 1845,
+        "endChar": 11
+      },
+      "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac5bc37_4c688079",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1845,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T10:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5951c48_efd43642",
       "range": {
         "startLine": 1837,
         "startChar": 0,

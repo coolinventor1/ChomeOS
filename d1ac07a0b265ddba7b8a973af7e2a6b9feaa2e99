@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9b3fb4_02d5a826",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp-stub.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T10:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61ab8cd7_cead8926",
+      "revId": "d1ac07a0b265ddba7b8a973af7e2a6b9feaa2e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "105ef260_bfc3910b",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-17T08:35:31Z",
       "side": 1,
       "message": "```suggestion\n\tif (!vcp_device) {\n```",
+      "revId": "d1ac07a0b265ddba7b8a973af7e2a6b9feaa2e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "338dfaf4_b1e3e1a1",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T10:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "105ef260_bfc3910b",
       "revId": "d1ac07a0b265ddba7b8a973af7e2a6b9feaa2e99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,30 @@
       "writtenOn": "2025-04-17T08:35:31Z",
       "side": 1,
       "message": "```suggestion\nmodule_platform_driver(mmdebug_vcp_drv)\n```",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 30
+      },
+      "revId": "d1ac07a0b265ddba7b8a973af7e2a6b9feaa2e99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e0fc9f_7be6d033",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-20T10:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "504c1659_df047552",
       "range": {
         "startLine": 232,
         "startChar": 0,

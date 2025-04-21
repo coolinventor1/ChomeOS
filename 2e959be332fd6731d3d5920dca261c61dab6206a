@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf21371e_0997a3bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-21T11:10:46Z",
+      "side": 1,
+      "message": "```suggestion\nWIP: drm/mediatek: dptx: mt8189: fix color abnormal\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "2e959be332fd6731d3d5920dca261c61dab6206a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73fb0529_4005f88d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-21T11:10:46Z",
+      "side": 1,
+      "message": "Use capital character.",
+      "range": {
+        "startLine": 308,
+        "startChar": 8,
+        "endLine": 308,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "562b365e_0f640c7b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+              "range": {
+                "startLine": 261,
+                "startChar": 0,
+                "endLine": 263,
+                "endChar": 0
+              },
+              "replacement": "#define DVO_INTERRUPT_EN\t\t\t0x08\n#define DVO_INTERRUPT_EXT_TG_VDE_END_EN\t\tBIT(16)\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+              "range": {
+                "startLine": 264,
+                "startChar": 0,
+                "endLine": 266,
+                "endChar": 0
+              },
+              "replacement": "#define DVO_CON\t\t\t\t\t0x10\n#define DVO_INTL_EN\t\t\t\tBIT(0)\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+              "range": {
+                "startLine": 267,
+                "startChar": 0,
+                "endLine": 274,
+                "endChar": 0
+              },
+              "replacement": "#define DVO_OUTPUT_SET\t\t\t\t0x18\n#define DVO_OUT_NP_SEL\t\t\t\t0\n#define DVO_OUT_NP_SEL_MASK\t\t\t(0x3 \u003c\u003c 0)\n#define DVO_OUT_BIT\t\t\t\t2\n#define DVO_OUT_BIT_MASK\t\t\t(0x3 \u003c\u003c 2)\n#define DVO_CH_SWAP\t\t\t\t5\n#define DVO_CH_SWAP_MASK\t\t\t(0x7 \u003c\u003c 5)\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+              "range": {
+                "startLine": 275,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "#define DVO_SRC_SIZE\t\t\t\t0x20\n#define DVO_SRC_HSIZE\t\t\t\t0\n#define DVO_SRC_HSIZE_MASK\t\t\tGENMASK(15, 0)\n#define DVO_SRC_VSIZE\t\t\t\t16\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+              "range": {
+                "startLine": 280,
+                "startChar": 0,
+                "endLine": 283,
+                "endChar": 0
+              },
+              "replacement": "#define DVO_PIC_SIZE\t\t\t\t0x24\n#define DVO_PIC_HSIZE\t\t\t\t0\n#define DVO_PIC_VSIZE\t\t\t\t16\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+              "range": {
+                "startLine": 284,
+                "startChar": 0,
+                "endLine": 286,
+                "endChar": 0
+              },
+              "replacement": "#define DVO_OUT_HSIZE\t\t\t\t0x28\n#define DVO_HSIZE_MASK\t\t\t\tGENMASK(15, 0)\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+              "range": {
+                "startLine": 287,
+                "startChar": 0,
+                "endLine": 291,
+                "endChar": 0
+              },
+              "replacement": "#define DVO_TGEN_H0\t\t\t\t0x50\n#define DVO_HFP\t\t\t\t\t0\n#define DVO_HFP_MASK\t\t\t\tGENMASK(15, 0)\n#define DVO_HSYNC\t\t\t\t16\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+              "range": {
+                "startLine": 292,
+                "startChar": 0,
+                "endLine": 295,
+                "endChar": 0
+              },
+              "replacement": "#define DVO_TGEN_H1\t\t\t\t0x54\n#define DVO_HSYNC2ACT\t\t\t\t0\n#define DVO_HACT\t\t\t\t16\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+              "range": {
+                "startLine": 296,
+                "startChar": 0,
+                "endLine": 299,
+                "endChar": 0
+              },
+              "replacement": "#define DVO_TGEN_V0\t\t\t\t0x58\n#define DVO_VFP\t\t\t\t\t0\n#define DVO_VSYNC\t\t\t\t16\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+              "range": {
+                "startLine": 300,
+                "startChar": 0,
+                "endLine": 303,
+                "endChar": 0
+              },
+              "replacement": "#define DVO_TGEN_V1\t\t\t\t0x5c\n#define DVO_VSYNC2ACT\t\t\t\t0\n#define DVO_VACT\t\t\t\t16\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+              "range": {
+                "startLine": 304,
+                "startChar": 0,
+                "endLine": 307,
+                "endChar": 0
+              },
+              "replacement": "#define DVO_TGEN_INFOQ_LATENCY\t\t\t0x80\n#define DVO_INFOQ_START_LATENCY_MASK\t\tGENMASK(15, 0)\n#define DVO_INFOQ_END_LATENCY_MASK\t\tGENMASK(31, 16)\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+              "range": {
+                "startLine": 308,
+                "startChar": 0,
+                "endLine": 311,
+                "endChar": 0
+              },
+              "replacement": "#define DVO_MATRIX_SET\t\t\t\t0x140\n#define DVO_CSC_EN\t\t\t\tBIT(0)\n#define DVO_INT_MTX_SEL_MASK\t\t\tGENMASK(8, 4)\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+              "range": {
+                "startLine": 312,
+                "startChar": 0,
+                "endLine": 315,
+                "endChar": 0
+              },
+              "replacement": "#define DVO_YUV422_SET\t\t\t\t0x170\n#define DVO_YUV422_EN\t\t\t\tBIT(0)\n#define DVO_CRYCB_MAP\t\t\t\tBIT(8)\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+              "range": {
+                "startLine": 316,
+                "startChar": 0,
+                "endLine": 319,
+                "endChar": 0
+              },
+              "replacement": "#define DVO_SHADOW_CTRL\t\t\t\t0x190\n#define DVO_FORCE_COMMIT\t\t\tBIT(0)\n#define DVO_BYPASS_SHADOW\t\t\tBIT(1)\n"
+            },
+            {
+              "path": "drivers/gpu/drm/mediatek/mtk_dpi_regs_v2.h",
+              "range": {
+                "startLine": 320,
+                "startChar": 0,
+                "endLine": 323,
+                "endChar": 0
+              },
+              "replacement": "#define DVO_BUF_CON0\t\t\t\t0x220\n#define DVO_DISP_BUF_EN\t\t\t\tBIT(0)\n#define DVO_FIFO_UNDERFLOW_DONE_BLOCK\t\tBIT(4)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e959be332fd6731d3d5920dca261c61dab6206a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Please avoid using underscores in the compatible string. Also are there any actual hardware differences between the two blocks? Otherwise they should both be \"mediatek,mt8196-jpeg-smmu\".",
       "revId": "108e80ecee4b833ef41aede8220e38d723764ad0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ab91574_1c389c95",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 4741,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-04-21T12:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3009e3b_708bca71",
+      "revId": "108e80ecee4b833ef41aede8220e38d723764ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

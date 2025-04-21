@@ -1,0 +1,214 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80c63c8_0d20d021",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-21T07:57:20Z",
+      "side": 1,
+      "message": "If you check `EM_DATA_CB()`, it always assigns NULL to `.get_cost`, and then the driver can never register the callbacks properly.",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed624fe6_23854bfd",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-21T07:57:20Z",
+      "side": 1,
+      "message": "I think having L597 should suffice Coverity checks.\n\nIIUC if `freq_table` is NULL, then `dev_pm_opp_init_cpufreq_table()` should also returns an error, so you can never enter this error path.",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85166fec_5daa5b3d",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-21T07:57:20Z",
+      "side": 1,
+      "message": "Move `mtk-svs.c` changes to a separate CL. It belongs to another subsystem.",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48737cd8_0076a3bf",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-21T07:57:20Z",
+      "side": 1,
+      "message": "Is it okay that `freq_pct30` becomes unset if `turn_pt \u003c 7` after this change? It\u0027ll be used later in L1135.\n\nAnd what about L1093 - L1102?",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f769436_03624991",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-21T07:57:20Z",
+      "side": 1,
+      "message": "Why? How can `svs_lock` being unlocked after L1391?",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae7ca65f_a211cdec",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1414,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-21T07:57:20Z",
+      "side": 1,
+      "message": "Same, I don\u0027t see why this is needed.",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e810fae_9c570bd1",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-21T07:57:20Z",
+      "side": 1,
+      "message": "Same. If you detected a double unlock that means you have a wrong locking dependency/sequence. You need to fix that properly instead of adding workarounds.",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f661b946_beaae152",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-21T07:57:20Z",
+      "side": 1,
+      "message": "This only makes sense when the entire bank phase updates have to be done all together. Is this the case?",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2544c83c_d8860240",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-21T07:57:20Z",
+      "side": 1,
+      "message": "Why you need a lock during the setup phase, where no one is expected to use the device..?  What errors did Coverity detect?",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c55ef05_9fbb4a72",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-21T07:57:20Z",
+      "side": 1,
+      "message": "Same. All the newly added locking needs proper explanations about why they are needed if you believe they are valid.",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30247b7_be76741b",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1948,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-21T07:57:20Z",
+      "side": 1,
+      "message": "Change ft_pgm and vmin to u32 instead. They are only used locally and should have very little memory impact.",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "841a269c_e6edc436",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-21T07:57:20Z",
+      "side": 1,
+      "message": "u8, since nbit is 8. same for below.",
+      "range": {
+        "startLine": 2006,
+        "startChar": 17,
+        "endLine": 2006,
+        "endChar": 20
+      },
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

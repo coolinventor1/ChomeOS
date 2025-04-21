@@ -319,6 +319,7 @@ static int ufs_mtk_setup_ref_clk(struct ufs_hba *hba, bool on)
 
 	if (host->ref_clk_enabled == on)
 		return 0;
+	dev_err(hba->dev, "%d %s on = %d\n", __LINE__, __func__, on);
 
 	ufs_mtk_ref_clk_notify(on, PRE_CHANGE, res);
 
@@ -376,6 +377,7 @@ static void ufs_mtk_setup_ref_clk_wait_us(struct ufs_hba *hba,
 static void ufs_mtk_dbg_sel(struct ufs_hba *hba)
 {
 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
+	u32 val;
 
 	if (((host->ip_ver >> 16) & 0xFF) >= 0x36) {
 		ufshcd_writel(hba, 0x820820, REG_UFS_DEBUG_SEL);
@@ -383,6 +385,10 @@ static void ufs_mtk_dbg_sel(struct ufs_hba *hba)
 		ufshcd_writel(hba, 0x55555555, REG_UFS_DEBUG_SEL_B1);
 		ufshcd_writel(hba, 0xaaaaaaaa, REG_UFS_DEBUG_SEL_B2);
 		ufshcd_writel(hba, 0xffffffff, REG_UFS_DEBUG_SEL_B3);
+
+		val = ufshcd_readl(hba, 0x22f0);
+		
+		ufshcd_writel(hba, val|0x50, 0x22f0);
 	} else {
 		ufshcd_writel(hba, 0x20, REG_UFS_DEBUG_SEL);
 	}
@@ -1882,6 +1888,7 @@ static int ufs_mtk_system_suspend(struct device *dev)
 	struct ufs_hba *hba = dev_get_drvdata(dev);
 	struct arm_smccc_res res;
 	int ret;
+	dev_err(hba->dev, "%d %s start\n", __LINE__, __func__);
 
 	ret = ufshcd_system_suspend(dev);
 	if (ret)
@@ -1891,7 +1898,7 @@ static int ufs_mtk_system_suspend(struct device *dev)
 
 	if (ufs_mtk_is_rtff_mtcmos(hba))
 		ufs_mtk_mtcmos_ctrl(false, res);
-
+	
 	return 0;
 }
 
@@ -1899,6 +1906,7 @@ static int ufs_mtk_system_resume(struct device *dev)
 {
 	struct ufs_hba *hba = dev_get_drvdata(dev);
 	struct arm_smccc_res res;
+	dev_err(hba->dev, "%d %s start\n", __LINE__, __func__);
 
 	ufs_mtk_dev_vreg_set_lpm(hba, false);
 

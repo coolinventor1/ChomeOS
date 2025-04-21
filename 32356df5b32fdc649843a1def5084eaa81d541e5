@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b35511_934a337a",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-21T07:16:27Z",
+      "side": 1,
+      "message": "I think this function needs to return an error and add an error check here.\n\nIf the SMMU is used but not initialized properly, I assume the JPEG encoder / decoder won\u0027t work, and the SMMU driver will output errors?\n\nBut otherwise the rest looks OK.",
+      "revId": "32356df5b32fdc649843a1def5084eaa81d541e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

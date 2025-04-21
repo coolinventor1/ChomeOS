@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de51096f_82f9a629",
+        "filename": "drivers/cpufreq/mediatek-cpufreq-hw_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-04-21T14:13:48Z",
+      "side": 1,
+      "message": "Sorry, there was a misunderstanding earlier.",
+      "parentUuid": "a80c63c8_0d20d021",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed624fe6_23854bfd",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-04-21T07:57:20Z",
       "side": 1,
       "message": "I think having L597 should suffice Coverity checks.\n\nIIUC if `freq_table` is NULL, then `dev_pm_opp_init_cpufreq_table()` should also returns an error, so you can never enter this error path.",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bccd856_fb9199f3",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-04-21T14:13:48Z",
+      "side": 1,
+      "message": "Okay, I will remove this part.",
+      "parentUuid": "ed624fe6_23854bfd",
       "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b8ca11_6520aa0d",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-04-21T14:13:48Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "85166fec_5daa5b3d",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48737cd8_0076a3bf",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-04-21T07:57:20Z",
       "side": 1,
       "message": "Is it okay that `freq_pct30` becomes unset if `turn_pt \u003c 7` after this change? It\u0027ll be used later in L1135.\n\nAnd what about L1093 - L1102?",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f90cc5_7ccbdba2",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-04-21T14:13:48Z",
+      "side": 1,
+      "message": "I will revise it again",
+      "parentUuid": "48737cd8_0076a3bf",
       "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc1f0e4_01804206",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-04-21T14:13:48Z",
+      "side": 1,
+      "message": "This should be a false positive issue reported by the Coverity tool. I added this to avoid the problem. I will provide feedback on this issue later.",
+      "parentUuid": "6f769436_03624991",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae7ca65f_a211cdec",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-04-21T07:57:20Z",
       "side": 1,
       "message": "Same, I don\u0027t see why this is needed.",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ef5837_fc3a2bc6",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1414,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-04-21T14:13:48Z",
+      "side": 1,
+      "message": "This should be a false positive issue reported by the Coverity tool. I added this to avoid the problem. I will provide feedback on this issue later.",
+      "parentUuid": "ae7ca65f_a211cdec",
       "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb05cf7_a7a5896e",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-04-21T14:13:48Z",
+      "side": 1,
+      "message": "This should be a false positive issue reported by the Coverity tool. I added this to avoid the problem. I will provide feedback on this issue later.",
+      "parentUuid": "4e810fae_9c570bd1",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f661b946_beaae152",
@@ -133,6 +259,24 @@
       "writtenOn": "2025-04-21T07:57:20Z",
       "side": 1,
       "message": "This only makes sense when the entire bank phase updates have to be done all together. Is this the case?",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54cb20d6_d5a72de7",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-04-21T14:13:48Z",
+      "side": 1,
+      "message": "This should be a false positive issue reported by the Coverity tool. I added this to avoid the problem. I will provide feedback on this issue later.",
+      "parentUuid": "f661b946_beaae152",
       "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ec9c33_2a299917",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-04-21T14:13:48Z",
+      "side": 1,
+      "message": "This should be a false positive issue reported by the Coverity tool. I added this to avoid the problem. I will provide feedback on this issue later.",
+      "parentUuid": "2544c83c_d8860240",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c55ef05_9fbb4a72",
@@ -167,6 +329,24 @@
       "writtenOn": "2025-04-21T07:57:20Z",
       "side": 1,
       "message": "Same. All the newly added locking needs proper explanations about why they are needed if you believe they are valid.",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1f5ed0_4b20eaf2",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-04-21T14:13:48Z",
+      "side": 1,
+      "message": "This should be a false positive issue reported by the Coverity tool. I added this to avoid the problem. I will provide feedback on this issue later.",
+      "parentUuid": "6c55ef05_9fbb4a72",
       "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -188,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7111ae_b0d8b095",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1948,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-04-21T14:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e30247b7_be76741b",
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "841a269c_e6edc436",
@@ -201,6 +399,30 @@
       "writtenOn": "2025-04-21T07:57:20Z",
       "side": 1,
       "message": "u8, since nbit is 8. same for below.",
+      "range": {
+        "startLine": 2006,
+        "startChar": 17,
+        "endLine": 2006,
+        "endChar": 20
+      },
+      "revId": "0173d1ae7c719cd5ca7b777b16fc4f27e60f7339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb27813_6299bf24",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 3346633
+      },
+      "writtenOn": "2025-04-21T14:13:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "841a269c_e6edc436",
       "range": {
         "startLine": 2006,
         "startChar": 17,

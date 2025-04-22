@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39839e0a_10646515",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-22T03:45:33Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this return 0? If the variant doesn\u0027t support SMMU (all the old platforms) the SMMU initialization should be skipped. (This option and suggestion pairs with the suggestion for line 434.\n\n```suggestion\n\tif (!master_dev-\u003evariant-\u003esupport_smmu)\n\t\treturn 0;\n```\n\n\nOr you move this check outside.\n\nAlso `master_dev-\u003evariant-\u003esupport_smmu` is a boolean. Why would you use `PTR_ERR()` on it...",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 52
+      },
+      "revId": "65a6bf12871a19b297aef327e1d614f938ba233f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f467e0_c6812f8b",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-22T03:45:33Z",
+      "side": 1,
+      "message": "Normally we would first assign to a temporary local variable, and only assign it to the actual variable if it succeeds. That way you avoid reverting the change in the instance data. But if it\u0027s erroring out of the probe function anyway, the current style is probably OK.",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 2
+      },
+      "revId": "65a6bf12871a19b297aef327e1d614f938ba233f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f156992_267b1681",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-22T03:45:33Z",
+      "side": 1,
+      "message": "That\u0027s not how you check return values from functions ...\n\nEither you first check if SMMU support is needed, and branch in to call the function (and skip the check in the function itself), or you make the function return 0 (success) if SMMU support is not needed.\n\nThe suggestion below is the second option.\n```suggestion\n\tret \u003d mtk_jpegenc_smmu_init(dev);\n\tif (ret)\n\t\treturn ret;\n```",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 35
+      },
+      "revId": "65a6bf12871a19b297aef327e1d614f938ba233f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

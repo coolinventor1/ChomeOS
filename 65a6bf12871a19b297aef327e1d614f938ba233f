@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "19e6a1dc_59ac08f6",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-04-22T06:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39839e0a_10646515",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 52
+      },
+      "revId": "65a6bf12871a19b297aef327e1d614f938ba233f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "48f467e0_c6812f8b",
         "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c",
         "patchSetId": 7
@@ -60,6 +84,30 @@
       "writtenOn": "2025-04-22T03:45:33Z",
       "side": 1,
       "message": "That\u0027s not how you check return values from functions ...\n\nEither you first check if SMMU support is needed, and branch in to call the function (and skip the check in the function itself), or you make the function return 0 (success) if SMMU support is not needed.\n\nThe suggestion below is the second option.\n```suggestion\n\tret \u003d mtk_jpegenc_smmu_init(dev);\n\tif (ret)\n\t\treturn ret;\n```",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 35
+      },
+      "revId": "65a6bf12871a19b297aef327e1d614f938ba233f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02946e33_cf469f02",
+        "filename": "drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-04-22T06:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f156992_267b1681",
       "range": {
         "startLine": 434,
         "startChar": 0,

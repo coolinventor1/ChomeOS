@@ -50,6 +50,29 @@
       "message": "Should you set the parent back to armpll even if clk_set_rate fail?",
       "revId": "41bf3e825815194d4e8ecfde59224dc9b88b2ad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d7390a_3854b84f",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-22T08:13:22Z",
+      "side": 1,
+      "message": "You need to revert the `clk_set_parent()` i.e. change back to the CPU PLL. Otherwise the CPUs are stuck at some different (possibly lower) frequency.",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 13
+      },
+      "revId": "41bf3e825815194d4e8ecfde59224dc9b88b2ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

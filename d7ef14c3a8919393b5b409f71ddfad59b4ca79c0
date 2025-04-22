@@ -16,6 +16,24 @@
       "message": "Is this needed? It looks like the driver doesn\u0027t read this property?",
       "revId": "d7ef14c3a8919393b5b409f71ddfad59b4ca79c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5bff90a_a6a0f19e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 51
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-04-22T05:12:31Z",
+      "side": 1,
+      "message": "This setting is necessary to ensure that the GPU QoS driver completes its probe initialization before the GED driver.",
+      "parentUuid": "43a8354f_2cd98f82",
+      "revId": "d7ef14c3a8919393b5b409f71ddfad59b4ca79c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

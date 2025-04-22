@@ -33,6 +33,23 @@
       "message": "Note that these code are in the upstream already, so the fixes should go upstream as well.",
       "revId": "41bf3e825815194d4e8ecfde59224dc9b88b2ad6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2cd04c0_6ed97de9",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-22T07:19:43Z",
+      "side": 1,
+      "message": "Should you set the parent back to armpll even if clk_set_rate fail?",
+      "revId": "41bf3e825815194d4e8ecfde59224dc9b88b2ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

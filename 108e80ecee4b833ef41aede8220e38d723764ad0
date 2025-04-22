@@ -52,6 +52,24 @@
       "parentUuid": "8ab91574_1c389c95",
       "revId": "108e80ecee4b833ef41aede8220e38d723764ad0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f52117b_dc01dff2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 4741,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2025-04-22T03:09:01Z",
+      "side": 1,
+      "message": "I have fix compatible name as \"mediatek,mt8196-jpeg_smmu\", \"syscon\" for jpeg_smmu0 and jpeg_smmu1 in patchset 6.\n\nThanks.",
+      "parentUuid": "9a0d718a_ea1af8ad",
+      "revId": "108e80ecee4b833ef41aede8220e38d723764ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

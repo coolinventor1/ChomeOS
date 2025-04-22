@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b175072_f5c15e94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2025-04-22T07:35:58Z",
+      "side": 1,
+      "message": "Hi Sirius, please help squash to CL:6171911",
+      "revId": "47d4f67461ff5f558d17e1bb8ad8cb408bd9c861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

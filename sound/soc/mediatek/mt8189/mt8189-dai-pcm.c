@@ -10,6 +10,7 @@
 #include <sound/pcm_params.h>
 #include "mt8189-afe-common.h"
 #include "mt8189-interconnection.h"
+#include "mt8189-afe-clk.h"
 
 enum AUD_TX_LCH_RPT {
 	AUD_TX_LCH_RPT_NO_REPEAT = 0,
@@ -90,6 +91,51 @@ enum AUD_PCM1_1x_EN_SLAVE_MODE {
 	PCM1_SLAVE_1x_EN = 2,
 };
 
+enum {
+	PCM_8K = 0,
+	PCM_16K = 4,
+	PCM_32K = 8,
+	PCM_48K = 10
+};
+
+static unsigned int pcm_1x_rate_transform(struct device *dev,
+					  unsigned int rate)
+{
+	switch (rate) {
+	case 8000:
+		return PCM_8K;
+	case 16000:
+		return PCM_16K;
+	case 32000:
+		return PCM_32K;
+	case 48000:
+		return PCM_48K;
+	default:
+		dev_info(dev, "rate %u invalid, use %d!!!\n",
+			 rate, PCM_48K);
+		return PCM_48K;
+	}
+}
+
+static unsigned int pcm_rate_transform(struct device *dev,
+				       unsigned int rate)
+{
+	switch (rate) {
+	case 8000:
+		return MTK_AFE_PCM_RATE_8K;
+	case 16000:
+		return MTK_AFE_PCM_RATE_16K;
+	case 32000:
+		return MTK_AFE_PCM_RATE_32K;
+	case 48000:
+		return MTK_AFE_PCM_RATE_48K;
+	default:
+		dev_info(dev, "rate %u invalid, use %d\n",
+			 rate, MTK_AFE_PCM_RATE_48K);
+		return MTK_AFE_PCM_RATE_48K;
+	}
+}
+
 /* dai component */
 static const struct snd_kcontrol_new mtk_pcm_0_playback_ch1_mix[] = {
 	SOC_DAPM_SINGLE_AUTODISABLE("ADDA_UL_CH1", AFE_CONN096_0,
@@ -132,10 +178,26 @@ static int mtk_pcm_en_event(struct snd_soc_dapm_widget *w,
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
-		// mt8189_afe_gpio_request(afe, true, MT8189_DAI_PCM_0, 0);
+		/* audio apll1 on */
+		regmap_update_bits(afe->regmap, AUDIO_ENGEN_CON0,
+				   AUDIO_APLL1_EN_ON_MASK_SFT,
+				   0x1 << AUDIO_APLL1_EN_ON_SFT);
+
+		/* audio apll2 on */
+		regmap_update_bits(afe->regmap, AUDIO_ENGEN_CON0,
+				   AUDIO_APLL2_EN_ON_MASK_SFT,
+				   0x1 << AUDIO_APLL2_EN_ON_SFT);
 		break;
 	case SND_SOC_DAPM_POST_PMD:
-		// mt8189_afe_gpio_request(afe, false, MT8189_DAI_PCM_0, 0);
+		/* audio apll1 off */
+		regmap_update_bits(afe->regmap, AUDIO_ENGEN_CON0,
+				   AUDIO_APLL1_EN_ON_MASK_SFT,
+				   0x0);
+
+		/* audio apll2 off */
+		regmap_update_bits(afe->regmap, AUDIO_ENGEN_CON0,
+				   AUDIO_APLL2_EN_ON_MASK_SFT,
+				   0x0);
 		break;
 	default:
 		break;
@@ -187,25 +249,6 @@ static const struct snd_soc_dapm_route mtk_dai_pcm_routes[] = {
 	{"PCM_0_PB_CH4", "DL_24CH_CH1", "DL_24CH"},
 };
 
-static unsigned int pcm_rate_transform(struct device *dev,
-				       unsigned int rate)
-{
-	switch (rate) {
-	case 8000:
-		return MTK_AFE_PCM_RATE_8K;
-	case 16000:
-		return MTK_AFE_PCM_RATE_16K;
-	case 32000:
-		return MTK_AFE_PCM_RATE_32K;
-	case 48000:
-		return MTK_AFE_PCM_RATE_48K;
-	default:
-		dev_info(dev, "rate %u invalid, use %d\n",
-			 rate, MTK_AFE_PCM_RATE_48K);
-		return MTK_AFE_PCM_RATE_48K;
-	}
-}
-
 /* dai ops */
 static int mtk_dai_pcm_hw_params(struct snd_pcm_substream *substream,
 				 struct snd_pcm_hw_params *params,
@@ -214,33 +257,49 @@ static int mtk_dai_pcm_hw_params(struct snd_pcm_substream *substream,
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	unsigned int rate = params_rate(params);
 	unsigned int rate_reg = pcm_rate_transform(afe->dev, rate);
+	unsigned int x_rate_reg = pcm_1x_rate_transform(afe->dev, rate);
 	unsigned int pcm_con0 = 0;
 	unsigned int pcm_con1 = 0;
+	unsigned int playback_active = 0;
+	unsigned int capture_active = 0;
+	struct snd_soc_dapm_widget *playback_widget =
+		snd_soc_dai_get_widget(dai, SNDRV_PCM_STREAM_PLAYBACK);
+	struct snd_soc_dapm_widget *capture_widget =
+		snd_soc_dai_get_widget(dai, SNDRV_PCM_STREAM_CAPTURE);
 
-	dev_info(afe->dev, "%s(), id %d, stream %d, rate %d, rate_reg %d, widget active p %d, c %d\n",
-		 __func__,
+	if (playback_widget)
+		playback_active = playback_widget->active;
+	if (capture_widget)
+		capture_active = capture_widget->active;
+	dev_info(afe->dev,
+		"id %d, stream %d, rate %d, rate_reg %d, widget active p %d, c %d\n",
 		 dai->id,
 		 substream->stream,
 		 rate,
 		 rate_reg,
-		 dai->stream[SNDRV_PCM_STREAM_PLAYBACK].active,
-		 dai->stream[SNDRV_PCM_STREAM_CAPTURE].active);
+		 playback_active,
+		 capture_active);
 
+	if (playback_active || capture_active)
+		return 0;
 	switch (dai->id) {
 	case MT8189_DAI_PCM_0:
+		pcm_con0 |= APLL << PCM0_HDEN_SFT;
 		pcm_con0 |= AUD_BCLK_OUT_INV_NO_INVERSE << PCM0_BCLK_OUT_INV_SFT;
 		pcm_con0 |= AUD_TX_LCH_RPT_NO_REPEAT << PCM0_TX_LCH_RPT_SFT;
 		pcm_con0 |= AUD_VBT_16K_MODE_DISABLE << PCM0_VBT_16K_MODE_SFT;
-		pcm_con1 |= AUD_EXT_MODEM_SELECT_INTERNAL << PCM0_EXT_MODEM_SFT;
 		pcm_con0 |= 0 << PCM0_SYNC_LENGTH_SFT;
 		pcm_con0 |= AUD_PCM_ONE_BCK_CYCLE_SYNC << PCM0_SYNC_TYPE_SFT;
-		pcm_con1 |= AUD_BT_MODE_DUAL_MIC_ON_TX << PCM0_BT_MODE_SFT;
 		pcm_con0 |= AUD_PCM_AFIFO_AFIFO << PCM0_BYP_ASRC_SFT;
 		/* no pcm0 on IPM2.0 only for lpbk debug */
 		pcm_con0 |= AUD_PCM_CLOCK_MASTER_MODE << PCM0_SLAVE_SFT;
 		pcm_con0 |= rate_reg << PCM0_MODE_SFT;
-		/* pcm_con0 |= AUD_PCM_FMT_PCM_MODE_B << PCM0_FMT_SFT; */
 		pcm_con0 |= AUD_PCM_FMT_I2S << PCM0_FMT_SFT;
+
+		pcm_con1 |= AUD_EXT_MODEM_SELECT_INTERNAL << PCM0_EXT_MODEM_SFT;
+		pcm_con1 |= AUD_BT_MODE_DUAL_MIC_ON_TX << PCM0_BT_MODE_SFT;
+		pcm_con1 |= HOPPING_26M << PCM0_1X_EN_DOMAIN_SFT;
+		pcm_con1 |= x_rate_reg << PCM0_1X_EN_MODE_SFT;
 
 		regmap_update_bits(afe->regmap, AFE_PCM0_INTF_CON0,
 				   0xfffffffe, pcm_con0);
@@ -252,7 +311,6 @@ static int mtk_dai_pcm_hw_params(struct snd_pcm_substream *substream,
 			 __func__, dai->id);
 		return -EINVAL;
 	}
-
 	return 0;
 }
 

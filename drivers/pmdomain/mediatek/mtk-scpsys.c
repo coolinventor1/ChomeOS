@@ -2618,7 +2618,7 @@ static const struct scp_domain_data scp_domain_mt8189_spm_data[] = {
 		.ctl_offs = 0xE80,
 		.sram_pdn_bits = GENMASK(8, 8),
 		.sram_pdn_ack_bits = GENMASK(12, 12),
-		.caps = MTK_SCPD_IS_PWR_CON_ON | MTK_SCPD_KEEP_DEFAULT_OFF | MT8189_DEFAULT_CAP,
+		.caps = MTK_SCPD_IS_PWR_CON_ON | MT8189_DEFAULT_CAP,
 	},
 	[MT8189_POWER_DOMAIN_SCP_CORE] = {
 		.name = "scp-core",

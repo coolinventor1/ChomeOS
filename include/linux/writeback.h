@@ -363,11 +363,17 @@ extern int dirty_background_ratio_handler(struct ctl_table *table, int write,
 extern int dirty_background_bytes_handler(struct ctl_table *table, int write,
 		void __user *buffer, size_t *lenp,
 		loff_t *ppos);
+int dirty_background_ratio_max_bytes_handler(struct ctl_table *table,
+		int write, void *buffer, size_t *lenp,
+		loff_t *ppos);
 extern int dirty_ratio_handler(struct ctl_table *table, int write,
 		void __user *buffer, size_t *lenp,
 		loff_t *ppos);
 extern int dirty_bytes_handler(struct ctl_table *table, int write,
 		void __user *buffer, size_t *lenp,
+		loff_t *ppos);
+int dirty_max_bytes_handler(struct ctl_table *table,
+		int write, void *buffer, size_t *lenp,
 		loff_t *ppos);
 int dirtytime_interval_handler(struct ctl_table *table, int write,
 			       void __user *buffer, size_t *lenp, loff_t *ppos);

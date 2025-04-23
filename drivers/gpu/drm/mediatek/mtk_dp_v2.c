@@ -681,6 +681,19 @@ static bool mtk_dp_aux_write_dpcd_v2(struct mtk_dp *mtk_dp, u8 cmd,
 	size_t remain = 0;
 	size_t loop = 0;
 
+	/*
+	 * TODO(b:412891831): We observed series of write attempts to DPCD
+	 * address 0xa00. It's not found on DP2.0 spec and seems to be a
+	 * vendor-specific address. The write operation caused external display
+	 * detection to starve and fail.
+	 * Skipping writing to that particular address. Revert this when root
+	 * cause is found.
+	 **/
+	if (dpcd_addr == 0xa00) {
+		dev_info(mtk_dp->dev, "[DPTX] [AUX] skip unknown dpcd_addr 0xa00\n");
+		return true;
+	}
+
 	if (length > DP_AUX_MAX_PAYLOAD_BYTES) {
 		times = length / DP_AUX_MAX_PAYLOAD_BYTES;
 		remain = length % DP_AUX_MAX_PAYLOAD_BYTES;

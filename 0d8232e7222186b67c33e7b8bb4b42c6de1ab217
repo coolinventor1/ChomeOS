@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892d67f3_dd001a26",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 71
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-23T07:12:24Z",
+      "side": 0,
+      "message": "Why remove these?\n\nThis is not explained in the commit message.",
+      "range": {
+        "startLine": 1217,
+        "startChar": 0,
+        "endLine": 1220,
+        "endChar": 53
+      },
+      "revId": "0d8232e7222186b67c33e7b8bb4b42c6de1ab217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

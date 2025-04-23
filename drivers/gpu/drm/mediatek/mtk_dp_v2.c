@@ -681,6 +681,19 @@ static bool mtk_dp_aux_write_dpcd_v2(struct mtk_dp *mtk_dp, u8 cmd,
 	size_t remain = 0;
 	size_t loop = 0;
 
+	/*
+	 * TODO(b:412891831): We observed some MSI displays do AUX DPCD 0xa00
+	 * write repeatedly, which is likely a vendor-specific address as it's
+	 * not in DP 2.0 spec.
+	 * The repeated write operations cause external display detection to
+	 * starve and fail, so skip writing to that particular DPCD address.
+	 * Revert this when the root cause is found.
+	 **/
+	if (dpcd_addr == 0xa00) {
+		dev_dbg(mtk_dp->dev, "[DPTX] [AUX] skip quirky dpcd_addr 0xa00\n");
+		return true;
+	}
+
 	if (length > DP_AUX_MAX_PAYLOAD_BYTES) {
 		times = length / DP_AUX_MAX_PAYLOAD_BYTES;
 		remain = length % DP_AUX_MAX_PAYLOAD_BYTES;

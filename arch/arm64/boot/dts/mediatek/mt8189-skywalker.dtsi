@@ -113,6 +113,30 @@
 		vin-supply = <&pp3300_z1>;
 	};
 
+	/* system wide 5.0V power rail */
+	pp5000_z1: regulator-pp5000-z1 {
+		compatible = "regulator-fixed";
+		regulator-name = "pp5000_z1";
+		/* EN_PP5000_Z1 controlled by EC */
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		vin-supply = <&ppvar_sys>;
+	};
+
+	/* separately switched 5.0V power rail */
+	pp5000_usb: regulator-pp5000-usb {
+		compatible = "regulator-fixed";
+		regulator-name = "pp5000_usb";
+		regulator-always-on;
+		enable-active-high;
+		gpio = <&pio 131 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&usb_init_done_pins>;
+		vin-supply = <&pp5000_z1>;
+	};
+
 	connector-hdmi {
 		compatible = "hdmi-connector";
 		label = "hdmi";
@@ -145,6 +169,26 @@
 			compatible = "shared-dma-pool";
 			reg = <0 0x50000000 0 0x2900000>;
 			no-map;
+		};
+	};
+
+	usb-a-connector {
+		vbus-supply = <&pp5000_usb>;
+
+		ports {
+			port@0 {
+				reg = <0>;
+				usb_a_hs_in: endpoint {
+					remote-endpoint = <&usb_a_hs_out>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				usb_a_ss_in: endpoint {
+					remote-endpoint = <&usb_a_ss_out>;
+				};
+			};
 		};
 	};
 };
@@ -1144,6 +1188,13 @@ ap_i2c_tchpad: &i2c7 {
 		};
 	};
 
+	usb_init_done_pins: usb-init-done-pins {
+		pins-enable {
+			pinmux = <PINMUX_GPIO131__FUNC_GPIO131>;
+			output-low;
+		};
+	};
+
 	wifi_pins: wifi-pins {
 		pins-wifi-kill {
 			pinmux = <PINMUX_GPIO146__FUNC_GPIO146>;
@@ -1499,8 +1550,41 @@ ap_i2c_tchpad: &i2c7 {
 };
 
 &xhci3 {
-	vbus-supply = <&pp3300_s3>;
 	status = "okay";
+
+	/* 2.x hub on port 1 */
+	usb_hub_2_x: hub@1 {
+		compatible = "usbbda,5411";
+		reg = <1>;
+		vdd-supply = <&pp3300_s3>;
+		peer-hub = <&usb_hub_3_x>;
+
+		ports {
+			port@3 {
+				reg = <3>;
+				usb_a_hs_out: endpoint {
+					remote-endpoint = <&usb_a_hs_in>;
+				};
+			};
+		};
+	};
+
+	/* 3.x hub on port 2 */
+	usb_hub_3_x: hub@2 {
+		compatible = "usbbda,411";
+		reg = <2>;
+		vdd-supply = <&pp3300_s3>;
+		peer-hub = <&usb_hub_2_x>;
+
+		ports {
+			port@3 {
+				reg = <3>;
+				usb_a_ss_out: endpoint {
+					remote-endpoint = <&usb_a_ss_in>;
+				};
+			};
+		};
+	};
 };
 
 &xhci4 {

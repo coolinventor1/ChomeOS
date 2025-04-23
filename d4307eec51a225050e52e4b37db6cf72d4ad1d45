@@ -33,6 +33,23 @@
       "message": "Thanks Zhengqiao.",
       "revId": "d4307eec51a225050e52e4b37db6cf72d4ad1d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d20561f_f1ff8b1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-23T02:38:25Z",
+      "side": 1,
+      "message": "Thanks for quickly handling the merge request.",
+      "revId": "d4307eec51a225050e52e4b37db6cf72d4ad1d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

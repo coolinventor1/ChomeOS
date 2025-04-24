@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ac3c04_ee7c7c0b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-04-24T08:30:21Z",
+      "side": 1,
+      "message": "hi,\n\nthis issue will all be fixed in next cl version.",
+      "parentUuid": "983cdedd_881ab02e",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 3
+      },
+      "revId": "802d6696813a18c54068a42a65483b0f87544d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2db123a2_e7f5c749",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-24T04:27:06Z",
       "side": 1,
       "message": "Use `-` instead of `_`. Also, this is not described in the bindings.",
+      "range": {
+        "startLine": 481,
+        "startChar": 26,
+        "endLine": 481,
+        "endChar": 35
+      },
+      "revId": "802d6696813a18c54068a42a65483b0f87544d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0baa14e9_52409c30",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-04-24T08:30:21Z",
+      "side": 1,
+      "message": "hi,\n\nthis issue will all be fixed in next cl version.",
+      "parentUuid": "2db123a2_e7f5c749",
       "range": {
         "startLine": 481,
         "startChar": 26,
@@ -294,6 +342,30 @@
           ]
         }
       ],
+      "revId": "802d6696813a18c54068a42a65483b0f87544d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "659a548d_ca4958df",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1513323
+      },
+      "writtenOn": "2025-04-24T08:30:21Z",
+      "side": 1,
+      "message": "hi,\n\nthis clocks already be removed.",
+      "parentUuid": "8d4ccfe5_bb41761b",
+      "range": {
+        "startLine": 484,
+        "startChar": 14,
+        "endLine": 484,
+        "endChar": 20
+      },
       "revId": "802d6696813a18c54068a42a65483b0f87544d92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

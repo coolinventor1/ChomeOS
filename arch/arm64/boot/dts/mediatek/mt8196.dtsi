@@ -4459,7 +4459,10 @@
 			      <0 0x10645000 0 0x1000>,   /* EMI_INFRA_AO_BCRM */
 			      <0 0x10646000 0 0x1000>,   /* EMI_INFRA_AO_MEM */
 			      <0 0x10648000 0 0x1000>,   /* EMI_INFRA_CFG */
-			      <0 0x1c004000 0 0x10000>;  /* SLEEP */
+			      <0 0x1c004000 0 0x10000>,  /* SLEEP */
+			      <0 0x001143c0 0 0x4>,
+			      <0 0x0011416c 0 0x4>;
+
 			reg-names = "mfg_top_config",
 				    "mfg_smmu",
 				    "mfg_vgpu_bus_trk",
@@ -4490,7 +4493,9 @@
 				    "emi_infra_ao_bcrm",
 				    "emi_infra_ao_mem",
 				    "emi_infra_cfg",
-				    "sleep";
+				    "sleep",
+				    "gpueb_prethrottle_0_reg",
+				    "gpueb_prethrottle_1_reg";
 			gpufreq-wrapper-supply = <&gpufreq_wrapper>;
 		};
 

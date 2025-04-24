@@ -1530,6 +1530,23 @@ static int __gpufreq_init_platform_info(struct platform_device *pdev)
 	/* set chip version */
 	g_eco_version = (DRV_Reg32(MFG_VCORE_AO_MT8196_ID_CON) == 0x101) ? MT8196_B0 : MT8196_A0;
 
+
+	void __iomem *thermal_0_reg = NULL;
+	void __iomem *thermal_1_reg = NULL;
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "gpueb_prethrottle_0_reg");
+	if (res)
+		thermal_0_reg = devm_ioremap(gpufreq_dev, res->start, resource_size(res));
+
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "gpueb_prethrottle_1_reg");
+	if (res)
+		thermal_1_reg = devm_ioremap(gpufreq_dev, res->start, resource_size(res));
+
+	if (thermal_0_reg)
+		DRV_WriteReg32(thermal_0_reg, 0);
+
+	if (thermal_1_reg)
+		DRV_WriteReg32(thermal_1_reg, 0);
+
 	ret = GPUFREQ_SUCCESS;
 
 done:

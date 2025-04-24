@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b2e0f8_2af73562",
+        "filename": "drivers/char/ipmi/ipmi_msghandler.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3046,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2025-04-24T17:49:39Z",
+      "side": 1,
+      "message": "Masami, sorry for not commenting earlier. These changes are not strictly needed as the setting happens before device is registered, so there is no chance setting driver pointer will race with uevent_show().",
+      "revId": "2eb84b5e3c40e6b6d28f84d807a942d74aacfe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "817d1199_ce2dbd99",
+        "filename": "drivers/input/gameport/gameport.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2025-04-24T17:49:39Z",
+      "side": 1,
+      "message": "This change and one below are appropriate, thjanks. Maybe send a patch to me since Greg merged the original one for the driver core?",
+      "revId": "2eb84b5e3c40e6b6d28f84d807a942d74aacfe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e10d16f_deb7d7d7",
+        "filename": "drivers/input/serio/serio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2025-04-24T17:49:39Z",
+      "side": 1,
+      "message": "Same here, thanks for spotting.",
+      "revId": "2eb84b5e3c40e6b6d28f84d807a942d74aacfe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f45d2da_8d427386",
+        "filename": "drivers/memstick/core/memstick.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2025-04-24T17:49:39Z",
+      "side": 1,
+      "message": "I wonder if this needs to be here at all. Why is this code not relying on the driver core to clear driver pointer like everyone else does?",
+      "revId": "2eb84b5e3c40e6b6d28f84d807a942d74aacfe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "120cc653_c1569e6b",
+        "filename": "drivers/net/wireless/mac80211_hwsim.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2025-04-24T17:49:39Z",
+      "side": 1,
+      "message": "Yeah, need this one since we are setting driver after creating the device.\n\nI\u0027d take another look to see if we could set up driver together with creating the device...",
+      "revId": "2eb84b5e3c40e6b6d28f84d807a942d74aacfe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb1bc95_5d55bec7",
+        "filename": "drivers/phy/tegra/xusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2025-04-24T17:49:39Z",
+      "side": 1,
+      "message": "Woah!",
+      "revId": "2eb84b5e3c40e6b6d28f84d807a942d74aacfe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

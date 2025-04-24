@@ -16,6 +16,24 @@
       "message": "I think this might result in a longer sleep?\n\n```\n * flseep() selects the best mechanism that will provide maximum 25% slack\n * to the requested sleep duration. Therefore it uses:\n...\n * * usleep_range() for sleep durations which would lead with the usage of\n *   msleep() to a slack larger than 25%. This depends on the granularity of\n *   jiffies.\n...\n * Note: When %CONFIG_HIGH_RES_TIMERS is not set, all sleeps are processed with\n * the granularity of jiffies and the slack might exceed 25% especially for\n * short sleep durations.\n```",
       "revId": "e424eed5808fff5ea7a21bdb56a45c75688ce9d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c17d3734_93d0bc15",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-24T07:36:05Z",
+      "side": 1,
+      "message": "Acknowledged, I restored some and only change very short delays to udelay().",
+      "parentUuid": "43609216_f533d489",
+      "revId": "e424eed5808fff5ea7a21bdb56a45c75688ce9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

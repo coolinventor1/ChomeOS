@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c655e4d3_cbb1c85e",
+        "filename": "drivers/char/ipmi/ipmi_msghandler.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3046,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2025-04-24T22:47:16Z",
+      "side": 1,
+      "message": "OK, thanks for the confirmation!",
+      "parentUuid": "72b2e0f8_2af73562",
+      "revId": "2eb84b5e3c40e6b6d28f84d807a942d74aacfe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "817d1199_ce2dbd99",
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "241120fb_00c1ab75",
+        "filename": "drivers/memstick/core/memstick.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2025-04-24T22:47:16Z",
+      "side": 1,
+      "message": "Yeah, maybe we need to clean up the code on upstream kernel.",
+      "parentUuid": "1f45d2da_8d427386",
+      "revId": "2eb84b5e3c40e6b6d28f84d807a942d74aacfe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "120cc653_c1569e6b",
         "filename": "drivers/net/wireless/mac80211_hwsim.c",
         "patchSetId": 2
@@ -99,6 +135,24 @@
       "writtenOn": "2025-04-24T17:49:39Z",
       "side": 1,
       "message": "Woah!",
+      "revId": "2eb84b5e3c40e6b6d28f84d807a942d74aacfe5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84db08cd_c1ec9fae",
+        "filename": "drivers/phy/tegra/xusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2025-04-24T22:47:16Z",
+      "side": 1,
+      "message": "It might be better to store once on a local variable and check it.",
+      "parentUuid": "adb1bc95_5d55bec7",
       "revId": "2eb84b5e3c40e6b6d28f84d807a942d74aacfe5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c679d7c4_ab9c4c60",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-24T17:04:01Z",
+      "side": 1,
+      "message": "I think you shouldn\u0027t change the clock rate if the previous set parent failed?",
+      "revId": "afa50ad1c3b68bebf262fe3ef97d9563a9355757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

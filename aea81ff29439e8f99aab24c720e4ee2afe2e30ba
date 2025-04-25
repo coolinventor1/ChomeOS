@@ -16,6 +16,24 @@
       "message": "Can we land everything else in this CL besides this hunk to this file?",
       "revId": "aea81ff29439e8f99aab24c720e4ee2afe2e30ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "612cd839_31bdff60",
+        "filename": "mm/mmap.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2025-04-25T22:35:12Z",
+      "side": 1,
+      "message": "Andy, can you make this change?  This hunk could be a separate change.\n\nIt was mentioned offline that this could be an issue on Android GKI.  It looks like GKI already exports the symbol for the exact reason, https://android.googlesource.com/kernel/common/+/0291c4ad9365e13d1ab4efeb6126d84f983bfb1d.",
+      "parentUuid": "c6c03d05_ae73322a",
+      "revId": "aea81ff29439e8f99aab24c720e4ee2afe2e30ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

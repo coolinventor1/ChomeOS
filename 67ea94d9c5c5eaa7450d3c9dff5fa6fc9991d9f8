@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4cfdd84_cb49deb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-25T03:42:32Z",
+      "side": 1,
+      "message": "Drop, kernel repos don\u0027t use BRANCH\u003d",
+      "revId": "67ea94d9c5c5eaa7450d3c9dff5fa6fc9991d9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a85992c_b7c63a8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-25T03:42:32Z",
+      "side": 1,
+      "message": "```suggestion\nBUG\u003db:393886130,b:397289487\n```",
+      "revId": "67ea94d9c5c5eaa7450d3c9dff5fa6fc9991d9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92bb7733_7fca0259",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-25T03:42:32Z",
+      "side": 1,
+      "message": "+giver as this potentially saves idle power.\n\nLGTM, but we can\u0027t merge this until SPM FW update is fully deployed and verified in the field, i.e. the next FW qual after. .69.0.",
+      "revId": "67ea94d9c5c5eaa7450d3c9dff5fa6fc9991d9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

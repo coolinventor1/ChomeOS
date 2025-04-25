@@ -6248,19 +6248,6 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 		}
 	}
 
-	dev_dbg(mtk_dp->dev, "irq:%d\n", irq_num);
-	spin_lock_init(&mtk_dp->irq_thread_lock);
-
-	irq_set_status_flags(irq_num, IRQ_TYPE_LEVEL_HIGH);
-	ret = devm_request_threaded_irq(&pdev->dev, irq_num, mtk_dp_hpd_event_v2,
-					mtk_dp_hpd_event_thread_v2,
-					IRQ_TYPE_LEVEL_HIGH, dev_name(&pdev->dev),
-					mtk_dp);
-	if (ret) {
-		dev_err(mtk_dp->dev, "[DPTX] failed to request mediatek dp irq\n");
-		return -EPROBE_DEFER;
-	}
-
 	mutex_init(&mtk_dp->hdcp_mutex);
 	mutex_init(&mtk_dp->mst_mutex);
 	init_waitqueue_head(&mtk_dp->hdcp_info.hdcp2_info.cp_irq_queue);
@@ -6318,6 +6305,17 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 	}
 
 	atomic_set(&mtk_dp->refcount, 0);
+
+	dev_dbg(mtk_dp->dev, "irq:%d\n", irq_num);
+	spin_lock_init(&mtk_dp->irq_thread_lock);
+	ret = devm_request_threaded_irq(&pdev->dev, irq_num, mtk_dp_hpd_event_v2,
+					mtk_dp_hpd_event_thread_v2,
+					IRQ_TYPE_LEVEL_HIGH, dev_name(&pdev->dev),
+					mtk_dp);
+	if (ret) {
+		dev_err(mtk_dp->dev, "[DPTX] failed to request mediatek dp irq\n");
+		return -EPROBE_DEFER;
+	}
 
 	return ret;
 }

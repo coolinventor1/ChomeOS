@@ -51,6 +51,24 @@
       "parentUuid": "1f9dcad8_4a63f263",
       "revId": "6600d1fd5ce167de550b2b3eb0cfc74296894909",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ddfd36_72b2910e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 71
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-25T06:00:24Z",
+      "side": 1,
+      "message": "Acknowledged. What I meant was that what the SSPM firmware supports is already known and fixed. All the channels should have been added at the beginning",
+      "parentUuid": "bb8b8aca_0baa25e9",
+      "revId": "6600d1fd5ce167de550b2b3eb0cfc74296894909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

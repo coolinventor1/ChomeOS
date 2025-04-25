@@ -50,6 +50,24 @@
       "message": "+giver as this potentially saves idle power.\n\nLGTM, but we can\u0027t merge this until SPM FW update is fully deployed and verified in the field, i.e. the next FW qual after. .69.0.",
       "revId": "67ea94d9c5c5eaa7450d3c9dff5fa6fc9991d9f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539ba3f5_9894375d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-25T03:43:00Z",
+      "side": 1,
+      "message": "(mark as unresolved)",
+      "parentUuid": "92bb7733_7fca0259",
+      "revId": "67ea94d9c5c5eaa7450d3c9dff5fa6fc9991d9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

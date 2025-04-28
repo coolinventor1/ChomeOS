@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d073633_7b2f138c",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-28T04:36:23Z",
+      "side": 1,
+      "message": "This is redundant since the next line is also `goto out`.",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 4
+      },
+      "revId": "23fe51417edb38c96acbdb4fae134bb3e9c9e2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

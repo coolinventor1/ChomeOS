@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f73c2b0_1ee2c25e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-28T09:13:18Z",
+      "side": 1,
+      "message": "Thanks, the commit message makes more sense now.\n\nThis approach works. However if the goal is to avoid devfreq actions triggering the NPU when the NPU is not in use, maybe we should incorporate `devfreq_suspend_device()` and `devfreq_resume_device()`? Comments say that these two functions are supposed to be called by PM callbacks. IIRC the APU doesn\u0027t do runtime PM, so maybe you can try to incorporate these functions into places similar to runtime PM suspend/resume.\n\nUp to Fei if we want to land this CL as short term fix.",
+      "revId": "27a0ba55c0f3c635e2130465e24431b76ba8a145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "726d5e0a_ed9e1ca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-04-28T06:49:03Z",
+      "side": 1,
+      "message": "should we squash this CL into CL:6140052?",
+      "revId": "8ae4dec78752589ac4145cabbbfd9dec8784b6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

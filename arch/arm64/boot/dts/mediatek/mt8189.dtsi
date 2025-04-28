@@ -1186,6 +1186,7 @@
 			power-domains = <&scpsys MT8189_POWER_DOMAIN_MFG2>,
 				<&scpsys MT8189_POWER_DOMAIN_MFG3>;
 			power-domain-names = "core0", "core1";
+			#cooling-cells = <2>;
 
 			power-model@0 {
 				compatible = "arm,mali-simple-power-model";

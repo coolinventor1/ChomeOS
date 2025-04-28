@@ -16,6 +16,24 @@
       "message": "Make it explicit how you chose the number?\n\n```suggestion\n#define HWLOG_LBC_SIZE\t\t(HWLOG_LOG_SIZE / 2)\n```",
       "revId": "99181a1d067e858b4502b7de43de8f09b680d7e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26e89a7_56d3e41c",
+        "filename": "include/linux/remoteproc/mtk_apu_hw_logger.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-04-28T09:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b098c07_19f572fd",
+      "revId": "99181a1d067e858b4502b7de43de8f09b680d7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

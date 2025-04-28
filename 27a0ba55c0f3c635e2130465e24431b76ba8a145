@@ -51,6 +51,24 @@
       "parentUuid": "9aa386ea_8b37e62a",
       "revId": "27a0ba55c0f3c635e2130465e24431b76ba8a145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4abb2eff_44d93a02",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-28T11:52:33Z",
+      "side": 1,
+      "message": "Yeah, it should be fine when using governors that will update the target periodically, but I\u0027m not sure if we will switch to another governor and/or other throttling method in the future.\nWe\u0027ll need to keep in mind that the throttling may not work under other governors such as `performance`. If we (or the cooling device) set a `max_freq` when the NPU is off, it will never take effect even if we set the same `max_freq` again after NPU is on, until we set another frequency level while the NPU is on.",
+      "parentUuid": "70d60194_fab84b81",
+      "revId": "27a0ba55c0f3c635e2130465e24431b76ba8a145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -176,6 +176,8 @@
 		vbus-supply = <&pp5000_usb>;
 
 		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
 			port@0 {
 				reg = <0>;
 				usb_a_hs_in: endpoint {
@@ -239,6 +241,8 @@ pp3300_tchscr_x: &mt6359_vcn33_1_bt_ldo_reg {
 	status = "okay";
 
 	switches {
+		#address-cells = <1>;
+		#size-cells = <0>;
 		switch@0 {
 			compatible = "typec-switch";
 			reg = <0>;
@@ -1560,6 +1564,8 @@ ap_i2c_tchpad: &i2c7 {
 		peer-hub = <&usb_hub_3_x>;
 
 		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
 			port@3 {
 				reg = <3>;
 				usb_a_hs_out: endpoint {
@@ -1577,6 +1583,8 @@ ap_i2c_tchpad: &i2c7 {
 		peer-hub = <&usb_hub_2_x>;
 
 		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
 			port@3 {
 				reg = <3>;
 				usb_a_ss_out: endpoint {

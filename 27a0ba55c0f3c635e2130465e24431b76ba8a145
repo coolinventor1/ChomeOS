@@ -69,6 +69,24 @@
       "parentUuid": "70d60194_fab84b81",
       "revId": "27a0ba55c0f3c635e2130465e24431b76ba8a145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec6b76c_14bb7533",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-04-28T12:23:00Z",
+      "side": 1,
+      "message": "If that\u0027s the case, can we do something like comparing with `power_rpmsg-\u003ecurr_freq` and only wake up NPU to adjust freq if it\u0027s not the same as the target? Hopefully NPU can stay mostly off with that... but I\u0027m not that sure and may need some testing.\n\nBTW is there a case that kernel will set to a non-max freq when using performance governor? I might be lost here.",
+      "parentUuid": "4abb2eff_44d93a02",
+      "revId": "27a0ba55c0f3c635e2130465e24431b76ba8a145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

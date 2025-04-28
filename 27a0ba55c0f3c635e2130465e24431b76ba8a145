@@ -87,6 +87,24 @@
       "parentUuid": "4abb2eff_44d93a02",
       "revId": "27a0ba55c0f3c635e2130465e24431b76ba8a145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3746103_424e08b4",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-04-28T12:32:32Z",
+      "side": 1,
+      "message": "Except for setting `max_freq` or `cur_state` from the userspace, this will also happen when the device is throttled as a cooling device (e.g. with `step_wise` policy).",
+      "parentUuid": "fec6b76c_14bb7533",
+      "revId": "27a0ba55c0f3c635e2130465e24431b76ba8a145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

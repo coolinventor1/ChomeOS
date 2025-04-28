@@ -88,6 +88,24 @@
       "parentUuid": "05c35f10_1c5a7735",
       "revId": "d7ef14c3a8919393b5b409f71ddfad59b4ca79c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5fc99b9_f94b3c04",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196.dtsi",
+        "patchSetId": 51
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-28T07:45:05Z",
+      "side": 1,
+      "message": "It\u0027s not really the right description. If you insist on using this, please add a comment above it saying that this is not an actual supply, and it is simply meant to imply device dependencies that are utilized by the Linux kernel.",
+      "parentUuid": "a1c24703_ad7d3bef",
+      "revId": "d7ef14c3a8919393b5b409f71ddfad59b4ca79c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

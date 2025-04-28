@@ -440,11 +440,13 @@ static void kbasep_hwcnt_backend_csf_init_layout(
 
 	core_cnt = shader_core_cnt;
 
+#ifndef MALI_MTK_COUNTER_CHECK_DISABLE
 	/* The number of hardware counters reported by the GPU matches the legacy guess-work we
 	 * have done in the past
 	 */
 	WARN_ON(hw_block_cnt != KBASE_HWCNT_V5_FE_BLOCK_COUNT + KBASE_HWCNT_V5_TILER_BLOCK_COUNT +
 					prfcnt_info->l2_count + core_cnt);
+#endif /* MALI_MTK_COUNTER_CHECK_DISABLE */
 
 	*phys_layout = (struct kbase_hwcnt_csf_physical_layout){
 		.fe_cnt = KBASE_HWCNT_V5_FE_BLOCK_COUNT,

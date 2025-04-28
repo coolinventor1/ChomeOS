@@ -933,6 +933,8 @@
 			status = "disabled";
 
 			switches {
+				#address-cells = <1>;
+				#size-cells = <0>;
 				switch@0 {
 					compatible = "typec-switch";
 					reg = <0>;

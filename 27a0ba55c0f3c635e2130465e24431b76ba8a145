@@ -33,6 +33,24 @@
       "message": "Would it be a risk that the kernel/user might think the device has been throttled successfully while it\u0027s in fact no-op, especially when using governors that won\u0027t trigger an update periodically?",
       "revId": "27a0ba55c0f3c635e2130465e24431b76ba8a145",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d60194_fab84b81",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-04-28T11:16:06Z",
+      "side": 1,
+      "message": "I checked the devfreq framework, `devfreq_set_target` will be called in `devfreq_monitor`, which is a delayed work and the period is `polling_ms`.\n\nThe periodic work just checks the return value and prints if the return value is less than zero.\n\nI noticed that userspace can only set `max_freq` and `min_freq`. Once the NPU is powered on, the work will set the target frequency and it will be bound between both of them.\n\nHence, I think maybe returning 0 is fine.\n\nIf you have other concerns or if I misunderstand, please let me know.",
+      "parentUuid": "9aa386ea_8b37e62a",
+      "revId": "27a0ba55c0f3c635e2130465e24431b76ba8a145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

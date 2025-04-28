@@ -441,12 +441,25 @@ static void kbasep_hwcnt_backend_csf_init_layout(
 
 	core_cnt = shader_core_cnt;
 
+
+	printk("[Andy] hw_block_cnt=%zu, %zu\n", hw_block_cnt, KBASE_HWCNT_V5_FE_BLOCK_COUNT + KBASE_HWCNT_V5_TILER_BLOCK_COUNT + prfcnt_info->l2_count + core_cnt);
+
 	/* The number of hardware counters reported by the GPU matches the legacy guess-work we
 	 * have done in the past
 	 */
 	if ((prfcnt_info->sc_core_mask & bit23_mask) != 0)
 		WARN_ON(hw_block_cnt != KBASE_HWCNT_V5_FE_BLOCK_COUNT + KBASE_HWCNT_V5_TILER_BLOCK_COUNT +
 						prfcnt_info->l2_count + core_cnt);
+
+	pr_info("[Andy] shader_core_cnt: %zu, l2_count: %zu, KBASE_HWCNT_V5_FE_BLOCK_COUNT: %u, KBASE_HWCNT_V5_TILER_BLOCK_COUNT: %u",
+		shader_core_cnt,
+		prfcnt_info->l2_count,
+		KBASE_HWCNT_V5_FE_BLOCK_COUNT,
+		KBASE_HWCNT_V5_TILER_BLOCK_COUNT);
+
+	unsigned int mask_OK = 0xEC0077, mask_NG=0x6E0077;
+	pr_info("[Andy] fls64(%#x): %zu, fls64(%#x): %zu", mask_OK, (size_t)fls64(mask_OK), mask_NG, (size_t)fls64(mask_NG));
+
 
 	*phys_layout = (struct kbase_hwcnt_csf_physical_layout){
 		.fe_cnt = KBASE_HWCNT_V5_FE_BLOCK_COUNT,

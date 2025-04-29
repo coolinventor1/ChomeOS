@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a090cc_67d58e5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-04-29T06:05:51Z",
+      "side": 1,
+      "message": "Merge approved for M136 ： https://partnerissuetracker.corp.google.com/issues/413171047#comment8",
+      "revId": "9139c410a97d91d0de5f1e4e4253718da8eaa789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

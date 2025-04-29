@@ -4668,6 +4668,11 @@ static enum drm_mode_status mtk_dp_con_mode_valid_v2(struct drm_connector *conne
 		    drm_mode_vrefresh(mode), mode->clock,
 		    connector->display_info.color_formats & DRM_COLOR_FORMAT_YCBCR422);
 
+	if (mode->clock == 594000 && mode->htotal == 4400)
+		return MODE_OK;
+	else
+		return MODE_BAD;
+
 	return mode_status;
 }
 
@@ -4715,6 +4720,17 @@ static int mtk_dp_con_get_modes_v2(struct drm_connector *connector)
 	}
 
 	num_modes = drm_add_edid_modes(&mtk_con->connector, mtk_con->edid);
+
+	struct drm_display_mode specific_mode_4k_594 =
+		{ DRM_MODE("3840x2160", DRM_MODE_TYPE_DRIVER, 594000, 3840, 4016,
+				   4104, 4400, 0, 2160, 2168, 2178, 2250, 0,
+				   DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC),
+			  	   .picture_aspect_ratio = HDMI_PICTURE_ASPECT_16_9, };
+ 
+	struct drm_display_mode *mode;		
+	mode = drm_mode_duplicate(mtk_con->connector.dev, &specific_mode_4k_594);	
+	drm_mode_probed_add(&mtk_con->connector, mode);		
+	num_modes += 1;
 
 fail:
 	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] connector[%d] SST modes:%d\n", mtk_dp_con_id(mtk_dp, mtk_con), num_modes);

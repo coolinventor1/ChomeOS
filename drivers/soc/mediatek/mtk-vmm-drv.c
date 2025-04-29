@@ -11,12 +11,12 @@
 #define DELAY_US      1
 #define POLL_TIMEOUT  10000
 
-#define MTK_VMM_REGULAR(match, _name)              \
+#define MTK_VMM_REGULAR(match, _name, ops)         \
 [MTK_VMM_ID_##_name] = {                           \
 	.desc = {                                  \
 		.name = match,                     \
 		.of_match = of_match_ptr(match),   \
-		.ops = &mtk_vmm_regulator_ops,     \
+		.ops = ops,                        \
 		.type = REGULATOR_VOLTAGE,         \
 		.id = MTK_VMM_ID_##_name,          \
 		.owner = THIS_MODULE,              \
@@ -58,6 +58,58 @@ static void mtk_vmm_debug_dump(struct mtk_vmm_drv *vmm_drv, int line)
 
 	mtk_vmm_err(vmm_drv->dev, "%d: (0x%x, 0x%x), (0x%x) (0x%x 0x%x) (0x%x), (0x%x 0x%x)\n",
 		    line, value0, value1, value2, value3, value4, value5, value6, value7);
+}
+
+static int vdisp_hwccf_ctrl(struct mtk_vdisp_ctrl *priv, bool enable)
+{
+	u32 val;
+	int ret;
+	u32 ctrl_reg = (enable) ? HW_CCF_XPU0_BACKUP1_SET : HW_CCF_XPU0_BACKUP1_CLR;
+#if IS_ENABLED(CONFIG_MTK_VCP_RPROC)
+	u32 hwccf_ctrl_status = (enable) ? HW_CCF_BACKUP1_SET_STATUS : HW_CCF_BACKUP1_CLR_STATUS;
+#endif
+
+	if (IS_ERR_OR_NULL(priv->hwccf_regmap))
+		return -ENODEV;
+
+	dev_dbg(priv->dev, "vdisp buck enable:%d", enable);
+
+	mutex_lock(&priv->ctrl_lock);
+
+	/* These settings still need to be voted before the vcp ready */
+	ret = regmap_read_poll_timeout(priv->hwccf_regmap, HW_CCF_BACKUP1_DONE, val,
+				       (val & BIT(HW_CCF_AP_VOTER_BIT)), VOTE_DELAY_US, 100000);
+	if (ret) {
+		dev_err(priv->dev, "vdisp hwccf backup1-1 done timeout");
+		goto end;
+	}
+	ret = regmap_write(priv->hwccf_regmap, ctrl_reg, BIT(HW_CCF_AP_VOTER_BIT));
+	if (ret) {
+		dev_err(priv->dev, "vdisp hwccf voter fail");
+		goto end;
+	}
+
+#if IS_ENABLED(CONFIG_MTK_VCP_RPROC)
+	if (priv->vcp_ready) {
+		ret = regmap_read_poll_timeout(priv->hwccf_regmap, HW_CCF_BACKUP1_DONE, val,
+					(val & BIT(HW_CCF_AP_VOTER_BIT)), VOTE_DELAY_US, 100000);
+		if (ret) {
+			dev_err(priv->dev, "vdisp hwccf backup1-2 done timeout");
+			goto end;
+		}
+		ret = regmap_read_poll_timeout(priv->hwccf_regmap, hwccf_ctrl_status, val,
+					!(val & BIT(HW_CCF_AP_VOTER_BIT)), VOTE_DELAY_US, 100000);
+		if (ret) {
+			dev_err(priv->dev, "vdisp wait ctrl status cleared timeout");
+			goto end;
+		}
+	}
+#endif
+
+end:
+	mutex_unlock(&priv->ctrl_lock);
+
+	return ret;
 }
 
 static int mtk_vmm_hwccf_ctrl(struct mtk_vmm_drv *vmm_drv, bool enable, unsigned int vote_bit)
@@ -112,6 +164,50 @@ static int mtk_vmm_hwccf_ctrl(struct mtk_vmm_drv *vmm_drv, bool enable, unsigned
 ctrl_end:
 
 	return ret;
+}
+
+static int vdisp_enable(struct regulator_dev *rdev)
+{
+	struct mtk_vdisp_ctrl *priv = rdev_get_drvdata(rdev);
+	int ret;
+
+	ret = vdisp_hwccf_ctrl(priv, true);
+	if (ret < 0)
+		dev_err(priv->dev, "%s: failed to enable hwccf, ret=%d\n", __func__, ret);
+
+	return ret;
+}
+
+static int vdisp_disable(struct regulator_dev *rdev)
+{
+	struct mtk_vdisp_ctrl *priv = rdev_get_drvdata(rdev);
+	int ret;
+
+	ret = vdisp_hwccf_ctrl(priv, false);
+	if (ret < 0)
+		dev_err(priv->dev, "%s: failed to disable hwccf, ret=%d\n", __func__, ret);
+
+	return ret;
+}
+
+static int vdisp_is_enabled(struct regulator_dev *rdev)
+{
+	struct mtk_vdisp_ctrl *priv = rdev_get_drvdata(rdev);
+	int ret;
+	u32 val;
+
+	mutex_lock(&priv->ctrl_lock);
+
+	ret = regmap_read(priv->hwccf_regmap, HW_CCF_BACKUP1_ENABLE, &val);
+	if (ret < 0) {
+		dev_err(priv->dev, "%s: vdisp read buck status failed, ret=%d\n", __func__, ret);
+		return ret;
+	}
+	dev_dbg(priv->dev, "%s: %lu\n", __func__, val & BIT(HW_CCF_AP_VOTER_BIT));
+
+	mutex_unlock(&priv->ctrl_lock);
+
+	return !!(val & BIT(HW_CCF_AP_VOTER_BIT));
 }
 
 static int mtk_vmm_vdec_is_enabled(struct regulator_dev *rdev)
@@ -242,6 +338,12 @@ static int mtk_vmm_vcp_init_thread(void *arg)
 }
 #endif
 
+static const struct regulator_ops vdisp_ops = {
+	.is_enabled = vdisp_is_enabled,
+	.enable = vdisp_enable,
+	.disable = vdisp_disable,
+};
+
 static const struct regulator_ops mtk_vmm_regulator_ops = {
 	.enable = mtk_vmm_vdec_enable,
 	.disable = mtk_vmm_vdec_disable,
@@ -249,7 +351,8 @@ static const struct regulator_ops mtk_vmm_regulator_ops = {
 };
 
 static struct mtk_vmm_regulator mt8196_vmm_regulators[] = {
-	MTK_VMM_REGULAR("vdec-vcore", VDEC_VCORE),
+	MTK_VMM_REGULAR("vdec-vcore", VDEC_VCORE, &mtk_vmm_regulator_ops),
+	MTK_VMM_REGULAR("vdisp", "vdisp", &vdisp_ops),
 };
 
 static const struct mtk_vmm_regulator_init_data mt8196_regulator_data = {
@@ -310,6 +413,8 @@ static int mtk_vmm_probe(struct platform_device *pdev)
 	mtk_vmm_dbg(&pdev->dev, "vmm prob done.");
 	return 0;
 }
+
+
 
 static int mtk_vmm_remove(struct platform_device *pdev)
 {

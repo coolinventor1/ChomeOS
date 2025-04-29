@@ -30,6 +30,13 @@
 	dev_err(dev, "[vmm] err %s(%d): " fmt "\n", __func__, __LINE__, ##args)
 
 #define HW_CCF_AP_VOTER_BIT         (1)
+#define HW_CCF_XPU0_BACKUP1_SET     (0x230)
+#define HW_CCF_XPU0_BACKUP1_CLR     (0x234)
+#define HW_CCF_BACKUP1_ENABLE       (0x1430)
+#define HW_CCF_BACKUP1_DONE         (0x143c)
+#define HW_CCF_BACKUP1_SET_STATUS   (0x1484)
+#define HW_CCF_BACKUP1_CLR_STATUS   (0x1488)
+
 #define HW_CCF_BACKUP2_DONE         (0x144c)
 #define HW_CCF_XPU0_BACKUP2_SET     (0x238)
 #define HW_CCF_BACKUP2_SET_STATUS   (0x148c)

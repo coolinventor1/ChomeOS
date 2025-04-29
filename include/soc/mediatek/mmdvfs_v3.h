@@ -99,8 +99,8 @@ struct mmdvfs_mux {
 	u8 freq_num;
 	u64 freq[MAX_OPP];
 	u64 rate;
-	s8 opp;
-	s8 last;
+	u8 opp;
+	u8 last;
 	u8 user_num;
 	u8 vcp_mux_id;
 	struct mtk_mux_user *user[MMDVFS_USER_NUM];
@@ -156,8 +156,8 @@ static inline bool mmdvfs_vcp_cb_ready_get(void) { return false; }
 
 static inline struct mtk_mmdvfs_dev *mtk_mmdvfs_get_drv_data(void)
 {
-	struct device_node *np;
 	struct platform_device *pdev;
+	struct device_node *np;
 
 	np = of_find_node_by_name(NULL, "mmdvfs-mux");
 	if (!np) {

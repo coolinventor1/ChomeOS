@@ -18,14 +18,14 @@
 #include "mtk_imgsys-formats.h"
 #include "mtk_imgsys-vnode_id.h"
 
-unsigned int nodes_num;
+
 
 int mtk_imgsys_pipe_init(struct mtk_imgsys_dev *imgsys_dev,
 			 struct mtk_imgsys_pipe *pipe,
 			 const struct mtk_imgsys_pipe_desc *setting)
 {
 	int ret;
-	u32 i;
+	u32 i, nodes_num;
 	size_t nodes_size;
 
 	pipe->imgsys_dev = imgsys_dev;
@@ -59,6 +59,7 @@ int mtk_imgsys_pipe_init(struct mtk_imgsys_dev *imgsys_dev,
 			pipe->nodes[i].desc->frmsizeenum->stepwise.max_width;
 		pipe->nodes[i].crop.height =
 			pipe->nodes[i].desc->frmsizeenum->stepwise.max_height;
+
 		pipe->nodes[i].compose.left = 0;
 		pipe->nodes[i].compose.top = 0;
 		pipe->nodes[i].compose.width =

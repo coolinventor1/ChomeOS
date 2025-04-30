@@ -130,7 +130,7 @@ static ssize_t debugfs_read(struct file *file, char __user *user_buffer, size_t 
 	size_t buffer_size = count;
 	bool found = false;
 	int frm, ret = 0;
-	u32 gce_cb_work_idx = GCE_CB_MAX_WORK_ITEMS;
+	u32 gce_cb_work_idx = MTK_IMGSYS_GCE_CB_MAX_WORK_ITEMS;
 
 	mutex_lock(&ndd_frames->lock);
 
@@ -174,7 +174,7 @@ static ssize_t debugfs_read(struct file *file, char __user *user_buffer, size_t 
 			work_pool = cur_ndd_swfrm->imgsys_dev->work_pool;
 			do {
 				gce_cb_work_idx = atomic_read(&cur_ndd_swfrm->gce_cb_work_idx);
-			} while (gce_cb_work_idx == GCE_CB_MAX_WORK_ITEMS);
+			} while (gce_cb_work_idx == MTK_IMGSYS_GCE_CB_MAX_WORK_ITEMS);
 			atomic_set(&work_pool->work_items[gce_cb_work_idx].state, WORK_COMPLETED);
 			wake_up(&work_pool->work_items[gce_cb_work_idx].wait_queue);
 
@@ -315,7 +315,7 @@ void imgsys_main_set_init(struct mtk_imgsys_dev *imgsys_dev)
 	unsigned int hw_idx = 0;
 	int i, num;
 
-	num = imgsys_dev->larbs_num;
+	num = imgsys_dev->num_larbs;
 	for (i = 0; i < num; i++)
 		mtk_smi_larb_clamp(imgsys_dev->larbs[i], 1);
 
@@ -480,7 +480,7 @@ void imgsys_ndd_swfrm_list_add(struct mtk_imgsys_dev *imgsys_dev,
 
 	new_ndd_swfrm->imgsys_dev = imgsys_dev;
 	new_ndd_swfrm->gwfrm_info = gwfrm_info;
-	atomic_set(&new_ndd_swfrm->gce_cb_work_idx, GCE_CB_MAX_WORK_ITEMS);
+	atomic_set(&new_ndd_swfrm->gce_cb_work_idx, MTK_IMGSYS_GCE_CB_MAX_WORK_ITEMS);
 
 	gwfrm_info->ndd_swfrm_info = (void *)new_ndd_swfrm;
 

@@ -22,6 +22,18 @@
 static struct workqueue_struct *imgsys_cmdq_wq;
 static u32 is_stream_off;
 
+/**
+ * enum mtk_imgsys_cmd - Commands for image system operations
+ * @IMGSYS_CMD_WRITE: Write operation
+ * @IMGSYS_CMD_POLL: Poll operation
+ * @IMGSYS_CMD_WAIT: Wait operation
+ * @IMGSYS_CMD_UPDATE: Update operation
+ * @IMGSYS_CMD_ACQUIRE: Acquire operation
+ * @IMGSYS_CMD_STOP: Stop operation
+ *
+ * This enumeration defines the various commands that determine how to use the
+ * cmdq API for image system operations.
+ */
 enum mtk_imgsys_cmd {
 	IMGSYS_CMD_WRITE,
 	IMGSYS_CMD_POLL,
@@ -31,17 +43,48 @@ enum mtk_imgsys_cmd {
 	IMGSYS_CMD_STOP
 };
 
+
+/**
+ * struct access - Access parameters for image system commands
+ * @address: Memory address to access
+ * @value: Value to write to the memory address
+ * @mask: Mask for the value
+ *
+ * This structure defines the parameters for memory access operations used by
+ * IMGSYS_CMD_WRITE and IMGSYS_CMD_POLL commands.
+ */
 struct access {
 	u64 address;
 	u32 value;
 	u32 mask;
 } __packed;
 
+/**
+ * struct event - Event parameters for image system commands
+ * @event: Event identifier
+ * @action: Action to perform for the event
+ *
+ * This structure defines the parameters for event-based operations used by
+ * IMGSYS_CMD_WAIT, IMGSYS_CMD_UPDATE and IMGSYS_CMD_ACQUIRE commands.
+ */
 struct event {
 	u32 event;
 	u32 action;
 } __packed;
 
+/**
+ * struct command - Command structure for image system operations
+ * @opcode: Operation code (command)
+ * @param: Union of parameters for different commands
+ *     @write: Parameters for write command
+ *     @poll: Parameters for poll command
+ *     @wait: Parameters for wait command
+ *     @update: Parameters for update command
+ *     @acquire: Parameters for acquire command
+ *
+ * This structure is used to store the instructions and parameters for how to
+ * use the cmdq driver.
+ */
 struct command {
 	enum mtk_imgsys_cmd opcode;
 	union {
@@ -364,9 +407,7 @@ static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg)
 	queue_work(imgsys_cmdq_wq, &cb_param->cmdq_cb_work);
 }
 
-static int imgsys_cmdq_parser(struct swfrm_info *frm_info, struct cmdq_pkt *pkt,
-			      struct command *cmd, u32 hw_comb, u32 cmd_num,
-			      dma_addr_t dma_pa, u32 *num, u32 thd_idx)
+static int imgsys_cmdq_parser(struct cmdq_pkt *pkt, struct command *cmd, u32 cmd_num)
 {
 	bool stop = 0;
 	int count = 0;
@@ -401,8 +442,8 @@ static int imgsys_cmdq_parser(struct swfrm_info *frm_info, struct cmdq_pkt *pkt,
 					__func__, cmd->param.poll.address, cmd->param.poll.value, cmd->param.poll.mask);
 				return -1;
 			}
-			pr_debug("%s: POLL with addr(0x%08llx) value(0x%08x) mask(0x%08x) thd(%d)\n",
-				 __func__, cmd->param.poll.address, cmd->param.poll.value, cmd->param.poll.mask, thd_idx);
+			pr_debug("%s: POLL with addr(0x%08llx) value(0x%08x) mask(0x%08x)\n",
+				 __func__, cmd->param.poll.address, cmd->param.poll.value, cmd->param.poll.mask);
 			cmdq_pkt_poll_addr(pkt, cmd->param.poll.address, cmd->param.poll.value, cmd->param.poll.mask);
 			break;
 		case IMGSYS_CMD_WAIT:
@@ -473,9 +514,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 	struct gce_recorder *cmd_buf = NULL;
 	struct command *cmd = NULL;
 	struct mtk_imgsys_cb_param *cb_param = NULL;
-	dma_addr_t pkt_ts_pa = 0;
-	u32 pkt_ts_num = 0;
-	u32 pkt_ts_ofst = 0;
 	u32 cmd_num = 0;
 	u32 cmd_idx = 0;
 	u32 blk_idx = 0; /* For Vss block cnt */
@@ -582,17 +620,12 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 					return -1;
 				}
 
-				dev_dbg(imgsys_dev->dev,
+				dev_info(imgsys_dev->dev,
 					"%s: imgsys_create_pkt success(%p) in block(%d) for frm(%d/%d)\n",
 					__func__, &cb_param->pkt, blk_idx, frm_idx, frm_num);
-
-				/* Reset pkt timestamp num */
-				pkt_ts_num = 0;
 			}
 
-			ret = imgsys_cmdq_parser(frm_info, &cb_param->pkt, &cmd[cmd_idx],
-						 hw_comb, cmd_num, (pkt_ts_pa + 4 * pkt_ts_ofst),
-						 &pkt_ts_num, thd_idx);
+			ret = imgsys_cmdq_parser(&cb_param->pkt, &cmd[cmd_idx], cmd_num);
 
 			if (ret < 0) {
 				pr_info("%s: [ERROR] parsing idx(%d) with cmd(%d) in block(%d) for frm(%d/%d) fail\n",
@@ -647,7 +680,7 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 				}
 
 				dev_info(imgsys_dev->dev,
-					"%s: cb(%p) gid(%d) in block(%d/%d) for frm(%d/%d) lst(%d/%d/%d) task(%d/%d/%d) ofst(%zx/%zx/%zx/%zx/%zx)\n",
+					"%s: cb(%p) gid(%d) in block(%d/%d) for frm(%d/%d) lst(%d/%d/%d) task(%d/%d/%d) ofst(%zx/%zx/%zx/%zx/%zx) earlycb(%d) vss(%d)\n",
 					__func__, cb_param, cb_param->group_id,
 					cb_param->blk_idx,  cb_param->blk_num,
 					cb_param->frm_idx, cb_param->frm_num,
@@ -656,7 +689,8 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 					cb_param->task_num, cb_param->task_cnt,
 					cb_param->pkt_ofst[0], cb_param->pkt_ofst[1],
 					cb_param->pkt_ofst[2], cb_param->pkt_ofst[3],
-					cb_param->pkt_ofst[4]);
+					cb_param->pkt_ofst[4], cb_param->is_earlycb,
+					frm_info->user_info[frm_idx].is_time_shared);
 
 				/* flush synchronized, block API */
 				cmdq_pkt_finalize(&cb_param->pkt);
@@ -672,6 +706,7 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 						__func__, ret_flush, frm_idx, frm_num);
 				is_pack = 0;
 			} else {
+				dev_info(imgsys_dev->dev,"%s:is_pack = 1",__func__);
 				is_pack = 1;
 			}
 		}

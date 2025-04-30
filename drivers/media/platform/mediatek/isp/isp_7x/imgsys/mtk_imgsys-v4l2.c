@@ -65,11 +65,9 @@ static int mtk_imgsys_larb_probe(struct platform_device *pdev)
 			return -ENOMEM;
 	}
 
-	if (dev->dma_parms) {
-		ret = dma_set_max_seg_size(dev, UINT_MAX);
-		if (ret)
-			dev_err(dev, "Failed to set DMA segment size\n");
-	}
+	ret = dma_set_max_seg_size(dev, UINT_MAX);
+	if (ret)
+		dev_err(dev, "Failed to set DMA segment size\n");
 
 	pm_runtime_enable(dev);
 
@@ -125,13 +123,13 @@ static int mtk_imgsys_subdev_s_stream(struct v4l2_subdev *sd, int enable)
 		ret = mtk_imgsys_hw_streamon(pipe);
 		if (ret)
 			dev_err(pipe->imgsys_dev->dev,
-				"%s: pipe(%d) streamon failed\n",
+				"%s: pipe(%d) stream on failed\n",
 				pipe->desc->name, pipe->desc->id);
 	} else {
 		ret = mtk_imgsys_hw_streamoff(pipe);
 		if (ret)
 			dev_err(pipe->imgsys_dev->dev,
-				"%s: pipe(%d) streamon off with errors\n",
+				"%s: pipe(%d) stream off failed\n",
 				pipe->desc->name, pipe->desc->id);
 	}
 
@@ -319,7 +317,7 @@ static void mtk_imgsys_vb2_buf_queue(struct vb2_buffer *vb)
 	if (!buf_count) {
 		dev_dbg(&node->vdev.dev,
 			"framo_no: (%d), reqfd-%d\n",
-			req->img_fparam.frameparam.frame_no, b->request_fd);
+			req->img_fparam.frame_no, b->request_fd);
 		req->request_fd = b->request_fd;
 		mutex_lock(&req->imgsys_pipe->lock);
 		mtk_imgsys_pipe_try_enqueue(req->imgsys_pipe);
@@ -1475,12 +1473,12 @@ static int mtk_imgsys_res_init(struct platform_device *pdev,
 {
 	int ret;
 
-	imgsys_dev->mdpcb_wq =
+	imgsys_dev->gcecb_wq =
 		alloc_ordered_workqueue("%s",
 					__WQ_LEGACY | WQ_MEM_RECLAIM |
 					WQ_FREEZABLE,
 					"imgsys_mdp_callback");
-	if (!imgsys_dev->mdpcb_wq) {
+	if (!imgsys_dev->gcecb_wq) {
 		dev_err(imgsys_dev->dev,
 			"%s: unable to alloc mdpcb workqueue\n", __func__);
 		return -ENOMEM;
@@ -1495,7 +1493,7 @@ static int mtk_imgsys_res_init(struct platform_device *pdev,
 		dev_err(imgsys_dev->dev,
 			"%s: unable to alloc composer workqueue\n", __func__);
 		ret = -ENOMEM;
-		goto destroy_mdpcb_wq;
+		goto destroy_gcecb_wq;
 	}
 
 	imgsys_dev->runner_wq =
@@ -1517,17 +1515,17 @@ static int mtk_imgsys_res_init(struct platform_device *pdev,
 destroy_composer_wq:
 	destroy_workqueue(imgsys_dev->composer_wq);
 
-destroy_mdpcb_wq:
-	destroy_workqueue(imgsys_dev->mdpcb_wq);
+destroy_gcecb_wq:
+	destroy_workqueue(imgsys_dev->gcecb_wq);
 
 	return ret;
 }
 
 static void mtk_imgsys_res_release(struct mtk_imgsys_dev *imgsys_dev)
 {
-	flush_workqueue(imgsys_dev->mdpcb_wq);
-	destroy_workqueue(imgsys_dev->mdpcb_wq);
-	imgsys_dev->mdpcb_wq = NULL;
+	flush_workqueue(imgsys_dev->gcecb_wq);
+	destroy_workqueue(imgsys_dev->gcecb_wq);
+	imgsys_dev->gcecb_wq = NULL;
 
 	flush_workqueue(imgsys_dev->composer_wq);
 	destroy_workqueue(imgsys_dev->composer_wq);
@@ -1539,59 +1537,6 @@ static void mtk_imgsys_res_release(struct mtk_imgsys_dev *imgsys_dev)
 
 	atomic_set(&imgsys_dev->num_composing, 0);
 	atomic_set(&imgsys_dev->imgsys_enqueue_cnt, 0);
-	atomic_set(&imgsys_dev->imgsys_user_cnt, 0);
-}
-
-static int __maybe_unused mtk_imgsys_pm_suspend(struct device *dev)
-{
-	struct mtk_imgsys_dev *imgsys_dev = dev_get_drvdata(dev);
-	int ret, num;
-
-	ret = wait_event_timeout
-		(imgsys_dev->flushing_waitq,
-		 !(num = atomic_read(&imgsys_dev->num_composing)),
-		 msecs_to_jiffies(1000 / 30 * IMGSYS_WORKING_BUF_NUM * 3));
-	if (!ret && num) {
-		dev_info(dev, "%s: flushing SCP job timeout, num(%d)\n",
-			 __func__, num);
-
-		return -EBUSY;
-	}
-
-	if (pm_runtime_suspended(dev)) {
-		dev_info(dev, "%s: pm_runtime_suspended is true, no action\n",
-			 __func__);
-		return 0;
-	}
-
-	ret = pm_runtime_force_suspend(dev);
-	if (ret) {
-		dev_info(dev, "%s: pm_runtime_force_suspend failed:(%d)\n",
-			 __func__, ret);
-		return ret;
-	}
-
-	return 0;
-}
-
-static int __maybe_unused mtk_imgsys_pm_resume(struct device *dev)
-{
-	int ret;
-
-	if (pm_runtime_suspended(dev)) {
-		dev_info(dev, "%s: pm_runtime_suspended is true, no action\n",
-			 __func__);
-		return 0;
-	}
-
-	ret = pm_runtime_force_resume(dev);
-	if (ret) {
-		dev_info(dev, "%s: pm_runtime_force_resume failed:(%d)\n",
-			 __func__, ret);
-		return ret;
-	}
-
-	return 0;
 }
 
 static int mtk_imgsys_of_rproc(struct mtk_imgsys_dev *imgsys,
@@ -1618,6 +1563,7 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 	struct device **larb_devs;
 	const struct cust_data *data;
 	struct device_link *link;
+	struct resource *res;
 	int larbs_num, i;
 	int ret;
 
@@ -1633,7 +1579,15 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 	imgsys_dev->modules = data->imgsys_modules;
 
 	imgsys_dev->dev = &pdev->dev;
-	imgsys_dev->imgsys_resource = &pdev->resource[0];
+
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	if (!res) {
+		dev_err(&pdev->dev, "Failed to get memory resource\n");
+		return -ENODEV;
+	}
+
+    imgsys_dev->imgsys_resource = res;
+
 	dev_set_drvdata(&pdev->dev, imgsys_dev);
 	imgsys_dev->stream_cnt = 0;
 	imgsys_dev->clks = data->clks;
@@ -1700,14 +1654,13 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 		larb_devs[i] = &larb_pdev->dev;
 	}
 	imgsys_dev->larbs = larb_devs;
-	imgsys_dev->larbs_num = larbs_num;
+	imgsys_dev->num_larbs = larbs_num;
 
 	atomic_set(&imgsys_dev->imgsys_enqueue_cnt, 0);
-	atomic_set(&imgsys_dev->imgsys_user_cnt, 0);
 	atomic_set(&imgsys_dev->num_composing, 0);
 	mutex_init(&imgsys_dev->hw_op_lock);
-	/* Limited by the SCP's queue size */
-	sema_init(&imgsys_dev->sem, GCE_CB_MAX_WORK_ITEMS);
+
+	sema_init(&imgsys_dev->sem, MTK_IMGSYS_GCE_CB_MAX_WORK_ITEMS);
 
 	ret = gce_cb_work_pool_init(imgsys_dev);
 	if (ret) {
@@ -1781,6 +1734,57 @@ static int mtk_imgsys_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static int __maybe_unused mtk_imgsys_pm_suspend(struct device *dev)
+{
+	struct mtk_imgsys_dev *imgsys_dev = dev_get_drvdata(dev);
+	int ret, num;
+
+	ret = wait_event_timeout(imgsys_dev->flushing_waitq,
+		 !(num = atomic_read(&imgsys_dev->num_composing)),
+		 msecs_to_jiffies(MTK_IMGSYS_JOB_TIMEOUT_IN_IN_MSEC));
+	if (!ret && num) {
+		dev_info(dev, "%s: flushing SCP job timeout, num(%d)\n",
+			 __func__, num);
+
+		return -EBUSY;
+	}
+
+	if (pm_runtime_suspended(dev)) {
+		dev_info(dev, "%s: pm_runtime_suspended is true, no action\n",
+			 __func__);
+		return 0;
+	}
+
+	ret = pm_runtime_force_suspend(dev);
+	if (ret) {
+		dev_info(dev, "%s: pm_runtime_force_suspend failed:(%d)\n",
+			 __func__, ret);
+		return ret;
+	}
+
+	return 0;
+}
+
+static int __maybe_unused mtk_imgsys_pm_resume(struct device *dev)
+{
+	int ret;
+
+	if (pm_runtime_suspended(dev)) {
+		dev_info(dev, "%s: pm_runtime_suspended is true, no action\n",
+			 __func__);
+		return 0;
+	}
+
+	ret = pm_runtime_force_resume(dev);
+	if (ret) {
+		dev_info(dev, "%s: pm_runtime_force_resume failed:(%d)\n",
+			 __func__, ret);
+		return ret;
+	}
+
+	return 0;
+}
+
 static int __maybe_unused mtk_imgsys_runtime_suspend(struct device *dev)
 {
 	struct mtk_imgsys_dev *imgsys_dev = dev_get_drvdata(dev);
@@ -1814,57 +1818,23 @@ static const struct dev_pm_ops mtk_imgsys_pm_ops = {
 };
 
 static struct clk_bulk_data imgsys_isp7_clks[] = {
-	{
-		.id = "IMGSYS_CG_IMG_TRAW0",
-	},
-	{
-		.id = "IMGSYS_CG_IMG_TRAW1",
-	},
-	{
-		.id = "IMGSYS_CG_IMG_VCORE_GALS",
-	},
-	{
-		.id = "IMGSYS_CG_IMG_DIP0",
-	},
-	{
-		.id = "IMGSYS_CG_IMG_WPE0",
-	},
-	{
-		.id = "IMGSYS_CG_IMG_WPE1",
-	},
-	{
-		.id = "IMGSYS_CG_IMG_WPE2",
-	},
-	{
-		.id = "IMGSYS_CG_IMG_GALS",
-	},
-	{
-		.id = "DIP_TOP_DIP_TOP",
-	},
-	{
-		.id = "DIP_NR_DIP_NR",
-	},
-	{
-		.id = "WPE1_CG_DIP1_WPE",
-	},
-	{
-		.id = "WPE2_CG_DIP1_WPE",
-	},
-	{
-		.id = "WPE3_CG_DIP1_WPE",
-	},
-	{
-		.id = "ME_CG_IPE",
-	},
-	{
-		.id = "ME_CG_IPE_TOP",
-	},
-	{
-		.id = "ME_CG",
-	},
-	{
-		.id = "ME_CG_LARB12"
-	}
+	{ .id = "IMGSYS_CG_IMG_TRAW0" },
+	{ .id = "IMGSYS_CG_IMG_TRAW1" },
+	{ .id = "IMGSYS_CG_IMG_VCORE_GALS" },
+	{ .id = "IMGSYS_CG_IMG_DIP0" },
+	{ .id = "IMGSYS_CG_IMG_WPE0" },
+	{ .id = "IMGSYS_CG_IMG_WPE1" },
+	{ .id = "IMGSYS_CG_IMG_WPE2" },
+	{ .id = "IMGSYS_CG_IMG_GALS" },
+	{ .id = "DIP_TOP_DIP_TOP" },
+	{ .id = "DIP_NR_DIP_NR" },
+	{ .id = "WPE1_CG_DIP1_WPE" },
+	{ .id = "WPE2_CG_DIP1_WPE" },
+	{ .id = "WPE3_CG_DIP1_WPE" },
+	{ .id = "ME_CG_IPE" },
+	{ .id = "ME_CG_IPE_TOP" },
+	{ .id = "ME_CG" },
+	{ .id = "ME_CG_LARB12" },
 };
 
 static const struct module_ops imgsys_isp7_modules[] = {
@@ -1953,5 +1923,5 @@ module_platform_driver(mtk_imgsys_driver);
 
 MODULE_AUTHOR("Frederic Chen <frederic.chen@mediatek.com>");
 MODULE_LICENSE("GPL");
-MODULE_DESCRIPTION("Mediatek DIP driver");
+MODULE_DESCRIPTION("Mediatek IMGSYS driver");
 

@@ -1,0 +1,42 @@
+diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+index 35a556070614..f4be6192aca7 100644
+--- a/drivers/iommu/iommu.c
++++ b/drivers/iommu/iommu.c
+@@ -573,7 +573,7 @@ static void iommu_group_release(struct kobject *kobj)
+ {
+ 	struct iommu_group *group = to_iommu_group(kobj);
+ 
+-	pr_debug("Releasing group %d\n", group->id);
++	pr_info("Releasing group %d\n", group->id);
+ 
+ 	if (group->iommu_data_release)
+ 		group->iommu_data_release(group->iommu_data);
+diff --git a/drivers/iommu/mtk_iommu.c b/drivers/iommu/mtk_iommu.c
+index abb5e4ede16e..6ef2458bce22 100644
+--- a/drivers/iommu/mtk_iommu.c
++++ b/drivers/iommu/mtk_iommu.c
+@@ -524,7 +524,24 @@ static struct iommu_domain *mtk_iommu_domain_alloc(unsigned type)
+ 
+ static void mtk_iommu_domain_free(struct iommu_domain *domain)
+ {
++	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
++	struct mtk_iommu_bank_data *bank;
++	struct mtk_iommu_data *data;
++	int i = 0;
++
+ 	pr_info("%s %d\n", __func__, __LINE__);
++	bank = dom->bank;
++	data = bank->pdata;
++	for (i = 0; i < MTK_IOMMU_BANK_MAX; ++i) {
++		if (data->bank[i]) {
++			pr_info("%s %d bank%d not NULL\n", __func__, __LINE__, i);
++			if (data->bank[i]->m4u_dom)
++				pr_info("%s %d bank%d m4u_dom not NULL\n", __func__, __LINE__, i);
++				// data->bank[i]->m4u_dom = NULL;
++		}
++	}
++	bank->m4u_dom = NULL;
++
+ 	kfree(to_mtk_domain(domain));
+ }
+ 

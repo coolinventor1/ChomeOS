@@ -252,6 +252,30 @@
       },
       "revId": "e070ea9c067297fc7f6d1c62e667870af20802d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d0ed2e_f4da8b7e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 29
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-30T13:31:28Z",
+      "side": 1,
+      "message": "Yes, you should do that. Apart from that, the nodes (`dp_tx: dp-tx@11b60000`) should be sorted by the address (`11b60000`), so `dp_tx` shouldn\u0027t appear after `dp_intf`.",
+      "parentUuid": "fba8015b_47b16490",
+      "range": {
+        "startLine": 2542,
+        "startChar": 15,
+        "endLine": 2542,
+        "endChar": 23
+      },
+      "revId": "e070ea9c067297fc7f6d1c62e667870af20802d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

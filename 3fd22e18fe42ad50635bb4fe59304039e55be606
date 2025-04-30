@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e75af35_34508923",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 34
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-30T13:31:28Z",
+      "side": 1,
+      "message": "```suggestion\n\tport {\n\t\tdisp1_dp_intf0_out: endpoint {\n\t\t\tremote-endpoint \u003d \u003c\u0026dptx_in0\u003e;\n\t\t};\n\t};\n```",
+      "range": {
+        "startLine": 453,
+        "startChar": 1,
+        "endLine": 463,
+        "endChar": 3
+      },
+      "revId": "3fd22e18fe42ad50635bb4fe59304039e55be606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e3b668_a41e57bd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 34
+      },
+      "lineNbr": 2488,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-30T13:31:28Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\tclock-names \u003d \"mux_dp\", \"ck_26m\";\n```",
+      "range": {
+        "startLine": 2487,
+        "startChar": 0,
+        "endLine": 2488,
+        "endChar": 19
+      },
+      "revId": "3fd22e18fe42ad50635bb4fe59304039e55be606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

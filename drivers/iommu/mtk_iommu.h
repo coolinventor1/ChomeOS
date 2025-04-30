@@ -105,6 +105,7 @@ struct mtk_iommu_data {
 	phys_addr_t			protect_base; /* protect memory base */
 	struct mtk_iommu_suspend_reg	reg;
 	struct iommu_group		*m4u_group[MTK_IOMMU_GROUP_MAX];
+	atomic_t			ref_cnt[MTK_IOMMU_GROUP_MAX];
 	bool                            enable_4GB;
 
 	struct iommu_device		iommu;
@@ -150,5 +151,7 @@ static inline void mtk_iommu_unbind(struct device *dev)
 
 	component_unbind_all(dev, &data->larb_imu);
 }
+
+int mtk_iommu_release_group_for_pcie(struct device *dev);
 
 #endif

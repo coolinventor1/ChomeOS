@@ -693,8 +693,11 @@ static void mtk_iommu_release_device(struct device *dev)
 {
 	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
 	struct mtk_iommu_data *data;
+	struct list_head *hw_list;
 	struct device *larbdev;
-	unsigned int larbid;
+	unsigned int larbid, bankid, groupid;
+	struct iommu_group *group;
+	int regionid;
 
 	if (!fwspec || fwspec->ops != &mtk_iommu_ops)
 		return;
@@ -706,6 +709,48 @@ static void mtk_iommu_release_device(struct device *dev)
 		larbdev = data->larb_imu[larbid].dev;
 		device_link_remove(dev, larbdev);
 	}
+
+	hw_list = data->hw_list;
+	if (!hw_list) {
+		dev_info(dev, "%s %d:hw_list is NULL\n", __func__, __LINE__);
+		return;
+	}
+
+	data = mtk_iommu_get_frst_data(hw_list);
+	if (!data) {
+		dev_info(dev, "%s %d:data is NULL\n", __func__, __LINE__);
+		return;
+	}
+
+	regionid = mtk_iommu_get_iova_region_id(dev, data->plat_data);
+	if (regionid < 0)
+		return;
+	bankid = mtk_iommu_get_bank_id(dev, data->plat_data);
+
+	groupid = bankid ? bankid : regionid;
+	mutex_lock(&data->mutex);
+	group = data->m4u_group[groupid];
+	if (!group) {
+		dev_info(dev, "%s %d:iommu group is NULL, groupid:%u, ref_count:%d\n",
+			__func__, __LINE__, groupid, atomic_read(&data->ref_cnt[groupid]));
+	} else {
+		dev_info(dev, "%s %d:iommu group not NULL, groupid:%u, ref_count:%d\n",
+			__func__, __LINE__, groupid, atomic_read(&data->ref_cnt[groupid]));
+		if (dev->iommu_group)
+			dev_info(dev, "%s %d:dev->iommu_group not NULL\n", __func__, __LINE__);
+		else
+			dev_info(dev, "%s %d:dev->iommu_group is NULL\n", __func__, __LINE__);
+	}
+	atomic_dec(&data->ref_cnt[groupid]);
+	if (atomic_read(&data->ref_cnt[groupid]) == 0)
+		data->m4u_group[groupid] = NULL;
+	mutex_unlock(&data->mutex);
+	if (data->m4u_group[groupid])
+		dev_info(dev, "%s %d:iommu group not NULL, ref_count:%d\n",
+			__func__, __LINE__, atomic_read(&data->ref_cnt[groupid]));
+	else
+		dev_info(dev, "%s %d:iommu group is NULL, ref_count:%d\n",
+			__func__, __LINE__, atomic_read(&data->ref_cnt[groupid]));
 
 	iommu_fwspec_free(dev);
 }
@@ -735,12 +780,20 @@ static struct iommu_group *mtk_iommu_device_group(struct device *dev)
 	mutex_lock(&data->mutex);
 	group = data->m4u_group[groupid];
 	if (!group) {
+		dev_info(dev, "%s %d:iommu group is NULL, ref_count:%d\n",
+			__func__, __LINE__, atomic_read(&data->ref_cnt[groupid]));
 		group = iommu_group_alloc();
-		if (!IS_ERR(group))
-			data->m4u_group[groupid] = group;
+		if (IS_ERR(group))
+			goto release_lock;
+		data->m4u_group[groupid] = group;
 	} else {
+		dev_info(dev, "%s %d:iommu group not NULL, ref_count:%d\n",
+			__func__, __LINE__, atomic_read(&data->ref_cnt[groupid]));
 		iommu_group_ref_get(group);
 	}
+	atomic_inc(&data->ref_cnt[groupid]);
+
+release_lock:
 	mutex_unlock(&data->mutex);
 	return group;
 }

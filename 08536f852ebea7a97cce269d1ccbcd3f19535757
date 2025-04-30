@@ -1030,6 +1030,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bab07704_5dde5b14",
+        "filename": "drivers/soc/mediatek/Makefile",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-30T06:59:26Z",
+      "side": 1,
+      "message": "No it\u0027s not.\n\nHeaders should be correctly split into public and private parts.\n\nPublic parts are APIs and data structures available to other parts of the kernel and belong under `src/include/`.\n\nPrivate parts are functions and data structures internal to the driver, and should be placed with the driver source code.\n\nThere are also semi-private parts that should only be used within a subsystem. These are normally placed under the subsystem directory. Or when a group of drivers share a common foundation, like where the MediaTek vcodec encoder and decoder share a common interface library.\n\nEven in these cases, it is more common to use relative header file paths in the `#include` statement, not the `-I` pre-processor flag.",
+      "parentUuid": "b030a69b_e7429d1e",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 55
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eee8c746_d7457b2a",
         "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
         "patchSetId": 17

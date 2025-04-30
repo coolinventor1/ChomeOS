@@ -650,6 +650,12 @@
 	ged: ged {
 		compatible = "mediatek,ged";
 		gpufreq-supply = <&gpufreq>;
+
+		/*
+		 * QoS is actually not a supply component, but by describing it this way,
+		 * it informs Kernel about the dependency relationship between modules,
+		 * meaning that the QoS probe must be called before the GED probe.
+		 */
 		qos-supply = <&qos>;
 	};
 

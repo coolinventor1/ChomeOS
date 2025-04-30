@@ -87,6 +87,7 @@ struct mtk_iommu_bank_data {
 	struct mtk_iommu_data		*pdata;   /* parent data */
 	spinlock_t			tlb_lock; /* lock for tlb range flush */
 	struct mtk_iommu_domain		*m4u_dom; /* Each bank has a domain */
+	bool				irq_registered;
 };
 
 struct mtk_iommu_data {
@@ -105,6 +106,7 @@ struct mtk_iommu_data {
 	phys_addr_t			protect_base; /* protect memory base */
 	struct mtk_iommu_suspend_reg	reg;
 	struct iommu_group		*m4u_group[MTK_IOMMU_GROUP_MAX];
+	atomic_t			ref_cnt[MTK_IOMMU_GROUP_MAX];
 	bool                            enable_4GB;
 
 	struct iommu_device		iommu;

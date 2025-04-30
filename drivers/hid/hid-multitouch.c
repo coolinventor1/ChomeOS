@@ -1836,14 +1836,13 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 
 static int mt_suspend(struct hid_device *hdev, pm_message_t state)
 {
-	struct mt_device *td = hid_get_drvdata(hdev);
-
 	/* High latency is desirable for power savings during S3/S0ix */
 	mt_set_modes(hdev, HID_LATENCY_HIGH, true, true);
 
 	return 0;
 }
 
+#ifdef CONFIG_PM
 static int mt_reset_resume(struct hid_device *hdev)
 {
 	mt_release_contacts(hdev);
@@ -1863,6 +1862,7 @@ static int mt_resume(struct hid_device *hdev)
 
 	return 0;
 }
+#endif
 
 static void mt_remove(struct hid_device *hdev)
 {

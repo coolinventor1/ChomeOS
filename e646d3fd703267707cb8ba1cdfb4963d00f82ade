@@ -34,6 +34,24 @@
       "parentUuid": "1273e8bf_97b23fba",
       "revId": "e646d3fd703267707cb8ba1cdfb4963d00f82ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b49e0c_bd682b16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-04-30T13:33:21Z",
+      "side": 1,
+      "message": "I mean, this shouldn\u0027t be only on Skywalker ToT. This should be merge to the ChromeOS kernel tree as it could affect other platforms as well.\n\nI can do that for you.",
+      "parentUuid": "b3d068d7_652e3dfa",
+      "revId": "e646d3fd703267707cb8ba1cdfb4963d00f82ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

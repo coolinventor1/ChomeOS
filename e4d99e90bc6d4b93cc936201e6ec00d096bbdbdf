@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58b57c1_fcdeaac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2025-04-30T16:22:57Z",
+      "side": 1,
+      "message": "Hey Benson and Abhishek,  \ncan you take a look at this patch? We have an issue on Hylia where the power_supply class isn\u0027t notified of a change when the sink path is set. So even if the connector status tells us that a given port is charging, We don\u0027t get a uevent and powered thinks that the device isn\u0027t charging.\n\nSetting the status prop in the power_supply class isn\u0027t upstream yet. I\u0027ll include this in a larger patch series to upstream power supply changes.",
+      "revId": "e4d99e90bc6d4b93cc936201e6ec00d096bbdbdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

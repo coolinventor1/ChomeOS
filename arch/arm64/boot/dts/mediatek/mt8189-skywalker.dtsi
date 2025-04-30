@@ -1541,14 +1541,14 @@ ap_i2c_tchpad: &i2c7 {
 		};
 	};
 
-	dai-link-4 {
+	/* dai-link-4 {
 		link-name = "PCM_0_BE";
 		mediatek,clk-provider = "cpu";
 
 		codec {
 			sound-dai = <&hdmibrdg>;
 		};
-	};
+	}; */
 };
 
 &dsi0 {

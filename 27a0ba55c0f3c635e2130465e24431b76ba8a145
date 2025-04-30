@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6934314_a8369bb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-30T09:22:37Z",
+      "side": 1,
+      "message": "IIRC the power control is in the remoteproc driver? Maybe it\u0027s possible to reincorporate this driver into the remoteproc driver: instead of having a separate driver just for devfreq (which doesn\u0027t really make sense since devfreq is tied to some device that has no other function), tie the devfreq device directly to the remoteproc device, and implement the features there. You can then use the IPI functions directly without an additional rpmsg layer.\n\nThere\u0027s really no need to use rpmsg if communication is directly from the driver (that loaded the firmware) to the firmware.",
+      "parentUuid": "ca9f5242_b2fb7c24",
+      "revId": "27a0ba55c0f3c635e2130465e24431b76ba8a145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9aa386ea_8b37e62a",
         "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
         "patchSetId": 2

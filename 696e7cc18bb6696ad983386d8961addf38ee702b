@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ede5588_edda3344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-04-30T01:26:20Z",
+      "side": 1,
+      "message": "137 already branch out, please pick from it and add reviewers once you\u0027ve got merge approval.",
+      "revId": "696e7cc18bb6696ad983386d8961addf38ee702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

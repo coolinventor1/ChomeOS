@@ -234,6 +234,24 @@
       "message": "Get clocks in user\u0027s probe function and store it into mux\u0027s driver data? Why not do this in mux\u0027s probe function?",
       "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "797bc995_a82dbac2",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-30T06:31:23Z",
+      "side": 1,
+      "message": "Getting clocks in the user\u0027s probe function allows for better modularity and customization, ensuring specific user requirements and dependencies are managed effectively.",
+      "parentUuid": "a7ca5d4f_74da6a24",
+      "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1006,6 +1006,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b030a69b_e7429d1e",
+        "filename": "drivers/soc/mediatek/Makefile",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-30T06:31:23Z",
+      "side": 1,
+      "message": "Using ccflags-y to specify include paths is a common practice in Linux kernel development. Removing these flags will cause build failures due to missing header files.",
+      "parentUuid": "4ba6eeca_80e02ee3",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 55
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eee8c746_d7457b2a",
         "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
         "patchSetId": 17
@@ -1425,6 +1449,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52a0f15_14928f88",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-30T06:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74da0496_d77d4dfd",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 39
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f832793d_1f931f06",
@@ -1754,6 +1802,30 @@
       "writtenOn": "2025-03-28T08:40:38Z",
       "side": 1,
       "message": "Maybe use readl_poll_timeout instead",
+      "range": {
+        "startLine": 279,
+        "startChar": 1,
+        "endLine": 289,
+        "endChar": 2
+      },
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61e5e31_f4952493",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-30T06:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2362a34_7a9e2f41",
       "range": {
         "startLine": 279,
         "startChar": 1,
@@ -2320,6 +2392,24 @@
       "writtenOn": "2025-03-28T08:40:38Z",
       "side": 1,
       "message": "Is it intended that opp is s8 here but is u8 in mtk_mmdvfs_clk?",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2061a154_2cb816e5",
+        "filename": "include/soc/mediatek/mmdvfs_v3.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-04-30T06:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6af40027_d0e905a3",
       "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -34,6 +34,23 @@
       "parentUuid": "8ede5588_edda3344",
       "revId": "696e7cc18bb6696ad983386d8961addf38ee702b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f43852d_ba998da8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-04-30T02:48:15Z",
+      "side": 1,
+      "message": "Merge approved for M136: https://partnerissuetracker.corp.google.com/issues/402347383#comment29",
+      "revId": "696e7cc18bb6696ad983386d8961addf38ee702b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

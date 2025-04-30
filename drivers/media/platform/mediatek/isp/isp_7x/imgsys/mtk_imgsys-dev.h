@@ -29,18 +29,28 @@
 #include "mtk_imgsys-module.h"
 #include "mtk-img-ipi.h"
 
-#define MTK_DIP_OUTPUT_MIN_WIDTH		1U
-#define MTK_DIP_OUTPUT_MIN_HEIGHT		1U
-#define MTK_DIP_OUTPUT_MAX_WIDTH		5376U
-#define MTK_DIP_OUTPUT_MAX_HEIGHT		4032U
-#define MTK_DIP_CAPTURE_MIN_WIDTH		1U
-#define MTK_DIP_CAPTURE_MIN_HEIGHT		1U
-#define MTK_DIP_CAPTURE_MAX_WIDTH		5376U
-#define MTK_DIP_CAPTURE_MAX_HEIGHT		4032U
-
 #define MTK_IMGSYS_MEDIA_MODEL_NAME	"MTK-ISP-DIP-V4L2"
 
-#define GCE_CB_MAX_WORK_ITEMS			60
+#define MTK_IMGSYS_OUTPUT_MIN_WIDTH			1U
+#define MTK_IMGSYS_OUTPUT_MIN_HEIGHT		1U
+#define MTK_IMGSYS_OUTPUT_MAX_WIDTH			5376U
+#define MTK_IMGSYS_OUTPUT_MAX_HEIGHT		4032U
+
+#define MTK_IMGSYS_CAPTURE_MIN_WIDTH		1U
+#define MTK_IMGSYS_CAPTURE_MIN_HEIGHT		1U
+#define MTK_IMGSYS_CAPTURE_MAX_WIDTH		5376U
+#define MTK_IMGSYS_CAPTURE_MAX_HEIGHT		4032U
+
+/**
+ * MTK_IMGSYS_JOB_TIMEOUT_IN_IN_MSEC - Defines the job timeout in milliseconds.
+ * 
+ * This macro calculates the timeout for image system jobs based on the frame rate
+ * (30 frames per second) and the number of working buffers. The timeout is set to 
+ * three times the duration of all working buffers.
+ */
+#define MTK_IMGSYS_JOB_TIMEOUT_IN_IN_MSEC	(1000 / 30 * IMGSYS_WORKING_BUF_NUM * 3)
+
+#define MTK_IMGSYS_GCE_CB_MAX_WORK_ITEMS	60
 
 enum mtk_imgsys_gce_cb_work_state {
 	WORK_INIT,
@@ -69,11 +79,8 @@ struct mtk_imgsys_dev_buffer {
 	struct vb2_v4l2_buffer vbb;
 	struct v4l2_format fmt;
 	const struct mtk_imgsys_dev_format *dev_fmt;
-	int pipe_job_id;
 	dma_addr_t isp_daddr[VB2_MAX_PLANES];
 	dma_addr_t scp_daddr[VB2_MAX_PLANES];
-	u64 va_daddr[VB2_MAX_PLANES];
-	__u32 dma_port;
 	struct mtk_imgsys_crop crop;
 	struct v4l2_rect compose;
 	__u32 rotation;
@@ -140,9 +147,17 @@ struct mtk_imgsys_video_device_desc {
 	u32 flags;
 };
 
+/**
+ * struct mtk_imgsys_dev_queue - Device queue structure for image system
+ * @vbq: VB2 queue structure
+ * @lock: Mutex to serialize vb2 queue and video device operations
+ * @dev_fmt: Pointer to the device format structure
+ *
+ * This structure defines the device queue for the image system, including the VB2 queue,
+ * a mutex for serializing operations, and a pointer to the device format.
+ */
 struct mtk_imgsys_dev_queue {
 	struct vb2_queue vbq;
-	/* Serializes vb2 queue and video device operations */
 	struct mutex lock;
 	const struct mtk_imgsys_dev_format *dev_fmt;
 };
@@ -155,7 +170,7 @@ struct mtk_imgsys_video_device {
 	struct v4l2_mbus_framefmt pad_fmt;
 	struct v4l2_ctrl_handler ctrl_handler;
 	struct v4l2_ctrl *resize_ratio_ctrl;
-	u32 flags;
+	u32 flags;//[OOO] Link attribute flags, e.g. MEDIA_LNK_FL_ENABLED
 	const struct mtk_imgsys_video_device_desc *desc;
 	struct list_head buf_list;
 	struct v4l2_rect crop;
@@ -189,8 +204,6 @@ struct mtk_imgsys_pipe {
 	int num_jobs;
 	/* Serializes pipe's stream on/off and buffers enqueue operations */
 	struct mutex lock;
-	//spinlock_t job_lock; /* protect the pipe job list */
-	//struct mutex job_lock;
 	const struct mtk_imgsys_pipe_desc *desc;
 };
 
@@ -199,47 +212,82 @@ typedef void (*debug_dump)(struct mtk_imgsys_dev *imgsys_dev,
 			   int imgsys_module_num,
 			   unsigned int hw_comb);
 
+/**
+ * struct mtk_imgsys_dev - MediaTek Image System Device Structure
+ * @dev: Pointer to the device structure.
+ * @imgsys_resource: Resource descriptor for image system hardware.
+ * @mdev: Media device structure for media controller framework integration.
+ * @v4l2_dev: V4L2 device structure for video device operations.
+ * @imgsys_pipe: Image system pipeline configuration structure.
+ * @clks: Array of clock bulk data for managing multiple clocks.
+ * @num_clks: Number of clocks in the clock array.
+ * @num_mods: Number of modules in the image system.
+ * @composer_wq: Workqueue for composing tasks in image processing.
+ * @runner_wq: Workqueue for running tasks in image processing.
+ * @larbs: Array of device pointers for managing larb (local arbiter).
+ * @num_larbs: Number of larbs in the system.
+ * @gcecb_wq: Workqueue for handling GCE callback tasks.
+ * @work_pool: Pool of GCE callback work structures.
+ * @scp: Pointer to the SCP (System Control Processor) structure.
+ * @rproc_handle: Handle for remote processor interface.
+ * @smem_dev: Device structure for shared memory operations.
+ * @working_bufs: Array of hardware working buffers.
+ * @free_working_bufs: List of free working buffers.
+ * @imgsys_enqueue_cnt: Atomic counter for enqueued image system requests.
+ * @stream_cnt: Counter for active streams, increased on stream on.
+ * @hw_op_lock: Mutex for serializing hardware operations.
+ * @sem: Semaphore to limit the maximum number of requests sent to SCP.
+ * @cust_pipes: Pointer to custom pipeline descriptors.
+ * @modules: Pointer to image system module operations.
+ * @flushing_waitq: Wait queue for flushing operations.
+ * @num_composing: Atomic counter for tracking composing operations.
+ * @init_kref: Reference counter for initialization tracking.
+ * @dump: Debug dump structure for logging and diagnostics.
+ */
 struct mtk_imgsys_dev {
+	/* Device and Resource Information */
 	struct device *dev;
 	struct resource *imgsys_resource;
+	/* Media and V4L2 Device Management */
 	struct media_device mdev;
 	struct v4l2_device v4l2_dev;
 	struct mtk_imgsys_pipe imgsys_pipe;
+	/* Clock Information */
 	struct clk_bulk_data *clks;
 	int num_clks;
 	int num_mods;
+	/* Workqueues */
 	struct workqueue_struct *composer_wq;
 	struct workqueue_struct *runner_wq;
-	wait_queue_head_t flushing_waitq;
-	/* larb control */
+	 /* LARB (Local Arbitration) Control */
 	struct device **larbs;
-	unsigned int larbs_num;
-	atomic_t num_composing;	/* increase after ipi */
-	/* MDP/GCE callback workqueue */
-	struct workqueue_struct *mdpcb_wq;
+	unsigned int num_larbs;
+	/* GCE (Generic Command Engine) Callback Workqueue */
+	struct workqueue_struct *gcecb_wq;
 	struct gce_cb_work_pool *work_pool;
-	/* for SCP driver  */
+	/* SCP (System Control Processor) Integration */
 	struct mtk_scp *scp;
 	struct rproc *rproc_handle;
 	struct device *smem_dev;
-
+	/* Working Buffers */
 	struct mtk_imgsys_hw_working_buf *working_bufs;
 	struct mtk_imgsys_hw_working_buf_list free_working_bufs;
-	/* increase after enqueue */
+	/* Enqueued Frame Counter */
 	atomic_t imgsys_enqueue_cnt;
-	/* increase after stream on, decrease when stream off */
+	/* Active Streams Counter */
 	int stream_cnt;
-	/* To serialize request opertion to DIP co-procrosser and hardware */
+	/* Synchronization and Control */
 	struct mutex hw_op_lock;
-	/* To restrict the max number of request be send to SCP */
 	struct semaphore sem;
-	u32 reg_table_size;
-	u32 isp_version;
+	/* Custom Pipes and Modules */
 	const struct mtk_imgsys_pipe_desc *cust_pipes;
 	const struct module_ops *modules;
-	debug_dump dump;
-	atomic_t imgsys_user_cnt;
+	/* Flow Control */
+	wait_queue_head_t flushing_waitq;
+	atomic_t num_composing;
 	struct kref init_kref;
+	/* Debugging */
+	debug_dump dump;
 };
 
 struct gce_cb_work {
@@ -254,7 +302,7 @@ struct gce_cb_work {
 };
 
 struct gce_cb_work_pool {
-	struct gce_cb_work work_items[GCE_CB_MAX_WORK_ITEMS];
+	struct gce_cb_work work_items[MTK_IMGSYS_GCE_CB_MAX_WORK_ITEMS];
 	struct list_head free_list;
 	spinlock_t lock; /* protect the free_list */
 };
@@ -266,21 +314,15 @@ struct req_frameparam {
 	u8		state;
 	u8		num_inputs;
 	u8		num_outputs;
-	struct img_sw_addr	self_data;
 } __packed;
-
-struct req_frame {
-	struct req_frameparam frameparam;
-};
 
 struct mtk_imgsys_request {
 	struct media_request req;
 	struct mtk_imgsys_pipe *imgsys_pipe;
 	int id;
-	struct mtk_imgsys_dev_buffer
-				**buf_map;
+	struct mtk_imgsys_dev_buffer **buf_map;
 	struct list_head list;
-	struct req_frame img_fparam;
+	struct req_frameparam img_fparam;
 	struct work_struct composer_work;
 	struct work_struct runner_work;
 	struct mtk_imgsys_hw_working_buf *working_buf;
@@ -289,32 +331,55 @@ struct mtk_imgsys_request {
 	int request_fd;
 };
 
-struct mtk_imgsys_timeval {
-	__kernel_old_time_t	tv_sec;		/* seconds */
-	__kernel_suseconds_t	tv_usec;	/* microseconds */
-};
-
+/**
+ * struct swfrm_info - Information about software frame
+ * @req_sbuf_goft: GCE buffer offset
+ * @req_sbuf_kva: GCE buffer virtual address
+ * @swfrminfo_ridx: Ring index of the swfrminfo (referenced by SCP)
+ * @request_fd: Enqueued request file descriptor in V4L2 kernel framework
+ * @request_no: Request number from middleware
+ * @frame_no: Frame number from middleware
+ * @frm_owner: Frame owner identifier from middleware
+ * @fps: Frames per second
+ * @cb_frmcnt: Frame counter
+ * @total_taskcnt: Total task count
+ * @req_vaddr: Kernel request virtual address
+ * @sync_id: Synchronization identifier for camera/image synchronization
+ * @total_frmnum: Total frame number in the current request
+ * @user_info: Array of user information from SCP to kernel
+ * @is_earlycb: Indicates if the request is separated by early callback hint
+ * @earlycb_idx: Frame index for early callback
+ * @is_lastfrm: Indicates if the request is separated by last frame
+ * @group_id: Group identifier for selecting GCE thread
+ * @req: Pointer to mtk_imgsys_request
+ * @pipe: Pointer to pipe mtk_imgsys_pipe
+ * @fail_uinfo_idx: Failed index in user_info
+ * @hw_hang: Indicates if the current failure is caused by hardware hang
+ * @ndd_swfrm_info: Pointer to NDD (Normal data dump) software frame information
+ *
+ * This structure contains detailed information about a software frame,
+ * including various identifiers, addresses, and status flags.
+ */
 struct swfrm_info {
-	u32 req_sbuf_goft;	// gce offset
-	void *req_sbuf_kva;	//gcp va
+	u32 req_sbuf_goft;
+	void *req_sbuf_kva;
 	int swfrminfo_ridx;
 	int request_fd;
 	int request_no;
 	int frame_no;
 	u64 frm_owner;
 	int fps;
-	int cb_frmcnt; // [OOO] no practical effect
+	int cb_frmcnt;
 	int total_taskcnt;
-	int handle;		// pipe job id
 	u64 req_vaddr;
 	int sync_id;
 	int total_frmnum;
 	struct img_swfrm_info user_info[TMAX];
 	u8 is_earlycb;
-	int earlycb_sidx;
+	int earlycb_idx;
 	u8 is_lastfrm;
 	s8 group_id;
-	void *req;		/*mtk_dip_request*/
+	void *req;
 	void *pipe;
 	u32 fail_uinfo_idx;
 	s8 hw_hang;
@@ -374,7 +439,7 @@ int mtk_imgsys_hw_streamoff(struct mtk_imgsys_pipe *pipe);
 int mtk_imgsys_hw_streamon(struct mtk_imgsys_pipe *pipe);
 
 static inline struct mtk_imgsys_pipe*
-mtk_imgsys_dev_get_pipe(struct mtk_imgsys_dev *imgsys_dev, unsigned int pipe_id)
+mtk_imgsys_dev_get_pipe(struct mtk_imgsys_dev *imgsys_dev)
 {
 	return &imgsys_dev->imgsys_pipe;
 }

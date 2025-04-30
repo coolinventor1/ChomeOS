@@ -21,16 +21,16 @@
 #define GCE_REC_MAX_LABEL_COUNT	2048
 
 /* Maximum number of image system engines */
-#define IMGSYS_ENG_MAX	10
+#define IMGSYS_ENG_MAX 10
 
 /* Start address of the image system register */
-#define IMGSYS_REG_START	0x15000000
+#define IMGSYS_REG_START 0x15000000
 
 /* End address of the image system register */
-#define IMGSYS_REG_END	0x1570FFFF
+#define IMGSYS_REG_END 0x1570FFFF
 
 /* Number of normal camera's thread */
-#define IMGSYS_NOR_THD	10
+#define IMGSYS_NOR_THD 10
 
 /* Enumeration for Image System (IMGSYS) events */
 enum mtk_imgsys_event {
@@ -442,7 +442,9 @@ enum gce_rec_mode_enum {
 	GCE_REC_REPLACE_MODE     /* Replace mode */
 };
 
-/* Structure to record GCE commands and related information */
+/* This structure is utilized by the SCP (Secondary Control Processor),
+ * which is another CPU in the system. It contains necessary information
+ * for managing software frames across different processing units. */
 struct gce_recorder {
 	u32 header_code;                /* Header guard word */
 	u32 cmd_offset;                 /* Command offset */

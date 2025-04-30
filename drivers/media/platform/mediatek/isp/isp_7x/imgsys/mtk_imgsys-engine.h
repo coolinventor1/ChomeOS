@@ -10,22 +10,43 @@
 #define _MTK_IMGSYS_ENGINE_H_
 
 /**
- * enum mtk_imgsys_engine
+ * enum mtk_imgsys_engine_id - Identifiers for supported hardware engines
  *
- * Definition about supported hw engines
+ * This enumeration defines the identifiers for the supported hardware engines
+ * in the image system.
  */
-enum mtk_imgsys_engine {
-	IMGSYS_ENG_WPE_EIS	= 0x00000001,
-	IMGSYS_ENG_WPE_TNR	= 0x00000002,
-	IMGSYS_ENG_WPE_LITE	= 0x00000004,
-	IMGSYS_ENG_TRAW		= 0x00000020,
-	IMGSYS_ENG_LTR		= 0x00000040,
-	IMGSYS_ENG_XTR		= 0x00000080,
-	IMGSYS_ENG_DIP		= 0x00000100,
-	IMGSYS_ENG_PQDIP_A	= 0x00000200,
-	IMGSYS_ENG_PQDIP_B	= 0x00000400,
-	IMGSYS_ENG_ME		= 0x00000800,
-	IMGSYS_ENG_MAX_NUM	= 0x00001000
+enum mtk_imgsys_engine_id {
+	IMGSYS_ENG_WPE_EIS_ID = 0, /* Identifier for WPE EIS engine */
+	IMGSYS_ENG_WPE_TNR_ID,     /* Identifier for WPE TNR engine */
+	IMGSYS_ENG_WPE_LITE_ID,    /* Identifier for WPE Lite engine */
+	IMGSYS_ENG_TRAW_ID,        /* Identifier for TRAW engine */
+	IMGSYS_ENG_LTR_ID,         /* Identifier for LTR engine */
+	IMGSYS_ENG_XTR_ID,         /* Identifier for XTR engine */
+	IMGSYS_ENG_DIP_ID,         /* Identifier for DIP engine */
+	IMGSYS_ENG_PQDIP_A_ID,     /* Identifier for PQDIP A engine */
+	IMGSYS_ENG_PQDIP_B_ID,     /* Identifier for PQDIP B engine */
+	IMGSYS_ENG_ME_ID,          /* Identifier for ME engine */
+	IMGSYS_ENG_MAX_ID          /* Maximum identifier value */
+};
+
+/**
+ * enum mtk_imgsys_engine_bitmask - Bitmasks for supported hardware engines
+ *
+ * This enumeration defines the bitmasks for the supported hardware engines in
+ * the image system.
+ */
+enum mtk_imgsys_engine_bitmask {
+	IMGSYS_ENG_WPE_EIS	=	0x00000001, /* Bitmask for WPE EIS engine */
+	IMGSYS_ENG_WPE_TNR	=	0x00000002, /* Bitmask for WPE TNR engine */
+	IMGSYS_ENG_WPE_LITE	=	0x00000004, /* Bitmask for WPE Lite engine */
+	IMGSYS_ENG_TRAW		=	0x00000020, /* Bitmask for TRAW engine */
+	IMGSYS_ENG_LTR		=	0x00000040, /* Bitmask for LTR engine */
+	IMGSYS_ENG_XTR		=	0x00000080, /* Bitmask for XTR engine */
+	IMGSYS_ENG_DIP		=	0x00000100, /* Bitmask for DIP engine */
+	IMGSYS_ENG_PQDIP_A	=	0x00000200, /* Bitmask for PQDIP A engine */
+	IMGSYS_ENG_PQDIP_B	=	0x00000400, /* Bitmask for PQDIP B engine */
+	IMGSYS_ENG_ME		=	0x00000800, /* Bitmask for ME engine */
+	IMGSYS_ENG_MAX_NUM	=	0x00001000 /* Maximum bitmask value */
 };
 
 /**

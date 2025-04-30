@@ -54,7 +54,7 @@ enum mtk_imgsys_ndd_eng {
 };
 
 struct imgsys_debug_engine {
-	enum mtk_imgsys_engine eng_e;
+	enum mtk_imgsys_engine_bitmask eng_e;
 	char eng_name[8];
 };
 

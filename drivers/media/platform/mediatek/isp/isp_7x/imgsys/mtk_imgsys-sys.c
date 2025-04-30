@@ -73,7 +73,7 @@ int gce_cb_work_pool_init(struct mtk_imgsys_dev *imgsys_dev)
 	spin_lock_init(&work_pool->lock);
 	INIT_LIST_HEAD(&work_pool->free_list);
 
-	for (i = 0; i < GCE_CB_MAX_WORK_ITEMS; i++) {
+	for (i = 0; i < MTK_IMGSYS_GCE_CB_MAX_WORK_ITEMS; i++) {
 		INIT_WORK(&work_pool->work_items[i].work, cmdq_cb_done_worker);
 		atomic_set(&work_pool->work_items[i].state, WORK_INIT);
 		work_pool->work_items[i].work_idx = i;
@@ -222,7 +222,7 @@ static void mtk_imgsys_notify(struct mtk_imgsys_request *req, uint64_t frm_owner
 {
 	struct mtk_imgsys_dev *imgsys_dev = req->imgsys_pipe->imgsys_dev;
 	struct mtk_imgsys_pipe *pipe = req->imgsys_pipe;
-	struct req_frameparam *iparam = &req->img_fparam.frameparam;
+	struct req_frameparam *iparam = &req->img_fparam;
 	enum vb2_buffer_state vbf_state;
 
 	if (!mtk_imgsys_pipe_get_running_job(pipe, req->id))
@@ -242,10 +242,10 @@ static void mtk_imgsys_notify(struct mtk_imgsys_request *req, uint64_t frm_owner
 		mtk_imgsys_pipe_job_finish(req, vbf_state);
 
 	wake_up(&imgsys_dev->flushing_waitq);
-	dev_dbg(imgsys_dev->dev,
-		"%s:%s:(reqfd-%d) job id(%d), frame_no(%d) finished\n",
+	dev_info(imgsys_dev->dev,
+		"%s:%s:(reqfd-%d) job id(%d), frame_no(%d) frm_owner(%s) finished\n",
 		__func__, pipe->desc->name, req->request_fd, iparam->index,
-		iparam->frame_no);
+		iparam->frame_no,((char *)(&frm_owner)));
 
 out:
 	media_request_put(&req->req);
@@ -276,10 +276,10 @@ static void imgsys_cmdq_cb_func(struct imgsys_cmdq_cb_data data)
 	imgsys_dev = req->imgsys_pipe->imgsys_dev;
 	dev_dbg(imgsys_dev->dev, "%s:(reqfd-%d)frame_no(%d) +", __func__,
 		req->request_fd,
-		req->img_fparam.frameparam.frame_no);
+		req->img_fparam.frame_no);
 
 	if (swfrminfo_cb->hw_hang >= 0)
-		req->img_fparam.frameparam.state = FRAME_STATE_HW_TIMEOUT;
+		req->img_fparam.state = FRAME_STATE_HW_TIMEOUT;
 
 	mtk_imgsys_notify(req, swfrminfo_cb->frm_owner);
 
@@ -299,7 +299,7 @@ static void imgsys_cmdq_cb_func(struct imgsys_cmdq_cb_data data)
 				atomic_set(&ndd_swfrm->gce_cb_work_idx, gwork->work_idx);
 		}
 
-		queue_work(req->imgsys_pipe->imgsys_dev->mdpcb_wq, &gwork->work);
+		queue_work(req->imgsys_pipe->imgsys_dev->gcecb_wq, &gwork->work);
 	}
 }
 
@@ -322,9 +322,7 @@ static void imgsys_runner_func(struct work_struct *work)
 static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 {
 	struct share_buf *scp_msg = (struct share_buf *)data;
-	int job_id;
 	struct mtk_imgsys_pipe *pipe;
-	int pipe_id;
 	struct mtk_imgsys_request *req;
 	struct mtk_imgsys_dev *imgsys_dev = (struct mtk_imgsys_dev *)priv;
 	struct img_sw_buffer *swbuf_data;
@@ -338,7 +336,7 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 		return;
 	}
 
-	// this function just handles id IPI_IMGSYS_FRAME_ID
+	/* this function just handles id IPI_IMGSYS_FRAME_ID */
 	if (scp_msg->id != IPI_IMGSYS_FRAME_ID) {
 		return;
 	}
@@ -367,19 +365,17 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 	swfrm_info->req_sbuf_goft = swbuf_data->offset;
 	swfrm_info->req_sbuf_kva = gce_virt + (swbuf_data->offset);
 
-	job_id = swfrm_info->handle;
-	pipe_id = mtk_imgsys_pipe_get_pipe_from_job_id(job_id);
-	pipe = mtk_imgsys_dev_get_pipe(imgsys_dev, pipe_id);
+	pipe = mtk_imgsys_dev_get_pipe(imgsys_dev);
 	if (!pipe) {
 		dev_info(imgsys_dev->dev,
-			 "%s: get invalid img_ipi_frameparam index(%d) from firmware\n",
-			 __func__, job_id);
+			 "%s: get invalid img_ipi_frameparam from firmware\n",
+			 __func__);
 		return;
 	}
 
 	req = (struct mtk_imgsys_request *)swfrm_info->req_vaddr;
 	if (!req) {
-		WARN_ONCE(!req, "%s: frame_no(%d) is lost\n", __func__, job_id);
+		WARN_ONCE(!req, "%s: frame_no(%d) is lost\n", __func__, req->id);
 		return;
 	}
 
@@ -438,7 +434,7 @@ static int mtk_imgsys_hw_flush_pipe_jobs(struct mtk_imgsys_pipe *pipe)
 	ret = wait_event_timeout
 		(pipe->imgsys_dev->flushing_waitq,
 		 !(num = atomic_read(&pipe->imgsys_dev->num_composing)),
-		 msecs_to_jiffies(1000 / 30 * IMGSYS_WORKING_BUF_NUM * 3));
+		 msecs_to_jiffies(MTK_IMGSYS_JOB_TIMEOUT_IN_IN_MSEC));
 	if (!ret && num) {
 		dev_info(pipe->imgsys_dev->dev,
 			 "flushing is aborted, num(%d)\n", num);
@@ -468,16 +464,7 @@ static void module_uninit(struct kref *kref)
 static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 {
 	int ret, i;
-	u32 user_cnt = 0;
 	struct img_init_info info;
-
-	user_cnt = atomic_read(&imgsys_dev->imgsys_user_cnt);
-	if (user_cnt != 0)
-		dev_info(imgsys_dev->dev,
-			 "%s: [ERROR] imgsys user count is not zero(%d)\n",
-			 __func__, user_cnt);
-
-	atomic_set(&imgsys_dev->imgsys_user_cnt, 0);
 
 	pm_runtime_get_sync(imgsys_dev->dev);
 	/* set default value for hw module */
@@ -513,7 +500,7 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 			(void *)&info, sizeof(info), 0, 1);
 
 	if (ret) {
-		dev_err(imgsys_dev->dev, "%s: send SCP_IPI_DIP_FRAME failed %d\n",
+		dev_err(imgsys_dev->dev, "%s: send IPI_IMGSYS_INIT_ID failed %d\n",
 			__func__, ret);
 		return -EBUSY;
 	}
@@ -529,7 +516,6 @@ static void mtk_imgsys_hw_disconnect(struct mtk_imgsys_dev *imgsys_dev)
 {
 	int ret;
 	struct img_init_info info = {0};
-	u32 user_cnt = 0;
 
 	imgsys_scp_send(imgsys_dev, IPI_IMGSYS_DEINIT_ID,
 			(void *)&info, sizeof(info), 0, 1);
@@ -551,12 +537,6 @@ static void mtk_imgsys_hw_disconnect(struct mtk_imgsys_dev *imgsys_dev)
 		pm_runtime_put_sync(imgsys_dev->dev);
 
 	kref_put(&imgsys_dev->init_kref, module_uninit);
-
-	user_cnt = atomic_read(&imgsys_dev->imgsys_user_cnt);
-	if (user_cnt != 0)
-		dev_info(imgsys_dev->dev,
-			 "%s: [ERROR] imgsys user count is not yet return to zero(%d)\n",
-			 __func__, user_cnt);
 }
 
 int mtk_imgsys_hw_streamon(struct mtk_imgsys_pipe *pipe)
@@ -723,14 +703,13 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 	dev_dbg(imgsys_dev->dev,
 		"%s:(reqfd-%d) to send frame_no(%d)\n",
 		__func__, req->request_fd,
-		req->img_fparam.frameparam.frame_no);
+		req->img_fparam.frame_no);
 	media_request_get(&req->req);
 
 	if (down_interruptible(&imgsys_dev->sem))
 		return;
 
 	ipi_param.req_addr_va = (u64)req;
-	ipi_param.frm_param.handle = req->id;
 	ipi_param.frm_param.offset = 0;
 	ipi_param.frm_param.scp_addr = req->working_buf->scp_daddr;
 
@@ -744,7 +723,7 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 	if (ret) {
 		dev_info(imgsys_dev->dev,
 			 "frame_no(%d) send SCP_IPI_DIP_FRAME failed %d\n",
-			 req->img_fparam.frameparam.frame_no, ret);
+			 req->img_fparam.frame_no, ret);
 		mtk_imgsys_pipe_remove_job(req);
 		mtk_imgsys_hw_working_buf_free(imgsys_dev, req->working_buf);
 		req->working_buf = NULL;
@@ -760,7 +739,7 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 void mtk_imgsys_hw_enqueue(struct mtk_imgsys_dev *imgsys_dev,
 			   struct mtk_imgsys_request *req)
 {
-	struct req_frameparam *frameparam = &req->img_fparam.frameparam;
+	struct req_frameparam *frameparam = &req->img_fparam;
 
 	req->working_buf = mtk_imgsys_hw_working_buf_alloc(imgsys_dev);
 	if (!req->working_buf) {

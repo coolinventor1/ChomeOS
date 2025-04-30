@@ -252,6 +252,24 @@
       "parentUuid": "a7ca5d4f_74da6a24",
       "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4758c1b0_5efb62de",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-04-30T08:55:55Z",
+      "side": 1,
+      "message": "If I understand correctly, the only thing the user does is storing clocks into the mux\u0027s driver data. I\u0027m not sure what you mean for better modularity and customization. Can\u0027t we remove the user entirely and let the mux get clocks itself? Since you will specify those clocks in device tree, this driver is still compatible with other platforms even if their configuration is different from MT8196.",
+      "parentUuid": "797bc995_a82dbac2",
+      "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

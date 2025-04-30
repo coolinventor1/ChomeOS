@@ -22,6 +22,30 @@
       },
       "revId": "4a7eea16b2a3feae8c439181ef1d3e5274f7ad6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c99bbb75_4c4bc376",
+        "filename": "drivers/soc/mediatek/apusys/power/platform/mt8196_aputop.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-04-30T07:21:33Z",
+      "side": 1,
+      "message": "It\u0027s still a good thing to unmap the memory after it is not used. The devm release action only happens after the device driver is unbound, which will never happen for VCP.\n\nOn the other hand, the function used here should be `devm_memunmap()`, matching the mapping function.",
+      "parentUuid": "84deeb82_99a881f1",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 32
+      },
+      "revId": "4a7eea16b2a3feae8c439181ef1d3e5274f7ad6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

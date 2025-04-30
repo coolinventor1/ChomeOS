@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca9f5242_b2fb7c24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2025-04-30T08:57:38Z",
+      "side": 1,
+      "message": "I concede that using `devfreq_resume_device` and `devfreq_suspend_device` is much better for reducing the NPU powering on and off frequently.\n\nHowever, for now, I cannot find a proper way to integrate them due to our current power control flow.\n\nAdditionally, I performed the experiment with the following steps using this patch:\n\n0. Run NPU unit tests with an infinite loop.\n\n1. Execute `echo 1600000000 \u003e /sys/class/devfreq/19001000.remoteproc.mtk_apu_pwr_ipi_tx.6.-1/max_freq`\n\n2. Confirm the NPU frequency is bounded under 1600MHz.\n\n3. Execute `echo performance \u003e /sys/class/devfreq/19001000.remoteproc.mtk_apu_pwr_ipi_tx.6.-1/governor`\n\n4. Execute `echo 1115000000 \u003e /sys/class/devfreq/19001000.remoteproc.mtk_apu_pwr_ipi_tx.6.-1/max_freq`\n\n5. Confirm the NPU frequency is bounded under 1115MHz.\n\nIf you have any suggestions or comments, please let me know. Thank you.",
+      "parentUuid": "2e4ce468_166c4fc1",
+      "revId": "27a0ba55c0f3c635e2130465e24431b76ba8a145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9aa386ea_8b37e62a",
         "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
         "patchSetId": 2

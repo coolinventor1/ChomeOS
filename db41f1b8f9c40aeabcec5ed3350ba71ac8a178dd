@@ -16,6 +16,23 @@
       "message": "Pending merge approval",
       "revId": "db41f1b8f9c40aeabcec5ed3350ba71ac8a178dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91bb9427_a360135a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-05-01T02:35:17Z",
+      "side": 1,
+      "message": "Merge approved for M136：https://partnerissuetracker.corp.google.com/issues/410704194#comment37",
+      "revId": "db41f1b8f9c40aeabcec5ed3350ba71ac8a178dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "Pending M137 merge approval",
       "revId": "11f0cc5c2bcf177eb25eda718da9a099c5b432da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4850eb46_d454d9cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2025-05-01T02:49:17Z",
+      "side": 1,
+      "message": "Merge approved for M137： https://partnerissuetracker.corp.google.com/issues/402347383#comment35",
+      "revId": "11f0cc5c2bcf177eb25eda718da9a099c5b432da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

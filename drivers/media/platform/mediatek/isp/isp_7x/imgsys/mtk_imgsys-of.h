@@ -33,7 +33,6 @@ struct mtk_imgsys_mod_pipe_desc {
  * @pipe_settings: Pointer to pipeline settings for the module.
  * @pipe_num: Number of pipeline settings.
  * @imgsys_modules: Pointer to module operations for image system modules.
- * @dump: Function pointer for debug dump routine.
  */
 struct cust_data {
 	struct clk_bulk_data *clks;
@@ -43,7 +42,6 @@ struct cust_data {
 	const struct mtk_imgsys_pipe_desc *pipe_settings;
 	unsigned int pipe_num;
 	const struct module_ops *imgsys_modules;
-	debug_dump dump;
 };
 
 /**

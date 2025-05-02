@@ -1593,7 +1593,6 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 	imgsys_dev->clks = data->clks;
 	imgsys_dev->num_clks = data->clk_num;
 	imgsys_dev->num_mods = data->mod_num;
-	imgsys_dev->dump = data->dump;
 
 	ret = devm_clk_bulk_get(&pdev->dev, imgsys_dev->num_clks,
 				imgsys_dev->clks);
@@ -1842,7 +1841,6 @@ static const struct module_ops imgsys_isp7_modules[] = {
 		.module_id = IMGSYS_MOD_TRAW,
 		.init = imgsys_traw_set_initial_value,
 		.set = imgsys_traw_set_initial_value_hw,
-		.dump = imgsys_traw_debug_dump,
 		.ndddump = imgsys_traw_ndd_dump,
 		.uninit = imgsys_traw_uninit,
 	},
@@ -1850,7 +1848,6 @@ static const struct module_ops imgsys_isp7_modules[] = {
 		.module_id = IMGSYS_MOD_DIP,
 		.init = imgsys_dip_set_initial_value,
 		.set = imgsys_dip_set_hw_initial_value,
-		.dump = imgsys_dip_debug_dump,
 		.ndddump = imgsys_dip_ndd_dump,
 		.uninit = imgsys_dip_uninit,
 	},
@@ -1858,7 +1855,6 @@ static const struct module_ops imgsys_isp7_modules[] = {
 		.module_id = IMGSYS_MOD_PQDIP,
 		.init = imgsys_pqdip_set_initial_value,
 		.set = imgsys_pqdip_set_hw_initial_value,
-		.dump = imgsys_pqdip_debug_dump,
 		.ndddump = imgsys_pqdip_ndd_dump,
 		.uninit = imgsys_pqdip_uninit,
 	},
@@ -1866,7 +1862,6 @@ static const struct module_ops imgsys_isp7_modules[] = {
 		.module_id = IMGSYS_MOD_ME,
 		.init = imgsys_me_set_initial_value,
 		.set = NULL,
-		.dump = imgsys_me_debug_dump,
 		.ndddump = imgsys_me_ndd_dump,
 		.uninit = imgsys_me_uninit,
 	},
@@ -1874,7 +1869,6 @@ static const struct module_ops imgsys_isp7_modules[] = {
 		.module_id = IMGSYS_MOD_WPE,
 		.init = imgsys_wpe_set_initial_value,
 		.set = imgsys_wpe_set_hw_initial_value,
-		.dump = imgsys_wpe_debug_dump,
 		.ndddump = imgsys_wpe_ndd_dump,
 		.uninit = imgsys_wpe_uninit,
 	},
@@ -1883,7 +1877,6 @@ static const struct module_ops imgsys_isp7_modules[] = {
 		.module_id = IMGSYS_MOD_IMGMAIN,
 		.init = imgsys_main_init,
 		.set = imgsys_main_set_init,
-		.dump = NULL,
 		.ndddump = NULL,
 		.uninit = imgsys_main_uninit,
 	},
@@ -1898,7 +1891,6 @@ static const struct cust_data imgsys_data[] = {
 		.pipe_settings = pipe_settings_isp7,
 		.pipe_num = ARRAY_SIZE(pipe_settings_isp7),
 		.imgsys_modules = imgsys_isp7_modules,
-		.dump = imgsys_debug_dump_routine,
 	},
 };
 

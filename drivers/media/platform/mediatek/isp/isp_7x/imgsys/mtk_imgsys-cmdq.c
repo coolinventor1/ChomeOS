@@ -96,6 +96,32 @@ struct command {
 	} param;
 } __packed;
 
+/**
+ * struct mtk_imgsys_cb_param - Callback parameters for image system commands
+ * @cmdq_cb_work: Work structure for command queue callback
+ * @pkt: Command packet
+ * @frm_info: Pointer to frame information
+ * @imgsys_dev: Pointer to image system device
+ * @clt: Pointer to command queue client
+ * @user_cmdq_cb: User-defined command queue callback function
+ * @err: Error code
+ * @frm_idx: Frame index
+ * @frm_num: Number of frames
+ * @blk_idx: Block index
+ * @blk_num: Number of blocks
+ * @is_earlycb: Indicates if it is an early callback
+ * @group_id: Group identifier
+ * @thd_idx: Thread index
+ * @task_id: Task identifier
+ * @task_num: Number of tasks
+ * @task_cnt: Task count
+ * @pkt_ofst: Array of packet offsets for frames in task
+ * @is_blk_last: Indicates if it is the last block
+ * @is_frm_last: Indicates if it is the last frame
+ * @is_task_last: Indicates if it is the last task
+ *
+ * This structure defines the parameters for callbacks related to image system commands.
+ */
 struct mtk_imgsys_cb_param {
 	struct work_struct cmdq_cb_work;
 	struct cmdq_pkt pkt;
@@ -103,7 +129,6 @@ struct mtk_imgsys_cb_param {
 	struct mtk_imgsys_dev *imgsys_dev;
 	struct cmdq_client *clt;
 	void (*user_cmdq_cb)(struct imgsys_cmdq_cb_data data);
-	void (*user_cmdq_err_cb)(struct imgsys_cmdq_cb_data data, u32 fail_subfidx, bool hw_hang);
 	s32 err;
 	u32 frm_idx;
 	u32 frm_num;
@@ -392,15 +417,6 @@ static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg)
 		}
 
 		imgsys_cmdq_cmd_dump(cb_param->frm_info, frm_idx);
-
-		if (cb_param->user_cmdq_err_cb) {
-			struct imgsys_cmdq_cb_data user_cb_data;
-
-			user_cb_data.cmdq_data.pkt = NULL;
-			user_cb_data.cmdq_data.sta = cb_param->err;
-			user_cb_data.data = (void *)cb_param->frm_info;
-			cb_param->user_cmdq_err_cb(user_cb_data, frm_idx, 1);
-		}
 	}
 
 	INIT_WORK(&cb_param->cmdq_cb_work, imgsys_cmdq_cb_work);
@@ -506,9 +522,7 @@ static int imgsys_cmdq_parser(struct cmdq_pkt *pkt, struct command *cmd, u32 cmd
 
 int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 			 struct swfrm_info *frm_info,
-			 void (*cmdq_cb)(struct imgsys_cmdq_cb_data data),
-			 void (*cmdq_err_cb)(struct imgsys_cmdq_cb_data data,
-					     u32 fail_subfidx, bool hw_hang))
+			 void (*cmdq_cb)(struct imgsys_cmdq_cb_data data))
 {
 	struct cmdq_client *clt = NULL;
 	struct gce_recorder *cmd_buf = NULL;
@@ -620,7 +634,7 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 					return -1;
 				}
 
-				dev_info(imgsys_dev->dev,
+				dev_dbg(imgsys_dev->dev,
 					"%s: imgsys_create_pkt success(%p) in block(%d) for frm(%d/%d)\n",
 					__func__, &cb_param->pkt, blk_idx, frm_idx, frm_num);
 			}
@@ -648,7 +662,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 				cb_param->frm_idx = frm_idx;
 				cb_param->frm_num = frm_num;
 				cb_param->user_cmdq_cb = cmdq_cb;
-				cb_param->user_cmdq_err_cb = cmdq_err_cb;
 				if ((blk_idx + 1) == cmd_buf->frame_block)
 					cb_param->is_blk_last = 1;
 				else
@@ -679,7 +692,7 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 					cb_param->task_num = 0;
 				}
 
-				dev_info(imgsys_dev->dev,
+				dev_dbg(imgsys_dev->dev,
 					"%s: cb(%p) gid(%d) in block(%d/%d) for frm(%d/%d) lst(%d/%d/%d) task(%d/%d/%d) ofst(%zx/%zx/%zx/%zx/%zx) earlycb(%d) vss(%d)\n",
 					__func__, cb_param, cb_param->group_id,
 					cb_param->blk_idx,  cb_param->blk_num,

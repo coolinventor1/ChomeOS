@@ -170,7 +170,7 @@ struct mtk_imgsys_video_device {
 	struct v4l2_mbus_framefmt pad_fmt;
 	struct v4l2_ctrl_handler ctrl_handler;
 	struct v4l2_ctrl *resize_ratio_ctrl;
-	u32 flags;//[OOO] Link attribute flags, e.g. MEDIA_LNK_FL_ENABLED
+	u32 flags; /* Link attribute flags, e.g. MEDIA_LNK_FL_ENABLED */
 	const struct mtk_imgsys_video_device_desc *desc;
 	struct list_head buf_list;
 	struct v4l2_rect crop;

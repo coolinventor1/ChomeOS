@@ -36,35 +36,6 @@ void imgsys_me_uninit(struct mtk_imgsys_dev *imgsys_dev)
 }
 EXPORT_SYMBOL(imgsys_me_uninit);
 
-void imgsys_me_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int engine)
-{
-	unsigned int i;
-	struct resource res;
-	int ret;
-
-	ret = of_address_to_resource(imgsys_dev->dev->of_node, REG_MAP_E_ME, &res);
-	if (ret) {
-		dev_err(imgsys_dev->dev, "Failed to get resource from device tree\n");
-		return;
-	}
-
-	if (!me_reg_base) {
-		dev_info(imgsys_dev->dev, "%s: of_iomap fail, devnode(%s).\n",
-			 __func__, imgsys_dev->dev->of_node->name);
-		return;
-	}
-	dev_info(imgsys_dev->dev, "%s: dump me regs\n", __func__);
-	for (i = 0; i <= ME_REG_RANGE; i += 0x10) {
-		dev_info(imgsys_dev->dev, "%s: 0x%08X %08X, %08X, %08X, %08X", __func__,
-			 (unsigned int)(res.start + i),
-			 ioread32(me_reg_base + i),
-			 ioread32(me_reg_base + i + 0x4),
-			 ioread32(me_reg_base + i + 0x8),
-			 ioread32(me_reg_base + i + 0xC));
-	}
-}
-EXPORT_SYMBOL(imgsys_me_debug_dump);
-
 void imgsys_me_ndd_dump(struct mtk_imgsys_dev *imgsys_dev,
 			struct imgsys_ndd_frm_dump_info *frm_dump_info)
 {

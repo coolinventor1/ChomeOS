@@ -24,8 +24,6 @@ void imgsys_cmdq_streamon(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_cmdq_streamoff(struct mtk_imgsys_dev *imgsys_dev);
 int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 			 struct swfrm_info *frm_info,
-			 void (*cmdq_cb)(struct imgsys_cmdq_cb_data data),
-			 void (*cmdq_err_cb)(struct imgsys_cmdq_cb_data data,
-					     u32 fail_uinfo_idx, bool hw_hang));
+			 void (*cmdq_cb)(struct imgsys_cmdq_cb_data data));
 
 #endif /* _MTK_IMGSYS_CMDQ_H_ */

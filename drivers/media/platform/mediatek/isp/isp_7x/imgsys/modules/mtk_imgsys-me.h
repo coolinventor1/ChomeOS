@@ -32,18 +32,6 @@ void imgsys_me_set_initial_value(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_me_uninit(struct mtk_imgsys_dev *imgsys_dev);
 
 /**
- * imgsys_me_debug_dump - Dump debug information for the motion engine.
- * @imgsys_dev: Pointer to the mtk_imgsys_dev structure representing the ISP image
- * processing device.
- * @engine    : The ID of the motion engine to dump debug information for.
- *
- * This function retrieves and prints debug information related to the motion engine
- * device. It is useful for diagnosing issues and understanding the internal state
- * of the engine.
- */
-void imgsys_me_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int engine);
-
-/**
  * imgsys_me_ndd_dump - Dump the frame information for debugging.
  * @imgsys_dev: Pointer to the mtk_imgsys_dev structure representing the ISP image
  * processing device.

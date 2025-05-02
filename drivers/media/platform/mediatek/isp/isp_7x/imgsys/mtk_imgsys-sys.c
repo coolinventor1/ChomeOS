@@ -242,7 +242,7 @@ static void mtk_imgsys_notify(struct mtk_imgsys_request *req, uint64_t frm_owner
 		mtk_imgsys_pipe_job_finish(req, vbf_state);
 
 	wake_up(&imgsys_dev->flushing_waitq);
-	dev_info(imgsys_dev->dev,
+	dev_dbg(imgsys_dev->dev,
 		"%s:%s:(reqfd-%d) job id(%d), frame_no(%d) frm_owner(%s) finished\n",
 		__func__, pipe->desc->name, req->request_fd, iparam->index,
 		iparam->frame_no,((char *)(&frm_owner)));
@@ -312,7 +312,7 @@ static void imgsys_runner_func(struct work_struct *work)
 
 	frm_info = req->swfrm_info;
 
-	ret = imgsys_cmdq_sendtask(imgsys_dev, frm_info, imgsys_cmdq_cb_func, NULL);
+	ret = imgsys_cmdq_sendtask(imgsys_dev, frm_info, imgsys_cmdq_cb_func);
 	if (ret)
 		dev_info(imgsys_dev->dev,
 			 "%s: imgsys_cmdq_sendtask fail(%d)\n", __func__, ret);

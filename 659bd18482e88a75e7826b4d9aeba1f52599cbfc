@@ -40,6 +40,30 @@
       ],
       "revId": "659bd18482e88a75e7826b4d9aeba1f52599cbfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6685e991_1bbad817",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 2564,
+      "author": {
+        "id": 3662333
+      },
+      "writtenOn": "2025-05-02T06:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23ea1aef_e95aefe6",
+      "range": {
+        "startLine": 2564,
+        "startChar": 2,
+        "endLine": 2564,
+        "endChar": 15
+      },
+      "revId": "659bd18482e88a75e7826b4d9aeba1f52599cbfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

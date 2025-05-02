@@ -43,7 +43,7 @@ int kbase_backend_gpuprops_get(struct kbase_device *kbdev, struct kbasep_gpuprop
 
 	regdump->shader_present = kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(SHADER_PRESENT));
 
-#if IS_ENABLED(CONFIG_MTK_GPUFREQ_V2)
+#if 0
 	shader_present = gpufreq_get_shader_present();
 	if (shader_present &&
 		((regdump->shader_present | shader_present) == regdump->shader_present)) {
@@ -132,7 +132,7 @@ int kbase_backend_gpuprops_get_curr_config(struct kbase_device *kbdev,
 	curr_config_regdump->shader_present =
 		kbase_reg_read64(kbdev, GPU_CONTROL_ENUM(SHADER_PRESENT));
 
-#if IS_ENABLED(CONFIG_MTK_GPUFREQ_V2)
+#if 0
 	shader_present = gpufreq_get_shader_present();
 	if (shader_present &&
 		((curr_config_regdump->shader_present | shader_present) == curr_config_regdump->shader_present)) {

@@ -28,6 +28,7 @@
 #include "mtk_gpu_utility.h"
 #include "mtk_platform_common.h"
 #include "mtk_platform_debug.h"
+#include "mali_kbase_pm_internal.h"
 
 /* KBASE_PLATFORM_DEBUG_ENABLE, 1 for debug log enable, 0 for disable */
 #define KBASE_PLATFORM_DEBUG_ENABLE  (0)
@@ -97,6 +98,9 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 {
 	int ret = 1;
 	unsigned long flags;
+#if IS_ENABLED(CONFIG_MTK_GPUFREQ_V2)
+	u32 shader_present;
+#endif /* CONFIG_MTK_GPUFREQ_V2*/
 
 	dev_dbg(kbdev->dev, "%s %pK\n", __func__, (void *)kbdev->dev->pm_domain);
 
@@ -150,6 +154,17 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 			 __func__, ret);
 	}
 	mutex_unlock(&kbdev->ghpm_lock);
+
+#if IS_ENABLED(CONFIG_MTK_GPUFREQ_V2)
+	shader_present = gpufreq_get_shader_present();
+	if (shader_present)
+		kbase_devfreq_set_core_mask(kbdev, shader_present);
+	else {
+		dev_alert(kbdev->dev, "%s,illegal shader present(NULL)", __func__);
+		BUG();
+	}
+#endif /* CONFIG_MTK_GPUFREQ_V2 */
+
 #else
 	mutex_lock(&g_mfg_lock);
 	ret = pm_callback_power_on_nolock(kbdev);

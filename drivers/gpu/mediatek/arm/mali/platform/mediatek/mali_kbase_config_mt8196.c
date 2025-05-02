@@ -28,6 +28,7 @@
 #include "mtk_gpu_utility.h"
 #include "mtk_platform_common.h"
 #include "mtk_platform_debug.h"
+#include "mali_kbase_pm_internal.h"
 
 /* KBASE_PLATFORM_DEBUG_ENABLE, 1 for debug log enable, 0 for disable */
 #define KBASE_PLATFORM_DEBUG_ENABLE  (0)

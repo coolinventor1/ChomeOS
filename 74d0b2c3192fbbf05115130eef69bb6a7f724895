@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39b74a44_9a5ec063",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-05T09:41:15Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"defination\" is a possible misspelling of \"definition\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"defination\" is a possible misspelling of \"definition\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "74d0b2c3192fbbf05115130eef69bb6a7f724895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7ad3fa7_56482023",
         "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
         "patchSetId": 18

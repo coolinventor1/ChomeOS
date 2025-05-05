@@ -4144,6 +4144,7 @@ GED_ERROR ged_dvfs_system_init(void)
 	struct device_node *async_dvfs_node = NULL;
 	struct device_node *reduce_mips_dvfs_node = NULL;
 	struct device_node *dvfs_loading_mode_node = NULL;
+	int opp_num;
 
 	mutex_init(&gsDVFSLock);
 	mutex_init(&gsPolicyLock);
@@ -4296,8 +4297,12 @@ GED_ERROR ged_dvfs_system_init(void)
 	g_sum_loading = 0;
 	g_sum_delta_time = 0;
 
-	g_ged_dvfs_commit_idx = gpufreq_get_opp_num(TARGET_DEFAULT) - 1;
-	g_ged_dvfs_commit_top_idx = gpufreq_get_opp_num(TARGET_GPU) - 1;
+	opp_num = gpufreq_get_opp_num(TARGET_DEFAULT);
+	g_ged_dvfs_commit_idx = opp_num > 0 ? opp_num - 1 : 0;
+
+	opp_num = gpufreq_get_opp_num(TARGET_GPU);
+	g_ged_dvfs_commit_top_idx = opp_num > 0 ? opp_num - 1 : 0;
+
 	g_ged_dvfs_commit_dual = (g_ged_dvfs_commit_top_idx << 8) | g_ged_dvfs_commit_idx;
 	g_last_def_commit_freq_id = g_ged_dvfs_commit_idx;
 

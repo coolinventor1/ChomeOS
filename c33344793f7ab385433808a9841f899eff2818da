@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc6d9a13_7d25fb11",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-05T08:46:21Z",
+      "side": 1,
+      "message": "No need to get power status now.",
+      "revId": "c33344793f7ab385433808a9841f899eff2818da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b334203_fa42d6b1",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-05T08:46:21Z",
+      "side": 1,
+      "message": "Move the check after translating to recommended OPP freq.",
+      "fixSuggestions": [
+        {
+          "fixId": "969fdefd_32d43d65",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "\tif (prev_freq \u003d\u003d *freq)\n\t\treturn 0;\n\tprev_freq \u003d *freq;\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c33344793f7ab385433808a9841f899eff2818da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

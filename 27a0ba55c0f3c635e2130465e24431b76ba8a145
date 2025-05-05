@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "688e658c_35716959",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-05T08:46:21Z",
+      "side": 1,
+      "message": "Personally, I\u0027m okay with the current workaround as a short-term fix if you think it\u0027s critical and want to land it soon. The power impact seems to be negligible though.\n\nBut as @wenst@chromium.org said, it\u0027s better to integrate this into the remoteproc driver as a long-term solution (since the purpose of this driver is a bit ridiculous), and it would be easier to control the APU device and integrate `devfreq_suspend/resume_device`.",
+      "parentUuid": "f6934314_a8369bb9",
+      "revId": "27a0ba55c0f3c635e2130465e24431b76ba8a145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9aa386ea_8b37e62a",
         "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
         "patchSetId": 2

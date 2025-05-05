@@ -183,6 +183,13 @@ void MTKGPUQoS_mode(int seg_flag)
 
 	if (!gpu_bm_idx_inited) {
 		gpu_opp_num = gpufreq_get_opp_num(TARGET_DEFAULT);
+
+		/* If the gpu_opp_num value is less than or equal to 0, it indicates that a
+		 * serious error has occurred within the gpueb, and further inspection of the
+		 * internal status of the gpueb is required.
+		 */
+		BUG_ON(gpu_opp_num <= 0);
+
 		min_idx = gpu_opp_num - 1;
 		if (gpu_opp_high != -1)
 			high_idx = gpu_opp_high;

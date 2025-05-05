@@ -16,6 +16,23 @@
       "message": "Waiting for R137 Owner approve",
       "revId": "ea8314df33f8a090a645f0bd4d15a193ed0c04f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca54e9a_3e940bb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-05T10:31:41Z",
+      "side": 1,
+      "message": "merge approved: b/412545946#comment14",
+      "revId": "ea8314df33f8a090a645f0bd4d15a193ed0c04f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a080a028_1fab9e57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1486258
+      },
+      "writtenOn": "2025-05-05T09:20:17Z",
+      "side": 1,
+      "message": "Hi David and Ruth,\n\nThe patch is reviewed but not merged, is there anything we need to ? Thanks!",
+      "revId": "a062eb24751e60dfbddf3cf525c8bb6bfff517db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

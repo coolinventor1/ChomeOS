@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc429a18_00f745d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-05T10:02:16Z",
+      "side": 1,
+      "message": "Also agree that you can go for a short-term solution if needed.\n\nIn this case, add a TODO comment along with your code change to remind people to revert this once there\u0027s a newer solution.",
+      "parentUuid": "688e658c_35716959",
+      "revId": "27a0ba55c0f3c635e2130465e24431b76ba8a145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9aa386ea_8b37e62a",
         "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
         "patchSetId": 2

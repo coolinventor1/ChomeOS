@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ad3fa7_56482023",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-05T09:30:52Z",
+      "side": 1,
+      "message": "Is doing these fine when both the above 2 conditions are false?",
+      "range": {
+        "startLine": 489,
+        "startChar": 1,
+        "endLine": 492,
+        "endChar": 2
+      },
+      "revId": "74d0b2c3192fbbf05115130eef69bb6a7f724895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ee4ef8_c6359bd3",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-05T09:30:52Z",
+      "side": 1,
+      "message": "Just want to confirm that you don\u0027t need to check whether `dev` is NULL or not.",
+      "revId": "74d0b2c3192fbbf05115130eef69bb6a7f724895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e0a885_71523e13",
+        "filename": "drivers/media/platform/mediatek/vcodec/encoder/venc/venc_common_if.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-05T09:30:52Z",
+      "side": 1,
+      "message": "Is doing these fine when both the above 2 conditions are false?",
+      "range": {
+        "startLine": 516,
+        "startChar": 2,
+        "endLine": 520,
+        "endChar": 26
+      },
+      "revId": "74d0b2c3192fbbf05115130eef69bb6a7f724895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

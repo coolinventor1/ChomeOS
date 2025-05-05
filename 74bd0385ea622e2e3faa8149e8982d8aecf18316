@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc5664e_44beb547",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2025-05-05T08:18:10Z",
+      "side": 1,
+      "message": "I thin we don\u0027t use indentations for `#if` segments, though the code above is indented.\n```suggestion\n#if IS_ENABLED(CONFIG_ARCH_DMA_ADDR_T_64BIT)\n\t{ .iova_base \u003d SZ_1G,\t\t.size \u003d 0xc0000000},\t/* APU CODE */\n\t{ .iova_base \u003d 0x70000000ULL,\t.size \u003d 0x12600000},\t/* APU VLM */\n\t{ .iova_base \u003d SZ_4G,\t\t.size \u003d SZ_4G * 3},\t/* APU VPU */\n#endif\n```",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 374,
+        "endChar": 7
+      },
+      "revId": "74bd0385ea622e2e3faa8149e8982d8aecf18316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

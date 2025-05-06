@@ -57,6 +57,22 @@ struct smpu_vio_dump_info_t {
 typedef irqreturn_t (*smpu_isr_hook)(struct platform_device *pdev,
 				     struct smpu_reg_info_t *dump, unsigned int leng);
 
+struct smpu_driver_reg_info_t {
+	struct smpu_reg_info_t *dump_reg;
+	unsigned int *clear_reg;
+	unsigned int *clear_value;
+	unsigned int *clear_leng;
+	unsigned int *mask_reg;
+	unsigned int *mask_value;
+	unsigned int *mask_leng;
+	unsigned int *vio_dump_idx;
+	unsigned int *vio_dump_pos;
+	unsigned int *bypass_miu_reg;
+	unsigned int *bypass_axi_port;
+	unsigned int *bypass_axi_mask;
+	unsigned int *bypass_axi_value;
+};
+
 struct smpu {
 	const char *name;
 	char *vio_msg;

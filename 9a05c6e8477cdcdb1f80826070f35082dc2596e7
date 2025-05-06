@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79eda645_39e9eca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-05-06T06:55:54Z",
+      "side": 1,
+      "message": "hi Fei, Knox,\n\nThis CL is to change UFS attribute in navi device tree.  \nPlease review, thanks.",
+      "revId": "9a05c6e8477cdcdb1f80826070f35082dc2596e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

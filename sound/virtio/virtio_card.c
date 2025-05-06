@@ -315,17 +315,28 @@ static int virtsnd_probe(struct virtio_device *vdev)
 
 	rc = virtsnd_find_vqs(snd);
 	if (rc)
-		goto on_exit;
+		goto err_vqs;
 
 	virtio_device_ready(vdev);
 
 	rc = virtsnd_build_devs(snd);
 	if (rc)
-		goto on_exit;
+		goto err_build_devs;
 
 	virtsnd_enable_event_vq(snd);
 
-on_exit:
+	return 0;
+
+err_build_devs:
+	virtsnd_ctl_msg_cancel_all(snd);
+	if (snd->card)
+		snd_card_free(snd->card);
+
+err_vqs:
+	vdev->config->del_vqs(vdev);
+	vdev->config->reset(vdev);
+	kfree(snd->event_msgs);
+
 	return rc;
 }
 

@@ -838,9 +838,9 @@ static void it61620_mipi_irq_handler(struct it61620 *it61620)
 static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 {
 	u32 htotal, hfp, hsw, hbp, hdew;
-	u32 vtotal, vfp, vsw, vbp, vdew;
+	u32 vfp, vsw, vbp, vdew;
 	u32 clock;
-	bool hpol_high = 0, vpol_high = 0, prog = true;
+	bool hpol_high = 0, vpol_high = 0;
 	struct videomode *vm = &it61620->vm;
 
 	it61620_show_drm_video_mode(it61620, &it61620->vm);
@@ -850,9 +850,6 @@ static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 
 	if (vm->flags & DISPLAY_FLAGS_VSYNC_HIGH)
 		vpol_high = true;
-
-	if (vm->flags & DISPLAY_FLAGS_INTERLACED)
-		prog = false;
 
 	clock = vm->pixelclock / 1000;
 	hdew = vm->hactive;
@@ -867,8 +864,6 @@ static void it61620_mipi_set_d2v_video_timing(struct it61620 *it61620)
 	vfp = vm->vfront_porch;
 	vsw = vm->vsync_len;
 	vbp = vm->vback_porch;
-	vtotal = vm->vactive + vm->vfront_porch + vm->vsync_len +
-		 vm->vback_porch;
 
 	if (it61620->dev_ver != DEV_VERSION_A0) {
 		if (clock > 180000)

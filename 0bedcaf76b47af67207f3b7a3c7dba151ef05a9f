@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af1054bc_73a7c9a5",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/ged/src/ged_dvfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2868,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-06T08:59:01Z",
+      "side": 1,
+      "message": "Would you need similar check for `t_gpu_uncomplete`, `t_gpu_target`, `t_gpu_complete`, or `t_gpu` in these calculation?",
+      "revId": "0bedcaf76b47af67207f3b7a3c7dba151ef05a9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

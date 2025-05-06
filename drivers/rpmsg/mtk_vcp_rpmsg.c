@@ -74,7 +74,7 @@ static irqreturn_t vcp_mbox_isr(int irq, void *dev_id)
 	struct mtk_mbox_info *minfo = (struct mtk_mbox_info *)dev_id;
 	struct mtk_mbox_device *mbdev = minfo->mbdev;
 	unsigned long flags;
-	u32 pin, mbox, irq_status, irq_flag, irq_temp = 0;
+	u32 pin, mbox, irq_status, irq_flag = 0, irq_temp = 0;
 	int ret = MBOX_DONE;
 
 	mbox = minfo->id;
@@ -104,9 +104,8 @@ static irqreturn_t vcp_mbox_isr(int irq, void *dev_id)
 			if (!pin_recv->pin_buf) {
 				dev_err(mbdev->dev, "%s:null ptr dev=%s ipi_id=%d", __func__,
 					mbdev->name, pin_recv->chan_id);
-				WARN_ON_ONCE(1);
+				continue;
 			}
-
 			/* direct mode */
 			if (pin_recv->offset >  minfo->slot) {
 				ret = MBOX_READ_SZ_ERR;
@@ -222,7 +221,7 @@ int vcp_ipi_send(struct mtk_ipi_device *ipidev, u32 id,
 		return IPI_POST_CB_FAIL;
 	}
 
-	if (ret == MBOX_PIN_BUSY) {
+	if (ret == -ETIMEDOUT) {
 		return IPI_PIN_BUSY;
 	} else if (ret != IPI_ACTION_DONE) {
 		dev_err(dev, "%s IPI %d send fail (%d)\n", ipidev->name, id, ret);
@@ -287,7 +286,7 @@ int vcp_ipi_send_compl(struct mtk_ipi_device *ipidev, u32 id,
 		}
 
 		dev_err(dev, "%s Pin%d send failed(%d)\n", ipidev->name, id, ret);
-		return (ret == MBOX_PIN_BUSY) ? IPI_PIN_BUSY : IPI_RPMSG_ERR;
+		return IPI_PIN_BUSY;
 	}
 
 	/* wait for completion */
@@ -397,6 +396,7 @@ int vcp_ipi_device_register(struct mtk_ipi_device *ipidev, u32 ipi_chan_count,
 	struct mtk_mbox_channel_info *mtk_rpchan = NULL;
 	char chan_name[RPMSG_NAME_SIZE];
 	u32 index;
+	int ret;
 
 	if (!mbdev || !pdev || !ipidev)
 		return -EINVAL;
@@ -420,8 +420,10 @@ int vcp_ipi_device_register(struct mtk_ipi_device *ipidev, u32 ipi_chan_count,
 	}
 
 	for (index = 0; index < ipi_chan_count; index++) {
-		snprintf(chan_name, RPMSG_NAME_SIZE, "%s_ipi#%d",
-			 ipidev->name, index);
+		ret = snprintf(chan_name, RPMSG_NAME_SIZE, "%s_ipi#%d",
+			       ipidev->name, index);
+		if (ret < 0 || ret > RPMSG_NAME_SIZE)
+			return IPI_RPMSG_ERR;
 
 		/* malloc rpmsg channel info mchan */
 		mtk_rpchan = kzalloc(sizeof(*mtk_rpchan), GFP_KERNEL);
@@ -640,7 +642,9 @@ static int vcp_mbox_init(void __iomem *mbox_base, void __iomem *mbox_init,
 		minfo->init_base_reg = mbox_init + MBOX_SLOT_SIZE * mbox;
 		spin_lock_init(&minfo->mbox_lock);
 
-		snprintf(name, sizeof(name), "mbox%d", mbox);
+		ret = snprintf(name, sizeof(name), "mbox%d", mbox);
+		if (ret < 0 || ret > sizeof(name))
+			return MBOX_CONFIG_ERR;
 		minfo->irq_num = platform_get_irq_byname(pdev, name);
 		if (minfo->irq_num < 0) {
 			dev_err(dev, "mbox%d can't find IRQ\n", mbox);

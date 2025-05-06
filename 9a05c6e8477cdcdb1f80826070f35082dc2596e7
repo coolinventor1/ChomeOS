@@ -33,6 +33,24 @@
       "message": "Does MTK consider to move this into mt8196.dtsi ?",
       "revId": "9a05c6e8477cdcdb1f80826070f35082dc2596e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "772097f3_3238b8c3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-05-06T07:31:36Z",
+      "side": 1,
+      "message": "hi Knox,\n\nAccording to b/395723577#comment18, MTK suggests us to submit this fix in project dtsi instead of mt8196.dtsi.",
+      "parentUuid": "fbd2cbd9_971aa2b9",
+      "revId": "9a05c6e8477cdcdb1f80826070f35082dc2596e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

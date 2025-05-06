@@ -16,6 +16,23 @@
       "message": "hi Fei, Knox,\n\nThis CL is to change UFS attribute in navi device tree.  \nPlease review, thanks.",
       "revId": "9a05c6e8477cdcdb1f80826070f35082dc2596e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd2cbd9_971aa2b9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-navi.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2025-05-06T07:22:09Z",
+      "side": 1,
+      "message": "Does MTK consider to move this into mt8196.dtsi ?",
+      "revId": "9a05c6e8477cdcdb1f80826070f35082dc2596e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

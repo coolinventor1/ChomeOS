@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6925b2a7_e93a6a26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524442
+      },
+      "writtenOn": "2025-05-06T08:27:33Z",
+      "side": 1,
+      "message": "Need to cherry-pick to kernel v5.10 since factory-brya-15684.B is using v5.10",
+      "revId": "de0e3bf5219d9c98c9e0756ac8a666840ab8d0bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

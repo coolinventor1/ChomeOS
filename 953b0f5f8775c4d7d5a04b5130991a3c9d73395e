@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16658974_209a2377",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-06T02:05:44Z",
+      "side": 1,
+      "message": "Squash it into the existing CL? It\u0027s fine if you add it now and renumber. But after the binding has landed upstream, you can only add new clocks at the end, i.e. you cannot renumber any existing entries.",
+      "revId": "953b0f5f8775c4d7d5a04b5130991a3c9d73395e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

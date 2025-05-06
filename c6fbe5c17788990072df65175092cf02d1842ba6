@@ -1,0 +1,192 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096ca989_e029405a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 41
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-06T01:37:19Z",
+      "side": 1,
+      "message": "If the connection between `disp_dvo0` and `edp_tx` is fixed in the SoC, you can move this part to the SoC .dtsi file. However if it is configurable (through mmsys or some other block) then please keep it here.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 4
+      },
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f2d2e6_27c2f93e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 41
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-06T01:37:19Z",
+      "side": 1,
+      "message": "No need for the empty line here.",
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c66a6b_d377eeb7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 41
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-06T01:37:19Z",
+      "side": 1,
+      "message": "Call it `edp_tx_hpd_pins` instead? And IIRC according to the bindings for existing SoCs, the node name should be named `xxxx-pins`. So I suggest:\n\n```suggestion\n\tedp_tx_hpd_pins: edp-tx-hpd-pins {\n```",
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081a8d46_e72c6f17",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 41
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-06T01:37:19Z",
+      "side": 1,
+      "message": "```suggestion\n\t\tpins-hpd {\n```",
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e429dbb0_a69d5723",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 41
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-06T01:37:19Z",
+      "side": 1,
+      "message": "Do you need to configure pull-up / pull-down or disable bias?",
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00bd7303_a770ca67",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189-evb.dts",
+        "patchSetId": 41
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-06T01:37:19Z",
+      "side": 1,
+      "message": "Not sure what these pins are for, but please avoid using `output-high` and describe the actual GPIO use based on the panel bindings.",
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626be76a_783811be",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-06T01:37:19Z",
+      "side": 1,
+      "message": "There should be an empty line before the node for separation.",
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9712b94_c0bbe028",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-06T01:37:19Z",
+      "side": 1,
+      "message": "This should be the last property.",
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "110ce7b7_f3ac3816",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 1156,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-06T01:37:19Z",
+      "side": 1,
+      "message": "Please work with the display and clock owners to see if you can reduce the number of clocks here. Ideally this should only list the clocks that actually feed into the hardware directly. Any intermediate clock selection and dividers should be handled by the clock driver internally.",
+      "range": {
+        "startLine": 1139,
+        "startChar": 0,
+        "endLine": 1156,
+        "endChar": 24
+      },
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f43f4ebe_144ffc85",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 41
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-06T01:37:19Z",
+      "side": 1,
+      "message": "The panel is not part of the SoC. This should be moved to the board dts or board common dtsi file.",
+      "range": {
+        "startLine": 1167,
+        "startChar": 0,
+        "endLine": 1170,
+        "endChar": 4
+      },
+      "revId": "c6fbe5c17788990072df65175092cf02d1842ba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

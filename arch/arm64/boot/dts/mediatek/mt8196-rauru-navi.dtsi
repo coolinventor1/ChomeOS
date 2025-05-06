@@ -143,6 +143,48 @@
 	};
 };
 
+&disp_dsc2 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_dsc2_in: endpoint {
+				remote-endpoint = <&dispsys1_ep_main>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_dsc2_out: endpoint {
+				remote-endpoint = <&dsi0_in>;
+			};
+		};
+	};
+};
+
+&disp_dsc3 {
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			disp_dsc3_in: endpoint {
+				remote-endpoint = <&dispsys1_ep_main_dual>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			disp_dsc3_out: endpoint {
+				remote-endpoint = <&dsi1_in>;
+			};
+		};
+	};
+};
+
 &dsi2 {
 	status = "okay";
 
@@ -159,6 +201,13 @@
 	ports {
 		#address-cells = <1>;
 		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			dsi1_in: endpoint {
+				remote-endpoint = <&disp_dsc3_out>;
+			};
+		};
 		port@1 {
 			reg = <1>;
 			dsi1_out: endpoint {
@@ -171,6 +220,7 @@
 				remote-endpoint = <&master_out>;
 			};
 		};
+
 	};
 };
 
@@ -203,6 +253,12 @@
 	ports {
 		#address-cells = <1>;
 		#size-cells = <0>;
+		port@0 {
+			reg = <0>;
+			dsi0_in: endpoint {
+				remote-endpoint = <&disp_dsc2_out>;
+			};
+		};
 		port@1 {
 			reg = <1>;
 			dsi_out: endpoint {

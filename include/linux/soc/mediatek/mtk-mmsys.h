@@ -12,6 +12,7 @@
 
 enum mtk_ddp_comp_id;
 struct device;
+#define DUAL_PATH_OFFSET 10
 
 enum mtk_dpi_out_format_con {
 	MTK_DPI_RGB888_SDR_CON,
@@ -27,6 +28,8 @@ enum mtk_ddp_comp_id {
 	DDP_COMPONENT_CCORR,
 	DDP_COMPONENT_CCORR0 = DDP_COMPONENT_CCORR,
 	DDP_COMPONENT_CCORR1,
+	DDP_COMPONENT_CCORR2,
+	DDP_COMPONENT_CCORR3,
 	DDP_COMPONENT_COLOR0,
 	DDP_COMPONENT_COLOR1,
 	DDP_COMPONENT_DITHER0,
@@ -34,18 +37,23 @@ enum mtk_ddp_comp_id {
 	DDP_COMPONENT_DLI_ASYNC0,
 	DDP_COMPONENT_DLI_ASYNC1,
 	DDP_COMPONENT_DLI_ASYNC8,
+	DDP_COMPONENT_DLI_ASYNC9,
 	DDP_COMPONENT_DLI_ASYNC21,
 	DDP_COMPONENT_DLI_ASYNC22,
 	DDP_COMPONENT_DLI_ASYNC23,
+	DDP_COMPONENT_DLI_ASYNC24,
 	DDP_COMPONENT_DLO_ASYNC1,
 	DDP_COMPONENT_DLO_ASYNC2,
 	DDP_COMPONENT_DLO_ASYNC3,
+	DDP_COMPONENT_DLO_ASYNC4,
 	DDP_COMPONENT_DP_INTF0,
 	DDP_COMPONENT_DP_INTF1,
 	DDP_COMPONENT_DPI0,
 	DDP_COMPONENT_DPI1,
 	DDP_COMPONENT_DSC0,
 	DDP_COMPONENT_DSC1,
+	DDP_COMPONENT_DSC2,
+	DDP_COMPONENT_DSC3,
 	DDP_COMPONENT_DSI0,
 	DDP_COMPONENT_DSI1,
 	DDP_COMPONENT_DSI2,
@@ -55,6 +63,7 @@ enum mtk_ddp_comp_id {
 	DDP_COMPONENT_ETHDR_MIXER,
 	DDP_COMPONENT_GAMMA,
 	DDP_COMPONENT_GAMMA0 = DDP_COMPONENT_GAMMA,
+	DDP_COMPONENT_GAMMA1,
 	DDP_COMPONENT_MDP_RDMA0,
 	DDP_COMPONENT_MDP_RDMA1,
 	DDP_COMPONENT_MDP_RDMA2,
@@ -64,6 +73,7 @@ enum mtk_ddp_comp_id {
 	DDP_COMPONENT_MDP_RDMA6,
 	DDP_COMPONENT_MDP_RDMA7,
 	DDP_COMPONENT_MDP_RSZ0,
+	DDP_COMPONENT_MDP_RSZ1,
 	DDP_COMPONENT_MERGE0,
 	DDP_COMPONENT_MERGE1,
 	DDP_COMPONENT_MERGE2,
@@ -128,6 +138,7 @@ enum mtk_ddp_comp_id {
 	DDP_COMPONENT_PADDING6,
 	DDP_COMPONENT_PADDING7,
 	DDP_COMPONENT_POSTMASK0,
+	DDP_COMPONENT_POSTMASK1,
 	DDP_COMPONENT_PWM0,
 	DDP_COMPONENT_PWM1,
 	DDP_COMPONENT_PWM2,
@@ -136,6 +147,7 @@ enum mtk_ddp_comp_id {
 	DDP_COMPONENT_RDMA2,
 	DDP_COMPONENT_RDMA4,
 	DDP_COMPONENT_TDSHP0,
+	DDP_COMPONENT_TDSHP1,
 	DDP_COMPONENT_UFOE,
 	DDP_COMPONENT_WDMA0,
 	DDP_COMPONENT_WDMA1,
@@ -173,6 +185,15 @@ void mtk_mmsys_ddp_dpi_fmt_config(struct device *dev, u32 val);
 void mtk_mmsys_ddp_fifo_sel(struct device *dev,
 			    enum mtk_ddp_comp_id id,
 			    enum mtk_ddp_comp_id src_id);
+
+bool mtk_mmsys_get_prev_virt_comp(struct device *dev,
+				  unsigned int path,
+				  int comp_id,
+				  unsigned int *prev);
+bool mtk_mmsys_get_next_virt_comp(struct device *dev,
+				  unsigned int path,
+				  int comp_id,
+				  unsigned int *next);
 
 void mtk_mmsys_merge_async_config(struct device *dev, int idx, int width,
 				  int height, struct cmdq_pkt *cmdq_pkt);

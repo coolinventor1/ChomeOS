@@ -40,6 +40,8 @@
 #define DRIVER_MAJOR 1
 #define DRIVER_MINOR 0
 
+static int mtk_atomic_check(struct drm_device *dev, struct drm_atomic_state *state);
+
 static const struct drm_mode_config_helper_funcs mtk_drm_mode_config_helpers = {
 	.atomic_commit_tail = drm_atomic_helper_commit_tail_rpm,
 };
@@ -59,7 +61,7 @@ mtk_drm_mode_fb_create(struct drm_device *dev,
 
 static const struct drm_mode_config_funcs mtk_drm_mode_config_funcs = {
 	.fb_create = mtk_drm_mode_fb_create,
-	.atomic_check = drm_atomic_helper_check,
+	.atomic_check = mtk_atomic_check,
 	.atomic_commit = drm_atomic_helper_commit,
 };
 
@@ -200,6 +202,7 @@ static const struct mtk_drm_route mt8188_mtk_ddp_main_routes[] = {
 static const struct mtk_drm_route mt8196_mtk_ddp_routes[] = {
 	{2, DDP_COMPONENT_DSI0},
 	{2, DDP_COMPONENT_DP_INTF1},
+	{2, DDP_COMPONENT_DSI2},
 };
 
 static const unsigned int mt8192_mtk_ddp_main[] = {
@@ -262,34 +265,34 @@ static const unsigned int mt8196_mtk_ddp_disp1_main[] = {
 	DDP_COMPONENT_DVO0,
 };
 
-static const unsigned int mt8196_mtk_ddp_ovl0_ext[] = {
+static const unsigned int mt8196_mtk_ddp_ovl1_ext[] = {
 	DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1,
-	DDP_COMPONENT_OVL0_DLO_ASYNC6,
+	DDP_COMPONENT_OVL1_DLO_ASYNC5,
 };
 
 static const unsigned int mt8196_mtk_ddp_disp0_ext[] = {
-	DDP_COMPONENT_DLI_ASYNC1,
-	DDP_COMPONENT_DLO_ASYNC2,
+	DDP_COMPONENT_DLI_ASYNC8,
+	DDP_COMPONENT_DLO_ASYNC3,
 };
 
 static const unsigned int mt8196_mtk_ddp_disp1_ext[] = {
-	DDP_COMPONENT_DLI_ASYNC22,
+	DDP_COMPONENT_DLI_ASYNC23,
 	DDP_COMPONENT_DSC0,
 	DDP_COMPONENT_DP_INTF0,
 };
 
 static const unsigned int mt8196_mtk_ddp_ovl1_third[] = {
 	DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2,
-	DDP_COMPONENT_OVL1_DLO_ASYNC5,
+	DDP_COMPONENT_OVL1_DLO_ASYNC6,
 };
 
 static const unsigned int mt8196_mtk_ddp_disp0_third[] = {
-	DDP_COMPONENT_DLI_ASYNC8,
-	DDP_COMPONENT_DLO_ASYNC3,
+	DDP_COMPONENT_DLI_ASYNC9,
+	DDP_COMPONENT_DLO_ASYNC4,
 };
 
 static const unsigned int mt8196_mtk_ddp_disp1_third[] = {
-	DDP_COMPONENT_DLI_ASYNC23,
+	DDP_COMPONENT_DLI_ASYNC24,
 	DDP_COMPONENT_DSC1,
 };
 
@@ -473,20 +476,20 @@ static const struct mtk_mmsys_driver_data mt8196_ovlsys0_driver_data = {
 	.main_path = mt8196_mtk_ddp_ovl0_main,
 	.main_len = ARRAY_SIZE(mt8196_mtk_ddp_ovl0_main),
 	.main_order = 0,
-	.ext_path = mt8196_mtk_ddp_ovl0_ext,
-	.ext_len = ARRAY_SIZE(mt8196_mtk_ddp_ovl0_ext),
-	.ext_order = 0,
 	.mmsys_id = OVLSYS0,
 	.mmsys_dev_num = 4,
 	.max_width = 8191,
 	.min_width = 2, /* 2-pixel align when ethdr is bypassed */
 	.min_height = 1,
 	.has_secure = true,
-	.sec_mbox_index = 2,
+	.sec_mbox_index = 1,
 	.secure_heap = "restricted_mtk_cma",
 };
 
 static const struct mtk_mmsys_driver_data mt8196_ovlsys1_driver_data = {
+	.ext_path = mt8196_mtk_ddp_ovl1_ext,
+	.ext_len = ARRAY_SIZE(mt8196_mtk_ddp_ovl1_ext),
+	.ext_order = 0,
 	.third_path = mt8196_mtk_ddp_ovl1_third,
 	.third_len = ARRAY_SIZE(mt8196_mtk_ddp_ovl1_third),
 	.third_order = 0,
@@ -496,7 +499,7 @@ static const struct mtk_mmsys_driver_data mt8196_ovlsys1_driver_data = {
 	.min_width = 2, /* 2-pixel align when ethdr is bypassed */
 	.min_height = 1,
 	.has_secure = true,
-	.sec_mbox_index = 1,
+	.sec_mbox_index = 2,
 	.secure_heap = "restricted_mtk_cma",
 };
 
@@ -540,6 +543,50 @@ static const struct of_device_id mtk_drm_of_ids[] = {
 	{ }
 };
 MODULE_DEVICE_TABLE(of, mtk_drm_of_ids);
+
+static int mtk_atomic_check(struct drm_device *dev, struct drm_atomic_state *state)
+{
+	int ret;
+	u32 i, j;
+	struct drm_crtc *crtc;
+	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
+
+	ret = drm_atomic_helper_check(dev, state);
+	if (ret)
+		return ret;
+
+	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_state, i) {
+		struct drm_connector_state *connector_state;
+		struct drm_connector *connector;
+
+		if (!drm_atomic_crtc_needs_modeset(new_crtc_state))
+			continue;
+
+		for_each_new_connector_in_state(state, connector, connector_state, j) {
+			struct mtk_encoder *encoder = to_mtk_encoder(connector_state->best_encoder);
+
+			if (connector->connector_type != DRM_MODE_CONNECTOR_eDP)
+				continue;
+			if (connector_state->crtc != crtc)
+				continue;
+			if (!encoder->is_seamless_switch || !encoder->compute_config ||
+			    !encoder->update_config)
+				continue;
+
+			if (!encoder->is_seamless_switch(connector_state->best_encoder, connector,
+							 new_crtc_state))
+				continue;
+
+			ret = encoder->compute_config(connector_state->best_encoder,
+						      new_crtc_state, connector_state);
+			if (ret)
+				return ret;
+			mtk_crtc_check_fast_modeset(old_crtc_state, new_crtc_state);
+		}
+	}
+
+	return 0;
+}
 
 static int mtk_drm_match(struct device *dev, void *data)
 {
@@ -611,6 +658,10 @@ static bool mtk_drm_find_mmsys_comp(struct mtk_drm_private *private, int comp_id
 		for (i = 0; i < drv_data->main_len; i++)
 			if (drv_data->main_path[i] == comp_id)
 				return true;
+	if (drv_data->dual_main_path)
+		for (i = 0; i < drv_data->dual_main_len; i++)
+			if (drv_data->dual_main_path[i] == comp_id)
+				return true;
 
 	if (drv_data->ext_path)
 		for (i = 0; i < drv_data->ext_len; i++)
@@ -639,6 +690,10 @@ static int mtk_drm_mmsys_comp_in_path(struct mtk_drm_private *private, int comp_
 		for (i = 0; i < drv_data->main_len; i++)
 			if (drv_data->main_path[i] == comp_id)
 				return CRTC_MAIN;
+	if (drv_data->dual_main_path)
+		for (i = 0; i < drv_data->dual_main_len; i++)
+			if (drv_data->dual_main_path[i] == comp_id)
+				return CRTC_MAIN + DUAL_PATH_OFFSET;
 	if (drv_data->ext_path)
 		for (i = 0; i < drv_data->ext_len; i++)
 			if (drv_data->ext_path[i] == comp_id)
@@ -1166,6 +1221,7 @@ static int mtk_drm_of_get_ddp_ep_cid(struct device_node *node,
 	struct device_node *ep_dev_node, *ep_out;
 	enum mtk_ddp_comp_type comp_type;
 	int ret;
+	int id;
 
 	ep_out = of_graph_get_endpoint_by_regs(node, output_port, crtc_path);
 	if (!ep_out)
@@ -1190,6 +1246,10 @@ static int mtk_drm_of_get_ddp_ep_cid(struct device_node *node,
 	if (ret) {
 		if (mtk_ovl_adaptor_is_comp_present(ep_dev_node)) {
 			*cid = (unsigned int)DDP_COMPONENT_DRM_OVL_ADAPTOR;
+			return 0;
+		}
+		if (mtk_ovlsys_adaptor_is_comp_present(ep_dev_node, &id)) {
+			*cid = id;
 			return 0;
 		}
 		return ret;
@@ -1229,15 +1289,17 @@ static int mtk_drm_of_ddp_path_build_one(struct device *dev, enum mtk_crtc_path 
 {
 	struct device_node *next, *prev, *vdo = dev->parent->of_node;
 	unsigned int temp_path[DDP_COMPONENT_DRM_ID_MAX] = { 0 };
+	unsigned int edge_comp, virt_comp, adaptor_comp;
 	unsigned int *final_ddp_path;
 	unsigned short int idx = 0;
 	bool ovl_adaptor_comp_added = false;
 	int ret;
+	bool skip_final_check = false;
 
 	/* Get the first entry for the temp_path array */
-	ret = mtk_drm_of_get_ddp_ep_cid(vdo, 0, cpath, &next, &temp_path[idx]);
+	ret = mtk_drm_of_get_ddp_ep_cid(vdo, 0, cpath, &next, &edge_comp);
 	if (ret) {
-		if (next && temp_path[idx] == DDP_COMPONENT_DRM_OVL_ADAPTOR) {
+		if (next && MTK_DRM_IS_ADAPTOR_COMP(edge_comp)) {
 			dev_dbg(dev, "Adding OVL Adaptor for %pOF\n", next);
 			ovl_adaptor_comp_added = true;
 		} else {
@@ -1249,6 +1311,17 @@ static int mtk_drm_of_ddp_path_build_one(struct device *dev, enum mtk_crtc_path 
 			return ret;
 		}
 	}
+
+	/* Ovl adaptor and ovlsys adaptor are sw device driver, don't exist in real mmsys comp.
+	 * Use -1 component id, only compare cpath id to get virt component.
+	 */
+	adaptor_comp = ovl_adaptor_comp_added ? -1 : edge_comp;
+	if (mtk_mmsys_get_prev_virt_comp(dev->parent, cpath, adaptor_comp, &virt_comp)) {
+		temp_path[idx] = virt_comp;
+		temp_path[++idx] = edge_comp;
+	} else {
+		temp_path[idx] = edge_comp;
+	}
 	idx++;
 
 	/*
@@ -1257,7 +1330,7 @@ static int mtk_drm_of_ddp_path_build_one(struct device *dev, enum mtk_crtc_path 
 	 */
 	do {
 		prev = next;
-		ret = mtk_drm_of_get_ddp_ep_cid(next, 1, cpath, &next, &temp_path[idx]);
+		ret = mtk_drm_of_get_ddp_ep_cid(next, 1, cpath % DUAL_PATH_OFFSET, &next, &temp_path[idx]);
 		of_node_put(prev);
 		if (ret) {
 			of_node_put(next);
@@ -1271,7 +1344,7 @@ static int mtk_drm_of_ddp_path_build_one(struct device *dev, enum mtk_crtc_path 
 		 * to probe that component master driver of which only one instance
 		 * is needed and possible.
 		 */
-		if (temp_path[idx] == DDP_COMPONENT_DRM_OVL_ADAPTOR) {
+		if (MTK_DRM_IS_ADAPTOR_COMP(temp_path[idx])) {
 			if (!ovl_adaptor_comp_added)
 				ovl_adaptor_comp_added = true;
 			else
@@ -1286,6 +1359,9 @@ static int mtk_drm_of_ddp_path_build_one(struct device *dev, enum mtk_crtc_path 
 	if (ret == -ENODEV)
 		return ret;
 
+	if (of_device_is_compatible(next, "syscon"))
+		skip_final_check = true;
+
 	/* If the last entry is not a final display output, the configuration is wrong */
 	switch (temp_path[idx - 1]) {
 	case DDP_COMPONENT_DP_INTF0:
@@ -1296,18 +1372,28 @@ static int mtk_drm_of_ddp_path_build_one(struct device *dev, enum mtk_crtc_path 
 	case DDP_COMPONENT_DSI1:
 	case DDP_COMPONENT_DSI2:
 	case DDP_COMPONENT_DSI3:
+	case DDP_COMPONENT_DVO0:
 		break;
 	default:
+		if (skip_final_check)
+			break;
 		dev_err(dev, "Invalid display hw pipeline. Last component: %d (ret=%d)\n",
 			temp_path[idx - 1], ret);
 		return -EINVAL;
 	}
 
+	if (MTK_DRM_IS_ADAPTOR_COMP(temp_path[idx - 1]))
+		edge_comp = -1;
+	else
+		edge_comp = temp_path[idx - 1];
+	if (mtk_mmsys_get_next_virt_comp(dev->parent, cpath, edge_comp, &virt_comp))
+		temp_path[idx++] = virt_comp;
+
 	final_ddp_path = devm_kmemdup(dev, temp_path, idx * sizeof(temp_path[0]), GFP_KERNEL);
 	if (!final_ddp_path)
 		return -ENOMEM;
 
-	dev_dbg(dev, "Display HW Pipeline built with %d components.\n", idx);
+	dev_info(dev, "Display HW Pipeline built with %d components. cpath:%d\n", idx, cpath);
 
 	/* Pipeline built! */
 	*out_path = final_ddp_path;
@@ -1331,13 +1417,13 @@ static int mtk_drm_of_ddp_path_build(struct device *dev, struct device_node *nod
 			break;
 		}
 
-		if (of_ep.id >= MAX_CRTC) {
+		if ((of_ep.id % DUAL_PATH_OFFSET) >= MAX_CRTC) {
 			ret = dev_err_probe(dev, -EINVAL,
 					    "Invalid endpoint%u number\n", of_ep.port);
 			break;
 		}
 
-		output_present[of_ep.id] = true;
+		output_present[of_ep.id % DUAL_PATH_OFFSET] = true;
 	}
 
 	if (ret) {
@@ -1350,6 +1436,9 @@ static int mtk_drm_of_ddp_path_build(struct device *dev, struct device_node *nod
 						    &data->main_path, &data->main_len);
 		if (ret && ret != -ENODEV)
 			return ret;
+		/* check if exist dual path */
+		mtk_drm_of_ddp_path_build_one(dev, CRTC_MAIN + DUAL_PATH_OFFSET,
+					      &data->dual_main_path, &data->dual_main_len);
 	}
 
 	if (output_present[CRTC_EXT]) {
@@ -1500,6 +1589,28 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		private->ddp_comp[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2].dev = &ovl_adaptor->dev;
 		mtk_ddp_comp_init(NULL, &private->ddp_comp[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2],
 				  DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2);
+		component_match_add(dev, &match, compare_dev, &ovl_adaptor->dev);
+	}
+
+	if (mtk_drm_find_mmsys_comp(private, DDP_COMPONENT_DRM_OVLSYS_ADAPTOR3)) {
+		struct mtk_drm_ovlsys_private ovlsys_priv;
+
+		ovlsys_priv.mmsys_dev = private->mmsys_dev;
+		ovlsys_priv.use_path =
+			mtk_drm_mmsys_comp_in_path(private, DDP_COMPONENT_DRM_OVLSYS_ADAPTOR3);
+		ovl_adaptor = platform_device_register_data(dev, "mediatek-disp-ovlsys-adaptor",
+							    PLATFORM_DEVID_AUTO,
+							    (void *)&ovlsys_priv,
+							    sizeof(struct mtk_drm_ovlsys_private));
+		if (!mtk_ovlsys_adaptor_ready(&ovl_adaptor->dev)) {
+			dev_dbg(&ovl_adaptor->dev, "Wait comp ready");
+			platform_device_unregister(ovl_adaptor);
+			return -EPROBE_DEFER;
+		}
+
+		private->ddp_comp[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR3].dev = &ovl_adaptor->dev;
+		mtk_ddp_comp_init(NULL, &private->ddp_comp[DDP_COMPONENT_DRM_OVLSYS_ADAPTOR3],
+				  DDP_COMPONENT_DRM_OVLSYS_ADAPTOR3);
 		component_match_add(dev, &match, compare_dev, &ovl_adaptor->dev);
 	}
 

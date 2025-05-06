@@ -169,6 +169,8 @@ static const struct mtk_mmsys_driver_data mt8196_dispsys0_driver_data = {
 	.def_config = mmsys_mt8196_disp0_default_table,
 	.num_def_config = ARRAY_SIZE(mmsys_mt8196_disp0_default_table),
 	.num_top_clk = 1,
+	.virt_info = mmsys_mt8196_disp0_virt_comp_table,
+	.num_virt_info = ARRAY_SIZE(mmsys_mt8196_disp0_virt_comp_table),
 };
 
 static const struct mtk_mmsys_driver_data mt8196_dispsys1_driver_data = {
@@ -180,6 +182,8 @@ static const struct mtk_mmsys_driver_data mt8196_dispsys1_driver_data = {
 	.def_config = mmsys_mt8196_disp1_default_table,
 	.num_def_config = ARRAY_SIZE(mmsys_mt8196_disp1_default_table),
 	.num_top_clk = 1,
+	.virt_info = mmsys_mt8196_disp1_virt_comp_table,
+	.num_virt_info = ARRAY_SIZE(mmsys_mt8196_disp1_virt_comp_table),
 };
 
 static const struct mtk_mmsys_driver_data mt8196_ovlsys0_driver_data = {
@@ -190,6 +194,8 @@ static const struct mtk_mmsys_driver_data mt8196_ovlsys0_driver_data = {
 	.num_async_info = ARRAY_SIZE(mmsys_mt8196_ovl0_async_comp_table),
 	.def_config = mmsys_mt8196_ovl0_default_table,
 	.num_def_config = ARRAY_SIZE(mmsys_mt8196_ovl0_default_table),
+	.virt_info = mmsys_mt8196_ovl0_virt_comp_table,
+	.num_virt_info = ARRAY_SIZE(mmsys_mt8196_ovl0_virt_comp_table),
 };
 
 static const struct mtk_mmsys_driver_data mt8196_ovlsys1_driver_data = {
@@ -200,6 +206,8 @@ static const struct mtk_mmsys_driver_data mt8196_ovlsys1_driver_data = {
 	.num_async_info = ARRAY_SIZE(mmsys_mt8196_ovl1_async_comp_table),
 	.def_config = mmsys_mt8196_ovl0_default_table,
 	.num_def_config = ARRAY_SIZE(mmsys_mt8196_ovl0_default_table),
+	.virt_info = mmsys_mt8196_ovl1_virt_comp_table,
+	.num_virt_info = ARRAY_SIZE(mmsys_mt8196_ovl1_virt_comp_table),
 };
 
 static const struct mtk_mmsys_driver_data mt8196_vdisp_ao_driver_data = {
@@ -392,6 +400,12 @@ void mtk_mmsys_ddp_fifo_sel(struct device *dev,
 	case DDP_COMPONENT_DSI0:
 		val = MT8196_OVL_EXDMA_SEL_DSI0;
 		break;
+	case DDP_COMPONENT_DSI1:
+		val = MT8196_OVL_EXDMA_SEL_DSI1;
+		break;
+	case DDP_COMPONENT_DSI2:
+		val = MT8196_OVL_EXDMA_SEL_DSI2;
+		break;
 	case DDP_COMPONENT_DP_INTF0:
 		val = MT8196_OVL_EXDMA_SEL_DP_INTF0;
 		break;
@@ -450,6 +464,51 @@ void mtk_mmsys_ddp_fifo_sel(struct device *dev,
 			      val << shift, NULL);
 }
 EXPORT_SYMBOL_GPL(mtk_mmsys_ddp_fifo_sel);
+
+bool mtk_mmsys_get_prev_virt_comp(struct device *dev,
+				  unsigned int path,
+				  int comp_id,
+				  unsigned int *prev)
+{
+	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
+	const struct mtk_mmsys_virt_comp_info *virt_info = mmsys->data->virt_info;
+	int i;
+
+	if (!virt_info)
+		return false;
+
+	for (i = 0; i < mmsys->data->num_virt_info; i++)
+		if (virt_info[i].path == path && virt_info[i].comp_id == comp_id &&
+		    virt_info[i].prev != -1) {
+			*prev = virt_info[i].prev;
+			return true;
+		}
+	return false;
+}
+EXPORT_SYMBOL_GPL(mtk_mmsys_get_prev_virt_comp);
+
+bool mtk_mmsys_get_next_virt_comp(struct device *dev,
+				  unsigned int path,
+				  int comp_id,
+				  unsigned int *next)
+{
+	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
+	const struct mtk_mmsys_virt_comp_info *virt_info = mmsys->data->virt_info;
+	int i;
+
+	if (!virt_info)
+		return false;
+
+	for (i = 0; i < mmsys->data->num_virt_info; i++)
+		if (virt_info[i].path == path && virt_info[i].comp_id == comp_id &&
+		    virt_info[i].next != -1) {
+			*next = virt_info[i].next;
+			return true;
+		}
+
+	return false;
+}
+EXPORT_SYMBOL_GPL(mtk_mmsys_get_next_virt_comp);
 
 void mtk_mmsys_merge_async_config(struct device *dev, int idx, int width, int height,
 				  struct cmdq_pkt *cmdq_pkt)

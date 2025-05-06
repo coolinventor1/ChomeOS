@@ -6,6 +6,7 @@
 #ifndef MTK_DRM_DRV_H
 #define MTK_DRM_DRV_H
 
+#include <drm/drm_encoder.h>
 #include <linux/io.h>
 #include "mtk_ddp_comp.h"
 
@@ -16,7 +17,11 @@
 #define DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0 (DDP_COMPONENT_DRM_OVL_ADAPTOR + 1)
 #define DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1 (DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0 + 1)
 #define DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2 (DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1 + 1)
-#define DDP_COMPONENT_DRM_ID_MAX (DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2 + 1)
+#define DDP_COMPONENT_DRM_OVLSYS_ADAPTOR3 (DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2 + 1)
+#define DDP_COMPONENT_DRM_ID_MAX (DDP_COMPONENT_DRM_OVLSYS_ADAPTOR3 + 1)
+#define MTK_DRM_IS_ADAPTOR_COMP(id) \
+	(id >= DDP_COMPONENT_DRM_OVL_ADAPTOR && id <= DDP_COMPONENT_DRM_OVLSYS_ADAPTOR3)
+#define to_mtk_encoder(x) container_of(x, struct mtk_encoder, encoder)
 
 enum mtk_crtc_path {
 	CRTC_MAIN,
@@ -41,6 +46,19 @@ struct drm_fb_helper;
 struct drm_property;
 struct regmap;
 
+struct mtk_encoder {
+	struct drm_encoder encoder;
+	bool (*is_seamless_switch)(struct drm_encoder *encoder,
+				   struct drm_connector *connector,
+				   struct drm_crtc_state *crtc_state);
+	int (*compute_config)(struct drm_encoder *encoder,
+			      struct drm_crtc_state *crtc_state,
+			      struct drm_connector_state *conn_state);
+	int (*update_config)(struct drm_encoder *encoder,
+			     struct drm_crtc_state *crtc_state,
+			     void *cmdq_pkt);
+};
+
 struct mtk_drm_route {
 	const unsigned int crtc_id;
 	const unsigned int route_ddp;
@@ -50,6 +68,8 @@ struct mtk_mmsys_driver_data {
 	const unsigned int *main_path;
 	unsigned int main_len;
 	unsigned int main_order;
+	const unsigned int *dual_main_path;
+	unsigned int dual_main_len;
 	const unsigned int *ext_path;
 	unsigned int ext_len;
 	unsigned int ext_order;

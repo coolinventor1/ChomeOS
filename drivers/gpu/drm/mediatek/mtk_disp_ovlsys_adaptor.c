@@ -167,7 +167,7 @@ static const struct ovlsys_adaptor_comp_match comp_matches[OVLSYS_ADAPTOR_ID_MAX
 	[OVLSYS_ADAPTOR_OUTPROC4] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 4, DDP_COMPONENT_ID_MAX},
 	[OVLSYS_ADAPTOR_OUTPROC5] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 5, DDP_COMPONENT_ID_MAX},
 	[OVLSYS_ADAPTOR_OUTPROC6] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 6, DDP_COMPONENT_OVL1_OUTPROC0},
-	[OVLSYS_ADAPTOR_OUTPROC7] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 7, DDP_COMPONENT_ID_MAX},
+	[OVLSYS_ADAPTOR_OUTPROC7] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 7, DDP_COMPONENT_OVL1_OUTPROC1},
 	[OVLSYS_ADAPTOR_OUTPROC8] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 8, DDP_COMPONENT_ID_MAX},
 	[OVLSYS_ADAPTOR_OUTPROC9] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 9, DDP_COMPONENT_ID_MAX},
 	[OVLSYS_ADAPTOR_OUTPROC10] = { OVLSYS_ADAPTOR_TYPE_OUTPROC, 10, DDP_COMPONENT_ID_MAX},
@@ -205,7 +205,7 @@ static const unsigned int mt8196_mtk_ovl_main[] = {
 	OVLSYS_ADAPTOR_OUTPROC0,
 };
 
-static const unsigned int mt8196_mtk_ovl_ext[] = {
+static const unsigned int mt8196_mtk_ovl_main_dual[] = {
 	OVLSYS_ADAPTOR_EXDMA6,
 	OVLSYS_ADAPTOR_BLENDER5,
 	OVLSYS_ADAPTOR_EXDMA7,
@@ -217,7 +217,7 @@ static const unsigned int mt8196_mtk_ovl_ext[] = {
 	OVLSYS_ADAPTOR_OUTPROC1,
 };
 
-static const unsigned int mt8196_mtk_ovl_third[] = {
+static const unsigned int mt8196_mtk_ovl_ext[] = {
 	OVLSYS_ADAPTOR_EXDMA12,
 	OVLSYS_ADAPTOR_BLENDER11,
 	OVLSYS_ADAPTOR_EXDMA13,
@@ -227,6 +227,18 @@ static const unsigned int mt8196_mtk_ovl_third[] = {
 	OVLSYS_ADAPTOR_EXDMA15,
 	OVLSYS_ADAPTOR_BLENDER14,
 	OVLSYS_ADAPTOR_OUTPROC6,
+};
+
+static const unsigned int mt8196_mtk_ovl_third[] = {
+	OVLSYS_ADAPTOR_EXDMA16,
+	OVLSYS_ADAPTOR_BLENDER15,
+	OVLSYS_ADAPTOR_EXDMA17,
+	OVLSYS_ADAPTOR_BLENDER16,
+	OVLSYS_ADAPTOR_EXDMA18,
+	OVLSYS_ADAPTOR_BLENDER17,
+	OVLSYS_ADAPTOR_EXDMA19,
+	OVLSYS_ADAPTOR_BLENDER18,
+	OVLSYS_ADAPTOR_OUTPROC7,
 };
 
 static enum mtk_ovlsys_adaptor_comp_type get_type(enum mtk_ovlsys_adaptor_comp_id id)
@@ -719,6 +731,70 @@ static const struct of_device_id mtk_ovlsys_adaptor_comp_dt_ids[] = {
 	{},
 };
 
+static int mtk_ovlsys_adaptor_of_get_ddp_comp_type(struct device_node *node,
+						   enum mtk_ovlsys_adaptor_comp_type *ctype)
+{
+	const struct of_device_id *of_id = of_match_node(mtk_ovlsys_adaptor_comp_dt_ids, node);
+
+	if (!of_id)
+		return -EINVAL;
+
+	*ctype = (enum mtk_ovlsys_adaptor_comp_type)((uintptr_t)of_id->data);
+
+	return 0;
+}
+
+bool mtk_ovlsys_adaptor_is_comp_present(struct device_node *node, unsigned int *id)
+{
+	enum mtk_ovlsys_adaptor_comp_type type;
+	int ret;
+	int alias_id, i, comp_id;
+
+	ret = mtk_ovlsys_adaptor_of_get_ddp_comp_type(node, &type);
+	if (ret)
+		return false;
+
+	/*
+	 * In the context of mediatek-drm, EXDMA are OVLSYS_ADAPTOR_TYPE_EXDMA Adaptor
+	 * If this component is not one of those, it's likely not an OVL Adaptor path.
+	 */
+	if (type != OVLSYS_ADAPTOR_TYPE_EXDMA)
+		return false;
+
+	alias_id = of_alias_get_id(node, private_comp_stem[type]);
+	for (i = 0; i < ARRAY_SIZE(comp_matches); i++)
+		if (comp_matches[i].type == type &&
+		    comp_matches[i].alias_id == alias_id) {
+			comp_id = i;
+			break;
+		}
+
+	if (i == ARRAY_SIZE(comp_matches))
+		return false;
+
+	for (i = 0; i < ARRAY_SIZE(mt8196_mtk_ovl_main); i++)
+		if (mt8196_mtk_ovl_main[i] == comp_id) {
+			*id = DDP_COMPONENT_DRM_OVLSYS_ADAPTOR0;
+			return true;
+		}
+	for (i = 0; i < ARRAY_SIZE(mt8196_mtk_ovl_ext); i++)
+		if (mt8196_mtk_ovl_ext[i] == comp_id) {
+			*id = DDP_COMPONENT_DRM_OVLSYS_ADAPTOR1;
+			return true;
+		}
+	for (i = 0; i < ARRAY_SIZE(mt8196_mtk_ovl_third); i++)
+		if (mt8196_mtk_ovl_third[i] == comp_id) {
+			*id = DDP_COMPONENT_DRM_OVLSYS_ADAPTOR2;
+			return true;
+		}
+	for (i = 0; i < ARRAY_SIZE(mt8196_mtk_ovl_main_dual); i++)
+		if (mt8196_mtk_ovl_main_dual[i] == comp_id) {
+			*id = DDP_COMPONENT_DRM_OVLSYS_ADAPTOR3;
+			return true;
+		}
+	return false;
+}
+
 static int ovlsys_adaptor_comp_init(struct device *dev, struct component_match **match)
 {
 	struct mtk_disp_ovlsys_adaptor *priv = dev_get_drvdata(dev);
@@ -862,6 +938,9 @@ static int mtk_disp_ovlsys_adaptor_probe(struct platform_device *pdev)
 	} else if (ovlsys_priv->use_path == CRTC_THIRD) {
 		priv->path = mt8196_mtk_ovl_third;
 		priv->path_size = ARRAY_SIZE(mt8196_mtk_ovl_third);
+	} else if (ovlsys_priv->use_path == CRTC_MAIN + DUAL_PATH_OFFSET) {
+		priv->path = mt8196_mtk_ovl_main_dual;
+		priv->path_size = ARRAY_SIZE(mt8196_mtk_ovl_main_dual);
 	}
 
 	ret = ovlsys_adaptor_comp_init(dev, &match);

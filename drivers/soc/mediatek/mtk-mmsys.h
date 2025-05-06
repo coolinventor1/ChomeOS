@@ -101,6 +101,13 @@ struct mtk_mmsys_default {
 	u32 mask;
 };
 
+struct mtk_mmsys_virt_comp_info {
+	u32 path;
+	u32 comp_id;
+	u32 prev;
+	u32 next;
+};
+
 /**
  * struct mtk_mmsys_driver_data - Settings of the mmsys
  * @clk_driver: Clock driver name that the mmsys is using
@@ -144,6 +151,8 @@ struct mtk_mmsys_driver_data {
 	const struct mtk_mmsys_default *def_config;
 	const unsigned int num_def_config;
 	const unsigned int num_top_clk;
+	const struct mtk_mmsys_virt_comp_info *virt_info;
+	const unsigned int num_virt_info;
 };
 
 /*

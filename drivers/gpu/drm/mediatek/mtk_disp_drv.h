@@ -238,6 +238,7 @@ void mtk_ovlsys_adaptor_get_channel_id(struct device *dev, unsigned int idx,
 void mtk_ovlsys_adaptor_set_hrt_bw(struct device *dev, unsigned int idx, unsigned int bw);
 void mtk_ovlsys_adaptor_set_srt_bw(struct device *dev, unsigned int idx, unsigned int bw);
 bool mtk_ovlsys_adaptor_ready(struct device *dev);
+bool mtk_ovlsys_adaptor_is_comp_present(struct device_node *node, unsigned int *id);
 
 void mtk_rdma_bypass_shadow(struct device *dev);
 int mtk_rdma_clk_enable(struct device *dev);

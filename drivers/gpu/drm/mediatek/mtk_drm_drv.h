@@ -67,6 +67,8 @@ struct mtk_mmsys_driver_data {
 	bool has_secure;
 	unsigned int sec_mbox_index;
 	const char *secure_heap;
+
+	bool split_iommu_port;
 };
 
 struct mtk_drm_private {

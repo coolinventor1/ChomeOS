@@ -87,6 +87,8 @@ struct mtk_crtc {
 	struct drm_vblank_work		crc_work;
 
 	bool				sec_on;
+
+	bool split_iommu_port;
 };
 
 struct mtk_crtc_state {
@@ -504,7 +506,10 @@ struct mtk_ddp_comp *mtk_ddp_comp_for_plane(struct drm_crtc *crtc,
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		comp = mtk_crtc->ddp_comp[i];
 		if (local_index < (count + mtk_ddp_comp_layer_nr(comp))) {
-			*local_layer = local_index - count;
+			if (mtk_crtc->split_iommu_port)
+				*local_layer = local_index;
+			else
+				*local_layer = local_index - count;
 			return comp;
 		}
 		count += mtk_ddp_comp_layer_nr(comp);
@@ -1572,6 +1577,8 @@ int mtk_crtc_create(struct drm_device *drm_dev, enum mtk_crtc_path path_sel)
 	mtk_crtc = devm_kzalloc(dev, sizeof(*mtk_crtc), GFP_KERNEL);
 	if (!mtk_crtc)
 		return -ENOMEM;
+
+	mtk_crtc->split_iommu_port = priv->data->split_iommu_port;
 
 	for (i = 0; i < MAX_MMSYS; i++)
 		if (priv->all_drm_private[i])

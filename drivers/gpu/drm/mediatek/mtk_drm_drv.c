@@ -293,14 +293,20 @@ static const unsigned int mt8196_mtk_ddp_disp1_third[] = {
 };
 
 static enum mtk_ddp_comp_id mt8189_mtk_ddp_main[] = {
-	DDP_COMPONENT_OVL0,
+	DDP_COMPONENT_OVL0_RDMA0,
+	DDP_COMPONENT_OVL0_RDMA1,
+	DDP_COMPONENT_OVL0_RDMA2,
+	DDP_COMPONENT_OVL0_RDMA3,
 	DDP_COMPONENT_RDMA0,
 	DDP_COMPONENT_COMP0_OUT_CB4,
 	DDP_COMPONENT_DVO0,
 };
 
 static enum mtk_ddp_comp_id mt8189_mtk_ddp_ext[] = {
-	DDP_COMPONENT_OVL1,
+	DDP_COMPONENT_OVL1_RDMA0,
+	DDP_COMPONENT_OVL1_RDMA1,
+	DDP_COMPONENT_OVL1_RDMA2,
+	DDP_COMPONENT_OVL1_RDMA3,
 	DDP_COMPONENT_RDMA1,
 	DDP_COMPONENT_COMP0_OUT_CB5,
 	DDP_COMPONENT_DP_INTF0,
@@ -490,6 +496,7 @@ static const struct mtk_mmsys_driver_data mt8189_mmsys_driver_data = {
 	.max_width = 8191,
 	.min_width = 1,
 	.min_height = 1,
+	.split_iommu_port = true;
 };
 
 static const struct of_device_id mtk_drm_of_ids[] = {

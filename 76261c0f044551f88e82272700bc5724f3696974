@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e489901_123fe300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-07T02:18:52Z",
+      "side": 1,
+      "message": "Thanks for patching this. Didn\u0027t notice that a command can be sent without data.",
+      "revId": "76261c0f044551f88e82272700bc5724f3696974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

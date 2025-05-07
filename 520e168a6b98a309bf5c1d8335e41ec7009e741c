@@ -16,6 +16,23 @@
       "message": "pending merge approval",
       "revId": "520e168a6b98a309bf5c1d8335e41ec7009e741c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce134f9_73c402ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-07T17:35:28Z",
+      "side": 1,
+      "message": "merge approval: b/395723577#comment30",
+      "revId": "520e168a6b98a309bf5c1d8335e41ec7009e741c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

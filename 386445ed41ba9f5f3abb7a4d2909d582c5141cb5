@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03fe2afe_09f5fdab",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-07T10:04:32Z",
+      "side": 1,
+      "message": "Done. Add CL:6515824 to unify these configs in `mt8196-rauru.dtsi`.",
+      "parentUuid": "6bb34cda_be1b5431",
+      "range": {
+        "startLine": 683,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 22
+      },
+      "revId": "386445ed41ba9f5f3abb7a4d2909d582c5141cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37eb74c4_4e1bcbfb",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-07T09:32:13Z",
       "side": 1,
       "message": "```suggestion\n\t\t\treg_5v_trip0: trip-point@0 {\n```",
+      "range": {
+        "startLine": 693,
+        "startChar": 2,
+        "endLine": 693,
+        "endChar": 4
+      },
+      "revId": "386445ed41ba9f5f3abb7a4d2909d582c5141cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "334c7560_1f98ec51",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-07T10:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37eb74c4_4e1bcbfb",
       "range": {
         "startLine": 693,
         "startChar": 2,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdbeeb69_b174ad0b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-07T10:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bf9fda0_6e70f0e8",
+      "revId": "386445ed41ba9f5f3abb7a4d2909d582c5141cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afe58ee5_272baf59",
@@ -77,6 +143,24 @@
       "writtenOn": "2025-05-07T09:32:13Z",
       "side": 1,
       "message": "nit: add empty line before subnodes.",
+      "revId": "386445ed41ba9f5f3abb7a4d2909d582c5141cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0829efb8_56cc4b21",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-07T10:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afe58ee5_272baf59",
       "revId": "386445ed41ba9f5f3abb7a4d2909d582c5141cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -656,6 +656,128 @@ static void vdec_h264_slice_deinit(void *h_vdec)
 	kfree(inst);
 }
 
+#if 1
+static void h264_dump_buffer(struct vb2_buffer *src_buf, int num, int mum1)
+{
+	void *va;
+	struct file *fp;
+	loff_t pos;
+	int ret, i;
+	size_t size;
+	char name[50] = {0};
+
+	snprintf(name, sizeof(name), "/tmp/decoder_dump_%d_%d.yuv", num, mum1);
+	fp = filp_open(name, O_RDWR|O_CREAT, 0644);
+	if (IS_ERR(fp)) {
+		ret = PTR_ERR(fp);
+		pr_err("open file failed, err = %d\n", ret);
+		return;
+	}
+
+	pos = fp->f_pos;
+	for (i = 0; i < src_buf->num_planes; i++) {
+		va = vb2_plane_vaddr(src_buf, i) +
+			   src_buf->planes[i].data_offset;
+		size = (size_t)(src_buf->planes[i].bytesused-
+				src_buf->planes[i].data_offset);
+		kernel_write(fp, va, size, &pos);
+	}
+	fp->f_pos = pos;
+	filp_close(fp, NULL);
+}
+#endif
+
+const int y_crc[90][4] = {{0x61ace0e0, 0x83ceb75f, 0x35259fc1, 0x7ce49bbe},
+{0xa285875e, 0xe4b576c4, 0x19cde34d, 0x4c3f1593},
+{0xc09a17c8, 0x5c96ff56, 0x5a81f884, 0x5405cb4b},
+{0xd4a426aa, 0x6620d89c, 0x7ba16733, 0x397f423d},
+{0xfef531a9, 0x1f8b3d94, 0x9ad2b39f, 0x8faa5e41},
+{0x7a0bf59d, 0x275a6e55, 0x470c8ff3, 0xdeb4b83b},
+{0x8cf53800, 0x51ccc34e, 0x5221994e, 0x0bab6057},
+{0x6eefd87e, 0x9075d681, 0x82150813, 0xfd9ea32b},
+{0x1499b503, 0x5503f54d, 0x33acd684, 0xa8ddb6bb},
+{0x214b1c13, 0xc920c0c7, 0x5001b237, 0x011413cd},
+{0x5173acbd, 0x0c7329aa, 0xa6e2b0af, 0x7c72d8fa},
+{0x38aab279, 0x016897f2, 0xeca1a921, 0xda91ece5},
+{0xee291fe2, 0x2c58da44, 0xfd3aa4f2, 0x883c4bb0},
+{0xb882f57f, 0x0caeff86, 0xe755a1f8, 0xdc29d1e6},
+{0xf567a701, 0xadb96e8b, 0x21e23c9b, 0x178f1072},
+{0x35814c0e, 0xfb3da48a, 0xd3e6e933, 0xeea93582},
+{0x2211957b, 0x7dc15969, 0xd399b316, 0x9c50663d},
+{0x1347dc62, 0xddd197de, 0x40ac8eff, 0xc5ac8571},
+{0xa93918ba, 0x7aae4a3c, 0xb574cbcc, 0xe3059f01},
+{0xf55c3fd1, 0x21fb8db5, 0x67d97a6a, 0xda4d0632},
+{0x6feb1bb3, 0x1ffbef92, 0xa497bbc6, 0x10ec15ce},
+{0xfeec6468, 0xfcf842fa, 0x09e9143b, 0x859c69b8},
+{0xfe70aeb5, 0x7c93db6a, 0xeb89ea50, 0x8a4c3432},
+{0x5bf6bafa, 0x373facf8, 0xab5d047d, 0x3b8f278a},
+{0x47116a5d, 0x0623b551, 0x441724ef, 0x89fb9718},
+{0x0e9a81cb, 0x8cc2d469, 0x59f3a7dc, 0x59717063},
+{0xbd3fd09a, 0x50917b22, 0x0d27622d, 0x05936399},
+{0x225d6731, 0x780b353d, 0xef99e231, 0x0871054d},
+{0xa0d84d79, 0x0d35e801, 0x8dae269c, 0x90b85444},
+{0xa370c882, 0x4c36fd4f, 0x5902e183, 0x86b98ceb},
+{0x3ef24889, 0x85b061a2, 0x50d9c7a3, 0x8fd560ae},
+{0x9d317169, 0x38b37526, 0x62ae5ee5, 0xc64669c8},
+{0x80af5c06, 0x9c834c21, 0xb11a2721, 0xf1906959},
+{0x28fd6e92, 0x59f84a12, 0x4352867d, 0xd52df5a1},
+{0x34ac5ad0, 0x0aafc8d4, 0x93fcfe76, 0x87d6c23b},
+{0x50056a5e, 0xf5f770f0, 0x1dede1b9, 0xaba4e204},
+{0x0677fa87, 0x7874e351, 0x30b58fde, 0x5db825c6},
+{0x6485cf18, 0xeaf783e0, 0x2c06d81d, 0xc504ab71},
+{0x3d6dafc8, 0xd484862d, 0x368f2e79, 0xba392898},
+{0x736f70ec, 0xb91b477e, 0xf5582363, 0x99d30dae},
+{0xc86cb783, 0x64d685f1, 0x3dfbeaac, 0x326bc41f},
+{0x243c290b, 0x16f9b63f, 0x3e59cb7f, 0xc6540e05},
+{0x4ff81ae6, 0xb394f18a, 0x11b934dc, 0x8d8d7969},
+{0xb9ac0c7f, 0x33df843b, 0xff49e291, 0xe9fc9ad2},
+{0xac9acb1e, 0x0d588202, 0xc0af3bbc, 0x40010e39},
+{0x26ba07c8, 0xbf3c5033, 0xb4a20f02, 0xa4df53ee},
+{0xd7c43002, 0x97e7a0c2, 0x4ff97ba0, 0x06d737a9},
+{0x08a17abf, 0x0a9d28c7, 0x1cee9390, 0x28832a2e},
+{0x295b7ef1, 0xf8668ca9, 0xbec95d3a, 0x6eec6c9b},
+{0xacaa89a3, 0xed0a51a1, 0xcc34fa40, 0xd1d90973},
+{0x696f9ab4, 0xf63c7c4c, 0x0f44f464, 0x23624c77},
+{0x8ed464fa, 0x5c9c6ee2, 0x2dd09a0a, 0xaab01a55},
+{0x591e6e3a, 0x5c2d34ba, 0xa846034f, 0xe24c3f55},
+{0x7aeb0031, 0x1f6dace3, 0x65c29fe3, 0x2999b766},
+{0xc92cc056, 0x6bf86ed4, 0x30c87c10, 0xb53a12a1},
+{0x398331d0, 0xb373c48f, 0x7dccab27, 0x6ece6705},
+{0xfb87c30a, 0x111c5680, 0xac6b05d1, 0x484d41b1},
+{0xe30e2a3a, 0x226f71bc, 0xded17acd, 0x2eb79eb5},
+{0x4ea32506, 0xd535f58d, 0x480ca0bb, 0xce946215},
+{0x2302320d, 0x2a3476ae, 0xdeabcad4, 0x65185763},
+{0xd5c032b0, 0x6b5d671b, 0xa0248242, 0x4c855348},
+{0xddfee95a, 0x7e275235, 0xdddc6203, 0xdf167dce},
+{0x56bfa137, 0xb2f9e297, 0x713c9777, 0x6712c48e},
+{0x3c2f3776, 0xac30b8f3, 0x4033e17d, 0x1bfa0b4d},
+{0x74d6c4df, 0xa3e0d9c8, 0xdd92193b, 0xe3d67df4},
+{0xef02a5f5, 0xe5f2a890, 0xb530b685, 0x27f49c3a},
+{0x71d76418, 0x601e7291, 0x76ea1750, 0x345ad36d},
+{0xdee05407, 0x63b81321, 0xca1f6ec2, 0x83ad1a41},
+{0x039a2324, 0x74612af5, 0xf138a749, 0x9136fc82},
+{0xb1f0ddf4, 0x3b7c3e7b, 0xdbbdee47, 0xf3bbf438},
+{0xad1511fe, 0x8aa34f97, 0x8feb39d6, 0xd9816712},
+{0x100eaa1a, 0x84ffab29, 0x082b79cf, 0xaa1fa426},
+{0x44186164, 0x35c8d606, 0xc563d883, 0x5f3544b2},
+{0xa0ebb599, 0xcc7de08f, 0xb2e05ee8, 0xf2b0e036},
+{0xa8e3e253, 0x6ece9c20, 0x9ac3e844, 0xb3d5c49a},
+{0x3a89f21a, 0xdce5598d, 0x8ba79997, 0xe6164591},
+{0xba14887f, 0xf5b2b5d4, 0xd17024c7, 0x2ff9fff5},
+{0xae809706, 0x0074f59c, 0x419b3cb6, 0x8c80aff5},
+{0xbf9859a0, 0x6e4d3524, 0xf6cf1f4a, 0xff5e66b6},
+{0x6b8165cc, 0x05aacd32, 0xfd6180d3, 0x60b57d58},
+{0x536c43b9, 0xd6b41efb, 0xe1765616, 0x415edfba},
+{0x63f9e920, 0xf3d6e06e, 0x04d3fac6, 0x98de5152},
+{0xb9613d3a, 0x859bc22f, 0xc72ed4dd, 0x4fcd4b4f},
+{0x50ca1cc7, 0x4a1e0de8, 0xe4c2259c, 0x5c24029d},
+{0xb57f72cd, 0xfd67602b, 0x159fcba0, 0x79dcc448},
+{0x74938d83, 0x1230e647, 0x91a1a122, 0x97ec02fe},
+{0x3c0fa87e, 0xe119e9d1, 0xc37cf497, 0x641abb0c},
+{0xc26bebd1, 0x037ef9ed, 0xde5e9765, 0xe62a2bdc},
+{0xf3d41087, 0xbe2995ef, 0x76adeeb3, 0x1bdebf5d},
+{0x83944b26, 0x07a79631, 0xeece078b, 0x5d475f0d}};
+
 static int vdec_h264_slice_core_decode_ex(struct vdec_lat_buf *lat_buf)
 {
 	int err, timeout;
@@ -663,6 +785,11 @@ static int vdec_h264_slice_core_decode_ex(struct vdec_lat_buf *lat_buf)
 	struct vdec_h264_slice_inst *inst = ctx->drv_handle;
 	struct vdec_h264_slice_share_info *share_info = lat_buf->private_data;
 	struct vdec_vpu_inst *vpu = &inst->vpu;
+	struct mtk_h264_dpb_info *dpb_info;
+	int i, j, k;
+
+	struct vb2_queue *vq;
+	struct vb2_buffer *vb;
 
 	mtk_vdec_debug(ctx, "[h264-core] vdec_h264 core decode");
 	memcpy(&inst->vsi_core_ex->h264_slice_params, &share_info->h264_slice_params,
@@ -689,7 +816,27 @@ static int vdec_h264_slice_core_decode_ex(struct vdec_lat_buf *lat_buf)
 		inst->vsi_core_ex->dec.timeout = !!timeout;
 
 		vpu_dec_core_end(vpu);
+
+		for (i = 0; i < 4; i++) {
+			if (y_crc[ctx->decoded_frame_cnt][i] != inst->vsi_core_ex->dec.crc[i]) {
+				mtk_vdec_err(ctx, "core decode frame(%d) y_crc(%d) garbage\n", ctx->decoded_frame_cnt, i);
+				for (j = 0; j < V4L2_H264_NUM_DPB_ENTRIES; j++) {
+					dpb_info = &(inst->vsi_core_ex->h264_slice_params.h264_dpb_info[j]);
+					if (dpb_info->reference_flag) {
+						vq = v4l2_m2m_get_vq(ctx->m2m_ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+						for (k = 0; k < VB2_MAX_FRAME; k++) {
+							vb = vq->bufs[k];
+							if (dpb_info->y_dma_addr == vb2_dma_contig_plane_dma_addr(vb, 0))
+								h264_dump_buffer(vb, ctx->decoded_frame_cnt, j);
+							break;
+						}
+					}
+				}
+				break;
+			}
+		}
 	}
+
 	mtk_vdec_debug(ctx, "pic[%d] crc: 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x 0x%x",
 		       ctx->decoded_frame_cnt,
 		       inst->vsi_core_ex->dec.crc[0], inst->vsi_core_ex->dec.crc[1],
@@ -937,6 +1084,9 @@ static int vdec_h264_slice_lat_decode_ex(void *h_vdec, struct mtk_vcodec_mem *bs
 	mtk_vdec_debug(inst->ctx, "dec num: %d lat crc: 0x%x 0x%x 0x%x", inst->slice_dec_num,
 		       inst->vsi_ex->dec.crc[0], inst->vsi_ex->dec.crc[1],
 		       inst->vsi_ex->dec.crc[2]);
+
+	if (!inst->ctx->is_secure_playback)
+		memset(bs->va, 0, bs->size);
 
 	inst->slice_dec_num++;
 	return 0;

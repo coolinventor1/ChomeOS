@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0524d78a_d40f2427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2025-05-07T17:15:10Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8715550206419087105) is being automatically retried for the following reasons:\n- Some tests are now retryable:skyrim-cq.hw.cq-minimal\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "d7250634f8ee432abdbc20be97d6b4b55d3934bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

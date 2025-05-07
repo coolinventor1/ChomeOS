@@ -926,45 +926,6 @@
 			#interrupt-cells = <2>;
 		};
 
-		usb_dp_selector: usb-dp-selector@10011018 {
-			compatible = "mediatek,usb_dp_selector";
-			reg = <0 0x10011018 0 0x4>;
-			reg-names = "usb_dp_reg";
-			status = "disabled";
-
-			switches {
-				#address-cells = <1>;
-				#size-cells = <0>;
-				switch@0 {
-					compatible = "typec-switch";
-					reg = <0>;
-					mode-switch;
-
-					ports {
-						#address-cells = <1>;
-						#size-cells = <0>;
-						port@0 {
-							reg = <0>;
-						};
-					};
-				};
-
-				switch@1 {
-					compatible = "typec-switch";
-					reg = <1>;
-					mode-switch;
-
-					ports {
-						#address-cells = <1>;
-						#size-cells = <0>;
-						port@0 {
-							reg = <0>;
-						};
-					};
-				};
-			};
-		};
-
 		emicen: emicen@10219000 {
 			compatible = "mediatek,mt8189-emicen";
 			reg = <0 0x10219000 0 0x1000>;

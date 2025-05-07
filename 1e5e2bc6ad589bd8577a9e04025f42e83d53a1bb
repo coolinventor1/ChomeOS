@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9725a389_ff921e1c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4121,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-07T07:22:25Z",
+      "side": 1,
+      "message": "Nit alignment.\n```suggestion\n\tmemset(mtk_dp-\u003emtk_con[DP_FIRST_CON]-\u003edsc_dpcd, 0,\n\t       sizeof(mtk_dp-\u003emtk_con[DP_FIRST_CON]-\u003edsc_dpcd));\n```",
+      "range": {
+        "startLine": 4120,
+        "startChar": 0,
+        "endLine": 4121,
+        "endChar": 51
+      },
+      "revId": "1e5e2bc6ad589bd8577a9e04025f42e83d53a1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -2005,6 +2005,8 @@
 					 "sys_ck", "xhci_ck", "dma_ck", "mcu_ck";
 			#address-cells = <1>;
 			#size-cells = <0>;
+			mediatek,syscon-wakeup = <&pericfg_ao_clk 0x214 110>;
+			wakeup-source;
 			status = "disabled";
 		};
 
@@ -2027,6 +2029,8 @@
 			power-domains = <&scpsys MT8189_POWER_DOMAIN_SSUSB>;
 			#address-cells = <1>;
 			#size-cells = <0>;
+			mediatek,syscon-wakeup = <&pericfg_ao_clk 0x21c 110>;
+			wakeup-source;
 			status = "disabled";
 		};
 
@@ -2049,6 +2053,8 @@
 			power-domains = <&scpsys MT8189_POWER_DOMAIN_SSUSB>;
 			#address-cells = <1>;
 			#size-cells = <0>;
+			mediatek,syscon-wakeup = <&pericfg_ao_clk 0x27c 110>;
+			wakeup-source;
 			status = "disabled";
 		};
 
@@ -2072,6 +2078,8 @@
 			power-domains = <&scpsys MT8189_POWER_DOMAIN_SSUSB>;
 			#address-cells = <1>;
 			#size-cells = <0>;
+			mediatek,syscon-wakeup = <&pericfg_ao_clk 0x284 110>;
+			wakeup-source;
 			status = "disabled";
 		};
 
@@ -2093,6 +2101,8 @@
 					 "sys_ck", "xhci_ck", "dma_ck", "mcu_ck";
 			#address-cells = <1>;
 			#size-cells = <0>;
+			mediatek,syscon-wakeup = <&pericfg_ao_clk 0x28c 110>;
+			wakeup-source;
 			status = "disabled";
 		};
 

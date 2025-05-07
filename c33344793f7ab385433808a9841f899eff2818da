@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f5aebf_81f49e35",
+        "filename": "drivers/soc/mediatek/apusys/power/mtk_apu_pwr_ipi_tx.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-07T06:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc6d9a13_7d25fb11",
+      "revId": "c33344793f7ab385433808a9841f899eff2818da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b334203_fa42d6b1",

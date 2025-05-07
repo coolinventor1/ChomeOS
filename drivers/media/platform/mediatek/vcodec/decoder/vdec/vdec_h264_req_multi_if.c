@@ -938,6 +938,9 @@ static int vdec_h264_slice_lat_decode_ex(void *h_vdec, struct mtk_vcodec_mem *bs
 		       inst->vsi_ex->dec.crc[0], inst->vsi_ex->dec.crc[1],
 		       inst->vsi_ex->dec.crc[2]);
 
+	if (!inst->ctx->is_secure_playback)
+		memset(bs->va, 0, bs->size);
+
 	inst->slice_dec_num++;
 	return 0;
 err_free_fb_out:

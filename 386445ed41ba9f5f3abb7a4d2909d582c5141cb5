@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb34cda_be1b5431",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-07T09:32:13Z",
+      "side": 1,
+      "message": "Merge this and the lines in navi dtsi to `mt8196-rauru.dtsi` instead.",
+      "range": {
+        "startLine": 683,
+        "startChar": 0,
+        "endLine": 684,
+        "endChar": 22
+      },
+      "revId": "386445ed41ba9f5f3abb7a4d2909d582c5141cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37eb74c4_4e1bcbfb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-07T09:32:13Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t\treg_5v_trip0: trip-point@0 {\n```",
+      "range": {
+        "startLine": 693,
+        "startChar": 2,
+        "endLine": 693,
+        "endChar": 4
+      },
+      "revId": "386445ed41ba9f5f3abb7a4d2909d582c5141cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf9fda0_6e70f0e8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-07T09:32:13Z",
+      "side": 1,
+      "message": "nit: add empty line between nodes.",
+      "revId": "386445ed41ba9f5f3abb7a4d2909d582c5141cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe58ee5_272baf59",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8196-rauru-hylia.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-07T09:32:13Z",
+      "side": 1,
+      "message": "nit: add empty line before subnodes.",
+      "revId": "386445ed41ba9f5f3abb7a4d2909d582c5141cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

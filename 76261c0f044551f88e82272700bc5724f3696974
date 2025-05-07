@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab1eb0a_13f9d843",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-07T02:24:03Z",
+      "side": 1,
+      "message": "```suggestion\nThis fixes up CL:6482752.\nWe need to handle scenarios where a command doesn\u0027t have data\n(i.e. length \u003d\u003d 0).\n```",
+      "revId": "76261c0f044551f88e82272700bc5724f3696974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0e489901_123fe300",

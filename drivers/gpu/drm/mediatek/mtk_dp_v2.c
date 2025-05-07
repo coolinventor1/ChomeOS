@@ -56,6 +56,9 @@
 #include <linux/sockptr.h>
 #include <linux/soc/mediatek/mtk-mmsys.h>
 #include <linux/soc/mediatek/mtk_sip_svc.h>
+#include <linux/usb/typec.h>
+#include <linux/usb/typec_mux.h>
+#include <linux/usb/typec_dp.h>
 #include <linux/vmalloc.h>
 #include <linux/workqueue.h>
 #include <linux/jiffies.h>
@@ -104,9 +107,6 @@
 #define MST_HPD_EVENT_HANDLE_TIMES		200
 #define MTK_DP_SIP_ATF_VIDEO_UNMUTE		BIT(5)
 #define MTK_DP_1000_MSECS			1000
-struct completion mux_completion;
-bool mux_completion_initialized;
-bool first_ac_on = true;
 #define DP_AUTO_TEST_ENABLE		0x1
 #define ENABLE_DP_SSC_OUTPUT	0
 #if (DP_AUTO_TEST_ENABLE == 0x1)
@@ -3106,7 +3106,7 @@ void mtk_dp_phy_flip_enable_v2(struct mtk_dp *mtk_dp)
 	tmp |= mtk_dp->data->phy_flip_ctrl_bit;
 	writel(tmp, mtk_dp->phy_mux_regs);
 
-	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] Swap enable\n");
+	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] Phy Swap enable\n");
 }
 
 void mtk_dp_phy_flip_disable_v2(struct mtk_dp *mtk_dp)
@@ -3151,29 +3151,8 @@ static void mtk_dp_phy_set_param_v2(struct mtk_dp *mtk_dp)
 	}
 }
 
-void mtk_dp_set_2c_switch(struct mtk_dp *mtk_dp)
-{
-	u32 target_port;
-
-	target_port = readl(mtk_dp->phy_mux_regs);
-	target_port &= mtk_dp->data->phy_flip_ctrl_bit;
-	target_port = (target_port >> 7);
-
-	mtk_dp->phy_flip_enable = (target_port != 0);
-
-	drm_dbg_kms(mtk_dp->drm_dev, "to c%d, phy_flip_enable:%d, swap_enable:%d\n",
-		    target_port, mtk_dp->phy_flip_enable,mtk_dp->swap_enable);
-
-}
-
 static void mtk_dp_phy_setting_v2(struct mtk_dp *mtk_dp)
 {
-	if (mtk_dp->data->set_2c_switch)
-		mtk_dp->data->set_2c_switch(mtk_dp);
-
-	drm_dbg_kms(mtk_dp->drm_dev, "phy_flip_enable:%d, aux_swap:%d\n",
-		    mtk_dp->phy_flip_enable, mtk_dp->swap_enable);
-
 	/* step1: phy init */
 	if (mtk_dp->training_info.max_link_lane_count == DP_4LANE)
 		mtk_dp_phy_4lane_enable_v2(mtk_dp);
@@ -5960,28 +5939,18 @@ static void mtk_dp_wait_for_mux_set_completion(struct mtk_dp *mtk_dp)
 	unsigned long mux_set_timeout = 0;
 
 	mux_set_timeout = msecs_to_jiffies(MTK_DP_1000_MSECS);
-	init_completion(&mux_completion);
+	init_completion(&mtk_dp->mux_completion);
 
-	if (!first_ac_on) {
-		drm_dbg_kms(mtk_dp->drm_dev,
-			    "[DPTX] Wait mux_set to complete\n");
+	drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] Wait mux_set to complete\n");
 
-		/* wait mux_set done */
-		if (completion_done(&mux_completion))
-			drm_dbg_kms(mtk_dp->drm_dev,
-				    "[DPTX] mux_set already done\n");
-		else {
-			if (wait_for_completion_timeout(&mux_completion, mux_set_timeout) == 0)
-				drm_dbg_kms(mtk_dp->drm_dev,
-					    "[DPTX] mux_set timeout\n");
-			else
-				drm_dbg_kms(mtk_dp->drm_dev,
-					    "[DPTX] mux_set completed\n");
-		}
-	} else {
-		first_ac_on = false;
-		drm_dbg_kms(mtk_dp->drm_dev,
-				"[DPTX] first on, don't wait\n");
+	/* wait mux_set done */
+	if (completion_done(&mtk_dp->mux_completion))
+		drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] mux_set already done\n");
+	else {
+		if (wait_for_completion_timeout(&mtk_dp->mux_completion, mux_set_timeout) == 0)
+			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] mux_set timeout\n");
+		else
+			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] mux_set completed\n");
 	}
 }
 
@@ -6054,7 +6023,7 @@ static irqreturn_t mtk_dp_hpd_event_thread_v2(int hpd, void *dev)
 		} else {
 			drm_dbg_kms(mtk_dp->drm_dev, "[DPTX] HPD_CON\n");
 
-			if (mtk_dp->data->enable_2c_feature)
+			if (mtk_dp->enable_2c_feature)
 				mtk_dp_wait_for_mux_set_completion(mtk_dp);
 
 			mtk_dp_init_property_v2(mtk_dp);
@@ -6408,6 +6377,140 @@ static int mtk_dp_pm_init_v2(struct mtk_dp *mtk_dp, struct platform_device *pdev
 	return 0;
 }
 
+static void dts_typec_ports_update(struct mtk_dp *mtk_dp)
+{
+	if (mtk_dp->dts->typec_ports[0].dp_connected && mtk_dp->dts->typec_ports[1].dp_connected)
+		/* Both ports available, do nothing to retain the current one. */
+		return;
+
+	if (mtk_dp->dts->typec_ports[0].dp_connected)
+		mtk_dp->phy_flip_enable = false;
+	else if (mtk_dp->dts->typec_ports[1].dp_connected)
+		mtk_dp->phy_flip_enable = true;
+
+	complete(&mtk_dp->mux_completion);
+}
+
+static int dts_mux_set(struct typec_mux_dev *mux,
+				struct typec_mux_state *state)
+{
+	struct dts_port_data *data = NULL;
+	struct dp_typec_selector *dts = NULL;
+
+	data = typec_mux_get_drvdata(mux);
+	if (!data)
+		return 0;
+
+	dts = data->mtk_dp->dts;
+
+	if (dts->num_typec_switches == 1)
+		return 0;
+
+	if (data->port_num > dts->num_typec_switches)
+		return 0;
+
+	mutex_lock(&dts->lock);
+
+	data->dp_connected = (state->alt && state->alt->svid == USB_TYPEC_DP_SID &&
+		state->alt->mode == USB_TYPEC_DP_MODE);
+
+	if (data->dp_connected) {
+		dev_info(dts->dev, "[DPTX] mux_set dp_connected: c0=%d, c1=%d\n",
+			 dts->typec_ports[0].dp_connected, dts->typec_ports[1].dp_connected);
+		dts_typec_ports_update(data->mtk_dp);
+	}
+
+	mutex_unlock(&dts->lock);
+
+	return 0;
+}
+
+static int dts_register_mode_switch(struct device *dev, struct device_node *node,
+	struct mtk_dp *mtk_dp)
+{
+	struct dts_port_data *port_data;
+	struct typec_mux_desc mux_desc = {};
+	char name[32];
+	u32 port_num;
+	int ret;
+
+	ret = of_property_read_u32(node, "reg", &port_num);
+	dev_dbg(dev, "[DPTX] register port_num: %d\n", port_num);
+	if (ret)
+		return ret;
+
+	if (port_num >= mtk_dp->dts->num_typec_switches) {
+		dev_err(dev, "[DPTX] Invalid port number specified: %d\n", port_num);
+		return -EINVAL;
+	}
+
+	port_data = &mtk_dp->dts->typec_ports[port_num];
+	port_data->mtk_dp = mtk_dp;
+	port_data->port_num = port_num;
+	mux_desc.fwnode = &node->fwnode;
+	mux_desc.drvdata = port_data;
+	snprintf(name, sizeof(name), "%s-%u", node->name, port_num);
+	mux_desc.name = name;
+	mux_desc.set = dts_mux_set;
+
+	port_data->typec_mux = typec_mux_register(dev, &mux_desc);
+	if (IS_ERR(port_data->typec_mux)) {
+		ret = PTR_ERR(port_data->typec_mux);
+		dev_err(dev, "[DPTX] Mode switch register for port %d failed: %d\n", port_num, ret);
+	}
+
+	return ret;
+}
+
+static void dts_unregister_typec_switches(struct mtk_dp *mtk_dp)
+{
+	int i;
+
+	for (i = 0; i < mtk_dp->dts->num_typec_switches; i++)
+		typec_mux_unregister(mtk_dp->dts->typec_ports[i].typec_mux);
+}
+
+static int dts_register_typec_switches(struct device *device, struct mtk_dp *mtk_dp)
+{
+	struct device_node *of, *sw;
+	int ret = 0;
+
+	if (!mtk_dp->dts)
+		return -ENODEV;
+
+	of = of_get_child_by_name(device->of_node, "switches");
+	if (!of)
+		return -ENODEV;
+
+	mtk_dp->dts->num_typec_switches = of_get_child_count(of);
+	if (mtk_dp->dts->num_typec_switches <= 0)
+		return -ENODEV;
+
+	mtk_dp->dts->typec_ports = devm_kzalloc(device,
+					mtk_dp->dts->num_typec_switches *
+					sizeof(struct dts_port_data),
+					GFP_KERNEL);
+	if (!mtk_dp->dts->typec_ports)
+		return -ENOMEM;
+
+	/* register for C0 and C1 */
+	for_each_available_child_of_node(of, sw) {
+		if (!of_property_read_bool(sw, "mode-switch"))
+			continue;
+		ret = dts_register_mode_switch(device, sw, mtk_dp);
+		if (ret) {
+			dev_err(device, "[DPTX] Failed to register node switch: %d\n", ret);
+			of_node_put(sw);
+			break;
+		}
+	}
+
+	if (ret)
+		dts_unregister_typec_switches(mtk_dp);
+
+	return ret;
+}
+
 static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 {
 	struct mtk_dp *mtk_dp;
@@ -6416,6 +6519,7 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 	int ret;
 	struct mtk_drm_private *mtk_priv = dev_get_drvdata(dev);
 	int i = 0;
+	int switch_2c_status;
 
 	mtk_dp = devm_kzalloc(dev, sizeof(*mtk_dp), GFP_KERNEL);
 	if (!mtk_dp)
@@ -6532,15 +6636,26 @@ static int mtk_drm_dp_probe_v2(struct platform_device *pdev)
 
 	atomic_set(&mtk_dp->refcount, 0);
 
-	if (mtk_dp->data->enable_2c_feature) {
-		/* initial completion */
-		init_completion(&mux_completion);
-		mux_completion_initialized = true;
-		dev_info(mtk_dp->dev, "[DPTX] 2c_feature enabled\n");
-	}
-
 	mtk_dp->cts_req.aux = &mtk_dp->aux;
 	mtk_dp->cts_req.regs = mtk_dp->regs;
+
+	mtk_dp->dts = devm_kzalloc(dev, sizeof(struct dp_typec_selector), GFP_KERNEL);
+	if (!mtk_dp->dts)
+		return -ENOMEM;
+
+	mtk_dp->dts->dev = dev;
+
+	switch_2c_status = dts_register_typec_switches(dev, mtk_dp);
+	if (switch_2c_status) {
+		if (switch_2c_status != -ENODEV)
+			dev_err(dev, "[DPTX] Didn't register Type C switches, err: %d\n", ret);
+	} else {
+		/* initial completion */
+		mutex_init(&mtk_dp->dts->lock);
+		init_completion(&mtk_dp->mux_completion);
+		mtk_dp->enable_2c_feature = true;
+		dev_info(mtk_dp->dev, "[DPTX] 2c_feature enabled\n");
+	}
 
 	return ret;
 }
@@ -6817,8 +6932,6 @@ static const struct mtk_dp_data mt8189_dp_data = {
 	.encoder_num = 0x1,
 	.phy_4lane_ctrl_bit = BIT(8),
 	.phy_flip_ctrl_bit = BIT(7),
-	.enable_2c_feature = true,
-	.set_2c_switch = mtk_dp_set_2c_switch,
 };
 
 static const struct of_device_id mtk_dp_of_match_v2[] = {

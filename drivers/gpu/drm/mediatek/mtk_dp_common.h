@@ -440,6 +440,22 @@ struct dp_cts_auto_req {
 	struct dp_cts_auto_dptx_timing dp_cts_outbl;
 };
 
+struct dts_port_data {
+	bool dp_connected;
+	struct typec_mux_dev *typec_mux;
+	struct mtk_dp *mtk_dp;
+	u8 port_num;
+};
+
+struct dp_typec_selector {
+	struct device *dev;
+	struct typec_switch_dev *sw;
+	struct typec_mux_dev *mux;
+	struct mutex lock;
+	struct dts_port_data *typec_ports;
+	int num_typec_switches;
+};
+
 struct mtk_dp {
 	struct device *dev;
 	struct drm_device *drm_dev;
@@ -514,6 +530,10 @@ struct mtk_dp {
 	/* protect the plugged_cb as it's used in both bridge ops and audio */
 	struct mutex update_plugged_status_lock;
 
+	struct dp_typec_selector *dts;
+	bool enable_2c_feature;
+	struct completion mux_completion;
+
 	struct dp_cts_auto_req cts_req;
 };
 
@@ -549,7 +569,5 @@ struct mtk_dp_data {
 	bool need_phy_flip_set;
 	u32 phy_4lane_ctrl_bit;
 	u32 phy_flip_ctrl_bit;
-	bool enable_2c_feature;
-	void (*set_2c_switch)(struct mtk_dp *mtk_dp);
 };
 #endif

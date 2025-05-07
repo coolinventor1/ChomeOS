@@ -19,7 +19,7 @@
 #define UDS_USLEEP_MIN	3000
 #define UDS_USLEEP_MAX	4000
 
-extern struct completion mux_completion;
+struct completion mux_completion;
 
 /* MT6983 uds_V1 offset = [11]
  * MT6985 uds_V2 offset = [18] dp 4-lanes offset = [19]
@@ -256,7 +256,6 @@ static int usb_dp_selector_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id usb_dp_selector_ids[] = {
-	{.compatible = "mediatek,usb_dp_selector",},
 	{},
 };
 

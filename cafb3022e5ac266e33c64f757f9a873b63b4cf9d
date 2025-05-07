@@ -34,6 +34,24 @@
       "parentUuid": "5c8904b6_50e82dc1",
       "revId": "cafb3022e5ac266e33c64f757f9a873b63b4cf9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c67bde_48e0c9d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3808292
+      },
+      "writtenOn": "2025-05-07T23:30:18Z",
+      "side": 1,
+      "message": "Merge approval in https://issuetracker.google.com/issues/380359990#comment96\n\nthanks.",
+      "parentUuid": "72f2b270_27d11fc0",
+      "revId": "cafb3022e5ac266e33c64f757f9a873b63b4cf9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

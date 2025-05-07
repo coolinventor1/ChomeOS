@@ -238,48 +238,6 @@ pp3300_tchscr_x: &mt6359_vcn33_1_bt_ldo_reg {
 	status = "okay";
 };
 
-&usb_dp_selector{
-	status = "okay";
-
-	switches {
-		#address-cells = <1>;
-		#size-cells = <0>;
-		switch@0 {
-			compatible = "typec-switch";
-			reg = <0>;
-			mode-switch;
-
-			ports {
-				#address-cells = <1>;
-				#size-cells = <0>;
-				port@0 {
-					reg = <0>;
-					uds_typec0: endpoint {
-					remote-endpoint = <&typec_port0>;
-					};
-				};
-			};
-		};
-
-		switch@1 {
-			compatible = "typec-switch";
-			reg = <1>;
-			mode-switch;
-
-			ports {
-				#address-cells = <1>;
-				#size-cells = <0>;
-				port@0 {
-					reg = <0>;
-					uds_typec1: endpoint {
-					remote-endpoint = <&typec_port1>;
-					};
-				};
-			};
-		};
-	};
-};
-
 &dp_intf0 {
 	status = "okay";
 
@@ -318,6 +276,44 @@ pp3300_tchscr_x: &mt6359_vcn33_1_bt_ldo_reg {
 			reg = <1>;
 			dptx_out: endpoint {
 				data-lanes = <0 1 2 3>;
+			};
+		};
+	};
+
+	switches {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		switch@0 {
+			compatible = "typec-switch";
+			reg = <0>;
+			mode-switch;
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+				port@0 {
+					reg = <0>;
+					uds_typec0: endpoint {
+					remote-endpoint = <&typec_port0>;
+					};
+				};
+			};
+		};
+
+		switch@1 {
+			compatible = "typec-switch";
+			reg = <1>;
+			mode-switch;
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+				port@0 {
+					reg = <0>;
+					uds_typec1: endpoint {
+					remote-endpoint = <&typec_port1>;
+					};
+				};
 			};
 		};
 	};

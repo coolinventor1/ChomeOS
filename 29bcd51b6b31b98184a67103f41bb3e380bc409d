@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4571ace_9f1fde79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-08T05:50:18Z",
+      "side": 1,
+      "message": "+wenst@ to correct me if I\u0027m wrong",
+      "revId": "29bcd51b6b31b98184a67103f41bb3e380bc409d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2556bf9c_ba8e94e3",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/ged/src/ged_gpu_bm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2025-05-08T05:50:18Z",
+      "side": 1,
+      "message": "`_gpu_fastdvfs_of_ioremap(\"mediatek,gpu_fdvfs\");` already remapped the address, so don\u0027t do that again.\n\nI imagine that QoS as a SW feature shouldn\u0027t directly manipulate the addresses. It\u0027s not the real controller of that IO space. Instead, the actual HW device (gpu-fdvfs) should provide APIs for those read/write operations for GPU QoS.\n\nOr maybe change the mindset - consider GPU QoS as a custom property of gpu-fdvfs node. If the property is set, gpu-fdvfs can perform QoS related operations accordingly. This ensure that only one single controller is accessing the IO space and avoid unexpected races.",
+      "revId": "29bcd51b6b31b98184a67103f41bb3e380bc409d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

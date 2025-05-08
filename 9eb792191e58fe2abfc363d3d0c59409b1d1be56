@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "027c55d0_1d8a53ea",
+        "filename": "drivers/clk/mediatek/clk-mtk.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "mtk_mux_user is used in mm dvfs code and cannot be removed.",
+      "parentUuid": "1abf57cd_82016d04",
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e412c421_41893340",
         "filename": "drivers/clk/mediatek/clk-mux.c",
         "patchSetId": 14
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-26T11:31:09Z",
       "side": 1,
       "message": "This should be defined in `mtk_mux` along with other ops.",
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585cb866_0d40936c",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "This is a pointer and only used in clk-mux.c, no need to defined in mtk_mux.h along with other ops.",
+      "parentUuid": "e412c421_41893340",
       "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +140,78 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4acffeb8_acc3e665",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebd0e7c4_71022cae",
+      "range": {
+        "startLine": 318,
+        "startChar": 39,
+        "endLine": 318,
+        "endChar": 43
+      },
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7564c37c_8c7290ff",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e62521b7_d2f4bff8",
+      "range": {
+        "startLine": 318,
+        "startChar": 24,
+        "endLine": 318,
+        "endChar": 43
+      },
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9589082_fb49ae69",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34b5dcd6_1395fae4",
+      "range": {
+        "startLine": 318,
+        "startChar": 8,
+        "endLine": 318,
+        "endChar": 12
+      },
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0322df24_23d6f18c",
@@ -117,6 +225,30 @@
       "writtenOn": "2025-03-26T11:31:09Z",
       "side": 1,
       "message": "Perhaps\n\n```suggestion\n\tfor (i \u003d 0; i \u003c MTK_WAIT_HWV_PREPARE_CNT; i++) {\n\t\tregmap_read(mux-\u003ehwv_regmap, mux-\u003edata-\u003ehwv_set_ofs, \u0026renew);\n\t\tif ((renew \u0026 opp_mask) \u003d\u003d opp_mask)\n\t\t\tbreak;\n\n\t\tudelay(MTK_WAIT_HWV_PREPARE_US);\n\t}\n\n\tif (i \u003d\u003d MTK_WAIT_HWV_PREPARE_CNT) {\n\t\tregmap_read(mux-\u003eregmap, mux-\u003edata-\u003ehwv_sta_ofs, \u0026val);\n\t\tpr_err(\"%s %s mux select prepare timeout(%x) index \u003d %u\\n\",\n\t\t       __func__, clk_hw_get_name(hw), val, index);\n\n\t\treturn -EBUSY;\n\t}\n```\n?\n\nSame applies to the while loop below.",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 2
+      },
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44f24f7f_6c01ee2f",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0322df24_23d6f18c",
       "range": {
         "startLine": 335,
         "startChar": 0,
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a1455e_c31c3747",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51ec48ec_7e15350d",
+      "range": {
+        "startLine": 367,
+        "startChar": 2,
+        "endLine": 367,
+        "endChar": 6
+      },
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06e2676f_eec45cdd",
@@ -163,6 +319,30 @@
       "writtenOn": "2025-03-26T11:31:09Z",
       "side": 1,
       "message": "drop and see below",
+      "range": {
+        "startLine": 377,
+        "startChar": 17,
+        "endLine": 377,
+        "endChar": 22
+      },
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46783945_bdc026ed",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06e2676f_eec45cdd",
       "range": {
         "startLine": 377,
         "startChar": 17,
@@ -196,6 +376,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1b5424_7b96171d",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc429286_c20e715e",
+      "range": {
+        "startLine": 378,
+        "startChar": 8,
+        "endLine": 378,
+        "endChar": 12
+      },
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dff2edbc_9ba3a736",
@@ -209,6 +413,30 @@
       "writtenOn": "2025-03-26T11:31:09Z",
       "side": 1,
       "message": "```suggestion\n\tif (!mux_dfs_ops || !mux_dfs_ops-\u003eget_opp)\n\t\treturn -EINVAL;\n\n\tparent_index \u003d mux_dfs_ops-\u003eget_opp(clk_hw_get_name(hw));\n```",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 59
+      },
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f792c65c_d87ea606",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff2edbc_9ba3a736",
       "range": {
         "startLine": 380,
         "startChar": 0,
@@ -242,6 +470,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5acabb33_0c770994",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3194a8d3_f7eeb41f",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 400,
+        "endChar": 10
+      },
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a9c6036_c1f15117",
@@ -255,6 +507,30 @@
       "writtenOn": "2025-03-26T11:31:09Z",
       "side": 1,
       "message": "define it as a macro in `clk-mtk.h`, see `clk-mux.h` for example",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 0
+      },
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f97c8f1_0baa32ea",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a9c6036_c1f15117",
       "range": {
         "startLine": 403,
         "startChar": 0,
@@ -282,6 +558,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c637c5_ff852da9",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45516179_f9a4522d",
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "899d479a_b6758419",
@@ -295,6 +589,24 @@
       "writtenOn": "2025-03-26T11:31:09Z",
       "side": 1,
       "message": "same, `return 0` first if ops aren\u0027t found (for consistent coding style)",
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9d25514_584aa6dc",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "899d479a_b6758419",
       "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -322,6 +634,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda3c39a_07021e2d",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62a6864e_4c71588c",
+      "range": {
+        "startLine": 478,
+        "startChar": 15,
+        "endLine": 478,
+        "endChar": 45
+      },
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff13f18a_650af610",
@@ -335,6 +671,30 @@
       "writtenOn": "2025-03-26T11:31:09Z",
       "side": 1,
       "message": "similar to above, `mtk_clk_hwv_dfs_mux_determine_rate`",
+      "range": {
+        "startLine": 479,
+        "startChar": 19,
+        "endLine": 479,
+        "endChar": 49
+      },
+      "revId": "9eb792191e58fe2abfc363d3d0c59409b1d1be56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ddf7f3_3c0e9e49",
+        "filename": "drivers/clk/mediatek/clk-mux.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 3227028
+      },
+      "writtenOn": "2025-05-08T07:18:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff13f18a_650af610",
       "range": {
         "startLine": 479,
         "startChar": 19,

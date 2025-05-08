@@ -219,6 +219,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbfa31f9_df877160",
+        "filename": "drivers/misc/mediatek/mmdebug/mtk-mmdebug-vcp.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-08T07:32:58Z",
+      "side": 1,
+      "message": "mmdebug_ena is false means mmdebug not enable, check mmdebug_is_init_done is no meaning, so take it as init done.",
+      "parentUuid": "1e5610a0_8cf830fa",
+      "revId": "42513878c2f43a60fe7f0ac18fd9fe34b826c9a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5951c48_efd43642",
         "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
         "patchSetId": 13

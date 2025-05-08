@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d095b71d_d63fcfb4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8189.dtsi",
+        "patchSetId": 46
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2025-05-08T02:30:06Z",
+      "side": 1,
+      "message": "I think that this could be moved to the board dts or common design dtsi file. While the ChromeOS project would want to disable it, other projects (assuming there are any based on this chip) could want to directly trigger external reset.",
+      "revId": "8fe33c7344da14e347b84a3ed99c4dc89b4121e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

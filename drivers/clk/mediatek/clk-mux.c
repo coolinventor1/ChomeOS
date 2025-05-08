@@ -310,13 +310,13 @@ static int mtk_clk_mux_determine_rate(struct clk_hw *hw,
 	return clk_mux_determine_rate_flags(hw, req, mux->data->flags);
 }
 
-static int mtk_clk_hwv_mux_upd_set_parent(struct clk_hw *hw, u8 index)
+static int mtk_clk_hwv_dfs_mux_fenc_set_parent(struct clk_hw *hw, u8 index)
 {
 	struct mtk_clk_mux *mux = to_mtk_clk_mux(hw);
 	u32 mask;
 	u32 opp_mask;
-	u32 val = 0, val2 = 0, orig = 0, renew = 0;
-	int i = 0;
+	u32 val, orig, renew;
+	int i;
 
 	mask = GENMASK(6, 0) << mux->data->mux_shift;
 	opp_mask = GENMASK(index, 0) << mux->data->mux_shift;
@@ -333,97 +333,91 @@ static int mtk_clk_hwv_mux_upd_set_parent(struct clk_hw *hw, u8 index)
 
 	regmap_write(mux->hwv_regmap, mux->data->hwv_upd_ofs, BIT(mux->data->hwv_upd_id));
 
-	while (1) {
+	for (i = 0; i < MTK_WAIT_HWV_PREPARE_CNT; i++) {
 		regmap_read(mux->hwv_regmap, mux->data->hwv_set_ofs, &renew);
 		if ((renew & opp_mask) == opp_mask)
 			break;
-		if (i < MTK_WAIT_HWV_PREPARE_CNT)
-			udelay(MTK_WAIT_HWV_PREPARE_US);
-		else {
-			regmap_read(mux->regmap, mux->data->hwv_sta_ofs, &val);
-			pr_err("%s %s mux select prepare timeout(%x %x) index = %u\n",
-			       __func__, clk_hw_get_name(hw), val, val2, index);
 
-			return -EBUSY;
-		}
-		i++;
+		udelay(MTK_WAIT_HWV_PREPARE_US);
+	}
+	if (i == MTK_WAIT_HWV_PREPARE_CNT) {
+		regmap_read(mux->regmap, mux->data->hwv_sta_ofs, &val);
+		pr_err("%s %s mux select prepare timeout(%x) index = %u\n",
+		       __func__, clk_hw_get_name(hw), val, index);
+
+		return -EBUSY;
 	}
 
-	i = 0;
-
-	while (1) {
+	for (i = 0; i < MTK_WAIT_HWV_DONE_CNT; i++) {
 		regmap_read(mux->hwv_regmap, mux->data->hwv_sta_ofs, &renew);
 		if ((renew & val) == val)
 			break;
 
-		if (i < MTK_WAIT_HWV_DONE_CNT)
-			udelay(MTK_WAIT_HWV_DONE_US);
-		else {
-			regmap_read(mux->regmap, mux->data->mux_ofs, &val);
-			pr_err("%s %s mux select timeout(%x %x)\n", __func__, clk_hw_get_name(hw), val, renew);
+		udelay(MTK_WAIT_HWV_DONE_US);
+	}
+	if (i == MTK_WAIT_HWV_DONE_CNT) {
+		regmap_read(mux->regmap, mux->data->mux_ofs, &val);
+		pr_err("%s %s mux select timeout(%x %x)\n", __func__, clk_hw_get_name(hw), val, renew);
 
-			return -EBUSY;
-		}
-		i++;
+		return -EBUSY;
 	}
 
-	regmap_read(mux->regmap, mux->data->mux_ofs, &val);
-
 	return 0;
 }
 
-static int mtk_clk_mux_upd_determine_rate(struct clk_hw *hw, struct clk_rate_request *req)
+static int mtk_clk_hwv_dfs_mux_fenc_determine_rate(struct clk_hw *hw, struct clk_rate_request *req)
 {
-	int parent_index = -1;
-	int ret = 0;
+	int parent_index;
+	int ret;
+	struct clk_hw *best_parent_hw;
 
-	if (mux_dfs_ops != NULL && mux_dfs_ops->get_opp != NULL)
-		parent_index = mux_dfs_ops->get_opp(clk_hw_get_name(hw));
+	if (!mux_dfs_ops || !mux_dfs_ops->get_opp)
+		return -1;
 
-	if (parent_index >= 0) {
-		ret = mtk_clk_hwv_mux_upd_set_parent(hw, parent_index);
-		if (!ret) {
-			req->best_parent_hw = clk_hw_get_parent_by_index(hw, parent_index);
-			if (!req->best_parent_hw)
-				return -EINVAL;
-
-			req->best_parent_rate = clk_hw_get_rate(req->best_parent_hw);
-			ret = clk_hw_set_parent(hw, req->best_parent_hw);
-			if (ret)
-				pr_err("mux set parent error(%d)\n", ret);
-		}
-
-		return ret;
-	} else
+	parent_index = mux_dfs_ops->get_opp(clk_hw_get_name(hw));
+	if (parent_index < 0)
 		return parent_index;
 
-	return 0;
-}
+	ret = mtk_clk_hwv_dfs_mux_fenc_set_parent(hw, parent_index);
+	if (ret)
+		return ret;
 
-static inline struct mtk_clk_user *to_mtk_clk_user(struct clk_hw *hw)
-{
-	return container_of(hw, struct mtk_clk_user, hw);
+	best_parent_hw = clk_hw_get_parent_by_index(hw, parent_index);
+	if (!best_parent_hw)
+		return -EINVAL;
+
+	ret = clk_hw_set_parent(hw, best_parent_hw);
+	if (ret) {
+		pr_err("mux set parent error(%d)\n", ret);
+		return ret;
+	}
+
+	req->best_parent_hw = best_parent_hw;
+	req->best_parent_rate = clk_hw_get_rate(req->best_parent_hw);
+
+	return 0;
 }
 
 static int mtk_clk_mux_user_determine_rate(struct clk_hw *hw, struct clk_rate_request *req)
 {
-	struct mtk_clk_user *user = to_mtk_clk_user(hw);
+	struct mtk_clk_user *user = container_of(hw, struct mtk_clk_user, hw);
 	struct clk_hw *hw_t = user->target_hw;
 
-	if (mux_dfs_ops != NULL && mux_dfs_ops->set_opp != NULL) {
-		mux_dfs_ops->set_opp(clk_hw_get_name(hw), req->rate);
-		req->rate = clk_hw_round_rate(hw_t, req->rate);
-	}
+	if (!mux_dfs_ops || !mux_dfs_ops->set_opp)
+		return -EINVAL;
+
+	mux_dfs_ops->set_opp(clk_hw_get_name(hw), req->rate);
+	req->rate = clk_hw_round_rate(hw_t, req->rate);
 
 	return 0;
 }
 
 static unsigned long mtk_clk_mux_user_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
 {
-	if (mux_dfs_ops != NULL && mux_dfs_ops->get_rate != NULL)
-		return mux_dfs_ops->get_rate(clk_hw_get_name(hw));
+	if (!mux_dfs_ops || !mux_dfs_ops->get_rate)
+		return 0;
 
-	return 0;
+	return mux_dfs_ops->get_rate(clk_hw_get_name(hw));
 }
 
 static void mtk_clk_hwv_mux_fenc_disable_unused(struct clk_hw *hw)
@@ -475,8 +469,8 @@ const struct clk_ops mtk_hwv_dfs_mux_fenc_ops = {
 	.disable = mtk_clk_hwv_mux_disable,
 	.is_enabled = mtk_clk_mux_fenc_is_enabled,
 	.get_parent = mtk_clk_mux_get_parent,
-	.set_parent = mtk_clk_hwv_mux_upd_set_parent,
-	.determine_rate = mtk_clk_mux_upd_determine_rate,
+	.set_parent = mtk_clk_hwv_dfs_mux_fenc_set_parent,
+	.determine_rate = mtk_clk_hwv_dfs_mux_fenc_determine_rate,
 };
 EXPORT_SYMBOL_GPL(mtk_hwv_dfs_mux_fenc_ops);
 

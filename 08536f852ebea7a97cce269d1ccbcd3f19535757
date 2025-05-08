@@ -2453,6 +2453,24 @@
       "message": "Don\u0027t do this. Use phandle instead",
       "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a419a8_2d2a3ce8",
+        "filename": "include/soc/mediatek/mmdvfs_v3.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 3802237
+      },
+      "writtenOn": "2025-05-08T07:09:36Z",
+      "side": 1,
+      "message": "np \u003d of_find_node_by_name(NULL, \"mmdvfs-mux\") is going to find \ndevice node: mmdvfs-mux,  then get pdev and driver data. no phandle can get.\nCould you please give an explicit example for how to use phandle, thank you.\nSame issue with mtk_mmqos_get_drv_data",
+      "parentUuid": "f1ddf307_e60c0ed2",
+      "revId": "08536f852ebea7a97cce269d1ccbcd3f19535757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -51,6 +51,24 @@
       "parentUuid": "2556bf9c_ba8e94e3",
       "revId": "29bcd51b6b31b98184a67103f41bb3e380bc409d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0b1df6b_b8939ca1",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/ged/src/ged_gpu_bm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-05-08T09:04:08Z",
+      "side": 1,
+      "message": "Although gpu_fdvfs and gpu_qos appear to use the same register base, the actual offsets they use are different. This is because gpu_fdvfs corresponds to the processor GPUEB, while gpu_qos corresponds to the processor SSPM. Therefore, different device tree nodes correspond to different functions and hardware, and there won\u0027t be any unexpected race conditions. The correct approach would be to define the actual register bases/resiter space, such as gpu_fdvfs@ADDR-A and gpu_qos@ADDR-B. However, since the implementation obtained from Smart Phone is already like this, it might be better to make corrections later, as significant modifications at this stage could potentially cause instability.",
+      "parentUuid": "8ef6471a_d2e8da8b",
+      "revId": "29bcd51b6b31b98184a67103f41bb3e380bc409d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

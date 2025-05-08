@@ -4277,6 +4277,9 @@ static void mtk_dp_hdcp_enable_handle(struct work_struct *data)
 		mtk_dp_hdcp_update_value(mtk_dp);
 	}
 
+	if (mtk_dp->mst_enable && mtk_dp->hdcp_info.auth_status == AUTH_PASS)
+		mtk_dp_mst_drv_hdcp_start(mtk_dp);
+
 end:
 	mutex_unlock(&mtk_dp->hdcp_mutex);
 }

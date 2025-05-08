@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c998bb_f67afc06",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 81
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-05-08T07:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcb3792a_1a735e0f",
+      "revId": "2cd1fc0765b18564c1b51334905c646b78686dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "196c5f8d_0f8cbd1e",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-04-22T12:52:59Z",
       "side": 1,
       "message": "create a static helper function to determine the value.",
+      "range": {
+        "startLine": 701,
+        "startChar": 0,
+        "endLine": 704,
+        "endChar": 18
+      },
+      "revId": "2cd1fc0765b18564c1b51334905c646b78686dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e24750c6_671700d9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 81
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-05-08T07:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "196c5f8d_0f8cbd1e",
       "range": {
         "startLine": 701,
         "startChar": 0,
@@ -87,6 +129,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5c3b9c_4eda1ad6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 81
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-05-08T07:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "678045fa_ae73612b",
+      "range": {
+        "startLine": 715,
+        "startChar": 5,
+        "endLine": 715,
+        "endChar": 14
+      },
+      "revId": "2cd1fc0765b18564c1b51334905c646b78686dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dfa57d5_06f817e8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 81
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-05-08T07:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d8b4769_11fae58b",
+      "range": {
+        "startLine": 715,
+        "startChar": 14,
+        "endLine": 715,
+        "endChar": 20
+      },
+      "revId": "2cd1fc0765b18564c1b51334905c646b78686dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ec89502_526a62b0",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-04-22T12:52:59Z",
       "side": 1,
       "message": "define a macro for this e.g. MMSYS_CLK_RATE_DEFAULT (you can pick your own name)",
+      "range": {
+        "startLine": 735,
+        "startChar": 14,
+        "endLine": 735,
+        "endChar": 17
+      },
+      "revId": "2cd1fc0765b18564c1b51334905c646b78686dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b95457c_a52d0113",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 81
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-05-08T07:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ec89502_526a62b0",
       "range": {
         "startLine": 735,
         "startChar": 14,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e4e0a13_87cf8f45",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 81
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-05-08T07:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41266848_62e01613",
+      "range": {
+        "startLine": 755,
+        "startChar": 25,
+        "endLine": 755,
+        "endChar": 70
+      },
+      "revId": "2cd1fc0765b18564c1b51334905c646b78686dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3db54a1_b07546b4",
@@ -146,6 +284,30 @@
       "writtenOn": "2025-04-22T12:52:59Z",
       "side": 1,
       "message": "Define and name the mask in the header file.",
+      "range": {
+        "startLine": 786,
+        "startChar": 19,
+        "endLine": 786,
+        "endChar": 33
+      },
+      "revId": "2cd1fc0765b18564c1b51334905c646b78686dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd5593f1_000685c5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 81
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 3619271
+      },
+      "writtenOn": "2025-05-08T07:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3db54a1_b07546b4",
       "range": {
         "startLine": 786,
         "startChar": 19,

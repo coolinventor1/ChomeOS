@@ -159,7 +159,7 @@ static inline struct mtk_mmdvfs_dev *mtk_mmdvfs_get_drv_data(void)
 	struct platform_device *pdev;
 	struct device_node *np;
 
-	np = of_find_node_by_name(NULL, "mmdvfs-mux");
+	np = of_find_compatible_node(NULL, NULL, "mediatek,mtk-mmdvfs-mux");
 	if (!np) {
 		pr_err("can't get mmdvfs mux node\n");
 		return NULL;

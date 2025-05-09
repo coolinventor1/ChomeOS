@@ -339,7 +339,7 @@ static inline struct mtk_mmqos *mtk_mmqos_get_drv_data(void)
 	struct platform_device *pdev;
 	struct device_node *np;
 
-	np = of_find_node_by_name(NULL, "interconnect");
+	np = of_find_compatible_node(NULL, NULL, "mediatek,mt8196-mmqos");
 	if (!np) {
 		pr_err("can't get mmqos interconnect node\n");
 		return NULL;

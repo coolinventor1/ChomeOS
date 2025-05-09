@@ -13,6 +13,7 @@
 #include <linux/wait.h>
 #include <linux/audit.h>
 #include <linux/sched/mm.h>
+#include <linux/sched/sysctl.h>
 #include <linux/statfs.h>
 #include <linux/stringhash.h>
 
@@ -219,6 +220,15 @@ static int fanotify_merge(struct fsnotify_group *group,
 	return 0;
 }
 
+static unsigned long fanotify_response_timeout(void)
+{
+	unsigned long hang_check = sysctl_hung_task_timeout_secs;
+
+	if (hang_check)
+		return hang_check * (HZ / 2);
+	return MAX_SCHEDULE_TIMEOUT;
+}
+
 /*
  * Wait for response to permission event. The function also takes care of
  * freeing the permission event (or offloads that in case the wait is canceled
@@ -234,10 +244,15 @@ static int fanotify_get_response(struct fsnotify_group *group,
 
 	pr_debug("%s: group=%p event=%p\n", __func__, group, event);
 
-	ret = wait_event_killable(group->fanotify_data.access_waitq,
-				  event->state == FAN_EVENT_ANSWERED);
-	/* Signal pending? */
-	if (ret < 0) {
+	ret = wait_event_killable_timeout(group->fanotify_data.access_waitq,
+					  event->state == FAN_EVENT_ANSWERED,
+					  fanotify_response_timeout());
+	/* Signal pending or timeout? */
+	if (ret == -ERESTARTSYS || ret == 0) {
+		/* Treat timeout as FAN_DENY */
+		if (!ret)
+			ret = -EPERM;
+
 		spin_lock(&group->notification_lock);
 		/* Event reported to userspace and no answer yet? */
 		if (event->state == FAN_EVENT_REPORTED) {

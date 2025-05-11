@@ -18,6 +18,7 @@
 #include <linux/soc/mediatek/mtk_mmdvfs.h>
 #include <linux/workqueue.h>
 #include <soc/mediatek/mmdvfs_v3.h>
+#include <soc/mediatek/mmdvfs_v3_memory.h>
 
 #include "clk-mtk.h"
 
@@ -25,7 +26,6 @@
 #include "mtk-mmdvfs-debug.h"
 #include "mtk-mmdvfs-ftrace.h"
 #include "mtk-mmdvfs-v3.h"
-#include "mtk-mmdvfs-v3-memory.h"
 
 #define MTK_MMDEBUG_MAX_OPP		(8)
 

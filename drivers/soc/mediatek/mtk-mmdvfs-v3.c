@@ -25,6 +25,7 @@
 #include <linux/suspend.h>
 #include <linux/workqueue.h>
 #include <soc/mediatek/mmdvfs_v3.h>
+#include <soc/mediatek/mmdvfs_v3_memory.h>
 #include <soc/mediatek/smi.h>
 
 #include "clk-mtk.h"
@@ -32,7 +33,6 @@
 #include "mtk-mmdebug-vcp.h"
 #endif
 #include "mtk-mmdvfs-v3.h"
-#include "mtk-mmdvfs-v3-memory.h"
 
 static bool mmdvfs_rst_clk_high_rate;
 

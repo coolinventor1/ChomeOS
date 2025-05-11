@@ -784,9 +784,30 @@
 		ranges;
 		dma-ranges = <0x0 0x0 0x0 0x0 0x10 0x0>;
 
-		performance: performance-controller@11bc10 {
+		cpuhvfs: cpuhvfs@100a00 {
+			compatible = "mediatek,cpufreq-hybrid";
+			reg = <0 0x00100a00 0 0xc00>,
+			      <0 0x00108d68 0 0x1400>,
+			      <0 0x0010a168 0 0x1800>,
+			      <0 0x00103640 0 0xc0>;
+			reg-names = "USRAM", "CSRAM", "ESRAM", "FREQ_HW_STATE";
+
+			/* pll mcucfg */
+			mcucfg-ver = <0>;
+			pll-con = <0x208>, <0x218>, <0x228>;
+			clk-div = <0xa2a0>, <0xa2a4>, <0xa2e0>;
+			/* regulator */
+			proc1-supply = <&mt6359_vmodem_buck_reg>; //L
+			proc2-supply = <&mt6319_7_vbuck1>; //B
+			proc3-supply = <&mt6359_vmodem_buck_reg>; //DSU
+		};
+
+		performance: performance-controller@108d68 {
 			compatible = "mediatek,cpufreq-hw";
-			reg = <0 0x0011bc10 0 0x120>, <0 0x0011bd30 0 0x120>;
+			reg = <0 0x00108d78 0 0x120>,
+			      <0 0x00108e98 0 0x120>;
+			reg-names = "performance-domain0",
+				    "performance-domain1";
 			#performance-domain-cells = <1>;
 		};
 

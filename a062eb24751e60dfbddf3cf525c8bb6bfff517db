@@ -50,6 +50,24 @@
       "message": "Hi Ruth, \nThe merge fail, and we don\u0027t have have permission to view it.\nCould you help check it?",
       "revId": "a062eb24751e60dfbddf3cf525c8bb6bfff517db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c14b3aa3_b4cacde6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545782
+      },
+      "writtenOn": "2025-05-12T17:07:18Z",
+      "side": 1,
+      "message": "looks like there were some preprovisioning related issues:`prejob provision failed: STATUS_PRE_PROVISION_SETUP_FAILED`, so the CQ fail is likely not related to this patch, I\u0027ll retry CQ+1",
+      "parentUuid": "aa9b5507_52f40baf",
+      "revId": "a062eb24751e60dfbddf3cf525c8bb6bfff517db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

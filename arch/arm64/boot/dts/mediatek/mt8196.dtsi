@@ -2031,8 +2031,8 @@
 			interrupts-extended = <&gic GIC_SPI 600 IRQ_TYPE_LEVEL_HIGH 0>,
 					      <&pio 273 IRQ_TYPE_LEVEL_LOW>;
 			interrupt-names = "host","wakeup";
-			phys = <&u2port0 PHY_TYPE_USB2>,
-			       <&u3port0 PHY_TYPE_USB3>;
+			phys = <&u2port0 PHY_TYPE_USB2>;
+			mediatek,u3p-dis-msk = <0x1>;
 			#address-cells = <2>;
 			#size-cells = <2>;
 			clocks = <&vlp_cksys_clk CLK_VLP_CK_USB_TOP_SEL>,

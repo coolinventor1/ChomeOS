@@ -517,7 +517,7 @@ ap_i2c_hdmi: &i2c6 {
 		reset-gpios = <&pio 127 GPIO_ACTIVE_LOW>;
 		ivdd-supply = <&pp1000_hdmi_x>;
 		ovdd-supply = <&pp3300_vio28_x>;
-		pwr18-supply = <&pp1800_vcamio_x>;
+		ovdd1833-supply = <&pp1800_vcamio_x>;
 		dsi-lanes = <4>;
 		status = "okay";
 

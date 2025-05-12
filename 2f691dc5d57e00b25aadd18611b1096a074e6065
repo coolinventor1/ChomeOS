@@ -288,6 +288,24 @@
       "parentUuid": "4758c1b0_5efb62de",
       "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93c1a07_3a663194",
+        "filename": "drivers/soc/mediatek/mtk-mmdvfs-v3.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 2339,
+      "author": {
+        "id": 1587329
+      },
+      "writtenOn": "2025-05-12T06:23:19Z",
+      "side": 1,
+      "message": "Storing clocks into other\u0027s driver data is not encouraged. Also, a certain device tree node needs not to be generic for every SoC. You can just remove unused clocks from both `mediatek,mmdvfs-user-names` and `mediatek,mmdvfs-user-target` properties.",
+      "parentUuid": "4f4366b1_32da70a6",
+      "revId": "2f691dc5d57e00b25aadd18611b1096a074e6065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

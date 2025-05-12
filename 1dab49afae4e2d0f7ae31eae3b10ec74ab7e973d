@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "108218a8_2be62c9e",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mali_kbase_config_mt8196.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-12T18:48:06Z",
+      "side": 1,
+      "message": "Briefly document the reason why we need this change.",
+      "revId": "1dab49afae4e2d0f7ae31eae3b10ec74ab7e973d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b625092d_410f055c",
         "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mali_kbase_config_mt8196.c",
         "patchSetId": 6
@@ -14,6 +31,24 @@
       "writtenOn": "2025-05-12T12:31:09Z",
       "side": 1,
       "message": "The general approach of `kbase_devfreq_set_core_mask` usage looks OK. Though, a better solution could be to set the core mask only once during device init.",
+      "revId": "1dab49afae4e2d0f7ae31eae3b10ec74ab7e973d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "788f6844_f7721cf7",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mali_kbase_config_mt8196.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2025-05-12T18:48:06Z",
+      "side": 1,
+      "message": "Just to confirm, the `kbase_devfreq_set_core_mask` will persist across runtime power on/off?\nIf so, it\u0027s not needed to set it again on each power on indeed.",
+      "parentUuid": "b625092d_410f055c",
       "revId": "1dab49afae4e2d0f7ae31eae3b10ec74ab7e973d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

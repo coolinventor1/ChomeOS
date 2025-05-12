@@ -9,6 +9,7 @@
 #include <dt-bindings/clock/mmdvfs-clk.h>
 #include <linux/workqueue.h>
 #include <soc/mediatek/mmdvfs_v3.h>
+#include <soc/mediatek/mtk_clk_user.h>
 
 #define IPI_TIMEOUT_MS	(200U)
 #define PIN_OUT_SIZE_MMDVFS 2

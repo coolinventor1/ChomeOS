@@ -28,7 +28,6 @@
 #include <soc/mediatek/mmdvfs_v3_memory.h>
 #include <soc/mediatek/smi.h>
 
-#include "clk-mtk.h"
 #if IS_ENABLED(CONFIG_MTK_MMDEBUG)
 #include <soc/mediatek/mmdebug.h>
 #endif
@@ -2074,6 +2073,23 @@ static struct dfs_ops mmdvfs_mux_dfs_ops = {
 	.get_rate = mmdvfs_mux_get_rate,
 };
 
+static struct clk_hw_onecell_data *mmdvfs_alloc_clk_data(unsigned int clk_num)
+{
+	struct clk_hw_onecell_data *clk_data;
+	int i;
+
+	clk_data = kzalloc(struct_size(clk_data, hws, clk_num), GFP_KERNEL);
+	if (!clk_data)
+		return NULL;
+
+	clk_data->num = clk_num;
+
+	for (i = 0; i < clk_num; i++)
+		clk_data->hws[i] = ERR_PTR(-ENOENT);
+
+	return clk_data;
+}
+
 static int mmdvfs_mux_probe(struct platform_device *pdev)
 {
 	struct mtk_mmdvfs_dev *mmdvfs_dev;
@@ -2245,7 +2261,7 @@ static int mmdvfs_mux_probe(struct platform_device *pdev)
 				 mmdvfs_dev->mmdvfs_mux[j].user_num);
 	}
 
-	data = mtk_alloc_clk_data(ARRAY_SIZE(mmdvfs_dev->mmdvfs_user));
+	data = mmdvfs_alloc_clk_data(ARRAY_SIZE(mmdvfs_dev->mmdvfs_user));
 	if (!data)
 		return -ENOMEM;
 

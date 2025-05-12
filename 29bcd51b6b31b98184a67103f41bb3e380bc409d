@@ -87,6 +87,24 @@
       "parentUuid": "e0b1df6b_b8939ca1",
       "revId": "29bcd51b6b31b98184a67103f41bb3e380bc409d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc79b94_27277c22",
+        "filename": "drivers/gpu/mediatek/arm/mali/platform/mediatek/mtk_proprietary/ged/src/ged_gpu_bm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 3269774
+      },
+      "writtenOn": "2025-05-12T02:11:55Z",
+      "side": 1,
+      "message": "I would like to confirm, if we do not consider using phandle, does the following DTS configuration seem acceptable?\n\n```\ngpu_qos: gpu-qos {\n    compatible \u003d \"mediatek,gpu-qos\";\n    reg \u003d \u003c0 0x13f800 0 0x20\u003e;\n    qos-mode \u003d \u003c1\u003e;\n    qos-sysram-support;\n    qos-value \u003d \u003c0\u003e;\n};\n```",
+      "parentUuid": "d3635527_e719f1e8",
+      "revId": "29bcd51b6b31b98184a67103f41bb3e380bc409d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

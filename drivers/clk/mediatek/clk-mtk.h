@@ -12,6 +12,7 @@
 #include <linux/kernel.h>
 #include <linux/spinlock.h>
 #include <linux/types.h>
+#include <soc/mediatek/mtk_clk_user.h>
 
 #include "reset.h"
 
@@ -44,8 +45,6 @@ struct platform_device;
 
 extern const struct clk_ops mtk_clk_dummy_ops;
 extern const struct mtk_gate_regs cg_regs_dummy;
-
-extern const struct clk_ops mtk_mux_user_ops;
 
 #define GATE_DUMMY(_id, _name) {				\
 		.id = _id,					\
@@ -254,36 +253,8 @@ struct mtk_clk_desc {
 	bool need_runtime_pm;
 };
 
-struct mtk_mux_user {
-	int id;
-	const char *name;
-	const char *target_name;
-	unsigned long rate;
-	const struct clk_ops *ops;
-	unsigned int flags;
-	u8 target_id;
-	unsigned long undo_rate;
-};
-
-struct mtk_clk_user {
-	struct clk_hw hw;
-	struct clk_hw *target_hw;
-	spinlock_t *lock;
-	unsigned int flags;
-};
-
-struct dfs_ops {
-	int (*set_opp)(const char *name, unsigned long rate);
-	int (*get_opp)(const char *name);
-	unsigned long (*get_rate)(const char *name);
-};
-
 int mtk_clk_pdev_probe(struct platform_device *pdev);
 void mtk_clk_pdev_remove(struct platform_device *pdev);
 int mtk_clk_simple_probe(struct platform_device *pdev);
 void mtk_clk_simple_remove(struct platform_device *pdev);
-int mtk_clk_mux_register_user_clks(const struct mtk_mux_user *clks, int num,
-		spinlock_t *lock, struct clk_hw_onecell_data *clk_data, struct device *dev);
-void mtk_clk_mux_register_callback(const struct dfs_ops *ops);
-
 #endif /* __DRV_CLK_MTK_H */

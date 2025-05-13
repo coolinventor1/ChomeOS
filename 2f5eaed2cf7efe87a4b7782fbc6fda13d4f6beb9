@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9116c22b_2220e74b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2025-05-13T10:36:47Z",
+      "side": 1,
+      "message": "I have zero knowledge about inotify - how common in real life would be the case that actually the user space would respond, just really really late (i.e. after a longer time period than the hung task watchdog timeout)?",
+      "revId": "2f5eaed2cf7efe87a4b7782fbc6fda13d4f6beb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

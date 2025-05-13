@@ -1,0 +1,22 @@
+diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovlsys_adaptor.c b/drivers/gpu/drm/mediatek/mtk_disp_ovlsys_adaptor.c
+index 578e54f92869..958765df17c3 100644
+--- a/drivers/gpu/drm/mediatek/mtk_disp_ovlsys_adaptor.c
++++ b/drivers/gpu/drm/mediatek/mtk_disp_ovlsys_adaptor.c
+@@ -338,7 +338,7 @@ int mtk_ovlsys_adaptor_power_on(struct device *dev)
+ {
+ 	struct mtk_disp_ovlsys_adaptor *priv = dev_get_drvdata(dev);
+ 	struct device *comp;
+-	int ret = 0;
++	int ret;
+ 	int i;
+ 
+ 	for (i = 0; i < priv->path_size; i++) {
+@@ -353,7 +353,7 @@ int mtk_ovlsys_adaptor_power_on(struct device *dev)
+ 		}
+ 	}
+ 
+-	return ret;
++	return 0;
+ 
+ pwr_err:
+ 	while (--i >= 0) {

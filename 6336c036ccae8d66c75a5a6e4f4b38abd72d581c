@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "955133fc_a6600be6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2025-05-13T18:49:27Z",
+      "side": 1,
+      "message": "Please have an upstream reviewer review this patch before applying downstream.",
+      "revId": "6336c036ccae8d66c75a5a6e4f4b38abd72d581c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
